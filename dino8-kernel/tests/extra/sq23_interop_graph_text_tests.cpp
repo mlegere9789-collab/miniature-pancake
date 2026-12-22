@@ -172,11 +172,12 @@ D8_EXTRA_TEST(Sq23InteropGraphTextCanonical) {
   Check(Text(back) == kSmallText, "graph text: reading and writing again gives the same bytes");
   // Escapes.
   GraphDoc esc;
-  esc.nodes["id \"q\""] = {"T\\y", {{"k\n", "line1\nline2\r\ttab"}, {"ctl", std::string("a\x01" "b\x7f" "c\x1e", 6)}, {"utf", "caf\xC3\xA9 \xE6\x97\xA5"}, {"slash", "a\\b\"c"}}};
+  esc.nodes["id \"q\""] = {"T\\y", {{"k\n", "line1\nline2\r\ttab"}, {"ctl", std::string("a\x01" "b\x7f" "c\x1e", 6)}, {"ctl2", std::string("\x00\x08\x19\x1f", 4)}, {"utf", "caf\xC3\xA9 \xE6\x97\xA5"}, {"slash", "a\\b\"c"}}};
   const std::string et = Text(esc);
   Check(et == "dino8-graph 1\n"
               "node \"id \\\"q\\\"\" \"T\\\\y\"\n"
               "prop \"id \\\"q\\\"\" \"ctl\" \"a\\x01b\\x7fc\\x1e\"\n"
+              "prop \"id \\\"q\\\"\" \"ctl2\" \"\\x00\\x08\\x19\\x1f\"\n"
               "prop \"id \\\"q\\\"\" \"k\\n\" \"line1\\nline2\\r\\ttab\"\n"
               "prop \"id \\\"q\\\"\" \"slash\" \"a\\\\b\\\"c\"\n"
               "prop \"id \\\"q\\\"\" \"utf\" \"caf\xC3\xA9 \xE6\x97\xA5\"\n",
@@ -291,6 +292,8 @@ D8_EXTRA_TEST(Sq23InteropGraphTextRefusals) {
     Check(!GraphDocFromText(H + "node \"a\" \"T\"\nwire \"a\" 0 \"zz\" 0\n", d2, &err2) && err2.find("not a node") != std::string::npos, "graph refusal: a wire to a missing node says so");
   }
   // Control: the smallest valid texts.
+  Check(Parses(H + "node \"a\" \"T\"\nnode \"b\" \"T\"\nwire \"a\" 1000000 \"b\" 1000000\n") && !Parses(H + "node \"a\" \"T\"\nnode \"b\" \"T\"\nwire \"a\" 1000001 \"b\" 0\n") && !Parses(H + "node \"a\" \"T\"\nnode \"b\" \"T\"\nwire \"a\" 0 \"b\" 1000001\n"),
+        "graph refusal: ports up to 1,000,000 are read, 1,000,001 is refused");
   Check(Parses(H) && Parses(H + "node \"a\" \"T\"\n") && Parses(H + "node \"a\" \"T\"\nnode \"b\" \"T\"\nwire \"a\" 0 \"b\" 0\nwire \"a\" 1 \"b\" 1\n"), "graph refusal: control: the header alone, one node and two wires between two nodes are valid");
   Check(Parses(H + "node \"a\" \"T\"\nnode \"b\" \"T\"\nwire \"a\" 0 \"b\" 0\nwire \"a\" 0 \"b\" 1\n") && Parses(H + "node \"a\" \"T\"\nnode \"b\" \"T\"\nwire \"a\" 0 \"b\" 0\nwire \"b\" 0 \"a\" 1\n") == false,
         "graph refusal: control: a fan-out is valid, a two-node loop is a cycle");
@@ -310,7 +313,11 @@ D8_EXTRA_TEST(Sq23InteropGraphTextRefusals) {
   v = Small(); v.nodes["a"].props[std::string("k\x1f")] = "x";
   Check(!GraphDocToText(v, out, &err) && out == "keep", "graph write: a property key with the byte 0x1f is refused");
   v = Small(); v.wires.insert({"a", -1, "c", 3});
-  Check(!GraphDocToText(v, out, &err) && out == "keep", "graph write: a negative port is refused");
+  Check(!GraphDocToText(v, out, &err) && out == "keep" && err.find("port") != std::string::npos, "graph write: a negative port is refused");
+  v = Small(); v.wires.insert({"a", 1000001, "c", 3});
+  Check(!GraphDocToText(v, out, &err) && out == "keep" && err.find("port") != std::string::npos, "graph write: a port above 1,000,000 is refused");
+  v = Small(); v.wires.insert({"a", 1000000, "c", 1000000});
+  Check(GraphDocToText(v, out, &err) && out.find("wire \"a\" 1000000 \"c\" 1000000\n") != std::string::npos, "graph write: a port of 1,000,000 is written");
   v = Small(); v.wires.insert({"a", 0, "zz", 0});
   Check(!GraphDocToText(v, out, &err) && out == "keep" && err.find("zz") != std::string::npos, "graph write: a wire to a missing node is refused");
   v = Small(); v.wires.insert({"b", 3, "b", 4});
