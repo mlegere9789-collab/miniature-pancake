@@ -222,6 +222,21 @@ D8_EXTRA_TEST(Sq24OutscapeBackOfASingleSidedSurfaceIsLitLikeTheFront) {
 }
 
 namespace {
+// Planckian radiator colour from first principles, scene-linear Rec.709, largest channel 1.
+double Lobe(double l, double mu, double s1, double s2) { const double t = (l - mu) / (l < mu ? s1 : s2); return std::exp(-0.5 * t * t); }
+Rgb3 PlanckRgb(double kelvin) {
+  double X = 0.0, Y = 0.0, Z = 0.0;
+  for (int nm = 360; nm <= 830; ++nm) {
+    const double lm = nm * 1e-9, b = 1.0 / (std::pow(lm, 5.0) * (std::exp(1.4387769e-2 / (lm * kelvin)) - 1.0));
+    X += b * (1.056 * Lobe(nm, 599.8, 37.9, 31.0) + 0.362 * Lobe(nm, 442.0, 16.0, 26.7) - 0.065 * Lobe(nm, 501.1, 20.4, 26.2));
+    Y += b * (0.821 * Lobe(nm, 568.8, 46.9, 40.5) + 0.286 * Lobe(nm, 530.9, 16.3, 31.1));
+    Z += b * (1.217 * Lobe(nm, 437.0, 11.8, 36.0) + 0.681 * Lobe(nm, 459.0, 26.0, 13.8));
+  }
+  X /= Y; Z /= Y; Y = 1.0;
+  const double r = 3.2404542 * X - 1.5371385 * Y - 0.4985314 * Z, g = -0.9692660 * X + 1.8760108 * Y + 0.0415560 * Z, bl = 0.0556434 * X - 0.2040259 * Y + 1.0572252 * Z;
+  const double m = std::max(r, std::max(g, bl));
+  return {r / m, g / m, bl / m};
+}
 // A hand written LM-63 file: type C, absolute photometry, 3 vertical angles (0, 45, 90) and 5 horizontal angles (0, 90, 180, 270, 360), one candela column per horizontal angle.
 const char* kIes5 =
     "IESNA:LM-63-2002\n[TEST] pattern\nTILT=NONE\n1 -1 1 3 5 1 2 0.1 0.1 0.05\n1 1 20\n0 45 90\n0 90 180 270 360\n"
@@ -233,8 +248,8 @@ const char* kIes5 =
 // bare candela in every channel; the pattern keeps its shape in each channel (the ratio of two directions is the same in red, green and blue: (45, 90) over (0, 0) is 0.5 in every channel
 // of the white light) while the colour sets the channel ratios (green over red 0.6, blue over red 0.2 everywhere); between table angles the interpolated candela is the colour times
 // (22.5, 0) = 80, (0, 45) = 95; turning the light by 90 degrees about its axis moves the pattern (the intensity at (45, 180) of the turned light is the colour times 50, the candela at (45, 90));
-// a direction outside the vertical range of the table gives 0 in every channel whatever the colour; the colour of a blackbody at 2700 K tints the pattern warm (red over blue between 2 and 8,
-// red the largest channel, equal to the candela itself) and 9000 K cool (blue over red above 1), the largest channel always being the candela of the file; zero colour gives zero.
+// a direction outside the vertical range of the table gives 0 in every channel whatever the colour; the colour of a blackbody at 2700 K tints the pattern warm (green and blue over red 0.423 and 0.0996 within 4 percent,
+// red the largest channel, equal to the candela itself) and 9000 K cool (red and green over blue 0.674 and 0.740 within 4 percent), the largest channel always being the candela of the file, the reference colours from Planck's law and the Wyman fit of the CIE 1931 functions worked in the test; zero colour gives zero.
 D8_EXTRA_TEST(Sq24OutscapePhotometricPatternTimesLightColour) {
   const os::IesProfile p = os::ParseIesLm63(kIes5);
   Chk(p.ok, "the hand written LM-63 file reads");
@@ -271,9 +286,13 @@ D8_EXTRA_TEST(Sq24OutscapePhotometricPatternTimesLightColour) {
   c = os::IesIntensityWithColour(p, 0.0, 0.0, 0.0, Rgb3{0.0, 0.0, 0.0});
   Chk(c.r == 0.0 && c.g == 0.0 && c.b == 0.0, "a black colour gives no light");
   const Rgb3 w27 = os::IesIntensityAtTemperature(p, 0.0, 0.0, 0.0, 2700.0), w90 = os::IesIntensityAtTemperature(p, 0.0, 0.0, 0.0, 9000.0);
-  Chk(w27.r > w27.g && w27.g > w27.b && w27.r / w27.b > 2.0 && w27.r / w27.b < 8.0, "2700 K tints the pattern warm (red over blue between 2 and 8)");
-  Chk(Near(w27.r, 100.0, 1e-9), "the strongest channel keeps the candela of the file");
-  Chk(w90.b > w90.r && w90.b / w90.r > 1.0, "9000 K tints it cool (blue over red above 1)");
+  // independent oracle for the blackbody colour: Planck's law integrated against the multi-lobe Gaussian fit of the CIE 1931 colour matching functions (Wyman, Sloan, Shirley 2013),
+  // converted with the IEC 61966-2-1 matrix and scaled to a largest channel of 1 (worked here, not by the light code)
+  const Rgb3 ref27 = PlanckRgb(2700.0), ref90 = PlanckRgb(9000.0);
+  Chk(Near(ref27.g, 0.4230, 0.003) && Near(ref27.b, 0.0996, 0.003) && Near(ref90.r, 0.6739, 0.003) && Near(ref90.g, 0.7400, 0.003), "the reference blackbody colours are (1, 0.423, 0.0996) at 2700 K and (0.674, 0.740, 1) at 9000 K");
+  Chk(Near(w27.r, 100.0, 1e-9) && Near(w27.g / w27.r, ref27.g, 0.04 * ref27.g) && Near(w27.b / w27.r, ref27.b, 0.04 * ref27.b), "2700 K tints the pattern warm: green and blue over red as the blackbody (within 4 percent), red the candela of the file");
+  Chk(Near(w90.b, 100.0, 1e-9) && Near(w90.r / w90.b, ref90.r, 0.04 * ref90.r) && Near(w90.g / w90.b, ref90.g, 0.04 * ref90.g), "9000 K tints it cool: red and green over blue as the blackbody (within 4 percent), blue the candela of the file");
+  Chk(w27.r / w27.b > 2.0 && w90.b / w90.r > 1.0, "the warm light is red over blue and the cool one blue over red");
   const Rgb3 w27b = os::IesIntensityAtTemperature(p, 45.0, 90.0, 0.0, 2700.0);
   Chk(Near(w27b.r / w27.r, 0.5, 1e-12) && Near(w27b.b / w27.b, 0.5, 1e-12), "the temperature colour keeps the pattern shape too");
   Chk(!(Near(w27.r, w27.b, 1.0)), "negative control: a warm light is not white");

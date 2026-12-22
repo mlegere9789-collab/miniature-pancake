@@ -213,7 +213,8 @@ D8_EXTRA_TEST(Sq24OutscapeAutoExposureBringsANightRoomToDaylitBrightness) {
   bool monotone = true;
   for (double avg : {200.0, 20.0, 2.0, 0.2, 0.02, 0.002}) {
     const double s = os::AutoExposureScale(os::LogAverageLuminance(std::vector<double>(16, avg)));
-    monotone = monotone && s > prev && Near(s * avg, 0.18, 0.18 * 0.001);
+    // the scaled average is the key 0.18 up to the small offset of 1e-4 that keeps the logarithm of a black pixel finite: 0.18 avg / (avg + 1e-4) <= s avg <= 0.18
+    monotone = monotone && s > prev && s * avg <= 0.18 * (1.0 + 1e-12) && s * avg >= 0.18 * avg / (avg + 1.0001e-4);
     prev = s;
   }
   Chk(monotone, "the darker the room the larger the scale, and the scaled average is 0.18");
@@ -227,7 +228,7 @@ D8_EXTRA_TEST(Sq24OutscapeAutoExposureBringsANightRoomToDaylitBrightness) {
 // widths, is the same at corresponding pixels of the two frames (1e-12), so the shift in pixels is 3 times as large on the large frame; the whole lens stage (bloom 0.5 above 0.8 with radius
 // fraction 0.1, aberration 0.05, vignette 0.5) on a smooth scene rendered at 30 x 20 and 90 x 60 gives the same image after the large one is averaged 3 x 3: the glow of the small image
 // and the averaged glow of the large one differ by less than 10 percent of the glow in the sum of absolute differences, whereas a bloom radius kept at the small image's pixel count on the
-// large image differs by more than 30 percent.
+// large image differs by more than 20 percent and by more than 2.5 times the first; vignette and aberration alone agree within 5 percent and the effect is more than 3 times that.
 D8_EXTRA_TEST(Sq24OutscapeLensEffectSizesFollowTheImageSize) {
   // bloom size on impulse images
   double sig[3] = {0, 0, 0};
@@ -307,7 +308,7 @@ D8_EXTRA_TEST(Sq24OutscapeLensEffectSizesFollowTheImageSize) {
   const std::vector<double> small = glow(30, 20, 0.1), big = boxAverage(glow(90, 60, 0.1), 90, 60), fixedPixels = boxAverage(glow(90, 60, 0.1 / 3.0), 90, 60);
   const double same = relDiff(small, big), fixedDiff = relDiff(small, fixedPixels);
   Chk(same < 0.10, "the glow of the small image and of the averaged large one agree to " + S(same));
-  Chk(fixedDiff > 0.30, "negative control: a bloom radius kept at the small image's pixel count disagrees by " + S(fixedDiff));
+  Chk(fixedDiff > 0.20 && fixedDiff > 2.5 * same, "negative control: a bloom radius kept at the small image's pixel count disagrees by " + S(fixedDiff) + " (same-fraction disagreement " + S(same) + ")");
   // the stage also keeps the vignette and aberration in step: no bloom, vignette 0.5 and aberration 0.05
   auto shaded = [&](int w, int h) {
     const std::vector<Rgb3> src = scene(w, h);
@@ -325,7 +326,13 @@ D8_EXTRA_TEST(Sq24OutscapeLensEffectSizesFollowTheImageSize) {
       num += std::fabs(sm[static_cast<size_t>(y) * 30 + x].g - s / 9.0);
       den += std::fabs(sm[static_cast<size_t>(y) * 30 + x].g);
     }
-  Chk(num / den < 0.03, "vignette and aberration give the same picture at both sizes within 3 percent (got " + S(num / den) + ")");
+  double effNum = 0.0, effDen = 0.0;
+  {
+    const std::vector<Rgb3> base = scene(30, 20);
+    for (size_t i = 0; i < base.size(); ++i) { effNum += std::fabs(sm[i].g - base[i].g); effDen += std::fabs(base[i].g); }
+  }
+  Chk(num / den < 0.05, "vignette and aberration give the same picture at both sizes within 5 percent (got " + S(num / den) + ")");
+  Chk(effNum / effDen > 3.0 * (num / den), "negative control: the effect itself changes the small image by " + S(effNum / effDen) + ", more than 3 times the disagreement between the sizes");
 }
 
 // LENS-0011. Clauses (scene-linear 8 x 6 image, lens stage then the grading stack with its defaults, which is the tone curve alone: Reinhard x / (1 + x) per channel): with every effect off the

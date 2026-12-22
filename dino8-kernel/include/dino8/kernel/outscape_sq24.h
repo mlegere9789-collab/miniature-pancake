@@ -15,6 +15,7 @@
 #include "dino8/kernel/outscape_calc.h"
 #include "dino8/kernel/outscape_light.h"
 #include "dino8/kernel/outscape_shade.h"
+#include "dino8/kernel/outscape_sq21.h"
 
 namespace dino8::kernel::outscape {
 
