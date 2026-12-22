@@ -24,6 +24,14 @@ PortDef In(std::string name, Kind k, Access acc = Access::Item, Value def = Valu
 }
 PortDef Out(std::string name, Kind k) { PortDef p; p.name = name; p.nick = name; p.kind = k; return p; }
 
+// absolute tolerance of the arc-length integrals (curve length and the parameter at a length)
+constexpr double kArcTol = 1e-10;
+
+// The length of a curve to kArcTol, or 0 when the kernel cannot measure it.
+double MeasuredLength(const kernel::NurbsCurve& curve) {
+  try { return curve.LengthToTolerance(kArcTol); } catch (const std::exception&) { return 0.0; }
+}
+
 bool FinitePt(const Point3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z); }
 
 // ---- Sphere 4Pt ----------------------------------------------------------------------------------------------------------------------
@@ -99,34 +107,12 @@ double LabInverse(double t) {
   return t * t * t > eps ? t * t * t : (116.0 * t - 16.0) / kappa;
 }
 
-// The linear-sRGB matrix for CIE XYZ, built from the sRGB primaries (x, y) = (0.64, 0.33), (0.30, 0.60), (0.15, 0.06) and the D65 white (0.3127, 0.3290):
-// with P the matrix of the primaries' XYZ at Y = 1 and w the white's XYZ at Y = 1, the primaries are scaled by s = P^-1 w and the matrix is (P diag(s))^-1.
-// Built from the chromaticities (not from the rounded published matrix), so that white maps to exactly (1, 1, 1).
-struct Mat3d { double m[3][3]; };
-Mat3d Invert3(const Mat3d& a) {
-  const double (*m)[3] = a.m;
-  const double det = m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
-  Mat3d r;
-  r.m[0][0] = (m[1][1] * m[2][2] - m[1][2] * m[2][1]) / det; r.m[0][1] = (m[0][2] * m[2][1] - m[0][1] * m[2][2]) / det; r.m[0][2] = (m[0][1] * m[1][2] - m[0][2] * m[1][1]) / det;
-  r.m[1][0] = (m[1][2] * m[2][0] - m[1][0] * m[2][2]) / det; r.m[1][1] = (m[0][0] * m[2][2] - m[0][2] * m[2][0]) / det; r.m[1][2] = (m[0][2] * m[1][0] - m[0][0] * m[1][2]) / det;
-  r.m[2][0] = (m[1][0] * m[2][1] - m[1][1] * m[2][0]) / det; r.m[2][1] = (m[0][1] * m[2][0] - m[0][0] * m[2][1]) / det; r.m[2][2] = (m[0][0] * m[1][1] - m[0][1] * m[1][0]) / det;
-  return r;
-}
-const Mat3d& XyzToLinearSrgb() {
-  static const Mat3d mat = [] {
-    const double xy[3][2] = {{0.64, 0.33}, {0.30, 0.60}, {0.15, 0.06}};
-    Mat3d p;
-    for (int i = 0; i < 3; ++i) { p.m[0][i] = xy[i][0] / xy[i][1]; p.m[1][i] = 1.0; p.m[2][i] = (1.0 - xy[i][0] - xy[i][1]) / xy[i][1]; }
-    const double w[3] = {0.3127 / 0.3290, 1.0, (1.0 - 0.3127 - 0.3290) / 0.3290};
-    const Mat3d pi = Invert3(p);
-    double sc[3];
-    for (int i = 0; i < 3; ++i) sc[i] = pi.m[i][0] * w[0] + pi.m[i][1] * w[1] + pi.m[i][2] * w[2];
-    Mat3d q;
-    for (int i = 0; i < 3; ++i) for (int j = 0; j < 3; ++j) q.m[i][j] = p.m[i][j] * sc[j];
-    return Invert3(q);
-  }();
-  return mat;
-}
+// The linear-sRGB matrix for CIE XYZ, derived exactly (rational arithmetic) from the sRGB primaries (x, y) = (0.64, 0.33), (0.30, 0.60), (0.15, 0.06) and the D65 white
+// (0.3127, 0.3290): with P the matrix of the primaries' XYZ at Y = 1 and w the white's XYZ at Y = 1, the primaries are scaled by s = P^-1 w and the matrix is (P diag(s))^-1.
+// Derived from the chromaticities (not taken from the rounded published matrix), so that white maps to exactly (1, 1, 1).
+constexpr double kXyzToLinearSrgb[3][3] = {{3.2409699419045213, -1.5373831775700935, -0.49861076029300327},
+                                           {-0.96924363628087984, 1.8759675015077206, 0.041555057407175612},
+                                           {0.055630079696993608, -0.20397695888897657, 1.0569715142428786}};
 
 // Lightness, chroma and hue angle (degrees) to sRGB channels in 0..1; `excess` is how far any linear channel left 0..1.
 void LchToSrgb(double l, double chroma, double hue_deg, double& r, double& g, double& b, double& excess) {
@@ -136,9 +122,8 @@ void LchToSrgb(double l, double chroma, double hue_deg, double& r, double& g, do
   const double eps = 216.0 / 24389.0, kappa = 24389.0 / 27.0;
   const double yr = l > kappa * eps ? fy * fy * fy : l / kappa;
   const double x = 0.3127 / 0.3290 * LabInverse(fx), y = yr, z = (1.0 - 0.3127 - 0.3290) / 0.3290 * LabInverse(fz);
-  const Mat3d& mat = XyzToLinearSrgb();
   double lin[3];
-  for (int i = 0; i < 3; ++i) lin[i] = mat.m[i][0] * x + mat.m[i][1] * y + mat.m[i][2] * z;
+  for (int i = 0; i < 3; ++i) lin[i] = kXyzToLinearSrgb[i][0] * x + kXyzToLinearSrgb[i][1] * y + kXyzToLinearSrgb[i][2] * z;
   excess = 0;
   double out[3];
   for (int i = 0; i < 3; ++i) {
@@ -335,15 +320,14 @@ void RegisterSq24FlowNodes() {
       if (!c.In(0).curve) { c.Fail("Length Parameter needs a curve"); return; }
       const kernel::NurbsCurve& kc = *c.In(0).curve;
       const ON_NurbsCurve& nc = kc.raw();
-      double total = 0;
-      try { total = kc.LengthToTolerance(1e-10); } catch (const std::exception&) { total = 0; }
+      const double total = MeasuredLength(kc);
       if (!(total > 0) || !std::isfinite(total)) { c.Fail("The curve has no length"); return; }
       const double s = c.Num(1, 0);
       if (!std::isfinite(s)) { c.Fail("Length must be a finite number"); return; }
       const double len = c.Bool(2, false) ? s * total : s;
       if (len < -1e-9 * total || len > total * (1.0 + 1e-9)) { c.Fail("The length lies outside the curve"); return; }
-      double t = nc.Domain().Min();
-      try { t = kc.ParameterAtArcLength(std::clamp(len, 0.0, total), 1e-10); } catch (const std::exception&) { c.Fail("The parameter could not be found"); return; }
+      double t;
+      try { t = kc.ParameterAtArcLength(std::clamp(len, 0.0, total), kArcTol); } catch (const std::exception&) { c.Fail("The parameter could not be found"); return; }
       c.Out(0, Value::Number(t));
       c.Out(1, Value::Point(nc.PointAt(t)));
     };
@@ -407,7 +391,7 @@ void RegisterSq24FlowNodes() {
     NodeDef d; d.name = "Rectangular Grid"; d.nick = "RectGrid"; d.category = "Surface"; d.subcategory = "Grid";
     d.description = "A grid of points on a surface, at equal steps of the surface's two parameters, with the corners of the surface domain included. U Cells and V Cells give the number of cells in each direction "
                     "(whole numbers from 1 to 1000, default 4), unless U Size or V Size is given: the cell count of that direction is then the length of the surface's middle iso-curve in that direction divided by the size, rounded up "
-                    "(so the cells are never larger than the size). Points lists (U Cells + 1) x (V Cells + 1) points with V running fastest; U Count and V Count give the cells used. "
+                    "(a quotient within 1e-9 above a whole number counts as that whole number; so the cells are never larger than the size, and there is always at least one cell). Points lists (U Cells + 1) x (V Cells + 1) points with V running fastest; U Count and V Count give the cells used. "
                     "A size of 0 or less, a count outside 1..1000 and a cell count above 1000 are flagged.";
     d.inputs = {In("Surface", Kind::Surface), In("U Cells", Kind::Integer, Access::Item, Value::Integer(4)), In("V Cells", Kind::Integer, Access::Item, Value::Integer(4)),
                 In("U Size", Kind::Number, Access::Item, Value::Null(), true), In("V Size", Kind::Number, Access::Item, Value::Null(), true)};
@@ -426,18 +410,16 @@ void RegisterSq24FlowNodes() {
           std::unique_ptr<ON_Curve> iso(ns.IsoCurve(dir, other.ParameterAt(0.5)));
           kernel::NurbsCurve ik;
           if (!iso || !iso->GetNurbForm(ik.raw())) { c.Fail("The surface has no length in that direction"); return; }
-          double len = 0;
-          try { len = ik.LengthToTolerance(1e-10); } catch (const std::exception&) { len = 0; }
+          const double len = MeasuredLength(ik);
           if (!(len > 0) || !std::isfinite(len)) { c.Fail("The surface has no length in that direction"); return; }
           const double q = len / size;
           if (q > 1000.0 + 1e-9) { c.Fail("The grid would have more than 1000 cells in one direction"); return; }
-          cells[dir] = static_cast<long long>(std::ceil(q - 1e-9));
+          cells[dir] = std::max<long long>(1, static_cast<long long>(std::ceil(q - 1e-9)));
         } else {
           const double n = c.Num(1 + dir, 4);
           if (!(n >= 1 && n <= 1000) || n != std::floor(n)) { c.Fail("A cell count must be a whole number from 1 to 1000"); return; }
           cells[dir] = static_cast<long long>(n);
         }
-        if (cells[dir] < 1) cells[dir] = 1;
       }
       std::vector<Value> pts;
       for (long long i = 0; i <= cells[0]; ++i)
@@ -526,9 +508,9 @@ void RegisterSq24FlowNodes() {
       const Point3d q = c.Pt(1);
       if (!FinitePt(q)) { c.Fail("The point must be finite"); return; }
       const ON_NurbsSurface& ns = c.In(0).surface->raw();
-      const kernel::Point2d uv = c.In(0).surface->ClosestPointParameter(q, 40, 40);
-      Vector3d n = ns.NormalAt(uv.x, uv.y);
-      if (!n.Unitize()) { c.Fail("The surface has no normal at its nearest point"); return; }
+      const kernel::Point2d uv = c.In(0).surface->ClosestPointParameter(q);
+      const Vector3d n = ns.NormalAt(uv.x, uv.y);  // already a unit vector
+      // (OpenNURBS falls back on higher derivatives at a collapsed corner, so there is no place without a normal)
       c.Out(0, Value::Vector(n));
       c.Out(1, Value::Point(ns.PointAt(uv.x, uv.y)));
     };

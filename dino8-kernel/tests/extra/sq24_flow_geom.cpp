@@ -366,6 +366,27 @@ D8_EXTRA_TEST(Sq24FlowLengthParameterArcLength) {
     auto before = run(poly, -5e-9, 0);
     before->Solve();
     Chk(before->node->error.empty() && PointIs(before->Item(1), 0, 0, 0, 1e-7), "Length Parameter: -5e-9 is within the slack and gives the start");
+    auto before2 = run(poly, -5e-8, 0);  // below the 1e-9 relative slack at the start (1e-8 for this curve of length 10)
+    before2->Solve();
+    Chk(!before2->node->error.empty() && before2->Out(0).ItemCount() == 0, "Length Parameter: -5e-8 is beyond the slack before the start and refused");
+    {  // a short curve (length 0.7 < 1): (0,0) (0.3,0) (0.3,0.4): the point at length 0.5 is (0.3, 0.2), the fraction 0.5 is length 0.35 so (0.3, 0.05)
+      const Value shortc = Value::Curve(bl::PolyCurve({Point3d(0, 0, 0), Point3d(0.3, 0, 0), Point3d(0.3, 0.4, 0)}, false));
+      auto a = run(shortc, 0.5, 0);
+      a->Solve();
+      Chk(a->node->error.empty() && PointIs(a->Item(1), 0.3, 0.2, 0, 1e-7), "Length Parameter: a curve shorter than 1 works: length 0.5 is (0.3, 0.2)");
+      auto b = run(shortc, 0.5, 1);
+      b->Solve();
+      Chk(b->node->error.empty() && PointIs(b->Item(1), 0.3, 0.05, 0, 1e-7), "Length Parameter: a curve shorter than 1 works: fraction 0.5 is (0.3, 0.05)");
+      auto tiny = run(Value::Curve(bl::PolyCurve({Point3d(0, 0, 0), Point3d(0.0004, 0, 0)}, false)), 0.0002, 0);
+      tiny->Solve();
+      Chk(tiny->node->error.empty() && PointIs(tiny->Item(1), 0.0002, 0, 0, 1e-9), "Length Parameter: a curve of length 0.0004 works: length 0.0002 is its middle");
+    }
+    {  // a curve of no length is refused
+      const Value dot = Value::Curve(bl::PolyCurve({Point3d(1, 1, 0), Point3d(1, 1, 0)}, false));
+      auto z = run(dot, 0, 0);
+      z->Solve();
+      Chk(!z->node->error.empty() && z->Out(0).ItemCount() == 0, "Length Parameter: a curve of no length is flagged");
+    }
     Rig none("Length Parameter");
     none.FeedList(0, {N(3)});
     none.FeedNums(1, {1});
@@ -585,6 +606,20 @@ D8_EXTRA_TEST(Sq24FlowRectangularGridOnASurface) {
     auto both = run(rect, 7, 9, 5, 0);
     both->Solve();
     Chk(static_cast<int>(both->Num(1)) == cells(lu, 5) && static_cast<int>(both->Num(2)) == 9, "Rectangular Grid: a U size leaves V Cells alone");
+    const double lu0 = 10.0;
+    struct Edge { double q; int cells; bool refused; };
+    // q = 4 + 5e-10 is within the 1e-9 slack above a whole number: 4 cells; 4 + 5e-7 is beyond it: 5; 1000 + 5e-10 is accepted (1000 cells), 1000 + 5e-7 is refused; a huge size gives 1 cell
+    const Edge edges[] = {{4 + 5e-10, 4, false}, {4 + 5e-7, 5, false}, {1000 + 5e-10, 1000, false}, {1000 + 5e-7, 0, true}, {1e-11, 1, false}};
+    for (const Edge& e : edges) {
+      auto r = run(rect, -1, -1, lu > lv ? lu0 / e.q : 0, lu > lv ? 0 : lu0 / e.q);
+      r->Solve();
+      const double got = r->Num(lu > lv ? 1 : 2);
+      if (e.refused) Chk(!r->node->error.empty() && r->Out(0).ItemCount() == 0, "Rectangular Grid: a quotient of 1000 + 5e-7 is refused");
+      else Chk(r->node->error.empty() && static_cast<int>(got) == e.cells, "Rectangular Grid: the size for the quotient " + F(e.q) + " gives " + std::to_string(e.cells) + " cells (got " + F(got) + ")");
+    }
+    auto huge = run(rect, -1, -1, lu > lv ? 1e12 : 0, lu > lv ? 0 : 1e12);
+    huge->Solve();
+    Chk(huge->node->error.empty() && static_cast<int>(huge->Num(lu > lv ? 1 : 2)) == 1 && huge->Items(0).size() == (lu > lv ? 2u * 5u : 5u * 2u), "Rectangular Grid: a size of 1e12 gives one cell in that direction (2 x 5 points)");
   }
   {  // the sheared patch: its middle iso-curves are straight, their lengths are the distances between the edge midpoints
     const Point3d mu0 = blend(0, 0.5), mu1 = blend(1, 0.5), mv0 = blend(0.5, 0), mv1 = blend(0.5, 1);
@@ -603,6 +638,25 @@ D8_EXTRA_TEST(Sq24FlowRectangularGridOnASurface) {
       r->Solve();
       Chk(r->node->error.empty() && static_cast<int>(r->Num(1)) == p.cu && static_cast<int>(r->Num(2)) == p.cv,
           "Rectangular Grid: sizes " + F(p.us) + " x " + F(p.vs) + " on the non-parallelogram patch give " + std::to_string(p.cu) + " x " + std::to_string(p.cv) + " cells from the middle iso-curves (got " + F(r->Num(1)) + " x " + F(r->Num(2)) + ")");
+    }
+    NurbsSurface moved = *patch.surface;
+    moved.raw().SetDomain(0, 2.0, 7.0);
+    moved.raw().SetDomain(1, -1.0, 3.0);
+    const Value shifted = Value::Surface(moved);
+    auto g = run(shifted, 3, 2, 0, 0);
+    g->Solve();
+    const std::vector<Value> pts = g->Items(0);
+    bool ok = g->node->error.empty() && pts.size() == 12;
+    for (int i = 0; ok && i <= 3; ++i)
+      for (int j = 0; j <= 2; ++j) {
+        const Point3d w = blend(i / 3.0, j / 2.0);
+        ok = ok && PointIs(pts[static_cast<size_t>(i * 3 + j)], w.x, w.y, w.z, 1e-9);
+      }
+    Chk(ok, "Rectangular Grid: on the same patch with the domains U [2,7] and V [-1,3] the point (i, j) is still the bilinear blend at (i/3, j/2)");
+    for (const Pick& p : picks) {
+      auto r = run(shifted, -1, -1, p.us, p.vs);
+      r->Solve();
+      Chk(r->node->error.empty() && static_cast<int>(r->Num(1)) == p.cu && static_cast<int>(r->Num(2)) == p.cv, "Rectangular Grid: sizes " + F(p.us) + " x " + F(p.vs) + " on the shifted-domain patch give " + std::to_string(p.cu) + " x " + std::to_string(p.cv) + " cells");
     }
   }
   {  // refused
