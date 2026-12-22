@@ -206,6 +206,25 @@ D8_EXTRA_TEST(Sq24MeshLoopSubdivisionMatchesLoopsWeights) {
   for (int v = 0; v < 12; ++v) moved = moved && NearPt(s.vertices[v], k * ico.vertices[v].x, k * ico.vertices[v].y, k * ico.vertices[v].z, t);
   d8test::Check(moved, "icosahedron level 1: every old vertex moves to (1 - 5 beta + sqrt 5 beta) P, beta from Loop's formula, to 1e-12");
   d8test::Check(FindVertex(s, 0, 0, (3 * phi + 1) / 4, t) >= 12, "icosahedron level 1: the point of the edge (0,1,phi)-(0,-1,phi) is (0,0,(3 phi + 1)/4), a new vertex");
+  {
+    // All 30 edge points from a reference written here: for every pair of vertices at distance 2 (an edge) the two other vertices at distance 2 from both are c and d.
+    std::vector<Point3d> expected;
+    for (int i = 0; i < 12; ++i)
+      for (int j = i + 1; j < 12; ++j) {
+        if (!Near(ico.vertices[i].DistanceTo(ico.vertices[j]), 2, 1e-9)) continue;
+        Point3d cd(0, 0, 0);
+        int found = 0;
+        for (int k = 0; k < 12; ++k) {
+          if (k == i || k == j || !Near(ico.vertices[i].DistanceTo(ico.vertices[k]), 2, 1e-9) || !Near(ico.vertices[j].DistanceTo(ico.vertices[k]), 2, 1e-9)) continue;
+          cd += ico.vertices[k];
+          ++found;
+        }
+        const Point3d& a = ico.vertices[i];
+        const Point3d& b = ico.vertices[j];
+        if (found == 2) expected.push_back(Point3d(3.0 / 8 * (a.x + b.x) + cd.x / 8, 3.0 / 8 * (a.y + b.y) + cd.y / 8, 3.0 / 8 * (a.z + b.z) + cd.z / 8));
+      }
+    d8test::Check(expected.size() == 30 && MatchPoints(s, expected, t) == 30, "icosahedron level 1: all 30 edge points equal 3/8 (a + b) + 1/8 (c + d) from the brute-force neighbour search, to 1e-12");
+  }
   d8test::Check(AllFacesOutward(s) && SignedVolume(s) > 0, "icosahedron level 1: the triangles keep facing outward");
   const FaceMesh s2 = LoopSubdivide(ico, 2);
   d8test::Check(s2.vertices.size() == 162 && s2.faces.size() == 320, "icosahedron level 2: 42 + 120 = 162 vertices, 320 triangles");

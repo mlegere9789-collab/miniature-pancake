@@ -66,7 +66,8 @@ FaceMesh SplitFaces(const FaceMesh& mesh, SplitPattern pattern, int levels);
 
 // Umbrella Laplacian relaxation: `iterations` times every vertex that is not fixed moves to P + lambda (mean of its edge neighbours - P),
 // all vertices updated together from the positions of the previous iteration (Jacobi). A vertex with no edge neighbour stays. `fixed` lists
-// vertex ids that never move. Throws std::invalid_argument for iterations < 0, lambda outside [0, 1], or a fixed id out of range.
+// vertex ids that never move. Throws std::invalid_argument for iterations < 0, lambda outside [0, 1], a fixed id out of range, or a face with fewer than 3
+// corners, a repeated corner or an index out of range.
 FaceMesh LaplacianSmooth(const FaceMesh& mesh, int iterations, double lambda, const std::vector<int>& fixed);
 
 // Picture-frame inset: every face gets a flat border of the given width. `widths` holds one distance per face (or a single value used for
