@@ -73,3 +73,5 @@ ATTRIB, TOLERANCE, VERTEX, LWPOLYLINE, SPLINE, MLINE, five DIMENSION kinds, poly
 layout for the ASCII file (three-column codes, CR LF, `\U+XXXX` text for releases up to AC1018) and the binary file
 (2-byte codes, little-endian numbers, NUL-terminated text), built with `struct.pack`. Five clauses per row: ASCII bytes,
 binary bytes, ASCII read back, binary read back, out-of-type values refused with no file made.
+
+Scope of the pilot credits: the 25 rows are checked through one entity-agnostic group codec (dxf_doc Write and Read) and differ only in the listed group codes; they do not claim entity geometry.
