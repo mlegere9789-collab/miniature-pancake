@@ -2,8 +2,8 @@
  "row": "D8-ENSCAPE-EXPORT-0020",
  "tests": "Sq26OutscapeExportReportListsFilesSizesAndSettings",
  "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_out.h",
- "own_mutants": 13,
- "own_killed": 12,
+ "own_mutants": 14,
+ "own_killed": 14,
  "results": [
   {
    "desc": "decimal kilobytes",
@@ -35,10 +35,10 @@
   },
   {
    "desc": "TiB limit",
-   "old": "u < 3",
-   "new": "u < 2",
-   "status": "bad-pattern",
-   "count": 2
+   "old": "while (std::floor(v * 10.0 + 0.5) / 10.0 >= 1024.0 && u < 3) {",
+   "new": "while (std::floor(v * 10.0 + 0.5) / 10.0 >= 1024.0 && u < 2) {",
+   "status": "killed",
+   "by": "FAILED: GiB and TiB, and TiB as the largest unit"
   },
   {
    "desc": "negative not limited",
@@ -100,8 +100,8 @@
    "desc": "negative file bytes add to the total",
    "old": "total += std::max(f.bytes, 0LL);",
    "new": "total += f.bytes;",
-   "status": "SURVIVED",
-   "by": ""
+   "status": "killed",
+   "by": "FAILED: a negative file size adds 0 to the total and shows 0 B"
   }
  ]
 }

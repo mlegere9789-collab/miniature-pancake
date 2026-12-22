@@ -111,6 +111,8 @@ D8_EXTRA_TEST(Sq26OutscapeExportedPngCarriesAStraightAlphaChannel) {
   if (f) { std::fwrite(enc.data(), 1, enc.size(), f); std::fclose(f); }
   bool raws = dino8::app::LoadImageFile(path, img, err) && img.rgba == raw;
   Chk(raws, "the raw RGBA bytes decode to the same bytes");
+  std::vector<unsigned char> stale(50, 0xAB), fresh;
+  Chk(dino8::app::EncodePngRgba(2, 2, raw, stale, err) && dino8::app::EncodePngRgba(2, 2, raw, fresh, err) && stale == fresh, "an output vector that held bytes is replaced, not appended to");
   std::vector<unsigned char> shortBuf(15, 0), out2;
   Chk(!dino8::app::EncodePngRgba(2, 2, shortBuf, out2, err) && !dino8::app::EncodePngRgba(0, 2, raw, out2, err) && !dino8::app::EncodePngRgba(2, 0, raw, out2, err) && !dino8::app::EncodePngRgba(2, -1, raw, out2, err), "a short buffer and a size of 0 or below are refused");
   std::vector<unsigned char> rgb = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}, e3;
@@ -119,10 +121,15 @@ D8_EXTRA_TEST(Sq26OutscapeExportedPngCarriesAStraightAlphaChannel) {
   FILE* g = std::fopen(path.c_str(), "wb");
   if (g) { std::fputs("keep", g); std::fclose(g); }
   Chk(!dino8::app::SaveImagePngWithAlpha(path, 4, 1, col, {0.0f, 1.0f, 0.5f}, err) && !dino8::app::SaveImagePngWithAlpha(path, 4, 1, {0, 0, 0}, cov, err) && !dino8::app::SaveImagePngWithAlpha(path, 0, 1, col, cov, err) && !dino8::app::SaveImagePngWithAlpha(path, 4, 0, col, cov, err), "a short coverage buffer, a short colour buffer and a size of 0 are refused");
+  const std::vector<float> cov4(4, 1.0f);
+  Chk(!dino8::app::SaveImagePngWithAlpha(path, 2, 2, std::vector<float>(11, 0.5f), cov4, err) && !dino8::app::SaveImagePngWithAlpha(path, 2, 2, std::vector<float>(12, 0.5f), std::vector<float>(3, 1.0f), err) && dino8::app::SaveImagePngWithAlpha(path, 2, 2, std::vector<float>(13, 0.5f), std::vector<float>(5, 1.0f), err), "a 2 x 2 render needs 12 colour values and 4 coverages: 11 and 3 are refused, more than needed are accepted");
+  g = std::fopen(path.c_str(), "wb");
+  if (g) { std::fputs("keep", g); std::fclose(g); }
   std::vector<unsigned char> still;
   Chk(ReadFile(path, &still) && still.size() == 4 && still[0] == 'k', "a refused save leaves the existing file unchanged");
   std::remove(path.c_str());
   const std::string nofile = "sq26_alpha_never.png";
+  std::remove(nofile.c_str());
   Chk(!dino8::app::SaveImagePngWithAlpha(nofile, 4, 1, col, {0.0f}, err) && !ReadFile(nofile, &still), "a refused save creates no file");
 #else
   Chk(true, "the application sources are not linked in; the alpha export test is compiled out");
