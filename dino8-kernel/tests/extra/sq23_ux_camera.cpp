@@ -243,6 +243,13 @@ D8_EXTRA_TEST(Sq23UxZoomToSelectionWithAMargin) {
   const auto ob = FrameSelection(o, one, 0.1);
   d8test::Check(ob && ob->orthographic && std::fabs(ob->ortho_half_height - r1 * 1.1) < 1e-12 && Near(ob->target, 1, 1, 1) && Near(ob->eye, 1, 1 - 10, 1, 1e-12), "orthographic: half height sqrt(3) x 1.1, the eye stays 10 from the new target");
   d8test::Check(SameCamera(v, keep), "the camera that was passed in is not changed");
+  // An orthographic camera whose half height is infinite, NaN, 0 or negative is not valid: refused (the finite one above is fine).
+  ViewCamera oi = o, on = o, oz = o, om = o;
+  oi.ortho_half_height = INFINITY;
+  on.ortho_half_height = std::nan("");
+  oz.ortho_half_height = 0.0;
+  om.ortho_half_height = -1.0;
+  d8test::Check(!FrameSelection(oi, one, 0.1) && !FrameSelection(on, one, 0.1) && !FrameSelection(oz, one, 0.1) && !FrameSelection(om, one, 0.1), "an orthographic camera with an infinite, NaN, zero or negative half height is refused");
   // Refusals: no boxes, a box with min above max (any axis), a box of no size, a number that is not finite, a margin outside 0..1 or not a number, a bad camera.
   const std::vector<Box3> none, inverted{{0, 0, 0, 2, 2, -2}}, inverted_x{{3, 0, 0, 2, 2, 2}}, point{{1, 1, 1, 1, 1, 1}}, nan_box{{0, 0, 0, std::nan(""), 2, 2}}, inf_box{{0, 0, 0, 2, INFINITY, 2}};
   d8test::Check(!FrameSelection(v, none, 0.1) && !FrameSelection(v, inverted, 0.1) && !FrameSelection(v, inverted_x, 0.1) && !FrameSelection(v, point, 0.1) && !FrameSelection(v, nan_box, 0.1) && !FrameSelection(v, inf_box, 0.1), "no boxes, inverted boxes, a box of no size and non-finite boxes are refused");
