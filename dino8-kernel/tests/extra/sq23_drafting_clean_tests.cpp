@@ -78,6 +78,17 @@ D8_EXTRA_TEST(Sq23CleanMergesCollinearAndCoincidentStrokes) {
   d8test::Check(r.strokes.size() == 1 && r.report.zero_length == 0, "a stroke 0.001 long stays at the default tolerance");
   r = CleanStrokes({S(0, 0, 0.001, 0)}, 0.001);
   d8test::Check(r.strokes.empty() && r.report.zero_length == 1, "and goes at tolerance 0.001 (not longer than the tolerance)");
+  // The default tolerance is 1e-9: a stroke 5e-7 long stays, a gap or a sideways offset of 5e-7 keeps strokes apart.
+  r = CleanStrokes({S(0, 0, 5e-7, 0)});
+  d8test::Check(r.strokes.size() == 1 && r.report.zero_length == 0, "at the default tolerance a stroke 5e-7 long stays");
+  r = CleanStrokes({S(0, 0, 4, 0), S(4 + 5e-7, 0, 8, 0)});
+  d8test::Check(r.strokes.size() == 2, "... and a gap of 5e-7 keeps two strokes apart");
+  r = CleanStrokes({S(0, 0, 5, 0), S(5, 5e-7, 10, 5e-7)});
+  d8test::Check(r.strokes.size() == 2, "... as does a sideways offset of 5e-7");
+  // A stroke that is on the line of two groups joins the first one: tolerance 1, lines y = 0 (0 to 4) and y = 1.5 (0 to 10); a stroke at y = 0.75 from x 6 to 8 is within 1 of both,
+  // joins the first (a gap of 2 from its stroke, so it stays a piece of its own) and is not absorbed by the long second one.
+  r = CleanStrokes({S(0, 0, 4, 0), S(0, 1.5, 10, 1.5), S(6, 0.75, 8, 0.75)}, 1.0);
+  d8test::Check(r.strokes.size() == 3 && Is(r.strokes[0], 0, 0, 4, 0) && Is(r.strokes[1], 6, 0.75, 8, 0.75) && Is(r.strokes[2], 0, 1.5, 10, 1.5), "a stroke near two lines joins the first group");
   // Nothing in, nothing out; a bad tolerance is refused.
   r = CleanStrokes({});
   d8test::Check(r.ok && r.strokes.empty() && r.report.input == 0 && r.report.Text() == "0 strokes in, 0 out: 0 zero-length removed, 0 duplicates removed, 0 merged", "no strokes: an empty result and report");
