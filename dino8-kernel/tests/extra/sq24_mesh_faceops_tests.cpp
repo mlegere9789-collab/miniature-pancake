@@ -70,6 +70,25 @@ FaceMesh TwoGroups() {
   return m;
 }
 
+// The unit-square pair A = (0,1,2), B = (0,2,3), the dart (0,0),(2,0),(1/2,1/2),(0,2) with the same two faces, and the straight-corner pair a = (0,0) on the segment c = (-1,1) to d = (1,-1)
+// with b = (2,0) (faces (0,1,2) and (1,0,3)), each mapped into one of four planes by the affine maps (u, v) -> (u, v, 0), (0, u, v), (v, 0, u) and u (1,0,1) + v (0,1,2) (normal (-1,-2,1): all
+// three components differ from 0). An affine map keeps convexity and the order of the corners, so the answers do not depend on the plane.
+struct Embedded {
+  FaceMesh sq, dart, straight;
+};
+Embedded MakeEmbedded(int e) {
+  static const double emb[4][6] = {{1, 0, 0, 0, 1, 0}, {0, 1, 0, 0, 0, 1}, {0, 0, 1, 1, 0, 0}, {1, 0, 1, 0, 1, 2}};
+  const auto map = [&](double u, double v) { return Point3d(emb[e][0] * u + emb[e][3] * v, emb[e][1] * u + emb[e][4] * v, emb[e][2] * u + emb[e][5] * v); };
+  Embedded r;
+  r.sq.vertices = {map(0, 0), map(1, 0), map(1, 1), map(0, 1)};
+  r.sq.faces = {{0, 1, 2}, {0, 2, 3}};
+  r.dart.vertices = {map(0, 0), map(2, 0), map(0.5, 0.5), map(0, 2)};
+  r.dart.faces = {{0, 1, 2}, {0, 2, 3}};
+  r.straight.vertices = {map(0, 0), map(2, 0), map(-1, 1), map(1, -1)};
+  r.straight.faces = {{0, 1, 2}, {1, 0, 3}};
+  return r;
+}
+
 // D8-RHINO-MESH-0100: collapse a mesh face to a single vertex.
 // 3 x 3 unit grid (16 vertices 0..15, vertex id = 4 j + i, 9 quads, area 9), face 4 = (5,6,10,9) with corners (1,1),(2,1),(2,2),(1,2). Collapsing it merges its four corners into one
 // vertex at their mean (3/2,3/2) in the slot of the lowest id (5); 13 vertices, 8 faces (the face itself is gone). The four quads that share an edge with it lose two corners and
@@ -262,6 +281,7 @@ D8_EXTRA_TEST(Sq24MeshDuplicateFacesAreSeparatedByCornerIds) {
   const auto parts = SeparateFaces(m, d);
   d8test::Check(parts.first.faces.size() == 5 && parts.second.faces.size() == 6, "the duplicates form a mesh of 5 faces, the remaining mesh has 6");
   d8test::Check(DuplicateFaces(parts.second).empty(), "the remaining mesh has no duplicate left");
+  d8test::Check(Throws<std::out_of_range>([&] { SeparateFaces(m, {11}); }) && Throws<std::out_of_range>([&] { SeparateFaces(m, {-1}); }) && !Throws<std::out_of_range>([&] { SeparateFaces(m, {10}); }), "the mesh has 11 faces: the id 11 and -1 are refused, 10 is fine");
   d8test::Check(parts.first.vertices.size() == 4 && parts.second.vertices.size() == 7, "vertices are kept per mesh as the faces use them: 4 for the duplicates; 7 for the rest (0..3 and 5..7, the unused 4 is dropped)");
   FaceMesh clean;
   clean.vertices = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(0, 1, 0), Point3d(1, 1, 0)};
@@ -287,6 +307,26 @@ D8_EXTRA_TEST(Sq24MeshSwapDiagonalFlipsTheSharedEdgeOfTwoTriangles) {
   FaceMesh b = m;
   d8test::Check(SwapDiagonal(&b, 1, 0) && b.faces[1] == std::vector<int>({0, 1, 3}) && b.faces[0] == std::vector<int>({1, 2, 3}), "the faces given the other way round: B (0,1,3), A (1,2,3)");
   d8test::Check(SwapDiagonal(&a, 0, 1) && a.faces[0] == std::vector<int>({3, 0, 2}) && a.faces[1] == std::vector<int>({0, 1, 2}), "swapping again returns the diagonal 0-2: faces (3,0,2) and (0,1,2)");
+  for (int e = 0; e < 4; ++e) {
+    Embedded em = MakeEmbedded(e);
+    const bool swapped = SwapDiagonal(&em.sq, 0, 1) && em.sq.faces[0] == std::vector<int>({2, 3, 1}) && em.sq.faces[1] == std::vector<int>({3, 0, 1});
+    const bool refused = !SwapDiagonal(&em.dart, 0, 1) && !SwapDiagonal(&em.straight, 0, 1) && em.dart.faces[1] == std::vector<int>({0, 2, 3}) && em.straight.faces[1] == std::vector<int>({1, 0, 3});
+    d8test::Check(swapped && refused, Msg("in space (plane z=0, x=0, y=0, tilted): the square pair swaps to (2,3,1),(3,0,1); the dart and the straight corner are refused unchanged, embedding", e).c_str());
+  }
+  {
+    // A planar convex pair whose new diagonal 1-3 already is an edge of a third triangle (1,3,4): refused; a triangle paired with a quad (the quad's first three corners hold the
+    // reversed shared edge) is refused in both orders.
+    FaceMesh ex;
+    ex.vertices = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(1, 1, 0), Point3d(0, 1, 0), Point3d(5, 5, 0)};
+    ex.faces = {{0, 1, 2}, {0, 2, 3}, {1, 4, 3}};
+    const FaceMesh before = ex;
+    d8test::Check(!SwapDiagonal(&ex, 0, 1) && ex.faces == before.faces, "a convex pair whose new diagonal is already an edge of another face is refused unchanged");
+    FaceMesh tq;
+    tq.vertices = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(1, 1, 0), Point3d(0, 1, 0), Point3d(-1, 0.5, 0)};
+    tq.faces = {{0, 1, 2}, {0, 2, 3, 4}};
+    const FaceMesh tq_before = tq;
+    d8test::Check(!SwapDiagonal(&tq, 0, 1) && !SwapDiagonal(&tq, 1, 0) && tq.faces == tq_before.faces, "a triangle with a quad that shares the edge is refused in both orders");
+  }
   {
     FaceMesh dart;
     dart.vertices = {Point3d(0, 0, 0), Point3d(2, 0, 0), Point3d(0.5, 0.5, 0), Point3d(0, 2, 0)};
@@ -298,7 +338,7 @@ D8_EXTRA_TEST(Sq24MeshSwapDiagonalFlipsTheSharedEdgeOfTwoTriangles) {
   {
     FaceMesh tet;
     tet.vertices = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(0, 1, 0), Point3d(0, 0, 1)};
-    tet.faces = {{0, 2, 1}, {0, 1, 3}, {1, 2, 3}, {0, 3, 2}};
+    tet.faces = {{0, 2, 1}, {0, 1, 3}, {3, 1, 2}, {2, 0, 3}};  // the edge 2-3 is only the closing edge of the faces (3,1,2) and (2,0,3)
     const FaceMesh before = tet;
     d8test::Check(!SwapDiagonal(&tet, 0, 1) && tet.faces == before.faces, "tetrahedron: the new edge 2-3 already exists, the swap is refused");
   }
@@ -340,6 +380,19 @@ D8_EXTRA_TEST(Sq24MeshMergeTrianglesToQuadMakesTheConvexQuad) {
   d8test::Check(Near(Shoelace(a, a.faces[0]), 1.0, t) && Near(ShoelaceTotal(a), 1.5, t), "the quad is counter-clockwise with area 1 (the whole mesh 3/2)");
   FaceMesh b = m;
   d8test::Check(MergeTrianglesToQuad(&b, 1, 0) && b.faces == std::vector<std::vector<int>>({{0, 1, 2, 3}, {1, 4, 2}}), "with the faces named the other way round the quad (0,1,2,3) takes the slot of the first-named face (1) and face 0 is removed");
+  for (int e = 0; e < 4; ++e) {
+    Embedded em = MakeEmbedded(e);
+    const bool merged = MergeTrianglesToQuad(&em.sq, 0, 1) && em.sq.faces == std::vector<std::vector<int>>({{2, 3, 0, 1}});
+    const bool refused = !MergeTrianglesToQuad(&em.dart, 0, 1) && !MergeTrianglesToQuad(&em.straight, 0, 1) && em.dart.faces.size() == 2 && em.straight.faces.size() == 2;
+    d8test::Check(merged && refused, Msg("in space (plane z=0, x=0, y=0, tilted): the square pair merges to (2,3,0,1); the dart and the straight corner are refused unchanged, embedding", e).c_str());
+  }
+  {
+    FaceMesh tq;
+    tq.vertices = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(1, 1, 0), Point3d(0, 1, 0), Point3d(-1, 0.5, 0)};
+    tq.faces = {{0, 1, 2}, {0, 2, 3, 4}};
+    const FaceMesh tq_before = tq;
+    d8test::Check(!MergeTrianglesToQuad(&tq, 0, 1) && !MergeTrianglesToQuad(&tq, 1, 0) && tq.faces == tq_before.faces, "a triangle with a quad that shares the edge is refused in both orders");
+  }
   FaceMesh same = m;
   same.faces = {{0, 1, 2}, {0, 1, 3}};
   d8test::Check(!MergeTrianglesToQuad(&same, 0, 1) && same.faces.size() == 2, "triangles walking the shared edge the same way are not merged");

@@ -16,7 +16,7 @@ constexpr double kPi = 3.14159265358979323846;
 
 using EdgeKey = std::pair<int, int>;
 
-EdgeKey KeyOf(int a, int b) { return a < b ? EdgeKey(a, b) : EdgeKey(b, a); }
+EdgeKey KeyOf(int a, int b) { return EdgeKey(std::min(a, b), std::max(a, b)); }
 
 Point3d Mean(const std::vector<Point3d>& pts) {
   Point3d sum(0, 0, 0);
@@ -320,15 +320,12 @@ std::vector<double> PerFace(const std::vector<double>& values, size_t faces, con
 
 bool QuadStrictlyConvex(const Point3d& p0, const Point3d& p1, const Point3d& p2, const Point3d& p3) {
   const std::vector<Point3d> p = {p0, p1, p2, p3};
-  Vector3d n = NewellVector(p);
-  const double len = n.Length();
-  if (!(len > 0.0)) return false;
-  n = Vector3d(n.x / len, n.y / len, n.z / len);
-  for (int i = 0; i < 4; ++i) {
-    const Vector3d e1 = p[i] - p[(i + 3) % 4];
-    const Vector3d e2 = p[(i + 1) % 4] - p[i];
-    const Vector3d cr = ON_CrossProduct(e1, e2);
-    if (!(cr * n > 0.0)) return false;
+  const Vector3d n = NewellVector(p);  // twice the area vector: only its direction matters; the zero vector (no area) makes every test below fail
+  const size_t k = p.size();
+  for (size_t i = 0; i < k; ++i) {
+    const Vector3d e1 = p[i] - p[(i + k - 1) % k];
+    const Vector3d e2 = p[(i + 1) % k] - p[i];
+    if (!(ON_CrossProduct(e1, e2) * n > 0.0)) return false;
   }
   return true;
 }
@@ -336,7 +333,7 @@ bool QuadStrictlyConvex(const Point3d& p0, const Point3d& p1, const Point3d& p2,
 // The shared edge of two triangles walked in opposite directions: fills a, b, c (a, b, c) and d of (b, a, d).
 bool SharedEdgeOfTriangles(const FaceMesh& mesh, int fa, int fb, int* a, int* b, int* c, int* d) {
   const int n = static_cast<int>(mesh.faces.size());
-  if (fa == fb || fa < 0 || fb < 0 || fa >= n || fb >= n) return false;
+  if (fa < 0 || fb < 0 || fa >= n || fb >= n) return false;  // the same face twice has no reversed shared edge and is refused below
   const std::vector<int>& A = mesh.faces[fa];
   const std::vector<int>& B = mesh.faces[fb];
   if (A.size() != 3 || B.size() != 3) return false;
@@ -349,7 +346,7 @@ bool SharedEdgeOfTriangles(const FaceMesh& mesh, int fa, int fb, int* a, int* b,
         *b = y;
         *c = A[(i + 2) % 3];
         *d = B[(j + 2) % 3];
-        return *c != *d;
+        return true;
       }
     }
   }
