@@ -509,6 +509,11 @@ D8_EXTRA_TEST(Sq23InteropGeoJsonImportRfcSample) {
       {"a string coordinate", "{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[\"1\",2]},\"properties\":{}}"},
       {"a ring of 3 positions", "{\"type\":\"Feature\",\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[0,0],[1,0],[0,0]]]},\"properties\":{}}"},
       {"a line of 1 position", "{\"type\":\"Feature\",\"geometry\":{\"type\":\"LineString\",\"coordinates\":[[0,0]]},\"properties\":{}}"},
+      {"a high surrogate followed by an ordinary escape", "{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[1,2]},\"properties\":{\"a\":\"\\ud83d\\u0041\"}}"},
+      {"a lone low surrogate", "{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[1,2]},\"properties\":{\"a\":\"\\ude00\"}}"},
+      {"a raw tab inside a string", std::string("{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[1,2]},\"properties\":{\"a\":\"x\ty\"}}")},
+      {"a raw line feed inside a string", std::string("{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[1,2]},\"properties\":{\"a\":\"x\ny\"}}")},
+      {"nesting 70 levels deep in a foreign member", "{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[1,2]},\"properties\":{},\"extra\":" + std::string(70, '[') + std::string(70, ']') + "}"},
       {"a lone surrogate", "{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[1,2]},\"properties\":{\"a\":\"\\ud83d\"}}"},
       {"an unquoted key", "{type:\"Feature\"}"},
       {"a leading zero number", "{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[01,2]},\"properties\":{}}"},
@@ -518,6 +523,8 @@ D8_EXTRA_TEST(Sq23InteropGeoJsonImportRfcSample) {
     err.clear();
     Check(!GeoJsonToFeatures(b.text, geo, f, &err) && f.size() == 2 && !err.empty(), (std::string("import refusal: ") + b.what + " is refused with a message and the features are untouched").c_str());
   }
+  Check(GeoJsonToFeatures("{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[1,2]},\"properties\":{},\"extra\":" + std::string(55, '[') + std::string(55, ']') + "}", geo, f) && f.size() == 1,
+        "import refusal: control: a foreign member nested 55 levels deep is read (and ignored), 70 levels is refused");
   // Control: the good minimal feature is read.
   Check(GeoJsonToFeatures("{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[181,1]},\"properties\":{}}", geo, f) == false &&
             GeoJsonToFeatures("{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[180,1]},\"properties\":{}}", geo, f) && f.size() == 1,
@@ -622,6 +629,20 @@ D8_EXTRA_TEST(Sq23InteropDistrictGeoJson) {
     }
   }
   Check(deg_ok && worst_deg < 1e-7, "district: exporting the imported buildings reproduces every longitude and latitude within 1e-7 degree");
+  // A drawing whose unit is half a coordinate-system unit (scale 2): floor_area is in the coordinate system's square metres: model area * 4 * stories.
+  {
+    DrawingGis scaled = gis;
+    scaled.scale = 2.0;
+    DistrictBuilding b;
+    b.id = "s1";
+    b.stories = 3;
+    b.footprint = {{0, 0, 0}, {10, 0, 0}, {10, 5, 0}, {0, 5, 0}};  // 50 model units squared = 200 m^2 at scale 2
+    std::string t2;
+    sq8i::Json j2;
+    Check(DistrictToGeoJson({b}, scaled, t2) && sq8i::JsonParser(t2).Parse(j2) && j2.Get("features")->At(0).Get("properties")->Num("floor_area") == 600.0, "district: with scale 2 a 10 x 5 footprint on 3 stories has floor_area 3 * 200 = 600");
+    sq8i::Json j3;
+    Check(DistrictToGeoJson({b}, gis, t2) && sq8i::JsonParser(t2).Parse(j3) && j3.Get("features")->At(0).Get("properties")->Num("floor_area") == 150.0, "district: with scale 1 the same footprint has floor_area 3 * 50 = 150");
+  }
   // Skipped features and refusals.
   const std::string mixed =
       "{\"type\":\"FeatureCollection\",\"features\":["
