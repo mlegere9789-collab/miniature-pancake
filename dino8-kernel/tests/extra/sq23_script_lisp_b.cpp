@@ -419,6 +419,9 @@ D8_EXTRA_TEST(Sq23ScriptLisp0336VlListLength) {
   ExpectNil(in, row, "(vl-list-length (cons \"a\" \"b\"))");
   ExpectT(in, row, "(= (type (vl-list-length '(1 2))) 'INT)");
   ExpectErrorHas(in, row, "(vl-list-length 5)", "bad argument type");
+  ExpectErrorHas(in, row, "(vl-list-length 5)", "listp");               // the message names the expected type and the offending value
+  ExpectErrorHas(in, row, "(vl-list-length 12345)", "12345");
+  ExpectErrorHas(in, row, "(vl-list-length \"abc\")", "\"abc\"");
   ExpectError(in, row, "(vl-list-length \"abc\")");
   ExpectError(in, row, "(vl-list-length 'a)");
   ExpectError(in, row, "(vl-list-length 2.5)");
