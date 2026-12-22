@@ -108,11 +108,7 @@ CsvTable ParseCsv(const std::string& text, const CsvOptions& options) {
       if (p >= n) {
         row_done = true;
       } else if (text[p] == options.delimiter) {
-        ++p;
-        if (p >= n) {  // a delimiter at the very end: one more, empty field
-          fields.emplace_back();
-          row_done = true;
-        }
+        ++p;  // a delimiter at the very end of the text is followed by one more, empty field: the next pass finds p >= n and reads it
       } else {  // line break
         if (text[p] == '\r' && p + 1 < n && text[p + 1] == '\n') p += 2;
         else ++p;

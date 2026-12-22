@@ -262,6 +262,9 @@ D8_EXTRA_TEST(Sq23InteropCsvMalformedRowsReported) {
   Check(ParseCsv("a,b\n1,2\n").bad.empty() && ParseCsv("a,b\n1,2\n").rows.size() == 2, "csv bad: control: a clean file has no bad rows");
   // An empty line is a bad row (an empty record is written as two quotes).
   const CsvTable e = ParseCsv("a,b\r\n\r\n1,2\r\n");
+  Check(!e.bad.empty() && !e.bad[0].reason.empty(), "csv bad: an empty line says why it is bad");
+  const CsvTable e2 = ParseCsv("a,b\n\n1,2\n\n\n3,4\n");
+  Check(e2.bad.size() == 3 && e2.bad[0].row == 2 && e2.bad[1].row == 4 && e2.bad[2].row == 5 && e2.row_numbers == (std::vector<size_t>{1, 3, 6}), "csv bad: empty lines with LF ends are bad rows 2, 4 and 5, each takes a number, the good rows are 1, 3 and 6");
   Check(e.bad.size() == 1 && e.bad[0].row == 2 && e.rows == (Rows{{"a", "b"}, {"1", "2"}}) && e.row_numbers == (std::vector<size_t>{1, 3}), "csv bad: an empty line is bad row 2 and takes a number");
   Check(ParseCsv("\"\"\r\n\"\"\r\n").rows == (Rows{{""}, {""}}) && ParseCsv("\"\"\r\n").bad.empty(), "csv bad: two quotes alone are a good record with one empty field");
   // An unterminated quote swallows the rest of the text: reported once at its row; earlier rows survive.
@@ -342,6 +345,20 @@ D8_EXTRA_TEST(Sq23InteropWindProbesCsv) {
   bad[5].x = INFINITY;
   e2.clear();
   Check(!WindProbesToCsv(bad, keep, &e2) && e2.find("5") != std::string::npos, "wind csv: an infinite position is refused too");
+  // every one of the six numbers is checked, for NaN and for both infinities, and the message names the probe
+  {
+    int refused = 0, total = 0;
+    for (int field = 0; field < 6; ++field)
+      for (double bad_value : {std::nan(""), HUGE_VAL, -HUGE_VAL}) {
+        std::vector<WindProbe> one = {probes[0], probes[1]};
+        double* f[6] = {&one[1].x, &one[1].y, &one[1].z, &one[1].u, &one[1].v, &one[1].w};
+        *f[field] = bad_value;
+        std::string o = "keep", e3;
+        ++total;
+        if (!WindProbesToCsv(one, o, &e3) && o == "keep" && e3.find("probe 1") != std::string::npos) ++refused;
+      }
+    Check(total == 18 && refused == 18, "wind csv: NaN, +inf and -inf in any of x, y, z, u, v, w refuse the export and name probe 1");
+  }
   std::string none;
   Check(WindProbesToCsv({}, none) && none == "x,y,z,u,v,w,speed\r\n", "wind csv: no probes gives the header only");
   Check(WindProbesToCsv(probes, keep) && keep == csv, "wind csv: the same probes give the same text");
