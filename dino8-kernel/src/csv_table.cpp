@@ -89,12 +89,8 @@ CsvTable ParseCsv(const std::string& text, const CsvOptions& options) {
           }
         }
         if (!closed) {
-          if (reason.empty()) reason = "quoted field is not closed";
-          p = n;
-          row_done = true;
-          break;
-        }
-        if (p < n && text[p] != options.delimiter && text[p] != '\r' && text[p] != '\n') {
+          if (reason.empty()) reason = "quoted field is not closed";  // the loop above ran to the end of the text
+        } else if (p < n && text[p] != options.delimiter && text[p] != '\r' && text[p] != '\n') {
           if (reason.empty()) reason = "characters after the closing quote";
           while (p < n && text[p] != options.delimiter && text[p] != '\r' && text[p] != '\n') ++p;
         }

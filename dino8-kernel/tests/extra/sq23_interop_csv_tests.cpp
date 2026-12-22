@@ -250,6 +250,11 @@ D8_EXTRA_TEST(Sq23InteropCsvMalformedRowsReported) {
     Check(!t.bad[0].reason.empty() && !t.bad[1].reason.empty() && !t.bad[2].reason.empty(), "csv bad: every bad row says why");
     Check(t.bad[0].reason != t.bad[1].reason && t.bad[1].reason != t.bad[2].reason && t.bad[0].reason != t.bad[2].reason, "csv bad: the three kinds have three different reasons");
   }
+  if (t.bad.size() == 3) {
+    Check(t.bad[0].reason.find("quote inside an unquoted field") != std::string::npos, "csv bad: row 3 says there is a quote inside an unquoted field");
+    Check(t.bad[1].reason.find("after the closing quote") != std::string::npos, "csv bad: row 5 says there are characters after the closing quote");
+    Check(t.bad[2].reason == "expected 3 fields, found 2", "csv bad: row 7 says it has 2 fields where 3 are expected");
+  }
   const Rows good = {{"id", "name", "note"}, {"1", "alpha", "first"}, {"3", "gamma", "third"}, {"5", "epsilon", "fifth"}, {"7", "eta\r\nmulti", "seventh"}};
   Check(t.rows == good, "csv bad: the good rows, including one with a quoted line break, are still parsed");
   const std::vector<size_t> nums = {1, 2, 4, 6, 8};
@@ -269,7 +274,10 @@ D8_EXTRA_TEST(Sq23InteropCsvMalformedRowsReported) {
   Check(ParseCsv("\"\"\r\n\"\"\r\n").rows == (Rows{{""}, {""}}) && ParseCsv("\"\"\r\n").bad.empty(), "csv bad: two quotes alone are a good record with one empty field");
   // An unterminated quote swallows the rest of the text: reported once at its row; earlier rows survive.
   const CsvTable u = ParseCsv("a,b\r\n1,2\r\n3,\"never closed\r\n4,5\r\n");
+  Check(u.bad.size() == 1 && u.bad[0].reason.find("not closed") != std::string::npos, "csv bad: an unterminated quote says it is not closed");
   Check(u.bad.size() == 1 && u.bad[0].row == 3 && u.rows == (Rows{{"a", "b"}, {"1", "2"}}), "csv bad: an unterminated quote is bad row 3 and the rows before it survive");
+  const CsvTable two = ParseCsv("a,b\nx\"y,\"open\n");
+  Check(two.bad.size() == 1 && two.bad[0].reason.find("quote inside an unquoted field") != std::string::npos, "csv bad: when a row has two faults the first one found is the reason given");
   // A bad first row does not become the header: the first good row does.
   const CsvTable h = ParseCsv("x\"y,b\r\n1,2\r\n3,4\r\n");
   Check(h.bad.size() == 1 && h.bad[0].row == 1 && h.columns == 2 && h.rows == (Rows{{"1", "2"}, {"3", "4"}}) && h.row_numbers == (std::vector<size_t>{2, 3}), "csv bad: a bad first row is reported and the next good row sets the columns");
