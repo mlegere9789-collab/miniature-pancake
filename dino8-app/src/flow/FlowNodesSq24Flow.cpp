@@ -263,8 +263,8 @@ void RegisterSq24FlowNodes() {
   {
     NodeDef d; d.name = "Convex Hull 3D"; d.nick = "Hull3D"; d.category = "Mesh"; d.subcategory = "Triangulation";
     d.description = "The smallest convex solid containing a list of points, as a closed triangle mesh whose faces point outwards. Points inside the hull or on its faces do not become corners. "
-                    "Vertices lists the corners of the hull. Fewer than four points, a point that is not finite, or points that all lie in one plane (every point within 1e-9 of the largest extent from the plane "
-                    "through the first three non-collinear points) are flagged and give no mesh.";
+                    "Vertices lists the corners of the hull. Fewer than four points, a point that is not finite, points on a line and points that are flat (the volume of the hull is no more than 1e-9 "
+                    "of the cube of the largest distance from the first point to another point) are flagged and give no mesh.";
     d.inputs = {In("Points", Kind::Point, Access::List)};
     d.outputs = {Out("Hull", Kind::Mesh), Out("Vertices", Kind::Point)};
     d.eval = [](EvalContext& c) {
@@ -274,24 +274,11 @@ void RegisterSq24FlowNodes() {
         if (!v.AsPoint(p) || !FinitePt(p)) { c.Fail("Every item must be a finite point"); return; }
         pts.push_back(p);
       }
-      if (pts.size() < 4) { c.Fail("A hull needs at least four points"); return; }
-      // flatness test: the farthest point from the first, then the one farthest from that line, then the largest distance from their plane
-      size_t i1 = 0, i2 = 0;
-      for (size_t i = 1; i < pts.size(); ++i) if (pts[0].DistanceTo(pts[i]) > pts[0].DistanceTo(pts[i1])) i1 = i;
-      const Vector3d e1 = pts[i1] - pts[0];
-      double best = -1;
-      for (size_t i = 0; i < pts.size(); ++i) {
-        const double area = ON_CrossProduct(e1, pts[i] - pts[0]).Length();
-        if (area > best) { best = area; i2 = i; }
-      }
-      Vector3d nrm = ON_CrossProduct(e1, pts[i2] - pts[0]);
-      const double extent = e1.Length();
-      if (!(extent > 0) || !(nrm.Unitize())) { c.Fail("The points lie on a line, so no hull exists"); return; }
-      double off = 0;
-      for (const Point3d& p : pts) off = std::max(off, std::fabs((p - pts[0]) * nrm));
-      if (!(off > 1e-9 * extent)) { c.Fail("The points all lie in one plane, so no solid hull exists"); return; }
       try {
-        const kernel::Mesh hull = kernel::ConvexHull(pts);
+        const kernel::Mesh hull = kernel::ConvexHull(pts);  // refuses fewer than four points, points on a line and points in one plane
+        const Point3d first = pts[0];
+        const double span = std::max_element(pts.begin(), pts.end(), [&](const Point3d& a, const Point3d& b) { return first.DistanceTo(a) < first.DistanceTo(b); })->DistanceTo(first);
+        if (!(std::fabs(hull.Volume()) > 1e-9 * span * span * span)) { c.Fail("The points are flat, so no solid hull exists"); return; }
         std::vector<Value> verts;
         const ON_Mesh& om = hull.raw();
         for (int i = 0; i < om.VertexCount(); ++i) verts.push_back(Value::Point(Point3d(om.m_V[i].x, om.m_V[i].y, om.m_V[i].z)));
@@ -303,6 +290,19 @@ void RegisterSq24FlowNodes() {
     };
     r.Add(d);
   }
+
+
+
+
+
+
+
+
+
+
+
+
+
   {
     NodeDef d; d.name = "Length Parameter"; d.nick = "LenParam"; d.category = "Curve"; d.subcategory = "Analysis";
     d.description = "The curve parameter at a given distance measured along the curve from its start. With Normalised on, Length is a fraction of the whole curve (0 is the start, 1 the end); "
