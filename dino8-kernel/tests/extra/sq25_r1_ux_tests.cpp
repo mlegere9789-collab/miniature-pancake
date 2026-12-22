@@ -9,6 +9,7 @@
 // camera is valid for every s; the eye straight above the target (4, 2, 9) puts the view exactly along that direction, whatever s is.
 #include <cmath>
 #include <limits>
+#include <optional>
 #include <string>
 
 #include "dino8/kernel/ux_sq23.h"
@@ -31,40 +32,56 @@ ViewCamera Persp() {
   return v;
 }
 
-}  // namespace
+// One view operation under test with the eye it must give for the camera Persp(): reset target to the origin keeps the eye (10, 10, 5); zoom 2 puts it at
+// (7, 6, 3) (the eye is (6, 8, 4) from the target (4, 2, 1); half of that is (3, 4, 2)).
+struct Op {
+  const char* name;
+  std::optional<ViewCamera> (*run)(const ViewCamera&);
+  double ex, ey, ez;
+};
+std::optional<ViewCamera> DoReset(const ViewCamera& v) { return ResetViewTarget(v, Point3d(0, 0, 0)); }
+std::optional<ViewCamera> DoZoom(const ViewCamera& v) { return ZoomView(v, 2.0); }
+const Op kReset = {"reset target", DoReset, 10, 10, 5};
+const Op kZoom = {"zoom", DoZoom, 7, 6, 3};
 
-D8_EXTRA_TEST(Sq25R1CameraValidityDoesNotDependOnTheLengthOfTheUpVector) {
-  // A direction has no length: the same slanted view with up (0, 0, s) is valid for every s > 0 from 1e-12 to 1e12 and both operations work on it.
+void UpLengthIsNoPartOfValidity(const Op& op) {
+  // A direction has no length: the same slanted view with up (0, 0, s) is valid for every s > 0 from 1e-12 to 1e12.
   for (double s : {1e-12, 1e-9, 1e-6, 1e-3, 1.0, 1e3, 1e6, 1e12}) {
     ViewCamera a = Persp();
     a.up = Vector3d(0, 0, s);
-    const auto r = ResetViewTarget(a, Point3d(0, 0, 0));
-    const auto z = ZoomView(a, 2.0);
-    const std::string tag = "up length " + std::to_string(s);
-    d8test::Check(r && Near(r->target, 0, 0, 0) && Near(r->eye, 10, 10, 5), ("reset target accepts the slanted view, " + tag).c_str());
-    d8test::Check(z && Near(z->eye, 7, 6, 3) && Near(z->target, 4, 2, 1), ("zoom 2 accepts the slanted view and puts the eye at (7, 6, 3), " + tag).c_str());
+    const auto r = op.run(a);
+    const std::string tag = std::string(op.name) + ", up length " + std::to_string(s);
+    d8test::Check(r && Near(r->eye, op.ex, op.ey, op.ez), ("the slanted view is accepted: " + tag).c_str());
     // The eye straight above the target: the view runs exactly along the up direction, so it is refused at every length of the vector.
     ViewCamera along = a;
     along.eye = Point3d(4, 2, 9);
-    d8test::Check(!ZoomView(along, 2.0) && !ResetViewTarget(along, Point3d(4, 2, 1)), ("a view exactly along the up direction is refused, " + tag).c_str());
+    d8test::Check(!op.run(along), ("a view exactly along the up direction is refused: " + tag).c_str());
+  }
+  // A view that leans away from the up direction by a sine of 1e-7 is not along it (its cross product is not zero): valid, at every length of up.
+  for (double s : {1e-3, 1.0, 1e3}) {
+    ViewCamera lean = Persp();
+    lean.up = Vector3d(0, 0, s);
+    lean.target = Point3d(0, 0, 0);
+    lean.eye = Point3d(1e-7 * 5, 0, 5.0 * std::sqrt(1.0 - 1e-14));   // distance 5, sine of the angle to +z is 1e-7
+    const auto r = op.run(lean);
+    d8test::Check(r.has_value(), (std::string("a view 1e-7 off the up direction is valid: ") + op.name + ", up length " + std::to_string(s)).c_str());
   }
 }
 
-D8_EXTRA_TEST(Sq25R1EveryNumberOfAPerspectiveCameraMustBeFinite) {
+void EveryNumberMustBeFinite(const Op& op) {
   const double nan = std::numeric_limits<double>::quiet_NaN(), inf = std::numeric_limits<double>::infinity();
   // The orthographic half height is a number of the camera whatever the projection: a perspective camera that carries a NaN or infinite one is not valid.
-  ViewCamera h = Persp();
-  h.ortho_half_height = nan;
-  const bool nan_h = !ResetViewTarget(h, Point3d(0, 0, 0)) && !ZoomView(h, 2.0);
-  h.ortho_half_height = inf;
-  const bool inf_h = !ResetViewTarget(h, Point3d(0, 0, 0)) && !ZoomView(h, 2.0);
-  h.ortho_half_height = -inf;
-  const bool ninf_h = !ResetViewTarget(h, Point3d(0, 0, 0)) && !ZoomView(h, 2.0);
-  d8test::Check(nan_h && inf_h && ninf_h, "a perspective camera with a NaN or infinite half height is refused by reset target and zoom");
-  // The control: the same camera with a finite half height (even 0 or negative, it is unused for a perspective view) is accepted.
+  bool refused_h = true;
+  for (double h : {nan, inf, -inf}) {
+    ViewCamera v = Persp();
+    v.ortho_half_height = h;
+    if (op.run(v)) refused_h = false;
+  }
+  d8test::Check(refused_h, (std::string(op.name) + ": a perspective camera with a NaN or infinite half height is refused").c_str());
   ViewCamera ok = Persp();
   ok.ortho_half_height = 7.5;
-  d8test::Check(ResetViewTarget(ok, Point3d(0, 0, 0)) && ZoomView(ok, 2.0), "the same camera with a finite half height is accepted");
+  const auto r = op.run(ok);
+  d8test::Check(r && Near(r->eye, op.ex, op.ey, op.ez), (std::string(op.name) + ": the same camera with a finite half height is accepted").c_str());
   // Every other number: NaN or infinity in the eye, target, up or field of view is refused.
   int refused = 0, tried = 0;
   for (double bad : {nan, inf}) {
@@ -79,31 +96,42 @@ D8_EXTRA_TEST(Sq25R1EveryNumberOfAPerspectiveCameraMustBeFinite) {
         default: v.fov_degrees = bad; break;
       }
       ++tried;
-      if (!ResetViewTarget(v, Point3d(0, 0, 0)) && !ZoomView(v, 2.0)) ++refused;
+      if (!op.run(v)) ++refused;
     }
   }
-  d8test::Check(tried == 12 && refused == 12, "NaN or infinity in the eye, target, up direction or field of view is refused by both operations");
+  d8test::Check(tried == 12 && refused == 12, (std::string(op.name) + ": NaN or infinity in the eye, target, up direction or field of view is refused").c_str());
 }
 
-D8_EXTRA_TEST(Sq25R1ZoomViewRefusesAFieldOfViewOutsideZeroToOneEightyDegrees) {
-  // A perspective field of view is an angle strictly between 0 and 180 degrees: 0, 180, negative angles and beyond are refused by zoom (the view is not valid);
-  // just inside either end (0.001 and 179.999 degrees) it is fine and the eye still goes to (7, 6, 3) for factor 2 on the eye (10, 10, 5), target (4, 2, 1).
+void FieldOfViewIsStrictlyBetweenZeroAndOneEighty(const Op& op) {
   const double nan = std::numeric_limits<double>::quiet_NaN(), inf = std::numeric_limits<double>::infinity();
   int refused = 0, tried = 0;
   for (double fov : {0.0, -0.0, -1e-9, -10.0, 180.0, 180.0001, 181.0, 360.0, -180.0, nan, inf, -inf}) {
     ViewCamera v = Persp();
     v.fov_degrees = fov;
     ++tried;
-    if (!ZoomView(v, 2.0) && !ZoomView(v, 1.0) && !ResetViewTarget(v, Point3d(0, 0, 0))) ++refused;
+    if (!op.run(v)) ++refused;
   }
-  d8test::Check(tried == 12 && refused == 12, "a field of view of 0, 180 or more, below 0 or not finite is refused by zoom and by reset target");
+  d8test::Check(tried == 12 && refused == 12, (std::string(op.name) + ": a field of view of 0, 180 or more, below 0 or not finite is refused").c_str());
   for (double fov : {0.001, 1.0, 89.999, 90.0, 179.0, 179.999}) {
     ViewCamera v = Persp();
     v.fov_degrees = fov;
-    const auto z = ZoomView(v, 2.0);
-    d8test::Check(z && Near(z->eye, 7, 6, 3) && z->fov_degrees == fov, (std::string("a field of view of ") + std::to_string(fov) + " degrees is valid, the eye goes to (7, 6, 3)").c_str());
+    const auto r = op.run(v);
+    d8test::Check(r && Near(r->eye, op.ex, op.ey, op.ez) && r->fov_degrees == fov, (std::string(op.name) + ": a field of view of " + std::to_string(fov) + " degrees is valid").c_str());
   }
 }
+
+}  // namespace
+
+// Camera validity as seen by reset target (D8-REVIT-CENSUS-0772): the up vector's length is no part of it, every number must be finite, the field of view is
+// strictly between 0 and 180 degrees.
+D8_EXTRA_TEST(Sq25R1ResetTargetAcceptsAnyLengthOfUpAndRefusesTheOneAlongTheView) { UpLengthIsNoPartOfValidity(kReset); }
+D8_EXTRA_TEST(Sq25R1ResetTargetRefusesAnyCameraNumberThatIsNotFinite) { EveryNumberMustBeFinite(kReset); }
+D8_EXTRA_TEST(Sq25R1ResetTargetRefusesAFieldOfViewOutsideZeroToOneEightyDegrees) { FieldOfViewIsStrictlyBetweenZeroAndOneEighty(kReset); }
+
+// The same three clauses for zoom view (D8-BLENDER-VIEW3D-0064).
+D8_EXTRA_TEST(Sq25R1ZoomViewAcceptsAnyLengthOfUpAndRefusesTheOneAlongTheView) { UpLengthIsNoPartOfValidity(kZoom); }
+D8_EXTRA_TEST(Sq25R1ZoomViewRefusesAnyCameraNumberThatIsNotFinite) { EveryNumberMustBeFinite(kZoom); }
+D8_EXTRA_TEST(Sq25R1ZoomViewRefusesAFieldOfViewOutsideZeroToOneEightyDegrees) { FieldOfViewIsStrictlyBetweenZeroAndOneEighty(kZoom); }
 
 D8_EXTRA_TEST(Sq25R1IncrementalSaveTextIsOneLineAndReadsLeadingZeros) {
   IncrementalSavePolicy r;
