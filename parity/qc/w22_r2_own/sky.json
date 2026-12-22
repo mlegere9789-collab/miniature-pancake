@@ -1,0 +1,74 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (distanceBehindOccluder < 0.0 || angularSize < 0.0 || !(angularSize < kShadePi)) return -1.0;",
+  "new": "if (distanceBehindOccluder <= 0.0 || angularSize < 0.0 || !(angularSize < kShadePi)) return -1.0;",
+  "why": "zero distance refused",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: penumbra: a negative distance or size is refused, zero distance gives zero width"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (distanceBehindOccluder < 0.0 || angularSize < 0.0 || !(angularSize < kShadePi)) return -1.0;",
+  "new": "if (distanceBehindOccluder < 0.0 || angularSize <= 0.0 || !(angularSize < kShadePi)) return -1.0;",
+  "why": "point source refused",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: sun disc: doubling the diameter doubles the softness, zero diameter is hard"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (distanceBehindOccluder < 0.0 || angularSize < 0.0 || !(angularSize < kShadePi)) return -1.0;",
+  "new": "if (distanceBehindOccluder < 0.0 || angularSize < 0.0 || !(angularSize <= kShadePi)) return -1.0;",
+  "why": "half-space source accepted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: penumbra: an angular size of pi or more is refused with -1"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (distanceBehindOccluder < 0.0 || angularSize < 0.0 || !(angularSize < kShadePi)) return -1.0;",
+  "new": "if (distanceBehindOccluder < 0.0 || angularSize < 0.0 || !(angularSize < 2.0 * kShadePi)) return -1.0;",
+  "why": "size above pi accepted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: penumbra: an angular size of pi or more is refused with -1"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "return 2.0 * distanceBehindOccluder * std::tan(angularSize / 2.0);",
+  "new": "return distanceBehindOccluder * std::tan(angularSize / 2.0);",
+  "why": "factor 2 lost",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: sun disc: the default gives a 0.0930 m penumbra at 10 m"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "return 2.0 * distanceBehindOccluder * std::tan(angularSize / 2.0);",
+  "new": "return 2.0 * distanceBehindOccluder * std::tan(angularSize);",
+  "why": "full angle instead of half angle",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: sun disc: the default gives a 0.0930 m penumbra at 10 m"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "return 2.0 * distanceBehindOccluder * std::tan(angularSize / 2.0);",
+  "new": "return 2.0 * distanceBehindOccluder * std::sin(angularSize / 2.0);",
+  "why": "sine instead of tangent",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: sun disc: a 1 degree disc gives 0.1745 m"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "constexpr double kSunAngularDiameterDeg = 0.533;",
+  "new": "constexpr double kSunAngularDiameterDeg = 0.0533;",
+  "why": "sun ten times smaller",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: sun disc: the default angular diameter is the published 0.533 degrees"
+ }
+]
