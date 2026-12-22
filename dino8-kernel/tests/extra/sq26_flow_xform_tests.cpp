@@ -175,7 +175,7 @@ bool SameVertexSet(const std::vector<Point3d>& got, const std::vector<Point3d>& 
 // a solid (IsSolid) with 8 vertices, and each of the 8 corners is where the quaternion route puts the corner of the original; (2) a welded cylinder of radius 1.5 and height 4 on the Z axis turned the same way: volume pi r^2 h = 9 pi and area 2 pi r (r + h) = 16.5 pi stay, it has the same vertices count and each vertex is the turned
 // original vertex; a quarter turn about the cylinder's own axis keeps its vertex circle in place: the 2 seam vertices are turned by the quaternion route; (3) a bilinear patch through (1,0,0) (4,1,0) (1,2,3) (4,3,3) turned the same way: its four corner points are the turned corners, the parallelogram area |a x b| stays and the
 // patch stays flat with the turned normal; (4) a closed box mesh 2 x 3 x 4 (24 volume, 52 area) turned: every vertex is the turned vertex (floats, 1e-5), volume and area stay and the face count is the same; (5) a cylinder mesh turned: volume and area stay (they are the same as before the turn) and every vertex is the turned vertex; (6) a different
-// angle gives different corners (the angle really is used: 0.9 and -0.9 differ, the half turn about the box centre maps the box onto itself), a turn by 2 pi and a turn by 0 about any axis give the original corners; (7) the same after .dflow save and load.
+// angle gives different corners (the angle really is used: 0.9 and -0.9 differ, the half turn about the box centre maps the box onto itself), a turn by 2 pi and a turn by 0 about any axis give the original corners; (7) a zero axis, a NaN angle, an infinite centre and a NaN axis component are flagged with no output for a solid, each on its own; (8) the same after .dflow save and load.
 D8_EXTRA_TEST(Sq26FlowRotate3DTurnsSurfacesSolidsMeshes) {
   using dino8::kernel::Brep;
   using dino8::kernel::NurbsSurface;
@@ -225,6 +225,17 @@ D8_EXTRA_TEST(Sq26FlowRotate3DTurnsSurfacesSolidsMeshes) {
     auto half = run(Value::BrepV(box), kPi, Vector3d(0, 0, 1), Point3d(2.5, 4, 6));
     half->Solve();
     Chk(SameVertexSet(BrepVertices(*half->Item(0).brep), corners, 1e-9), "Rotate 3D box solid: a half turn about the vertical axis through its centre maps the box onto itself");
+  }
+  {  // a zero axis, an angle or a centre that is not finite are refused for a solid as for a point, each on its own
+    const Brep box = Brep::BoxWelded(1, 2, 3, 4, 6, 9);
+    const double nan = std::nan(""), inf = 1.0 / 0.0 * 1.0;
+    struct Bad { const char* name; double angle; Point3d c; Vector3d axis; };
+    const Bad bad[] = {{"a zero axis", 0.9, centre, Vector3d(0, 0, 0)}, {"a NaN angle", nan, centre, axis}, {"an infinite centre", 0.9, Point3d(inf, 0, 0), axis}, {"a NaN axis component", 0.9, centre, Vector3d(1, 2, nan)}};
+    for (const Bad& b : bad) {
+      auto r = run(Value::BrepV(box), b.angle, b.axis, b.c);
+      r->Solve();
+      Chk(!r->node->error.empty() && r->Out(0).ItemCount() == 0, std::string("Rotate 3D refuses ") + b.name + " for a solid");
+    }
   }
   {  // the cylinder solid
     const Brep cyl = Brep::CylinderWelded(Point3d(0, 0, 0), Vector3d(0, 0, 1), 1.5, 4.0);
