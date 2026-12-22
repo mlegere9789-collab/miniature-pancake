@@ -360,11 +360,12 @@ D8_EXTRA_TEST(Sq24FlowConvertUnitsExactDefinitions) {
     Chk(got.size() == 3 && rel(got[0], 12) && rel(got[1], 24) && rel(got[2], 36), "Convert Units: a list of values is converted item by item");
   }
   {  // refused
-    const char* bad[] = {"furlong", "", "ms", "metr", "meters per second"};
+    const char* bad[] = {"furlong", "", "ms", "kms", "mms", "metr", "meters per second", "   "};
     for (const char* b : bad) {
       auto r = run(1, b, "m");
       r->Solve();
       Chk(!r->node->error.empty() && r->Out(0).ItemCount() == 0, std::string("Convert Units refuses the unit \"") + b + "\" in From");
+      if (std::string(b) == "furlong") Chk(r->node->error.find("furlong") != std::string::npos, "Convert Units: the error names the unit that is not known (got: " + r->node->error + ")");
       auto s = run(1, "m", b);
       s->Solve();
       Chk(!s->node->error.empty() && s->Out(0).ItemCount() == 0, std::string("Convert Units refuses the unit \"") + b + "\" in To");

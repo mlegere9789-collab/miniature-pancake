@@ -148,6 +148,9 @@ D8_EXTRA_TEST(Sq24FlowProximity3DNearestNeighbourPairs) {
     auto one = run({Point3d(1, 2, 3)}, 1);
     one->Solve();
     Chk(!one->node->error.empty() && one->Out(0).ItemCount() == 0, "Proximity 3D: one point is flagged");
+    auto two = run({Point3d(1, 2, 3), Point3d(4, 6, 3)}, 1);  // two points are enough: the single pair (0,1), a line of length 5
+    two->Solve();
+    Chk(two->node->error.empty() && PairsOf(*two) == Pairs({{0, 1}}), "Proximity 3D: two points give the single pair (0,1)");
     Rig none("Proximity 3D");
     none.Solve();
     Chk(!none.node->error.empty() && none.Out(0).ItemCount() == 0, "Proximity 3D: no points is flagged");
@@ -250,6 +253,9 @@ D8_EXTRA_TEST(Sq24FlowProximity2DInsideAPlane) {
     auto one = run({Point3d(1, 2, 3)}, 1, nullptr);
     one->Solve();
     Chk(!one->node->error.empty() && one->Out(0).ItemCount() == 0, "Proximity 2D: one point is flagged");
+    auto two = run({Point3d(1, 2, 3), Point3d(4, 6, 3)}, 1, nullptr);
+    two->Solve();
+    Chk(two->node->error.empty() && PairsOf(*two) == Pairs({{0, 1}}), "Proximity 2D: two points give the single pair (0,1)");
     const std::vector<Point3d> three = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(3, 0, 0)};
     for (double cnt : {0.0, 1001.0, 1.5}) {
       Rig r("Proximity 2D");

@@ -27,11 +27,6 @@ PortDef Out(std::string name, Kind k) { PortDef p; p.name = name; p.nick = name;
 // absolute tolerance of the arc-length integrals (curve length and the parameter at a length)
 constexpr double kArcTol = 1e-10;
 
-// The length of a curve to kArcTol, or 0 when the kernel cannot measure it.
-double MeasuredLength(const kernel::NurbsCurve& curve) {
-  try { return curve.LengthToTolerance(kArcTol); } catch (const std::exception&) { return 0.0; }
-}
-
 bool FinitePt(const Point3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z); }
 
 // ---- Sphere 4Pt ----------------------------------------------------------------------------------------------------------------------
@@ -139,15 +134,15 @@ struct UnitRow { const char* name; double metres; };
 // the mile 5280 feet, the mil one thousandth of an inch, the nautical mile 1852 m (1929 conference), the micron 1e-6 m.
 const UnitRow kUnits[] = {{"millimetre", 0.001}, {"millimeter", 0.001}, {"mm", 0.001}, {"centimetre", 0.01}, {"centimeter", 0.01}, {"cm", 0.01},
                           {"metre", 1.0}, {"meter", 1.0}, {"m", 1.0}, {"kilometre", 1000.0}, {"kilometer", 1000.0}, {"km", 1000.0},
-                          {"micron", 1e-6}, {"mil", 0.0000254}, {"inch", 0.0254}, {"in", 0.0254}, {"foot", 0.3048}, {"feet", 0.3048}, {"ft", 0.3048},
+                          {"micron", 1e-6}, {"mil", 0.0000254}, {"inch", 0.0254}, {"inches", 0.0254}, {"in", 0.0254}, {"foot", 0.3048}, {"feet", 0.3048}, {"ft", 0.3048},
                           {"yard", 0.9144}, {"yd", 0.9144}, {"mile", 1609.344}, {"mi", 1609.344}, {"nautical mile", 1852.0}, {"nmi", 1852.0}};
 
 std::string LowerTrim(const std::string& s) {
-  size_t a = 0, b = s.size();
-  while (a < b && s[a] == ' ') ++a;
-  while (b > a && s[b - 1] == ' ') --b;
+  const size_t a = s.find_first_not_of(' ');
+  if (a == std::string::npos) return std::string();
+  const size_t b = s.find_last_not_of(' ');
   std::string r;
-  for (size_t i = a; i < b; ++i) r += static_cast<char>(std::tolower(static_cast<unsigned char>(s[i])));
+  for (size_t i = a; i <= b; ++i) r += static_cast<char>(std::tolower(static_cast<unsigned char>(s[i])));
   return r;
 }
 
@@ -158,9 +153,8 @@ bool UnitFactor(const std::string& raw, double& metres) {
     return false;
   };
   if (find(name)) return true;
-  if (name.size() >= 4 && name.back() == 's' && find(name.substr(0, name.size() - 1))) return true;  // metres, miles, yards
-  if (name.size() >= 5 && name.compare(name.size() - 2, 2, "es") == 0 && find(name.substr(0, name.size() - 2))) return true;  // inches
-  return false;
+  // a plural of a full name (metres, miles, yards); the short forms have no plural, so "ms" and "kms" are not units
+  return name.size() >= 4 && name.back() == 's' && find(name.substr(0, name.size() - 1));
 }
 
 // ---- Proximity -----------------------------------------------------------------------------------------------------------------------
@@ -320,14 +314,13 @@ void RegisterSq24FlowNodes() {
       if (!c.In(0).curve) { c.Fail("Length Parameter needs a curve"); return; }
       const kernel::NurbsCurve& kc = *c.In(0).curve;
       const ON_NurbsCurve& nc = kc.raw();
-      const double total = MeasuredLength(kc);
+      const double total = kc.LengthToTolerance(kArcTol);
       if (!(total > 0) || !std::isfinite(total)) { c.Fail("The curve has no length"); return; }
-      const double s = c.Num(1, 0);
+      const double s = c.Num(1);
       if (!std::isfinite(s)) { c.Fail("Length must be a finite number"); return; }
-      const double len = c.Bool(2, false) ? s * total : s;
+      const double len = c.Bool(2) ? s * total : s;
       if (len < -1e-9 * total || len > total * (1.0 + 1e-9)) { c.Fail("The length lies outside the curve"); return; }
-      double t;
-      try { t = kc.ParameterAtArcLength(std::clamp(len, 0.0, total), kArcTol); } catch (const std::exception&) { c.Fail("The parameter could not be found"); return; }
+      const double t = kc.ParameterAtArcLength(std::clamp(len, 0.0, total), kArcTol);  // throws only for a non-positive tolerance
       c.Out(0, Value::Number(t));
       c.Out(1, Value::Point(nc.PointAt(t)));
     };
@@ -400,23 +393,23 @@ void RegisterSq24FlowNodes() {
       if (!c.In(0).surface) { c.Fail("Rectangular Grid needs a surface"); return; }
       const ON_NurbsSurface& ns = c.In(0).surface->raw();
       const ON_Interval du = ns.Domain(0), dv = ns.Domain(1);
-      long long cells[2] = {0, 0};
+      long long cells[2] = {};
       for (int dir = 0; dir < 2; ++dir) {
         if (c.Has(3 + dir)) {
-          const double size = c.Num(3 + dir, 0);
+          const double size = c.Num(3 + dir);
           if (!(size > 0) || !std::isfinite(size)) { c.Fail("A cell size must be a positive number"); return; }
           // the iso-curve through the middle of the other parameter runs in direction `dir`
           const ON_Interval other = dir == 0 ? dv : du;
           std::unique_ptr<ON_Curve> iso(ns.IsoCurve(dir, other.ParameterAt(0.5)));
           kernel::NurbsCurve ik;
           if (!iso || !iso->GetNurbForm(ik.raw())) { c.Fail("The surface has no length in that direction"); return; }
-          const double len = MeasuredLength(ik);
+          const double len = ik.LengthToTolerance(kArcTol);
           if (!(len > 0) || !std::isfinite(len)) { c.Fail("The surface has no length in that direction"); return; }
           const double q = len / size;
           if (q > 1000.0 + 1e-9) { c.Fail("The grid would have more than 1000 cells in one direction"); return; }
           cells[dir] = std::max<long long>(1, static_cast<long long>(std::ceil(q - 1e-9)));
         } else {
-          const double n = c.Num(1 + dir, 4);
+          const double n = c.Num(1 + dir);
           if (!(n >= 1 && n <= 1000) || n != std::floor(n)) { c.Fail("A cell count must be a whole number from 1 to 1000"); return; }
           cells[dir] = static_cast<long long>(n);
         }
@@ -459,9 +452,9 @@ void RegisterSq24FlowNodes() {
     d.inputs = {In("Value", Kind::Number, Access::Item, Value::Number(1)), In("From", Kind::Text, Access::Item, Value::Text("metre")), In("To", Kind::Text, Access::Item, Value::Text("millimetre"))};
     d.outputs = {Out("Result", Kind::Number), Out("Factor", Kind::Number)};
     d.eval = [](EvalContext& c) {
-      double v = 0;
+      double v;
       if (!c.In(0).AsNumber(v)) { c.Fail("Value must be a number"); return; }
-      double from = 0, to = 0;
+      double from, to;
       if (!UnitFactor(c.Text(1), from)) { c.Fail("Unknown unit: " + c.Text(1)); return; }
       if (!UnitFactor(c.Text(2), to)) { c.Fail("Unknown unit: " + c.Text(2)); return; }
       c.Out(0, Value::Number(v * (from / to)));

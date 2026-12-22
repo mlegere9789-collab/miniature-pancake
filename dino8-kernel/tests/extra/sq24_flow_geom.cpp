@@ -238,6 +238,11 @@ D8_EXTRA_TEST(Sq24FlowConvexHull3DClosedFormSolids) {
     const MeshFacts f = Facts(r->Item(0), tet);
     Chk(f.verts == 4 && f.faces == 4 && f.closed && Near(f.volume, 6.0, 1e-9) && f.max_plane_excess <= 1e-9, "Convex Hull 3D: a tetrahedron with a point inside has 4 vertices, 4 faces, volume 6");
     Chk(r->Items(1).size() == 4, "Convex Hull 3D: the inside point is not a vertex");
+    const std::vector<Point3d> tet4(tet.begin(), tet.begin() + 4);  // exactly four points are enough for a solid hull
+    auto r4 = run(tet4);
+    r4->Solve();
+    const MeshFacts f4 = Facts(r4->Item(0), tet4);
+    Chk(r4->node->error.empty() && f4.verts == 4 && f4.faces == 4 && f4.closed && Near(f4.volume, 6.0, 1e-9), "Convex Hull 3D: exactly four points not in one plane give the tetrahedron, volume 6");
     // translation and scale: the hull of the points moved by (10,-20,5) and scaled by 3 has 27 times the volume
     std::vector<Point3d> moved;
     for (const Point3d& p : tet) moved.push_back(Point3d(10 + 3 * p.x, -20 + 3 * p.y, 5 + 3 * p.z));
