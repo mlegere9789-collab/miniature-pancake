@@ -1,0 +1,3082 @@
+[
+{
+"sample": 1,
+"id": "D8-BLENDER-CENSUS-0541",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-GEONODE-0265",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-CENSUS-2031",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-CURVE-0046",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-DWGFID-0199",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-SYSVAR-0029",
+"human": "L1",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-GH-LUNCHBOX-8615",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-ANIM-0048",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-GH-CORER8-0015",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-REVIT-CENSUS-0018",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-CENSUS-0411",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-NET-0070",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-RHINO-VIEW-0137",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-ARCHICAD-SPLIT-7106",
+"human": "L1",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-SKETCHUP-CENSUS-0560",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-SKETCHUP-LAYOUT-0045",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-REVIT-CENSUS-1176",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-CENSUS-0947",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-ARCHICAD-TOOLBOX-0062",
+"human": "L2",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-OUTLINER-0059",
+"human": "L2",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-ANIM-0054",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-LISP-0124",
+"human": "L1",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-LISP-0319",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-REVIT-CENSUS-0787",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-LISP-0253",
+"human": "L1",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-GH-MACHINA-9402",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-CENSUS-1221",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-SOLID3D-0091",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-REVIT-CENSUS-0371",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-SKETCHUP-EDIT-0017",
+"human": "L2",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-GH-VECTOR-0035",
+"human": "L2",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-SURFACE-0004",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-REVIT-COLLAB-0009",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-ARCHICAD-CENSUS-0448",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-RHINO-XFORM-0021",
+"human": "L2",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-ARCHICAD-NAV-0006",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-DWGFID-0116",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-FORMA-INTEROP-0005",
+"human": "L3",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-RHINO-CURVE-0141",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-NODE-0115",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-SKETCHUP-EDIT-0003",
+"human": "L3",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-NLA-0017",
+"human": "L1",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-ENSCAPE-SPLITB-1802",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-SCREEN-0002",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-RHINO-CURVE-0034",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-GH-XSECT-0034",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-ARMATURE-0002",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-GH-SCRIPT-0001",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-GH-MESH-0039",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-PAINT-0015",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-RHINO-ORG-0072",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-RHINO-CENSUS-0016",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-REVIT-SPLIT-7502",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-ARCHICAD-CENSUS-0256",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-SPLIT-0127",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-ACTION-0031",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-RIGIDBOD-0006",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-CMDLINE-0108",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-CENSUS-0233",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-OBJECT-0223",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-POSE-0049",
+"human": "L1",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-ARCHICAD-SPLIT-0024",
+"human": "L2",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-RHINO-CENSUS-0328",
+"human": "L2",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-DWGFID-0224",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-TEXT-0040",
+"human": "L3",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-UX-0018",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-ANIM-0051",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-ANIM-0043",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-REVIT-CENSUS-2097",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-CENSUS-0030",
+"human": "L1",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-RHINO-VIEW-0083",
+"human": "L2",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-CENSUS-1137",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-REVIT-SYS-0043",
+"human": "L2",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-NET-0176",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-REVIT-CENSUS-2153",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-SYSVAR-0017",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-LISP-0084",
+"human": "L1",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-LISP-0291",
+"human": "L1",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-SHDNODE-0089",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-RHINO-SPLIT-1002",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-SPLIT-9319",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-FORMA-REQ-0006",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-SPLIT-0085",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-GH-CURVE-0044",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-CENSUS-1318",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-SPLIT-8202",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-EXPRESS-0070",
+"human": "L2",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-CURVE-0050",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-SKETCHUP-CENSUS-0209",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-NET-0054",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-RHINO-CENSUS-0465",
+"human": "L2",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-ANIM-0001",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-GH-SETS-0087",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-ARCHICAD-ATTRIB-0016",
+"human": "L3",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-NET-0005",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-GH-PARAMS-0002",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-OBJECT-0065",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-GEONODE-0113",
+"human": "L1",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-RHINO-MESH-0023",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-ENSCAPE-VIEWS-0005",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-GH-SETS-0067",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-GH-SETS-0003",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-PLOT-0050",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-RHINO-SURF-0002",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-SKETCHUP-CENSUS-0110",
+"human": "L2",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-BLOCK-0105",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-LISP-0056",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-SPLIT-0266",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-FORMA-SPLIT-0014",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-REVIT-SCHED-0001",
+"human": "L2",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-SEQUENCE-0044",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-GH-VECTOR-0020",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-ARCHICAD-IFC-0008",
+"human": "L2",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-DWGFID-0168",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-GH-MACHINA-9404",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-OBJECT-0015",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-CENSUS-1550",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-TEXT-0026",
+"human": "L1",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-NET-0111",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-EXPRESS-0057",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-GH-EDDY3D-5568",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-CENSUS-0713",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-GH-CURVE-0031",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-CONSTRNT-0005",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-CENSUS-1174",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-RHINO-VIEW-0032",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-PAIN-0022",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-SCENE-0023",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-REVIT-CENSUS-2054",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-OBJECT-0225",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-REVIT-CENSUS-1354",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-RHINO-VIEW-0104",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-UX-0025",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-GH-MATHS-0115",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-RHINO-CENSUS-0397",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-RHINO-MESH-0028",
+"human": "L2",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-RHINO-CURVE-0083",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-REVIT-CENSUS-0953",
+"human": "L4",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-CENSUS-1520",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-OBJECT-0198",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-CENSUS-1937",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-SPLIT-0111",
+"human": "L2",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-CENSUS-0937",
+"human": "L2",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-LISP-0302",
+"human": "L1",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-LISP-0449",
+"human": "L1",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-AUTOCAD-CENSUS-0487",
+"human": "L4",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-CENSUS-0957",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-REVIT-CENSUS-0772",
+"human": "L2",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 1,
+"id": "D8-BLENDER-NODE-0072",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 1,
+"id": "D8-SKETCHUP-SCAN-0010",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-REVIT-CENSUS-0629",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-AUTOCAD-XREF-0051",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-BLENDER-CURVE-0041",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-BLENDER-CENSUS-0778",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-BLENDER-NODE-0071",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-BLENDER-CENSUS-1777",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-REVIT-CENSUS-0567",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-BLENDER-ANIM-0042",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-AUTOCAD-TEXT-0011",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-ENSCAPE-FOLIAGE-0003",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 2,
+"id": "D8-GH-MESH-0032",
+"human": "L3",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-GH-VECTOR-0001",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-BLENDER-ANIM-0039",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-GH-SPLIT-0003",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-AUTOCAD-CENSUS-0788",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-GH-VECTOR-0073",
+"human": "L2",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-AUTOCAD-DWGFID-0114",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-REVIT-SPLIT-0028",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-AUTOCAD-CONSTR-0010",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-REVIT-CENSUS-0665",
+"human": "L3",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-BLENDER-CENSUS-1802",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-GH-PARAMS-0077",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-REVIT-API-0022",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-REVIT-CENSUS-1805",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-RHINO-MESH-0066",
+"human": "L2",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 2,
+"id": "D8-BLENDER-CENSUS-1003",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 2,
+"id": "D8-GH-DISPLAY-0006",
+"human": "L1",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 2,
+"id": "D8-REVIT-UX-0015",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-GH-PAIN-0064",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-SKETCHUP-CENSUS-0044",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-RHINO-SURF-0009",
+"human": "L2",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-BLENDER-CENSUS-1203",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-BLENDER-ANIM-0063",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-REVIT-CENSUS-2437",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-REVIT-STRUCT-0097",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-AUTOCAD-EXPRESS-0034",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-ARCHICAD-STRUCT-0022",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 2,
+"id": "D8-BLENDER-SPLIT-0145",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 2,
+"id": "D8-REVIT-CENSUS-1501",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-AUTOCAD-SPLIT-7605",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-ARCHICAD-RENO-0004",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-AUTOCAD-DWGFID-0163",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-BLENDER-CENSUS-1037",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 2,
+"id": "D8-AUTOCAD-LISP-0468",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-BLENDER-SPLIT-0246",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-REVIT-ARCH-0116",
+"human": "L2",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-RHINO-VIEW-0093",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 2,
+"id": "D8-ARCHICAD-PAIN-0066",
+"human": "L2",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-REVIT-FAMED-0043",
+"human": "L2",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-AUTOCAD-TOOLSETS-0014",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-BLENDER-CENSUS-1321",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-ENSCAPE-DECAL-0005",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 2,
+"id": "D8-BLENDER-PREFS-0036",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-SKETCHUP-ECO-0003",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-AUTOCAD-LISP-0092",
+"human": "L1",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 2,
+"id": "D8-ARCHICAD-ATTRIB-0029",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-BLENDER-SHDNODE-0005",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-ENSCAPE-GLASS-0009",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-BLENDER-CENSUS-1576",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-BLENDER-GEONODE-0110",
+"human": "L1",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 2,
+"id": "D8-BLENDER-ANIM-0038",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-BLENDER-OBJECT-0074",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-RHINO-XFORM-0048",
+"human": "L2",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-AUTOCAD-LISP-0184",
+"human": "L3",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 2,
+"id": "D8-REVIT-CENSUS-0317",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-AUTOCAD-LISP-0079",
+"human": "L1",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 2,
+"id": "D8-ARCHICAD-TOOLBOX-0028",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-GH-SETS-0037",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-BLENDER-OUTLINER-0003",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-BLENDER-REQ-0027",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-GH-VECTOR-0056",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-GH-SURFACE-0047",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-AUTOCAD-SPLIT-6404",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-GH-PARAMS-0025",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-AUTOCAD-LISP-0550",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-AUTOCAD-NET-0145",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-SKETCHUP-CENSUS-0049",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-SKETCHUP-CENSUS-0481",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 2,
+"id": "D8-AUTOCAD-XREF-0064",
+"human": "L3",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-RHINO-RENDER-0045",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-AUTOCAD-DWGFID-0194",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-BLENDER-CENSUS-2129",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-AUTOCAD-LISP-0091",
+"human": "L1",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 2,
+"id": "D8-REVIT-CENSUS-1236",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-AUTOCAD-SPLIT-4054",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-ENSCAPE-EXPOSURE-0022",
+"human": "L2",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 2,
+"id": "D8-GH-CURVE-0012",
+"human": "L2",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 2,
+"id": "D8-BLENDER-CONSTRAI-0006",
+"human": "L1",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 2,
+"id": "D8-BLENDER-CENSUS-0212",
+"human": "L2",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 2,
+"id": "D8-GH-MATHS-0140",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-RHINO-SUBD-0039",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-CENSUS-0017",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-ARCHICAD-SEO-0009",
+"human": "L2",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-CENSUS-0834",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-REVIT-CENSUS-2151",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-ARCHICAD-PAIN-0049",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-GH-SURFACE-0062",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-AUTOCAD-CMDLINE-0185",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-GH-CENSUS-0147",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-CENSUS-1649",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-CENSUS-2303",
+"human": "L2",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-ANIM-0062",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-CURVE-0036",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 3,
+"id": "D8-REVIT-SPLIT-6901",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-SKETCHUP-CENSUS-0438",
+"human": "L1",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-AUTOCAD-XREF-0081",
+"human": "L3",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-GH-MESH-0043",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-REVIT-CENSUS-1561",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-GH-MATHS-0017",
+"human": "L1",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 3,
+"id": "D8-GH-XFORM-0034",
+"human": "L1",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 3,
+"id": "D8-REVIT-ARCH-0150",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-AUTOCAD-LISP-0492",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-GH-SETS-0057",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-GH-SPECKLE-8001",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-AUTOCAD-TOOLSETS-0011",
+"human": "L3",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-AUTOCAD-LISP-0233",
+"human": "L1",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-REQ-0024",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-CENSUS-1181",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-AUTOCAD-BLOCK-0056",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-REVIT-CENSUS-0154",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-SPLIT-0125",
+"human": "L2",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-GH-UX-0022",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-RHINO-CENSUS-0571",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-AUTOCAD-SYSVAR-0032",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-AUTOCAD-SPLITB-1303",
+"human": "L2",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 3,
+"id": "D8-RHINO-SURF-0055",
+"human": "L2",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-CENSUS-2508",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-PARTICLE-0013",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-UV-0038",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-FORMA-UX-0006",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 3,
+"id": "D8-GH-CORE-0010",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-ARMATURE-0006",
+"human": "L3",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-REVIT-CENSUS-0507",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-AUTOCAD-WEB-0009",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-REVIT-IFC-0026",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-ARMATURE-0003",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-CENSUS-1540",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-REVIT-CENSUS-0170",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-OBJECT-0106",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-GRAPH-0006",
+"human": "L3",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-CENSUS-0883",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-REVIT-INSERT-0028",
+"human": "L2",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-AUTOCAD-CONSTR-0028",
+"human": "L3",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-GH-VECTOR-0025",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-RHINO-SOLID-0042",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-SEQUENCE-0049",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-NODE-0096",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-GH-PARAMS-0083",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-GEONODE-0063",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-AUTOCAD-DWGFID-0165",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-SHDNODE-0068",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-REQ-0008",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-WM-0053",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 3,
+"id": "D8-AUTOCAD-SPLIT-5424",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-AUTOCAD-LISP-0029",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-AUTOCAD-LISP-0098",
+"human": "L1",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 3,
+"id": "D8-AUTOCAD-CENSUS-0921",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-AUTOCAD-NET-0187",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-TRANSFOR-0021",
+"human": "L2",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-CENSUS-2161",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-CONSTRAI-0018",
+"human": "L1",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-AUTOCAD-DWGFID-0115",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-ARCHICAD-ATTRIB-0041",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-CENSUS-1128",
+"human": "L2",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-ARMATURE-0001",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-RHINO-CENSUS-0575",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-REVIT-CENSUS-0477",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-CENSUS-1200",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-ARCHICAD-TEAM-0005",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 3,
+"id": "D8-REVIT-VIEW-0002",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 3,
+"id": "D8-GH-XFORM-0043",
+"human": "L2",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-AUTOCAD-LISP-0119",
+"human": "L1",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 3,
+"id": "D8-REVIT-ARCH-0017",
+"human": "L2",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-AUTOCAD-DWGFID-0197",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-AUTOCAD-CENSUS-0890",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-GH-VECTOR-0098",
+"human": "L2",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-REVIT-CENSUS-0412",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-FORMA-MARKET-0006",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-REVIT-SYS-0028",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-ARMATURE-0019",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-CENSUS-1677",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-GH-CENSUS-0175",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-GH-XFORM-0056",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-GH-BIOMORPH-6503",
+"human": "L2",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-AUTOCAD-SPLIT-6807",
+"human": "L3",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 3,
+"id": "D8-ENSCAPE-GLASS-0013",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 3,
+"id": "D8-AUTOCAD-LISP-0238",
+"human": "L1",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 3,
+"id": "D8-REVIT-SCHED-0020",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 3,
+"id": "D8-AUTOCAD-LISP-0273",
+"human": "L1",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 3,
+"id": "D8-BLENDER-SPLIT-8801",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-SEQUENCE-0103",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-SKETCHUP-EDIT-0018",
+"human": "L3",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-SPLIT-0203",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-CENSUS-1711",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 4,
+"id": "D8-ARCHICAD-PAIN-0029",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-SPLIT-0094",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-CENSUS-1007",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-AUTOCAD-DWGFID-0117",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-CENSUS-0911",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-AUTOCAD-NET-0119",
+"human": "L4",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-GH-TTTOOLBX-6811",
+"human": "L1",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-GH-SURFACE-0106",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-RHINO-UX-0036",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-GH-SCRIPT-0022",
+"human": "L2",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-WM-0024",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-SKETCHUP-RUBY-0108",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-NODE-0054",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-GH-UX-0003",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-REVIT-CENSUS-0549",
+"human": "L3",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-AUTOCAD-CENSUS-1114",
+"human": "L4",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-ENSCAPE-LENS-0007",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-RENDER-0011",
+"human": "L1",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-AUTOCAD-NET-0197",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-AUTOCAD-CMDLINE-0149",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-SKETCHUP-EXT-0057",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-AUTOCAD-SOLID3D-0012",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-GH-PAIN-0013",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-OBJECT-0062",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-AUTOCAD-LISP-0250",
+"human": "L1",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-OBJECT-0240",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-ARMATURE-0024",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-TEXT-0028",
+"human": "L1",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-REVIT-INSERT-0005",
+"human": "L3",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-ARMATURE-0005",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-GH-PARAMS-0012",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-REVIT-CENSUS-0003",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-GEONODE-0035",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-ACTION-0025",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-GH-VECTOR-0044",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-RHINO-SELECT-0001",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-RHINO-CENSUS-0044",
+"human": "L2",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-CENSUS-2435",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-GH-MATHS-0053",
+"human": "L1",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-ARMATURE-0010",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-CENSUS-1108",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-RHINO-XFORM-0032",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 4,
+"id": "D8-ENSCAPE-ASSETS-0022",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 4,
+"id": "D8-GH-REQ-0028",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-REVIT-IFC-0012",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-GH-CENSUS-0176",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-GRAPH-0066",
+"human": "L3",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-AUTOCAD-LISP-0062",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-POSE-0012",
+"human": "L1",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-SKETCHUP-EXT-0041",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-SPLIT-0176",
+"human": "L2",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-SPLIT-0049",
+"human": "L1",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 4,
+"id": "D8-REVIT-REQ-0044",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-AUTOCAD-SPLITB-0503",
+"human": "L2",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-ARCHICAD-PROPS-0010",
+"human": "L2",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-AUTOCAD-DWGFID-0167",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-CENSUS-1024",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 4,
+"id": "D8-AUTOCAD-MODIFY-0076",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-SPLIT-0074",
+"human": "L1",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-FILE-0023",
+"human": "L3",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-SKETCHUP-CENSUS-0472",
+"human": "L2",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 4,
+"id": "D8-ARCHICAD-ATTRIB-0009",
+"human": "L3",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-CENSUS-1122",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-ARMATURE-0007",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-REVIT-UX-0001",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-GH-SETS-0022",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-CENSUS-1909",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-ARCHICAD-TEAM-0009",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 4,
+"id": "D8-REVIT-CENSUS-1703",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-AUTOCAD-LISP-0469",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-GH-XSECT-0027",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-AUTOCAD-LISP-0082",
+"human": "L1",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 4,
+"id": "D8-AUTOCAD-CENSUS-0634",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-GH-SETS-0106",
+"human": "L3",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-FORMA-CENSUS-0047",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-REVIT-CENSUS-1034",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-CURVES-0025",
+"human": "L1",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-SPLIT-0013",
+"human": "L3",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-GH-MESHPLUS-7302",
+"human": "L2",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-GH-VECTOR-0065",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-FORMA-SPLIT-7801",
+"human": "L2",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-AUTOCAD-SPLIT-9953",
+"human": "L3",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-ENSCAPE-EXPOSURE-0005",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 4,
+"id": "D8-AUTOCAD-NET-0036",
+"human": "L4",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-AUTOCAD-NET-0040",
+"human": "L4",
+"script_final": "L2",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-ANIM-0064",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-CENSUS-0671",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-AUTOCAD-TOOLSETS-0001",
+"human": "L4",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-SKETCHUP-LAYOUT-0003",
+"human": "L4",
+"script_final": "L3",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-REVIT-CENSUS-0081",
+"human": "L2",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 4,
+"id": "D8-AUTOCAD-DWGFID-0201",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-BLENDER-REQ-0019",
+"human": "L4",
+"script_final": "L4",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-AUTOCAD-LISP-0109",
+"human": "L1",
+"script_final": "L5",
+"mechanical": true
+},
+{
+"sample": 4,
+"id": "D8-RHINO-SURF-0106",
+"human": "L2",
+"script_final": "HELD",
+"mechanical": true
+},
+{
+"sample": 4,
+"id": "D8-GH-MATHS-0126",
+"human": "L1",
+"script_final": "L1",
+"mechanical": false
+},
+{
+"sample": 4,
+"id": "D8-AUTOCAD-SPLIT-5401",
+"human": "L2",
+"script_final": "L3",
+"mechanical": false
+}
+]
