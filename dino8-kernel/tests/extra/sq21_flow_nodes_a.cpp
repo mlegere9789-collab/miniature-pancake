@@ -46,7 +46,7 @@ std::set<std::string> VertexSet(const ON_Brep& br) {
 // {1,4} x {2,6} x {3,9}, the bounding box is [1,4] x [2,6] x [3,9], six faces, 12 edges, a valid closed solid, and the tessellated volume is 3 x 4 x 6 = 72 (1e-9), surface area 2(12 + 24 + 18) = 108; (3) the order of the corners does not matter and
 // neither does which corner is the "lower" one: swapping A and B, and the mixed pair (4,2,9) and (1,6,3), give the same eight vertices; (4) negative and far-from-origin coordinates work: (-5,-4,-3) and (-1,-2,-1) -> volume 4 x 2 x 2 = 16,
 // and (1000,2000,3000) with (1001,2002,3003) -> volume 6; (5) nothing wired gives the defaults (0,0,0) and (10,10,10): volume 1000; (6) a box without thickness is flagged with no box: two corners sharing X, sharing Y, sharing Z,
-// the same point twice, and extents of 5e-13 (not above 1e-12) in one direction, while an extent of 1e-6 still builds a box of volume 1e-6 x 2 x 3; a not-a-number or infinite coordinate is flagged; (7) lists of two corner pairs give two boxes in order;
+// the same point twice, and extents of 5e-13 and 1e-12 in one direction, while an extent of 1e-6 still builds a box of volume 1e-6 x 2 x 3; a not-a-number or infinite coordinate is flagged; (7) lists of two corner pairs give two boxes in order; a corner that is text is flagged, a vector in a corner counts as the point with its coordinates; an extent of exactly 1e-6 along any single axis still gives a box and 9.9e-7 does not;
 // (8) the same after .dflow save and load.
 D8_EXTRA_TEST(Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder) {
   Chk(InPalette("Box 2Pt", "Surface", "Primitive"), "Box 2Pt is in the palette under Surface > Primitive");
@@ -102,6 +102,12 @@ D8_EXTRA_TEST(Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder) {
   struct Bad { const char* name; double a[3], b[3]; };
   const double nan = std::nan(""), inf = HUGE_VAL;
   const Bad bads[] = {
+      {"nan in A.x", {nan, 0, 0}, {1, 1, 1}},
+      {"nan in A.y", {0, nan, 0}, {1, 1, 1}},
+      {"nan in A.z", {0, 0, nan}, {1, 1, 1}},
+      {"infinite in B.x", {0, 0, 0}, {inf, 1, 1}},
+      {"infinite in B.z", {0, 0, 0}, {1, 1, -inf}},
+      {"nan in B.y", {0, 0, 0}, {1, nan, 1}},
       {"same X", {1, 2, 3}, {1, 6, 9}},
       {"same Y", {1, 2, 3}, {4, 2, 9}},
       {"same Z", {1, 2, 3}, {4, 6, 3}},
@@ -116,6 +122,30 @@ D8_EXTRA_TEST(Sq21FlowBox2PtSpansTheTwoCornersInAnyOrder) {
     r.Set(0, P(w.a[0], w.a[1], w.a[2])); r.Set(1, P(w.b[0], w.b[1], w.b[2]));
     r.Solve();
     Chk(Flagged(r), std::string("Box 2Pt ") + w.name + ": flagged, no box");
+  }
+  {
+    // the thickness limit: an extent of exactly 1e-6 along any one axis is still a box, 9.9e-7 is flat
+    const double thin[3][3] = {{1e-6, 2, 3}, {2, 1e-6, 3}, {2, 3, 1e-6}};
+    for (int ax = 0; ax < 3; ++ax) {
+      Rig r("Box 2Pt");
+      r.Set(0, P(0, 0, 0)); r.Set(1, P(thin[ax][0], thin[ax][1], thin[ax][2]));
+      r.Solve();
+      const Value v = r.Item(0);
+      Chk(r.node->error.empty() && v.kind == Kind::Brep && v.brep && v.brep->raw().m_V.Count() == 8, "an extent of exactly 1e-6 along axis " + std::to_string(ax) + " still gives a box");
+      Rig f("Box 2Pt");
+      f.Set(0, P(0, 0, 0)); f.Set(1, P(ax == 0 ? 9.9e-7 : 2, ax == 1 ? 9.9e-7 : 3, ax == 2 ? 9.9e-7 : 4));
+      f.Solve();
+      Chk(Flagged(f), "an extent of 9.9e-7 along axis " + std::to_string(ax) + " is flagged, no box");
+    }
+    // a corner that is not a point is flagged
+    Rig t("Box 2Pt");
+    t.Set(0, T("not a point"));
+    t.Solve();
+    Chk(Flagged(t), "a corner that is text is flagged, no box");
+    Rig n("Box 2Pt");
+    n.Set(1, V(1, 2, 3));
+    n.Solve();
+    Chk(n.node->error.empty() && n.Item(0).kind == Kind::Brep && VertexSet(n.Item(0).brep->raw()) == CornerSet(0, 0, 0, 1, 2, 3), "a vector in a corner is read as the point with the same coordinates");
   }
   {
     Rig r("Box 2Pt");

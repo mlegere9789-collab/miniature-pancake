@@ -57,14 +57,15 @@ void RegisterSq21FlowNodes() {
     NodeDef d; d.name = "Box 2Pt"; d.nick = "Box2Pt"; d.category = "Surface"; d.subcategory = "Primitive";
     d.description = "A closed solid box with its edges parallel to the world axes, from two opposite corner points given in either order: it spans the smaller to the larger X, Y and Z of the two points, "
                     "so swapping the corners, or mirroring one point across the other, gives the same box. The box has six planar faces and shares its edges and vertices (a valid solid). "
-                    "A box with no thickness in some direction (the two points share an X, Y or Z) or a corner that is not a finite number is flagged and gives no box.";
+                    "A box thinner than 1e-6 in some direction (the two points share an X, Y or Z, or come closer than 1e-6 in one), a corner that is not a point and a coordinate that is not a finite number are flagged and give no box.";
     d.inputs = {In("Corner A", Kind::Point, Access::Item, Value::Point(Point3d(0, 0, 0))), In("Corner B", Kind::Point, Access::Item, Value::Point(Point3d(10, 10, 10)))};
     d.outputs = {Out("Box", Kind::Brep)};
     d.eval = [](EvalContext& c) {
-      const Point3d a = c.Pt(0, Point3d(0, 0, 0)), b = c.Pt(1, Point3d(10, 10, 10));
+      Point3d a, b;
+      if (!c.In(0).AsPoint(a) || !c.In(1).AsPoint(b)) { c.Fail("Both corners must be points"); return; }
       if (!std::isfinite(a.x) || !std::isfinite(a.y) || !std::isfinite(a.z) || !std::isfinite(b.x) || !std::isfinite(b.y) || !std::isfinite(b.z)) { c.Fail("The corners must be finite points"); return; }
       const double x0 = std::min(a.x, b.x), x1 = std::max(a.x, b.x), y0 = std::min(a.y, b.y), y1 = std::max(a.y, b.y), z0 = std::min(a.z, b.z), z1 = std::max(a.z, b.z);
-      if (!(x1 - x0 > 1e-12) || !(y1 - y0 > 1e-12) || !(z1 - z0 > 1e-12)) { c.Fail("The corners must differ in X, Y and Z to make a box with thickness"); return; }
+      if (!(x1 - x0 >= 1e-6) || !(y1 - y0 >= 1e-6) || !(z1 - z0 >= 1e-6)) { c.Fail("The corners must differ by at least 1e-6 in each of X, Y and Z to make a box with thickness"); return; }
       try {
         c.Out(0, Value::BrepV(kernel::Brep::BoxWelded(x0, y0, z0, x1, y1, z1)));
       } catch (const std::exception& e) {
