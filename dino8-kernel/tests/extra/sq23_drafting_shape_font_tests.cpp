@@ -229,6 +229,11 @@ D8_EXTRA_TEST(Sq23ShpMakeShapeSplitsAtTheSizeLimit) {
   bool ok = true;
   for (int n : m.numbers) ok = ok && m.lib.at(n).bytes.size() <= 50 && m.lib.at(n).bytes.back() == 0;
   d8test::Check(ok && m.lib.at(100).bytes.size() == 50 && m.lib.at(103).bytes.size() == 50 && m.lib.at(104).bytes.size() == 1 + 24 + 2 + 1, "every shape is within 50 bytes: four of exactly 50 and a last of 28");
+  // Limit 49: each shape holds 21 pairs (1 + 42 + 2 + 3 = 48 bytes; a 22nd pair would make 50): 100 pairs are 21, 21, 21, 21 and 16 pairs.
+  MadeShape m49 = MakeShapeFromStrokes({pl}, 100, "S", 1.0, 49);
+  ok = m49.ok && m49.numbers == std::vector<int>({100, 101, 102, 103, 104});
+  for (int n : m49.numbers) ok = ok && m49.lib.at(n).bytes.size() <= 49;
+  d8test::Check(ok && m49.lib.at(100).bytes.size() == 48 && m49.lib.at(103).bytes.size() == 48 && m49.lib.at(104).bytes.size() == 1 + 32 + 2 + 1, "limit 49: five shapes, none above 49 bytes: four of 48 and a last of 36");
   // The first shape ends by calling shape 101 (7, 101, 0); the last one has no call.
   const ShpBytes& first = m.lib.at(100).bytes;
   d8test::Check(first[first.size() - 3] == 7 && first[first.size() - 2] == 101 && first[first.size() - 1] == 0, "the first shape ends with 7, 101, 0");
