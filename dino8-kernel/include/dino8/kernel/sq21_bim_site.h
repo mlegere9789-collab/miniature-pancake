@@ -35,29 +35,25 @@ inline double Cross2(const TerrainPt& o, const TerrainPt& p, const TerrainPt& q)
 inline FlipResult FlipEdge(const std::vector<TerrainPt>& pts, const Tri3& t0, const Tri3& t1) {
   FlipResult r;
   const int n = static_cast<int>(pts.size());
-  const int v0[3] = {t0.a, t0.b, t0.c}, v1[3] = {t1.a, t1.b, t1.c};
+  const int v0[3] = {t0.a, t0.b, t0.c};
   for (int i = 0; i < 3; ++i)
-    if (v0[i] < 0 || v0[i] >= n || v1[i] < 0 || v1[i] >= n) return r;
+    if (v0[i] < 0 || v0[i] >= n) return r;
+  if (t1.a < 0 || t1.a >= n || t1.b < 0 || t1.b >= n || t1.c < 0 || t1.c >= n) return r;
   if (!(Cross2(pts[t0.a], pts[t0.b], pts[t0.c]) > 0) || !(Cross2(pts[t1.a], pts[t1.b], pts[t1.c]) > 0)) return r;
-  int shared0[3], nshared = 0, only0 = -1, only1 = -1;
+  // the vertices of t0 that t1 also has (the shared edge) and the one it has not
+  int shared[3], nshared = 0, only0 = 0;
   for (int i = 0; i < 3; ++i) {
-    bool in1 = false;
-    for (int j = 0; j < 3; ++j) in1 = in1 || v0[i] == v1[j];
-    if (in1) shared0[nshared++] = v0[i];
+    if (v0[i] == t1.a || v0[i] == t1.b || v0[i] == t1.c) shared[nshared++] = v0[i];
     else only0 = v0[i];
   }
   if (nshared != 2) return r;
-  for (int j = 0; j < 3; ++j)
-    if (v1[j] != shared0[0] && v1[j] != shared0[1]) only1 = v1[j];
-  if (only0 < 0 || only1 < 0) return r;
-  // the two shared vertices must lie on opposite sides of the new diagonal (only0, only1); then the quadrilateral is strictly convex
-  // (the two outer vertices are on opposite sides of the shared edge because the triangles are counter-clockwise and distinct)
-  const double s0 = Cross2(pts[only0], pts[only1], pts[shared0[0]]), s1 = Cross2(pts[only0], pts[only1], pts[shared0[1]]);
-  if (!(s0 * s1 < 0)) return r;
-  const int lo = s0 > 0 ? shared0[1] : shared0[0];  // the shared vertex to the right of only0 -> only1
-  const int le = s0 > 0 ? shared0[0] : shared0[1];  // the one on its left
-  r.first = {only0, lo, only1};   // counter-clockwise: the right vertex first, then the far one
-  r.second = {only0, only1, le};
+  const int only1 = (t1.a != shared[0] && t1.a != shared[1]) ? t1.a : (t1.b != shared[0] && t1.b != shared[1]) ? t1.b : t1.c;
+  // The shared vertex on the right of only0 -> only1 comes first in the new counter-clockwise triangles. If the quadrilateral is not
+  // strictly convex one of the new triangles is clockwise or has no area, which is what the last test finds.
+  const bool first_is_left = Cross2(pts[only0], pts[only1], pts[shared[0]]) > 0;
+  const int right = first_is_left ? shared[1] : shared[0], left = first_is_left ? shared[0] : shared[1];
+  r.first = {only0, right, only1};
+  r.second = {only0, only1, left};
   r.ok = Cross2(pts[r.first.a], pts[r.first.b], pts[r.first.c]) > 0 && Cross2(pts[r.second.a], pts[r.second.b], pts[r.second.c]) > 0;
   return r;
 }
@@ -345,7 +341,8 @@ inline GraphicAngle AngleFromPoints(const Pt2& c, const Pt2& from, const Pt2& to
   g.ok = true;
   return g;
 }
-inline double QuickRotateStep(int direction) { return direction > 0 ? 90.0 : -90.0; }
+enum class TurnSide { Left, Right };
+inline double QuickRotateStep(TurnSide side) { return side == TurnSide::Left ? 90.0 : -90.0; }
 
 // ---------------------------------------------------------------------------------------------------------------------------
 // Linear array. The members start at the original element and follow the displacement given from the original to the second member

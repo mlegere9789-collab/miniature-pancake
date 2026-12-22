@@ -77,6 +77,8 @@ D8_EXTRA_TEST(Sq21FlipEdgeSwapsTheSharedDiagonal) {
   d8test::Check(!FlipEdge(pts, t0, t0).ok, "the same triangle twice: no flip");
   d8test::Check(!FlipEdge(pts, {0, 2, 1}, {0, 2, 3}).ok, "a clockwise triangle: no flip");
   d8test::Check(!FlipEdge(pts, {0, 1, 2}, {0, 2, 4}).ok && !FlipEdge(pts, {0, 1, -1}, {0, 2, 3}).ok, "an index outside the point list: no flip");
+  d8test::Check(!FlipEdge(pts, {4, 1, 2}, {0, 2, 3}).ok && !FlipEdge(pts, {0, 1, 4}, {0, 2, 3}).ok && !FlipEdge(pts, {0, 4, 2}, {0, 2, 3}).ok && !FlipEdge(pts, {-1, 1, 2}, {0, 2, 3}).ok, "an index outside the list in any place of the first triangle: no flip");
+  d8test::Check(!FlipEdge(pts, {0, 1, 2}, {-1, 2, 3}).ok && !FlipEdge(pts, {0, 1, 2}, {0, -1, 3}).ok && !FlipEdge(pts, {0, 1, 2}, {0, 2, -1}).ok && !FlipEdge(pts, {0, 1, 2}, {4, 2, 3}).ok && !FlipEdge(pts, {0, 1, 2}, {0, 4, 3}).ok, "an index outside the list in any place of the second triangle: no flip");
   d8test::Check(!FlipEdge(pts, {0, 1, 2}, {1, 3, 2}).ok, "a clockwise second triangle: no flip");
 
   // reference over many convex quadrilaterals: four points on a circle in counter-clockwise order, split on the diagonal 0-2
@@ -98,6 +100,29 @@ D8_EXTRA_TEST(Sq21FlipEdgeSwapsTheSharedDiagonal) {
     const FlipResult h = FlipEdge(q, g.first, g.second);
     if (!h.ok || !((Key(h.first) == std::set<int>({0, 1, 2}) && Key(h.second) == std::set<int>({0, 2, 3})) || (Key(h.first) == std::set<int>({0, 2, 3}) && Key(h.second) == std::set<int>({0, 1, 2})))) ++bad;
   }
+  // exhaustive reference on a 4 x 4 grid of plan positions: every quadrilateral a b c d (counter-clockwise triangles (a,b,c) and (a,c,d)) is
+  // split on a-c; a flip exists exactly when the quadrilateral a b c d is strictly convex (all four corner turns positive); the result is
+  // the triangles (b,c,d) and (a,b,d) as sets
+  int quads = 0, convex = 0, wrong = 0;
+  std::vector<TerrainPt> g4(4);
+  for (int ia = 0; ia < 16; ++ia)
+    for (int ib = 0; ib < 16; ++ib)
+      for (int ic = 0; ic < 16; ++ic)
+        for (int id = 0; id < 16; ++id) {
+          const int ix[4] = {ia, ib, ic, id};
+          for (int k = 0; k < 4; ++k) g4[static_cast<size_t>(k)] = {static_cast<double>(ix[k] % 4), static_cast<double>(ix[k] / 4), 0.0};
+          auto turn = [&](int p, int q, int w) { return Cross2(g4[static_cast<size_t>(p)], g4[static_cast<size_t>(q)], g4[static_cast<size_t>(w)]); };
+          if (!(turn(0, 1, 2) > 0 && turn(0, 2, 3) > 0)) continue;
+          ++quads;
+          const bool strictly_convex = turn(0, 1, 2) > 0 && turn(1, 2, 3) > 0 && turn(2, 3, 0) > 0 && turn(3, 0, 1) > 0;
+          const FlipResult fr = FlipEdge(g4, {0, 1, 2}, {0, 2, 3});
+          if (fr.ok != strictly_convex) { ++wrong; continue; }
+          if (!fr.ok) continue;
+          ++convex;
+          const bool sets = (Key(fr.first) == std::set<int>({1, 2, 3}) && Key(fr.second) == std::set<int>({0, 1, 3})) || (Key(fr.first) == std::set<int>({0, 1, 3}) && Key(fr.second) == std::set<int>({1, 2, 3}));
+          if (!sets || Area(g4, fr.first) <= 0 || Area(g4, fr.second) <= 0) ++wrong;
+        }
+  d8test::Check(quads > 5000 && convex > 1000 && wrong == 0, "every counter-clockwise split quadrilateral on a 4 x 4 grid: the flip exists exactly for strictly convex ones and gives (b,c,d), (a,b,d)");
   d8test::Check(bad == 0, "400 convex quadrilaterals: the diagonal 1-3 results, areas are kept, a second flip returns to the diagonal 0-2");
 
   // a 5 x 5 grid of terrain points (4 x 4 cells, two triangles each, diagonal from the lower left to the upper right): flip an interior edge;

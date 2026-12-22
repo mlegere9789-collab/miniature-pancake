@@ -92,10 +92,19 @@ D8_EXTRA_TEST(Sq21RotateSelectionAboutACentreTypedOrGraphic) {
   const Pt2 landed = RotatePoint(from, c, ga.degrees);
   const double cr = (landed.x - c.x) * (to.y - c.y) - (landed.y - c.y) * (to.x - c.x), dt = (landed.x - c.x) * (to.x - c.x) + (landed.y - c.y) * (to.y - c.y);
   d8test::Check(ga.ok && Near(cr, 0.0, 1e-9) && dt > 0, "rotating by the graphic angle puts the first point on the ray to the second");
-  d8test::Check(QuickRotateStep(1) == 90.0 && QuickRotateStep(-1) == -90.0 && QuickRotateStep(5) == 90.0 && QuickRotateStep(-5) == -90.0, "quick step: 90 to the left, -90 to the right");
+  d8test::Check(QuickRotateStep(TurnSide::Left) == 90.0 && QuickRotateStep(TurnSide::Right) == -90.0, "quick step: 90 to the left, -90 to the right");
   Pt2 p{1, 0};
-  for (int k = 0; k < 4; ++k) p = RotatePoint(p, o, QuickRotateStep(1));
+  for (int k = 0; k < 4; ++k) p = RotatePoint(p, o, QuickRotateStep(TurnSide::Left));
   d8test::Check(p.x == 1.0 && p.y == 0.0, "four quick steps to the left give the starting point exactly");
+  Pt2 pr{1, 0};
+  for (int k = 0; k < 3; ++k) pr = RotatePoint(pr, o, QuickRotateStep(TurnSide::Right));
+  d8test::Check(pr.x == 0.0 && pr.y == 1.0, "three quick steps to the right give (0,1) exactly");
+  const Pt2 m90 = RotatePoint({1, 0}, o, -90.0), m270 = RotatePoint({1, 0}, o, -270.0), m180 = RotatePoint({1, 0}, o, -180.0), m450 = RotatePoint({1, 0}, o, -450.0);
+  d8test::Check(m90.x == 0.0 && m90.y == -1.0 && m270.x == 0.0 && m270.y == 1.0 && m180.x == -1.0 && m180.y == 0.0 && m450.x == 0.0 && m450.y == -1.0, "negative multiples of 90 degrees are exact too: -90, -270, -180, -450");
+  g = AngleFromPoints(o, {-1, 0}, {1, 0});
+  d8test::Check(g.ok && g.degrees == 180.0, "graphic angle from (-1,0) to (1,0): 180 exactly");
+  g = AngleFromPoints(o, {0, 2}, {0, -1});
+  d8test::Check(g.ok && g.degrees == 180.0, "graphic angle from (0,2) to (0,-1): 180 exactly");
 }
 
 // D8-REVIT-MODIFY-0013 (linear array, count and spacing): the members follow the original at the displacement given to the second member or
