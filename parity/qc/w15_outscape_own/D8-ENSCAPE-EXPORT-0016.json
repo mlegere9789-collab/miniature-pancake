@@ -77,8 +77,8 @@
   },
   {
    "desc": "one pixel check dropped",
-   "old": "if (!fits(1)) return out;",
-   "new": "",
+   "old": "out.ok = fits(1);",
+   "new": "out.ok = true;",
    "status": "killed",
    "by": "FAILED: a budget below one pixel is refused"
   }
