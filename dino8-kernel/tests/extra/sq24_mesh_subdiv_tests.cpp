@@ -301,6 +301,10 @@ D8_EXTRA_TEST(Sq24MeshLoopSubdivisionMatchesLoopsWeights) {
     const FaceMesh bs = LoopSubdivide(bt, 1);
     d8test::Check(bs.vertices.size() == 12 && bs.faces.size() == 8 && NearPt(bs.vertices[0], 0, 0, 0, t) && NearPt(bs.vertices[5], 9, 9, 9, 0.0) && NearPt(bs.vertices[1], 0.75, 0.125, 0, t),
                   "two triangles touching at one vertex and an unused vertex: the pinch vertex and the unused vertex stay, (1,0) goes to (3/4,1/8), 12 vertices, 8 triangles");
+    FaceMesh three;
+    three.vertices = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(0, 1, 0), Point3d(0, 0, 1), Point3d(1, 1, 1)};
+    three.faces = {{0, 1, 2}, {0, 1, 3}, {0, 1, 4}};
+    d8test::Check(Throws<std::invalid_argument>([&] { LoopSubdivide(three, 1); }), "Loop subdivision refuses an edge shared by three faces");
     d8test::Check(RefusesBrokenFaces(bt, [](const FaceMesh& m) { LoopSubdivide(m, 1); }), "Loop subdivision refuses broken faces (two corners, index equal to the vertex count, index -1, repeated corner)");
     d8test::Check(Throws<std::invalid_argument>([&] { LoopSubdivide(Grid(1, 1), 1); }), "Loop subdivision refuses a quad");
     FaceMesh ot;
@@ -377,6 +381,24 @@ D8_EXTRA_TEST(Sq24MeshTopologicalSplitsGiveTheAnalyticFaceCounts) {
   }
   {
     d8test::Check(SplitFaces(g, SplitPattern::Quad, 0).faces == g.faces, "level 0 returns the mesh unchanged");
+    {
+      // Corner triangles by position: the triangle (0,0), (4,0), (0,4) splits into (c, midpoint of the next edge, midpoint of the previous edge) at each corner c in order:
+      // (0,0),(2,0),(0,2); (4,0),(2,2),(2,0); (0,4),(0,2),(2,2); the inner split adds the midpoint triangle (2,0),(2,2),(0,2); the Sierpinski pattern leaves that one out.
+      FaceMesh big;
+      big.vertices = {Point3d(0, 0, 0), Point3d(4, 0, 0), Point3d(0, 4, 0)};
+      big.faces = {{0, 1, 2}};
+      const double want[4][3][2] = {{{0, 0}, {2, 0}, {0, 2}}, {{4, 0}, {2, 2}, {2, 0}}, {{0, 4}, {0, 2}, {2, 2}}, {{2, 0}, {2, 2}, {0, 2}}};
+      const FaceMesh sp = SplitFaces(big, SplitPattern::Sierpinski, 1);
+      const FaceMesh inn = SplitFaces(big, SplitPattern::InnerFace, 1);
+      bool ok = sp.faces.size() == 3 && inn.faces.size() == 4;
+      for (int f = 0; f < 4; ++f) {
+        for (int c = 0; c < 3; ++c) {
+          if (f < 3) ok = ok && NearPt(sp.vertices[sp.faces[f][c]], want[f][c][0], want[f][c][1], 0, 1e-12);
+          ok = ok && NearPt(inn.vertices[inn.faces[f][c]], want[f][c][0], want[f][c][1], 0, 1e-12);
+        }
+      }
+      d8test::Check(ok, "triangle (0,0),(4,0),(0,4): Sierpinski gives the three corner triangles and the inner split adds the midpoint triangle, every corner at its hand-computed position");
+    }
     FaceMesh st;
     st.vertices = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(0, 1, 0)};
     st.faces = {{0, 1, 2}};
@@ -385,6 +407,10 @@ D8_EXTRA_TEST(Sq24MeshTopologicalSplitsGiveTheAnalyticFaceCounts) {
     FaceMesh bad = g;
     bad.faces[0] = {0, 1, 99, 5};
     d8test::Check(Throws<std::invalid_argument>([&] { SplitFaces(bad, SplitPattern::Quad, 1); }), "an out-of-range corner is refused");
+    FaceMesh three;
+    three.vertices = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(0, 1, 0), Point3d(0, 0, 1), Point3d(1, 1, 1)};
+    three.faces = {{0, 1, 2}, {0, 1, 3}, {0, 1, 4}};
+    d8test::Check(Throws<std::invalid_argument>([&] { SplitFaces(three, SplitPattern::Quad, 1); }) && Throws<std::invalid_argument>([&] { SplitFaces(three, SplitPattern::Sierpinski, 1); }), "an edge shared by three faces is refused by the splits");
     d8test::Check(RefusesBrokenFaces(g, [](const FaceMesh& m) { SplitFaces(m, SplitPattern::Quad, 1); }) && RefusesBrokenFaces(g, [](const FaceMesh& m) { SplitFaces(m, SplitPattern::InnerFace, 1); }),
                   "broken faces (two corners, index equal to the vertex count, index -1, repeated corner) are refused by every split pattern");
   }
