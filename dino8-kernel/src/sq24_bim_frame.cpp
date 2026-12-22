@@ -115,7 +115,6 @@ std::vector<FrameLink> ConnectNearbyBeams(const std::vector<FrV3>& nodes, const 
     for (size_t j = i + 1; j < beams.size(); ++j) {
       const FrameBeam& A = beams[i];
       const FrameBeam& B = beams[j];
-      if (A.node_a == B.node_a || A.node_a == B.node_b || A.node_b == B.node_a || A.node_b == B.node_b) continue;
       double s = 0, t = 0;
       ClosestOnSegments(nodes[A.node_a], nodes[A.node_b], nodes[B.node_a], nodes[B.node_b], s, t);
       FrameLink l;
@@ -124,8 +123,8 @@ std::vector<FrameLink> ConnectNearbyBeams(const std::vector<FrV3>& nodes, const 
       l.ta = s;
       l.tb = t;
       const FrV3 a0 = nodes[A.node_a], a1 = nodes[A.node_b], b0 = nodes[B.node_a], b1 = nodes[B.node_b];
-      l.pa = {a0.x + s * (a1.x - a0.x), a0.y + s * (a1.y - a0.y), a0.z + s * (a1.z - a0.z)};
-      l.pb = {b0.x + t * (b1.x - b0.x), b0.y + t * (b1.y - b0.y), b0.z + t * (b1.z - b0.z)};
+      l.pa = {(1 - s) * a0.x + s * a1.x, (1 - s) * a0.y + s * a1.y, (1 - s) * a0.z + s * a1.z};
+      l.pb = {(1 - t) * b0.x + t * b1.x, (1 - t) * b0.y + t * b1.y, (1 - t) * b0.z + t * b1.z};
       l.length = Len(Sub(l.pa, l.pb));
       if (!(l.length < opt.threshold) || !(l.length > 0)) continue;
       if (opt.max_link_length > 0 && l.length > opt.max_link_length) continue;

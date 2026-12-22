@@ -4,6 +4,7 @@
 // moments) written out below; the L section and the eccentric holes are composed from rectangles by a separate reference
 // (CompRect) that shares no code with the polygon integrator under test.
 #include <cmath>
+#include <string>
 #include <vector>
 
 #include "dino8/kernel/sq24_bim_section.h"
@@ -14,6 +15,7 @@ using dino8::kernel::ComputePolygonSection;
 using dino8::kernel::PolygonSectionProps;
 using dino8::kernel::SecPt;
 
+bool Near(double a, double b, double tol = 1e-9) { return std::fabs(a - b) <= tol; }
 bool Rel(double a, double b, double rel = 1e-9) { return std::fabs(a - b) <= rel * std::fmax(1.0, std::fabs(b)); }
 
 std::vector<SecPt> Rect(double x0, double y0, double x1, double y1) { return {{x0, y0}, {x1, y0}, {x1, y1}, {x0, y1}}; }
@@ -137,5 +139,91 @@ D8_EXTRA_TEST(Sq24SectionHolesAndRefusals) {
   d8test::Check(!ComputePolygonSection(Rect(0, 0, 200, 200), {{{50, 50}, {60, 60}, {70, 70}}}).valid, "section: a hole without area is refused");
   // a hole touching the outer boundary (on the edge) is allowed
   d8test::Check(ComputePolygonSection(Rect(0, 0, 200, 200), {Rect(0, 50, 100, 150)}).valid, "section: a hole with vertices on the outer boundary is accepted");
+}
+
+// Which hole vertices are accepted. U-shaped outer loop (0,0) (10,0) (10,10) (6,10) (6,4) (4,4) (4,10) (0,10) (area 88): the notch is x 4..6, y 4..10. A hole is a triangle with one
+// probe vertex and two vertices at (1,1) and (1.5,2) that are inside; the probe decides: inside and boundary points are accepted (corner, reflex corner, points on straight and on notch
+// edges, points whose y equals a vertex y of the outline), points in the notch, beyond the outline and on the extension of an edge are refused.
+D8_EXTRA_TEST(Sq24SectionHoleContainmentProbes) {
+  const std::vector<SecPt> u = {{0, 0}, {10, 0}, {10, 10}, {6, 10}, {6, 4}, {4, 4}, {4, 10}, {0, 10}};
+  const SecPt inside[] = {{2, 2}, {8, 9}, {1, 9.5}, {9, 5}, {5, 2}, {8, 4}, {2, 4}, {3.9999, 5}, {6.0001, 5}, {9.9999, 9.9999}, {5, 3.9999}};
+  const SecPt boundary[] = {{10, 10}, {10, 5}, {6, 7}, {4, 4}, {5, 4}, {2, 10}, {0, 5}, {6, 4}, {5, 0}, {10, 0}, {0, 10}, {4, 7}};
+  const SecPt outside[] = {{5, 8}, {5, 4.5}, {5, 9.99}, {4.0001, 5}, {5.9999, 5}, {11, 5}, {-0.1, 5}, {5, -0.1}, {5, 10.1}, {10.0001, 5}, {5, 10}, {12, 10}, {-3, 4}, {-3, 10}, {20, 0}, {10, 10.0001}, {5, 4.0001 + 5.9}};
+  int bad_in = 0, bad_out = 0, bad_edge = 0;
+  for (const SecPt& p : inside) {
+    if (!ComputePolygonSection(u, {{p, {1, 1}, {1.5, 2.2}}}).valid) ++bad_in;
+  }
+  for (const SecPt& p : boundary) {
+    if (!ComputePolygonSection(u, {{p, {1, 1}, {1.5, 2.2}}}).valid) ++bad_edge;
+  }
+  for (const SecPt& p : outside) {
+    const PolygonSectionProps r = ComputePolygonSection(u, {{p, {1, 1}, {1.5, 2.2}}});
+    if (r.valid || r.error.find("outside") == std::string::npos) ++bad_out;
+  }
+  d8test::Check(bad_in == 0, "section: hole vertices inside the U shaped outline (including y equal to a vertex y, and 1e-4 from the notch) are accepted");
+  d8test::Check(bad_edge == 0, "section: hole vertices on the outline (corners, reflex corner, straight and notch edges) are accepted");
+  d8test::Check(bad_out == 0, "section: hole vertices in the notch, beyond the outline, or on the extension of an edge are refused with a message about the outside");
+  // a slanted outline: right triangle (0,0) (10,0) (0,10); the hypotenuse is x + y = 10
+  const std::vector<SecPt> tri = {{0, 0}, {10, 0}, {0, 10}};
+  const SecPt tin[] = {{5, 5}, {2.5, 7.5}, {7.5, 2.5}, {4.99, 5}, {1, 8.9}, {8.9, 1}};
+  const SecPt tout[] = {{5.01, 5}, {5.1, 5.1}, {7.5, 2.51}, {2.51, 7.5}, {10.01, 0}, {0, 10.01}, {-0.01, 5}, {5, -0.01}, {11, -1}, {6, 6}};
+  int tb_in = 0, tb_out = 0;
+  for (const SecPt& p : tin) {
+    if (!ComputePolygonSection(tri, {{p, {1, 1}, {1.5, 2.2}}}).valid) ++tb_in;
+  }
+  for (const SecPt& p : tout) {
+    if (ComputePolygonSection(tri, {{p, {1, 1}, {1.5, 2.2}}}).valid) ++tb_out;
+  }
+  d8test::Check(tb_in == 0 && tb_out == 0, "section: on a slanted hypotenuse (5,5), (2.5,7.5), (7.5,2.5) and points just inside are accepted; points 0.01 beyond it, beyond the corners or on its extension are refused");
+  // a turned square (30 degrees) with a hole vertex at the middle of a turned edge: accepted; 1e-6 further out: refused
+  const double c = std::cos(30.0 * 3.14159265358979323846 / 180.0), sn = std::sin(30.0 * 3.14159265358979323846 / 180.0);
+  std::vector<SecPt> sq;
+  for (const SecPt& q : Rect(0, 0, 10, 10)) sq.push_back({q.x * c - q.y * sn, q.x * sn + q.y * c});
+  const SecPt mid = {(sq[0].x + sq[1].x) / 2, (sq[0].y + sq[1].y) / 2};
+  const SecPt nrm = {sn, -c};  // outward normal of the bottom edge (direction (c, sn) turned clockwise)
+  const SecPt centre = {(sq[0].x + sq[2].x) / 2, (sq[0].y + sq[2].y) / 2};
+  d8test::Check(ComputePolygonSection(sq, {{mid, centre, {centre.x + 0.5, centre.y + 0.2}}}).valid, "section: a hole vertex at the middle of a turned outline edge is accepted");
+  const SecPt out1 = {mid.x + 1e-6 * nrm.x, mid.y + 1e-6 * nrm.y};
+  const SecPt out2 = {mid.x + 1e-3 * nrm.x, mid.y + 1e-3 * nrm.y};
+  d8test::Check(!ComputePolygonSection(sq, {{out1, centre, {centre.x + 0.5, centre.y + 0.2}}}).valid && !ComputePolygonSection(sq, {{out2, centre, {centre.x + 0.5, centre.y + 0.2}}}).valid, "section: a hole vertex 1e-6 or 1e-3 outside the turned edge is refused");
+  // messages of the refusals
+  d8test::Check(ComputePolygonSection({{0, 0}, {1, 0}}, {}).error.find("three") != std::string::npos && ComputePolygonSection({{0, 0}, {1, 0}, {0, 0}}, {}).error.find("three") != std::string::npos, "section: a loop with two distinct vertices (also when written closed) is refused with a message about three vertices");
+  d8test::Check(ComputePolygonSection({{0, 0}, {1, 1}, {2, 2}}, {}).error.find("zero area") != std::string::npos, "section: a collinear outer loop is refused as having zero area");
+  d8test::Check(ComputePolygonSection(Rect(0, 0, 200, 200), {{{50, 50}, {60, 60}}}).error.find("three") != std::string::npos && ComputePolygonSection(Rect(0, 0, 200, 200), {{{50, 50}, {60, 60}, {70, 70}}}).error.find("zero area") != std::string::npos && ComputePolygonSection(Rect(0, 0, 200, 200), {Rect(0, 0, 200, 200)}).error.find("all the material") != std::string::npos, "section: the hole refusals say why (three vertices, zero area, all the material)");
+  // a very small section in metres (0.1 x 0.2): the isotropy test scales with the moments, so a square section of 0.1 m is isotropic and a 0.1 x 0.2 one is not
+  const PolygonSectionProps small_sq = ComputePolygonSection(Rect(0, 0, 0.1, 0.1), {});
+  const PolygonSectionProps small_rc = ComputePolygonSection(Rect(0, 0, 0.1, 0.2), {});
+  d8test::Check(small_sq.valid && small_sq.angle_deg == 0.0 && Rel(small_sq.ix, 0.1 * 0.1 * 0.1 * 0.1 / 12.0) && small_rc.valid && Rel(small_rc.ix, 0.1 * 0.2 * 0.2 * 0.2 / 12.0) && Rel(small_rc.iy, 0.2 * 0.1 * 0.1 * 0.1 / 12.0) && Near(small_rc.angle_deg, 0.0), "section: a 0.1 m square is isotropic (angle 0); a 0.1 x 0.2 m rectangle has Ix = 6.667e-5 and Iy = 1.667e-5 m4");
+  const PolygonSectionProps nearly = ComputePolygonSection(Rect(0, 0, 1.0000001, 1.0), {});
+  d8test::Check(nearly.valid && nearly.i_major > nearly.i_minor && Near(nearly.angle_deg, 90.0, 1e-9), "section: a 1.0000001 x 1 rectangle is already anisotropic: its major axis is the y axis (90 degrees)");
+}
+
+// Tolerance of 'on the outline': 1e-12 of the outline size (the larger of the extents from its first vertex). The U shape (size 10) accepts a probe 1e-12 beyond its east edge and refuses
+// 5e-9 and 1e-9; moved by (1000, 500) the size is still 10 (measured from the first vertex), so the 1e-9 probe is refused there too. A turned very flat anisotropy (a 0.0100001 x 0.01
+// rectangle, relative difference of the moments 1e-5, absolute 1e-14) is not taken for isotropic: its major axis is y (90 degrees).
+D8_EXTRA_TEST(Sq24SectionOutlineToleranceAndTinyAnisotropy) {
+  const std::vector<SecPt> u = {{0, 0}, {10, 0}, {10, 10}, {6, 10}, {6, 4}, {4, 4}, {4, 10}, {0, 10}};
+  std::vector<SecPt> moved;
+  for (const SecPt& q : u) moved.push_back({q.x + 1000.0, q.y + 500.0});
+  auto accepts = [&](const std::vector<SecPt>& outline, double dx, double px, double py) {
+    return ComputePolygonSection(outline, {{{px + dx, py}, {px - 8.0 + dx, py - 2.0}, {px - 8.5 + dx, py - 3.0}}}).valid;
+  };
+  d8test::Check(accepts(u, 1e-12, 10.0, 5.0) && !accepts(u, 5e-9, 10.0, 5.0) && !accepts(u, 1e-9, 10.0, 5.0), "section: a hole vertex 1e-12 beyond the outline is on it; 1e-9 and 5e-9 beyond is outside");
+  d8test::Check(accepts(moved, 1e-12, 1010.0, 505.0) && !accepts(moved, 1e-9, 1010.0, 505.0) && !accepts(moved, 5e-9, 1010.0, 505.0), "section: the same holds when the outline sits at (1000, 500): the size is measured from the first vertex");
+  const PolygonSectionProps f = ComputePolygonSection(Rect(0, 0, 0.0100001, 0.01), {});
+  d8test::Check(f.valid && Near(f.angle_deg, 90.0, 1e-6) && f.i_major > f.i_minor && Rel(f.i_major, 0.01 * 0.0100001 * 0.0100001 * 0.0100001 / 12.0), "section: a 0.0100001 x 0.01 rectangle has its major axis along y (90 degrees), not 'no preferred direction'");
+  const PolygonSectionProps g = ComputePolygonSection(Rect(0, 0, 0.01, 0.0100001), {});
+  d8test::Check(g.valid && Near(g.angle_deg, 0.0, 1e-6) && Rel(g.i_major, 0.01 * 0.0100001 * 0.0100001 * 0.0100001 / 12.0), "section: a 0.01 x 0.0100001 rectangle has its major axis along x");
+}
+
+// Small areas: a 2 x 2 section with a centred 0.5 x 0.5 hole (area 0.25, below 1), counter-clockwise and clockwise: A = 3.75, centroid (1,1), I = (2^4 - 0.5^4)/12 = 1.328125; the hole
+// removes its own 0.25 m2 whichever way it is written. A 0.5 x 0.5 outline written clockwise has area 0.25.
+D8_EXTRA_TEST(Sq24SectionAreasBelowOne) {
+  const PolygonSectionProps a = ComputePolygonSection(Rect(0, 0, 2, 2), {Rect(0.75, 0.75, 1.25, 1.25)});
+  const PolygonSectionProps b = ComputePolygonSection(Rect(0, 0, 2, 2), {Reversed(Rect(0.75, 0.75, 1.25, 1.25))});
+  d8test::Check(a.valid && Rel(a.area, 3.75) && Rel(a.cx, 1.0) && Rel(a.cy, 1.0) && Rel(a.ix, (16.0 - 0.0625) / 12.0) && Rel(a.iy, a.ix), "section: a 0.5 x 0.5 hole in a 2 x 2 square: A 3.75, I = 1.328125");
+  d8test::Check(b.valid && Rel(b.area, 3.75) && Rel(b.ix, a.ix), "section: the same hole written clockwise removes the same area");
+  const PolygonSectionProps c = ComputePolygonSection(Reversed(Rect(0, 0, 0.5, 0.5)), {});
+  d8test::Check(c.valid && Rel(c.area, 0.25) && Rel(c.cx, 0.25) && Rel(c.ix, 0.5 * 0.5 * 0.5 * 0.5 / 12.0), "section: a clockwise 0.5 x 0.5 outline has area 0.25");
 }
 }  // namespace

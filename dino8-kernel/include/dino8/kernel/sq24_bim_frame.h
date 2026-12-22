@@ -50,7 +50,7 @@ struct FrameModel {
 // error names the curve): a curve with fewer than two points, a negative tolerance, or a custom Z that is zero or parallel to an element.
 FrameModel LinesToBeams(const std::vector<BeamCurve>& curves, double merge_tol, int first_id = 0);
 
-// A link between two beams that share no node.
+// A link between two beams that do not touch.
 struct FrameLink {
   int beam_a = 0, beam_b = 0;       // indices into the beam list, beam_a < beam_b
   double ta = 0, tb = 0;            // parameter (0 at node_a, 1 at node_b) of the closest points
@@ -62,8 +62,8 @@ struct LinkOptions {
   double max_link_length = 0;       // longer links are not made; 0 means no limit
   int max_per_beam = 0;             // a beam takes part in at most this many new links; 0 means no limit
 };
-// Pairs of beams that share no node, in order of increasing shortest distance (ties by beam_a, then beam_b),
-// each accepted when both beams still have room under max_per_beam. Shortest distance between two segments: the closed-form
+// Pairs of beams whose shortest distance is above zero (beams that share a node or cross are connected already), in order of increasing shortest distance
+// (ties by beam_a, then beam_b), each accepted when both beams still have room under max_per_beam. Shortest distance between two segments: the closed-form
 // minimum over the two parameters clamped to [0, 1].
 std::vector<FrameLink> ConnectNearbyBeams(const std::vector<FrV3>& nodes, const std::vector<FrameBeam>& beams, const LinkOptions& opt);
 

@@ -89,10 +89,16 @@ D8_EXTRA_TEST(Sq24FrameBeamLocalAxesAndCustomZ) {
   const FrameModel par = LinesToBeams({c1}, 0);
   c1.custom_z = {0, 0, 0};
   const FrameModel zero = LinesToBeams({c1}, 0);
-  d8test::Check(!par.ok && !par.error.empty() && par.beams.empty() && !zero.ok && zero.beams.empty(), "axes: a custom Z parallel to the element, or zero, is refused");
+  d8test::Check(!par.ok && par.error.find("curve 0") != std::string::npos && par.beams.empty() && !zero.ok && zero.error.find("custom Z") != std::string::npos && zero.beams.empty(), "axes: a custom Z parallel to the element, or zero, is refused and the error names the curve");
+  // almost parallel: a relative perpendicular part of 1e-7 is enough (lz = Y), 1e-10 is not
+  c1.custom_z = {1, 1e-7, 0};
+  const FrameModel nearly = LinesToBeams({c1}, 0);
+  c1.custom_z = {1, 1e-10, 0};
+  const FrameModel too_near = LinesToBeams({c1}, 0);
+  d8test::Check(nearly.ok && V(nearly.beams[0].lz, 0, 1, 0, 1e-9) && !too_near.ok, "axes: a custom Z that leaves a perpendicular part of 1e-7 of its length is usable, 1e-10 counts as parallel");
   const FrameModel one = LinesToBeams({Curve({{0, 0, 0}, {1, 0, 0}}, 0, 0, ""), Curve({{0, 0, 0}}, 0, 0, "")}, 0);
   d8test::Check(!one.ok && one.error.find("curve 1") != std::string::npos && one.beams.empty() && one.nodes.empty(), "beams: a curve with one point is refused and the error names curve 1");
-  d8test::Check(!LinesToBeams({Curve({{0, 0, 0}, {1, 0, 0}}, 0, 0, "")}, -0.1).ok, "beams: a negative tolerance is refused");
+  d8test::Check(!LinesToBeams({Curve({{0, 0, 0}, {1, 0, 0}}, 0, 0, "")}, -0.1).ok && LinesToBeams({Curve({{0, 0, 0}, {1, 0, 0}}, 0, 0, "")}, -0.1).error.find("tolerance") != std::string::npos && LinesToBeams({Curve({{0, 0, 0}, {1, 0, 0}}, 0, 0, "")}, 0.0).ok, "beams: a negative tolerance is refused with a message about the tolerance; zero is allowed");
 }
 
 FrameBeam MkBeam(int a, int b) {
@@ -115,9 +121,9 @@ D8_EXTRA_TEST(Sq24FrameConnectNearbyBeams) {
   d8test::Check(all.size() == 4, "links: threshold 5 links four pairs");
   if (all.size() == 4) {
     d8test::Check(all[0].beam_a == 0 && all[0].beam_b == 1 && Near(all[0].length, 2.0) && Near(all[0].ta, 0.4) && Near(all[0].tb, 0.5) && V(all[0].pa, 4, 0, 0) && V(all[0].pb, 4, 0, 2), "links: b0-b1 at distance 2, closest points (4,0,0) and (4,0,2), parameters 0.4 and 0.5");
-    d8test::Check(all[1].beam_a == 0 && all[1].beam_b == 2 && Near(all[1].length, std::sqrt(10.0)) && Near(all[1].ta, 1.0) && Near(all[1].tb, 0.0), "links: b0-b2 joins the end of b0 to the start of b2 (sqrt 10)");
-    d8test::Check(all[2].beam_a == 1 && all[2].beam_b == 3 && Near(all[2].length, std::sqrt(14.0)) && Near(all[2].ta, 0.0) && Near(all[2].tb, 0.0), "links: b1-b3 joins the two start nodes (sqrt 14), after b0-b2 (order of increasing distance)");
-    d8test::Check(all[3].beam_a == 0 && all[3].beam_b == 3 && Near(all[3].length, std::sqrt(17.0)) && Near(all[3].ta, 0.6) && Near(all[3].tb, 0.0) && V(all[3].pa, 6, 0, 0), "links: b0-b3 joins (6,0,0) to the end (6,-4,-1) (sqrt 17)");
+    d8test::Check(all[1].beam_a == 0 && all[1].beam_b == 2 && Near(all[1].length, std::sqrt(10.0)) && Near(all[1].ta, 1.0) && Near(all[1].tb, 0.0) && V(all[1].pa, 10, 0, 0) && V(all[1].pb, 13, 0, 1), "links: b0-b2 joins the end (10,0,0) of b0 to the start (13,0,1) of b2 (sqrt 10)");
+    d8test::Check(all[2].beam_a == 1 && all[2].beam_b == 3 && Near(all[2].length, std::sqrt(14.0)) && Near(all[2].ta, 0.0) && Near(all[2].tb, 0.0) && V(all[2].pa, 4, -3, 2) && V(all[2].pb, 6, -4, -1), "links: b1-b3 joins the two start nodes (4,-3,2) and (6,-4,-1) (sqrt 14), after b0-b2 (order of increasing distance)");
+    d8test::Check(all[3].beam_a == 0 && all[3].beam_b == 3 && Near(all[3].length, std::sqrt(17.0)) && Near(all[3].ta, 0.6) && Near(all[3].tb, 0.0) && V(all[3].pa, 6, 0, 0) && V(all[3].pb, 6, -4, -1), "links: b0-b3 joins (6,0,0) to the start (6,-4,-1) (sqrt 17)");
   }
   // threshold is strict: exactly 2 gives no link for b0-b1; a hair above gives one
   o.threshold = 2.0;
@@ -162,6 +168,139 @@ D8_EXTRA_TEST(Sq24FrameConnectNearbyExclusions) {
   // a single beam, or an empty list, gives nothing
   o.threshold = 5.0;
   d8test::Check(ConnectNearbyBeams(p_nodes, {MkBeam(0, 1)}, o).empty() && ConnectNearbyBeams(p_nodes, {}, o).empty(), "links: fewer than two beams give no links");
+}
+
+
+// Ties and caps. Beams: b0 (0,0,0)-(10,0,0); b1 (5,1,0)-(5,3,0) one above the middle; b2 (5,-1,0)-(5,-3,0) one below; b3 (5,2,5)-(5,2,7) five above b1. Threshold 2: b0-b1 and b0-b2 are both at distance 1 (taken in
+// beam order), b1-b2 is exactly 2 apart (not below the threshold). Chain: three parallel beams of length 4 at y = 0, 1, 2.5: pairs b0-b1 1.0, b1-b2 1.5, b0-b2 2.5 (above the threshold). With one link per beam
+// b0-b1 is made and b1-b2 is blocked because b1 is used up (the second beam of the pair); without a cap both are made.
+D8_EXTRA_TEST(Sq24FrameConnectNearbyTiesAndCaps) {
+  LinkOptions o;
+  o.threshold = 2.0;
+  const std::vector<FrV3> nodes = {{0, 0, 0}, {10, 0, 0}, {5, 1, 0}, {5, 3, 0}, {5, -1, 0}, {5, -3, 0}, {5, 2, 5}, {5, 2, 7}};
+  const std::vector<FrameBeam> beams = {MkBeam(0, 1), MkBeam(2, 3), MkBeam(4, 5), MkBeam(6, 7)};
+  const std::vector<FrameLink> tie = ConnectNearbyBeams(nodes, beams, o);
+  d8test::Check(tie.size() == 2 && tie[0].beam_a == 0 && tie[0].beam_b == 1 && tie[1].beam_a == 0 && tie[1].beam_b == 2 && Near(tie[0].length, 1.0) && Near(tie[1].length, 1.0), "links: two equal distances come out in beam order (0-1 before 0-2)");
+  o.max_per_beam = 1;
+  const std::vector<FrameLink> one = ConnectNearbyBeams(nodes, beams, o);
+  d8test::Check(one.size() == 1 && one[0].beam_b == 1, "links: with one link per beam the first of two equal pairs wins and the other is blocked by beam 0");
+  // the cap holds for either beam of a pair
+  const std::vector<FrV3> n3 = {{0, 0, 0}, {4, 0, 0}, {0, 1, 0}, {4, 1, 0}, {0, 2.5, 0}, {4, 2.5, 0}};
+  const std::vector<FrameBeam> chain = {MkBeam(0, 1), MkBeam(2, 3), MkBeam(4, 5)};
+  o.threshold = 2.0;
+  o.max_per_beam = 1;
+  const std::vector<FrameLink> c1 = ConnectNearbyBeams(n3, chain, o);
+  d8test::Check(c1.size() == 1 && c1[0].beam_a == 0 && c1[0].beam_b == 1 && Near(c1[0].length, 1.0), "links: with one link per beam b0-b1 (1.0) is made and b1-b2 (1.5) is blocked because b1 is used up");
+  // the saturated beam is the second of the pair: beams at y = 0 (b0), 2.5 (b1) and 1 (b2): b0-b2 1.0 is made first, b1-b2 1.5 has a free b1 but b2 is used up
+  const std::vector<FrV3> n6 = {{0, 0, 0}, {4, 0, 0}, {0, 2.5, 0}, {4, 2.5, 0}, {0, 1, 0}, {4, 1, 0}};
+  const std::vector<FrameLink> c2 = ConnectNearbyBeams(n6, {MkBeam(0, 1), MkBeam(2, 3), MkBeam(4, 5)}, o);
+  d8test::Check(c2.size() == 1 && c2[0].beam_a == 0 && c2[0].beam_b == 2 && Near(c2[0].length, 1.0), "links: when the second beam of the pair is used up the pair is blocked although the first beam is free");
+  // a blocked pair does not stop the later ones: add b3 (0,10,0)-(4,10,0) and b4 (0,11.8,0)-(4,11.8,0) 1.8 apart (longer than the blocked pair 1.5): it is still linked
+  const std::vector<FrV3> n7 = {{0, 0, 0}, {4, 0, 0}, {0, 1, 0}, {4, 1, 0}, {0, 2.5, 0}, {4, 2.5, 0}, {0, 10, 0}, {4, 10, 0}, {0, 11.8, 0}, {4, 11.8, 0}};
+  const std::vector<FrameLink> c3 = ConnectNearbyBeams(n7, {MkBeam(0, 1), MkBeam(2, 3), MkBeam(4, 5), MkBeam(6, 7), MkBeam(8, 9)}, o);
+  d8test::Check(c3.size() == 2 && c3[0].beam_a == 0 && c3[0].beam_b == 1 && c3[1].beam_a == 3 && c3[1].beam_b == 4 && Near(c3[1].length, 1.8), "links: a pair blocked by the cap does not stop later pairs (b3-b4 at 1.8 is still made)");
+  o.max_per_beam = 0;
+  const std::vector<FrameLink> c0 = ConnectNearbyBeams(n3, chain, o);
+  d8test::Check(c0.size() == 2 && c0[0].beam_a == 0 && c0[0].beam_b == 1 && Near(c0[0].length, 1.0) && c0[1].beam_a == 1 && c0[1].beam_b == 2 && Near(c0[1].length, 1.5), "links: without a cap both b0-b1 (1.0) and b1-b2 (1.5) are made; b0-b2 (2.5) is above the threshold");
+}
+
+// Shared nodes in every combination: two beams that share their start nodes, start-end, end-start and end-end are never linked even though another pair is close.
+D8_EXTRA_TEST(Sq24FrameConnectNearbySharedNodeCombinations) {
+  LinkOptions o;
+  o.threshold = 10.0;
+  const std::vector<FrV3> nodes = {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}};
+  d8test::Check(ConnectNearbyBeams(nodes, {MkBeam(0, 1), MkBeam(0, 2)}, o).empty(), "links: start-start shared node");
+  d8test::Check(ConnectNearbyBeams(nodes, {MkBeam(0, 1), MkBeam(2, 0)}, o).empty(), "links: start-end shared node");
+  d8test::Check(ConnectNearbyBeams(nodes, {MkBeam(1, 0), MkBeam(0, 2)}, o).empty(), "links: end-start shared node");
+  d8test::Check(ConnectNearbyBeams(nodes, {MkBeam(1, 0), MkBeam(2, 0)}, o).empty(), "links: end-end shared node");
+  // a skipped (connected) pair does not stop the search: b0 (0,0,0)-(1,0,0) and b1 (1,0,0)-(1,1,0) share a node, b2 (0,0.5,5)-(1,0.5,5) is sqrt(25.25) = 5.0249 above b0
+  const std::vector<FrV3> n5 = {{0, 0, 0}, {1, 0, 0}, {1, 1, 0}, {0, 0.5, 5}, {1, 0.5, 5}};
+  const std::vector<FrameLink> after = ConnectNearbyBeams(n5, {MkBeam(0, 1), MkBeam(1, 2), MkBeam(3, 4)}, o);
+  d8test::Check(after.size() == 2 && after[0].beam_a == 1 && after[0].beam_b == 2 && Near(after[0].length, 5.0) && after[1].beam_a == 0 && after[1].beam_b == 2 && Near(after[1].length, std::sqrt(25.25)), "links: the connected pair b0-b1 is skipped and the later pairs b1-b2 (5.0, from (1,0.5,0) up) and b0-b2 (5.025) are still found");
+  const std::vector<FrV3> n4 = {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 5}, {0, 1, 5}};
+  d8test::Check(ConnectNearbyBeams(n4, {MkBeam(0, 1), MkBeam(3, 4)}, o).size() == 1 && ConnectNearbyBeams(n4, {MkBeam(0, 1), MkBeam(3, 4)}, o)[0].length == 5.0, "links: beams with no shared node 5 apart in z are linked at length 5");
+}
+
+
+// Which half of a collapsed quad survives, and which coincidences collapse a triangle. Points A (0,0,0), B (1,0,0), C (1,1,0), D (0,1,0) and A', B', C' within 1e-4 of A, B, C.
+// Quad (A, A', C, D): first half (A A' C) collapses, second half (A C D) = nodes (0, 2, 3) stays. Quad (A, B, B', D): the first half (A B B') collapses (B = B'), the second (A B' D) = (0, 1, 3) stays.
+// Quad (A, B, A', D): v0 = v2 collapses both halves (A B A' and A A' D): dropped_faces 1. Triangles (A, A', C), (A, B, B'), (A, B, A') are each dropped.
+D8_EXTRA_TEST(Sq24FrameMeshToShellsCollapseKinds) {
+  const std::vector<FrV3> vs = {{0, 0, 0}, {1, 0, 0}, {1, 1, 0}, {0, 1, 0}, {0.0001, 0, 0}, {1.0001, 0, 0}, {1, 1.0001, 0}};
+  auto face = [](std::vector<int> v) {
+    ShellFace f;
+    f.v = std::move(v);
+    return f;
+  };
+  const ShellModel q1 = MeshToShells(vs, {face({0, 4, 2, 3})}, {}, 1e-3, false);
+  d8test::Check(q1.ok && q1.elements.size() == 1 && q1.dropped_faces == 0 && q1.elements[0].n0 == 0 && q1.elements[0].n1 == 2 && q1.elements[0].n2 == 3, "shells: quad (A A' C D): the first half collapses, (A C D) = nodes (0, 2, 3) stays");
+  const ShellModel q2 = MeshToShells(vs, {face({0, 1, 5, 3})}, {}, 1e-3, false);
+  d8test::Check(q2.ok && q2.elements.size() == 1 && q2.elements[0].n0 == 0 && q2.elements[0].n1 == 1 && q2.elements[0].n2 == 3, "shells: quad (A B B' D): the first half collapses, (A B D) = nodes (0, 1, 3) stays");
+  const ShellModel q3 = MeshToShells(vs, {face({0, 1, 4, 3})}, {}, 1e-3, false);
+  d8test::Check(q3.ok && q3.elements.empty() && q3.dropped_faces == 1, "shells: quad (A B A' D) with v0 = v2 loses both halves and counts as one dropped face");
+  const ShellModel t1 = MeshToShells(vs, {face({0, 4, 2})}, {}, 1e-3, false);
+  const ShellModel t2 = MeshToShells(vs, {face({0, 1, 5})}, {}, 1e-3, false);
+  const ShellModel t3 = MeshToShells(vs, {face({0, 1, 4})}, {}, 1e-3, false);
+  const ShellModel t4 = MeshToShells(vs, {face({0, 1, 2})}, {}, 1e-3, false);
+  d8test::Check(t1.elements.empty() && t1.dropped_faces == 1 && t2.elements.empty() && t2.dropped_faces == 1 && t3.elements.empty() && t3.dropped_faces == 1 && t4.elements.size() == 1 && t4.dropped_faces == 0, "shells: a triangle with v0 = v1, v1 = v2 or v0 = v2 is dropped; a proper one stays");
+  // a dropped face does not stop the following faces
+  const ShellModel mixed = MeshToShells(vs, {face({0, 4, 2}), face({0, 1, 2}), face({0, 1, 4}), face({0, 2, 3})}, {}, 1e-3, false);
+  d8test::Check(mixed.ok && mixed.elements.size() == 2 && mixed.dropped_faces == 2 && mixed.elements[0].face == 1 && mixed.elements[1].face == 3, "shells: dropped faces do not stop later faces from being converted");
+}
+
+// Closest points of two segments against a brute-force reference written here: nested ternary search over (s, t) in [0,1]^2 of the distance between the points, which is convex
+// in (s, t), on 120 pairs of random segments (a fixed linear congruential sequence). Length, closest points and parameters must agree; the points must lie on the segments.
+double Dist2(const FrV3& a0, const FrV3& a1, const FrV3& b0, const FrV3& b1, double s, double t) {
+  const double px = a0.x + s * (a1.x - a0.x) - b0.x - t * (b1.x - b0.x), py = a0.y + s * (a1.y - a0.y) - b0.y - t * (b1.y - b0.y), pz = a0.z + s * (a1.z - a0.z) - b0.z - t * (b1.z - b0.z);
+  return px * px + py * py + pz * pz;
+}
+double BestT(const FrV3& a0, const FrV3& a1, const FrV3& b0, const FrV3& b1, double s, double& t_out) {
+  double lo = 0, hi = 1;
+  for (int i = 0; i < 100; ++i) {
+    const double m1 = lo + (hi - lo) / 3, m2 = hi - (hi - lo) / 3;
+    if (Dist2(a0, a1, b0, b1, s, m1) < Dist2(a0, a1, b0, b1, s, m2)) hi = m2;
+    else lo = m1;
+  }
+  t_out = (lo + hi) / 2;
+  return Dist2(a0, a1, b0, b1, s, t_out);
+}
+D8_EXTRA_TEST(Sq24FrameConnectNearbyAgainstBruteForce) {
+  unsigned long long state = 12345;
+  auto rnd = [&]() {
+    state = state * 6364136223846793005ULL + 1442695040888963407ULL;
+    return static_cast<double>((state >> 33) & 0xFFFFF) / static_cast<double>(0xFFFFF) * 10.0 - 5.0;
+  };
+  int bad_len = 0, bad_param = 0, bad_point = 0, clamped = 0, made = 0;
+  for (int k = 0; k < 120; ++k) {
+    const std::vector<FrV3> nodes = {{rnd(), rnd(), rnd()}, {rnd(), rnd(), rnd()}, {rnd(), rnd(), rnd()}, {rnd(), rnd(), rnd()}};
+    LinkOptions o;
+    o.threshold = 1e9;
+    const std::vector<FrameLink> r = ConnectNearbyBeams(nodes, {MkBeam(0, 1), MkBeam(2, 3)}, o);
+    if (r.size() != 1) {
+      ++bad_len;
+      continue;
+    }
+    ++made;
+    double lo = 0, hi = 1;
+    for (int i = 0; i < 100; ++i) {
+      double t1 = 0, t2 = 0;
+      const double m1 = lo + (hi - lo) / 3, m2 = hi - (hi - lo) / 3;
+      if (BestT(nodes[0], nodes[1], nodes[2], nodes[3], m1, t1) < BestT(nodes[0], nodes[1], nodes[2], nodes[3], m2, t2)) hi = m2;
+      else lo = m1;
+    }
+    const double s = (lo + hi) / 2;
+    double t = 0;
+    const double d2 = BestT(nodes[0], nodes[1], nodes[2], nodes[3], s, t);
+    if (!Near(r[0].length, std::sqrt(d2), 1e-7)) ++bad_len;
+    if (!Near(r[0].ta, s, 1e-5) || !Near(r[0].tb, t, 1e-5)) ++bad_param;
+    const FrV3 pa = {nodes[0].x + r[0].ta * (nodes[1].x - nodes[0].x), nodes[0].y + r[0].ta * (nodes[1].y - nodes[0].y), nodes[0].z + r[0].ta * (nodes[1].z - nodes[0].z)};
+    const FrV3 pb = {nodes[2].x + r[0].tb * (nodes[3].x - nodes[2].x), nodes[2].y + r[0].tb * (nodes[3].y - nodes[2].y), nodes[2].z + r[0].tb * (nodes[3].z - nodes[2].z)};
+    if (!V(r[0].pa, pa.x, pa.y, pa.z, 1e-9) || !V(r[0].pb, pb.x, pb.y, pb.z, 1e-9) || !Near(std::hypot(pa.x - pb.x, pa.y - pb.y, pa.z - pb.z), r[0].length, 1e-9)) ++bad_point;
+    if (r[0].ta == 0.0 || r[0].ta == 1.0 || r[0].tb == 0.0 || r[0].tb == 1.0) ++clamped;
+  }
+  d8test::Check(made == 120 && bad_len == 0, "links: the shortest distance of 120 random segment pairs equals the brute-force minimum (1e-7)");
+  d8test::Check(bad_param == 0 && bad_point == 0, "links: closest-point parameters (1e-5) and positions agree with the brute-force reference and with each other");
+  d8test::Check(clamped > 20, "links: the random pairs include many with a clamped parameter (an end point is the closest point)");
 }
 
 // D8-GH-KARAMBA-5703. A 2 x 2 grid of unit quads written as four separate quads of four vertices each (16 vertices), cell order (0,0) (1,0) (0,1)
@@ -230,11 +369,16 @@ D8_EXTRA_TEST(Sq24FrameMeshToShellsCollapseAndRefusals) {
   bad.v = {0, 1, 7};
   ShellFace neg;
   neg.v = {0, -1, 2};
+  ShellFace atend;
+  atend.v = {0, 1, 2};
+  atend.patch = 2;
   ShellFace badpatch;
   badpatch.v = {0, 1, 2};
   badpatch.patch = -1;
-  d8test::Check(!MeshToShells(vs, {two}, patches, 0, false).ok && !MeshToShells(vs, {five}, patches, 0, false).ok, "shells: a face with 2 or 5 vertices is refused");
-  d8test::Check(!MeshToShells(vs, {bad}, patches, 0, false).ok && !MeshToShells(vs, {neg}, patches, 0, false).ok && !MeshToShells(vs, {badpatch}, patches, 0, false).ok && !MeshToShells(vs, {tri}, patches, -1, false).ok, "shells: a vertex index out of range, a negative patch id and a negative tolerance are refused");
+  const ShellModel at = MeshToShells(vs, {atend}, patches, 0, false);
+  d8test::Check(at.ok && at.elements.size() == 1 && at.elements[0].cross_section == -1 && at.elements[0].material == -1 && at.elements[0].patch == 2, "shells: a patch id equal to the table size is outside it (-1, -1)");
+  d8test::Check(!MeshToShells(vs, {two}, patches, 0, false).ok && !MeshToShells(vs, {five}, patches, 0, false).ok && MeshToShells(vs, {two}, patches, 0, false).error.find("face 0") != std::string::npos && MeshToShells(vs, {five}, patches, 0, false).error.find("triangle nor a quad") != std::string::npos, "shells: a face with 2 or 5 vertices is refused with a message naming the face");
+  d8test::Check(!MeshToShells(vs, {bad}, patches, 0, false).ok && !MeshToShells(vs, {neg}, patches, 0, false).ok && !MeshToShells(vs, {badpatch}, patches, 0, false).ok && !MeshToShells(vs, {tri}, patches, -1, false).ok && MeshToShells(vs, {bad}, patches, 0, false).error.find("out of range") != std::string::npos && MeshToShells(vs, {badpatch}, patches, 0, false).error.find("patch") != std::string::npos && MeshToShells(vs, {tri}, patches, -1, false).error.find("tolerance") != std::string::npos, "shells: a vertex index out of range, a negative patch id and a negative tolerance are refused, each with its own message");
   d8test::Check(MeshToShells(vs, {tri}, patches, 0, false).ok && MeshToShells(vs, {}, patches, 0, false).ok && MeshToShells(vs, {}, patches, 0, false).elements.empty(), "shells: a valid triangle and an empty face list are accepted");
 }
 }  // namespace
