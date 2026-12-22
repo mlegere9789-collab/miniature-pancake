@@ -5,20 +5,21 @@
   "extra::Sq24WindAtmosphericInlet",
   "extra::Sq24WindSectorStatistics",
   "extra::Sq24WindWeibullFit",
-  "extra::Sq24WindGuardsAndDirectionWrap"
+  "extra::Sq24WindGuardsAndDirectionWrap",
+  "extra::Sq24WindRefusalMessages"
  ],
  "control": null,
  "lines": [],
  "files": [
   "dino8-kernel/src/sq24_bim_wind.cpp"
  ],
- "commit": "52376af9532868da4acfb1e3c7487f9e397a837a",
+ "commit": "de543af905afb25866acbd22d0d9b07877c8e196",
  "seed": "1",
- "executed_line_count": 139,
- "candidate_mutants": 364,
+ "executed_line_count": 137,
+ "candidate_mutants": 356,
  "baseline": {
   "extra::Sq24WindEn1991FacadeOpening": {
-   "seconds": 0.02,
+   "seconds": 0.01,
    "checks_ok": 19,
    "status": "survived",
    "first_fail": null,
@@ -27,7 +28,7 @@
    ]
   },
   "extra::Sq24WindAtmosphericInlet": {
-   "seconds": 0.02,
+   "seconds": 0.01,
    "checks_ok": 11,
    "status": "survived",
    "first_fail": null,
@@ -45,7 +46,7 @@
    ]
   },
   "extra::Sq24WindWeibullFit": {
-   "seconds": 0.14,
+   "seconds": 0.1,
    "checks_ok": 5,
    "status": "survived",
    "first_fail": null,
@@ -54,40 +55,40 @@
    ]
   },
   "extra::Sq24WindGuardsAndDirectionWrap": {
-   "seconds": 0.02,
+   "seconds": 0.01,
    "checks_ok": 7,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::Sq24WindGuardsAndDirectionWrap"
    ]
+  },
+  "extra::Sq24WindRefusalMessages": {
+   "seconds": 0.01,
+   "checks_ok": 5,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq24WindRefusalMessages"
+   ]
   }
  },
- "mutants_tried": 101,
- "killed": 88,
- "survived": 12,
+ "mutants_tried": 81,
+ "killed": 76,
+ "survived": 4,
  "compile_failed": 1,
  "timeout_killed": 0,
- "crash_killed": 9,
- "kill_rate": 0.88,
+ "crash_killed": 6,
+ "kill_rate": 0.95,
  "survivors": [
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 54,
-   "function": "dino8::kernel::FacadeOpeningWindLoad(double, int, double, double, double, double, double, double)",
-   "original": "  if (!TerrainCategoryParams(cat, z0, zmin)) return r;",
-   "mutated": "  if (!TerrainCategoryParams(cat, z0, zmin)) return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}"
-  },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
    "line": 115,
    "function": "dino8::kernel::FitWeibull(std::vector<double, std::allocator<double> > const&, double&, double&)::{lambda(double)#1}::operator()(double) const",
-   "original": "      const double w = std::exp(kk * (std::log(x) - scale));",
-   "mutated": "      const double w = std::exp(kk * (std::log(x) + scale));",
+   "original": "      const double w = std::pow(x / top, kk);",
+   "mutated": "      const double w = std::pow(x * top, kk);",
    "operator": "arith",
-   "desc": "- -> +"
+   "desc": "/ -> *"
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -115,69 +116,6 @@
    "mutated": "    if (score(mid) <= 0) lo = mid;",
    "operator": "relational",
    "desc": "< -> <="
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 137,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "original": "    st.error = \"sector count, bin width and bin count must be positive\";",
-   "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 138,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "original": "    return st;",
-   "mutated": "    return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 150,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "original": "      st.error = \"a sample has a non-finite or negative value\";",
-   "mutated": "      ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 151,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "original": "      st.sectors.clear();",
-   "mutated": "      ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 152,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "original": "      return st;",
-   "mutated": "      return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 165,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "original": "    if (bin > n_bins - 1) bin = n_bins - 1;",
-   "mutated": "    if (bin >= n_bins - 1) bin = n_bins - 1;",
-   "operator": "relational",
-   "desc": "> -> >="
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 170,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "original": "    st.sectors.clear();",
-   "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
   }
  ],
  "kills": [
@@ -473,10 +411,10 @@
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
    "line": 64,
    "function": "dino8::kernel::FacadeOpeningWindLoad(double, int, double, double, double, double, double, double)",
-   "original": "  r.ok = !std::isnan(r.flow);",
-   "mutated": "  ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
+   "original": "  r.ok = known && !std::isnan(r.flow);",
+   "mutated": "  r.ok = known && std::isnan(r.flow);",
+   "operator": "negation",
+   "desc": "remove !",
    "tag": "check",
    "first_failing_check": "FAILED: wind: the facade chain gives vb 26, cr 1.00668, vm 26.1737, Iv 0.18874, qp 993.84",
    "killed_by": "extra::Sq24WindEn1991FacadeOpening"
@@ -711,18 +649,6 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 100,
-   "function": "dino8::kernel::FitWeibull(std::vector<double, std::allocator<double> > const&, double&, double&)",
-   "original": "  if (n < 2) return false;",
-   "mutated": "  if (n > 2) return false;",
-   "operator": "relational",
-   "desc": "< -> >",
-   "tag": "check",
-   "first_failing_check": "FAILED: wind sectors: the north Weibull fit solves the likelihood equations (k 2.36657, c 3.96689)",
-   "killed_by": "extra::Sq24WindSectorStatistics"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
    "line": 101,
    "function": "dino8::kernel::FitWeibull(std::vector<double, std::allocator<double> > const&, double&, double&)",
    "original": "  double mean_ln = 0;",
@@ -843,18 +769,6 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 123,
-   "function": "dino8::kernel::FitWeibull(std::vector<double, std::allocator<double> > const&, double&, double&)",
-   "original": "    const double mid = 0.5 * (lo + hi);",
-   "mutated": "    const double mid = 0.5 * (lo - hi);",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "tag": "check",
-   "first_failing_check": "FAILED: wind sectors: the north Weibull fit solves the likelihood equations (k 2.36657, c 3.96689)",
-   "killed_by": "extra::Sq24WindSectorStatistics"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
    "line": 127,
    "function": "dino8::kernel::FitWeibull(std::vector<double, std::allocator<double> > const&, double&, double&)",
    "original": "  k = 0.5 * (lo + hi);",
@@ -939,30 +853,6 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 142,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "original": "  st.sectors.resize(static_cast<size_t>(n_sectors));",
-   "mutated": "  ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
-   "killed_by": "extra::Sq24WindSectorStatistics"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 144,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "original": "    st.sectors[static_cast<size_t>(i)].index = i;",
-   "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "check",
-   "first_failing_check": "FAILED: wind sectors: counts 5 / 4 / 3 / 3, probabilities of 17, means 3.5 / 4 / 7.667 / 4.667 and the histograms (boundaries at 45 and 315 degrees lower-inclusive, -10 degrees is north, 495 is 135 = south, speeds of 6 and above in the last bin)",
-   "killed_by": "extra::Sq24WindSectorStatistics"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
    "line": 145,
    "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
    "original": "    st.sectors[static_cast<size_t>(i)].centre_deg = i * width;",
@@ -971,18 +861,6 @@
    "desc": "* -> /",
    "tag": "check",
    "first_failing_check": "FAILED: wind sectors: counts 5 / 4 / 3 / 3, probabilities of 17, means 3.5 / 4 / 7.667 / 4.667 and the histograms (boundaries at 45 and 315 degrees lower-inclusive, -10 degrees is north, 495 is 135 = south, speeds of 6 and above in the last bin)",
-   "killed_by": "extra::Sq24WindSectorStatistics"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 146,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "original": "    st.sectors[static_cast<size_t>(i)].histogram.assign(static_cast<size_t>(n_bins), 0);",
-   "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
    "killed_by": "extra::Sq24WindSectorStatistics"
   },
   {
@@ -999,27 +877,27 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 154,
+   "line": 150,
    "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "original": "    if (!months.empty() && std::find(months.begin(), months.end(), s.month) == months.end()) continue;",
-   "mutated": "    if (!months.empty() || std::find(months.begin(), months.end(), s.month) == months.end()) continue;",
-   "operator": "logical",
-   "desc": "&& -> ||",
-   "tag": "check",
-   "first_failing_check": "FAILED: wind sectors: 17 samples, 2 calm (11.7647 percent), four sectors",
-   "killed_by": "extra::Sq24WindSectorStatistics"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 155,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "original": "    ++st.total;",
-   "mutated": "    ;",
+   "original": "      st.error = \"a sample has a non-finite or negative value\";",
+   "mutated": "      ;",
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: wind sectors: 17 samples, 2 calm (11.7647 percent), four sectors",
-   "killed_by": "extra::Sq24WindSectorStatistics"
+   "first_failing_check": "FAILED: wind sectors: each refusal has its message and leaves no sectors; a valid run has no message",
+   "killed_by": "extra::Sq24WindRefusalMessages"
+  },
+  {
+   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
+   "line": 151,
+   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
+   "original": "      st.sectors.clear();",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: wind sectors: each refusal has its message and leaves no sectors; a valid run has no message",
+   "killed_by": "extra::Sq24WindRefusalMessages"
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1059,93 +937,33 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 160,
+   "line": 164,
    "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "original": "    const double d = s.direction - 360.0 * std::floor(s.direction / 360.0);  // 0 <= d < 360",
-   "mutated": "    const double d = s.direction - 360.0 * std::floor(s.direction / -360.0);  // 0 <= d < 360",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 360.0",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
-   "killed_by": "extra::Sq24WindGuardsAndDirectionWrap"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 161,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "original": "    int idx = static_cast<int>(std::floor((d + width / 2.0) / width)) % n_sectors;",
-   "mutated": "    int idx = static_cast<int>(std::floor((d + width * 2.0) / width)) % n_sectors;",
-   "operator": "arith",
-   "desc": "/ -> *",
+   "original": "    ++sec.histogram[static_cast<size_t>(std::min(static_cast<int>(std::floor(s.speed / bin_width)), n_bins - 1))];",
+   "mutated": "    ++sec.histogram[static_cast<size_t>(std::min(static_cast<int>(std::floor(s.speed / bin_width)), n_bins - 2))];",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
    "tag": "check",
    "first_failing_check": "FAILED: wind sectors: counts 5 / 4 / 3 / 3, probabilities of 17, means 3.5 / 4 / 7.667 / 4.667 and the histograms (boundaries at 45 and 315 degrees lower-inclusive, -10 degrees is north, 495 is 135 = south, speeds of 6 and above in the last bin)",
    "killed_by": "extra::Sq24WindSectorStatistics"
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 162,
+   "line": 167,
    "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "original": "    speeds[static_cast<size_t>(idx)].push_back(s.speed);",
+   "original": "    st.error = \"no sample in the selected months\";",
    "mutated": "    ;",
    "operator": "delete-statement",
    "desc": "delete statement",
-   "tag": "check",
-   "first_failing_check": "FAILED: wind sectors: counts 5 / 4 / 3 / 3, probabilities of 17, means 3.5 / 4 / 7.667 / 4.667 and the histograms (boundaries at 45 and 315 degrees lower-inclusive, -10 degrees is north, 495 is 135 = south, speeds of 6 and above in the last bin)",
-   "killed_by": "extra::Sq24WindSectorStatistics"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 164,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "original": "    int bin = static_cast<int>(std::floor(s.speed / bin_width));",
-   "mutated": "    int bin = static_cast<int>(std::floor(s.speed * bin_width));",
-   "operator": "arith",
-   "desc": "/ -> *",
-   "tag": "check",
-   "first_failing_check": "FAILED: wind sectors: counts 5 / 4 / 3 / 3, probabilities of 17, means 3.5 / 4 / 7.667 / 4.667 and the histograms (boundaries at 45 and 315 degrees lower-inclusive, -10 degrees is north, 495 is 135 = south, speeds of 6 and above in the last bin)",
-   "killed_by": "extra::Sq24WindSectorStatistics"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 168,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "original": "  if (st.total == 0) {",
-   "mutated": "  if (st.total != 0) {",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "tag": "check",
-   "first_failing_check": "FAILED: wind sectors: 17 samples, 2 calm (11.7647 percent), four sectors",
-   "killed_by": "extra::Sq24WindSectorStatistics"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 171,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "original": "    return st;",
-   "mutated": "    return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
    "tag": "check",
    "first_failing_check": "FAILED: wind seasons: a month with no sample is refused",
    "killed_by": "extra::Sq24WindSectorStatistics"
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 173,
+   "line": 176,
    "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "original": "  st.calm_percent = 100.0 * st.calm / st.total;",
-   "mutated": "  st.calm_percent = 100.0 * st.calm * st.total;",
-   "operator": "arith",
-   "desc": "/ -> *",
-   "tag": "check",
-   "first_failing_check": "FAILED: wind sectors: 17 samples, 2 calm (11.7647 percent), four sectors",
-   "killed_by": "extra::Sq24WindSectorStatistics"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 177,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "original": "    sec.count = static_cast<int>(v.size());",
+   "original": "    sec.probability_percent = 100.0 * sec.count / st.total;",
    "mutated": "    ;",
    "operator": "delete-statement",
    "desc": "delete statement",
@@ -1155,19 +973,7 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 178,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "original": "    sec.probability_percent = 100.0 * sec.count / st.total;",
-   "mutated": "    sec.probability_percent = -100.0 * sec.count / st.total;",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 100.0",
-   "tag": "check",
-   "first_failing_check": "FAILED: wind sectors: counts 5 / 4 / 3 / 3, probabilities of 17, means 3.5 / 4 / 7.667 / 4.667 and the histograms (boundaries at 45 and 315 degrees lower-inclusive, -10 degrees is north, 495 is 135 = south, speeds of 6 and above in the last bin)",
-   "killed_by": "extra::Sq24WindSectorStatistics"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 179,
+   "line": 177,
    "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
    "original": "    if (sec.count > 0) {",
    "mutated": "    if (sec.count < 0) {",
@@ -1179,7 +985,7 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 180,
+   "line": 178,
    "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
    "original": "      double sum = 0;",
    "mutated": "      double sum = 1;",
@@ -1191,7 +997,7 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 182,
+   "line": 180,
    "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
    "original": "      sec.mean_speed = sum / sec.count;",
    "mutated": "      ;",
@@ -1203,7 +1009,7 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 184,
+   "line": 182,
    "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
    "original": "    sec.weibull_ok = FitWeibull(v, sec.weibull_k, sec.weibull_c);",
    "mutated": "    ;",
@@ -1215,26 +1021,14 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 186,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "original": "  st.ok = true;",
-   "mutated": "  ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "check",
-   "first_failing_check": "FAILED: wind sectors: 17 samples, 2 calm (11.7647 percent), four sectors",
-   "killed_by": "extra::Sq24WindSectorStatistics"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 181,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "original": "      for (double x : v) sum += x;",
-   "mutated": "      for (double x : v) sum -= x;",
+   "line": 123,
+   "function": "dino8::kernel::FitWeibull(std::vector<double, std::allocator<double> > const&, double&, double&)",
+   "original": "    const double mid = 0.5 * (lo + hi);",
+   "mutated": "    const double mid = 0.5 * (lo - hi);",
    "operator": "arith",
-   "desc": "+= -> -=",
+   "desc": "+ -> -",
    "tag": "check",
-   "first_failing_check": "FAILED: wind sectors: counts 5 / 4 / 3 / 3, probabilities of 17, means 3.5 / 4 / 7.667 / 4.667 and the histograms (boundaries at 45 and 315 degrees lower-inclusive, -10 degrees is north, 495 is 135 = south, speeds of 6 and above in the last bin)",
+   "first_failing_check": "FAILED: wind sectors: the north Weibull fit solves the likelihood equations (k 2.36657, c 3.96689)",
    "killed_by": "extra::Sq24WindSectorStatistics"
   }
  ],
@@ -1250,13 +1044,13 @@
  ],
  "by_operator": {
   "literal-int": {
-   "killed": 6,
+   "killed": 7,
    "survived": 0,
    "compile_failed": 0
   },
   "delete-statement": {
-   "killed": 25,
-   "survived": 4,
+   "killed": 21,
+   "survived": 0,
    "compile_failed": 0
   },
   "bool-literal": {
@@ -1265,33 +1059,33 @@
    "compile_failed": 0
   },
   "unary-minus": {
-   "killed": 7,
+   "killed": 5,
    "survived": 1,
    "compile_failed": 0
   },
   "logical": {
-   "killed": 4,
+   "killed": 3,
    "survived": 0,
    "compile_failed": 0
   },
   "arith": {
-   "killed": 26,
+   "killed": 22,
    "survived": 1,
    "compile_failed": 0
   },
   "negation": {
-   "killed": 4,
+   "killed": 5,
    "survived": 0,
    "compile_failed": 0
   },
   "return-default": {
-   "killed": 4,
-   "survived": 3,
+   "killed": 3,
+   "survived": 0,
    "compile_failed": 1
   },
   "relational": {
-   "killed": 4,
-   "survived": 2,
+   "killed": 2,
+   "survived": 1,
    "compile_failed": 0
   },
   "loop-bound": {
@@ -1358,7 +1152,7 @@
   },
   "dino8-kernel/src/sq24_bim_wind.cpp :: dino8::kernel::FacadeOpeningWindLoad(double, int, double, double, double, double, double, double)": {
    "killed": 11,
-   "survived": 1,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/src/sq24_bim_wind.cpp :: dino8::kernel::AdjustSpeedToTerrain(double, double, int, double, int)": {
@@ -1372,7 +1166,7 @@
    "compile_failed": 0
   },
   "dino8-kernel/src/sq24_bim_wind.cpp :: dino8::kernel::FitWeibull(std::vector<double, std::allocator<double> > const&, double&, double&)": {
-   "killed": 14,
+   "killed": 13,
    "survived": 3,
    "compile_failed": 0
   },
@@ -1382,22 +1176,22 @@
    "compile_failed": 1
   },
   "dino8-kernel/src/sq24_bim_wind.cpp :: dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)": {
-   "killed": 27,
-   "survived": 7,
+   "killed": 16,
+   "survived": 0,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 548.1,
-  "per_mutant_wall": 5.4,
-  "per_mutant_worker_mean": 5.4,
-  "build_mean": 5.3,
+  "wall_total": 461.9,
+  "per_mutant_wall": 5.7,
+  "per_mutant_worker_mean": 5.7,
+  "build_mean": 5.6,
   "test_mean": 0.1,
   "baseline_tests": 0.2,
   "jobs": 1
  },
  "jobs": 1,
- "max": 100,
+ "max": 80,
  "worktrees_clean": true,
  "all_mutants": [
   {
@@ -1408,13 +1202,13 @@
    "desc": "4 -> 3",
    "original": "  if (cat < 0 || cat > 4) return false;",
    "mutated": "  if (cat < 0 || cat > 3) return false;",
-   "build_seconds": 6.74,
+   "build_seconds": 3.97,
    "killed_by": "extra::Sq24WindEn1991FacadeOpening",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: terrain categories 0, I, II, III, IV have z0 0.003 .. 1.0 and zmin 1 .. 10; 5 and -1 are refused",
-   "test_seconds": 0.01,
-   "seconds": 6.8
+   "test_seconds": 0.02,
+   "seconds": 4.02
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1424,13 +1218,13 @@
    "desc": "delete statement",
    "original": "  z0 = kZ0[cat];",
    "mutated": "  ;",
-   "build_seconds": 6.67,
+   "build_seconds": 4.89,
    "killed_by": "extra::Sq24WindEn1991FacadeOpening",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: terrain categories 0, I, II, III, IV have z0 0.003 .. 1.0 and zmin 1 .. 10; 5 and -1 are refused",
-   "test_seconds": 0.03,
-   "seconds": 6.76
+   "test_seconds": 0.02,
+   "seconds": 5.0
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1440,13 +1234,13 @@
    "desc": "delete statement",
    "original": "  zmin = kZmin[cat];",
    "mutated": "  ;",
-   "build_seconds": 5.32,
+   "build_seconds": 4.95,
    "killed_by": "extra::Sq24WindEn1991FacadeOpening",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: terrain categories 0, I, II, III, IV have z0 0.003 .. 1.0 and zmin 1 .. 10; 5 and -1 are refused",
-   "test_seconds": 0.02,
-   "seconds": 5.4
+   "test_seconds": 0.01,
+   "seconds": 5.01
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1456,13 +1250,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 5.68,
+   "build_seconds": 4.1,
    "killed_by": "extra::Sq24WindEn1991FacadeOpening",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: terrain categories 0, I, II, III, IV have z0 0.003 .. 1.0 and zmin 1 .. 10; 5 and -1 are refused",
-   "test_seconds": 0.02,
-   "seconds": 5.71
+   "test_seconds": 0.01,
+   "seconds": 4.14
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1472,13 +1266,13 @@
    "desc": "insert unary minus before 0.19",
    "original": "double TerrainFactorKr(double z0) { return 0.19 * std::pow(z0 / 0.05, 0.07); }",
    "mutated": "double TerrainFactorKr(double z0) { return -0.19 * std::pow(z0 / 0.05, 0.07); }",
-   "build_seconds": 5.17,
+   "build_seconds": 4.47,
    "killed_by": "extra::Sq24WindEn1991FacadeOpening",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: kr = 0.19 (z0 / 0.05)^0.07 for the five categories",
-   "test_seconds": 0.01,
-   "seconds": 5.19
+   "test_seconds": 0.02,
+   "seconds": 4.52
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1488,13 +1282,13 @@
    "desc": "|| -> &&",
    "original": "  if (!(z > 0) || z > 200.0) return Nan();  // a z0 of zero or below gives NaN through the logarithm",
    "mutated": "  if (!(z > 0) && z > 200.0) return Nan();  // a z0 of zero or below gives NaN through the logarithm",
-   "build_seconds": 6.42,
+   "build_seconds": 7.04,
    "killed_by": "extra::Sq24WindEn1991FacadeOpening",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: heights above 200 m, zero or negative, and z0 = 0 are refused (NaN)",
-   "test_seconds": 0.01,
-   "seconds": 6.53
+   "test_seconds": 0.02,
+   "seconds": 7.12
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1504,13 +1298,13 @@
    "desc": "* -> /",
    "original": "  return TerrainFactorKr(z0) * std::log(std::fmax(z, zmin) / z0);",
    "mutated": "  return TerrainFactorKr(z0) / std::log(std::fmax(z, zmin) / z0);",
-   "build_seconds": 6.24,
+   "build_seconds": 4.96,
    "killed_by": "extra::Sq24WindEn1991FacadeOpening",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: cr(10 m, cat II) 1.00668, cr(20 m, cat III) 0.90457, cr(50 m, cat 0) 1.51685",
    "test_seconds": 0.02,
-   "seconds": 6.3
+   "seconds": 5.0
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1520,13 +1314,13 @@
    "desc": "* -> /",
    "original": "double BasicWindVelocity(double vb0, double cdir, double cseason) { return cdir * cseason * vb0; }",
    "mutated": "double BasicWindVelocity(double vb0, double cdir, double cseason) { return cdir / cseason * vb0; }",
-   "build_seconds": 5.48,
+   "build_seconds": 4.81,
    "killed_by": "extra::Sq24WindEn1991FacadeOpening",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: vb = cdir cseason vb0 (26 x 0.85 x 0.9 = 19.89)",
-   "test_seconds": 0.01,
-   "seconds": 5.56
+   "test_seconds": 0.02,
+   "seconds": 4.86
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1536,13 +1330,13 @@
    "desc": "* -> /",
    "original": "double MeanWindVelocity(double vb, double z, double z0, double zmin, double co) { return RoughnessFactorCr(z, z0, zmin) * co * vb; }",
    "mutated": "double MeanWindVelocity(double vb, double z, double z0, double zmin, double co) { return RoughnessFactorCr(z, z0, zmin) * co / vb; }",
-   "build_seconds": 5.13,
+   "build_seconds": 5.84,
    "killed_by": "extra::Sq24WindEn1991FacadeOpening",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: vm = cr co vb (26.17369; with co 1.1 it scales)",
-   "test_seconds": 0.01,
-   "seconds": 5.18
+   "test_seconds": 0.02,
+   "seconds": 5.89
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1552,13 +1346,13 @@
    "desc": "|| -> &&",
    "original": "  if (!(z > 0) || !(z0 > 0) || z > 200.0) return Nan();",
    "mutated": "  if (!(z > 0) && !(z0 > 0) || z > 200.0) return Nan();",
-   "build_seconds": 5.96,
+   "build_seconds": 5.66,
    "killed_by": "extra::Sq24WindGuardsAndDirectionWrap",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: turbulence intensity is NaN for z above 200, z <= 0 and z0 <= 0",
-   "test_seconds": 0.28,
-   "seconds": 6.27
+   "test_seconds": 0.27,
+   "seconds": 5.96
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1568,13 +1362,13 @@
    "desc": "* -> /",
    "original": "  return ki / (co * std::log(std::fmax(z, zmin) / z0));",
    "mutated": "  return ki / (co / std::log(std::fmax(z, zmin) / z0));",
-   "build_seconds": 5.22,
+   "build_seconds": 5.49,
    "killed_by": "extra::Sq24WindEn1991FacadeOpening",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: Iv = ki / (co ln(z / z0)) (0.188739; 0.434294 below zmin of cat IV)",
    "test_seconds": 0.01,
-   "seconds": 5.29
+   "seconds": 5.55
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1584,13 +1378,13 @@
    "desc": "insert unary minus before 0.5",
    "original": "  return (1.0 + 7.0 * iv) * 0.5 * rho * vm * vm;",
    "mutated": "  return (1.0 + 7.0 * iv) * -0.5 * rho * vm * vm;",
-   "build_seconds": 5.23,
+   "build_seconds": 5.52,
    "killed_by": "extra::Sq24WindEn1991FacadeOpening",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: qp 993.84 / 921.94 / 661.60 / 1424.74 / 1459.29 Pa for the five reference cases",
-   "test_seconds": 0.01,
-   "seconds": 5.32
+   "test_seconds": 0.02,
+   "seconds": 5.6
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1600,13 +1394,13 @@
    "desc": "* -> /",
    "original": "double SurfacePressure(double qp, double coefficient) { return qp * coefficient; }",
    "mutated": "double SurfacePressure(double qp, double coefficient) { return qp / coefficient; }",
-   "build_seconds": 4.89,
+   "build_seconds": 5.64,
    "killed_by": "extra::Sq24WindEn1991FacadeOpening",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: pressure is qp times the coefficient (we 795.07, wi -298.15)",
    "test_seconds": 0.01,
-   "seconds": 4.98
+   "seconds": 5.74
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1616,13 +1410,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (area < 0 || !(cd > 0) || !(rho > 0)) return Nan();",
    "mutated": "  if (!(area < 0 || !(cd > 0) || !(rho > 0))) return Nan();",
-   "build_seconds": 6.01,
+   "build_seconds": 6.28,
    "killed_by": "extra::Sq24WindEn1991FacadeOpening",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: the facade chain gives vb 26, cr 1.00668, vm 26.1737, Iv 0.18874, qp 993.84",
    "test_seconds": 0.01,
-   "seconds": 6.12
+   "seconds": 6.33
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1632,28 +1426,13 @@
    "desc": "* -> /",
    "original": "  return std::copysign(cd * area * std::sqrt(2.0 * std::fabs(dp) / rho), dp);",
    "mutated": "  return std::copysign(cd / area * std::sqrt(2.0 * std::fabs(dp) / rho), dp);",
-   "build_seconds": 6.2,
+   "build_seconds": 5.79,
    "killed_by": "extra::Sq24WindEn1991FacadeOpening",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: we 795.07 Pa, wi -298.15 Pa, dp 1093.23 Pa, inward flow 12.756 m3/s",
-   "test_seconds": 0.01,
-   "seconds": 6.26
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 54,
-   "function": "dino8::kernel::FacadeOpeningWindLoad(double, int, double, double, double, double, double, double)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "  if (!TerrainCategoryParams(cat, z0, zmin)) return r;",
-   "mutated": "  if (!TerrainCategoryParams(cat, z0, zmin)) return {};",
-   "build_seconds": 4.97,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.22,
-   "seconds": 5.26
+   "test_seconds": 0.03,
+   "seconds": 5.85
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1663,13 +1442,13 @@
    "desc": "delete statement",
    "original": "  r.vb = BasicWindVelocity(vb0, cdir, cseason);",
    "mutated": "  ;",
-   "build_seconds": 4.94,
+   "build_seconds": 7.96,
    "killed_by": "extra::Sq24WindEn1991FacadeOpening",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: the facade chain gives vb 26, cr 1.00668, vm 26.1737, Iv 0.18874, qp 993.84",
    "test_seconds": 0.02,
-   "seconds": 5.03
+   "seconds": 8.41
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1679,13 +1458,13 @@
    "desc": "delete statement",
    "original": "  r.cr = RoughnessFactorCr(z, z0, zmin);",
    "mutated": "  ;",
-   "build_seconds": 4.49,
+   "build_seconds": 5.87,
    "killed_by": "extra::Sq24WindEn1991FacadeOpening",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: the facade chain gives vb 26, cr 1.00668, vm 26.1737, Iv 0.18874, qp 993.84",
-   "test_seconds": 0.02,
-   "seconds": 4.56
+   "test_seconds": 0.01,
+   "seconds": 5.96
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1695,13 +1474,13 @@
    "desc": "* -> /",
    "original": "  r.vm = r.cr * r.vb;",
    "mutated": "  r.vm = r.cr / r.vb;",
-   "build_seconds": 5.25,
+   "build_seconds": 5.79,
    "killed_by": "extra::Sq24WindEn1991FacadeOpening",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: the facade chain gives vb 26, cr 1.00668, vm 26.1737, Iv 0.18874, qp 993.84",
-   "test_seconds": 0.04,
-   "seconds": 5.36
+   "test_seconds": 0.02,
+   "seconds": 5.87
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1711,13 +1490,13 @@
    "desc": "delete statement",
    "original": "  r.iv = TurbulenceIntensity(z, z0, zmin);",
    "mutated": "  ;",
-   "build_seconds": 4.67,
+   "build_seconds": 5.95,
    "killed_by": "extra::Sq24WindEn1991FacadeOpening",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: the facade chain gives vb 26, cr 1.00668, vm 26.1737, Iv 0.18874, qp 993.84",
-   "test_seconds": 0.02,
-   "seconds": 4.71
+   "test_seconds": 0.01,
+   "seconds": 6.05
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1727,13 +1506,13 @@
    "desc": "delete statement",
    "original": "  r.qp = PeakVelocityPressure(r.vb, z, z0, zmin);",
    "mutated": "  ;",
-   "build_seconds": 4.64,
+   "build_seconds": 6.29,
    "killed_by": "extra::Sq24WindEn1991FacadeOpening",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: the facade chain gives vb 26, cr 1.00668, vm 26.1737, Iv 0.18874, qp 993.84",
    "test_seconds": 0.02,
-   "seconds": 4.7
+   "seconds": 6.43
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1743,13 +1522,13 @@
    "desc": "delete statement",
    "original": "  r.we = SurfacePressure(r.qp, cpe);",
    "mutated": "  ;",
-   "build_seconds": 4.69,
+   "build_seconds": 6.73,
    "killed_by": "extra::Sq24WindEn1991FacadeOpening",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: we 795.07 Pa, wi -298.15 Pa, dp 1093.23 Pa, inward flow 12.756 m3/s",
    "test_seconds": 0.02,
-   "seconds": 4.74
+   "seconds": 6.84
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1759,13 +1538,13 @@
    "desc": "delete statement",
    "original": "  r.wi = SurfacePressure(r.qp, cpi);",
    "mutated": "  ;",
-   "build_seconds": 5.33,
+   "build_seconds": 5.82,
    "killed_by": "extra::Sq24WindEn1991FacadeOpening",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: we 795.07 Pa, wi -298.15 Pa, dp 1093.23 Pa, inward flow 12.756 m3/s",
-   "test_seconds": 0.01,
-   "seconds": 5.36
+   "test_seconds": 0.02,
+   "seconds": 5.86
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1775,13 +1554,13 @@
    "desc": "- -> +",
    "original": "  r.dp = r.we - r.wi;",
    "mutated": "  r.dp = r.we + r.wi;",
-   "build_seconds": 4.3,
+   "build_seconds": 6.81,
    "killed_by": "extra::Sq24WindEn1991FacadeOpening",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: we 795.07 Pa, wi -298.15 Pa, dp 1093.23 Pa, inward flow 12.756 m3/s",
-   "test_seconds": 0.01,
-   "seconds": 4.37
+   "test_seconds": 0.02,
+   "seconds": 6.92
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1791,29 +1570,29 @@
    "desc": "delete statement",
    "original": "  r.flow = OpeningAirflow(r.dp, area);",
    "mutated": "  ;",
-   "build_seconds": 6.12,
+   "build_seconds": 6.55,
    "killed_by": "extra::Sq24WindEn1991FacadeOpening",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: we 795.07 Pa, wi -298.15 Pa, dp 1093.23 Pa, inward flow 12.756 m3/s",
    "test_seconds": 0.01,
-   "seconds": 6.18
+   "seconds": 6.64
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
    "line": 64,
    "function": "dino8::kernel::FacadeOpeningWindLoad(double, int, double, double, double, double, double, double)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "  r.ok = !std::isnan(r.flow);",
-   "mutated": "  ;",
-   "build_seconds": 5.04,
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  r.ok = known && !std::isnan(r.flow);",
+   "mutated": "  r.ok = known && std::isnan(r.flow);",
+   "build_seconds": 6.47,
    "killed_by": "extra::Sq24WindEn1991FacadeOpening",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: the facade chain gives vb 26, cr 1.00668, vm 26.1737, Iv 0.18874, qp 993.84",
    "test_seconds": 0.02,
-   "seconds": 5.1
+   "seconds": 6.51
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1823,13 +1602,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return r;",
    "mutated": "  return {};",
-   "build_seconds": 4.31,
+   "build_seconds": 6.88,
    "killed_by": "extra::Sq24WindEn1991FacadeOpening",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: the facade chain gives vb 26, cr 1.00668, vm 26.1737, Iv 0.18874, qp 993.84",
    "test_seconds": 0.01,
-   "seconds": 4.36
+   "seconds": 6.91
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1839,13 +1618,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (!TerrainCategoryParams(cat_ref, z0r, zminr) || !TerrainCategoryParams(cat_site, z0s, zmins)) return Nan();",
    "mutated": "  if (!TerrainCategoryParams(cat_ref, z0r, zminr) || !TerrainCategoryParams(cat_site, z0s, zmins)) return {};",
-   "build_seconds": 4.63,
+   "build_seconds": 8.07,
    "killed_by": "extra::Sq24WindEn1991FacadeOpening",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: 10 m/s at 10 m in cat II is 9.85322 m/s at 30 m in cat III and 6.01957 m/s at 3 m in cat III; the same site gives the same speed; bad categories give NaN",
-   "test_seconds": 0.01,
-   "seconds": 4.66
+   "test_seconds": 0.02,
+   "seconds": 8.16
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1855,13 +1634,13 @@
    "desc": "/ -> *",
    "original": "  return v * RoughnessFactorCr(z_site, z0s, zmins) / RoughnessFactorCr(z_ref, z0r, zminr);",
    "mutated": "  return v * RoughnessFactorCr(z_site, z0s, zmins) * RoughnessFactorCr(z_ref, z0r, zminr);",
-   "build_seconds": 5.46,
+   "build_seconds": 6.14,
    "killed_by": "extra::Sq24WindEn1991FacadeOpening",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind: 10 m/s at 10 m in cat II is 9.85322 m/s at 30 m in cat III and 6.01957 m/s at 3 m in cat III; the same site gives the same speed; bad categories give NaN",
    "test_seconds": 0.02,
-   "seconds": 5.55
+   "seconds": 6.47
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1871,13 +1650,13 @@
    "desc": "insert unary minus before 0.41",
    "original": "  const double kappa = 0.41, cmu = 0.09;",
    "mutated": "  const double kappa = -0.41, cmu = 0.09;",
-   "build_seconds": 5.02,
+   "build_seconds": 5.3,
    "killed_by": "extra::Sq24WindAtmosphericInlet",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: inlet: u* = 0.41 x 8 / ln(1001) = 0.71071 and four heights give four values each",
-   "test_seconds": 0.02,
-   "seconds": 5.06
+   "test_seconds": 0.04,
+   "seconds": 5.42
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1887,13 +1666,13 @@
    "desc": "> -> <",
    "original": "  if (!(zref > 0) || !(z0 > 0) || uref < 0) return a;",
    "mutated": "  if (!(zref > 0) || !(z0 < 0) || uref < 0) return a;",
-   "build_seconds": 4.56,
+   "build_seconds": 5.51,
    "killed_by": "extra::Sq24WindAtmosphericInlet",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: inlet: u* = 0.41 x 8 / ln(1001) = 0.71071 and four heights give four values each",
-   "test_seconds": 0.02,
-   "seconds": 4.65
+   "test_seconds": 0.04,
+   "seconds": 5.61
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1903,13 +1682,13 @@
    "desc": "remove !",
    "original": "    if (!(h > 0)) return a;",
    "mutated": "    if ((h > 0)) return a;",
-   "build_seconds": 4.0,
+   "build_seconds": 5.15,
    "killed_by": "extra::Sq24WindAtmosphericInlet",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: inlet: u* = 0.41 x 8 / ln(1001) = 0.71071 and four heights give four values each",
    "test_seconds": 0.03,
-   "seconds": 4.06
+   "seconds": 5.23
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1919,13 +1698,13 @@
    "desc": "* -> /",
    "original": "  const double rad = direction_deg * kPi / 180.0;",
    "mutated": "  const double rad = direction_deg / kPi / 180.0;",
-   "build_seconds": 4.22,
+   "build_seconds": 4.61,
    "killed_by": "extra::Sq24WindAtmosphericInlet",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: inlet: wind from north blows to (0,-1), from east to (-1,0), from south to (0,1), from west to (1,0)",
-   "test_seconds": 0.02,
-   "seconds": 4.29
+   "test_seconds": 0.03,
+   "seconds": 4.67
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1935,13 +1714,13 @@
    "desc": "remove unary minus",
    "original": "  a.flow_x = -std::sin(rad);",
    "mutated": "  a.flow_x = std::sin(rad);",
-   "build_seconds": 4.59,
+   "build_seconds": 4.3,
    "killed_by": "extra::Sq24WindAtmosphericInlet",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: inlet: wind from north blows to (0,-1), from east to (-1,0), from south to (0,1), from west to (1,0)",
-   "test_seconds": 0.02,
-   "seconds": 4.66
+   "test_seconds": 0.04,
+   "seconds": 4.46
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1951,13 +1730,13 @@
    "desc": "remove unary minus",
    "original": "  a.flow_y = -std::cos(rad);",
    "mutated": "  a.flow_y = std::cos(rad);",
-   "build_seconds": 5.18,
+   "build_seconds": 6.51,
    "killed_by": "extra::Sq24WindAtmosphericInlet",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: inlet: wind from north blows to (0,-1), from east to (-1,0), from south to (0,1), from west to (1,0)",
    "test_seconds": 0.03,
-   "seconds": 5.26
+   "seconds": 6.61
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1967,13 +1746,13 @@
    "desc": "* -> /",
    "original": "  a.ustar = kappa * uref / std::log((zref + z0) / z0);",
    "mutated": "  a.ustar = kappa / uref / std::log((zref + z0) / z0);",
-   "build_seconds": 4.3,
+   "build_seconds": 5.08,
    "killed_by": "extra::Sq24WindAtmosphericInlet",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: inlet: u* = 0.41 x 8 / ln(1001) = 0.71071 and four heights give four values each",
-   "test_seconds": 0.03,
-   "seconds": 4.45
+   "test_seconds": 0.02,
+   "seconds": 5.12
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1988,8 +1767,8 @@
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: inlet: speeds 5.27747 / 8.0 / 9.19292 / 10.77607 m/s (the reference speed at the reference height)",
-   "test_seconds": 0.02,
-   "seconds": 4.62
+   "test_seconds": 0.03,
+   "seconds": 4.61
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -1999,13 +1778,13 @@
    "desc": "* -> /",
    "original": "    double k = a.ustar * a.ustar / std::sqrt(cmu);",
    "mutated": "    double k = a.ustar / a.ustar / std::sqrt(cmu);",
-   "build_seconds": 6.65,
+   "build_seconds": 5.24,
    "killed_by": "extra::Sq24WindAtmosphericInlet",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: inlet: k = u*^2 / sqrt(0.09) = 1.68368 at every height",
-   "test_seconds": 0.04,
-   "seconds": 6.76
+   "test_seconds": 0.02,
+   "seconds": 5.3
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2015,13 +1794,13 @@
    "desc": "* -> /",
    "original": "    if (ti > 0) k = 1.5 * (ti * u) * (ti * u);",
    "mutated": "    if (ti > 0) k = 1.5 * (ti * u) * (ti / u);",
-   "build_seconds": 6.97,
+   "build_seconds": 4.62,
    "killed_by": "extra::Sq24WindAtmosphericInlet",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: inlet: a turbulence intensity of 0.1 sets k = 1.5 (0.1 U)^2 (0.4178 / 0.96 / 1.2676 / 1.7419); the speed is unchanged",
-   "test_seconds": 0.01,
-   "seconds": 7.01
+   "test_seconds": 0.03,
+   "seconds": 4.69
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2031,13 +1810,13 @@
    "desc": "delete statement",
    "original": "    a.z.push_back(h);",
    "mutated": "    ;",
-   "build_seconds": 3.84,
+   "build_seconds": 4.81,
    "killed_by": "extra::Sq24WindAtmosphericInlet",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: inlet: u* = 0.41 x 8 / ln(1001) = 0.71071 and four heights give four values each",
-   "test_seconds": 0.02,
-   "seconds": 3.88
+   "test_seconds": 0.03,
+   "seconds": 4.88
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2047,13 +1826,13 @@
    "desc": "delete statement",
    "original": "    a.speed.push_back(u);",
    "mutated": "    ;",
-   "build_seconds": 4.65,
+   "build_seconds": 4.72,
    "killed_by": "extra::Sq24WindAtmosphericInlet",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: inlet: u* = 0.41 x 8 / ln(1001) = 0.71071 and four heights give four values each",
-   "test_seconds": 0.02,
-   "seconds": 4.7
+   "test_seconds": 0.03,
+   "seconds": 4.78
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2063,13 +1842,13 @@
    "desc": "delete statement",
    "original": "    a.k.push_back(k);",
    "mutated": "    ;",
-   "build_seconds": 4.69,
+   "build_seconds": 5.32,
    "killed_by": "extra::Sq24WindAtmosphericInlet",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: inlet: u* = 0.41 x 8 / ln(1001) = 0.71071 and four heights give four values each",
    "test_seconds": 0.03,
-   "seconds": 4.75
+   "seconds": 5.41
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2079,13 +1858,13 @@
    "desc": "* -> /",
    "original": "    a.epsilon.push_back(a.ustar * a.ustar * a.ustar / (kappa * (h + z0)));",
    "mutated": "    a.epsilon.push_back(a.ustar / a.ustar * a.ustar / (kappa * (h + z0)));",
-   "build_seconds": 4.28,
+   "build_seconds": 4.86,
    "killed_by": "extra::Sq24WindAtmosphericInlet",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: inlet: epsilon = u*^3 / (0.41 (z + z0)): 0.41694 / 0.08669 / 0.04356 / 0.01748",
-   "test_seconds": 0.02,
-   "seconds": 4.33
+   "test_seconds": 0.03,
+   "seconds": 4.96
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2095,13 +1874,13 @@
    "desc": "delete statement",
    "original": "  a.ok = true;",
    "mutated": "  ;",
-   "build_seconds": 5.76,
+   "build_seconds": 5.35,
    "killed_by": "extra::Sq24WindAtmosphericInlet",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: inlet: u* = 0.41 x 8 / ln(1001) = 0.71071 and four heights give four values each",
-   "test_seconds": 0.02,
-   "seconds": 5.86
+   "test_seconds": 0.03,
+   "seconds": 5.43
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2111,29 +1890,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return a;",
    "mutated": "  return {};",
-   "build_seconds": 5.04,
+   "build_seconds": 5.31,
    "killed_by": "extra::Sq24WindAtmosphericInlet",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: inlet: u* = 0.41 x 8 / ln(1001) = 0.71071 and four heights give four values each",
-   "test_seconds": 0.06,
-   "seconds": 5.2
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 100,
-   "function": "dino8::kernel::FitWeibull(std::vector<double, std::allocator<double> > const&, double&, double&)",
-   "operator": "relational",
-   "desc": "< -> >",
-   "original": "  if (n < 2) return false;",
-   "mutated": "  if (n > 2) return false;",
-   "build_seconds": 4.74,
-   "killed_by": "extra::Sq24WindSectorStatistics",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: wind sectors: the north Weibull fit solves the likelihood equations (k 2.36657, c 3.96689)",
-   "test_seconds": 0.06,
-   "seconds": 4.82
+   "test_seconds": 0.04,
+   "seconds": 5.38
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2143,13 +1906,13 @@
    "desc": "0 -> 1",
    "original": "  double mean_ln = 0;",
    "mutated": "  double mean_ln = 1;",
-   "build_seconds": 3.34,
+   "build_seconds": 5.83,
    "killed_by": "extra::Sq24WindSectorStatistics",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind sectors: the north Weibull fit solves the likelihood equations (k 2.36657, c 3.96689)",
-   "test_seconds": 0.03,
-   "seconds": 3.41
+   "test_seconds": 0.04,
+   "seconds": 5.96
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2159,13 +1922,13 @@
    "desc": "true -> false",
    "original": "  bool all_equal = true;",
    "mutated": "  bool all_equal = false;",
-   "build_seconds": 4.28,
+   "build_seconds": 5.42,
    "killed_by": "extra::Sq24WindWeibullFit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: weibull: equal values, fewer than two values and a value <= 0 are refused and leave k, c alone",
-   "test_seconds": 0.17,
-   "seconds": 4.48
+   "test_seconds": 0.23,
+   "seconds": 5.73
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2175,13 +1938,13 @@
    "desc": "false -> true",
    "original": "    if (!(x > 0)) return false;",
    "mutated": "    if (!(x > 0)) return true;",
-   "build_seconds": 4.6,
+   "build_seconds": 5.35,
    "killed_by": "extra::Sq24WindWeibullFit",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: weibull: equal values, fewer than two values and a value <= 0 are refused and leave k, c alone",
-   "test_seconds": 0.14,
-   "seconds": 4.81
+   "test_seconds": 0.28,
+   "seconds": 5.68
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2191,13 +1954,13 @@
    "desc": "+= -> -=",
    "original": "    mean_ln += std::log(x);",
    "mutated": "    mean_ln -= std::log(x);",
-   "build_seconds": 5.27,
+   "build_seconds": 5.15,
    "killed_by": "extra::Sq24WindSectorStatistics",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind sectors: the north Weibull fit solves the likelihood equations (k 2.36657, c 3.96689)",
-   "test_seconds": 0.04,
-   "seconds": 5.35
+   "test_seconds": 0.06,
+   "seconds": 5.26
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2207,13 +1970,13 @@
    "desc": "false -> true",
    "original": "    if (x != v[0]) all_equal = false;",
    "mutated": "    if (x != v[0]) all_equal = true;",
-   "build_seconds": 5.35,
+   "build_seconds": 4.96,
    "killed_by": "extra::Sq24WindSectorStatistics",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind sectors: the north Weibull fit solves the likelihood equations (k 2.36657, c 3.96689)",
-   "test_seconds": 0.05,
-   "seconds": 5.44
+   "test_seconds": 0.04,
+   "seconds": 5.06
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2223,13 +1986,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (all_equal) return false;",
    "mutated": "  if (!(all_equal)) return false;",
-   "build_seconds": 6.41,
+   "build_seconds": 4.84,
    "killed_by": "extra::Sq24WindSectorStatistics",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind sectors: the north Weibull fit solves the likelihood equations (k 2.36657, c 3.96689)",
-   "test_seconds": 0.07,
-   "seconds": 6.53
+   "test_seconds": 0.05,
+   "seconds": 4.95
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2239,13 +2002,13 @@
    "desc": "/= -> *=",
    "original": "  mean_ln /= static_cast<double>(n);",
    "mutated": "  mean_ln *= static_cast<double>(n);",
-   "build_seconds": 5.18,
+   "build_seconds": 5.06,
    "killed_by": "extra::Sq24WindSectorStatistics",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind sectors: the north Weibull fit solves the likelihood equations (k 2.36657, c 3.96689)",
-   "test_seconds": 0.05,
-   "seconds": 5.29
+   "test_seconds": 0.03,
+   "seconds": 5.16
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2255,28 +2018,28 @@
    "desc": "0 -> 1",
    "original": "    double a = 0, b = 0;",
    "mutated": "    double a = 0, b = 1;",
-   "build_seconds": 4.72,
+   "build_seconds": 4.81,
    "killed_by": "extra::Sq24WindSectorStatistics",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind sectors: the north Weibull fit solves the likelihood equations (k 2.36657, c 3.96689)",
-   "test_seconds": 0.05,
-   "seconds": 4.84
+   "test_seconds": 0.04,
+   "seconds": 4.9
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
    "line": 115,
    "function": "dino8::kernel::FitWeibull(std::vector<double, std::allocator<double> > const&, double&, double&)::{lambda(double)#1}::operator()(double) const",
    "operator": "arith",
-   "desc": "- -> +",
-   "original": "      const double w = std::exp(kk * (std::log(x) - scale));",
-   "mutated": "      const double w = std::exp(kk * (std::log(x) + scale));",
-   "build_seconds": 5.31,
+   "desc": "/ -> *",
+   "original": "      const double w = std::pow(x / top, kk);",
+   "mutated": "      const double w = std::pow(x * top, kk);",
+   "build_seconds": 4.51,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.18,
-   "seconds": 5.52
+   "test_seconds": 0.22,
+   "seconds": 4.78
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2286,13 +2049,13 @@
    "desc": "* -> /",
    "original": "      a += w * std::log(x);",
    "mutated": "      a += w / std::log(x);",
-   "build_seconds": 5.32,
+   "build_seconds": 5.3,
    "killed_by": "extra::Sq24WindSectorStatistics",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind sectors: the north Weibull fit solves the likelihood equations (k 2.36657, c 3.96689)",
-   "test_seconds": 0.04,
-   "seconds": 5.4
+   "test_seconds": 0.05,
+   "seconds": 5.43
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2302,13 +2065,13 @@
    "desc": "delete statement",
    "original": "      b += w;",
    "mutated": "      ;",
-   "build_seconds": 5.53,
+   "build_seconds": 4.81,
    "killed_by": "extra::Sq24WindSectorStatistics",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind sectors: the north Weibull fit solves the likelihood equations (k 2.36657, c 3.96689)",
    "test_seconds": 0.05,
-   "seconds": 5.63
+   "seconds": 4.91
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2318,10 +2081,10 @@
    "desc": "return <expr> -> return {}",
    "original": "    return a / b - 1.0 / kk - mean_ln;",
    "mutated": "    return {};",
-   "build_seconds": 1.23,
+   "build_seconds": 1.12,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/sq24_bim_wind.cpp:119:13: error: returning initializer list",
-   "seconds": 1.25
+   "seconds": 1.18
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2331,12 +2094,12 @@
    "desc": "insert unary minus before 0.01",
    "original": "  double lo = 0.01, hi = 200.0;",
    "mutated": "  double lo = -0.01, hi = 200.0;",
-   "build_seconds": 4.34,
+   "build_seconds": 4.45,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.18,
-   "seconds": 4.61
+   "test_seconds": 0.2,
+   "seconds": 4.69
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2346,28 +2109,12 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "  for (int i = 0; i < 200; ++i) {",
    "mutated": "  for (int i = 0; i + 1 < 200; ++i) {",
-   "build_seconds": 4.61,
+   "build_seconds": 6.04,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.15,
-   "seconds": 4.78
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 123,
-   "function": "dino8::kernel::FitWeibull(std::vector<double, std::allocator<double> > const&, double&, double&)",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "original": "    const double mid = 0.5 * (lo + hi);",
-   "mutated": "    const double mid = 0.5 * (lo - hi);",
-   "build_seconds": 5.15,
-   "killed_by": "extra::Sq24WindSectorStatistics",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: wind sectors: the north Weibull fit solves the likelihood equations (k 2.36657, c 3.96689)",
-   "test_seconds": 0.04,
-   "seconds": 5.22
+   "test_seconds": 0.26,
+   "seconds": 6.36
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2377,12 +2124,12 @@
    "desc": "< -> <=",
    "original": "    if (score(mid) < 0) lo = mid;",
    "mutated": "    if (score(mid) <= 0) lo = mid;",
-   "build_seconds": 3.55,
+   "build_seconds": 5.62,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.15,
-   "seconds": 3.74
+   "test_seconds": 0.24,
+   "seconds": 5.94
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2392,13 +2139,13 @@
    "desc": "* -> /",
    "original": "  k = 0.5 * (lo + hi);",
    "mutated": "  k = 0.5 / (lo + hi);",
-   "build_seconds": 3.94,
+   "build_seconds": 5.35,
    "killed_by": "extra::Sq24WindSectorStatistics",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind sectors: the north Weibull fit solves the likelihood equations (k 2.36657, c 3.96689)",
-   "test_seconds": 0.04,
-   "seconds": 4.05
+   "test_seconds": 0.03,
+   "seconds": 5.41
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2408,13 +2155,13 @@
    "desc": "0 -> 1",
    "original": "  double sum = 0;",
    "mutated": "  double sum = 1;",
-   "build_seconds": 4.79,
+   "build_seconds": 4.16,
    "killed_by": "extra::Sq24WindSectorStatistics",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind sectors: the north Weibull fit solves the likelihood equations (k 2.36657, c 3.96689)",
    "test_seconds": 0.04,
-   "seconds": 4.85
+   "seconds": 4.24
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2424,13 +2171,13 @@
    "desc": "+= -> -=",
    "original": "  for (double x : v) sum += std::pow(x, k);",
    "mutated": "  for (double x : v) sum -= std::pow(x, k);",
-   "build_seconds": 4.22,
+   "build_seconds": 4.23,
    "killed_by": "extra::Sq24WindSectorStatistics",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind sectors: the north Weibull fit solves the likelihood equations (k 2.36657, c 3.96689)",
-   "test_seconds": 0.04,
-   "seconds": 4.33
+   "test_seconds": 0.05,
+   "seconds": 4.31
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2440,13 +2187,13 @@
    "desc": "1.0 -> 0.0",
    "original": "  c = std::pow(sum / static_cast<double>(n), 1.0 / k);",
    "mutated": "  c = std::pow(sum / static_cast<double>(n), 0.0 / k);",
-   "build_seconds": 4.47,
+   "build_seconds": 5.63,
    "killed_by": "extra::Sq24WindSectorStatistics",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind sectors: the north Weibull fit solves the likelihood equations (k 2.36657, c 3.96689)",
    "test_seconds": 0.05,
-   "seconds": 4.57
+   "seconds": 5.74
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2456,13 +2203,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 4.5,
+   "build_seconds": 5.67,
    "killed_by": "extra::Sq24WindSectorStatistics",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind sectors: the north Weibull fit solves the likelihood equations (k 2.36657, c 3.96689)",
-   "test_seconds": 0.03,
-   "seconds": 4.56
+   "test_seconds": 0.04,
+   "seconds": 5.77
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2472,43 +2219,13 @@
    "desc": "0 -> 1",
    "original": "  if (n_sectors < 1 || !(bin_width > 0) || n_bins < 1) {",
    "mutated": "  if (n_sectors < 1 || !(bin_width > 1) || n_bins < 1) {",
-   "build_seconds": 4.22,
+   "build_seconds": 4.79,
    "killed_by": "extra::Sq24WindSectorStatistics",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind sectors: speed exactly at the calm limit (0.5) is not calm; bins of width 1: [0,1) 1, [1,2) 1, and 2.9, 3.0, 99 all in the last bin",
-   "test_seconds": 0.04,
-   "seconds": 4.29
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 137,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "    st.error = \"sector count, bin width and bin count must be positive\";",
-   "mutated": "    ;",
-   "build_seconds": 5.49,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.23,
-   "seconds": 5.76
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 138,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "    return st;",
-   "mutated": "    return {};",
-   "build_seconds": 6.37,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.16,
-   "seconds": 6.58
+   "test_seconds": 0.05,
+   "seconds": 4.91
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2518,45 +2235,13 @@
    "desc": "360.0 -> 720.0",
    "original": "  const double width = 360.0 / n_sectors;",
    "mutated": "  const double width = 720.0 / n_sectors;",
-   "build_seconds": 5.82,
+   "build_seconds": 5.84,
    "killed_by": "extra::Sq24WindSectorStatistics",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind sectors: counts 5 / 4 / 3 / 3, probabilities of 17, means 3.5 / 4 / 7.667 / 4.667 and the histograms (boundaries at 45 and 315 degrees lower-inclusive, -10 degrees is north, 495 is 135 = south, speeds of 6 and above in the last bin)",
-   "test_seconds": 0.04,
-   "seconds": 5.95
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 142,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "  st.sectors.resize(static_cast<size_t>(n_sectors));",
-   "mutated": "  ;",
-   "build_seconds": 5.05,
-   "killed_by": "extra::Sq24WindSectorStatistics",
-   "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.03,
-   "seconds": 5.17
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 144,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "    st.sectors[static_cast<size_t>(i)].index = i;",
-   "mutated": "    ;",
-   "build_seconds": 6.33,
-   "killed_by": "extra::Sq24WindSectorStatistics",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: wind sectors: counts 5 / 4 / 3 / 3, probabilities of 17, means 3.5 / 4 / 7.667 / 4.667 and the histograms (boundaries at 45 and 315 degrees lower-inclusive, -10 degrees is north, 495 is 135 = south, speeds of 6 and above in the last bin)",
-   "test_seconds": 0.04,
-   "seconds": 6.43
+   "test_seconds": 0.05,
+   "seconds": 5.97
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2566,29 +2251,13 @@
    "desc": "* -> /",
    "original": "    st.sectors[static_cast<size_t>(i)].centre_deg = i * width;",
    "mutated": "    st.sectors[static_cast<size_t>(i)].centre_deg = i / width;",
-   "build_seconds": 6.76,
+   "build_seconds": 5.27,
    "killed_by": "extra::Sq24WindSectorStatistics",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind sectors: counts 5 / 4 / 3 / 3, probabilities of 17, means 3.5 / 4 / 7.667 / 4.667 and the histograms (boundaries at 45 and 315 degrees lower-inclusive, -10 degrees is north, 495 is 135 = south, speeds of 6 and above in the last bin)",
    "test_seconds": 0.05,
-   "seconds": 6.88
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 146,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "    st.sectors[static_cast<size_t>(i)].histogram.assign(static_cast<size_t>(n_bins), 0);",
-   "mutated": "    ;",
-   "build_seconds": 5.67,
-   "killed_by": "extra::Sq24WindSectorStatistics",
-   "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.05,
-   "seconds": 5.83
+   "seconds": 5.38
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2598,13 +2267,13 @@
    "desc": "|| -> &&",
    "original": "    if (!std::isfinite(s.speed) || !std::isfinite(s.direction) || s.speed < 0) {",
    "mutated": "    if (!std::isfinite(s.speed) || !std::isfinite(s.direction) && s.speed < 0) {",
-   "build_seconds": 5.8,
+   "build_seconds": 5.11,
    "killed_by": "extra::Sq24WindSectorStatistics",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind sectors: zero sectors, a zero bin width or count, and a negative or NaN sample are refused",
-   "test_seconds": 0.05,
-   "seconds": 5.87
+   "test_seconds": 0.04,
+   "seconds": 5.21
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2614,12 +2283,13 @@
    "desc": "delete statement",
    "original": "      st.error = \"a sample has a non-finite or negative value\";",
    "mutated": "      ;",
-   "build_seconds": 6.12,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 5.04,
+   "killed_by": "extra::Sq24WindRefusalMessages",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: wind sectors: each refusal has its message and leaves no sectors; a valid run has no message",
    "test_seconds": 0.23,
-   "seconds": 6.42
+   "seconds": 5.35
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2629,59 +2299,13 @@
    "desc": "delete statement",
    "original": "      st.sectors.clear();",
    "mutated": "      ;",
-   "build_seconds": 6.48,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.22,
-   "seconds": 6.75
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 152,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "      return st;",
-   "mutated": "      return {};",
-   "build_seconds": 6.31,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.21,
-   "seconds": 6.55
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 154,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "operator": "logical",
-   "desc": "&& -> ||",
-   "original": "    if (!months.empty() && std::find(months.begin(), months.end(), s.month) == months.end()) continue;",
-   "mutated": "    if (!months.empty() || std::find(months.begin(), months.end(), s.month) == months.end()) continue;",
-   "build_seconds": 7.0,
-   "killed_by": "extra::Sq24WindSectorStatistics",
+   "build_seconds": 5.05,
+   "killed_by": "extra::Sq24WindRefusalMessages",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: wind sectors: 17 samples, 2 calm (11.7647 percent), four sectors",
-   "test_seconds": 0.07,
-   "seconds": 7.11
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 155,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "    ++st.total;",
-   "mutated": "    ;",
-   "build_seconds": 6.17,
-   "killed_by": "extra::Sq24WindSectorStatistics",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: wind sectors: 17 samples, 2 calm (11.7647 percent), four sectors",
-   "test_seconds": 0.06,
-   "seconds": 6.3
+   "first_failing_check": "FAILED: wind sectors: each refusal has its message and leaves no sectors; a valid run has no message",
+   "test_seconds": 0.27,
+   "seconds": 5.36
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2691,13 +2315,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (s.speed < calm_below) {",
    "mutated": "    if (!(s.speed < calm_below)) {",
-   "build_seconds": 6.54,
+   "build_seconds": 6.09,
    "killed_by": "extra::Sq24WindSectorStatistics",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind sectors: 17 samples, 2 calm (11.7647 percent), four sectors",
-   "test_seconds": 0.05,
-   "seconds": 6.65
+   "test_seconds": 0.06,
+   "seconds": 6.19
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2707,13 +2331,13 @@
    "desc": "delete statement",
    "original": "      ++st.calm;",
    "mutated": "      ;",
-   "build_seconds": 7.05,
+   "build_seconds": 6.69,
    "killed_by": "extra::Sq24WindSectorStatistics",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind sectors: 17 samples, 2 calm (11.7647 percent), four sectors",
-   "test_seconds": 0.04,
-   "seconds": 7.17
+   "test_seconds": 0.05,
+   "seconds": 6.77
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2723,219 +2347,109 @@
    "desc": "continue -> break",
    "original": "      continue;",
    "mutated": "      break;",
-   "build_seconds": 5.93,
-   "killed_by": "extra::Sq24WindSectorStatistics",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: wind sectors: 17 samples, 2 calm (11.7647 percent), four sectors",
-   "test_seconds": 0.05,
-   "seconds": 6.02
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 160,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 360.0",
-   "original": "    const double d = s.direction - 360.0 * std::floor(s.direction / 360.0);  // 0 <= d < 360",
-   "mutated": "    const double d = s.direction - 360.0 * std::floor(s.direction / -360.0);  // 0 <= d < 360",
-   "build_seconds": 7.6,
-   "killed_by": "extra::Sq24WindGuardsAndDirectionWrap",
-   "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.38,
-   "seconds": 8.02
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 161,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "operator": "arith",
-   "desc": "/ -> *",
-   "original": "    int idx = static_cast<int>(std::floor((d + width / 2.0) / width)) % n_sectors;",
-   "mutated": "    int idx = static_cast<int>(std::floor((d + width * 2.0) / width)) % n_sectors;",
-   "build_seconds": 7.02,
-   "killed_by": "extra::Sq24WindSectorStatistics",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: wind sectors: counts 5 / 4 / 3 / 3, probabilities of 17, means 3.5 / 4 / 7.667 / 4.667 and the histograms (boundaries at 45 and 315 degrees lower-inclusive, -10 degrees is north, 495 is 135 = south, speeds of 6 and above in the last bin)",
-   "test_seconds": 0.05,
-   "seconds": 7.12
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 162,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "    speeds[static_cast<size_t>(idx)].push_back(s.speed);",
-   "mutated": "    ;",
-   "build_seconds": 5.46,
-   "killed_by": "extra::Sq24WindSectorStatistics",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: wind sectors: counts 5 / 4 / 3 / 3, probabilities of 17, means 3.5 / 4 / 7.667 / 4.667 and the histograms (boundaries at 45 and 315 degrees lower-inclusive, -10 degrees is north, 495 is 135 = south, speeds of 6 and above in the last bin)",
-   "test_seconds": 0.04,
-   "seconds": 5.52
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 164,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "operator": "arith",
-   "desc": "/ -> *",
-   "original": "    int bin = static_cast<int>(std::floor(s.speed / bin_width));",
-   "mutated": "    int bin = static_cast<int>(std::floor(s.speed * bin_width));",
-   "build_seconds": 5.99,
-   "killed_by": "extra::Sq24WindSectorStatistics",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: wind sectors: counts 5 / 4 / 3 / 3, probabilities of 17, means 3.5 / 4 / 7.667 / 4.667 and the histograms (boundaries at 45 and 315 degrees lower-inclusive, -10 degrees is north, 495 is 135 = south, speeds of 6 and above in the last bin)",
-   "test_seconds": 0.05,
-   "seconds": 6.08
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 165,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "operator": "relational",
-   "desc": "> -> >=",
-   "original": "    if (bin > n_bins - 1) bin = n_bins - 1;",
-   "mutated": "    if (bin >= n_bins - 1) bin = n_bins - 1;",
-   "build_seconds": 6.04,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.23,
-   "seconds": 6.33
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 168,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "operator": "relational",
-   "desc": "== -> !=",
-   "original": "  if (st.total == 0) {",
-   "mutated": "  if (st.total != 0) {",
-   "build_seconds": 5.99,
+   "build_seconds": 6.41,
    "killed_by": "extra::Sq24WindSectorStatistics",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind sectors: 17 samples, 2 calm (11.7647 percent), four sectors",
    "test_seconds": 0.06,
-   "seconds": 6.09
+   "seconds": 6.55
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 170,
+   "line": 164,
    "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "    st.sectors.clear();",
-   "mutated": "    ;",
-   "build_seconds": 6.26,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.35,
-   "seconds": 6.67
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 171,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "    return st;",
-   "mutated": "    return {};",
-   "build_seconds": 6.89,
-   "killed_by": "extra::Sq24WindSectorStatistics",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: wind seasons: a month with no sample is refused",
-   "test_seconds": 0.04,
-   "seconds": 6.96
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 173,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "operator": "arith",
-   "desc": "/ -> *",
-   "original": "  st.calm_percent = 100.0 * st.calm / st.total;",
-   "mutated": "  st.calm_percent = 100.0 * st.calm * st.total;",
-   "build_seconds": 6.11,
-   "killed_by": "extra::Sq24WindSectorStatistics",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: wind sectors: 17 samples, 2 calm (11.7647 percent), four sectors",
-   "test_seconds": 0.04,
-   "seconds": 6.26
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 177,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "    sec.count = static_cast<int>(v.size());",
-   "mutated": "    ;",
-   "build_seconds": 5.44,
-   "killed_by": "extra::Sq24WindSectorStatistics",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: wind sectors: counts 5 / 4 / 3 / 3, probabilities of 17, means 3.5 / 4 / 7.667 / 4.667 and the histograms (boundaries at 45 and 315 degrees lower-inclusive, -10 degrees is north, 495 is 135 = south, speeds of 6 and above in the last bin)",
-   "test_seconds": 0.07,
-   "seconds": 5.58
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 178,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 100.0",
-   "original": "    sec.probability_percent = 100.0 * sec.count / st.total;",
-   "mutated": "    sec.probability_percent = -100.0 * sec.count / st.total;",
-   "build_seconds": 5.74,
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "    ++sec.histogram[static_cast<size_t>(std::min(static_cast<int>(std::floor(s.speed / bin_width)), n_bins - 1))];",
+   "mutated": "    ++sec.histogram[static_cast<size_t>(std::min(static_cast<int>(std::floor(s.speed / bin_width)), n_bins - 2))];",
+   "build_seconds": 7.87,
    "killed_by": "extra::Sq24WindSectorStatistics",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind sectors: counts 5 / 4 / 3 / 3, probabilities of 17, means 3.5 / 4 / 7.667 / 4.667 and the histograms (boundaries at 45 and 315 degrees lower-inclusive, -10 degrees is north, 495 is 135 = south, speeds of 6 and above in the last bin)",
    "test_seconds": 0.05,
-   "seconds": 5.81
+   "seconds": 7.94
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 179,
+   "line": 167,
+   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    st.error = \"no sample in the selected months\";",
+   "mutated": "    ;",
+   "build_seconds": 8.5,
+   "killed_by": "extra::Sq24WindSectorStatistics",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: wind seasons: a month with no sample is refused",
+   "test_seconds": 0.09,
+   "seconds": 8.63
+  },
+  {
+   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
+   "line": 176,
+   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    sec.probability_percent = 100.0 * sec.count / st.total;",
+   "mutated": "    ;",
+   "build_seconds": 9.14,
+   "killed_by": "extra::Sq24WindSectorStatistics",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: wind sectors: counts 5 / 4 / 3 / 3, probabilities of 17, means 3.5 / 4 / 7.667 / 4.667 and the histograms (boundaries at 45 and 315 degrees lower-inclusive, -10 degrees is north, 495 is 135 = south, speeds of 6 and above in the last bin)",
+   "test_seconds": 0.08,
+   "seconds": 9.27
+  },
+  {
+   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
+   "line": 177,
    "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
    "operator": "relational",
    "desc": "> -> <",
    "original": "    if (sec.count > 0) {",
    "mutated": "    if (sec.count < 0) {",
-   "build_seconds": 5.04,
+   "build_seconds": 7.1,
    "killed_by": "extra::Sq24WindSectorStatistics",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind sectors: counts 5 / 4 / 3 / 3, probabilities of 17, means 3.5 / 4 / 7.667 / 4.667 and the histograms (boundaries at 45 and 315 degrees lower-inclusive, -10 degrees is north, 495 is 135 = south, speeds of 6 and above in the last bin)",
-   "test_seconds": 0.04,
-   "seconds": 5.11
+   "test_seconds": 0.05,
+   "seconds": 7.22
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 180,
+   "line": 178,
    "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
    "operator": "literal-int",
    "desc": "0 -> 1",
    "original": "      double sum = 0;",
    "mutated": "      double sum = 1;",
-   "build_seconds": 4.7,
+   "build_seconds": 6.51,
    "killed_by": "extra::Sq24WindSectorStatistics",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind sectors: counts 5 / 4 / 3 / 3, probabilities of 17, means 3.5 / 4 / 7.667 / 4.667 and the histograms (boundaries at 45 and 315 degrees lower-inclusive, -10 degrees is north, 495 is 135 = south, speeds of 6 and above in the last bin)",
-   "test_seconds": 0.04,
-   "seconds": 4.81
+   "test_seconds": 0.09,
+   "seconds": 6.68
+  },
+  {
+   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
+   "line": 180,
+   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      sec.mean_speed = sum / sec.count;",
+   "mutated": "      ;",
+   "build_seconds": 6.53,
+   "killed_by": "extra::Sq24WindSectorStatistics",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: wind sectors: counts 5 / 4 / 3 / 3, probabilities of 17, means 3.5 / 4 / 7.667 / 4.667 and the histograms (boundaries at 45 and 315 degrees lower-inclusive, -10 degrees is north, 495 is 135 = south, speeds of 6 and above in the last bin)",
+   "test_seconds": 0.05,
+   "seconds": 6.64
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
@@ -2943,63 +2457,31 @@
    "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
    "operator": "delete-statement",
    "desc": "delete statement",
-   "original": "      sec.mean_speed = sum / sec.count;",
-   "mutated": "      ;",
-   "build_seconds": 5.05,
-   "killed_by": "extra::Sq24WindSectorStatistics",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: wind sectors: counts 5 / 4 / 3 / 3, probabilities of 17, means 3.5 / 4 / 7.667 / 4.667 and the histograms (boundaries at 45 and 315 degrees lower-inclusive, -10 degrees is north, 495 is 135 = south, speeds of 6 and above in the last bin)",
-   "test_seconds": 0.04,
-   "seconds": 5.16
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 184,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
    "original": "    sec.weibull_ok = FitWeibull(v, sec.weibull_k, sec.weibull_c);",
    "mutated": "    ;",
-   "build_seconds": 5.19,
+   "build_seconds": 6.02,
    "killed_by": "extra::Sq24WindSectorStatistics",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wind sectors: the north Weibull fit solves the likelihood equations (k 2.36657, c 3.96689)",
-   "test_seconds": 0.03,
-   "seconds": 5.25
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 186,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "  st.ok = true;",
-   "mutated": "  ;",
-   "build_seconds": 5.61,
-   "killed_by": "extra::Sq24WindSectorStatistics",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: wind sectors: 17 samples, 2 calm (11.7647 percent), four sectors",
    "test_seconds": 0.05,
-   "seconds": 5.68
+   "seconds": 6.18
   },
   {
    "file": "dino8-kernel/src/sq24_bim_wind.cpp",
-   "line": 181,
-   "function": "dino8::kernel::AnalyseWind(std::vector<dino8::kernel::WindSample, std::allocator<dino8::kernel::WindSample> > const&, int, double, double, int, std::vector<int, std::allocator<int> > const&)",
+   "line": 123,
+   "function": "dino8::kernel::FitWeibull(std::vector<double, std::allocator<double> > const&, double&, double&)",
    "operator": "arith",
-   "desc": "+= -> -=",
-   "original": "      for (double x : v) sum += x;",
-   "mutated": "      for (double x : v) sum -= x;",
-   "build_seconds": 5.23,
+   "desc": "+ -> -",
+   "original": "    const double mid = 0.5 * (lo + hi);",
+   "mutated": "    const double mid = 0.5 * (lo - hi);",
+   "build_seconds": 5.96,
    "killed_by": "extra::Sq24WindSectorStatistics",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: wind sectors: counts 5 / 4 / 3 / 3, probabilities of 17, means 3.5 / 4 / 7.667 / 4.667 and the histograms (boundaries at 45 and 315 degrees lower-inclusive, -10 degrees is north, 495 is 135 = south, speeds of 6 and above in the last bin)",
-   "test_seconds": 0.03,
-   "seconds": 5.28
+   "first_failing_check": "FAILED: wind sectors: the north Weibull fit solves the likelihood equations (k 2.36657, c 3.96689)",
+   "test_seconds": 0.05,
+   "seconds": 6.03
   }
  ]
 }

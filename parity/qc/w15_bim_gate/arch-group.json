@@ -6,17 +6,18 @@
   "extra::Sq24ArchRailingPatterns",
   "extra::Sq24ArchZonesUpdateOnDemand",
   "extra::Sq24ArchMorphSolidCheck",
-  "extra::Sq24ArchFurtherClauses"
+  "extra::Sq24ArchFurtherClauses",
+  "extra::Sq24ArchMessagesNamesAndSmallZones"
  ],
  "control": null,
  "lines": [],
  "files": [
   "dino8-kernel/src/sq24_bim_arch.cpp"
  ],
- "commit": "52376af9532868da4acfb1e3c7487f9e397a837a",
+ "commit": "b33d54e4d4f19eda65395de6250f8b3565006b86",
  "seed": "1",
- "executed_line_count": 299,
- "candidate_mutants": 610,
+ "executed_line_count": 305,
+ "candidate_mutants": 625,
  "baseline": {
   "extra::Sq24ArchRoomsAndStories": {
    "seconds": 0.02,
@@ -28,7 +29,7 @@
    ]
   },
   "extra::Sq24ArchSplitEndStories": {
-   "seconds": 0.03,
+   "seconds": 0.02,
    "checks_ok": 10,
    "status": "survived",
    "first_fail": null,
@@ -37,7 +38,7 @@
    ]
   },
   "extra::Sq24ArchRailingPatterns": {
-   "seconds": 0.03,
+   "seconds": 0.02,
    "checks_ok": 17,
    "status": "survived",
    "first_fail": null,
@@ -46,7 +47,7 @@
    ]
   },
   "extra::Sq24ArchZonesUpdateOnDemand": {
-   "seconds": 0.02,
+   "seconds": 0.01,
    "checks_ok": 15,
    "status": "survived",
    "first_fail": null,
@@ -55,7 +56,7 @@
    ]
   },
   "extra::Sq24ArchMorphSolidCheck": {
-   "seconds": 0.03,
+   "seconds": 0.01,
    "checks_ok": 17,
    "status": "survived",
    "first_fail": null,
@@ -64,113 +65,32 @@
    ]
   },
   "extra::Sq24ArchFurtherClauses": {
-   "seconds": 0.01,
+   "seconds": 0.02,
    "checks_ok": 8,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::Sq24ArchFurtherClauses"
    ]
+  },
+  "extra::Sq24ArchMessagesNamesAndSmallZones": {
+   "seconds": 0.01,
+   "checks_ok": 9,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq24ArchMessagesNamesAndSmallZones"
+   ]
   }
  },
- "mutants_tried": 112,
- "killed": 95,
- "survived": 15,
+ "mutants_tried": 62,
+ "killed": 59,
+ "survived": 1,
  "compile_failed": 2,
- "timeout_killed": 2,
- "crash_killed": 4,
- "kill_rate": 0.8636,
+ "timeout_killed": 0,
+ "crash_killed": 2,
+ "kill_rate": 0.9833,
  "survivors": [
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 23,
-   "function": "dino8::kernel::ComputeRoom(dino8::kernel::Room2D const&)",
-   "original": "    p.error = \"a room needs at least three floor vertices\";",
-   "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 32,
-   "function": "dino8::kernel::ComputeRoom(dino8::kernel::Room2D const&)",
-   "original": "    p.error = \"the floor has no area\";",
-   "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 33,
-   "function": "dino8::kernel::ComputeRoom(dino8::kernel::Room2D const&)",
-   "original": "    return p;",
-   "mutated": "    return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 49,
-   "function": "dino8::kernel::ComputeStory(dino8::kernel::Story const&)",
-   "original": "    p.error = \"the multiplier must be at least 1\";",
-   "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 53,
-   "function": "dino8::kernel::ComputeStory(dino8::kernel::Story const&)",
-   "original": "    p.error = \"negative floor-to-floor height\";",
-   "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 166,
-   "function": "dino8::kernel::LayOutRailing(std::vector<double, std::allocator<double> > const&, dino8::kernel::RailMode, double, int, bool)",
-   "original": "    seg.length = len;",
-   "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 219,
-   "function": "dino8::kernel::WallLoopBoundary(std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&, std::vector<int, std::allocator<int> > const&, std::vector<dino8::kernel::P2, std::allocator<dino8::kernel::P2> >&)",
-   "original": "    if (!IntersectLines(w.a, {w.b.x - w.a.x, w.b.y - w.a.y}, v.a, {v.b.x - v.a.x, v.b.y - v.a.y}, centre[i])) return false;",
-   "mutated": "    if (!IntersectLines(w.a, {w.b.x - w.a.x, w.b.y - w.a.y}, v.a, {v.b.x + v.a.x, v.b.y - v.a.y}, centre[i])) return false;",
-   "operator": "arith",
-   "desc": "- -> +"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 221,
-   "function": "dino8::kernel::WallLoopBoundary(std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&, std::vector<int, std::allocator<int> > const&, std::vector<dino8::kernel::P2, std::allocator<dino8::kernel::P2> >&)",
-   "original": "  double signed2 = 0;",
-   "mutated": "  double signed2 = 1;",
-   "operator": "literal-int",
-   "desc": "0 -> 1"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 236,
-   "function": "dino8::kernel::WallLoopBoundary(std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&, std::vector<int, std::allocator<int> > const&, std::vector<dino8::kernel::P2, std::allocator<dino8::kernel::P2> >&)",
-   "original": "    if (!(len > 0)) return false;",
-   "mutated": "    if (!(len > 1)) return false;",
-   "operator": "literal-int",
-   "desc": "0 -> 1"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 256,
-   "function": "dino8::kernel::MakeAutomaticZone(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&, std::vector<int, std::allocator<int> > const&, dino8::kernel::Zone&)",
-   "original": "  out.name = name;",
-   "mutated": "  ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
    "line": 266,
@@ -179,57 +99,9 @@
    "mutated": "  ;",
    "operator": "delete-statement",
    "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 280,
-   "function": "dino8::kernel::UpdateZones(std::vector<dino8::kernel::Zone, std::allocator<dino8::kernel::Zone> >&, std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&)",
-   "original": "      continue;",
-   "mutated": "      break;",
-   "operator": "break-continue",
-   "desc": "continue -> break"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 311,
-   "function": "dino8::kernel::CheckSolid(dino8::kernel::MorphMesh const&)",
-   "original": "  if (!ValidMesh(m) || m.faces.empty()) return r;",
-   "mutated": "  if (!ValidMesh(m) || m.faces.empty()) return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 329,
-   "function": "dino8::kernel::MorphVolume(dino8::kernel::MorphMesh const&)",
-   "original": "  if (!CheckSolid(m).solid) return 0.0;",
-   "mutated": "  if (!CheckSolid(m).solid) return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 333,
-   "function": "dino8::kernel::MorphVolume(dino8::kernel::MorphMesh const&)",
-   "original": "    for (size_t i = 1; i + 1 < f.size(); ++i) {",
-   "mutated": "    for (size_t i = 0; i + 1 < f.size(); ++i) {",
-   "operator": "literal-int",
-   "desc": "1 -> 0"
   }
  ],
  "kills": [
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 10,
-   "function": "dino8::kernel::PolygonArea(std::vector<dino8::kernel::P2, std::allocator<dino8::kernel::P2> > const&)",
-   "original": "  double a = 0;",
-   "mutated": "  double a = 1;",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
-   "tag": "check",
-   "first_failing_check": "FAILED: room: 5 x 4 x 2.7 has area 20, perimeter 18, volume 54",
-   "killed_by": "extra::Sq24ArchRoomsAndStories"
-  },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
    "line": 12,
@@ -253,18 +125,6 @@
    "tag": "check",
    "first_failing_check": "FAILED: zone: the L shaped room encloses 18.84 m2 (reflex corner at (2.9, 1.9))",
    "killed_by": "extra::Sq24ArchZonesUpdateOnDemand"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 15,
-   "function": "dino8::kernel::PolygonArea(std::vector<dino8::kernel::P2, std::allocator<dino8::kernel::P2> > const&)",
-   "original": "    a += u.x * v.y - v.x * u.y;",
-   "mutated": "    a += u.x * v.y + v.x * u.y;",
-   "operator": "arith",
-   "desc": "- -> +",
-   "tag": "check",
-   "first_failing_check": "FAILED: room: the L shaped room has area 21, perimeter 22, volume 56.7",
-   "killed_by": "extra::Sq24ArchRoomsAndStories"
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -304,15 +164,15 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 36,
+   "line": 33,
    "function": "dino8::kernel::ComputeRoom(dino8::kernel::Room2D const&)",
-   "original": "  for (size_t i = 0; i < n; ++i) p.perimeter += std::hypot(r.floor[(i + 1) % n].x - r.floor[i].x, r.floor[(i + 1) % n].y - r.floor[i].y);",
-   "mutated": "  for (size_t i = 0; i < n; ++i) p.perimeter += std::hypot(r.floor[(i + 1) % n].x - r.floor[i].x, r.floor[(i + 1) % n].y + r.floor[i].y);",
-   "operator": "arith",
-   "desc": "- -> +",
+   "original": "    return p;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
    "tag": "check",
-   "first_failing_check": "FAILED: room: 5 x 4 x 2.7 has area 20, perimeter 18, volume 54",
-   "killed_by": "extra::Sq24ArchRoomsAndStories"
+   "first_failing_check": "FAILED: room: refusals name the problem (three vertices, height, no area)",
+   "killed_by": "extra::Sq24ArchMessagesNamesAndSmallZones"
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -328,51 +188,27 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 38,
-   "function": "dino8::kernel::ComputeRoom(dino8::kernel::Room2D const&)",
-   "original": "  p.ok = true;",
-   "mutated": "  p.ok = false;",
-   "operator": "bool-literal",
-   "desc": "true -> false",
-   "tag": "check",
-   "first_failing_check": "FAILED: room: 5 x 4 x 2.7 has area 20, perimeter 18, volume 54",
-   "killed_by": "extra::Sq24ArchRoomsAndStories"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 39,
-   "function": "dino8::kernel::ComputeRoom(dino8::kernel::Room2D const&)",
-   "original": "  return p;",
-   "mutated": "  return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "tag": "check",
-   "first_failing_check": "FAILED: room: 5 x 4 x 2.7 has area 20, perimeter 18, volume 54",
-   "killed_by": "extra::Sq24ArchRoomsAndStories"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 56,
+   "line": 49,
    "function": "dino8::kernel::ComputeStory(dino8::kernel::Story const&)",
-   "original": "  double tallest = 0;",
-   "mutated": "  double tallest = 1;",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
-   "tag": "check",
-   "first_failing_check": "FAILED: story: rooms 0.5 and 0.4 high: floor-to-floor 0.5, three floors 1.5 m, area 5, volume 2.4",
-   "killed_by": "extra::Sq24ArchFurtherClauses"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 63,
-   "function": "dino8::kernel::ComputeStory(dino8::kernel::Story const&)",
-   "original": "    p.floor_area += rp.area;",
+   "original": "    p.error = \"the multiplier must be at least 1\";",
    "mutated": "    ;",
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: story: three rooms add up to 47 m2 and 128.7 m3, floor-to-floor = tallest room 3.0",
-   "killed_by": "extra::Sq24ArchRoomsAndStories"
+   "first_failing_check": "FAILED: story: refusals name the problem (multiplier, negative floor-to-floor, below the tallest room)",
+   "killed_by": "extra::Sq24ArchMessagesNamesAndSmallZones"
+  },
+  {
+   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
+   "line": 53,
+   "function": "dino8::kernel::ComputeStory(dino8::kernel::Story const&)",
+   "original": "    p.error = \"negative floor-to-floor height\";",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: story: refusals name the problem (multiplier, negative floor-to-floor, below the tallest room)",
+   "killed_by": "extra::Sq24ArchMessagesNamesAndSmallZones"
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -384,18 +220,6 @@
    "desc": "delete statement",
    "tag": "check",
    "first_failing_check": "FAILED: story: three rooms add up to 47 m2 and 128.7 m3, floor-to-floor = tallest room 3.0",
-   "killed_by": "extra::Sq24ArchRoomsAndStories"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 68,
-   "function": "dino8::kernel::ComputeStory(dino8::kernel::Story const&)",
-   "original": "    p.error = \"the floor-to-floor height is below the tallest room\";",
-   "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "check",
-   "first_failing_check": "FAILED: story: a floor-to-floor equal to the tallest room is allowed, 2.9 is refused",
    "killed_by": "extra::Sq24ArchRoomsAndStories"
   },
   {
@@ -412,30 +236,6 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 76,
-   "function": "dino8::kernel::ComputeStory(dino8::kernel::Story const&)",
-   "original": "  return p;",
-   "mutated": "  return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "tag": "check",
-   "first_failing_check": "FAILED: story: three rooms add up to 47 m2 and 128.7 m3, floor-to-floor = tallest room 3.0",
-   "killed_by": "extra::Sq24ArchRoomsAndStories"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 81,
-   "function": "dino8::kernel::ComputeBuilding(std::vector<dino8::kernel::Story, std::allocator<dino8::kernel::Story> > const&)",
-   "original": "  if (stories.empty()) {",
-   "mutated": "  if (!(stories.empty())) {",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "tag": "check",
-   "first_failing_check": "FAILED: building: base elevations 0, 4 and 4 + 8 x 3 = 28",
-   "killed_by": "extra::Sq24ArchRoomsAndStories"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
    "line": 90,
    "function": "dino8::kernel::ComputeBuilding(std::vector<dino8::kernel::Story, std::allocator<dino8::kernel::Story> > const&)",
    "original": "      b.base_elevation.clear();",
@@ -444,30 +244,6 @@
    "desc": "delete statement",
    "tag": "check",
    "first_failing_check": "FAILED: building: no stories or a bad story is refused",
-   "killed_by": "extra::Sq24ArchRoomsAndStories"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 91,
-   "function": "dino8::kernel::ComputeBuilding(std::vector<dino8::kernel::Story, std::allocator<dino8::kernel::Story> > const&)",
-   "original": "      return b;",
-   "mutated": "      return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "tag": "check",
-   "first_failing_check": "FAILED: building: no stories or a bad story is refused",
-   "killed_by": "extra::Sq24ArchRoomsAndStories"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 93,
-   "function": "dino8::kernel::ComputeBuilding(std::vector<dino8::kernel::Story, std::allocator<dino8::kernel::Story> > const&)",
-   "original": "    b.base_elevation.push_back(z);",
-   "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "check",
-   "first_failing_check": "FAILED: building: base elevations 0, 4 and 4 + 8 x 3 = 28",
    "killed_by": "extra::Sq24ArchRoomsAndStories"
   },
   {
@@ -488,18 +264,6 @@
    "function": "dino8::kernel::ComputeBuilding(std::vector<dino8::kernel::Story, std::allocator<dino8::kernel::Story> > const&)",
    "original": "    b.total_volume += p.total_volume;",
    "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "check",
-   "first_failing_check": "FAILED: building: height 31.2 m, area 506 m2, volume 350 + 1029.6 + 96 m3",
-   "killed_by": "extra::Sq24ArchRoomsAndStories"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 98,
-   "function": "dino8::kernel::ComputeBuilding(std::vector<dino8::kernel::Story, std::allocator<dino8::kernel::Story> > const&)",
-   "original": "  b.total_height = z;",
-   "mutated": "  ;",
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
@@ -544,18 +308,6 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 120,
-   "function": "dino8::kernel::SplitEndStories(std::vector<dino8::kernel::Story, std::allocator<dino8::kernel::Story> > const&)",
-   "original": "    if (split_bottom && split_top) {",
-   "mutated": "    if (split_bottom || split_top) {",
-   "operator": "logical",
-   "desc": "&& -> ||",
-   "tag": "check",
-   "first_failing_check": "FAILED: split: a first story x3 gives bottom x1 + rest x2, a last story x4 gives rest x3 + top x1",
-   "killed_by": "extra::Sq24ArchSplitEndStories"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
    "line": 122,
    "function": "dino8::kernel::SplitEndStories(std::vector<dino8::kernel::Story, std::allocator<dino8::kernel::Story> > const&)",
    "original": "      if (s.multiplier > 2) out.push_back(piece(s, \"_middle\", s.multiplier - 2));",
@@ -564,54 +316,6 @@
    "desc": "2 -> 3",
    "tag": "check",
    "first_failing_check": "FAILED: split: a single story of multiplier 10 becomes bottom (1), middle (8), top (1)",
-   "killed_by": "extra::Sq24ArchSplitEndStories"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 125,
-   "function": "dino8::kernel::SplitEndStories(std::vector<dino8::kernel::Story, std::allocator<dino8::kernel::Story> > const&)",
-   "original": "      out.push_back(piece(s, \"_bottom\", 1));",
-   "mutated": "      ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "check",
-   "first_failing_check": "FAILED: split: a first story x3 gives bottom x1 + rest x2, a last story x4 gives rest x3 + top x1",
-   "killed_by": "extra::Sq24ArchSplitEndStories"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 127,
-   "function": "dino8::kernel::SplitEndStories(std::vector<dino8::kernel::Story, std::allocator<dino8::kernel::Story> > const&)",
-   "original": "    } else if (split_top) {",
-   "mutated": "    } else if (!(split_top)) {",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "tag": "check",
-   "first_failing_check": "FAILED: split: a one-floor building keeps its story with both flags",
-   "killed_by": "extra::Sq24ArchSplitEndStories"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 129,
-   "function": "dino8::kernel::SplitEndStories(std::vector<dino8::kernel::Story, std::allocator<dino8::kernel::Story> > const&)",
-   "original": "      out.push_back(piece(s, \"_top\", 1));",
-   "mutated": "      out.push_back(piece(s, \"_top\", -1));",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 1",
-   "tag": "check",
-   "first_failing_check": "FAILED: split: a first story x3 gives bottom x1 + rest x2, a last story x4 gives rest x3 + top x1",
-   "killed_by": "extra::Sq24ArchSplitEndStories"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 131,
-   "function": "dino8::kernel::SplitEndStories(std::vector<dino8::kernel::Story, std::allocator<dino8::kernel::Story> > const&)",
-   "original": "      out.push_back(s);",
-   "mutated": "      ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
    "killed_by": "extra::Sq24ArchSplitEndStories"
   },
   {
@@ -640,30 +344,6 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 148,
-   "function": "dino8::kernel::LayOutRailing(std::vector<double, std::allocator<double> > const&, dino8::kernel::RailMode, double, int, bool)",
-   "original": "    return r;",
-   "mutated": "    return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "tag": "check",
-   "first_failing_check": "FAILED: railing: each refusal says what is wrong (division, segments, length, pattern)",
-   "killed_by": "extra::Sq24ArchFurtherClauses"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 152,
-   "function": "dino8::kernel::LayOutRailing(std::vector<double, std::allocator<double> > const&, dino8::kernel::RailMode, double, int, bool)",
-   "original": "    return r;",
-   "mutated": "    return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "tag": "check",
-   "first_failing_check": "FAILED: railing: a refusal carries a message and no segments",
-   "killed_by": "extra::Sq24ArchRailingPatterns"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
    "line": 154,
    "function": "dino8::kernel::LayOutRailing(std::vector<double, std::allocator<double> > const&, dino8::kernel::RailMode, double, int, bool)",
    "original": "  if (mode == RailMode::FixedDivisions && divisions < 1) {",
@@ -673,6 +353,18 @@
    "tag": "check",
    "first_failing_check": "FAILED: railing: 5 m at pattern 1.2: 4 patterns, remainder 0.2, posts 1.2 2.4 3.6 4.8",
    "killed_by": "extra::Sq24ArchRailingPatterns"
+  },
+  {
+   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
+   "line": 166,
+   "function": "dino8::kernel::LayOutRailing(std::vector<double, std::allocator<double> > const&, dino8::kernel::RailMode, double, int, bool)",
+   "original": "    seg.length = len;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: railing: each segment reports its length",
+   "killed_by": "extra::Sq24ArchMessagesNamesAndSmallZones"
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -697,42 +389,6 @@
    "tag": "check",
    "first_failing_check": "FAILED: railing: 5 m at pattern 1.2: 4 patterns, remainder 0.2, posts 1.2 2.4 3.6 4.8",
    "killed_by": "extra::Sq24ArchRailingPatterns"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 176,
-   "function": "dino8::kernel::LayOutRailing(std::vector<double, std::allocator<double> > const&, dino8::kernel::RailMode, double, int, bool)",
-   "original": "        if (pos >= len - eps) break;",
-   "mutated": "        if (!(pos >= len - eps)) break;",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "tag": "timeout",
-   "first_failing_check": "timeout after 21s",
-   "killed_by": "extra::Sq24ArchRailingPatterns"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 190,
-   "function": "dino8::kernel::LayOutRailing(std::vector<double, std::allocator<double> > const&, dino8::kernel::RailMode, double, int, bool)",
-   "original": "    r.segments.push_back(seg);",
-   "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: railing: 5 m at pattern 1.2: 4 patterns, remainder 0.2, posts 1.2 2.4 3.6 4.8",
-   "killed_by": "extra::Sq24ArchRailingPatterns"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 199,
-   "function": "dino8::kernel::(anonymous namespace)::IntersectLines(dino8::kernel::P2 const&, dino8::kernel::P2 const&, dino8::kernel::P2 const&, dino8::kernel::P2 const&, dino8::kernel::P2&)",
-   "original": "  const double den = d.x * e.y - d.y * e.x;",
-   "mutated": "  const double den = d.x / e.y - d.y * e.x;",
-   "operator": "arith",
-   "desc": "* -> /",
-   "tag": "check",
-   "first_failing_check": "FAILED: zone: the inner faces of a 5 x 4 room with 0.2 walls enclose 18.24 m2",
-   "killed_by": "extra::Sq24ArchZonesUpdateOnDemand"
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -796,15 +452,15 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 232,
+   "line": 236,
    "function": "dino8::kernel::WallLoopBoundary(std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&, std::vector<int, std::allocator<int> > const&, std::vector<dino8::kernel::P2, std::allocator<dino8::kernel::P2> >&)",
-   "original": "  for (size_t i = 0; i < n; ++i) {",
-   "mutated": "  for (size_t i = 0; i > n; ++i) {",
-   "operator": "relational",
-   "desc": "< -> >",
+   "original": "    if (!(len > 0)) return false;",
+   "mutated": "    if (!(len > 1)) return false;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
    "tag": "check",
-   "first_failing_check": "FAILED: zone: the inner faces of a 5 x 4 room with 0.2 walls enclose 18.24 m2",
-   "killed_by": "extra::Sq24ArchZonesUpdateOnDemand"
+   "first_failing_check": "FAILED: zone: a 0.5 x 0.4 room with 0.02 walls encloses 0.1824 m2 in either direction",
+   "killed_by": "extra::Sq24ArchMessagesNamesAndSmallZones"
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -814,18 +470,6 @@
    "mutated": "    const double off = w.thickness / -2.0;",
    "operator": "unary-minus",
    "desc": "insert unary minus before 2.0",
-   "tag": "check",
-   "first_failing_check": "FAILED: zone: the inner faces of a 5 x 4 room with 0.2 walls enclose 18.24 m2",
-   "killed_by": "extra::Sq24ArchZonesUpdateOnDemand"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 247,
-   "function": "dino8::kernel::WallLoopBoundary(std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&, std::vector<int, std::allocator<int> > const&, std::vector<dino8::kernel::P2, std::allocator<dino8::kernel::P2> >&)",
-   "original": "    IntersectLines(shifted[i].p, shifted[i].d, shifted[(i + 1) % n].p, shifted[(i + 1) % n].d, pts[i]);  // cannot fail: neighbouring centre lines are not parallel",
-   "mutated": "    IntersectLines(shifted[i].p, shifted[i].d, shifted[(i + 1) % n].p, shifted[(i + 0) % n].d, pts[i]);  // cannot fail: neighbouring centre lines are not parallel",
-   "operator": "literal-int",
-   "desc": "1 -> 0",
    "tag": "check",
    "first_failing_check": "FAILED: zone: the inner faces of a 5 x 4 room with 0.2 walls enclose 18.24 m2",
    "killed_by": "extra::Sq24ArchZonesUpdateOnDemand"
@@ -844,45 +488,21 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 255,
+   "line": 256,
    "function": "dino8::kernel::MakeAutomaticZone(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&, std::vector<int, std::allocator<int> > const&, dino8::kernel::Zone&)",
-   "original": "  if (!WallLoopBoundary(walls, chain, b)) return false;",
-   "mutated": "  if (!WallLoopBoundary(walls, chain, b)) return true;",
-   "operator": "bool-literal",
-   "desc": "false -> true",
-   "tag": "check",
-   "first_failing_check": "FAILED: zone: fewer than three walls and wall indices out of range are refused",
-   "killed_by": "extra::Sq24ArchZonesUpdateOnDemand"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 257,
-   "function": "dino8::kernel::MakeAutomaticZone(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&, std::vector<int, std::allocator<int> > const&, dino8::kernel::Zone&)",
-   "original": "  out.automatic = true;",
+   "original": "  out.name = name;",
    "mutated": "  ;",
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: zone: the inner faces of a 5 x 4 room with 0.2 walls enclose 18.24 m2",
-   "killed_by": "extra::Sq24ArchZonesUpdateOnDemand"
+   "first_failing_check": "FAILED: zone: a room 10 east and 20 north of the origin has the same area 18.24 and corners shifted by (10, 20); the name is kept",
+   "killed_by": "extra::Sq24ArchMessagesNamesAndSmallZones"
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
    "line": 258,
    "function": "dino8::kernel::MakeAutomaticZone(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&, std::vector<int, std::allocator<int> > const&, dino8::kernel::Zone&)",
    "original": "  out.walls = chain;",
-   "mutated": "  ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "check",
-   "first_failing_check": "FAILED: zone: the inner faces of a 5 x 4 room with 0.2 walls enclose 18.24 m2",
-   "killed_by": "extra::Sq24ArchZonesUpdateOnDemand"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 259,
-   "function": "dino8::kernel::MakeAutomaticZone(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&, std::vector<int, std::allocator<int> > const&, dino8::kernel::Zone&)",
-   "original": "  out.boundary = b;",
    "mutated": "  ;",
    "operator": "delete-statement",
    "desc": "delete statement",
@@ -952,30 +572,6 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 270,
-   "function": "dino8::kernel::MakeManualZone(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::P2, std::allocator<dino8::kernel::P2> > const&)",
-   "original": "  return z;",
-   "mutated": "  return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "tag": "check",
-   "first_failing_check": "FAILED: zone: a manual zone drawn as 5 x 4 has area 20",
-   "killed_by": "extra::Sq24ArchZonesUpdateOnDemand"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 278,
-   "function": "dino8::kernel::UpdateZones(std::vector<dino8::kernel::Zone, std::allocator<dino8::kernel::Zone> >&, std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&)",
-   "original": "      ++u.manual;",
-   "mutated": "      ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "check",
-   "first_failing_check": "FAILED: zone: the update reports one automatic zone updated and one manual zone",
-   "killed_by": "extra::Sq24ArchZonesUpdateOnDemand"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
    "line": 279,
    "function": "dino8::kernel::UpdateZones(std::vector<dino8::kernel::Zone, std::allocator<dino8::kernel::Zone> >&, std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&)",
    "original": "      u.manual_index.push_back(static_cast<int>(i));",
@@ -988,26 +584,14 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 285,
+   "line": 284,
    "function": "dino8::kernel::UpdateZones(std::vector<dino8::kernel::Zone, std::allocator<dino8::kernel::Zone> >&, std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&)",
-   "original": "      u.failed_index.push_back(static_cast<int>(i));",
+   "original": "      ++u.failed;",
    "mutated": "      ;",
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
    "first_failing_check": "FAILED: zone: a chain whose neighbours become parallel fails to update and keeps its boundary and area",
-   "killed_by": "extra::Sq24ArchZonesUpdateOnDemand"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 288,
-   "function": "dino8::kernel::UpdateZones(std::vector<dino8::kernel::Zone, std::allocator<dino8::kernel::Zone> >&, std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&)",
-   "original": "    z.boundary = b;",
-   "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "check",
-   "first_failing_check": "FAILED: zone: after the update the automatic zone is 5.8 x 3.8 = 22.04 m2 (east face at 5.9), the manual zone is untouched",
    "killed_by": "extra::Sq24ArchZonesUpdateOnDemand"
   },
   {
@@ -1020,30 +604,6 @@
    "desc": "delete statement",
    "tag": "check",
    "first_failing_check": "FAILED: zone: after the update the automatic zone is 5.8 x 3.8 = 22.04 m2 (east face at 5.9), the manual zone is untouched",
-   "killed_by": "extra::Sq24ArchZonesUpdateOnDemand"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 291,
-   "function": "dino8::kernel::UpdateZones(std::vector<dino8::kernel::Zone, std::allocator<dino8::kernel::Zone> >&, std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&)",
-   "original": "    u.updated_index.push_back(static_cast<int>(i));",
-   "mutated": "    ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "check",
-   "first_failing_check": "FAILED: zone: the update reports one automatic zone updated and one manual zone",
-   "killed_by": "extra::Sq24ArchZonesUpdateOnDemand"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 293,
-   "function": "dino8::kernel::UpdateZones(std::vector<dino8::kernel::Zone, std::allocator<dino8::kernel::Zone> >&, std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&)",
-   "original": "  return u;",
-   "mutated": "  return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "tag": "check",
-   "first_failing_check": "FAILED: zone: the update reports one automatic zone updated and one manual zone",
    "killed_by": "extra::Sq24ArchZonesUpdateOnDemand"
   },
   {
@@ -1096,36 +656,12 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 312,
+   "line": 313,
    "function": "dino8::kernel::CheckSolid(dino8::kernel::MorphMesh const&)",
-   "original": "  r.valid_input = true;",
-   "mutated": "  ;",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "tag": "check",
-   "first_failing_check": "FAILED: morph: the unit cube is solid with 12 edges, none offending, volume 1",
-   "killed_by": "extra::Sq24ArchMorphSolidCheck"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 315,
-   "function": "dino8::kernel::CheckSolid(dino8::kernel::MorphMesh const&)",
-   "original": "    for (size_t i = 0; i < f.size(); ++i) ++uses[Key(f[i], f[(i + 1) % f.size()])];",
-   "mutated": "    for (size_t i = 0; i < f.size(); ++i) ++uses[Key(f[i], f[(i - 1) % f.size()])];",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "tag": "check",
-   "first_failing_check": "FAILED: morph: the tetrahedron is solid with 6 edges and volume 1/6",
-   "killed_by": "extra::Sq24ArchMorphSolidCheck"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 319,
-   "function": "dino8::kernel::CheckSolid(dino8::kernel::MorphMesh const&)",
-   "original": "    if (e.second != 2) {",
-   "mutated": "    if (!(e.second != 2)) {",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
+   "original": "  for (size_t fi = 0; r.valid_input && fi < m.faces.size(); ++fi) {",
+   "mutated": "  for (size_t fi = 1; r.valid_input && fi < m.faces.size(); ++fi) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
    "tag": "check",
    "first_failing_check": "FAILED: morph: the unit cube is solid with 12 edges, none offending, volume 1",
    "killed_by": "extra::Sq24ArchMorphSolidCheck"
@@ -1158,7 +694,7 @@
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
    "line": 324,
    "function": "dino8::kernel::CheckSolid(dino8::kernel::MorphMesh const&)",
-   "original": "  r.solid = r.offending_edges.empty();",
+   "original": "  r.solid = r.valid_input && r.offending_edges.empty();",
    "mutated": "  ;",
    "operator": "delete-statement",
    "desc": "delete statement",
@@ -1168,22 +704,10 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 325,
-   "function": "dino8::kernel::CheckSolid(dino8::kernel::MorphMesh const&)",
-   "original": "  return r;",
-   "mutated": "  return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "tag": "check",
-   "first_failing_check": "FAILED: morph: the unit cube is solid with 12 edges, none offending, volume 1",
-   "killed_by": "extra::Sq24ArchMorphSolidCheck"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 330,
+   "line": 333,
    "function": "dino8::kernel::MorphVolume(dino8::kernel::MorphMesh const&)",
-   "original": "  double v = 0;",
-   "mutated": "  double v = 1;",
+   "original": "      double cx = 0, cy = 0, cz = 0, sx = 0, sy = 0, sz = 0;",
+   "mutated": "      double cx = 0, cy = 0, cz = 0, sx = 0, sy = 0, sz = 1;",
    "operator": "literal-int",
    "desc": "0 -> 1",
    "tag": "check",
@@ -1192,43 +716,19 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 332,
+   "line": 334,
    "function": "dino8::kernel::MorphVolume(dino8::kernel::MorphMesh const&)",
-   "original": "    const std::array<double, 3>& a = m.vertices[static_cast<size_t>(f[0])];",
-   "mutated": "    const std::array<double, 3>& a = m.vertices[static_cast<size_t>(f[1])];",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
+   "original": "      for (size_t i = 0; i < f.size(); ++i) {",
+   "mutated": "      for (size_t i = 0; i > f.size(); ++i) {",
+   "operator": "relational",
+   "desc": "< -> >",
    "tag": "check",
    "first_failing_check": "FAILED: morph: the unit cube is solid with 12 edges, none offending, volume 1",
    "killed_by": "extra::Sq24ArchMorphSolidCheck"
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 335,
-   "function": "dino8::kernel::MorphVolume(dino8::kernel::MorphMesh const&)",
-   "original": "      const std::array<double, 3>& c = m.vertices[static_cast<size_t>(f[i + 1])];",
-   "mutated": "      const std::array<double, 3>& c = m.vertices[static_cast<size_t>(f[i + -1])];",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 1",
-   "tag": "check",
-   "first_failing_check": "FAILED: morph: the unit cube is solid with 12 edges, none offending, volume 1",
-   "killed_by": "extra::Sq24ArchMorphSolidCheck"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 336,
-   "function": "dino8::kernel::MorphVolume(dino8::kernel::MorphMesh const&)",
-   "original": "      v += (a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6.0;",
-   "mutated": "      v += (a[0] * (b[1] * c[2] - b[2] * c[2]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6.0;",
-   "operator": "literal-int",
-   "desc": "1 -> 2",
-   "tag": "check",
-   "first_failing_check": "FAILED: morph: the unit cube is solid with 12 edges, none offending, volume 1",
-   "killed_by": "extra::Sq24ArchMorphSolidCheck"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 339,
+   "line": 347,
    "function": "dino8::kernel::MorphVolume(dino8::kernel::MorphMesh const&)",
    "original": "  return std::fabs(v);",
    "mutated": "  return {};",
@@ -1240,31 +740,19 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 343,
+   "line": 351,
    "function": "dino8::kernel::Solidify(dino8::kernel::MorphMesh&)",
    "original": "  if (!ValidMesh(m) || m.faces.empty()) return false;",
-   "mutated": "  if (ValidMesh(m) || m.faces.empty()) return false;",
+   "mutated": "  if (!(!ValidMesh(m) || m.faces.empty())) return false;",
    "operator": "negation",
-   "desc": "remove !",
+   "desc": "if (cond) -> if (!(cond))",
    "tag": "check",
    "first_failing_check": "FAILED: morph: solidify adds one four-sided cap",
    "killed_by": "extra::Sq24ArchMorphSolidCheck"
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 356,
-   "function": "dino8::kernel::Solidify(dino8::kernel::MorphMesh&)",
-   "original": "    if (e.second > 2) return false;",
-   "mutated": "    if (e.second > 3) return false;",
-   "operator": "literal-int",
-   "desc": "2 -> 3",
-   "tag": "check",
-   "first_failing_check": "FAILED: morph: an edge in three faces cannot be repaired and the mesh is left unchanged",
-   "killed_by": "extra::Sq24ArchMorphSolidCheck"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 362,
+   "line": 370,
    "function": "dino8::kernel::Solidify(dino8::kernel::MorphMesh&)",
    "original": "      ++degree[d.second];",
    "mutated": "      ;",
@@ -1276,19 +764,7 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 365,
-   "function": "dino8::kernel::Solidify(dino8::kernel::MorphMesh&)",
-   "original": "  if (next.empty()) return true;  // nothing to close",
-   "mutated": "  if (next.empty()) return false;  // nothing to close",
-   "operator": "bool-literal",
-   "desc": "true -> false",
-   "tag": "check",
-   "first_failing_check": "FAILED: morph: solidify on a solid morph changes nothing",
-   "killed_by": "extra::Sq24ArchMorphSolidCheck"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 375,
+   "line": 383,
    "function": "dino8::kernel::Solidify(dino8::kernel::MorphMesh&)",
    "original": "    while (!seen[cur]) {",
    "mutated": "    while (seen[cur]) {",
@@ -1300,19 +776,7 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 376,
-   "function": "dino8::kernel::Solidify(dino8::kernel::MorphMesh&)",
-   "original": "      seen[cur] = true;",
-   "mutated": "      seen[cur] = false;",
-   "operator": "bool-literal",
-   "desc": "true -> false",
-   "tag": "timeout",
-   "first_failing_check": "timeout after 21s",
-   "killed_by": "extra::Sq24ArchMorphSolidCheck"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 380,
+   "line": 388,
    "function": "dino8::kernel::Solidify(dino8::kernel::MorphMesh&)",
    "original": "      cur = it->second;",
    "mutated": "      ;",
@@ -1324,39 +788,27 @@
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 382,
-   "function": "dino8::kernel::Solidify(dino8::kernel::MorphMesh&)",
-   "original": "    if (cur != start.first || loop.size() < 3) return false;",
-   "mutated": "    if (cur != start.first || loop.size() < 4) return false;",
-   "operator": "literal-int",
-   "desc": "3 -> 4",
+   "line": 15,
+   "function": "dino8::kernel::PolygonArea(std::vector<dino8::kernel::P2, std::allocator<dino8::kernel::P2> > const&)",
+   "original": "    a += u.x * v.y - v.x * u.y;",
+   "mutated": "    a += u.x * v.y + v.x * u.y;",
+   "operator": "arith",
+   "desc": "- -> +",
    "tag": "check",
-   "first_failing_check": "FAILED: morph: a tetrahedron without one face has 3 free edges; the triangle cap restores volume 1/6",
-   "killed_by": "extra::Sq24ArchMorphSolidCheck"
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 100,
-   "function": "dino8::kernel::ComputeBuilding(std::vector<dino8::kernel::Story, std::allocator<dino8::kernel::Story> > const&)",
-   "original": "  return b;",
-   "mutated": "  return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "tag": "check",
-   "first_failing_check": "FAILED: building: base elevations 0, 4 and 4 + 8 x 3 = 28",
+   "first_failing_check": "FAILED: room: the L shaped room has area 21, perimeter 22, volume 56.7",
    "killed_by": "extra::Sq24ArchRoomsAndStories"
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 163,
-   "function": "dino8::kernel::LayOutRailing(std::vector<double, std::allocator<double> > const&, dino8::kernel::RailMode, double, int, bool)",
-   "original": "      return r;",
-   "mutated": "      return {};",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
+   "line": 341,
+   "function": "dino8::kernel::MorphVolume(dino8::kernel::MorphMesh const&)",
+   "original": "        sy += a[2] * b[0] - a[0] * b[2];",
+   "mutated": "        sy += a[1] * b[0] - a[0] * b[2];",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
    "tag": "check",
-   "first_failing_check": "FAILED: railing: each refusal says what is wrong (division, segments, length, pattern)",
-   "killed_by": "extra::Sq24ArchFurtherClauses"
+   "first_failing_check": "FAILED: morph: a 2 x 3 x 4 box has volume 24",
+   "killed_by": "extra::Sq24ArchMorphSolidCheck"
   }
  ],
  "compile_failures": [
@@ -1378,19 +830,14 @@
   }
  ],
  "by_operator": {
-  "literal-int": {
-   "killed": 11,
-   "survived": 3,
-   "compile_failed": 0
-  },
   "loop-bound": {
    "killed": 1,
    "survived": 0,
    "compile_failed": 0
   },
   "arith": {
-   "killed": 9,
-   "survived": 1,
+   "killed": 6,
+   "survived": 0,
    "compile_failed": 1
   },
   "literal-float": {
@@ -1404,59 +851,54 @@
    "compile_failed": 0
   },
   "delete-statement": {
-   "killed": 34,
-   "survived": 7,
+   "killed": 25,
+   "survived": 1,
    "compile_failed": 0
   },
   "return-default": {
-   "killed": 11,
-   "survived": 3,
+   "killed": 2,
+   "survived": 0,
    "compile_failed": 1
   },
   "bool-literal": {
-   "killed": 10,
+   "killed": 6,
    "survived": 0,
    "compile_failed": 0
   },
-  "negation": {
+  "literal-int": {
    "killed": 7,
    "survived": 0,
    "compile_failed": 0
   },
-  "logical": {
-   "killed": 1,
-   "survived": 0,
-   "compile_failed": 0
-  },
-  "unary-minus": {
+  "negation": {
    "killed": 3,
    "survived": 0,
    "compile_failed": 0
   },
-  "break-continue": {
-   "killed": 0,
-   "survived": 1,
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
    "compile_failed": 0
   }
  },
  "by_function": {
   "dino8-kernel/src/sq24_bim_arch.cpp :: dino8::kernel::PolygonArea(std::vector<dino8::kernel::P2, std::allocator<dino8::kernel::P2> > const&)": {
-   "killed": 5,
+   "killed": 4,
    "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/src/sq24_bim_arch.cpp :: dino8::kernel::ComputeRoom(dino8::kernel::Room2D const&)": {
-   "killed": 6,
-   "survived": 3,
+   "killed": 4,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/src/sq24_bim_arch.cpp :: dino8::kernel::ComputeStory(dino8::kernel::Story const&)": {
-   "killed": 6,
-   "survived": 2,
+   "killed": 4,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/src/sq24_bim_arch.cpp :: dino8::kernel::ComputeBuilding(std::vector<dino8::kernel::Story, std::allocator<dino8::kernel::Story> > const&)": {
-   "killed": 9,
+   "killed": 4,
    "survived": 0,
    "compile_failed": 0
   },
@@ -1466,38 +908,38 @@
    "compile_failed": 2
   },
   "dino8-kernel/src/sq24_bim_arch.cpp :: dino8::kernel::SplitEndStories(std::vector<dino8::kernel::Story, std::allocator<dino8::kernel::Story> > const&)": {
-   "killed": 9,
+   "killed": 4,
    "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/src/sq24_bim_arch.cpp :: dino8::kernel::LayOutRailing(std::vector<double, std::allocator<double> > const&, dino8::kernel::RailMode, double, int, bool)": {
-   "killed": 8,
-   "survived": 1,
+   "killed": 4,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/src/sq24_bim_arch.cpp :: dino8::kernel::(anonymous namespace)::IntersectLines(dino8::kernel::P2 const&, dino8::kernel::P2 const&, dino8::kernel::P2 const&, dino8::kernel::P2 const&, dino8::kernel::P2&)": {
-   "killed": 5,
+   "killed": 4,
    "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/src/sq24_bim_arch.cpp :: dino8::kernel::WallLoopBoundary(std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&, std::vector<int, std::allocator<int> > const&, std::vector<dino8::kernel::P2, std::allocator<dino8::kernel::P2> >&)": {
-   "killed": 5,
-   "survived": 3,
+   "killed": 4,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/src/sq24_bim_arch.cpp :: dino8::kernel::MakeAutomaticZone(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&, std::vector<int, std::allocator<int> > const&, dino8::kernel::Zone&)": {
-   "killed": 6,
-   "survived": 1,
+   "killed": 4,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/src/sq24_bim_arch.cpp :: dino8::kernel::MakeManualZone(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::P2, std::allocator<dino8::kernel::P2> > const&)": {
-   "killed": 4,
+   "killed": 3,
    "survived": 1,
    "compile_failed": 0
   },
   "dino8-kernel/src/sq24_bim_arch.cpp :: dino8::kernel::UpdateZones(std::vector<dino8::kernel::Zone, std::allocator<dino8::kernel::Zone> >&, std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&)": {
-   "killed": 7,
-   "survived": 1,
+   "killed": 3,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/src/sq24_bim_arch.cpp :: dino8::kernel::(anonymous namespace)::Key(int, int)": {
@@ -1511,50 +953,34 @@
    "compile_failed": 0
   },
   "dino8-kernel/src/sq24_bim_arch.cpp :: dino8::kernel::CheckSolid(dino8::kernel::MorphMesh const&)": {
-   "killed": 7,
-   "survived": 1,
+   "killed": 4,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/src/sq24_bim_arch.cpp :: dino8::kernel::MorphVolume(dino8::kernel::MorphMesh const&)": {
-   "killed": 5,
-   "survived": 2,
+   "killed": 4,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/src/sq24_bim_arch.cpp :: dino8::kernel::Solidify(dino8::kernel::MorphMesh&)": {
-   "killed": 8,
+   "killed": 4,
    "survived": 0,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 1022.3,
-  "per_mutant_wall": 9.1,
-  "per_mutant_worker_mean": 9.1,
-  "build_mean": 8.6,
-  "test_mean": 0.4,
+  "wall_total": 661.2,
+  "per_mutant_wall": 10.7,
+  "per_mutant_worker_mean": 10.7,
+  "build_mean": 10.5,
+  "test_mean": 0.1,
   "baseline_tests": 0.1,
   "jobs": 1
  },
  "jobs": 1,
- "max": 110,
+ "max": 60,
  "worktrees_clean": true,
  "all_mutants": [
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 10,
-   "function": "dino8::kernel::PolygonArea(std::vector<dino8::kernel::P2, std::allocator<dino8::kernel::P2> > const&)",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
-   "original": "  double a = 0;",
-   "mutated": "  double a = 1;",
-   "build_seconds": 9.99,
-   "killed_by": "extra::Sq24ArchRoomsAndStories",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: room: 5 x 4 x 2.7 has area 20, perimeter 18, volume 54",
-   "test_seconds": 0.02,
-   "seconds": 10.05
-  },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
    "line": 12,
@@ -1563,13 +989,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "  for (size_t i = 0; i < n; ++i) {",
    "mutated": "  for (size_t i = 0; i + 1 < n; ++i) {",
-   "build_seconds": 10.13,
+   "build_seconds": 9.7,
    "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: zone: the inner faces of a 5 x 4 room with 0.2 walls enclose 18.24 m2",
-   "test_seconds": 0.06,
-   "seconds": 10.22
+   "test_seconds": 0.05,
+   "seconds": 9.8
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -1579,29 +1005,13 @@
    "desc": "+ -> -",
    "original": "    const P2& v = p[(i + 1) % n];",
    "mutated": "    const P2& v = p[(i - 1) % n];",
-   "build_seconds": 7.97,
+   "build_seconds": 10.96,
    "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: zone: the L shaped room encloses 18.84 m2 (reflex corner at (2.9, 1.9))",
-   "test_seconds": 0.07,
-   "seconds": 8.08
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 15,
-   "function": "dino8::kernel::PolygonArea(std::vector<dino8::kernel::P2, std::allocator<dino8::kernel::P2> > const&)",
-   "operator": "arith",
-   "desc": "- -> +",
-   "original": "    a += u.x * v.y - v.x * u.y;",
-   "mutated": "    a += u.x * v.y + v.x * u.y;",
-   "build_seconds": 9.36,
-   "killed_by": "extra::Sq24ArchRoomsAndStories",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: room: the L shaped room has area 21, perimeter 22, volume 56.7",
-   "test_seconds": 0.02,
-   "seconds": 9.4
+   "test_seconds": 0.06,
+   "seconds": 11.08
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -1611,13 +1021,13 @@
    "desc": "2.0 -> 4.0",
    "original": "  return std::fabs(a) / 2.0;",
    "mutated": "  return std::fabs(a) / 4.0;",
-   "build_seconds": 8.44,
+   "build_seconds": 10.83,
    "killed_by": "extra::Sq24ArchRoomsAndStories",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: room: 5 x 4 x 2.7 has area 20, perimeter 18, volume 54",
-   "test_seconds": 0.01,
-   "seconds": 8.55
+   "test_seconds": 0.02,
+   "seconds": 10.89
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -1627,28 +1037,13 @@
    "desc": "< -> >",
    "original": "  if (r.floor.size() < 3) {",
    "mutated": "  if (r.floor.size() > 3) {",
-   "build_seconds": 8.87,
+   "build_seconds": 11.6,
    "killed_by": "extra::Sq24ArchRoomsAndStories",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: room: 5 x 4 x 2.7 has area 20, perimeter 18, volume 54",
    "test_seconds": 0.02,
-   "seconds": 8.99
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 23,
-   "function": "dino8::kernel::ComputeRoom(dino8::kernel::Room2D const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "    p.error = \"a room needs at least three floor vertices\";",
-   "mutated": "    ;",
-   "build_seconds": 9.04,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.13,
-   "seconds": 9.25
+   "seconds": 11.66
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -1658,28 +1053,13 @@
    "desc": "delete statement",
    "original": "  p.area = PolygonArea(r.floor);",
    "mutated": "  ;",
-   "build_seconds": 11.35,
+   "build_seconds": 14.92,
    "killed_by": "extra::Sq24ArchRoomsAndStories",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: room: 5 x 4 x 2.7 has area 20, perimeter 18, volume 54",
-   "test_seconds": 0.02,
-   "seconds": 11.48
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 32,
-   "function": "dino8::kernel::ComputeRoom(dino8::kernel::Room2D const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "    p.error = \"the floor has no area\";",
-   "mutated": "    ;",
-   "build_seconds": 11.12,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.12,
-   "seconds": 11.27
+   "test_seconds": 0.03,
+   "seconds": 14.99
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -1689,28 +1069,13 @@
    "desc": "return <expr> -> return {}",
    "original": "    return p;",
    "mutated": "    return {};",
-   "build_seconds": 10.35,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.12,
-   "seconds": 10.55
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 36,
-   "function": "dino8::kernel::ComputeRoom(dino8::kernel::Room2D const&)",
-   "operator": "arith",
-   "desc": "- -> +",
-   "original": "  for (size_t i = 0; i < n; ++i) p.perimeter += std::hypot(r.floor[(i + 1) % n].x - r.floor[i].x, r.floor[(i + 1) % n].y - r.floor[i].y);",
-   "mutated": "  for (size_t i = 0; i < n; ++i) p.perimeter += std::hypot(r.floor[(i + 1) % n].x - r.floor[i].x, r.floor[(i + 1) % n].y + r.floor[i].y);",
-   "build_seconds": 11.5,
-   "killed_by": "extra::Sq24ArchRoomsAndStories",
+   "build_seconds": 12.15,
+   "killed_by": "extra::Sq24ArchMessagesNamesAndSmallZones",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: room: 5 x 4 x 2.7 has area 20, perimeter 18, volume 54",
-   "test_seconds": 0.02,
-   "seconds": 11.6
+   "first_failing_check": "FAILED: room: refusals name the problem (three vertices, height, no area)",
+   "test_seconds": 0.15,
+   "seconds": 12.36
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -1720,45 +1085,13 @@
    "desc": "* -> /",
    "original": "  p.volume = p.area * r.height;",
    "mutated": "  p.volume = p.area / r.height;",
-   "build_seconds": 11.07,
-   "killed_by": "extra::Sq24ArchRoomsAndStories",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: room: 5 x 4 x 2.7 has area 20, perimeter 18, volume 54",
-   "test_seconds": 0.04,
-   "seconds": 11.23
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 38,
-   "function": "dino8::kernel::ComputeRoom(dino8::kernel::Room2D const&)",
-   "operator": "bool-literal",
-   "desc": "true -> false",
-   "original": "  p.ok = true;",
-   "mutated": "  p.ok = false;",
-   "build_seconds": 11.41,
+   "build_seconds": 11.59,
    "killed_by": "extra::Sq24ArchRoomsAndStories",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: room: 5 x 4 x 2.7 has area 20, perimeter 18, volume 54",
    "test_seconds": 0.02,
-   "seconds": 11.52
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 39,
-   "function": "dino8::kernel::ComputeRoom(dino8::kernel::Room2D const&)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "  return p;",
-   "mutated": "  return {};",
-   "build_seconds": 11.04,
-   "killed_by": "extra::Sq24ArchRoomsAndStories",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: room: 5 x 4 x 2.7 has area 20, perimeter 18, volume 54",
-   "test_seconds": 0.02,
-   "seconds": 11.16
+   "seconds": 11.66
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -1768,12 +1101,13 @@
    "desc": "delete statement",
    "original": "    p.error = \"the multiplier must be at least 1\";",
    "mutated": "    ;",
-   "build_seconds": 11.67,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.12,
-   "seconds": 11.84
+   "build_seconds": 11.24,
+   "killed_by": "extra::Sq24ArchMessagesNamesAndSmallZones",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: story: refusals name the problem (multiplier, negative floor-to-floor, below the tallest room)",
+   "test_seconds": 0.15,
+   "seconds": 11.42
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -1783,44 +1117,13 @@
    "desc": "delete statement",
    "original": "    p.error = \"negative floor-to-floor height\";",
    "mutated": "    ;",
-   "build_seconds": 11.77,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.11,
-   "seconds": 11.95
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 56,
-   "function": "dino8::kernel::ComputeStory(dino8::kernel::Story const&)",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
-   "original": "  double tallest = 0;",
-   "mutated": "  double tallest = 1;",
-   "build_seconds": 11.41,
-   "killed_by": "extra::Sq24ArchFurtherClauses",
+   "build_seconds": 12.34,
+   "killed_by": "extra::Sq24ArchMessagesNamesAndSmallZones",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: story: rooms 0.5 and 0.4 high: floor-to-floor 0.5, three floors 1.5 m, area 5, volume 2.4",
-   "test_seconds": 0.1,
-   "seconds": 11.6
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 63,
-   "function": "dino8::kernel::ComputeStory(dino8::kernel::Story const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "    p.floor_area += rp.area;",
-   "mutated": "    ;",
-   "build_seconds": 11.8,
-   "killed_by": "extra::Sq24ArchRoomsAndStories",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: story: three rooms add up to 47 m2 and 128.7 m3, floor-to-floor = tallest room 3.0",
-   "test_seconds": 0.03,
-   "seconds": 11.86
+   "first_failing_check": "FAILED: story: refusals name the problem (multiplier, negative floor-to-floor, below the tallest room)",
+   "test_seconds": 0.12,
+   "seconds": 12.56
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -1830,29 +1133,13 @@
    "desc": "delete statement",
    "original": "    tallest = std::fmax(tallest, r.height);",
    "mutated": "    ;",
-   "build_seconds": 12.43,
+   "build_seconds": 13.96,
    "killed_by": "extra::Sq24ArchRoomsAndStories",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: story: three rooms add up to 47 m2 and 128.7 m3, floor-to-floor = tallest room 3.0",
-   "test_seconds": 0.02,
-   "seconds": 12.53
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 68,
-   "function": "dino8::kernel::ComputeStory(dino8::kernel::Story const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "    p.error = \"the floor-to-floor height is below the tallest room\";",
-   "mutated": "    ;",
-   "build_seconds": 11.44,
-   "killed_by": "extra::Sq24ArchRoomsAndStories",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: story: a floor-to-floor equal to the tallest room is allowed, 2.9 is refused",
-   "test_seconds": 0.01,
-   "seconds": 11.49
+   "test_seconds": 0.03,
+   "seconds": 14.03
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -1868,39 +1155,7 @@
    "tag": "check",
    "first_failing_check": "FAILED: story: multiplier 10 gives 470 m2, 1287 m3 and 30 m",
    "test_seconds": 0.02,
-   "seconds": 11.35
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 76,
-   "function": "dino8::kernel::ComputeStory(dino8::kernel::Story const&)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "  return p;",
-   "mutated": "  return {};",
-   "build_seconds": 10.14,
-   "killed_by": "extra::Sq24ArchRoomsAndStories",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: story: three rooms add up to 47 m2 and 128.7 m3, floor-to-floor = tallest room 3.0",
-   "test_seconds": 0.02,
-   "seconds": 10.18
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 81,
-   "function": "dino8::kernel::ComputeBuilding(std::vector<dino8::kernel::Story, std::allocator<dino8::kernel::Story> > const&)",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "  if (stories.empty()) {",
-   "mutated": "  if (!(stories.empty())) {",
-   "build_seconds": 12.24,
-   "killed_by": "extra::Sq24ArchRoomsAndStories",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: building: base elevations 0, 4 and 4 + 8 x 3 = 28",
-   "test_seconds": 0.02,
-   "seconds": 12.29
+   "seconds": 11.37
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -1910,45 +1165,13 @@
    "desc": "delete statement",
    "original": "      b.base_elevation.clear();",
    "mutated": "      ;",
-   "build_seconds": 12.44,
+   "build_seconds": 11.31,
    "killed_by": "extra::Sq24ArchRoomsAndStories",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: building: no stories or a bad story is refused",
    "test_seconds": 0.03,
-   "seconds": 12.5
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 91,
-   "function": "dino8::kernel::ComputeBuilding(std::vector<dino8::kernel::Story, std::allocator<dino8::kernel::Story> > const&)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "      return b;",
-   "mutated": "      return {};",
-   "build_seconds": 17.33,
-   "killed_by": "extra::Sq24ArchRoomsAndStories",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: building: no stories or a bad story is refused",
-   "test_seconds": 0.02,
-   "seconds": 17.46
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 93,
-   "function": "dino8::kernel::ComputeBuilding(std::vector<dino8::kernel::Story, std::allocator<dino8::kernel::Story> > const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "    b.base_elevation.push_back(z);",
-   "mutated": "    ;",
-   "build_seconds": 15.06,
-   "killed_by": "extra::Sq24ArchRoomsAndStories",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: building: base elevations 0, 4 and 4 + 8 x 3 = 28",
-   "test_seconds": 0.02,
-   "seconds": 15.19
+   "seconds": 11.42
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -1958,13 +1181,13 @@
    "desc": "+= -> -=",
    "original": "    b.total_area += p.total_area;",
    "mutated": "    b.total_area -= p.total_area;",
-   "build_seconds": 11.05,
+   "build_seconds": 10.39,
    "killed_by": "extra::Sq24ArchRoomsAndStories",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: building: height 31.2 m, area 506 m2, volume 350 + 1029.6 + 96 m3",
-   "test_seconds": 0.01,
-   "seconds": 11.14
+   "test_seconds": 0.02,
+   "seconds": 10.44
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -1974,29 +1197,13 @@
    "desc": "delete statement",
    "original": "    b.total_volume += p.total_volume;",
    "mutated": "    ;",
-   "build_seconds": 12.2,
+   "build_seconds": 12.52,
    "killed_by": "extra::Sq24ArchRoomsAndStories",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: building: height 31.2 m, area 506 m2, volume 350 + 1029.6 + 96 m3",
-   "test_seconds": 0.03,
-   "seconds": 12.28
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 98,
-   "function": "dino8::kernel::ComputeBuilding(std::vector<dino8::kernel::Story, std::allocator<dino8::kernel::Story> > const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "  b.total_height = z;",
-   "mutated": "  ;",
-   "build_seconds": 14.46,
-   "killed_by": "extra::Sq24ArchRoomsAndStories",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: building: height 31.2 m, area 506 m2, volume 350 + 1029.6 + 96 m3",
-   "test_seconds": 0.03,
-   "seconds": 14.64
+   "test_seconds": 0.02,
+   "seconds": 12.57
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2006,13 +1213,13 @@
    "desc": "true -> false",
    "original": "  b.ok = true;",
    "mutated": "  b.ok = false;",
-   "build_seconds": 12.21,
+   "build_seconds": 12.56,
    "killed_by": "extra::Sq24ArchRoomsAndStories",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: building: base elevations 0, 4 and 4 + 8 x 3 = 28",
-   "test_seconds": 0.03,
-   "seconds": 12.27
+   "test_seconds": 0.01,
+   "seconds": 12.61
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2022,10 +1229,10 @@
    "desc": "+ -> -",
    "original": "    p.name = s.name + suffix;",
    "mutated": "    p.name = s.name - suffix;",
-   "build_seconds": 2.35,
+   "build_seconds": 2.78,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/sq24_bim_arch.cpp:111:21: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019} and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})",
-   "seconds": 2.4
+   "seconds": 2.86
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2035,13 +1242,13 @@
    "desc": "delete statement",
    "original": "    p.multiplier = multiplier;",
    "mutated": "    ;",
-   "build_seconds": 10.56,
+   "build_seconds": 11.38,
    "killed_by": "extra::Sq24ArchSplitEndStories",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: split: a single story of multiplier 10 becomes bottom (1), middle (8), top (1)",
-   "test_seconds": 0.03,
-   "seconds": 10.69
+   "test_seconds": 0.04,
+   "seconds": 11.47
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2054,7 +1261,7 @@
    "build_seconds": 2.25,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/sq24_bim_arch.cpp:113:13: error: returning initializer list",
-   "seconds": 2.28
+   "seconds": 2.32
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2064,29 +1271,13 @@
    "desc": "> -> >=",
    "original": "    const bool split_top = i == last && s.multiplier > 1;",
    "mutated": "    const bool split_top = i == last && s.multiplier >= 1;",
-   "build_seconds": 10.94,
+   "build_seconds": 12.82,
    "killed_by": "extra::Sq24ArchSplitEndStories",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: split: a one-floor building keeps its story with both flags",
-   "test_seconds": 0.05,
-   "seconds": 11.09
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 120,
-   "function": "dino8::kernel::SplitEndStories(std::vector<dino8::kernel::Story, std::allocator<dino8::kernel::Story> > const&)",
-   "operator": "logical",
-   "desc": "&& -> ||",
-   "original": "    if (split_bottom && split_top) {",
-   "mutated": "    if (split_bottom || split_top) {",
-   "build_seconds": 10.02,
-   "killed_by": "extra::Sq24ArchSplitEndStories",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: split: a first story x3 gives bottom x1 + rest x2, a last story x4 gives rest x3 + top x1",
-   "test_seconds": 0.03,
-   "seconds": 10.13
+   "test_seconds": 0.04,
+   "seconds": 12.92
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2096,77 +1287,13 @@
    "desc": "2 -> 3",
    "original": "      if (s.multiplier > 2) out.push_back(piece(s, \"_middle\", s.multiplier - 2));",
    "mutated": "      if (s.multiplier > 2) out.push_back(piece(s, \"_middle\", s.multiplier - 3));",
-   "build_seconds": 13.67,
+   "build_seconds": 12.31,
    "killed_by": "extra::Sq24ArchSplitEndStories",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: split: a single story of multiplier 10 becomes bottom (1), middle (8), top (1)",
-   "test_seconds": 0.06,
-   "seconds": 13.79
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 125,
-   "function": "dino8::kernel::SplitEndStories(std::vector<dino8::kernel::Story, std::allocator<dino8::kernel::Story> > const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "      out.push_back(piece(s, \"_bottom\", 1));",
-   "mutated": "      ;",
-   "build_seconds": 9.03,
-   "killed_by": "extra::Sq24ArchSplitEndStories",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: split: a first story x3 gives bottom x1 + rest x2, a last story x4 gives rest x3 + top x1",
-   "test_seconds": 0.03,
-   "seconds": 9.14
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 127,
-   "function": "dino8::kernel::SplitEndStories(std::vector<dino8::kernel::Story, std::allocator<dino8::kernel::Story> > const&)",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "    } else if (split_top) {",
-   "mutated": "    } else if (!(split_top)) {",
-   "build_seconds": 8.55,
-   "killed_by": "extra::Sq24ArchSplitEndStories",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: split: a one-floor building keeps its story with both flags",
-   "test_seconds": 0.03,
-   "seconds": 8.74
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 129,
-   "function": "dino8::kernel::SplitEndStories(std::vector<dino8::kernel::Story, std::allocator<dino8::kernel::Story> > const&)",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 1",
-   "original": "      out.push_back(piece(s, \"_top\", 1));",
-   "mutated": "      out.push_back(piece(s, \"_top\", -1));",
-   "build_seconds": 14.83,
-   "killed_by": "extra::Sq24ArchSplitEndStories",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: split: a first story x3 gives bottom x1 + rest x2, a last story x4 gives rest x3 + top x1",
-   "test_seconds": 0.06,
-   "seconds": 14.98
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 131,
-   "function": "dino8::kernel::SplitEndStories(std::vector<dino8::kernel::Story, std::allocator<dino8::kernel::Story> > const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "      out.push_back(s);",
-   "mutated": "      ;",
-   "build_seconds": 13.38,
-   "killed_by": "extra::Sq24ArchSplitEndStories",
-   "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.03,
-   "seconds": 13.44
+   "test_seconds": 0.05,
+   "seconds": 12.42
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2176,13 +1303,13 @@
    "desc": "false -> true",
    "original": "    s.ground_contact = false;",
    "mutated": "    s.ground_contact = true;",
-   "build_seconds": 9.66,
+   "build_seconds": 10.83,
    "killed_by": "extra::Sq24ArchSplitEndStories",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: split: ground contact only on the bottom, an exposed roof only on the top, none in the middle",
-   "test_seconds": 0.06,
-   "seconds": 9.79
+   "test_seconds": 0.04,
+   "seconds": 10.9
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2192,45 +1319,13 @@
    "desc": "delete statement",
    "original": "    s.roof_exposed = false;",
    "mutated": "    ;",
-   "build_seconds": 10.39,
+   "build_seconds": 9.43,
    "killed_by": "extra::Sq24ArchFurtherClauses",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: split: stale flags on the input do not leak: bottom ground only, middle none, top roof only",
-   "test_seconds": 0.12,
-   "seconds": 10.56
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 148,
-   "function": "dino8::kernel::LayOutRailing(std::vector<double, std::allocator<double> > const&, dino8::kernel::RailMode, double, int, bool)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "    return r;",
-   "mutated": "    return {};",
-   "build_seconds": 11.03,
-   "killed_by": "extra::Sq24ArchFurtherClauses",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: railing: each refusal says what is wrong (division, segments, length, pattern)",
-   "test_seconds": 0.1,
-   "seconds": 11.19
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 152,
-   "function": "dino8::kernel::LayOutRailing(std::vector<double, std::allocator<double> > const&, dino8::kernel::RailMode, double, int, bool)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "    return r;",
-   "mutated": "    return {};",
-   "build_seconds": 11.44,
-   "killed_by": "extra::Sq24ArchRailingPatterns",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: railing: a refusal carries a message and no segments",
-   "test_seconds": 0.08,
-   "seconds": 11.59
+   "test_seconds": 0.09,
+   "seconds": 9.65
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2240,13 +1335,13 @@
    "desc": "== -> !=",
    "original": "  if (mode == RailMode::FixedDivisions && divisions < 1) {",
    "mutated": "  if (mode != RailMode::FixedDivisions && divisions < 1) {",
-   "build_seconds": 9.66,
+   "build_seconds": 11.52,
    "killed_by": "extra::Sq24ArchRailingPatterns",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: railing: 5 m at pattern 1.2: 4 patterns, remainder 0.2, posts 1.2 2.4 3.6 4.8",
-   "test_seconds": 0.04,
-   "seconds": 9.75
+   "test_seconds": 0.06,
+   "seconds": 11.67
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2256,12 +1351,13 @@
    "desc": "delete statement",
    "original": "    seg.length = len;",
    "mutated": "    ;",
-   "build_seconds": 10.01,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.09,
-   "seconds": 10.16
+   "build_seconds": 8.57,
+   "killed_by": "extra::Sq24ArchMessagesNamesAndSmallZones",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: railing: each segment reports its length",
+   "test_seconds": 0.13,
+   "seconds": 8.75
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2271,13 +1367,13 @@
    "desc": "delete statement",
    "original": "      seg.pattern_length = pattern;",
    "mutated": "      ;",
-   "build_seconds": 9.76,
+   "build_seconds": 9.74,
    "killed_by": "extra::Sq24ArchRailingPatterns",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: railing: 5 m at pattern 1.2: 4 patterns, remainder 0.2, posts 1.2 2.4 3.6 4.8",
    "test_seconds": 0.05,
-   "seconds": 9.88
+   "seconds": 9.86
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2287,61 +1383,13 @@
    "desc": "0.0 -> 1.0",
    "original": "      const double phase = continue_across_nodes ? run_start : 0.0;",
    "mutated": "      const double phase = continue_across_nodes ? run_start : 1.0;",
-   "build_seconds": 10.46,
+   "build_seconds": 12.06,
    "killed_by": "extra::Sq24ArchRailingPatterns",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: railing: 5 m at pattern 1.2: 4 patterns, remainder 0.2, posts 1.2 2.4 3.6 4.8",
-   "test_seconds": 0.06,
-   "seconds": 10.6
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 176,
-   "function": "dino8::kernel::LayOutRailing(std::vector<double, std::allocator<double> > const&, dino8::kernel::RailMode, double, int, bool)",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "        if (pos >= len - eps) break;",
-   "mutated": "        if (!(pos >= len - eps)) break;",
-   "build_seconds": 10.73,
-   "killed_by": "extra::Sq24ArchRailingPatterns",
-   "status": "killed",
-   "tag": "timeout",
-   "first_failing_check": "timeout after 21s",
-   "test_seconds": 21.33,
-   "seconds": 32.11
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 190,
-   "function": "dino8::kernel::LayOutRailing(std::vector<double, std::allocator<double> > const&, dino8::kernel::RailMode, double, int, bool)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "    r.segments.push_back(seg);",
-   "mutated": "    ;",
-   "build_seconds": 7.35,
-   "killed_by": "extra::Sq24ArchRailingPatterns",
-   "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11: FAILED: railing: 5 m at pattern 1.2: 4 patterns, remainder 0.2, posts 1.2 2.4 3.6 4.8",
    "test_seconds": 0.03,
-   "seconds": 7.45
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 199,
-   "function": "dino8::kernel::(anonymous namespace)::IntersectLines(dino8::kernel::P2 const&, dino8::kernel::P2 const&, dino8::kernel::P2 const&, dino8::kernel::P2 const&, dino8::kernel::P2&)",
-   "operator": "arith",
-   "desc": "* -> /",
-   "original": "  const double den = d.x * e.y - d.y * e.x;",
-   "mutated": "  const double den = d.x / e.y - d.y * e.x;",
-   "build_seconds": 8.1,
-   "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: zone: the inner faces of a 5 x 4 room with 0.2 walls enclose 18.24 m2",
-   "test_seconds": 0.07,
-   "seconds": 8.22
+   "seconds": 12.11
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2351,13 +1399,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (std::fabs(den) < 1e-12 * std::hypot(d.x, d.y) * std::hypot(e.x, e.y)) return false;",
    "mutated": "  if (!(std::fabs(den) < 1e-12 * std::hypot(d.x, d.y) * std::hypot(e.x, e.y))) return false;",
-   "build_seconds": 9.11,
+   "build_seconds": 10.81,
    "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: zone: the inner faces of a 5 x 4 room with 0.2 walls enclose 18.24 m2",
-   "test_seconds": 0.03,
-   "seconds": 9.16
+   "test_seconds": 0.06,
+   "seconds": 10.9
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2367,13 +1415,13 @@
    "desc": "* -> /",
    "original": "  const double t = ((q.x - p.x) * e.y - (q.y - p.y) * e.x) / den;",
    "mutated": "  const double t = ((q.x - p.x) / e.y - (q.y - p.y) * e.x) / den;",
-   "build_seconds": 6.29,
+   "build_seconds": 10.62,
    "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: zone: the inner faces of a 5 x 4 room with 0.2 walls enclose 18.24 m2",
-   "test_seconds": 0.05,
-   "seconds": 6.36
+   "test_seconds": 0.09,
+   "seconds": 10.77
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2383,13 +1431,13 @@
    "desc": "* -> /",
    "original": "  out = {p.x + t * d.x, p.y + t * d.y};",
    "mutated": "  out = {p.x + t * d.x, p.y + t / d.y};",
-   "build_seconds": 7.04,
+   "build_seconds": 10.83,
    "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: zone: the inner faces of a 5 x 4 room with 0.2 walls enclose 18.24 m2",
-   "test_seconds": 0.05,
-   "seconds": 7.12
+   "test_seconds": 0.07,
+   "seconds": 10.93
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2399,43 +1447,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 7.07,
+   "build_seconds": 9.7,
    "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: zone: the inner faces of a 5 x 4 room with 0.2 walls enclose 18.24 m2",
    "test_seconds": 0.07,
-   "seconds": 7.19
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 219,
-   "function": "dino8::kernel::WallLoopBoundary(std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&, std::vector<int, std::allocator<int> > const&, std::vector<dino8::kernel::P2, std::allocator<dino8::kernel::P2> >&)",
-   "operator": "arith",
-   "desc": "- -> +",
-   "original": "    if (!IntersectLines(w.a, {w.b.x - w.a.x, w.b.y - w.a.y}, v.a, {v.b.x - v.a.x, v.b.y - v.a.y}, centre[i])) return false;",
-   "mutated": "    if (!IntersectLines(w.a, {w.b.x - w.a.x, w.b.y - w.a.y}, v.a, {v.b.x + v.a.x, v.b.y - v.a.y}, centre[i])) return false;",
-   "build_seconds": 6.3,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.1,
-   "seconds": 6.43
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 221,
-   "function": "dino8::kernel::WallLoopBoundary(std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&, std::vector<int, std::allocator<int> > const&, std::vector<dino8::kernel::P2, std::allocator<dino8::kernel::P2> >&)",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
-   "original": "  double signed2 = 0;",
-   "mutated": "  double signed2 = 1;",
-   "build_seconds": 7.03,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.1,
-   "seconds": 7.14
+   "seconds": 9.82
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2445,29 +1463,13 @@
    "desc": "1 -> 0",
    "original": "    const P2& v = centre[(i + 1) % n];",
    "mutated": "    const P2& v = centre[(i + 0) % n];",
-   "build_seconds": 6.65,
+   "build_seconds": 9.76,
    "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: zone: the inner faces of a 5 x 4 room with 0.2 walls enclose 18.24 m2",
-   "test_seconds": 0.03,
-   "seconds": 6.71
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 232,
-   "function": "dino8::kernel::WallLoopBoundary(std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&, std::vector<int, std::allocator<int> > const&, std::vector<dino8::kernel::P2, std::allocator<dino8::kernel::P2> >&)",
-   "operator": "relational",
-   "desc": "< -> >",
-   "original": "  for (size_t i = 0; i < n; ++i) {",
-   "mutated": "  for (size_t i = 0; i > n; ++i) {",
-   "build_seconds": 5.81,
-   "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: zone: the inner faces of a 5 x 4 room with 0.2 walls enclose 18.24 m2",
-   "test_seconds": 0.07,
-   "seconds": 5.96
+   "test_seconds": 0.06,
+   "seconds": 9.86
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2477,12 +1479,13 @@
    "desc": "0 -> 1",
    "original": "    if (!(len > 0)) return false;",
    "mutated": "    if (!(len > 1)) return false;",
-   "build_seconds": 6.47,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.08,
-   "seconds": 6.58
+   "build_seconds": 9.1,
+   "killed_by": "extra::Sq24ArchMessagesNamesAndSmallZones",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: zone: a 0.5 x 0.4 room with 0.02 walls encloses 0.1824 m2 in either direction",
+   "test_seconds": 0.12,
+   "seconds": 9.3
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2492,29 +1495,13 @@
    "desc": "insert unary minus before 2.0",
    "original": "    const double off = w.thickness / 2.0;",
    "mutated": "    const double off = w.thickness / -2.0;",
-   "build_seconds": 6.02,
-   "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: zone: the inner faces of a 5 x 4 room with 0.2 walls enclose 18.24 m2",
-   "test_seconds": 0.04,
-   "seconds": 6.09
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 247,
-   "function": "dino8::kernel::WallLoopBoundary(std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&, std::vector<int, std::allocator<int> > const&, std::vector<dino8::kernel::P2, std::allocator<dino8::kernel::P2> >&)",
-   "operator": "literal-int",
-   "desc": "1 -> 0",
-   "original": "    IntersectLines(shifted[i].p, shifted[i].d, shifted[(i + 1) % n].p, shifted[(i + 1) % n].d, pts[i]);  // cannot fail: neighbouring centre lines are not parallel",
-   "mutated": "    IntersectLines(shifted[i].p, shifted[i].d, shifted[(i + 1) % n].p, shifted[(i + 0) % n].d, pts[i]);  // cannot fail: neighbouring centre lines are not parallel",
-   "build_seconds": 6.85,
+   "build_seconds": 9.81,
    "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: zone: the inner faces of a 5 x 4 room with 0.2 walls enclose 18.24 m2",
    "test_seconds": 0.07,
-   "seconds": 6.99
+   "seconds": 9.95
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2524,29 +1511,13 @@
    "desc": "delete statement",
    "original": "  out = pts;",
    "mutated": "  ;",
-   "build_seconds": 6.51,
+   "build_seconds": 10.33,
    "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: zone: the inner faces of a 5 x 4 room with 0.2 walls enclose 18.24 m2",
-   "test_seconds": 0.03,
-   "seconds": 6.58
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 255,
-   "function": "dino8::kernel::MakeAutomaticZone(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&, std::vector<int, std::allocator<int> > const&, dino8::kernel::Zone&)",
-   "operator": "bool-literal",
-   "desc": "false -> true",
-   "original": "  if (!WallLoopBoundary(walls, chain, b)) return false;",
-   "mutated": "  if (!WallLoopBoundary(walls, chain, b)) return true;",
-   "build_seconds": 6.95,
-   "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: zone: fewer than three walls and wall indices out of range are refused",
-   "test_seconds": 0.07,
-   "seconds": 7.05
+   "test_seconds": 0.05,
+   "seconds": 10.46
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2556,28 +1527,13 @@
    "desc": "delete statement",
    "original": "  out.name = name;",
    "mutated": "  ;",
-   "build_seconds": 5.97,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.07,
-   "seconds": 6.07
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 257,
-   "function": "dino8::kernel::MakeAutomaticZone(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&, std::vector<int, std::allocator<int> > const&, dino8::kernel::Zone&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "  out.automatic = true;",
-   "mutated": "  ;",
-   "build_seconds": 7.65,
-   "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
+   "build_seconds": 8.87,
+   "killed_by": "extra::Sq24ArchMessagesNamesAndSmallZones",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: zone: the inner faces of a 5 x 4 room with 0.2 walls enclose 18.24 m2",
-   "test_seconds": 0.08,
-   "seconds": 7.8
+   "first_failing_check": "FAILED: zone: a room 10 east and 20 north of the origin has the same area 18.24 and corners shifted by (10, 20); the name is kept",
+   "test_seconds": 0.12,
+   "seconds": 9.01
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2587,29 +1543,13 @@
    "desc": "delete statement",
    "original": "  out.walls = chain;",
    "mutated": "  ;",
-   "build_seconds": 6.6,
+   "build_seconds": 8.45,
    "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: zone: the inner faces of a 5 x 4 room with 0.2 walls enclose 18.24 m2",
-   "test_seconds": 0.03,
-   "seconds": 6.67
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 259,
-   "function": "dino8::kernel::MakeAutomaticZone(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&, std::vector<int, std::allocator<int> > const&, dino8::kernel::Zone&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "  out.boundary = b;",
-   "mutated": "  ;",
-   "build_seconds": 6.61,
-   "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: zone: the inner faces of a 5 x 4 room with 0.2 walls enclose 18.24 m2",
-   "test_seconds": 0.05,
-   "seconds": 6.68
+   "test_seconds": 0.09,
+   "seconds": 8.61
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2619,13 +1559,13 @@
    "desc": "delete statement",
    "original": "  out.area = PolygonArea(b);",
    "mutated": "  ;",
-   "build_seconds": 7.91,
+   "build_seconds": 13.69,
    "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: zone: the inner faces of a 5 x 4 room with 0.2 walls enclose 18.24 m2",
-   "test_seconds": 0.05,
-   "seconds": 8.02
+   "test_seconds": 0.06,
+   "seconds": 13.8
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2635,13 +1575,13 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 7.76,
+   "build_seconds": 10.43,
    "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: zone: the inner faces of a 5 x 4 room with 0.2 walls enclose 18.24 m2",
-   "test_seconds": 0.04,
-   "seconds": 7.83
+   "test_seconds": 0.06,
+   "seconds": 10.54
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2651,12 +1591,12 @@
    "desc": "delete statement",
    "original": "  z.name = name;",
    "mutated": "  ;",
-   "build_seconds": 6.94,
+   "build_seconds": 9.06,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.08,
-   "seconds": 7.03
+   "test_seconds": 0.09,
+   "seconds": 9.17
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2666,13 +1606,13 @@
    "desc": "false -> true",
    "original": "  z.automatic = false;",
    "mutated": "  z.automatic = true;",
-   "build_seconds": 7.58,
+   "build_seconds": 9.17,
    "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: zone: a manual zone drawn as 5 x 4 has area 20",
    "test_seconds": 0.05,
-   "seconds": 7.64
+   "seconds": 9.26
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2682,13 +1622,13 @@
    "desc": "delete statement",
    "original": "  z.boundary = polygon;",
    "mutated": "  ;",
-   "build_seconds": 8.05,
+   "build_seconds": 10.22,
    "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: zone: a manual zone drawn as 5 x 4 has area 20",
-   "test_seconds": 0.07,
-   "seconds": 8.2
+   "test_seconds": 0.05,
+   "seconds": 10.29
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2698,45 +1638,13 @@
    "desc": "delete statement",
    "original": "  z.area = PolygonArea(polygon);",
    "mutated": "  ;",
-   "build_seconds": 8.81,
+   "build_seconds": 9.24,
    "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: zone: a manual zone drawn as 5 x 4 has area 20",
-   "test_seconds": 0.06,
-   "seconds": 8.92
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 270,
-   "function": "dino8::kernel::MakeManualZone(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::P2, std::allocator<dino8::kernel::P2> > const&)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "  return z;",
-   "mutated": "  return {};",
-   "build_seconds": 8.95,
-   "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: zone: a manual zone drawn as 5 x 4 has area 20",
-   "test_seconds": 0.06,
-   "seconds": 9.06
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 278,
-   "function": "dino8::kernel::UpdateZones(std::vector<dino8::kernel::Zone, std::allocator<dino8::kernel::Zone> >&, std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "      ++u.manual;",
-   "mutated": "      ;",
-   "build_seconds": 8.06,
-   "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: zone: the update reports one automatic zone updated and one manual zone",
-   "test_seconds": 0.06,
-   "seconds": 8.14
+   "test_seconds": 0.07,
+   "seconds": 9.34
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2746,60 +1654,29 @@
    "desc": "delete statement",
    "original": "      u.manual_index.push_back(static_cast<int>(i));",
    "mutated": "      ;",
-   "build_seconds": 6.49,
+   "build_seconds": 9.05,
    "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: zone: the update reports one automatic zone updated and one manual zone",
-   "test_seconds": 0.06,
-   "seconds": 6.59
+   "test_seconds": 0.08,
+   "seconds": 9.17
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 280,
-   "function": "dino8::kernel::UpdateZones(std::vector<dino8::kernel::Zone, std::allocator<dino8::kernel::Zone> >&, std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&)",
-   "operator": "break-continue",
-   "desc": "continue -> break",
-   "original": "      continue;",
-   "mutated": "      break;",
-   "build_seconds": 7.91,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.09,
-   "seconds": 8.05
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 285,
+   "line": 284,
    "function": "dino8::kernel::UpdateZones(std::vector<dino8::kernel::Zone, std::allocator<dino8::kernel::Zone> >&, std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&)",
    "operator": "delete-statement",
    "desc": "delete statement",
-   "original": "      u.failed_index.push_back(static_cast<int>(i));",
+   "original": "      ++u.failed;",
    "mutated": "      ;",
-   "build_seconds": 6.92,
+   "build_seconds": 8.81,
    "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: zone: a chain whose neighbours become parallel fails to update and keeps its boundary and area",
    "test_seconds": 0.05,
-   "seconds": 7.0
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 288,
-   "function": "dino8::kernel::UpdateZones(std::vector<dino8::kernel::Zone, std::allocator<dino8::kernel::Zone> >&, std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "    z.boundary = b;",
-   "mutated": "    ;",
-   "build_seconds": 6.29,
-   "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: zone: after the update the automatic zone is 5.8 x 3.8 = 22.04 m2 (east face at 5.9), the manual zone is untouched",
-   "test_seconds": 0.05,
-   "seconds": 6.35
+   "seconds": 8.91
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2809,45 +1686,13 @@
    "desc": "delete statement",
    "original": "    z.area = PolygonArea(b);",
    "mutated": "    ;",
-   "build_seconds": 6.12,
+   "build_seconds": 9.3,
    "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: zone: after the update the automatic zone is 5.8 x 3.8 = 22.04 m2 (east face at 5.9), the manual zone is untouched",
    "test_seconds": 0.05,
-   "seconds": 6.18
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 291,
-   "function": "dino8::kernel::UpdateZones(std::vector<dino8::kernel::Zone, std::allocator<dino8::kernel::Zone> >&, std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "    u.updated_index.push_back(static_cast<int>(i));",
-   "mutated": "    ;",
-   "build_seconds": 6.98,
-   "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: zone: the update reports one automatic zone updated and one manual zone",
-   "test_seconds": 0.06,
-   "seconds": 7.06
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 293,
-   "function": "dino8::kernel::UpdateZones(std::vector<dino8::kernel::Zone, std::allocator<dino8::kernel::Zone> >&, std::vector<dino8::kernel::Wall, std::allocator<dino8::kernel::Wall> > const&)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "  return u;",
-   "mutated": "  return {};",
-   "build_seconds": 6.83,
-   "killed_by": "extra::Sq24ArchZonesUpdateOnDemand",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: zone: the update reports one automatic zone updated and one manual zone",
-   "test_seconds": 0.04,
-   "seconds": 6.89
+   "seconds": 9.41
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2857,13 +1702,13 @@
    "desc": "< -> >",
    "original": "std::pair<int, int> Key(int a, int b) { return a < b ? std::make_pair(a, b) : std::make_pair(b, a); }",
    "mutated": "std::pair<int, int> Key(int a, int b) { return a > b ? std::make_pair(a, b) : std::make_pair(b, a); }",
-   "build_seconds": 6.58,
+   "build_seconds": 9.95,
    "killed_by": "extra::Sq24ArchMorphSolidCheck",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: morph: the offending edges are the four top edges (4,5) (5,6) (6,7) (4,7); a non-solid morph has volume 0",
-   "test_seconds": 0.09,
-   "seconds": 6.71
+   "test_seconds": 0.08,
+   "seconds": 10.12
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2873,13 +1718,13 @@
    "desc": "3 -> 2",
    "original": "    if (f.size() < 3) return false;",
    "mutated": "    if (f.size() < 2) return false;",
-   "build_seconds": 5.49,
+   "build_seconds": 11.44,
    "killed_by": "extra::Sq24ArchMorphSolidCheck",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: morph: a face of two vertices, an index out of range and an empty mesh are invalid input",
-   "test_seconds": 0.07,
-   "seconds": 5.58
+   "test_seconds": 0.1,
+   "seconds": 11.57
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2889,13 +1734,13 @@
    "desc": "< -> >",
    "original": "      if (v < 0 || v >= static_cast<int>(m.vertices.size())) return false;",
    "mutated": "      if (v > 0 || v >= static_cast<int>(m.vertices.size())) return false;",
-   "build_seconds": 6.21,
+   "build_seconds": 8.0,
    "killed_by": "extra::Sq24ArchMorphSolidCheck",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: morph: the unit cube is solid with 12 edges, none offending, volume 1",
-   "test_seconds": 0.06,
-   "seconds": 6.3
+   "test_seconds": 0.09,
+   "seconds": 8.2
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2905,76 +1750,29 @@
    "desc": "true -> false",
    "original": "  return true;",
    "mutated": "  return false;",
-   "build_seconds": 5.39,
+   "build_seconds": 10.0,
    "killed_by": "extra::Sq24ArchMorphSolidCheck",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: morph: the unit cube is solid with 12 edges, none offending, volume 1",
-   "test_seconds": 0.05,
-   "seconds": 5.48
+   "test_seconds": 0.08,
+   "seconds": 10.15
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 311,
+   "line": 313,
    "function": "dino8::kernel::CheckSolid(dino8::kernel::MorphMesh const&)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "  if (!ValidMesh(m) || m.faces.empty()) return r;",
-   "mutated": "  if (!ValidMesh(m) || m.faces.empty()) return {};",
-   "build_seconds": 5.37,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.09,
-   "seconds": 5.48
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 312,
-   "function": "dino8::kernel::CheckSolid(dino8::kernel::MorphMesh const&)",
-   "operator": "delete-statement",
-   "desc": "delete statement",
-   "original": "  r.valid_input = true;",
-   "mutated": "  ;",
-   "build_seconds": 6.93,
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  for (size_t fi = 0; r.valid_input && fi < m.faces.size(); ++fi) {",
+   "mutated": "  for (size_t fi = 1; r.valid_input && fi < m.faces.size(); ++fi) {",
+   "build_seconds": 12.44,
    "killed_by": "extra::Sq24ArchMorphSolidCheck",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: morph: the unit cube is solid with 12 edges, none offending, volume 1",
    "test_seconds": 0.09,
-   "seconds": 7.04
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 315,
-   "function": "dino8::kernel::CheckSolid(dino8::kernel::MorphMesh const&)",
-   "operator": "arith",
-   "desc": "+ -> -",
-   "original": "    for (size_t i = 0; i < f.size(); ++i) ++uses[Key(f[i], f[(i + 1) % f.size()])];",
-   "mutated": "    for (size_t i = 0; i < f.size(); ++i) ++uses[Key(f[i], f[(i - 1) % f.size()])];",
-   "build_seconds": 6.34,
-   "killed_by": "extra::Sq24ArchMorphSolidCheck",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: morph: the tetrahedron is solid with 6 edges and volume 1/6",
-   "test_seconds": 0.06,
-   "seconds": 6.47
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 319,
-   "function": "dino8::kernel::CheckSolid(dino8::kernel::MorphMesh const&)",
-   "operator": "negation",
-   "desc": "if (cond) -> if (!(cond))",
-   "original": "    if (e.second != 2) {",
-   "mutated": "    if (!(e.second != 2)) {",
-   "build_seconds": 6.78,
-   "killed_by": "extra::Sq24ArchMorphSolidCheck",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: morph: the unit cube is solid with 12 edges, none offending, volume 1",
-   "test_seconds": 0.1,
-   "seconds": 6.91
+   "seconds": 12.55
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -2984,13 +1782,13 @@
    "desc": "delete statement",
    "original": "      r.offending_edges.push_back(e.first);",
    "mutated": "      ;",
-   "build_seconds": 5.99,
+   "build_seconds": 10.38,
    "killed_by": "extra::Sq24ArchMorphSolidCheck",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: morph: the cube without its top has 4 offending edges, each in one face",
-   "test_seconds": 0.05,
-   "seconds": 6.06
+   "test_seconds": 0.1,
+   "seconds": 10.56
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -3000,13 +1798,13 @@
    "desc": "delete statement",
    "original": "      r.offending_face_counts.push_back(e.second);",
    "mutated": "      ;",
-   "build_seconds": 6.43,
+   "build_seconds": 10.84,
    "killed_by": "extra::Sq24ArchMorphSolidCheck",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: morph: the cube without its top has 4 offending edges, each in one face",
-   "test_seconds": 0.07,
-   "seconds": 6.52
+   "test_seconds": 0.09,
+   "seconds": 10.99
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
@@ -3014,301 +1812,159 @@
    "function": "dino8::kernel::CheckSolid(dino8::kernel::MorphMesh const&)",
    "operator": "delete-statement",
    "desc": "delete statement",
-   "original": "  r.solid = r.offending_edges.empty();",
+   "original": "  r.solid = r.valid_input && r.offending_edges.empty();",
    "mutated": "  ;",
-   "build_seconds": 6.55,
+   "build_seconds": 12.73,
    "killed_by": "extra::Sq24ArchMorphSolidCheck",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: morph: the unit cube is solid with 12 edges, none offending, volume 1",
-   "test_seconds": 0.09,
-   "seconds": 6.67
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 325,
-   "function": "dino8::kernel::CheckSolid(dino8::kernel::MorphMesh const&)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "  return r;",
-   "mutated": "  return {};",
-   "build_seconds": 6.5,
-   "killed_by": "extra::Sq24ArchMorphSolidCheck",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: morph: the unit cube is solid with 12 edges, none offending, volume 1",
-   "test_seconds": 0.07,
-   "seconds": 6.6
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 329,
-   "function": "dino8::kernel::MorphVolume(dino8::kernel::MorphMesh const&)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "  if (!CheckSolid(m).solid) return 0.0;",
-   "mutated": "  if (!CheckSolid(m).solid) return {};",
-   "build_seconds": 6.65,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.07,
-   "seconds": 6.85
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 330,
-   "function": "dino8::kernel::MorphVolume(dino8::kernel::MorphMesh const&)",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
-   "original": "  double v = 0;",
-   "mutated": "  double v = 1;",
-   "build_seconds": 6.22,
-   "killed_by": "extra::Sq24ArchMorphSolidCheck",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: morph: the unit cube is solid with 12 edges, none offending, volume 1",
-   "test_seconds": 0.04,
-   "seconds": 6.28
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 332,
-   "function": "dino8::kernel::MorphVolume(dino8::kernel::MorphMesh const&)",
-   "operator": "literal-int",
-   "desc": "0 -> 1",
-   "original": "    const std::array<double, 3>& a = m.vertices[static_cast<size_t>(f[0])];",
-   "mutated": "    const std::array<double, 3>& a = m.vertices[static_cast<size_t>(f[1])];",
-   "build_seconds": 7.5,
-   "killed_by": "extra::Sq24ArchMorphSolidCheck",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: morph: the unit cube is solid with 12 edges, none offending, volume 1",
-   "test_seconds": 0.08,
-   "seconds": 7.6
+   "test_seconds": 0.13,
+   "seconds": 12.94
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
    "line": 333,
    "function": "dino8::kernel::MorphVolume(dino8::kernel::MorphMesh const&)",
    "operator": "literal-int",
-   "desc": "1 -> 0",
-   "original": "    for (size_t i = 1; i + 1 < f.size(); ++i) {",
-   "mutated": "    for (size_t i = 0; i + 1 < f.size(); ++i) {",
-   "build_seconds": 7.81,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.06,
-   "seconds": 7.9
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 335,
-   "function": "dino8::kernel::MorphVolume(dino8::kernel::MorphMesh const&)",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 1",
-   "original": "      const std::array<double, 3>& c = m.vertices[static_cast<size_t>(f[i + 1])];",
-   "mutated": "      const std::array<double, 3>& c = m.vertices[static_cast<size_t>(f[i + -1])];",
-   "build_seconds": 7.51,
+   "desc": "0 -> 1",
+   "original": "      double cx = 0, cy = 0, cz = 0, sx = 0, sy = 0, sz = 0;",
+   "mutated": "      double cx = 0, cy = 0, cz = 0, sx = 0, sy = 0, sz = 1;",
+   "build_seconds": 11.4,
    "killed_by": "extra::Sq24ArchMorphSolidCheck",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: morph: the unit cube is solid with 12 edges, none offending, volume 1",
-   "test_seconds": 0.07,
-   "seconds": 7.6
+   "test_seconds": 0.09,
+   "seconds": 11.61
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 336,
+   "line": 334,
    "function": "dino8::kernel::MorphVolume(dino8::kernel::MorphMesh const&)",
-   "operator": "literal-int",
-   "desc": "1 -> 2",
-   "original": "      v += (a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6.0;",
-   "mutated": "      v += (a[0] * (b[1] * c[2] - b[2] * c[2]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6.0;",
-   "build_seconds": 7.08,
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "      for (size_t i = 0; i < f.size(); ++i) {",
+   "mutated": "      for (size_t i = 0; i > f.size(); ++i) {",
+   "build_seconds": 10.59,
    "killed_by": "extra::Sq24ArchMorphSolidCheck",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: morph: the unit cube is solid with 12 edges, none offending, volume 1",
-   "test_seconds": 0.07,
-   "seconds": 7.17
+   "test_seconds": 0.09,
+   "seconds": 10.76
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 339,
+   "line": 347,
    "function": "dino8::kernel::MorphVolume(dino8::kernel::MorphMesh const&)",
    "operator": "return-default",
    "desc": "return <expr> -> return {}",
    "original": "  return std::fabs(v);",
    "mutated": "  return {};",
-   "build_seconds": 7.24,
+   "build_seconds": 10.68,
    "killed_by": "extra::Sq24ArchMorphSolidCheck",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: morph: the unit cube is solid with 12 edges, none offending, volume 1",
-   "test_seconds": 0.08,
-   "seconds": 7.35
+   "test_seconds": 0.06,
+   "seconds": 10.76
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 343,
+   "line": 351,
    "function": "dino8::kernel::Solidify(dino8::kernel::MorphMesh&)",
    "operator": "negation",
-   "desc": "remove !",
+   "desc": "if (cond) -> if (!(cond))",
    "original": "  if (!ValidMesh(m) || m.faces.empty()) return false;",
-   "mutated": "  if (ValidMesh(m) || m.faces.empty()) return false;",
-   "build_seconds": 6.89,
+   "mutated": "  if (!(!ValidMesh(m) || m.faces.empty())) return false;",
+   "build_seconds": 10.01,
    "killed_by": "extra::Sq24ArchMorphSolidCheck",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: morph: solidify adds one four-sided cap",
-   "test_seconds": 0.05,
-   "seconds": 7.06
+   "test_seconds": 0.11,
+   "seconds": 10.22
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 356,
-   "function": "dino8::kernel::Solidify(dino8::kernel::MorphMesh&)",
-   "operator": "literal-int",
-   "desc": "2 -> 3",
-   "original": "    if (e.second > 2) return false;",
-   "mutated": "    if (e.second > 3) return false;",
-   "build_seconds": 8.38,
-   "killed_by": "extra::Sq24ArchMorphSolidCheck",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: morph: an edge in three faces cannot be repaired and the mesh is left unchanged",
-   "test_seconds": 0.05,
-   "seconds": 8.45
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 362,
+   "line": 370,
    "function": "dino8::kernel::Solidify(dino8::kernel::MorphMesh&)",
    "operator": "delete-statement",
    "desc": "delete statement",
    "original": "      ++degree[d.second];",
    "mutated": "      ;",
-   "build_seconds": 7.25,
+   "build_seconds": 10.5,
    "killed_by": "extra::Sq24ArchMorphSolidCheck",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: morph: solidify adds one four-sided cap",
-   "test_seconds": 0.06,
-   "seconds": 7.35
+   "test_seconds": 0.12,
+   "seconds": 10.73
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 365,
-   "function": "dino8::kernel::Solidify(dino8::kernel::MorphMesh&)",
-   "operator": "bool-literal",
-   "desc": "true -> false",
-   "original": "  if (next.empty()) return true;  // nothing to close",
-   "mutated": "  if (next.empty()) return false;  // nothing to close",
-   "build_seconds": 7.41,
-   "killed_by": "extra::Sq24ArchMorphSolidCheck",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: morph: solidify on a solid morph changes nothing",
-   "test_seconds": 0.07,
-   "seconds": 7.5
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 375,
+   "line": 383,
    "function": "dino8::kernel::Solidify(dino8::kernel::MorphMesh&)",
    "operator": "negation",
    "desc": "remove !",
    "original": "    while (!seen[cur]) {",
    "mutated": "    while (seen[cur]) {",
-   "build_seconds": 8.09,
+   "build_seconds": 10.14,
    "killed_by": "extra::Sq24ArchMorphSolidCheck",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: morph: solidify adds one four-sided cap",
-   "test_seconds": 0.09,
-   "seconds": 8.23
+   "test_seconds": 0.08,
+   "seconds": 10.29
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 376,
-   "function": "dino8::kernel::Solidify(dino8::kernel::MorphMesh&)",
-   "operator": "bool-literal",
-   "desc": "true -> false",
-   "original": "      seen[cur] = true;",
-   "mutated": "      seen[cur] = false;",
-   "build_seconds": 8.19,
-   "killed_by": "extra::Sq24ArchMorphSolidCheck",
-   "status": "killed",
-   "tag": "timeout",
-   "first_failing_check": "timeout after 21s",
-   "test_seconds": 20.55,
-   "seconds": 28.76
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 380,
+   "line": 388,
    "function": "dino8::kernel::Solidify(dino8::kernel::MorphMesh&)",
    "operator": "delete-statement",
    "desc": "delete statement",
    "original": "      cur = it->second;",
    "mutated": "      ;",
-   "build_seconds": 6.8,
+   "build_seconds": 12.6,
    "killed_by": "extra::Sq24ArchMorphSolidCheck",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: morph: solidify adds one four-sided cap",
-   "test_seconds": 0.07,
-   "seconds": 6.89
+   "test_seconds": 0.15,
+   "seconds": 12.86
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 382,
-   "function": "dino8::kernel::Solidify(dino8::kernel::MorphMesh&)",
-   "operator": "literal-int",
-   "desc": "3 -> 4",
-   "original": "    if (cur != start.first || loop.size() < 3) return false;",
-   "mutated": "    if (cur != start.first || loop.size() < 4) return false;",
-   "build_seconds": 6.35,
-   "killed_by": "extra::Sq24ArchMorphSolidCheck",
-   "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: morph: a tetrahedron without one face has 3 free edges; the triangle cap restores volume 1/6",
-   "test_seconds": 0.09,
-   "seconds": 6.48
-  },
-  {
-   "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 100,
-   "function": "dino8::kernel::ComputeBuilding(std::vector<dino8::kernel::Story, std::allocator<dino8::kernel::Story> > const&)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "  return b;",
-   "mutated": "  return {};",
-   "build_seconds": 6.68,
+   "line": 15,
+   "function": "dino8::kernel::PolygonArea(std::vector<dino8::kernel::P2, std::allocator<dino8::kernel::P2> > const&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "    a += u.x * v.y - v.x * u.y;",
+   "mutated": "    a += u.x * v.y + v.x * u.y;",
+   "build_seconds": 12.41,
    "killed_by": "extra::Sq24ArchRoomsAndStories",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: building: base elevations 0, 4 and 4 + 8 x 3 = 28",
-   "test_seconds": 0.01,
-   "seconds": 6.7
+   "first_failing_check": "FAILED: room: the L shaped room has area 21, perimeter 22, volume 56.7",
+   "test_seconds": 0.02,
+   "seconds": 12.45
   },
   {
    "file": "dino8-kernel/src/sq24_bim_arch.cpp",
-   "line": 163,
-   "function": "dino8::kernel::LayOutRailing(std::vector<double, std::allocator<double> > const&, dino8::kernel::RailMode, double, int, bool)",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "      return r;",
-   "mutated": "      return {};",
-   "build_seconds": 6.69,
-   "killed_by": "extra::Sq24ArchFurtherClauses",
+   "line": 341,
+   "function": "dino8::kernel::MorphVolume(dino8::kernel::MorphMesh const&)",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "        sy += a[2] * b[0] - a[0] * b[2];",
+   "mutated": "        sy += a[1] * b[0] - a[0] * b[2];",
+   "build_seconds": 10.86,
+   "killed_by": "extra::Sq24ArchMorphSolidCheck",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: railing: each refusal says what is wrong (division, segments, length, pattern)",
-   "test_seconds": 0.07,
-   "seconds": 6.79
+   "first_failing_check": "FAILED: morph: a 2 x 3 x 4 box has volume 24",
+   "test_seconds": 0.14,
+   "seconds": 11.12
   }
  ]
 }
