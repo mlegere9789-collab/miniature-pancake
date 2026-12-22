@@ -273,6 +273,19 @@ D8_EXTRA_TEST(Sq15OutscapeCloudCoverageGrowsMonotonicallyFromClearToOvercast) {
   Chk(Count(Mask(5u, 4, 7.0)) == 256 && Count(Mask(5u, 4, -2.0)) == 0 && Count(Mask(5u, 4, std::nan(""))) == 0, "cover beyond 0..1 is limited and unknown counts as clear");
   Chk(Count(Mask(9u, 2, 0.5)) == 8 && Count(Mask(9u, 6, 0.5)) == 2048, "the count is ceil(c N) on other grid sizes");
   Chk(Count(Mask(3u, 7, 0.5)) == 8192, "and on a 128 x 128 sky");
+  for (int m : {1, 0, -3})  // the smallest grid is 2 x 2: a smaller exponent is limited to 1, so the four cells are covered 1, 2 and 3 at cover 0.25, 0.5 and 0.75 (ceil(c N) with N = 4)
+    for (uint32_t seed : {5u, 6u}) {
+      int c25 = 0, c50 = 0, c75 = 0, c100 = 0, c0 = 0;
+      for (int j = 0; j < 2; ++j)
+        for (int i = 0; i < 2; ++i) {
+          c25 += os::CloudCellCovered(seed, i, j, m, 0.25) ? 1 : 0;
+          c50 += os::CloudCellCovered(seed, i, j, m, 0.5) ? 1 : 0;
+          c75 += os::CloudCellCovered(seed, i, j, m, 0.75) ? 1 : 0;
+          c100 += os::CloudCellCovered(seed, i, j, m, 1.0) ? 1 : 0;
+          c0 += os::CloudCellCovered(seed, i, j, m, 0.0) ? 1 : 0;
+        }
+      Chk(c0 == 0 && c25 == 1 && c50 == 2 && c75 == 3 && c100 == 4, "a 2 x 2 sky (exponent " + S(m) + ", seed " + S(seed) + ") is covered by 0, 1, 2, 3 and 4 cells at cover 0, 0.25, 0.5, 0.75 and 1");
+    }
   for (uint32_t seed : {0u, 1u, 77u, 123456u}) {
     bool same = true;
     for (int j = 0; j < 16; ++j)
