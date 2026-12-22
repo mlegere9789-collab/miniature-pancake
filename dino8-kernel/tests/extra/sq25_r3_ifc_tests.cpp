@@ -403,8 +403,10 @@ D8_EXTRA_TEST(Sq25R3IfcSpatialFrameStoreyPlacementsAndExportSwitches) {
   b.elements.push_back(hidden);
   m.storeys = {a, b};
   bool ok = false;
-  const std::map<int, Entity> ents = ParseStep(WriteIfc4(m), ok);
+  std::vector<std::string> report;
+  const std::map<int, Entity> ents = ParseStep(WriteIfc4(m, &report), ok);
   d8test::Check(ok, "the file parses as STEP");
+  d8test::Check(report.empty(), "a plain export reports nothing: nothing was refused, hidden or cut");
 
   // The world frame: origin, +z axis, +x reference direction, used by the geometric context and every placement.
   const std::vector<const Entity*> ctxs = All(ents, "IFCGEOMETRICREPRESENTATIONCONTEXT");
