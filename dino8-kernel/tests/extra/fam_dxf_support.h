@@ -76,7 +76,8 @@ inline void CheckBinaryLayout(const Row& row) {
 }
 
 // Reads the expected files (the generator's bytes, not written by Write) and compares the ENTITIES groups with the table.
-inline void CheckReadBackBytes(const Row& row, const Case& c, const char* label, const char* data, std::size_t len, bool binary) {
+inline void CheckReadBackBytes(const Row& row, const Case& c, const char* label, const char* data, std::size_t len, bool binary,
+                               const char* want_version = kVersion) {
   const std::string path = famh::TempPath(binary ? "rb.dxf" : "ra.dxf");
   {
     std::FILE* fp = std::fopen(path.c_str(), "wb");
@@ -91,7 +92,7 @@ inline void CheckReadBackBytes(const Row& row, const Case& c, const char* label,
   famh::Remove(path);
   d8test::Check(ok, famh::Where(row.id, label, binary ? "binary file read" : "ASCII file read").c_str());
   if (!ok) return;
-  d8test::Check(got.version == kVersion, famh::Where(row.id, label, "version read from $ACADVER").c_str());
+  d8test::Check(got.version == want_version, famh::Where(row.id, label, "version read ($ACADVER, or the default when the file has no HEADER)").c_str());
   const dxf::Section* ent = got.Find("ENTITIES");
   d8test::Check(ent != nullptr, famh::Where(row.id, label, "ENTITIES section present").c_str());
   if (!ent) return;
@@ -105,9 +106,9 @@ inline void CheckReadBackBytes(const Row& row, const Case& c, const char* label,
       break;
     }
     const char t = TypeOf(w.code);
-    if (t == 'd') {
+    if (t == 'd' && binary) {  // the binary file holds the IEEE value, its text is the shortest form: compare numbers
       famh::CheckNumber(row.id, label, at, std::strtod(g.value.c_str(), nullptr), std::strtod(w.value, nullptr), c.tol);
-    } else if (t == 'h' || t == 'i') {
+    } else if ((t == 'h' || t == 'i') && binary) {
       d8test::Check(std::strtoll(g.value.c_str(), nullptr, 10) == std::strtoll(w.value, nullptr, 10),
                     famh::Where(row.id, label, (at + ": integer value read back").c_str()).c_str());
     } else {
@@ -134,12 +135,12 @@ inline void CheckReadBack(const Row& row, bool binary) {
         const bool ok = dxf::Read(path, got, &err) == dino8::kernel::Result::Ok;
         famh::Remove(path);
         const std::string what = "binary file cut inside a value after " + std::to_string(c.trunc[t]) + " bytes is refused";
-        d8test::Check(fp != nullptr && !ok, famh::Where(row.id, c.label, what.c_str()).c_str());
+        d8test::Check(fp != nullptr && !ok && !err.empty(), famh::Where(row.id, c.label, (what + ", with a message").c_str()).c_str());
       }
     } else {
       CheckReadBackBytes(row, c, c.label, c.ascii, c.ascii_len, false);
       const std::string alt = std::string(c.label) + "/alt spelling";
-      CheckReadBackBytes(row, c, alt.c_str(), c.ascii_alt, c.ascii_alt_len, false);
+      CheckReadBackBytes(row, c, alt.c_str(), c.ascii_alt, c.ascii_alt_len, false, "AC1009");
     }
   }
 }

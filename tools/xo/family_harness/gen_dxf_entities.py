@@ -61,7 +61,7 @@ POOL = {
     's': (["Alpha", "Beta", "Gamma", "Delta"], ["Zeta_\u00dcn\u00efcode_\u2713", "Eta\\U+tail", "Theta", "Iota\u00e9"]),
 }
 # per-code string values (typical, edge)
-STR = {8: ("0", "Cote_\u00c9l\u00e9ments"), 1: ("Note 1", "T\u00e9st \u2713 \u00ff \U0001F600 ok \\U+0041 b\\c"), 2: ("NAME", "Nom\u00e9"),
+STR = {8: ("0", "Cote_\u00c9l\u00e9ments"), 1: ("Note 1", "T\u00e9st \u2713 \u00ff \U0001F600 ok \\U+0041 b\\c \u0080\u07ff\u0800\uffff\U00010000"), 2: ("NAME", "Nom\u00e9"),
        3: ("STANDARD", "ISO-25"), 7: ("Standard", "Fran\u00e7ais"), 6: ("CONTINUOUS", "DASHDOT"), 340: ("2A", "FFFF")}
 # per-code numeric overrides (typical, edge): semantically plausible flag values
 NUM = {70: ("1", "32767"), 71: ("1", "4"), 72: ("1", "2"), 73: ("1", "3"), 74: ("1", "0"), 62: ("1", "-3"), 66: ("1", "1"),
@@ -249,12 +249,18 @@ def ascii_lines(groups):
     return s
 
 
-def ascii_alt(groups):
-    """Same groups in the other spelling the reference allows: LF line ends, blanks before the code, blanks round numbers."""
+def ascii_alt(entity_groups):
+    """The ENTITIES section alone (no HEADER: the version is then the reference's default, AC1009), in the other spellings the
+    reference allows: LF or CR LF line ends, blanks or tabs before the code and round the numbers."""
+    lead = [" ", "\t", "  ", "\t "]
+    trail = [" ", "\t", " \t", "\t "]
+    ends = ["\n", "\r\n", "\n", "\n"]
     s = ""
-    for code, v in groups:
+    groups = [(0, "SECTION"), (2, "ENTITIES")] + entity_groups + [(0, "ENDSEC"), (0, "EOF")]
+    for i, (code, v) in enumerate(groups):
         k = kind(code)
-        s += "%5d\n%s\n" % (code, esc(v) if k == 's' else "  " + v + " ")
+        e = ends[i % 4]
+        s += "%s%d%s%s%s%s" % (lead[i % 4] if i % 2 else "", code, e, esc(v) if k == 's' else lead[(i + 1) % 4] + v + trail[(i + 2) % 4], "", e)
     return s
 
 
@@ -396,7 +402,7 @@ def main():
             sym = "%s_%d" % (suffix, ci)
             h.append("static const Grp kG_%s[] = {%s};" % (sym, ", ".join("{%d, %s}" % (c, cstr(v)) for c, v in eg)))
             h.append("static const char kA_%s[] = %s;" % (sym, cstr(a)))
-            h.append("static const char kL_%s[] = %s;" % (sym, cstr(ascii_alt(file_groups(eg)))))
+            h.append("static const char kL_%s[] = %s;" % (sym, cstr(ascii_alt(eg))))
             h.append("static const unsigned char kB_%s[] = {%s};" % (sym, ",".join(str(x) for x in b)))
             rf = refusals(eg)
             h.append("static const unsigned long kT_%s[] = {%s};" % (sym, ",".join(str(x) for x in truncations(eg))))
