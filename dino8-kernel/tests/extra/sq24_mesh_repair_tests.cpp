@@ -16,7 +16,7 @@ using dino8::kernel::RemoveUnreferencedVertices;
 // D8-GH-WEAVER-6908: clean up a mesh before subdivision. Fixture: vertices 0..3 the unit square corners (0,0),(1,0),(1,1),(0,1); faces T1 = (0,1,2) and T2 = (4,5,3) where vertices 4 = (0,0,0) and 5 = (1,1,0)
 // are private copies of corners 0 and 2; vertices 6 (7,7,7) and 7 (8,8,8) belong to no face; vertices 8, 9, 10 at (3,0,0), (4,0,0), (5,0,0) carry the collinear face T3 (zero area); T4 = (2,1,0)
 // repeats T1 reversed; vertices 11, 12, 13 are copies of 0, 1, 2 and T5 = (11,12,13) becomes T1 once they are welded. Hand count: 2 unreferenced vertices (6, 7), 5 welded vertices (4, 5, 11, 12, 13),
-// faces before 5, removed 3 (T3 degenerate, T4 and T5 duplicates of T1), left T1 and T2 in that order on the 4 corners with area 1. Statement limits: two vertices 1/4 apart weld at tolerance 1/4 but not 1/4
+// faces before 6 (the last one a separate unit quad Q on the vertices 14..17 at (10,0),(11,0),(11,1),(10,1)), removed 3 (T3 degenerate, T4 and T5 duplicates of T1), left T1, T2 and Q in that order, T1 and T2 on the 4 corners, area 1 + 1. Statement limits: two vertices 1/4 apart weld at tolerance 1/4 but not 1/4
 // - 1/16384; a triangle (0,0),(4,0),(2,1/2) has height 1/2 and goes at tolerance 1/2 (height not above it) but stays at 0.4999.
 D8_EXTRA_TEST(Sq24MeshCleanUpRemovesOrphansDuplicatesAndDegenerateFaces) {
   Mesh m;
@@ -39,16 +39,21 @@ D8_EXTRA_TEST(Sq24MeshCleanUpRemovesOrphansDuplicatesAndDegenerateFaces) {
   AddTri(m, 8, 9, 10);
   AddTri(m, 2, 1, 0);
   AddTri(m, 11, 12, 13);
+  AddV(m, 10, 0, 0);
+  AddV(m, 11, 0, 0);
+  AddV(m, 11, 1, 0);
+  AddV(m, 10, 1, 0);
+  AddQuad(m, 14, 15, 16, 17);
   CleanUpReport r;
   const Mesh c = CleanUpMesh(m, 0.0, &r);
   d8test::Check(r.unreferenced_vertices == 2 && r.welded_vertices == 5 && r.removed_faces == 3, "report: 2 unreferenced vertices, 5 welded vertices, 3 removed faces");
-  d8test::Check(c.VertexCount() == 4 && c.FaceCount() == 2, "result: 4 vertices and 2 faces");
-  d8test::Check(FaceIds(c, 0) == std::vector<int>({0, 1, 2}) && FaceIds(c, 1) == std::vector<int>({0, 2, 3}), "the faces keep their order and share the welded corners: (0,1,2) and (0,2,3)");
-  d8test::Check(Near(c.Area(), 1.0, 1e-6) && Near(Vtx(c, 3).y, 1.0, 0.0) && Near(Vtx(c, 2).x, 1.0, 0.0), "the area is 1 and the corner positions are unchanged");
-  d8test::Check(m.VertexCount() == 14 && m.FaceCount() == 5, "the input mesh is not changed");
+  d8test::Check(c.VertexCount() == 8 && c.FaceCount() == 3, "result: 8 vertices and 3 faces (the two triangles and the separate unit quad)");
+  d8test::Check(FaceIds(c, 0) == std::vector<int>({0, 1, 2}) && FaceIds(c, 1) == std::vector<int>({0, 2, 3}) && FaceIds(c, 2) == std::vector<int>({4, 5, 6, 7}), "the faces keep their order and share the welded corners: (0,1,2), (0,2,3) and the quad (4,5,6,7)");
+  d8test::Check(Near(c.Area(), 2.0, 1e-6) && Near(Vtx(c, 3).y, 1.0, 0.0) && Near(Vtx(c, 2).x, 1.0, 0.0) && Near(Vtx(c, 6).x, 11.0, 0.0) && Near(Vtx(c, 7).y, 1.0, 0.0), "the area is 2 (triangles 1, quad 1) and the corner positions are unchanged");
+  d8test::Check(m.VertexCount() == 18 && m.FaceCount() == 6, "the input mesh is not changed");
   CleanUpReport r2;
   const Mesh again = CleanUpMesh(c, 0.0, &r2);
-  d8test::Check(r2.unreferenced_vertices == 0 && r2.welded_vertices == 0 && r2.removed_faces == 0 && again.VertexCount() == 4 && again.FaceCount() == 2, "cleaning a clean mesh removes nothing");
+  d8test::Check(r2.unreferenced_vertices == 0 && r2.welded_vertices == 0 && r2.removed_faces == 0 && again.VertexCount() == 8 && again.FaceCount() == 3, "cleaning a clean mesh removes nothing");
   {
     // weld distance: two triangles whose touching corners are 1/4 apart
     Mesh w;
@@ -237,18 +242,19 @@ D8_EXTRA_TEST(Sq24MeshWeldMergesVerticesWithinTheToleranceSoFacesShareThem) {
 D8_EXTRA_TEST(Sq24MeshUnreferencedVerticesFlipAndConsistentOrientation) {
   {
     Mesh m;
-    for (int i = 0; i < 7; ++i) AddV(m, i, i * 0.5, 0);
+    for (int i = 0; i < 8; ++i) AddV(m, i, i * 0.5, 0);
     AddTri(m, 1, 2, 3);
     AddTri(m, 3, 2, 5);
+    AddQuad(m, 1, 3, 5, 7);  // vertex 7 is used only as the fourth corner of this quad
     int removed = -1;
     const Mesh r = RemoveUnreferencedVertices(m, &removed);
-    d8test::Check(removed == 3 && r.VertexCount() == 4 && r.FaceCount() == 2, "3 unreferenced vertices removed: 4 vertices and 2 faces remain");
-    d8test::Check(FaceIds(r, 0) == std::vector<int>({0, 1, 2}) && FaceIds(r, 1) == std::vector<int>({2, 1, 3}), "the ids close up in order: faces (0,1,2) and (2,1,3)");
-    d8test::Check(Near(Vtx(r, 3).x, 5.0, 0.0) && Near(Vtx(r, 0).x, 1.0, 0.0) && Near(Vtx(r, 3).y, 2.5, 0.0), "the remaining vertices keep their positions (old 5 = (5,2.5) is now 3, old 1 = (1,0.5) is now 0)");
+    d8test::Check(removed == 3 && r.VertexCount() == 5 && r.FaceCount() == 3, "3 unreferenced vertices removed: 5 vertices and 3 faces remain");
+    d8test::Check(FaceIds(r, 0) == std::vector<int>({0, 1, 2}) && FaceIds(r, 1) == std::vector<int>({2, 1, 3}) && FaceIds(r, 2) == std::vector<int>({0, 2, 3, 4}), "the ids close up in order: faces (0,1,2), (2,1,3) and the quad (0,2,3,4)");
+    d8test::Check(Near(Vtx(r, 3).x, 5.0, 0.0) && Near(Vtx(r, 0).x, 1.0, 0.0) && Near(Vtx(r, 3).y, 2.5, 0.0) && Near(Vtx(r, 4).x, 7.0, 0.0), "the remaining vertices keep their positions (old 5 = (5,2.5) is now 3, old 1 = (1,0.5) is now 0, old 7 is now 4)");
     int none = -1;
     const Mesh same = RemoveUnreferencedVertices(r, &none);
-    d8test::Check(none == 0 && same.VertexCount() == 4 && FaceIds(same, 1) == std::vector<int>({2, 1, 3}), "a mesh without orphans is returned as it was");
-    d8test::Check(m.VertexCount() == 7, "the input mesh is not changed");
+    d8test::Check(none == 0 && same.VertexCount() == 5 && FaceIds(same, 1) == std::vector<int>({2, 1, 3}) && FaceIds(same, 2) == std::vector<int>({0, 2, 3, 4}), "a mesh without orphans is returned as it was");
+    d8test::Check(m.VertexCount() == 8, "the input mesh is not changed");
   }
   {
     // 1500 vertices at (i, 0, 0); those with i % 3 == 0 (500 of them) belong to no face, the other 1000 are the corners of the strip of triangles (u_k, u_k+1, u_k+2)
