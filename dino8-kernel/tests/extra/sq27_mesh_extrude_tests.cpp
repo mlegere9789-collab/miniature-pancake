@@ -74,14 +74,14 @@ int CountFacesAt(const FaceMesh& m, double x, double y, double z, double tol) {
 }
 }  // namespace
 
-// Clause list for Extrude Individual Faces (row D8-BLENDER-MESH-0042): each listed face moves along its own unit normal by `distance` (negative = inward) and one quad per edge joins
-// it to the edges it left; unlisted faces are unchanged; the result of extruding one face of the box [-1,1]^3 by 0.5 has 12 vertices, 10 faces, area 24 + 4 x (2 x 0.5) = 28, volume 8 +
-// 2 x 2 x 0.5 = 10, the moved face centred at (0, 0, 1.5) with normal +z, is closed, consistent and has V - E + F = 2; by -0.5 (inward) the volume is 8 - 2 = 6 and the moved face is
-// centred at z = 0.5; with distance 0 the area stays 24 and the walls have no area; extruding all six faces by 0.5 gives 32 vertices, 30 faces, area 24 + 48 x 0.5 = 48, the six moved
-// faces at (+-1.5, 0, 0) and permutations, every wall quad of area 1 (edge 2 x 0.5), and the open surface's flux volume 8 + 24 x 0.5 = 20; in a flat 2 x 2 sheet extruding two neighbouring
-// faces by 1 gives walls on the shared edge that coincide (two quads at the same place with opposite normals), 12 faces, area 4 + 8 = 12; a triangle (0,0,0),(2,0,0),(0,2,0) extruded
-// by 3 moves to z = 3 and has walls of areas 6, 6 and 6 sqrt(2), the three corners reappear at z = 3; unlisted faces keep their corner positions in order; an empty list changes nothing; a
-// face index outside the mesh is refused with std::invalid_argument.
+// Clause list for Extrude Individual Faces (row D8-BLENDER-MESH-0042): each listed face moves along its own unit normal by `distance` (negative = inward) and one quad per edge joins it to the
+// edges it left. (1) Extruding one face of the box [-1,1]^3 by 0.5 gives 12 vertices, 10 faces, area 24 + 4 x (2 x 0.5) = 28, volume 8 + 2 x 2 x 0.5 = 10, the moved face centred at (0, 0, 1.5)
+// with normal +z and four walls at (+-1, 0, 1.25), (0, +-1, 1.25), a closed consistent surface with V - E + F = 2; (2) by -0.5 (inward) the volume is 8 - 2 = 6 and the moved face is centred at
+// z = 0.5; with distance 0 the area stays 24 and the walls have no area; (3) extruding all six faces by 0.5 gives 32 vertices, 30 faces, area 24 + 48 x 0.5 = 48, the six moved faces at
+// (+-1.5, 0, 0) and permutations, 24 wall quads of area 1 (edge 2 x 0.5) and the open surface's flux volume 8 + 24 x 0.5 = 20; (4) in a flat 2 x 2 sheet extruding two neighbouring faces by 1
+// gives walls on the shared edge that coincide (two quads at the same place with opposite normals), 12 faces, area 4 + 8 = 12, the two faces lifted to z = 1 and the others left at z = 0;
+// (5) a triangle (0,0,0),(2,0,0),(0,2,0) extruded by 3 moves to z = 3 and has walls of areas 6, 6 and 6 sqrt(2), the three corners reappear at z = 3; (6) unlisted faces keep their corner
+// positions in order, and an empty list changes nothing; (7) a face index outside the mesh (6 or -1) is refused with std::invalid_argument.
 D8_EXTRA_TEST(Sq27ExtrudeIndividualFacesMovesAlongTheOwnNormalWithWalls) {
   const Mesh box = sq10::QuadBox(-1, -1, -1, 1, 1, 1);
   const FaceMesh bf = FaceMeshFromMesh(box);

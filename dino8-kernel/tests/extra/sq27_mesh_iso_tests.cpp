@@ -268,9 +268,10 @@ D8_EXTRA_TEST(Sq27IsoSurfaceIsExactForLinearFieldsAndTheLatticeStar) {
   }
 }
 
-// Clause list for the iso level of an extracted mesh (row D8-GH-DENDRO-6108): a sphere field 1 - |p| at the iso levels 0.25, 0.5 and 0.75 gives vertices whose distance from the origin lies
-// between r - h'^2 / (8 (r - 2 h')) and r (r = 1 - iso, h' = sqrt(3) x step, the interpolation error of a concave field), one closed outward mesh with V - E + F = 2, a volume between 97
-// percent and 100 percent of 4/3 pi r^3, and halving the step cuts the volume deficit by at least 2.5; the three volumes fall as the iso value rises (a higher iso value is a smaller body).
+// Clause list for the iso level of an extracted mesh (row D8-GH-DENDRO-6108): a sphere field 1 - |p| at the iso levels 0.25, 0.5 and 0.75 gives (1) vertices whose distance from the origin
+// lies between r - h'^2 / (8 (r - 2 h')) and r (r = 1 - iso, h' = sqrt(3) x step, the interpolation error of a concave field); (2) one closed outward mesh with V - E + F = 2; (3) a volume
+// between 97 percent and 100 percent of 4/3 pi r^3; (4) halving the step cuts the volume deficit by at least 2.5 (second-order convergence); (5) the three volumes fall as the iso value
+// rises (a higher iso value is a smaller body).
 D8_EXTRA_TEST(Sq27IsoSurfaceOfASphereFieldAtChosenIsoLevels) {
   {
     double vol[3] = {0, 0, 0};
@@ -579,8 +580,9 @@ D8_EXTRA_TEST(Sq27MetaballNegativeChargeCarvesAVoid) {
 // r* = R sqrt(1 - (iso/s)^(1/3)) for four settings (s, R, iso) = (1, 1, 0.5): 0.4542, (2, 1, 0.5): 0.6083, (1, 2, 0.5): 0.9084, (1, 1, 0.25): 0.5 sqrt(...) = 0.6083, within 1.5 x (h'^2/8) x 12 s /
 // R^2 / |f'(r*)| and the same bound inside as outside; (2) raising the strength and the iso value together by the same factor changes nothing: (s, iso) = (2, 0.5) and (1, 0.25) give the same
 // vertices to 1e-9; (3) doubling the radius, the cell and the offset scales the mesh by 2: vertices of (R = 2, cell 0.1, centre (2,4,6)) equal twice those of (R = 1, cell 0.05, centre (1,2,3))
-// to 1e-9; (4) more strength gives a bigger body, a higher iso value a smaller one, a larger radius a bigger one (volumes of the settings in the order of their closed-form r*);
-// (6) an iso value at or above the strength gives an empty mesh (the charge never exceeds s).
+// to 1e-9; (4) two separate charges with their own radius and strength ((1, 1) at the origin and (3, 2) at (5,0,0), iso 0.5) give two closed pieces (V - E + F = 4) at their own radii 0.4542
+// and 1.3412 with volumes in the ratio of the cubes of the radii; (5) more strength gives a bigger body, a higher iso value a smaller one, a larger radius a bigger one (volumes of the settings
+// in the order of their closed-form r*); (6) an iso value at or above the strength gives an empty mesh (the charge never exceeds s).
 D8_EXTRA_TEST(Sq27MetaballTuningMatchesTheClosedFormRadii) {
   struct Setting {
     double s, R, iso;
