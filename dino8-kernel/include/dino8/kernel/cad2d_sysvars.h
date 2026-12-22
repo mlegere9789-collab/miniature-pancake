@@ -298,6 +298,15 @@ inline const std::vector<Def>& Table() {
       MkText("HYPERLINKBASE", "").Saved(),
       // SQ19 drafting: polar and object snap tracking settings (bit 2: object snap tracking follows every polar angle, not only the horizontal and vertical paths).
       MkInt("POLARMODE", 0).Min(0).Max(15),
+      // SQ23 drafting: zero suppression of tolerance text (DIMZIN bits 4 and 8 for the numbers of a tolerance), the rounding increment of linear dimension values
+      // (0 rounds nothing) and the width a new trace starts with.
+      MkInt("DIMTZIN", 0).Metric(8).Min(0).Max(15).Saved(),
+      MkReal("DIMRND", 0).Min(0).Saved(),
+      MkReal("TRACEWID", 0.05).Metric(1).MinExcl(0).Saved(),
+      // SQ23 drafting: whether picking an object of an external reference highlights the reference in the palette (1) or not (0), and the encoding of text log files
+      // (0 single-byte, 1 UTF-8, 2 UTF-16 little endian, 3 UTF-16 big endian). Both belong to the user's settings, not to the drawing.
+      MkInt("ERHIGHLIGHT", 1).Min(0).Max(1),
+      MkInt("TEXTOUTPUTFILEFORMAT", 0).Min(0).Max(3),
   };
   return t;
 }

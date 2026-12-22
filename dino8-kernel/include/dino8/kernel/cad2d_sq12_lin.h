@@ -115,8 +115,8 @@ inline std::vector<DrawnPiece> LinetypeAlongPolyline(const std::vector<double>& 
 // Hatch patterns (PAT text). "*NAME[, description]" starts a pattern; every following row is one line family
 //   angle, x-origin, y-origin, delta-x, delta-y [, dash, -space, ...]
 // where delta-x is the shift of each next line along the line direction and delta-y the perpendicular distance between lines. Lines whose
-// first character is ';' and empty lines are skipped. A pattern with no row, or with a row that has fewer than five numbers, a value that
-// is not a number or a zero delta-y, is not loaded at all.
+// first character is ';' and empty lines are skipped. A pattern with no row, or with a row that has fewer than five numbers or more than six dash numbers
+// (eleven numbers in all), a value that is not a number or a zero delta-y, is not loaded at all.
 struct PatLine {
   double angle_deg = 0, x0 = 0, y0 = 0, dx = 0, dy = 0;
   std::vector<double> dashes;
@@ -161,7 +161,7 @@ inline std::vector<HatchPattern> ParsePat(const std::string& text) {
       if (comma == std::string::npos) break;
       pos = comma + 1;
     }
-    if (bad || v.size() < 5 || v[4] == 0) { bad = true; continue; }
+    if (bad || v.size() < 5 || v[4] == 0 || v.size() > 11) { bad = true; continue; }  // up to six dash numbers per line (SQ23)
     PatLine pl;
     pl.angle_deg = v[0];
     pl.x0 = v[1];

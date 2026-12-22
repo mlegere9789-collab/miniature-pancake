@@ -75,7 +75,7 @@ inline std::string FeetInchText(double value, int lunits, int places, int zin, c
 // The primary length text of a dimension in any linear unit style: `lunits` 2 is decimal (DIMDEC places, DIMDSEP, DIMZIN bits 4 and 8), 3 and 4 are
 // feet and inches with DIMDEC places and the DIMZIN suppression of zero feet and zero inches.
 inline std::string DimLengthText(const sv::Store& s, double measured, double lfac, int lunits, int dec) {
-  if (lunits == 3 || lunits == 4) return FeetInchText(measured * lfac, lunits, dec, static_cast<int>(s.Num("DIMZIN")), s.Str("DIMDSEP"));
+  if (lunits == 3 || lunits == 4) return FeetInchText(sq16::RoundDimensionValue(s, measured * lfac), lunits, dec, static_cast<int>(s.Num("DIMZIN")), s.Str("DIMDSEP"));
   return sq16::PrimaryMeasurementText(s, measured, lfac, dec);
 }
 
@@ -93,7 +93,8 @@ struct ToleranceText {
 inline ToleranceText DimToleranceText(const sv::Store& s, double tp, double tm) {
   const int places = static_cast<int>(s.Num("DIMTDEC"));
   const std::string dsep = s.Str("DIMDSEP");
-  auto num = [&](double v) { return sq16::DimNumber(std::fabs(v), places, dsep, 0); };
+  const int zin = static_cast<int>(s.Num("DIMTZIN")) & 12;  // bit 4 leaves out the zero before the separator, bit 8 the zeros after the last non-zero place
+  auto num = [&](double v) { return sq16::DimNumber(std::fabs(v), places, dsep, zin); };
   auto signed_num = [&](double v) { return std::string(v > 0 ? "+" : v < 0 ? "-" : "") + num(v); };
   ToleranceText t;
   if (tp == tm) {

@@ -41,8 +41,14 @@ inline std::string DimNumber(double value, int decimals, const std::string& dsep
 }
 
 // The primary measurement of a dimension: the measured length times DIMLFAC, with `dec` places (DIMDEC), the separator DIMDSEP and the suppression DIMZIN.
+// DIMRND (when above 0) rounds the scaled value to the nearest multiple of the increment first (SQ23); angular values are never rounded.
+inline double RoundDimensionValue(const sv::Store& s, double value) {
+  const double inc = s.Num("DIMRND");
+  if (!(inc > 0)) return value;
+  return std::round(value / inc) * inc;
+}
 inline std::string PrimaryMeasurementText(const sv::Store& s, double measured, double lfac, int dec) {
-  return DimNumber(measured * lfac, dec, s.Str("DIMDSEP"), static_cast<int>(s.Num("DIMZIN")));
+  return DimNumber(RoundDimensionValue(s, measured * lfac), dec, s.Str("DIMDSEP"), static_cast<int>(s.Num("DIMZIN")));
 }
 // The alternate-unit measurement: the measured length times DIMALTF with `alt_dec` places, the same separator.
 inline std::string AlternateMeasurementText(const sv::Store& s, double measured, int alt_dec) {
