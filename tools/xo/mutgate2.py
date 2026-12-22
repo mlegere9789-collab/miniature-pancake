@@ -699,10 +699,18 @@ def classify_head(h):
 
 
 class FileInfo(object):
-    """Lexical facts about one source file: lines, masked lines, previous significant line, scope stack at every line start."""
+    """Lexical facts about one source file: lines, masked lines, absolute line offsets, previous significant line, scope stack at
+    every line start, tokens (absolute offsets)."""
 
     def __init__(self, text):
+        self.text = text
         self.lines, self.masked, self.pp = mask_source(text)
+        self.off = []
+        o = 0
+        for l in self.lines:
+            self.off.append(o)
+            o += len(l) + 1
+        self.fmask = "\n".join(self.masked)
         self.prev_sig = []
         last = ""
         for k, ml in enumerate(self.masked):
@@ -729,6 +737,25 @@ class FileInfo(object):
                 else:
                     head += ch
             head += " "
+        self._tok = {}
+
+    def tokens(self, k):
+        t = self._tok.get(k)
+        if t is None:
+            base = self.off[k]
+            t = [Tok(x.kind, x.text, x.s + base, x.e + base) for x in tokenize(self.masked[k])]
+            self._tok[k] = t
+        return t
+
+    def line_of(self, pos):
+        lo, hi = 0, len(self.off) - 1
+        while lo < hi:
+            mid = (lo + hi + 1) // 2
+            if self.off[mid] <= pos:
+                lo = mid
+            else:
+                hi = mid - 1
+        return lo
 
     def scope_at(self, k, col):
         st, head = self.starts[k]
@@ -758,9 +785,7 @@ def left_edge_ok(prev_sig):
     if not pt:
         return True
     last = pt[-1]
-    if last.kind == "op" and (last.text in (";", "{", "}", ",", "?", "(", "[") or last.text in ASSIGN_TOKS):
-        return True
-    if last.kind == "op" and last.text == ":":
+    if last.kind == "op" and (last.text in (";", "{", "}", ",", "?", "(", "[", ":") or last.text in ASSIGN_TOKS):
         return True
     if last.kind == "id" and last.text in ("else", "do", "return"):
         return True
@@ -769,78 +794,90 @@ def left_edge_ok(prev_sig):
     return False
 
 
-def find_segment(m, toks, S, E, left_ok):
-    """Smallest delimiter-bounded expression of the masked line m that contains the span [S, E): bounded by an unmatched bracket,
-    a statement/argument/ternary delimiter, an assignment operator or a keyword such as return.  None when the expression is not
-    complete on this line."""
-    depth = 0
-    L = None
-    left = [t for t in toks if t.e <= S]
-    for ti in range(len(left) - 1, -1, -1):
-        t = left[ti]
-        x = t.text
-        if t.kind == "op":
-            if x == ")" and depth == 0:
-                # the ')' that ends an if/while/for/switch head starts a new statement: `if (c) x = a + b;`
-                d2, j = 0, ti
-                while j >= 0:
-                    if left[j].text == ")" and left[j].kind == "op":
-                        d2 += 1
-                    elif left[j].text == "(" and left[j].kind == "op":
-                        d2 -= 1
-                        if d2 == 0:
-                            break
-                    j -= 1
-                if j > 0 and left[j - 1].kind == "id" and left[j - 1].text in ("if", "while", "for", "switch"):
+def find_segment(info, k, S, E, maxspan=10):
+    """Smallest delimiter-bounded expression (absolute offsets L, R) that contains [S, E) of line k: bounded by an unmatched bracket,
+    a statement/argument/ternary delimiter, an assignment operator, a keyword such as return, or the ')' of an if/while/for head.  It may
+    continue over up to maxspan lines.  None when no such bounded expression exists."""
+    depth, L, j = 0, None, k
+    while L is None and j >= 0 and k - j <= maxspan:
+        if j != k and info.pp[j]:
+            return None
+        tl = info.tokens(j)
+        left = [t for t in tl if t.e <= S]
+        for ti in range(len(left) - 1, -1, -1):
+            t = left[ti]
+            x = t.text
+            if t.kind == "op":
+                if x == ")" and depth == 0:
+                    d2, jj = 0, ti
+                    while jj >= 0:
+                        if left[jj].kind == "op" and left[jj].text == ")":
+                            d2 += 1
+                        elif left[jj].kind == "op" and left[jj].text == "(":
+                            d2 -= 1
+                            if d2 == 0:
+                                break
+                        jj -= 1
+                    if jj > 0 and left[jj - 1].kind == "id" and left[jj - 1].text in ("if", "while", "for", "switch"):
+                        L = t.e
+                        break
+                    depth += 1
+                elif x in CLOSERS:
+                    depth += 1
+                elif x in OPENERS:
+                    if depth == 0:
+                        L = t.e
+                        break
+                    depth -= 1
+                elif depth == 0 and (x in SEG_DELIMS or x in ASSIGN_TOKS):
                     L = t.e
                     break
-                depth += 1
-            elif x in CLOSERS:
-                depth += 1
-            elif x in OPENERS:
-                if depth == 0:
-                    L = t.e
-                    break
-                depth -= 1
-            elif depth == 0 and (x in SEG_DELIMS or x in ASSIGN_TOKS):
+            elif t.kind == "id" and depth == 0 and x in DELIM_KW:
                 L = t.e
                 break
-        elif t.kind == "id" and depth == 0 and x in DELIM_KW:
-            L = t.e
+        if L is not None:
             break
+        if depth == 0 and tl and left_edge_ok(info.prev_sig[j]):
+            L = min(tl[0].s, S) if j == k else tl[0].s
+            break
+        j -= 1
     if L is None:
-        if depth != 0 or not left_ok:
+        return None
+    depth, R, j = 0, None, k
+    while R is None and j < len(info.lines) and j - k <= maxspan:
+        if j != k and info.pp[j]:
             return None
-        first = toks[0].s if toks else S
-        L = min(first, S)
-    depth = 0
-    R = None
-    for t in toks:
-        if t.s < E:
-            continue
-        x = t.text
-        if t.kind == "op":
-            if x in OPENERS:
-                depth += 1
-            elif x in CLOSERS:
-                if depth == 0:
+        for t in info.tokens(j):
+            if t.s < E:
+                continue
+            x = t.text
+            if t.kind == "op":
+                if x in OPENERS:
+                    depth += 1
+                elif x in CLOSERS:
+                    if depth == 0:
+                        R = t.s
+                        break
+                    depth -= 1
+                elif depth == 0 and (x in SEG_DELIMS or x in ASSIGN_TOKS):
                     R = t.s
                     break
-                depth -= 1
-            elif depth == 0 and (x in SEG_DELIMS or x in ASSIGN_TOKS):
+            elif t.kind == "id" and depth == 0 and x == "else":
                 R = t.s
                 break
-        elif t.kind == "id" and depth == 0 and x in ("else",):
-            R = t.s
-            break
+        if R is None:
+            j += 1
     if R is None or R < E or L > S:
         return None
+    for jj in range(info.line_of(L), info.line_of(R) + 1):
+        if info.pp[jj]:
+            return None
     return L, R
 
 
 class Node(object):
-    def __init__(self, kind, L, R, muts):
-        self.kind, self.L, self.R, self.muts, self.children = kind, L, R, muts, []
+    def __init__(self, kind, L, R, muts, cond=False):
+        self.kind, self.L, self.R, self.muts, self.cond, self.children = kind, L, R, muts, cond, []
 
 
 def _bracket_balanced(x):
@@ -857,8 +894,10 @@ def _bracket_balanced(x):
 
 
 def site_for(info, k, m):
-    """Plan the guarded form of mutant m (line index k).  Returns a Node, or a string naming why the mutant cannot be a schema."""
+    """Plan the guarded form of mutant m (line index k).  Returns a Node (absolute offsets), or a string naming why the mutant cannot
+    be a schema."""
     orig, mk, new = info.lines[k], info.masked[k], m["new_line"]
+    base = info.off[k]
     mid = m["id"]
     toks = tokenize(mk)
     op = m["operator"]
@@ -891,7 +930,7 @@ def site_for(info, k, m):
             return "return shape"
         if info.scope_at(k, t.s) != "func":
             return "static scope"
-        return Node("ret", t.s, semi + 1, [(mid, None)])
+        return Node("ret", base + t.s, base + semi + 1, [(mid, None)])
     if op == "delete-statement":
         s = len(mk) - len(mk.lstrip())
         semi = mk.rfind(";")
@@ -899,7 +938,7 @@ def site_for(info, k, m):
             return "delete shape"
         if info.scope_at(k, s) != "func":
             return "static scope"
-        return Node("del", s, semi + 1, [(mid, None)])
+        return Node("del", base + s, base + semi + 1, [(mid, None)])
     if op == "break-continue":
         for t in toks:
             if t.kind == "id" and t.text in ("break", "continue") and t.s <= p < t.e + 1:
@@ -908,7 +947,7 @@ def site_for(info, k, m):
                     return "break shape"
                 if info.scope_at(k, t.s) != "func":
                     return "static scope"
-                return Node("tok", t.s, t.e, [(mid, other)])
+                return Node("tok", base + t.s, base + t.e, [(mid, other)])
         return "break shape"
     # ---- expression-level mutants
     if S < E:
@@ -919,33 +958,43 @@ def site_for(info, k, m):
         colon = [t for t in toks if t.text == ":" and t.kind == "op"]
         if colon and S < colon[0].s:
             return "case label"
-    seg = find_segment(mk, toks, S, E, left_edge_ok(info.prev_sig[k]))
+    seg = find_segment(info, k, base + S, base + E)
     if seg is None:
-        return "expression not bounded on this line"
+        return "expression not bounded"
     L, R = seg
-    if not orig[L:R].strip():
+    text = info.text
+    if not text[L:R].strip():
         return "empty segment"
     if info.scope_at(k, S) != "func":
         return "static scope"
-    newtext = new[L:R + delta]
-    if orig[:L] + newtext + orig[R:] != new:
-        return "span mismatch"
-    return Node("expr", L, R, [(mid, newtext)])
+    newtext = text[L:base + S] + new[S:E + delta] + text[base + E:R]
+    if "\n" in text[L:R]:
+        seg_text = text[L:R]
+        if "//" in seg_text or "/*" in seg_text or 'R"' in seg_text or "\\\n" in seg_text:
+            return "multi-line expression with comments"
+        newtext = re.sub(r"[ \t]*\n[ \t]*", " ", newtext)
+    # the whole condition of an if/while: both branches are converted to bool, exactly what the condition does itself
+    cond = False
+    pre = info.fmask[:L].rstrip()
+    if pre.endswith("(") and re.search(r"\b(if|while)\s*$", pre[:-1]) and info.fmask[R:R + 1] == ")":
+        cond = True
+    return Node("expr", L, R, [(mid, newtext)], cond)
 
 
-def render_node(orig, node):
+def wrap_node(orig, node):
     out, pos = [], node.L
     for ch in node.children:
         out.append(orig[pos:ch.L])
         out.append(wrap_node(orig, ch))
         pos = ch.R
     out.append(orig[pos:node.R])
-    return "".join(out)
-
-
-def wrap_node(orig, node):
-    inner = render_node(orig, node)
+    inner = "".join(out)
     if node.kind == "expr":
+        if node.cond:
+            s = "static_cast<bool>(" + inner + ")"
+            for k, new in reversed(sorted(node.muts)):
+                s = "(::d8_mut_sel==%d?static_cast<bool>(%s):%s)" % (k, new, s)
+            return s
         s = "(" + inner + ")"
         for k, new in reversed(sorted(node.muts)):
             s = "(::d8_mut_sel==%d?(%s):%s)" % (k, new, s)
@@ -958,8 +1007,23 @@ def wrap_node(orig, node):
     return "if (::d8_mut_sel==%d) %s; else %s" % (k, new, inner)
 
 
-def render_line(orig, nodes):
-    """Merge identical expression segments, nest the rest.  Returns (new line text, [nodes that overlap partially and are dropped])."""
+def mutant_marker(node, k, new):
+    """(text that opens this mutant's guard in the rendered source, length of the region that belongs to the mutant)."""
+    if node.kind == "expr":
+        head = "(::d8_mut_sel==%d?" % k
+        return head, len(head) + len(("static_cast<bool>(%s)" if node.cond else "(%s)") % new) + 1
+    if node.kind == "ret":
+        head = "{ if (::d8_mut_sel==%d) return {};" % k
+        return head, len(head)
+    if node.kind == "del":
+        head = "{ if (::d8_mut_sel!=%d) " % k
+        return head, len(head)
+    head = "if (::d8_mut_sel==%d) %s; else " % (k, new)
+    return head, len(head)
+
+
+def render_all(info, nodes):
+    """Merge identical expression segments, nest the rest.  Returns (rendered file text, [dropped partially overlapping nodes], {id: (start, end)})."""
     merged = {}
     for n in nodes:
         key = (n.kind, n.L, n.R)
@@ -984,43 +1048,46 @@ def render_line(orig, nodes):
         stack.append(n)
     out, pos = [], 0
     for r in roots:
-        out.append(orig[pos:r.L])
-        out.append(wrap_node(orig, r))
+        out.append(info.text[pos:r.L])
+        out.append(wrap_node(info.text, r))
         pos = r.R
-    out.append(orig[pos:])
-    return "".join(out), bad
+    out.append(info.text[pos:])
+    text = "".join(out)
+    regions = {}
+    for n in lst:
+        if n in bad:
+            continue
+        for k, new in n.muts:
+            head, ln = mutant_marker(n, k, new)
+            i = text.find(head)
+            if i >= 0:
+                regions[k] = (i, i + ln)
+    return text, bad, regions
 
 
 def plan_file(info, muts):
-    """muts: dicts with id, line, new_line, operator.  Returns (schemata text, accepted ids, {rejected id: reason})."""
-    rejected, ok = {}, []
-    by_line = {}
-    for m in muts:
-        by_line.setdefault(m["line"], []).append(m)
-    out_lines = list(info.lines)
-    for ln in sorted(by_line):
-        k = ln - 1
-        nodes = []
-        for m in by_line[ln]:
-            r = site_for(info, k, m)
-            if isinstance(r, str):
-                rejected[m["id"]] = r
-            else:
-                nodes.append(r)
-        if not nodes:
-            continue
-        text, bad = render_line(info.lines[k], nodes)
-        badids = set()
-        for b in bad:
-            for mid, _ in b.muts:
-                badids.add(mid)
-                rejected[mid] = "overlapping sites"
-        out_lines[k] = text
-        for n in nodes:
-            for mid, _ in n.muts:
-                if mid not in badids:
-                    ok.append(mid)
-    return "\n".join(out_lines), ok, rejected
+    """muts: dicts with id, line, new_line, operator.  Returns (schemata text, accepted ids, {rejected id: reason}, {id: (start, end) region})."""
+    rejected, nodes = {}, []
+    for m in sorted(muts, key=lambda m: (m["line"], m["id"])):
+        r = site_for(info, m["line"] - 1, m)
+        if isinstance(r, str):
+            rejected[m["id"]] = r
+        else:
+            nodes.append(r)
+    if not nodes:
+        return info.text, [], rejected, {}
+    text, bad, regions = render_all(info, nodes)
+    badids = set()
+    for b in bad:
+        for mid, _ in b.muts:
+            badids.add(mid)
+            rejected[mid] = "overlapping sites"
+    ok = []
+    for n in nodes:
+        for mid, _ in n.muts:
+            if mid not in badids and mid not in ok:
+                ok.append(mid)
+    return text, ok, rejected, regions
 
 
 def diag_error_lines(output, rel):
@@ -1038,6 +1105,28 @@ def diag_error_lines(output, rel):
     return res
 
 
+def diag_error_locs(output, rel):
+    """(line, column) of every primary error message located in file rel."""
+    res = []
+    pat = re.compile(re.escape(rel) + r":(\d+):(\d+):\s*(?:fatal )?error:")
+    for line in output.splitlines():
+        mm = pat.search(line)
+        if mm:
+            res.append((int(mm.group(1)), int(mm.group(2))))
+    return res
+
+
+def display_col_to_index(line, col, tabstop=8):
+    """Index of the character shown at 1-based display column col (gcc counts a tab up to the next multiple of the tab stop)."""
+    c = 1
+    for i, ch in enumerate(line):
+        w = (tabstop - ((c - 1) % tabstop)) if ch == "\t" else 1
+        if c + w > col:
+            return i
+        c += w
+    return len(line)
+
+
 class Schemata(object):
     """Holds the set of mutants that are compiled as schemata and the files that carry them.  build_fn(texts: {rel: text}) must
     write the schemata files, build, and return (rc, output)."""
@@ -1053,6 +1142,27 @@ class Schemata(object):
         self.log = log_fn or (lambda s: None)
         self.dump_dir = dump_dir
 
+    def _culprits(self, out, texts, regions):
+        """Mutants whose own guard contains a compiler error position; None when some error cannot be placed."""
+        culprits, unplaced = set(), False
+        for f in texts:
+            lines = texts[f].split("\n")
+            offs, o = [], 0
+            for l in lines:
+                offs.append(o)
+                o += len(l) + 1
+            for ln, col in diag_error_locs(out, f):
+                if ln < 1 or ln > len(lines):
+                    unplaced = True
+                    continue
+                pos = offs[ln - 1] + display_col_to_index(lines[ln - 1], col)
+                hit = [(e - s, i) for i, (s, e) in regions.get(f, {}).items() if s <= pos < e]
+                if hit:
+                    culprits.add(min(hit)[1])
+                else:
+                    unplaced = True
+        return culprits, unplaced
+
     def add(self, mutants, max_iter=8):
         new = [m for m in mutants if m["id"] not in self.accepted and m["id"] not in self.rejected]
         if not new:
@@ -1061,12 +1171,12 @@ class Schemata(object):
         for m in new:
             cand[m["id"]] = m
         for it in range(max_iter):
-            texts, ok_ids, bylines = {}, set(), {}
+            texts, ok_ids, bylines, regions = {}, set(), {}, {}
             for f in self.files:
                 ms = [m for m in cand.values() if m["file"] == f]
                 if not ms:
                     continue
-                text, ok, rej = plan_file(self.info[f], ms)
+                text, ok, rej, reg = plan_file(self.info[f], ms)
                 for mid, why in rej.items():
                     self.rejected[mid] = why
                     cand.pop(mid, None)
@@ -1074,6 +1184,7 @@ class Schemata(object):
                 if not ok:
                     continue
                 texts[f] = text
+                regions[f] = reg
                 ok_ids.update(ok)
                 for i in ok:
                     bylines.setdefault((f, cand[i]["line"]), []).append(i)
@@ -1093,21 +1204,23 @@ class Schemata(object):
                 self.accepted = {i: cand[i] for i in ok_ids}
                 self.gen += 1
                 break
-            dropped = set()
-            for radius in (0, 3, 10):
-                for f in texts:
-                    for ln in diag_error_lines(out, f):
-                        for d in range(-radius, radius + 1):
-                            dropped.update(bylines.get((f, ln + d), []))
-                if dropped:
-                    break
+            dropped, unplaced = self._culprits(out, texts, regions)
+            dropped &= ok_ids
+            if not dropped or unplaced:
+                for radius in (0, 3, 10):
+                    for f in texts:
+                        for ln in diag_error_lines(out, f):
+                            for d in range(-radius, radius + 1):
+                                dropped.update(bylines.get((f, ln + d), []))
+                    if dropped:
+                        break
             if not dropped:
                 first = [l for l in out.splitlines() if "error" in l][:1]
                 for i in list(ok_ids):
                     self.rejected[i] = "schemata build failed: " + (first[0][:160] if first else "unknown")
                     cand.pop(i, None)
                 break
-            self.log("schemata iteration %d: %d site(s) did not compile in guarded form (they fall back to a rebuild)" % (it + 1, len(dropped)))
+            self.log("schemata iteration %d: %d site(s) did not compile in guarded form (they fall back)" % (it + 1, len(dropped)))
             for i in dropped:
                 self.rejected[i] = "guarded form did not compile"
                 cand.pop(i, None)
@@ -1115,9 +1228,6 @@ class Schemata(object):
             for i in list(cand):
                 if i not in self.accepted:
                     self.rejected[i] = "schemata build did not converge"
-        for i in list(cand):
-            if i not in self.accepted and i not in self.rejected:
-                self.rejected[i] = "not planned"
         for m in new:
             if m["id"] not in self.accepted and m["id"] not in self.rejected:
                 self.rejected[m["id"]] = "not planned"
