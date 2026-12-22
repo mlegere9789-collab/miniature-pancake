@@ -1,0 +1,976 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8BimWorkingUnitsSeparate",
+  "extra::Sq22R4BimWorkingUnitsAreSeparateAndReadInput",
+  "extra::Sq22R4BimWorkingSlopeRatioAndNegativeZeroText"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/bim8_units.h"
+ ],
+ "commit": "d9f9299f21c6faa012dbe2ebc10a222ece4481e8",
+ "seed": "2",
+ "executed_line_count": 84,
+ "candidate_mutants": 174,
+ "baseline": {
+  "extra::Sq8BimWorkingUnitsSeparate": {
+   "seconds": 0.01,
+   "checks_ok": 15,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8BimWorkingUnitsSeparate"
+   ]
+  },
+  "extra::Sq22R4BimWorkingUnitsAreSeparateAndReadInput": {
+   "seconds": 0.01,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq22R4BimWorkingUnitsAreSeparateAndReadInput"
+   ]
+  },
+  "extra::Sq22R4BimWorkingSlopeRatioAndNegativeZeroText": {
+   "seconds": 0.01,
+   "checks_ok": 4,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq22R4BimWorkingSlopeRatioAndNegativeZeroText"
+   ]
+  }
+ },
+ "mutants_tried": 30,
+ "killed": 23,
+ "survived": 1,
+ "compile_failed": 6,
+ "timeout_killed": 1,
+ "crash_killed": 2,
+ "kill_rate": 0.9583,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 78,
+   "function": "dino8::kernel::bim8::FindUnit(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return nullptr;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 72,
+   "function": "dino8::kernel::bim8::UnitTable()",
+   "original": "  return t;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 77,
+   "function": "dino8::kernel::bim8::FindUnit(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (id == u.id) return &u;",
+   "mutated": "    if (!(id == u.id)) return &u;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: 1 m, 1 m2, 1 m3 show as 3.281 ft, 10.76 ft2, 35.31 ft3",
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 93,
+   "function": "dino8::kernel::bim8::FormatValid(dino8::kernel::bim8::Quantity, dino8::kernel::bim8::Format const&)",
+   "original": "  return u && u->q == q && f.decimals >= 0 && f.decimals <= 8 && f.rounding >= 0.0 && std::isfinite(f.rounding);",
+   "mutated": "  return u && u->q == q && f.decimals >= 0 && f.decimals <= 8 && f.rounding >= 1.0 && std::isfinite(f.rounding);",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: 1 m, 1 m2, 1 m3 show as 3.281 ft, 10.76 ft2, 35.31 ft3",
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 99,
+   "function": "dino8::kernel::bim8::detail::Fixed[abi:cxx11](double, int)",
+   "original": "  std::snprintf(b, sizeof b, \"%.*f\", decimals, v);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: 1 m, 1 m2, 1 m3 show as 3.281 ft, 10.76 ft2, 35.31 ft3",
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 102,
+   "function": "dino8::kernel::bim8::detail::Fixed[abi:cxx11](double, int)",
+   "original": "  if (all_zero && !s.empty() && s[0] == '-') s.erase(0, 1);",
+   "mutated": "  if (!(all_zero && !s.empty() && s[0] == '-')) s.erase(0, 1);",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: 1 m, 1 m2, 1 m3 show as 3.281 ft, 10.76 ft2, 35.31 ft3",
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 103,
+   "function": "dino8::kernel::bim8::detail::Fixed[abi:cxx11](double, int)",
+   "original": "  return s;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: 1 m, 1 m2, 1 m3 show as 3.281 ft, 10.76 ft2, 35.31 ft3",
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 114,
+   "function": "dino8::kernel::bim8::DisplayValue(dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "original": "    else if (f.unit == \"degrees\") v = std::atan(si) * 180.0 / 3.14159265358979323846;",
+   "mutated": "    else if (f.unit != \"degrees\") v = std::atan(si) * 180.0 / 3.14159265358979323846;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: slopes as ratios: 0.02 is 1:50, 0.5 is 1:2, zero is level",
+   "killed_by": "extra::Sq22R4BimWorkingSlopeRatioAndNegativeZeroText"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 115,
+   "function": "dino8::kernel::bim8::DisplayValue(dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "original": "    else if (f.unit == \"ratio\") v = si == 0.0 ? 0.0 : 1.0 / si;",
+   "mutated": "    else if (f.unit == \"ratio\") v = si == 0.0 ? 0.0 : -1.0 / si;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: slopes as ratios: 0.02 is 1:50, 0.5 is 1:2, zero is level",
+   "killed_by": "extra::Sq22R4BimWorkingSlopeRatioAndNegativeZeroText"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 121,
+   "function": "dino8::kernel::bim8::DisplayValue(dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "original": "  return v;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: 1 m, 1 m2, 1 m3 show as 3.281 ft, 10.76 ft2, 35.31 ft3",
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 139,
+   "function": "dino8::kernel::bim8::FormatValue[abi:cxx11](dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "original": "  if (q == Quantity::Slope && f.unit == \"rise12\") return sign + n + \":12\";",
+   "mutated": "  if (q == Quantity::Slope || f.unit == \"rise12\") return sign + n + \":12\";",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: the dimension setting keeps its own slope unit",
+   "killed_by": "extra::Sq22R4BimWorkingSlopeRatioAndNegativeZeroText"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 142,
+   "function": "dino8::kernel::bim8::FormatValue[abi:cxx11](dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "original": "  return sign + n + (u->spaced ? \" \" : \"\") + u->symbol;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: 1 m, 1 m2, 1 m3 show as 3.281 ft, 10.76 ft2, 35.31 ft3",
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 168,
+   "function": "dino8::kernel::bim8::UnitSettings::All()",
+   "original": "    return a;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 172,
+   "function": "dino8::kernel::bim8::UnitSettings::Set(dino8::kernel::bim8::Quantity, dino8::kernel::bim8::Format const&)",
+   "original": "    if (!FormatValid(q, f)) return false;",
+   "mutated": "    if (FormatValid(q, f)) return false;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: 1 m, 1 m2, 1 m3 show as 3.281 ft, 10.76 ft2, 35.31 ft3",
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 173,
+   "function": "dino8::kernel::bim8::UnitSettings::Set(dino8::kernel::bim8::Quantity, dino8::kernel::bim8::Format const&)",
+   "original": "    fmt_[q] = f;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: 1 m, 1 m2, 1 m3 show as 3.281 ft, 10.76 ft2, 35.31 ft3",
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 174,
+   "function": "dino8::kernel::bim8::UnitSettings::Set(dino8::kernel::bim8::Quantity, dino8::kernel::bim8::Format const&)",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: working and dimension length are set",
+   "killed_by": "extra::Sq22R4BimWorkingUnitsAreSeparateAndReadInput"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 183,
+   "function": "dino8::kernel::bim8::UnitSettings::Parse(dino8::kernel::bim8::Quantity, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&) const",
+   "original": "    if (q == Quantity::Slope || q == Quantity::Currency) return false;",
+   "mutated": "    if (q != Quantity::Slope || q == Quantity::Currency) return false;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: input 2.5 under feet is 0.762 m",
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 184,
+   "function": "dino8::kernel::bim8::UnitSettings::Parse(dino8::kernel::bim8::Quantity, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&) const",
+   "original": "    if (text.find_first_of(\"xX\") != std::string::npos) return false;  // no hexadecimal numbers",
+   "mutated": "    if (!(text.find_first_of(\"xX\") != std::string::npos)) return false;  // no hexadecimal numbers",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: input 2.5 under feet is 0.762 m",
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 186,
+   "function": "dino8::kernel::bim8::UnitSettings::Parse(dino8::kernel::bim8::Quantity, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&) const",
+   "original": "    while (*s == ' ') ++s;",
+   "mutated": "    while (*s != ' ') ++s;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: input 2.5 under feet is 0.762 m",
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 101,
+   "function": "dino8::kernel::bim8::detail::Fixed[abi:cxx11](double, int)",
+   "original": "  const bool all_zero = s.find_first_not_of(\"-0.\") == std::string::npos;  // \"-0.00\" is shown as \"0.00\"",
+   "mutated": "  const bool all_zero = s.find_first_not_of(\"-0.\") != std::string::npos;  // \"-0.00\" is shown as \"0.00\"",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: a value that rounds to zero has no minus sign, a non-zero value keeps it",
+   "killed_by": "extra::Sq22R4BimWorkingSlopeRatioAndNegativeZeroText"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 117,
+   "function": "dino8::kernel::bim8::DisplayValue(dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "original": "  } else if (u) {",
+   "mutated": "  } else if (!(u)) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: 1 m, 1 m2, 1 m3 show as 3.281 ft, 10.76 ft2, 35.31 ft3",
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 128,
+   "function": "dino8::kernel::bim8::FormatValue[abi:cxx11](dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "original": "  if (!u || u->q != q) return std::string();",
+   "mutated": "  if (u || u->q != q) return std::string();",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: 1 m, 1 m2, 1 m3 show as 3.281 ft, 10.76 ft2, 35.31 ft3",
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 191,
+   "function": "dino8::kernel::bim8::UnitSettings::Parse(dino8::kernel::bim8::Quantity, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&) const",
+   "original": "    while (!rest.empty() && rest.front() == ' ') rest.erase(0, 1);",
+   "mutated": "    while (!rest.empty() && rest.front() == ' ') rest.erase(1, 1);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 112,
+   "function": "dino8::kernel::bim8::DisplayValue(dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "original": "  if (q == Quantity::Slope) {",
+   "mutated": "  if (q != Quantity::Slope) {",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: 1 m, 1 m2, 1 m3 show as 3.281 ft, 10.76 ft2, 35.31 ft3",
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 140,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  if (!f.symbol || std::string(u->symbol).empty()) return sign - n;",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_units.h:140:64: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019} and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 150,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    case Quantity::Volume: f.unit = \"m3\"; f.decimals = 2; continue;",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_units.h:150:59: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 152,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    case Quantity::Slope: f.unit = \"percent\"; f.decimals = 2; continue;",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_units.h:152:63: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 153,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    case Quantity::Currency: f.unit = \"usd\"; f.decimals = 2; continue;",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_units.h:153:62: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 155,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    case Quantity::Layout: f.unit = \"lmm\"; f.decimals = 0; continue;",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_units.h:155:60: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 149,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    case Quantity::Area: f.unit = \"m2\"; f.decimals = 2; continue;",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_units.h:149:57: error: continue statement not within a loop"
+  }
+ ],
+ "by_operator": {
+  "return-default": {
+   "killed": 5,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "break-continue": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 5
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/bim8_units.h :: dino8::kernel::bim8::UnitTable()": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_units.h :: dino8::kernel::bim8::FindUnit(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_units.h :: dino8::kernel::bim8::FormatValid(dino8::kernel::bim8::Quantity, dino8::kernel::bim8::Format const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_units.h :: dino8::kernel::bim8::detail::Fixed[abi:cxx11](double, int)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_units.h :: dino8::kernel::bim8::DisplayValue(dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_units.h :: dino8::kernel::bim8::FormatValue[abi:cxx11](dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_units.h :: dino8::kernel::bim8::DefaultFormat(dino8::kernel::bim8::Quantity)": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 5
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_units.h :: dino8::kernel::bim8::UnitSettings::All()": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_units.h :: dino8::kernel::bim8::UnitSettings::Set(dino8::kernel::bim8::Quantity, dino8::kernel::bim8::Format const&)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/bim8_units.h :: dino8::kernel::bim8::UnitSettings::Parse(dino8::kernel::bim8::Quantity, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&) const": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 115.8,
+  "per_mutant_wall": 3.9,
+  "per_mutant_worker_mean": 3.9,
+  "build_mean": 3.2,
+  "test_mean": 0.9,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 24,
+ "worktrees_clean": false,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 72,
+   "function": "dino8::kernel::bim8::UnitTable()",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return t;",
+   "mutated": "  return {};",
+   "build_seconds": 2.88,
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 2.92
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 77,
+   "function": "dino8::kernel::bim8::FindUnit(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (id == u.id) return &u;",
+   "mutated": "    if (!(id == u.id)) return &u;",
+   "build_seconds": 3.24,
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: 1 m, 1 m2, 1 m3 show as 3.281 ft, 10.76 ft2, 35.31 ft3",
+   "test_seconds": 0.01,
+   "seconds": 3.27
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 78,
+   "function": "dino8::kernel::bim8::FindUnit(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return nullptr;",
+   "mutated": "  return {};",
+   "build_seconds": 3.19,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 3.24
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 93,
+   "function": "dino8::kernel::bim8::FormatValid(dino8::kernel::bim8::Quantity, dino8::kernel::bim8::Format const&)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  return u && u->q == q && f.decimals >= 0 && f.decimals <= 8 && f.rounding >= 0.0 && std::isfinite(f.rounding);",
+   "mutated": "  return u && u->q == q && f.decimals >= 0 && f.decimals <= 8 && f.rounding >= 1.0 && std::isfinite(f.rounding);",
+   "build_seconds": 3.18,
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: 1 m, 1 m2, 1 m3 show as 3.281 ft, 10.76 ft2, 35.31 ft3",
+   "test_seconds": 0.01,
+   "seconds": 3.21
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 99,
+   "function": "dino8::kernel::bim8::detail::Fixed[abi:cxx11](double, int)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  std::snprintf(b, sizeof b, \"%.*f\", decimals, v);",
+   "mutated": "  ;",
+   "build_seconds": 2.35,
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: 1 m, 1 m2, 1 m3 show as 3.281 ft, 10.76 ft2, 35.31 ft3",
+   "test_seconds": 0.01,
+   "seconds": 2.36
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 102,
+   "function": "dino8::kernel::bim8::detail::Fixed[abi:cxx11](double, int)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (all_zero && !s.empty() && s[0] == '-') s.erase(0, 1);",
+   "mutated": "  if (!(all_zero && !s.empty() && s[0] == '-')) s.erase(0, 1);",
+   "build_seconds": 3.0,
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: 1 m, 1 m2, 1 m3 show as 3.281 ft, 10.76 ft2, 35.31 ft3",
+   "test_seconds": 0.01,
+   "seconds": 3.04
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 103,
+   "function": "dino8::kernel::bim8::detail::Fixed[abi:cxx11](double, int)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return s;",
+   "mutated": "  return {};",
+   "build_seconds": 3.62,
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: 1 m, 1 m2, 1 m3 show as 3.281 ft, 10.76 ft2, 35.31 ft3",
+   "test_seconds": 0.01,
+   "seconds": 3.65
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 114,
+   "function": "dino8::kernel::bim8::DisplayValue(dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    else if (f.unit == \"degrees\") v = std::atan(si) * 180.0 / 3.14159265358979323846;",
+   "mutated": "    else if (f.unit != \"degrees\") v = std::atan(si) * 180.0 / 3.14159265358979323846;",
+   "build_seconds": 3.04,
+   "killed_by": "extra::Sq22R4BimWorkingSlopeRatioAndNegativeZeroText",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: slopes as ratios: 0.02 is 1:50, 0.5 is 1:2, zero is level",
+   "test_seconds": 0.02,
+   "seconds": 3.09
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 115,
+   "function": "dino8::kernel::bim8::DisplayValue(dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "    else if (f.unit == \"ratio\") v = si == 0.0 ? 0.0 : 1.0 / si;",
+   "mutated": "    else if (f.unit == \"ratio\") v = si == 0.0 ? 0.0 : -1.0 / si;",
+   "build_seconds": 3.17,
+   "killed_by": "extra::Sq22R4BimWorkingSlopeRatioAndNegativeZeroText",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: slopes as ratios: 0.02 is 1:50, 0.5 is 1:2, zero is level",
+   "test_seconds": 0.02,
+   "seconds": 3.21
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 121,
+   "function": "dino8::kernel::bim8::DisplayValue(dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return v;",
+   "mutated": "  return {};",
+   "build_seconds": 3.05,
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: 1 m, 1 m2, 1 m3 show as 3.281 ft, 10.76 ft2, 35.31 ft3",
+   "test_seconds": 0.01,
+   "seconds": 3.08
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 139,
+   "function": "dino8::kernel::bim8::FormatValue[abi:cxx11](dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  if (q == Quantity::Slope && f.unit == \"rise12\") return sign + n + \":12\";",
+   "mutated": "  if (q == Quantity::Slope || f.unit == \"rise12\") return sign + n + \":12\";",
+   "build_seconds": 3.13,
+   "killed_by": "extra::Sq22R4BimWorkingSlopeRatioAndNegativeZeroText",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the dimension setting keeps its own slope unit",
+   "test_seconds": 0.02,
+   "seconds": 3.18
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 140,
+   "function": "dino8::kernel::bim8::FormatValue[abi:cxx11](dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  if (!f.symbol || std::string(u->symbol).empty()) return sign + n;",
+   "mutated": "  if (!f.symbol || std::string(u->symbol).empty()) return sign - n;",
+   "build_seconds": 3.47,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_units.h:140:64: error: no match for \u2018operator-\u2019 (operand types are \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019} and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 3.5
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 142,
+   "function": "dino8::kernel::bim8::FormatValue[abi:cxx11](dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return sign + n + (u->spaced ? \" \" : \"\") + u->symbol;",
+   "mutated": "  return {};",
+   "build_seconds": 3.49,
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: 1 m, 1 m2, 1 m3 show as 3.281 ft, 10.76 ft2, 35.31 ft3",
+   "test_seconds": 0.01,
+   "seconds": 3.53
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 150,
+   "function": "dino8::kernel::bim8::DefaultFormat(dino8::kernel::bim8::Quantity)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case Quantity::Volume: f.unit = \"m3\"; f.decimals = 2; break;",
+   "mutated": "    case Quantity::Volume: f.unit = \"m3\"; f.decimals = 2; continue;",
+   "build_seconds": 2.99,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_units.h:150:59: error: continue statement not within a loop",
+   "seconds": 3.02
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 152,
+   "function": "dino8::kernel::bim8::DefaultFormat(dino8::kernel::bim8::Quantity)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case Quantity::Slope: f.unit = \"percent\"; f.decimals = 2; break;",
+   "mutated": "    case Quantity::Slope: f.unit = \"percent\"; f.decimals = 2; continue;",
+   "build_seconds": 4.17,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_units.h:152:63: error: continue statement not within a loop",
+   "seconds": 4.2
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 153,
+   "function": "dino8::kernel::bim8::DefaultFormat(dino8::kernel::bim8::Quantity)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case Quantity::Currency: f.unit = \"usd\"; f.decimals = 2; break;",
+   "mutated": "    case Quantity::Currency: f.unit = \"usd\"; f.decimals = 2; continue;",
+   "build_seconds": 3.38,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_units.h:153:62: error: continue statement not within a loop",
+   "seconds": 3.4
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 155,
+   "function": "dino8::kernel::bim8::DefaultFormat(dino8::kernel::bim8::Quantity)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case Quantity::Layout: f.unit = \"lmm\"; f.decimals = 0; break;",
+   "mutated": "    case Quantity::Layout: f.unit = \"lmm\"; f.decimals = 0; continue;",
+   "build_seconds": 4.41,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_units.h:155:60: error: continue statement not within a loop",
+   "seconds": 4.46
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 168,
+   "function": "dino8::kernel::bim8::UnitSettings::All()",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return a;",
+   "mutated": "    return {};",
+   "build_seconds": 3.42,
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 3.46
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 172,
+   "function": "dino8::kernel::bim8::UnitSettings::Set(dino8::kernel::bim8::Quantity, dino8::kernel::bim8::Format const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!FormatValid(q, f)) return false;",
+   "mutated": "    if (FormatValid(q, f)) return false;",
+   "build_seconds": 3.27,
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: 1 m, 1 m2, 1 m3 show as 3.281 ft, 10.76 ft2, 35.31 ft3",
+   "test_seconds": 0.01,
+   "seconds": 3.3
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 173,
+   "function": "dino8::kernel::bim8::UnitSettings::Set(dino8::kernel::bim8::Quantity, dino8::kernel::bim8::Format const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    fmt_[q] = f;",
+   "mutated": "    ;",
+   "build_seconds": 3.3,
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: 1 m, 1 m2, 1 m3 show as 3.281 ft, 10.76 ft2, 35.31 ft3",
+   "test_seconds": 0.01,
+   "seconds": 3.33
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 174,
+   "function": "dino8::kernel::bim8::UnitSettings::Set(dino8::kernel::bim8::Quantity, dino8::kernel::bim8::Format const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "build_seconds": 2.7,
+   "killed_by": "extra::Sq22R4BimWorkingUnitsAreSeparateAndReadInput",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: working and dimension length are set",
+   "test_seconds": 0.02,
+   "seconds": 2.74
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 183,
+   "function": "dino8::kernel::bim8::UnitSettings::Parse(dino8::kernel::bim8::Quantity, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (q == Quantity::Slope || q == Quantity::Currency) return false;",
+   "mutated": "    if (q != Quantity::Slope || q == Quantity::Currency) return false;",
+   "build_seconds": 2.27,
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: input 2.5 under feet is 0.762 m",
+   "test_seconds": 0.01,
+   "seconds": 2.28
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 184,
+   "function": "dino8::kernel::bim8::UnitSettings::Parse(dino8::kernel::bim8::Quantity, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (text.find_first_of(\"xX\") != std::string::npos) return false;  // no hexadecimal numbers",
+   "mutated": "    if (!(text.find_first_of(\"xX\") != std::string::npos)) return false;  // no hexadecimal numbers",
+   "build_seconds": 2.88,
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: input 2.5 under feet is 0.762 m",
+   "test_seconds": 0.02,
+   "seconds": 2.93
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 186,
+   "function": "dino8::kernel::bim8::UnitSettings::Parse(dino8::kernel::bim8::Quantity, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    while (*s == ' ') ++s;",
+   "mutated": "    while (*s != ' ') ++s;",
+   "build_seconds": 3.06,
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: input 2.5 under feet is 0.762 m",
+   "test_seconds": 0.01,
+   "seconds": 3.08
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 101,
+   "function": "dino8::kernel::bim8::detail::Fixed[abi:cxx11](double, int)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  const bool all_zero = s.find_first_not_of(\"-0.\") == std::string::npos;  // \"-0.00\" is shown as \"0.00\"",
+   "mutated": "  const bool all_zero = s.find_first_not_of(\"-0.\") != std::string::npos;  // \"-0.00\" is shown as \"0.00\"",
+   "build_seconds": 2.6,
+   "killed_by": "extra::Sq22R4BimWorkingSlopeRatioAndNegativeZeroText",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a value that rounds to zero has no minus sign, a non-zero value keeps it",
+   "test_seconds": 0.03,
+   "seconds": 2.65
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 117,
+   "function": "dino8::kernel::bim8::DisplayValue(dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  } else if (u) {",
+   "mutated": "  } else if (!(u)) {",
+   "build_seconds": 2.84,
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: 1 m, 1 m2, 1 m3 show as 3.281 ft, 10.76 ft2, 35.31 ft3",
+   "test_seconds": 0.01,
+   "seconds": 2.88
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 128,
+   "function": "dino8::kernel::bim8::FormatValue[abi:cxx11](dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!u || u->q != q) return std::string();",
+   "mutated": "  if (u || u->q != q) return std::string();",
+   "build_seconds": 3.07,
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: 1 m, 1 m2, 1 m3 show as 3.281 ft, 10.76 ft2, 35.31 ft3",
+   "test_seconds": 0.01,
+   "seconds": 3.11
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 149,
+   "function": "dino8::kernel::bim8::DefaultFormat(dino8::kernel::bim8::Quantity)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case Quantity::Area: f.unit = \"m2\"; f.decimals = 2; break;",
+   "mutated": "    case Quantity::Area: f.unit = \"m2\"; f.decimals = 2; continue;",
+   "build_seconds": 3.33,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/bim8_units.h:149:57: error: continue statement not within a loop",
+   "seconds": 3.35
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 191,
+   "function": "dino8::kernel::bim8::UnitSettings::Parse(dino8::kernel::bim8::Quantity, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    while (!rest.empty() && rest.front() == ' ') rest.erase(0, 1);",
+   "mutated": "    while (!rest.empty() && rest.front() == ' ') rest.erase(1, 1);",
+   "build_seconds": 3.02,
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.1,
+   "seconds": 23.14
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 112,
+   "function": "dino8::kernel::bim8::DisplayValue(dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (q == Quantity::Slope) {",
+   "mutated": "  if (q != Quantity::Slope) {",
+   "build_seconds": 3.13,
+   "killed_by": "extra::Sq8BimWorkingUnitsSeparate",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: working units: 1 m, 1 m2, 1 m3 show as 3.281 ft, 10.76 ft2, 35.31 ft3",
+   "test_seconds": 0.01,
+   "seconds": 3.17
+  }
+ ]
+}

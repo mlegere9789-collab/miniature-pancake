@@ -30,12 +30,12 @@ D8_EXTRA_TEST(Sq22R4CadDieselEmptyQuotedArgumentIsNoCharacters) {
 }
 
 // D8-AUTOCAD-CMDLINE-0101, error markers (DieselEvalMarked): a call with a wrong argument count shows the name of ITS OWN function, also after a nested call inside it was evaluated:
-// $(strlen,$(+,1,2),3) evaluates the inner call to 3 first, then strlen has two arguments instead of one, so the text is $(strlen,??); an unknown function inside the argument list of
-// another is marked with its own name: $(if,1,$(nosuch,1)) is $(nosuch)??; a call without any name stays $?.
+// $(-,$(+,1,2),x) evaluates the inner call to 3 first, then x is no number, so the text is $(-,??); an unknown function inside the argument list of
+// another is marked with its own name: $(if,1,$(nosuch,1)) is $(nosuch)??; a call without any name is no known function and stays $?.
 D8_EXTRA_TEST(Sq22R4CadDieselMarkersNameTheFunctionThatFailed) {
   c2::DieselHost host;
   auto ev = [&](const std::string& s) { return c2::DieselEvalMarked(s, host).text; };
-  d8test::Check(ev("$(strlen,$(+,1,2),3)") == "$(strlen,?" "?)", "marked: a wrong argument count after a nested call names the outer function");
+  d8test::Check(ev("$(-,$(+,1,2),x)") == "$(-,?" "?)", "marked: a bad argument after a nested call names the outer function (-), not the inner one (+)");
   d8test::Check(ev("$(strlen,a,b)") == "$(strlen,?" "?)" && ev("$(nosuch,1)") == "$(nosuch)?" "?", "marked: a wrong count and an unknown function name themselves");
   d8test::Check(ev("$(if,1,$(nosuch,1))") == "$(nosuch)?" "?" && ev("$(,1,2)") == "$?", "marked: an unknown function in an argument is named; a call without a name is $?");
 }

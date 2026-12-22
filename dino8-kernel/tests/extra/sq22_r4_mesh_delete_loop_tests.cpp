@@ -108,8 +108,9 @@ D8_EXTRA_TEST(Sq22R4MeshDeleteEdgeLoopDropsStraightVerticesAndSlivers) {
   }
   {
     Mesh m = Strip();
-    m.raw().m_V.Append(ON_3fPoint(0.5f, -0.5f, 0.0f));  // P = 6
-    m.raw().m_V.Append(ON_3fPoint(1.5f, -0.5f, 0.0f));  // P2 = 7
+    const Point3d wp = At(0.5, -0.5), wp2 = At(1.5, -0.5);  // plane coordinates, like every other vertex of the strip
+    m.raw().m_V.Append(ON_3fPoint(float(wp.x), float(wp.y), float(wp.z)));    // P = 6
+    m.raw().m_V.Append(ON_3fPoint(float(wp2.x), float(wp2.y), float(wp2.z)));  // P2 = 7
     AddTri(m, 1, 0, 6);  // [B A P]
     AddTri(m, 2, 1, 7);  // [C B P2]
     d8test::Check(Near(TotalArea(m), 2.5, 1e-6), "fixture with two triangles: area 2.5");

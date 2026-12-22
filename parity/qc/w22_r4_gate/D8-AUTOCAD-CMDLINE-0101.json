@@ -1,0 +1,877 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6CadModemacroDiesel",
+  "extra::Sq22R4CadDieselPaddedArgumentsNestingAndSubstrEdges",
+  "extra::Sq22R4CadDieselEmptyQuotedArgumentIsNoCharacters",
+  "extra::Sq22R4CadDieselMarkersNameTheFunctionThatFailed"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h"
+ ],
+ "commit": "d9f9299f21c6faa012dbe2ebc10a222ece4481e8",
+ "seed": "2",
+ "executed_line_count": 151,
+ "candidate_mutants": 502,
+ "baseline": {
+  "extra::Sq6CadModemacroDiesel": {
+   "seconds": 0.01,
+   "checks_ok": 13,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6CadModemacroDiesel"
+   ]
+  },
+  "extra::Sq22R4CadDieselPaddedArgumentsNestingAndSubstrEdges": {
+   "seconds": 0.01,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq22R4CadDieselPaddedArgumentsNestingAndSubstrEdges"
+   ]
+  },
+  "extra::Sq22R4CadDieselEmptyQuotedArgumentIsNoCharacters": {
+   "seconds": 0.01,
+   "checks_ok": 1,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq22R4CadDieselEmptyQuotedArgumentIsNoCharacters"
+   ]
+  },
+  "extra::Sq22R4CadDieselMarkersNameTheFunctionThatFailed": {
+   "seconds": 0.01,
+   "checks_ok": 3,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq22R4CadDieselMarkersNameTheFunctionThatFailed"
+   ]
+  }
+ },
+ "mutants_tried": 25,
+ "killed": 22,
+ "survived": 2,
+ "compile_failed": 1,
+ "timeout_killed": 1,
+ "crash_killed": 0,
+ "kill_rate": 0.9167,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 456,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::Num(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, unsigned long, double&)",
+   "original": "    if (k >= p.size() || !ToNum(Arg(p, k), d)) { ok = false; return false; }",
+   "mutated": "    if (k >= p.size() || !ToNum(Arg(p, k), d)) { ok = true; return false; }",
+   "operator": "bool-literal",
+   "desc": "false -> true"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 462,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::Bad[abi:cxx11]()",
+   "original": "    if (!marked || names.empty() || names.back().empty()) return \"$?\";",
+   "mutated": "    if (!marked || names.empty() && names.back().empty()) return \"$?\";",
+   "operator": "logical",
+   "desc": "|| -> &&"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 382,
+   "function": "dino8::kernel::cad2d::diesel_detail::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "mutated": "  while (b > a && std::isspace(static_cast<unsigned char>(s[b - 2]))) --b;",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: blanks around arguments and the function name are ignored",
+   "killed_by": "extra::Sq22R4CadDieselPaddedArgumentsNestingAndSubstrEdges"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 383,
+   "function": "dino8::kernel::cad2d::diesel_detail::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return s.substr(a, b - a);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: arithmetic functions + * - /",
+   "killed_by": "extra::Sq6CadModemacroDiesel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 389,
+   "function": "dino8::kernel::cad2d::diesel_detail::ToNum(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  d = std::strtod(t.c_str(), &end);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: arithmetic functions + * - /",
+   "killed_by": "extra::Sq6CadModemacroDiesel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 394,
+   "function": "dino8::kernel::cad2d::diesel_detail::NumText[abi:cxx11](double)",
+   "original": "  if (d == std::floor(d) && std::fabs(d) < 1e15) std::snprintf(b, sizeof b, \"%.0f\", d + 0.0);",
+   "mutated": "  if (d == std::floor(d) && std::fabs(d) > 1e15) std::snprintf(b, sizeof b, \"%.0f\", d + 0.0);",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: zero is printed without a sign, decimals print as decimals, and eval evaluates the text it is given",
+   "killed_by": "extra::Sq6CadModemacroDiesel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 396,
+   "function": "dino8::kernel::cad2d::diesel_detail::NumText[abi:cxx11](double)",
+   "original": "  return b;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: arithmetic functions + * - /",
+   "killed_by": "extra::Sq6CadModemacroDiesel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 416,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::Eval(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "        if (end == 0) { ok = false; out += \"$?\"; break; }",
+   "mutated": "        if (end == 1) { ok = false; out += \"$?\"; break; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::Sq6CadModemacroDiesel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 429,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::ParseCall(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long, unsigned long&)",
+   "original": "    int depth_p = 0;",
+   "mutated": "    int depth_p = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: arithmetic functions + * - /",
+   "killed_by": "extra::Sq6CadModemacroDiesel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 432,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::ParseCall(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long, unsigned long&)",
+   "original": "    for (; i < t.size(); ++i) {",
+   "mutated": "    for (; i > t.size(); ++i) {",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: arithmetic functions + * - /",
+   "killed_by": "extra::Sq6CadModemacroDiesel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 451,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::Unquote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (s.size() >= 2 && s.front() == '\"' && s.back() == '\"') return s.substr(1, s.size() - 2);",
+   "mutated": "    if (s.size() >= 3 && s.front() == '\"' && s.back() == '\"') return s.substr(1, s.size() - 2);",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: the quotes of a quoted argument are not part of its text, an empty pair gives length 0",
+   "killed_by": "extra::Sq22R4CadDieselEmptyQuotedArgumentIsNoCharacters"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 452,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::Unquote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    return s;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: arithmetic functions + * - /",
+   "killed_by": "extra::Sq6CadModemacroDiesel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 457,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::Num(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, unsigned long, double&)",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: arithmetic functions + * - /",
+   "killed_by": "extra::Sq6CadModemacroDiesel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 461,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::Bad[abi:cxx11]()",
+   "original": "    ok = false;",
+   "mutated": "    ok = true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: a host that knows no variables gives $?",
+   "killed_by": "extra::Sq22R4CadDieselPaddedArgumentsNestingAndSubstrEdges"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 467,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::Unknown[abi:cxx11]()",
+   "original": "    ok = false;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: unknown functions, wrong argument counts, non-numbers, division by zero, an unclosed call and unknown variables give $?",
+   "killed_by": "extra::Sq6CadModemacroDiesel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 468,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::Unknown[abi:cxx11]()",
+   "original": "    if (!marked || names.empty() || names.back().empty()) return \"$?\";",
+   "mutated": "    if (!(!marked || names.empty() || names.back().empty())) return \"$?\";",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: unknown functions, wrong argument counts, non-numbers, division by zero, an unclosed call and unknown variables give $?",
+   "killed_by": "extra::Sq6CadModemacroDiesel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 475,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::Apply(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)",
+   "original": "    names.pop_back();",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: marked: a bad argument after a nested call names the outer function (-), not the inner one (+)",
+   "killed_by": "extra::Sq22R4CadDieselMarkersNameTheFunctionThatFailed"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 476,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::Apply(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)",
+   "original": "    return r;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: arithmetic functions + * - /",
+   "killed_by": "extra::Sq6CadModemacroDiesel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 527,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::ApplyBody(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)",
+   "original": "    if (f == \"strlen\") { if (n != 1) return Bad(); return std::to_string(Arg(p, 1).size()); }",
+   "mutated": "    if (f != \"strlen\") { if (n != 1) return Bad(); return std::to_string(Arg(p, 1).size()); }",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: strlen, substr, upper, lower",
+   "killed_by": "extra::Sq6CadModemacroDiesel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 553,
+   "function": "dino8::kernel::cad2d::DieselEval(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)",
+   "original": "  r.text = ev.Eval(text);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: arithmetic functions + * - /",
+   "killed_by": "extra::Sq6CadModemacroDiesel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 554,
+   "function": "dino8::kernel::cad2d::DieselEval(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)",
+   "original": "  r.ok = ev.ok;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: unknown functions, wrong argument counts, non-numbers, division by zero, an unclosed call and unknown variables give $?",
+   "killed_by": "extra::Sq6CadModemacroDiesel"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 565,
+   "function": "dino8::kernel::cad2d::DieselEvalMarked(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&, unsigned long)",
+   "original": "  r.text = ev.Eval(text);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: marked: a bad argument after a nested call names the outer function (-), not the inner one (+)",
+   "killed_by": "extra::Sq22R4CadDieselMarkersNameTheFunctionThatFailed"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 571,
+   "function": "dino8::kernel::cad2d::DieselEvalMarked(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&, unsigned long)",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: marked: a bad argument after a nested call names the outer function (-), not the inner one (+)",
+   "killed_by": "extra::Sq22R4CadDieselMarkersNameTheFunctionThatFailed"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 516,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::ApplyBody(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)",
+   "original": "      if (c != 0) return Arg(p, 2);",
+   "mutated": "      if (c != 0) return Arg(p, 3);",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: if and eq",
+   "killed_by": "extra::Sq6CadModemacroDiesel"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 417,
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "mutated": "        out -= call;",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_expr.h:417:13: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  }
+ ],
+ "by_operator": {
+  "literal-int": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "bool-literal": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::diesel_detail::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::diesel_detail::ToNum(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::diesel_detail::NumText[abi:cxx11](double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::diesel_detail::Ev::Eval(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::diesel_detail::Ev::ParseCall(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long, unsigned long&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::diesel_detail::Ev::Unquote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::diesel_detail::Ev::Num(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, unsigned long, double&)": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::diesel_detail::Ev::Bad[abi:cxx11]()": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::diesel_detail::Ev::Unknown[abi:cxx11]()": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::diesel_detail::Ev::Apply(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::diesel_detail::Ev::ApplyBody(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::DieselEval(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::DieselEvalMarked(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&, unsigned long)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 159.9,
+  "per_mutant_wall": 6.4,
+  "per_mutant_worker_mean": 6.4,
+  "build_mean": 5.6,
+  "test_mean": 0.9,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 24,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 382,
+   "function": "dino8::kernel::cad2d::diesel_detail::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "  while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;",
+   "mutated": "  while (b > a && std::isspace(static_cast<unsigned char>(s[b - 2]))) --b;",
+   "build_seconds": 6.13,
+   "killed_by": "extra::Sq22R4CadDieselPaddedArgumentsNestingAndSubstrEdges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: blanks around arguments and the function name are ignored",
+   "test_seconds": 0.02,
+   "seconds": 6.18
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 383,
+   "function": "dino8::kernel::cad2d::diesel_detail::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return s.substr(a, b - a);",
+   "mutated": "  return {};",
+   "build_seconds": 5.43,
+   "killed_by": "extra::Sq6CadModemacroDiesel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: arithmetic functions + * - /",
+   "test_seconds": 0.01,
+   "seconds": 5.46
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 389,
+   "function": "dino8::kernel::cad2d::diesel_detail::ToNum(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  d = std::strtod(t.c_str(), &end);",
+   "mutated": "  ;",
+   "build_seconds": 6.11,
+   "killed_by": "extra::Sq6CadModemacroDiesel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: arithmetic functions + * - /",
+   "test_seconds": 0.01,
+   "seconds": 6.14
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 394,
+   "function": "dino8::kernel::cad2d::diesel_detail::NumText[abi:cxx11](double)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  if (d == std::floor(d) && std::fabs(d) < 1e15) std::snprintf(b, sizeof b, \"%.0f\", d + 0.0);",
+   "mutated": "  if (d == std::floor(d) && std::fabs(d) > 1e15) std::snprintf(b, sizeof b, \"%.0f\", d + 0.0);",
+   "build_seconds": 4.89,
+   "killed_by": "extra::Sq6CadModemacroDiesel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: zero is printed without a sign, decimals print as decimals, and eval evaluates the text it is given",
+   "test_seconds": 0.01,
+   "seconds": 4.92
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 396,
+   "function": "dino8::kernel::cad2d::diesel_detail::NumText[abi:cxx11](double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return b;",
+   "mutated": "  return {};",
+   "build_seconds": 5.18,
+   "killed_by": "extra::Sq6CadModemacroDiesel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: arithmetic functions + * - /",
+   "test_seconds": 0.01,
+   "seconds": 5.21
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 416,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::Eval(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "        if (end == 0) { ok = false; out += \"$?\"; break; }",
+   "mutated": "        if (end == 1) { ok = false; out += \"$?\"; break; }",
+   "build_seconds": 4.52,
+   "killed_by": "extra::Sq6CadModemacroDiesel",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.14,
+   "seconds": 24.69
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 417,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::Eval(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "        out += call;",
+   "mutated": "        out -= call;",
+   "build_seconds": 3.68,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_expr.h:417:13: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 3.76
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 429,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::ParseCall(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long, unsigned long&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    int depth_p = 0;",
+   "mutated": "    int depth_p = 1;",
+   "build_seconds": 6.27,
+   "killed_by": "extra::Sq6CadModemacroDiesel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: arithmetic functions + * - /",
+   "test_seconds": 0.02,
+   "seconds": 6.32
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 432,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::ParseCall(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long, unsigned long&)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "    for (; i < t.size(); ++i) {",
+   "mutated": "    for (; i > t.size(); ++i) {",
+   "build_seconds": 6.35,
+   "killed_by": "extra::Sq6CadModemacroDiesel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: arithmetic functions + * - /",
+   "test_seconds": 0.01,
+   "seconds": 6.38
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 451,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::Unquote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "    if (s.size() >= 2 && s.front() == '\"' && s.back() == '\"') return s.substr(1, s.size() - 2);",
+   "mutated": "    if (s.size() >= 3 && s.front() == '\"' && s.back() == '\"') return s.substr(1, s.size() - 2);",
+   "build_seconds": 6.59,
+   "killed_by": "extra::Sq22R4CadDieselEmptyQuotedArgumentIsNoCharacters",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: the quotes of a quoted argument are not part of its text, an empty pair gives length 0",
+   "test_seconds": 0.02,
+   "seconds": 6.64
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 452,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::Unquote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return s;",
+   "mutated": "    return {};",
+   "build_seconds": 5.76,
+   "killed_by": "extra::Sq6CadModemacroDiesel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: arithmetic functions + * - /",
+   "test_seconds": 0.01,
+   "seconds": 5.79
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 456,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::Num(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, unsigned long, double&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    if (k >= p.size() || !ToNum(Arg(p, k), d)) { ok = false; return false; }",
+   "mutated": "    if (k >= p.size() || !ToNum(Arg(p, k), d)) { ok = true; return false; }",
+   "build_seconds": 5.17,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.03,
+   "seconds": 5.23
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 457,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::Num(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, unsigned long, double&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "build_seconds": 6.17,
+   "killed_by": "extra::Sq6CadModemacroDiesel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: arithmetic functions + * - /",
+   "test_seconds": 0.01,
+   "seconds": 6.2
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 461,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::Bad[abi:cxx11]()",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    ok = false;",
+   "mutated": "    ok = true;",
+   "build_seconds": 5.31,
+   "killed_by": "extra::Sq22R4CadDieselPaddedArgumentsNestingAndSubstrEdges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: a host that knows no variables gives $?",
+   "test_seconds": 0.01,
+   "seconds": 5.34
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 462,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::Bad[abi:cxx11]()",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "    if (!marked || names.empty() || names.back().empty()) return \"$?\";",
+   "mutated": "    if (!marked || names.empty() && names.back().empty()) return \"$?\";",
+   "build_seconds": 5.21,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.03,
+   "seconds": 5.27
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 467,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::Unknown[abi:cxx11]()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    ok = false;",
+   "mutated": "    ;",
+   "build_seconds": 5.04,
+   "killed_by": "extra::Sq6CadModemacroDiesel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: unknown functions, wrong argument counts, non-numbers, division by zero, an unclosed call and unknown variables give $?",
+   "test_seconds": 0.01,
+   "seconds": 5.06
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 468,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::Unknown[abi:cxx11]()",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (!marked || names.empty() || names.back().empty()) return \"$?\";",
+   "mutated": "    if (!(!marked || names.empty() || names.back().empty())) return \"$?\";",
+   "build_seconds": 4.98,
+   "killed_by": "extra::Sq6CadModemacroDiesel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: unknown functions, wrong argument counts, non-numbers, division by zero, an unclosed call and unknown variables give $?",
+   "test_seconds": 0.01,
+   "seconds": 5.01
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 475,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::Apply(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    names.pop_back();",
+   "mutated": "    ;",
+   "build_seconds": 5.66,
+   "killed_by": "extra::Sq22R4CadDieselMarkersNameTheFunctionThatFailed",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: marked: a bad argument after a nested call names the outer function (-), not the inner one (+)",
+   "test_seconds": 0.02,
+   "seconds": 5.7
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 476,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::Apply(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return r;",
+   "mutated": "    return {};",
+   "build_seconds": 5.7,
+   "killed_by": "extra::Sq6CadModemacroDiesel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: arithmetic functions + * - /",
+   "test_seconds": 0.01,
+   "seconds": 5.73
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 527,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::ApplyBody(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (f == \"strlen\") { if (n != 1) return Bad(); return std::to_string(Arg(p, 1).size()); }",
+   "mutated": "    if (f != \"strlen\") { if (n != 1) return Bad(); return std::to_string(Arg(p, 1).size()); }",
+   "build_seconds": 6.27,
+   "killed_by": "extra::Sq6CadModemacroDiesel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: strlen, substr, upper, lower",
+   "test_seconds": 0.01,
+   "seconds": 6.31
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 553,
+   "function": "dino8::kernel::cad2d::DieselEval(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  r.text = ev.Eval(text);",
+   "mutated": "  ;",
+   "build_seconds": 5.7,
+   "killed_by": "extra::Sq6CadModemacroDiesel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: arithmetic functions + * - /",
+   "test_seconds": 0.01,
+   "seconds": 5.73
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 554,
+   "function": "dino8::kernel::cad2d::DieselEval(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  r.ok = ev.ok;",
+   "mutated": "  ;",
+   "build_seconds": 5.16,
+   "killed_by": "extra::Sq6CadModemacroDiesel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: unknown functions, wrong argument counts, non-numbers, division by zero, an unclosed call and unknown variables give $?",
+   "test_seconds": 0.01,
+   "seconds": 5.19
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 565,
+   "function": "dino8::kernel::cad2d::DieselEvalMarked(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&, unsigned long)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  r.text = ev.Eval(text);",
+   "mutated": "  ;",
+   "build_seconds": 5.76,
+   "killed_by": "extra::Sq22R4CadDieselMarkersNameTheFunctionThatFailed",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: marked: a bad argument after a nested call names the outer function (-), not the inner one (+)",
+   "test_seconds": 0.03,
+   "seconds": 5.81
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 571,
+   "function": "dino8::kernel::cad2d::DieselEvalMarked(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::DieselHost const&, unsigned long)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "build_seconds": 5.75,
+   "killed_by": "extra::Sq22R4CadDieselMarkersNameTheFunctionThatFailed",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: marked: a bad argument after a nested call names the outer function (-), not the inner one (+)",
+   "test_seconds": 0.03,
+   "seconds": 5.8
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 516,
+   "function": "dino8::kernel::cad2d::diesel_detail::Ev::ApplyBody(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "      if (c != 0) return Arg(p, 2);",
+   "mutated": "      if (c != 0) return Arg(p, 3);",
+   "build_seconds": 6.0,
+   "killed_by": "extra::Sq6CadModemacroDiesel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: MODEMACRO: if and eq",
+   "test_seconds": 0.01,
+   "seconds": 6.03
+  }
+ ]
+}
