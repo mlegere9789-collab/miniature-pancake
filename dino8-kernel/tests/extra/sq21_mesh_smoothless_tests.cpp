@@ -77,8 +77,8 @@ D8_EXTRA_TEST(Sq21MeshSmoothLessLowersEligibleObjectsByOne) {
   const SmoothLessReport r2 = LowerMeshSmoothness(objs, {0, 3});
   d8test::Check(r2.lowered == 1 && r2.skipped == std::vector<int>({3}) && objs[0].level == 0, "a second run lowers the remaining level-1 object to 0 and skips the one already at 0");
   // an index selected twice is handled once
-  const SmoothLessReport r3 = LowerMeshSmoothness(objs, {4, 4});
-  d8test::Check(r3.lowered == 1 && r3.skipped.empty() && objs[4].level == 2, "an object selected twice is lowered by one only");
+  const SmoothLessReport r3 = LowerMeshSmoothness(objs, {4, 4, 0, 4});
+  d8test::Check(r3.lowered == 1 && r3.skipped == std::vector<int>({0}) && objs[4].level == 2, "an object selected twice is lowered by one only, and the selection goes on after the repeat (the level-0 object behind it is skipped)");
   bool threw = false;
   try { (void)LowerMeshSmoothness(objs, {5}); } catch (const std::invalid_argument&) { threw = true; }
   bool threw2 = false;
