@@ -1,0 +1,2147 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq14InteropDxfGroupCodeValueTypes",
+  "extra::Sq14InteropDxfAsciiAcrossReleases",
+  "extra::Sq14InteropDxfBinaryAcrossReleases",
+  "extra::Sq14InteropDxfReadsBuiltFiles",
+  "extra::Sq14InteropDxfThumbnailSection",
+  "extra::Sq14InteropDxfTextEscapesByRelease",
+  "extra::Sq14InteropDxfTextReadsBothForms",
+  "extra::Sq14InteropDxfTablesBuildAndParse",
+  "extra::Sq14InteropDxfTablesRoundTripThroughFiles",
+  "extra::Sq14InteropDxfObjectsHeapOrder",
+  "extra::Sq14InteropDxfObjectOwnership"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/dxf_doc.cpp"
+ ],
+ "commit": "05cd5b7fa4c44e5d21327547bddc660d7d6d461a",
+ "seed": "1",
+ "executed_line_count": 710,
+ "candidate_mutants": 1977,
+ "baseline": {
+  "extra::Sq14InteropDxfGroupCodeValueTypes": {
+   "seconds": 0.03,
+   "checks_ok": 5,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14InteropDxfGroupCodeValueTypes"
+   ]
+  },
+  "extra::Sq14InteropDxfAsciiAcrossReleases": {
+   "seconds": 0.01,
+   "checks_ok": 11,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14InteropDxfAsciiAcrossReleases"
+   ]
+  },
+  "extra::Sq14InteropDxfBinaryAcrossReleases": {
+   "seconds": 0.04,
+   "checks_ok": 10,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14InteropDxfBinaryAcrossReleases"
+   ]
+  },
+  "extra::Sq14InteropDxfReadsBuiltFiles": {
+   "seconds": 0.04,
+   "checks_ok": 10,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14InteropDxfReadsBuiltFiles"
+   ]
+  },
+  "extra::Sq14InteropDxfThumbnailSection": {
+   "seconds": 0.01,
+   "checks_ok": 4,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14InteropDxfThumbnailSection"
+   ]
+  },
+  "extra::Sq14InteropDxfTextEscapesByRelease": {
+   "seconds": 0.05,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14InteropDxfTextEscapesByRelease"
+   ]
+  },
+  "extra::Sq14InteropDxfTextReadsBothForms": {
+   "seconds": 0.01,
+   "checks_ok": 9,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14InteropDxfTextReadsBothForms"
+   ]
+  },
+  "extra::Sq14InteropDxfTablesBuildAndParse": {
+   "seconds": 0.01,
+   "checks_ok": 12,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14InteropDxfTablesBuildAndParse"
+   ]
+  },
+  "extra::Sq14InteropDxfTablesRoundTripThroughFiles": {
+   "seconds": 0.01,
+   "checks_ok": 5,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14InteropDxfTablesRoundTripThroughFiles"
+   ]
+  },
+  "extra::Sq14InteropDxfObjectsHeapOrder": {
+   "seconds": 0.02,
+   "checks_ok": 15,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14InteropDxfObjectsHeapOrder"
+   ]
+  },
+  "extra::Sq14InteropDxfObjectOwnership": {
+   "seconds": 0.02,
+   "checks_ok": 9,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14InteropDxfObjectOwnership"
+   ]
+  }
+ },
+ "mutants_tried": 63,
+ "killed": 53,
+ "survived": 7,
+ "compile_failed": 3,
+ "timeout_killed": 1,
+ "crash_killed": 2,
+ "kill_rate": 0.8833,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 42,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::HexDigit(char)",
+   "original": "  return -1;",
+   "mutated": "  return -2;",
+   "operator": "literal-int",
+   "desc": "1 -> 2"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 277,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadGroupAscii(dino8::kernel::dxf::(anonymous namespace)::Cursor&, dino8::kernel::dxf::Group&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "  if (!ReadLine(c, valueLine)) return Fail(error, \"group code without a value\");",
+   "mutated": "  if (!ReadLine(c, valueLine)) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 374,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::Handle(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&, int)",
+   "original": "  return std::string();",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 512,
+   "function": "dino8::kernel::dxf::File::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "  return nullptr;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 519,
+   "function": "dino8::kernel::dxf::File::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return nullptr;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 681,
+   "function": "dino8::kernel::dxf::ThumbnailBytes(dino8::kernel::dxf::Section const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "  long long size = 0;",
+   "mutated": "  long long size = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 781,
+   "function": "dino8::kernel::dxf::IsValidBlockName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  for (size_t i = 0; i < name.size(); ++i) {",
+   "mutated": "  for (size_t i = 0; i + 1 < name.size(); ++i) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 34,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::Fail(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  if (error) *error = message;",
+   "mutated": "  if (!(error)) *error = message;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 46,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  size_t a = 0, b = s.size();",
+   "mutated": "  size_t a = 1, b = s.size();",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq14InteropDxfGroupCodeValueTypes threw an uncaught exception instead of completing (basic_string::substr: __pos (which is 1) > this->size() (which is 0))",
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 49,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return s.substr(a, b - a);",
+   "mutated": "  return s.substr(a, b + a);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: ASCII reading accepts the extremes of each type, trims numbers, and refuses non-numeric, overflowing and malformed values",
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 60,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::AppendUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)",
+   "original": "    out.push_back(static_cast<char>(0x80 | ((cp >> 6) & 0x3F)));",
+   "mutated": "    out.push_back(static_cast<char>(0x80 | ((cp >> 7) & 0x3F)));",
+   "operator": "literal-int",
+   "desc": "6 -> 7",
+   "tag": "check",
+   "first_failing_check": "FAILED: DXF text: every text reads back exactly in all nine releases and both encodings",
+   "killed_by": "extra::Sq14InteropDxfTextEscapesByRelease"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 66,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::AppendUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)",
+   "original": "    out.push_back(static_cast<char>(0x80 | (cp & 0x3F)));",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: DXF text: every text reads back exactly in all nine releases and both encodings",
+   "killed_by": "extra::Sq14InteropDxfTextEscapesByRelease"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 106,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::NextCodePoint(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long&)",
+   "original": "  return cp;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: DXF text: AC1018 and earlier files hold plain ASCII with \\U+XXXX escapes (surrogate pairs above U+FFFF, \\U+005C before U+), in ASCII and binary",
+   "killed_by": "extra::Sq14InteropDxfTextEscapesByRelease"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 122,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::IsHexString(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: ASCII reading accepts the extremes of each type, trims numbers, and refuses non-numeric, overflowing and malformed values",
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 114,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::AppendEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)",
+   "original": "  out.push_back(kHex[(unit >> 4) & 0xF]);",
+   "mutated": "  out.push_back(kHex[(unit >> 3) & 0xF]);",
+   "operator": "literal-int",
+   "desc": "4 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: DXF text: AC1018 and earlier files hold plain ASCII with \\U+XXXX escapes (surrogate pairs above U+FFFF, \\U+005C before U+), in ASCII and binary",
+   "killed_by": "extra::Sq14InteropDxfTextEscapesByRelease"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 134,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, long long, long long, long long&)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: ASCII reading accepts the extremes of each type, trims numbers, and refuses non-numeric, overflowing and malformed values",
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 143,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ParseDouble(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  out = v;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: binary DXF: the decoded pairs equal the ASCII pairs (numbers by value) and the sections are the ones the release has",
+   "killed_by": "extra::Sq14InteropDxfBinaryAcrossReleases"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 157,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ValueFits(dino8::kernel::dxf::ValueKind, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    case ValueKind::Chunk: return value.size() % 2 == 0 && IsHexString(value);",
+   "mutated": "    case ValueKind::Chunk: return value.size() % 2 == 0 || IsHexString(value);",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: ASCII reading accepts the extremes of each type, trims numbers, and refuses non-numeric, overflowing and malformed values",
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 158,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ValueFits(dino8::kernel::dxf::ValueKind, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    default: return true;",
+   "mutated": "    default: return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: writing (ASCII and binary) accepts and refuses exactly the same values; an undefined code is ASCII only",
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 163,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::NumberText(double)",
+   "original": "  return dino8::kernel::ShortestDoubleText(v);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: binary DXF: reading the file back gives the release and the groups of every section",
+   "killed_by": "extra::Sq14InteropDxfBinaryAcrossReleases"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 168,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::PutLe(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned long, int)",
+   "original": "  for (int i = 0; i < bytes; ++i) out.push_back(static_cast<char>((v >> (8 * i)) & 0xFF));",
+   "mutated": "  for (int i = 0; i < bytes; ++i) out.push_back(static_cast<char>((v >> (-8 * i)) & 0xFF));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 8",
+   "tag": "check",
+   "first_failing_check": "FAILED: binary DXF: every release writes the sentinel and a stream the scanner decodes, one byte codes for R12 and two byte codes after",
+   "killed_by": "extra::Sq14InteropDxfBinaryAcrossReleases"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 233,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::EmitGroup(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, dino8::kernel::dxf::Group const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
+   "original": "    return EncodeBinaryValue(out, g.code, g.value, version);",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: writing (ASCII and binary) accepts and refuses exactly the same values; an undefined code is ASCII only",
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 259,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadLine(dino8::kernel::dxf::(anonymous namespace)::Cursor&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "  line = c.bytes.substr(c.pos, e - c.pos);",
+   "mutated": "  line = c.bytes.substr(c.pos, e + c.pos);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: ASCII reading accepts the extremes of each type, trims numbers, and refuses non-numeric, overflowing and malformed values",
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 266,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::GetLe(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long, int)",
+   "original": "  uint64_t v = 0;",
+   "mutated": "  uint64_t v = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: binary DXF: reading the file back gives the release and the groups of every section",
+   "killed_by": "extra::Sq14InteropDxfBinaryAcrossReleases"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 189,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::EncodeBinaryValue(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      PutLe(out, static_cast<uint64_t>(iv), 4);",
+   "mutated": "      PutLe(out, static_cast<uint64_t>(iv), 5);",
+   "operator": "literal-int",
+   "desc": "4 -> 5",
+   "tag": "check",
+   "first_failing_check": "FAILED: binary DXF: the decoded pairs equal the ASCII pairs (numbers by value) and the sections are the ones the release has",
+   "killed_by": "extra::Sq14InteropDxfBinaryAcrossReleases"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 243,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::EmitGroup(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, dino8::kernel::dxf::Group const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: writing (ASCII and binary) accepts and refuses exactly the same values; an undefined code is ASCII only",
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 278,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadGroupAscii(dino8::kernel::dxf::(anonymous namespace)::Cursor&, dino8::kernel::dxf::Group&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "  g.code = static_cast<int>(code);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: ASCII reading accepts the extremes of each type, trims numbers, and refuses non-numeric, overflowing and malformed values",
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 308,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadGroupBinary(dino8::kernel::dxf::(anonymous namespace)::Cursor&, dino8::kernel::dxf::Group&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(unsigned long)#1}::operator()(unsigned long) const",
+   "original": "  auto need = [&](size_t n) { return p + n <= b.size(); };",
+   "mutated": "  auto need = [&](size_t n) { return p + n >= b.size(); };",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: binary DXF: reading the file back gives the release and the groups of every section",
+   "killed_by": "extra::Sq14InteropDxfBinaryAcrossReleases"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 338,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadGroupBinary(dino8::kernel::dxf::(anonymous namespace)::Cursor&, dino8::kernel::dxf::Group&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "      g.value = std::to_string(static_cast<int>(static_cast<unsigned char>(b[p])));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: binary DXF: reading the file back gives the release and the groups of every section",
+   "killed_by": "extra::Sq14InteropDxfBinaryAcrossReleases"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 342,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadGroupBinary(dino8::kernel::dxf::(anonymous namespace)::Cursor&, dino8::kernel::dxf::Group&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "      if (!need(1)) return Fail(error, \"truncated value\");",
+   "mutated": "      if (need(1)) return Fail(error, \"truncated value\");",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: binary DXF: reading the file back gives the release and the groups of every section",
+   "killed_by": "extra::Sq14InteropDxfBinaryAcrossReleases"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 379,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::HasGroup(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&, int)",
+   "original": "    if (g.code == code) return true;",
+   "mutated": "    if (!(g.code == code)) return true;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: no owner group;",
+   "killed_by": "extra::Sq14InteropDxfObjectOwnership"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 422,
+   "function": "dino8::kernel::dxf::IsKnownVersion(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (version == v) return true;",
+   "mutated": "    if (!(version == v)) return true;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: ASCII DXF: an unknown or empty release, a repeated section and an unnamed section are refused",
+   "killed_by": "extra::Sq14InteropDxfAsciiAcrossReleases"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 424,
+   "function": "dino8::kernel::dxf::IsKnownVersion(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return false;",
+   "mutated": "  return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: ASCII DXF: an unknown or empty release, a repeated section and an unnamed section are refused",
+   "killed_by": "extra::Sq14InteropDxfAsciiAcrossReleases"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 430,
+   "function": "dino8::kernel::dxf::SectionExistsIn(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  if (section == \"THUMBNAILIMAGE\") return version >= \"AC1015\";",
+   "mutated": "  if (section != \"THUMBNAILIMAGE\") return version >= \"AC1015\";",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: ASCII DXF: a document with every section is written in all nine releases",
+   "killed_by": "extra::Sq14InteropDxfAsciiAcrossReleases"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 452,
+   "function": "dino8::kernel::dxf::EncodeText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      AppendEscape(out, '\\\\');",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: DXF text: AC1018 and earlier files hold plain ASCII with \\U+XXXX escapes (surrogate pairs above U+FFFF, \\U+005C before U+), in ASCII and binary",
+   "killed_by": "extra::Sq14InteropDxfTextEscapesByRelease"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 388,
+   "function": "dino8::kernel::dxf::KindOfGroupCode(int)",
+   "original": "  if (c >= 0 && c <= 9) return ValueKind::String;",
+   "mutated": "  if (c >= 0 && c <= -9) return ValueKind::String;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 9",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: all codes from -5 to 1075 have the type of the reference table",
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 476,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long)",
+   "original": "  return v;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: DXF text: every text reads back exactly in all nine releases and both encodings",
+   "killed_by": "extra::Sq14InteropDxfTextEscapesByRelease"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 510,
+   "function": "dino8::kernel::dxf::File::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "    if (s.name == name) return &s;",
+   "mutated": "    if (s.name == name) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: ASCII DXF: reading the file back gives the release and the groups of every written section",
+   "killed_by": "extra::Sq14InteropDxfAsciiAcrossReleases"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 485,
+   "function": "dino8::kernel::dxf::DecodeText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (unit < 0) {",
+   "mutated": "    if (unit <= 0) {",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: DXF text: the limits of the 1, 2, 3 and 4 byte forms decode",
+   "killed_by": "extra::Sq14InteropDxfTextReadsBothForms"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 517,
+   "function": "dino8::kernel::dxf::File::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (s.name == name) return &s;",
+   "mutated": "    if (s.name != name) return &s;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: ASCII reading accepts the extremes of each type, trims numbers, and refuses non-numeric, overflowing and malformed values",
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 557,
+   "function": "dino8::kernel::dxf::Write(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::dxf::File const&, dino8::kernel::dxf::WriteOptions const&)",
+   "original": "    if (!SectionAllowed(s.name, work.version)) continue;",
+   "mutated": "    if (SectionAllowed(s.name, work.version)) continue;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: writing (ASCII and binary) accepts and refuses exactly the same values; an undefined code is ASCII only",
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 649,
+   "function": "dino8::kernel::dxf::SplitRecords(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&)",
+   "original": "    if (g.code == 0) out.emplace_back();",
+   "mutated": "    if (g.code == 1) out.emplace_back();",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: ASCII DXF: a document with every section is written in all nine releases",
+   "killed_by": "extra::Sq14InteropDxfAsciiAcrossReleases"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 497,
+   "function": "dino8::kernel::dxf::DecodeText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "        AppendUtf8(out, 0xFFFD);",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: DXF text: a surrogate pair decodes to one character (a lower-case u is not an escape)",
+   "killed_by": "extra::Sq14InteropDxfTextReadsBothForms"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 658,
+   "function": "dino8::kernel::dxf::JoinRecords(std::vector<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> >, std::allocator<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > > > const&)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: ASCII DXF: the group pairs of every section are the given ones and $ACADVER names the release exactly once",
+   "killed_by": "extra::Sq14InteropDxfAsciiAcrossReleases"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 676,
+   "function": "dino8::kernel::dxf::MakeThumbnailSection(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return s;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: ASCII DXF: a document with every section is written in all nine releases",
+   "killed_by": "extra::Sq14InteropDxfAsciiAcrossReleases"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 624,
+   "function": "dino8::kernel::dxf::Read(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::dxf::File&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "      if (g.code == 0 && g.value == \"ENDSEC\") break;",
+   "mutated": "      if (g.code == 1 && g.value == \"ENDSEC\") break;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: ASCII reading accepts the extremes of each type, trims numbers, and refuses non-numeric, overflowing and malformed values",
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 697,
+   "function": "dino8::kernel::dxf::IsTableName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (name == t) return true;",
+   "mutated": "    if (!(name == t)) return true;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: tables: the nine table names are recognised, near names are not",
+   "killed_by": "extra::Sq14InteropDxfTablesBuildAndParse"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 668,
+   "function": "dino8::kernel::dxf::MakeThumbnailSection(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    const size_t n = std::min<size_t>(127, bytes.size() - i);",
+   "mutated": "    const size_t n = std::min<size_t>(126, bytes.size() - i);",
+   "operator": "literal-int",
+   "desc": "127 -> 126",
+   "tag": "check",
+   "first_failing_check": "FAILED: thumbnail: sizes around the chunk limit (0, 1, 126 ... 255, 256, 381, 382, 1000 bytes) give a size group, chunks of at most 127 bytes in upper case hex, and read back exactly",
+   "killed_by": "extra::Sq14InteropDxfThumbnailSection"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 731,
+   "function": "dino8::kernel::dxf::ParseTablesSection(dino8::kernel::dxf::Section const&, std::vector<dino8::kernel::dxf::Table, std::allocator<dino8::kernel::dxf::Table> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "    if (head[0].value != \"TABLE\") return Fail(error, \"expected TABLE, found \" + head[0].value);",
+   "mutated": "    if (head[0].value != \"TABLE\") return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: tables: a missing, repeated, non numeric, negative, too small or too large count, a missing ENDTAB, a foreign entry, an unknown or unnamed table and stray groups are refused with a message",
+   "killed_by": "extra::Sq14InteropDxfTablesBuildAndParse"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 786,
+   "function": "dino8::kernel::dxf::IsValidBlockName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: ASCII DXF: a document with every section is written in all nine releases",
+   "killed_by": "extra::Sq14InteropDxfAsciiAcrossReleases"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 720,
+   "function": "dino8::kernel::dxf::BuildTablesSection(std::vector<dino8::kernel::dxf::Table, std::allocator<dino8::kernel::dxf::Table> > const&, dino8::kernel::dxf::Section&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "  out = std::move(s);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: tables: a LAYER table is TABLE, name, its header groups, a 70 count of 2, the entries in order and ENDTAB",
+   "killed_by": "extra::Sq14InteropDxfTablesBuildAndParse"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 948,
+   "function": "dino8::kernel::dxf::OrderObjects(std::vector<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> >, std::allocator<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > > > const&, std::vector<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> >, std::allocator<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > > >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "  while (!ready.empty()) {",
+   "mutated": "  while (ready.empty()) {",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: ASCII DXF: a document with every section is written in all nine releases",
+   "killed_by": "extra::Sq14InteropDxfAsciiAcrossReleases"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 913,
+   "function": "dino8::kernel::dxf::IsStandardObjectType(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return false;",
+   "mutated": "  return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: application type renamed, no class; near standard type name; lower case standard type name;",
+   "killed_by": "extra::Sq14InteropDxfObjectOwnership"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 889,
+   "function": "dino8::kernel::dxf::ParseBlocksSection(dino8::kernel::dxf::Section const&, std::vector<dino8::kernel::dxf::BlockDef, std::allocator<dino8::kernel::dxf::BlockDef> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "    } else if (type == \"ENDBLK\") {",
+   "mutated": "    } else if (!(type == \"ENDBLK\")) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: ASCII DXF: a document with every section is written in all nine releases",
+   "killed_by": "extra::Sq14InteropDxfAsciiAcrossReleases"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 976,
+   "function": "dino8::kernel::dxf::CheckFile(dino8::kernel::dxf::File const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&)#1}::operator()(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&) const",
+   "original": "    for (int code : {5, 105}) {",
+   "mutated": "    for (int code : {4, 105}) {",
+   "operator": "literal-int",
+   "desc": "5 -> 4",
+   "tag": "check",
+   "first_failing_check": "FAILED: ASCII DXF: a document with every section is written in all nine releases",
+   "killed_by": "extra::Sq14InteropDxfAsciiAcrossReleases"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 980,
+   "function": "dino8::kernel::dxf::CheckFile(dino8::kernel::dxf::File const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&)#1}::operator()(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&) const",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: writing (ASCII and binary) accepts and refuses exactly the same values; an undefined code is ASCII only",
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 956,
+   "function": "dino8::kernel::dxf::OrderObjects(std::vector<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> >, std::allocator<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > > > const&, std::vector<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> >, std::allocator<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > > >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: ASCII DXF: a document with every section is written in all nine releases",
+   "killed_by": "extra::Sq14InteropDxfAsciiAcrossReleases"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 961,
+   "function": "dino8::kernel::dxf::IsObjectHeapOrdered(std::vector<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> >, std::allocator<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "  if (objects[0][0].value != \"DICTIONARY\" || Handle(objects[0], 330) != \"0\") return Fail(error, \"the first object is not the root dictionary\");",
+   "mutated": "  if (!(objects[0][0].value != \"DICTIONARY\" || Handle(objects[0], 330) != \"0\")) return Fail(error, \"the first object is not the root dictionary\");",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: objects: the ordered list is a heap, the reversed one is not",
+   "killed_by": "extra::Sq14InteropDxfObjectsHeapOrder"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 35,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::Fail(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return false;",
+   "mutated": "  return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 262,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadLine(dino8::kernel::dxf::(anonymous namespace)::Cursor&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: ASCII reading accepts the extremes of each type, trims numbers, and refuses non-numeric, overflowing and malformed values",
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 111,
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "mutated": "  out -= \"\\\\U+\";",
+   "message": "../src/dino8-kernel/src/dxf_doc.cpp:111:7: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [4]\u2019)"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 986,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "      if (!add_handle(r)) return Fail(error, \"duplicate handle in \" - std::string(name));",
+   "message": "../src/dino8-kernel/src/dxf_doc.cpp:986:69: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [21]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 903,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  if (open) return Fail(error, \"block \" + blocks.back().name - \" has no ENDBLK\");",
+   "message": "../src/dino8-kernel/src/dxf_doc.cpp:903:62: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [15]\u2019)"
+  }
+ ],
+ "by_operator": {
+  "negation": {
+   "killed": 9,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 9,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 3
+  },
+  "delete-statement": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 8,
+   "survived": 4,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 11,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::Fail(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::HexDigit(char)": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::AppendUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::NextCodePoint(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::AppendEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::IsHexString(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, long long, long long, long long&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::ParseDouble(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::ValueFits(dino8::kernel::dxf::ValueKind, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::NumberText(double)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::PutLe(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned long, int)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::EmitGroup(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, dino8::kernel::dxf::Group const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::ReadLine(dino8::kernel::dxf::(anonymous namespace)::Cursor&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::GetLe(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long, int)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::EncodeBinaryValue(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::ReadGroupAscii(dino8::kernel::dxf::(anonymous namespace)::Cursor&, dino8::kernel::dxf::Group&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::ReadGroupBinary(dino8::kernel::dxf::(anonymous namespace)::Cursor&, dino8::kernel::dxf::Group&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(unsigned long)#1}::operator()(unsigned long) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::ReadGroupBinary(dino8::kernel::dxf::(anonymous namespace)::Cursor&, dino8::kernel::dxf::Group&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::Handle(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&, int)": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::HasGroup(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&, int)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::IsKnownVersion(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::SectionExistsIn(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::EncodeText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::KindOfGroupCode(int)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::ReadEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::File::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::DecodeText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::File::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::Write(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::dxf::File const&, dino8::kernel::dxf::WriteOptions const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::SplitRecords(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::JoinRecords(std::vector<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> >, std::allocator<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > > > const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::MakeThumbnailSection(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::Read(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::dxf::File&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::IsTableName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::ParseTablesSection(dino8::kernel::dxf::Section const&, std::vector<dino8::kernel::dxf::Table, std::allocator<dino8::kernel::dxf::Table> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::ThumbnailBytes(dino8::kernel::dxf::Section const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::IsValidBlockName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::BuildTablesSection(std::vector<dino8::kernel::dxf::Table, std::allocator<dino8::kernel::dxf::Table> > const&, dino8::kernel::dxf::Section&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::OrderObjects(std::vector<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> >, std::allocator<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > > > const&, std::vector<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> >, std::allocator<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > > >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::IsStandardObjectType(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::ParseBlocksSection(dino8::kernel::dxf::Section const&, std::vector<dino8::kernel::dxf::BlockDef, std::allocator<dino8::kernel::dxf::BlockDef> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::CheckFile(dino8::kernel::dxf::File const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&)#1}::operator()(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::CheckFile(dino8::kernel::dxf::File const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::IsObjectHeapOrdered(std::vector<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> >, std::allocator<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 109.4,
+  "per_mutant_wall": 1.7,
+  "per_mutant_worker_mean": 4.5,
+  "build_mean": 3.3,
+  "test_mean": 1.3,
+  "baseline_tests": 0.2,
+  "jobs": 3
+ },
+ "jobs": 3,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 34,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::Fail(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (error) *error = message;",
+   "mutated": "  if (!(error)) *error = message;",
+   "build_seconds": 1.79,
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 1.84
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 46,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  size_t a = 0, b = s.size();",
+   "mutated": "  size_t a = 1, b = s.size();",
+   "build_seconds": 2.48,
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq14InteropDxfGroupCodeValueTypes threw an uncaught exception instead of completing (basic_string::substr: __pos (which is 1) > this->size() (which is 0))",
+   "test_seconds": 0.02,
+   "seconds": 2.51
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 49,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  return s.substr(a, b - a);",
+   "mutated": "  return s.substr(a, b + a);",
+   "build_seconds": 2.07,
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: ASCII reading accepts the extremes of each type, trims numbers, and refuses non-numeric, overflowing and malformed values",
+   "test_seconds": 0.24,
+   "seconds": 2.32
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 42,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::HexDigit(char)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "  return -1;",
+   "mutated": "  return -2;",
+   "build_seconds": 2.07,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 2.75,
+   "seconds": 4.83
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 60,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::AppendUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)",
+   "operator": "literal-int",
+   "desc": "6 -> 7",
+   "original": "    out.push_back(static_cast<char>(0x80 | ((cp >> 6) & 0x3F)));",
+   "mutated": "    out.push_back(static_cast<char>(0x80 | ((cp >> 7) & 0x3F)));",
+   "build_seconds": 1.78,
+   "killed_by": "extra::Sq14InteropDxfTextEscapesByRelease",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DXF text: every text reads back exactly in all nine releases and both encodings",
+   "test_seconds": 1.85,
+   "seconds": 3.65
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 66,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::AppendUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    out.push_back(static_cast<char>(0x80 | (cp & 0x3F)));",
+   "mutated": "    ;",
+   "build_seconds": 1.46,
+   "killed_by": "extra::Sq14InteropDxfTextEscapesByRelease",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DXF text: every text reads back exactly in all nine releases and both encodings",
+   "test_seconds": 1.29,
+   "seconds": 2.78
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 106,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::NextCodePoint(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return cp;",
+   "mutated": "  return {};",
+   "build_seconds": 1.49,
+   "killed_by": "extra::Sq14InteropDxfTextEscapesByRelease",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DXF text: AC1018 and earlier files hold plain ASCII with \\U+XXXX escapes (surrogate pairs above U+FFFF, \\U+005C before U+), in ASCII and binary",
+   "test_seconds": 2.68,
+   "seconds": 4.2
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 111,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::AppendEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "  out += \"\\\\U+\";",
+   "mutated": "  out -= \"\\\\U+\";",
+   "build_seconds": 3.29,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/dxf_doc.cpp:111:7: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [4]\u2019)",
+   "seconds": 3.35
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 122,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::IsHexString(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "build_seconds": 1.61,
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: ASCII reading accepts the extremes of each type, trims numbers, and refuses non-numeric, overflowing and malformed values",
+   "test_seconds": 0.2,
+   "seconds": 1.83
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 114,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::AppendEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)",
+   "operator": "literal-int",
+   "desc": "4 -> 3",
+   "original": "  out.push_back(kHex[(unit >> 4) & 0xF]);",
+   "mutated": "  out.push_back(kHex[(unit >> 3) & 0xF]);",
+   "build_seconds": 2.2,
+   "killed_by": "extra::Sq14InteropDxfTextEscapesByRelease",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DXF text: AC1018 and earlier files hold plain ASCII with \\U+XXXX escapes (surrogate pairs above U+FFFF, \\U+005C before U+), in ASCII and binary",
+   "test_seconds": 1.74,
+   "seconds": 4.12
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 134,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, long long, long long, long long&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "build_seconds": 1.69,
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: ASCII reading accepts the extremes of each type, trims numbers, and refuses non-numeric, overflowing and malformed values",
+   "test_seconds": 0.36,
+   "seconds": 2.08
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 143,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ParseDouble(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out = v;",
+   "mutated": "  ;",
+   "build_seconds": 1.44,
+   "killed_by": "extra::Sq14InteropDxfBinaryAcrossReleases",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: binary DXF: the decoded pairs equal the ASCII pairs (numbers by value) and the sections are the ones the release has",
+   "test_seconds": 0.62,
+   "seconds": 2.09
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 157,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ValueFits(dino8::kernel::dxf::ValueKind, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "    case ValueKind::Chunk: return value.size() % 2 == 0 && IsHexString(value);",
+   "mutated": "    case ValueKind::Chunk: return value.size() % 2 == 0 || IsHexString(value);",
+   "build_seconds": 2.02,
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: ASCII reading accepts the extremes of each type, trims numbers, and refuses non-numeric, overflowing and malformed values",
+   "test_seconds": 0.28,
+   "seconds": 2.34
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 158,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ValueFits(dino8::kernel::dxf::ValueKind, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    default: return true;",
+   "mutated": "    default: return false;",
+   "build_seconds": 1.96,
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: writing (ASCII and binary) accepts and refuses exactly the same values; an undefined code is ASCII only",
+   "test_seconds": 0.15,
+   "seconds": 2.13
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 163,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::NumberText(double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return dino8::kernel::ShortestDoubleText(v);",
+   "mutated": "  return {};",
+   "build_seconds": 1.92,
+   "killed_by": "extra::Sq14InteropDxfBinaryAcrossReleases",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: binary DXF: reading the file back gives the release and the groups of every section",
+   "test_seconds": 0.7,
+   "seconds": 2.63
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 168,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::PutLe(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned long, int)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 8",
+   "original": "  for (int i = 0; i < bytes; ++i) out.push_back(static_cast<char>((v >> (8 * i)) & 0xFF));",
+   "mutated": "  for (int i = 0; i < bytes; ++i) out.push_back(static_cast<char>((v >> (-8 * i)) & 0xFF));",
+   "build_seconds": 1.51,
+   "killed_by": "extra::Sq14InteropDxfBinaryAcrossReleases",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: binary DXF: every release writes the sentinel and a stream the scanner decodes, one byte codes for R12 and two byte codes after",
+   "test_seconds": 1.06,
+   "seconds": 2.6
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 233,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::EmitGroup(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, dino8::kernel::dxf::Group const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return EncodeBinaryValue(out, g.code, g.value, version);",
+   "mutated": "    return {};",
+   "build_seconds": 1.67,
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: writing (ASCII and binary) accepts and refuses exactly the same values; an undefined code is ASCII only",
+   "test_seconds": 0.24,
+   "seconds": 1.94
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 259,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadLine(dino8::kernel::dxf::(anonymous namespace)::Cursor&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  line = c.bytes.substr(c.pos, e - c.pos);",
+   "mutated": "  line = c.bytes.substr(c.pos, e + c.pos);",
+   "build_seconds": 1.61,
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: ASCII reading accepts the extremes of each type, trims numbers, and refuses non-numeric, overflowing and malformed values",
+   "test_seconds": 0.17,
+   "seconds": 1.78
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 266,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::GetLe(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long, int)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  uint64_t v = 0;",
+   "mutated": "  uint64_t v = 1;",
+   "build_seconds": 1.84,
+   "killed_by": "extra::Sq14InteropDxfBinaryAcrossReleases",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: binary DXF: reading the file back gives the release and the groups of every section",
+   "test_seconds": 0.67,
+   "seconds": 2.53
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 189,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::EncodeBinaryValue(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "4 -> 5",
+   "original": "      PutLe(out, static_cast<uint64_t>(iv), 4);",
+   "mutated": "      PutLe(out, static_cast<uint64_t>(iv), 5);",
+   "build_seconds": 8.52,
+   "killed_by": "extra::Sq14InteropDxfBinaryAcrossReleases",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: binary DXF: the decoded pairs equal the ASCII pairs (numbers by value) and the sections are the ones the release has",
+   "test_seconds": 0.83,
+   "seconds": 9.38
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 243,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::EmitGroup(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, dino8::kernel::dxf::Group const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "build_seconds": 8.39,
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: writing (ASCII and binary) accepts and refuses exactly the same values; an undefined code is ASCII only",
+   "test_seconds": 0.13,
+   "seconds": 8.56
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 278,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadGroupAscii(dino8::kernel::dxf::(anonymous namespace)::Cursor&, dino8::kernel::dxf::Group&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  g.code = static_cast<int>(code);",
+   "mutated": "  ;",
+   "build_seconds": 1.46,
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: ASCII reading accepts the extremes of each type, trims numbers, and refuses non-numeric, overflowing and malformed values",
+   "test_seconds": 0.26,
+   "seconds": 1.76
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 308,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadGroupBinary(dino8::kernel::dxf::(anonymous namespace)::Cursor&, dino8::kernel::dxf::Group&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(unsigned long)#1}::operator()(unsigned long) const",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "original": "  auto need = [&](size_t n) { return p + n <= b.size(); };",
+   "mutated": "  auto need = [&](size_t n) { return p + n >= b.size(); };",
+   "build_seconds": 1.95,
+   "killed_by": "extra::Sq14InteropDxfBinaryAcrossReleases",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: binary DXF: reading the file back gives the release and the groups of every section",
+   "test_seconds": 0.94,
+   "seconds": 2.92
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 277,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadGroupAscii(dino8::kernel::dxf::(anonymous namespace)::Cursor&, dino8::kernel::dxf::Group&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (!ReadLine(c, valueLine)) return Fail(error, \"group code without a value\");",
+   "mutated": "  if (!ReadLine(c, valueLine)) return {};",
+   "build_seconds": 11.11,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 2.14,
+   "seconds": 13.28
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 338,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadGroupBinary(dino8::kernel::dxf::(anonymous namespace)::Cursor&, dino8::kernel::dxf::Group&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      g.value = std::to_string(static_cast<int>(static_cast<unsigned char>(b[p])));",
+   "mutated": "      ;",
+   "build_seconds": 10.01,
+   "killed_by": "extra::Sq14InteropDxfBinaryAcrossReleases",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: binary DXF: reading the file back gives the release and the groups of every section",
+   "test_seconds": 0.99,
+   "seconds": 11.04
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 342,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadGroupBinary(dino8::kernel::dxf::(anonymous namespace)::Cursor&, dino8::kernel::dxf::Group&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!need(1)) return Fail(error, \"truncated value\");",
+   "mutated": "      if (need(1)) return Fail(error, \"truncated value\");",
+   "build_seconds": 10.36,
+   "killed_by": "extra::Sq14InteropDxfBinaryAcrossReleases",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: binary DXF: reading the file back gives the release and the groups of every section",
+   "test_seconds": 0.14,
+   "seconds": 10.52
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 374,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::Handle(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&, int)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return std::string();",
+   "mutated": "  return {};",
+   "build_seconds": 1.82,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 1.54,
+   "seconds": 3.37
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 379,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::HasGroup(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&, int)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (g.code == code) return true;",
+   "mutated": "    if (!(g.code == code)) return true;",
+   "build_seconds": 1.48,
+   "killed_by": "extra::Sq14InteropDxfObjectOwnership",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: no owner group;",
+   "test_seconds": 1.48,
+   "seconds": 2.99
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 422,
+   "function": "dino8::kernel::dxf::IsKnownVersion(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (version == v) return true;",
+   "mutated": "    if (!(version == v)) return true;",
+   "build_seconds": 1.74,
+   "killed_by": "extra::Sq14InteropDxfAsciiAcrossReleases",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ASCII DXF: an unknown or empty release, a repeated section and an unnamed section are refused",
+   "test_seconds": 0.29,
+   "seconds": 2.06
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 424,
+   "function": "dino8::kernel::dxf::IsKnownVersion(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  return false;",
+   "mutated": "  return true;",
+   "build_seconds": 1.47,
+   "killed_by": "extra::Sq14InteropDxfAsciiAcrossReleases",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ASCII DXF: an unknown or empty release, a repeated section and an unnamed section are refused",
+   "test_seconds": 0.34,
+   "seconds": 1.86
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 430,
+   "function": "dino8::kernel::dxf::SectionExistsIn(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (section == \"THUMBNAILIMAGE\") return version >= \"AC1015\";",
+   "mutated": "  if (section != \"THUMBNAILIMAGE\") return version >= \"AC1015\";",
+   "build_seconds": 1.64,
+   "killed_by": "extra::Sq14InteropDxfAsciiAcrossReleases",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ASCII DXF: a document with every section is written in all nine releases",
+   "test_seconds": 0.28,
+   "seconds": 1.93
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 452,
+   "function": "dino8::kernel::dxf::EncodeText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      AppendEscape(out, '\\\\');",
+   "mutated": "      ;",
+   "build_seconds": 1.68,
+   "killed_by": "extra::Sq14InteropDxfTextEscapesByRelease",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DXF text: AC1018 and earlier files hold plain ASCII with \\U+XXXX escapes (surrogate pairs above U+FFFF, \\U+005C before U+), in ASCII and binary",
+   "test_seconds": 2.22,
+   "seconds": 3.93
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 388,
+   "function": "dino8::kernel::dxf::KindOfGroupCode(int)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 9",
+   "original": "  if (c >= 0 && c <= 9) return ValueKind::String;",
+   "mutated": "  if (c >= 0 && c <= -9) return ValueKind::String;",
+   "build_seconds": 6.95,
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: all codes from -5 to 1075 have the type of the reference table",
+   "test_seconds": 0.17,
+   "seconds": 7.15
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 476,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return v;",
+   "mutated": "  return {};",
+   "build_seconds": 1.44,
+   "killed_by": "extra::Sq14InteropDxfTextEscapesByRelease",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DXF text: every text reads back exactly in all nine releases and both encodings",
+   "test_seconds": 2.1,
+   "seconds": 3.57
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 510,
+   "function": "dino8::kernel::dxf::File::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    if (s.name == name) return &s;",
+   "mutated": "    if (s.name == name) return {};",
+   "build_seconds": 1.48,
+   "killed_by": "extra::Sq14InteropDxfAsciiAcrossReleases",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ASCII DXF: reading the file back gives the release and the groups of every written section",
+   "test_seconds": 0.24,
+   "seconds": 1.76
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 485,
+   "function": "dino8::kernel::dxf::DecodeText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "    if (unit < 0) {",
+   "mutated": "    if (unit <= 0) {",
+   "build_seconds": 1.19,
+   "killed_by": "extra::Sq14InteropDxfTextReadsBothForms",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DXF text: the limits of the 1, 2, 3 and 4 byte forms decode",
+   "test_seconds": 1.96,
+   "seconds": 3.18
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 517,
+   "function": "dino8::kernel::dxf::File::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    if (s.name == name) return &s;",
+   "mutated": "    if (s.name != name) return &s;",
+   "build_seconds": 2.12,
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: ASCII reading accepts the extremes of each type, trims numbers, and refuses non-numeric, overflowing and malformed values",
+   "test_seconds": 0.16,
+   "seconds": 2.33
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 512,
+   "function": "dino8::kernel::dxf::File::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return nullptr;",
+   "mutated": "  return {};",
+   "build_seconds": 1.62,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 2.04,
+   "seconds": 3.69
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 557,
+   "function": "dino8::kernel::dxf::Write(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::dxf::File const&, dino8::kernel::dxf::WriteOptions const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!SectionAllowed(s.name, work.version)) continue;",
+   "mutated": "    if (SectionAllowed(s.name, work.version)) continue;",
+   "build_seconds": 1.76,
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: writing (ASCII and binary) accepts and refuses exactly the same values; an undefined code is ASCII only",
+   "test_seconds": 0.2,
+   "seconds": 1.97
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 519,
+   "function": "dino8::kernel::dxf::File::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return nullptr;",
+   "mutated": "  return {};",
+   "build_seconds": 1.82,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 1.7,
+   "seconds": 3.56
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 649,
+   "function": "dino8::kernel::dxf::SplitRecords(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    if (g.code == 0) out.emplace_back();",
+   "mutated": "    if (g.code == 1) out.emplace_back();",
+   "build_seconds": 1.39,
+   "killed_by": "extra::Sq14InteropDxfAsciiAcrossReleases",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ASCII DXF: a document with every section is written in all nine releases",
+   "test_seconds": 0.26,
+   "seconds": 1.68
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 497,
+   "function": "dino8::kernel::dxf::DecodeText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        AppendUtf8(out, 0xFFFD);",
+   "mutated": "        ;",
+   "build_seconds": 9.58,
+   "killed_by": "extra::Sq14InteropDxfTextReadsBothForms",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: DXF text: a surrogate pair decodes to one character (a lower-case u is not an escape)",
+   "test_seconds": 2.06,
+   "seconds": 11.66
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 658,
+   "function": "dino8::kernel::dxf::JoinRecords(std::vector<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> >, std::allocator<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > > > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "build_seconds": 1.33,
+   "killed_by": "extra::Sq14InteropDxfAsciiAcrossReleases",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ASCII DXF: the group pairs of every section are the given ones and $ACADVER names the release exactly once",
+   "test_seconds": 0.3,
+   "seconds": 1.66
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 676,
+   "function": "dino8::kernel::dxf::MakeThumbnailSection(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return s;",
+   "mutated": "  return {};",
+   "build_seconds": 2.08,
+   "killed_by": "extra::Sq14InteropDxfAsciiAcrossReleases",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ASCII DXF: a document with every section is written in all nine releases",
+   "test_seconds": 0.32,
+   "seconds": 2.43
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 624,
+   "function": "dino8::kernel::dxf::Read(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::dxf::File&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (g.code == 0 && g.value == \"ENDSEC\") break;",
+   "mutated": "      if (g.code == 1 && g.value == \"ENDSEC\") break;",
+   "build_seconds": 6.61,
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: ASCII reading accepts the extremes of each type, trims numbers, and refuses non-numeric, overflowing and malformed values",
+   "test_seconds": 0.25,
+   "seconds": 6.88
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 697,
+   "function": "dino8::kernel::dxf::IsTableName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (name == t) return true;",
+   "mutated": "    if (!(name == t)) return true;",
+   "build_seconds": 1.06,
+   "killed_by": "extra::Sq14InteropDxfTablesBuildAndParse",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: tables: the nine table names are recognised, near names are not",
+   "test_seconds": 2.21,
+   "seconds": 3.3
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 668,
+   "function": "dino8::kernel::dxf::MakeThumbnailSection(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "127 -> 126",
+   "original": "    const size_t n = std::min<size_t>(127, bytes.size() - i);",
+   "mutated": "    const size_t n = std::min<size_t>(126, bytes.size() - i);",
+   "build_seconds": 8.04,
+   "killed_by": "extra::Sq14InteropDxfThumbnailSection",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: thumbnail: sizes around the chunk limit (0, 1, 126 ... 255, 256, 381, 382, 1000 bytes) give a size group, chunks of at most 127 bytes in upper case hex, and read back exactly",
+   "test_seconds": 1.38,
+   "seconds": 9.45
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 731,
+   "function": "dino8::kernel::dxf::ParseTablesSection(dino8::kernel::dxf::Section const&, std::vector<dino8::kernel::dxf::Table, std::allocator<dino8::kernel::dxf::Table> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    if (head[0].value != \"TABLE\") return Fail(error, \"expected TABLE, found \" + head[0].value);",
+   "mutated": "    if (head[0].value != \"TABLE\") return {};",
+   "build_seconds": 1.7,
+   "killed_by": "extra::Sq14InteropDxfTablesBuildAndParse",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: tables: a missing, repeated, non numeric, negative, too small or too large count, a missing ENDTAB, a foreign entry, an unknown or unnamed table and stray groups are refused with a message",
+   "test_seconds": 1.94,
+   "seconds": 3.66
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 681,
+   "function": "dino8::kernel::dxf::ThumbnailBytes(dino8::kernel::dxf::Section const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  long long size = 0;",
+   "mutated": "  long long size = 1;",
+   "build_seconds": 9.16,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 2.36,
+   "seconds": 11.54
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 786,
+   "function": "dino8::kernel::dxf::IsValidBlockName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "build_seconds": 1.06,
+   "killed_by": "extra::Sq14InteropDxfAsciiAcrossReleases",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ASCII DXF: a document with every section is written in all nine releases",
+   "test_seconds": 0.05,
+   "seconds": 1.13
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 720,
+   "function": "dino8::kernel::dxf::BuildTablesSection(std::vector<dino8::kernel::dxf::Table, std::allocator<dino8::kernel::dxf::Table> > const&, dino8::kernel::dxf::Section&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out = std::move(s);",
+   "mutated": "  ;",
+   "build_seconds": 7.01,
+   "killed_by": "extra::Sq14InteropDxfTablesBuildAndParse",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: tables: a LAYER table is TABLE, name, its header groups, a 70 count of 2, the entries in order and ENDTAB",
+   "test_seconds": 1.79,
+   "seconds": 8.83
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 781,
+   "function": "dino8::kernel::dxf::IsValidBlockName(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "  for (size_t i = 0; i < name.size(); ++i) {",
+   "mutated": "  for (size_t i = 0; i + 1 < name.size(); ++i) {",
+   "build_seconds": 1.38,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 2.4,
+   "seconds": 3.81
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 948,
+   "function": "dino8::kernel::dxf::OrderObjects(std::vector<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> >, std::allocator<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > > > const&, std::vector<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> >, std::allocator<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > > >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  while (!ready.empty()) {",
+   "mutated": "  while (ready.empty()) {",
+   "build_seconds": 1.5,
+   "killed_by": "extra::Sq14InteropDxfAsciiAcrossReleases",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ASCII DXF: a document with every section is written in all nine releases",
+   "test_seconds": 0.17,
+   "seconds": 1.69
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 913,
+   "function": "dino8::kernel::dxf::IsStandardObjectType(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  return false;",
+   "mutated": "  return true;",
+   "build_seconds": 1.58,
+   "killed_by": "extra::Sq14InteropDxfObjectOwnership",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: application type renamed, no class; near standard type name; lower case standard type name;",
+   "test_seconds": 2.69,
+   "seconds": 4.3
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 889,
+   "function": "dino8::kernel::dxf::ParseBlocksSection(dino8::kernel::dxf::Section const&, std::vector<dino8::kernel::dxf::BlockDef, std::allocator<dino8::kernel::dxf::BlockDef> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    } else if (type == \"ENDBLK\") {",
+   "mutated": "    } else if (!(type == \"ENDBLK\")) {",
+   "build_seconds": 7.38,
+   "killed_by": "extra::Sq14InteropDxfAsciiAcrossReleases",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ASCII DXF: a document with every section is written in all nine releases",
+   "test_seconds": 0.31,
+   "seconds": 7.72
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 976,
+   "function": "dino8::kernel::dxf::CheckFile(dino8::kernel::dxf::File const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&)#1}::operator()(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&) const",
+   "operator": "literal-int",
+   "desc": "5 -> 4",
+   "original": "    for (int code : {5, 105}) {",
+   "mutated": "    for (int code : {4, 105}) {",
+   "build_seconds": 2.58,
+   "killed_by": "extra::Sq14InteropDxfAsciiAcrossReleases",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ASCII DXF: a document with every section is written in all nine releases",
+   "test_seconds": 0.31,
+   "seconds": 2.92
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 980,
+   "function": "dino8::kernel::dxf::CheckFile(dino8::kernel::dxf::File const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&)#1}::operator()(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&) const",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "build_seconds": 1.38,
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: writing (ASCII and binary) accepts and refuses exactly the same values; an undefined code is ASCII only",
+   "test_seconds": 0.12,
+   "seconds": 1.53
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 956,
+   "function": "dino8::kernel::dxf::OrderObjects(std::vector<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> >, std::allocator<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > > > const&, std::vector<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> >, std::allocator<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > > >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "build_seconds": 9.25,
+   "killed_by": "extra::Sq14InteropDxfAsciiAcrossReleases",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ASCII DXF: a document with every section is written in all nine releases",
+   "test_seconds": 0.21,
+   "seconds": 9.48
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 986,
+   "function": "dino8::kernel::dxf::CheckFile(dino8::kernel::dxf::File const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "      if (!add_handle(r)) return Fail(error, \"duplicate handle in \" + std::string(name));",
+   "mutated": "      if (!add_handle(r)) return Fail(error, \"duplicate handle in \" - std::string(name));",
+   "build_seconds": 2.15,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/dxf_doc.cpp:986:69: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [21]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 2.16
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 961,
+   "function": "dino8::kernel::dxf::IsObjectHeapOrdered(std::vector<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> >, std::allocator<std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (objects[0][0].value != \"DICTIONARY\" || Handle(objects[0], 330) != \"0\") return Fail(error, \"the first object is not the root dictionary\");",
+   "mutated": "  if (!(objects[0][0].value != \"DICTIONARY\" || Handle(objects[0], 330) != \"0\")) return Fail(error, \"the first object is not the root dictionary\");",
+   "build_seconds": 7.8,
+   "killed_by": "extra::Sq14InteropDxfObjectsHeapOrder",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: objects: the ordered list is a heap, the reversed one is not",
+   "test_seconds": 2.01,
+   "seconds": 9.83
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 903,
+   "function": "dino8::kernel::dxf::ParseBlocksSection(dino8::kernel::dxf::Section const&, std::vector<dino8::kernel::dxf::BlockDef, std::allocator<dino8::kernel::dxf::BlockDef> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  if (open) return Fail(error, \"block \" + blocks.back().name + \" has no ENDBLK\");",
+   "mutated": "  if (open) return Fail(error, \"block \" + blocks.back().name - \" has no ENDBLK\");",
+   "build_seconds": 2.86,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/dxf_doc.cpp:903:62: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [15]\u2019)",
+   "seconds": 2.89
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 35,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::Fail(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  return false;",
+   "mutated": "  return true;",
+   "build_seconds": 1.29,
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.43,
+   "seconds": 21.73
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 262,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadLine(dino8::kernel::dxf::(anonymous namespace)::Cursor&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "build_seconds": 0.99,
+   "killed_by": "extra::Sq14InteropDxfGroupCodeValueTypes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: group code types: ASCII reading accepts the extremes of each type, trims numbers, and refuses non-numeric, overflowing and malformed values",
+   "test_seconds": 0.03,
+   "seconds": 1.04
+  }
+ ]
+}
