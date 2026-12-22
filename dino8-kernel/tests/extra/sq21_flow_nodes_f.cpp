@@ -168,7 +168,7 @@ std::vector<Shape> Shapes() {
 
 // ---------------------------------------------------------------------------------------------------------------------
 // D8-BLENDER-SPLIT-0100 Subdivision Surface on open meshes (the part of D8-BLENDER-GEONODE-0260 its own test leaves out: boundary rules, and the save and reload of the node's settings).
-// Clauses: (1) for the open meshes one quad, one triangle, a strip of two quads, three quads round a corner (two of them with a lifted vertex so the surface is not flat) and for levels 1 and 2 the output mesh has the same points and the same faces (up to the numbering of the points, to 1e-5, the mesh holds 32-bit coordinates) as a separate
+// Clauses: (1) for the open meshes one quad, one triangle, a strip of two quads, three quads round a corner (one corner lifted so the surface is not flat), two quads that meet at one vertex and three quads that share one edge (a boundary vertex with other than two boundary edges, and a vertex on a non-manifold edge, stay where they are) and for levels 1 and 2 the output mesh has the same points and the same faces (up to the numbering of the points, to 1e-5, the mesh holds 32-bit coordinates) as a separate
 // Catmull-Clark routine written in the test from the published rules: the point of a face is the mean of its corners, an edge on one face has its midpoint as its point, an edge between two faces the mean of its two ends and the two face points, a vertex with exactly two boundary edges moves to (6 P + A + B) / 8 (A and B the far ends of those edges), an interior vertex of valence n to (Q + 2 R + (n - 3) P) / n;
 // (2) hand-worked values for the single 2 x 2 quad at level 1: nine points, the four corners at (1/4,1/4,0), (7/4,1/4,0), (7/4,7/4,0), (1/4,7/4,0) ((6 P + A + B) / 8 with A and B the neighbouring corners), the four edge midpoints (1,0,0), (2,1,0), (1,2,0), (0,1,0) and the face point (1,1,0), four quads; and for the triangle (0,0,0), (4,0,0), (0,4,0) the corner (0,0,0) goes to (6 x 0 + (4,0,0) + (0,4,0)) / 8 = (1/2,1/2,0);
 // (3) the counts: open quad 4/4/1 -> 9/12/4 -> 25/40/16, triangle 3/3/1 -> 7/9/3 -> 19/30/12, strip 6/7/2 -> 15/22/8 -> (V + E + F, 2E + corners, corners again) as worked from V' = V + E + F, E' = 2 E + corners, F' = corners; the level 0 mesh is the mesh unchanged (same counts); (4) the level is limited to 0..4: the quad gives 81/144/64 at level 3 and 289/544/256 at level 4, levels 5 and 99 give level 4, a level below 0 gives level 0, and the default level is 1; (5) after .dflow save and load the node gives the same mesh and counts; within 1e-5.
@@ -176,7 +176,7 @@ D8_EXTRA_TEST(Sq21FlowSubdivisionSurfaceOpenMeshesFollowTheBoundaryRules) {
   Chk(InPalette("Subdivision Surface", "Blender Geometry", "Mesh"), "Subdivision Surface is in the palette under Blender Geometry > Mesh");
   const std::vector<Shape> shapes = Shapes();
   auto find = [&](const char* name) -> const Shape& { for (const Shape& s : shapes) if (std::string(s.name) == name) return s; return shapes[0]; };
-  const char* open_names[] = {"one quad", "one triangle", "strip of two quads", "three quads round a corner"};
+  const char* open_names[] = {"one quad", "one triangle", "strip of two quads", "three quads round a corner", "two quads pinched at a vertex", "three quads on one edge"};
   for (const char* nm : open_names) {
     const Shape& sh = find(nm);
     const Built in = Make(sh.pts, sh.rings);
