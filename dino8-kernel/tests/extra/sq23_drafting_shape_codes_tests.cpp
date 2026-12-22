@@ -253,6 +253,16 @@ D8_EXTRA_TEST(Sq23ShpCodesArcs) {
   r = Go({13, 10, 0, 127, 10, 0, 129, 0, 0, 0});
   d8test::Check(r.ok && r.pieces.size() == 2 && At(r.pieces[0].c, 5, 0) && At(r.pieces[1].c, 15, 0) && Near(r.pieces[0].a1 - r.pieces[0].a0, 180) && Near(r.pieces[1].a1 - r.pieces[1].a0, -180) && At(r.pos, 20, 0),
                 "code 13: two half circles, the second one clockwise, end at (20,0)");
+  // A half circle over a vertical chord (0,10): centre (0,5), from -90 to +90 degrees, the point halfway is (5,5); a pair with dx = 0 is no end of the list.
+  r = Go({13, 0, 10, 127, 0, 0, 0});
+  {
+    const ShpPiece& p = r.pieces[0];
+    const double am = 0.5 * (p.a0 + p.a1) * 3.14159265358979323846 / 180.0;
+    d8test::Check(r.ok && r.pieces.size() == 1 && At(p.c, 0, 5) && Near(p.r, 5) && Near(p.a1 - p.a0, 180) && At({p.c.x + 5 * std::cos(am), p.c.y + 5 * std::sin(am)}, 5, 5) && At(r.pos, 0, 10),
+                  "code 13: a half circle over the vertical chord (0,10), bulging east");
+  }
+  r = Go({13, 10, 0, 127, 0, 10, 127, 0, 0, 0});
+  d8test::Check(r.ok && r.pieces.size() == 2 && At(r.pieces[0].c, 5, 0) && At(r.pieces[1].c, 10, 5) && At(r.pos, 10, 10), "code 13: a horizontal then a vertical half circle: the second about (10,5), ending at (10,10)");
   r = Go({13, 10, 0, 127});
   d8test::Check(!r.ok, "a list of bulge arcs that is not closed by (0,0) is an error");
   r = Go({13, 0, 0, 0x10, 0});
