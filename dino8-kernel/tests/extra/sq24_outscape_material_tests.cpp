@@ -34,7 +34,7 @@ bool NearUv(const os::TexCoord& p, double u, double v, double tol) { return Near
 // takes the offset (0.4, 0.2) to (0.4 cos 30 - 0.2 sin 30, 0.4 sin 30 + 0.2 cos 30) = (0.746410162, 0.873205081) with cos 30 = sqrt 3 / 2; a rotation keeps the distance from the
 // centre and turns the direction by the angle (30, 100, 250 degrees); a flip in u gives (1 - u, v), a flip in v (u, 1 - v), both together equal a half turn; the flips come before the
 // rotation (flip in u then 90 degrees takes (0.8, 0.5) to (0.5, 0.2), whereas the other order would give (0.5, 0.8)); the inverse transform undoes the transform for every point,
-// angle and flip and the transform undoes the inverse; an angle that is not a number or is infinite counts as 0.
+// angle and flip and the transform undoes the inverse; an angle that is not a number or is infinite counts as 0; the multiples of 90 degrees (including 450, 810, -270, 540, -180, 630, 720, -360) are exact, with no rounding error (the row's tolerance).
 D8_EXTRA_TEST(Sq24OutscapeTextureRotatesAndFlipsAboutItsCentre) {
   const double tol = 1e-12;
   const double angles[] = {0.0, 30.0, 90.0, 137.5, 180.0, 270.0, -45.0};
@@ -91,6 +91,22 @@ D8_EXTRA_TEST(Sq24OutscapeTextureRotatesAndFlipsAboutItsCentre) {
   Chk(roundTrip2, "the transform undoes the inverse transform");
   Chk(NearUv(os::InverseTransformTexCoord({0.5, 0.8}, r90), 0.8, 0.5, tol), "the inverse of the 90 degree turn takes (0.5, 0.8) back to (0.8, 0.5)");
   Chk(NearUv(os::InverseTransformTexCoord({0.5, 0.2}, fur), 0.8, 0.5, tol), "the inverse of flip then 90 degrees takes (0.5, 0.2) back to (0.8, 0.5)");
+  // exactness (the row's tolerance is EXACT): the multiples of 90 degrees move the coordinates without any rounding error, also beyond one turn and below zero
+  {
+    bool exact = true;
+    const double qa[] = {90.0, 450.0, 810.0, -270.0, 180.0, 540.0, -180.0, 270.0, -90.0, 630.0, 360.0, 720.0, -360.0, 0.0};
+    const double ex_u[] = {0.5, 0.5, 0.5, 0.5, 0.0, 0.0, 0.0, 0.5, 0.5, 0.5, 1.0, 1.0, 1.0, 1.0};
+    const double ex_v[] = {1.0, 1.0, 1.0, 1.0, 0.5, 0.5, 0.5, 0.0, 0.0, 0.0, 0.5, 0.5, 0.5, 0.5};
+    for (int i = 0; i < 14; ++i) {
+      os::TexTransform t;
+      t.rotationDeg = qa[i];
+      const os::TexCoord q = os::TransformTexCoord({1.0, 0.5}, t);  // the offset (0.5, 0) turned by qa[i]
+      exact = exact && q.u == ex_u[i] && q.v == ex_v[i];
+      const os::TexCoord q2 = os::InverseTransformTexCoord(q, t);
+      exact = exact && q2.u == 1.0 && q2.v == 0.5;
+    }
+    Chk(exact, "the multiples of 90 degrees (90, 450, 810, -270, 180, 540, -180, 270, -90, 630, 360, 720, -360, 0) give exact coordinates and the inverse returns exactly");
+  }
   os::TexTransform nan, inf;
   nan.rotationDeg = std::nan(""); inf.rotationDeg = std::numeric_limits<double>::infinity();
   Chk(NearUv(os::TransformTexCoord({0.8, 0.3}, nan), 0.8, 0.3, tol) && NearUv(os::TransformTexCoord({0.8, 0.3}, inf), 0.8, 0.3, tol), "an angle that is not a number or is infinite counts as 0");

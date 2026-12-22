@@ -117,6 +117,35 @@ D8_EXTRA_TEST(Sq24OutscapeCloudAltitudeSetsAngularSizeAndParallax) {
   }
   Chk(parFalls, "a lower layer shifts more than a higher one");
   Chk(Near(os::CloudAngularSeparation(0.0, 0.0, 3000.0, 0.0, 1000.0), 1.2490457723982544, 1e-9), "an offset of 3000 at altitude 1000 is atan 3 from the zenith");
+  // the camera moves in both axes: one cloud point (300, 200) at altitude 1000 seen from the origin and from the camera at (100, -50): the vectors (300, 200, 1000) and (200, 250, 1000),
+  // cos = (60000 + 50000 + 1000000) / (sqrt 1130000 sqrt 1102500), angle 0.1051546 (worked by hand); two points (300, 0) and (0, 400) seen from the camera at (100, 0): the vectors
+  // (200, 0, 1000) and (-100, 400, 1000), cos = (-20000 + 1000000) / (sqrt 1040000 sqrt 1170000), angle 0.4769130
+  {
+    const os::Pt3 d0 = os::CloudLayerDirection(300.0, 200.0, 1000.0), d1 = os::CloudLayerDirection(300.0, 200.0, 1000.0, 100.0, -50.0);
+    Chk(Near(d0.x, 300.0 / std::sqrt(1130000.0), 1e-12) && Near(d0.y, 200.0 / std::sqrt(1130000.0), 1e-12) && Near(d1.x, 200.0 / std::sqrt(1102500.0), 1e-12) && Near(d1.y, 250.0 / std::sqrt(1102500.0), 1e-12) && Near(d1.z, 1000.0 / 1050.0, 1e-12), "the direction vectors from a camera at (100, -50) are (200, 250, 1000) / norm");
+    Chk(Near(std::acos(std::min(1.0, d0.x * d1.x + d0.y * d1.y + d0.z * d1.z)), 0.10515461046629924, 1e-12), "a camera move in x and y: the angle between the two views of one cloud point is 0.1051546");
+    Chk(Near(os::CloudAngularSeparation(300.0, 0.0, 0.0, 400.0, 1000.0, 100.0, 0.0), 0.4769129874384718, 1e-12), "the separation of two points seen from a camera at (100, 0) is 0.4769130");
+    Chk(Near(os::CloudAngularSeparation(300.0, 0.0, 0.0, 400.0, 1000.0, 100.0, 0.0), os::CloudAngularSeparation(200.0, 0.0, -100.0, 400.0, 1000.0), 1e-12), "moving the camera equals moving both points the other way");
+  }
+  // wide angles: points 10000 apart at altitude 1000 are 2 atan 5 = 2.7468 rad apart (cosine -24/26), more than a right angle
+  Chk(Near(os::CloudAngularSeparation(-5000.0, 0.0, 5000.0, 0.0, 1000.0), 2.0 * std::atan(5.0), 1e-12) && Near(os::CloudAngularSeparation(-5000.0, 0.0, 5000.0, 0.0, 1000.0), 2.7468015338900327, 1e-12), "two points 10000 apart at altitude 1000 are 2.7468 rad apart, more than a right angle");
+  Chk(Near(os::CloudAngularSeparation(-1e7, 0.0, 1e7, 0.0, 1000.0), 3.14159265358979323846 - 2.0 * std::atan(1e-4), 1e-9), "points 2e7 apart are pi - 2 atan(1e-4) apart, nearly opposite horizons");
+  // identical points never give a not-a-number angle (the cosine of a unit vector with itself may round just above 1)
+  {
+    bool finite = true;
+    unsigned seed = 12345u;
+    for (int i = 0; i < 400; ++i) {
+      seed = seed * 1664525u + 1013904223u;
+      const double x = ((seed >> 8) % 20000) / 7.0 - 1400.0;
+      seed = seed * 1664525u + 1013904223u;
+      const double y = ((seed >> 8) % 20000) / 3.0 - 3000.0;
+      seed = seed * 1664525u + 1013904223u;
+      const double h = 100.0 + ((seed >> 8) % 90000) / 11.0;
+      const double a = os::CloudAngularSeparation(x, y, x, y, h);
+      finite = finite && std::isfinite(a) && a >= 0.0 && a < 1e-6;
+    }
+    Chk(finite, "400 pseudo-random identical point pairs all give an angle below 1e-6, never not-a-number");
+  }
   const os::Pt3 u = os::CloudLayerDirection(300.0, -400.0, 1200.0);
   Chk(Near(u.x * u.x + u.y * u.y + u.z * u.z, 1.0, 1e-12) && u.z > 0.0 && Near(u.x, 300.0 / 1300.0, 1e-12) && Near(u.y, -400.0 / 1300.0, 1e-12) && Near(u.z, 1200.0 / 1300.0, 1e-12), "the direction to (300, -400) at altitude 1200 is (300, -400, 1200) / 1300");
   const os::Pt3 z0 = os::CloudLayerDirection(1.0, 1.0, 0.0), z1 = os::CloudLayerDirection(1.0, 1.0, -5.0), z2 = os::CloudLayerDirection(1.0, 1.0, std::nan(""));

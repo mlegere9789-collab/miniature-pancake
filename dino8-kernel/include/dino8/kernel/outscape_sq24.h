@@ -31,10 +31,8 @@ struct TexTransform {
 namespace detail24 {
 // cos and sin of an angle in degrees, exact for the multiples of 90 degrees (so a quarter turn moves the coordinates without rounding error).
 inline void CosSinDeg(double deg, double* c, double* s) {
-  double r = std::isfinite(deg) ? std::fmod(deg, 360.0) : 0.0;
-  if (r < 0.0) r += 360.0;
-  if (r == 0.0) { *c = 1.0; *s = 0.0; }
-  else if (r == 90.0) { *c = 0.0; *s = 1.0; }
+  double r = std::isfinite(deg) ? deg - 360.0 * std::floor(deg / 360.0) : 0.0;  // 0 <= r < 360
+  if (r == 90.0) { *c = 0.0; *s = 1.0; }
   else if (r == 180.0) { *c = -1.0; *s = 0.0; }
   else if (r == 270.0) { *c = 0.0; *s = -1.0; }
   else { *c = std::cos(r * kDegToRad); *s = std::sin(r * kDegToRad); }
@@ -67,7 +65,7 @@ struct BumpVec { double x = 0.0, y = 0.0, z = 1.0; };
 // `heightScale` and the normal is (-sx, -sy, 1) / length: a surface that rises along +x leans its normal toward -x. A map that does not match its size, a pixel
 // outside it, a pixel size that is not positive or a scale that is not a finite number gives the flat normal (0, 0, 1).
 inline BumpVec BumpNormalFromHeightMap(const std::vector<double>& height, int w, int rows, int x, int y, double texelW, double texelH, double heightScale) {
-  if (w < 1 || rows < 1 || height.size() != static_cast<size_t>(w) * static_cast<size_t>(rows) || x < 0 || y < 0 || x >= w || y >= rows) return {};
+  if (height.size() != static_cast<size_t>(w) * static_cast<size_t>(rows) || x < 0 || y < 0 || x >= w || y >= rows) return {};  // (a pixel exists only when the size is positive)
   if (!(texelW > 0.0) || !(texelH > 0.0) || !std::isfinite(texelW) || !std::isfinite(texelH) || !std::isfinite(heightScale)) return {};
   const int x0 = std::max(x - 1, 0), x1 = std::min(x + 1, w - 1), y0 = std::max(y - 1, 0), y1 = std::min(y + 1, rows - 1);
   const double dhdx = x1 > x0 ? (height[static_cast<size_t>(y) * w + x1] - height[static_cast<size_t>(y) * w + x0]) / ((x1 - x0) * texelW) : 0.0;
@@ -90,14 +88,14 @@ inline double TwoSidedDiffuseFactor(const Pt3& n, const Pt3& toLight, const Pt3&
 // ---- Lens ghosts -------------------------------------------------------------------------------------------------------------
 struct GhostPoint { double x = 0.0, y = 0.0; };
 // The ghost offsets used when none are given: three images on the far side of the frame centre from the source (-1.2, -0.7, -0.3 of the way from the centre to the
-// source, mirrored through the centre) and one on the source's own side (0.5).
+// source, mirrored through the centre) and one on the source's own side (0.5). A source at or beyond the frame size is outside, so a frame without size has no ghosts.
 inline std::vector<double> DefaultGhostOffsets() { return {-1.2, -0.7, -0.3, 0.5}; }
 // The ghost images of a bright source at the pixel position (sx, sy) of a w x h frame (continuous coordinates, 0..w by 0..h, the frame centre at (w/2, h/2)):
 // ghost k sits at the centre plus offsets[k] times the vector from the centre to the source, so every ghost lies on the straight line through the centre and the
 // source. A source outside the frame (x or y below 0 or at or beyond the size, or not a number) makes no ghosts.
 inline std::vector<GhostPoint> LensGhostPositions(double sx, double sy, int w, int h, const std::vector<double>& offsets) {
   std::vector<GhostPoint> out;
-  if (w < 1 || h < 1 || !(sx >= 0.0) || !(sy >= 0.0) || !(sx < w) || !(sy < h)) return out;
+  if (!(sx >= 0.0) || !(sy >= 0.0) || !(sx < w) || !(sy < h)) return out;  // (a frame without size has no pixel that the source could be in)
   const double cx = 0.5 * w, cy = 0.5 * h;
   for (double t : offsets) out.push_back({cx + t * (sx - cx), cy + t * (sy - cy)});
   return out;
@@ -134,8 +132,8 @@ inline Pt3 CloudLayerDirection(double x, double y, double altitude, double camX 
 }
 // The angle (radians) between the directions to two points of the layer, as seen from the camera.
 inline double CloudAngularSeparation(double x1, double y1, double x2, double y2, double altitude, double camX = 0.0, double camY = 0.0) {
+  if (!(altitude > 0.0) || !std::isfinite(altitude)) return 0.0;
   const Pt3 a = CloudLayerDirection(x1, y1, altitude, camX, camY), b = CloudLayerDirection(x2, y2, altitude, camX, camY);
-  if (Norm(a) == 0.0 || Norm(b) == 0.0) return 0.0;
   return std::acos(std::min(1.0, std::max(-1.0, Dot(a, b))));
 }
 
