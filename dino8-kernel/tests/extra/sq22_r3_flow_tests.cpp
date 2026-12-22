@@ -138,4 +138,55 @@ D8_EXTRA_TEST(Sq22R3DashPatternSeveralCurvesInABranchGetSubBranches) {
   });
 }
 
+// D8-GH-CURVE-0037 Dash Pattern, the seam. A closed square (0,0) (4,0) (4,4) (0,4), perimeter 16, pattern [2] (dash 2, gap 2). Without a seam the dashes start at the start of the curve:
+//   arc lengths [0,2] [4,6] [8,10] [12,14] from (0,0): (0,0)->(2,0), (4,0)->(4,2), (4,4)->(2,4), (0,4)->(0,2).
+// With the seam at the corner (4,0) (the parameter a quarter of the way through the domain: each side is a quarter of the perimeter and of the parameter range alike) the first dash begins there and the pattern runs on
+// in the direction of the curve: (4,0)->(4,2), (4,4)->(2,4), (0,4)->(0,2), (0,0)->(2,0). A seam on an open curve, and a seam outside the domain of a closed one, are flagged with no dashes.
+// The palette entry: inputs Curve, Pattern (required) and Seam (optional), output Dashes.
+D8_EXTRA_TEST(Sq22R3DashPatternStartsAtTheSeamOfAClosedCurve) {
+  namespace bl = dino8::flow::bl;
+  const NodeDef* def = Palette("Dash Pattern");
+  Chk(def && def->inputs.size() == 3 && def->inputs[0].name == "Curve" && !def->inputs[0].optional && def->inputs[1].name == "Pattern" && !def->inputs[1].optional && def->inputs[2].name == "Seam" && def->inputs[2].optional &&
+          def->outputs.size() == 1 && def->outputs[0].name == "Dashes",
+      "Dash Pattern: Curve and Pattern are required, Seam is optional, the output is Dashes");
+  const Value sq = Value::Curve(bl::PolyCurve({Point3d(0, 0, 0), Point3d(4, 0, 0), Point3d(4, 4, 0), Point3d(0, 4, 0)}, true));
+  const dino8::kernel::Interval dm = sq.curve->Domain();
+  struct Seg {
+    double ax, ay, bx, by;
+  };
+  auto check = [&](bool with_seam, double seam, const std::vector<Seg>& want, const std::string& what) {
+    Rig r("Dash Pattern");
+    r.Feed(0, L({sq}));
+    r.FeedNums(1, {2.0});
+    if (with_seam) r.FeedNums(2, {seam});
+    BothWays(r, what, [&](Rig& x, const std::string& w) {
+      const std::vector<Value> d = x.Items(0);
+      bool ok = x.node->error.empty() && d.size() == want.size();
+      for (size_t i = 0; ok && i < d.size(); ++i) {
+        if (d[i].kind != Kind::Curve || !d[i].curve) { ok = false; break; }
+        const Point3d a = d[i].curve->PointAt(d[i].curve->Domain().min), b = d[i].curve->PointAt(d[i].curve->Domain().max);
+        ok = Near(a.x, want[i].ax, 1e-9) && Near(a.y, want[i].ay, 1e-9) && Near(b.x, want[i].bx, 1e-9) && Near(b.y, want[i].by, 1e-9);
+      }
+      Chk(ok, w + ": the four dashes start and end where they should (got " + std::to_string(d.size()) + " dashes, error '" + x.node->error + "')");
+    });
+  };
+  check(false, 0, {{0, 0, 2, 0}, {4, 0, 4, 2}, {4, 4, 2, 4}, {0, 4, 0, 2}}, "no seam");
+  check(true, dm.min + 0.25 * (dm.max - dm.min), {{4, 0, 4, 2}, {4, 4, 2, 4}, {0, 4, 0, 2}, {0, 0, 2, 0}}, "seam at the corner (4,0)");
+  check(true, dm.min, {{0, 0, 2, 0}, {4, 0, 4, 2}, {4, 4, 2, 4}, {0, 4, 0, 2}}, "seam at the start of the domain");
+  {
+    Rig r("Dash Pattern");
+    r.Feed(0, L({sq}));
+    r.FeedNums(1, {2.0});
+    r.FeedNums(2, {dm.max + 1.0});
+    r.Solve();
+    Chk(!r.node->error.empty() && r.Out(0).ItemCount() == 0, "a seam beyond the domain is flagged with no dashes");
+    Rig o("Dash Pattern");
+    o.Feed(0, L({Value::Curve(bl::PolyCurve({Point3d(0, 0, 0), Point3d(4, 0, 0)}, false))}));
+    o.FeedNums(1, {2.0});
+    o.FeedNums(2, {0.5});
+    o.Solve();
+    Chk(!o.node->error.empty() && o.Out(0).ItemCount() == 0, "a seam on an open curve is flagged with no dashes");
+  }
+}
+
 #endif  // DINO8_TEST_HAS_FLOW_ENGINE
