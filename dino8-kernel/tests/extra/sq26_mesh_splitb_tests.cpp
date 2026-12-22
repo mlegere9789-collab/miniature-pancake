@@ -81,6 +81,21 @@ FaceMesh Jitter(const FaceMesh& in, double amount, Lcg* rng) {
   return out;
 }
 
+// Rotation by 0.7 rad about the axis (1,2,3)/sqrt14 (or its transpose, the way back): a plane whose normal has all three components.
+FaceMesh RotateTilted(const FaceMesh& in, bool back) {
+  const double ka = 1.0 / std::sqrt(14.0), kb = 2.0 / std::sqrt(14.0), kc = 3.0 / std::sqrt(14.0), cs = std::cos(0.7), sn = std::sin(0.7);
+  const double rot[3][3] = {{cs + ka * ka * (1 - cs), ka * kb * (1 - cs) - kc * sn, ka * kc * (1 - cs) + kb * sn},
+                            {kb * ka * (1 - cs) + kc * sn, cs + kb * kb * (1 - cs), kb * kc * (1 - cs) - ka * sn},
+                            {kc * ka * (1 - cs) - kb * sn, kc * kb * (1 - cs) + ka * sn, cs + kc * kc * (1 - cs)}};
+  FaceMesh out = in;
+  for (Point3d& v : out.vertices) {
+    const double x = v.x, y = v.y, z = v.z;
+    if (!back) v = Point3d(rot[0][0] * x + rot[0][1] * y + rot[0][2] * z, rot[1][0] * x + rot[1][1] * y + rot[1][2] * z, rot[2][0] * x + rot[2][1] * y + rot[2][2] * z);
+    else v = Point3d(rot[0][0] * x + rot[1][0] * y + rot[2][0] * z, rot[0][1] * x + rot[1][1] * y + rot[2][1] * z, rot[0][2] * x + rot[1][2] * y + rot[2][2] * z);
+  }
+  return out;
+}
+
 // D8-GH-SPLITB-1701: relaxing a noisy sphere.
 // Mesh: unit icosphere of level 3 (642 vertices, 1280 triangles), every vertex then moved by a random vector of length at most 5 percent of the radius (0.05).
 // Smoothing: umbrella Laplacian with lambda 1/4, 10 iterations. The oracle is a separate Jacobi reference in this file (each vertex goes lambda of the way to the mean of
@@ -386,6 +401,21 @@ D8_EXTRA_TEST(Sq26MeshOffsetOpeningsFollowTheRequestedDistanceAndSineScalesFollo
       bool ok = NearPt(g.vertices[4], 4 * ratio, 0, 0, t) && NearPt(g.vertices[5], 0, 2 * ratio, 0, t) && NearPt(g.vertices[6], -4 * ratio, 0, 0, t) && NearPt(g.vertices[7], 0, -2 * ratio, 0, t);
       d8test::Check(ok && Near(Shoelace(g, g.faces[4]), 16 * ratio * ratio, 1e-11), "rhombus (diagonals 8 and 4): offsets 0.2, 0.5, 0.85 give the similar inner rhombus with ratio (rho - d) / rho, rho = 4 / sqrt 5");
     }
+    // the same pentagon and rhombus in a plane with all three normal components (rotated, framed, rotated back): the corners must be those of the flat case
+    {
+      const FaceMesh pent_flat = PictureFrame(m, {d}, true);
+      const FaceMesh pent_tilt = RotateTilted(PictureFrame(RotateTilted(m, false), {d}, true), true);
+      bool same = pent_flat.vertices.size() == pent_tilt.vertices.size() && pent_flat.faces == pent_tilt.faces;
+      for (size_t i = 0; same && i < pent_flat.vertices.size(); ++i) same = NearPt(pent_tilt.vertices[i], pent_flat.vertices[i].x, pent_flat.vertices[i].y, pent_flat.vertices[i].z, 1e-11);
+      d8test::Check(same, "the regular pentagon framed in a tilted plane gives the flat result after rotating back");
+      for (const double w : {0.2, 0.85}) {
+        const FaceMesh flat = PictureFrame(r, {w}, true);
+        const FaceMesh tilt = RotateTilted(PictureFrame(RotateTilted(r, false), {w}, true), true);
+        bool ok = flat.vertices.size() == tilt.vertices.size();
+        for (size_t i = 0; ok && i < flat.vertices.size(); ++i) ok = NearPt(tilt.vertices[i], flat.vertices[i].x, flat.vertices[i].y, flat.vertices[i].z, 1e-11);
+        d8test::Check(ok, "the rhombus framed in a tilted plane gives the flat result after rotating back (offsets 0.2 and 0.85)");
+      }
+    }
     d8test::Check(!Throws<std::invalid_argument>([&] { PictureFrame(r, {rr - 0.01}, true); }) && Throws<std::invalid_argument>([&] { PictureFrame(r, {rr + 0.01}, true); }), "rhombus: an offset just below the inradius is accepted, one just above it (the inner rhombus would turn over) is refused");
     // tilted copy of the rhombus: x -> (x, y, x/2): lengths along x scale by sqrt(5)/2 so the distances in the plane change; check the closed form with the stretched geometry:
     // the plane is z = x/2, the in-plane coordinate along the old x axis is s = x sqrt(5)/2.
@@ -563,8 +593,14 @@ D8_EXTRA_TEST(Sq26MeshHexagonalCellFramesStayInsideTheirCellAndNeverOverlap) {
     }
     return true;
   };
+  // The patch is also tried tilted: rotated by 0.7 rad about the axis (1,2,3)/sqrt14 (a plane whose normal has all three components), the frames made, then rotated back with the
+  // transpose; the same checks must hold on the result, so the frame construction cannot depend on the patch lying in the plane z = 0.
+  const FaceMesh tilted = RotateTilted(m, false);
+  d8test::Check(std::fabs(tilted.vertices[0].z) > 0.05 && std::fabs(tilted.vertices[5].z) > 0.1 && Near(SpaceArea(tilted), 7 * 3 * s3 / 2, 1e-12), "the tilted patch lies in a plane that is not z = 0 and has the same area");
+  for (int placement = 0; placement < 2; ++placement)
   for (const double d : {0.1, 0.3}) {
-    const FaceMesh f = PictureFrame(m, {d}, true);
+    const FaceMesh& base = placement == 0 ? m : tilted;
+    const FaceMesh f = placement == 0 ? PictureFrame(base, {d}, true) : RotateTilted(PictureFrame(base, {d}, true), true);
     d8test::Check(f.vertices.size() == 24 + 42 && f.faces.size() == 7 * 7, "seven hexagon cells: 24 + 7 x 6 vertices, 7 x (6 ring quads + inner face)");
     const double apothem = s3 / 2 - d;
     const double rin = 1 - 2 * d / s3;
@@ -591,7 +627,7 @@ D8_EXTRA_TEST(Sq26MeshHexagonalCellFramesStayInsideTheirCellAndNeverOverlap) {
       structure = structure && f.faces[7 * c + 6] == std::vector<int>({24 + 6 * c, 25 + 6 * c, 26 + 6 * c, 27 + 6 * c, 28 + 6 * c, 29 + 6 * c});
     }
     d8test::Check(structure, "faces: per cell six ring quads (outer i, outer i + 1, inner i + 1, inner i) and the inner hexagon, on the shared outer ids and the appended inner ids");
-    const FaceMesh ring_only = PictureFrame(m, {d}, false);
+    const FaceMesh ring_only = PictureFrame(base, {d}, false);
     d8test::Check(ring_only.faces.size() == 42 && ring_only.vertices.size() == f.vertices.size() && ring_only.faces[6] == f.faces[7], "without the inner faces only the 7 x 6 ring quads remain");
     d8test::Check(corners, "each inner hexagon has its corners on the cell's corner rays at radius 1 - 2 d / sqrt3");
     d8test::Check(inner_area && ring_area, "each inner hexagon has area 2 sqrt3 apothem^2 and each ring the rest of its cell");
@@ -634,6 +670,21 @@ D8_EXTRA_TEST(Sq26MeshHexagonalCellFramesStayInsideTheirCellAndNeverOverlap) {
     d8test::Check(Throws<std::invalid_argument>([&] { PictureFrame(m, {0.1, 0.1, 0.1, 0.1, 0.1, 0.1, s3 / 2}, true); }) && Throws<std::invalid_argument>([&] { PictureFrame(m, {0.1, 0.1, 0.1, 0.1, 0.1, 0.1, -0.1}, true); }) &&
                       Throws<std::invalid_argument>([&] { PictureFrame(m, {0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.0}, true); }) && !Throws<std::invalid_argument>([&] { PictureFrame(m, {0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.8}, true); }),
                   "an offset equal to the apothem, negative or zero on one hexagon is refused, 0.8 (just inside the apothem 0.866) is accepted");
+    d8test::Check(RefusesBrokenFaces(m, [](const FaceMesh& g) { PictureFrame(g, {0.1}, true); }), "a face with two corners, a corner id equal to the vertex count or -1, or a repeated corner is refused");
+    FaceMesh flat;
+    flat.vertices = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(2, 0, 0)};
+    flat.faces = {{0, 1, 2}};
+    FaceMesh dup;
+    dup.vertices = {Point3d(0, 0, 0), Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(1, 1, 0), Point3d(0, 1, 0)};
+    dup.faces = {{0, 1, 2, 3, 4}};
+    d8test::Check(Throws<std::invalid_argument>([&] { PictureFrame(flat, {0.1}, true); }) && Throws<std::invalid_argument>([&] { PictureFrame(dup, {0.1}, true); }), "a face without area and a face with a zero-length edge are refused");
+    // a trapezoid (2.5,0), (3.5,0), (6,3), (0,3) whose short first edge turns over first: the offset lines of its two slanted sides meet below its bottom edge when the width is
+    // 1 / (2 cot(a / 2)) = 1.065 (a = 129.8 degrees, cot 0.4693), while the top (6 - 2 w 2.13) and the slanted edges survive up to 1.41 and 1.50.
+    FaceMesh trap;
+    trap.vertices = {Point3d(2.5, 0, 0), Point3d(3.5, 0, 0), Point3d(6, 3, 0), Point3d(0, 3, 0)};
+    trap.faces = {{0, 1, 2, 3}};
+    d8test::Check(!Throws<std::invalid_argument>([&] { PictureFrame(trap, {1.0}, true); }) && Throws<std::invalid_argument>([&] { PictureFrame(trap, {1.2}, true); }) && Throws<std::invalid_argument>([&] { PictureFrame(trap, {1.3}, true); }),
+                  "a trapezoid whose first edge is the short one: width 1.0 is accepted, 1.2 and 1.3 (the first inner edge reversed, the others not) are refused");
   }
 }
 }  // namespace
