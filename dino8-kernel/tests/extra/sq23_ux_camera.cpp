@@ -88,6 +88,16 @@ D8_EXTRA_TEST(Sq23UxResetTargetOfAPerspectiveView) {
   bad.eye = Point3d(4, 2, 9);   // straight above the target: the view runs along the up direction
   const bool along = !ResetViewTarget(bad, Point3d(4, 2, 1));
   d8test::Check(f0 && f180 && same_pt && no_up && along, "invalid cameras (fov 0, fov 180, eye on target, zero up, up along the view) are refused");
+  // A close view (eye 0.5 from the target, a camera need not be far away) is valid: eye (0.3, 0.4, 0), target (0.1, 0.1, 0.0) reset to the origin leaves the eye 0.5 from it.
+  ViewCamera close = a;
+  close.eye = Point3d(0.3, 0.4, 0.0);
+  close.target = Point3d(0.1, 0.1, 0.0);
+  const auto rc = ResetViewTarget(close);
+  d8test::Check(rc && Near(rc->target, 0, 0, 0) && Near(rc->eye, 0.3, 0.4, 0.0) && std::fabs(Dist(rc->eye, rc->target) - 0.5) < 1e-12, "a view whose eye is 0.5 from the new target (closer than 1) is valid");
+  // The up direction need not be a unit vector: (0, 0, 3) is still along a view that runs straight down, so that point is refused, and a slanted view is fine.
+  ViewCamera tall = a;
+  tall.up = Vector3d(0, 0, 3);
+  d8test::Check(!ResetViewTarget(tall, Point3d(10, 10, -5)) && !ResetViewTarget(tall, Point3d(10, 10, 50)) && ResetViewTarget(tall, Point3d(0, 0, 0)) && ResetViewTarget(tall, Point3d(10, 11, 5)), "with up (0, 0, 3) a point straight below or above the eye is still refused and a slanted view is accepted");
 }
 
 D8_EXTRA_TEST(Sq23UxZoomViewByAFactor) {
@@ -128,6 +138,23 @@ D8_EXTRA_TEST(Sq23UxZoomViewByAFactor) {
   ViewCamera bad_o = o;
   bad_o.ortho_half_height = 0.0;
   d8test::Check(!ZoomView(bad, 2.0) && !ZoomView(bad_o, 2.0), "an invalid camera (fov 200, orthographic half height 0) is refused");
+  // A view 0.5 from the target is valid (eye (0.3, 0.4, 0) over target (0, 0, 0)): zoom 2 puts the eye at (0.15, 0.2, 0). A tall up direction (0, 0, 3) on a view that
+  // runs straight down is along the view and refused; a slanted view with that up direction is fine.
+  ViewCamera close = a;
+  close.eye = Point3d(0.3, 0.4, 0.0);
+  close.target = Point3d(0, 0, 0);
+  const auto zc = ZoomView(close, 2.0);
+  ViewCamera tall = a;
+  tall.up = Vector3d(0, 0, 3);
+  ViewCamera down = tall;
+  down.eye = Point3d(4, 2, 9);
+  d8test::Check(zc && Near(zc->eye, 0.15, 0.2, 0.0) && ZoomView(tall, 2.0) && !ZoomView(down, 2.0), "a view 0.5 from the target zooms to (0.15, 0.2, 0); with up (0, 0, 3) a slanted view is fine and a view straight above the target is refused");
+  // Orthographic with an infinite or NaN half height is not valid.
+  ViewCamera inf_o = o;
+  inf_o.ortho_half_height = INFINITY;
+  ViewCamera nan_o = o;
+  nan_o.ortho_half_height = std::nan("");
+  d8test::Check(!ZoomView(inf_o, 2.0) && !ZoomView(nan_o, 2.0) && ZoomView(o, 2.0), "an orthographic half height that is infinite or NaN is refused (the finite one is fine)");
 }
 
 D8_EXTRA_TEST(Sq23UxViewLockToTheActiveObject) {
@@ -223,6 +250,14 @@ D8_EXTRA_TEST(Sq23UxZoomToSelectionWithAMargin) {
   ViewCamera bad = v;
   bad.fov_degrees = 0.0;
   d8test::Check(!FrameSelection(bad, one, 0.1), "an invalid camera is refused");
+  ViewCamera tall = v;
+  tall.up = Vector3d(0, 0, 3);
+  ViewCamera down = tall;
+  down.eye = Point3d(0, 0, 9);
+  ViewCamera close = v;
+  close.eye = Point3d(0, -0.5, 0);
+  const auto fc = FrameSelection(close, one, 0.1);
+  d8test::Check(FrameSelection(tall, one, 0.1) && !FrameSelection(down, one, 0.1) && fc && Near(fc->eye, 1, 1 - 2.2 * r1, 1, 1e-12), "a tall up direction is fine on a slanted view and refused on a view straight above the target; a view 0.5 from its old target is framed like any other");
   // A flat box (zero thickness) still has a radius.
   const std::vector<Box3> flat{{0, 0, 0, 4, 3, 0}};
   const auto fl = FrameSelection(v, flat, 0.0);
