@@ -18,7 +18,7 @@ PortDef In(std::string name, Kind k, Access acc = Access::Item, Value def = Valu
   PortDef p; p.name = name; p.nick = name; p.kind = k; p.access = acc; p.def = std::move(def); p.optional = optional; return p;
 }
 PortDef Out(std::string name, Kind k) { PortDef p; p.name = name; p.nick = name; p.kind = k; return p; }
-
+double NumOrNaN(const EvalContext& c, int i) { double v = std::nan(""); return c.In(i).AsNumber(v) ? v : std::nan(""); }
 // The brep with only face `fi` of `b` (a one-face brep with the face's own edges and vertices).
 bool FaceBrep(const kernel::Brep& b, int fi, kernel::Brep& out) {
   std::unique_ptr<ON_Brep> one(b.raw().DuplicateFace(fi, true));
@@ -142,11 +142,11 @@ void RegisterSq26FlowNodes2() {
     d.outputs = {Out("Ellipse", Kind::Curve)};
     d.eval = [](EvalContext& c) {
       Plane pl;
-      double rx = 0, ry = 0;
+      const double rx = NumOrNaN(c, 1), ry = NumOrNaN(c, 2);
       kernel::NurbsCurve k;
       if (!c.In(0).AsPlane(pl) || !std::isfinite(pl.origin.x + pl.origin.y + pl.origin.z + pl.x.x + pl.x.y + pl.x.z + pl.y.x + pl.y.y + pl.y.z)) { c.Fail("The plane must be a finite plane"); return; }
-      if (!c.In(1).AsNumber(rx) || !(rx > 0) || !std::isfinite(rx)) { c.Fail("X Radius must be a positive finite number"); return; }
-      if (!c.In(2).AsNumber(ry) || !(ry > 0) || !std::isfinite(ry)) { c.Fail("Y Radius must be a positive finite number"); return; }
+      if (!(rx > 0) || !std::isfinite(rx)) { c.Fail("X Radius must be a positive finite number"); return; }
+      if (!(ry > 0) || !std::isfinite(ry)) { c.Fail("Y Radius must be a positive finite number"); return; }
       if (!EllipseCurve(pl, rx, ry, k)) { c.Fail("The ellipse could not be built"); return; }
       c.Out(0, Value::Curve(std::move(k)));
     };
@@ -160,13 +160,13 @@ void RegisterSq26FlowNodes2() {
     d.outputs = {Out("Ellipse", Kind::Curve)};
     d.eval = [](EvalContext& c) {
       Point3d o;
-      double rx = 0, ry = 0;
+      const double rx = NumOrNaN(c, 1), ry = NumOrNaN(c, 2);
       Plane pl;
       kernel::NurbsCurve k;
       if (!c.In(0).AsPoint(o) || !std::isfinite(o.x + o.y + o.z)) { c.Fail("The origin must be a finite point"); return; }
       pl.origin = o;
-      if (!c.In(1).AsNumber(rx) || !(rx > 0) || !std::isfinite(rx)) { c.Fail("X Radius must be a positive finite number"); return; }
-      if (!c.In(2).AsNumber(ry) || !(ry > 0) || !std::isfinite(ry)) { c.Fail("Y Radius must be a positive finite number"); return; }
+      if (!(rx > 0) || !std::isfinite(rx)) { c.Fail("X Radius must be a positive finite number"); return; }
+      if (!(ry > 0) || !std::isfinite(ry)) { c.Fail("Y Radius must be a positive finite number"); return; }
       if (!EllipseCurve(pl, rx, ry, k)) { c.Fail("The ellipse could not be built"); return; }
       c.Out(0, Value::Curve(std::move(k)));
     };
