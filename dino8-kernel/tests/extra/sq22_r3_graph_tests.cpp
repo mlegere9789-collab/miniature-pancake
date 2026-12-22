@@ -1,0 +1,103 @@
+// SQ22 r3 test repair for the node-graph rows D8-BLENDER-NODE-0059 (Delete with Reconnect) and D8-BLENDER-NODE-0130 (Mute a link).
+//
+// NODE-0059. Which wire is joined past a deleted node D? By the row: the wire that ran through D is joined past it. D's output feeds a target input; the wire that carried that kind of data into D is the one to join.
+//  (a) Move has the inputs Geometry (kind Any) and Motion (kind Vector) and the output Geometry (kind Any). The point P feeds Geometry, the vector V feeds Motion, wired in that order, and Move feeds the Vector Length node Q.
+//      The data that runs through Move is the geometry, so deleting Move must join P (not V) to Q. (A point may feed a vector input, so a wrong choice would also be wired up, and Q would then read V.)
+//      Q's value: P = (3,4,0) read as a vector has length 5; V = (1,2,2) has length 3.
+//  (b) Concatenate has the inputs Format (Text), A, B, C (all kind Any) and the output Result (Text): none of its wired inputs has the kind of its output, so the join falls back to the first wire whose source can feed the
+//      target: A is fed by a point (a point cannot feed a number input), B by a number slider (3), the target is Square (a number input). Deleting Concatenate joins the slider to Square (3^2 = 9),
+//      although the point wire came first.
+//  (c) With only the slider wired to B the same join is made (9).
+//
+// NODE-0130. Muting a link is an edit of the document: the graph is marked modified and its revision counter goes up; a refused mute (no link, already muted) changes neither.
+#ifdef DINO8_TEST_HAS_FLOW_ENGINE
+
+#include <cmath>
+#include <string>
+#include <vector>
+
+#include "sq6_nodes_support.h"
+
+namespace {
+using namespace sq6n;
+
+Node* AddNode22(Graph& g, const char* type, float x, float y) {
+  Node* n = g.Add(type, x, y);
+  Chk(n != nullptr, std::string("the palette has ") + type);
+  return n;
+}
+double Result22(const Graph& g, NodeId id, int port = 0) {
+  const Node* n = g.Find(id);
+  if (!n || n->outputs.size() <= static_cast<size_t>(port)) return std::nan("");
+  const Value* v = n->outputs[static_cast<size_t>(port)].data.First();
+  double x = 0;
+  return v && v->AsNumber(x) ? x : std::nan("");
+}
+}  // namespace
+
+D8_EXTRA_TEST(Sq22R3DeleteReconnectJoinsTheWireOfTheKindThatLeavesTheNode) {
+  {
+    Graph g;
+    Node* p = AddNode22(g, "Construct Point", 0, 0);
+    p->inputs[0].user_value = N(3); p->inputs[0].has_user_value = true;
+    p->inputs[1].user_value = N(4); p->inputs[1].has_user_value = true;
+    Node* v = AddNode22(g, "Vector XYZ", 0, 100);
+    v->inputs[0].user_value = N(1); v->inputs[0].has_user_value = true;
+    v->inputs[1].user_value = N(2); v->inputs[1].has_user_value = true;
+    v->inputs[2].user_value = N(2); v->inputs[2].has_user_value = true;
+    Node* m = AddNode22(g, "Move", 150, 0);
+    Node* q = AddNode22(g, "Vector Length", 300, 0);
+    Chk(g.Connect(p->id, 0, m->id, 0) && g.Connect(v->id, 0, m->id, 1) && g.Connect(m->id, 0, q->id, 0), "P -> Move.Geometry, V -> Move.Motion, Move -> Q are wired (in that order)");
+    const NodeId pid = p->id, vid = v->id, mid = m->id, qid = q->id;
+    std::string err;
+    Chk(g.DeleteReconnect(mid, err), "Delete with Reconnect succeeds: " + err);
+    const Wire* w = g.WireInto(qid, 0);
+    Chk(w && w->from == pid && w->from_port == 0, "Q is fed by P, the geometry that ran through Move");
+    Chk(g.Wires().size() == 1, "only the joined wire remains (the motion wire went with Move)");
+    g.Solve(nullptr);
+    Chk(Near(Result22(g, qid), 5.0, 1e-12), "Q reads the point (3,4,0): length 5 (not V with length 3)");
+    Chk(g.Find(vid) != nullptr && g.Find(pid) != nullptr, "the two sources are still there");
+  }
+  for (int variant = 0; variant < 2; ++variant) {
+    Graph g;
+    Node* pt = AddNode22(g, "Construct Point", 0, 0);
+    Node* sl = AddNode22(g, "Number Slider", 0, 100);
+    sl->slider_value = 3;
+    Node* cc = AddNode22(g, "Concatenate", 150, 0);
+    Node* sq = AddNode22(g, "Square", 300, 0);
+    bool wired = true;
+    if (variant == 0) wired = g.Connect(pt->id, 0, cc->id, 1);
+    wired = wired && g.Connect(sl->id, 0, cc->id, 2) && g.Connect(cc->id, 0, sq->id, 0);
+    Chk(wired, variant == 0 ? "point -> A, slider -> B, Concatenate -> Square are wired" : "slider -> B, Concatenate -> Square are wired");
+    const NodeId slid = sl->id, sqid = sq->id, ccid = cc->id;
+    std::string err;
+    Chk(g.DeleteReconnect(ccid, err), "Delete with Reconnect succeeds on Concatenate: " + err);
+    const Wire* w = g.WireInto(sqid, 0);
+    Chk(w && w->from == slid && w->from_port == 0, "Square is fed by the slider (the wire that can feed a number input), not left open and not fed by the point");
+    g.Solve(nullptr);
+    Chk(Near(Result22(g, sqid), 9.0, 1e-12), "Square of the slider 3 is 9");
+    Chk(g.Undo() && g.Find(ccid) != nullptr, "one undo step brings Concatenate back");
+  }
+}
+
+D8_EXTRA_TEST(Sq22R3MuteLinkMarksTheGraphModifiedOnlyWhenItChangesSomething) {
+  Graph g;
+  Node* s = AddNode22(g, "Number Slider", 0, 0);
+  s->slider_value = 3.5;
+  Node* p = AddNode22(g, "Addition", 200, 0);
+  Chk(g.Connect(s->id, 0, p->id, 0), "S -> P.A is linked");
+  const NodeId pid = p->id;
+  g.ClearModified();
+  const std::uint64_t r0 = g.Revision();
+  std::string err;
+  Chk(!g.SetLinkMuted(pid, 1, true, err) && !g.Modified() && g.Revision() == r0, "a mute of an input with no link is refused and leaves the graph unmodified");
+  Chk(!g.SetLinkMuted(pid, 0, false, err) && !g.Modified() && g.Revision() == r0, "unmuting an active link is refused and leaves the graph unmodified");
+  Chk(g.SetLinkMuted(pid, 0, true, err), "muting the link succeeds");
+  Chk(g.Modified() && g.Revision() > r0, "muting marks the graph modified and advances its revision");
+  g.ClearModified();
+  const std::uint64_t r1 = g.Revision();
+  Chk(!g.SetLinkMuted(pid, 0, true, err) && !g.Modified() && g.Revision() == r1, "muting a muted link is refused and leaves the graph unmodified");
+  Chk(g.SetLinkMuted(pid, 0, false, err) && g.Modified() && g.Revision() > r1, "unmuting marks the graph modified again");
+}
+
+#endif  // DINO8_TEST_HAS_FLOW_ENGINE
