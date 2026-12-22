@@ -108,9 +108,14 @@ D8_EXTRA_TEST(Sq21BeamEndExtensionMovesOnlyTheEndAlongTheAxis) {
   d8test::Check(r.start.x == 0.0 && r.start.y == 0.0 && r.start.z == 0.0, "the start does not move");
   BeamEnds v = ExtendBeamEnd({1, 1, 1}, {1, 1, 6}, 2.0);
   d8test::Check(v.ok && Near(v.end.x, 1.0) && Near(v.end.y, 1.0) && Near(v.end.z, 8.0) && Near(v.length, 7.0), "vertical beam extended by 2 ends at z = 8");
+  d8test::Check(v.start.x == 1.0 && v.start.y == 1.0 && v.start.z == 1.0, "the start of the vertical beam stays at (1,1,1)");
+  BeamEnds sh = ExtendBeamEnd(o, {0.3, 0.4, 0}, 0.25), un = ExtendBeamEnd(o, {0.6, 0.8, 0}, 1.0);
+  d8test::Check(sh.ok && Near(sh.length, 0.75) && Near(sh.end.x, 0.45) && Near(sh.end.y, 0.6), "a beam of 0.5 m extended by 0.25: end (0.45, 0.6), length 0.75");
+  d8test::Check(un.ok && Near(un.length, 2.0) && Near(un.end.x, 1.2) && Near(un.end.y, 1.6), "a beam of exactly 1 m extended by 1: end (1.2, 1.6)");
   BeamEnds s = ExtendBeamEnd(o, e, -1.5);
   d8test::Check(s.ok && Near(s.end.x, 2.1) && Near(s.end.y, 2.8) && Near(s.length, 3.5), "a negative extension of -1.5 shortens the beam: end (2.1, 2.8)");
   BeamEnds rev = ExtendBeamEnd(e, o, 5.0);
+  d8test::Check(rev.start.x == 3.0 && rev.start.y == 4.0 && rev.start.z == 0.0, "the start of the reversed beam stays at (3,4,0)");
   d8test::Check(rev.ok && Near(rev.end.x, -3.0) && Near(rev.end.y, -4.0) && Near(rev.length, 10.0), "the beam drawn from (3,4,0) to the origin extends beyond the origin");
   BeamEnds z = ExtendBeamEnd(o, e, 0.0);
   d8test::Check(z.ok && Near(z.end.x, 3.0) && Near(z.end.y, 4.0) && Near(z.length, 5.0), "extension 0 changes nothing");

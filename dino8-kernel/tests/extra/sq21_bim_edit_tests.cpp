@@ -25,6 +25,7 @@ bool PtNear(const Pt2& p, double x, double y, double tol = 1e-12) { return Near(
 // Stories Ground 0, First 3.0, Second 6.2, Roof 9.2 (top, open upwards). Elements: a z 0.5 (Ground), b z 3.2 (First), c z 7.0 (Second), d z 1.0
 // (Ground, not selected). Raise a, b, c by 3: a 3.5, b 6.2, c 10.0; d stays 1.0. Without the option the home stories stay. With it: a -> First
 // (3.0 <= 3.5 < 6.2), b -> Second (6.2 is exactly the elevation of Second: that story), c -> Roof (10.0 >= 9.2); d keeps Ground (not moved).
+// Selection a and c only: b stays. c lowered by 6.8 gives 0.2: Ground (the lowest story).
 // Lower by 4: a -3.5 is below the lowest story: keeps Ground; b -0.8 as well: keeps First; c 3.0 -> First (exactly the elevation of First).
 D8_EXTRA_TEST(Sq21RaiseLowerMovesOnlyTheSelectionAndReassignsTheHomeStory) {
   StoryStack st;
@@ -43,6 +44,10 @@ D8_EXTRA_TEST(Sq21RaiseLowerMovesOnlyTheSelectionAndReassignsTheHomeStory) {
   d8test::Check(Near(r[0].z, 0.5) && Near(r[2].z, 7.0) && r[2].home_story == "Second", "an empty selection moves nothing");
   r = RaiseLower(els, {"zz"}, 5.0, true, st);
   d8test::Check(Near(r[0].z, 0.5) && Near(r[1].z, 3.2) && Near(r[2].z, 7.0) && Near(r[3].z, 1.0), "a selected id that is not an element moves nothing");
+  r = RaiseLower(els, {"a", "c"}, 3.0, true, st);
+  d8test::Check(Near(r[0].z, 3.5) && Near(r[1].z, 3.2) && Near(r[2].z, 10.0) && r[1].home_story == "First" && r[2].home_story == "Roof", "a selection with an unselected element in between (a, c): b stays at 3.2 and First, c is still moved");
+  r = RaiseLower(els, {"c"}, -6.8, true, st);
+  d8test::Check(Near(r[2].z, 0.2) && r[2].home_story == "Ground", "c lowered by 6.8 lands at 0.2 in the lowest story Ground");
   d8test::Check(HomeStoryIndex(st, -0.001) == -1 && HomeStoryIndex(st, 0.0) == 0 && HomeStoryIndex(st, 2.999) == 0 && HomeStoryIndex(st, 3.0) == 1 && HomeStoryIndex(st, 9.2) == 3 && HomeStoryIndex(st, 100.0) == 3, "home story by elevation: boundaries belong to the upper story, the top story is open upwards");
 }
 

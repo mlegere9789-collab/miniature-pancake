@@ -277,7 +277,10 @@ D8_EXTRA_TEST(Sq21EdgeSnapPointsHalvesDivisionsPercentDistance) {
   d.value = 2.5; d.from = EdgeRef::Start;
   std::vector<SnapPt> rv = EdgeSnapPoints(b, a, d);
   d8test::Check(rv.size() == 3 && Near(rv[0].x, 7.5) && Near(rv[1].x, 5.0) && Near(rv[2].x, 2.5), "the order follows the edge direction: 7.5, 5, 2.5");
-  d8test::Check(EdgeSnapPoints(a, a, r).empty() && EdgeSnapPoints(a, a, d).empty(), "an edge of no length: none");
+  EdgeSnapRule hz, dv;
+  hz.kind = EdgeSnapKind::Halves;
+  dv.kind = EdgeSnapKind::Divisions; dv.value = 4;
+  d8test::Check(EdgeSnapPoints(a, a, hz).empty() && EdgeSnapPoints(a, a, dv).empty() && EdgeSnapPoints(a, a, d).empty(), "an edge of no length: none for halves, divisions and distances");
 
   const SnapPt c{0, 0, 0}, e{3, 4, 12};
   EdgeSnapRule h;
