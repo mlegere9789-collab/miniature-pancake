@@ -1,6 +1,7 @@
 {
  "batch_id": "p0-6-harness",
  "branch": "w0-p0-harness",
+ "scope_note": "These 25 credits cover one entity-agnostic group codec (dxf_doc Write and Read), differing only in the listed group codes; they do not claim entity geometry.",
  "rows": [
   {
    "id": "D8-AUTOCAD-DWGFID-0145",
