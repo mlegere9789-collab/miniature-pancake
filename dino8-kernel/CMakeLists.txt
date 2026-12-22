@@ -131,6 +131,7 @@ add_library(dino8_kernel STATIC
   src/bcf.cpp
   src/analysis_export.cpp
   src/csv_table.cpp
+  src/checkout_ledger.cpp
   src/graph_text.cpp
   src/section_library.cpp
   src/geo_crs.cpp

@@ -1,0 +1,521 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq23InteropWindProbesCsv"
+ ],
+ "control": null,
+ "lines": [
+  "csv_table.cpp:134-160"
+ ],
+ "files": [
+  "dino8-kernel/src/csv_table.cpp"
+ ],
+ "commit": "a42f0447b7c4b43bd3203f8e8975f04215c31f32",
+ "seed": "1",
+ "executed_line_count": 16,
+ "candidate_mutants": 31,
+ "baseline": {
+  "extra::Sq23InteropWindProbesCsv": {
+   "seconds": 0.02,
+   "checks_ok": 17,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq23InteropWindProbesCsv"
+   ]
+  }
+ },
+ "mutants_tried": 15,
+ "killed": 14,
+ "survived": 0,
+ "compile_failed": 1,
+ "timeout_killed": 0,
+ "crash_killed": 4,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 138,
+   "function": "dino8::kernel::(anonymous namespace)::Num(double)",
+   "original": "  const auto r = std::to_chars(buf, buf + sizeof buf, v);",
+   "mutated": "  const auto r = std::to_chars(buf, buf - sizeof buf, v);",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq23InteropWindProbesCsv threw an uncaught exception instead of completing (basic_string::_M_create)",
+   "killed_by": "extra::Sq23InteropWindProbesCsv"
+  },
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 139,
+   "function": "dino8::kernel::(anonymous namespace)::Num(double)",
+   "original": "  return std::string(buf, r.ptr);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: wind csv: positions and components read back as the same doubles, in probe order",
+   "killed_by": "extra::Sq23InteropWindProbesCsv"
+  },
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 146,
+   "function": "dino8::kernel::WindProbesToCsv(std::vector<dino8::kernel::WindProbe, std::allocator<dino8::kernel::WindProbe> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "  rows.push_back({\"x\", \"y\", \"z\", \"u\", \"v\", \"w\", \"speed\"});",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: wind csv: the header is x,y,z,u,v,w,speed",
+   "killed_by": "extra::Sq23InteropWindProbesCsv"
+  },
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 147,
+   "function": "dino8::kernel::WindProbesToCsv(std::vector<dino8::kernel::WindProbe, std::allocator<dino8::kernel::WindProbe> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "  for (size_t i = 0; i < probes.size(); ++i) {",
+   "mutated": "  for (size_t i = 1; i < probes.size(); ++i) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: wind csv: one header row and 100 data rows",
+   "killed_by": "extra::Sq23InteropWindProbesCsv"
+  },
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 147,
+   "function": "dino8::kernel::WindProbesToCsv(std::vector<dino8::kernel::WindProbe, std::allocator<dino8::kernel::WindProbe> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "  for (size_t i = 0; i < probes.size(); ++i) {",
+   "mutated": "  for (size_t i = 0; i > probes.size(); ++i) {",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: wind csv: one header row and 100 data rows",
+   "killed_by": "extra::Sq23InteropWindProbesCsv"
+  },
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 149,
+   "function": "dino8::kernel::WindProbesToCsv(std::vector<dino8::kernel::WindProbe, std::allocator<dino8::kernel::WindProbe> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "    if (!std::isfinite(q.x) || !std::isfinite(q.y) || !std::isfinite(q.z) || !std::isfinite(q.u) || !std::isfinite(q.v) || !std::isfinite(q.w)) {",
+   "mutated": "    if (!std::isfinite(q.x) || !std::isfinite(q.y) && !std::isfinite(q.z) || !std::isfinite(q.u) || !std::isfinite(q.v) || !std::isfinite(q.w)) {",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: wind csv: NaN, +inf and -inf in any of x, y, z, u, v, w refuse the export and name probe 1",
+   "killed_by": "extra::Sq23InteropWindProbesCsv"
+  },
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 149,
+   "function": "dino8::kernel::WindProbesToCsv(std::vector<dino8::kernel::WindProbe, std::allocator<dino8::kernel::WindProbe> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "    if (!std::isfinite(q.x) || !std::isfinite(q.y) || !std::isfinite(q.z) || !std::isfinite(q.u) || !std::isfinite(q.v) || !std::isfinite(q.w)) {",
+   "mutated": "    if (!(!std::isfinite(q.x) || !std::isfinite(q.y) || !std::isfinite(q.z) || !std::isfinite(q.u) || !std::isfinite(q.v) || !std::isfinite(q.w))) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: wind csv: 100 probes are written",
+   "killed_by": "extra::Sq23InteropWindProbesCsv"
+  },
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 150,
+   "function": "dino8::kernel::WindProbesToCsv(std::vector<dino8::kernel::WindProbe, std::allocator<dino8::kernel::WindProbe> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "      if (error) *error = \"probe \" + std::to_string(i) + \" has a number that is not finite\";",
+   "mutated": "      if (!(error)) *error = \"probe \" + std::to_string(i) + \" has a number that is not finite\";",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: wind csv: a NaN component refuses the export, names probe 37 and leaves the output alone",
+   "killed_by": "extra::Sq23InteropWindProbesCsv"
+  },
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 151,
+   "function": "dino8::kernel::WindProbesToCsv(std::vector<dino8::kernel::WindProbe, std::allocator<dino8::kernel::WindProbe> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "      return false;",
+   "mutated": "      return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: wind csv: a NaN component refuses the export, names probe 37 and leaves the output alone",
+   "killed_by": "extra::Sq23InteropWindProbesCsv"
+  },
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 153,
+   "function": "dino8::kernel::WindProbesToCsv(std::vector<dino8::kernel::WindProbe, std::allocator<dino8::kernel::WindProbe> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "    const double speed = std::sqrt(q.u * q.u + q.v * q.v + q.w * q.w);",
+   "mutated": "    const double speed = std::sqrt(q.u * q.u + q.v / q.v + q.w * q.w);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: wind csv: speed equals the square root of the sum of squared components within 1e-9 on every row",
+   "killed_by": "extra::Sq23InteropWindProbesCsv"
+  },
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 153,
+   "function": "dino8::kernel::WindProbesToCsv(std::vector<dino8::kernel::WindProbe, std::allocator<dino8::kernel::WindProbe> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "    const double speed = std::sqrt(q.u * q.u + q.v * q.v + q.w * q.w);",
+   "mutated": "    const double speed = std::sqrt(q.u * q.u - q.v * q.v + q.w * q.w);",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: wind csv: speed equals the square root of the sum of squared components within 1e-9 on every row",
+   "killed_by": "extra::Sq23InteropWindProbesCsv"
+  },
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 154,
+   "function": "dino8::kernel::WindProbesToCsv(std::vector<dino8::kernel::WindProbe, std::allocator<dino8::kernel::WindProbe> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "    rows.push_back({Num(q.x), Num(q.y), Num(q.z), Num(q.u), Num(q.v), Num(q.w), Num(speed)});",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: wind csv: one header row and 100 data rows",
+   "killed_by": "extra::Sq23InteropWindProbesCsv"
+  },
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 156,
+   "function": "dino8::kernel::WindProbesToCsv(std::vector<dino8::kernel::WindProbe, std::allocator<dino8::kernel::WindProbe> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "  out = FormatCsv(rows);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: wind csv: records end with CR LF",
+   "killed_by": "extra::Sq23InteropWindProbesCsv"
+  },
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 157,
+   "function": "dino8::kernel::WindProbesToCsv(std::vector<dino8::kernel::WindProbe, std::allocator<dino8::kernel::WindProbe> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: wind csv: 100 probes are written",
+   "killed_by": "extra::Sq23InteropWindProbesCsv"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 150,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "      if (error) *error = \"probe \" - std::to_string(i) + \" has a number that is not finite\";",
+   "message": "../src/dino8-kernel/src/csv_table.cpp:150:36: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [7]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  }
+ ],
+ "by_operator": {
+  "arith": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/csv_table.cpp :: dino8::kernel::(anonymous namespace)::Num(double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/csv_table.cpp :: dino8::kernel::WindProbesToCsv(std::vector<dino8::kernel::WindProbe, std::allocator<dino8::kernel::WindProbe> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)": {
+   "killed": 12,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "seconds": {
+  "wall_total": 92.5,
+  "per_mutant_wall": 6.2,
+  "per_mutant_worker_mean": 6.2,
+  "build_mean": 6.1,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 138,
+   "function": "dino8::kernel::(anonymous namespace)::Num(double)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  const auto r = std::to_chars(buf, buf + sizeof buf, v);",
+   "mutated": "  const auto r = std::to_chars(buf, buf - sizeof buf, v);",
+   "build_seconds": 7.86,
+   "killed_by": "extra::Sq23InteropWindProbesCsv",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq23InteropWindProbesCsv threw an uncaught exception instead of completing (basic_string::_M_create)",
+   "test_seconds": 0.02,
+   "seconds": 7.92
+  },
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 139,
+   "function": "dino8::kernel::(anonymous namespace)::Num(double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return std::string(buf, r.ptr);",
+   "mutated": "  return {};",
+   "build_seconds": 8.71,
+   "killed_by": "extra::Sq23InteropWindProbesCsv",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: wind csv: positions and components read back as the same doubles, in probe order",
+   "test_seconds": 0.03,
+   "seconds": 8.79
+  },
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 146,
+   "function": "dino8::kernel::WindProbesToCsv(std::vector<dino8::kernel::WindProbe, std::allocator<dino8::kernel::WindProbe> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  rows.push_back({\"x\", \"y\", \"z\", \"u\", \"v\", \"w\", \"speed\"});",
+   "mutated": "  ;",
+   "build_seconds": 6.68,
+   "killed_by": "extra::Sq23InteropWindProbesCsv",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: wind csv: the header is x,y,z,u,v,w,speed",
+   "test_seconds": 0.02,
+   "seconds": 6.75
+  },
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 147,
+   "function": "dino8::kernel::WindProbesToCsv(std::vector<dino8::kernel::WindProbe, std::allocator<dino8::kernel::WindProbe> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  for (size_t i = 0; i < probes.size(); ++i) {",
+   "mutated": "  for (size_t i = 1; i < probes.size(); ++i) {",
+   "build_seconds": 7.8,
+   "killed_by": "extra::Sq23InteropWindProbesCsv",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: wind csv: one header row and 100 data rows",
+   "test_seconds": 0.02,
+   "seconds": 7.86
+  },
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 147,
+   "function": "dino8::kernel::WindProbesToCsv(std::vector<dino8::kernel::WindProbe, std::allocator<dino8::kernel::WindProbe> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  for (size_t i = 0; i < probes.size(); ++i) {",
+   "mutated": "  for (size_t i = 0; i > probes.size(); ++i) {",
+   "build_seconds": 7.52,
+   "killed_by": "extra::Sq23InteropWindProbesCsv",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: wind csv: one header row and 100 data rows",
+   "test_seconds": 0.02,
+   "seconds": 7.58
+  },
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 149,
+   "function": "dino8::kernel::WindProbesToCsv(std::vector<dino8::kernel::WindProbe, std::allocator<dino8::kernel::WindProbe> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "    if (!std::isfinite(q.x) || !std::isfinite(q.y) || !std::isfinite(q.z) || !std::isfinite(q.u) || !std::isfinite(q.v) || !std::isfinite(q.w)) {",
+   "mutated": "    if (!std::isfinite(q.x) || !std::isfinite(q.y) && !std::isfinite(q.z) || !std::isfinite(q.u) || !std::isfinite(q.v) || !std::isfinite(q.w)) {",
+   "build_seconds": 6.93,
+   "killed_by": "extra::Sq23InteropWindProbesCsv",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: wind csv: NaN, +inf and -inf in any of x, y, z, u, v, w refuse the export and name probe 1",
+   "test_seconds": 0.01,
+   "seconds": 6.98
+  },
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 149,
+   "function": "dino8::kernel::WindProbesToCsv(std::vector<dino8::kernel::WindProbe, std::allocator<dino8::kernel::WindProbe> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (!std::isfinite(q.x) || !std::isfinite(q.y) || !std::isfinite(q.z) || !std::isfinite(q.u) || !std::isfinite(q.v) || !std::isfinite(q.w)) {",
+   "mutated": "    if (!(!std::isfinite(q.x) || !std::isfinite(q.y) || !std::isfinite(q.z) || !std::isfinite(q.u) || !std::isfinite(q.v) || !std::isfinite(q.w))) {",
+   "build_seconds": 6.03,
+   "killed_by": "extra::Sq23InteropWindProbesCsv",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: wind csv: 100 probes are written",
+   "test_seconds": 0.01,
+   "seconds": 6.07
+  },
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 150,
+   "function": "dino8::kernel::WindProbesToCsv(std::vector<dino8::kernel::WindProbe, std::allocator<dino8::kernel::WindProbe> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (error) *error = \"probe \" + std::to_string(i) + \" has a number that is not finite\";",
+   "mutated": "      if (!(error)) *error = \"probe \" + std::to_string(i) + \" has a number that is not finite\";",
+   "build_seconds": 6.28,
+   "killed_by": "extra::Sq23InteropWindProbesCsv",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: wind csv: a NaN component refuses the export, names probe 37 and leaves the output alone",
+   "test_seconds": 0.02,
+   "seconds": 6.33
+  },
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 150,
+   "function": "dino8::kernel::WindProbesToCsv(std::vector<dino8::kernel::WindProbe, std::allocator<dino8::kernel::WindProbe> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "      if (error) *error = \"probe \" + std::to_string(i) + \" has a number that is not finite\";",
+   "mutated": "      if (error) *error = \"probe \" - std::to_string(i) + \" has a number that is not finite\";",
+   "build_seconds": 2.1,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/csv_table.cpp:150:36: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [7]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 2.14
+  },
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 151,
+   "function": "dino8::kernel::WindProbesToCsv(std::vector<dino8::kernel::WindProbe, std::allocator<dino8::kernel::WindProbe> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "      return false;",
+   "mutated": "      return true;",
+   "build_seconds": 6.72,
+   "killed_by": "extra::Sq23InteropWindProbesCsv",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: wind csv: a NaN component refuses the export, names probe 37 and leaves the output alone",
+   "test_seconds": 0.01,
+   "seconds": 6.76
+  },
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 153,
+   "function": "dino8::kernel::WindProbesToCsv(std::vector<dino8::kernel::WindProbe, std::allocator<dino8::kernel::WindProbe> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "    const double speed = std::sqrt(q.u * q.u + q.v * q.v + q.w * q.w);",
+   "mutated": "    const double speed = std::sqrt(q.u * q.u + q.v / q.v + q.w * q.w);",
+   "build_seconds": 5.32,
+   "killed_by": "extra::Sq23InteropWindProbesCsv",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: wind csv: speed equals the square root of the sum of squared components within 1e-9 on every row",
+   "test_seconds": 0.02,
+   "seconds": 5.36
+  },
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 153,
+   "function": "dino8::kernel::WindProbesToCsv(std::vector<dino8::kernel::WindProbe, std::allocator<dino8::kernel::WindProbe> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    const double speed = std::sqrt(q.u * q.u + q.v * q.v + q.w * q.w);",
+   "mutated": "    const double speed = std::sqrt(q.u * q.u - q.v * q.v + q.w * q.w);",
+   "build_seconds": 4.83,
+   "killed_by": "extra::Sq23InteropWindProbesCsv",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: wind csv: speed equals the square root of the sum of squared components within 1e-9 on every row",
+   "test_seconds": 0.01,
+   "seconds": 4.87
+  },
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 154,
+   "function": "dino8::kernel::WindProbesToCsv(std::vector<dino8::kernel::WindProbe, std::allocator<dino8::kernel::WindProbe> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    rows.push_back({Num(q.x), Num(q.y), Num(q.z), Num(q.u), Num(q.v), Num(q.w), Num(speed)});",
+   "mutated": "    ;",
+   "build_seconds": 3.57,
+   "killed_by": "extra::Sq23InteropWindProbesCsv",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: wind csv: one header row and 100 data rows",
+   "test_seconds": 0.01,
+   "seconds": 3.61
+  },
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 156,
+   "function": "dino8::kernel::WindProbesToCsv(std::vector<dino8::kernel::WindProbe, std::allocator<dino8::kernel::WindProbe> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out = FormatCsv(rows);",
+   "mutated": "  ;",
+   "build_seconds": 4.74,
+   "killed_by": "extra::Sq23InteropWindProbesCsv",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: wind csv: records end with CR LF",
+   "test_seconds": 0.01,
+   "seconds": 4.78
+  },
+  {
+   "file": "dino8-kernel/src/csv_table.cpp",
+   "line": 157,
+   "function": "dino8::kernel::WindProbesToCsv(std::vector<dino8::kernel::WindProbe, std::allocator<dino8::kernel::WindProbe> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "build_seconds": 6.69,
+   "killed_by": "extra::Sq23InteropWindProbesCsv",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: wind csv: 100 probes are written",
+   "test_seconds": 0.01,
+   "seconds": 6.74
+  }
+ ]
+}
