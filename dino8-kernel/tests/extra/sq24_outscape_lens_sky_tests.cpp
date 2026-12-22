@@ -82,7 +82,9 @@ D8_EXTRA_TEST(Sq24OutscapeGhostsLieOnTheLineThroughTheFrameCentre) {
 // (ratio 0.5076 within 0.002); the parallax, the angle between the directions to the cloud point straight above the camera before and after the camera moves 100 sideways, is
 // acos(H / hypot(H, 100)): 0.0996687 at 1000, 0.0499584 at 2000, 0.0249948 at 4000, falling as the altitude rises, so a lower layer shifts more; the same moves 100 along y give the same
 // angle; a horizontal offset of 3000 at H = 1000 is atan 3 = 1.2490458 away from the zenith; the direction vectors have length 1 and point up; an altitude that is 0, negative or not a
-// number gives the zero vector and the angle 0.
+// number or infinite gives the zero vector and the angle 0 (an altitude of 0.5 is above the camera: points 1 apart there are pi / 2 apart); points 10000 apart at 1000 are 2 atan 5 =
+// 2.7468 rad apart and points 2e7 apart pi - 2 atan(1e-4); a camera at (100, -50) sees the point (300, 200) at the angle 0.1051546 from where the origin camera sees it, and two points seen
+// from a camera at (100, 0) are 0.4769130 apart (worked from the vectors); identical points never give a not-a-number angle (400 pseudo-random pairs).
 D8_EXTRA_TEST(Sq24OutscapeCloudAltitudeSetsAngularSizeAndParallax) {
   auto sizeRef = [](double H) { return std::acos((H * H - 250000.0) / (H * H + 250000.0)); };
   const double hs[3] = {1000.0, 2000.0, 4000.0}, want[3] = {0.9272952180016122, 0.4899573262537283, 0.2487099890925000};
@@ -130,6 +132,9 @@ D8_EXTRA_TEST(Sq24OutscapeCloudAltitudeSetsAngularSizeAndParallax) {
   // wide angles: points 10000 apart at altitude 1000 are 2 atan 5 = 2.7468 rad apart (cosine -24/26), more than a right angle
   Chk(Near(os::CloudAngularSeparation(-5000.0, 0.0, 5000.0, 0.0, 1000.0), 2.0 * std::atan(5.0), 1e-12) && Near(os::CloudAngularSeparation(-5000.0, 0.0, 5000.0, 0.0, 1000.0), 2.7468015338900327, 1e-12), "two points 10000 apart at altitude 1000 are 2.7468 rad apart, more than a right angle");
   Chk(Near(os::CloudAngularSeparation(-1e7, 0.0, 1e7, 0.0, 1000.0), 3.14159265358979323846 - 2.0 * std::atan(1e-4), 1e-9), "points 2e7 apart are pi - 2 atan(1e-4) apart, nearly opposite horizons");
+  // small altitudes still count as above the camera: points 1 apart at altitude 0.5 are a right angle apart (cosine (0.25 - 0.25) / (0.25 + 0.25) = 0); an infinite altitude is no altitude
+  Chk(Near(os::CloudAngularSeparation(-0.5, 0.0, 0.5, 0.0, 0.5), 1.5707963267948966, 1e-12) && os::CloudLayerDirection(1.0, 1.0, 0.5).z > 0.0, "an altitude of 0.5 is above the camera");
+  Chk(os::CloudLayerDirection(1.0, 1.0, std::numeric_limits<double>::infinity()).z == 0.0 && os::CloudAngularSeparation(-500.0, 0.0, 500.0, 0.0, std::numeric_limits<double>::infinity()) == 0.0, "an infinite altitude gives the zero vector and the angle 0");
   // identical points never give a not-a-number angle (the cosine of a unit vector with itself may round just above 1)
   {
     bool finite = true;
@@ -257,7 +262,11 @@ D8_EXTRA_TEST(Sq24OutscapeAutoExposureBringsANightRoomToDaylitBrightness) {
 // widths, is the same at corresponding pixels of the two frames (1e-12), so the shift in pixels is 3 times as large on the large frame; the whole lens stage (bloom 0.5 above 0.8 with radius
 // fraction 0.1, aberration 0.05, vignette 0.5) on a smooth scene rendered at 30 x 20 and 90 x 60 gives the same image after the large one is averaged 3 x 3: the glow of the small image
 // and the averaged glow of the large one differ by less than 10 percent of the glow in the sum of absolute differences, whereas a bloom radius kept at the small image's pixel count on the
-// large image differs by more than 20 percent and by more than 2.5 times the first; vignette and aberration alone agree within 5 percent and the effect is more than 3 times that.
+// large image differs by more than 20 percent and by more than 2.5 times the first; vignette and aberration alone agree within 5 percent and the effect is more than 3 times that;
+// the bloom radius follows the height, not the width (an impulse in a 93 x 31 and in a 31 x 93 frame has the glow sigma 0.1 h / 3 = 1.033 and 3.1 pixels along x and along y, each within 3 percent);
+// the vignette gain is 1 - s (dx^2 + dy^2) / 2 with dx and dy in half widths and half heights (0.48898 at the corner pixel of an 8 x 6 frame at s = 0.7, 0.4663 at the corner of 9 x 7, 1 at the
+// middle of the odd frame, 1 at strength 0); the aberration applied to a linear ramp (which a bilinear sample reproduces) reads red from c + (p - c) / 1.05 and blue from c + (p - c) / 0.95 at
+// 30 and at 90 pixels width, green untouched.
 D8_EXTRA_TEST(Sq24OutscapeLensEffectSizesFollowTheImageSize) {
   // bloom size on impulse images
   double sig[3] = {0, 0, 0};
@@ -297,6 +306,43 @@ D8_EXTRA_TEST(Sq24OutscapeLensEffectSizesFollowTheImageSize) {
       ab = ab && Near(3.0 * (s.rx - (i + 0.5)), b.rx - (3 * i + 1 + 0.5), 1e-9);
     }
   Chk(ab, "the aberration read position follows the position in the frame and its shift in pixels is 3 times as large");
+  // the bloom radius follows the HEIGHT: an impulse in a 93 x 31 frame (wide) and in a 31 x 93 frame (tall) has the glow sigma 0.1 h / 3 along x (1.033 and 3.1 pixels), not 0.1 w / 3
+  for (int shape = 0; shape < 2; ++shape) {
+    const int gw = shape == 0 ? 93 : 31, gh = shape == 0 ? 31 : 93;
+    std::vector<os::Rgb3> img(static_cast<size_t>(gw) * gh, Rgb3{0.0, 0.0, 0.0});
+    const int cxp = gw / 2, cyp = gh / 2;
+    img[static_cast<size_t>(cyp) * gw + cxp] = {101.0, 101.0, 101.0};
+    std::vector<os::Rgb3> out = img;
+    os::ApplyBloomToImage(&out, gw, gh, 1.0, 1.0, 0.1);
+    double tot = 0.0, m2x = 0.0, m2y = 0.0;
+    for (int y = 0; y < gh; ++y)
+      for (int x = 0; x < gw; ++x) {
+        const double g = out[static_cast<size_t>(y) * gw + x].g - img[static_cast<size_t>(y) * gw + x].g;
+        tot += g; m2x += g * (x - cxp) * (x - cxp); m2y += g * (y - cyp) * (y - cyp);
+      }
+    const double want = 0.1 * gh / 3.0;
+    Chk(Near(tot, 100.0, 1e-9) && Near(std::sqrt(m2x / tot), want, 0.03 * want) && Near(std::sqrt(m2y / tot), want, 0.03 * want), std::string("in a ") + S(gw) + " x " + S(gh) + " frame the glow sigma is 0.1 h / 3 = " + S(want) + " in x and in y (got " + S(std::sqrt(m2x / tot)) + ", " + S(std::sqrt(m2y / tot)) + ")");
+  }
+  // absolute vignette gain 1 - s (dx^2 + dy^2) / 2 with dx, dy in half widths and half heights of the frame: pixel (0, 0) of an 8 x 6 frame at s = 0.7 has dx = -0.875, dy = -5/6:
+  // 1 - 0.35 (0.765625 + 0.694444) = 0.488986; pixel (4, 3) of a 9 x 7 frame is the middle (gain 1) and pixel (0, 0) of it dx = dy = -8/9, -6/7: 1 - 0.35 (0.790123 + 0.734694) = 0.466314 at s 0.7
+  Chk(Near(os::ArtisticVignetteGain(0, 0, 8, 6, 0.7), 1.0 - 0.35 * (0.765625 + 25.0 / 36.0), 1e-12) && Near(os::ArtisticVignetteGain(0, 0, 8, 6, 0.7), 0.4889757, 1e-6), "vignette gain at the corner pixel of an 8 x 6 frame at strength 0.7 is 0.48898");
+  Chk(Near(os::ArtisticVignetteGain(4, 3, 9, 7, 0.7), 1.0, 1e-12) && Near(os::ArtisticVignetteGain(0, 0, 9, 7, 0.7), 1.0 - 0.35 * (64.0 / 81.0 + 36.0 / 49.0), 1e-12) && Near(os::ArtisticVignetteGain(0, 0, 9, 7, 0.7), 0.4663, 1e-4), "vignette gain at the middle of a 9 x 7 frame is 1, at its corner pixel 0.4663");
+  Chk(os::ArtisticVignetteGain(0, 0, 8, 6, 0.0) == 1.0 && os::ArtisticVignetteGain(7, 5, 8, 6, 1.0) < 0.6 && os::ArtisticVignetteGain(0, 0, 8, 6, 0.7) < os::ArtisticVignetteGain(1, 1, 8, 6, 0.7), "negative control: strength 0 gives gain 1 and the gain falls toward the corner");
+  // the aberration applied to a ramp: a bilinear sample of a linear ramp reproduces the coordinate, so red at a pixel is c + (p - c) / (1 + a) and blue c + (p - c) / (1 - a), at both sizes
+  for (int wgt : {30, 90}) {
+    const int hgt = wgt * 2 / 3;
+    std::vector<Rgb3> ramp(static_cast<size_t>(wgt) * hgt);
+    for (int y = 0; y < hgt; ++y)
+      for (int x = 0; x < wgt; ++x) ramp[static_cast<size_t>(y) * wgt + x] = {x + 0.5, 7.0, x + 0.5};
+    const std::vector<Rgb3> ab = os::ApplyChromaticAberration(ramp, wgt, hgt, 0.05);
+    bool ok = true;
+    const double c0 = 0.5 * wgt;
+    for (int x = wgt / 4; x < wgt - wgt / 4; ++x) {
+      const Rgb3& q = ab[static_cast<size_t>(hgt / 2) * wgt + x];
+      ok = ok && Near(q.r, c0 + (x + 0.5 - c0) / 1.05, 1e-9) && Near(q.b, c0 + (x + 0.5 - c0) / 0.95, 1e-9) && q.g == 7.0;
+    }
+    Chk(ok, "on a ramp of " + S(wgt) + " pixels width red reads from c + (p - c) / 1.05 and blue from c + (p - c) / 0.95, green stays");
+  }
   // whole stage on a smooth scene at two sizes
   auto scene = [](int w, int h) {
     std::vector<Rgb3> im(static_cast<size_t>(w) * h);
@@ -368,7 +414,9 @@ D8_EXTRA_TEST(Sq24OutscapeLensEffectSizesFollowTheImageSize) {
 // image after the stage is the scene bit for bit, so the tone-mapped output is the Reinhard value of the scene pixel for each of 48 pixels and 3 channels within 1e-12, also when the off
 // effects carry other settings (a bloom threshold and radius, a seed) and with the real effects in place; each effect switched on alone changes the tone-mapped image (bloom: a pixel
 // above its threshold; aberration 0.1; vignette 0.4; grain 0.3, each by more than 1e-3 somewhere), so the identity is not a property of the stage ignoring its settings; the vignette alone
-// multiplies the scene before the curve (the middle pixel of an odd frame is unchanged, a corner pixel of a 5 x 5 frame at 0.5 is x 0.68 before the curve).
+// multiplies the scene before the curve (the middle pixel of an odd frame is unchanged, a corner pixel of a 5 x 5 frame at 0.5 is x 0.68 before the curve); a negative aberration strength is an
+// effect that is on; the stage does not call an effect stage that is off (spy stages count calls: all off none, each effect on alone exactly its own stage once, negative strengths of bloom,
+// vignette and grain call nothing).
 D8_EXTRA_TEST(Sq24OutscapeEffectsOffGiveThePlainToneMappedImage) {
   const int w = 8, h = 6;
   std::vector<Rgb3> scene(static_cast<size_t>(w) * h);
@@ -400,16 +448,48 @@ D8_EXTRA_TEST(Sq24OutscapeEffectsOffGiveThePlainToneMappedImage) {
   for (size_t i = 0; i < scene.size(); ++i) bitEqual2 = bitEqual2 && afterOff2[i].r == scene[i].r && afterOff2[i].g == scene[i].g && afterOff2[i].b == scene[i].b;
   Chk(bitEqual2, "off effects that carry other settings leave the scene as it is");
   struct On { const char* name; os::LensEffects fx; };
-  std::vector<On> ons(4);
+  std::vector<On> ons(5);
   ons[0].name = "bloom"; ons[0].fx.bloomIntensity = 0.5; ons[0].fx.bloomThreshold = 1.0; ons[0].fx.bloomRadiusFractionOfHeight = 0.2;
   ons[1].name = "aberration"; ons[1].fx.chromaticAberration = 0.1;
   ons[2].name = "vignette"; ons[2].fx.vignette = 0.4;
   ons[3].name = "grain"; ons[3].fx.grain = 0.3; ons[3].fx.grainSeed = 5u;
+  ons[4].name = "negative aberration"; ons[4].fx.chromaticAberration = -0.1;
   for (const On& o : ons) {
     const std::vector<Rgb3> m = toneMap(os::ApplyLensStage(scene, w, h, o.fx, os::LensStageOps{}));
     double maxDiff = 0.0;
     for (size_t i = 0; i < scene.size(); ++i) maxDiff = std::max(maxDiff, std::max(std::fabs(m[i].r - plain[i].r), std::max(std::fabs(m[i].g - plain[i].g), std::fabs(m[i].b - plain[i].b))));
     Chk(maxDiff > 1e-3, std::string("negative control: with ") + o.name + " on the output differs from the plain image (max " + S(maxDiff) + ")");
+  }
+  // the stage does not even call an effect that is off: spy stages count their calls (all off: none; each effect on alone: only that one, once)
+  {
+    static int nb, na, nv, ng;
+    struct Spy {
+      static void Bloom(std::vector<Rgb3>*, int, int, double, double, double) { ++nb; }
+      static std::vector<Rgb3> Aberr(const std::vector<Rgb3>& im, int, int, double) { ++na; return im; }
+      static void Vig(std::vector<Rgb3>*, int, int, double) { ++nv; }
+      static void Grain(std::vector<Rgb3>*, int, int, double, uint32_t) { ++ng; }
+    };
+    os::LensStageOps spy;
+    spy.bloom = &Spy::Bloom; spy.aberration = &Spy::Aberr; spy.vignette = &Spy::Vig; spy.grain = &Spy::Grain;
+    nb = na = nv = ng = 0;
+    (void)os::ApplyLensStage(scene, w, h, os::LensEffects{}, spy);
+    Chk(nb == 0 && na == 0 && nv == 0 && ng == 0, "with every effect off no effect stage is called");
+    os::LensEffects f;
+    f.bloomIntensity = 0.5;
+    nb = na = nv = ng = 0; (void)os::ApplyLensStage(scene, w, h, f, spy);
+    Chk(nb == 1 && na == 0 && nv == 0 && ng == 0, "bloom alone calls only the bloom stage");
+    f = os::LensEffects{}; f.chromaticAberration = -0.1;
+    nb = na = nv = ng = 0; (void)os::ApplyLensStage(scene, w, h, f, spy);
+    Chk(nb == 0 && na == 1 && nv == 0 && ng == 0, "a negative aberration strength is on (only the aberration stage is called)");
+    f = os::LensEffects{}; f.vignette = 0.3;
+    nb = na = nv = ng = 0; (void)os::ApplyLensStage(scene, w, h, f, spy);
+    Chk(nb == 0 && na == 0 && nv == 1 && ng == 0, "vignette alone calls only the vignette stage");
+    f = os::LensEffects{}; f.grain = 0.2;
+    nb = na = nv = ng = 0; (void)os::ApplyLensStage(scene, w, h, f, spy);
+    Chk(nb == 0 && na == 0 && nv == 0 && ng == 1, "grain alone calls only the grain stage");
+    f = os::LensEffects{}; f.vignette = -0.3; f.grain = -0.2; f.bloomIntensity = -1.0;
+    nb = na = nv = ng = 0; (void)os::ApplyLensStage(scene, w, h, f, spy);
+    Chk(nb == 0 && na == 0 && nv == 0 && ng == 0, "negative vignette, grain and bloom strengths are off");
   }
   // the vignette multiplies before the curve
   std::vector<Rgb3> flat(25, Rgb3{2.0, 1.0, 0.5});

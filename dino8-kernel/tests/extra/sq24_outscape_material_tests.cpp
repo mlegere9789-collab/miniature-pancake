@@ -159,6 +159,18 @@ D8_EXTRA_TEST(Sq24OutscapeBumpMapSlopeTiltsTheNormalByTheArctangent) {
   n = os::BumpNormalFromHeightMap(rd, W, H, 2, 5, tw, th, 1.5);
   const double sx = 0.45, sy = -0.6, len = std::sqrt(sx * sx + sy * sy + 1.0);
   Chk(Near(n.x, -sx / len, 1e-12) && Near(n.y, -sy / len, 1e-12) && Near(n.z, 1.0 / len, 1e-12), "a diagonal ramp gives (-a s, -b s, 1) / length");
+  {  // the one sided difference at an edge is exact for a linear ramp in y and in both directions too: every pixel of the three ramps, corners included, has the same normal
+    bool sameY = true, sameD = true;
+    const double ly = std::sqrt(1.64), ld = std::sqrt(1.0 + 0.45 * 0.45 + 0.6 * 0.6);
+    for (int yy = 0; yy < H; ++yy)
+      for (int xx = 0; xx < W; ++xx) {
+        const os::BumpVec a = os::BumpNormalFromHeightMap(ry, W, H, xx, yy, tw, th, 1.0), b = os::BumpNormalFromHeightMap(rd, W, H, xx, yy, tw, th, 1.5);
+        sameY = sameY && Near(a.x, 0.0, 1e-12) && Near(a.y, -0.8 / ly, 1e-12) && Near(a.z, 1.0 / ly, 1e-12);
+        sameD = sameD && Near(b.x, -0.45 / ld, 1e-12) && Near(b.y, 0.6 / ld, 1e-12) && Near(b.z, 1.0 / ld, 1e-12);
+      }
+    Chk(sameY, "a ramp along the rows gives the same normal at every pixel, edge rows included");
+    Chk(sameD, "a diagonal ramp gives the same normal at every pixel, corners included");
+  }
   n = os::BumpNormalFromHeightMap(std::vector<double>(static_cast<size_t>(W) * H, 2.0), W, H, 3, 3, tw, th, 4.0);
   Chk(n.x == 0.0 && n.y == 0.0 && n.z == 1.0, "a flat map gives (0, 0, 1)");
   std::vector<double> par(static_cast<size_t>(W) * H);
