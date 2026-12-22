@@ -160,6 +160,12 @@ D8_EXTRA_TEST(Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX
   P a, b;
   WedgeCornersFromCenter(P(4, 4, 0), 6.0, 4.0, &a, &b);
   d8test::Check(Near(a.x, 1.0, 1e-9) && Near(a.y, 2.0, 1e-9) && Near(b.x, 7.0, 1e-9) && Near(b.y, 6.0, 1e-9) && Near(b.z, 0.0, 1e-9), "from the base centre (4, 4): corners (1, 2) and (7, 6)");
+  auto centre_refused = [](double l, double w) {
+    P ca, cb;
+    try { WedgeCornersFromCenter(P(0, 0, 0), l, w, &ca, &cb); } catch (const std::invalid_argument&) { return true; }
+    return false;
+  };
+  d8test::Check(centre_refused(0.0, 1.0) && centre_refused(1.0, 0.0) && centre_refused(-1.0, 1.0) && centre_refused(1.0, -1.0) && centre_refused(std::nan(""), 1.0) && !centre_refused(1.0, 1.0), "from the centre: a zero, negative or NaN length or width is refused");
   // refusals
   bool r1 = false, r2 = false, r3 = false, r4 = false;
   try { (void)MakeWedgeMesh(P(0, 0, 0), P(1, 1, 0), 0.0); } catch (const std::invalid_argument&) { r1 = true; }

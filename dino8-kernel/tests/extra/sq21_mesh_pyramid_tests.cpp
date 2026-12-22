@@ -132,6 +132,22 @@ D8_EXTRA_TEST(Sq21MeshPyramidAxisEndpointSetsTheHeightAndLean) {
   // vertical axis: the first corner points along +x, the next along angle 2 pi / n
   const Mesh vert = MakePyramidMesh(Point3d(0, 0, 0), Point3d(0, 0, 2), Opt(5, 3.0, false));
   d8test::Check((Vtx(vert, 0) - Point3d(3, 0, 0)).Length() < 1e-5 && (Vtx(vert, 1) - Point3d(3 * std::cos(2 * kPi21 / 5), 3 * std::sin(2 * kPi21 / 5), 0)).Length() < 1e-5, "vertical axis: corner 0 on +x, corner 1 at 72 degrees");
+  // a nearly vertical axis (|z| > 0.99) that is not exactly vertical: the first corner is the x direction projected into the base plane
+  {
+    const Point3d c0(0, 0, 0), e0(0.5, 0, 5);
+    const Mesh tilt = MakePyramidMesh(c0, e0, Opt(6, 2.0, false));
+    const Vector3d at = Vector3d(0.5, 0, 5) / std::sqrt(25.25);
+    Vector3d ux = Vector3d(1, 0, 0) - at * at.x;
+    ux = ux / ux.Length();
+    bool ok = true;
+    for (int k = 0; k < 6; ++k) {
+      const Vector3d vv = ON_CrossProduct(at, ux);
+      const double ang = 2 * kPi21 * k / 6;
+      const Point3d want = c0 + ux * (2.0 * std::cos(ang)) + vv * (2.0 * std::sin(ang));
+      ok = ok && (Vtx(tilt, k) - want).Length() < 1e-5 && Near((Vtx(tilt, k) - c0) * at, 0.0, 1e-5);
+    }
+    d8test::Check(ok, "a nearly vertical axis: corners lie in the plane perpendicular to the axis, the first one along the world x direction projected into that plane");
+  }
   // a downward axis still gives an outward solid
   const Mesh down = MakePyramidMesh(Point3d(0, 0, 5), Point3d(0, 0, 2), Opt(3, 2.0, false));
   d8test::Check(ClosedAndConsistent(down) && Near(SignedVolume(down), Area(2.0, 3) * 3.0 / 3.0, 1e-4), "a pyramid pointing down (axis end below the base) has positive volume A h / 3");
@@ -160,7 +176,7 @@ D8_EXTRA_TEST(Sq21MeshPyramidBaseCanBeSizedByEdgeLength) {
   const Mesh hex = MakePyramidMesh(Point3d(0, 0, 0), Point3d(0, 0, 3), o);
   bool all2 = true;
   for (int k = 0; k < 6; ++k) all2 = all2 && Near((Vtx(hex, k) - Point3d(0, 0, 0)).Length(), 2.0, 1e-5) && Near((Vtx(hex, k) - Vtx(hex, (k + 1) % 6)).Length(), 2.0, 1e-5);
-  d8test::Check(all2, "a hexagon of edge 2 has corner radius 2");
+  d8test::Check(all2 && (Vtx(hex, 0) - Point3d(2, 0, 0)).Length() < 1e-5, "a hexagon of edge 2 has corner radius 2, its first corner on +x");
   o.sides = 3;
   o.base_size = std::sqrt(3.0);
   const Mesh tri = MakePyramidMesh(Point3d(0, 0, 0), Point3d(0, 0, 3), o);
@@ -173,5 +189,17 @@ D8_EXTRA_TEST(Sq21MeshPyramidRefusesBadSidesSizesAndAxis) {
   d8test::Check(Refused(a, b, Opt(2, 1.0, false)) && Refused(a, b, Opt(33, 1.0, false)) && Refused(a, b, Opt(0, 1.0, false)) && Refused(a, b, Opt(-4, 1.0, false)), "2, 33, 0 and negative side counts are refused");
   d8test::Check(Refused(a, b, Opt(4, 0.0, false)) && Refused(a, b, Opt(4, -1.0, false)) && Refused(a, b, Opt(4, std::nan(""), false)) && Refused(a, b, Opt(4, INFINITY, false)), "a base size that is not finite and positive is refused");
   d8test::Check(Refused(a, b, Opt(4, 1.0, false, -0.5)) && Refused(a, b, Opt(4, 1.0, false, std::nan(""))) && !Refused(a, b, Opt(4, 1.0, false, 0.0)), "a negative or NaN top radius is refused, zero is the pointed pyramid");
-  d8test::Check(Refused(a, a, Opt(4, 1.0, false)) && Refused(a, Point3d(0, 0, std::nan("")), Opt(4, 1.0, false)), "a zero-length axis and a non-finite point are refused");
+  d8test::Check(Refused(a, a, Opt(4, 1.0, false)), "a zero-length axis is refused");
+  bool all_refused = true;
+  const double bads[3] = {std::nan(""), INFINITY, -INFINITY};
+  for (const double bad : bads)
+    for (int k = 0; k < 3; ++k) {
+      Point3d p(0, 0, 0), q(0, 0, 1);
+      (k == 0 ? p.x : k == 1 ? p.y : p.z) = bad;
+      all_refused = all_refused && Refused(p, q, Opt(4, 1.0, false));  // only the base centre is not finite
+      Point3d p2(0, 0, 0), q2(0, 0, 1);
+      (k == 0 ? q2.x : k == 1 ? q2.y : q2.z) = bad;
+      all_refused = all_refused && Refused(p2, q2, Opt(4, 1.0, false));  // only the axis end is not finite
+    }
+  d8test::Check(all_refused, "a NaN or infinite coordinate in the base centre alone or in the axis end alone is refused");
 }

@@ -49,6 +49,8 @@ Mesh Sheet(int n, double p, int hole_i = -1, int hole_j = -1) {
   return m;
 }
 
+using sq10::AddQuad;
+
 bool Throws(const Mesh& m, double d) {
   try {
     (void)m.Thicken(d);
@@ -134,6 +136,13 @@ D8_EXTRA_TEST(Sq21MeshThickenRefusesZeroNonFiniteAndClosedInput) {
   d8test::Check(Throws(disc, std::nan("")) && Throws(disc, INFINITY) && Throws(disc, -INFINITY), "thicken: NaN and infinite distances are refused");
   d8test::Check(Throws(QuadBox(0, 0, 0, 1, 1, 1), 0.2), "thicken: an already closed mesh (a box) is refused");
   d8test::Check(!Throws(disc, 0.25) && !Throws(disc, -0.25), "thicken: a finite non-zero distance of either sign on the open sheet is accepted");
+  // two squares that meet only at one corner: the boundary touches itself at a vertex and cannot be walled
+  Mesh bow;
+  for (const double x : {0.0, 1.0, 2.0})
+    for (const double y : {0.0, 1.0, 2.0}) bow.raw().m_V.Append(ON_3fPoint(float(x), float(y), 0.0f));
+  AddQuad(bow, 0, 1, 4, 3);  // the square [0,1] x [0,1]
+  AddQuad(bow, 4, 5, 8, 7);  // the square [1,2] x [1,2]: they share the vertex 4 only
+  d8test::Check(Throws(bow, 0.2), "thicken: a sheet whose boundary touches itself at one vertex is refused");
 }
 
 D8_EXTRA_TEST(Sq21BrepThickenTurnsASurfaceIntoASolidOfTheGivenThickness) {
