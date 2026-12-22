@@ -65,7 +65,8 @@ void AddCube(Mesh& m, float x0, float y0, float z0) {
 // corners, its vertices are the ones its faces use, numbered from 0 in the order they are first met when walking the faces and their corners (so the cube's vertices 0, 2, 3, 1, 4, 5, 7,
 // 6 become 0..7), and the unused vertex appears in no piece;
 // (5) the vertex that no face uses is in no piece (the pieces hold 8 + 4 + 3 + 3 + 3 = 21 vertices: the 20 used source vertices plus the shared bow-tie corner, copied into both of its pieces);
-// (6) a mesh that is a single island, and the empty mesh, come back as one piece equal to the source; (7) the source is not changed.
+// (6) a mesh that is a single island, and the empty mesh, come back as one piece equal to the source; (7) the source is not changed; (8) three triangles on one edge are one island, and a
+// chain of three faces listed so that the middle one comes last (A, C, B) is one island because B joins A and C.
 D8_EXTRA_TEST(Sq27DisjointMeshSplitsTheIslandsOfAMesh) {
   Mesh m;
   AddCube(m, 0, 0, 0);  // vertices 0..7, faces 0..5
@@ -169,6 +170,32 @@ D8_EXTRA_TEST(Sq27DisjointMeshSplitsTheIslandsOfAMesh) {
     const Mesh empty;
     const std::vector<Mesh> p0 = empty.SplitDisjointPieces();
     d8test::Check(p0.size() == 1 && p0[0].raw().m_F.Count() == 0 && p0[0].raw().m_V.Count() == 0, "the empty mesh comes back as one empty piece");
+  }
+  {
+    // a fin: three triangles on the one edge 0-1 are one island; a chain A (0,1,2), C (2,3,4), B (1,3,2) listed in that order joins only when B arrives (A-B share the edge 1-2, B-C the
+    // edge 2-3, A and C only the corner 2): one island with 5 vertices; the fin and the chain side by side are two islands
+    Mesh fin;
+    for (int i = 0; i < 5; ++i) fin.raw().m_V.Append(ON_3fPoint(float(i), 0.0f, float(i % 2)));
+    AddTri(fin, 0, 1, 2);
+    AddTri(fin, 1, 0, 3);
+    AddTri(fin, 0, 1, 4);
+    const std::vector<Mesh> pf = fin.SplitDisjointPieces();
+    d8test::Check(pf.size() == 1 && pf[0].raw().m_F.Count() == 3 && pf[0].raw().m_V.Count() == 5, "three triangles on one edge are one island (5 vertices, 3 faces)");
+    Mesh chain;
+    for (int i = 0; i < 5; ++i) chain.raw().m_V.Append(ON_3fPoint(float(i), float(i * i), 0.0f));
+    AddTri(chain, 0, 1, 2);  // A
+    AddTri(chain, 2, 3, 4);  // C
+    AddTri(chain, 1, 3, 2);  // B
+    const std::vector<Mesh> pc = chain.SplitDisjointPieces();
+    d8test::Check(pc.size() == 1 && pc[0].raw().m_F.Count() == 3 && pc[0].raw().m_V.Count() == 5, "faces A, C, B in that order: B joins A and C into one island");
+    Mesh both = fin;
+    const int base = both.raw().m_V.Count();
+    for (int i = 0; i < 5; ++i) both.raw().m_V.Append(ON_3fPoint(float(i + 10), float(i * i), 0.0f));
+    AddTri(both, base + 0, base + 1, base + 2);
+    AddTri(both, base + 2, base + 3, base + 4);
+    AddTri(both, base + 1, base + 3, base + 2);
+    const std::vector<Mesh> pb = both.SplitDisjointPieces();
+    d8test::Check(pb.size() == 2 && pb[0].raw().m_F.Count() == 3 && pb[1].raw().m_F.Count() == 3, "the fin and the chain side by side are two islands of 3 faces each, the fin first");
   }
   {
     // two quads that share an edge are one island, two that share only a corner are two: a strip 0-1-2-3 / 4-5-6-7 and a diagonal neighbour
