@@ -153,3 +153,54 @@ D8_EXTRA_TEST(Sq25R1IncrementalSaveTextIsOneLineAndReadsLeadingZeros) {
   r.SetPercent(33);
   d8test::Check(!IncrementalSavePolicy::FromText("incremental_save_percent=000000101", r) && !IncrementalSavePolicy::FromText("incremental_save_percent=0101", r) && r.Percent() == 33, "101 with leading zeros is still refused");
 }
+
+// ---------------------------------------------------------------------------------------------------------------------------------
+// D8-RHINO-PAIN-0071 (popup placement): the nearest monitor of a pointer outside all of them, by the distance to the rectangle (right and bottom edges are the
+// last pixel x + w - 1 and y + h - 1; ties to the earlier monitor), and popups and monitors of size 1.
+//
+// Oracle (squared pixel distances worked out by hand). Monitors A = (0, 0, 10, 10) covering x 0..9, y 0..9 and B = (17, 10, 10, 10) covering x 17..26, y 10..19.
+// Pointer (12, 13): to A dx = 12 - 9 = 3 and dy = 13 - 9 = 4 so 9 + 16 = 25; to B dx = 17 - 12 = 5 and dy = 0 (13 is within 10..19) so 25: a tie, the earlier one wins.
+// Pointer (12, 14): A 9 + 25 = 34 against B 25: B. Pointer (12, 12): A 9 + 9 = 18 against B 25: A.
+D8_EXTRA_TEST(Sq25R1PointerBelowAMonitorIsMeasuredToItsLastRowAndTiesGoToTheEarlierMonitor) {
+  const PopupRect a{0, 0, 10, 10}, b{17, 10, 10, 10};
+  const std::vector<PopupRect> ab{a, b}, ba{b, a};
+  const auto tie_ab = ActiveMonitor(12, 13, ab), tie_ba = ActiveMonitor(12, 13, ba);
+  d8test::Check(tie_ab && *tie_ab == 0, "a tie of 25 and 25 between A (first) and B goes to the first: A");
+  d8test::Check(tie_ba && *tie_ba == 0, "the same tie with B listed first goes to the first: B");
+  const auto nb_ab = ActiveMonitor(12, 14, ab), nb_ba = ActiveMonitor(12, 14, ba);
+  d8test::Check(nb_ab && *nb_ab == 1 && nb_ba && *nb_ba == 0, "pointer (12, 14): 34 against 25, B is nearer in either order");
+  const auto na_ab = ActiveMonitor(12, 12, ab), na_ba = ActiveMonitor(12, 12, ba);
+  d8test::Check(na_ab && *na_ab == 0 && na_ba && *na_ba == 1, "pointer (12, 12): 18 against 25, A is nearer in either order");
+  // The same on the other axis: A' = (0, 0, 10, 10) and B' = (10, 17, 10, 10) (x 10..19, y 17..26); pointer (13, 12): A' 16 + 9 = 25, B' 0 + 25 = 25: a tie.
+  const PopupRect a2{0, 0, 10, 10}, b2{10, 17, 10, 10};
+  const std::vector<PopupRect> v1{a2, b2}, v2{b2, a2};
+  const auto t1 = ActiveMonitor(13, 12, v1), t2 = ActiveMonitor(13, 12, v2);
+  d8test::Check(t1 && *t1 == 0 && t2 && *t2 == 0, "the tie on the other axis goes to the first monitor in either order");
+  const auto m1 = ActiveMonitor(14, 12, v1), m2 = ActiveMonitor(14, 12, v2);
+  d8test::Check(m1 && *m1 == 1 && m2 && *m2 == 0, "pointer (14, 12): A' is 25 + 9 = 34 away, B' 0 + 25 = 25: B' is nearer in either order");
+}
+
+D8_EXTRA_TEST(Sq25R1PopupsAndMonitorsOneBySizeAreValid) {
+  // A monitor one pixel wide or high is a monitor (only a size of 0 or less is refused), and so is a popup one pixel wide or high.
+  const PopupRect one{5, 6, 1, 1}, tall{0, 0, 1, 100}, wide{0, 0, 100, 1}, big{0, 0, 100, 100};
+  const auto p1 = PlacePopup(5, 6, 1, 1, one);
+  d8test::Check(p1 && p1->x == 5 && p1->y == 6 && p1->w == 1 && p1->h == 1, "a 1 x 1 popup at the pointer of a 1 x 1 monitor sits on it");
+  const auto p2 = PlacePopup(5, 6, 3, 3, one);
+  d8test::Check(p2 && p2->x == 5 && p2->y == 6 && p2->w == 1 && p2->h == 1, "a 3 x 3 popup on a 1 x 1 monitor is cut to 1 x 1");
+  const auto p3 = PlacePopup(100, 100, 1, 1, one);
+  d8test::Check(p3 && p3->x == 5 && p3->y == 6 && p3->w == 1 && p3->h == 1, "a pointer far from the 1 x 1 monitor puts the popup on it");
+  const auto p4 = PlacePopup(0, 10, 1, 5, tall);
+  d8test::Check(p4 && p4->x == 0 && p4->y == 10 && p4->w == 1 && p4->h == 5, "a 1 x 5 popup in a monitor one pixel wide stays where the pointer is");
+  const auto p5 = PlacePopup(10, 0, 5, 1, wide);
+  d8test::Check(p5 && p5->x == 10 && p5->y == 0 && p5->w == 5 && p5->h == 1, "a 5 x 1 popup in a monitor one pixel high stays where the pointer is");
+  const auto p6 = PlacePopup(10, 10, 1, 1, big), p7 = PlacePopup(10, 10, 5, 1, big), p8 = PlacePopup(10, 10, 1, 5, big);
+  d8test::Check(p6 && p6->x == 10 && p6->y == 10 && p6->w == 1 && p6->h == 1 && p7 && p7->w == 5 && p7->h == 1 && p7->x == 10 && p7->y == 10 && p8 && p8->w == 1 && p8->h == 5 && p8->x == 10 && p8->y == 10, "popups of 1 x 1, 5 x 1 and 1 x 5 open at the pointer in a large monitor");
+  // Size 0 (or less) is refused, for the popup and for the monitor.
+  d8test::Check(!PlacePopup(10, 10, 0, 1, big) && !PlacePopup(10, 10, 1, 0, big) && !PlacePopup(10, 10, -1, 1, big) && !PlacePopup(10, 10, 1, -1, big) && !PlacePopup(5, 6, 1, 1, PopupRect{5, 6, 0, 1}) && !PlacePopup(5, 6, 1, 1, PopupRect{5, 6, 1, 0}) && !PlacePopup(5, 6, 1, 1, PopupRect{5, 6, -1, 1}) && !PlacePopup(5, 6, 1, 1, PopupRect{5, 6, 1, -1}), "a popup or monitor of width or height 0 or below is refused");
+  // The monitor of the pointer: a 1 x 1 monitor contains its own pixel and nothing else; a monitor of width 0 beside it is ignored.
+  const auto am = ActiveMonitor(5, 6, std::vector<PopupRect>{PopupRect{5, 6, 0, 10}, one});
+  const auto an = ActiveMonitor(6, 6, std::vector<PopupRect>{one});
+  d8test::Check(am && *am == 1 && an && *an == 0, "a 1 x 1 monitor holds its pixel (the empty monitor before it is ignored); a pointer one pixel right of it still maps to it (the only one)");
+  const auto d = PlacePopupOnDisplays(5, 6, 3, 3, std::vector<PopupRect>{PopupRect{5, 6, 0, 10}, one});
+  d8test::Check(d && d->monitor == 1 && d->rect.x == 5 && d->rect.y == 6 && d->rect.w == 1 && d->rect.h == 1, "placed on the displays: the 1 x 1 monitor is the one and the popup is cut to it");
+}
