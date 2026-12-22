@@ -71,13 +71,13 @@ struct Prepared {
   std::vector<std::vector<Geodetic>> parts;
 };
 
-double SignedArea(const std::vector<Geodetic>& ring) {  // ring closed or not; lon / lat plane, positive = counter-clockwise
+double SignedArea(const std::vector<Pos>& ring) {  // model plane, ring open or closed; positive = counter-clockwise
   double a = 0;
   const size_t n = ring.size();
   for (size_t i = 0; i < n; ++i) {
-    const Geodetic& p = ring[i];
-    const Geodetic& q = ring[(i + 1) % n];
-    a += p.lon * q.lat - q.lon * p.lat;
+    const Pos& p = ring[i];
+    const Pos& q = ring[(i + 1) % n];
+    a += p[0] * q[1] - q[0] * p[1];
   }
   return a / 2;
 }
@@ -106,7 +106,8 @@ bool Prepare(const GeoFeature& f, size_t index, const DrawingGis& gis, Prepared&
       g.push_back(w);
     }
     if (f.kind == GeoFeature::Kind::Polygon) {
-      const double area = SignedArea(g);
+      // The placement and the projection keep the sense of turning, so the ring's winding in the model plane is its winding in longitude / latitude.
+      const double area = SignedArea(pts);
       if (area == 0) { error = where + "a ring has no area"; return false; }
       const bool want_ccw = (pi == 0);
       if ((area > 0) != want_ccw) std::reverse(g.begin(), g.end());

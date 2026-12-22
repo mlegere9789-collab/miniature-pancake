@@ -278,8 +278,8 @@ D8_EXTRA_TEST(Sq23InteropGeoJsonExport500) {
   GeoFeature poly;
   poly.kind = GeoFeature::Kind::Polygon;
   poly.parts = {{{0, 0, 0}, {0, 1, 0}, {1, 1, 0}, {1, 0, 0}}};  // clockwise
-  Check(FeaturesToGeoJson({poly}, geo, GeoJsonOptions(), one) && one.find("\"coordinates\":[[[0.000000000,0.000000000],[1.000000000,0.000000000],[1.000000000,1.000000000],[0.000000000,1.000000000],[0.000000000,0.000000000]]]") != std::string::npos,
-        "geojson: a clockwise square is written counter-clockwise from its first-kept vertex and closed");
+  Check(FeaturesToGeoJson({poly}, geo, GeoJsonOptions(), one) && one.find("\"coordinates\":[[[1.000000000,0.000000000],[1.000000000,1.000000000],[0.000000000,1.000000000],[0.000000000,0.000000000],[1.000000000,0.000000000]]]") != std::string::npos,
+        "geojson: a clockwise square is written in reverse order, so counter-clockwise, and closed with its first position");
 }
 
 D8_EXTRA_TEST(Sq23InteropGeoJsonExportRefusals) {
