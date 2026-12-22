@@ -430,18 +430,17 @@ FaceMesh LaplacianSmooth(const FaceMesh& mesh, int iterations, double lambda, co
   if (!(lambda >= 0.0 && lambda <= 1.0)) throw std::invalid_argument("lambda must be in [0, 1]");
   Validate(mesh);
   const int n = static_cast<int>(mesh.vertices.size());
-  std::vector<char> pinned(n, 0);
+  std::vector<bool> pinned(n, false);
   for (const int v : fixed) {
     if (v < 0 || v >= n) throw std::invalid_argument("fixed vertex out of range");
-    pinned[v] = 1;
+    pinned[v] = true;
   }
-  std::vector<std::set<int>> neighbours(n);
+  std::vector<std::set<int>> neighbours(n);  // the corners before and after each corner of each face
   for (const std::vector<int>& f : mesh.faces) {
-    for (size_t i = 0; i < f.size(); ++i) {
-      const int a = f[i];
-      const int b = f[(i + 1) % f.size()];
-      neighbours[a].insert(b);
-      neighbours[b].insert(a);
+    const size_t k = f.size();
+    for (size_t i = 0; i < k; ++i) {
+      neighbours[f[i]].insert(f[(i + 1) % k]);
+      neighbours[f[i]].insert(f[(i + k - 1) % k]);
     }
   }
   FaceMesh current = mesh;

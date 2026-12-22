@@ -148,11 +148,13 @@ D8_EXTRA_TEST(Sq24MeshCatmullClarkMatchesTheClassicMasksAndCounts) {
     rep.faces = {{0, 1, 1}};
     d8test::Check(Throws<std::invalid_argument>([&] { CatmullClark(rep, 1); }), "a face that repeats a vertex is refused");
     FaceMesh oor = bad;
-    oor.faces = {{0, 1, 9}};
+    oor.faces = {{0, 1, 5}};
     d8test::Check(Throws<std::invalid_argument>([&] { CatmullClark(oor, 1); }), "a vertex index out of range is refused");
     FaceMesh two = bad;
     two.faces = {{0, 1}};
     d8test::Check(Throws<std::invalid_argument>([&] { CatmullClark(two, 1); }), "a face with two corners is refused");
+    d8test::Check(RefusesBrokenFaces(bad, [](const FaceMesh& m) { CatmullClark(m, 1); }) && RefusesBrokenFaces(bad, [](const FaceMesh& m) { CatmullClark(m, 1, true); }),
+                  "broken faces (two corners, index equal to the vertex count, index -1, repeated corner) are refused");
     d8test::Check(Throws<std::invalid_argument>([&] { CatmullClark(Cube(), -1); }) && Throws<std::invalid_argument>([&] { CatmullClark(Cube(), 9); }), "levels outside 0..8 are refused");
   }
 }
@@ -293,6 +295,7 @@ D8_EXTRA_TEST(Sq24MeshLoopSubdivisionMatchesLoopsWeights) {
     const FaceMesh bs = LoopSubdivide(bt, 1);
     d8test::Check(bs.vertices.size() == 12 && bs.faces.size() == 8 && NearPt(bs.vertices[0], 0, 0, 0, t) && NearPt(bs.vertices[5], 9, 9, 9, 0.0) && NearPt(bs.vertices[1], 0.75, 0.125, 0, t),
                   "two triangles touching at one vertex and an unused vertex: the pinch vertex and the unused vertex stay, (1,0) goes to (3/4,1/8), 12 vertices, 8 triangles");
+    d8test::Check(RefusesBrokenFaces(bt, [](const FaceMesh& m) { LoopSubdivide(m, 1); }), "Loop subdivision refuses broken faces (two corners, index equal to the vertex count, index -1, repeated corner)");
     d8test::Check(Throws<std::invalid_argument>([&] { LoopSubdivide(Grid(1, 1), 1); }), "Loop subdivision refuses a quad");
     d8test::Check(Throws<std::invalid_argument>([&] { LoopSubdivide(Octahedron(), 9); }) && Throws<std::invalid_argument>([&] { LoopSubdivide(Octahedron(), -1); }), "levels outside 0..8 are refused");
     d8test::Check(LoopSubdivide(Octahedron(), 0).faces == Octahedron().faces, "level 0 returns the mesh unchanged");
@@ -368,6 +371,8 @@ D8_EXTRA_TEST(Sq24MeshTopologicalSplitsGiveTheAnalyticFaceCounts) {
     FaceMesh bad = g;
     bad.faces[0] = {0, 1, 99, 5};
     d8test::Check(Throws<std::invalid_argument>([&] { SplitFaces(bad, SplitPattern::Quad, 1); }), "an out-of-range corner is refused");
+    d8test::Check(RefusesBrokenFaces(g, [](const FaceMesh& m) { SplitFaces(m, SplitPattern::Quad, 1); }) && RefusesBrokenFaces(g, [](const FaceMesh& m) { SplitFaces(m, SplitPattern::InnerFace, 1); }),
+                  "broken faces (two corners, index equal to the vertex count, index -1, repeated corner) are refused by every split pattern");
   }
 }
 

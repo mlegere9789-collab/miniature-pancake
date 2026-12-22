@@ -108,10 +108,12 @@ D8_EXTRA_TEST(Sq24MeshLaplacianSmoothingRelaxesFreeVerticesAndHoldsTheFixedOnes)
                       !Throws<std::invalid_argument>([&] { LaplacianSmooth(sq, 1, 0.5, {4}); }),
                   "a fixed vertex id out of range is refused (the mesh has 5 vertices: 5, 9 and -1 are refused, 4 is fine)");
     FaceMesh bad = sq;
-    bad.faces = {{0, 1, 9}};
+    bad.faces = {{0, 1, 5}};
     FaceMesh two = sq;
     two.faces = {{0, 1}};
-    d8test::Check(Throws<std::invalid_argument>([&] { LaplacianSmooth(bad, 1, 0.5, {}); }) && Throws<std::invalid_argument>([&] { LaplacianSmooth(two, 1, 0.5, {}); }), "a face with a corner index out of range or with two corners is refused");
+    d8test::Check(Throws<std::invalid_argument>([&] { LaplacianSmooth(bad, 1, 0.5, {}); }) && Throws<std::invalid_argument>([&] { LaplacianSmooth(two, 1, 0.5, {}); }) &&
+                      RefusesBrokenFaces(sq, [](const FaceMesh& m) { LaplacianSmooth(m, 1, 0.5, {}); }),
+                  "a face with a corner index out of range (also equal to the vertex count or -1), with two corners or with a repeated corner is refused");
     d8test::Check(!Throws<std::invalid_argument>([&] { LaplacianSmooth(sq, 1, 1.0, {}); }) && !Throws<std::invalid_argument>([&] { LaplacianSmooth(sq, 1, 0.0, {}); }), "lambda 0 and 1 themselves are accepted");
   }
 }
@@ -207,10 +209,12 @@ D8_EXTRA_TEST(Sq24MeshPictureFrameBorderWidthEqualsTheRequestedDistance) {
                   "tilted rectangle (plane z = x), width 1/10: the inner corners are the outer ones moved by 1/10 along both meeting edges, in the plane");
     d8test::Check(Near(SpaceArea(FaceMesh{f.vertices, {f.faces[4]}}), (2 * std::sqrt(2.0) - 2 * w) * (3 - 2 * w), t) && Near(SpaceArea(f), 6 * std::sqrt(2.0), 1e-12), "tilted rectangle: the inner face has area (2 sqrt 2 - 0.2)(2.8) and the ring and inner face add up to 6 sqrt 2");
     FaceMesh bad = Grid(1, 1);
-    bad.faces = {{0, 1, 9}};
+    bad.faces = {{0, 1, 4}};
     FaceMesh two = Grid(1, 1);
     two.faces = {{0, 1}};
-    d8test::Check(Throws<std::invalid_argument>([&] { PictureFrame(bad, {0.1}, true); }) && Throws<std::invalid_argument>([&] { PictureFrame(two, {0.1}, true); }), "a face with a corner index out of range or with two corners is refused");
+    d8test::Check(Throws<std::invalid_argument>([&] { PictureFrame(bad, {0.1}, true); }) && Throws<std::invalid_argument>([&] { PictureFrame(two, {0.1}, true); }) &&
+                      RefusesBrokenFaces(Grid(1, 1), [](const FaceMesh& m) { PictureFrame(m, {0.1}, true); }),
+                  "a face with a corner index out of range (also equal to the vertex count or -1), with two corners or with a repeated corner is refused");
   }
   {
     const FaceMesh sq = Grid(1, 1);
@@ -282,10 +286,12 @@ D8_EXTRA_TEST(Sq24MeshWindowOpeningAreaIsTheScaleSquaredTimesTheFace) {
                       Throws<std::invalid_argument>([&] { WindowFaces(sq, {-0.5}, true); }),
                   "a scale of 0, 1, above 1, below 0 or NaN is refused");
     FaceMesh bad = sq;
-    bad.faces = {{0, 1, 9}};
+    bad.faces = {{0, 1, 4}};
     FaceMesh two = sq;
     two.faces = {{0, 1}};
-    d8test::Check(Throws<std::invalid_argument>([&] { WindowFaces(bad, {0.5}, true); }) && Throws<std::invalid_argument>([&] { WindowFaces(two, {0.5}, true); }), "a face with a corner index out of range or with two corners is refused");
+    d8test::Check(Throws<std::invalid_argument>([&] { WindowFaces(bad, {0.5}, true); }) && Throws<std::invalid_argument>([&] { WindowFaces(two, {0.5}, true); }) &&
+                      RefusesBrokenFaces(sq, [](const FaceMesh& m) { WindowFaces(m, {0.5}, true); }),
+                  "a face with a corner index out of range (also equal to the vertex count or -1), with two corners or with a repeated corner is refused");
     d8test::Check(!Throws<std::invalid_argument>([&] { WindowFaces(sq, {0.999}, true); }) && !Throws<std::invalid_argument>([&] { WindowFaces(sq, {0.001}, true); }), "scales just inside (0, 1) are accepted");
     d8test::Check(Throws<std::invalid_argument>([&] { WindowFaces(Grid(2, 2), {0.5, 0.5}, true); }) && Throws<std::invalid_argument>([&] { WindowFaces(sq, {}, true); }), "a scales list of the wrong length is refused");
   }

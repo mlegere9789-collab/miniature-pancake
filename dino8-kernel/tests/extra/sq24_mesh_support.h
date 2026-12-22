@@ -243,6 +243,20 @@ inline double MeshVolume(const Mesh& m) {
   return v;
 }
 
+// True when `op` throws std::invalid_argument for each of four broken faces put on the vertices of `base`: two corners (0,1), a corner index equal to the vertex count, a corner
+// index of -1 and a repeated corner (0,1,1).
+template <class Op>
+bool RefusesBrokenFaces(const FaceMesh& base, Op op) {
+  const int n = static_cast<int>(base.vertices.size());
+  const std::vector<std::vector<int>> broken = {{0, 1}, {0, 1, n}, {0, 1, -1}, {0, 1, 1}};
+  for (const std::vector<int>& f : broken) {
+    FaceMesh m = base;
+    m.faces = {f};
+    if (!Throws<std::invalid_argument>([&] { op(m); })) return false;
+  }
+  return true;
+}
+
 // Axis-aligned box [x0,x1] x [y0,y1] x [z0,z1] of six outward quads on 8 shared vertices (id = x + 2 y + 4 z with x, y, z in {low, high}).
 inline Mesh QuadBox(double x0, double y0, double z0, double x1, double y1, double z1) {
   Mesh m;
