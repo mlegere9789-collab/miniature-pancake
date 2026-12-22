@@ -152,6 +152,12 @@ add_library(dino8_kernel STATIC
   src/tessellation_refine.cpp
   src/arch_calc.cpp
   src/struct_calc.cpp
+  src/sq24_bim_section.cpp
+  src/sq24_bim_frame.cpp
+  src/sq24_bim_climate.cpp
+  src/sq24_bim_schedule.cpp
+  src/sq24_bim_wind.cpp
+  src/sq24_bim_arch.cpp
   src/sq13_bim.cpp
   src/sq15_bim_formula.cpp
   src/sq15_bim_layout.cpp
