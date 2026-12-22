@@ -1,0 +1,92 @@
+[
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      const std::string& name = NeedStr(\"open\", a[0]);",
+  "new": "      const std::string& name = a[0].s;",
+  "why": "string type check dropped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0247 open: (open 1 \"r\") -> an error   [got nil (type 0)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (mode != \"r\" && mode != \"w\" && mode != \"a\") Fail(\"bad argument: the mode of open is \\\"r\\\", \\\"w\\\" or \\\"a\\\"\");",
+  "new": "      if (mode == \"r\" && mode != \"w\" && mode != \"a\") Fail(\"bad argument: the mode of open is \\\"r\\\", \\\"w\\\" or \\\"a\\\"\");",
+  "why": "comparison != flipped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0247 open: (open \"nosuch.fil\" \"r\") -> nil   [got error: bad argument: the mode of open is \"r\", \"w\" or \"a\"]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      bool bom = false;\n      if (a.size() == 3) {",
+  "new": "      bool bom = false;\n      if (!(a.size() == 3)) {",
+  "why": "guard negated",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0247 open: (open \"nosuch.fil\" \"r\") -> nil   [got error: bad argument type: stringp: nil in open]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      bool bom = false;\n      if (a.size() == 3) {",
+  "new": "      bool bom = false;\n      if (a.size() != 3) {",
+  "why": "comparison == flipped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0247 open: (open \"nosuch.fil\" \"r\") -> nil   [got error: bad argument type: stringp: nil in open]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      std::FILE* fp = std::fopen(path.c_str(), mode == \"r\" ? \"rb\" : mode == \"w\" ? \"wb\" : \"ab\");\n      if (!fp) return Nil();",
+  "new": "      std::FILE* fp = std::fopen(path.c_str(), mode == \"r\" ? \"rb\" : mode == \"w\" ? \"wb\" : \"ab\");\n      if (!fp) return True();",
+  "why": "nil result becomes T",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0247 open: (open \"nosuch.fil\" \"r\") -> nil   [got T (type 1)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (mode != \"r\" && mode != \"w\" && mode != \"a\") Fail(\"bad argument: the mode of open is \\\"r\\\", \\\"w\\\" or \\\"a\\\"\");",
+  "new": "      if (mode != \"r\" && mode == \"w\" && mode != \"a\") Fail(\"bad argument: the mode of open is \\\"r\\\", \\\"w\\\" or \\\"a\\\"\");",
+  "why": "comparison != flipped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0247 open: (type (setq f1 (open \"new.tst\" \"w\"))) -> FILE   [got error: bad argument: the mode of open is \"r\", \"w\" or \"a\"]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      NeedArgs(\"open\", a, 2, 3);",
+  "new": "      NeedArgs(\"open\", a, 1, 3);",
+  "why": "one argument too few accepted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP arity: (open \"x\") is the error 'too few arguments' [got error: bad argument type: stringp: nil in open]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      NeedArgs(\"open\", a, 2, 3);",
+  "new": "      NeedArgs(\"open\", a, 2, 4);",
+  "why": "one argument too many accepted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP arity: (open \"x\" \"x\" \"x\" \"x\") is the error 'too many arguments' [got error: bad argument: the mode of open is \"r\", \"w\" or \"a\"]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "        std::fseek(fp, 0, SEEK_END);",
+  "new": "        ;",
+  "why": "statement deleted",
+  "status": "survived",
+  "how": "crash/exit",
+  "first": ""
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      const std::string mode = Lower(NeedStr(\"open\", a[1]));",
+  "new": "      const std::string mode = Lower(a[1].s);",
+  "why": "string type check dropped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0247: (open \"t.txt\" 5) is the type error for the mode [got error: bad argument: the mode of open is \"r\", \"w\" or \"a\"]"
+ }
+]

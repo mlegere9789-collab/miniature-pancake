@@ -134,3 +134,35 @@ D8_EXTRA_TEST(Sq22R2PressPullOnAPyramidAndAPullOfTheWholeDepth) {
   d8test::Check(top >= 0 && whole, "a pull of exactly the box height (2.0) is refused: nothing would be left");
   d8test::Check(top >= 0 && std::abs(PolyVolume22(dino8::kernel::PushPullFace(box, top, -1.5)) - 6.0) < 1e-9, "a pull of 1.5 on the 2 high box leaves 4 x 3 x 0.5 = 6");
 }
+
+// D8-AUTOCAD-SOLID3D-0013 (the planes of the new side walls). Statement: pushing a planar face out by a distance adds the slab of face area times distance; the result is a closed solid.
+// Oracle: pushing the top of the 4 x 3 x 2 box (z = 2) out by 5 gives the box 4 x 3 x 7, whose centroid is (2, 1.5, 3.5) and whose ten faces are axis parallel; every face of a convex solid
+// has a unit normal that points away from the centroid (outward) and a plane that holds all of its own vertices. So for every face: |normal| = 1 (1e-12), the normal equals one of
+// the six axis directions (1e-9), normal . (face centre - solid centre) > 0, and each loop vertex lies on the plane through loop[0] with that normal (1e-9).
+D8_EXTRA_TEST(Sq22R2PushedSideWallsHaveUnitOutwardNormalsAndAPlaneThatHoldsTheirLoop) {
+  const Brep box = Brep::BoxWelded(0, 0, 0, 4, 3, 2);
+  const int top = FaceWithNormal22(box, Vector3d(0, 0, 1), 2.0);
+  d8test::Check(top >= 0, "fixture: the top face is found");
+  if (top < 0) return;
+  const Brep pushed = dino8::kernel::PushPullFace(box, top, 5.0);
+  const auto faces = pushed.PlanarFaces();
+  d8test::Check(faces.size() == 10, "ten faces after the push");
+  const Vector3d axes[6] = {Vector3d(1, 0, 0), Vector3d(-1, 0, 0), Vector3d(0, 1, 0), Vector3d(0, -1, 0), Vector3d(0, 0, 1), Vector3d(0, 0, -1)};
+  bool unit = true, axis_parallel = true, outward = true, planar = true;
+  for (const auto& f : faces) {
+    const Vector3d n = f.plane.zaxis;
+    unit = unit && std::fabs(n.Length() - 1.0) < 1e-12;
+    bool on_axis = false;
+    for (const Vector3d& a : axes) on_axis = on_axis || (n - a).Length() < 1e-9;
+    axis_parallel = axis_parallel && on_axis;
+    double cx = 0, cy = 0, cz = 0;
+    for (const Point3d& p : f.loop) { cx += p.x; cy += p.y; cz += p.z; }
+    const double k = static_cast<double>(f.loop.size());
+    outward = outward && n.x * (cx / k - 2.0) + n.y * (cy / k - 1.5) + n.z * (cz / k - 3.5) > 0.0;
+    for (const Point3d& p : f.loop) planar = planar && std::fabs(n * (p - f.loop[0])) < 1e-9;
+  }
+  d8test::Check(unit, "every face normal has length 1 (the new side walls too)");
+  d8test::Check(axis_parallel, "every face normal is one of the six axis directions");
+  d8test::Check(outward, "every face normal points away from the centre of the solid");
+  d8test::Check(planar, "every loop vertex lies on the plane through the first vertex with the face normal");
+}

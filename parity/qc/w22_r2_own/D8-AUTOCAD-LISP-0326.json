@@ -1,0 +1,74 @@
+[
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      NeedArgs(\"vl-file-directory-p\", a, 1, 1);",
+  "new": "      NeedArgs(\"vl-file-directory-p\", a, 0, 1);",
+  "why": "one argument too few accepted",
+  "status": "killed",
+  "how": "crash/exit",
+  "first": ""
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      NeedArgs(\"vl-file-directory-p\", a, 1, 1);",
+  "new": "      NeedArgs(\"vl-file-directory-p\", a, 1, 2);",
+  "why": "one argument too many accepted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0326 vl-file-directory-p: (vl-file-directory-p \"a\" \"b\") -> an error   [got nil (type 0)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      return Bool(std::filesystem::is_directory(in.ResolvePath(NeedStr(\"vl-file-directory-p\", a[0])), ec));",
+  "new": "      return Bool(std::filesystem::is_directory(in.ResolvePath(a[0].s), ec));",
+  "why": "string type check dropped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0326 vl-file-directory-p: (vl-file-directory-p 5) -> an error   [got nil (type 0)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      return Bool(std::filesystem::is_directory(in.ResolvePath(NeedStr(\"vl-file-directory-p\", a[0])), ec));",
+  "new": "      return Bool(std::filesystem::is_directory(std::filesystem::path(NeedStr(\"vl-file-directory-p\", a[0])), ec));",
+  "why": "drawing directory resolution dropped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0326 vl-file-directory-p: (vl-file-directory-p \"sub\") -> T   [got nil (type 0)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      return Bool(std::filesystem::is_directory(in.ResolvePath(NeedStr(\"vl-file-directory-p\", a[0])), ec));",
+  "new": "      return Bool(!(std::filesystem::is_directory(in.ResolvePath(NeedStr(\"vl-file-directory-p\", a[0])), ec)));",
+  "why": "result negated",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0326 vl-file-directory-p: (vl-file-directory-p \"sub\") -> T   [got nil (type 0)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "return Bool(std::filesystem::is_directory(in.ResolvePath(NeedStr(\"vl-file-directory-p\", a[0])), ec));",
+  "new": "return Bool(std::filesystem::exists(in.ResolvePath(NeedStr(\"vl-file-directory-p\", a[0])), ec));",
+  "why": "exists instead of is_directory",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0326 vl-file-directory-p: (vl-file-directory-p \"plain.txt\") -> nil   [got T (type 1)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "return Bool(std::filesystem::is_directory(in.ResolvePath(NeedStr(\"vl-file-directory-p\", a[0])), ec));",
+  "new": "return True();",
+  "why": "always T",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0326 vl-file-directory-p: (vl-file-directory-p \"plain.txt\") -> nil   [got T (type 1)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "return Bool(std::filesystem::is_directory(in.ResolvePath(NeedStr(\"vl-file-directory-p\", a[0])), ec));",
+  "new": "return Nil();",
+  "why": "always nil",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0326 vl-file-directory-p: (vl-file-directory-p \"sub\") -> T   [got nil (type 0)]"
+ }
+]
