@@ -24,7 +24,7 @@ NOT_TYPES = {"return", "else", "case", "throw", "new", "delete", "sizeof", "type
 # <type-ish word(s)> [&*]* <bad name> followed by a declarator end
 DECL_RE = re.compile(r"(?P<ty>[A-Za-z_][\w:<>]*)(?P<pp>(?:\s*[&*]+\s*|\s+))(?P<nm>%s)\s*(?P<end>[,;=)\[{(]|$)" %
                      "|".join(BAD_NAMES))
-BARE_RE = re.compile(r"(?<![\w.:>])(%s)\b(?!\s*\()" % "|".join(BAD_NAMES))
+COMMA_DECL_RE = re.compile(r"^\s*(?:const\s+|static\s+|unsigned\s+)*(?:double|float|int|long|short|char|bool|auto|size_t)\b[^;()]*,\s*(%s)\s*(?:=|;|,)" % "|".join(BAD_NAMES))
 
 # ---- std facility -> acceptable headers ------------------------------------------------------------------
 def _m(headers, names):
@@ -204,10 +204,9 @@ def lint_added_lines(path, text, added):
                 continue
             # a call such as `foo max(` can't be told from a declaration; both are banned names for declarators
             out.append(("FAIL", lineno, "'%s' declared as an identifier (Windows macro name): rename it" % dm.group("nm")))
-        if not any(o[1] == lineno for o in out):
-            bm = BARE_RE.search(line)
-            if bm and re.search(r"[=,(]\s*%s\b" % bm.group(1), line) is None and re.search(r"\b%s\b\s*[=;]" % bm.group(1), line):
-                out.append(("WARN", lineno, "identifier '%s' (Windows macro name) used bare; check it is not a declarator" % bm.group(1)))
+        cm = COMMA_DECL_RE.match(line)
+        if cm and not any(o[1] == lineno for o in out):
+            out.append(("FAIL", lineno, "'%s' declared as an identifier (Windows macro name): rename it" % cm.group(1)))
     return out
 
 
