@@ -173,6 +173,9 @@ add_library(dino8_kernel STATIC
   src/sq27_bim_mech.cpp
   src/sq27_bim_site.cpp
   src/sq27_bim_build.cpp
+  src/sq27_bim_adjust.cpp
+  src/sq27_bim_frame.cpp
+  src/sq27_bim_options.cpp
   src/sq13_bim.cpp
   src/sq15_bim_formula.cpp
   src/sq15_bim_layout.cpp

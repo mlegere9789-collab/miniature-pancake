@@ -130,6 +130,7 @@ D8_EXTRA_TEST(Sq27BimReduceTerrainPoints) {
   const std::vector<int> h = OutlinePoints({{0, 0, 0}, {4, 0, 0}, {4, 4, 0}, {0, 4, 0}, {2, 2, 0}, {2, 0, 0}, {0, 0, 5}});
   d8test::Check(h == std::vector<int>({0, 1, 2, 3}), "outline: the 4 corners counter-clockwise from the lowest x then y; a point on an edge, the centre and a duplicate of a corner are not outline points");
   d8test::Check(OutlinePoints({{0, 0, 0}, {1, 1, 0}}).size() == 2 && OutlinePoints({}).empty() && OutlinePoints({{0, 0, 0}, {1, 0, 0}, {2, 0, 0}}).size() == 2, "outline: two points are both outline points; three collinear points have the two ends");
+  d8test::Check(!ReduceSurfacePoints(g, 0.0).error.empty() && !ReduceSurfacePoints({{0, 0, 0}}, 50.0).error.empty() && ReduceSurfacePoints(g, 50.0).error.empty() && ReduceSurfacePoints(g, 0.0).kept.empty(), "reduction refusals carry a message and keep nothing");
 }
 
 // D8-REVIT-CENSUS-0513: "Dino 8 provides Contour Lines, i.e. topographic lines at defined intervals." (statement narrowed to the contour lines of a triangulated surface)
@@ -179,6 +180,18 @@ D8_EXTRA_TEST(Sq27BimContourLinesAtIntervals) {
   const ContourResult s = ContourLines(sv, {{0, 1, 4}, {0, 4, 3}, {1, 2, 5}, {1, 5, 4}}, 2.0, 0.0);
   d8test::Check(s.ok && s.levels.size() == 1 && Near(s.levels[0].level, 2.0) && s.levels[0].segments.size() == 1 && Near(s.levels[0].length, 3.0, 1e-12) && Near(s.levels[0].segments[0].a.x, 1.0) && Near(s.levels[0].segments[0].b.x, 1.0),
                 "a level through a row of vertices (z = 2, x = 1) gives one segment of length 3, not a duplicate or a zero-length one");
+  // a terrace: slope z 0 -> 2 over x in [0,1], flat at 2 over [1,2], slope 2 -> 4 over [2,3]; width 3 in y. The level 2 lies on the plateau: with "at the level counts as
+  // above" the plateau and the upper slope are above and the contour is the lower edge of the plateau, the line x = 1 (length 3).
+  const std::vector<SP> te = {{0, 0, 0}, {1, 0, 2}, {2, 0, 2}, {3, 0, 4}, {0, 3, 0}, {1, 3, 2}, {2, 3, 2}, {3, 3, 4}};
+  const ContourResult tr = ContourLines(te, {{0, 1, 5}, {0, 5, 4}, {1, 2, 6}, {1, 6, 5}, {2, 3, 7}, {2, 7, 6}}, 2.0, 0.0);
+  bool terrace = tr.ok && tr.levels.size() == 1 && Near(tr.levels[0].level, 2.0) && Near(tr.levels[0].length, 3.0, 1e-12) && !tr.levels[0].segments.empty();
+  for (size_t i = 0; terrace && i < tr.levels[0].segments.size(); ++i) terrace = terrace && Near(tr.levels[0].segments[i].a.x, 1.0, 1e-12) && Near(tr.levels[0].segments[i].b.x, 1.0, 1e-12);
+  d8test::Check(terrace, "a level along a flat terrace: the contour is the lower edge of the plateau (x = 1, length 3), not its upper edge");
+  // diagonal lines: plane z = x + y over the square [0,4]^2, contours x + y = 2, 4, 6 of length 2 sqrt 2, 4 sqrt 2, 2 sqrt 2 (measured along the line, not as |dx| + |dy|)
+  const std::vector<SP> dv = {{0, 0, 0}, {4, 0, 4}, {4, 4, 8}, {0, 4, 4}};
+  const ContourResult dg = ContourLines(dv, {{0, 1, 2}, {0, 2, 3}}, 2.0, 0.0);
+  d8test::Check(dg.ok && dg.levels.size() == 3 && Near(dg.levels[0].length, 2.0 * std::sqrt(2.0), 1e-12) && Near(dg.levels[1].length, 4.0 * std::sqrt(2.0), 1e-12) && Near(dg.levels[2].length, 2.0 * std::sqrt(2.0), 1e-12),
+                "plane z = x + y: the 45 degree contours at 2, 4, 6 have the lengths 2 sqrt 2, 4 sqrt 2, 2 sqrt 2");
   d8test::Check(ContourLines(tv, {}, 1.0, 0.0).ok && ContourLines(tv, {}, 1.0, 0.0).levels.empty() && ContourLines({{0, 0, 1}, {1, 0, 1}, {0, 1, 1}}, {{0, 1, 2}}, 0.5, 0.0).levels.empty(), "no triangles or a flat surface give no levels");
   d8test::Check(!ContourLines(pv, pt, 0.0, 0.0).ok && !ContourLines(pv, pt, -1.0, 0.0).ok && !ContourLines(pv, pt, std::nan(""), 0.0).ok && !ContourLines(pv, {{0, 1, 5}}, 1.0, 0.0).ok && !ContourLines(pv, {{-1, 1, 2}}, 1.0, 0.0).ok && !ContourLines(pv, pt, 1e-6, 0.0).ok,
                 "refused: a zero, negative or NaN interval, a vertex index outside the list in either direction, and a million levels");
@@ -188,6 +201,7 @@ D8_EXTRA_TEST(Sq27BimContourLinesAtIntervals) {
   const ContourResult u = ContourLines(up, pt, 2.0, 0.0);
   d8test::Check(u.ok && u.levels.size() == 4 && Near(u.levels[0].level, 2.0) && Near(u.levels[0].length, 80.0 * (1 - 1.7 / 8), 1e-9) && Near(u.levels[3].level, 8.0) && Near(u.levels[3].length, 80.0 * (1 - 7.7 / 8), 1e-9),
                 "pyramid raised by 0.3: levels 2, 4, 6, 8 (8 is now below the apex 8.3) at heights 1.7, 3.7, 5.7, 7.7 above the base");
+  d8test::Check(!ContourLines(pv, pt, 0.0, 0.0).error.empty() && !ContourLines(pv, {{0, 1, 9}}, 1.0, 0.0).error.empty() && !ContourLines(pv, pt, 1e-6, 0.0).error.empty() && ContourLines(pv, pt, 2.0, 0.0).error.empty() && ContourLines(pv, pt, 0.0, 0.0).levels.empty(), "contour refusals carry a message and no levels");
 }
 
 }  // namespace

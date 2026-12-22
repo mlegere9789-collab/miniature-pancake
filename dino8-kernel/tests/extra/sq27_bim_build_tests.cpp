@@ -90,6 +90,8 @@ D8_EXTRA_TEST(Sq27BimAreaReinforcementLayers) {
   b9.layers[1].spacing = 0;
   b10.width = 0.05;
   b11.major_direction_degrees = 180;
+  AreaRebarSpec b12 = bad;
+  b12.height = 0.05;
   AreaRebarSpec c0 = bad;
   c0.cover = 0.0;
   AreaRebarSpec c1 = bad;
@@ -98,11 +100,26 @@ D8_EXTRA_TEST(Sq27BimAreaReinforcementLayers) {
   c1.cover = 0.03;
   c1.thickness = 0.2;
   d8test::Check(!PlaceAreaReinforcement(b1).ok && !PlaceAreaReinforcement(b2).ok && !PlaceAreaReinforcement(b3).ok && !PlaceAreaReinforcement(b4).ok && !PlaceAreaReinforcement(b5).ok && !PlaceAreaReinforcement(b6).ok && !PlaceAreaReinforcement(b7).ok &&
-                    !PlaceAreaReinforcement(b8).ok && !PlaceAreaReinforcement(b9).ok && !PlaceAreaReinforcement(b10).ok && !PlaceAreaReinforcement(b11).ok && PlaceAreaReinforcement(c0).ok && PlaceAreaReinforcement(c1).ok && PlaceAreaReinforcement(c1).layers[0].count == 1,
+                    !PlaceAreaReinforcement(b8).ok && !PlaceAreaReinforcement(b9).ok && !PlaceAreaReinforcement(b10).ok && !PlaceAreaReinforcement(b11).ok && !PlaceAreaReinforcement(b12).ok && PlaceAreaReinforcement(c0).ok && PlaceAreaReinforcement(c1).ok && PlaceAreaReinforcement(c1).layers[0].count == 1,
                 "refused: zero width, negative height, zero thickness, negative cover, zero density, direction 45 or 180, no layers, zero diameter or spacing, a cover larger than half the size; cover 0 and a region exactly 2 x cover are fine (one bar)");
   AreaRebarSpec dens = s;
   dens.density = 7000.0;
   d8test::Check(PlaceAreaReinforcement(dens).ok && Near(PlaceAreaReinforcement(dens).total_mass, r.total_mass * 7000.0 / 7850.0, 1e-5), "the density scales the mass (7000 instead of 7850 kg/m3)");
+  {
+    AreaRebarSpec q = s;
+    q.layers.clear();
+    AreaRebarSpec q2 = s;
+    q2.cover = 2.5;
+    AreaRebarSpec q3 = s;
+    q3.major_direction_degrees = 45;
+    AreaRebarSpec q4 = s;
+    q4.layers[1].spacing = 0;
+    AreaRebarSpec q5 = s;
+    q5.width = 0;
+    d8test::Check(!PlaceAreaReinforcement(q).error.empty() && !PlaceAreaReinforcement(q2).error.empty() && !PlaceAreaReinforcement(q3).error.empty() && !PlaceAreaReinforcement(q4).error.empty() && !PlaceAreaReinforcement(q5).error.empty() && PlaceAreaReinforcement(s).error.empty() && PlaceAreaReinforcement(q).layers.empty() &&
+                      PlaceAreaReinforcement(q4).layers.empty() && Near(PlaceAreaReinforcement(q4).total_mass, 0.0, 0.0),
+                  "reinforcement refusals carry a message, no layers and no mass");
+  }
 }
 
 // D8-REVIT-ARCH-0105: "Define roof type structure as layers with variable thickness and coarse fill." (statement narrowed: layers with a thickness at the low edge and a taper
@@ -171,7 +188,7 @@ D8_EXTRA_TEST(Sq27BimRoofEdgeAndEaves) {
                 "a flat roof: vertical and perpendicular cuts both go straight down t; overhang 0 puts T at the wall line; at 45 degrees a vertical face is t / cos 45 long");
   d8test::Check(!RoofEdgeSection(-1.0, 0.2, 0.5, EdgeCut::Vertical, 0).ok && !RoofEdgeSection(90.0, 0.2, 0.5, EdgeCut::Vertical, 0).ok && RoofEdgeSection(89.0, 0.2, 0.5, EdgeCut::Vertical, 0).ok && !RoofEdgeSection(30.0, 0.0, 0.5, EdgeCut::Vertical, 0).ok && !RoofEdgeSection(30.0, -0.1, 0.5, EdgeCut::Vertical, 0).ok &&
                     !RoofEdgeSection(30.0, 0.2, -0.1, EdgeCut::Vertical, 0).ok && !RoofEdgeSection(30.0, 0.2, 0.5, EdgeCut::Custom, 180.0).ok && !RoofEdgeSection(30.0, 0.2, 0.5, EdgeCut::Custom, -1.0).ok && !RoofEdgeSection(30.0, 0.2, 0.5, EdgeCut::Custom, 150.0).ok &&
-                    !RoofEdgeSection(0.0, 0.2, 0.5, EdgeCut::Horizontal, 0).ok && !RoofEdgeSection(0.0, 0.2, 0.5, EdgeCut::Custom, 0.0).ok && RoofEdgeSection(0.0, 0.2, 0.5, EdgeCut::Custom, 90.0).ok && RoofEdgeSection(30.0, 0.2, 0.5, EdgeCut::Custom, 149.0).ok && RoofEdgeSection(30.0, 0.2, 0.5, EdgeCut::Custom, 0.0).ok,
+                    !RoofEdgeSection(0.0, 0.2, 0.5, EdgeCut::Horizontal, 0).ok && !RoofEdgeSection(0.0, 0.2, 0.5, EdgeCut::Custom, 0.0).ok && RoofEdgeSection(0.0, 0.2, 0.5, EdgeCut::Custom, 90.0).ok && RoofEdgeSection(30.0, 0.2, 0.5, EdgeCut::Custom, 149.0).ok && RoofEdgeSection(30.0, 0.2, 0.5, EdgeCut::Custom, 0.0).ok && !RoofEdgeSection(30.0, 0.2, 0.5, EdgeCut::Custom, 149.9999999).ok && RoofEdgeSection(30.0, 0.2, 0.5, EdgeCut::Custom, 149.9999).ok,
                 "refused: pitch -1 or 90, zero or negative thickness, negative overhang, custom 180 or -1, a face parallel to the roof plane (custom 150 at pitch 30, horizontal or custom 0 on a flat roof)");
   // edge settings
   const std::vector<int> planes = {0, 0, 1, 1};
@@ -188,6 +205,7 @@ D8_EXTRA_TEST(Sq27BimRoofEdgeAndEaves) {
                 "refused: a negative plane number, an override of an edge that does not exist, the same edge or plane given twice, an overhang for a plane no edge uses, negative overhangs");
   d8test::Check(ResolveEdgeSettings(planes, 0.6, roof_cut, {{0, 1.5}}, {})[1].overhang == 1.5 && ResolveEdgeSettings(planes, 0.6, roof_cut, {{0, 1.5}}, {})[2].overhang == 0.6 && ResolveEdgeSettings(planes, 0.6, roof_cut, {{0, 0.0}}, {})[0].overhang == 0.0, "a plane overhang applies to every edge of that plane (also a value of 0) and to no other");
   (void)s30;
+  d8test::Check(!RoofEdgeSection(90.0, 0.2, 0.5, EdgeCut::Vertical, 0).error.empty() && !RoofEdgeSection(30.0, 0.2, 0.5, EdgeCut::Custom, 150.0).error.empty() && !RoofEdgeSection(30.0, 0.2, 0.5, EdgeCut::Custom, 180.0).error.empty() && RoofEdgeSection(30.0, 0.2, 0.5, EdgeCut::Vertical, 0).error.empty(), "edge section refusals carry a message");
 }
 
 }  // namespace

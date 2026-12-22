@@ -39,6 +39,7 @@ AreaRebarResult PlaceAreaReinforcement(const AreaRebarSpec& s) {
     if (!(l.diameter > 0) || !(l.spacing > 0)) {
       r.error = "diameter and spacing must be positive";
       r.layers.clear();
+      r.total_mass = 0;
       return r;
     }
     const int f = l.near_face ? 0 : 1;

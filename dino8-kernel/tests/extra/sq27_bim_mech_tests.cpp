@@ -102,6 +102,7 @@ D8_EXTRA_TEST(Sq27BimPressureForcesOnTriangles) {
   const PressureResult unit = PressureForces(CubeVertices(), kCube, 2.0);
   d8test::Check(unit.ok && Near(unit.total_area, 6.0) && NearV(unit.force[0], -2.0 / 3.0, -2.0 / 3.0, -2.0 / 3.0, 1e-12) && NearV(unit.force[7], 2.0 / 3.0, 2.0 / 3.0, 2.0 / 3.0, 1e-12),
                 "unit cube at pressure 2: area 6 and (-/+ 2/3, 2/3, 2/3) at the corners (p times the volume gradient 1/3 per axis)");
+  d8test::Check(!PressureForces(tri, {{0, 1, 5}}, 1.0).error.empty() && !PressureForcesPerTriangle(tri, {{0, 1, 2}}, {}).error.empty() && PressureForces(tri, {{0, 1, 2}}, 1.0).error.empty() && PressureForces(tri, {{0, 1, 5}}, 1.0).force.empty(), "pressure refusals carry a message and no forces");
 }
 
 bool Orthonormal(const Frame& f) {
@@ -185,6 +186,8 @@ D8_EXTRA_TEST(Sq27BimLocalAxesFromReferenceAndRoll) {
                     std::isnan(CantileverTipDeflection(rolled.frame, L, Eb, 0, Iz, {0, 0, -P}).z) && std::isnan(CantileverTipDeflection(rolled.frame, L, Eb, Iy, -1, {0, 0, -P}).z) &&
                     NearV(CantileverTipDeflection(rolled.frame, L, Eb, Iy, Iz, {P, 0, 0}), 0, 0, 0, 1e-15),
                 "cantilever deflection: a non-positive length, modulus or inertia gives NaN; an axial load gives none");
+  d8test::Check(!BeamAxes(o, o, false, {}, 0).error.empty() && !BeamAxes(o, {1, 0, 0}, true, {1, 0, 0}, 0).error.empty() && !ShellAxes(o, {1, 0, 0}, {2, 0, 0}, false, {}, 0).error.empty() && !ShellAxes(o, {1, 0, 0}, {0, 1, 0}, true, {0, 0, 1}, 0).error.empty() && BeamAxes(o, {1, 0, 0}, false, {}, 0).error.empty(),
+                "frame refusals carry a message; a good frame has none");
 }
 
 // D8-GH-ALPACA4D-6006: "Define uniaxial and multi-dimensional material models, including elastic and nonlinear steel and concrete laws."

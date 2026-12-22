@@ -151,6 +151,10 @@ D8_EXTRA_TEST(Sq27BimSeriesAggregateUpsampleRate) {
                       AggregateMonthly(std::vector<double>(365u * 24 * 60, 1.0), 60, false, AggOp::Total).ok && AggregateDaily(year, 1, false, AggOp::Total).ok,
                   "daily and monthly aggregation accept a timestep of 1 to 60 and refuse 0 and 61");
   }
+  d8test::Check(!AggregateGroups({1, 2, 3}, {}, AggOp::Total).error.empty() && !AggregateGroups({1, 2, 3}, {1, 1}, AggOp::Total).error.empty() && !AggregateGroups({1, 2, 3}, {3, 0}, AggOp::Total).error.empty() && !AggregateDaily(std::vector<double>(8759, 1.0), 1, false, AggOp::Total).error.empty() &&
+                    !AggregateDaily(std::vector<double>(8760, 1.0), 0, false, AggOp::Total).error.empty() && !AggregateMonthly(std::vector<double>(8759, 1.0), 1, false, AggOp::Total).error.empty() && !AggregateMonthly(std::vector<double>(8760, 1.0), 61, false, AggOp::Total).error.empty() &&
+                    AggregateGroups({1, 2, 3}, {3}, AggOp::Total).error.empty() && !AggregateGroups({1, 2, 3}, {1, 1}, AggOp::Total).ok && AggregateGroups({1, 2, 3}, {1, 1}, AggOp::Total).values.empty(),
+                  "every refusal comes with a message, a successful aggregation has none, and a refused one has no values");
 }
 
 // D8-GH-CLIMATE-5416: "Report hourly zone air, mean radiant and operative temperatures and count hours a zone spends above or below a chosen
@@ -218,6 +222,10 @@ D8_EXTRA_TEST(Sq27BimZoneFreeFloatHours) {
     d8test::Check(h.ok && h.count.above == 2 && Near(h.count.hours_above, 1.0) && Near(h.count.hours_below, 1.5), "hours against 25 C at two entries per hour: 2 entries are 1 hour, 3 entries 1.5 hours");
     d8test::Check(!CountHoursAgainst(temp, 25.0, 0).ok && CountHoursAgainst({}, 25.0, 1).ok && CountHoursAgainst({}, 25.0, 1).count.above == 0, "hour counts: a timestep below one is refused, an empty series counts zero");
   }
+  {
+    ZoneModel bad;
+    d8test::Check(!SimulateZone(bad, {0.0}, {0.0}).error.empty() && !SimulateZone(z, {0.0, 1.0}, {0.0}).error.empty() && !SimulateZone(z, {}, {}).error.empty() && SimulateZone(z, {0.0}, {0.0}).error.empty() && SimulateZone(bad, {0.0}, {0.0}).temperature.empty(), "zone refusals carry a message and no temperatures; a good run has no message");
+  }
 }
 
 // D8-GH-EDDY3D-5537: "Compute pedestrian-height wind speed ratios and annual amplification factors from CFD or machine-learning results combined with a
@@ -249,6 +257,9 @@ D8_EXTRA_TEST(Sq27BimPedestrianWindAmplification) {
   d8test::Check(!ProbeWindSeries({1, 1, 1, 1, 1, 1, 1}, {{1, 0}}).ok && !ProbeWindSeries(std::vector<double>(9, 1.0), {{1, 0}}).ok && !ProbeWindSeries({1, 1, 1, 1, -0.1, 1, 1, 1}, {{1, 0}}).ok && !ProbeWindSeries(ratio, {}).ok &&
                     !ProbeWindSeries(ratio, {{-1, 0}, {3, 0}}).ok && !ProbeWindSeries(ratio, {{0, 0}, {0, 90}}).ok && ProbeWindSeries({0, 0, 0, 0, 0, 0, 0, 0}, {{1, 0}}).ok,
                 "probe series: seven or nine ratios, a negative ratio, no hours, a negative speed and a zero weather total are refused; all-zero ratios are allowed");
+  d8test::Check(!ProbeWindSeries({1, 1, 1}, {{1, 0}}).error.empty() && !ProbeWindSeries({1, 1, 1, 1, -1, 1, 1, 1}, {{1, 0}}).error.empty() && !ProbeWindSeries(ratio, {}).error.empty() && !ProbeWindSeries(ratio, {{-1, 0}}).error.empty() && !ProbeWindSeries(ratio, {{0, 0}, {0, 90}}).error.empty() &&
+                    ProbeWindSeries(ratio, {{0, 0}, {0, 90}}).speed.empty() && ProbeWindSeries(ratio, {{1, 0}}).error.empty(),
+                "probe series refusals carry a message and no speeds; a good series has no message");
 }
 
 }  // namespace
