@@ -213,6 +213,12 @@ D8_EXTRA_TEST(Sq23ShpCodesArcs) {
   d8test::Check(r.ok && r.pieces.size() == 1 && r.pieces[0].arc && At(r.pieces[0].c, -5, 0) && Near(r.pieces[0].r, 5) && Near(r.pieces[0].a0, 0) && Near(r.pieces[0].a1, 90) && At(r.pos, -5, 5),
                 "octant arc 5, start 0, 2 octants ccw: centre (-5,0), 0 to 90 degrees, ends at (-5,5)");
   d8test::Check(At(r.pieces[0].a, 0, 0) && At(r.pieces[0].b, -5, 5), "the arc piece runs from (0,0) to (-5,5)");
+  // From elsewhere: pen up to (4,4), pen down, the same arc: centre (-1,4), from (4,4) to (-1,9).
+  r = Go({2, 8, 4, 4, 1, 10, 5, 0x02, 0});
+  d8test::Check(r.ok && r.pieces.size() == 1 && At(r.pieces[0].a, 4, 4) && At(r.pieces[0].b, -1, 9) && At(r.pieces[0].c, -1, 4) && At(r.pos, -1, 9), "an octant arc from (4,4): the piece runs from (4,4) to (-1,9) about (-1,4)");
+  // The same for a bulge arc: pen up to (3,4), a half circle over (10,0): from (3,4) to (13,4) about (8,4).
+  r = Go({2, 8, 3, 4, 1, 12, 10, 0, 127, 0});
+  d8test::Check(r.ok && r.pieces.size() == 1 && At(r.pieces[0].a, 3, 4) && At(r.pieces[0].b, 13, 4) && At(r.pieces[0].c, 8, 4), "a bulge arc from (3,4): the piece runs from (3,4) to (13,4) about (8,4)");
   // Clockwise (minus): the byte -2 (254): from angle 0 down to -90, ends at (-5,-5).
   r = Go({10, 5, 0xFE, 0});
   d8test::Check(r.ok && r.pieces.size() == 1 && At(r.pieces[0].c, -5, 0) && Near(r.pieces[0].a0, 0) && Near(r.pieces[0].a1, -90) && At(r.pos, -5, -5) && At(r.pieces[0].a, 0, 0) && At(r.pieces[0].b, -5, -5), "a minus sign turns clockwise: from (0,0) to (-5,-5)");
