@@ -2040,7 +2040,8 @@ class Mesh {
   // consistent with body_count already treating those fans as separate
   // bodies. Materially simpler than the SubD version: this is a plain
   // per-piece vertex renumbering (each piece keeps its own member
-  // vertices, reindexed from 0, in original order) rather than a
+  // vertices, reindexed from 0 in the order its faces first use them -
+  // faces in order, corners in order - not in original id order) rather than a
   // watermarked id-preserving rebuild - a Mesh vertex is just an array
   // position, not an ON_SubD-managed id, so there is no stable id for a
   // caller to look one up by afterward the way SubD::SplitDisjointPieces()

@@ -62,7 +62,8 @@ void AddCube(Mesh& m, float x0, float y0, float z0) {
 // split into one mesh per island: the fixture (a cube 8 vertices 6 quads; a tetrahedron 4 vertices 4 triangles; a lone triangle; two triangles that meet only at one corner point; and one
 // vertex no face uses) gives 5 pieces with (8, 6), (4, 4), (3, 1), (3, 1), (3, 1) vertices and faces; (2) faces that touch only at a corner are separate islands (the two triangles of the
 // bow tie); (3) the pieces come in the order of their first face; (4) every piece keeps its faces in the original order with the original corner order and the exact positions of the
-// corners, its vertices are the ones its faces use renumbered from 0 in original order (so the piece's vertex k is the k-th used vertex), and the unused vertex appears in no piece;
+// corners, its vertices are the ones its faces use, numbered from 0 in the order they are first met when walking the faces and their corners (so the cube's vertices 0, 2, 3, 1, 4, 5, 7,
+// 6 become 0..7), and the unused vertex appears in no piece;
 // (5) the vertex that no face uses is in no piece (the pieces hold 8 + 4 + 3 + 3 + 3 = 21 vertices: the 20 used source vertices plus the shared bow-tie corner, copied into both of its pieces);
 // (6) a mesh that is a single island, and the empty mesh, come back as one piece equal to the source; (7) the source is not changed.
 D8_EXTRA_TEST(Sq27DisjointMeshSplitsTheIslandsOfAMesh) {
@@ -112,24 +113,38 @@ D8_EXTRA_TEST(Sq27DisjointMeshSplitsTheIslandsOfAMesh) {
     }
   }
   d8test::Check(faces_same, "every piece keeps its faces in the source order with the source corner order and exact positions");
-  // vertex renumbering: the cube keeps ids 0..7, the tetrahedron's vertices 8..11 become 0..3, the lone triangle's 13..15 become 0..2, the bow tie's pieces use (16,17,18) and (16,19,20) -> (0,1,2) each
+  // vertex renumbering: a piece's vertices are the ones its faces use, numbered from 0 in the order they are first met walking its faces in order and the corners of each face in order
+  const int face_count[5] = {6, 4, 1, 1, 1};
   bool ids = true;
-  for (int v = 0; v < 8; ++v) {
-    if (!SamePos(At(pieces[0], v), At(m, v))) ids = false;
+  bool corner_ids = true;
+  for (int i = 0; i < 5; ++i) {
+    std::vector<int> order;  // source vertex ids in order of first use
+    for (int f = 0; f < face_count[i]; ++f) {
+      const ON_MeshFace& q = m.raw().m_F[first_face[i] + f];
+      for (int k = 0; k < (q.IsQuad() ? 4 : 3); ++k) {
+        if (std::find(order.begin(), order.end(), q.vi[k]) == order.end()) order.push_back(q.vi[k]);
+      }
+    }
+    const Mesh& p = pieces[static_cast<size_t>(i)];
+    if (static_cast<int>(order.size()) != p.raw().m_V.Count()) ids = false;
+    for (size_t k = 0; k < order.size() && static_cast<int>(k) < p.raw().m_V.Count(); ++k) {
+      if (!SamePos(At(p, static_cast<int>(k)), At(m, order[k]))) ids = false;
+    }
+    for (int f = 0; f < face_count[i]; ++f) {
+      const ON_MeshFace& q = m.raw().m_F[first_face[i] + f];
+      const ON_MeshFace& r = p.raw().m_F[f];
+      for (int k = 0; k < (q.IsQuad() ? 4 : 3); ++k) {
+        const int want = static_cast<int>(std::find(order.begin(), order.end(), q.vi[k]) - order.begin());
+        if (r.vi[k] != want) corner_ids = false;
+      }
+    }
   }
-  for (int v = 0; v < 4; ++v) {
-    if (!SamePos(At(pieces[1], v), At(m, tet + v))) ids = false;
-  }
-  for (int v = 0; v < 3; ++v) {
-    if (!SamePos(At(pieces[2], v), At(m, tri + v))) ids = false;
-  }
-  if (!(SamePos(At(pieces[3], 0), At(m, bow)) && SamePos(At(pieces[3], 1), At(m, bow + 1)) && SamePos(At(pieces[3], 2), At(m, bow + 2)))) ids = false;
-  if (!(SamePos(At(pieces[4], 0), At(m, bow)) && SamePos(At(pieces[4], 1), At(m, bow + 3)) && SamePos(At(pieces[4], 2), At(m, bow + 4)))) ids = false;
-  d8test::Check(ids, "pieces renumber their vertices from 0 in the original order (the cube 0..7, the tetrahedron 8..11 -> 0..3, the bow-tie corner is copied into both triangles' pieces)");
+  d8test::Check(ids, "each piece's vertices are the used source vertices in order of first use (cube 0, 2, 3, 1, 4, 5, 7, 6; tetrahedron 8, 10, 9, 11), with the exact positions; the bow-tie corner is copied into both pieces");
+  d8test::Check(corner_ids, "every face corner is renumbered to the new index of its vertex");
   const ON_MeshFace& t0 = pieces[1].raw().m_F[0];
-  d8test::Check(t0.vi[0] == 0 && t0.vi[1] == 2 && t0.vi[2] == 1 && !t0.IsQuad(), "the tetrahedron's first face {8,10,9} becomes {0,2,1}, still a triangle");
+  d8test::Check(t0.vi[0] == 0 && t0.vi[1] == 1 && t0.vi[2] == 2 && !t0.IsQuad(), "the tetrahedron's first face {8,10,9} becomes {0,1,2}, still a triangle");
   const ON_MeshFace& q0 = pieces[0].raw().m_F[1];
-  d8test::Check(q0.IsQuad() && q0.vi[0] == 4 && q0.vi[1] == 5 && q0.vi[2] == 7 && q0.vi[3] == 6, "the cube's second face stays the quad {4,5,7,6}");
+  d8test::Check(q0.IsQuad() && q0.vi[0] == 4 && q0.vi[1] == 5 && q0.vi[2] == 6 && q0.vi[3] == 7, "the cube's second face {4,5,7,6} becomes {4,5,6,7} (old 7 is the 7th vertex met, old 6 the 8th)");
   bool no_unused = true;
   for (const Mesh& p : pieces) {
     for (int v = 0; v < p.raw().m_V.Count(); ++v) {
