@@ -73,7 +73,7 @@ struct DistrictBuilding {
 };
 bool DistrictToGeoJson(const std::vector<DistrictBuilding>& buildings, const DrawingGis& gis, std::string& out, std::string* error = nullptr);
 // Reads the features of a GeoJSON text whose Polygon features have type Building (other features are skipped and counted in `skipped`); needs "id" (string) and
-// number_of_stories (a positive whole number) in each building; name and detailed_model_filename are optional.
+// number_of_stories (a whole number from 1 to 1000) in each building; name and detailed_model_filename are optional.
 bool GeoJsonToDistrict(const std::string& text, const DrawingGis& gis, std::vector<DistrictBuilding>& out, int* skipped = nullptr, std::string* error = nullptr);
 
 }  // namespace dino8::kernel

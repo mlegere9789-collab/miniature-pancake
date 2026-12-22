@@ -661,6 +661,11 @@ D8_EXTRA_TEST(Sq23InteropDistrictGeoJson) {
   Check(!GeoJsonToDistrict(bad_text("{\"type\":\"Building\",\"id\":\"x\",\"number_of_stories\":2.5}"), geo, keep) && !GeoJsonToDistrict(bad_text("{\"type\":\"Building\",\"id\":\"x\",\"number_of_stories\":0}"), geo, keep) &&
             !GeoJsonToDistrict(bad_text("{\"type\":\"Building\",\"id\":\"x\"}"), geo, keep) && !GeoJsonToDistrict(bad_text("{\"type\":\"Building\",\"id\":\"x\",\"number_of_stories\":\"2\"}"), geo, keep),
         "district refusal: stories that are fractional, zero, missing or text are refused");
+  Check(!GeoJsonToDistrict(bad_text("{\"type\":\"Building\",\"id\":\"\",\"number_of_stories\":2}"), geo, keep, nullptr, &err) && err.find("id") != std::string::npos, "district refusal: a building with an empty id is refused");
+  Check(GeoJsonToDistrict(bad_text("{\"type\":\"Building\",\"id\":\"x\",\"number_of_stories\":1000}"), geo, keep) && keep.size() == 1 && keep[0].stories == 1000 &&
+            !GeoJsonToDistrict(bad_text("{\"type\":\"Building\",\"id\":\"x\",\"number_of_stories\":1001}"), geo, keep) && !GeoJsonToDistrict(bad_text("{\"type\":\"Building\",\"id\":\"x\",\"number_of_stories\":1e300}"), geo, keep),
+        "district refusal: 1000 stories are read, 1001 and 1e300 are refused");
+  Check(GeoJsonToDistrict(bad_text("{\"type\":\"Building\",\"id\":\"x\",\"number_of_stories\":1}"), geo, keep) && keep.size() == 1 && keep[0].stories == 1, "district refusal: 1 story is read");
   Check(GeoJsonToDistrict(bad_text("{\"type\":\"Building\",\"id\":\"x\",\"number_of_stories\":2}"), geo, keep) && keep.size() == 1, "district refusal: control: the same feature with 2 stories is read");
   std::vector<DistrictBuilding> one = {bs[0]};
   std::string o2 = "keep";
