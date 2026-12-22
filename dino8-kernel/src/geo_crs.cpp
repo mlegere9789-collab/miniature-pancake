@@ -120,12 +120,12 @@ Geodetic EcefToGeodetic(const Ellipsoid& e, const std::array<double, 3>& x) {
   const double p = std::hypot(x[0], x[1]);
   Geodetic g;
   g.lon = std::atan2(x[1], x[0]) / kDeg;
+  // Fixed-point iteration phi = atan2(z + e2 N sin(phi), p): well behaved on the polar axis (p = 0) and on the equator plane.
   double phi = std::atan2(x[2], p * (1 - e2));
-  for (int i = 0; i < 20; ++i) {
+  for (int i = 0; i < 30; ++i) {
     const double sp = std::sin(phi);
     const double N = e.a / std::sqrt(1 - e2 * sp * sp);
-    const double h = p / std::cos(phi) - N;
-    const double next = std::atan2(x[2], p * (1 - e2 * N / (N + h)));
+    const double next = std::atan2(x[2] + e2 * N * sp, p);
     const bool done = std::fabs(next - phi) < 1e-15;
     phi = next;
     if (done) break;

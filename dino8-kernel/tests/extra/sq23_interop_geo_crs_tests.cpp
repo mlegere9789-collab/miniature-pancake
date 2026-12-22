@@ -181,6 +181,16 @@ D8_EXTRA_TEST(Sq23InteropGisEcef) {
   auto pole = GeodeticToEcef(wgs, Geodetic{90, 0, 10});
   const double b = 6378137.0 * (1 - 1 / 298.257223563);
   Check(std::fabs(pole[0]) < 1e-6 && std::fabs(pole[2] - (b + 10)) < 1e-9, "ecef: the pole at height 10 is (0, 0, b + 10), b = 6356752.314245");
+  {
+    // Points exactly on the polar axis (x = y = 0) have no longitude; latitude is +-90 and the height is the distance beyond b.
+    const Geodetic np = EcefToGeodetic(wgs, {0.0, 0.0, b + 10});
+    const Geodetic sp2 = EcefToGeodetic(wgs, {0.0, 0.0, -(b + 10)});
+    Check(std::fabs(np.lat - 90.0) <= 1e-9 && std::fabs(np.height - 10.0) <= 1e-6 && std::fabs(sp2.lat + 90.0) <= 1e-9 && std::fabs(sp2.height - 10.0) <= 1e-6, "ecef: points on the polar axis are latitude +-90 with height = distance beyond b");
+    const Geodetic inside = EcefToGeodetic(wgs, {0.0, 0.0, b - 100});
+    Check(std::fabs(inside.lat - 90.0) <= 1e-9 && std::fabs(inside.height + 100.0) <= 1e-6, "ecef: a point 100 m below the pole on the axis has height -100");
+    const Geodetic eq = EcefToGeodetic(wgs, {6378137.0 + 50.0, 0.0, 0.0});
+    Check(std::fabs(eq.lat) <= 1e-12 && std::fabs(eq.lon) <= 1e-12 && std::fabs(eq.height - 50.0) <= 1e-6, "ecef: a point on the equator plane at (a + 50, 0, 0) has height 50");
+  }
   auto east = GeodeticToEcef(wgs, Geodetic{0, 90, 0});
   Check(std::fabs(east[0]) < 1e-6 && std::fabs(east[1] - 6378137.0) < 1e-9, "ecef: the equator at longitude 90 is (0, a, 0)");
   // A sphere: the geocentric radius is R + h everywhere.
