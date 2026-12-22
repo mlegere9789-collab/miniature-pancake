@@ -175,6 +175,29 @@ D8_EXTRA_TEST(Sq25R4WriteCharEncodesAtEachUtf8LengthBoundary) {
   ExpectInt(d.in, row, "(vl-file-size \"b.txt\")", 16);
 }
 
+
+// D8-AUTOCAD-LISP-0324 / 0328: the functions give their file handles back. Oracle: a C runtime has a limited number of open files at once (1024 descriptors by default on Linux and macOS,
+// 512 stdio streams on Windows), so a function that left a handle open after each call would find the limit after about a thousand calls and then fail to open the file at all (a size of
+// nil, a copy of nil). 1500 sizes of the same 7-byte file must all be 7, and 1500 copies of it to 1500 new names must all return 7 and make a destination of 7 bytes; the last destination is
+// checked on disk. (A call that opens a file for each of 1500 names and closes it again is the same kind of loop.)
+D8_EXTRA_TEST(Sq25R4RepeatedFileCallsReleaseTheirHandles) {
+  Dir25 d("handles");
+  const char* row = "LISP-0324/0328 handles";
+  d.Put("seven.txt", "1234567");
+  bool sizes = true, copies = true;
+  for (int i = 0; i < 1500; ++i) {
+    const Outcome o = Run(d.in, "(vl-file-size \"seven.txt\")");
+    if (o.threw || o.v.t != Value::T::Int || o.v.i != 7) sizes = false;
+  }
+  d8test::Check(sizes, "handles: 1500 calls of vl-file-size all give 7");
+  for (int i = 0; i < 1500; ++i) {
+    const Outcome o = Run(d.in, "(vl-file-copy \"seven.txt\" \"copy" + std::to_string(i) + ".txt\")");
+    if (o.threw || o.v.t != Value::T::Int || o.v.i != 7) copies = false;
+  }
+  d8test::Check(copies && d.Get("copy1499.txt") == "1234567" && d.Get("copy0.txt") == "1234567", "handles: 1500 copies all return 7 and make a destination of 7 bytes");
+  ExpectInt(d.in, row, "(vl-file-size \"copy777.txt\")", 7);
+}
+
 }  // namespace
 
 #endif  // DINO8_TEST_HAS_APP_DRAFTING
