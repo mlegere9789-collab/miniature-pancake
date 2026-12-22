@@ -1,0 +1,8 @@
+{"row": "D8-GH-CENSUS-0006", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "both sets checked against B", "result": "killed", "killed_by": "extra::Sq26FlowSymmetricDifferenceOfSets"}
+{"row": "D8-GH-CENSUS-0006", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "repeats kept", "result": "killed", "killed_by": "extra::Sq26FlowSymmetricDifferenceOfSets"}
+{"row": "D8-GH-CENSUS-0006", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "a point equals a vector", "result": "killed", "killed_by": "extra::Sq26FlowSymmetricDifferenceOfSets"}
+{"row": "D8-GH-CENSUS-0006", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "text compared by coordinates", "result": "killed", "killed_by": "extra::Sq26FlowSymmetricDifferenceOfSets"}
+{"row": "D8-GH-CENSUS-0006", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "curves accepted", "result": "killed", "killed_by": "extra::Sq26FlowSymmetricDifferenceOfSets"}
+{"row": "D8-GH-CENSUS-0006", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "Set B items never listed", "result": "killed", "killed_by": "extra::Sq26FlowSymmetricDifferenceOfSets"}
+{"row": "D8-GH-CENSUS-0006", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "integer and number differ", "result": "killed", "killed_by": "extra::Sq26FlowSymmetricDifferenceOfSets"}
+{"row": "D8-GH-CENSUS-0006", "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp", "note": "result reversed", "result": "killed", "killed_by": "extra::Sq26FlowSymmetricDifferenceOfSets"}
