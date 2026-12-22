@@ -29,6 +29,11 @@ constexpr double kPi = 3.14159265358979323846;
 // 12 clockwise circle of radius 1 at a far place, P = (100 + cos t, 200 - sin t, 300); closed
 // 13 nearly planar P = (cos t, sin t, 1e-7 sin 2t), t in [0, 2 pi]; closed
 // 14 one point (1,2,3), t in [0, 1]; open
+// 16 P = (cos t, sin t, 1e-8 sin 2t), t in [0, 2 pi]: 5e-9 of its size (2) out of its plane; closed
+// 17 P = (cos t, sin t, 1e-10 sin 2t): 5e-11 of its size out of its plane; closed
+// 18 circle of radius 1 in the plane x = 5, P = (5, cos t, sin t); closed
+// 19 circle of radius 1 in the plane through (3,-2,7) with normal (-2,1,2)/3, P = C + cos t U + sin t V, U = (2,2,1)/3, V = (-1,2,-2)/3; closed
+// 20 P = (1e-3 cos t, 1e-3 sin t, 1e-10 sin 2t): 5e-8 of its size (2e-3) out of its plane; closed
 // 15 a small nearly planar closed curve P = (1e-3 cos t, 1e-3 sin t, 1e-7 sin 2t), t in [0, 2 pi]: it leaves its plane by 1e-4 of its own size; closed
 struct Host {
   std::vector<std::string> ops;
@@ -36,7 +41,7 @@ struct Host {
   std::string Op(long long id, const std::string& op, const std::vector<double>& in, std::vector<double>& out) {
     out.clear();
     ops.push_back(op);
-    if (id < 1 || id > 15 || id == 5) return "the entity is not a curve";
+    if (id < 1 || id > 20 || id == 5) return "the entity is not a curve";
     double t0 = 0, t1 = 2 * kPi;
     bool closed = true;
     switch (id) {
@@ -79,6 +84,11 @@ struct Host {
       case 13: out = {std::cos(t), std::sin(t), 1e-7 * std::sin(2 * t)}; break;
       case 14: out = {1, 2, 3}; break;
       case 15: out = {1e-3 * std::cos(t), 1e-3 * std::sin(t), 1e-7 * std::sin(2 * t)}; break;
+      case 16: out = {std::cos(t), std::sin(t), 1e-8 * std::sin(2 * t)}; break;
+      case 17: out = {std::cos(t), std::sin(t), 1e-10 * std::sin(2 * t)}; break;
+      case 18: out = {5, std::cos(t), std::sin(t)}; break;
+      case 19: out = {3 + (2 * std::cos(t) - std::sin(t)) / 3, -2 + (2 * std::cos(t) + 2 * std::sin(t)) / 3, 7 + (std::cos(t) - 2 * std::sin(t)) / 3}; break;
+      case 20: out = {1e-3 * std::cos(t), 1e-3 * std::sin(t), 1e-10 * std::sin(2 * t)}; break;
       default: break;
     }
     return "";
@@ -189,8 +199,9 @@ D8_EXTRA_TEST(Sq23ScriptLisp0403GetArea) {
 
 // D8-AUTOCAD-LISP-0419: "(vlax-curve-isPlanar curve-obj) returning T when some plane contains the whole curve and nil otherwise."
 // Clauses: T for a straight line (it lies in many planes) and for a single point; T for a circle, for the ellipse in a tilted plane, for the square, the half circle,
-// the circle in the vertical plane, the far circle and the planar parabola; nil for the helix, the twisted cubic, the closed saddle, and for a curve that leaves its plane
-// by only 1e-7 of its size; the result is exactly T or nil; an entity that is not a curve gives nil; a host that cannot give points gives nil; an argument that is not an
+// the circle in the vertical plane, the far circle and the planar parabola, a circle in the plane x = 5 and a circle in a plane whose normal has three non-zero components, and
+// a curve that leaves its plane by 5e-11 of its size (the curve is taken as planar within 1e-9 of its size); nil for the helix, the twisted cubic, the closed saddle, and
+// for curves that leave their plane by 1e-7, 5e-9 or 5e-8 of their size (the last two are a unit curve and a curve of size 2e-3); the result is exactly T or nil; an entity that is not a curve gives nil; a host that cannot give points gives nil; an argument that is not an
 // entity and a wrong argument count are refused.
 // Oracle: geometry. A curve is planar when all its points satisfy one plane equation: the circle and ellipse by construction (the ellipse lies in the plane
 // 0.8 (y - 20) - 0.6 (z - 30) = 0), the helix and the twisted cubic have non-zero torsion, the saddle has z = 0.3 sin 2t, which is not a function of the plane through
@@ -200,8 +211,8 @@ D8_EXTRA_TEST(Sq23ScriptLisp0419IsPlanar) {
   Host host;
   host.Attach(in);
   const char* row = "LISP-0419 vlax-curve-isPlanar";
-  for (int id : {1, 2, 6, 7, 8, 10, 11, 12, 14}) ExpectT(in, row, "(vlax-curve-isPlanar " + std::to_string(id) + ")");
-  for (int id : {3, 4, 9, 13}) ExpectNil(in, row, "(vlax-curve-isPlanar " + std::to_string(id) + ")");
+  for (int id : {1, 2, 6, 7, 8, 10, 11, 12, 14, 17, 18, 19}) ExpectT(in, row, "(vlax-curve-isPlanar " + std::to_string(id) + ")");
+  for (int id : {3, 4, 9, 13, 15, 16, 20}) ExpectNil(in, row, "(vlax-curve-isPlanar " + std::to_string(id) + ")");
   ExpectNil(in, row, "(vlax-curve-isPlanar 5)");
   ExpectNil(in, row, "(vlax-curve-isPlanar 99)");
   ExpectT(in, row, "(eq (vlax-curve-isPlanar 2) T)");
