@@ -35,10 +35,9 @@ inline double Cross2(const TerrainPt& o, const TerrainPt& p, const TerrainPt& q)
 inline FlipResult FlipEdge(const std::vector<TerrainPt>& pts, const Tri3& t0, const Tri3& t1) {
   FlipResult r;
   const int n = static_cast<int>(pts.size());
-  const int v0[3] = {t0.a, t0.b, t0.c};
-  for (int i = 0; i < 3; ++i)
-    if (v0[i] < 0 || v0[i] >= n) return r;
+  if (t0.a < 0 || t0.a >= n || t0.b < 0 || t0.b >= n || t0.c < 0 || t0.c >= n) return r;
   if (t1.a < 0 || t1.a >= n || t1.b < 0 || t1.b >= n || t1.c < 0 || t1.c >= n) return r;
+  const int v0[3] = {t0.a, t0.b, t0.c};
   if (!(Cross2(pts[t0.a], pts[t0.b], pts[t0.c]) > 0) || !(Cross2(pts[t1.a], pts[t1.b], pts[t1.c]) > 0)) return r;
   // the vertices of t0 that t1 also has (the shared edge) and the one it has not
   int shared[3], nshared = 0, only0 = 0;
