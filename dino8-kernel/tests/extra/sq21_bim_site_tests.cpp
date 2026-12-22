@@ -416,9 +416,9 @@ D8_EXTRA_TEST(Sq21MarksCountPerCategoryAndWarnOnDuplicate) {
   r = m.Place("d1", "Doors");
   d8test::Check(r.ok && r.mark == "1" && !r.duplicate, "first door: mark 1, the counter is per category");
   r = m.SetMark("w2", "1");
-  d8test::Check(r.ok && r.duplicate && m.Mark("w2") == "1", "w2 set to 1 while w1 has it: accepted with a warning");
+  d8test::Check(r.ok && r.duplicate && r.mark == "1" && m.Mark("w2") == "1", "w2 set to 1 while w1 has it: accepted with a warning, the answer carries the mark");
   r = m.SetMark("w2", "7");
-  d8test::Check(r.ok && !r.duplicate && m.Mark("w2") == "7", "w2 set to 7: accepted, no warning");
+  d8test::Check(r.ok && !r.duplicate && r.mark == "7" && m.Mark("w2") == "7", "w2 set to 7: accepted, no warning");
   r = m.SetMark("w2", "7");
   d8test::Check(r.ok && !r.duplicate, "setting a mark to the value the element already has is not a duplicate");
   r = m.Place("w3", "Walls");
