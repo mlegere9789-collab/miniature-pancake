@@ -155,6 +155,12 @@ D8_EXTRA_TEST(Sq24MeshCatmullClarkMatchesTheClassicMasksAndCounts) {
     d8test::Check(Throws<std::invalid_argument>([&] { CatmullClark(two, 1); }), "a face with two corners is refused");
     d8test::Check(RefusesBrokenFaces(bad, [](const FaceMesh& m) { CatmullClark(m, 1); }) && RefusesBrokenFaces(bad, [](const FaceMesh& m) { CatmullClark(m, 1, true); }),
                   "broken faces (two corners, index equal to the vertex count, index -1, repeated corner) are refused");
+    // Level 8 is the last accepted level: one quad gives 4^8 = 65 536 quads on (2^8 + 1)^2 = 66 049 vertices.
+    FaceMesh oq;
+    oq.vertices = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(1, 1, 0), Point3d(0, 1, 0)};
+    oq.faces = {{0, 1, 2, 3}};
+    const FaceMesh c8 = CatmullClark(oq, 8);
+    d8test::Check(c8.faces.size() == 65536 && c8.vertices.size() == 66049, "Catmull-Clark level 8 of one quad: 65536 quads on 66049 vertices");
     d8test::Check(Throws<std::invalid_argument>([&] { CatmullClark(Cube(), -1); }) && Throws<std::invalid_argument>([&] { CatmullClark(Cube(), 9); }), "levels outside 0..8 are refused");
   }
 }
@@ -297,6 +303,10 @@ D8_EXTRA_TEST(Sq24MeshLoopSubdivisionMatchesLoopsWeights) {
                   "two triangles touching at one vertex and an unused vertex: the pinch vertex and the unused vertex stay, (1,0) goes to (3/4,1/8), 12 vertices, 8 triangles");
     d8test::Check(RefusesBrokenFaces(bt, [](const FaceMesh& m) { LoopSubdivide(m, 1); }), "Loop subdivision refuses broken faces (two corners, index equal to the vertex count, index -1, repeated corner)");
     d8test::Check(Throws<std::invalid_argument>([&] { LoopSubdivide(Grid(1, 1), 1); }), "Loop subdivision refuses a quad");
+    FaceMesh ot;
+    ot.vertices = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(0, 1, 0)};
+    ot.faces = {{0, 1, 2}};
+    d8test::Check(LoopSubdivide(ot, 8).faces.size() == 65536, "Loop level 8 (the last accepted level) of one triangle: 4^8 = 65536 triangles");
     d8test::Check(Throws<std::invalid_argument>([&] { LoopSubdivide(Octahedron(), 9); }) && Throws<std::invalid_argument>([&] { LoopSubdivide(Octahedron(), -1); }), "levels outside 0..8 are refused");
     d8test::Check(LoopSubdivide(Octahedron(), 0).faces == Octahedron().faces, "level 0 returns the mesh unchanged");
   }
@@ -367,6 +377,10 @@ D8_EXTRA_TEST(Sq24MeshTopologicalSplitsGiveTheAnalyticFaceCounts) {
   }
   {
     d8test::Check(SplitFaces(g, SplitPattern::Quad, 0).faces == g.faces, "level 0 returns the mesh unchanged");
+    FaceMesh st;
+    st.vertices = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(0, 1, 0)};
+    st.faces = {{0, 1, 2}};
+    d8test::Check(SplitFaces(st, SplitPattern::Sierpinski, 8).faces.size() == 6561 && SplitFaces(st, SplitPattern::InnerFace, 8).faces.size() == 65536, "level 8 (the last accepted level) of one triangle: Sierpinski 3^8 = 6561 triangles, inner split 4^8 = 65536 faces");
     d8test::Check(Throws<std::invalid_argument>([&] { SplitFaces(g, SplitPattern::Quad, 9); }) && Throws<std::invalid_argument>([&] { SplitFaces(g, SplitPattern::Quad, -1); }), "levels outside 0..8 are refused");
     FaceMesh bad = g;
     bad.faces[0] = {0, 1, 99, 5};

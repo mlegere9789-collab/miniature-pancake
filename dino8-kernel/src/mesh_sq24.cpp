@@ -337,15 +337,15 @@ bool SharedEdgeOfTriangles(const FaceMesh& mesh, int fa, int fb, int* a, int* b,
   const std::vector<int>& A = mesh.faces[fa];
   const std::vector<int>& B = mesh.faces[fb];
   if (A.size() != 3 || B.size() != 3) return false;
+  const int ea[3][2] = {{A[0], A[1]}, {A[1], A[2]}, {A[2], A[0]}};
+  const int eb[3][2] = {{B[0], B[1]}, {B[1], B[2]}, {B[2], B[0]}};
   for (int i = 0; i < 3; ++i) {
-    const int x = A[i];
-    const int y = A[(i + 1) % 3];
     for (int j = 0; j < 3; ++j) {
-      if (B[j] == y && B[(j + 1) % 3] == x) {
-        *a = x;
-        *b = y;
-        *c = A[(i + 2) % 3];
-        *d = B[(j + 2) % 3];
+      if (ea[i][0] == eb[j][1] && ea[i][1] == eb[j][0]) {
+        *a = ea[i][0];
+        *b = ea[i][1];
+        *c = A[0] + A[1] + A[2] - *a - *b;  // the corner of A off the shared edge
+        *d = B[0] + B[1] + B[2] - *a - *b;  // the corner of B off the shared edge
         return true;
       }
     }
@@ -668,14 +668,15 @@ bool MergeTrianglesToQuad(FaceMesh* mesh, int face_a, int face_b) {
 
 Mesh RemoveUnreferencedVertices(const Mesh& mesh, int* removed) {
   const ON_Mesh& m = mesh.raw();
-  std::vector<int> new_id(static_cast<size_t>(m.m_V.Count()), -1);
+  std::vector<bool> used(static_cast<size_t>(m.m_V.Count()), false);
   for (int i = 0; i < m.m_F.Count(); ++i) {
-    for (int k = 0; k < 4; ++k) new_id[m.m_F[i].vi[k]] = 0;
+    for (int k = 0; k < 4; ++k) used[m.m_F[i].vi[k]] = true;
   }
+  std::vector<int> new_id(static_cast<size_t>(m.m_V.Count()));  // read for used vertices only
   Mesh out;
   int dropped = 0;
   for (int v = 0; v < m.m_V.Count(); ++v) {
-    if (new_id[v] < 0) {
+    if (!used[v]) {
       ++dropped;
       continue;
     }

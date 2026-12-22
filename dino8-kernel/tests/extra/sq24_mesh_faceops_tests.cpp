@@ -72,13 +72,13 @@ FaceMesh TwoGroups() {
 
 // The unit-square pair A = (0,1,2), B = (0,2,3), the dart (0,0),(2,0),(1/2,1/2),(0,2) with the same two faces, and the straight-corner pair a = (0,0) on the segment c = (-1,1) to d = (1,-1)
 // with b = (2,0) (faces (0,1,2) and (1,0,3)), each mapped into one of four planes by the affine maps (u, v) -> (u, v, 0), (0, u, v), (v, 0, u) and u (1,0,1) + v (0,1,2) (normal (-1,-2,1): all
-// three components differ from 0). An affine map keeps convexity and the order of the corners, so the answers do not depend on the plane.
+// three components differ from 0) and scaled by `scale`. An affine map keeps convexity and the order of the corners, so the answers do not depend on the plane or the size.
 struct Embedded {
   FaceMesh sq, dart, straight;
 };
-Embedded MakeEmbedded(int e) {
+Embedded MakeEmbedded(int e, double scale) {
   static const double emb[4][6] = {{1, 0, 0, 0, 1, 0}, {0, 1, 0, 0, 0, 1}, {0, 0, 1, 1, 0, 0}, {1, 0, 1, 0, 1, 2}};
-  const auto map = [&](double u, double v) { return Point3d(emb[e][0] * u + emb[e][3] * v, emb[e][1] * u + emb[e][4] * v, emb[e][2] * u + emb[e][5] * v); };
+  const auto map = [&](double u, double v) { return Point3d(scale * (emb[e][0] * u + emb[e][3] * v), scale * (emb[e][1] * u + emb[e][4] * v), scale * (emb[e][2] * u + emb[e][5] * v)); };
   Embedded r;
   r.sq.vertices = {map(0, 0), map(1, 0), map(1, 1), map(0, 1)};
   r.sq.faces = {{0, 1, 2}, {0, 2, 3}};
@@ -307,8 +307,8 @@ D8_EXTRA_TEST(Sq24MeshSwapDiagonalFlipsTheSharedEdgeOfTwoTriangles) {
   FaceMesh b = m;
   d8test::Check(SwapDiagonal(&b, 1, 0) && b.faces[1] == std::vector<int>({0, 1, 3}) && b.faces[0] == std::vector<int>({1, 2, 3}), "the faces given the other way round: B (0,1,3), A (1,2,3)");
   d8test::Check(SwapDiagonal(&a, 0, 1) && a.faces[0] == std::vector<int>({3, 0, 2}) && a.faces[1] == std::vector<int>({0, 1, 2}), "swapping again returns the diagonal 0-2: faces (3,0,2) and (0,1,2)");
-  for (int e = 0; e < 4; ++e) {
-    Embedded em = MakeEmbedded(e);
+  for (int e = 0; e < 8; ++e) {  // four planes at size 1, then the same four at size 1/1000 (the zero-vector start of a normal sum must not tilt a tiny face)
+    Embedded em = MakeEmbedded(e % 4, e < 4 ? 1.0 : 1e-3);
     const bool swapped = SwapDiagonal(&em.sq, 0, 1) && em.sq.faces[0] == std::vector<int>({2, 3, 1}) && em.sq.faces[1] == std::vector<int>({3, 0, 1});
     const bool refused = !SwapDiagonal(&em.dart, 0, 1) && !SwapDiagonal(&em.straight, 0, 1) && em.dart.faces[1] == std::vector<int>({0, 2, 3}) && em.straight.faces[1] == std::vector<int>({1, 0, 3});
     d8test::Check(swapped && refused, Msg("in space (plane z=0, x=0, y=0, tilted): the square pair swaps to (2,3,1),(3,0,1); the dart and the straight corner are refused unchanged, embedding", e).c_str());
@@ -380,8 +380,8 @@ D8_EXTRA_TEST(Sq24MeshMergeTrianglesToQuadMakesTheConvexQuad) {
   d8test::Check(Near(Shoelace(a, a.faces[0]), 1.0, t) && Near(ShoelaceTotal(a), 1.5, t), "the quad is counter-clockwise with area 1 (the whole mesh 3/2)");
   FaceMesh b = m;
   d8test::Check(MergeTrianglesToQuad(&b, 1, 0) && b.faces == std::vector<std::vector<int>>({{0, 1, 2, 3}, {1, 4, 2}}), "with the faces named the other way round the quad (0,1,2,3) takes the slot of the first-named face (1) and face 0 is removed");
-  for (int e = 0; e < 4; ++e) {
-    Embedded em = MakeEmbedded(e);
+  for (int e = 0; e < 8; ++e) {  // four planes at size 1, then the same four at size 1/1000 (the zero-vector start of a normal sum must not tilt a tiny face)
+    Embedded em = MakeEmbedded(e % 4, e < 4 ? 1.0 : 1e-3);
     const bool merged = MergeTrianglesToQuad(&em.sq, 0, 1) && em.sq.faces == std::vector<std::vector<int>>({{2, 3, 0, 1}});
     const bool refused = !MergeTrianglesToQuad(&em.dart, 0, 1) && !MergeTrianglesToQuad(&em.straight, 0, 1) && em.dart.faces.size() == 2 && em.straight.faces.size() == 2;
     d8test::Check(merged && refused, Msg("in space (plane z=0, x=0, y=0, tilted): the square pair merges to (2,3,0,1); the dart and the straight corner are refused unchanged, embedding", e).c_str());
