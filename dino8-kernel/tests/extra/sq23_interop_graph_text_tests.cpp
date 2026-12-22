@@ -318,6 +318,7 @@ D8_EXTRA_TEST(Sq23InteropGraphTextRefusals) {
   Check(!GraphDocToText(v, out, &err) && out == "keep" && err.find("port") != std::string::npos, "graph write: a port above 1,000,000 is refused");
   v = Small(); v.wires.insert({"a", 1000000, "c", 1000000});
   Check(GraphDocToText(v, out, &err) && out.find("wire \"a\" 1000000 \"c\" 1000000\n") != std::string::npos, "graph write: a port of 1,000,000 is written");
+  out = "keep";
   v = Small(); v.wires.insert({"a", 0, "zz", 0});
   Check(!GraphDocToText(v, out, &err) && out == "keep" && err.find("zz") != std::string::npos, "graph write: a wire to a missing node is refused");
   v = Small(); v.wires.insert({"b", 3, "b", 4});
