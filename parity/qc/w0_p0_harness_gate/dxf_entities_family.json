@@ -1,0 +1,1726 @@
+{
+ "tool": "mutgate2 2.0",
+ "tests": [
+  "extra::FamDxfEntityRow0145",
+  "extra::FamDxfEntityRow0125",
+  "extra::FamDxfEntityRow0129",
+  "extra::FamDxfEntityRow0137",
+  "extra::FamDxfEntityRow0156",
+  "extra::FamDxfEntityRow0158",
+  "extra::FamDxfEntityRow0177",
+  "extra::FamDxfEntityRow0163",
+  "extra::FamDxfEntityRow0172",
+  "extra::FamDxfEntityRow0123",
+  "extra::FamDxfEntityRow0170",
+  "extra::FamDxfEntityRow0162",
+  "extra::FamDxfEntityRow0142",
+  "extra::FamDxfEntityRow0127",
+  "extra::FamDxfEntityRow0171",
+  "extra::FamDxfEntityRow0174",
+  "extra::FamDxfEntityRow0146",
+  "extra::FamDxfEntityRow0164",
+  "extra::FamDxfEntityRow0153",
+  "extra::FamDxfEntityRow0131",
+  "extra::FamDxfEntityRow0133",
+  "extra::FamDxfEntityRow0134",
+  "extra::FamDxfEntityRow0135",
+  "extra::FamDxfEntityRow0132",
+  "extra::FamDxfEntityRow0157"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/dxf_doc.cpp"
+ ],
+ "commit": "f50f07fd83d5cbb5c16ca7a42fd80d8a07f76f55",
+ "seed": "1",
+ "executed_line_count": 357,
+ "candidate_mutants": 963,
+ "baseline": {
+  "extra::FamDxfEntityRow0145": {
+   "seconds": 0.01,
+   "checks_ok": 93,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfEntityRow0145"
+   ],
+   "ok_hash": "ba3317cc2a0d3a70"
+  },
+  "extra::FamDxfEntityRow0125": {
+   "seconds": 0.01,
+   "checks_ok": 97,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfEntityRow0125"
+   ],
+   "ok_hash": "90c48454895d7afa"
+  },
+  "extra::FamDxfEntityRow0129": {
+   "seconds": 0.01,
+   "checks_ok": 85,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfEntityRow0129"
+   ],
+   "ok_hash": "be4238643f3fe483"
+  },
+  "extra::FamDxfEntityRow0137": {
+   "seconds": 0.01,
+   "checks_ok": 101,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfEntityRow0137"
+   ],
+   "ok_hash": "9cb97c2ebbe0e4e5"
+  },
+  "extra::FamDxfEntityRow0156": {
+   "seconds": 0.01,
+   "checks_ok": 85,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfEntityRow0156"
+   ],
+   "ok_hash": "fd5f644e507a126d"
+  },
+  "extra::FamDxfEntityRow0158": {
+   "seconds": 0.01,
+   "checks_ok": 77,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfEntityRow0158"
+   ],
+   "ok_hash": "a1310d4030a6bab5"
+  },
+  "extra::FamDxfEntityRow0177": {
+   "seconds": 0.01,
+   "checks_ok": 77,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfEntityRow0177"
+   ],
+   "ok_hash": "bacea52adecdacba"
+  },
+  "extra::FamDxfEntityRow0163": {
+   "seconds": 0.01,
+   "checks_ok": 117,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfEntityRow0163"
+   ],
+   "ok_hash": "c80b320e277da113"
+  },
+  "extra::FamDxfEntityRow0172": {
+   "seconds": 0.01,
+   "checks_ok": 117,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfEntityRow0172"
+   ],
+   "ok_hash": "f630a00bbb827228"
+  },
+  "extra::FamDxfEntityRow0123": {
+   "seconds": 0.01,
+   "checks_ok": 109,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfEntityRow0123"
+   ],
+   "ok_hash": "faf82440cc1b3f6d"
+  },
+  "extra::FamDxfEntityRow0170": {
+   "seconds": 0.01,
+   "checks_ok": 137,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfEntityRow0170"
+   ],
+   "ok_hash": "b07a4e41cc515e69"
+  },
+  "extra::FamDxfEntityRow0162": {
+   "seconds": 0.01,
+   "checks_ok": 101,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfEntityRow0162"
+   ],
+   "ok_hash": "e359f0964a0e7e96"
+  },
+  "extra::FamDxfEntityRow0142": {
+   "seconds": 0.01,
+   "checks_ok": 121,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfEntityRow0142"
+   ],
+   "ok_hash": "fc0a6bbc0b624af4"
+  },
+  "extra::FamDxfEntityRow0127": {
+   "seconds": 0.01,
+   "checks_ok": 97,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfEntityRow0127"
+   ],
+   "ok_hash": "d6f35b181dc60d37"
+  },
+  "extra::FamDxfEntityRow0171": {
+   "seconds": 0.01,
+   "checks_ok": 97,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfEntityRow0171"
+   ],
+   "ok_hash": "6e5daa319c71ef1d"
+  },
+  "extra::FamDxfEntityRow0174": {
+   "seconds": 0.01,
+   "checks_ok": 93,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfEntityRow0174"
+   ],
+   "ok_hash": "12b7bbf08de72266"
+  },
+  "extra::FamDxfEntityRow0146": {
+   "seconds": 0.01,
+   "checks_ok": 177,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfEntityRow0146"
+   ],
+   "ok_hash": "d20b01527ada99ea"
+  },
+  "extra::FamDxfEntityRow0164": {
+   "seconds": 0.01,
+   "checks_ok": 219,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfEntityRow0164"
+   ],
+   "ok_hash": "f2cd52490d543b9c"
+  },
+  "extra::FamDxfEntityRow0153": {
+   "seconds": 0.01,
+   "checks_ok": 161,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfEntityRow0153"
+   ],
+   "ok_hash": "cf5ca2614bf097b5"
+  },
+  "extra::FamDxfEntityRow0131": {
+   "seconds": 0.01,
+   "checks_ok": 125,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfEntityRow0131"
+   ],
+   "ok_hash": "94687f9ac9dd36f6"
+  },
+  "extra::FamDxfEntityRow0133": {
+   "seconds": 0.01,
+   "checks_ok": 137,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfEntityRow0133"
+   ],
+   "ok_hash": "157a3d2eec45efb1"
+  },
+  "extra::FamDxfEntityRow0134": {
+   "seconds": 0.01,
+   "checks_ok": 125,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfEntityRow0134"
+   ],
+   "ok_hash": "376701e41d01a7da"
+  },
+  "extra::FamDxfEntityRow0135": {
+   "seconds": 0.01,
+   "checks_ok": 117,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfEntityRow0135"
+   ],
+   "ok_hash": "f1a3758cc5e70162"
+  },
+  "extra::FamDxfEntityRow0132": {
+   "seconds": 0.01,
+   "checks_ok": 149,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfEntityRow0132"
+   ],
+   "ok_hash": "b21fe325c93f0481"
+  },
+  "extra::FamDxfEntityRow0157": {
+   "seconds": 0.01,
+   "checks_ok": 365,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamDxfEntityRow0157"
+   ],
+   "ok_hash": "73572c27d18fcf05"
+  }
+ },
+ "mutants_tried": 43,
+ "killed": 27,
+ "survived": 13,
+ "compile_failed": 3,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.675,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 41,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::HexDigit(char)",
+   "original": "  if (c >= 'A' && c <= 'F') return c - 'A' + 10;",
+   "mutated": "  if (c >= 'A' && c < 'F') return c - 'A' + 10;",
+   "operator": "relational",
+   "desc": "<= -> <"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 48,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t' || s[b - 1] == '\\r' || s[b - 1] == '\\n')) --b;",
+   "mutated": "  while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t' || s[b - 2] == '\\r' || s[b - 1] == '\\n')) --b;",
+   "operator": "literal-int",
+   "desc": "1 -> 2"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 374,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::Handle(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&, int)",
+   "original": "  return std::string();",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 399,
+   "function": "dino8::kernel::dxf::KindOfGroupCode(int)",
+   "original": "  if (c >= 290 && c <= 299) return ValueKind::Bool;",
+   "mutated": "  if (c >= -290 && c <= 299) return ValueKind::Bool;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 290"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 422,
+   "function": "dino8::kernel::dxf::IsKnownVersion(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (version == v) return true;",
+   "mutated": "    if (!(version == v)) return true;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 429,
+   "function": "dino8::kernel::dxf::SectionExistsIn(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  if (section == \"CLASSES\" || section == \"OBJECTS\") return version >= \"AC1012\";",
+   "mutated": "  if (section == \"CLASSES\" || section == \"OBJECTS\") return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 431,
+   "function": "dino8::kernel::dxf::SectionExistsIn(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  if (section == \"ACDSDATA\") return version >= \"AC1027\";",
+   "mutated": "  if (section == \"ACDSDATA\") return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 491,
+   "function": "dino8::kernel::dxf::DecodeText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    if (unit >= 0xD800 && unit <= 0xDBFF) {",
+   "mutated": "    if (unit >= 0xD800 && unit >= 0xDBFF) {",
+   "operator": "relational",
+   "desc": "<= -> >="
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 512,
+   "function": "dino8::kernel::dxf::File::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "  return nullptr;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 519,
+   "function": "dino8::kernel::dxf::File::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return nullptr;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 649,
+   "function": "dino8::kernel::dxf::SplitRecords(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&)",
+   "original": "    if (g.code == 0) out.emplace_back();",
+   "mutated": "    if (g.code == 1) out.emplace_back();",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 652,
+   "function": "dino8::kernel::dxf::SplitRecords(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 510,
+   "function": "dino8::kernel::dxf::File::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "    if (s.name == name) return &s;",
+   "mutated": "    if (s.name == name) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 60,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::AppendUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)",
+   "original": "    out.push_back(static_cast<char>(0x80 | ((cp >> 6) & 0x3F)));",
+   "mutated": "    out.push_back(static_cast<char>(0x80 | ((cp >> 7) & 0x3F)));",
+   "operator": "literal-int",
+   "desc": "6 -> 7",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0170 [edge] group 10 (code 1): text read back, got 'T\u00e9st \u2393 ok'",
+   "killed_by": "extra::FamDxfEntityRow0170"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 99,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::NextCodePoint(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long&)",
+   "original": "    cp = (cp << 6) | (d & 0x3F);",
+   "mutated": "    cp = (cp << -6) | (d & 0x3F);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 6",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [edge] ASCII file equals the reference layout: differs at byte 149 (got size 408, want size 394; got 0x46, want 0x30)",
+   "killed_by": "extra::FamDxfEntityRow0145"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 114,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::AppendEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)",
+   "original": "  out.push_back(kHex[(unit >> 4) & 0xF]);",
+   "mutated": "  out.push_back(kHex[(unit >> 3) & 0xF]);",
+   "operator": "literal-int",
+   "desc": "4 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [edge] ASCII file equals the reference layout: differs at byte 151 (got size 394, want size 394; got 0x39, want 0x43)",
+   "killed_by": "extra::FamDxfEntityRow0145"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 131,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, long long, long long, long long&)",
+   "original": "  if (errno != 0 || end == t.c_str() || *end != '\\0') return false;",
+   "mutated": "  if (!(errno != 0 || end == t.c_str() || *end != '\\0')) return false;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] ASCII file read",
+   "killed_by": "extra::FamDxfEntityRow0145"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 134,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, long long, long long, long long&)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] ASCII file read",
+   "killed_by": "extra::FamDxfEntityRow0145"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 139,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ParseDouble(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  if (t.empty()) return false;",
+   "mutated": "  if (!(t.empty())) return false;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] ASCII write accepted",
+   "killed_by": "extra::FamDxfEntityRow0145"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 143,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ParseDouble(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "original": "  out = v;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] binary file equals the reference layout: differs at byte 133 (got size 246, want size 246; got 0x50, want 0x00)",
+   "killed_by": "extra::FamDxfEntityRow0145"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 153,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ValueFits(dino8::kernel::dxf::ValueKind, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    case ValueKind::Int16: return ParseInt(value, -32768, 32767, iv);",
+   "mutated": "    case ValueKind::Int16: return ParseInt(value, 32768, 32767, iv);",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0123 [typical] ASCII write accepted",
+   "killed_by": "extra::FamDxfEntityRow0123"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 158,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ValueFits(dino8::kernel::dxf::ValueKind, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    default: return true;",
+   "mutated": "    default: return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] ASCII write accepted",
+   "killed_by": "extra::FamDxfEntityRow0145"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 163,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::NumberText(double)",
+   "original": "  return dino8::kernel::ShortestDoubleText(v);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] group 6 (code 10): got 0, want 4, tolerance 0",
+   "killed_by": "extra::FamDxfEntityRow0145"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 168,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::PutLe(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned long, int)",
+   "original": "  for (int i = 0; i < bytes; ++i) out.push_back(static_cast<char>((v >> (8 * i)) & 0xFF));",
+   "mutated": "  for (int i = 0; i < bytes; ++i) out.push_back(static_cast<char>((v >> (-8 * i)) & 0xFF));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 8",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] binary file equals the reference layout: differs at byte 144 (got size 246, want size 246; got 0x40, want 0x00)",
+   "killed_by": "extra::FamDxfEntityRow0145"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 190,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::EncodeBinaryValue(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      return true;",
+   "mutated": "      return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0146 [typical] binary write accepted",
+   "killed_by": "extra::FamDxfEntityRow0146"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 239,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::EmitGroup(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, dino8::kernel::dxf::Group const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
+   "original": "  const std::string text = (kind == ValueKind::String || kind == ValueKind::Undefined) ? EncodeText(g.value, version) : Trim(g.value);",
+   "mutated": "  const std::string text = (kind == ValueKind::String && kind == ValueKind::Undefined) ? EncodeText(g.value, version) : Trim(g.value);",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [edge] ASCII file equals the reference layout: differs at byte 146 (got size 384, want size 394; got 0xC3, want 0x5C)",
+   "killed_by": "extra::FamDxfEntityRow0145"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 256,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadLine(dino8::kernel::dxf::(anonymous namespace)::Cursor&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "  if (c.pos >= c.bytes.size()) return false;",
+   "mutated": "  if (c.pos <= c.bytes.size()) return false;",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] ASCII file read",
+   "killed_by": "extra::FamDxfEntityRow0145"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 268,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::GetLe(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long, int)",
+   "original": "  return v;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] binary file read",
+   "killed_by": "extra::FamDxfEntityRow0145"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 281,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadGroupAscii(dino8::kernel::dxf::(anonymous namespace)::Cursor&, dino8::kernel::dxf::Group&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "    g.value = DecodeText(valueLine);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] ASCII file read",
+   "killed_by": "extra::FamDxfEntityRow0145"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 308,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadGroupBinary(dino8::kernel::dxf::(anonymous namespace)::Cursor&, dino8::kernel::dxf::Group&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(unsigned long)#1}::operator()(unsigned long) const",
+   "original": "  auto need = [&](size_t n) { return p + n <= b.size(); };",
+   "mutated": "  auto need = [&](size_t n) { return p + n >= b.size(); };",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] binary file read",
+   "killed_by": "extra::FamDxfEntityRow0145"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 316,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadGroupBinary(dino8::kernel::dxf::(anonymous namespace)::Cursor&, dino8::kernel::dxf::Group&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "      g.value = NumberText(d);",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] group 6 (code 10): got 0, want 4, tolerance 0",
+   "killed_by": "extra::FamDxfEntityRow0145"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 453,
+   "function": "dino8::kernel::dxf::EncodeText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    } else if (cp < 0x80) {",
+   "mutated": "    } else if (!(cp < 0x80)) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] ASCII file equals the reference layout: differs at byte 5 (got size 766, want size 274; got 0x5C, want 0x53)",
+   "killed_by": "extra::FamDxfEntityRow0145"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 471,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long)",
+   "original": "  for (size_t k = 3; k < 7; ++k) {",
+   "mutated": "  for (size_t k = 3; k < 6; ++k) {",
+   "operator": "literal-int",
+   "desc": "7 -> 6",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [edge] group 3 (code 8): text read back, got 'Cote_",
+   "killed_by": "extra::FamDxfEntityRow0145"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 474,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long)",
+   "original": "    v = v * 16 + d;",
+   "mutated": "    v = v * -16 + d;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 16",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [edge] group 3 (code 8): text read back, got 'Cote_\\U+00C9l\\U+00E9ments'",
+   "killed_by": "extra::FamDxfEntityRow0145"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 554,
+   "function": "dino8::kernel::dxf::Write(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::dxf::File const&, dino8::kernel::dxf::WriteOptions const&)",
+   "original": "  order.push_back(&header);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] ASCII file equals the reference layout: differs at byte 19 (got size 206, want size 274; got 0x45, want 0x48)",
+   "killed_by": "extra::FamDxfEntityRow0145"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 572,
+   "function": "dino8::kernel::dxf::Write(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::dxf::File const&, dino8::kernel::dxf::WriteOptions const&)",
+   "original": "      if (!EmitGroup(out, g, work.version, bin)) return Result::Failed;",
+   "mutated": "      if (EmitGroup(out, g, work.version, bin)) return Result::Failed;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] ASCII write accepted",
+   "killed_by": "extra::FamDxfEntityRow0145"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 601,
+   "function": "dino8::kernel::dxf::Read(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::dxf::File&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "  while (!saw_eof) {",
+   "mutated": "  while (saw_eof) {",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] ASCII file read",
+   "killed_by": "extra::FamDxfEntityRow0145"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 980,
+   "function": "dino8::kernel::dxf::CheckFile(dino8::kernel::dxf::File const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&)#1}::operator()(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&) const",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] ASCII write accepted",
+   "killed_by": "extra::FamDxfEntityRow0145"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 222,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::EmitGroup(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, dino8::kernel::dxf::Group const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
+   "original": "  if (binary) {",
+   "mutated": "  if (!(binary)) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] ASCII file equals the reference layout: differs at byte 0 (got size 224, want size 274; got 0x00, want 0x20)",
+   "killed_by": "extra::FamDxfEntityRow0145"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 611,
+   "function": "dino8::kernel::dxf::Read(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::dxf::File&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "original": "    if (g.value != \"SECTION\") {",
+   "mutated": "    if (g.value == \"SECTION\") {",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] ASCII file read",
+   "killed_by": "extra::FamDxfEntityRow0145"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 111,
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "mutated": "  out -= \"\\\\U+\";",
+   "message": "../src/dino8-kernel/src/dxf_doc.cpp:111:7: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [4]\u2019)"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 318,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "      continue;",
+   "message": "../src/dino8-kernel/src/dxf_doc.cpp:318:7: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 989,
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "mutated": "  if (!(const Section* blocks = file.Find(\"BLOCKS\"))) {",
+   "message": "../src/dino8-kernel/src/dxf_doc.cpp:989:9: error: expected primary-expression before \u2018const\u2019"
+  }
+ ],
+ "by_operator": {
+  "relational": {
+   "killed": 3,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 3,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 4,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "negation": {
+   "killed": 6,
+   "survived": 1,
+   "compile_failed": 1
+  },
+  "bool-literal": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 7,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::HexDigit(char)": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::AppendUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::NextCodePoint(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::AppendEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, long long, long long, long long&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::ParseDouble(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::ValueFits(dino8::kernel::dxf::ValueKind, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::NumberText(double)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::PutLe(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned long, int)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::EncodeBinaryValue(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::EmitGroup(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, dino8::kernel::dxf::Group const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::ReadLine(dino8::kernel::dxf::(anonymous namespace)::Cursor&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::GetLe(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long, int)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::ReadGroupAscii(dino8::kernel::dxf::(anonymous namespace)::Cursor&, dino8::kernel::dxf::Group&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::ReadGroupBinary(dino8::kernel::dxf::(anonymous namespace)::Cursor&, dino8::kernel::dxf::Group&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(unsigned long)#1}::operator()(unsigned long) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::ReadGroupBinary(dino8::kernel::dxf::(anonymous namespace)::Cursor&, dino8::kernel::dxf::Group&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::Handle(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&, int)": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::KindOfGroupCode(int)": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::IsKnownVersion(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::SectionExistsIn(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 0,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::EncodeText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::(anonymous namespace)::ReadEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::DecodeText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::File::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const": {
+   "killed": 0,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::File::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::Write(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::dxf::File const&, dino8::kernel::dxf::WriteOptions const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::Read(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::dxf::File&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::SplitRecords(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&)": {
+   "killed": 0,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::CheckFile(dino8::kernel::dxf::File const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&)#1}::operator()(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/dxf_doc.cpp :: dino8::kernel::dxf::CheckFile(dino8::kernel::dxf::File const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "seconds": {
+  "wall_total": 32.6,
+  "per_mutant_wall": 0.76,
+  "per_mutant_worker_mean": 0.38,
+  "build_mean": 3.1,
+  "test_mean": 0.1,
+  "baseline_tests": 0.3,
+  "jobs": 1,
+  "schemata_build_total": 10.4,
+  "end_to_end": 1220.2
+ },
+ "jobs": 1,
+ "max": 40,
+ "paths": {
+  "schemata": 39,
+  "fallback_rebuild": 4,
+  "fallback_compile_failed": 3,
+  "fallback_reasons": {
+   "guarded form did not compile": 4
+  }
+ },
+ "schemata": {
+  "enabled": true,
+  "generations": 1,
+  "builds": 3,
+  "planned_in_pool": 55,
+  "rejected_in_pool": 5
+ },
+ "worktrees_clean": false,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 41,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::HexDigit(char)",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "original": "  if (c >= 'A' && c <= 'F') return c - 'A' + 10;",
+   "mutated": "  if (c >= 'A' && c < 'F') return c - 'A' + 10;",
+   "mutant_id": 24,
+   "path": "schemata",
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.21,
+   "seconds": 0.22
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 48,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::Trim(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "  while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t' || s[b - 1] == '\\r' || s[b - 1] == '\\n')) --b;",
+   "mutated": "  while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\\t' || s[b - 2] == '\\r' || s[b - 1] == '\\n')) --b;",
+   "mutant_id": 21,
+   "path": "schemata",
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.24,
+   "seconds": 0.25
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 60,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::AppendUtf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)",
+   "operator": "literal-int",
+   "desc": "6 -> 7",
+   "original": "    out.push_back(static_cast<char>(0x80 | ((cp >> 6) & 0x3F)));",
+   "mutated": "    out.push_back(static_cast<char>(0x80 | ((cp >> 7) & 0x3F)));",
+   "mutant_id": 17,
+   "path": "schemata",
+   "killed_by": "extra::FamDxfEntityRow0170",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0170 [edge] group 10 (code 1): text read back, got 'T\u00e9st \u2393 ok'",
+   "test_seconds": 0.09,
+   "seconds": 0.09
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 99,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::NextCodePoint(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 6",
+   "original": "    cp = (cp << 6) | (d & 0x3F);",
+   "mutated": "    cp = (cp << -6) | (d & 0x3F);",
+   "mutant_id": 15,
+   "path": "schemata",
+   "killed_by": "extra::FamDxfEntityRow0145",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [edge] ASCII file equals the reference layout: differs at byte 149 (got size 408, want size 394; got 0x46, want 0x30)",
+   "test_seconds": 0.01,
+   "seconds": 0.01
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 111,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::AppendEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "  out += \"\\\\U+\";",
+   "mutated": "  out -= \"\\\\U+\";",
+   "mutant_id": 6,
+   "path": "fallback",
+   "fallback_reason": "guarded form did not compile",
+   "build_seconds": 2.05,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/dxf_doc.cpp:111:7: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [4]\u2019)",
+   "seconds": 2.06
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 114,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::AppendEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)",
+   "operator": "literal-int",
+   "desc": "4 -> 3",
+   "original": "  out.push_back(kHex[(unit >> 4) & 0xF]);",
+   "mutated": "  out.push_back(kHex[(unit >> 3) & 0xF]);",
+   "mutant_id": 36,
+   "path": "schemata",
+   "killed_by": "extra::FamDxfEntityRow0145",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [edge] ASCII file equals the reference layout: differs at byte 151 (got size 394, want size 394; got 0x39, want 0x43)",
+   "test_seconds": 0.01,
+   "seconds": 0.01
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 131,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, long long, long long, long long&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (errno != 0 || end == t.c_str() || *end != '\\0') return false;",
+   "mutated": "  if (!(errno != 0 || end == t.c_str() || *end != '\\0')) return false;",
+   "mutant_id": 38,
+   "path": "schemata",
+   "killed_by": "extra::FamDxfEntityRow0145",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] ASCII file read",
+   "test_seconds": 0.01,
+   "seconds": 0.01
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 134,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ParseInt(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, long long, long long, long long&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "mutant_id": 8,
+   "path": "schemata",
+   "killed_by": "extra::FamDxfEntityRow0145",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] ASCII file read",
+   "test_seconds": 0.01,
+   "seconds": 0.01
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 139,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ParseDouble(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (t.empty()) return false;",
+   "mutated": "  if (!(t.empty())) return false;",
+   "mutant_id": 9,
+   "path": "fallback",
+   "fallback_reason": "guarded form did not compile",
+   "build_seconds": 6.76,
+   "killed_by": "extra::FamDxfEntityRow0145",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] ASCII write accepted",
+   "test_seconds": 0.01,
+   "seconds": 6.78
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 143,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ParseDouble(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out = v;",
+   "mutated": "  ;",
+   "mutant_id": 39,
+   "path": "schemata",
+   "killed_by": "extra::FamDxfEntityRow0145",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] binary file equals the reference layout: differs at byte 133 (got size 246, want size 246; got 0x50, want 0x00)",
+   "test_seconds": 0.01,
+   "seconds": 0.01
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 153,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ValueFits(dino8::kernel::dxf::ValueKind, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "    case ValueKind::Int16: return ParseInt(value, -32768, 32767, iv);",
+   "mutated": "    case ValueKind::Int16: return ParseInt(value, 32768, 32767, iv);",
+   "mutant_id": 40,
+   "path": "schemata",
+   "killed_by": "extra::FamDxfEntityRow0123",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0123 [typical] ASCII write accepted",
+   "test_seconds": 0.09,
+   "seconds": 0.09
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 158,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ValueFits(dino8::kernel::dxf::ValueKind, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    default: return true;",
+   "mutated": "    default: return false;",
+   "mutant_id": 10,
+   "path": "schemata",
+   "killed_by": "extra::FamDxfEntityRow0145",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] ASCII write accepted",
+   "test_seconds": 0.01,
+   "seconds": 0.01
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 163,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::NumberText(double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return dino8::kernel::ShortestDoubleText(v);",
+   "mutated": "  return {};",
+   "mutant_id": 1,
+   "path": "schemata",
+   "killed_by": "extra::FamDxfEntityRow0145",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] group 6 (code 10): got 0, want 4, tolerance 0",
+   "test_seconds": 0.01,
+   "seconds": 0.01
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 168,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::PutLe(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned long, int)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 8",
+   "original": "  for (int i = 0; i < bytes; ++i) out.push_back(static_cast<char>((v >> (8 * i)) & 0xFF));",
+   "mutated": "  for (int i = 0; i < bytes; ++i) out.push_back(static_cast<char>((v >> (-8 * i)) & 0xFF));",
+   "mutant_id": 29,
+   "path": "schemata",
+   "killed_by": "extra::FamDxfEntityRow0145",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] binary file equals the reference layout: differs at byte 144 (got size 246, want size 246; got 0x40, want 0x00)",
+   "test_seconds": 0.01,
+   "seconds": 0.01
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 190,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::EncodeBinaryValue(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "      return true;",
+   "mutated": "      return false;",
+   "mutant_id": 20,
+   "path": "schemata",
+   "killed_by": "extra::FamDxfEntityRow0146",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0146 [typical] binary write accepted",
+   "test_seconds": 0.14,
+   "seconds": 0.14
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 239,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::EmitGroup(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, dino8::kernel::dxf::Group const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  const std::string text = (kind == ValueKind::String || kind == ValueKind::Undefined) ? EncodeText(g.value, version) : Trim(g.value);",
+   "mutated": "  const std::string text = (kind == ValueKind::String && kind == ValueKind::Undefined) ? EncodeText(g.value, version) : Trim(g.value);",
+   "mutant_id": 11,
+   "path": "schemata",
+   "killed_by": "extra::FamDxfEntityRow0145",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [edge] ASCII file equals the reference layout: differs at byte 146 (got size 384, want size 394; got 0xC3, want 0x5C)",
+   "test_seconds": 0.01,
+   "seconds": 0.01
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 256,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadLine(dino8::kernel::dxf::(anonymous namespace)::Cursor&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "original": "  if (c.pos >= c.bytes.size()) return false;",
+   "mutated": "  if (c.pos <= c.bytes.size()) return false;",
+   "mutant_id": 19,
+   "path": "schemata",
+   "killed_by": "extra::FamDxfEntityRow0145",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] ASCII file read",
+   "test_seconds": 0.01,
+   "seconds": 0.01
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 268,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::GetLe(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long, int)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return v;",
+   "mutated": "  return {};",
+   "mutant_id": 22,
+   "path": "schemata",
+   "killed_by": "extra::FamDxfEntityRow0145",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] binary file read",
+   "test_seconds": 0.01,
+   "seconds": 0.01
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 281,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadGroupAscii(dino8::kernel::dxf::(anonymous namespace)::Cursor&, dino8::kernel::dxf::Group&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    g.value = DecodeText(valueLine);",
+   "mutated": "    ;",
+   "mutant_id": 23,
+   "path": "schemata",
+   "killed_by": "extra::FamDxfEntityRow0145",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] ASCII file read",
+   "test_seconds": 0.01,
+   "seconds": 0.01
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 308,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadGroupBinary(dino8::kernel::dxf::(anonymous namespace)::Cursor&, dino8::kernel::dxf::Group&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(unsigned long)#1}::operator()(unsigned long) const",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "original": "  auto need = [&](size_t n) { return p + n <= b.size(); };",
+   "mutated": "  auto need = [&](size_t n) { return p + n >= b.size(); };",
+   "mutant_id": 30,
+   "path": "schemata",
+   "killed_by": "extra::FamDxfEntityRow0145",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] binary file read",
+   "test_seconds": 0.01,
+   "seconds": 0.01
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 316,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadGroupBinary(dino8::kernel::dxf::(anonymous namespace)::Cursor&, dino8::kernel::dxf::Group&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      g.value = NumberText(d);",
+   "mutated": "      ;",
+   "mutant_id": 33,
+   "path": "schemata",
+   "killed_by": "extra::FamDxfEntityRow0145",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] group 6 (code 10): got 0, want 4, tolerance 0",
+   "test_seconds": 0.01,
+   "seconds": 0.01
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 318,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadGroupBinary(dino8::kernel::dxf::(anonymous namespace)::Cursor&, dino8::kernel::dxf::Group&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "      break;",
+   "mutated": "      continue;",
+   "mutant_id": 3,
+   "path": "fallback",
+   "fallback_reason": "guarded form did not compile",
+   "build_seconds": 1.83,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/dxf_doc.cpp:318:7: error: continue statement not within a loop",
+   "seconds": 1.84
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 374,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::Handle(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&, int)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return std::string();",
+   "mutated": "  return {};",
+   "mutant_id": 25,
+   "path": "schemata",
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.2,
+   "seconds": 0.2
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 399,
+   "function": "dino8::kernel::dxf::KindOfGroupCode(int)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 290",
+   "original": "  if (c >= 290 && c <= 299) return ValueKind::Bool;",
+   "mutated": "  if (c >= -290 && c <= 299) return ValueKind::Bool;",
+   "mutant_id": 16,
+   "path": "schemata",
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.21,
+   "seconds": 0.21
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 422,
+   "function": "dino8::kernel::dxf::IsKnownVersion(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (version == v) return true;",
+   "mutated": "    if (!(version == v)) return true;",
+   "mutant_id": 12,
+   "path": "schemata",
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.21,
+   "seconds": 0.22
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 429,
+   "function": "dino8::kernel::dxf::SectionExistsIn(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (section == \"CLASSES\" || section == \"OBJECTS\") return version >= \"AC1012\";",
+   "mutated": "  if (section == \"CLASSES\" || section == \"OBJECTS\") return {};",
+   "mutant_id": 37,
+   "path": "schemata",
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.25,
+   "seconds": 0.25
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 431,
+   "function": "dino8::kernel::dxf::SectionExistsIn(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (section == \"ACDSDATA\") return version >= \"AC1027\";",
+   "mutated": "  if (section == \"ACDSDATA\") return {};",
+   "mutant_id": 7,
+   "path": "schemata",
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.33,
+   "seconds": 0.33
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 453,
+   "function": "dino8::kernel::dxf::EncodeText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    } else if (cp < 0x80) {",
+   "mutated": "    } else if (!(cp < 0x80)) {",
+   "mutant_id": 31,
+   "path": "schemata",
+   "killed_by": "extra::FamDxfEntityRow0145",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] ASCII file equals the reference layout: differs at byte 5 (got size 766, want size 274; got 0x5C, want 0x53)",
+   "test_seconds": 0.01,
+   "seconds": 0.01
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 471,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long)",
+   "operator": "literal-int",
+   "desc": "7 -> 6",
+   "original": "  for (size_t k = 3; k < 7; ++k) {",
+   "mutated": "  for (size_t k = 3; k < 6; ++k) {",
+   "mutant_id": 4,
+   "path": "schemata",
+   "killed_by": "extra::FamDxfEntityRow0145",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [edge] group 3 (code 8): text read back, got 'Cote_",
+   "test_seconds": 0.01,
+   "seconds": 0.01
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 474,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::ReadEscape(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 16",
+   "original": "    v = v * 16 + d;",
+   "mutated": "    v = v * -16 + d;",
+   "mutant_id": 34,
+   "path": "schemata",
+   "killed_by": "extra::FamDxfEntityRow0145",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [edge] group 3 (code 8): text read back, got 'Cote_\\U+00C9l\\U+00E9ments'",
+   "test_seconds": 0.01,
+   "seconds": 0.01
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 491,
+   "function": "dino8::kernel::dxf::DecodeText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "<= -> >=",
+   "original": "    if (unit >= 0xD800 && unit <= 0xDBFF) {",
+   "mutated": "    if (unit >= 0xD800 && unit >= 0xDBFF) {",
+   "mutant_id": 28,
+   "path": "schemata",
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.32,
+   "seconds": 0.33
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 512,
+   "function": "dino8::kernel::dxf::File::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return nullptr;",
+   "mutated": "  return {};",
+   "mutant_id": 13,
+   "path": "schemata",
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.29,
+   "seconds": 0.29
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 519,
+   "function": "dino8::kernel::dxf::File::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return nullptr;",
+   "mutated": "  return {};",
+   "mutant_id": 18,
+   "path": "schemata",
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.31,
+   "seconds": 0.31
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 554,
+   "function": "dino8::kernel::dxf::Write(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::dxf::File const&, dino8::kernel::dxf::WriteOptions const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  order.push_back(&header);",
+   "mutated": "  ;",
+   "mutant_id": 5,
+   "path": "schemata",
+   "killed_by": "extra::FamDxfEntityRow0145",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] ASCII file equals the reference layout: differs at byte 19 (got size 206, want size 274; got 0x45, want 0x48)",
+   "test_seconds": 0.01,
+   "seconds": 0.01
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 572,
+   "function": "dino8::kernel::dxf::Write(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::dxf::File const&, dino8::kernel::dxf::WriteOptions const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!EmitGroup(out, g, work.version, bin)) return Result::Failed;",
+   "mutated": "      if (EmitGroup(out, g, work.version, bin)) return Result::Failed;",
+   "mutant_id": 35,
+   "path": "schemata",
+   "killed_by": "extra::FamDxfEntityRow0145",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] ASCII write accepted",
+   "test_seconds": 0.01,
+   "seconds": 0.01
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 601,
+   "function": "dino8::kernel::dxf::Read(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::dxf::File&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  while (!saw_eof) {",
+   "mutated": "  while (saw_eof) {",
+   "mutant_id": 14,
+   "path": "schemata",
+   "killed_by": "extra::FamDxfEntityRow0145",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] ASCII file read",
+   "test_seconds": 0.01,
+   "seconds": 0.01
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 649,
+   "function": "dino8::kernel::dxf::SplitRecords(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    if (g.code == 0) out.emplace_back();",
+   "mutated": "    if (g.code == 1) out.emplace_back();",
+   "mutant_id": 2,
+   "path": "schemata",
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.29,
+   "seconds": 0.29
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 652,
+   "function": "dino8::kernel::dxf::SplitRecords(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "mutant_id": 32,
+   "path": "schemata",
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.31,
+   "seconds": 0.31
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 980,
+   "function": "dino8::kernel::dxf::CheckFile(dino8::kernel::dxf::File const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&)#1}::operator()(std::vector<dino8::kernel::dxf::Group, std::allocator<dino8::kernel::dxf::Group> > const&) const",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "mutant_id": 27,
+   "path": "schemata",
+   "killed_by": "extra::FamDxfEntityRow0145",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] ASCII write accepted",
+   "test_seconds": 0.02,
+   "seconds": 0.02
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 989,
+   "function": "dino8::kernel::dxf::CheckFile(dino8::kernel::dxf::File const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (const Section* blocks = file.Find(\"BLOCKS\")) {",
+   "mutated": "  if (!(const Section* blocks = file.Find(\"BLOCKS\"))) {",
+   "mutant_id": 26,
+   "path": "fallback",
+   "fallback_reason": "guarded form did not compile",
+   "build_seconds": 1.81,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/dxf_doc.cpp:989:9: error: expected primary-expression before \u2018const\u2019",
+   "seconds": 1.82
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 222,
+   "function": "dino8::kernel::dxf::(anonymous namespace)::EmitGroup(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, dino8::kernel::dxf::Group const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (binary) {",
+   "mutated": "  if (!(binary)) {",
+   "mutant_id": 41,
+   "path": "schemata",
+   "killed_by": "extra::FamDxfEntityRow0145",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] ASCII file equals the reference layout: differs at byte 0 (got size 224, want size 274; got 0x00, want 0x20)",
+   "test_seconds": 0.01,
+   "seconds": 0.01
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 510,
+   "function": "dino8::kernel::dxf::File::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    if (s.name == name) return &s;",
+   "mutated": "    if (s.name == name) return {};",
+   "mutant_id": 42,
+   "path": "schemata",
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.24,
+   "seconds": 0.24
+  },
+  {
+   "file": "dino8-kernel/src/dxf_doc.cpp",
+   "line": 611,
+   "function": "dino8::kernel::dxf::Read(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::dxf::File&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "    if (g.value != \"SECTION\") {",
+   "mutated": "    if (g.value == \"SECTION\") {",
+   "mutant_id": 43,
+   "path": "schemata",
+   "killed_by": "extra::FamDxfEntityRow0145",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-DWGFID-0145 [typical] ASCII file read",
+   "test_seconds": 0.01,
+   "seconds": 0.01
+  }
+ ]
+}

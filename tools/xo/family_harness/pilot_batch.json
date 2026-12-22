@@ -1,0 +1,831 @@
+{
+ "batch_id": "p0-6-harness",
+ "branch": "w0-p0-harness",
+ "rows": [
+  {
+   "id": "D8-AUTOCAD-DWGFID-0145",
+   "tests": [
+    "extra::FamDxfEntityRow0145"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ASCII file of the record equals the layout of the DXF reference (3-column codes, CR LF, escaped non-ASCII text)"
+    },
+    {
+     "id": "c2",
+     "text": "the binary file of the record equals the layout of the DXF reference (2-byte codes, little-endian numbers)"
+    },
+    {
+     "id": "c3",
+     "text": "reading the ASCII file gives the same groups with the same values"
+    },
+    {
+     "id": "c4",
+     "text": "reading the binary file gives the same groups, numbers bit-equal"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and no file is made"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p0_harness_gate/dxf_entities_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0125",
+   "tests": [
+    "extra::FamDxfEntityRow0125"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ASCII file of the record equals the layout of the DXF reference (3-column codes, CR LF, escaped non-ASCII text)"
+    },
+    {
+     "id": "c2",
+     "text": "the binary file of the record equals the layout of the DXF reference (2-byte codes, little-endian numbers)"
+    },
+    {
+     "id": "c3",
+     "text": "reading the ASCII file gives the same groups with the same values"
+    },
+    {
+     "id": "c4",
+     "text": "reading the binary file gives the same groups, numbers bit-equal"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and no file is made"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p0_harness_gate/dxf_entities_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0129",
+   "tests": [
+    "extra::FamDxfEntityRow0129"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ASCII file of the record equals the layout of the DXF reference (3-column codes, CR LF, escaped non-ASCII text)"
+    },
+    {
+     "id": "c2",
+     "text": "the binary file of the record equals the layout of the DXF reference (2-byte codes, little-endian numbers)"
+    },
+    {
+     "id": "c3",
+     "text": "reading the ASCII file gives the same groups with the same values"
+    },
+    {
+     "id": "c4",
+     "text": "reading the binary file gives the same groups, numbers bit-equal"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and no file is made"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p0_harness_gate/dxf_entities_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0137",
+   "tests": [
+    "extra::FamDxfEntityRow0137"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ASCII file of the record equals the layout of the DXF reference (3-column codes, CR LF, escaped non-ASCII text)"
+    },
+    {
+     "id": "c2",
+     "text": "the binary file of the record equals the layout of the DXF reference (2-byte codes, little-endian numbers)"
+    },
+    {
+     "id": "c3",
+     "text": "reading the ASCII file gives the same groups with the same values"
+    },
+    {
+     "id": "c4",
+     "text": "reading the binary file gives the same groups, numbers bit-equal"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and no file is made"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p0_harness_gate/dxf_entities_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0156",
+   "tests": [
+    "extra::FamDxfEntityRow0156"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ASCII file of the record equals the layout of the DXF reference (3-column codes, CR LF, escaped non-ASCII text)"
+    },
+    {
+     "id": "c2",
+     "text": "the binary file of the record equals the layout of the DXF reference (2-byte codes, little-endian numbers)"
+    },
+    {
+     "id": "c3",
+     "text": "reading the ASCII file gives the same groups with the same values"
+    },
+    {
+     "id": "c4",
+     "text": "reading the binary file gives the same groups, numbers bit-equal"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and no file is made"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p0_harness_gate/dxf_entities_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0158",
+   "tests": [
+    "extra::FamDxfEntityRow0158"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ASCII file of the record equals the layout of the DXF reference (3-column codes, CR LF, escaped non-ASCII text)"
+    },
+    {
+     "id": "c2",
+     "text": "the binary file of the record equals the layout of the DXF reference (2-byte codes, little-endian numbers)"
+    },
+    {
+     "id": "c3",
+     "text": "reading the ASCII file gives the same groups with the same values"
+    },
+    {
+     "id": "c4",
+     "text": "reading the binary file gives the same groups, numbers bit-equal"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and no file is made"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p0_harness_gate/dxf_entities_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0177",
+   "tests": [
+    "extra::FamDxfEntityRow0177"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ASCII file of the record equals the layout of the DXF reference (3-column codes, CR LF, escaped non-ASCII text)"
+    },
+    {
+     "id": "c2",
+     "text": "the binary file of the record equals the layout of the DXF reference (2-byte codes, little-endian numbers)"
+    },
+    {
+     "id": "c3",
+     "text": "reading the ASCII file gives the same groups with the same values"
+    },
+    {
+     "id": "c4",
+     "text": "reading the binary file gives the same groups, numbers bit-equal"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and no file is made"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p0_harness_gate/dxf_entities_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0163",
+   "tests": [
+    "extra::FamDxfEntityRow0163"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ASCII file of the record equals the layout of the DXF reference (3-column codes, CR LF, escaped non-ASCII text)"
+    },
+    {
+     "id": "c2",
+     "text": "the binary file of the record equals the layout of the DXF reference (2-byte codes, little-endian numbers)"
+    },
+    {
+     "id": "c3",
+     "text": "reading the ASCII file gives the same groups with the same values"
+    },
+    {
+     "id": "c4",
+     "text": "reading the binary file gives the same groups, numbers bit-equal"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and no file is made"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p0_harness_gate/dxf_entities_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0172",
+   "tests": [
+    "extra::FamDxfEntityRow0172"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ASCII file of the record equals the layout of the DXF reference (3-column codes, CR LF, escaped non-ASCII text)"
+    },
+    {
+     "id": "c2",
+     "text": "the binary file of the record equals the layout of the DXF reference (2-byte codes, little-endian numbers)"
+    },
+    {
+     "id": "c3",
+     "text": "reading the ASCII file gives the same groups with the same values"
+    },
+    {
+     "id": "c4",
+     "text": "reading the binary file gives the same groups, numbers bit-equal"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and no file is made"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p0_harness_gate/dxf_entities_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0123",
+   "tests": [
+    "extra::FamDxfEntityRow0123"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ASCII file of the record equals the layout of the DXF reference (3-column codes, CR LF, escaped non-ASCII text)"
+    },
+    {
+     "id": "c2",
+     "text": "the binary file of the record equals the layout of the DXF reference (2-byte codes, little-endian numbers)"
+    },
+    {
+     "id": "c3",
+     "text": "reading the ASCII file gives the same groups with the same values"
+    },
+    {
+     "id": "c4",
+     "text": "reading the binary file gives the same groups, numbers bit-equal"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and no file is made"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p0_harness_gate/dxf_entities_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0170",
+   "tests": [
+    "extra::FamDxfEntityRow0170"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ASCII file of the record equals the layout of the DXF reference (3-column codes, CR LF, escaped non-ASCII text)"
+    },
+    {
+     "id": "c2",
+     "text": "the binary file of the record equals the layout of the DXF reference (2-byte codes, little-endian numbers)"
+    },
+    {
+     "id": "c3",
+     "text": "reading the ASCII file gives the same groups with the same values"
+    },
+    {
+     "id": "c4",
+     "text": "reading the binary file gives the same groups, numbers bit-equal"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and no file is made"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p0_harness_gate/dxf_entities_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0162",
+   "tests": [
+    "extra::FamDxfEntityRow0162"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ASCII file of the record equals the layout of the DXF reference (3-column codes, CR LF, escaped non-ASCII text)"
+    },
+    {
+     "id": "c2",
+     "text": "the binary file of the record equals the layout of the DXF reference (2-byte codes, little-endian numbers)"
+    },
+    {
+     "id": "c3",
+     "text": "reading the ASCII file gives the same groups with the same values"
+    },
+    {
+     "id": "c4",
+     "text": "reading the binary file gives the same groups, numbers bit-equal"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and no file is made"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p0_harness_gate/dxf_entities_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0142",
+   "tests": [
+    "extra::FamDxfEntityRow0142"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ASCII file of the record equals the layout of the DXF reference (3-column codes, CR LF, escaped non-ASCII text)"
+    },
+    {
+     "id": "c2",
+     "text": "the binary file of the record equals the layout of the DXF reference (2-byte codes, little-endian numbers)"
+    },
+    {
+     "id": "c3",
+     "text": "reading the ASCII file gives the same groups with the same values"
+    },
+    {
+     "id": "c4",
+     "text": "reading the binary file gives the same groups, numbers bit-equal"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and no file is made"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p0_harness_gate/dxf_entities_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0127",
+   "tests": [
+    "extra::FamDxfEntityRow0127"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ASCII file of the record equals the layout of the DXF reference (3-column codes, CR LF, escaped non-ASCII text)"
+    },
+    {
+     "id": "c2",
+     "text": "the binary file of the record equals the layout of the DXF reference (2-byte codes, little-endian numbers)"
+    },
+    {
+     "id": "c3",
+     "text": "reading the ASCII file gives the same groups with the same values"
+    },
+    {
+     "id": "c4",
+     "text": "reading the binary file gives the same groups, numbers bit-equal"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and no file is made"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p0_harness_gate/dxf_entities_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0171",
+   "tests": [
+    "extra::FamDxfEntityRow0171"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ASCII file of the record equals the layout of the DXF reference (3-column codes, CR LF, escaped non-ASCII text)"
+    },
+    {
+     "id": "c2",
+     "text": "the binary file of the record equals the layout of the DXF reference (2-byte codes, little-endian numbers)"
+    },
+    {
+     "id": "c3",
+     "text": "reading the ASCII file gives the same groups with the same values"
+    },
+    {
+     "id": "c4",
+     "text": "reading the binary file gives the same groups, numbers bit-equal"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and no file is made"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p0_harness_gate/dxf_entities_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0174",
+   "tests": [
+    "extra::FamDxfEntityRow0174"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ASCII file of the record equals the layout of the DXF reference (3-column codes, CR LF, escaped non-ASCII text)"
+    },
+    {
+     "id": "c2",
+     "text": "the binary file of the record equals the layout of the DXF reference (2-byte codes, little-endian numbers)"
+    },
+    {
+     "id": "c3",
+     "text": "reading the ASCII file gives the same groups with the same values"
+    },
+    {
+     "id": "c4",
+     "text": "reading the binary file gives the same groups, numbers bit-equal"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and no file is made"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p0_harness_gate/dxf_entities_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0146",
+   "tests": [
+    "extra::FamDxfEntityRow0146"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ASCII file of the record equals the layout of the DXF reference (3-column codes, CR LF, escaped non-ASCII text)"
+    },
+    {
+     "id": "c2",
+     "text": "the binary file of the record equals the layout of the DXF reference (2-byte codes, little-endian numbers)"
+    },
+    {
+     "id": "c3",
+     "text": "reading the ASCII file gives the same groups with the same values"
+    },
+    {
+     "id": "c4",
+     "text": "reading the binary file gives the same groups, numbers bit-equal"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and no file is made"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p0_harness_gate/dxf_entities_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0164",
+   "tests": [
+    "extra::FamDxfEntityRow0164"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ASCII file of the record equals the layout of the DXF reference (3-column codes, CR LF, escaped non-ASCII text)"
+    },
+    {
+     "id": "c2",
+     "text": "the binary file of the record equals the layout of the DXF reference (2-byte codes, little-endian numbers)"
+    },
+    {
+     "id": "c3",
+     "text": "reading the ASCII file gives the same groups with the same values"
+    },
+    {
+     "id": "c4",
+     "text": "reading the binary file gives the same groups, numbers bit-equal"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and no file is made"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p0_harness_gate/dxf_entities_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0153",
+   "tests": [
+    "extra::FamDxfEntityRow0153"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ASCII file of the record equals the layout of the DXF reference (3-column codes, CR LF, escaped non-ASCII text)"
+    },
+    {
+     "id": "c2",
+     "text": "the binary file of the record equals the layout of the DXF reference (2-byte codes, little-endian numbers)"
+    },
+    {
+     "id": "c3",
+     "text": "reading the ASCII file gives the same groups with the same values"
+    },
+    {
+     "id": "c4",
+     "text": "reading the binary file gives the same groups, numbers bit-equal"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and no file is made"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p0_harness_gate/dxf_entities_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0131",
+   "tests": [
+    "extra::FamDxfEntityRow0131"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ASCII file of the record equals the layout of the DXF reference (3-column codes, CR LF, escaped non-ASCII text)"
+    },
+    {
+     "id": "c2",
+     "text": "the binary file of the record equals the layout of the DXF reference (2-byte codes, little-endian numbers)"
+    },
+    {
+     "id": "c3",
+     "text": "reading the ASCII file gives the same groups with the same values"
+    },
+    {
+     "id": "c4",
+     "text": "reading the binary file gives the same groups, numbers bit-equal"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and no file is made"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p0_harness_gate/dxf_entities_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0133",
+   "tests": [
+    "extra::FamDxfEntityRow0133"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ASCII file of the record equals the layout of the DXF reference (3-column codes, CR LF, escaped non-ASCII text)"
+    },
+    {
+     "id": "c2",
+     "text": "the binary file of the record equals the layout of the DXF reference (2-byte codes, little-endian numbers)"
+    },
+    {
+     "id": "c3",
+     "text": "reading the ASCII file gives the same groups with the same values"
+    },
+    {
+     "id": "c4",
+     "text": "reading the binary file gives the same groups, numbers bit-equal"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and no file is made"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p0_harness_gate/dxf_entities_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0134",
+   "tests": [
+    "extra::FamDxfEntityRow0134"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ASCII file of the record equals the layout of the DXF reference (3-column codes, CR LF, escaped non-ASCII text)"
+    },
+    {
+     "id": "c2",
+     "text": "the binary file of the record equals the layout of the DXF reference (2-byte codes, little-endian numbers)"
+    },
+    {
+     "id": "c3",
+     "text": "reading the ASCII file gives the same groups with the same values"
+    },
+    {
+     "id": "c4",
+     "text": "reading the binary file gives the same groups, numbers bit-equal"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and no file is made"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p0_harness_gate/dxf_entities_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0135",
+   "tests": [
+    "extra::FamDxfEntityRow0135"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ASCII file of the record equals the layout of the DXF reference (3-column codes, CR LF, escaped non-ASCII text)"
+    },
+    {
+     "id": "c2",
+     "text": "the binary file of the record equals the layout of the DXF reference (2-byte codes, little-endian numbers)"
+    },
+    {
+     "id": "c3",
+     "text": "reading the ASCII file gives the same groups with the same values"
+    },
+    {
+     "id": "c4",
+     "text": "reading the binary file gives the same groups, numbers bit-equal"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and no file is made"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p0_harness_gate/dxf_entities_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0132",
+   "tests": [
+    "extra::FamDxfEntityRow0132"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ASCII file of the record equals the layout of the DXF reference (3-column codes, CR LF, escaped non-ASCII text)"
+    },
+    {
+     "id": "c2",
+     "text": "the binary file of the record equals the layout of the DXF reference (2-byte codes, little-endian numbers)"
+    },
+    {
+     "id": "c3",
+     "text": "reading the ASCII file gives the same groups with the same values"
+    },
+    {
+     "id": "c4",
+     "text": "reading the binary file gives the same groups, numbers bit-equal"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and no file is made"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p0_harness_gate/dxf_entities_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0157",
+   "tests": [
+    "extra::FamDxfEntityRow0157"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ASCII file of the record equals the layout of the DXF reference (3-column codes, CR LF, escaped non-ASCII text)"
+    },
+    {
+     "id": "c2",
+     "text": "the binary file of the record equals the layout of the DXF reference (2-byte codes, little-endian numbers)"
+    },
+    {
+     "id": "c3",
+     "text": "reading the ASCII file gives the same groups with the same values"
+    },
+    {
+     "id": "c4",
+     "text": "reading the binary file gives the same groups, numbers bit-equal"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and no file is made"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p0_harness_gate/dxf_entities_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  }
+ ]
+}
