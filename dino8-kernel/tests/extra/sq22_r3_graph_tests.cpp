@@ -148,4 +148,39 @@ D8_EXTRA_TEST(Sq22R3UndoAndRedoKeepIdsAndDropRedoStepsOnANewEdit) {
   Chk(!g.Undo() && g.ToJson() == first, "undo with nothing to undo is refused and changes nothing");
 }
 
+// The undo history keeps the last 100 steps. 105 edits of one link (toggle k, k = 1..105, mutes it when k is odd and unmutes it when k is even; each is one undo step) leave exactly 100 steps:
+// 100 undo steps are possible and the 101st is refused; the document then reached is the one after toggle 5 (muted, k odd), and 100 redo steps lead back to the one after toggle 105 (muted).
+// A history of 99 or 101 steps, or one that forgets the NEWEST step instead of the oldest, would give another count or another document.
+D8_EXTRA_TEST(Sq22R3UndoHistoryKeepsTheLastHundredSteps) {
+  Graph g;
+  Node* a = AddNode22(g, "Number Slider", 0, 0);
+  Node* b = AddNode22(g, "Addition", 200, 0);
+  const NodeId aid = a->id, bid = b->id;
+  Chk(g.Connect(aid, 0, bid, 0), "A -> B.A is linked");
+  std::string err;
+  bool all = true;
+  for (int k = 1; k <= 105; ++k) all = all && g.SetLinkMuted(bid, 0, k % 2 == 1, err);
+  Chk(all, "105 toggles are all accepted");
+  const std::string last = g.ToJson();
+  int undone = 0;
+  while (g.Undo()) {
+    ++undone;
+    if (undone > 200) break;
+  }
+  Chk(undone == 100, "exactly 100 undo steps are kept after 105 edits (got " + std::to_string(undone) + ")");
+  const Wire* w = g.WireInto(bid, 0);
+  Chk(w && w->muted, "the oldest kept document is the one after toggle 5: the link is muted");
+  int redone = 0;
+  while (g.Redo()) {
+    ++redone;
+    if (redone > 200) break;
+  }
+  Chk(redone == 100, "100 redo steps lead back (got " + std::to_string(redone) + ")");
+  Chk(g.ToJson() == last, "after the last redo the document is the one after toggle 105");
+  // the newest step is the one that is kept: after one more edit (toggle 106 unmutes), a single undo brings back the muted document
+  Chk(g.SetLinkMuted(bid, 0, false, err) && g.Undo(), "toggle 106 and one undo step");
+  w = g.WireInto(bid, 0);
+  Chk(w && w->muted && g.ToJson() == last, "one undo step restores the document before toggle 106");
+}
+
 #endif  // DINO8_TEST_HAS_FLOW_ENGINE
