@@ -158,6 +158,15 @@ D8_EXTRA_TEST(Sq15OutscapeRippleStrengthScalesTheNormalTiltAndZeroIsAFlatMirror)
   Chk(Near(n1.x, -0.09950371902099893, 1e-12) && n1.y == 0.0 && Near(n1.z, 0.9950371902099893, 1e-12), "normal at strength 1");
   Chk(Near(n2.x, -0.19611613513818402, 1e-12) && Near(n2.z, 0.9805806756909201, 1e-12), "normal at strength 2");
   Chk(Near(nh.x, -0.04993761694389223, 1e-12) && Near(nh.z, 0.9987523388778446, 1e-12), "normal at strength 0.5");
+  {
+    // an oblique wave: travel direction 30 degrees, at (2, 1): phase k (x cos d + y sin d) - w t = 2.2320508 at t = 0 and 0.6662722 at t = 0.5 (w = sqrt(g) = 3.13156), slope q A k cos(phase)
+    // with A k = 0.1: -0.0614107 at strength 1 and 0.1572262 at strength 2 at t = 0.5, normal (-slope cos d, -slope sin d, 1) / sqrt(1 + slope^2)
+    os::WaveSettings ob = w;
+    ob.directionDeg = 30.0;
+    const os::Dir3 a = os::WaterNormalWithRipple(ob, 2.0, 1.0, 0.0, 1.0), b = os::WaterNormalWithRipple(ob, 2.0, 1.0, 0.5, 2.0);
+    Chk(Near(a.x, 0.053083259153351055, 1e-9) && Near(a.y, 0.030647633961649892, 1e-9) && Near(a.z, 0.998119677258299, 1e-9), "an oblique wave away from the origin tilts the normal as worked by hand (t = 0, strength 1)");
+    Chk(Near(b.x, -0.13450950642514325, 1e-9) && Near(b.y, -0.07765909974312013, 1e-9) && Near(b.z, 0.9878644931914259, 1e-9), "and at t = 0.5 with strength 2");
+  }
   for (double q : {0.5, 1.0, 2.0, 4.0}) {
     const os::Dir3 n = os::WaterNormalWithRipple(w, 0.0, 0.0, 0.0, q);
     Chk(Near(-n.x / n.z, q * 0.1, 1e-12), "the tilt tangent is " + S(q) + " times the slope");
