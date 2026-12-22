@@ -594,6 +594,17 @@ D8_EXTRA_TEST(Sq24FlowRectangularGridOnASurface) {
     const int eu = static_cast<int>(std::ceil(lu / 3 - 1e-9)), ev = static_cast<int>(std::ceil(lv / 2.5 - 1e-9));
     Chk(r->node->error.empty() && static_cast<int>(r->Num(1)) == eu && static_cast<int>(r->Num(2)) == ev, "Rectangular Grid: sizes on a sheared patch use the middle iso-curve lengths (" + std::to_string(eu) + " x " + std::to_string(ev) + ", got " + F(r->Num(1)) + " x " + F(r->Num(2)) + ")");
   }
+  {  // the four corners are not a parallelogram: the three iso-curves running along the (10,1,*) edges have the lengths sqrt105 = 10.247, sqrt110 = 10.488, sqrt117 = 10.817 (edge vectors (10,1,2), (10,1,3), (10,1,4)),
+     // those along the (-1,6,*) edges sqrt38 = 6.164, sqrt41 = 6.403, sqrt46 = 6.782 (read back from the surface: U runs along the (-1,6,*) edges, V along the (10,1,*) ones); sizes between them tell the middle one from an edge
+    struct Pick { double us, vs; int cu, cv; };  // cells = ceil(middle length / size)
+    const Pick picks[] = {{6.3, 0, 2, 4}, {6.6, 0, 1, 4}, {0, 10.4, 4, 2}, {0, 10.6, 4, 1}};
+    for (const Pick& p : picks) {
+      auto r = run(patch, -1, -1, p.us, p.vs);
+      r->Solve();
+      Chk(r->node->error.empty() && static_cast<int>(r->Num(1)) == p.cu && static_cast<int>(r->Num(2)) == p.cv,
+          "Rectangular Grid: sizes " + F(p.us) + " x " + F(p.vs) + " on the non-parallelogram patch give " + std::to_string(p.cu) + " x " + std::to_string(p.cv) + " cells from the middle iso-curves (got " + F(r->Num(1)) + " x " + F(r->Num(2)) + ")");
+    }
+  }
   {  // refused
     struct Bad { const char* name; int cu, cv; double us, vs; };
     const Bad bad[] = {{"zero U cells", 0, 4, 0, 0}, {"zero V cells", 4, 0, 0, 0}, {"too many cells", 1001, 4, 0, 0}, {"too many V cells", 4, 1001, 0, 0}};

@@ -58,6 +58,7 @@ D8_EXTRA_TEST(Sq24FlowPlaneByOriginNormalFrame) {
       {"length 4 east", Point3d(0, 0, 0), Vector3d(4, 0, 0), Vector3d(0, 1, 0), Vector3d(0, 0, 1)},
       {"nearly vertical, tilted", Point3d(0, 0, 0), Vector3d(1e-6, 0, 1), Vector3d(0, 1, 0), Vector3d(-1, 0, 1e-6)},
       {"vertical within 1e-9", Point3d(0, 0, 0), Vector3d(1e-12, 0, 1), Vector3d(1, 0, 0), Vector3d(0, 1, 0)},
+      {"vertical within 1e-9 (1e-10)", Point3d(0, 0, 0), Vector3d(1e-10, 0, 1), Vector3d(1, 0, 0), Vector3d(0, 1, 0)},
   };
   for (const Fr& f : frames) {
     auto r = run(f.o, f.n);
@@ -272,6 +273,10 @@ D8_EXTRA_TEST(Sq24FlowCurvePointAtChordLengthFirstCrossing) {
     auto e = run(poly, 3.5, true, tvert);
     e->Solve();
     Chk(PointIs(e->Item(0), 3, 3.5, 0, 1e-6), "Curve.PointAtChordLength: chord 3.5 from (3,0) is (3,3.5)");
+    // the walk goes forward only: from (3,0) a chord of 2 is reached forwards at (3,2); the point (1,0) two units BEHIND the start (earlier on the curve) does not count
+    auto f2 = run(poly, 2, true, tvert);
+    f2->Solve();
+    Chk(f2->node->error.empty() && PointIs(f2->Item(0), 3, 2, 0, 1e-6) && f2->Num(1) > tvert, "Curve.PointAtChordLength: chord 2 from (3,0) is (3,2), forwards, not (1,0) behind the start");
   }
   {  // first crossing on the hairpin
     auto a = run(hair, 5, false, 0);

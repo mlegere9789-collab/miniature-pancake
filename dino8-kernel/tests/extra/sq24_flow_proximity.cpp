@@ -196,6 +196,9 @@ D8_EXTRA_TEST(Sq24FlowProximity2DInsideAPlane) {
       Chk(x.node->error.empty() && PairsOf(x) == Pairs({{0, 2}, {1, 2}}), what + ": (0,2) (1,2) (got " + Show(PairsOf(x)) + ")");
       Chk(LinesMatch(x, h, {{0, 2}, {1, 2}}), what + ": the lines join the original points, heights kept");
     });
+    auto dflt = run(h, 0, nullptr);  // Count unset: the default is 1 (Count 2 would join all three pairs)
+    dflt->Solve();
+    Chk(dflt->node->error.empty() && PairsOf(*dflt) == Pairs({{0, 2}, {1, 2}}), "Proximity 2D: the default Count is 1 (got " + Show(PairsOf(*dflt)) + ")");
     Rig r3("Proximity 3D");
     r3.FeedList(0, PointValues(h));
     r3.Solve();

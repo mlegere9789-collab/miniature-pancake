@@ -518,7 +518,7 @@ void RegisterSq24FlowNodes() {
   {
     NodeDef d; d.name = "Surface.NormalAtPoint"; d.nick = "SrfNrm"; d.category = "Surface"; d.subcategory = "Analysis";
     d.description = "The unit normal of a surface at the surface point nearest to Point, and that nearest point. The normal points to the side the surface faces (the cross product of its U and V directions). "
-                    "A Point beyond the edge of the surface gives the normal at the nearest point of the edge. A surface that is missing, a Point that is not finite, or a place where the surface has no normal (a degenerate pole) is flagged.";
+                    "A Point beyond the edge of the surface gives the normal at the nearest point of the edge. A surface that is missing, or a Point that is not finite, is flagged.";
     d.inputs = {In("Surface", Kind::Surface), In("Point", Kind::Point, Access::Item, Value::Point(Point3d(0, 0, 0)))};
     d.outputs = {Out("Normal", Kind::Vector), Out("Closest", Kind::Point)};
     d.eval = [](EvalContext& c) {

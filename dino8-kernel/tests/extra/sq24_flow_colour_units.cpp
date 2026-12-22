@@ -166,7 +166,11 @@ D8_EXTRA_TEST(Sq24FlowColourLchAgainstTheSrgbStandard) {
   {  // white, black, grey
     const double grey = 1.055 * std::pow(std::pow(66.0 / 116.0, 3), 1 / 2.4) - 0.055;
     struct K { const char* name; double L; double v; };
-    const K k[] = {{"white", 100, 1}, {"black", 0, 0}, {"mid grey", 50, grey}, {"above 100 is white", 130, 1}, {"below 0 is black", -20, 0}};
+    // L* <= 8 is on the linear branch Y = L* 27 / 24389 (CIE), L* > 8 on the cube Y = ((L* + 16) / 116)^3; the sRGB curve has a linear toe below 0.0031308
+    auto enc = [](double y) { return y <= 0.0031308 ? 12.92 * y : 1.055 * std::pow(y, 1 / 2.4) - 0.055; };
+    const K k[] = {{"white", 100, 1}, {"black", 0, 0}, {"mid grey", 50, grey}, {"above 100 is white", 130, 1}, {"below 0 is black", -20, 0},
+                   {"L 2 (linear branch, sRGB toe)", 2, enc(2.0 * 27.0 / 24389.0)}, {"L 5 (linear branch)", 5, enc(5.0 * 27.0 / 24389.0)}, {"L 12 (cube branch just above 8)", 12, enc(std::pow(28.0 / 116.0, 3))},
+                   {"L 8.5 (just above 8)", 8.5, enc(std::pow(24.5 / 116.0, 3))}};
     for (const K& w : k) {
       auto r = run(w.L, 0, 0, 1);
       BothWays(*r, std::string("Colour LCH ") + w.name, [&](Rig& x, const std::string& what) {
