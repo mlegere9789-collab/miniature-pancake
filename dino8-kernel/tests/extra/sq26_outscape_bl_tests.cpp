@@ -42,6 +42,8 @@ D8_EXTRA_TEST(Sq26OutscapeLayerBlendModesFollowTheCompositingSpecification) {
     Chk(Near(os::BlendChannel(modes[i], 0.6, 0.3), a[i]), std::string(names[i]) + " of backdrop 0.6 and source 0.3");
     Chk(Near(os::BlendChannel(modes[i], 0.6, 0.8), b[i]), std::string(names[i]) + " of backdrop 0.6 and source 0.8");
   }
+  Chk(Near(os::BlendChannel(LayerBlend::HardLight, 0.6, 0.45), 0.54) && Near(os::BlendChannel(LayerBlend::HardLight, 0.6, 0.5), 0.6) && Near(os::BlendChannel(LayerBlend::HardLight, 0.6, 0.55), 0.64), "HardLight at source 0.45, 0.5 and 0.55 over 0.6: 0.54 (multiply branch), 0.6, 0.64 (screen branch)");
+  Chk(Near(os::BlendChannel(LayerBlend::SoftLight, 0.6, 0.45), 0.576) && Near(os::BlendChannel(LayerBlend::SoftLight, 0.6, 0.5), 0.6) && Near(os::BlendChannel(LayerBlend::SoftLight, 0.6, 0.55), 0.6 + 0.1 * (std::sqrt(0.6) - 0.6)), "SoftLight at source 0.45, 0.5 and 0.55 over 0.6: 0.576, 0.6 and 0.6 + 0.1 (sqrt(0.6) - 0.6)");
   Chk(Near(os::BlendChannel(LayerBlend::SoftLight, 0.2, 0.8), 0.3488), "SoftLight with backdrop 0.2 (below 1/4) and source 0.8 is 0.3488");
   Chk(os::BlendChannel(LayerBlend::ColorDodge, 0.0, 1.0) == 0.0 && os::BlendChannel(LayerBlend::ColorDodge, 0.3, 1.0) == 1.0 && os::BlendChannel(LayerBlend::ColorDodge, 0.0, 0.5) == 0.0, "ColorDodge: 0 for a backdrop of 0, 1 for a source of 1 over a backdrop above 0");
   Chk(os::BlendChannel(LayerBlend::ColorBurn, 1.0, 0.0) == 1.0 && os::BlendChannel(LayerBlend::ColorBurn, 0.5, 0.0) == 0.0 && os::BlendChannel(LayerBlend::ColorBurn, 1.0, 0.5) == 1.0, "ColorBurn: 1 for a backdrop of 1, 0 for a source of 0 under a backdrop below 1");
@@ -114,7 +116,7 @@ D8_EXTRA_TEST(Sq26OutscapeUvPivotChoosesTheCentreOfRotationAndScale) {
 }
 
 // BLENDER-CENSUS-2073 (UV vertex selection). Clauses (vertices (0, 0), (1, 0), (1, 1)): a pick at (0.9, 0.1) with radius 0.2 is vertex 1 (distance 0.1414), with radius 0.1 nothing (-1); a pick at (0.5, 0) with radius 1 is
-// vertex 0 (first of two equally near); the radius is inclusive: (1.5, 0) with radius 0.5 is vertex 1 and with 0.4999 nothing; a negative or NaN radius and an empty list give -1; a pick takes the nearest of several in
+// vertex 0 (first of two equally near); the distance is Euclidean ((0.85, 0.15) is 0.212 from vertex 1: radius 0.25 picks it, 0.2 does not; of (1.3, 0) and (0.9, 0.9) seen from the origin the second is nearer); the radius is inclusive: (1.5, 0) with radius 0.5 is vertex 1 and with 0.4999 nothing; a negative or NaN radius and an empty list give -1; a pick takes the nearest of several in
 // range ((0.8, 0.9), radius 5, is vertex 2); box select: the box (0, 0)-(1, 0) takes vertices 0 and 1 (edges included), the same box with corners given the other way round (1, 0)-(0, 0) as well, the box (1, 1)-(1, 1) only
 // vertex 2, the box (0.1, 0.1)-(0.9, 0.9) nothing, the box (-1, -1)-(2, 2) all three in increasing order.
 D8_EXTRA_TEST(Sq26OutscapeUvVertexSelectionPicksAndBoxSelects) {
@@ -123,6 +125,8 @@ D8_EXTRA_TEST(Sq26OutscapeUvVertexSelectionPicksAndBoxSelects) {
   Chk(os::PickUvVertex(v, 0.5, 0.0, 1.0) == 0, "the first of two equally near vertices is picked");
   Chk(os::PickUvVertex(v, 1.5, 0.0, 0.5) == 1 && os::PickUvVertex(v, 1.5, 0.0, 0.4999) == -1, "the radius is inclusive");
   Chk(os::PickUvVertex(v, 0.0, 0.0, -0.1) == -1 && os::PickUvVertex(v, 0.0, 0.0, kNaN) == -1 && os::PickUvVertex({}, 0.0, 0.0, 1.0) == -1, "a negative or NaN radius and an empty list give -1");
+  Chk(os::PickUvVertex(v, 0.85, 0.15, 0.25) == 1 && os::PickUvVertex(v, 0.85, 0.15, 0.2) == -1, "the distance is Euclidean: (0.85, 0.15) is 0.212 from vertex 1, in range of 0.25 and out of range of 0.2");
+  Chk(os::PickUvVertex({{1.3, 0}, {0.9, 0.9}}, 0, 0, 5.0) == 1, "the nearer vertex wins by the Euclidean distance (1.273 beats 1.3 although its coordinates add up to 1.8)");
   Chk(os::PickUvVertex(v, 0.8, 0.9, 5.0) == 2 && os::PickUvVertex(v, 0.1, 0.05, 5.0) == 0 && os::PickUvVertex(v, 0.6, 0.1, 0.5) == 1, "the nearest vertex in range is picked");
   Chk(os::BoxSelectUvVertices(v, 0, 0, 1, 0) == std::vector<int>({0, 1}) && os::BoxSelectUvVertices(v, 1, 0, 0, 0) == std::vector<int>({0, 1}), "the box (0, 0)-(1, 0) takes vertices 0 and 1, edges included, whichever order the corners come in");
   Chk(os::BoxSelectUvVertices(v, 1, 1, 1, 1) == std::vector<int>({2}) && os::BoxSelectUvVertices(v, 0.1, 0.1, 0.9, 0.9).empty(), "a box on one vertex takes it; a box between them takes none");

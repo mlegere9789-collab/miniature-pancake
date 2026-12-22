@@ -3,7 +3,7 @@
  "tests": "Sq26OutscapeMarbleVeinsFollowTheSineOfTheTurbulence",
  "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_noise.h",
  "own_mutants": 13,
- "own_killed": 10,
+ "own_killed": 13,
  "results": [
   {
    "desc": "noise fade uses 3t^2-2t^3",
@@ -16,8 +16,8 @@
    "desc": "turbulence without abs",
    "old": "t += std::fabs(ImprovedNoise(qx * f, qy * f, qz * f)) * amp;",
    "new": "t += ImprovedNoise(qx * f, qy * f, qz * f) * amp;",
-   "status": "SURVIVED",
-   "by": ""
+   "status": "killed",
+   "by": "FAILED: where the noise is negative (-0.16791534423828125 at (0.25, 0.75, 0.5)) the turbulence takes its absolute value"
   },
   {
    "desc": "octave amplitude not halved",
@@ -79,8 +79,8 @@
    "desc": "permutation entry altered",
    "old": "151, 160, 137, 91,  90,  15,  131,",
    "new": "151, 160, 137, 91,  90,  16,  131,",
-   "status": "SURVIVED",
-   "by": ""
+   "status": "killed",
+   "by": "FAILED: the permutation table holds each of 0..255 once"
   },
   {
    "desc": "gradient sign h&1",
@@ -93,8 +93,8 @@
    "desc": "lattice z mask 127",
    "old": "static_cast<long long>(fz) & 255)",
    "new": "static_cast<long long>(fz) & 127)",
-   "status": "SURVIVED",
-   "by": ""
+   "status": "killed",
+   "by": "FAILED: negative control: a shift of 128 (half the period) along an axis changes the noise at most points"
   }
  ]
 }

@@ -112,7 +112,7 @@ D8_EXTRA_TEST(Sq26OutscapeExportReportListsFilesSizesAndSettings) {
   Chk(os::ExportReport({a}) == "Exported 1 file, total 1.5 KiB\nshot.png  1920 x 1080  PNG  1.5 KiB", "one file: 'Exported 1 file, total 1.5 KiB' and its line");
   Chk(os::ExportReport({a, b}) == "Exported 2 files, total 3.5 KiB\nshot.png  1920 x 1080  PNG  1.5 KiB\nshot2.jpg  800 x 600  JPEG  2.0 KiB", "two files: the total 3.5 KiB and one line each in order");
   Chk(os::ExportReport({b, a}) == "Exported 2 files, total 3.5 KiB\nshot2.jpg  800 x 600  JPEG  2.0 KiB\nshot.png  1920 x 1080  PNG  1.5 KiB", "the lines follow the order of the list");
-  os::ReportFile n{"bad.exr", -10, 4, 2, "EXR"};
+  os::ReportFile n{"bad.exr", -512, 4, 2, "EXR"};
   Chk(os::ExportReport({a, n}) == "Exported 2 files, total 1.5 KiB\nshot.png  1920 x 1080  PNG  1.5 KiB\nbad.exr  4 x 2  EXR  0 B", "a negative file size adds 0 to the total and shows 0 B");
   const std::string r = os::ExportReport({a, b});
   Chk(r.back() != '\n' && std::count(r.begin(), r.end(), '\n') == 2, "the lines are separated by a line feed and none ends the text");

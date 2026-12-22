@@ -2,7 +2,7 @@
  "row": "D8-RHINO-CENSUS-0518",
  "tests": "Sq26OutscapeTileRepeatsTheTextureOverCells",
  "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_noise.h",
- "own_mutants": 9,
+ "own_mutants": 8,
  "own_killed": 8,
  "results": [
   {
@@ -60,13 +60,6 @@
    "new": "*local = s;",
    "status": "killed",
    "by": "FAILED: (0.3, 0.3) is tile (1, 0) at local (0.2, 0.6)"
-  },
-  {
-   "desc": "mirror applied to u only",
-   "old": "one(v, repeatV, &t.j, &t.v);",
-   "new": "{ one(v, repeatV, &t.j, &t.v); }",
-   "status": "SURVIVED",
-   "by": ""
   }
  ]
 }

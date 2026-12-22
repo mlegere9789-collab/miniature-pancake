@@ -1117,9 +1117,8 @@ bool SaveImageAs(const std::string& path, ImageFileFormat format, int w, int h, 
 }
 
 static uint8_t AlphaCode(float coverage) {
-  if (!(coverage > 0.0f)) return 0;  // negative and NaN
-  if (coverage >= 1.0f) return 255;
-  return static_cast<uint8_t>(std::lround(static_cast<double>(coverage) * 255.0));
+  // fmax returns its other argument for a NaN, so a coverage that is not a number gives 0, like a negative one; above 1 gives 255.
+  return static_cast<uint8_t>(std::lround(std::fmin(std::fmax(static_cast<double>(coverage), 0.0), 1.0) * 255.0));
 }
 
 bool SaveImagePngWithAlpha(const std::string& path, int w, int h, const std::vector<float>& linearRgb, const std::vector<float>& coverage, std::string& error) {

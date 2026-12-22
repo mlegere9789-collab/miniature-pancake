@@ -57,7 +57,7 @@ inline Rgba CompositeLayer(LayerBlend mode, const Rgba& backdrop, const Rgba& so
 // ---- UV pivot ------------------------------------------------------------------------------------------------------------------------
 // Rotating and scaling UV points about a pivot. The pivot is the centre of the bounding box of the selected points (the mean of their lowest and highest u and v), their median point (the mean of
 // their u and v), or the 2D cursor. Every selected point p becomes pivot + R (S (p - pivot)): scaled first by (scaleU, scaleV) about the pivot, then turned counter-clockwise by `rotation` (radians)
-// about it; points that are not selected stay where they are. With nothing selected (or a selection list of another length) nothing moves.
+// about it; points that are not selected stay where they are. With nothing selected nothing moves, and a selection list of another length moves nothing either.
 enum class UvPivot { BoundingBoxCentre, Median, Cursor };
 struct UvPoint { double u = 0.0, v = 0.0; };
 inline UvPoint UvPivotPoint(const std::vector<UvPoint>& pts, const std::vector<bool>& selected, UvPivot pivot, const UvPoint& cursor) {
@@ -77,7 +77,7 @@ inline UvPoint UvPivotPoint(const std::vector<UvPoint>& pts, const std::vector<b
 }
 inline std::vector<UvPoint> TransformUvs(const std::vector<UvPoint>& pts, const std::vector<bool>& selected, UvPivot pivot, const UvPoint& cursor, double rotation, double scaleU, double scaleV) {
   std::vector<UvPoint> out = pts;
-  if (selected.size() != pts.size() || std::none_of(selected.begin(), selected.end(), [](bool b) { return b; })) return out;
+  if (selected.size() != pts.size()) return out;
   const UvPoint c = UvPivotPoint(pts, selected, pivot, cursor);
   const double cs = std::cos(rotation), sn = std::sin(rotation);
   for (size_t i = 0; i < pts.size(); ++i) {
@@ -89,9 +89,8 @@ inline std::vector<UvPoint> TransformUvs(const std::vector<UvPoint>& pts, const 
 }
 
 // ---- UV vertex selection -------------------------------------------------------------------------------------------------------------
-// Picking one UV vertex: the vertex nearest to (u, v) whose distance is at most `radius` (the first of equally near vertices), or -1 when none is that near or the radius is negative.
+// Picking one UV vertex: the vertex nearest to (u, v) whose distance is at most `radius` (the first of equally near vertices), or -1 when none is that near (a negative or not-a-number radius is never reached by any distance).
 inline int PickUvVertex(const std::vector<UvPoint>& pts, double u, double v, double radius) {
-  if (!(radius >= 0.0)) return -1;
   int best = -1;
   double bestD = 1e300;
   for (size_t i = 0; i < pts.size(); ++i) {

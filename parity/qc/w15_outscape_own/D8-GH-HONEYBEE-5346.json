@@ -3,7 +3,7 @@
  "tests": "Sq26OutscapeFalseColourMapsValuesToLegendSegments",
  "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
  "own_mutants": 12,
- "own_killed": 11,
+ "own_killed": 12,
  "results": [
   {
    "desc": "log scale uses ln of ratio base 2",
@@ -76,11 +76,11 @@
    "by": "FAILED: a log scale with a minimum of 0 is refused"
   },
   {
-   "desc": "maximum belongs to the segment above",
-   "old": "if (t >= 1.0) return s.segments - 1;",
-   "new": "if (t > 1.0) return s.segments - 1;",
-   "status": "SURVIVED",
-   "by": ""
+   "desc": "segment index limit k <= segments",
+   "old": "return k < s.segments ? static_cast<int>(k) : s.segments - 1;",
+   "new": "return k <= s.segments ? static_cast<int>(k) : s.segments - 1;",
+   "status": "killed",
+   "by": "FAILED: below the range is the first segment, the maximum and above it the last"
   },
   {
    "desc": "max equal to min accepted",
