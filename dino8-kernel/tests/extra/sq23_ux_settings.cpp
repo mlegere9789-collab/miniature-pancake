@@ -131,6 +131,12 @@ D8_EXTRA_TEST(Sq23UxColourThemeSettingLightDarkSystem) {
   d8test::Check(ThemeFromText("theme=dark\n", r) && r == ThemeChoice::Dark && ThemeFromText("theme=system", r) && r == ThemeChoice::FollowSystem && ThemeFromText("theme = LIGHT \n", r) && r == ThemeChoice::Light, "the text reads back, with any case and blanks");
   r = ThemeChoice::Dark;
   d8test::Check(!ThemeFromText("", r) && !ThemeFromText("theme=blue\n", r) && !ThemeFromText("colour=dark\n", r) && !ThemeFromText("theme=\n", r) && !ThemeFromText("dark\n", r) && r == ThemeChoice::Dark, "an empty text, theme=blue, a wrong key, an empty value and a bare word are refused and the choice stays");
+  // The theme line is found among the other lines of a settings file: lines without an equals sign are skipped, the first theme line decides (a later one is not
+  // looked at even when the first is unknown), a file with no theme line is refused, and a theme name as a value of another key is not a theme line.
+  r = ThemeChoice::FollowSystem;
+  d8test::Check(ThemeFromText("ui_scale_percent=150\nnot a setting\ntheme=dark\nrecent=x\n", r) && r == ThemeChoice::Dark && ThemeFromText("theme=light\ntheme=dark\n", r) && r == ThemeChoice::Light && ThemeFromText("# comment\n\n  theme = system  \n", r) && r == ThemeChoice::FollowSystem, "a settings file with other lines gives the theme of its first theme line");
+  r = ThemeChoice::Dark;
+  d8test::Check(!ThemeFromText("ui_scale_percent=150\nrecent=a\n", r) && !ThemeFromText("other=theme\n", r) && !ThemeFromText("theme=blue\ntheme=dark\n", r) && !ThemeFromText("themes=dark\n", r) && !ThemeFromText("xtheme=dark\n", r) && r == ThemeChoice::Dark, "no theme line, a theme name under another key, an unknown first theme line and near-miss keys are refused and the choice stays");
   // Round trip for each value.
   bool trip = true;
   for (ThemeChoice c : {ThemeChoice::Light, ThemeChoice::Dark, ThemeChoice::FollowSystem}) {

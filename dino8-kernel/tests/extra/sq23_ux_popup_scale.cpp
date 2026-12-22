@@ -94,6 +94,15 @@ D8_EXTRA_TEST(Sq23UxPopupFollowsTheActiveMonitorAndDisplayChanges) {
   const std::vector<PopupRect> tie{{0, 0, 100, 100}, {201, 0, 100, 100}};
   const std::vector<PopupRect> tie_rev{{201, 0, 100, 100}, {0, 0, 100, 100}};
   d8test::Check(ActiveMonitor(150, 50, tie) == 0u && ActiveMonitor(150, 50, tie_rev) == 0u && ActiveMonitor(149, 50, tie) == 0u && ActiveMonitor(152, 50, tie) == 1u, "a tie goes to the earlier monitor in the list (and 152 is nearer the second one)");
+  // A pointer below a monitor: (3000, 1100) is 1081 right of P and 21 below its bottom row, but only 77 below S (which it is beside): S is nearest.
+  d8test::Check(ActiveMonitor(3000, 1100, two) == 1u && ActiveMonitor(3000, -60, two) == 1u && ActiveMonitor(1000, 1100, two) == 0u, "a pointer below the second monitor and one above it are nearest to it; a pointer below the first monitor is nearest to the first");
+  // A tie between a monitor beside the pointer and one below it, both 51 away: A = {0,0,100,100} (pointer (150, 50) is 51 right of it), B = {100,101,100,100} (51 below
+  // the pointer, its width holds the pointer): the earlier in the list wins in either order.
+  const std::vector<PopupRect> ab{{0, 0, 100, 100}, {100, 101, 100, 100}};
+  const std::vector<PopupRect> ba{{100, 101, 100, 100}, {0, 0, 100, 100}};
+  d8test::Check(ActiveMonitor(150, 50, ab) == 0u && ActiveMonitor(150, 50, ba) == 0u && ActiveMonitor(150, 49, ab) == 0u && ActiveMonitor(150, 49, ba) == 1u && ActiveMonitor(150, 51, ab) == 1u && ActiveMonitor(150, 51, ba) == 0u, "51 right of one monitor and 51 below another is a tie that goes to the earlier one in either order; one pixel nearer to either decides");
+  // Monitors one pixel wide or high are monitors.
+  d8test::Check(ActiveMonitor(5, 5, std::vector<PopupRect>{{0, 0, 1, 100}, {4, 4, 100, 1}}) == 1u && ActiveMonitor(0, 0, std::vector<PopupRect>{{0, 0, 1, 1}}) == 0u && ActiveMonitor(0, 7, std::vector<PopupRect>{{0, 0, 100, 1}}) == 0u && ActiveMonitor(9, 0, std::vector<PopupRect>{{0, 0, 1, 100}}) == 0u, "a monitor one pixel high or wide is used");
   // A monitor of no size is ignored; nothing left gives nothing.
   d8test::Check(ActiveMonitor(0, 0, std::vector<PopupRect>{{0, 0, 0, 100}, {500, 0, 100, 100}}) == 1u && !ActiveMonitor(0, 0, std::vector<PopupRect>{}) && !ActiveMonitor(0, 0, std::vector<PopupRect>{{0, 0, 0, 0}, {5, 5, -1, 4}}), "monitors of no size are ignored; an empty list gives nothing");
   // Popup on displays: a popup at (3000, 900) of 400 x 300 on two monitors: the second monitor (2600, 600) after flipping on both axes (3000 + 400 > 3200 and 900 + 300 > 1024).
