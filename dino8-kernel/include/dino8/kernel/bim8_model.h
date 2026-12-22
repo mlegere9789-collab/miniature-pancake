@@ -185,9 +185,8 @@ class LoadManager {
 
  private:
   LoadGroup* FindGroup(const std::string& n) {
-    for (LoadGroup& g : groups_)
-      if (g.name == n) return &g;
-    return nullptr;
+    const auto it = std::find_if(groups_.begin(), groups_.end(), [&](const LoadGroup& g) { return g.name == n; });
+    return it == groups_.end() ? nullptr : &*it;
   }
   bool HasCase(const std::string& n) const {
     for (const LoadGroup& g : groups_)
@@ -203,13 +202,9 @@ class LoadManager {
   static std::string Esc(const std::string& s) {
     std::string o;
     for (char c : s) {
-      switch (c) {
-        case '&': o += "&amp;"; break;
-        case '<': o += "&lt;"; break;
-        case '>': o += "&gt;"; break;
-        case '"': o += "&quot;"; break;
-        default: o += c;
-      }
+      const char* ref = c == '&' ? "&amp;" : c == '<' ? "&lt;" : c == '>' ? "&gt;" : c == '"' ? "&quot;" : nullptr;
+      if (ref) o += ref;
+      else o += c;
     }
     return o;
   }
