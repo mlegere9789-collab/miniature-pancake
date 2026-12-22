@@ -255,6 +255,10 @@ D8_EXTRA_TEST(Sq24MeshUnreferencedVerticesFlipAndConsistentOrientation) {
     const Mesh same = RemoveUnreferencedVertices(r, &none);
     d8test::Check(none == 0 && same.VertexCount() == 5 && FaceIds(same, 1) == std::vector<int>({2, 1, 3}) && FaceIds(same, 2) == std::vector<int>({0, 2, 3, 4}), "a mesh without orphans is returned as it was");
     d8test::Check(m.VertexCount() == 8, "the input mesh is not changed");
+    // FlipNormals reverses every face: a triangle (a,b,c) becomes (c,b,a) and a quad (a,b,c,d) becomes (d,c,b,a); a flipped triangle is still a triangle.
+    const Mesh fl = r.FlipNormals();
+    d8test::Check(fl.FaceCount() == 3 && FaceIds(fl, 0) == std::vector<int>({2, 1, 0}) && FaceIds(fl, 1) == std::vector<int>({3, 1, 2}) && FaceIds(fl, 2) == std::vector<int>({4, 3, 2, 0}) && fl.VertexCount() == 5,
+                  "FlipNormals on triangles and a quad: (0,1,2) -> (2,1,0), (2,1,3) -> (3,1,2), (0,2,3,4) -> (4,3,2,0)");
   }
   {
     // 1500 vertices at (i, 0, 0); those with i % 3 == 0 (500 of them) belong to no face, the other 1000 are the corners of the strip of triangles (u_k, u_k+1, u_k+2)
