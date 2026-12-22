@@ -208,7 +208,7 @@ D8_EXTRA_TEST(Sq27FlowVectorCompareTolerance) {
 // ---------------------------------------------------------------------------------------------------------------------
 // Boolean Math. Clauses: (1) ports A, B (default false) and Operation (integer, default 0) in; Boolean out; in Blender Geometry > Utilities; (2) the nine operations by the standard truth tables, rows (A,B) = FF FT TF TT:
 // 0 And: F F F T; 1 Or: F T T T; 2 Not (of A only, B ignored): T T F F; 3 Nand: T T T F; 4 Nor: T F F F; 5 Xnor: T F F T; 6 Xor: F T T F; 7 Imply (not A or B): T T F T; 8 Not Imply (A and not B): F F T F; (3) a number is a truth value (non-zero is true: 2, -0.5 true, 0 false);
-// (4) the default Operation is 0 (And): A true, B true gives true and A true, B false gives false (Or would give true); the defaults A = B = false give false; (5) an Operation outside 0..8 (9, -1), fractional (1.5) or NaN is flagged with no output; text on A, or on B for every operation except Not, is flagged, and Not ignores a bad B; (6) after .dflow save and load.
+// (4) the default Operation is 0 (And): A true, B true gives true and A true, B false gives false (Or would give true); the defaults A = B = false give false; (5) an Operation outside 0..8 (9, -1), fractional (1.5) or NaN is flagged with no output; NaN as A or B is flagged; text on A, or on B for every operation except Not, is flagged, and Not ignores a bad B; (6) after .dflow save and load.
 D8_EXTRA_TEST(Sq27FlowBooleanMathTruthTable) {
   Chk(InPalette("Boolean Math", "Blender Geometry", "Utilities"), "Boolean Math is in the palette under Blender Geometry > Utilities");
   Chk(Palette("Boolean Math") && PortSignature(Palette("Boolean Math")->inputs) == "A:Boolean:item, B:Boolean:item, Operation:Integer:item" && PortSignature(Palette("Boolean Math")->outputs) == "Boolean:Boolean:item",
@@ -275,6 +275,15 @@ D8_EXTRA_TEST(Sq27FlowBooleanMathTruthTable) {
       r.Solve();
       Chk(!r.node->error.empty() && r.Out(0).ItemCount() == 0, "Boolean Math refuses the Operation " + F(op));
     }
+    Rig na("Boolean Math");
+    na.FeedNums(0, {kNaN});
+    na.Solve();
+    Chk(!na.node->error.empty() && na.Out(0).ItemCount() == 0, "Boolean Math refuses NaN as A");
+    Rig nb("Boolean Math");
+    nb.FeedList(0, {B(true)});
+    nb.FeedNums(1, {kNaN});
+    nb.Solve();
+    Chk(!nb.node->error.empty() && nb.Out(0).ItemCount() == 0, "Boolean Math refuses NaN as B");
     Rig ta("Boolean Math");
     ta.FeedList(0, {T("abc")});
     ta.Solve();
