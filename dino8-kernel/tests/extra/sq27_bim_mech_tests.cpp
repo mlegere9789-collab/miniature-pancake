@@ -182,6 +182,8 @@ D8_EXTRA_TEST(Sq27BimLocalAxesFromReferenceAndRoll) {
   const double k = L * L * L / (3 * Eb), c45 = std::sqrt(0.5);
   d8test::Check(NearV(d45, 0, 1000.0 * c45 * c45 * k * (1 / Iy - 1 / Iz), -1000.0 * k * (c45 * c45 / Iz + c45 * c45 / Iy), 1e-12),
                 "cantilever rolled by 45 degrees: sideways deflection 1000 sin cos k (1/Iy - 1/Iz) and vertical -1000 k (sin^2/Iz + cos^2/Iy)");
+  const MV3 dshort = CantileverTipDeflection(BeamAxes(o, {5, 0, 0}, false, {}, 0).frame, 0.5, Eb, Iy, Iz, {0, 0, -P});
+  d8test::Check(NearV(dshort, 0, 0, -P * 0.125 / (3 * Eb * Iy), 1e-14) && Near(dshort.z, -2.4801587301587e-6, 1e-15), "a 0.5 m cantilever under 1000 N: 1000 x 0.125/(3 x 210e9 x 8e-5) = 2.4802e-6 m (lengths below 1 are fine)");
   d8test::Check(std::isnan(CantileverTipDeflection(rolled.frame, 0, Eb, Iy, Iz, {0, 0, -P}).z) && std::isnan(CantileverTipDeflection(rolled.frame, L, 0, Iy, Iz, {0, 0, -P}).z) &&
                     std::isnan(CantileverTipDeflection(rolled.frame, L, Eb, 0, Iz, {0, 0, -P}).z) && std::isnan(CantileverTipDeflection(rolled.frame, L, Eb, Iy, -1, {0, 0, -P}).z) &&
                     NearV(CantileverTipDeflection(rolled.frame, L, Eb, Iy, Iz, {P, 0, 0}), 0, 0, 0, 1e-15),

@@ -224,6 +224,11 @@ D8_EXTRA_TEST(Sq27BimZoneFreeFloatHours) {
   }
   {
     ZoneModel bad;
+    ZoneModel zero_ua = z;
+    zero_ua.conductance = 0.0;
+    ZoneModel zero_c = z;
+    zero_c.capacity = 0.0;
+    d8test::Check(!SimulateZone(zero_ua, {0.0}, {0.0}).ok && !SimulateZone(zero_c, {0.0}, {0.0}).ok && !SimulateZone(zero_ua, {0.0}, {0.0}).error.empty(), "zone: a conductance of exactly 0 or a capacity of exactly 0 is refused");
     d8test::Check(!SimulateZone(bad, {0.0}, {0.0}).error.empty() && !SimulateZone(z, {0.0, 1.0}, {0.0}).error.empty() && !SimulateZone(z, {}, {}).error.empty() && SimulateZone(z, {0.0}, {0.0}).error.empty() && SimulateZone(bad, {0.0}, {0.0}).temperature.empty(), "zone refusals carry a message and no temperatures; a good run has no message");
   }
 }
@@ -243,8 +248,8 @@ D8_EXTRA_TEST(Sq27BimPedestrianWindAmplification) {
                     WindSector(180) == 4 && WindSector(202.4) == 4 && WindSector(202.5) == 5 && WindSector(270) == 6 && WindSector(315) == 7 && WindSector(337.4999) == 7 && WindSector(337.5) == 0 &&
                     WindSector(359.9) == 0,
                 "wind sectors: N covers 337.5 to 22.5, NE 22.5 to 67.5 (boundary belongs to the clockwise sector), and so on round to NW");
-  d8test::Check(WindSector(360) == 0 && WindSector(810) == 2 && WindSector(-10) == 0 && WindSector(-22.5) == 0 && WindSector(-45) == 7 && WindSector(-90) == 6 && WindSector(720.0 + 135.0) == 3,
-                "wind sectors: bearings are taken modulo 360, also negative ones (-45 is NW, 810 is E, 855 is SE)");
+  d8test::Check(WindSector(360) == 0 && WindSector(810) == 2 && WindSector(-400) == 7 && WindSector(-370) == 0 && WindSector(1000) == 6 && WindSector(-10) == 0 && WindSector(-22.5) == 0 && WindSector(-45) == 7 && WindSector(-90) == 6 && WindSector(720.0 + 135.0) == 3,
+                "wind sectors: bearings are taken modulo 360, also negative ones (-45 is NW, 810 is E, 855 is SE, -400 is NW, 1000 is W)");
   std::vector<double> ratio(8);
   for (int s = 0; s < 8; ++s) ratio[s] = 0.5 + 0.1 * s;
   const ProbeWind r = ProbeWindSeries(ratio, {{4, 0}, {6, 90}, {0, 180}, {3, 22.5}, {5, 337.5}});
