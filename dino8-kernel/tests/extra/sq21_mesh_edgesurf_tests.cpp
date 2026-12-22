@@ -109,6 +109,8 @@ D8_EXTRA_TEST(Sq21MeshEdgeSurfaceOfCurvedEdgesMatchesTheCoonsFormulaInAnyOrder) 
   // scrambled order and reversed directions of the other three curves
   const Mesh b = EdgeSurfaceMesh({B, Lr, Tr, Rr}, 9, 7);
   d8test::Check(MaxGap(b, 9, 7, Coons) < 1e-5, W("edges in another order and direction give the same surface (worst gap %.2e)", MaxGap(b, 9, 7, Coons)));
+  const Mesh e = EdgeSurfaceMesh({B, R, L, T}, 9, 7);
+  d8test::Check(MaxGap(e, 9, 7, Coons) < 1e-5, "the closing curve last in the selection (bottom, right, left, top): still the same surface");
   const Mesh c = EdgeSurfaceMesh({B, T, L, R}, 9, 7);
   d8test::Check(MaxGap(c, 9, 7, Coons) < 1e-5, "opposite edges next to each other in the selection: still the same surface");
   // the first curve picks the first mesh direction: starting with the left curve gives the transposed grid

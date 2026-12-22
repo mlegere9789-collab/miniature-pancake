@@ -113,29 +113,30 @@ D8_EXTRA_TEST(Sq21MeshProportionalMoveFollowsTheFalloffOnAGrid) {
 D8_EXTRA_TEST(Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges) {
   using namespace sq10;
   const int n = 6, w = n + 1;
-  Mesh m = Grid(n);
-  // a second, separate sheet one unit above the first at its corner region: the straight distance to the selection is small, no edge connects them
+  const double pitch = 0.5;  // edges are 0.5 long: the distance along edges of (i, j) from (a, b) is 0.5 (|i - a| + |j - b|)
+  const Mesh m = FlatSheet(n, pitch);
+  // a second, separate sheet whose corner is straight above the selected vertex (1.5, 1.5, 0) at height 1: no edge connects the sheets
   Mesh two;
-  const int base = Append(two, m, 0, 0, 0);
-  (void)base;
-  const int second = Append(two, Grid(2), 3.0, 3.0, 1.0);  // vertices of the second sheet start at (3, 3, 1)
-  const int a = 3, b = 3;
-  const Mesh straight = ProportionalMove(two, {b * w + a}, Vector3d(0, 0, 5), 3.0, Falloff::Linear, false);
-  const Mesh along = ProportionalMove(two, {b * w + a}, Vector3d(0, 0, 5), 3.0, Falloff::Linear, true);
-  // vertex (a, b) of the second sheet is straight above the selection: distance 1 -> weight 2/3 straight, unreachable along edges -> 0
-  d8test::Check(std::fabs(straight.raw().m_V[second].z - (1.0 + 5.0 * 2.0 / 3.0)) < 1e-5, "straight distance: a vertex of a separate sheet 1 above the selection follows with weight 2/3");
+  Append(two, m, 0, 0, 0);
+  const int second = Append(two, FlatSheet(2, 1.0), 1.5, 1.5, 1.0);
+  const int a = 3, b = 3, r = 3;
+  const Mesh straight = ProportionalMove(two, {b * w + a}, Vector3d(0, 0, 5), 1.5, Falloff::Linear, false);
+  const Mesh along = ProportionalMove(two, {b * w + a}, Vector3d(0, 0, 5), 1.5, Falloff::Linear, true);
+  (void)r;
+  // the corner of the second sheet is 1 above the selection: straight weight 1 - 1/1.5 = 1/3, unreachable along edges
+  d8test::Check(std::fabs(straight.raw().m_V[second].z - (1.0 + 5.0 / 3.0)) < 1e-5, "straight distance: the corner of a separate sheet 1 above the selection follows with weight 1/3");
   d8test::Check(along.raw().m_V[second].z == 1.0f, "along the edges the separate sheet is unreachable and does not move");
-  // the diagonal neighbour (a + 1, b + 1): straight sqrt 2 -> weight 1 - sqrt2/3, along the edges 2 -> weight 1/3
+  // the diagonal neighbour (a + 1, b + 1): straight 0.5 sqrt 2 -> weight 1 - sqrt2 / 3, along the edges 2 x 0.5 = 1 -> weight 1/3
   const int diag = (b + 1) * w + a + 1;
-  d8test::Check(std::fabs(straight.raw().m_V[diag].z - 5.0 * (1.0 - std::sqrt(2.0) / 3.0)) < 1e-5, "straight distance of a diagonal neighbour is sqrt 2");
-  d8test::Check(std::fabs(along.raw().m_V[diag].z - 5.0 / 3.0) < 1e-5, "distance along the edges of a diagonal neighbour is 2 (two unit edges)");
+  d8test::Check(std::fabs(straight.raw().m_V[diag].z - 5.0 * (1.0 - std::sqrt(2.0) / 3.0)) < 1e-5, "straight distance of a diagonal neighbour is 0.5 sqrt 2");
+  d8test::Check(std::fabs(along.raw().m_V[diag].z - 5.0 / 3.0) < 1e-5, "distance along the edges of a diagonal neighbour is 1 (two edges of 0.5)");
   double worst = 0.0;
   for (int j = 0; j < w; ++j)
     for (int i = 0; i < w; ++i) {
-      const double want = std::max(0.0, 1.0 - (std::abs(i - a) + std::abs(j - b)) / 3.0) * 5.0;
+      const double want = std::max(0.0, 1.0 - pitch * (std::abs(i - a) + std::abs(j - b)) / 1.5) * 5.0;
       worst = std::max(worst, std::fabs(along.raw().m_V[j * w + i].z - want));
     }
-  d8test::Check(worst < 1e-5, W("connected only: every vertex of the sheet follows with weight 1 - (|i - a| + |j - b|) / 3 (worst gap %.2e)", worst));
+  d8test::Check(worst < 1e-5, W("connected only: every vertex of the sheet follows with weight 1 - 0.5 (|i - a| + |j - b|) / 1.5 (worst gap %.2e)", worst));
 }
 
 D8_EXTRA_TEST(Sq21MeshProportionalMoveRefusesBadArguments) {

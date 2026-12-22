@@ -129,6 +129,13 @@ D8_EXTRA_TEST(Sq21MeshSelectionLoopsAndLinkedFaces) {
   d8test::Check(mid.closed && Sorted(mid.vertices) == std::vector<int>({8, 9, 10, 11, 12, 13, 14, 15}), "the middle ring of a tube is a closed loop of its 8 vertices");
   const MeshEdgeLoop bot = EdgeLoopThrough(tube, 0, 1);
   d8test::Check(bot.closed && Sorted(bot.vertices) == std::vector<int>({0, 1, 2, 3, 4, 5, 6, 7}), "the boundary ring of a tube is a closed loop of its 8 vertices");
+  for (const int ring : {3, 4}) {
+    const Mesh small = Tube(ring, 3);
+    const MeshEdgeLoop sl = EdgeLoopThrough(small, ring, ring + 1);
+    std::vector<int> want;
+    for (int i = 0; i < ring; ++i) want.push_back(ring + i);
+    d8test::Check(sl.closed && Sorted(sl.vertices) == want, "the middle ring of a tube with only 3 or 4 sides is still a closed loop of exactly its vertices");
+  }
   bool threw = false;
   try { (void)EdgeLoopThrough(sheet, 0, 14); } catch (const std::invalid_argument&) { threw = true; }
   d8test::Check(threw, "a pair of vertices that is not an edge is refused");
