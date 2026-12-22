@@ -3,6 +3,8 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
+#include <functional>
+#include <utility>
 #include <cctype>
 #include <sstream>
 
@@ -85,16 +87,14 @@ EntityCounts ModelStatistics::Count(bool nested) const {
 
 // ---------------------------------------------------------------------------------------------------------------------------------
 std::optional<std::vector<std::string>> JournalsToDelete(const std::vector<JournalFile>& files, long long now_s, const CleanupRules& rules) {
-  if (rules.max_age_days < 0 || rules.keep_newest < 0 || rules.max_files < 0) return std::nullopt;
+  if (rules.max_age_days < 0 || rules.keep_newest < 0 || rules.max_files < 0) return {};
   // rank[i] = position of file i when ordered newest first (modified descending, then later in the input first).
-  std::vector<size_t> order(files.size());
-  for (size_t i = 0; i < order.size(); ++i) order[i] = i;
-  std::stable_sort(order.begin(), order.end(), [&](size_t a, size_t b) {
-    if (files[a].modified_s != files[b].modified_s) return files[a].modified_s > files[b].modified_s;
-    return a > b;
-  });
+  std::vector<std::pair<long long, size_t>> newest_first;
+  for (size_t i = 0; i < files.size(); ++i) newest_first.emplace_back(files[i].modified_s, i);
+  std::sort(newest_first.begin(), newest_first.end(), std::greater<>());
   std::vector<size_t> rank(files.size());
-  for (size_t r = 0; r < order.size(); ++r) rank[order[r]] = r;
+  size_t next_rank = 0;
+  for (const auto& entry : newest_first) rank[entry.second] = next_rank++;
   std::vector<std::string> out;
   const long long limit = static_cast<long long>(rules.max_age_days) * 86400LL;
   for (size_t i = 0; i < files.size(); ++i) {
