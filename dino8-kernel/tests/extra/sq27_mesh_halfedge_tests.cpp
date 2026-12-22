@@ -157,7 +157,10 @@ D8_EXTRA_TEST(Sq27HalfEdgeAdjacencyOnPolygonMeshes) {
     two.vertices = {P(0, 0, 0), P(1, 0, 0)};
     two.faces = {{0, 1}};
     all_throw = all_throw && Throws([&] { HalfEdgeMesh h(two); });
-    d8test::Check(all_throw, "a three-face edge, an edge walked the same way twice, a pinched vertex and a face with two corners are all refused");
+    FaceMesh deg = Cube();
+    deg.faces.push_back({0, 1, 1});
+    all_throw = all_throw && Throws([&] { HalfEdgeMesh h(deg); });
+    d8test::Check(all_throw, "a three-face edge, an edge walked the same way twice, a pinched vertex, a face with two corners and a face that repeats a corner are all refused");
     const HalfEdgeMesh h(Cube());
     bool range = false;
     try {
@@ -176,10 +179,10 @@ D8_EXTRA_TEST(Sq27HalfEdgeAdjacencyOnPolygonMeshes) {
 }
 
 // Clause list for the manifold report (row D8-GH-PLANKTON-7405): (1) a closed cube and a closed pair of disjoint cubes are manifold with no problem edge and no boundary edge; a 2 x 2
-// grid is manifold with 8 boundary edges (boundary is allowed); (2) a third face on an edge is reported as that edge (a, b with a < b) with kind MoreThanTwoFaces and uses 3, and the
+// grid is manifold with 8 boundary edges (boundary is allowed); (2) a third face on an edge (2-3) is reported as that edge (a, b with a < b) with kind MoreThanTwoFaces and uses 3, and the
 // other two edges of the extra triangle count as boundary edges; (3) a face with reversed orientation makes the four edges of that face problem edges of kind SameDirectionTwice with
 // uses 2, sorted by (a, b); (4) two faces that meet only at a vertex give a pinched vertex (and no problem edge), and so do two cubes that share one corner vertex; (5) a face that
-// repeats a corner is listed as degenerate; (6) a face with fewer than 3 corners or an index outside the vertex list throws std::invalid_argument; (7) Manifold() is true exactly when
+// repeats a corner is listed as degenerate (its edges are not counted and its corners do not make a vertex pinched); (6) a face with fewer than 3 corners or an index outside the vertex list throws std::invalid_argument; (7) Manifold() is true exactly when
 // all three lists are empty.
 D8_EXTRA_TEST(Sq27ManifoldReportNamesTheProblemEdgesAndVertices) {
   {
@@ -201,11 +204,20 @@ D8_EXTRA_TEST(Sq27ManifoldReportNamesTheProblemEdgesAndVertices) {
   {
     FaceMesh fin = Cube();
     fin.vertices.push_back(P(0, -2, 0));
-    fin.faces.push_back({0, 1, 8});
+    fin.faces.push_back({2, 3, 8});  // a third face on the edge 2-3 (same direction as the bottom face)
     const ManifoldReport r = ValidateManifold(fin);
     d8test::Check(!r.Manifold() && r.edges.size() == 1, "cube with a fin: exactly one problem edge");
-    d8test::Check(r.edges.size() == 1 && r.edges[0].a == 0 && r.edges[0].b == 1 && r.edges[0].uses == 3 && r.edges[0].kind == EdgeProblemKind::MoreThanTwoFaces, "cube with a fin: the edge is 0-1 with 3 uses, MoreThanTwoFaces");
+    d8test::Check(r.edges.size() == 1 && r.edges[0].a == 2 && r.edges[0].b == 3 && r.edges[0].uses == 3 && r.edges[0].kind == EdgeProblemKind::MoreThanTwoFaces, "cube with a fin: the edge is 2-3 with 3 uses, MoreThanTwoFaces");
     d8test::Check(r.boundary_edges == 2 && r.pinched_vertices.empty(), "cube with a fin: the fin's other two edges are boundary edges and nothing is pinched");
+  }
+  {
+    FaceMesh fin4 = Cube();
+    fin4.vertices.push_back(P(0, -2, 0));
+    fin4.vertices.push_back(P(0, -2, -2));
+    fin4.faces.push_back({6, 7, 8});
+    fin4.faces.push_back({7, 6, 9});  // two extra faces on the edge 6-7, one walking each way
+    const ManifoldReport r = ValidateManifold(fin4);
+    d8test::Check(r.edges.size() == 1 && r.edges[0].a == 6 && r.edges[0].b == 7 && r.edges[0].uses == 4 && r.edges[0].kind == EdgeProblemKind::MoreThanTwoFaces && r.boundary_edges == 4, "cube with two fins on one edge: the edge 6-7 has 4 uses and the fins' other four edges are boundary edges");
   }
   {
     FaceMesh flipped = Cube();
@@ -254,6 +266,19 @@ D8_EXTRA_TEST(Sq27ManifoldReportNamesTheProblemEdgesAndVertices) {
     d8test::Check(!r.Manifold() && r.degenerate_faces == std::vector<int>({6}) && r.edges.empty(), "a face that repeats a corner is degenerate (face 6) and its edges do not count");
   }
   {
+    FaceMesh m = Cube();
+    m.faces.insert(m.faces.begin(), {0, 1, 1});  // a degenerate face in front of the others: the others are still counted
+    const ManifoldReport r = ValidateManifold(m);
+    d8test::Check(r.degenerate_faces == std::vector<int>({0}) && r.edges.empty() && r.pinched_vertices.empty() && r.boundary_edges == 0, "a degenerate face first in the list: the faces after it are still checked (face 0 degenerate, nothing else reported)");
+  }
+  {
+    FaceMesh m = Cube();
+    m.vertices.push_back(P(5, 5, 5));
+    m.faces.push_back({7, 8, 8});  // a degenerate face on cube corner 7 and a new vertex
+    const ManifoldReport r = ValidateManifold(m);
+    d8test::Check(r.degenerate_faces == std::vector<int>({6}) && r.pinched_vertices.empty() && r.edges.empty() && r.boundary_edges == 0, "a degenerate face on a cube corner does not make that corner pinched, and its edges are not counted");
+  }
+  {
     FaceMesh bad;
     bad.vertices = {P(0, 0, 0), P(1, 0, 0), P(0, 1, 0)};
     bad.faces = {{0, 1}};
@@ -269,8 +294,9 @@ D8_EXTRA_TEST(Sq27ManifoldReportNamesTheProblemEdgesAndVertices) {
 
 // Clause list for the Euler operators (row D8-GH-PLANKTON-7404): (1) CollapseEdge on the octahedron edge (+x, +y) merges the ends at their midpoint (0.5, 0.5, 0): the two faces on
 // the edge disappear, the other six keep three corners, V - E + F stays 2 (5 vertices, 9 edges, 6 faces) and the faces stay manifold; (2) it refuses the tetrahedron (a pillow), an
-// edge that is not in the mesh, equal or out-of-range ends, an octahedron edge between two vertices whose common neighbour is not on the edge (+x, -x are not joined), and a mesh
-// that is not manifold, each leaving the mesh unchanged; (3) on a 3 x 1 strip of quads it refuses to collapse the interior edge 1-5 whose ends are both boundary vertices and
+// edge that is not in the mesh, equal or out-of-range ends, two vertices that are not joined by an edge (+x and -x), and a mesh
+// that is not manifold, each leaving the mesh unchanged; the octahedron without the face {+x,+y,+z} refuses the edge +x +y (collapsing it would seal the hole: the common neighbour +z is not
+// on the edge's face) and accepts the edge -x -y (5 faces, 9 edges, 3 boundary edges, V - E + F = 1); (3) on a 3 x 1 strip of quads it refuses to collapse the interior edge 1-5 whose ends are both boundary vertices and
 // accepts the boundary edge 0-1 (the first quad becomes a triangle); (4) SplitFace
 // of the cube's top face along corners 0 and 2 gives two triangles, 8 vertices, 13 edges, 7 faces, the same total area and volume; the first slot keeps corners i..j; (5) SplitFace
 // refuses adjacent corners, equal corners, a bad face id, and a chord whose ends are already joined by an edge; (6) SplitEdge inserts a vertex at a + t (b - a) into both faces on the
@@ -309,6 +335,17 @@ D8_EXTRA_TEST(Sq27EulerOperatorsKeepTheSurfaceManifoldAndCountsExact) {
     d8test::Check(!CollapseEdge(&fin, 4, 5), "a mesh that is not manifold is refused");
   }
   {
+    // the octahedron without its face {0,2,4}: a triangular hole through +x, +y, +z. Collapsing the hole's edge +x +y would seal the hole (+z is next to both ends but the face between
+    // them is missing), which is refused; collapsing -x -y, whose two faces both exist, is allowed and keeps the hole: 5 faces, 9 edges, 3 boundary edges, V - E + F = 1.
+    FaceMesh h = Octahedron();
+    h.faces.erase(h.faces.begin());
+    const FaceMesh hb = h;
+    d8test::Check(!CollapseEdge(&h, 0, 2) && h.faces == hb.faces, "an edge of a hole whose collapse would seal the hole (the link condition) is refused and nothing changes");
+    d8test::Check(CollapseEdge(&h, 1, 3), "the opposite edge -x -y of the holed octahedron can be collapsed");
+    d8test::Check(h.faces.size() == 5 && sq27::UsedVertices(h) == 5 && sq27::EdgeSet(h).size() == 9 && Euler(h) == 1 && ValidateManifold(h).boundary_edges == 3 && ValidateManifold(h).Manifold(), "holed octahedron after the collapse: 5 faces, 5 vertices, 9 edges, V - E + F = 1, still 3 boundary edges");
+    d8test::Check(Near(h.vertices[1].x, -0.5, 1e-15) && Near(h.vertices[1].y, -0.5, 1e-15) && Near(h.vertices[1].z, 0.0, 1e-15), "the merged vertex is the midpoint (-0.5, -0.5, 0)");
+  }
+  {
     // A 3 x 1 strip of quads: vertices 0..3 along y = 0 and 4..7 along y = 1; the faces {0,1,5,4}, {1,2,6,5}, {2,3,7,6}. Edge 1-5 is interior and both its ends are boundary vertices.
     FaceMesh strip;
     for (int j = 0; j < 2; ++j)
@@ -334,7 +371,7 @@ D8_EXTRA_TEST(Sq27EulerOperatorsKeepTheSurfaceManifoldAndCountsExact) {
     d8test::Check(d.faces[1] == std::vector<int>({6, 4, 5}) && d.faces[6] == std::vector<int>({5, 7, 6}), "reversed corners: the slot keeps corners 3 .. 1 wrapping ({6,4,5}), the new face {5,7,6}");
     FaceMesh e = Cube();
     const FaceMesh eb = e;
-    d8test::Check(!SplitFace(&e, 1, 0, 1) && !SplitFace(&e, 1, 3, 0) && !SplitFace(&e, 1, 2, 2) && !SplitFace(&e, 6, 0, 2) && !SplitFace(&e, -1, 0, 2) && !SplitFace(&e, 1, 0, 4) && !SplitFace(&e, 1, -1, 2) && !SplitFace(nullptr, 1, 0, 2) && e.faces == eb.faces,
+    d8test::Check(!SplitFace(&e, 1, 0, 1) && !SplitFace(&e, 1, 3, 0) && !SplitFace(&e, 1, 0, 3) && !SplitFace(&e, 1, 1, 0) && !SplitFace(&e, 1, 2, 2) && !SplitFace(&e, 6, 0, 2) && !SplitFace(&e, -1, 0, 2) && !SplitFace(&e, 1, 0, 4) && !SplitFace(&e, 1, -1, 2) && !SplitFace(nullptr, 1, 0, 2) && e.faces == eb.faces,
                   "adjacent corners (also across the wrap), equal corners, a bad face id and a corner position out of range are refused");
     // a pentagon {0,1,2,3,4} whose chord 0-2 already exists in the triangle {2,0,5}
     FaceMesh f;

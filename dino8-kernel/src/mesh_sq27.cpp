@@ -4,6 +4,7 @@
 #include <cmath>
 #include <cstddef>
 #include <map>
+#include <numeric>
 #include <set>
 #include <stdexcept>
 #include <string>
@@ -78,8 +79,9 @@ ManifoldReport ValidateManifold(const FaceMesh& mesh) {
     for (size_t i = 0; i < n; ++i) {
       const int a = f[i];
       const int b = f[(i + 1) % n];
-      if (a < b) uses[EdgeKey(a, b)].first += 1;
-      else uses[EdgeKey(b, a)].second += 1;
+      const EdgeKey key = Key(a, b);
+      if (key.first == a) uses[key].first += 1;
+      else uses[key].second += 1;
     }
   }
   for (const auto& kv : uses) {
@@ -113,27 +115,29 @@ ManifoldReport ValidateManifold(const FaceMesh& mesh) {
     const std::vector<std::pair<int, int>>& cs = corners[static_cast<size_t>(v)];
     if (cs.size() < 2) continue;
     std::vector<int> parent(cs.size());
-    for (size_t i = 0; i < cs.size(); ++i) parent[i] = static_cast<int>(i);
+    std::iota(parent.begin(), parent.end(), 0);
     const auto find = [&parent](int x) {
       while (parent[static_cast<size_t>(x)] != x) x = parent[static_cast<size_t>(x)];
       return x;
     };
     std::map<int, int> first_corner_at_neighbour;
-    for (size_t i = 0; i < cs.size(); ++i) {
-      const int nb[2] = {cs[i].first, cs[i].second};
+    int corner = 0;
+    for (const std::pair<int, int>& c : cs) {
+      const int nb[2] = {c.first, c.second};
       for (const int w : nb) {
         const auto it = first_corner_at_neighbour.find(w);
         if (it == first_corner_at_neighbour.end()) {
-          first_corner_at_neighbour[w] = static_cast<int>(i);
+          first_corner_at_neighbour[w] = corner;
         } else {
           const int ra = find(it->second);
-          const int rb = find(static_cast<int>(i));
+          const int rb = find(corner);
           if (ra != rb) parent[static_cast<size_t>(ra)] = rb;
         }
       }
+      corner += 1;
     }
     std::set<int> roots;
-    for (size_t i = 0; i < cs.size(); ++i) roots.insert(find(static_cast<int>(i)));
+    for (const int x : parent) roots.insert(find(x));
     if (roots.size() > 1) rep.pinched_vertices.push_back(v);
   }
   return rep;
@@ -259,7 +263,6 @@ bool CollapseEdge(FaceMesh* mesh, int a, int b) {
   if (std::find(na.begin(), na.end(), b) == na.end()) return false;
   // The faces on the edge a-b and the vertices they have (other than a and b).
   std::set<int> on_edge_faces_vertices;
-  bool edge_is_interior = false;
   for (size_t fi = 0; fi < mesh->faces.size(); ++fi) {
     const std::vector<int>& f = mesh->faces[fi];
     const bool has_a = std::find(f.begin(), f.end(), a) != f.end();
@@ -273,20 +276,6 @@ bool CollapseEdge(FaceMesh* mesh, int a, int b) {
     if (c == b) continue;
     if (std::find(nb.begin(), nb.end(), c) != nb.end() && on_edge_faces_vertices.find(c) == on_edge_faces_vertices.end()) return false;
   }
-  // The edge is interior when two faces walk it; both ends on the boundary then would pinch the surface.
-  {
-    int count = 0;
-    for (const std::vector<int>& f : mesh->faces) {
-      const size_t n = f.size();
-      for (size_t i = 0; i < n; ++i) {
-        const int x = f[i];
-        const int y = f[(i + 1) % n];
-        if ((x == a && y == b) || (x == b && y == a)) count += 1;
-      }
-    }
-    edge_is_interior = count == 2;
-  }
-  if (edge_is_interior && he.IsBoundaryVertex(a) && he.IsBoundaryVertex(b)) return false;
   std::vector<std::vector<int>> faces;
   for (const std::vector<int>& f : mesh->faces) {
     std::vector<int> g;
@@ -320,7 +309,6 @@ bool SplitFace(FaceMesh* mesh, int face, int corner_i, int corner_j) {
   const std::vector<int> f = mesh->faces[static_cast<size_t>(face)];
   const int n = static_cast<int>(f.size());
   if (corner_i < 0 || corner_j < 0 || corner_i >= n || corner_j >= n || corner_i == corner_j) return false;
-  if ((corner_i + 1) % n == corner_j || (corner_j + 1) % n == corner_i) return false;
   const int vi = f[static_cast<size_t>(corner_i)];
   const int vj = f[static_cast<size_t>(corner_j)];
   for (const std::vector<int>& g : mesh->faces) {

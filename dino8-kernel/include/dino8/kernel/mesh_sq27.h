@@ -13,6 +13,7 @@ namespace dino8::kernel {
 // ---- Manifold validation ----
 
 enum class EdgeProblemKind {
+  None,              // the value of a ProblemEdge that was not filled in
   MoreThanTwoFaces,  // the edge is used by three or more faces
   SameDirectionTwice // two faces walk the edge the same way (their orientations disagree)
 };
@@ -22,7 +23,7 @@ struct ProblemEdge {
   int a = 0;
   int b = 0;
   int uses = 0;
-  EdgeProblemKind kind = EdgeProblemKind::MoreThanTwoFaces;
+  EdgeProblemKind kind = EdgeProblemKind::None;
 };
 
 struct ManifoldReport {
@@ -90,12 +91,13 @@ class HalfEdgeMesh {
 // Collapses the edge a-b: vertex b is merged into a, which moves to the midpoint of the two. Every face loses its corner b (a face that has both a and b loses one
 // corner, a triangle with both disappears) and the other faces that used b now use a. Returns false and changes nothing when a and b are equal, out of range or not
 // joined by an edge, when a vertex other than the two ends of the edge's faces is adjacent to both a and b (the link condition: collapsing would pinch the surface),
-// when a and b are both on the boundary but the edge is not a boundary edge, or when the result would not be a manifold. Vertex ids do not change; b is left unused.
+// when the result would not be a manifold (for instance an interior edge between two boundary vertices, which would pinch the surface) or would have two faces on the same
+// vertices. Vertex ids do not change; b is left unused.
 bool CollapseEdge(FaceMesh* mesh, int a, int b);
 
-// Splits `face` along the chord between its corners `corner_i` and `corner_j` (positions in the face's corner list, not adjacent and not equal): the face slot keeps
-// the corners corner_i .. corner_j (in order, wrapping) and a new face appended at the end gets corner_j .. corner_i. Returns false and changes nothing for a bad face,
-// equal or adjacent corners, or a chord whose two vertices are already joined by an edge somewhere in the mesh.
+// Splits `face` along the chord between its corners `corner_i` and `corner_j` (positions in the face's corner list): the face slot keeps the corners corner_i .. corner_j
+// (in order, wrapping) and a new face appended at the end gets corner_j .. corner_i. Returns false and changes nothing for a bad face, equal corners, or a chord whose two
+// vertices are already joined by an edge somewhere in the mesh (which includes adjacent corners: their edge is the face's own).
 bool SplitFace(FaceMesh* mesh, int face, int corner_i, int corner_j);
 
 // Inserts a new vertex at a + t (b - a) on the edge a-b into every face that uses the edge (so each of them gains one corner) and returns its id (the old vertex count).
