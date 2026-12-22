@@ -363,4 +363,38 @@ std::vector<ON_Xform> PolarArray3D(int count, double fill_angle, const Point3d& 
   return out;
 }
 
+Mesh MakeSubDPrimitiveCage(SubDPrimitiveKind kind, int sides, int vertical_faces, double bottom_radius, double top_radius, double height) {
+  if (sides < 3) throw std::invalid_argument("a cage needs at least 3 sides");
+  if (vertical_faces < 1) throw std::invalid_argument("a cage needs at least 1 vertical face");
+  if (!std::isfinite(bottom_radius) || bottom_radius <= 0.0 || !std::isfinite(height) || height <= 0.0) throw std::invalid_argument("the radius and height must be finite and positive");
+  double top = top_radius;
+  if (kind == SubDPrimitiveKind::Cylinder) top = bottom_radius;
+  else if (kind == SubDPrimitiveKind::Cone) top = 0.0;
+  else if (!std::isfinite(top_radius) || top_radius <= 0.0 || top_radius == bottom_radius) throw std::invalid_argument("a truncated cone needs a positive top radius that differs from the base radius");
+  const bool apex = top == 0.0;
+  Mesh m;
+  const int rings = apex ? vertical_faces : vertical_faces + 1;  // rings with `sides` vertices
+  std::vector<std::vector<int>> ring(rings, std::vector<int>(sides));
+  for (int k = 0; k < rings; ++k) {
+    const double radius = bottom_radius + (top - bottom_radius) * k / vertical_faces;
+    const double z = height * k / vertical_faces;
+    for (int i = 0; i < sides; ++i) {
+      const double a = 2.0 * kPi * i / sides;
+      ring[k][i] = AddVertex(m, Point3d(radius * std::cos(a), radius * std::sin(a), z));
+    }
+  }
+  const int base_mid = AddVertex(m, Point3d(0, 0, 0));
+  for (int i = 0; i < sides; ++i) AddTriangle(m, base_mid, ring[0][(i + 1) % sides], ring[0][i]);
+  for (int k = 0; k + 1 < rings; ++k)
+    for (int i = 0; i < sides; ++i) AddQuad(m, ring[k][i], ring[k][(i + 1) % sides], ring[k + 1][(i + 1) % sides], ring[k + 1][i]);
+  if (apex) {
+    const int tip = AddVertex(m, Point3d(0, 0, height));
+    for (int i = 0; i < sides; ++i) AddTriangle(m, ring[rings - 1][i], ring[rings - 1][(i + 1) % sides], tip);
+  } else {
+    const int top_mid = AddVertex(m, Point3d(0, 0, height));
+    for (int i = 0; i < sides; ++i) AddTriangle(m, top_mid, ring[rings - 1][i], ring[rings - 1][(i + 1) % sides]);
+  }
+  return m;
+}
+
 }  // namespace dino8::kernel

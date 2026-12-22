@@ -124,4 +124,17 @@ std::vector<ON_Xform> RectangularArray3D(int rows, int columns, int levels, doub
 // std::invalid_argument for a count below 2, a fill angle that is zero, non-finite or beyond a full circle, a zero axis or a non-finite point.
 std::vector<ON_Xform> PolarArray3D(int count, double fill_angle, const Point3d& center, const Point3d& axis_point, bool rotate_items, const Point3d& base_point);
 
+// ---- SubD control cages of cones and cylinders ----
+
+enum class SubDPrimitiveKind { Cylinder, Cone, TruncatedCone };
+
+// The control mesh of a SubD cylinder, cone or truncated cone standing on the plane z = 0 with its axis along +z: `sides` corners round (3 or more) and
+// `vertical_faces` (1 or more; 1 is allowed) rows of faces up the side. Ring k (k = 0 at the base) has radius bottom_radius + (top_radius - bottom_radius) k /
+// vertical_faces and height `height` k / vertical_faces; a cylinder uses top_radius = bottom_radius, a cone has top_radius 0 and its last ring is a single apex
+// vertex, a truncated cone needs 0 < top_radius != bottom_radius. The side faces are quads (triangles in the last row of a cone), the base and the flat top
+// are triangle fans round a centre vertex; the cage is closed with outward faces. Corner i of every ring lies at the angle 2 pi i / sides. Throws
+// std::invalid_argument for fewer than 3 sides, fewer than 1 vertical face, a radius or height that is not finite and positive, or a top radius that does
+// not fit the kind.
+Mesh MakeSubDPrimitiveCage(SubDPrimitiveKind kind, int sides, int vertical_faces, double bottom_radius, double top_radius, double height);
+
 }  // namespace dino8::kernel
