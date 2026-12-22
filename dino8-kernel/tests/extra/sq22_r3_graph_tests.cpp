@@ -36,7 +36,7 @@ double Result22(const Graph& g, NodeId id, int port = 0) {
 }  // namespace
 
 D8_EXTRA_TEST(Sq22R3DeleteReconnectJoinsTheWireOfTheKindThatLeavesTheNode) {
-  {
+  for (int order = 0; order < 2; ++order) {  // order 0: the geometry wire is made first, order 1: the motion wire is made first
     Graph g;
     Node* p = AddNode22(g, "Construct Point", 0, 0);
     p->inputs[0].user_value = N(3); p->inputs[0].has_user_value = true;
@@ -47,7 +47,11 @@ D8_EXTRA_TEST(Sq22R3DeleteReconnectJoinsTheWireOfTheKindThatLeavesTheNode) {
     v->inputs[2].user_value = N(2); v->inputs[2].has_user_value = true;
     Node* m = AddNode22(g, "Move", 150, 0);
     Node* q = AddNode22(g, "Vector Length", 300, 0);
-    Chk(g.Connect(p->id, 0, m->id, 0) && g.Connect(v->id, 0, m->id, 1) && g.Connect(m->id, 0, q->id, 0), "P -> Move.Geometry, V -> Move.Motion, Move -> Q are wired (in that order)");
+    bool wired = true;
+    if (order == 0) wired = g.Connect(p->id, 0, m->id, 0) && g.Connect(v->id, 0, m->id, 1);
+    else wired = g.Connect(v->id, 0, m->id, 1) && g.Connect(p->id, 0, m->id, 0);
+    wired = wired && g.Connect(m->id, 0, q->id, 0);
+    Chk(wired, order == 0 ? "P -> Move.Geometry, then V -> Move.Motion, Move -> Q are wired" : "V -> Move.Motion, then P -> Move.Geometry, Move -> Q are wired");
     const NodeId pid = p->id, vid = v->id, mid = m->id, qid = q->id;
     std::string err;
     Chk(g.DeleteReconnect(mid, err), "Delete with Reconnect succeeds: " + err);
