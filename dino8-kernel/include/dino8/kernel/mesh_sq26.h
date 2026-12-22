@@ -5,6 +5,7 @@
 #include <vector>
 
 #include "dino8/kernel/mesh.h"
+#include "dino8/kernel/mesh_sq21.h"
 #include "dino8/kernel/types.h"
 
 namespace dino8::kernel {
@@ -47,5 +48,35 @@ Mesh DeleteLooseGeometry(const Mesh& mesh, const DeleteLooseOptions& options = {
 // Faces are outward (positive Volume()). Throws std::invalid_argument for a size that is not finite, a zero ring size, a tube size that is not positive, a ring torus
 // with R <= r, a football with r <= |R|, a zero axis, a non-finite centre, or fewer than 3 segments in either direction.
 Mesh MakeTorusSolid(const Point3d& center, const Vector3d& axis, double torus_size, bool torus_is_diameter, double tube_size, bool tube_is_diameter, int major_segments = 48, int minor_segments = 24);
+
+// ---- Mesh primitives ----
+
+enum class MeshPrimitiveKind { Box, Cylinder, Cone, Sphere, Torus };
+
+// A mesh primitive standing on the world axes (axis +z), with a tessellation count for each of its dimensions and an initial smoothness level.
+//  Box:      `origin` is the corner with the smallest coordinates; `length`, `width`, `height` are the extents along x, y, z, cut into `length_divisions`, `width_divisions`,
+//            `height_divisions` equal steps (1 or more each). The faces are quads of the lattice on the six sides (a vertex is shared by every face that touches it).
+//  Cylinder: `origin` is the centre of the base, `radius` and `height`; `axis_divisions` (3 or more) corners round the axis, `height_divisions` (1 or more) rows of side quads,
+//            `base_divisions` (1 or more) concentric rings on each cap (the innermost ring is a fan of triangles round the centre vertex, the others are rings of quads).
+//  Cone:     as the cylinder, with the radius falling to 0 at the apex at the top: the last row of the side is a fan of triangles to the apex vertex.
+//  Sphere:   `origin` is the centre; `axis_divisions` (3 or more) meridians and `height_divisions` (2 or more) bands from the south pole to the north pole; the poles are single
+//            vertices with a fan of triangles, the other bands are quads.
+//  Torus:    `origin` is the centre; `radius` is the torus radius (distance from the axis to the middle of the tube, larger than `tube_radius`), `tube_radius` the tube radius;
+//            `axis_divisions` (3 or more) steps round the axis and `tube_divisions` (3 or more) steps round the tube; all faces are quads.
+// All corners lie on the ideal solid (vertices of a polyhedron inscribed in it). Faces are outward (positive Volume()). `smoothness` (0 to 4) is the initial smoothness level of the
+// returned object; its cage is the primitive itself, so the displayed mesh is SmoothMeshDisplay(object) (Catmull-Clark rounds of the cage).
+struct MeshPrimitiveSpec {
+  MeshPrimitiveKind kind = MeshPrimitiveKind::Box;
+  Point3d origin = Point3d(0, 0, 0);
+  double length = 1.0, width = 1.0, height = 1.0;
+  double radius = 1.0, tube_radius = 0.25;
+  int length_divisions = 1, width_divisions = 1, height_divisions = 1;
+  int axis_divisions = 16, base_divisions = 1, tube_divisions = 8;
+  int smoothness = 0;
+};
+
+// Builds the primitive. Throws std::invalid_argument for a count below its minimum (only the counts the chosen kind uses are checked), a smoothness outside [0, 4], a dimension
+// that is not finite and positive (only those the kind uses), a torus whose tube radius is not smaller than its radius, or a non-finite origin.
+SmoothMeshObject MakeMeshPrimitive(const MeshPrimitiveSpec& spec);
 
 }  // namespace dino8::kernel

@@ -10,6 +10,9 @@
 #include <utility>
 #include <vector>
 
+#include <set>
+
+#include "dino8/kernel/mesh.h"
 #include "dino8/kernel/mesh_sq24.h"
 #include "sq24_mesh_support.h"
 
@@ -255,6 +258,83 @@ inline std::uint64_t TriangleSetHash(const FaceMesh& m) {
     h += mix(mix(a) ^ (mix(b) * 3) ^ (mix(c) * 5));
   }
   return h;
+}
+
+// ---- measures of a Mesh (triangles and quads) written from triple products and cross products, independent of Mesh::Volume / Mesh::Area ----
+
+inline double TripleVolume(const dino8::kernel::Mesh& m) {
+  double v = 0;
+  const ON_Mesh& r = m.raw();
+  for (int f = 0; f < r.m_F.Count(); ++f) {
+    const ON_MeshFace& q = r.m_F[f];
+    const int n = q.IsQuad() ? 4 : 3;
+    const ON_3fPoint& a = r.m_V[q.vi[0]];
+    for (int i = 1; i + 1 < n; ++i) {
+      const ON_3fPoint& b = r.m_V[q.vi[i]];
+      const ON_3fPoint& c = r.m_V[q.vi[i + 1]];
+      v += (double(a.x) * (double(b.y) * c.z - double(b.z) * c.y) - double(a.y) * (double(b.x) * c.z - double(b.z) * c.x) + double(a.z) * (double(b.x) * c.y - double(b.y) * c.x)) / 6.0;
+    }
+  }
+  return v;
+}
+
+inline double TripleArea(const dino8::kernel::Mesh& m) {
+  double s = 0;
+  const ON_Mesh& r = m.raw();
+  for (int f = 0; f < r.m_F.Count(); ++f) {
+    const ON_MeshFace& q = r.m_F[f];
+    const int n = q.IsQuad() ? 4 : 3;
+    const ON_3fPoint& a = r.m_V[q.vi[0]];
+    for (int i = 1; i + 1 < n; ++i) {
+      const ON_3fPoint& b = r.m_V[q.vi[i]];
+      const ON_3fPoint& c = r.m_V[q.vi[i + 1]];
+      const double ux = double(b.x) - a.x, uy = double(b.y) - a.y, uz = double(b.z) - a.z, vx = double(c.x) - a.x, vy = double(c.y) - a.y, vz = double(c.z) - a.z;
+      const double cx = uy * vz - uz * vy, cy = uz * vx - ux * vz, cz = ux * vy - uy * vx;
+      s += 0.5 * std::sqrt(cx * cx + cy * cy + cz * cz);
+    }
+  }
+  return s;
+}
+
+// Distinct undirected edges of a Mesh from its face corners.
+inline int MeshEdgeCount(const dino8::kernel::Mesh& m) {
+  std::set<std::pair<int, int>> e;
+  const ON_Mesh& r = m.raw();
+  for (int f = 0; f < r.m_F.Count(); ++f) {
+    const ON_MeshFace& q = r.m_F[f];
+    const int n = q.IsQuad() ? 4 : 3;
+    for (int i = 0; i < n; ++i) {
+      const int a = q.vi[i], b = q.vi[(i + 1) % n];
+      e.insert({std::min(a, b), std::max(a, b)});
+    }
+  }
+  return static_cast<int>(e.size());
+}
+
+inline int MeshQuadCount(const dino8::kernel::Mesh& m) {
+  int c = 0;
+  for (int f = 0; f < m.raw().m_F.Count(); ++f)
+    if (m.raw().m_F[f].IsQuad()) ++c;
+  return c;
+}
+
+// Exact volume and area of the polyhedron that turns the polyline (x_i, y_i) (x = distance from the axis, y = position along it) about the axis in `steps` equal steps with
+// chords between the steps. A wedge of angle alpha = 2 pi / steps of a frustum between two profile points has the volume sin(alpha)/2 x |dy| (x1^2 + x1 x2 + x2^2) / 3 and the
+// planar trapezoid of the wall the area (x1 + x2) sin(alpha / 2) sqrt(dx^2 cos^2(alpha / 2) + dy^2); both are summed over the profile and over the steps.
+inline void PolyhedronOfRevolution(const std::vector<std::pair<double, double>>& pr, int steps, bool closed_loop, double* volume, double* area) {
+  const double alpha = 2 * kPi / steps;
+  double vol = 0, ar = 0;
+  const size_t n = pr.size();
+  const size_t edges = closed_loop ? n : n - 1;
+  for (size_t i = 0; i < edges; ++i) {
+    const auto& p = pr[i];
+    const auto& q = pr[(i + 1) % n];
+    const double dy = q.second - p.second, dx = q.first - p.first;
+    vol += steps * 0.5 * std::sin(alpha) * dy * (p.first * p.first + p.first * q.first + q.first * q.first) / 3.0;
+    ar += steps * (p.first + q.first) * std::sin(alpha / 2) * std::sqrt(dx * dx * std::cos(alpha / 2) * std::cos(alpha / 2) + dy * dy);
+  }
+  *volume = std::fabs(vol);
+  *area = ar;
 }
 
 }  // namespace sq26

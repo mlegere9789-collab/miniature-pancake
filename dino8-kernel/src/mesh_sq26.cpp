@@ -4,7 +4,11 @@
 #include <stdexcept>
 #include <string>
 
+#include <map>
+#include <tuple>
+
 #include "dino8/kernel/mesh_sq17.h"
+#include "dino8/kernel/mesh_sq24.h"
 
 namespace dino8::kernel {
 
@@ -127,6 +131,162 @@ Mesh MakeTorusSolid(const Point3d& center, const Vector3d& axis, double torus_si
     profile.push_back(Point2d(radius, height));
   }
   return Mesh::RevolveProfile(profile, center, axis, major_segments);
+}
+
+namespace {
+
+constexpr double kTwoPi = 6.283185307179586476925286766559;
+
+bool PositiveFinite(double v) { return std::isfinite(v) && v > 0.0; }
+
+// The lattice box: vertices (i, j, k) of the grid on its surface get ids in order of first use.
+FaceMesh BoxCage(const MeshPrimitiveSpec& s) {
+  if (s.length_divisions < 1 || s.width_divisions < 1 || s.height_divisions < 1) throw std::invalid_argument("a box needs at least one division in every direction");
+  if (!PositiveFinite(s.length) || !PositiveFinite(s.width) || !PositiveFinite(s.height)) throw std::invalid_argument("the box extents must be finite and positive");
+  const int n[3] = {s.length_divisions, s.width_divisions, s.height_divisions};
+  const double ext[3] = {s.length, s.width, s.height};
+  FaceMesh m;
+  std::map<std::tuple<int, int, int>, int> ids;
+  const auto vertex = [&](int i, int j, int k) {
+    const auto key = std::make_tuple(i, j, k);
+    const auto it = ids.find(key);
+    if (it != ids.end()) return it->second;
+    m.vertices.push_back(Point3d(s.origin.x + ext[0] * i / n[0], s.origin.y + ext[1] * j / n[1], s.origin.z + ext[2] * k / n[2]));
+    return ids[key] = static_cast<int>(m.vertices.size()) - 1;
+  };
+  // (fixed axis, its lattice value, first in-plane axis u, second v) with u x v the outward normal
+  const int sides[6][4] = {{0, 1, 1, 2}, {0, 0, 2, 1}, {1, 1, 2, 0}, {1, 0, 0, 2}, {2, 1, 0, 1}, {2, 0, 1, 0}};
+  for (const auto& side : sides) {
+    const int fixed = side[0], u = side[2], v = side[3];
+    const int at = side[1] == 1 ? n[fixed] : 0;
+    for (int a = 0; a < n[u]; ++a) {
+      for (int b = 0; b < n[v]; ++b) {
+        int c[4][3];
+        for (int q = 0; q < 4; ++q) {
+          c[q][fixed] = at;
+          c[q][u] = a + (q == 1 || q == 2 ? 1 : 0);
+          c[q][v] = b + (q >= 2 ? 1 : 0);
+        }
+        m.faces.push_back({vertex(c[0][0], c[0][1], c[0][2]), vertex(c[1][0], c[1][1], c[1][2]), vertex(c[2][0], c[2][1], c[2][2]), vertex(c[3][0], c[3][1], c[3][2])});
+      }
+    }
+  }
+  return m;
+}
+
+// Cylinder (cone == false) or cone (cone == true) on the plane z = origin.z.
+FaceMesh RoundCage(const MeshPrimitiveSpec& s, bool cone) {
+  if (s.axis_divisions < 3 || s.height_divisions < 1 || s.base_divisions < 1) throw std::invalid_argument("a cylinder or cone needs 3 or more axis divisions and 1 or more height and base divisions");
+  if (!PositiveFinite(s.radius) || !PositiveFinite(s.height)) throw std::invalid_argument("the radius and height must be finite and positive");
+  const int n = s.axis_divisions, rows = s.height_divisions, rings = s.base_divisions;
+  FaceMesh m;
+  const auto ring_point = [&](double radius, double z, int i) { return Point3d(s.origin.x + radius * std::cos(kTwoPi * i / n), s.origin.y + radius * std::sin(kTwoPi * i / n), s.origin.z + z); };
+  // side rings k = 0 .. rows (rows - 1 for a cone: the apex follows); ids k * n + i
+  const int side_rings = cone ? rows : rows + 1;
+  for (int k = 0; k < side_rings; ++k) {
+    const double radius = cone ? s.radius * (1.0 - static_cast<double>(k) / rows) : s.radius;
+    for (int i = 0; i < n; ++i) m.vertices.push_back(ring_point(radius, s.height * k / rows, i));
+  }
+  int apex = -1;
+  if (cone) {
+    m.vertices.push_back(Point3d(s.origin.x, s.origin.y, s.origin.z + s.height));
+    apex = static_cast<int>(m.vertices.size()) - 1;
+  }
+  const auto side_id = [&](int k, int i) { return k * n + (i % n); };
+  for (int k = 0; k + 1 < side_rings; ++k)
+    for (int i = 0; i < n; ++i) m.faces.push_back({side_id(k, i), side_id(k, i + 1), side_id(k + 1, i + 1), side_id(k + 1, i)});
+  if (cone)
+    for (int i = 0; i < n; ++i) m.faces.push_back({side_id(side_rings - 1, i), side_id(side_rings - 1, i + 1), apex});
+  // caps: inner rings 1 .. rings - 1 at radius radius * j / rings and the centre; ring `rings` is the side ring of that cap
+  const int caps = cone ? 1 : 2;
+  for (int cap = 0; cap < caps; ++cap) {
+    const bool top = cap == 1;
+    const double z = top ? s.height : 0.0;
+    const int side_ring = top ? rows : 0;
+    std::vector<int> ring_ids(static_cast<size_t>(rings + 1) * n);  // [j * n + i] for j = 1 .. rings
+    for (int j = 1; j < rings; ++j) {
+      for (int i = 0; i < n; ++i) {
+        m.vertices.push_back(ring_point(s.radius * j / rings, z, i));
+        ring_ids[static_cast<size_t>(j) * n + i] = static_cast<int>(m.vertices.size()) - 1;
+      }
+    }
+    for (int i = 0; i < n; ++i) ring_ids[static_cast<size_t>(rings) * n + i] = side_id(side_ring, i);
+    m.vertices.push_back(Point3d(s.origin.x, s.origin.y, s.origin.z + z));
+    const int centre = static_cast<int>(m.vertices.size()) - 1;
+    for (int i = 0; i < n; ++i) {
+      const int a = ring_ids[static_cast<size_t>(1) * n + i], b = ring_ids[static_cast<size_t>(1) * n + (i + 1) % n];
+      if (top) m.faces.push_back({centre, a, b});
+      else m.faces.push_back({centre, b, a});
+    }
+    for (int j = 1; j < rings; ++j) {
+      for (int i = 0; i < n; ++i) {
+        const int in0 = ring_ids[static_cast<size_t>(j) * n + i], in1 = ring_ids[static_cast<size_t>(j) * n + (i + 1) % n];
+        const int out0 = ring_ids[static_cast<size_t>(j + 1) * n + i], out1 = ring_ids[static_cast<size_t>(j + 1) * n + (i + 1) % n];
+        if (top) m.faces.push_back({in0, out0, out1, in1});
+        else m.faces.push_back({in0, in1, out1, out0});
+      }
+    }
+  }
+  return m;
+}
+
+FaceMesh SphereCage(const MeshPrimitiveSpec& s) {
+  if (s.axis_divisions < 3 || s.height_divisions < 2) throw std::invalid_argument("a sphere needs 3 or more axis divisions and 2 or more height divisions");
+  if (!PositiveFinite(s.radius)) throw std::invalid_argument("the radius must be finite and positive");
+  const int n = s.axis_divisions, bands = s.height_divisions;
+  FaceMesh m;
+  m.vertices.push_back(Point3d(s.origin.x, s.origin.y, s.origin.z - s.radius));
+  for (int j = 1; j < bands; ++j) {
+    const double theta = kTwoPi / 2.0 * j / bands;
+    for (int i = 0; i < n; ++i) {
+      m.vertices.push_back(Point3d(s.origin.x + s.radius * std::sin(theta) * std::cos(kTwoPi * i / n), s.origin.y + s.radius * std::sin(theta) * std::sin(kTwoPi * i / n), s.origin.z - s.radius * std::cos(theta)));
+    }
+  }
+  m.vertices.push_back(Point3d(s.origin.x, s.origin.y, s.origin.z + s.radius));
+  const int north = static_cast<int>(m.vertices.size()) - 1;
+  const auto id = [&](int j, int i) { return 1 + (j - 1) * n + (i % n); };
+  for (int i = 0; i < n; ++i) m.faces.push_back({0, id(1, i + 1), id(1, i)});
+  for (int j = 1; j + 1 < bands; ++j)
+    for (int i = 0; i < n; ++i) m.faces.push_back({id(j, i), id(j, i + 1), id(j + 1, i + 1), id(j + 1, i)});
+  for (int i = 0; i < n; ++i) m.faces.push_back({north, id(bands - 1, i), id(bands - 1, i + 1)});
+  return m;
+}
+
+FaceMesh TorusCage(const MeshPrimitiveSpec& s) {
+  if (s.axis_divisions < 3 || s.tube_divisions < 3) throw std::invalid_argument("a torus needs 3 or more divisions round the axis and round the tube");
+  if (!PositiveFinite(s.radius) || !PositiveFinite(s.tube_radius) || !(s.tube_radius < s.radius)) throw std::invalid_argument("a torus needs a tube radius that is positive and smaller than the torus radius");
+  const int n = s.axis_divisions, t = s.tube_divisions;
+  FaceMesh m;
+  for (int i = 0; i < n; ++i) {
+    for (int j = 0; j < t; ++j) {
+      const double rho = s.radius + s.tube_radius * std::cos(kTwoPi * j / t);
+      m.vertices.push_back(Point3d(s.origin.x + rho * std::cos(kTwoPi * i / n), s.origin.y + rho * std::sin(kTwoPi * i / n), s.origin.z + s.tube_radius * std::sin(kTwoPi * j / t)));
+    }
+  }
+  const auto id = [&](int i, int j) { return (i % n) * t + (j % t); };
+  for (int i = 0; i < n; ++i)
+    for (int j = 0; j < t; ++j) m.faces.push_back({id(i, j), id(i + 1, j), id(i + 1, j + 1), id(i, j + 1)});
+  return m;
+}
+
+}  // namespace
+
+SmoothMeshObject MakeMeshPrimitive(const MeshPrimitiveSpec& spec) {
+  if (spec.smoothness < 0 || spec.smoothness > 4) throw std::invalid_argument("the smoothness level must be from 0 to 4");
+  if (!std::isfinite(spec.origin.x) || !std::isfinite(spec.origin.y) || !std::isfinite(spec.origin.z)) throw std::invalid_argument("the origin must be finite");
+  FaceMesh cage;
+  switch (spec.kind) {
+    case MeshPrimitiveKind::Box: cage = BoxCage(spec); break;
+    case MeshPrimitiveKind::Cylinder: cage = RoundCage(spec, false); break;
+    case MeshPrimitiveKind::Cone: cage = RoundCage(spec, true); break;
+    case MeshPrimitiveKind::Sphere: cage = SphereCage(spec); break;
+    case MeshPrimitiveKind::Torus: cage = TorusCage(spec); break;
+  }
+  SmoothMeshObject object;
+  object.cage = MeshFromFaceMesh(cage);
+  object.level = spec.smoothness;
+  object.refined = false;
+  return object;
 }
 
 }  // namespace dino8::kernel

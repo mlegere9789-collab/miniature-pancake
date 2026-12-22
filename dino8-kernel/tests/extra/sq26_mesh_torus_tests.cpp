@@ -8,12 +8,16 @@
 #include "dino8/kernel/mesh.h"
 #include "dino8/kernel/mesh_sq26.h"
 #include "sq10_mesh_support.h"
+#include "sq26_mesh_support.h"
 #include "test_registry.h"
 
 namespace {
 using namespace dino8::kernel;
 using sq10::kPi;
 using sq10::Near;
+using sq26::PolyhedronOfRevolution;
+using sq26::TripleArea;
+using sq26::TripleVolume;
 
 template <typename F>
 bool Refuses(F&& f) {
@@ -27,59 +31,6 @@ bool Refuses(F&& f) {
   return false;
 }
 
-// Signed volume by the divergence theorem from the face list (independent of Mesh::Volume).
-double TripleVolume(const Mesh& m) {
-  double v = 0;
-  const ON_Mesh& r = m.raw();
-  for (int f = 0; f < r.m_F.Count(); ++f) {
-    const ON_MeshFace& q = r.m_F[f];
-    const int n = q.IsQuad() ? 4 : 3;
-    const ON_3fPoint& a = r.m_V[q.vi[0]];
-    for (int i = 1; i + 1 < n; ++i) {
-      const ON_3fPoint& b = r.m_V[q.vi[i]];
-      const ON_3fPoint& c = r.m_V[q.vi[i + 1]];
-      v += (double(a.x) * (double(b.y) * c.z - double(b.z) * c.y) - double(a.y) * (double(b.x) * c.z - double(b.z) * c.x) + double(a.z) * (double(b.x) * c.y - double(b.y) * c.x)) / 6.0;
-    }
-  }
-  return v;
-}
-
-double TripleArea(const Mesh& m) {
-  double s = 0;
-  const ON_Mesh& r = m.raw();
-  for (int f = 0; f < r.m_F.Count(); ++f) {
-    const ON_MeshFace& q = r.m_F[f];
-    const int n = q.IsQuad() ? 4 : 3;
-    const ON_3fPoint& a = r.m_V[q.vi[0]];
-    for (int i = 1; i + 1 < n; ++i) {
-      const ON_3fPoint& b = r.m_V[q.vi[i]];
-      const ON_3fPoint& c = r.m_V[q.vi[i + 1]];
-      const double ux = double(b.x) - a.x, uy = double(b.y) - a.y, uz = double(b.z) - a.z, vx = double(c.x) - a.x, vy = double(c.y) - a.y, vz = double(c.z) - a.z;
-      const double cx = uy * vz - uz * vy, cy = uz * vx - ux * vz, cz = ux * vy - uy * vx;
-      s += 0.5 * std::sqrt(cx * cx + cy * cy + cz * cz);
-    }
-  }
-  return s;
-}
-
-// Exact volume and area of the polyhedron that turns the polyline (x_i, y_i) (x = distance from the axis, y = position along it) about the axis in M equal steps with
-// chords between the steps. A wedge of angle alpha = 2 pi / M of a frustum between two profile points has the volume sin(alpha)/2 x |dy| (x1^2 + x1 x2 + x2^2) / 3 and the
-// planar trapezoid of the wall the area (x1 + x2) sin(alpha / 2) sqrt(dx^2 cos^2(alpha / 2) + dy^2); both are summed over the profile and over the M steps.
-void PolyhedronOfRevolution(const std::vector<std::pair<double, double>>& pr, int steps, bool closed_loop, double* volume, double* area) {
-  const double alpha = 2 * kPi / steps;
-  double vol = 0, ar = 0;
-  const size_t n = pr.size();
-  const size_t edges = closed_loop ? n : n - 1;
-  for (size_t i = 0; i < edges; ++i) {
-    const auto& p = pr[i];
-    const auto& q = pr[(i + 1) % n];
-    const double dy = q.second - p.second, dx = q.first - p.first;
-    vol += steps * 0.5 * std::sin(alpha) * dy * (p.first * p.first + p.first * q.first + q.first * q.first) / 3.0;
-    ar += steps * (p.first + q.first) * std::sin(alpha / 2) * std::sqrt(dx * dx * std::cos(alpha / 2) * std::cos(alpha / 2) + dy * dy);
-  }
-  *volume = std::fabs(vol);
-  *area = ar;
-}
 }  // namespace
 
 // Clause list: (1) a positive torus radius R and tube radius r give the ring torus: closed manifold, outward, volume and area equal to the exact polyhedron values of the
