@@ -175,6 +175,7 @@ D8_EXTRA_TEST(Sq26OutscapeSampleLineReadsBilinearValuesAlongTheLine) {
   Chk(s.values.size() == 1 && Near(s.values[0].r, 51.68, 1e-12), "inside a 3 x 3 image of powers of two the point (1.2, 1.9) mixes (8, 16, 64, 128) with the weights 0.7 and 0.4 to 51.68");
   s = os::SampleImageLine(nine, 3, 3, 2.6, 2.1, 2.6, 2.1, 1);
   Chk(s.values.size() == 1 && Near(s.values[0].r, 166.4, 1e-9), "the point (2.6, 2.1) at the lower right corner repeats the edge texels: 32 x 0.4 + 256 x 0.6 = 166.4");
+  Chk(os::SampleImageLine({}, 4, 0, 0, 0, 1, 1, 2).values.empty() && os::SampleImageLine({}, 0, 2, 0, 0, 1, 1, 2).values.empty() && os::SampleImageLine({}, 0, 0, 0, 0, 1, 1, 2).values.empty() && os::SampleImageLine({}, -1, -1, 0, 0, 1, 1, 2).values.empty(), "an empty image of zero width or height gives no samples (the sizes match 0 but are not positive)");
   const std::vector<Rgb3> col = {{1, 0, 0}, {2, 0, 0}, {3, 0, 0}};
   s = os::SampleImageLine(col, 1, 3, 0.5, 1.5, 0.5, 2.0, 2);
   Chk(s.values.size() == 2 && Near(s.values[0].r, 2.0, 1e-12) && Near(s.values[1].r, 2.5, 1e-12), "an image one pixel wide is read down its single column (2 at the centre of the middle pixel, 2.5 half a pixel further)");

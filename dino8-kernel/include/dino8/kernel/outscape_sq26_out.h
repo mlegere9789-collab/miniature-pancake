@@ -75,11 +75,9 @@ inline std::string SafeFileStem(const std::string& name) {
     const unsigned char u = static_cast<unsigned char>(c);
     if (u < 32 || c == '\\' || c == '/' || c == ':' || c == '*' || c == '?' || c == '"' || c == '<' || c == '>' || c == '|') c = '_';
   }
-  size_t a = 0, b = s.size();
-  while (a < b && s[a] == ' ') ++a;
-  while (b > a && (s[b - 1] == ' ' || s[b - 1] == '.')) --b;
-  s = s.substr(a, b - a);
-  if (s.empty()) return "view";
+  const size_t first = s.find_first_not_of(' '), last = s.find_last_not_of(" .");
+  if (first == std::string::npos || last == std::string::npos) return "view";
+  s = s.substr(first, last - first + 1);
   std::string up;
   for (char c : s) up += static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
   const bool reserved = up == "CON" || up == "PRN" || up == "AUX" || up == "NUL" || (up.size() == 4 && (up.compare(0, 3, "COM") == 0 || up.compare(0, 3, "LPT") == 0) && up[3] >= '1' && up[3] <= '9');
