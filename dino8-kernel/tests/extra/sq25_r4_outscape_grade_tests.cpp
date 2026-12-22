@@ -96,12 +96,14 @@ D8_EXTRA_TEST(Sq25R4DitheredCodeIsTheRoundedValuePlusTheReferenceNoise) {
 D8_EXTRA_TEST(Sq25R4TheSanitisingHelpersOfTheEncoderFollowTheirDefinitions) {
   const double nan = std::numeric_limits<double>::quiet_NaN(), inf = std::numeric_limits<double>::infinity();
   d8test::Check(SanitizeScene(nan) == 0.0 && SanitizeScene(-1e-300) == 0.0 && SanitizeScene(-inf) == 0.0 && SanitizeScene(-5.0) == 0.0, "sanitise scene: NaN and negative values become 0");
-  d8test::Check(SanitizeScene(0.0) == 0.0 && SanitizeScene(1e-300) == 1e-300 && SanitizeScene(0.25) == 0.25 && SanitizeScene(7.0) == 7.0 && SanitizeScene(1e30) == 1e30, "sanitise scene: 0 and the values up to 1e30 are kept");
+  d8test::Check(SanitizeScene(0.0) == 0.0 && SanitizeScene(1e-300) == 1e-300 && SanitizeScene(0.25) == 0.25 && SanitizeScene(7.0) == 7.0 && SanitizeScene(1e30) == 1e30 && SanitizeScene(5e29) == 5e29 && SanitizeScene(1e29) == 1e29, "sanitise scene: 0 and the values up to 1e30 are kept");
   d8test::Check(SanitizeScene(1.0000001e30) == 1e30 && SanitizeScene(1e300) == 1e30 && SanitizeScene(inf) == 1e30, "sanitise scene: values above 1e30 and +infinity become 1e30");
   d8test::Check(SanitizeDisplay(nan) == 0.0 && SanitizeDisplay(-1e-12) == 0.0 && SanitizeDisplay(-inf) == 0.0 && SanitizeDisplay(0.0) == 0.0, "sanitise display: NaN and negative values become 0");
   d8test::Check(SanitizeDisplay(0.5) == 0.5 && SanitizeDisplay(1.0) == 1.0 && SanitizeDisplay(1.0000001) == 1.0 && SanitizeDisplay(1e300) == 1.0 && SanitizeDisplay(inf) == 1.0, "sanitise display: the rest is limited to 1");
   d8test::Check(EncodeOutputChannel(OutputEncoding::LinearScene, ToneCurve::Aces, 2.5, 1.0) == 2.5 && EncodeOutputChannel(OutputEncoding::LinearScene, ToneCurve::Reinhard, 1e30, 1.0) == 1e30 &&
                     EncodeOutputChannel(OutputEncoding::LinearScene, ToneCurve::Reinhard, 0.0, 5.0) == 0.0, "linear output: values above 1 and the top of the scene range are kept, black stays black");
+  // a negative scene value is black whatever the scale: -2 at the scale -3 would be +6 if the sign were not removed first
+  d8test::Check(EncodeOutputChannel(OutputEncoding::LinearScene, ToneCurve::Reinhard, -2.0, -3.0) == 0.0 && EncodeOutputChannel(OutputEncoding::SrgbDisplay, ToneCurve::Aces, -2.0, -3.0) == 0.0 && EncodeOutputChannel(OutputEncoding::LinearScene, ToneCurve::Reinhard, -inf, -1.0) == 0.0, "output: a negative scene value is black at a negative scale too");
   // an exposure scale of 0 gives black in both modes; a negative scale is made safe like a negative value
   d8test::Check(EncodeOutputChannel(OutputEncoding::LinearScene, ToneCurve::Reinhard, 3.0, 0.0) == 0.0 && EncodeOutputChannel(OutputEncoding::SrgbDisplay, ToneCurve::Aces, 3.0, 0.0) == 0.0 &&
                     EncodeOutputChannel(OutputEncoding::LinearScene, ToneCurve::Reinhard, 3.0, -2.0) == 0.0, "output: an exposure scale of zero (or below) gives black");
