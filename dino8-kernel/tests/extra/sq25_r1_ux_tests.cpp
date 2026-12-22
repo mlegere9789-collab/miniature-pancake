@@ -11,6 +11,7 @@
 #include <limits>
 #include <optional>
 #include <string>
+#include <vector>
 
 #include "dino8/kernel/ux_sq23.h"
 #include "test_registry.h"
