@@ -10,14 +10,14 @@
  "files": [
   "dino8-app/src/flow/FlowNodesSq21Flow.cpp"
  ],
- "commit": "6db29f10fb05b7bdbe90320efdcd6efa47422e31",
+ "commit": "4c92a6f08288749600dbfb30bf8ede342d2675bc",
  "seed": "1",
  "executed_line_count": 12,
  "candidate_mutants": 39,
  "baseline": {
   "extra::Sq21FlowVolumeMomentsOfBoxesAndATetrahedron": {
-   "seconds": 0.02,
-   "checks_ok": 72,
+   "seconds": 0.03,
+   "checks_ok": 94,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -26,12 +26,12 @@
   }
  },
  "mutants_tried": 16,
- "killed": 14,
- "survived": 2,
+ "killed": 15,
+ "survived": 1,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 2,
- "kill_rate": 0.875,
+ "kill_rate": 0.9375,
  "survivors": [
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -39,15 +39,6 @@
    "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
    "original": "      if (m.FaceCount() == 0 || !m.IsClosedManifold()) { c.Fail(\"Volume Moments needs a closed solid\"); return; }",
    "mutated": "      if (m.FaceCount() == 1 || !m.IsClosedManifold()) { c.Fail(\"Volume Moments needs a closed solid\"); return; }",
-   "operator": "literal-int",
-   "desc": "0 -> 1"
-  },
-  {
-   "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
-   "line": 144,
-   "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
-   "original": "      if (m.Volume() < 0) m = m.FlipNormals();",
-   "mutated": "      if (m.Volume() < 1) m = m.FlipNormals();",
    "operator": "literal-int",
    "desc": "0 -> 1"
   }
@@ -82,6 +73,18 @@
    "line": 144,
    "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
    "original": "      if (m.Volume() < 0) m = m.FlipNormals();",
+   "mutated": "      if (m.Volume() < 1) m = m.FlipNormals();",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Volume Moments small cube [solved]: volume [0.125] (got [nan])",
+   "killed_by": "extra::Sq21FlowVolumeMomentsOfBoxesAndATetrahedron"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
+   "line": 144,
+   "function": "dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (m.Volume() < 0) m = m.FlipNormals();",
    "mutated": "      if (!(m.Volume() < 0)) m = m.FlipNormals();",
    "operator": "negation",
    "desc": "if (cond) -> if (!(cond))",
@@ -194,7 +197,7 @@
    "operator": "unary-minus",
    "desc": "insert unary minus before 3",
    "tag": "crash",
-   "first_failing_check": "terminated by signal 6",
+   "first_failing_check": "terminated by signal 11",
    "killed_by": "extra::Sq21FlowVolumeMomentsOfBoxesAndATetrahedron"
   },
   {
@@ -225,8 +228,8 @@
  "compile_failures": [],
  "by_operator": {
   "literal-int": {
-   "killed": 6,
-   "survived": 2,
+   "killed": 7,
+   "survived": 1,
    "compile_failed": 0
   },
   "negation": {
@@ -247,23 +250,23 @@
  },
  "by_function": {
   "dino8-app/src/flow/FlowNodesSq21Flow.cpp :: dino8::flow::RegisterSq21FlowNodes()::{lambda(dino8::flow::EvalContext&)#4}::operator()(dino8::flow::EvalContext&) const": {
-   "killed": 14,
-   "survived": 2,
+   "killed": 15,
+   "survived": 1,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 177.1,
-  "per_mutant_wall": 11.1,
-  "per_mutant_worker_mean": 11.1,
-  "build_mean": 11.0,
+  "wall_total": 252.8,
+  "per_mutant_wall": 15.8,
+  "per_mutant_worker_mean": 15.8,
+  "build_mean": 15.7,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
  },
  "jobs": 1,
  "max": 60,
- "worktrees_clean": false,
+ "worktrees_clean": true,
  "all_mutants": [
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -273,13 +276,13 @@
    "desc": "0 -> 1",
    "original": "      kernel::Mesh m = SolidMesh(c.In(0));",
    "mutated": "      kernel::Mesh m = SolidMesh(c.In(1));",
-   "build_seconds": 13.34,
+   "build_seconds": 14.03,
    "killed_by": "extra::Sq21FlowVolumeMomentsOfBoxesAndATetrahedron",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Volume Moments box mesh [solved]: volume [36] (got [nan])",
-   "test_seconds": 0.02,
-   "seconds": 13.37
+   "test_seconds": 0.03,
+   "seconds": 14.09
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -289,12 +292,12 @@
    "desc": "0 -> 1",
    "original": "      if (m.FaceCount() == 0 || !m.IsClosedManifold()) { c.Fail(\"Volume Moments needs a closed solid\"); return; }",
    "mutated": "      if (m.FaceCount() == 1 || !m.IsClosedManifold()) { c.Fail(\"Volume Moments needs a closed solid\"); return; }",
-   "build_seconds": 12.12,
+   "build_seconds": 14.96,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.02,
-   "seconds": 12.17
+   "test_seconds": 0.03,
+   "seconds": 15.02
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -304,13 +307,13 @@
    "desc": "remove !",
    "original": "      if (m.FaceCount() == 0 || !m.IsClosedManifold()) { c.Fail(\"Volume Moments needs a closed solid\"); return; }",
    "mutated": "      if (m.FaceCount() == 0 || m.IsClosedManifold()) { c.Fail(\"Volume Moments needs a closed solid\"); return; }",
-   "build_seconds": 10.23,
+   "build_seconds": 14.47,
    "killed_by": "extra::Sq21FlowVolumeMomentsOfBoxesAndATetrahedron",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Volume Moments box mesh [solved]: volume [36] (got [nan])",
-   "test_seconds": 0.02,
-   "seconds": 10.26
+   "test_seconds": 0.03,
+   "seconds": 14.54
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -320,12 +323,13 @@
    "desc": "0 -> 1",
    "original": "      if (m.Volume() < 0) m = m.FlipNormals();",
    "mutated": "      if (m.Volume() < 1) m = m.FlipNormals();",
-   "build_seconds": 9.7,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 12.79,
+   "killed_by": "extra::Sq21FlowVolumeMomentsOfBoxesAndATetrahedron",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Volume Moments small cube [solved]: volume [0.125] (got [nan])",
    "test_seconds": 0.03,
-   "seconds": 9.75
+   "seconds": 12.84
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -335,13 +339,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "      if (m.Volume() < 0) m = m.FlipNormals();",
    "mutated": "      if (!(m.Volume() < 0)) m = m.FlipNormals();",
-   "build_seconds": 10.03,
+   "build_seconds": 15.22,
    "killed_by": "extra::Sq21FlowVolumeMomentsOfBoxesAndATetrahedron",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Volume Moments box mesh [solved]: volume [36] (got [nan])",
-   "test_seconds": 0.02,
-   "seconds": 10.08
+   "test_seconds": 0.03,
+   "seconds": 15.28
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -351,13 +355,13 @@
    "desc": "delete statement",
    "original": "        mp = m.VolumeMassProperties();",
    "mutated": "        ;",
-   "build_seconds": 11.64,
+   "build_seconds": 14.45,
    "killed_by": "extra::Sq21FlowVolumeMomentsOfBoxesAndATetrahedron",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Volume Moments box mesh [solved]: volume [36] (got [0])",
-   "test_seconds": 0.02,
-   "seconds": 11.69
+   "test_seconds": 0.04,
+   "seconds": 14.53
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -367,13 +371,13 @@
    "desc": "0 -> 1",
    "original": "      c.Out(0, Value::Number(mp.volume));",
    "mutated": "      c.Out(1, Value::Number(mp.volume));",
-   "build_seconds": 9.68,
+   "build_seconds": 14.58,
    "killed_by": "extra::Sq21FlowVolumeMomentsOfBoxesAndATetrahedron",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Volume Moments box mesh [solved]: volume [36] (got [nan])",
-   "test_seconds": 0.02,
-   "seconds": 9.71
+   "test_seconds": 0.04,
+   "seconds": 14.64
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -383,13 +387,13 @@
    "desc": "delete statement",
    "original": "      c.Out(0, Value::Number(mp.volume));",
    "mutated": "      ;",
-   "build_seconds": 10.68,
+   "build_seconds": 16.99,
    "killed_by": "extra::Sq21FlowVolumeMomentsOfBoxesAndATetrahedron",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Volume Moments box mesh [solved]: volume [36] (got [nan])",
-   "test_seconds": 0.03,
-   "seconds": 10.76
+   "test_seconds": 0.04,
+   "seconds": 17.06
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -399,13 +403,13 @@
    "desc": "1 -> 0",
    "original": "      c.Out(1, Value::Point(mp.centroid));",
    "mutated": "      c.Out(0, Value::Point(mp.centroid));",
-   "build_seconds": 10.29,
+   "build_seconds": 16.59,
    "killed_by": "extra::Sq21FlowVolumeMomentsOfBoxesAndATetrahedron",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Volume Moments box mesh [solved]: centroid",
    "test_seconds": 0.03,
-   "seconds": 10.35
+   "seconds": 16.67
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -415,13 +419,13 @@
    "desc": "insert unary minus before 1",
    "original": "      c.Out(1, Value::Point(mp.centroid));",
    "mutated": "      c.Out(-1, Value::Point(mp.centroid));",
-   "build_seconds": 10.79,
+   "build_seconds": 16.69,
    "killed_by": "extra::Sq21FlowVolumeMomentsOfBoxesAndATetrahedron",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.02,
-   "seconds": 10.84
+   "test_seconds": 0.03,
+   "seconds": 16.76
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -431,13 +435,13 @@
    "desc": "delete statement",
    "original": "      c.OutList(2, {Value::Number(mp.ixx), Value::Number(mp.iyy), Value::Number(mp.izz), Value::Number(mp.ixy), Value::Number(mp.iyz), Value::Number(mp.ixz)});",
    "mutated": "      ;",
-   "build_seconds": 11.01,
+   "build_seconds": 18.84,
    "killed_by": "extra::Sq21FlowVolumeMomentsOfBoxesAndATetrahedron",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Volume Moments box mesh [solved]: Inertia [Ixx,Iyy,Izz,Ixy,Iyz,Ixz] = [135, 120, 39, 0, 0, 0] (got [])",
    "test_seconds": 0.03,
-   "seconds": 11.06
+   "seconds": 18.9
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -447,13 +451,13 @@
    "desc": "2 -> 3",
    "original": "      c.OutList(2, {Value::Number(mp.ixx), Value::Number(mp.iyy), Value::Number(mp.izz), Value::Number(mp.ixy), Value::Number(mp.iyz), Value::Number(mp.ixz)});",
    "mutated": "      c.OutList(3, {Value::Number(mp.ixx), Value::Number(mp.iyy), Value::Number(mp.izz), Value::Number(mp.ixy), Value::Number(mp.iyz), Value::Number(mp.ixz)});",
-   "build_seconds": 11.78,
+   "build_seconds": 16.22,
    "killed_by": "extra::Sq21FlowVolumeMomentsOfBoxesAndATetrahedron",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Volume Moments box mesh [solved]: Inertia [Ixx,Iyy,Izz,Ixy,Iyz,Ixz] = [135, 120, 39, 0, 0, 0] (got [])",
-   "test_seconds": 0.03,
-   "seconds": 11.84
+   "test_seconds": 0.04,
+   "seconds": 16.3
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -463,13 +467,13 @@
    "desc": "3 -> 4",
    "original": "      c.OutList(3, {Value::Number(mp.principal_moments[0]), Value::Number(mp.principal_moments[1]), Value::Number(mp.principal_moments[2])});",
    "mutated": "      c.OutList(4, {Value::Number(mp.principal_moments[0]), Value::Number(mp.principal_moments[1]), Value::Number(mp.principal_moments[2])});",
-   "build_seconds": 11.15,
+   "build_seconds": 16.89,
    "killed_by": "extra::Sq21FlowVolumeMomentsOfBoxesAndATetrahedron",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Volume Moments box mesh [solved]: Principal [39, 120, 135] (got [])",
-   "test_seconds": 0.03,
-   "seconds": 11.21
+   "test_seconds": 0.04,
+   "seconds": 16.97
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -479,13 +483,13 @@
    "desc": "insert unary minus before 3",
    "original": "      c.OutList(3, {Value::Number(mp.principal_moments[0]), Value::Number(mp.principal_moments[1]), Value::Number(mp.principal_moments[2])});",
    "mutated": "      c.OutList(-3, {Value::Number(mp.principal_moments[0]), Value::Number(mp.principal_moments[1]), Value::Number(mp.principal_moments[2])});",
-   "build_seconds": 11.75,
+   "build_seconds": 15.49,
    "killed_by": "extra::Sq21FlowVolumeMomentsOfBoxesAndATetrahedron",
    "status": "killed",
    "tag": "crash",
-   "first_failing_check": "terminated by signal 6",
+   "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.03,
-   "seconds": 11.81
+   "seconds": 15.54
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -495,13 +499,13 @@
    "desc": "1 -> 0",
    "original": "      c.OutList(4, {Value::Number(mp.radii_of_gyration[0]), Value::Number(mp.radii_of_gyration[1]), Value::Number(mp.radii_of_gyration[2])});",
    "mutated": "      c.OutList(4, {Value::Number(mp.radii_of_gyration[0]), Value::Number(mp.radii_of_gyration[0]), Value::Number(mp.radii_of_gyration[2])});",
-   "build_seconds": 11.43,
+   "build_seconds": 18.34,
    "killed_by": "extra::Sq21FlowVolumeMomentsOfBoxesAndATetrahedron",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Volume Moments box mesh [solved]: Gyration sqrt(moment / volume) (got [1.04083299973, 1.04083299973, 1.9364916731])",
-   "test_seconds": 0.04,
-   "seconds": 11.54
+   "test_seconds": 0.03,
+   "seconds": 18.41
   },
   {
    "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp",
@@ -511,13 +515,13 @@
    "desc": "delete statement",
    "original": "      c.OutList(4, {Value::Number(mp.radii_of_gyration[0]), Value::Number(mp.radii_of_gyration[1]), Value::Number(mp.radii_of_gyration[2])});",
    "mutated": "      ;",
-   "build_seconds": 10.64,
+   "build_seconds": 15.18,
    "killed_by": "extra::Sq21FlowVolumeMomentsOfBoxesAndATetrahedron",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: Volume Moments box mesh [solved]: Gyration sqrt(moment / volume) (got [])",
-   "test_seconds": 0.02,
-   "seconds": 10.69
+   "test_seconds": 0.03,
+   "seconds": 15.26
   }
  ]
 }

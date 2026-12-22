@@ -24,7 +24,7 @@ bool Close3(const Vector3d& p, double x, double y, double z, double tol) { retur
 // with the part along the normal taken away, and its Y axis is the normal crossed with X (so X crossed with Y is the normal): origin (1,2,3), normal (0,0,5), X (3,0,0) -> X (1,0,0), Y (0,1,0), normal (0,0,1); normal (1,0,0), X (0,1,0) -> Y (0,0,1); normal (0,0,1), slanted X (1,0,1) -> X (1,0,0), Y (0,1,0);
 // normal (1,1,0), X (0,0,1) -> X (0,0,1), Y (1,-1,0)/sqrt 2, normal (1,1,0)/sqrt 2; normal (0,0,-1), X (1,0,0) -> Y (0,-1,0), normal (0,0,-1); normal (2,2,1), X (1,-1,5) -> X (-1,-19,40)/sqrt 1962, Y (33,-27,-12)/sqrt 1962 (worked by taking away (X . n) n);
 // (3) the three axes are unit length and at right angles, also for vectors of length 1e-6 and 1e6; (4) a zero Normal, a zero X Axis, an X Axis along the normal in the same or the opposite direction, and one whose component across the normal is 1e-12 of its length, exactly 1e-9 of its length (X = (1e-9,0,1) over Z) or 1e-12 of a long axis (1e-6, 0, 1e6) are flagged with no plane, while one whose component across
-// it is 1e-6 of its length, or 1e-8 of a long axis ((1e-2,0,1e6) over Z), gives the plane with X across the normal; an origin or normal that is text is flagged; (5) lists pair item by item; (6) the same after .dflow save and load; within 1e-12.
+// it is 1e-6 of its length, or 1e-8 of a long axis ((1e-2,0,1e6) over Z), gives the plane with X across the normal; an X axis or a normal of length 1e-10 still gives its plane (X (1,0,0), Y (0,1,0)); an origin or normal that is text is flagged; (5) lists pair item by item; (6) the same after .dflow save and load; within 1e-12.
 D8_EXTRA_TEST(Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane) {
   Chk(InPalette("Plane Origin Normal X", "Vector", "Plane"), "Plane Origin Normal X is in the palette under Vector > Plane");
   Chk(Palette("Plane Origin Normal X") && PortSignature(Palette("Plane Origin Normal X")->inputs) == "Origin:Point:item, Normal:Vector:item, X Axis:Vector:item" && PortSignature(Palette("Plane Origin Normal X")->outputs) == "Plane:Plane:item", "Plane Origin Normal X: the ports, in order, with their kinds");
@@ -40,6 +40,8 @@ D8_EXTRA_TEST(Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane) {
       {"tiny vectors", {0, 0, 0}, {0, 0, 1e-6}, {1e-6, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}},
       {"huge vectors", {0, 0, 0}, {0, 0, 1e6}, {1e6, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}},
       {"across 1e-6", {0, 0, 0}, {0, 0, 1}, {1e-6, 0, 1}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}},
+      {"X axis of length 1e-10", {0, 0, 0}, {0, 0, 1}, {1e-10, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}},
+      {"normal of length 1e-10", {0, 0, 0}, {0, 0, 1e-10}, {1, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}},
   };
   for (const Row& w : rows) {
     Rig r("Plane Origin Normal X");
