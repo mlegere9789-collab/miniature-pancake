@@ -270,4 +270,39 @@ D8_EXTRA_TEST(Sq24ScheduleWindowsMessagesAndCoverage) {
   d8test::Check(std::isnan(SeasonalValueAt({weird_end}, 1, 10, 5)) && !SeasonalCoversYear({weird_end, second}, false), "seasonal schedule: a rule that ends on a date that does not exist never applies");
   d8test::Check(MakeStateSchedule({0, 0, -1}, 1).ok && MakeStateSchedule({0}, 1).ok && !MakeStateSchedule({1}, 1).ok && ApplyStateSchedule({{5.0, 6.0, 7.0}}, MakeStateSchedule({0, 0, -1}, 1)).values.size() == 2, "state schedule: a single state is allowed (index 0), index 1 is not");
 }
+
+// Last corners. The first value of a list is checked (index 0 refused); a leap-year period 30 Dec .. 2 Jan runs through the year end with 366 days (Dec 31 12:00 is entry 36, 1 Jan 00:00 entry 48);
+// the state schedule's refusal messages name the problem and the allowed range; a refused state result is empty; a refused constant keeps its value for inspection.
+D8_EXTRA_TEST(Sq24ScheduleLastCorners) {
+  AnalysisPeriod year;
+  std::vector<double> v(8760, 1.0);
+  v[0] = 5.0;
+  const FixedIntervalSchedule first = MakeFixedIntervalSchedule(v, year, Fraction());
+  d8test::Check(!first.ok && first.error.find("value 0") != std::string::npos, "fixed schedule: a bad first value is refused and named as value 0");
+  v[0] = 1.0;
+  v[8759] = -1.0;
+  const FixedIntervalSchedule lastv = MakeFixedIntervalSchedule(v, year, Fraction());
+  d8test::Check(!lastv.ok && lastv.error.find("value 8759") != std::string::npos, "fixed schedule: a bad last value is refused and named as value 8759");
+  AnalysisPeriod wrap;
+  wrap.leap = true;
+  wrap.st_month = 12; wrap.st_day = 30; wrap.end_month = 1; wrap.end_day = 2;
+  std::vector<double> idx(96);
+  for (int i = 0; i < 96; ++i) idx[i] = i;
+  const FixedIntervalSchedule w = MakeFixedIntervalSchedule(idx, wrap, TypeLimit(), -5.0);
+  d8test::Check(w.ok && Near(FixedIntervalValueAt(w, 12, 30, 0, 0), 0.0) && Near(FixedIntervalValueAt(w, 12, 31, 12, 0), 36.0) && Near(FixedIntervalValueAt(w, 1, 1, 0, 0), 48.0) && Near(FixedIntervalValueAt(w, 1, 2, 23, 0), 95.0) && Near(FixedIntervalValueAt(w, 2, 29, 0, 0), -5.0) && Near(FixedIntervalValueAt(w, 12, 29, 23, 0), -5.0), "fixed schedule: in a leap year 30 Dec .. 2 Jan gives 36 for 31 Dec 12:00, 48 for 1 Jan 00:00, 95 for 2 Jan 23:00; 29 Feb and 29 Dec are outside");
+  const StateSchedule none = MakeStateSchedule({}, 3);
+  const StateSchedule zero_states = MakeStateSchedule({0}, 0);
+  const StateSchedule high = MakeStateSchedule({0, 1, 3}, 3);
+  d8test::Check(!none.ok && none.error.find("no hours") != std::string::npos && !zero_states.ok && zero_states.error.find("no states") != std::string::npos && !high.ok && high.error.find("hour 2") != std::string::npos && high.error.find("-1 .. 2") != std::string::npos, "state schedule: the messages say no hours or no states, and name hour 2 and the range -1 .. 2");
+  d8test::Check(none.state.empty() && high.state.empty() && high.state_count == 0, "state schedule: a refused schedule keeps nothing");
+  const std::vector<std::vector<double>> res = {{1, 2}, {3, 4}};
+  const StateSchedule good = MakeStateSchedule({0, 1}, 2);
+  const StateResults refused = ApplyStateSchedule(res, MakeStateSchedule({0, 1, 0}, 2));
+  const StateResults refused2 = ApplyStateSchedule({{1, 2}}, good);
+  d8test::Check(!refused.ok && refused.values.empty() && refused.hours.empty() && refused.excluded == 0 && !refused2.ok && refused2.values.empty(), "state schedule: series of the wrong length or a wrong state count give an empty refused result");
+  const StateResults fine = ApplyStateSchedule(res, good);
+  d8test::Check(fine.ok && fine.values.size() == 2 && Near(fine.values[0], 1.0) && Near(fine.values[1], 4.0) && fine.hours.size() == 2 && fine.hours[1] == 1, "state schedule: states 0 and 1 pick 1 and 4");
+  const ConstantSchedule cs = MakeConstantSchedule(1.5, Fraction());
+  d8test::Check(!cs.ok && Near(cs.value, 1.5) && cs.limit.name == "Fractional" && MakeConstantSchedule(0.5, Fraction()).ok, "constant schedule: a refused constant reports not ok and keeps its value and limit for inspection");
+}
 }  // namespace

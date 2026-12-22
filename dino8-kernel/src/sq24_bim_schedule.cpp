@@ -138,10 +138,9 @@ double WeeklyValueAt(const WeeklySchedule& s, int month, int day, int hour, DayK
 
 ConstantSchedule MakeConstantSchedule(double value, const TypeLimit& limit) {
   ConstantSchedule c;
-  if (!ValueWithinLimit(limit, value)) return c;
+  c.ok = ValueWithinLimit(limit, value);
   c.value = value;
   c.limit = limit;
-  c.ok = true;
   return c;
 }
 
@@ -194,11 +193,10 @@ StateSchedule MakeStateSchedule(const std::vector<int>& state_per_hour, int stat
 
 StateResults ApplyStateSchedule(const std::vector<std::vector<double>>& results, const StateSchedule& s) {
   StateResults r;
-  if (!s.ok || static_cast<int>(results.size()) != s.state_count) return r;
-  for (const std::vector<double>& series : results) {
-    if (series.size() != s.state.size()) return r;
-  }
-  for (size_t h = 0; h < s.state.size(); ++h) {
+  bool consistent = s.ok && static_cast<int>(results.size()) == s.state_count;
+  for (const std::vector<double>& series : results) consistent = consistent && series.size() == s.state.size();
+  r.ok = consistent;
+  for (size_t h = 0; consistent && h < s.state.size(); ++h) {
     if (s.state[h] < 0) {
       ++r.excluded;
       continue;
@@ -206,7 +204,6 @@ StateResults ApplyStateSchedule(const std::vector<std::vector<double>>& results,
     r.values.push_back(results[static_cast<size_t>(s.state[h])][h]);
     r.hours.push_back(static_cast<int>(h));
   }
-  r.ok = true;
   return r;
 }
 

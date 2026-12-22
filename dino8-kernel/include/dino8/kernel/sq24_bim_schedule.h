@@ -63,7 +63,7 @@ int WeekdayOf(const WeeklySchedule& s, int month, int day);  // 0 = Monday .. 6 
 
 // Constant value, validated by the limit.
 struct ConstantSchedule {
-  bool ok = false;
+  bool ok = false;   // the value is within the type limit
   double value = 0;
   TypeLimit limit;
 };
