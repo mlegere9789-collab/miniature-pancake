@@ -218,8 +218,7 @@ def find_onurbs_include(root):
     import glob
     pats = [os.path.join(root, "build*", "_deps", "opennurbs-src"), os.path.join(root, "build*", "mutgate-deps", "opennurbs-src"),
             os.path.join(os.environ.get("S", ""), "build*", "mutgate-deps", "opennurbs-src"),
-            os.path.join(os.environ.get("S", ""), "build*", "_deps", "opennurbs-src"),
-            "/tmp/claude-0/s/182825443961/scratchpad/build-script/mutgate-deps/opennurbs-src"]
+            os.path.join(os.environ.get("S", ""), "build*", "_deps", "opennurbs-src")]
     for p in pats:
         for h in sorted(glob.glob(p)):
             if os.path.isfile(os.path.join(h, "opennurbs_public.h")):

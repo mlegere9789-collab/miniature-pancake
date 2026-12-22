@@ -31,8 +31,7 @@ from xo_common import (branch_qc, gate_decision, git, git_out, load_gates, load_
 
 S_DEFAULT = os.environ.get("S", "/tmp/claude-0/s/182825443961/scratchpad")
 REPO_SLUG = "mlegere9789-collab/miniature-pancake"
-TRAILER = ("Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n"
-           "Claude-Session: https://claude.ai/code/session_01HtPNV3oNToKoUMfuRe6cWb")
+TRAILER = ""  # commit trailer text, read from --trailer-file (default $S/kb/commit_trailer.txt) in main()
 GITID = ["-c", "user.name=Claude", "-c", "user.email=noreply@anthropic.com"]
 
 
@@ -109,8 +108,8 @@ def step_candidate(a, squads):
 def step_merge(a, wt, squads):
     for s in squads:
         ref = a.branch_prefix + s
-        rc, out, err = git(GITID + ["merge", "--no-ff", "-m", "Merge remote-tracking branch '%s' into %s" % (ref, a.cand_branch),
-                                    "-m", TRAILER, ref], wt, timeout=900)
+        rc, out, err = git(GITID + ["merge", "--no-ff", "-m", "Merge remote-tracking branch '%s' into %s" % (ref, a.cand_branch)]
+                           + (["-m", TRAILER] if TRAILER else []) + [ref], wt, timeout=900)
         if rc == 0:
             say(3, "merge", "%s merged cleanly" % ref)
             continue
@@ -167,8 +166,8 @@ def step_holds(a, wt, pol, prev_ids):
         open(path, "w", encoding="utf-8").write("\n".join(lines))
     if applied:
         git(["add", "parity/register"], wt)
-        rc, out, err = git(GITID + ["commit", "-q", "-m", "%s: hold %d rows below the 90 percent raw gate" % (a.wave_label.capitalize(), len(applied)),
-                                    "-m", TRAILER], wt)
+        rc, out, err = git(GITID + ["commit", "-q", "-m", "%s: hold %d rows below the 90 percent raw gate" % (a.wave_label.capitalize(), len(applied))]
+                           + (["-m", TRAILER] if TRAILER else []), wt)
         if rc != 0:
             raise Fail("hold commit failed: %s" % (err or out).strip()[:200])
     say(4, "holds", "applied %d, left alone %d already-credited held row(s)%s" % (
@@ -348,7 +347,7 @@ def main():
     ap.add_argument("--push", action="store_true", help="step 9: push to the PR branch if every invariant holds")
     ap.add_argument("--no-fetch", action="store_true")
     ap.add_argument("--check-invariants-only", action="store_true", help="steps 1 and 8 only, offline (needs --skip-verify)")
-    ap.add_argument("--skip-verify", default=None, metavar="DIR", help="test hook: use DIR/credits.json (+jobs.tsv) instead of steps 6-7")
+    ap.add_argument("--skip-verify", default=None, metavar="DIR", help="test switch: use DIR/credits.json (+jobs.tsv) instead of steps 6-7")
     ap.add_argument("--verify-run", default=None)
     ap.add_argument("--verify-sha", default=None)
     ap.add_argument("--expect-jobs", type=int, default=26)
@@ -359,10 +358,15 @@ def main():
     ap.add_argument("--state-file", default=os.path.join(S_DEFAULT, "COORD_STATE.md"))
     ap.add_argument("--ledger-file", default=os.path.join(S_DEFAULT, "USAGE_LEDGER.md"))
     ap.add_argument("--write-logs", action="store_true", help="write step 10 even without --push (default: only with --push)")
+    ap.add_argument("--trailer-file", default=os.path.join(S_DEFAULT, "kb", "commit_trailer.txt"),
+                    help="text appended to the merge and hold commit messages (attribution lines); skipped if missing")
     ap.add_argument("--tokens", default=None)
     ap.add_argument("--tool-calls", default=None)
     ap.add_argument("--hours", default=None)
     a = ap.parse_args()
+    global TRAILER
+    if os.path.isfile(a.trailer_file):
+        TRAILER = open(a.trailer_file).read().strip()
     a.pr_ref_remote = a.pr_head[len("origin/"):] if a.pr_head.startswith("origin/") else None
     a.batch_id = a.batch_id or re.sub(r"[^A-Za-z0-9_-]", "", a.branch_prefix.split("/")[-1].rstrip("-")) or "batch"
     a.dry_run_logs_only = not (a.push or a.write_logs)
@@ -402,7 +406,7 @@ def main():
             return 0
         if a.skip_verify:
             credit_dir = a.skip_verify
-            say(6, "verify", "SKIPPED (--skip-verify %s): test hook, nothing pushed to kernel verification" % credit_dir)
+            say(6, "verify", "SKIPPED (--skip-verify %s): test switch, nothing pushed to kernel verification" % credit_dir)
             say(7, "credit", "SKIPPED: using %s/credits.json" % credit_dir)
         else:
             run_id, sha8 = step_verify(a, wt)
