@@ -211,6 +211,25 @@ D8_EXTRA_TEST(Sq24MeshWeldMergesVerticesWithinTheToleranceSoFacesShareThem) {
     AddTri(e, 1, 3, 2);
     d8test::Check(e.MergeDuplicateVertices(0.0312) == 0 && e.FaceCount() == 2 && e.VertexCount() == 4, "with a tolerance just below 1/32 nothing welds and both faces stay");
   }
+  {
+    // Pairs 1/16 apart along x, y and z with the HIGHER id on the low side (ids 0/1, 2/3, 4/5 at (10 1/16, 0, 0)/(10, 0, 0), (0, 20 1/16, 0)/(0, 20, 0), (0, 0, 30 1/16)/(0, 0, 30)),
+    // each id used by one triangle with the far apart points 6 = (50,50,50) and 7 = (60,50,50): three welds, 5 vertices, 6 faces, and both triangles of a pair use the same vertex afterwards.
+    Mesh a;
+    AddV(a, 10.0625, 0, 0);
+    AddV(a, 10, 0, 0);
+    AddV(a, 0, 20.0625, 0);
+    AddV(a, 0, 20, 0);
+    AddV(a, 0, 0, 30.0625);
+    AddV(a, 0, 0, 30);
+    AddV(a, 50, 50, 50);
+    AddV(a, 60, 50, 50);
+    for (int v = 0; v < 6; ++v) AddTri(a, v, 6, 7);
+    const int wa = a.MergeDuplicateVertices(0.0625);
+    d8test::Check(wa == 3 && a.VertexCount() == 5 && a.FaceCount() == 6, "pairs 1/16 apart along x, y and z (higher id on the low side): 3 welds, 5 vertices, 6 faces");
+    d8test::Check(FaceIds(a, 0)[0] == FaceIds(a, 1)[0] && FaceIds(a, 2)[0] == FaceIds(a, 3)[0] && FaceIds(a, 4)[0] == FaceIds(a, 5)[0] && FaceIds(a, 0)[0] != FaceIds(a, 2)[0] && FaceIds(a, 2)[0] != FaceIds(a, 4)[0],
+                  "both triangles of each pair now use one shared vertex, different for the three pairs");
+    d8test::Check(Near(Vtx(a, FaceIds(a, 0)[0]).x, 10.0625, 0.0) && Near(Vtx(a, FaceIds(a, 2)[0]).y, 20.0625, 0.0) && Near(Vtx(a, FaceIds(a, 4)[0]).z, 30.0625, 0.0), "the lower id survives at its own position in each pair (the one on the high side)");
+  }
   Mesh cube;
   const double lo[2] = {0, 2};
   // six quads, each with private vertices; face k lies on the plane described below (outward winding)
@@ -293,6 +312,18 @@ D8_EXTRA_TEST(Sq24MeshUnreferencedVerticesFlipAndConsistentOrientation) {
     const int flips = box.UnifyNormals();
     d8test::Check(flips == 3 && ConsistentWinding(box) && Near(MeshVolume(box), 8.0, 1e-9), "faces 1, 3, 4 reversed: exactly 3 flips, consistent winding, volume +8");
     d8test::Check(box.UnifyNormals() == 0, "a second pass changes nothing");
+    // Three triangles on the edge 0-1 (a non-manifold edge): (0,1,2) and (0,1,3) walk it the same way and (1,0,4) the other way, but an edge with three faces says nothing about
+    // orientation, so nothing is flipped and the faces stay as they are.
+    Mesh nm;
+    AddV(nm, 0, 0, 0);
+    AddV(nm, 1, 0, 0);
+    AddV(nm, 0, 1, 0);
+    AddV(nm, 0, 0, 1);
+    AddV(nm, 0, -1, 0);
+    AddTri(nm, 0, 1, 2);
+    AddTri(nm, 0, 1, 3);
+    AddTri(nm, 1, 0, 4);
+    d8test::Check(nm.UnifyNormals() == 0 && FaceIds(nm, 1) == std::vector<int>({0, 1, 3}) && FaceIds(nm, 2) == std::vector<int>({1, 0, 4}), "faces around an edge shared by three faces are left alone: 0 flips");
     Mesh box2 = QuadBox(0, 0, 0, 2, 2, 2);
     for (const int f : {0, 1, 2}) {
       ON_MeshFace& face = box2.raw().m_F[f];

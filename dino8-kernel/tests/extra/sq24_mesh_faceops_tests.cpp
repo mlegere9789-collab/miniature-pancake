@@ -61,6 +61,15 @@ FaceMesh Pyramid() {
   return m;
 }
 
+// A 4 x 4 square Q = (0,1,2,3) at (0,0), (4,0), (4,4), (0,4) with two small triangles T1 = (0,1,4) (apex (1/10,1/10): edge 0-4 is 0.141 long, the other edges 4 and 3.9) and T2 = (2,3,5) (apex
+// (3.9,3.9): edge 2-5 is 0.141 long). Collapsing T1 merges the corners 0, 1, 4 and collapsing T2 the corners 2, 3, 5, so the untouched quad Q is left with two corners (g = two groups) and goes.
+FaceMesh TwoGroups() {
+  FaceMesh m;
+  m.vertices = {Point3d(0, 0, 0), Point3d(4, 0, 0), Point3d(4, 4, 0), Point3d(0, 4, 0), Point3d(0.1, 0.1, 0), Point3d(3.9, 3.9, 0)};
+  m.faces = {{0, 1, 2, 3}, {0, 1, 4}, {2, 3, 5}};
+  return m;
+}
+
 // D8-RHINO-MESH-0100: collapse a mesh face to a single vertex.
 // 3 x 3 unit grid (16 vertices 0..15, vertex id = 4 j + i, 9 quads, area 9), face 4 = (5,6,10,9) with corners (1,1),(2,1),(2,2),(1,2). Collapsing it merges its four corners into one
 // vertex at their mean (3/2,3/2) in the slot of the lowest id (5); 13 vertices, 8 faces (the face itself is gone). The four quads that share an edge with it lose two corners and
@@ -105,6 +114,10 @@ D8_EXTRA_TEST(Sq24MeshCollapseFaceMergesTheCornersIntoTheirMean) {
     const FaceMesh b = CollapseFaces(bow, {1});
     d8test::Check(b.faces.size() == 1 && b.vertices.size() == 3 && NearPt(b.vertices[0], 0.5, 0, 0, t) && b.faces[0] == std::vector<int>({1, 0, 2}),
                   "a quad whose opposite corners join one group would be a bow tie and is dropped; the later face (1,2,3) survives as (1,0,3) on the closed-up ids (1,0,2) with the merged vertex (1/2,0) in slot 0");
+    d8test::Check(CollapseFaces(TwoGroups(), {1, 2}).faces.empty() && CollapseFaces(TwoGroups(), {1, 2}).vertices.empty(), "a quad whose four corners fall into two groups is left with two corners and goes (nothing else left)");
+    const FaceMesh one = CollapseFaces(TwoGroups(), {1});
+    d8test::Check(one.faces.size() == 2 && one.vertices.size() == 4 && one.faces[0] == std::vector<int>({0, 1, 2}) && one.faces[1] == std::vector<int>({1, 2, 3}) && NearPt(one.vertices[0], 4.1 / 3, 0.1 / 3, 0, t),
+                  "collapsing only T1: the quad becomes the triangle (0,2,3) = (0,1,2) on the closed-up ids, T2 becomes (1,2,3), the merged vertex is (4.1/3, 0.1/3)");
     FaceMesh sink;
     sink.vertices = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(1, 1, 0), Point3d(0, 1, 0)};
     sink.faces = {{0, 1, 2, 3}, {0, 1, 2}};
@@ -192,6 +205,12 @@ D8_EXTRA_TEST(Sq24MeshCollapseFacesWithAnEdgeShorterThanTheLimit) {
     d8test::Check(FacesWithEdgeShorterThan(sk, 3.0).empty() && FacesWithEdgeShorterThan(sk, 3.0001) == std::vector<int>({0}), "the same with the x and y offsets exchanged (edge sqrt (4 + 1 + 4) = 3 from the origin)");
     sk.vertices[1] = Point3d(2, 2, 1);
     d8test::Check(FacesWithEdgeShorterThan(sk, 3.0).empty() && FacesWithEdgeShorterThan(sk, 3.0001) == std::vector<int>({0}), "and with z and x exchanged (edge sqrt (4 + 4 + 1) = 3)");
+  }
+  {
+    const FaceMesh tg = TwoGroups();
+    d8test::Check(FacesWithEdgeShorterThan(tg, 0.15) == std::vector<int>({1, 2}) && FacesWithEdgeShorterThan(tg, 0.14).empty(), "two small triangles with an edge of length 0.1414 are selected by the limit 0.15 (not 0.14), the 4 x 4 quad is not");
+    const FaceMesh both = CollapseFaces(tg, FacesWithEdgeShorterThan(tg, 0.15));
+    d8test::Check(both.faces.empty() && both.vertices.empty(), "collapsing both leaves the quad with two corners (two groups): it goes too, nothing is left");
   }
   const FaceMesh s = Rect({0, 3}, {0, 0.25, 1.25});
   const std::vector<int> sel = FacesWithEdgeShorterThan(s, 0.5);
