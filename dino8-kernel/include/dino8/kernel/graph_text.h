@@ -10,7 +10,7 @@ namespace dino8::kernel {
 // Node graphs as a stable, deterministically ordered text, with a semantic diff and a three-way merge, so that graphs can live in ordinary version control.
 //
 // A graph document: nodes with a unique id (any non-empty text without a NUL byte or the byte 0x1f), a type (non-empty) and properties (key -> value, any text; keys non-empty, without the byte 0x1f, and unique
-// within a node), and wires (from node, from port, to node, to port; ports are whole numbers >= 0). A valid document has a node at both ends of every wire, at
+// within a node), and wires (from node, from port, to node, to port; ports are whole numbers from 0 to 1,000,000). A valid document has a node at both ends of every wire, at
 // most one wire into any input (to node, to port), no wire from a node to itself and no cycle.
 struct GraphDocNode {
   std::string type;

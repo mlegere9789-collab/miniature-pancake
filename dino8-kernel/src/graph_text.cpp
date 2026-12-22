@@ -166,7 +166,7 @@ bool ValidateGraphDoc(const GraphDoc& doc, std::string* error) {
   }
   std::set<std::pair<std::string, int>> inputs;
   for (const GraphDocWire& w : doc.wires) {
-    if (w.from_port < 0 || w.to_port < 0) return fail("wire " + WireText(w) + " has a negative port");
+    if (w.from_port < 0 || w.to_port < 0 || w.from_port > 1000000 || w.to_port > 1000000) return fail("wire " + WireText(w) + " has a port outside 0 to 1,000,000");
     if (!doc.nodes.count(w.from) || !doc.nodes.count(w.to)) return fail("wire " + WireText(w) + " has an end that is not a node");
     if (w.from == w.to) return fail("wire " + WireText(w) + " joins a node to itself");
     if (!inputs.insert({w.to, w.to_port}).second) return fail("two wires go into " + Escape(w.to) + "." + std::to_string(w.to_port));
