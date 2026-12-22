@@ -260,6 +260,16 @@ D8_EXTRA_TEST(Sq27OutscapeOutputColorDepthWrites8Or16BitSamples) {
   for (size_t i = 0; close && i < e8.samples.size(); ++i) close = std::fabs(static_cast<double>(rgba.samples[i]) / 257.0 - static_cast<double>(e8.samples[i])) <= 1.0;
   Chk(close, "every 16-bit sample divided by 257 is within 1 of the 8-bit sample");
   Chk(e8.depth != rgba.depth && e8.samples != rgba.samples, "negative control: 8 and 16 bits differ in the header and in the samples");
+  std::vector<double> ramp(150 * 100 * 4);
+  for (size_t i = 0; i < ramp.size(); ++i) ramp[i] = static_cast<double>(i % 1021) / 1020.0;
+  const Decoded bigDepth = DecodePng(os::EncodePngColorMode(150, 100, ramp, os::ColorMode::Rgb, 16, 0, 0, &err));
+  bool bigOk = bigDepth.ok && bigDepth.samples.size() == 150u * 100u * 3u;
+  for (size_t px = 0; bigOk && px < 150u * 100u; ++px)
+    for (size_t k = 0; k < 3; ++k) {
+      const double v = static_cast<double>((px * 4 + k) % 1021) / 1020.0;
+      bigOk = bigOk && bigDepth.samples[px * 3 + k] == static_cast<uint32_t>(std::floor(v * 65535.0 + 0.5));
+    }
+  Chk(bigOk, "a 150 x 100 RGB image at 16 bits (90000 data bytes, two stored blocks) reads back sample by sample");
   const std::vector<uint8_t> p8 = os::EncodePngColorMode(40, 40, std::vector<double>(40 * 40 * 4, 0.5), os::ColorMode::Rgb, 8, 0, 0, &err);
   const std::vector<uint8_t> p16 = os::EncodePngColorMode(40, 40, std::vector<double>(40 * 40 * 4, 0.5), os::ColorMode::Rgb, 16, 0, 0, &err);
   Chk(p16.size() > p8.size() + 40 * 40 * 3 - 8 && DecodePng(p16).ok && DecodePng(p8).ok, "a 16-bit file carries one more byte per sample than the 8-bit one");
@@ -288,6 +298,7 @@ D8_EXTRA_TEST(Sq27OutscapePixelAspectScalesDisplaySizeAndDensity) {
   Chk(wide.ok && wide.phys && wide.unit == 1 && wide.ppuX == 2126 && wide.ppuY == 2835 && wide.order == std::vector<std::string>({"IHDR", "pHYs", "IDAT", "IEND"}), "a PNG written at 4 : 3 carries pHYs 2126 x 2835 (unit metre) between IHDR and IDAT");
   const Decoded tall = DecodePng(os::EncodePngColorMode(2, 2, kPixels, os::ColorMode::Rgba, 16, 3, 4, &err));
   Chk(tall.ok && tall.phys && tall.ppuX == 2835 && tall.ppuY == 2126 && tall.depth == 16, "a PNG written at 3 : 4 carries pHYs 2835 x 2126");
+  Chk(wide.ctype == 2 && wide.depth == 8 && wide.w == 2 && wide.h == 2 && wide.samples == std::vector<uint32_t>({255, 0, 0, 0, 255, 0, 0, 0, 255, 153, 153, 153}) && tall.ctype == 6 && tall.samples == std::vector<uint32_t>({65535, 0, 0, 65535, 0, 65535, 0, 32768, 0, 0, 65535, 0, 39321, 39321, 39321, 16384}), "the pictures written with an aspect hold their pixels as usual (RGB 8 bit and RGBA 16 bit)");
   Chk(!DecodePng(os::EncodePngColorMode(2, 2, kPixels, os::ColorMode::Rgb, 8, 0, 1, &err)).phys && !DecodePng(os::EncodePngColorMode(2, 2, kPixels, os::ColorMode::Rgb, 8, 1, 0, &err)).phys && !DecodePng(os::EncodePngColorMode(2, 2, kPixels, os::ColorMode::Rgb, 8, -1, 1, &err)).phys, "an aspect of 0 or below writes no pHYs");
   Chk(Near(static_cast<double>(wide.ppuX) / wide.ppuY, 3.0 / 4.0, 1e-3) && Near(static_cast<double>(tall.ppuX) / tall.ppuY, 4.0 / 3.0, 1e-3), "the density ratio x : y is ay : ax, a wider pixel is less dense");
 }

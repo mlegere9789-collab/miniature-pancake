@@ -52,7 +52,7 @@ inline std::vector<double> LightsIlluminanceImage(const std::vector<PointLight>&
 // (not seed + index x gamma, which would make blade i + 1 repeat the numbers of blade i shifted by one), its first output is dropped and the next three give u_r, u_g, u_b in [-1, 1) as 2 x UnitFromBits - 1; each channel is the base channel plus variation x u, limited to 0 .. 1. A variation of 0 (or below, or not a number) gives the base colour for every
 // blade; the same seed and index always give the same colour; the variation is the largest deviation of any channel that is not limited.
 inline Rgb3 BladeColour(const Rgb3& base, double variation, uint64_t seed, uint64_t index) {
-  const double v = std::isnan(variation) || variation < 0.0 ? 0.0 : variation;
+  const double v = std::isnan(variation) ? 0.0 : std::max(variation, 0.0);
   uint64_t state = seed ^ (index * 0xD1B54A32D192ED03ull);
   (void)SplitMix64Next(&state);
   auto channel = [&](double c) {
@@ -121,7 +121,7 @@ inline bool ParseViewAtmospheres(const std::string& text, std::vector<SavedViewA
       if (c == '"') { closed = true; break; }
       if (c == '\\') {
         if (i >= line.size()) return fail(lineNo, "the name is not closed");
-        const char e = line[i++];
+        const char e = line.at(i++);
         if (e == '\\' || e == '"') v.name.push_back(e);
         else if (e == 'n') v.name.push_back('\n');
         else if (e == 'r') v.name.push_back('\r');

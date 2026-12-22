@@ -1,0 +1,299 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq27OutscapeNoisePatternIsSeededScaledGradientNoise"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h"
+ ],
+ "commit": "7efc53a91e9d70d88ca6c6ae72fc307d3ba50638",
+ "seed": "1",
+ "executed_line_count": 7,
+ "candidate_mutants": 33,
+ "baseline": {
+  "extra::Sq27OutscapeNoisePatternIsSeededScaledGradientNoise": {
+   "seconds": 0.02,
+   "checks_ok": 10,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq27OutscapeNoisePatternIsSeededScaledGradientNoise"
+   ]
+  }
+ },
+ "mutants_tried": 8,
+ "killed": 8,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
+   "line": 53,
+   "function": "dino8::kernel::outscape::NoiseGrey(dino8::kernel::outscape::NoiseSettings const&, double, double, double)",
+   "original": "  const double sc = FractalFiniteOr(s.scale, 1.0);",
+   "mutated": "  const double sc = FractalFiniteOr(s.scale, 2.0);",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a scale or contrast that is not a number counts as 1",
+   "killed_by": "extra::Sq27OutscapeNoisePatternIsSeededScaledGradientNoise"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
+   "line": 53,
+   "function": "dino8::kernel::outscape::NoiseGrey(dino8::kernel::outscape::NoiseSettings const&, double, double, double)",
+   "original": "  const double sc = FractalFiniteOr(s.scale, 1.0);",
+   "mutated": "  const double sc = FractalFiniteOr(s.scale, -1.0);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a scale or contrast that is not a number counts as 1",
+   "killed_by": "extra::Sq27OutscapeNoisePatternIsSeededScaledGradientNoise"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
+   "line": 55,
+   "function": "dino8::kernel::outscape::NoiseGrey(dino8::kernel::outscape::NoiseSettings const&, double, double, double)",
+   "original": "  const double n = ImprovedNoise(x * sc + 17.0 * shift, y * sc + 31.0 * shift, z * sc + 5.0 * shift);",
+   "mutated": "  const double n = ImprovedNoise(x * sc + 17.0 * shift, y * sc + 31.0 * shift, z / sc + 5.0 * shift);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: the grey (scale 1.7, seed 0) equals the independent port at eight points",
+   "killed_by": "extra::Sq27OutscapeNoisePatternIsSeededScaledGradientNoise"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
+   "line": 55,
+   "function": "dino8::kernel::outscape::NoiseGrey(dino8::kernel::outscape::NoiseSettings const&, double, double, double)",
+   "original": "  const double n = ImprovedNoise(x * sc + 17.0 * shift, y * sc + 31.0 * shift, z * sc + 5.0 * shift);",
+   "mutated": "  const double n = ImprovedNoise(x * sc + 34.0 * shift, y * sc + 31.0 * shift, z * sc + 5.0 * shift);",
+   "operator": "literal-float",
+   "desc": "17.0 -> 34.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the grey (scale 1.7, seed 3) equals the independent port at eight points",
+   "killed_by": "extra::Sq27OutscapeNoisePatternIsSeededScaledGradientNoise"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
+   "line": 56,
+   "function": "dino8::kernel::outscape::NoiseGrey(dino8::kernel::outscape::NoiseSettings const&, double, double, double)",
+   "original": "  const double g = 0.5 + 0.5 * FractalFiniteOr(s.contrast, 1.0) * n;",
+   "mutated": "  const double g = 0.5 + 0.5 * FractalFiniteOr(s.contrast, 1.0) / n;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: the grey (scale 1.7, seed 0) equals the independent port at eight points",
+   "killed_by": "extra::Sq27OutscapeNoisePatternIsSeededScaledGradientNoise"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
+   "line": 56,
+   "function": "dino8::kernel::outscape::NoiseGrey(dino8::kernel::outscape::NoiseSettings const&, double, double, double)",
+   "original": "  const double g = 0.5 + 0.5 * FractalFiniteOr(s.contrast, 1.0) * n;",
+   "mutated": "  const double g = 0.5 + 0.5 * FractalFiniteOr(s.contrast, -1.0) * n;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a scale or contrast that is not a number counts as 1",
+   "killed_by": "extra::Sq27OutscapeNoisePatternIsSeededScaledGradientNoise"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
+   "line": 57,
+   "function": "dino8::kernel::outscape::NoiseGrey(dino8::kernel::outscape::NoiseSettings const&, double, double, double)",
+   "original": "  return std::min(std::max(g, 0.0), 1.0);",
+   "mutated": "  return std::min(std::max(g, 0.0), -1.0);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the grey (scale 1.7, seed 0) equals the independent port at eight points",
+   "killed_by": "extra::Sq27OutscapeNoisePatternIsSeededScaledGradientNoise"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
+   "line": 57,
+   "function": "dino8::kernel::outscape::NoiseGrey(dino8::kernel::outscape::NoiseSettings const&, double, double, double)",
+   "original": "  return std::min(std::max(g, 0.0), 1.0);",
+   "mutated": "  return std::min(std::max(g, 1.0), 1.0);",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: the grey (scale 1.7, seed 0) equals the independent port at eight points",
+   "killed_by": "extra::Sq27OutscapeNoisePatternIsSeededScaledGradientNoise"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-float": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h :: dino8::kernel::outscape::NoiseGrey(dino8::kernel::outscape::NoiseSettings const&, double, double, double)": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 71.4,
+  "per_mutant_wall": 8.9,
+  "per_mutant_worker_mean": 8.9,
+  "build_mean": 8.8,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
+   "line": 53,
+   "function": "dino8::kernel::outscape::NoiseGrey(dino8::kernel::outscape::NoiseSettings const&, double, double, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "original": "  const double sc = FractalFiniteOr(s.scale, 1.0);",
+   "mutated": "  const double sc = FractalFiniteOr(s.scale, 2.0);",
+   "build_seconds": 9.86,
+   "killed_by": "extra::Sq27OutscapeNoisePatternIsSeededScaledGradientNoise",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a scale or contrast that is not a number counts as 1",
+   "test_seconds": 0.02,
+   "seconds": 9.97
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
+   "line": 53,
+   "function": "dino8::kernel::outscape::NoiseGrey(dino8::kernel::outscape::NoiseSettings const&, double, double, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "  const double sc = FractalFiniteOr(s.scale, 1.0);",
+   "mutated": "  const double sc = FractalFiniteOr(s.scale, -1.0);",
+   "build_seconds": 7.61,
+   "killed_by": "extra::Sq27OutscapeNoisePatternIsSeededScaledGradientNoise",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a scale or contrast that is not a number counts as 1",
+   "test_seconds": 0.02,
+   "seconds": 7.71
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
+   "line": 55,
+   "function": "dino8::kernel::outscape::NoiseGrey(dino8::kernel::outscape::NoiseSettings const&, double, double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double n = ImprovedNoise(x * sc + 17.0 * shift, y * sc + 31.0 * shift, z * sc + 5.0 * shift);",
+   "mutated": "  const double n = ImprovedNoise(x * sc + 17.0 * shift, y * sc + 31.0 * shift, z / sc + 5.0 * shift);",
+   "build_seconds": 7.86,
+   "killed_by": "extra::Sq27OutscapeNoisePatternIsSeededScaledGradientNoise",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the grey (scale 1.7, seed 0) equals the independent port at eight points",
+   "test_seconds": 0.02,
+   "seconds": 7.98
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
+   "line": 55,
+   "function": "dino8::kernel::outscape::NoiseGrey(dino8::kernel::outscape::NoiseSettings const&, double, double, double)",
+   "operator": "literal-float",
+   "desc": "17.0 -> 34.0",
+   "original": "  const double n = ImprovedNoise(x * sc + 17.0 * shift, y * sc + 31.0 * shift, z * sc + 5.0 * shift);",
+   "mutated": "  const double n = ImprovedNoise(x * sc + 34.0 * shift, y * sc + 31.0 * shift, z * sc + 5.0 * shift);",
+   "build_seconds": 7.08,
+   "killed_by": "extra::Sq27OutscapeNoisePatternIsSeededScaledGradientNoise",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the grey (scale 1.7, seed 3) equals the independent port at eight points",
+   "test_seconds": 0.01,
+   "seconds": 7.21
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
+   "line": 56,
+   "function": "dino8::kernel::outscape::NoiseGrey(dino8::kernel::outscape::NoiseSettings const&, double, double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double g = 0.5 + 0.5 * FractalFiniteOr(s.contrast, 1.0) * n;",
+   "mutated": "  const double g = 0.5 + 0.5 * FractalFiniteOr(s.contrast, 1.0) / n;",
+   "build_seconds": 8.73,
+   "killed_by": "extra::Sq27OutscapeNoisePatternIsSeededScaledGradientNoise",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the grey (scale 1.7, seed 0) equals the independent port at eight points",
+   "test_seconds": 0.03,
+   "seconds": 8.79
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
+   "line": 56,
+   "function": "dino8::kernel::outscape::NoiseGrey(dino8::kernel::outscape::NoiseSettings const&, double, double, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "  const double g = 0.5 + 0.5 * FractalFiniteOr(s.contrast, 1.0) * n;",
+   "mutated": "  const double g = 0.5 + 0.5 * FractalFiniteOr(s.contrast, -1.0) * n;",
+   "build_seconds": 9.29,
+   "killed_by": "extra::Sq27OutscapeNoisePatternIsSeededScaledGradientNoise",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a scale or contrast that is not a number counts as 1",
+   "test_seconds": 0.02,
+   "seconds": 9.48
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
+   "line": 57,
+   "function": "dino8::kernel::outscape::NoiseGrey(dino8::kernel::outscape::NoiseSettings const&, double, double, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "  return std::min(std::max(g, 0.0), 1.0);",
+   "mutated": "  return std::min(std::max(g, 0.0), -1.0);",
+   "build_seconds": 10.4,
+   "killed_by": "extra::Sq27OutscapeNoisePatternIsSeededScaledGradientNoise",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the grey (scale 1.7, seed 0) equals the independent port at eight points",
+   "test_seconds": 0.03,
+   "seconds": 10.56
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq27_tex.h",
+   "line": 57,
+   "function": "dino8::kernel::outscape::NoiseGrey(dino8::kernel::outscape::NoiseSettings const&, double, double, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  return std::min(std::max(g, 0.0), 1.0);",
+   "mutated": "  return std::min(std::max(g, 1.0), 1.0);",
+   "build_seconds": 9.66,
+   "killed_by": "extra::Sq27OutscapeNoisePatternIsSeededScaledGradientNoise",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the grey (scale 1.7, seed 0) equals the independent port at eight points",
+   "test_seconds": 0.02,
+   "seconds": 9.72
+  }
+ ]
+}
