@@ -1,0 +1,74 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "return heightPx > 0 ? PanoSize{2 * heightPx, heightPx} : PanoSize{};",
+  "new": "return heightPx > 0 ? PanoSize{3 * heightPx, heightPx} : PanoSize{};",
+  "why": "width three times the height",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: panorama size: height 1024 gives 2048 x 1024"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "return heightPx > 0 ? PanoSize{2 * heightPx, heightPx} : PanoSize{};",
+  "new": "return heightPx > 0 ? PanoSize{heightPx, 2 * heightPx} : PanoSize{};",
+  "why": "tall instead of wide",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: panorama size: height 1024 gives 2048 x 1024"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "return heightPx > 0 ? PanoSize{2 * heightPx, heightPx} : PanoSize{};",
+  "new": "return heightPx > 0 ? PanoSize{2 * heightPx, heightPx + 1} : PanoSize{};",
+  "why": "height off by one",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: panorama size: height 1024 gives 2048 x 1024"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "return heightPx > 0 ? PanoSize{2 * heightPx, heightPx} : PanoSize{};",
+  "new": "return heightPx > 1 ? PanoSize{2 * heightPx, heightPx} : PanoSize{};",
+  "why": "height 1 refused",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: panorama size: 1 -> 2 x 1 and 2160 -> 4320 x 2160"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "return heightPx > 0 ? PanoSize{2 * heightPx, heightPx} : PanoSize{};",
+  "new": "return heightPx < 0 ? PanoSize{2 * heightPx, heightPx} : PanoSize{};",
+  "why": "positive heights refused",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: panorama size: height 1024 gives 2048 x 1024"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "return heightPx > 0 ? PanoSize{2 * heightPx, heightPx} : PanoSize{};",
+  "new": "return PanoSize{2 * heightPx, heightPx};",
+  "why": "negative height accepted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: panorama size: a non-positive height is refused"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "return heightPx > 0 ? PanoSize{2 * heightPx, heightPx} : PanoSize{};",
+  "new": "return heightPx > 0 ? PanoSize{2 * heightPx, heightPx} : PanoSize{1, 1};",
+  "why": "refusal gives a pixel",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: panorama size: a non-positive height is refused"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+  "old": "return heightPx > 0 ? PanoSize{2 * heightPx, heightPx} : PanoSize{};",
+  "new": "return heightPx > 0 ? PanoSize{2 * heightPx + 1, heightPx} : PanoSize{};",
+  "why": "odd width",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: panorama size: height 1024 gives 2048 x 1024"
+ }
+]
