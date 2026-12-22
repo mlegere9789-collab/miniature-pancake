@@ -143,6 +143,7 @@ D8_EXTRA_TEST(Sq21OutscapeFogHaloIsBrightestAtTheSunAndFallsWithTheAngle) {
   const os::FogMedium back{0.02, 0.05, -0.5};
   Chk(os::FogHaloRadiance(back, 1000.0, 100.0, 180.0) > os::FogHaloRadiance(back, 1000.0, 100.0, 90.0) && os::FogHaloRadiance(back, 1000.0, 100.0, 90.0) > os::FogHaloRadiance(back, 1000.0, 100.0, 0.0), "backward scattering fog is brightest away from the sun");
   Chk(os::FogHaloRadiance({0.0, 0.05, 0.6}, 1000.0, 100.0, 0.0) == 0.0 && os::FogHaloRadiance(fog, 0.0, 100.0, 0.0) == 0.0 && os::FogHaloRadiance(fog, 1000.0, 0.0, 0.0) == 0.0 && os::FogHaloRadiance({0.02, 0.0, 0.6}, 1000.0, 100.0, 0.0) == 0.0, "no scattering, no sun, no path or no extinction gives 0");
+  Chk(os::FogHaloRadiance(fog, -1000.0, 100.0, 30.0) == 0.0 && os::FogHaloRadiance(fog, 1000.0, -100.0, 30.0) == 0.0, "a negative illuminance or path gives 0, not a negative radiance");
   Chk(Near(os::FogHaloRadiance(fog, 2000.0, 100.0, 30.0), 2.0 * os::FogHaloRadiance(fog, 1000.0, 100.0, 30.0), 1e-9), "the halo is proportional to the sun illuminance");
   Chk(os::FogHaloRadiance(fog, 1000.0, 10.0, 30.0) < os::FogHaloRadiance(fog, 1000.0, 100.0, 30.0) && Rel(os::FogHaloRadiance(fog, 1000.0, 10.0, 30.0), 0.02 * Hg(0.6, std::cos(30.0 * kPiT / 180.0)) * 1000.0 * (1.0 - std::exp(-0.5)) / 0.05, 1e-12), "a shorter path gives a dimmer halo by the transmittance integral");
 }

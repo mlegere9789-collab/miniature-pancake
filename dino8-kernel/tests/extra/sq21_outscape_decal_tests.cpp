@@ -161,7 +161,7 @@ D8_EXTRA_TEST(Sq21OutscapeDecalWrapsACylinderInsideItsProjectionBox) {
 // 1 x 0.5; with height 0.3 it is 0.6 x 0.3; a tall 100 x 300 image with width 1 is 1 x 3 and with height 1.5 it is 0.5 x 1.5; both given 2 and 0.25 stay 2 x 0.25 (the
 // user may distort); neither gives 1 x 0.5 for the 2:1 image and 1 x 3 for the tall one; a width that is not above 0 or not finite counts as not given
 // (-1 with height 0.3 is 0.6 x 0.3; NaN and infinity likewise); an image with a side below 1 pixel gives 0 x 0. The image size in pixels does not change the
-// result of one aspect (1000 x 500 is the same as 200 x 100).
+// result of one aspect (1000 x 500 is the same as 200 x 100); a one pixel wide or high image is a valid image (1 x 100 with width 1 is 1 x 100, 100 x 1 is 1 x 0.01).
 D8_EXTRA_TEST(Sq21OutscapeDecalSizeKeepsTheImageProportions) {
   struct Case { int iw, ih; double w, h, ew, eh; };
   const Case cases[] = {
@@ -170,6 +170,7 @@ D8_EXTRA_TEST(Sq21OutscapeDecalSizeKeepsTheImageProportions) {
       {200, 100, kInf, 0.3, 0.6, 0.3},   {200, 100, 1.0, kInf, 1.0, 0.5},   {200, 100, kNaN, kInf, 1.0, 0.5},   {200, 100, 0.0, 0.3, 0.6, 0.3},   {200, 100, 1.0, -2.0, 1.0, 0.5},   {200, 100, 1.0, 0.0, 1.0, 0.5},
       {1000, 500, 1.0, kNaN, 1.0, 0.5},  {300, 300, 0.8, kNaN, 0.8, 0.8},  {300, 300, kNaN, 0.8, 0.8, 0.8},   {0, 100, 1.0, kNaN, 0.0, 0.0},
       {100, 0, 1.0, 1.0, 0.0, 0.0},      {-5, 100, 1.0, kNaN, 0.0, 0.0},
+      {1, 100, 1.0, kNaN, 1.0, 100.0},   {100, 1, 1.0, kNaN, 1.0, 0.01},     {1, 1, 0.8, kNaN, 0.8, 0.8},       {1, 100, kNaN, 5.0, 0.05, 5.0},
   };
   for (const Case& c : cases) {
     const os::DecalSize s = os::DecalSizeFromImage(c.iw, c.ih, c.w, c.h);
