@@ -339,9 +339,11 @@ void AddMeshOps3() {
   }
   {
     NodeDef d; d.name = "Subdivision Surface"; d.nick = "SubdSurf"; d.category = kCat; d.subcategory = "Mesh";
-    d.description = "Catmull-Clark subdivision, Level times: every face gets a point at its centre, every edge a point (the average of its two ends and the two face centres next to it, or its midpoint on a boundary), and every old vertex moves to (Q + 2R + (n - 3) P) / n (Q the mean of the centres of its faces, R the mean of the midpoints of its edges, n its valence, P where it was; a boundary vertex with two boundary edges to (6 P + A + B) / 8). Each face of k corners becomes k quads: V' = V + E + F, E' = 2E + corners, F' = corners. Edges with no face are flagged. Level is limited to 0..4.";
+    d.description = "Catmull-Clark subdivision, Level times: every face gets a point at its centre, every edge a point (the average of its two ends and the two face centres next to it, or its midpoint on a boundary), and every old vertex moves to (Q + 2R + (n - 3) P) / n (Q the mean of the centres of its faces, R the mean of the midpoints of its edges, n its valence, P where it was; a boundary vertex with two boundary edges to (6 P + A + B) / 8). Each face of k corners becomes k quads: V' = V + E + F, E' = 2E + corners, F' = corners. Edges with no face are flagged. Level is limited to 0..4. "
+                    "Counts Before and Counts After report the topology change: the number of vertices, the number of edges and the number of faces (three whole numbers, in that order) of the mesh that was read and of the mesh that was made. "
+                    "A vertex that does not sit on exactly one ring of faces (a vertex on a non-manifold edge, or an open fan with other than two boundary edges, such as the pinch point of two quads that meet at a corner) is not moved by the vertex rule.";
     d.inputs = {In("Mesh", Kind::Mesh), In("Level", Kind::Integer, Access::Item, Value::Integer(1))};
-    d.outputs = {Out("Mesh", Kind::Mesh)};
+    d.outputs = {Out("Mesh", Kind::Mesh), Out("Counts Before", Kind::Integer), Out("Counts After", Kind::Integer)};
     d.eval = [](EvalContext& c) {
       const kernel::Mesh* m = MeshOf(c.In(0));
       if (!m) { c.Fail("Subdivision Surface needs a mesh"); return; }
@@ -350,6 +352,12 @@ void AddMeshOps3() {
       if (!PolygonRings(d0, rings, wire) || rings.empty()) { c.Fail("Subdivision Surface could not read the faces of the mesh"); return; }
       if (wire) { c.Fail("Subdivision Surface does not support edges with no face"); return; }
       std::vector<Point3d> v = d0.v;
+      auto topology = [](size_t points, const std::vector<std::vector<int>>& rs) {
+        std::set<std::pair<int, int>> edges;
+        for (const auto& ring : rs) for (size_t i = 0; i < ring.size(); ++i) { const int a = ring[i], b = ring[(i + 1) % ring.size()]; edges.insert({std::min(a, b), std::max(a, b)}); }
+        return std::vector<Value>{Value::Integer(static_cast<long long>(points)), Value::Integer(static_cast<long long>(edges.size())), Value::Integer(static_cast<long long>(rs.size()))};
+      };
+      const std::vector<Value> counts_before = topology(v.size(), rings);
       const int level = ClampInt(c.Int(1, 1), 0, 4);
       for (int s = 0; s < level; ++s) {
         const size_t nv = v.size(), nf = rings.size();
@@ -422,6 +430,8 @@ void AddMeshOps3() {
       for (const Point3d& p : v) mb.V(p.x, p.y, p.z);
       for (const auto& ring : rings) AddRingFace(mb, ring);
       c.Out(0, Value::MeshV(mb.Build()));
+      c.OutList(1, counts_before);
+      c.OutList(2, topology(v.size(), rings));
     };
     r.Add(d);
   }

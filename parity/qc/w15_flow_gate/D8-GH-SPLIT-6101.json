@@ -1,0 +1,392 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSq6.cpp:817-823,845-845"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq6.cpp"
+ ],
+ "commit": "be353c3b152eadd4b759285846b91e6134ad8ff7",
+ "seed": "1",
+ "executed_line_count": 7,
+ "candidate_mutants": 28,
+ "baseline": {
+  "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths": {
+   "seconds": 0.03,
+   "checks_ok": 123,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths"
+   ]
+  }
+ },
+ "mutants_tried": 11,
+ "killed": 10,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9091,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 822,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        if (seam > d0.min && seam < d0.max && !crv.raw().ChangeClosedCurveSeam(seam)) { c.Fail(\"Dash Pattern: the seam of the curve could not be moved\"); return; }",
+   "mutated": "        if (seam > d0.min && seam <= d0.max && !crv.raw().ChangeClosedCurveSeam(seam)) { c.Fail(\"Dash Pattern: the seam of the curve could not be moved\"); return; }",
+   "operator": "relational",
+   "desc": "< -> <="
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 817,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (c.Has(2)) {",
+   "mutated": "      if (c.Has(3)) {",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: Dash Pattern seam at a corner [solved]: dash 0 is 4,0;4,3 (got 0,0;3,0)",
+   "killed_by": "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 817,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (c.Has(2)) {",
+   "mutated": "      if (!(c.Has(2))) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Dash Pattern seam at a corner [solved]: dash 0 is 4,0;4,3 (got 0,0;3,0)",
+   "killed_by": "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 818,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        const double seam = c.Num(2, std::nan(\"\"));",
+   "mutated": "        const double seam = c.Num(1, std::nan(\"\"));",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Dash Pattern seam at a corner [solved]: 4 dashes",
+   "killed_by": "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 818,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        const double seam = c.Num(2, std::nan(\"\"));",
+   "mutated": "        const double seam = c.Num(-2, std::nan(\"\"));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Dash Pattern seam at a corner [solved]: 4 dashes",
+   "killed_by": "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 820,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        if (!crv.raw().IsClosed()) { c.Fail(\"Dash Pattern: a seam needs a closed curve\"); return; }",
+   "mutated": "        if (crv.raw().IsClosed()) { c.Fail(\"Dash Pattern: a seam needs a closed curve\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Dash Pattern seam at a corner [solved]: 4 dashes",
+   "killed_by": "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 821,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        if (!(seam >= d0.min && seam <= d0.max)) { c.Fail(\"Dash Pattern: the seam is outside the domain of the curve\"); return; }",
+   "mutated": "        if (!(seam >= d0.min && seam < d0.max)) { c.Fail(\"Dash Pattern: the seam is outside the domain of the curve\"); return; }",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: Dash Pattern seam at the end [solved]: 4 dashes",
+   "killed_by": "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 821,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        if (!(seam >= d0.min && seam <= d0.max)) { c.Fail(\"Dash Pattern: the seam is outside the domain of the curve\"); return; }",
+   "mutated": "        if (!(seam >= d0.min || seam <= d0.max)) { c.Fail(\"Dash Pattern: the seam is outside the domain of the curve\"); return; }",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: a seam of [-0.5] is flagged, no dashes",
+   "killed_by": "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 822,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        if (seam > d0.min && seam < d0.max && !crv.raw().ChangeClosedCurveSeam(seam)) { c.Fail(\"Dash Pattern: the seam of the curve could not be moved\"); return; }",
+   "mutated": "        if (seam > d0.min && seam < d0.max && crv.raw().ChangeClosedCurveSeam(seam)) { c.Fail(\"Dash Pattern: the seam of the curve could not be moved\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Dash Pattern seam at a corner [solved]: 4 dashes",
+   "killed_by": "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 845,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (c.count > 1) c.path.push_back(c.index);",
+   "mutated": "      if (c.count >= 1) c.path.push_back(c.index);",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: Dash Pattern seam at a corner [solved]: one curve keeps its dashes in branch {0} ({0;0}[Curve,)",
+   "killed_by": "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 845,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (c.count > 1) c.path.push_back(c.index);",
+   "mutated": "      if (c.count > -1) c.path.push_back(c.index);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Dash Pattern seam at a corner [solved]: one curve keeps its dashes in branch {0} ({0;0}[Curve,)",
+   "killed_by": "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq6.cpp :: dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 10,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 235.2,
+  "per_mutant_wall": 21.4,
+  "per_mutant_worker_mean": 21.4,
+  "build_mean": 21.3,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": false,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 817,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "      if (c.Has(2)) {",
+   "mutated": "      if (c.Has(3)) {",
+   "build_seconds": 4.49,
+   "killed_by": "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Dash Pattern seam at a corner [solved]: dash 0 is 4,0;4,3 (got 0,0;3,0)",
+   "test_seconds": 0.04,
+   "seconds": 4.59
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 817,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (c.Has(2)) {",
+   "mutated": "      if (!(c.Has(2))) {",
+   "build_seconds": 3.82,
+   "killed_by": "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Dash Pattern seam at a corner [solved]: dash 0 is 4,0;4,3 (got 0,0;3,0)",
+   "test_seconds": 0.03,
+   "seconds": 3.89
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 818,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "        const double seam = c.Num(2, std::nan(\"\"));",
+   "mutated": "        const double seam = c.Num(1, std::nan(\"\"));",
+   "build_seconds": 4.55,
+   "killed_by": "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Dash Pattern seam at a corner [solved]: 4 dashes",
+   "test_seconds": 0.03,
+   "seconds": 4.61
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 818,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "        const double seam = c.Num(2, std::nan(\"\"));",
+   "mutated": "        const double seam = c.Num(-2, std::nan(\"\"));",
+   "build_seconds": 32.65,
+   "killed_by": "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Dash Pattern seam at a corner [solved]: 4 dashes",
+   "test_seconds": 0.03,
+   "seconds": 32.7
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 820,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "        if (!crv.raw().IsClosed()) { c.Fail(\"Dash Pattern: a seam needs a closed curve\"); return; }",
+   "mutated": "        if (crv.raw().IsClosed()) { c.Fail(\"Dash Pattern: a seam needs a closed curve\"); return; }",
+   "build_seconds": 31.39,
+   "killed_by": "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Dash Pattern seam at a corner [solved]: 4 dashes",
+   "test_seconds": 0.02,
+   "seconds": 31.45
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 821,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "original": "        if (!(seam >= d0.min && seam <= d0.max)) { c.Fail(\"Dash Pattern: the seam is outside the domain of the curve\"); return; }",
+   "mutated": "        if (!(seam >= d0.min && seam < d0.max)) { c.Fail(\"Dash Pattern: the seam is outside the domain of the curve\"); return; }",
+   "build_seconds": 29.69,
+   "killed_by": "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Dash Pattern seam at the end [solved]: 4 dashes",
+   "test_seconds": 0.03,
+   "seconds": 29.76
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 821,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "        if (!(seam >= d0.min && seam <= d0.max)) { c.Fail(\"Dash Pattern: the seam is outside the domain of the curve\"); return; }",
+   "mutated": "        if (!(seam >= d0.min || seam <= d0.max)) { c.Fail(\"Dash Pattern: the seam is outside the domain of the curve\"); return; }",
+   "build_seconds": 28.33,
+   "killed_by": "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a seam of [-0.5] is flagged, no dashes",
+   "test_seconds": 0.03,
+   "seconds": 28.39
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 822,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "        if (seam > d0.min && seam < d0.max && !crv.raw().ChangeClosedCurveSeam(seam)) { c.Fail(\"Dash Pattern: the seam of the curve could not be moved\"); return; }",
+   "mutated": "        if (seam > d0.min && seam < d0.max && crv.raw().ChangeClosedCurveSeam(seam)) { c.Fail(\"Dash Pattern: the seam of the curve could not be moved\"); return; }",
+   "build_seconds": 26.73,
+   "killed_by": "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Dash Pattern seam at a corner [solved]: 4 dashes",
+   "test_seconds": 0.02,
+   "seconds": 26.79
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 822,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "        if (seam > d0.min && seam < d0.max && !crv.raw().ChangeClosedCurveSeam(seam)) { c.Fail(\"Dash Pattern: the seam of the curve could not be moved\"); return; }",
+   "mutated": "        if (seam > d0.min && seam <= d0.max && !crv.raw().ChangeClosedCurveSeam(seam)) { c.Fail(\"Dash Pattern: the seam of the curve could not be moved\"); return; }",
+   "build_seconds": 23.33,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 23.38
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 845,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "      if (c.count > 1) c.path.push_back(c.index);",
+   "mutated": "      if (c.count >= 1) c.path.push_back(c.index);",
+   "build_seconds": 23.76,
+   "killed_by": "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Dash Pattern seam at a corner [solved]: one curve keeps its dashes in branch {0} ({0;0}[Curve,)",
+   "test_seconds": 0.02,
+   "seconds": 23.82
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 845,
+   "function": "dino8::flow::(anonymous namespace)::AddGeometryExtras()::{lambda(dino8::flow::EvalContext&)#2}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      if (c.count > 1) c.path.push_back(c.index);",
+   "mutated": "      if (c.count > -1) c.path.push_back(c.index);",
+   "build_seconds": 25.71,
+   "killed_by": "extra::Sq21FlowDashPatternSeamSeveralCurvesAndPaths",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Dash Pattern seam at a corner [solved]: one curve keeps its dashes in branch {0} ({0;0}[Curve,)",
+   "test_seconds": 0.02,
+   "seconds": 25.76
+  }
+ ]
+}

@@ -797,8 +797,10 @@ void AddGeometryExtras() {
   {
     NodeDef d; d.name = "Dash Pattern"; d.nick = "Dash"; d.category = "Curve"; d.subcategory = "Division";
     d.description = "Cuts a curve into dashes along its length. Pattern lists the lengths dash, gap, dash, gap, ... and repeats; a pattern with an odd count repeats twice over, "
-                    "so [2] means dash 2, gap 2. The last dash is cut off where the curve ends. A negative length, a pattern whose dashes all have length 0, or more than 20000 dashes is flagged.";
-    d.inputs = {In("Curve", Kind::Curve), In("Pattern", Kind::Number, Access::List)};
+                    "so [2] means dash 2, gap 2. The last dash is cut off where the curve ends. A negative length, a pattern whose dashes all have length 0, or more than 20000 dashes is flagged. "
+                    "Seam is a curve parameter of a closed curve where the pattern starts (the first dash begins there and the last is cut off where the curve comes back to it); empty means the curve's own start, and a seam on an open curve or outside the curve's domain is flagged. "
+                    "Several curves in one list are dashed one after the other, each with its own branch: the dashes of the k-th curve of a branch go to the sub-branch {branch; k}, while a branch that holds a single curve keeps its dashes in that branch itself.";
+    d.inputs = {In("Curve", Kind::Curve), In("Pattern", Kind::Number, Access::List), In("Seam", Kind::Number, Access::Item, Value::Null(), true)};
     d.outputs = {Out("Dashes", Kind::Curve)};
     d.eval = [](EvalContext& c) {
       if (!c.In(0).curve) { c.Fail("Dash Pattern needs a curve"); return; }
@@ -811,7 +813,14 @@ void AddGeometryExtras() {
         if (i % 2 == 0 || pat.size() % 2 == 1) dash_sum += pat[i];
       }
       if (!(dash_sum > 0)) { c.Fail("Dash Pattern: every dash of the pattern has length 0"); return; }
-      const kernel::NurbsCurve& crv = *c.In(0).curve;
+      kernel::NurbsCurve crv = *c.In(0).curve;
+      if (c.Has(2)) {
+        const double seam = c.Num(2, std::nan(""));
+        const kernel::Interval d0 = crv.Domain();
+        if (!crv.raw().IsClosed()) { c.Fail("Dash Pattern: a seam needs a closed curve"); return; }
+        if (!(seam >= d0.min && seam <= d0.max)) { c.Fail("Dash Pattern: the seam is outside the domain of the curve"); return; }
+        if (seam > d0.min && seam < d0.max && !crv.raw().ChangeClosedCurveSeam(seam)) { c.Fail("Dash Pattern: the seam of the curve could not be moved"); return; }
+      }
       const double total = crv.LengthToTolerance(1e-12);
       if (!(total > 0) || !std::isfinite(total)) { c.Fail("Dash Pattern: the curve has no length"); return; }
       const kernel::Interval dm = crv.Domain();
@@ -833,6 +842,7 @@ void AddGeometryExtras() {
         }
         pos += len;
       }
+      if (c.count > 1) c.path.push_back(c.index);
       c.OutList(0, dashes);
     };
     r.Add(d);

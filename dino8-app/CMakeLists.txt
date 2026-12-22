@@ -384,6 +384,7 @@ set(DINO8_SOURCES
   src/flow/FlowNodesSq13More.cpp
   src/flow/FlowNodesSq15Flow.cpp
   src/flow/FlowNodesSq17Flow.cpp
+  src/flow/FlowNodesSq21Flow.cpp
   src/flow/FlowEditor.cpp
   src/flow/FlowPreview.cpp
   src/plugins/PluginManager.cpp

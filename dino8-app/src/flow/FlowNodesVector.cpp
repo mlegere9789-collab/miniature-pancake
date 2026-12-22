@@ -115,11 +115,16 @@ void AddVector() {
   }
   {
     NodeDef d; d.name = "Plane Normal"; d.nick = "PlN"; d.category = "Vector"; d.subcategory = "Plane";
-    d.description = "A plane from an origin and a normal.";
+    d.description = "A plane from an origin and a normal: the plane passes through Origin and its normal is the unit vector of Normal, whatever the length of Normal. Its X and Y axes are unit vectors at right angles to each other and to the normal, "
+                    "with X crossed with Y equal to the normal; which way round they lie in the plane is not fixed. A zero Normal (no longer than 1e-12) and an input of the wrong kind have no plane and are flagged.";
     d.inputs = {In("Origin", Kind::Point, Access::Item, Value::Point(Point3d(0, 0, 0))), In("Normal", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 0, 1)))};
     d.outputs = {Out("Plane", Kind::Plane)};
     d.eval = [](EvalContext& c) {
-      ON_Plane pl(c.Pt(0), c.Vec(1, Vector3d(0, 0, 1)));
+      Point3d org;
+      Vector3d nrm;
+      if (!c.In(0).AsPoint(org) || !c.In(1).AsVector(nrm)) { c.Fail("Origin must be a point and Normal a vector"); return; }
+      if (!(nrm.Length() > 1e-12)) { c.Fail("The normal must not be the zero vector"); return; }
+      ON_Plane pl(org, nrm);
       c.Out(0, Value::PlaneV(Plane::FromON(pl)));
     };
     r.Add(d);
@@ -174,7 +179,13 @@ void AddTransform() {
     NodeDef d; d.name = "Scale"; d.nick = "Scale"; d.category = "Transform"; d.subcategory = "Euclidean";
     d.inputs = {In("Geometry", Kind::Any), In("Center", Kind::Point, Access::Item, Value::Point(Point3d(0, 0, 0))), In("Factor", Kind::Number, Access::Item, Value::Number(2))};
     d.outputs = {Out("Geometry", Kind::Any)};
-    d.eval = [](EvalContext& c) { c.Out(0, c.In(0).Transformed(ScaleXform(c.Pt(1), c.Num(2)))); };
+    d.description = "Scales geometry (points, vectors, curves, surfaces, breps and meshes) uniformly about Center by Factor: a point p goes to Center + Factor x (p - Center), so every distance, curve length, area and volume is multiplied by |Factor|, "
+                    "|Factor| squared and |Factor| cubed. A negative Factor also turns the geometry round Center (a point reflection). A vector is scaled but not moved. A Factor of 0 or one that is not a finite number is flagged and gives no output.";
+    d.eval = [](EvalContext& c) {
+      const double f = c.Num(2, 2);
+      if (!std::isfinite(f) || f == 0) { c.Fail("The factor must be a finite number other than 0"); return; }
+      c.Out(0, c.In(0).Transformed(ScaleXform(c.Pt(1), f)));
+    };
     r.Add(d);
   }
   {

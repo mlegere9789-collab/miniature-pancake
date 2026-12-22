@@ -1,0 +1,5 @@
+{"row": "D8-GH-VECTOR-0049", "file": "dino8-app/src/flow/FlowNodesVector.cpp", "note": "zero limit raised", "result": "killed", "killed_by": "extra::Sq21FlowPlaneNormalGivesUnitNormalAndOrthonormalAxes"}
+{"row": "D8-GH-VECTOR-0049", "file": "dino8-app/src/flow/FlowNodesVector.cpp", "note": "zero limit inclusive", "result": "killed", "killed_by": "extra::Sq21FlowPlaneNormalGivesUnitNormalAndOrthonormalAxes"}
+{"row": "D8-GH-VECTOR-0049", "file": "dino8-app/src/flow/FlowNodesVector.cpp", "note": "origin shifted", "result": "killed", "killed_by": "extra::Sq21FlowPlaneNormalGivesUnitNormalAndOrthonormalAxes"}
+{"row": "D8-GH-VECTOR-0049", "file": "dino8-app/src/flow/FlowNodesVector.cpp", "note": "normal tilted", "result": "killed", "killed_by": "extra::Sq21FlowPlaneNormalGivesUnitNormalAndOrthonormalAxes"}
+{"row": "D8-GH-VECTOR-0049", "file": "dino8-app/src/flow/FlowNodesVector.cpp", "note": "default normal X", "result": "killed", "killed_by": "extra::Sq21FlowPlaneNormalGivesUnitNormalAndOrthonormalAxes"}

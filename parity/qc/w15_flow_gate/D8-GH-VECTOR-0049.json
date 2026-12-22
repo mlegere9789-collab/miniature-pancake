@@ -1,0 +1,255 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq21FlowPlaneNormalGivesUnitNormalAndOrthonormalAxes"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesVector.cpp:117-130"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesVector.cpp"
+ ],
+ "commit": "35792fc44f4423a7289a0227470b83b30dcb6fdf",
+ "seed": "1",
+ "executed_line_count": 6,
+ "candidate_mutants": 14,
+ "baseline": {
+  "extra::Sq21FlowPlaneNormalGivesUnitNormalAndOrthonormalAxes": {
+   "seconds": 0.02,
+   "checks_ok": 90,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21FlowPlaneNormalGivesUnitNormalAndOrthonormalAxes"
+   ]
+  }
+ },
+ "mutants_tried": 6,
+ "killed": 6,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 125,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).AsPoint(org) || !c.In(1).AsVector(nrm)) { c.Fail(\"Origin must be a point and Normal a vector\"); return; }",
+   "mutated": "      if (!c.In(0).AsPoint(org) || !c.In(0).AsVector(nrm)) { c.Fail(\"Origin must be a point and Normal a vector\"); return; }",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane Normal up [solved]: the normal is the unit vector of Normal",
+   "killed_by": "extra::Sq21FlowPlaneNormalGivesUnitNormalAndOrthonormalAxes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 125,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).AsPoint(org) || !c.In(1).AsVector(nrm)) { c.Fail(\"Origin must be a point and Normal a vector\"); return; }",
+   "mutated": "      if (!c.In(0).AsPoint(org) || !c.In(-1).AsVector(nrm)) { c.Fail(\"Origin must be a point and Normal a vector\"); return; }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane Normal up [solved]: a plane comes out",
+   "killed_by": "extra::Sq21FlowPlaneNormalGivesUnitNormalAndOrthonormalAxes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 126,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!(nrm.Length() > 1e-12)) { c.Fail(\"The normal must not be the zero vector\"); return; }",
+   "mutated": "      if (!(nrm.Length() < 1e-12)) { c.Fail(\"The normal must not be the zero vector\"); return; }",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane Normal up [solved]: a plane comes out",
+   "killed_by": "extra::Sq21FlowPlaneNormalGivesUnitNormalAndOrthonormalAxes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 126,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!(nrm.Length() > 1e-12)) { c.Fail(\"The normal must not be the zero vector\"); return; }",
+   "mutated": "      if (!(nrm.Length() > 1e-9)) { c.Fail(\"The normal must not be the zero vector\"); return; }",
+   "operator": "literal-tolerance",
+   "desc": "1e-12 -> 1e-9",
+   "tag": "check",
+   "first_failing_check": "FAILED: a normal of length 2e-12 gives a plane",
+   "killed_by": "extra::Sq21FlowPlaneNormalGivesUnitNormalAndOrthonormalAxes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 128,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::PlaneV(Plane::FromON(pl)));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane Normal up [solved]: a plane comes out",
+   "killed_by": "extra::Sq21FlowPlaneNormalGivesUnitNormalAndOrthonormalAxes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 128,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::PlaneV(Plane::FromON(pl)));",
+   "mutated": "      c.Out(1, Value::PlaneV(Plane::FromON(pl)));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane Normal up [solved]: a plane comes out",
+   "killed_by": "extra::Sq21FlowPlaneNormalGivesUnitNormalAndOrthonormalAxes"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-tolerance": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesVector.cpp :: dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 75.9,
+  "per_mutant_wall": 12.7,
+  "per_mutant_worker_mean": 12.7,
+  "build_mean": 12.6,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 125,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      if (!c.In(0).AsPoint(org) || !c.In(1).AsVector(nrm)) { c.Fail(\"Origin must be a point and Normal a vector\"); return; }",
+   "mutated": "      if (!c.In(0).AsPoint(org) || !c.In(0).AsVector(nrm)) { c.Fail(\"Origin must be a point and Normal a vector\"); return; }",
+   "build_seconds": 10.39,
+   "killed_by": "extra::Sq21FlowPlaneNormalGivesUnitNormalAndOrthonormalAxes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane Normal up [solved]: the normal is the unit vector of Normal",
+   "test_seconds": 0.03,
+   "seconds": 10.45
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 125,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      if (!c.In(0).AsPoint(org) || !c.In(1).AsVector(nrm)) { c.Fail(\"Origin must be a point and Normal a vector\"); return; }",
+   "mutated": "      if (!c.In(0).AsPoint(org) || !c.In(-1).AsVector(nrm)) { c.Fail(\"Origin must be a point and Normal a vector\"); return; }",
+   "build_seconds": 12.4,
+   "killed_by": "extra::Sq21FlowPlaneNormalGivesUnitNormalAndOrthonormalAxes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane Normal up [solved]: a plane comes out",
+   "test_seconds": 0.03,
+   "seconds": 12.46
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 126,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "      if (!(nrm.Length() > 1e-12)) { c.Fail(\"The normal must not be the zero vector\"); return; }",
+   "mutated": "      if (!(nrm.Length() < 1e-12)) { c.Fail(\"The normal must not be the zero vector\"); return; }",
+   "build_seconds": 11.47,
+   "killed_by": "extra::Sq21FlowPlaneNormalGivesUnitNormalAndOrthonormalAxes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane Normal up [solved]: a plane comes out",
+   "test_seconds": 0.02,
+   "seconds": 11.51
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 126,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-tolerance",
+   "desc": "1e-12 -> 1e-9",
+   "original": "      if (!(nrm.Length() > 1e-12)) { c.Fail(\"The normal must not be the zero vector\"); return; }",
+   "mutated": "      if (!(nrm.Length() > 1e-9)) { c.Fail(\"The normal must not be the zero vector\"); return; }",
+   "build_seconds": 14.52,
+   "killed_by": "extra::Sq21FlowPlaneNormalGivesUnitNormalAndOrthonormalAxes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a normal of length 2e-12 gives a plane",
+   "test_seconds": 0.03,
+   "seconds": 14.56
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 128,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::PlaneV(Plane::FromON(pl)));",
+   "mutated": "      ;",
+   "build_seconds": 13.01,
+   "killed_by": "extra::Sq21FlowPlaneNormalGivesUnitNormalAndOrthonormalAxes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane Normal up [solved]: a plane comes out",
+   "test_seconds": 0.02,
+   "seconds": 13.07
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesVector.cpp",
+   "line": 128,
+   "function": "dino8::flow::(anonymous namespace)::AddVector()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::PlaneV(Plane::FromON(pl)));",
+   "mutated": "      c.Out(1, Value::PlaneV(Plane::FromON(pl)));",
+   "build_seconds": 13.81,
+   "killed_by": "extra::Sq21FlowPlaneNormalGivesUnitNormalAndOrthonormalAxes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Plane Normal up [solved]: a plane comes out",
+   "test_seconds": 0.03,
+   "seconds": 13.86
+  }
+ ]
+}

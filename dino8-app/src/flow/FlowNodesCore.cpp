@@ -191,6 +191,9 @@ void AddSets() {
   Registry& r = Registry::Get();
   {
     NodeDef d; d.name = "List Item"; d.nick = "Item"; d.category = "Sets"; d.subcategory = "List";
+    d.description = "The item at position Index of a list (counting from 0). An Index that is not a whole number is rounded to the nearest whole number (halves away from zero). With Wrap on (the default) the index wraps round the list: "
+                    "-1 is the last item, the length of the list is the first item again (index modulo the length, never negative). With Wrap off an Index outside 0 to length - 1 gives no item and a warning. An empty list gives no item. "
+                    "A list of indices gives the matching list of items, in order.";
     d.inputs = {In("List", Kind::Any, Access::List), In("Index", Kind::Integer, Access::Item, Value::Integer(0)), In("Wrap", Kind::Boolean, Access::Item, Value::Boolean(true))};
     d.outputs = {Out("Item", Kind::Any)};
     d.eval = [](EvalContext& c) {
@@ -198,16 +201,24 @@ void AddSets() {
       if (l.empty()) return;
       int i = c.Int(1);
       const bool wrap = c.Bool(2, true);
-      if (wrap) { i %= static_cast<int>(l.size()); if (i < 0) i += static_cast<int>(l.size()); } else { i = std::clamp(i, 0, static_cast<int>(l.size()) - 1); }
+      if (wrap) { i %= static_cast<int>(l.size()); if (i < 0) i += static_cast<int>(l.size()); }
+      else if (i < 0 || i >= static_cast<int>(l.size())) { c.Warn("The index is outside the list"); return; }
       c.Out(0, l[static_cast<size_t>(i)]);
     };
     r.Add(d);
   }
   {
     NodeDef d; d.name = "List Length"; d.nick = "Len"; d.category = "Sets"; d.subcategory = "List";
-    d.inputs = {In("List", Kind::Any, Access::List)};
+    d.description = "The number of items in a list. Every item counts, whatever its kind and also when it repeats an earlier one. A tree gives one length per branch, at the path of that branch, in the order of its branches; "
+                    "a plain list is the single branch {0}, and nothing wired in gives the single length 0.";
+    d.inputs = {In("List", Kind::Any, Access::Tree)};
     d.outputs = {Out("Length", Kind::Integer)};
-    d.eval = [](EvalContext& c) { c.Out(0, Value::Integer(static_cast<long long>(c.List(0).size()))); };
+    d.eval = [](EvalContext& c) {
+      const Tree* t = c.TreeIn(0);
+      if (!t || t->branches.empty()) { c.Out(0, Value::Integer(0)); return; }
+      c.outputs.resize(1);
+      for (const Branch& b : t->branches) c.outputs[0].push_back({b.path, Value::Integer(static_cast<long long>(b.items.size()))});
+    };
     r.Add(d);
   }
   {

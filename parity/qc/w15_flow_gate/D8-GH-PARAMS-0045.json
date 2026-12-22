@@ -1,0 +1,443 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq21FlowColourSwatchHoldsItsColourExactly"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowGraph.cpp:543-546,744-748,795-799"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowGraph.cpp"
+ ],
+ "commit": "35792fc44f4423a7289a0227470b83b30dcb6fdf",
+ "seed": "1",
+ "executed_line_count": 13,
+ "candidate_mutants": 36,
+ "baseline": {
+  "extra::Sq21FlowColourSwatchHoldsItsColourExactly": {
+   "seconds": 0.03,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21FlowColourSwatchHoldsItsColourExactly"
+   ]
+  }
+ },
+ "mutants_tried": 13,
+ "killed": 7,
+ "survived": 6,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 2,
+ "kill_rate": 0.5385,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 545,
+   "function": "dino8::flow::Graph::Evaluate(dino8::flow::Node&, dino8::app::Document*)",
+   "original": "    n.dirty = false;",
+   "mutated": "    n.dirty = true;",
+   "operator": "bool-literal",
+   "desc": "false -> true"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 545,
+   "function": "dino8::flow::Graph::Evaluate(dino8::flow::Node&, dino8::app::Document*)",
+   "original": "    n.dirty = false;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 748,
+   "function": "dino8::flow::Graph::ToJson[abi:cxx11](std::vector<unsigned int, std::allocator<unsigned int> > const*) const",
+   "original": "    for (size_t i = 0; i < n->gene_values.size(); ++i) os << (i ? \",\" : \"\") << JNum(n->gene_values[i]);",
+   "mutated": "    for (size_t i = 1; i < n->gene_values.size(); ++i) os << (i ? \",\" : \"\") << JNum(n->gene_values[i]);",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 795,
+   "function": "dino8::flow::Graph::FromJson(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, bool, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*)",
+   "original": "    n->toggle = jn[\"toggle\"].type == json::Value::Type::Bool && jn[\"toggle\"].boolean;",
+   "mutated": "    n->toggle = jn[\"toggle\"].type != json::Value::Type::Bool && jn[\"toggle\"].boolean;",
+   "operator": "relational",
+   "desc": "== -> !="
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 795,
+   "function": "dino8::flow::Graph::FromJson(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, bool, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*)",
+   "original": "    n->toggle = jn[\"toggle\"].type == json::Value::Type::Bool && jn[\"toggle\"].boolean;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 796,
+   "function": "dino8::flow::Graph::FromJson(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, bool, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*)",
+   "original": "    n->text = jn[\"text\"].AsString();",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 543,
+   "function": "dino8::flow::Graph::Evaluate(dino8::flow::Node&, dino8::app::Document*)",
+   "original": "  if (n.def->special == NodeDef::Special::Colour) {",
+   "mutated": "  if (!(n.def->special == NodeDef::Special::Colour)) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: the default swatch is the opaque orange (0.86, 0.42, 0.18, 1)",
+   "killed_by": "extra::Sq21FlowColourSwatchHoldsItsColourExactly"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 543,
+   "function": "dino8::flow::Graph::Evaluate(dino8::flow::Node&, dino8::app::Document*)",
+   "original": "  if (n.def->special == NodeDef::Special::Colour) {",
+   "mutated": "  if (n.def->special != NodeDef::Special::Colour) {",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: the default swatch is the opaque orange (0.86, 0.42, 0.18, 1)",
+   "killed_by": "extra::Sq21FlowColourSwatchHoldsItsColourExactly"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 544,
+   "function": "dino8::flow::Graph::Evaluate(dino8::flow::Node&, dino8::app::Document*)",
+   "original": "    n.outputs[0].data = Tree::Single(Value::ColourV(n.colour));",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: the default swatch is the opaque orange (0.86, 0.42, 0.18, 1)",
+   "killed_by": "extra::Sq21FlowColourSwatchHoldsItsColourExactly"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 544,
+   "function": "dino8::flow::Graph::Evaluate(dino8::flow::Node&, dino8::app::Document*)",
+   "original": "    n.outputs[0].data = Tree::Single(Value::ColourV(n.colour));",
+   "mutated": "    n.outputs[1].data = Tree::Single(Value::ColourV(n.colour));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: the default swatch is the opaque orange (0.86, 0.42, 0.18, 1)",
+   "killed_by": "extra::Sq21FlowColourSwatchHoldsItsColourExactly"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 748,
+   "function": "dino8::flow::Graph::ToJson[abi:cxx11](std::vector<unsigned int, std::allocator<unsigned int> > const*) const",
+   "original": "    for (size_t i = 0; i < n->gene_values.size(); ++i) os << (i ? \",\" : \"\") << JNum(n->gene_values[i]);",
+   "mutated": "    for (size_t i = 0; i <= n->gene_values.size(); ++i) os << (i ? \",\" : \"\") << JNum(n->gene_values[i]);",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq21FlowColourSwatchHoldsItsColourExactly"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 798,
+   "function": "dino8::flow::Graph::FromJson(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, bool, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*)",
+   "original": "    if (jc.IsArray() && jc.Size() >= 3) n->colour = Colour{static_cast<float>(jc[0].number), static_cast<float>(jc[1].number), static_cast<float>(jc[2].number), jc.Size() >= 4 ? static_cast<float>(jc[3].number) : 1.f};",
+   "mutated": "    if (jc.IsArray() && jc.Size() >= 3) n->colour = Colour{static_cast<float>(jc[0].number), static_cast<float>(jc[1].number), static_cast<float>(jc[2].number), jc.Size() >= 3 ? static_cast<float>(jc[3].number) : 1.f};",
+   "operator": "literal-int",
+   "desc": "4 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: and gives the opaque colour (0.25, 0.5, 0.75, 1)",
+   "killed_by": "extra::Sq21FlowColourSwatchHoldsItsColourExactly"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 798,
+   "function": "dino8::flow::Graph::FromJson(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, bool, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*)",
+   "original": "    if (jc.IsArray() && jc.Size() >= 3) n->colour = Colour{static_cast<float>(jc[0].number), static_cast<float>(jc[1].number), static_cast<float>(jc[2].number), jc.Size() >= 4 ? static_cast<float>(jc[3].number) : 1.f};",
+   "mutated": "    if (jc.IsArray() && jc.Size() >= -3) n->colour = Colour{static_cast<float>(jc[0].number), static_cast<float>(jc[1].number), static_cast<float>(jc[2].number), jc.Size() >= 4 ? static_cast<float>(jc[3].number) : 1.f};",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour Swatch [0.123456701636, 0.76543211937, 0.333333343267, 0.25] [after save and reload]: the output is exactly the swatch colour (got [0.860000014305, 0.419999986887, 0.180000007153, 1])",
+   "killed_by": "extra::Sq21FlowColourSwatchHoldsItsColourExactly"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 3,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowGraph.cpp :: dino8::flow::Graph::Evaluate(dino8::flow::Node&, dino8::app::Document*)": {
+   "killed": 4,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowGraph.cpp :: dino8::flow::Graph::ToJson[abi:cxx11](std::vector<unsigned int, std::allocator<unsigned int> > const*) const": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowGraph.cpp :: dino8::flow::Graph::FromJson(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, bool, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*)": {
+   "killed": 2,
+   "survived": 3,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 291.0,
+  "per_mutant_wall": 22.4,
+  "per_mutant_worker_mean": 22.4,
+  "build_mean": 22.3,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 543,
+   "function": "dino8::flow::Graph::Evaluate(dino8::flow::Node&, dino8::app::Document*)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (n.def->special == NodeDef::Special::Colour) {",
+   "mutated": "  if (!(n.def->special == NodeDef::Special::Colour)) {",
+   "build_seconds": 20.47,
+   "killed_by": "extra::Sq21FlowColourSwatchHoldsItsColourExactly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the default swatch is the opaque orange (0.86, 0.42, 0.18, 1)",
+   "test_seconds": 0.04,
+   "seconds": 20.55
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 543,
+   "function": "dino8::flow::Graph::Evaluate(dino8::flow::Node&, dino8::app::Document*)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (n.def->special == NodeDef::Special::Colour) {",
+   "mutated": "  if (n.def->special != NodeDef::Special::Colour) {",
+   "build_seconds": 23.32,
+   "killed_by": "extra::Sq21FlowColourSwatchHoldsItsColourExactly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the default swatch is the opaque orange (0.86, 0.42, 0.18, 1)",
+   "test_seconds": 0.04,
+   "seconds": 23.4
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 544,
+   "function": "dino8::flow::Graph::Evaluate(dino8::flow::Node&, dino8::app::Document*)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    n.outputs[0].data = Tree::Single(Value::ColourV(n.colour));",
+   "mutated": "    ;",
+   "build_seconds": 24.61,
+   "killed_by": "extra::Sq21FlowColourSwatchHoldsItsColourExactly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the default swatch is the opaque orange (0.86, 0.42, 0.18, 1)",
+   "test_seconds": 0.02,
+   "seconds": 24.66
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 544,
+   "function": "dino8::flow::Graph::Evaluate(dino8::flow::Node&, dino8::app::Document*)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    n.outputs[0].data = Tree::Single(Value::ColourV(n.colour));",
+   "mutated": "    n.outputs[1].data = Tree::Single(Value::ColourV(n.colour));",
+   "build_seconds": 23.13,
+   "killed_by": "extra::Sq21FlowColourSwatchHoldsItsColourExactly",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: the default swatch is the opaque orange (0.86, 0.42, 0.18, 1)",
+   "test_seconds": 0.02,
+   "seconds": 23.18
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 545,
+   "function": "dino8::flow::Graph::Evaluate(dino8::flow::Node&, dino8::app::Document*)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    n.dirty = false;",
+   "mutated": "    n.dirty = true;",
+   "build_seconds": 19.88,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 19.93
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 545,
+   "function": "dino8::flow::Graph::Evaluate(dino8::flow::Node&, dino8::app::Document*)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    n.dirty = false;",
+   "mutated": "    ;",
+   "build_seconds": 20.49,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.05,
+   "seconds": 20.62
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 748,
+   "function": "dino8::flow::Graph::ToJson[abi:cxx11](std::vector<unsigned int, std::allocator<unsigned int> > const*) const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "    for (size_t i = 0; i < n->gene_values.size(); ++i) os << (i ? \",\" : \"\") << JNum(n->gene_values[i]);",
+   "mutated": "    for (size_t i = 0; i <= n->gene_values.size(); ++i) os << (i ? \",\" : \"\") << JNum(n->gene_values[i]);",
+   "build_seconds": 23.09,
+   "killed_by": "extra::Sq21FlowColourSwatchHoldsItsColourExactly",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.03,
+   "seconds": 23.16
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 748,
+   "function": "dino8::flow::Graph::ToJson[abi:cxx11](std::vector<unsigned int, std::allocator<unsigned int> > const*) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    for (size_t i = 0; i < n->gene_values.size(); ++i) os << (i ? \",\" : \"\") << JNum(n->gene_values[i]);",
+   "mutated": "    for (size_t i = 1; i < n->gene_values.size(); ++i) os << (i ? \",\" : \"\") << JNum(n->gene_values[i]);",
+   "build_seconds": 25.09,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.03,
+   "seconds": 25.16
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 795,
+   "function": "dino8::flow::Graph::FromJson(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, bool, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    n->toggle = jn[\"toggle\"].type == json::Value::Type::Bool && jn[\"toggle\"].boolean;",
+   "mutated": "    n->toggle = jn[\"toggle\"].type != json::Value::Type::Bool && jn[\"toggle\"].boolean;",
+   "build_seconds": 23.89,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.03,
+   "seconds": 23.95
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 795,
+   "function": "dino8::flow::Graph::FromJson(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, bool, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    n->toggle = jn[\"toggle\"].type == json::Value::Type::Bool && jn[\"toggle\"].boolean;",
+   "mutated": "    ;",
+   "build_seconds": 21.89,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.03,
+   "seconds": 21.95
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 796,
+   "function": "dino8::flow::Graph::FromJson(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, bool, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    n->text = jn[\"text\"].AsString();",
+   "mutated": "    ;",
+   "build_seconds": 20.16,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.04,
+   "seconds": 20.25
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 798,
+   "function": "dino8::flow::Graph::FromJson(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, bool, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*)",
+   "operator": "literal-int",
+   "desc": "4 -> 3",
+   "original": "    if (jc.IsArray() && jc.Size() >= 3) n->colour = Colour{static_cast<float>(jc[0].number), static_cast<float>(jc[1].number), static_cast<float>(jc[2].number), jc.Size() >= 4 ? static_cast<float>(jc[3].number) : 1.f};",
+   "mutated": "    if (jc.IsArray() && jc.Size() >= 3) n->colour = Colour{static_cast<float>(jc[0].number), static_cast<float>(jc[1].number), static_cast<float>(jc[2].number), jc.Size() >= 3 ? static_cast<float>(jc[3].number) : 1.f};",
+   "build_seconds": 20.98,
+   "killed_by": "extra::Sq21FlowColourSwatchHoldsItsColourExactly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: and gives the opaque colour (0.25, 0.5, 0.75, 1)",
+   "test_seconds": 0.03,
+   "seconds": 21.06
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 798,
+   "function": "dino8::flow::Graph::FromJson(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, bool, float, float, std::vector<unsigned int, std::allocator<unsigned int> >*)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3",
+   "original": "    if (jc.IsArray() && jc.Size() >= 3) n->colour = Colour{static_cast<float>(jc[0].number), static_cast<float>(jc[1].number), static_cast<float>(jc[2].number), jc.Size() >= 4 ? static_cast<float>(jc[3].number) : 1.f};",
+   "mutated": "    if (jc.IsArray() && jc.Size() >= -3) n->colour = Colour{static_cast<float>(jc[0].number), static_cast<float>(jc[1].number), static_cast<float>(jc[2].number), jc.Size() >= 4 ? static_cast<float>(jc[3].number) : 1.f};",
+   "build_seconds": 23.12,
+   "killed_by": "extra::Sq21FlowColourSwatchHoldsItsColourExactly",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour Swatch [0.123456701636, 0.76543211937, 0.333333343267, 0.25] [after save and reload]: the output is exactly the swatch colour (got [0.860000014305, 0.419999986887, 0.180000007153, 1])",
+   "test_seconds": 0.04,
+   "seconds": 23.18
+  }
+ ]
+}

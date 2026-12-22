@@ -1,0 +1,8 @@
+{"row": "D8-GH-CURVE-0028", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "polar moment is a difference", "result": "killed", "killed_by": "extra::Sq21FlowAreaMomentsOfClosedPlanarCurves"}
+{"row": "D8-GH-CURVE-0028", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "min and max swapped", "result": "killed", "killed_by": "extra::Sq21FlowAreaMomentsOfClosedPlanarCurves"}
+{"row": "D8-GH-CURVE-0028", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "product of area ignored", "result": "killed", "killed_by": "extra::Sq21FlowAreaMomentsOfClosedPlanarCurves"}
+{"row": "D8-GH-CURVE-0028", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "centroid not reported", "result": "killed", "killed_by": "extra::Sq21FlowAreaMomentsOfClosedPlanarCurves"}
+{"row": "D8-GH-CURVE-0028", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "signed area", "result": "survived", "killed_by": null}
+{"row": "D8-GH-CURVE-0028", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "area limit raised", "result": "killed", "killed_by": "extra::Sq21FlowAreaMomentsOfClosedPlanarCurves"}
+{"row": "D8-GH-CURVE-0028", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "half difference lost", "result": "killed", "killed_by": "extra::Sq21FlowAreaMomentsOfClosedPlanarCurves"}
+{"row": "D8-GH-CURVE-0028", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "area limit 1e-9", "result": "killed", "killed_by": "extra::Sq21FlowAreaMomentsOfClosedPlanarCurves"}

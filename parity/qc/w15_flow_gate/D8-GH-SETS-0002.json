@@ -1,0 +1,423 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesCore.cpp:193-208"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesCore.cpp"
+ ],
+ "commit": "35792fc44f4423a7289a0227470b83b30dcb6fdf",
+ "seed": "1",
+ "executed_line_count": 8,
+ "candidate_mutants": 24,
+ "baseline": {
+  "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList": {
+   "seconds": 0.02,
+   "checks_ok": 39,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList"
+   ]
+  }
+ },
+ "mutants_tried": 12,
+ "killed": 12,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 2,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 200,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const std::vector<Value>& l = c.List(0);",
+   "mutated": "      const std::vector<Value>& l = c.List(1);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: List Item index [0] [solved]: item [10] (got [nan])",
+   "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 201,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (l.empty()) return;",
+   "mutated": "      if (!(l.empty())) return;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 8: FAILED: List Item index [0] [solved]: item [10] (got [nan])",
+   "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 202,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      int i = c.Int(1);",
+   "mutated": "      int i = c.Int(2);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: List Item index [0] [solved]: item [10] (got [20])",
+   "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 202,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      int i = c.Int(1);",
+   "mutated": "      int i = c.Int(-1);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: List Item index [2] [solved]: item [30] (got [10])",
+   "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 203,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const bool wrap = c.Bool(2, true);",
+   "mutated": "      const bool wrap = c.Bool(-2, true);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Wrap off, index [5] outside the list gives no item and a warning",
+   "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 203,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const bool wrap = c.Bool(2, true);",
+   "mutated": "      const bool wrap = c.Bool(3, true);",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: Wrap off, index [5] outside the list gives no item and a warning",
+   "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 204,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (wrap) { i %= static_cast<int>(l.size()); if (i < 0) i += static_cast<int>(l.size()); }",
+   "mutated": "      if (!(wrap)) { i %= static_cast<int>(l.size()); if (i < 0) i += static_cast<int>(l.size()); }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Wrap not set, index [5] -> [10] (got [nan])",
+   "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 204,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (wrap) { i %= static_cast<int>(l.size()); if (i < 0) i += static_cast<int>(l.size()); }",
+   "mutated": "      if (wrap) { i %= static_cast<int>(l.size()); if (i > 0) i += static_cast<int>(l.size()); }",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 205,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      else if (i < 0 || i >= static_cast<int>(l.size())) { c.Warn(\"The index is outside the list\"); return; }",
+   "mutated": "      else if (i < 0 || i > static_cast<int>(l.size())) { c.Warn(\"The index is outside the list\"); return; }",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: Wrap off, index [5] outside the list gives no item and a warning",
+   "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 205,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      else if (i < 0 || i >= static_cast<int>(l.size())) { c.Warn(\"The index is outside the list\"); return; }",
+   "mutated": "      else if (i < 1 || i >= static_cast<int>(l.size())) { c.Warn(\"The index is outside the list\"); return; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Wrap off, index [0] inside the list gives its item, no warning",
+   "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 206,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, l[static_cast<size_t>(i)]);",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: List Item index [0] [solved]: item [10] (got [nan])",
+   "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 206,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, l[static_cast<size_t>(i)]);",
+   "mutated": "      c.Out(1, l[static_cast<size_t>(i)]);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: List Item index [0] [solved]: item [10] (got [nan])",
+   "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesCore.cpp :: dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 12,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 177.5,
+  "per_mutant_wall": 14.8,
+  "per_mutant_worker_mean": 14.8,
+  "build_mean": 14.7,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 200,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const std::vector<Value>& l = c.List(0);",
+   "mutated": "      const std::vector<Value>& l = c.List(1);",
+   "build_seconds": 13.89,
+   "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: List Item index [0] [solved]: item [10] (got [nan])",
+   "test_seconds": 0.03,
+   "seconds": 13.95
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 201,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (l.empty()) return;",
+   "mutated": "      if (!(l.empty())) return;",
+   "build_seconds": 13.9,
+   "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 8: FAILED: List Item index [0] [solved]: item [10] (got [nan])",
+   "test_seconds": 0.02,
+   "seconds": 13.95
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 202,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      int i = c.Int(1);",
+   "mutated": "      int i = c.Int(2);",
+   "build_seconds": 13.7,
+   "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: List Item index [0] [solved]: item [10] (got [20])",
+   "test_seconds": 0.02,
+   "seconds": 13.79
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 202,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      int i = c.Int(1);",
+   "mutated": "      int i = c.Int(-1);",
+   "build_seconds": 17.18,
+   "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: List Item index [2] [solved]: item [30] (got [10])",
+   "test_seconds": 0.03,
+   "seconds": 17.23
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 203,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "      const bool wrap = c.Bool(2, true);",
+   "mutated": "      const bool wrap = c.Bool(-2, true);",
+   "build_seconds": 16.58,
+   "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Wrap off, index [5] outside the list gives no item and a warning",
+   "test_seconds": 0.03,
+   "seconds": 16.65
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 203,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "      const bool wrap = c.Bool(2, true);",
+   "mutated": "      const bool wrap = c.Bool(3, true);",
+   "build_seconds": 14.72,
+   "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Wrap off, index [5] outside the list gives no item and a warning",
+   "test_seconds": 0.02,
+   "seconds": 14.82
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 204,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (wrap) { i %= static_cast<int>(l.size()); if (i < 0) i += static_cast<int>(l.size()); }",
+   "mutated": "      if (!(wrap)) { i %= static_cast<int>(l.size()); if (i < 0) i += static_cast<int>(l.size()); }",
+   "build_seconds": 15.63,
+   "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Wrap not set, index [5] -> [10] (got [nan])",
+   "test_seconds": 0.03,
+   "seconds": 15.69
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 204,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "      if (wrap) { i %= static_cast<int>(l.size()); if (i < 0) i += static_cast<int>(l.size()); }",
+   "mutated": "      if (wrap) { i %= static_cast<int>(l.size()); if (i > 0) i += static_cast<int>(l.size()); }",
+   "build_seconds": 14.41,
+   "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.02,
+   "seconds": 14.47
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 205,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "original": "      else if (i < 0 || i >= static_cast<int>(l.size())) { c.Warn(\"The index is outside the list\"); return; }",
+   "mutated": "      else if (i < 0 || i > static_cast<int>(l.size())) { c.Warn(\"The index is outside the list\"); return; }",
+   "build_seconds": 14.23,
+   "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Wrap off, index [5] outside the list gives no item and a warning",
+   "test_seconds": 0.03,
+   "seconds": 14.31
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 205,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      else if (i < 0 || i >= static_cast<int>(l.size())) { c.Warn(\"The index is outside the list\"); return; }",
+   "mutated": "      else if (i < 1 || i >= static_cast<int>(l.size())) { c.Warn(\"The index is outside the list\"); return; }",
+   "build_seconds": 14.11,
+   "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Wrap off, index [0] inside the list gives its item, no warning",
+   "test_seconds": 0.02,
+   "seconds": 14.18
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 206,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, l[static_cast<size_t>(i)]);",
+   "mutated": "      ;",
+   "build_seconds": 14.76,
+   "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: List Item index [0] [solved]: item [10] (got [nan])",
+   "test_seconds": 0.03,
+   "seconds": 14.82
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCore.cpp",
+   "line": 206,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, l[static_cast<size_t>(i)]);",
+   "mutated": "      c.Out(1, l[static_cast<size_t>(i)]);",
+   "build_seconds": 13.59,
+   "killed_by": "extra::Sq21FlowListItemWrapsOrReportsAnIndexOutsideTheList",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: List Item index [0] [solved]: item [10] (got [nan])",
+   "test_seconds": 0.03,
+   "seconds": 13.65
+  }
+ ]
+}
