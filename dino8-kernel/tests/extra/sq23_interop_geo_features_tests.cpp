@@ -500,6 +500,15 @@ D8_EXTRA_TEST(Sq23InteropGeoJsonImportRfcSample) {
   Check(GeoJsonToFeatures(three, geo, f) && f.size() == 1 && f[0].properties[0].value == GeoValue::String("\xE6\x97\xA5\xE0\xA0\x80\xEF\xBF\xBF"), "import: \\u65e5 \\u0800 \\uffff decode to the 3-byte UTF-8 sequences E6 97 A5, E0 A0 80, EF BF BF");
   const std::string two = "{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[1,2]},\"properties\":{\"a\":\"\\u0080\\u07ff\\u007f\\u0000\"}}";
   Check(GeoJsonToFeatures(two, geo, f) && f.size() == 1 && f[0].properties[0].value == GeoValue::String(std::string("\xC2\x80\xDF\xBF\x7f\0", 6)), "import: \\u0080 \\u07ff \\u007f \\u0000 decode to C2 80, DF BF, 7F and a NUL");
+  const std::string four = "{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[1,2]},\"properties\":{\"a\":\"\\ud800\\udc00\\ud840\\udc00\\udbff\\udfff\"}}";
+  Check(GeoJsonToFeatures(four, geo, f) && f.size() == 1 && f[0].properties[0].value == GeoValue::String("\xF0\x90\x80\x80\xF0\xA0\x80\x80\xF4\x8F\xBF\xBF"), "import: surrogate pairs for U+10000, U+20000 and U+10FFFF decode to F0 90 80 80, F0 A0 80 80, F4 8F BF BF");
+  const std::string nums = "{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[1E+0,2e-0]},\"properties\":{\"a\":1E+2,\"b\":5e-1,\"c\":-2.5E-1,\"d\":0e0,\"e\":7E3}}";
+  Check(GeoJsonToFeatures(nums, geo, f) && f.size() == 1 && f[0].properties.size() == 5 && f[0].properties[0].value == GeoValue::Number(100.0) && f[0].properties[1].value == GeoValue::Number(0.5) &&
+            f[0].properties[2].value == GeoValue::Number(-0.25) && f[0].properties[3].value == GeoValue::Number(0.0) && f[0].properties[4].value == GeoValue::Number(7000.0) && f[0].parts[0][0][0] == 1.0 && f[0].parts[0][0][1] == 2.0,
+        "import: numbers with exponents 1E+2, 5e-1, -2.5E-1, 0e0, 7E3 and coordinates 1E+0, 2e-0 are read");
+  Check(!GeoJsonToFeatures("{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[1e,2]},\"properties\":{}}", geo, f) && !GeoJsonToFeatures("{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[1e+,2]},\"properties\":{}}", geo, f) &&
+            !GeoJsonToFeatures("{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[1.,2]},\"properties\":{}}", geo, f) && !GeoJsonToFeatures("{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[+1,2]},\"properties\":{}}", geo, f),
+        "import: an exponent without digits, a point without decimals and a plus sign are refused");
   Check(GeoJsonToFeatures("{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[1,2]},\"properties\":{\"a\":\"\\uD83D\\uDE00\\u00E9\"}}", geo, f) && f[0].properties[0].value == GeoValue::String("\xF0\x9F\x98\x80\xC3\xA9"), "import: upper-case hex digits are read");
   // Refusals; `f` keeps its content on failure.
   f.assign(2, GeoFeature());
