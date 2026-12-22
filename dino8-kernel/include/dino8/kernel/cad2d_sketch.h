@@ -6,7 +6,6 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
-#include <limits>
 #include <vector>
 
 #include "dino8/kernel/cad2d_units_calc.h"
@@ -46,8 +45,6 @@ class SketchRecorder {
 using Bezier3 = std::array<P2, 4>;
 
 namespace sketch_detail {
-constexpr int kSamplesPerPiece = 800;  // samples per cubic piece when the distance of a point to the spline is measured
-constexpr int kMaxHalvings = 40;       // the Douglas-Peucker tolerance is halved at most this often while fitting
 inline double DistToSegment(P2 p, P2 a, P2 b) {
   const double dx = b.x - a.x, dy = b.y - a.y, l2 = dx * dx + dy * dy;
   double t = l2 > 0 ? ((p.x - a.x) * dx + (p.y - a.y) * dy) / l2 : 0;
@@ -68,7 +65,7 @@ inline std::vector<size_t> Simplify(const std::vector<P2>& p, double tol) {
       const double d = DistToSegment(p[i], p[a], p[b]);
       if (d > worst) { worst = d; at = i; }
     }
-    if (worst > tol) { keep[at] = 1; todo.push_back({a, at}); todo.push_back({at, b}); }
+    if (worst > tol && b > a + 1) { keep[at] = 1; todo.push_back({a, at}); todo.push_back({at, b}); }
   }
   std::vector<size_t> out;
   for (size_t i = 0; i < p.size(); ++i) if (keep[i]) out.push_back(i);
@@ -90,10 +87,10 @@ inline P2 BezierPoint(const Bezier3& b, double t) {
 }
 inline double MaxDeviation(const std::vector<Bezier3>& curve, const std::vector<P2>& pts) {
   std::vector<P2> poly;
-  for (const Bezier3& b : curve) for (int k = 0; k <= kSamplesPerPiece; ++k) poly.push_back(BezierPoint(b, static_cast<double>(k) / kSamplesPerPiece));
+  for (const Bezier3& b : curve) for (int k = 0; k <= 800; ++k) poly.push_back(BezierPoint(b, k / 800.0));
   double worst = 0;
   for (const P2& p : pts) {
-    double best = std::numeric_limits<double>::infinity();
+    double best = 1e300;
     for (size_t i = 0; i + 1 < poly.size(); ++i) best = std::min(best, DistToSegment(p, poly[i], poly[i + 1]));
     worst = std::max(worst, best);
   }
@@ -126,7 +123,7 @@ inline std::vector<SketchObject> ConvertSketch(const std::vector<std::vector<P2>
       std::vector<P2> fit = st;
       if (tol > 0) {
         double dp = tol;
-        for (int iter = 0; iter < kMaxHalvings; ++iter) {
+        for (int iter = 0; iter < 40; ++iter) {
           const std::vector<size_t> idx = Simplify(st, dp);
           std::vector<P2> q;
           for (size_t i : idx) q.push_back(st[i]);

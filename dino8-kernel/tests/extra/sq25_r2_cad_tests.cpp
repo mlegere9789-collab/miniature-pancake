@@ -161,13 +161,49 @@ D8_EXTRA_TEST(Sq25R2HatchPatTextWhiteSpaceErrorLinesAndSegmentCap) {
   d8test::Check(c3.size() == 3 && trunc, "hatch: a cap of 3 stops after 3 segments and reports the truncation");
   auto c4 = hl::HatchPatternCurves(p3[0], loops, plane, 1.0, 0.0, Point3d(0, 0, 0), 4, &trunc);
   d8test::Check(c4.size() == 4 && !trunc, "hatch: a cap that exactly holds all the segments reports no truncation");
+  // A scale of 0 or below is not a scale: it is taken as 1 (the same four segments, in the same places as for scale 1).
+  const auto sc0 = hl::HatchPatternCurves(p3[0], loops, plane, 0.0, 0.0, Point3d(0, 0, 0), 200000, nullptr);
+  const auto scn = hl::HatchPatternCurves(p3[0], loops, plane, -3.0, 0.0, Point3d(0, 0, 0), 200000, nullptr);
+  double len0 = 0, lenn = 0, len1 = 0;
+  for (const auto& c : sc0) len0 += c.ControlPointAt(0).DistanceTo(c.ControlPointAt(c.ControlPointCount() - 1));
+  for (const auto& c : scn) lenn += c.ControlPointAt(0).DistanceTo(c.ControlPointAt(c.ControlPointCount() - 1));
+  for (const auto& c : all) len1 += c.ControlPointAt(0).DistanceTo(c.ControlPointAt(c.ControlPointCount() - 1));
+  d8test::Check(sc0.size() == 4 && scn.size() == 4 && Near(len0, 16.0) && Near(lenn, 16.0) && Near(len1, 16.0), "hatch: a scale of 0 or below is taken as 1 (four lines of length 4)");
   auto c5 = hl::HatchPatternCurves(p3[0], loops, plane, 1.0, 0.0, Point3d(0, 0, 0), 5, &trunc);
   d8test::Check(c5.size() == 4 && !trunc, "hatch: a cap above the count reports no truncation");
   const std::vector<double> full = hl::HatchPatternPreview(p3[0], 4.0, 1.0, 0.0);
   d8test::Check(full.size() == 16, "hatch preview: 4 segments (16 numbers) in the square of side 4");
+  // The preview square is [0,4]^2 exactly: the horizontal lines run (0,1)-(4,1) and (0,3)-(4,3), the vertical ones (1,0)-(1,4) and (3,0)-(3,4), each given as x0 y0 x1 y1 in either direction.
+  auto has_seg = [&](const std::vector<double>& v, double ax, double ay, double bx, double by) {
+    for (size_t i = 0; i + 3 < v.size(); i += 4) {
+      const bool fwd = Near(v[i], ax) && Near(v[i + 1], ay) && Near(v[i + 2], bx) && Near(v[i + 3], by);
+      const bool bwd = Near(v[i], bx) && Near(v[i + 1], by) && Near(v[i + 2], ax) && Near(v[i + 3], ay);
+      if (fwd || bwd) return true;
+    }
+    return false;
+  };
+  d8test::Check(has_seg(full, 0, 1, 4, 1) && has_seg(full, 0, 3, 4, 3) && has_seg(full, 1, 0, 1, 4) && has_seg(full, 3, 0, 3, 4), "hatch preview: the lines span the whole square [0,4]^2");
   const std::vector<double> cap2 = hl::HatchPatternPreview(p3[0], 4.0, 1.0, 0.0, 2);
   d8test::Check(cap2.size() == 8, "hatch preview: a cap reached after the first family skips the second");
   const std::vector<double> cap3 = hl::HatchPatternPreview(p3[0], 4.0, 1.0, 0.0, 3);
   d8test::Check(cap3.size() == 16, "hatch preview: below the cap after the first family the second family is added");
+  // (5) Three families: the two above and the diagonal "45, 0,1, 0,100" (one line y = x + 1 from (0,1) to (3,4) in the square; the next lines are 100 / sqrt 2 away). The preview holds 5 segments
+  //     = 20 numbers; with the cap 5 the check after two families (4 segments) is below the cap so the third family is added (20 numbers); with the cap 4 it stops after two (16 numbers).
+  std::vector<hl::HatchPattern> p5;
+  hl::ParsePatText("*G3\n0, 0,1, 0,2\n90, 1,0, 0,2\n45, 0,1, 0,100\n", p5, nullptr);
+  const std::vector<double> three = hl::HatchPatternPreview(p5[0], 4.0, 1.0, 0.0);
+  d8test::Check(three.size() == 20 && has_seg(three, 0, 1, 3, 4), "hatch preview: three families give 5 segments, the diagonal from (0,1) to (3,4)");
+  d8test::Check(hl::HatchPatternPreview(p5[0], 4.0, 1.0, 0.0, 5).size() == 20, "hatch preview: a cap of 5 is not reached after two families (4 segments), the third family is added");
+  d8test::Check(hl::HatchPatternPreview(p5[0], 4.0, 1.0, 0.0, 4).size() == 16, "hatch preview: a cap of 4 is reached after two families");
+  // (4) A fine dash pattern is dashed, not drawn as a solid line: one family "0, 0,5e-6, 0,1e-5, 1e-7,-1e-7" has a period of 2e-7; in the rectangle [0,1e-4] x [0,1.2e-5] the only line is y = 5e-6
+  //     (the next ones are at -5e-6 and 1.5e-5, outside) and it carries a dash of 1e-7 at the start of every period: n x 2e-7 for
+  //     n = 0 to 499, that is 500 dashes of 1e-7 each, 5e-5 long in all.
+  std::vector<hl::HatchPattern> p4;
+  hl::ParsePatText("*FINE\n0, 0,5e-6, 0,1e-5, 1e-7,-1e-7\n", p4, nullptr);
+  const hl::Loop fine_loop = {Point3d(0, 0, 0), Point3d(1e-4, 0, 0), Point3d(1e-4, 1.2e-5, 0), Point3d(0, 1.2e-5, 0)};
+  const auto fine = hl::HatchPatternCurves(p4[0], {fine_loop}, plane, 1.0, 0.0, Point3d(0, 0, 0));
+  double fine_len = 0;
+  for (const auto& c : fine) fine_len += c.ControlPointAt(0).DistanceTo(c.ControlPointAt(c.ControlPointCount() - 1));
+  d8test::Check(fine.size() == 500 && std::fabs(fine_len - 5e-5) <= 1e-9, "hatch: a dash period of 2e-7 is honoured (500 dashes of 1e-7, 5e-5 long in all)");
 }
 #endif  // DINO8_TEST_HAS_APP_DRAFTING

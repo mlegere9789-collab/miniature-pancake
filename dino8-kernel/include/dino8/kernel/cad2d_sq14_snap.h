@@ -109,10 +109,13 @@ inline bool PolygonCentre(const SnapPoly& poly, P2& out) {
 
 namespace detail {
 constexpr double kDeg = 3.14159265358979323846 / 180.0;
+constexpr double kFullTurn = 360.0;  // degrees in a full circle
+// The kinds of snappable object, in the order OverrideSnap visits them.
+constexpr int kKindSegment = 0, kKindArc = 1, kKindEllipse = 2, kKindPolygon = 3, kKindNode = 4;
 inline bool OnArc(const SnapArc& a, double ang_deg) {
-  if (a.sweep_deg >= 360.0) return true;
-  double d = std::fmod(ang_deg - a.a0_deg, 360.0);
-  if (d < -1e-9) d += 360.0;  // an angle a rounding error before the start still counts as the start
+  if (a.sweep_deg >= kFullTurn) return true;
+  double d = std::fmod(ang_deg - a.a0_deg, kFullTurn);
+  if (d < -1e-9) d += kFullTurn;  // an angle a rounding error before the start still counts as the start
   return d <= a.sweep_deg + 1e-9;
 }
 inline P2 OnCircle(const SnapArc& a, double ang_deg) { return {a.c.x + a.r * std::cos(ang_deg * kDeg), a.c.y + a.r * std::sin(ang_deg * kDeg)}; }
@@ -121,7 +124,7 @@ inline P2 OnCircle(const SnapArc& a, double ang_deg) { return {a.c.x + a.r * std
 // The points one object gives for a snap bit (`base` is the point the perpendicular is dropped from).
 inline void ObjectPoints(const SnapScene& sc, int kind, size_t index, int bit, P2 base, std::vector<P2>& out) {
   using namespace detail;
-  if (kind == 0) {
+  if (kind == kKindSegment) {
     const SnapSeg& s = sc.segs[index];
     if (bit == sv::kSnapEndpoint) { out.push_back(s.a); out.push_back(s.b); }
     else if (bit == sv::kSnapMidpoint) out.push_back({(s.a.x + s.b.x) / 2, (s.a.y + s.b.y) / 2});
@@ -131,7 +134,7 @@ inline void ObjectPoints(const SnapScene& sc, int kind, size_t index, int bit, P
       const double t = ((base.x - s.a.x) * dx + (base.y - s.a.y) * dy) / l2;
       if (t >= 0 && t <= 1) out.push_back({s.a.x + t * dx, s.a.y + t * dy});
     }
-  } else if (kind == 1) {
+  } else if (kind == kKindArc) {
     const SnapArc& a = sc.arcs[index];
     if (bit == sv::kSnapEndpoint && a.sweep_deg < 360.0) { out.push_back(OnCircle(a, a.a0_deg)); out.push_back(OnCircle(a, a.a0_deg + a.sweep_deg)); }
     else if (bit == sv::kSnapCenter) out.push_back(a.c);
@@ -147,7 +150,7 @@ inline void ObjectPoints(const SnapScene& sc, int kind, size_t index, int bit, P
         if (OnArc(a, q)) out.push_back(OnCircle(a, q));
       }
     }
-  } else if (kind == 2) {
+  } else if (kind == kKindEllipse) {
     const SnapEllipse& e = sc.ellipses[index];
     if (bit == sv::kSnapCenter) out.push_back(e.c);
     else if (bit == sv::kSnapQuadrant) {
@@ -157,12 +160,12 @@ inline void ObjectPoints(const SnapScene& sc, int kind, size_t index, int bit, P
       out.push_back({e.c.x - e.rx * ca, e.c.y - e.rx * sa});
       out.push_back({e.c.x + e.ry * sa, e.c.y - e.ry * ca});
     }
-  } else if (kind == 3 && bit == sv::kSnapCenter) {
+  } else if (kind == kKindPolygon && bit == sv::kSnapCenter) {
     P2 c;
     if (PolygonCentre(sc.polys[index], c)) out.push_back(c);
-  } else if (kind == 3 && bit == sv::kSnapEndpoint) {
+  } else if (kind == kKindPolygon && bit == sv::kSnapEndpoint) {
     for (const P2& v : sc.polys[index].v) out.push_back(v);  // every vertex of a polyline ends a segment (SQ23)
-  } else if (kind == 4 && bit == sv::kSnapNode) {
+  } else if (kind == kKindNode && bit == sv::kSnapNode) {
     out.push_back(sc.nodes[index]);
   }
 }
@@ -176,15 +179,15 @@ inline double SegDistance(P2 p, P2 a, P2 b) {
 }
 inline double ObjectDistance(const SnapScene& sc, int kind, size_t index, P2 p) {
   using namespace detail;
-  if (kind == 0) return SegDistance(p, sc.segs[index].a, sc.segs[index].b);
-  if (kind == 1) {
+  if (kind == kKindSegment) return SegDistance(p, sc.segs[index].a, sc.segs[index].b);
+  if (kind == kKindArc) {
     const SnapArc& a = sc.arcs[index];
     const double ang = std::atan2(p.y - a.c.y, p.x - a.c.x) / kDeg;
     if (OnArc(a, ang)) return std::fabs(std::hypot(p.x - a.c.x, p.y - a.c.y) - a.r);
     const P2 e0 = OnCircle(a, a.a0_deg), e1 = OnCircle(a, a.a0_deg + a.sweep_deg);
     return std::min(std::hypot(p.x - e0.x, p.y - e0.y), std::hypot(p.x - e1.x, p.y - e1.y));
   }
-  if (kind == 2) {  // the outline sampled every tenth of a degree of the eccentric angle
+  if (kind == kKindEllipse) {  // the outline sampled every tenth of a degree of the eccentric angle
     const SnapEllipse& e = sc.ellipses[index];
     const double ca = std::cos(e.rot_deg * kDeg), sa = std::sin(e.rot_deg * kDeg);
     double best = 1e300;
@@ -195,7 +198,7 @@ inline double ObjectDistance(const SnapScene& sc, int kind, size_t index, P2 p) 
     }
     return best;
   }
-  if (kind == 4) return std::hypot(p.x - sc.nodes[index].x, p.y - sc.nodes[index].y);
+  if (kind == kKindNode) return std::hypot(p.x - sc.nodes[index].x, p.y - sc.nodes[index].y);
   const SnapPoly& poly = sc.polys[index];
   double best = 1e300;
   for (size_t i = 0; i < poly.v.size(); ++i) best = std::min(best, SegDistance(p, poly.v[i], poly.v[(i + 1) % poly.v.size()]));
