@@ -494,7 +494,8 @@ D8_EXTRA_TEST(Sq23ScriptSplit9927VlCmdfCancel) {
 // error are not evaluated and the evaluation gives nil whatever *error* returned; (vl-exit-with-value v) inside *error* ends it at that point (the forms after it
 // in the function are not evaluated) and the evaluation that raised the error gives v (an integer, a string, a list, nil); the error handler is available again
 // for the next error; vl-exit-with-value outside an *error* function, and with a wrong argument count, is an error; an error raised by *error* itself is not
-// handled again and reaches the caller with its own message.
+// handled again and reaches the caller with its own message; an error from running out of evaluation steps reaches the handler as well, which then has a fresh
+// step budget (it can run and exit with a value).
 // Oracle: the row statement; the host's event log and counters kept by the handler (a global list the handler appends to).
 D8_EXTRA_TEST(Sq23ScriptSplit5305ErrorHandlerExit) {
   const char* row = "SPLIT-5305 *error*";
@@ -537,6 +538,11 @@ D8_EXTRA_TEST(Sq23ScriptSplit5305ErrorHandlerExit) {
   // an error inside the handler reaches the caller with the handler's message
   Run(in, "(defun *error* (m) (error \"inner\"))");
   ExpectErrorHas(in, row, "(error \"outer\")", "inner");
+  // an error that comes from running out of evaluation steps (an endless loop) reaches the handler too, which runs with a fresh step budget
+  Run(in, "(setq steplog nil) (defun *error* (m) (setq steplog m) (vl-exit-with-value 77))");
+  ExpectInt(in, row, "(while T)", 77);
+  ExpectT(in, row, "(and (= (type steplog) 'STR) (> (strlen steplog) 0))");
+  ExpectInt(in, row, "(+ 1 2)", 3);
   // a handler that was removed gives the plain error again
   Run(in, "(setq *error* nil)");
   ExpectErrorHas(in, row, "(error \"plain\")", "plain");
