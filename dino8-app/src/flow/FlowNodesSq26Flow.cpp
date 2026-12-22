@@ -328,11 +328,11 @@ void RegisterSq26FlowNodes() {
         if (!v.AsPoint(p) || !FinitePt(p)) { c.Fail("Every item must be a finite point"); return; }
         pts.push_back(p);
       }
-      double tol = 0;
+      double tol = std::nan("");
       if (!NumIn(c, 1, tol)) { c.Fail("Tolerance must be a number"); return; }
       if (pts.empty()) { c.Fail("Collinear needs at least one point"); return; }
       if (!std::isfinite(tol) || tol < 0) { c.Fail("Tolerance must be 0 or more"); return; }
-      size_t ia = 0, ib = 0;
+      size_t ia = pts.size(), ib = pts.size();  // set when two points differ; read only then
       double best = 0;
       for (size_t i = 0; i < pts.size(); ++i)
         for (size_t j = i + 1; j < pts.size(); ++j) {
