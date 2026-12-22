@@ -136,6 +136,11 @@ D8_EXTRA_TEST(Sq25R3UxJournalSimulatedCrashesAndBlockedTargetsStopTheSave) {
   d8test::Check(!SafeSave(path, "four", 1, SaveCrash::MidTempWrite, 1000) && Slurp(path + ".tmp") == full, "a byte count past the end leaves the whole text");
   d8test::Check(SafeSave(path, "five", 1) && Slurp(path) == WithFooter("five") && Slurp(path + ".v1") == WithFooter("one") && !fs::exists(path + ".tmp"), "the next ordinary save completes: the file is the new text, .v1 the one before, no .tmp");
   Clean(path);
+  // A backup that cannot be written (a folder is where .v1 goes): the save fails before the new text replaces anything.
+  d8test::Check(SafeSave(path, "old", 1) && Slurp(path) == WithFooter("old"), "setup: a file to be backed up");
+  fs::create_directories(path + ".v1");
+  d8test::Check(!SafeSave(path, "new", 1) && Slurp(path) == WithFooter("old") && fs::is_directory(path + ".v1"), "when .v1 cannot be written the save fails and the file is still the old text");
+  Clean(path);
   // A target that cannot be replaced (a folder of that name): the save fails and removes its temporary file.
   fs::create_directories(path);
   d8test::Check(!SafeSave(path, "x", 0) && fs::is_directory(path) && !fs::exists(path + ".tmp"), "saving onto a folder fails, leaves the folder and no .tmp");
