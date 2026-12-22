@@ -57,16 +57,24 @@ D8_EXTRA_TEST(Sq26FlowSymmetricDifferenceOfSets) {
       {"points", {P(0, 0, 0), P(1, 1, 1)}, {P(1, 1, 1), P(2, 2, 2)}, "@"},
       {"a point is not a vector", {P(1, 1, 1)}, {V(1, 1, 1)}, "@"},
       {"a number is not text", {N(1)}, {T("x")}, "1,x"},
+      {"zero is not text", {N(0)}, {T("zero")}, "0,zero"},
+      {"zero is not a point", {N(0)}, {P(0, 0, 0)}, "@zero"},
+      {"points sharing x only", {P(1, 2, 3)}, {P(1, 0, 0)}, "@x"},
+      {"points sharing y only", {P(1, 2, 3)}, {P(0, 2, 0)}, "@y"},
+      {"points sharing z only", {P(1, 2, 3)}, {P(0, 0, 3)}, "@z"},
+      {"points sharing y and z", {P(1, 2, 3)}, {P(9, 2, 3)}, "@yz"},
   };
   for (const Case& cs : cases) {
     Rig r("Symmetric Difference");
     if (!cs.a.empty()) r.FeedList(0, cs.a);
     if (!cs.b.empty()) r.FeedList(1, cs.b);
     BothWays(r, std::string("Symmetric Difference ") + cs.name, [&](Rig& x, const std::string& what) {
-      if (cs.want == "@") {
-        const bool pts = std::string(cs.name) == "points";
-        const std::vector<Value> want = pts ? std::vector<Value>{P(0, 0, 0), P(2, 2, 2)} : std::vector<Value>{P(1, 1, 1), V(1, 1, 1)};
-        Chk(x.node->error.empty() && same_items(x, want), what + ": the two expected items with their kinds (got " + ItemsText(x, 0) + ")");
+      if (!cs.want.empty() && cs.want[0] == '@') {
+        // the expected items are the two sets' items in the order A then B (nothing is shared in these cases), except for "points" and "a point is not a vector"
+        std::vector<Value> want = cs.a;
+        want.insert(want.end(), cs.b.begin(), cs.b.end());
+        if (std::string(cs.name) == "points") want = {P(0, 0, 0), P(2, 2, 2)};
+        Chk(x.node->error.empty() && same_items(x, want), what + ": the expected items with their kinds (got " + ItemsText(x, 0) + ")");
       } else {
         Chk(x.node->error.empty() && ItemsText(x, 0) == cs.want, what + ": {" + cs.want + "} (got {" + ItemsText(x, 0) + "})");
       }
