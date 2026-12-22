@@ -743,7 +743,7 @@ std::string Graph::ToJson(const std::vector<NodeId>* only) const {
        << ",\"slider_parity\":" << n->slider_parity << ",\"slider_decimals\":" << n->slider_decimals
        << ",\"toggle\":" << (n->toggle ? "true" : "false")
        << ",\"text\":\"" << JEsc(n->text) << "\""
-       << ",\"colour\":[" << n->colour.r << "," << n->colour.g << "," << n->colour.b << "]"
+       << ",\"colour\":[" << JNum(n->colour.r) << "," << JNum(n->colour.g) << "," << JNum(n->colour.b) << "," << JNum(n->colour.a) << "]"
        << ",\"gene_count\":" << n->gene_count << ",\"gene_values\":[";
     for (size_t i = 0; i < n->gene_values.size(); ++i) os << (i ? "," : "") << JNum(n->gene_values[i]);
     os << "],\"refs\":[";
@@ -795,7 +795,7 @@ bool Graph::FromJson(const std::string& text, std::string& error, bool merge, fl
     n->toggle = jn["toggle"].type == json::Value::Type::Bool && jn["toggle"].boolean;
     n->text = jn["text"].AsString();
     const json::Value& jc = jn["colour"];
-    if (jc.IsArray() && jc.Size() >= 3) n->colour = Colour{static_cast<float>(jc[0].number), static_cast<float>(jc[1].number), static_cast<float>(jc[2].number), 1.f};
+    if (jc.IsArray() && jc.Size() >= 3) n->colour = Colour{static_cast<float>(jc[0].number), static_cast<float>(jc[1].number), static_cast<float>(jc[2].number), jc.Size() >= 4 ? static_cast<float>(jc[3].number) : 1.f};
     // Clamp before the double->int cast: an out-of-int-range JSON number
     // (e.g. 1e20) would otherwise be undefined behavior, not just a large
     // value; RunNode/RunSolverNode clamp gene_count again before it drives

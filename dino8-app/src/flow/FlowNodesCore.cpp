@@ -205,9 +205,16 @@ void AddSets() {
   }
   {
     NodeDef d; d.name = "List Length"; d.nick = "Len"; d.category = "Sets"; d.subcategory = "List";
-    d.inputs = {In("List", Kind::Any, Access::List)};
+    d.description = "The number of items in a list. Every item counts, whatever its kind and also when it repeats an earlier one. A tree gives one length per branch, at the path of that branch, in the order of its branches "
+                    "; a plain list is the single branch {0}, and nothing wired in gives the single length 0.";
+    d.inputs = {In("List", Kind::Any, Access::Tree)};
     d.outputs = {Out("Length", Kind::Integer)};
-    d.eval = [](EvalContext& c) { c.Out(0, Value::Integer(static_cast<long long>(c.List(0).size()))); };
+    d.eval = [](EvalContext& c) {
+      const Tree* t = c.TreeIn(0);
+      if (!t || t->branches.empty()) { c.Out(0, Value::Integer(0)); return; }
+      c.outputs.resize(1);
+      for (const Branch& b : t->branches) c.outputs[0].push_back({b.path, Value::Integer(static_cast<long long>(b.items.size()))});
+    };
     r.Add(d);
   }
   {
