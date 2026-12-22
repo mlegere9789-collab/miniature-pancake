@@ -143,6 +143,29 @@ D8_EXTRA_TEST(Sq26MeshRelaxingANoisySphereShrinksTheRadiusSpreadEveryIteration) 
     d8test::Check(Near(RadiusSpread(LaplacianSmooth(noise, 10, 0.25, {}), nullptr), RadiusSpread(RefJacobi(RefJacobi(LaplacianSmooth(noise, 8, 0.25, {}), 0.25), 0.25), nullptr), 1e-12),
                   "ten iterations equal eight iterations followed by two single steps (the iterations compose)");
   }
+  {
+    // what the smoother accepts and refuses, on the unit square (vertices 0..3 at (0,0), (1,0), (1,1), (0,1))
+    const FaceMesh sq = Grid(1, 1);
+    d8test::Check(Throws<std::invalid_argument>([&] { LaplacianSmooth(sq, -1, 0.5, {}); }) && SamePositions(LaplacianSmooth(sq, 0, 0.5, {}), sq, 0.0) && SamePositions(LaplacianSmooth(sq, 1, 0.5, {}), RefJacobi(sq, 0.5), 1e-15),
+                  "a negative iteration count is refused, zero iterations return the mesh as it was, one iteration is one Jacobi step");
+    d8test::Check(Throws<std::invalid_argument>([&] { LaplacianSmooth(sq, 1, -0.01, {}); }) && Throws<std::invalid_argument>([&] { LaplacianSmooth(sq, 1, 1.01, {}); }) && Throws<std::invalid_argument>([&] { LaplacianSmooth(sq, 1, std::nan(""), {}); }) &&
+                      !Throws<std::invalid_argument>([&] { LaplacianSmooth(sq, 1, 0.0, {}); }) && !Throws<std::invalid_argument>([&] { LaplacianSmooth(sq, 1, 1.0, {}); }),
+                  "lambda -0.01, 1.01 and NaN are refused; 0 and 1 are accepted");
+    d8test::Check(Throws<std::invalid_argument>([&] { LaplacianSmooth(sq, 1, 0.5, {-1}); }) && Throws<std::invalid_argument>([&] { LaplacianSmooth(sq, 1, 0.5, {4}); }) && Throws<std::invalid_argument>([&] { LaplacianSmooth(sq, 1, 0.5, {0, 7}); }) &&
+                      !Throws<std::invalid_argument>([&] { LaplacianSmooth(sq, 1, 0.5, {0, 3}); }),
+                  "fixed ids -1, 4 (one past the last) and 7 are refused; ids 0 and 3 are accepted");
+    d8test::Check(RefusesBrokenFaces(sq, [](const FaceMesh& m) { LaplacianSmooth(m, 1, 0.5, {}); }), "a face with two corners, with a corner id equal to the vertex count or -1, or with a repeated corner is refused");
+    // corner 0 fixed, lambda 1: the other three corners all go to (1/2, 1/2) (the free vertices after a fixed first one still move)
+    const FaceMesh pinned = LaplacianSmooth(sq, 1, 1.0, {0});
+    d8test::Check(NearPt(pinned.vertices[0], 0, 0, 0, 0.0) && NearPt(pinned.vertices[1], 0.5, 0.5, 0, 1e-15) && NearPt(pinned.vertices[2], 0.5, 0.5, 0, 1e-15) && NearPt(pinned.vertices[3], 0.5, 0.5, 0, 1e-15), "corner 0 fixed, lambda 1: the three others move to (1/2, 1/2)");
+    // a vertex that no face uses (id 1) is never moved and does not stop the ones after it
+    FaceMesh iso;
+    iso.vertices = {Point3d(0, 0, 0), Point3d(5, 5, 5), Point3d(1, 0, 0), Point3d(1, 1, 0), Point3d(0, 1, 0)};
+    iso.faces = {{0, 2, 3, 4}};
+    const FaceMesh moved = LaplacianSmooth(iso, 1, 1.0, {});
+    d8test::Check(NearPt(moved.vertices[1], 5, 5, 5, 0.0) && NearPt(moved.vertices[0], 0.5, 0.5, 0, 1e-15) && NearPt(moved.vertices[2], 0.5, 0.5, 0, 1e-15) && NearPt(moved.vertices[4], 0.5, 0.5, 0, 1e-15),
+                  "a vertex without edges stays where it is and the vertices after it still move");
+  }
 }
 
 // D8-GH-SPLITB-1705: Loop subdivision of a 10 000-triangle mesh at levels 2 to 4.
@@ -216,6 +239,54 @@ D8_EXTRA_TEST(Sq26MeshLoopSubdivisionOfATenThousandTriangleMeshAtLevelsTwoToFour
     // negative control: the regular formula (valence 6 beta) would give another value
     const double beta6 = (5.0 / 8.0 - std::pow(3.0 / 8.0 + std::cos(2 * kPi / 6.0) / 4.0, 2)) / 6.0;
     d8test::Check(std::fabs(((1 - n * beta6) + n * beta6 * z_ring) - one.vertices[0].z) > 1e-3, "negative control: the valence-6 weight would put the pole elsewhere");
+  }
+  {
+    // small inputs: what is accepted and refused, and a single triangle taken to the highest level (8)
+    FaceMesh tri1;
+    tri1.vertices = {Point3d(0, 0, 0), Point3d(3, 0, 0), Point3d(0, 3, 0)};
+    tri1.faces = {{0, 1, 2}};
+    // each corner of a lone triangle is on two naked edges, so its boundary follows the cubic B-spline rule P' = (p1 + 6 P + p2) / 8 with midpoints in between (3/4 P + 1/8 (p1 + p2));
+    // level 1 puts the corner 0 at (3/8, 3/8). The boundary polygon of 3 x 2^k points is refined by that rule in this test (indices 0, 2^k, 2 x 2^k are the old corners), and the
+    // limit of the corner is (p1 + 4 P + p2) / 6 = (1/2, 1/2).
+    const FaceMesh one = LoopSubdivide(tri1, 1);
+    d8test::Check(NearPt(one.vertices[0], 0.375, 0.375, 0, 1e-15) && NearPt(one.vertices[1], 2.25, 0.375, 0, 1e-15) && NearPt(one.vertices[2], 0.375, 2.25, 0, 1e-15) && one.vertices.size() == 6 && one.faces.size() == 4,
+                  "a lone triangle, level 1: corners (3/8,3/8), (9/4,3/8), (3/8,9/4), three edge midpoints, four triangles");
+    const FaceMesh fixed = LoopSubdivide(tri1, 1, true);
+    d8test::Check(NearPt(fixed.vertices[0], 0, 0, 0, 0.0) && NearPt(fixed.vertices[1], 3, 0, 0, 0.0) && NearPt(fixed.vertices[2], 0, 3, 0, 0.0) && NearPt(fixed.vertices[3], 1.5, 0, 0, 1e-15), "with the naked edges fixed the corners stay and the edge point is the midpoint (3/2, 0)");
+    const FaceMesh top = LoopSubdivide(tri1, 8);
+    long long tv = 3, te = 3, tf = 1;
+    for (int k = 0; k < 8; ++k) {
+      tv += te;
+      te = 2 * te + 3 * tf;
+      tf *= 4;
+    }
+    std::vector<Point3d> boundary = tri1.vertices;
+    for (int k = 0; k < 8; ++k) {
+      std::vector<Point3d> next;
+      const size_t nb = boundary.size();
+      for (size_t i = 0; i < nb; ++i) {
+        const Point3d& a = boundary[(i + nb - 1) % nb];
+        const Point3d& b = boundary[i];
+        const Point3d& c = boundary[(i + 1) % nb];
+        next.push_back(Point3d((a.x + 6 * b.x + c.x) / 8, (a.y + 6 * b.y + c.y) / 8, (a.z + 6 * b.z + c.z) / 8));
+        next.push_back(Point3d((b.x + c.x) / 2, (b.y + c.y) / 2, (b.z + c.z) / 2));
+      }
+      boundary = next;
+    }
+    d8test::Check(boundary.size() == 768 && static_cast<long long>(top.vertices.size()) == tv && static_cast<long long>(top.faces.size()) == tf && tf == 65536 &&
+                      NearPt(top.vertices[0], boundary[0].x, boundary[0].y, 0, 1e-12) && NearPt(top.vertices[1], boundary[256].x, boundary[256].y, 0, 1e-12) && NearPt(top.vertices[2], boundary[512].x, boundary[512].y, 0, 1e-12),
+                  "a lone triangle at level 8 (the highest): 65536 triangles and the three corners where the cubic B-spline refinement of the boundary polygon puts them");
+    d8test::Check(Near(top.vertices[0].x, 0.5, 1e-3) && Near(top.vertices[0].y, 0.5, 1e-3) && !Near(top.vertices[0].x, 0.375, 1e-3), "the corner at level 8 is within 1e-3 of its limit (1/2, 1/2), not stuck at the level-1 value");
+    d8test::Check(SamePositions(LoopSubdivide(tri1, 0), tri1, 0.0) && LoopSubdivide(tri1, 0).faces == tri1.faces, "level 0 returns the mesh as it was");
+    d8test::Check(Throws<std::invalid_argument>([&] { LoopSubdivide(tri1, -1); }) && Throws<std::invalid_argument>([&] { LoopSubdivide(tri1, 9); }) && !Throws<std::invalid_argument>([&] { LoopSubdivide(tri1, 8); }), "levels -1 and 9 are refused, level 8 is accepted");
+    d8test::Check(Throws<std::invalid_argument>([&] { LoopSubdivide(Grid(1, 1), 1); }), "a quad face is refused");
+    d8test::Check(RefusesBrokenFaces(tri1, [](const FaceMesh& m) { LoopSubdivide(m, 1); }), "a face with two corners, a corner id equal to the vertex count or -1, or a repeated corner is refused");
+    FaceMesh fan;
+    fan.vertices = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(0, 1, 0), Point3d(0, -1, 0), Point3d(0, 0, 1)};
+    fan.faces = {{0, 1, 2}, {1, 0, 3}};
+    d8test::Check(!Throws<std::invalid_argument>([&] { LoopSubdivide(fan, 1); }), "two triangles on the edge 0-1 are fine");
+    fan.faces.push_back({0, 1, 4});
+    d8test::Check(Throws<std::invalid_argument>([&] { LoopSubdivide(fan, 1); }), "an edge used by three triangles is refused");
   }
   {
     const FaceMesh grid = sq26::TriGrid(50, 100, 0.25, -0.2, 1.0);
@@ -382,6 +453,14 @@ D8_EXTRA_TEST(Sq26MeshOffsetOpeningsFollowTheRequestedDistanceAndSineScalesFollo
       }
       ring = ring && Near(rsum, 0.5625 * (1 - s * s), 1e-12);
     }
+    bool structure = true;
+    for (int f = 0; f < nx * ny; ++f) {
+      for (int q = 0; q < 4; ++q) structure = structure && w.faces[5 * f + q] == std::vector<int>({g.faces[f][q], g.faces[f][(q + 1) % 4], nv + 4 * f + (q + 1) % 4, nv + 4 * f + q});
+      structure = structure && w.faces[5 * f + 4] == std::vector<int>({nv + 4 * f, nv + 4 * f + 1, nv + 4 * f + 2, nv + 4 * f + 3});
+    }
+    d8test::Check(structure, "faces: per cell the four ring quads (outer i, outer i + 1, opening i + 1, opening i) and then the opening polygon, on the old and the appended vertex ids");
+    const FaceMesh no_opening = WindowFaces(g, sc, false);
+    d8test::Check(no_opening.faces.size() == static_cast<size_t>(4 * nx * ny) && no_opening.vertices.size() == w.vertices.size() && no_opening.faces[4] == w.faces[5], "without the opening polygons only the 4 x 48 ring quads remain (same vertices)");
     d8test::Check(corners, "every opening corner is the cell centroid plus its own sine-field scale times (corner - centroid)");
     d8test::Check(areas && ring && ccw, "every opening has area s^2 x 0.5625 and its four ring quads (counter-clockwise) the rest of its cell");
     double expected_total = 0;
@@ -415,6 +494,35 @@ D8_EXTRA_TEST(Sq26MeshOffsetOpeningsFollowTheRequestedDistanceAndSineScalesFollo
     for (int f = 0; f < nx * ny; ++f) sides = sides && Near(Shoelace(o, o.faces[5 * f + 4]), (0.75 - 2 * wd[f]) * (0.75 - 2 * wd[f]), 1e-12);
     d8test::Check(sides, "offset variant with a per-cell sine field of widths: each inner square has side 0.75 - 2 w");
   }
+}
+
+// (part of D8-GH-SPLITB-1703) what the two openers accept and refuse
+D8_EXTRA_TEST(Sq26MeshOpeningInputsAreCheckedBeforeAnyFaceIsOpened) {
+  const FaceMesh sq = Grid(1, 1);
+  const double nan = std::nan("");
+  d8test::Check(Throws<std::invalid_argument>([&] { PictureFrame(sq, {0.0}, true); }) && Throws<std::invalid_argument>([&] { PictureFrame(sq, {-0.1}, true); }) && Throws<std::invalid_argument>([&] { PictureFrame(sq, {nan}, true); }) &&
+                    Throws<std::invalid_argument>([&] { PictureFrame(sq, {INFINITY}, true); }) && !Throws<std::invalid_argument>([&] { PictureFrame(sq, {0.49}, true); }) && Throws<std::invalid_argument>([&] { PictureFrame(sq, {0.5}, true); }) &&
+                    Throws<std::invalid_argument>([&] { PictureFrame(sq, {0.6}, true); }),
+                "offset widths 0, -0.1, NaN, infinity, 0.5 and 0.6 are refused on the unit square, 0.49 is accepted");
+  const FaceMesh two = Grid(2, 1);
+  d8test::Check(Throws<std::invalid_argument>([&] { PictureFrame(two, {0.1, 0.1, 0.1}, true); }) && Throws<std::invalid_argument>([&] { PictureFrame(two, {}, true); }) && !Throws<std::invalid_argument>([&] { PictureFrame(two, {0.1, 0.2}, true); }) &&
+                    !Throws<std::invalid_argument>([&] { PictureFrame(two, {0.1}, true); }) && Throws<std::invalid_argument>([&] { PictureFrame(two, {0.1, nan}, true); }) && Throws<std::invalid_argument>([&] { PictureFrame(two, {0.1, 0.7}, true); }),
+                "two faces take one or two widths (0 or 3 are refused) and a bad second width is refused as well");
+  FaceMesh flat;
+  flat.vertices = {Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(2, 0, 0)};
+  flat.faces = {{0, 1, 2}};
+  FaceMesh dup;
+  dup.vertices = {Point3d(0, 0, 0), Point3d(0, 0, 0), Point3d(1, 0, 0), Point3d(1, 1, 0), Point3d(0, 1, 0)};
+  dup.faces = {{0, 1, 2, 3, 4}};
+  d8test::Check(Throws<std::invalid_argument>([&] { PictureFrame(flat, {0.1}, true); }) && Throws<std::invalid_argument>([&] { PictureFrame(dup, {0.1}, true); }), "a face without area and a face with a zero-length edge are refused");
+  d8test::Check(RefusesBrokenFaces(sq, [](const FaceMesh& m) { PictureFrame(m, {0.1}, true); }) && RefusesBrokenFaces(sq, [](const FaceMesh& m) { WindowFaces(m, {0.5}, true); }), "faces with two corners, a corner id of the vertex count or -1, or a repeated corner are refused by both");
+  d8test::Check(Throws<std::invalid_argument>([&] { WindowFaces(sq, {0.0}, true); }) && Throws<std::invalid_argument>([&] { WindowFaces(sq, {1.0}, true); }) && Throws<std::invalid_argument>([&] { WindowFaces(sq, {-0.5}, true); }) &&
+                    Throws<std::invalid_argument>([&] { WindowFaces(sq, {1.5}, true); }) && Throws<std::invalid_argument>([&] { WindowFaces(sq, {nan}, true); }) && !Throws<std::invalid_argument>([&] { WindowFaces(sq, {0.001}, true); }) &&
+                    !Throws<std::invalid_argument>([&] { WindowFaces(sq, {0.999}, true); }),
+                "window scales 0, 1, -0.5, 1.5 and NaN are refused, 0.001 and 0.999 are accepted");
+  d8test::Check(Throws<std::invalid_argument>([&] { WindowFaces(two, {0.5, 0.5, 0.5}, true); }) && Throws<std::invalid_argument>([&] { WindowFaces(two, {}, true); }) && !Throws<std::invalid_argument>([&] { WindowFaces(two, {0.2, 0.9}, true); }) &&
+                    Throws<std::invalid_argument>([&] { WindowFaces(two, {0.2, 1.0}, true); }),
+                "two faces take one or two scales (0 or 3 are refused) and a bad second scale is refused as well");
 }
 
 // D8-GH-SPLITB-1702: frames on hexagonal cells, and no two frame panels overlap.
@@ -476,6 +584,14 @@ D8_EXTRA_TEST(Sq26MeshHexagonalCellFramesStayInsideTheirCellAndNeverOverlap) {
         corners = corners && Near(p.x, centres[c].first + rin * std::cos(k * kPi / 3), 1e-11) && Near(p.y, centres[c].second + rin * std::sin(k * kPi / 3), 1e-11);
       }
     }
+    bool structure = true;
+    for (int c = 0; c < 7; ++c) {
+      for (int q = 0; q < 6; ++q) structure = structure && f.faces[7 * c + q] == std::vector<int>({m.faces[c][q], m.faces[c][(q + 1) % 6], 24 + 6 * c + (q + 1) % 6, 24 + 6 * c + q});
+      structure = structure && f.faces[7 * c + 6] == std::vector<int>({24 + 6 * c, 25 + 6 * c, 26 + 6 * c, 27 + 6 * c, 28 + 6 * c, 29 + 6 * c});
+    }
+    d8test::Check(structure, "faces: per cell six ring quads (outer i, outer i + 1, inner i + 1, inner i) and the inner hexagon, on the shared outer ids and the appended inner ids");
+    const FaceMesh ring_only = PictureFrame(m, {d}, false);
+    d8test::Check(ring_only.faces.size() == 42 && ring_only.vertices.size() == f.vertices.size() && ring_only.faces[6] == f.faces[7], "without the inner faces only the 7 x 6 ring quads remain");
     d8test::Check(corners, "each inner hexagon has its corners on the cell's corner rays at radius 1 - 2 d / sqrt3");
     d8test::Check(inner_area && ring_area, "each inner hexagon has area 2 sqrt3 apothem^2 and each ring the rest of its cell");
     d8test::Check(own_cell, "every ring quad of a cell lies inside that cell (six half-plane tests), so frames of different cells cannot overlap");
