@@ -1,0 +1,57 @@
+{
+ "tool": "mutgate 1.1",
+ "row": "D8-AUTOCAD-LISP-0230",
+ "tests": [
+  "extra::Sq23ScriptLisp0230Logior"
+ ],
+ "group_run": "grp_bits.json (tests extra::Sq23ScriptLisp0229Logand,extra::Sq23ScriptLisp0230Logior,extra::Sq23ScriptLisp0231Lsh,extra::Sq23ScriptLisp0176Gcd,extra::Sq23ScriptLisp0128Boole, lines ['Lisp.cpp:3596-3606,3609-3619,3621-3627,3630-3645'])",
+ "control": "extra::Sq16ScriptLisp0305Ver",
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "35495326a074c989ab90190962238acc22c045ee",
+ "seed": "1",
+ "row_line_ranges": [
+  [
+   3602,
+   3606
+  ]
+ ],
+ "mutants_tried": 1,
+ "killed": 1,
+ "survived": 0,
+ "compile_failed": 1,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3605,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#195}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      return Int(r);",
+   "mutated": "      return {};",
+   "build_seconds": 15.55,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3605:15: error: returning initializer list",
+   "seconds": 15.59
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3603,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#195}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      long long r = 0;",
+   "mutated": "      long long r = 1;",
+   "build_seconds": 105.67,
+   "killed_by": "extra::Sq23ScriptLisp0230Logior",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0230 logior: (logior) -> integer 0   [got 1 (type 2)]",
+   "test_seconds": 0.08,
+   "seconds": 105.8
+  }
+ ]
+}
