@@ -101,6 +101,14 @@ D8_EXTRA_TEST(Sq21OutscapeRectLightEmitsFromOneFaceWithSettableSizeColourIntensi
     l.colour = {1.0, 0.5, 0.25};
     const os::Rgb3 c = os::RectLightIrradianceColour(l, {0, 0, 0}, up);
     Chk(Near(c.r, e1, 1e-9) && Near(c.g, 0.5 * e1, 1e-9) && Near(c.b, 0.25 * e1, 1e-9), "the colour scales each channel of the illuminance");
+    l.colour = {0.8, 0.4, 0.2};
+    const os::Rgb3 c2 = os::RectLightIrradianceColour(l, {0, 0, 0}, up);
+    Chk(Near(c2.r, 0.8 * e1, 1e-9) && Near(c2.g, 0.4 * e1, 1e-9) && Near(c2.b, 0.2 * e1, 1e-9), "a warm colour (0.8, 0.4, 0.2) scales red, green and blue by their own factors");
+    // a single sample at the middle of the panel: E = L A cos cos / d^2 = (1000 / (pi 4)) 4 / 1 = 318.3099 lux at 1 m; the receiver in the panel itself (distance 0) adds nothing; a grid below 1 gives 0
+    const os::RectLight one = Panel(2, 2, 1, 1000);
+    Chk(Near(os::RectLightIlluminance(one, {0, 0, 0}, up, 1), 1000.0 / kPiT, 1e-9) && Near(os::RectLightIlluminance(one, {0, 0, 0}, up, 1), 318.3098861837907, 1e-9), "one sample at the panel middle gives 1000 / pi lux at 1 m");
+    Chk(os::RectLightIlluminance(one, {0, 0, 1}, down, 1) == 0.0 && os::RectLightIlluminance(one, {0, 0, 0}, up, 0) == 0.0 && os::RectLightIlluminance(one, {0, 0, 0}, up, -3) == 0.0, "a receiver inside the panel's own sample gets nothing from it, and a grid below 1 gives 0");
+    Chk(!std::isnan(os::RectLightIlluminance(one, {0, 0, 1}, up, 1)) && os::RectLightIlluminance(one, {0, 0, 1}, up, 1) == 0.0, "no division by a zero distance");
   }
   // (5) the penumbra ramp
   const os::EdgeScreen screen{1.0, 0.0, 0.0, 1.0, 0.0};  // blocks x < 0 at height 1

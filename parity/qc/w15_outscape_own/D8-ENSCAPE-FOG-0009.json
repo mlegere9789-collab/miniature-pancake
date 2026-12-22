@@ -1,0 +1,131 @@
+{
+ "row": "D8-ENSCAPE-FOG-0009",
+ "tests": [
+  "extra::Sq21OutscapeFogShowsLightShaftsThroughASlitAndNowhereElse"
+ ],
+ "mutants": [
+  {
+   "name": "f9_hg_exp",
+   "status": "killed",
+   "detail": "FAILED: Henyey-Greenstein values"
+  },
+  {
+   "name": "f9_hg_sign",
+   "status": "killed",
+   "detail": "FAILED: Henyey-Greenstein values"
+  },
+  {
+   "name": "f9_hg_num",
+   "status": "killed",
+   "detail": "FAILED: Henyey-Greenstein values"
+  },
+  {
+   "name": "f9_slit_strict",
+   "status": "killed",
+   "detail": "FAILED: the slit edge is lit, a hair beyond it is dark"
+  },
+  {
+   "name": "f9_slit_width_doubled",
+   "status": "killed",
+   "detail": "FAILED: an oblique ray: lit before the wall (t to 3.75) and in the beam (t from 4.1667 to 5.8333)"
+  },
+  {
+   "name": "f9_slit_centre_ignored",
+   "status": "killed",
+   "detail": "FAILED: a slit off the origin puts the shaft at x from 1.5 to 2.5"
+  },
+  {
+   "name": "f9_sunside_dark",
+   "status": "killed",
+   "detail": "FAILED: on the sun side of the wall the same ray is lit along its whole length: 12.5245"
+  },
+  {
+   "name": "f9_t_le0",
+   "status": "survived",
+   "detail": ""
+  },
+  {
+   "name": "f9_hit_t_sign",
+   "status": "killed",
+   "detail": "FAILED: a slanted sun shifts the beam: lit for t in [2.5, 3.5], scattering angle cosine 0.6"
+  },
+  {
+   "name": "f9_no_extinction",
+   "status": "killed",
+   "detail": "FAILED: a ray across the beam collects 1.44024 (got 1.59155)"
+  },
+  {
+   "name": "f9_extinction_from_scatter",
+   "status": "killed",
+   "detail": "FAILED: a ray across the beam collects 1.44024 (got 1.52917)"
+  },
+  {
+   "name": "f9_no_sigmaS",
+   "status": "killed",
+   "detail": "FAILED: a ray across the beam collects 1.44024 (got 3.60061)"
+  },
+  {
+   "name": "f9_no_E",
+   "status": "killed",
+   "detail": "FAILED: a ray across the beam collects 1.44024 (got 0.00144024)"
+  },
+  {
+   "name": "f9_cos_neg",
+   "status": "killed",
+   "detail": "FAILED: looking toward the sun along the beam gives the forward peak of the phase function"
+  },
+  {
+   "name": "f9_no_wall_break",
+   "status": "killed",
+   "detail": "FAILED: an oblique ray: lit before the wall (t to 3.75) and in the beam (t from 4.1667 to 5.8333)"
+  },
+  {
+   "name": "f9_slab_normal",
+   "status": "killed",
+   "detail": "FAILED: a ray across the beam collects 1.44024 (got 0)"
+  },
+  {
+   "name": "f9_one_slit_edge",
+   "status": "killed",
+   "detail": "FAILED: a ray across the beam collects 1.44024 (got 0)"
+  },
+  {
+   "name": "f9_mid_start",
+   "status": "killed",
+   "detail": "FAILED: a ray across the beam collects 1.44024 (got 10.2245)"
+  },
+  {
+   "name": "f9_length_guard",
+   "status": "killed",
+   "detail": "FAILED: a negative scattering coefficient or illuminance gives nothing"
+  },
+  {
+   "name": "f9_parallel_sun",
+   "status": "killed",
+   "detail": "FAILED: light parallel to the wall is not stopped by it"
+  },
+  {
+   "name": "f9_edge_t",
+   "status": "killed",
+   "detail": "FAILED: an oblique ray agrees with the brute-force integral 6.13432 (got 3.26339)"
+  },
+  {
+   "name": "f9_wall_point_sign",
+   "status": "killed",
+   "detail": "FAILED: a wall in the plane y = 2: the ray at y = 1 is lit all along, the ray at y = 3 only in the beam"
+  },
+  {
+   "name": "f9_den_tol",
+   "status": "killed",
+   "detail": "FAILED: an almost parallel ray still crosses the wall: lit on the sun side and in the beam"
+  },
+  {
+   "name": "f9_degenerate_break",
+   "status": "killed",
+   "detail": "FAILED: a ray through the slit edge exactly at the wall is lit for the whole of its sun side and beam parts"
+  }
+ ],
+ "justified_equivalent": {
+  "f9_t_le0": "equivalent for every ray with a non-degenerate sun side: only a ray lying inside the wall plane itself tells t = 0 from t < 0"
+ }
+}
