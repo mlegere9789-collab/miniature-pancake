@@ -30,6 +30,12 @@ bool Sorted(std::vector<double> got, std::vector<double> want, double rel) {
   return true;
 }
 ON_BoundingBox BoxOf(const Brep& b) { ON_BoundingBox bb; b.raw().GetTightBoundingBox(bb); return bb; }
+// The box of the vertices of a brep (the corners of a box face; the tight box of a face brep also covers its untrimmed surface).
+ON_BoundingBox VertexBox(const Brep& b) {
+  ON_BoundingBox bb;
+  for (int i = 0; i < b.raw().m_V.Count(); ++i) bb.Set(b.raw().m_V[i].point, i > 0);
+  return bb;
+}
 // The flat axis of a one-face planar brep (the coordinate whose extent is 0) and its value; -1 when no axis is flat.
 int FlatAxis(const ON_BoundingBox& bb, double& at) {
   for (int a = 0; a < 3; ++a) if (std::fabs(bb.m_max[a] - bb.m_min[a]) < 1e-9) { at = bb.m_min[a]; return a; }
@@ -61,8 +67,9 @@ D8_EXTRA_TEST(Sq26FlowSolidFacesOfBoxAndCylinder) {
         const int axis = FlatAxis(fb, at);
         ok = axis >= 0;
         if (!ok) break;
-        double area = 1;  // the area of a flat box face is the product of its two extents
-        for (int k = 0; k < 3; ++k) if (k != axis) area *= fb.m_max[k] - fb.m_min[k];
+        double area = 1;  // the area of a flat box face is the product of the two extents of its corners
+        const ON_BoundingBox cb = VertexBox(*f.brep);
+        for (int k = 0; k < 3; ++k) if (k != axis) area *= cb.m_max[k] - cb.m_min[k];
         areas.push_back(area);
         planes.insert({axis, at});
         // the order of the brep's own face list: face i of the original is flat on the same plane
