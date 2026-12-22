@@ -11,13 +11,13 @@
  "files": [
   "dino8-kernel/src/mesh_sq21.cpp"
  ],
- "commit": "b33866898ae3f399aeb597f26382e48050b8c758",
+ "commit": "e7dafc457979fe1d05c58a0bce3aefa8a185cdac",
  "seed": "1",
  "executed_line_count": 68,
  "candidate_mutants": 164,
  "baseline": {
   "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea": {
-   "seconds": 0.01,
+   "seconds": 0.02,
    "checks_ok": 6,
    "status": "survived",
    "first_fail": null,
@@ -26,7 +26,7 @@
    ]
   },
   "extra::Sq21MeshPolysolidMitresTheCornersWithTheJustificationAreaFormula": {
-   "seconds": 0.01,
+   "seconds": 0.02,
    "checks_ok": 8,
    "status": "survived",
    "first_fail": null,
@@ -35,7 +35,7 @@
    ]
   },
   "extra::Sq21MeshPolysolidClosedPathMakesARing": {
-   "seconds": 0.01,
+   "seconds": 0.02,
    "checks_ok": 4,
    "status": "survived",
    "first_fail": null,
@@ -45,7 +45,7 @@
   },
   "extra::Sq21MeshPolysolidRefusesBadPathsAndSizes": {
    "seconds": 0.01,
-   "checks_ok": 7,
+   "checks_ok": 8,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -54,31 +54,13 @@
   }
  },
  "mutants_tried": 60,
- "killed": 55,
- "survived": 5,
+ "killed": 57,
+ "survived": 3,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 10,
- "kill_rate": 0.9167,
+ "kill_rate": 0.95,
  "survivors": [
-  {
-   "file": "dino8-kernel/src/mesh_sq21.cpp",
-   "line": 19,
-   "function": "dino8::kernel::(anonymous namespace)::Finite(ON_3dPoint const&)",
-   "original": "bool Finite(const Point3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z); }",
-   "mutated": "bool Finite(const Point3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) || std::isfinite(p.z); }",
-   "operator": "logical",
-   "desc": "&& -> ||"
-  },
-  {
-   "file": "dino8-kernel/src/mesh_sq21.cpp",
-   "line": 19,
-   "function": "dino8::kernel::(anonymous namespace)::Finite(ON_3dPoint const&)",
-   "original": "bool Finite(const Point3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z); }",
-   "mutated": "bool Finite(const Point3d& p) { return std::isfinite(p.x) || std::isfinite(p.y) && std::isfinite(p.z); }",
-   "operator": "logical",
-   "desc": "&& -> ||"
-  },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
    "line": 172,
@@ -110,6 +92,30 @@
  "kills": [
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
+   "line": 19,
+   "function": "dino8::kernel::(anonymous namespace)::Finite(ON_3dPoint const&)",
+   "original": "bool Finite(const Point3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z); }",
+   "mutated": "bool Finite(const Point3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) || std::isfinite(p.z); }",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: an infinite coordinate in any place, or an infinite height, is refused",
+   "killed_by": "extra::Sq21MeshPolysolidRefusesBadPathsAndSizes"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq21.cpp",
+   "line": 19,
+   "function": "dino8::kernel::(anonymous namespace)::Finite(ON_3dPoint const&)",
+   "original": "bool Finite(const Point3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z); }",
+   "mutated": "bool Finite(const Point3d& p) { return std::isfinite(p.x) || std::isfinite(p.y) && std::isfinite(p.z); }",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: an infinite coordinate in any place, or an infinite height, is refused",
+   "killed_by": "extra::Sq21MeshPolysolidRefusesBadPathsAndSizes"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq21.cpp",
    "line": 26,
    "function": "dino8::kernel::(anonymous namespace)::AddVertex(dino8::kernel::Mesh&, ON_3dPoint const&)",
    "original": "  m.raw().m_V.Append(ON_3fPoint(static_cast<float>(p.x), static_cast<float>(p.y), static_cast<float>(p.z)));",
@@ -129,7 +135,7 @@
    "operator": "literal-int",
    "desc": "1 -> 0",
    "tag": "check",
-   "first_failing_check": "FAILED: 10 x 2 x 3 wall: volume 60 (got 3.33313)",
+   "first_failing_check": "FAILED: 10 x 2 x 3 wall: volume 60 (got 0.00000)",
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea"
   },
   {
@@ -141,7 +147,7 @@
    "operator": "arith",
    "desc": "- -> +",
    "tag": "check",
-   "first_failing_check": "FAILED: 10 x 2 x 3 wall: volume 60 (got 0.00000)",
+   "first_failing_check": "FAILED: 10 x 2 x 3 wall: volume 60 (got 635.32617)",
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea"
   },
   {
@@ -772,8 +778,8 @@
  "compile_failures": [],
  "by_operator": {
   "logical": {
-   "killed": 1,
-   "survived": 2,
+   "killed": 3,
+   "survived": 0,
    "compile_failed": 0
   },
   "delete-statement": {
@@ -819,8 +825,8 @@
  },
  "by_function": {
   "dino8-kernel/src/mesh_sq21.cpp :: dino8::kernel::(anonymous namespace)::Finite(ON_3dPoint const&)": {
-   "killed": 0,
-   "survived": 2,
+   "killed": 2,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/src/mesh_sq21.cpp :: dino8::kernel::(anonymous namespace)::AddVertex(dino8::kernel::Mesh&, ON_3dPoint const&)": {
@@ -845,12 +851,12 @@
   }
  },
  "seconds": {
-  "wall_total": 534.0,
-  "per_mutant_wall": 8.9,
-  "per_mutant_worker_mean": 8.9,
-  "build_mean": 8.8,
+  "wall_total": 762.1,
+  "per_mutant_wall": 12.7,
+  "per_mutant_worker_mean": 12.7,
+  "build_mean": 12.6,
   "test_mean": 0.0,
-  "baseline_tests": 0.0,
+  "baseline_tests": 0.1,
   "jobs": 1
  },
  "jobs": 1,
@@ -865,12 +871,13 @@
    "desc": "&& -> ||",
    "original": "bool Finite(const Point3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z); }",
    "mutated": "bool Finite(const Point3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) || std::isfinite(p.z); }",
-   "build_seconds": 8.85,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 9.93,
+   "killed_by": "extra::Sq21MeshPolysolidRefusesBadPathsAndSizes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an infinite coordinate in any place, or an infinite height, is refused",
    "test_seconds": 0.07,
-   "seconds": 8.96
+   "seconds": 10.06
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -880,12 +887,13 @@
    "desc": "&& -> ||",
    "original": "bool Finite(const Point3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z); }",
    "mutated": "bool Finite(const Point3d& p) { return std::isfinite(p.x) || std::isfinite(p.y) && std::isfinite(p.z); }",
-   "build_seconds": 9.73,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 9.77,
+   "killed_by": "extra::Sq21MeshPolysolidRefusesBadPathsAndSizes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an infinite coordinate in any place, or an infinite height, is refused",
    "test_seconds": 0.06,
-   "seconds": 9.9
+   "seconds": 9.89
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -895,13 +903,13 @@
    "desc": "delete statement",
    "original": "  m.raw().m_V.Append(ON_3fPoint(static_cast<float>(p.x), static_cast<float>(p.y), static_cast<float>(p.z)));",
    "mutated": "  ;",
-   "build_seconds": 10.42,
+   "build_seconds": 10.8,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: a straight wall is a closed consistently wound solid, Euler characteristic 2",
    "test_seconds": 0.02,
-   "seconds": 10.5
+   "seconds": 10.9
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -911,13 +919,13 @@
    "desc": "1 -> 0",
    "original": "  return m.raw().m_V.Count() - 1;",
    "mutated": "  return m.raw().m_V.Count() - 0;",
-   "build_seconds": 10.06,
+   "build_seconds": 9.73,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: 10 x 2 x 3 wall: volume 60 (got 3.33313)",
+   "first_failing_check": "FAILED: 10 x 2 x 3 wall: volume 60 (got 0.00000)",
    "test_seconds": 0.02,
-   "seconds": 10.16
+   "seconds": 9.78
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -927,13 +935,13 @@
    "desc": "- -> +",
    "original": "  return m.raw().m_V.Count() - 1;",
    "mutated": "  return m.raw().m_V.Count() + 1;",
-   "build_seconds": 9.8,
+   "build_seconds": 9.51,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: 10 x 2 x 3 wall: volume 60 (got 0.00000)",
+   "first_failing_check": "FAILED: 10 x 2 x 3 wall: volume 60 (got 635.32617)",
    "test_seconds": 0.02,
-   "seconds": 9.92
+   "seconds": 9.58
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -943,13 +951,13 @@
    "desc": "0 -> 1",
    "original": "  f.vi[0] = a;",
    "mutated": "  f.vi[1] = a;",
-   "build_seconds": 9.45,
+   "build_seconds": 10.53,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: a straight wall is a closed consistently wound solid, Euler characteristic 2",
-   "test_seconds": 0.0,
-   "seconds": 9.55
+   "test_seconds": 0.02,
+   "seconds": 10.6
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -959,13 +967,13 @@
    "desc": "delete statement",
    "original": "  f.vi[0] = a;",
    "mutated": "  ;",
-   "build_seconds": 9.74,
+   "build_seconds": 12.26,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: a straight wall is a closed consistently wound solid, Euler characteristic 2",
    "test_seconds": 0.02,
-   "seconds": 9.81
+   "seconds": 12.36
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -975,13 +983,13 @@
    "desc": "1 -> 0",
    "original": "  f.vi[1] = b;",
    "mutated": "  f.vi[0] = b;",
-   "build_seconds": 10.14,
+   "build_seconds": 11.15,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: a straight wall is a closed consistently wound solid, Euler characteristic 2",
    "test_seconds": 0.02,
-   "seconds": 10.22
+   "seconds": 11.27
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -991,13 +999,13 @@
    "desc": "2 -> 3",
    "original": "  f.vi[2] = c;",
    "mutated": "  f.vi[3] = c;",
-   "build_seconds": 11.1,
+   "build_seconds": 9.58,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: a straight wall is a closed consistently wound solid, Euler characteristic 2",
-   "test_seconds": 0.01,
-   "seconds": 11.13
+   "test_seconds": 0.02,
+   "seconds": 9.66
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1007,13 +1015,13 @@
    "desc": "delete statement",
    "original": "  f.vi[2] = c;",
    "mutated": "  ;",
-   "build_seconds": 8.08,
+   "build_seconds": 10.8,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: a straight wall is a closed consistently wound solid, Euler characteristic 2",
-   "test_seconds": 0.01,
-   "seconds": 8.16
+   "test_seconds": 0.02,
+   "seconds": 10.91
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1023,13 +1031,13 @@
    "desc": "3 -> 4",
    "original": "  f.vi[3] = d;",
    "mutated": "  f.vi[4] = d;",
-   "build_seconds": 8.5,
+   "build_seconds": 10.19,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: a straight wall is a closed consistently wound solid, Euler characteristic 2",
-   "test_seconds": 0.01,
-   "seconds": 8.58
+   "test_seconds": 0.02,
+   "seconds": 10.3
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1039,13 +1047,13 @@
    "desc": "delete statement",
    "original": "  m.raw().m_F.Append(f);",
    "mutated": "  ;",
-   "build_seconds": 8.79,
+   "build_seconds": 10.63,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a straight wall is a closed consistently wound solid, Euler characteristic 2",
    "test_seconds": 0.02,
-   "seconds": 8.85
+   "seconds": 10.68
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1055,13 +1063,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (n < (closed ? 3 : 2)) throw std::invalid_argument(\"the path needs more points\");",
    "mutated": "  if (!(n < (closed ? 3 : 2))) throw std::invalid_argument(\"the path needs more points\");",
-   "build_seconds": 8.88,
+   "build_seconds": 11.91,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea threw an uncaught exception instead of completing (the path needs more points)",
-   "test_seconds": 0.03,
-   "seconds": 8.99
+   "test_seconds": 0.02,
+   "seconds": 11.99
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1071,13 +1079,13 @@
    "desc": "|| -> &&",
    "original": "  if (!std::isfinite(height) || height == 0.0 || !std::isfinite(width) || width <= 0.0) throw std::invalid_argument(\"the height must be finite and non-zero, the width finite and positive\");",
    "mutated": "  if (!std::isfinite(height) && height == 0.0 || !std::isfinite(width) || width <= 0.0) throw std::invalid_argument(\"the height must be finite and non-zero, the width finite and positive\");",
-   "build_seconds": 8.69,
+   "build_seconds": 11.88,
    "killed_by": "extra::Sq21MeshPolysolidRefusesBadPathsAndSizes",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a zero or non-finite height and a non-positive or non-finite width are refused",
-   "test_seconds": 0.06,
-   "seconds": 8.8
+   "test_seconds": 0.09,
+   "seconds": 12.0
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1087,13 +1095,13 @@
    "desc": "remove !",
    "original": "    if (!Finite(p)) throw std::invalid_argument(\"the path points must be finite\");",
    "mutated": "    if (Finite(p)) throw std::invalid_argument(\"the path points must be finite\");",
-   "build_seconds": 6.14,
+   "build_seconds": 11.58,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea threw an uncaught exception instead of completing (the path points must be finite)",
-   "test_seconds": 0.01,
-   "seconds": 6.17
+   "test_seconds": 0.03,
+   "seconds": 11.73
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1103,12 +1111,12 @@
    "desc": "> -> >=",
    "original": "    if (std::fabs(p.z - path[0].z) > 1e-9) throw std::invalid_argument(\"the path must lie in one horizontal plane\");",
    "mutated": "    if (std::fabs(p.z - path[0].z) >= 1e-9) throw std::invalid_argument(\"the path must lie in one horizontal plane\");",
-   "build_seconds": 8.2,
+   "build_seconds": 12.61,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.06,
-   "seconds": 8.33
+   "test_seconds": 0.09,
+   "seconds": 12.79
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1118,13 +1126,13 @@
    "desc": "1 -> 2",
    "original": "  const int segs = closed ? n : n - 1;",
    "mutated": "  const int segs = closed ? n : n - 2;",
-   "build_seconds": 9.22,
+   "build_seconds": 10.77,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
    "test_seconds": 0.02,
-   "seconds": 9.28
+   "seconds": 10.82
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1134,13 +1142,13 @@
    "desc": "< -> >",
    "original": "  for (int i = 0; i < segs; ++i) {",
    "mutated": "  for (int i = 0; i > segs; ++i) {",
-   "build_seconds": 8.65,
+   "build_seconds": 9.75,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 2 x 3 wall: volume 60 (got 0.00000)",
-   "test_seconds": 0.01,
-   "seconds": 8.74
+   "test_seconds": 0.02,
+   "seconds": 9.8
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1150,13 +1158,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "  for (int i = 0; i < segs; ++i) {",
    "mutated": "  for (int i = 0; i + 1 < segs; ++i) {",
-   "build_seconds": 7.49,
+   "build_seconds": 12.37,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 2 x 3 wall: volume 60 (got 0.00000)",
    "test_seconds": 0.01,
-   "seconds": 7.54
+   "seconds": 12.42
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1166,13 +1174,13 @@
    "desc": "- -> +",
    "original": "    Vector3d d = path[(i + 1) % n] - path[i];",
    "mutated": "    Vector3d d = path[(i + 1) % n] + path[i];",
-   "build_seconds": 8.4,
+   "build_seconds": 11.4,
    "killed_by": "extra::Sq21MeshPolysolidMitresTheCornersWithTheJustificationAreaFormula",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: centred L path: area L w = 32, volume 96 (got 67.81409)",
-   "test_seconds": 0.03,
-   "seconds": 8.46
+   "test_seconds": 0.04,
+   "seconds": 11.51
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1182,12 +1190,12 @@
    "desc": "delete statement",
    "original": "    d.z = 0.0;",
    "mutated": "    ;",
-   "build_seconds": 8.45,
+   "build_seconds": 12.46,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.06,
-   "seconds": 8.57
+   "test_seconds": 0.1,
+   "seconds": 12.61
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1197,13 +1205,13 @@
    "desc": "remove !",
    "original": "    if (!(len > 1e-12)) throw std::invalid_argument(\"two consecutive path points coincide\");",
    "mutated": "    if ((len > 1e-12)) throw std::invalid_argument(\"two consecutive path points coincide\");",
-   "build_seconds": 9.14,
+   "build_seconds": 14.7,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea threw an uncaught exception instead of completing (two consecutive path points coincide)",
-   "test_seconds": 0.02,
-   "seconds": 9.18
+   "test_seconds": 0.04,
+   "seconds": 14.86
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1213,13 +1221,13 @@
    "desc": "/ -> *",
    "original": "    dir[i] = d / len;",
    "mutated": "    dir[i] = d * len;",
-   "build_seconds": 9.56,
+   "build_seconds": 15.81,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 2 x 3 wall: volume 60 (got 6000.00000)",
-   "test_seconds": 0.02,
-   "seconds": 9.69
+   "test_seconds": 0.03,
+   "seconds": 15.89
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1229,13 +1237,13 @@
    "desc": "delete statement",
    "original": "    nrm[i] = Vector3d(-dir[i].y, dir[i].x, 0.0);",
    "mutated": "    ;",
-   "build_seconds": 8.55,
+   "build_seconds": 12.79,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 2 x 3 wall: volume 60 (got 0.00000)",
    "test_seconds": 0.02,
-   "seconds": 8.62
+   "seconds": 12.86
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1245,13 +1253,13 @@
    "desc": "== -> !=",
    "original": "  const double s0 = justify == PolysolidJustify::Left ? 0.0 : justify == PolysolidJustify::Center ? -width / 2 : -width;",
    "mutated": "  const double s0 = justify != PolysolidJustify::Left ? 0.0 : justify == PolysolidJustify::Center ? -width / 2 : -width;",
-   "build_seconds": 9.66,
+   "build_seconds": 13.79,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: centred: y in [-1, 1], and the wall stands on the path level z = 1 up to z = 4",
-   "test_seconds": 0.01,
-   "seconds": 9.71
+   "test_seconds": 0.03,
+   "seconds": 13.89
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1261,13 +1269,13 @@
    "desc": "+ -> -",
    "original": "  const double s1 = s0 + width;",
    "mutated": "  const double s1 = s0 - width;",
-   "build_seconds": 9.49,
+   "build_seconds": 12.69,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 2 x 3 wall: volume 60 (got -60.00000)",
-   "test_seconds": 0.01,
-   "seconds": 9.54
+   "test_seconds": 0.02,
+   "seconds": 12.82
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1277,13 +1285,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (!closed && i == 0) m = nrm[0] * s;",
    "mutated": "    if (!(!closed && i == 0)) m = nrm[0] * s;",
-   "build_seconds": 8.45,
+   "build_seconds": 11.69,
    "killed_by": "extra::Sq21MeshPolysolidMitresTheCornersWithTheJustificationAreaFormula",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: centred L path: area L w = 32, volume 96 (got 60.00000)",
    "test_seconds": 0.03,
-   "seconds": 8.56
+   "seconds": 11.75
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1293,13 +1301,13 @@
    "desc": "1 -> 0",
    "original": "    else if (!closed && i == n - 1) m = nrm[segs - 1] * s;",
    "mutated": "    else if (!closed && i == n - 1) m = nrm[segs - 0] * s;",
-   "build_seconds": 8.28,
+   "build_seconds": 11.52,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 2 x 3 wall: volume 60 (got 30.00000)",
-   "test_seconds": 0.02,
-   "seconds": 8.38
+   "test_seconds": 0.03,
+   "seconds": 11.58
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1309,13 +1317,13 @@
    "desc": "1 -> 0",
    "original": "      const Vector3d& a = nrm[(i + segs - 1) % segs];",
    "mutated": "      const Vector3d& a = nrm[(i + segs - 0) % segs];",
-   "build_seconds": 8.51,
+   "build_seconds": 15.41,
    "killed_by": "extra::Sq21MeshPolysolidMitresTheCornersWithTheJustificationAreaFormula",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: centred L path: area L w = 32, volume 96 (got 66.00000)",
-   "test_seconds": 0.03,
-   "seconds": 8.59
+   "test_seconds": 0.05,
+   "seconds": 15.51
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1325,13 +1333,13 @@
    "desc": "+ -> -",
    "original": "      const double denom = 1.0 + a * b;",
    "mutated": "      const double denom = 1.0 - a * b;",
-   "build_seconds": 8.44,
+   "build_seconds": 10.72,
    "killed_by": "extra::Sq21MeshPolysolidMitresTheCornersWithTheJustificationAreaFormula",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a 45 degree bend, centred: area L w = 13, volume 26",
    "test_seconds": 0.04,
-   "seconds": 8.52
+   "seconds": 10.81
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1341,13 +1349,13 @@
    "desc": "insert unary minus before 1.0",
    "original": "      const double denom = 1.0 + a * b;",
    "mutated": "      const double denom = -1.0 + a * b;",
-   "build_seconds": 8.35,
+   "build_seconds": 13.4,
    "killed_by": "extra::Sq21MeshPolysolidMitresTheCornersWithTheJustificationAreaFormula",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq21MeshPolysolidMitresTheCornersWithTheJustificationAreaFormula threw an uncaught exception instead of completing (the path doubles back on itself)",
    "test_seconds": 0.04,
-   "seconds": 8.46
+   "seconds": 13.47
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1357,12 +1365,12 @@
    "desc": "< -> <=",
    "original": "      if (denom < 1e-9) throw std::invalid_argument(\"the path doubles back on itself\");",
    "mutated": "      if (denom <= 1e-9) throw std::invalid_argument(\"the path doubles back on itself\");",
-   "build_seconds": 8.5,
+   "build_seconds": 12.19,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.06,
-   "seconds": 8.66
+   "test_seconds": 0.12,
+   "seconds": 12.37
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1372,13 +1380,13 @@
    "desc": "/ -> *",
    "original": "      m = (a + b) * (s / denom);",
    "mutated": "      m = (a + b) * (s * denom);",
-   "build_seconds": 6.63,
+   "build_seconds": 14.93,
    "killed_by": "extra::Sq21MeshPolysolidMitresTheCornersWithTheJustificationAreaFormula",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a 45 degree bend, centred: area L w = 13, volume 26",
-   "test_seconds": 0.03,
-   "seconds": 6.73
+   "test_seconds": 0.06,
+   "seconds": 15.07
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1388,13 +1396,13 @@
    "desc": "delete statement",
    "original": "      m = (a + b) * (s / denom);",
    "mutated": "      ;",
-   "build_seconds": 7.41,
+   "build_seconds": 14.2,
    "killed_by": "extra::Sq21MeshPolysolidMitresTheCornersWithTheJustificationAreaFormula",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: centred L path: area L w = 32, volume 96 (got 45.00000)",
-   "test_seconds": 0.02,
-   "seconds": 7.46
+   "test_seconds": 0.05,
+   "seconds": 14.33
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1404,13 +1412,13 @@
    "desc": "+ -> -",
    "original": "    return path[i] + m;",
    "mutated": "    return path[i] - m;",
-   "build_seconds": 6.84,
+   "build_seconds": 13.04,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 2 x 3 wall: volume 60 (got -60.00000)",
-   "test_seconds": 0.02,
-   "seconds": 6.9
+   "test_seconds": 0.01,
+   "seconds": 13.1
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1420,13 +1428,13 @@
    "desc": "< -> >",
    "original": "  for (int i = 0; i < n; ++i) {",
    "mutated": "  for (int i = 0; i > n; ++i) {",
-   "build_seconds": 8.16,
+   "build_seconds": 12.09,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: a straight wall is a closed consistently wound solid, Euler characteristic 2",
-   "test_seconds": 0.01,
-   "seconds": 8.21
+   "test_seconds": 0.02,
+   "seconds": 12.14
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1436,13 +1444,13 @@
    "desc": "delete statement",
    "original": "    a_bot[i] = AddVertex(m, pa);",
    "mutated": "    ;",
-   "build_seconds": 8.45,
+   "build_seconds": 12.34,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a straight wall is a closed consistently wound solid, Euler characteristic 2",
-   "test_seconds": 0.01,
-   "seconds": 8.51
+   "test_seconds": 0.02,
+   "seconds": 12.43
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1452,13 +1460,13 @@
    "desc": "delete statement",
    "original": "    b_bot[i] = AddVertex(m, pb);",
    "mutated": "    ;",
-   "build_seconds": 9.09,
+   "build_seconds": 12.59,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a straight wall is a closed consistently wound solid, Euler characteristic 2",
    "test_seconds": 0.02,
-   "seconds": 9.15
+   "seconds": 12.66
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1468,13 +1476,13 @@
    "desc": "delete statement",
    "original": "    a_top[i] = AddVertex(m, Point3d(pa.x, pa.y, pa.z + height));",
    "mutated": "    ;",
-   "build_seconds": 9.66,
+   "build_seconds": 11.93,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a straight wall is a closed consistently wound solid, Euler characteristic 2",
-   "test_seconds": 0.02,
-   "seconds": 9.74
+   "test_seconds": 0.03,
+   "seconds": 12.02
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1484,13 +1492,13 @@
    "desc": "delete statement",
    "original": "    b_top[i] = AddVertex(m, Point3d(pb.x, pb.y, pb.z + height));",
    "mutated": "    ;",
-   "build_seconds": 9.13,
+   "build_seconds": 12.6,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a straight wall is a closed consistently wound solid, Euler characteristic 2",
-   "test_seconds": 0.02,
-   "seconds": 9.19
+   "test_seconds": 0.03,
+   "seconds": 12.7
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1500,13 +1508,13 @@
    "desc": "> -> <",
    "original": "  const bool up = height > 0.0;",
    "mutated": "  const bool up = height < 0.0;",
-   "build_seconds": 10.54,
+   "build_seconds": 13.3,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: 10 x 2 x 3 wall: volume 60 (got -60.00000)",
    "test_seconds": 0.02,
-   "seconds": 10.59
+   "seconds": 13.47
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1516,13 +1524,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "  for (int i = 0; i < segs; ++i) {",
    "mutated": "  for (int i = 0; i + 1 < segs; ++i) {",
-   "build_seconds": 8.91,
+   "build_seconds": 13.1,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a straight wall is a closed consistently wound solid, Euler characteristic 2",
-   "test_seconds": 0.01,
-   "seconds": 8.97
+   "test_seconds": 0.03,
+   "seconds": 13.24
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1532,13 +1540,13 @@
    "desc": "+ -> -",
    "original": "    const int j = (i + 1) % n;",
    "mutated": "    const int j = (i - 1) % n;",
-   "build_seconds": 9.97,
+   "build_seconds": 15.63,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a straight wall is a closed consistently wound solid, Euler characteristic 2",
-   "test_seconds": 0.02,
-   "seconds": 10.01
+   "test_seconds": 0.03,
+   "seconds": 15.74
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1548,13 +1556,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (up) {",
    "mutated": "    if (!(up)) {",
-   "build_seconds": 8.26,
+   "build_seconds": 14.4,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a straight wall is a closed consistently wound solid, Euler characteristic 2",
-   "test_seconds": 0.01,
-   "seconds": 8.32
+   "test_seconds": 0.04,
+   "seconds": 14.47
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1564,13 +1572,13 @@
    "desc": "delete statement",
    "original": "      AddQuad(m, a_top[i], a_top[j], b_top[j], b_top[i]);",
    "mutated": "      ;",
-   "build_seconds": 8.88,
+   "build_seconds": 13.49,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a straight wall is a closed consistently wound solid, Euler characteristic 2",
    "test_seconds": 0.02,
-   "seconds": 9.0
+   "seconds": 13.55
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1580,13 +1588,13 @@
    "desc": "delete statement",
    "original": "      AddQuad(m, a_bot[i], b_bot[i], b_bot[j], a_bot[j]);",
    "mutated": "      ;",
-   "build_seconds": 9.54,
+   "build_seconds": 14.01,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a straight wall is a closed consistently wound solid, Euler characteristic 2",
-   "test_seconds": 0.02,
-   "seconds": 9.59
+   "test_seconds": 0.01,
+   "seconds": 14.05
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1596,13 +1604,13 @@
    "desc": "delete statement",
    "original": "      AddQuad(m, b_bot[i], b_top[i], b_top[j], b_bot[j]);",
    "mutated": "      ;",
-   "build_seconds": 8.08,
+   "build_seconds": 14.02,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a straight wall is a closed consistently wound solid, Euler characteristic 2",
-   "test_seconds": 0.01,
-   "seconds": 8.09
+   "test_seconds": 0.02,
+   "seconds": 14.07
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1612,13 +1620,13 @@
    "desc": "delete statement",
    "original": "      AddQuad(m, a_bot[i], a_bot[j], a_top[j], a_top[i]);",
    "mutated": "      ;",
-   "build_seconds": 8.2,
+   "build_seconds": 13.96,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a straight wall is a closed consistently wound solid, Euler characteristic 2",
-   "test_seconds": 0.02,
-   "seconds": 8.25
+   "test_seconds": 0.04,
+   "seconds": 14.05
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1628,13 +1636,13 @@
    "desc": "delete statement",
    "original": "      AddQuad(m, a_top[i], b_top[i], b_top[j], a_top[j]);",
    "mutated": "      ;",
-   "build_seconds": 8.46,
+   "build_seconds": 14.26,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a negative height extrudes downward and the solid still faces outward",
-   "test_seconds": 0.01,
-   "seconds": 8.55
+   "test_seconds": 0.02,
+   "seconds": 14.36
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1644,13 +1652,13 @@
    "desc": "delete statement",
    "original": "      AddQuad(m, a_bot[i], a_bot[j], b_bot[j], b_bot[i]);",
    "mutated": "      ;",
-   "build_seconds": 8.08,
+   "build_seconds": 12.5,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a negative height extrudes downward and the solid still faces outward",
    "test_seconds": 0.02,
-   "seconds": 8.16
+   "seconds": 12.66
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1660,13 +1668,13 @@
    "desc": "delete statement",
    "original": "      AddQuad(m, b_bot[i], b_bot[j], b_top[j], b_top[i]);",
    "mutated": "      ;",
-   "build_seconds": 8.82,
+   "build_seconds": 13.56,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a negative height extrudes downward and the solid still faces outward",
-   "test_seconds": 0.01,
-   "seconds": 8.89
+   "test_seconds": 0.03,
+   "seconds": 13.65
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1676,13 +1684,13 @@
    "desc": "delete statement",
    "original": "      AddQuad(m, a_bot[i], a_top[i], a_top[j], a_bot[j]);",
    "mutated": "      ;",
-   "build_seconds": 8.75,
+   "build_seconds": 14.74,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a negative height extrudes downward and the solid still faces outward",
    "test_seconds": 0.02,
-   "seconds": 8.81
+   "seconds": 14.87
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1692,13 +1700,13 @@
    "desc": "remove !",
    "original": "  if (!closed) {",
    "mutated": "  if (closed) {",
-   "build_seconds": 9.38,
+   "build_seconds": 14.47,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a straight wall is a closed consistently wound solid, Euler characteristic 2",
    "test_seconds": 0.02,
-   "seconds": 9.47
+   "seconds": 14.55
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1708,13 +1716,13 @@
    "desc": "- -> +",
    "original": "    const int e = n - 1;",
    "mutated": "    const int e = n + 1;",
-   "build_seconds": 9.14,
+   "build_seconds": 13.52,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: a straight wall is a closed consistently wound solid, Euler characteristic 2",
    "test_seconds": 0.02,
-   "seconds": 9.24
+   "seconds": 13.66
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1724,13 +1732,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (up) {",
    "mutated": "    if (!(up)) {",
-   "build_seconds": 9.19,
+   "build_seconds": 14.84,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a straight wall is a closed consistently wound solid, Euler characteristic 2",
-   "test_seconds": 0.02,
-   "seconds": 9.25
+   "test_seconds": 0.03,
+   "seconds": 14.92
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1740,13 +1748,13 @@
    "desc": "0 -> 1",
    "original": "      AddQuad(m, a_bot[0], a_top[0], b_top[0], b_bot[0]);",
    "mutated": "      AddQuad(m, a_bot[0], a_top[1], b_top[0], b_bot[0]);",
-   "build_seconds": 9.71,
+   "build_seconds": 15.49,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a straight wall is a closed consistently wound solid, Euler characteristic 2",
-   "test_seconds": 0.02,
-   "seconds": 9.8
+   "test_seconds": 0.03,
+   "seconds": 15.64
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1756,13 +1764,13 @@
    "desc": "delete statement",
    "original": "      AddQuad(m, a_bot[e], b_bot[e], b_top[e], a_top[e]);",
    "mutated": "      ;",
-   "build_seconds": 9.04,
+   "build_seconds": 14.41,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a straight wall is a closed consistently wound solid, Euler characteristic 2",
    "test_seconds": 0.02,
-   "seconds": 9.14
+   "seconds": 14.47
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1772,13 +1780,13 @@
    "desc": "0 -> 1",
    "original": "      AddQuad(m, a_bot[0], b_bot[0], b_top[0], a_top[0]);",
    "mutated": "      AddQuad(m, a_bot[0], b_bot[0], b_top[0], a_top[1]);",
-   "build_seconds": 8.45,
+   "build_seconds": 12.84,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a negative height extrudes downward and the solid still faces outward",
    "test_seconds": 0.02,
-   "seconds": 8.51
+   "seconds": 12.88
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1788,13 +1796,13 @@
    "desc": "delete statement",
    "original": "      AddQuad(m, a_bot[e], a_top[e], b_top[e], b_bot[e]);",
    "mutated": "      ;",
-   "build_seconds": 8.27,
+   "build_seconds": 12.48,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a negative height extrudes downward and the solid still faces outward",
    "test_seconds": 0.02,
-   "seconds": 8.33
+   "seconds": 12.53
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1804,13 +1812,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return m;",
    "mutated": "  return {};",
-   "build_seconds": 8.56,
+   "build_seconds": 13.26,
    "killed_by": "extra::Sq21MeshPolysolidStraightWallHasTheBoxVolumeAndArea",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a straight wall is a closed consistently wound solid, Euler characteristic 2",
-   "test_seconds": 0.01,
-   "seconds": 8.63
+   "test_seconds": 0.03,
+   "seconds": 13.33
   }
  ]
 }

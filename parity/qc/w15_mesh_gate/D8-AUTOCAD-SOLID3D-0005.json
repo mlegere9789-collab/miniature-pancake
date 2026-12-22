@@ -8,14 +8,14 @@
  "files": [
   "dino8-kernel/src/mesh_sq21.cpp"
  ],
- "commit": "5354f0cad2bd8a964a6bc929ef12d1b5db2c2fc8",
+ "commit": "e7dafc457979fe1d05c58a0bce3aefa8a185cdac",
  "seed": "1",
  "executed_line_count": 44,
  "candidate_mutants": 99,
  "baseline": {
   "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX": {
-   "seconds": 0.01,
-   "checks_ok": 10,
+   "seconds": 0.02,
+   "checks_ok": 12,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
@@ -24,13 +24,14 @@
   }
  },
  "mutants_tried": 48,
- "killed": 46,
- "survived": 2,
+ "killed": 48,
+ "survived": 0,
  "compile_failed": 0,
  "timeout_killed": 0,
- "crash_killed": 15,
- "kill_rate": 0.9583,
- "survivors": [
+ "crash_killed": 17,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
    "line": 19,
@@ -38,7 +39,10 @@
    "original": "bool Finite(const Point3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z); }",
    "mutated": "bool Finite(const Point3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) || std::isfinite(p.z); }",
    "operator": "logical",
-   "desc": "&& -> ||"
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: an infinite corner coordinate in any of the six places or an infinite height is refused",
+   "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX"
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -47,10 +51,11 @@
    "original": "bool Finite(const Point3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z); }",
    "mutated": "bool Finite(const Point3d& p) { return std::isfinite(p.x) || std::isfinite(p.y) && std::isfinite(p.z); }",
    "operator": "logical",
-   "desc": "&& -> ||"
-  }
- ],
- "kills": [
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: an infinite corner coordinate in any of the six places or an infinite height is refused",
+   "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX"
+  },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
    "line": 26,
@@ -119,8 +124,8 @@
    "mutated": "  ;",
    "operator": "delete-statement",
    "desc": "delete statement",
-   "tag": "check",
-   "first_failing_check": "FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX"
   },
   {
@@ -131,8 +136,8 @@
    "mutated": "  f.vi[2] = b;",
    "operator": "literal-int",
    "desc": "1 -> 2",
-   "tag": "check",
-   "first_failing_check": "FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX"
   },
   {
@@ -607,8 +612,8 @@
  "compile_failures": [],
  "by_operator": {
   "logical": {
-   "killed": 2,
-   "survived": 2,
+   "killed": 4,
+   "survived": 0,
    "compile_failed": 0
   },
   "delete-statement": {
@@ -649,8 +654,8 @@
  },
  "by_function": {
   "dino8-kernel/src/mesh_sq21.cpp :: dino8::kernel::(anonymous namespace)::Finite(ON_3dPoint const&)": {
-   "killed": 0,
-   "survived": 2,
+   "killed": 2,
+   "survived": 0,
    "compile_failed": 0
   },
   "dino8-kernel/src/mesh_sq21.cpp :: dino8::kernel::(anonymous namespace)::AddVertex(dino8::kernel::Mesh&, ON_3dPoint const&)": {
@@ -680,10 +685,10 @@
   }
  },
  "seconds": {
-  "wall_total": 465.7,
-  "per_mutant_wall": 9.7,
-  "per_mutant_worker_mean": 9.7,
-  "build_mean": 9.6,
+  "wall_total": 501.6,
+  "per_mutant_wall": 10.4,
+  "per_mutant_worker_mean": 10.4,
+  "build_mean": 10.4,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -700,12 +705,13 @@
    "desc": "&& -> ||",
    "original": "bool Finite(const Point3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z); }",
    "mutated": "bool Finite(const Point3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) || std::isfinite(p.z); }",
-   "build_seconds": 7.93,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 4.51,
+   "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an infinite corner coordinate in any of the six places or an infinite height is refused",
    "test_seconds": 0.02,
-   "seconds": 8.01
+   "seconds": 4.57
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -715,12 +721,13 @@
    "desc": "&& -> ||",
    "original": "bool Finite(const Point3d& p) { return std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z); }",
    "mutated": "bool Finite(const Point3d& p) { return std::isfinite(p.x) || std::isfinite(p.y) && std::isfinite(p.z); }",
-   "build_seconds": 8.28,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 5.02,
+   "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an infinite corner coordinate in any of the six places or an infinite height is refused",
    "test_seconds": 0.02,
-   "seconds": 8.35
+   "seconds": 5.08
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -730,13 +737,13 @@
    "desc": "delete statement",
    "original": "  m.raw().m_V.Append(ON_3fPoint(static_cast<float>(p.x), static_cast<float>(p.y), static_cast<float>(p.z)));",
    "mutated": "  ;",
-   "build_seconds": 9.56,
+   "build_seconds": 4.79,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
    "test_seconds": 0.02,
-   "seconds": 9.6
+   "seconds": 4.85
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -746,13 +753,13 @@
    "desc": "1 -> 0",
    "original": "  return m.raw().m_V.Count() - 1;",
    "mutated": "  return m.raw().m_V.Count() - 0;",
-   "build_seconds": 9.59,
+   "build_seconds": 5.67,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wedge volume l w h / 2 = 36 (got -26.00000)",
-   "test_seconds": 0.02,
-   "seconds": 9.65
+   "test_seconds": 0.03,
+   "seconds": 5.8
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -762,13 +769,13 @@
    "desc": "- -> +",
    "original": "  return m.raw().m_V.Count() - 1;",
    "mutated": "  return m.raw().m_V.Count() + 1;",
-   "build_seconds": 9.53,
+   "build_seconds": 4.19,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wedge volume l w h / 2 = 36 (got -4.00000)",
-   "test_seconds": 0.01,
-   "seconds": 9.56
+   "test_seconds": 0.02,
+   "seconds": 4.3
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -778,13 +785,13 @@
    "desc": "0 -> 1",
    "original": "  f.vi[0] = a;",
    "mutated": "  f.vi[1] = a;",
-   "build_seconds": 8.59,
+   "build_seconds": 11.22,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
    "test_seconds": 0.01,
-   "seconds": 8.67
+   "seconds": 11.25
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -794,13 +801,13 @@
    "desc": "delete statement",
    "original": "  f.vi[0] = a;",
    "mutated": "  ;",
-   "build_seconds": 9.66,
+   "build_seconds": 12.0,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
-   "test_seconds": 0.0,
-   "seconds": 9.71
+   "test_seconds": 0.02,
+   "seconds": 12.12
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -810,13 +817,13 @@
    "desc": "delete statement",
    "original": "  f.vi[1] = b;",
    "mutated": "  ;",
-   "build_seconds": 7.88,
+   "build_seconds": 12.31,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
    "test_seconds": 0.02,
-   "seconds": 7.97
+   "seconds": 12.4
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -826,13 +833,13 @@
    "desc": "1 -> 2",
    "original": "  f.vi[1] = b;",
    "mutated": "  f.vi[2] = b;",
-   "build_seconds": 9.25,
+   "build_seconds": 14.51,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
-   "tag": "check",
-   "first_failing_check": "FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
    "test_seconds": 0.02,
-   "seconds": 9.36
+   "seconds": 14.55
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -842,13 +849,13 @@
    "desc": "delete statement",
    "original": "  f.vi[2] = c;",
    "mutated": "  ;",
-   "build_seconds": 10.33,
+   "build_seconds": 11.78,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
    "test_seconds": 0.02,
-   "seconds": 10.4
+   "seconds": 11.93
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -858,13 +865,13 @@
    "desc": "2 -> 1",
    "original": "  f.vi[2] = c;",
    "mutated": "  f.vi[1] = c;",
-   "build_seconds": 10.11,
+   "build_seconds": 10.75,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
-   "test_seconds": 0.03,
-   "seconds": 10.18
+   "test_seconds": 0.02,
+   "seconds": 10.86
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -874,13 +881,13 @@
    "desc": "3 -> 2",
    "original": "  f.vi[3] = c;",
    "mutated": "  f.vi[2] = c;",
-   "build_seconds": 9.2,
+   "build_seconds": 10.94,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
    "test_seconds": 0.02,
-   "seconds": 9.3
+   "seconds": 11.05
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -890,13 +897,13 @@
    "desc": "delete statement",
    "original": "  f.vi[3] = c;",
    "mutated": "  ;",
-   "build_seconds": 9.82,
+   "build_seconds": 11.3,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
-   "test_seconds": 0.01,
-   "seconds": 9.86
+   "test_seconds": 0.02,
+   "seconds": 11.39
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -906,13 +913,13 @@
    "desc": "delete statement",
    "original": "  m.raw().m_F.Append(f);",
    "mutated": "  ;",
-   "build_seconds": 8.84,
+   "build_seconds": 11.25,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
-   "test_seconds": 0.02,
-   "seconds": 8.88
+   "test_seconds": 0.03,
+   "seconds": 11.34
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -922,13 +929,13 @@
    "desc": "0 -> 1",
    "original": "  f.vi[0] = a;",
    "mutated": "  f.vi[1] = a;",
-   "build_seconds": 9.98,
+   "build_seconds": 4.46,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
    "test_seconds": 0.02,
-   "seconds": 10.06
+   "seconds": 4.55
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -938,13 +945,13 @@
    "desc": "delete statement",
    "original": "  f.vi[0] = a;",
    "mutated": "  ;",
-   "build_seconds": 9.67,
+   "build_seconds": 5.16,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
-   "test_seconds": 0.02,
-   "seconds": 9.75
+   "test_seconds": 0.03,
+   "seconds": 5.34
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -954,13 +961,13 @@
    "desc": "1 -> 0",
    "original": "  f.vi[1] = b;",
    "mutated": "  f.vi[0] = b;",
-   "build_seconds": 10.19,
+   "build_seconds": 4.27,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
    "test_seconds": 0.02,
-   "seconds": 10.26
+   "seconds": 4.33
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -970,13 +977,13 @@
    "desc": "delete statement",
    "original": "  f.vi[1] = b;",
    "mutated": "  ;",
-   "build_seconds": 9.31,
+   "build_seconds": 12.42,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
    "test_seconds": 0.02,
-   "seconds": 9.35
+   "seconds": 12.48
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -986,13 +993,13 @@
    "desc": "2 -> 3",
    "original": "  f.vi[2] = c;",
    "mutated": "  f.vi[3] = c;",
-   "build_seconds": 9.86,
+   "build_seconds": 4.0,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
    "test_seconds": 0.02,
-   "seconds": 9.99
+   "seconds": 4.1
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1002,13 +1009,13 @@
    "desc": "delete statement",
    "original": "  f.vi[2] = c;",
    "mutated": "  ;",
-   "build_seconds": 10.81,
+   "build_seconds": 4.79,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
    "test_seconds": 0.02,
-   "seconds": 10.9
+   "seconds": 4.84
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1018,13 +1025,13 @@
    "desc": "3 -> 4",
    "original": "  f.vi[3] = d;",
    "mutated": "  f.vi[4] = d;",
-   "build_seconds": 10.72,
+   "build_seconds": 4.89,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
    "test_seconds": 0.02,
-   "seconds": 10.78
+   "seconds": 4.96
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1034,13 +1041,13 @@
    "desc": "delete statement",
    "original": "  f.vi[3] = d;",
    "mutated": "  ;",
-   "build_seconds": 10.38,
+   "build_seconds": 13.96,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11: FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
-   "test_seconds": 0.01,
-   "seconds": 10.41
+   "test_seconds": 0.03,
+   "seconds": 14.09
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1050,13 +1057,13 @@
    "desc": "delete statement",
    "original": "  m.raw().m_F.Append(f);",
    "mutated": "  ;",
-   "build_seconds": 9.13,
+   "build_seconds": 5.43,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
-   "test_seconds": 0.02,
-   "seconds": 9.2
+   "test_seconds": 0.03,
+   "seconds": 5.56
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1066,13 +1073,13 @@
    "desc": "remove !",
    "original": "  if (!Finite(corner_a) || !Finite(corner_b) || !std::isfinite(height) || height == 0.0) throw std::invalid_argument(\"the wedge corners and height must be finite and the height non-zero\");",
    "mutated": "  if (Finite(corner_a) || !Finite(corner_b) || !std::isfinite(height) || height == 0.0) throw std::invalid_argument(\"the wedge corners and height must be finite and the height non-zero\");",
-   "build_seconds": 10.14,
+   "build_seconds": 12.24,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX threw an uncaught exception instead of completing (the wedge corners and height must be finite and the height non-zero)",
-   "test_seconds": 0.01,
-   "seconds": 10.18
+   "test_seconds": 0.03,
+   "seconds": 12.38
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1082,13 +1089,13 @@
    "desc": "|| -> &&",
    "original": "  if (!Finite(corner_a) || !Finite(corner_b) || !std::isfinite(height) || height == 0.0) throw std::invalid_argument(\"the wedge corners and height must be finite and the height non-zero\");",
    "mutated": "  if (!Finite(corner_a) || !Finite(corner_b) || !std::isfinite(height) && height == 0.0) throw std::invalid_argument(\"the wedge corners and height must be finite and the height non-zero\");",
-   "build_seconds": 10.1,
+   "build_seconds": 14.14,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a zero or NaN height, a zero length and a zero width are refused",
-   "test_seconds": 0.02,
-   "seconds": 10.2
+   "test_seconds": 0.03,
+   "seconds": 14.26
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1098,13 +1105,13 @@
    "desc": "remove !",
    "original": "  if (!(x1 > x0) || !(y1 > y0)) throw std::invalid_argument(\"the wedge base must have a length and a width\");",
    "mutated": "  if (!(x1 > x0) || (y1 > y0)) throw std::invalid_argument(\"the wedge base must have a length and a width\");",
-   "build_seconds": 9.92,
+   "build_seconds": 13.58,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX threw an uncaught exception instead of completing (the wedge base must have a length and a width)",
    "test_seconds": 0.02,
-   "seconds": 10.02
+   "seconds": 13.64
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1114,13 +1121,13 @@
    "desc": "> -> <",
    "original": "  if (!(x1 > x0) || !(y1 > y0)) throw std::invalid_argument(\"the wedge base must have a length and a width\");",
    "mutated": "  if (!(x1 > x0) || !(y1 < y0)) throw std::invalid_argument(\"the wedge base must have a length and a width\");",
-   "build_seconds": 8.68,
+   "build_seconds": 14.91,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX threw an uncaught exception instead of completing (the wedge base must have a length and a width)",
-   "test_seconds": 0.02,
-   "seconds": 8.74
+   "test_seconds": 0.03,
+   "seconds": 15.05
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1130,13 +1137,13 @@
    "desc": "+ -> -",
    "original": "  const int t0 = AddVertex(m, Point3d(x0, y0, z + height)), t3 = AddVertex(m, Point3d(x0, y1, z + height));",
    "mutated": "  const int t0 = AddVertex(m, Point3d(x0, y0, z - height)), t3 = AddVertex(m, Point3d(x0, y1, z + height));",
-   "build_seconds": 8.78,
+   "build_seconds": 13.78,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wedge volume l w h / 2 = 36 (got 12.00000)",
-   "test_seconds": 0.02,
-   "seconds": 8.91
+   "test_seconds": 0.03,
+   "seconds": 13.84
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1146,13 +1153,13 @@
    "desc": "+ -> -",
    "original": "  const int t0 = AddVertex(m, Point3d(x0, y0, z + height)), t3 = AddVertex(m, Point3d(x0, y1, z + height));",
    "mutated": "  const int t0 = AddVertex(m, Point3d(x0, y0, z + height)), t3 = AddVertex(m, Point3d(x0, y1, z - height));",
-   "build_seconds": 10.84,
+   "build_seconds": 14.34,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wedge volume l w h / 2 = 36 (got -12.00000)",
    "test_seconds": 0.02,
-   "seconds": 10.91
+   "seconds": 14.4
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1162,13 +1169,13 @@
    "desc": "> -> <",
    "original": "  if (height > 0.0) {",
    "mutated": "  if (height < 0.0) {",
-   "build_seconds": 11.34,
+   "build_seconds": 13.22,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wedge volume l w h / 2 = 36 (got -36.00000)",
    "test_seconds": 0.02,
-   "seconds": 11.43
+   "seconds": 13.28
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1178,13 +1185,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (height > 0.0) {",
    "mutated": "  if (!(height > 0.0)) {",
-   "build_seconds": 9.7,
+   "build_seconds": 14.29,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wedge volume l w h / 2 = 36 (got -36.00000)",
-   "test_seconds": 0.02,
-   "seconds": 9.8
+   "test_seconds": 0.03,
+   "seconds": 14.39
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1194,13 +1201,13 @@
    "desc": "delete statement",
    "original": "    AddQuad(m, a0, a3, a2, a1);       // base, faces down",
    "mutated": "    ;       // base, faces down",
-   "build_seconds": 10.28,
+   "build_seconds": 12.81,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
    "test_seconds": 0.02,
-   "seconds": 10.32
+   "seconds": 12.91
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1210,13 +1217,13 @@
    "desc": "delete statement",
    "original": "    AddQuad(m, a0, t0, t3, a3);       // tall end at x0, faces -x",
    "mutated": "    ;       // tall end at x0, faces -x",
-   "build_seconds": 9.92,
+   "build_seconds": 11.66,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
-   "test_seconds": 0.02,
-   "seconds": 10.02
+   "test_seconds": 0.03,
+   "seconds": 11.74
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1226,13 +1233,13 @@
    "desc": "delete statement",
    "original": "    AddQuad(m, a1, a2, t3, t0);       // slope",
    "mutated": "    ;       // slope",
-   "build_seconds": 10.04,
+   "build_seconds": 12.16,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
    "test_seconds": 0.02,
-   "seconds": 10.11
+   "seconds": 12.2
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1242,13 +1249,13 @@
    "desc": "delete statement",
    "original": "    AddTriangle(m, a0, a1, t0);       // side at y0, faces -y",
    "mutated": "    ;       // side at y0, faces -y",
-   "build_seconds": 9.26,
+   "build_seconds": 12.54,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
-   "test_seconds": 0.02,
-   "seconds": 9.34
+   "test_seconds": 0.03,
+   "seconds": 12.68
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1258,13 +1265,13 @@
    "desc": "delete statement",
    "original": "    AddTriangle(m, a3, t3, a2);       // side at y1, faces +y",
    "mutated": "    ;       // side at y1, faces +y",
-   "build_seconds": 8.45,
+   "build_seconds": 12.83,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
-   "test_seconds": 0.01,
-   "seconds": 8.52
+   "test_seconds": 0.02,
+   "seconds": 12.88
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1274,13 +1281,13 @@
    "desc": "delete statement",
    "original": "    AddQuad(m, a0, a1, a2, a3);       // base, faces up",
    "mutated": "    ;       // base, faces up",
-   "build_seconds": 8.26,
+   "build_seconds": 13.56,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a negative height hangs the wedge down from the base level",
    "test_seconds": 0.03,
-   "seconds": 8.32
+   "seconds": 13.68
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1290,13 +1297,13 @@
    "desc": "delete statement",
    "original": "    AddQuad(m, a0, a3, t3, t0);",
    "mutated": "    ;",
-   "build_seconds": 8.54,
+   "build_seconds": 10.32,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a negative height hangs the wedge down from the base level",
    "test_seconds": 0.02,
-   "seconds": 8.61
+   "seconds": 10.44
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1306,13 +1313,13 @@
    "desc": "delete statement",
    "original": "    AddQuad(m, a1, t0, t3, a2);",
    "mutated": "    ;",
-   "build_seconds": 11.11,
+   "build_seconds": 9.7,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a negative height hangs the wedge down from the base level",
-   "test_seconds": 0.01,
-   "seconds": 11.14
+   "test_seconds": 0.02,
+   "seconds": 9.75
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1322,13 +1329,13 @@
    "desc": "delete statement",
    "original": "    AddTriangle(m, a0, t0, a1);",
    "mutated": "    ;",
-   "build_seconds": 9.1,
+   "build_seconds": 10.78,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a negative height hangs the wedge down from the base level",
    "test_seconds": 0.02,
-   "seconds": 9.2
+   "seconds": 10.82
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1338,13 +1345,13 @@
    "desc": "delete statement",
    "original": "    AddTriangle(m, a3, a2, t3);",
    "mutated": "    ;",
-   "build_seconds": 9.06,
+   "build_seconds": 10.83,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a negative height hangs the wedge down from the base level",
    "test_seconds": 0.02,
-   "seconds": 9.2
+   "seconds": 10.94
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1354,13 +1361,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return m;",
    "mutated": "  return {};",
-   "build_seconds": 10.23,
+   "build_seconds": 12.14,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: wedge: closed, 6 vertices, 5 faces, 9 edges, Euler characteristic 2",
    "test_seconds": 0.02,
-   "seconds": 10.3
+   "seconds": 12.2
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1370,13 +1377,13 @@
    "desc": "|| -> &&",
    "original": "  if (!Finite(base_center) || !std::isfinite(length) || !std::isfinite(width) || length <= 0.0 || width <= 0.0) throw std::invalid_argument(\"the wedge needs a finite centre and a positive length and width\");",
    "mutated": "  if (!Finite(base_center) || !std::isfinite(length) || !std::isfinite(width) || length <= 0.0 && width <= 0.0) throw std::invalid_argument(\"the wedge needs a finite centre and a positive length and width\");",
-   "build_seconds": 10.35,
+   "build_seconds": 12.27,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: from the centre: a zero, negative or NaN length or width is refused",
-   "test_seconds": 0.02,
-   "seconds": 10.41
+   "test_seconds": 0.01,
+   "seconds": 12.31
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1386,13 +1393,13 @@
    "desc": "<= -> <",
    "original": "  if (!Finite(base_center) || !std::isfinite(length) || !std::isfinite(width) || length <= 0.0 || width <= 0.0) throw std::invalid_argument(\"the wedge needs a finite centre and a positive length and width\");",
    "mutated": "  if (!Finite(base_center) || !std::isfinite(length) || !std::isfinite(width) || length <= 0.0 || width < 0.0) throw std::invalid_argument(\"the wedge needs a finite centre and a positive length and width\");",
-   "build_seconds": 9.33,
+   "build_seconds": 12.39,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: from the centre: a zero, negative or NaN length or width is refused",
    "test_seconds": 0.02,
-   "seconds": 9.42
+   "seconds": 12.44
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1402,13 +1409,13 @@
    "desc": "2 -> 1",
    "original": "  *corner_a = Point3d(base_center.x - length / 2, base_center.y - width / 2, base_center.z);",
    "mutated": "  *corner_a = Point3d(base_center.x - length / 2, base_center.y - width / 1, base_center.z);",
-   "build_seconds": 11.08,
+   "build_seconds": 11.04,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: from the base centre (4, 4): corners (1, 2) and (7, 6)",
    "test_seconds": 0.02,
-   "seconds": 11.15
+   "seconds": 11.13
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1418,13 +1425,13 @@
    "desc": "insert unary minus before 2",
    "original": "  *corner_a = Point3d(base_center.x - length / 2, base_center.y - width / 2, base_center.z);",
    "mutated": "  *corner_a = Point3d(base_center.x - length / 2, base_center.y - width / -2, base_center.z);",
-   "build_seconds": 10.35,
+   "build_seconds": 11.17,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: from the base centre (4, 4): corners (1, 2) and (7, 6)",
-   "test_seconds": 0.01,
-   "seconds": 10.44
+   "test_seconds": 0.02,
+   "seconds": 11.23
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1434,13 +1441,13 @@
    "desc": "2 -> 1",
    "original": "  *corner_b = Point3d(base_center.x + length / 2, base_center.y + width / 2, base_center.z);",
    "mutated": "  *corner_b = Point3d(base_center.x + length / 1, base_center.y + width / 2, base_center.z);",
-   "build_seconds": 9.48,
+   "build_seconds": 10.98,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: from the base centre (4, 4): corners (1, 2) and (7, 6)",
-   "test_seconds": 0.01,
-   "seconds": 9.53
+   "test_seconds": 0.02,
+   "seconds": 11.04
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1450,13 +1457,13 @@
    "desc": "/ -> *",
    "original": "  *corner_b = Point3d(base_center.x + length / 2, base_center.y + width / 2, base_center.z);",
    "mutated": "  *corner_b = Point3d(base_center.x + length * 2, base_center.y + width / 2, base_center.z);",
-   "build_seconds": 9.17,
+   "build_seconds": 10.13,
    "killed_by": "extra::Sq21MeshWedgeHasTheClosedFormVolumeCentroidAndSlopeTowardPositiveX",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: from the base centre (4, 4): corners (1, 2) and (7, 6)",
-   "test_seconds": 0.02,
-   "seconds": 9.26
+   "test_seconds": 0.01,
+   "seconds": 10.19
   }
  ]
 }

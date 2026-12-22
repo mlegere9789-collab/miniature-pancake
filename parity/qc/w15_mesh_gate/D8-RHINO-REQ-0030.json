@@ -4,6 +4,8 @@
   "extra::Sq21MeshProportionalFalloffWeightsFollowTheClosedForms",
   "extra::Sq21MeshProportionalMoveFollowsTheFalloffOnAGrid",
   "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges",
+  "extra::Sq21MeshProportionalMoveConnectedOnlyFollowsTriangleEdgesAndDiagonals",
+  "extra::Sq21MeshProportionalMoveConnectedOnlyMatchesTheEdgeDistancesOfAnIrregularMesh",
   "extra::Sq21MeshProportionalMoveRefusesBadArguments"
  ],
  "control": null,
@@ -11,13 +13,13 @@
  "files": [
   "dino8-kernel/src/mesh_sq21.cpp"
  ],
- "commit": "97c3f4fbdd1007a9789184838ed5ed2b181ab164",
+ "commit": "e7dafc457979fe1d05c58a0bce3aefa8a185cdac",
  "seed": "1",
  "executed_line_count": 58,
  "candidate_mutants": 114,
  "baseline": {
   "extra::Sq21MeshProportionalFalloffWeightsFollowTheClosedForms": {
-   "seconds": 0.02,
+   "seconds": 0.03,
    "checks_ok": 6,
    "status": "survived",
    "first_fail": null,
@@ -35,16 +37,34 @@
    ]
   },
   "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges": {
-   "seconds": 0.01,
-   "checks_ok": 5,
+   "seconds": 0.02,
+   "checks_ok": 6,
    "status": "survived",
    "first_fail": null,
    "matched_tests": [
     "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges"
    ]
   },
+  "extra::Sq21MeshProportionalMoveConnectedOnlyFollowsTriangleEdgesAndDiagonals": {
+   "seconds": 0.02,
+   "checks_ok": 3,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21MeshProportionalMoveConnectedOnlyFollowsTriangleEdgesAndDiagonals"
+   ]
+  },
+  "extra::Sq21MeshProportionalMoveConnectedOnlyMatchesTheEdgeDistancesOfAnIrregularMesh": {
+   "seconds": 0.01,
+   "checks_ok": 2,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21MeshProportionalMoveConnectedOnlyMatchesTheEdgeDistancesOfAnIrregularMesh"
+   ]
+  },
   "extra::Sq21MeshProportionalMoveRefusesBadArguments": {
-   "seconds": 0.0,
+   "seconds": 0.02,
    "checks_ok": 4,
    "status": "survived",
    "first_fail": null,
@@ -54,12 +74,12 @@
   }
  },
  "mutants_tried": 61,
- "killed": 43,
- "survived": 16,
+ "killed": 54,
+ "survived": 5,
  "compile_failed": 2,
  "timeout_killed": 3,
  "crash_killed": 2,
- "kill_rate": 0.7288,
+ "kill_rate": 0.9153,
  "survivors": [
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -72,39 +92,12 @@
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
-   "line": 284,
-   "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
-   "original": "    if (v < 0 || v >= n) throw std::invalid_argument(\"a selected vertex does not exist\");",
-   "mutated": "    if (v < 1 || v >= n) throw std::invalid_argument(\"a selected vertex does not exist\");",
-   "operator": "literal-int",
-   "desc": "0 -> 1"
-  },
-  {
-   "file": "dino8-kernel/src/mesh_sq21.cpp",
-   "line": 286,
-   "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
-   "original": "  for (int i = 0; i < n; ++i) p[i] = Point3d(mesh.raw().m_V[i]);",
-   "mutated": "  for (int i = 1; i < n; ++i) p[i] = Point3d(mesh.raw().m_V[i]);",
-   "operator": "literal-int",
-   "desc": "0 -> 1"
-  },
-  {
-   "file": "dino8-kernel/src/mesh_sq21.cpp",
    "line": 290,
    "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
    "original": "    for (int i = 0; i < n; ++i)",
    "mutated": "    for (int i = 0; i <= n; ++i)",
    "operator": "relational",
    "desc": "< -> <="
-  },
-  {
-   "file": "dino8-kernel/src/mesh_sq21.cpp",
-   "line": 294,
-   "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
-   "original": "    for (int f = 0; f < mesh.raw().m_F.Count(); ++f) {",
-   "mutated": "    for (int f = 1; f < mesh.raw().m_F.Count(); ++f) {",
-   "operator": "literal-int",
-   "desc": "0 -> 1"
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -117,24 +110,6 @@
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
-   "line": 296,
-   "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
-   "original": "      const int k = face.IsQuad() ? 4 : 3;",
-   "mutated": "      const int k = face.IsQuad() ? 4 : -3;",
-   "operator": "unary-minus",
-   "desc": "insert unary minus before 3"
-  },
-  {
-   "file": "dino8-kernel/src/mesh_sq21.cpp",
-   "line": 297,
-   "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
-   "original": "      for (int i = 0; i < k; ++i) {",
-   "mutated": "      for (int i = 0; i + 1 < k; ++i) {",
-   "operator": "loop-bound",
-   "desc": "loop bound: last iteration dropped (i + 1 < n)"
-  },
-  {
-   "file": "dino8-kernel/src/mesh_sq21.cpp",
    "line": 297,
    "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
    "original": "      for (int i = 0; i < k; ++i) {",
@@ -144,66 +119,12 @@
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
-   "line": 299,
-   "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
-   "original": "        adj[a].push_back(b);",
-   "mutated": "        ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/src/mesh_sq21.cpp",
-   "line": 300,
-   "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
-   "original": "        adj[b].push_back(a);",
-   "mutated": "        ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/src/mesh_sq21.cpp",
    "line": 311,
    "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
    "original": "      if (d > dist[v]) continue;",
    "mutated": "      if (d < dist[v]) continue;",
    "operator": "relational",
    "desc": "> -> <"
-  },
-  {
-   "file": "dino8-kernel/src/mesh_sq21.cpp",
-   "line": 311,
-   "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
-   "original": "      if (d > dist[v]) continue;",
-   "mutated": "      if (d > dist[v]) break;",
-   "operator": "break-continue",
-   "desc": "continue -> break"
-  },
-  {
-   "file": "dino8-kernel/src/mesh_sq21.cpp",
-   "line": 323,
-   "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
-   "original": "    if (!std::isfinite(dist[i])) continue;",
-   "mutated": "    if (!std::isfinite(dist[i])) break;",
-   "operator": "break-continue",
-   "desc": "continue -> break"
-  },
-  {
-   "file": "dino8-kernel/src/mesh_sq21.cpp",
-   "line": 329,
-   "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
-   "original": "  out.raw().m_N.Destroy();",
-   "mutated": "  ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
-  },
-  {
-   "file": "dino8-kernel/src/mesh_sq21.cpp",
-   "line": 330,
-   "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
-   "original": "  out.raw().m_FN.Destroy();",
-   "mutated": "  ;",
-   "operator": "delete-statement",
-   "desc": "delete statement"
   }
  ],
  "kills": [
@@ -404,6 +325,18 @@
    "line": 284,
    "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
    "original": "    if (v < 0 || v >= n) throw std::invalid_argument(\"a selected vertex does not exist\");",
+   "mutated": "    if (v < 1 || v >= n) throw std::invalid_argument(\"a selected vertex does not exist\");",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges threw an uncaught exception instead of completing (a selected vertex does not exist)",
+   "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq21.cpp",
+   "line": 284,
+   "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
+   "original": "    if (v < 0 || v >= n) throw std::invalid_argument(\"a selected vertex does not exist\");",
    "mutated": "    if (v < 0 || v > n) throw std::invalid_argument(\"a selected vertex does not exist\");",
    "operator": "relational",
    "desc": ">= -> >",
@@ -420,7 +353,19 @@
    "operator": "relational",
    "desc": "< -> >",
    "tag": "check",
-   "first_failing_check": "FAILED: linear falloff of radius 3: vertex (i, j) rises by max(0, 1 - distance / 3) (worst gap 1.00e+00), x and y untouched",
+   "first_failing_check": "FAILED: linear falloff of radius 3: vertex (i, j) rises by max(0, 1 - distance / 3) (worst gap 7.00e+00), x and y untouched",
+   "killed_by": "extra::Sq21MeshProportionalMoveFollowsTheFalloffOnAGrid"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq21.cpp",
+   "line": 286,
+   "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
+   "original": "  for (int i = 0; i < n; ++i) p[i] = Point3d(mesh.raw().m_V[i]);",
+   "mutated": "  for (int i = 1; i < n; ++i) p[i] = Point3d(mesh.raw().m_V[i]);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: two selected vertices, smooth falloff of radius 4, offset 2: each vertex follows the nearer one (worst gap 1.43e+00)",
    "killed_by": "extra::Sq21MeshProportionalMoveFollowsTheFalloffOnAGrid"
   },
   {
@@ -461,6 +406,42 @@
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
+   "line": 294,
+   "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
+   "original": "    for (int f = 0; f < mesh.raw().m_F.Count(); ++f) {",
+   "mutated": "    for (int f = 1; f < mesh.raw().m_F.Count(); ++f) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: selecting vertex 0 (a corner): vertex (i, j) follows with weight max(0, 1 - 0.5 (i + j)) (worst gap 2.50e+00)",
+   "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq21.cpp",
+   "line": 296,
+   "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
+   "original": "      const int k = face.IsQuad() ? 4 : 3;",
+   "mutated": "      const int k = face.IsQuad() ? 4 : -3;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: triangle sheet, connected only from the corner: weight 1 - (min(i, j) sqrt 2 + |i - j|) / 3 (worst gap 6.67e+00)",
+   "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyFollowsTriangleEdgesAndDiagonals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq21.cpp",
+   "line": 297,
+   "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
+   "original": "      for (int i = 0; i < k; ++i) {",
+   "mutated": "      for (int i = 0; i + 1 < k; ++i) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: selecting vertex 0 (a corner): vertex (i, j) follows with weight max(0, 1 - 0.5 (i + j)) (worst gap 2.50e+00)",
+   "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq21.cpp",
    "line": 298,
    "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
    "original": "        const int a = face.vi[i], b = face.vi[(i + 1) % k];",
@@ -481,6 +462,30 @@
    "desc": "1 -> 0",
    "tag": "check",
    "first_failing_check": "FAILED: distance along the edges of a diagonal neighbour is 1 (two edges of 0.5)",
+   "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq21.cpp",
+   "line": 299,
+   "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
+   "original": "        adj[a].push_back(b);",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: selecting vertex 0 (a corner): vertex (i, j) follows with weight max(0, 1 - 0.5 (i + j)) (worst gap 2.50e+00)",
+   "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq21.cpp",
+   "line": 300,
+   "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
+   "original": "        adj[b].push_back(a);",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: selecting vertex 0 (a corner): vertex (i, j) follows with weight max(0, 1 - 0.5 (i + j)) (worst gap 2.50e+00)",
    "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges"
   },
   {
@@ -554,6 +559,18 @@
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
    "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq21.cpp",
+   "line": 311,
+   "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
+   "original": "      if (d > dist[v]) continue;",
+   "mutated": "      if (d > dist[v]) break;",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: irregular mesh, connected only: every vertex follows with the weight of its Bellman-Ford edge distance (worst gap 9.70e+00)",
+   "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMatchesTheEdgeDistancesOfAnIrregularMesh"
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -644,6 +661,18 @@
    "line": 323,
    "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
    "original": "    if (!std::isfinite(dist[i])) continue;",
+   "mutated": "    if (!std::isfinite(dist[i])) break;",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: distance along the edges of a diagonal neighbour is 1 (two edges of 0.5)",
+   "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq21.cpp",
+   "line": 323,
+   "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
+   "original": "    if (!std::isfinite(dist[i])) continue;",
    "mutated": "    if (std::isfinite(dist[i])) continue;",
    "operator": "negation",
    "desc": "remove !",
@@ -698,6 +727,30 @@
    "tag": "check",
    "first_failing_check": "FAILED: linear falloff of radius 3: vertex (i, j) rises by max(0, 1 - distance / 3) (worst gap 1.00e+00), x and y untouched",
    "killed_by": "extra::Sq21MeshProportionalMoveFollowsTheFalloffOnAGrid"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq21.cpp",
+   "line": 329,
+   "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
+   "original": "  out.raw().m_N.Destroy();",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: cached vertex and face normals of the input are not carried over to the moved mesh",
+   "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyFollowsTriangleEdgesAndDiagonals"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq21.cpp",
+   "line": 330,
+   "function": "dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)",
+   "original": "  out.raw().m_FN.Destroy();",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: cached vertex and face normals of the input are not carried over to the moved mesh",
+   "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyFollowsTriangleEdgesAndDiagonals"
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -759,8 +812,8 @@
    "compile_failed": 0
   },
   "unary-minus": {
-   "killed": 2,
-   "survived": 1,
+   "killed": 3,
+   "survived": 0,
    "compile_failed": 0
   },
   "literal-float": {
@@ -779,23 +832,23 @@
    "compile_failed": 0
   },
   "literal-int": {
-   "killed": 3,
-   "survived": 4,
-   "compile_failed": 0
-  },
-  "loop-bound": {
-   "killed": 0,
+   "killed": 6,
    "survived": 1,
    "compile_failed": 0
   },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
   "delete-statement": {
-   "killed": 6,
-   "survived": 4,
+   "killed": 10,
+   "survived": 0,
    "compile_failed": 0
   },
   "break-continue": {
-   "killed": 0,
-   "survived": 2,
+   "killed": 2,
+   "survived": 0,
    "compile_failed": 0
   }
  },
@@ -806,16 +859,16 @@
    "compile_failed": 0
   },
   "dino8-kernel/src/mesh_sq21.cpp :: dino8::kernel::ProportionalMove(dino8::kernel::Mesh const&, std::vector<int, std::allocator<int> > const&, ON_3dVector const&, double, dino8::kernel::Falloff, bool)": {
-   "killed": 31,
-   "survived": 15,
+   "killed": 42,
+   "survived": 4,
    "compile_failed": 2
   }
  },
  "seconds": {
-  "wall_total": 588.8,
-  "per_mutant_wall": 9.7,
-  "per_mutant_worker_mean": 9.7,
-  "build_mean": 8.6,
+  "wall_total": 733.8,
+  "per_mutant_wall": 12.0,
+  "per_mutant_worker_mean": 12.0,
+  "build_mean": 10.9,
   "test_mean": 1.1,
   "baseline_tests": 0.1,
   "jobs": 1
@@ -832,13 +885,13 @@
    "desc": "< -> >",
    "original": "  if (!std::isfinite(distance) || distance < 0.0) throw std::invalid_argument(\"the distance must be finite and not negative\");",
    "mutated": "  if (!std::isfinite(distance) || distance > 0.0) throw std::invalid_argument(\"the distance must be finite and not negative\");",
-   "build_seconds": 10.55,
+   "build_seconds": 12.02,
    "killed_by": "extra::Sq21MeshProportionalFalloffWeightsFollowTheClosedForms",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq21MeshProportionalFalloffWeightsFollowTheClosedForms threw an uncaught exception instead of completing (the distance must be finite and not negative)",
    "test_seconds": 0.02,
-   "seconds": 10.64
+   "seconds": 12.11
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -848,13 +901,13 @@
    "desc": "remove !",
    "original": "  if (!std::isfinite(distance) || distance < 0.0) throw std::invalid_argument(\"the distance must be finite and not negative\");",
    "mutated": "  if (std::isfinite(distance) || distance < 0.0) throw std::invalid_argument(\"the distance must be finite and not negative\");",
-   "build_seconds": 10.11,
+   "build_seconds": 11.01,
    "killed_by": "extra::Sq21MeshProportionalFalloffWeightsFollowTheClosedForms",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq21MeshProportionalFalloffWeightsFollowTheClosedForms threw an uncaught exception instead of completing (the distance must be finite and not negative)",
-   "test_seconds": 0.02,
-   "seconds": 10.16
+   "test_seconds": 0.01,
+   "seconds": 11.05
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -864,13 +917,13 @@
    "desc": "<= -> <",
    "original": "  if (!std::isfinite(radius) || radius <= 0.0) throw std::invalid_argument(\"the radius must be finite and positive\");",
    "mutated": "  if (!std::isfinite(radius) || radius < 0.0) throw std::invalid_argument(\"the radius must be finite and positive\");",
-   "build_seconds": 8.55,
+   "build_seconds": 11.1,
    "killed_by": "extra::Sq21MeshProportionalFalloffWeightsFollowTheClosedForms",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a negative or NaN distance and a zero, negative or infinite radius are refused",
-   "test_seconds": 0.01,
-   "seconds": 8.63
+   "test_seconds": 0.03,
+   "seconds": 11.17
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -880,13 +933,13 @@
    "desc": "remove !",
    "original": "  if (!std::isfinite(radius) || radius <= 0.0) throw std::invalid_argument(\"the radius must be finite and positive\");",
    "mutated": "  if (std::isfinite(radius) || radius <= 0.0) throw std::invalid_argument(\"the radius must be finite and positive\");",
-   "build_seconds": 10.42,
+   "build_seconds": 12.33,
    "killed_by": "extra::Sq21MeshProportionalFalloffWeightsFollowTheClosedForms",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq21MeshProportionalFalloffWeightsFollowTheClosedForms threw an uncaught exception instead of completing (the radius must be finite and positive)",
-   "test_seconds": 0.02,
-   "seconds": 10.51
+   "test_seconds": 0.03,
+   "seconds": 12.42
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -896,12 +949,12 @@
    "desc": "return <expr> -> return {}",
    "original": "  if (distance > radius) return 0.0;",
    "mutated": "  if (distance > radius) return {};",
-   "build_seconds": 8.06,
+   "build_seconds": 13.53,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.05,
-   "seconds": 8.15
+   "test_seconds": 0.13,
+   "seconds": 13.71
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -911,13 +964,13 @@
    "desc": "> -> <",
    "original": "  if (distance > radius) return 0.0;",
    "mutated": "  if (distance < radius) return 0.0;",
-   "build_seconds": 8.11,
+   "build_seconds": 12.21,
    "killed_by": "extra::Sq21MeshProportionalFalloffWeightsFollowTheClosedForms",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: weights at 1, 2 and 3 of radius 4 equal the hand-worked values for all six falloffs",
    "test_seconds": 0.02,
-   "seconds": 8.18
+   "seconds": 12.28
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -927,13 +980,13 @@
    "desc": "insert unary minus before 1.0",
    "original": "  const double t = 1.0 - distance / radius;",
    "mutated": "  const double t = -1.0 - distance / radius;",
-   "build_seconds": 8.95,
+   "build_seconds": 13.38,
    "killed_by": "extra::Sq21MeshProportionalFalloffWeightsFollowTheClosedForms",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: weights at 1, 2 and 3 of radius 4 equal the hand-worked values for all six falloffs",
    "test_seconds": 0.02,
-   "seconds": 9.0
+   "seconds": 13.48
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -943,13 +996,13 @@
    "desc": "1.0 -> 0.0",
    "original": "  const double t = 1.0 - distance / radius;",
    "mutated": "  const double t = 0.0 - distance / radius;",
-   "build_seconds": 8.1,
+   "build_seconds": 12.43,
    "killed_by": "extra::Sq21MeshProportionalFalloffWeightsFollowTheClosedForms",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: weights at 1, 2 and 3 of radius 4 equal the hand-worked values for all six falloffs",
-   "test_seconds": 0.01,
-   "seconds": 8.14
+   "test_seconds": 0.02,
+   "seconds": 12.49
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -959,13 +1012,13 @@
    "desc": "* -> /",
    "original": "    case Falloff::Smooth: return 3.0 * t * t - 2.0 * t * t * t;",
    "mutated": "    case Falloff::Smooth: return 3.0 * t * t - 2.0 / t * t * t;",
-   "build_seconds": 8.64,
+   "build_seconds": 12.48,
    "killed_by": "extra::Sq21MeshProportionalFalloffWeightsFollowTheClosedForms",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: weights at 1, 2 and 3 of radius 4 equal the hand-worked values for all six falloffs",
-   "test_seconds": 0.01,
-   "seconds": 8.68
+   "test_seconds": 0.02,
+   "seconds": 12.56
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -975,13 +1028,13 @@
    "desc": "* -> /",
    "original": "    case Falloff::Smooth: return 3.0 * t * t - 2.0 * t * t * t;",
    "mutated": "    case Falloff::Smooth: return 3.0 * t * t - 2.0 * t / t * t;",
-   "build_seconds": 8.87,
+   "build_seconds": 12.91,
    "killed_by": "extra::Sq21MeshProportionalFalloffWeightsFollowTheClosedForms",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: weights at 1, 2 and 3 of radius 4 equal the hand-worked values for all six falloffs",
-   "test_seconds": 0.02,
-   "seconds": 8.94
+   "test_seconds": 0.03,
+   "seconds": 13.08
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -991,13 +1044,13 @@
    "desc": "* -> /",
    "original": "    case Falloff::Sharp: return t * t;",
    "mutated": "    case Falloff::Sharp: return t / t;",
-   "build_seconds": 9.64,
+   "build_seconds": 10.02,
    "killed_by": "extra::Sq21MeshProportionalFalloffWeightsFollowTheClosedForms",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: weights at 1, 2 and 3 of radius 4 equal the hand-worked values for all six falloffs",
    "test_seconds": 0.02,
-   "seconds": 9.75
+   "seconds": 10.08
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1007,13 +1060,13 @@
    "desc": "- -> +",
    "original": "    case Falloff::Sphere: return std::sqrt(std::max(0.0, 2.0 * t - t * t));",
    "mutated": "    case Falloff::Sphere: return std::sqrt(std::max(0.0, 2.0 * t + t * t));",
-   "build_seconds": 8.99,
+   "build_seconds": 11.49,
    "killed_by": "extra::Sq21MeshProportionalFalloffWeightsFollowTheClosedForms",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: weights at 1, 2 and 3 of radius 4 equal the hand-worked values for all six falloffs",
-   "test_seconds": 0.02,
-   "seconds": 9.04
+   "test_seconds": 0.03,
+   "seconds": 11.56
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1023,13 +1076,13 @@
    "desc": "* -> /",
    "original": "    case Falloff::Sphere: return std::sqrt(std::max(0.0, 2.0 * t - t * t));",
    "mutated": "    case Falloff::Sphere: return std::sqrt(std::max(0.0, 2.0 * t - t / t));",
-   "build_seconds": 7.02,
+   "build_seconds": 11.97,
    "killed_by": "extra::Sq21MeshProportionalFalloffWeightsFollowTheClosedForms",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: weights at 1, 2 and 3 of radius 4 equal the hand-worked values for all six falloffs",
-   "test_seconds": 0.01,
-   "seconds": 7.06
+   "test_seconds": 0.02,
+   "seconds": 12.08
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1039,13 +1092,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "  if (!std::isfinite(radius) || radius <= 0.0) throw std::invalid_argument(\"the radius must be finite and positive\");",
    "mutated": "  if (!(!std::isfinite(radius) || radius <= 0.0)) throw std::invalid_argument(\"the radius must be finite and positive\");",
-   "build_seconds": 7.65,
+   "build_seconds": 10.56,
    "killed_by": "extra::Sq21MeshProportionalMoveFollowsTheFalloffOnAGrid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq21MeshProportionalMoveFollowsTheFalloffOnAGrid threw an uncaught exception instead of completing (the radius must be finite and positive)",
-   "test_seconds": 0.03,
-   "seconds": 7.73
+   "test_seconds": 0.04,
+   "seconds": 10.62
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1055,13 +1108,13 @@
    "desc": "<= -> >=",
    "original": "  if (!std::isfinite(radius) || radius <= 0.0) throw std::invalid_argument(\"the radius must be finite and positive\");",
    "mutated": "  if (!std::isfinite(radius) || radius >= 0.0) throw std::invalid_argument(\"the radius must be finite and positive\");",
-   "build_seconds": 8.13,
+   "build_seconds": 14.86,
    "killed_by": "extra::Sq21MeshProportionalMoveFollowsTheFalloffOnAGrid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq21MeshProportionalMoveFollowsTheFalloffOnAGrid threw an uncaught exception instead of completing (the radius must be finite and positive)",
    "test_seconds": 0.05,
-   "seconds": 8.27
+   "seconds": 14.96
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1071,13 +1124,13 @@
    "desc": "remove !",
    "original": "  if (!std::isfinite(offset.x) || !std::isfinite(offset.y) || !std::isfinite(offset.z)) throw std::invalid_argument(\"the offset must be finite\");",
    "mutated": "  if (!std::isfinite(offset.x) || std::isfinite(offset.y) || !std::isfinite(offset.z)) throw std::invalid_argument(\"the offset must be finite\");",
-   "build_seconds": 10.08,
+   "build_seconds": 11.85,
    "killed_by": "extra::Sq21MeshProportionalMoveFollowsTheFalloffOnAGrid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq21MeshProportionalMoveFollowsTheFalloffOnAGrid threw an uncaught exception instead of completing (the offset must be finite)",
-   "test_seconds": 0.04,
-   "seconds": 10.19
+   "test_seconds": 0.05,
+   "seconds": 12.01
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1087,13 +1140,13 @@
    "desc": "|| -> &&",
    "original": "  if (!std::isfinite(offset.x) || !std::isfinite(offset.y) || !std::isfinite(offset.z)) throw std::invalid_argument(\"the offset must be finite\");",
    "mutated": "  if (!std::isfinite(offset.x) && !std::isfinite(offset.y) || !std::isfinite(offset.z)) throw std::invalid_argument(\"the offset must be finite\");",
-   "build_seconds": 9.78,
+   "build_seconds": 11.22,
    "killed_by": "extra::Sq21MeshProportionalMoveRefusesBadArguments",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a non-finite offset is refused",
-   "test_seconds": 0.04,
-   "seconds": 9.88
+   "test_seconds": 0.13,
+   "seconds": 11.41
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1103,12 +1156,13 @@
    "desc": "0 -> 1",
    "original": "    if (v < 0 || v >= n) throw std::invalid_argument(\"a selected vertex does not exist\");",
    "mutated": "    if (v < 1 || v >= n) throw std::invalid_argument(\"a selected vertex does not exist\");",
-   "build_seconds": 9.24,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.08,
-   "seconds": 9.43
+   "build_seconds": 13.9,
+   "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges threw an uncaught exception instead of completing (a selected vertex does not exist)",
+   "test_seconds": 0.06,
+   "seconds": 14.0
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1118,13 +1172,13 @@
    "desc": ">= -> >",
    "original": "    if (v < 0 || v >= n) throw std::invalid_argument(\"a selected vertex does not exist\");",
    "mutated": "    if (v < 0 || v > n) throw std::invalid_argument(\"a selected vertex does not exist\");",
-   "build_seconds": 9.15,
+   "build_seconds": 13.3,
    "killed_by": "extra::Sq21MeshProportionalMoveRefusesBadArguments",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a selected vertex outside the mesh is refused",
-   "test_seconds": 0.07,
-   "seconds": 9.23
+   "test_seconds": 0.15,
+   "seconds": 13.61
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1134,13 +1188,13 @@
    "desc": "< -> >",
    "original": "  for (int i = 0; i < n; ++i) p[i] = Point3d(mesh.raw().m_V[i]);",
    "mutated": "  for (int i = 0; i > n; ++i) p[i] = Point3d(mesh.raw().m_V[i]);",
-   "build_seconds": 8.03,
+   "build_seconds": 11.98,
    "killed_by": "extra::Sq21MeshProportionalMoveFollowsTheFalloffOnAGrid",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: linear falloff of radius 3: vertex (i, j) rises by max(0, 1 - distance / 3) (worst gap 1.00e+00), x and y untouched",
-   "test_seconds": 0.05,
-   "seconds": 8.11
+   "first_failing_check": "FAILED: linear falloff of radius 3: vertex (i, j) rises by max(0, 1 - distance / 3) (worst gap 7.00e+00), x and y untouched",
+   "test_seconds": 0.03,
+   "seconds": 12.08
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1150,12 +1204,13 @@
    "desc": "0 -> 1",
    "original": "  for (int i = 0; i < n; ++i) p[i] = Point3d(mesh.raw().m_V[i]);",
    "mutated": "  for (int i = 1; i < n; ++i) p[i] = Point3d(mesh.raw().m_V[i]);",
-   "build_seconds": 8.17,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.06,
-   "seconds": 8.26
+   "build_seconds": 12.41,
+   "killed_by": "extra::Sq21MeshProportionalMoveFollowsTheFalloffOnAGrid",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: two selected vertices, smooth falloff of radius 4, offset 2: each vertex follows the nearer one (worst gap 1.43e+00)",
+   "test_seconds": 0.05,
+   "seconds": 12.53
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1165,13 +1220,13 @@
    "desc": "remove !",
    "original": "  if (!connected_only) {",
    "mutated": "  if (connected_only) {",
-   "build_seconds": 8.79,
+   "build_seconds": 11.92,
    "killed_by": "extra::Sq21MeshProportionalMoveFollowsTheFalloffOnAGrid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: linear falloff of radius 3: vertex (i, j) rises by max(0, 1 - distance / 3) (worst gap 2.55e-01), x and y untouched",
    "test_seconds": 0.04,
-   "seconds": 8.91
+   "seconds": 12.02
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1181,13 +1236,13 @@
    "desc": "0 -> 1",
    "original": "    for (int i = 0; i < n; ++i)",
    "mutated": "    for (int i = 1; i < n; ++i)",
-   "build_seconds": 9.26,
+   "build_seconds": 11.21,
    "killed_by": "extra::Sq21MeshProportionalMoveFollowsTheFalloffOnAGrid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two selected vertices, smooth falloff of radius 4, offset 2: each vertex follows the nearer one (worst gap 1.43e+00)",
-   "test_seconds": 0.04,
-   "seconds": 9.33
+   "test_seconds": 0.05,
+   "seconds": 11.37
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1197,12 +1252,12 @@
    "desc": "< -> <=",
    "original": "    for (int i = 0; i < n; ++i)",
    "mutated": "    for (int i = 0; i <= n; ++i)",
-   "build_seconds": 11.64,
+   "build_seconds": 10.91,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.06,
-   "seconds": 11.73
+   "test_seconds": 0.14,
+   "seconds": 11.08
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1212,10 +1267,10 @@
    "desc": "- -> +",
    "original": "      for (int s : selected) dist[i] = std::min(dist[i], (p[i] - p[s]).Length());",
    "mutated": "      for (int s : selected) dist[i] = std::min(dist[i], (p[i] + p[s]).Length());",
-   "build_seconds": 3.47,
+   "build_seconds": 4.28,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/mesh_sq21.cpp:291:72: error: \u2018class ON_3dPoint\u2019 has no member named \u2018Length\u2019",
-   "seconds": 3.51
+   "seconds": 4.37
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1225,13 +1280,13 @@
    "desc": "< -> >",
    "original": "    for (int f = 0; f < mesh.raw().m_F.Count(); ++f) {",
    "mutated": "    for (int f = 0; f > mesh.raw().m_F.Count(); ++f) {",
-   "build_seconds": 9.25,
+   "build_seconds": 12.74,
    "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: distance along the edges of a diagonal neighbour is 1 (two edges of 0.5)",
-   "test_seconds": 0.07,
-   "seconds": 9.36
+   "test_seconds": 0.05,
+   "seconds": 12.82
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1241,12 +1296,13 @@
    "desc": "0 -> 1",
    "original": "    for (int f = 0; f < mesh.raw().m_F.Count(); ++f) {",
    "mutated": "    for (int f = 1; f < mesh.raw().m_F.Count(); ++f) {",
-   "build_seconds": 9.43,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.07,
-   "seconds": 9.54
+   "build_seconds": 12.33,
+   "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: selecting vertex 0 (a corner): vertex (i, j) follows with weight max(0, 1 - 0.5 (i + j)) (worst gap 2.50e+00)",
+   "test_seconds": 0.08,
+   "seconds": 12.46
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1256,12 +1312,12 @@
    "desc": "3 -> 4",
    "original": "      const int k = face.IsQuad() ? 4 : 3;",
    "mutated": "      const int k = face.IsQuad() ? 4 : 4;",
-   "build_seconds": 10.47,
+   "build_seconds": 11.19,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.07,
-   "seconds": 10.59
+   "seconds": 11.3
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1271,12 +1327,13 @@
    "desc": "insert unary minus before 3",
    "original": "      const int k = face.IsQuad() ? 4 : 3;",
    "mutated": "      const int k = face.IsQuad() ? 4 : -3;",
-   "build_seconds": 9.27,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.05,
-   "seconds": 9.37
+   "build_seconds": 10.66,
+   "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyFollowsTriangleEdgesAndDiagonals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: triangle sheet, connected only from the corner: weight 1 - (min(i, j) sqrt 2 + |i - j|) / 3 (worst gap 6.67e+00)",
+   "test_seconds": 0.11,
+   "seconds": 10.81
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1286,12 +1343,13 @@
    "desc": "loop bound: last iteration dropped (i + 1 < n)",
    "original": "      for (int i = 0; i < k; ++i) {",
    "mutated": "      for (int i = 0; i + 1 < k; ++i) {",
-   "build_seconds": 8.63,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.03,
-   "seconds": 8.69
+   "build_seconds": 10.65,
+   "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: selecting vertex 0 (a corner): vertex (i, j) follows with weight max(0, 1 - 0.5 (i + j)) (worst gap 2.50e+00)",
+   "test_seconds": 0.05,
+   "seconds": 10.75
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1301,12 +1359,12 @@
    "desc": "< -> <=",
    "original": "      for (int i = 0; i < k; ++i) {",
    "mutated": "      for (int i = 0; i <= k; ++i) {",
-   "build_seconds": 9.22,
+   "build_seconds": 9.16,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
    "test_seconds": 0.08,
-   "seconds": 9.38
+   "seconds": 9.27
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1316,13 +1374,13 @@
    "desc": "insert unary minus before 1",
    "original": "        const int a = face.vi[i], b = face.vi[(i + 1) % k];",
    "mutated": "        const int a = face.vi[i], b = face.vi[(i + -1) % k];",
-   "build_seconds": 9.42,
+   "build_seconds": 10.9,
    "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: connected only: every vertex of the sheet follows with weight 1 - 0.5 (|i - a| + |j - b|) / 1.5 (worst gap 9.76e-01)",
-   "test_seconds": 0.08,
-   "seconds": 9.54
+   "test_seconds": 0.06,
+   "seconds": 11.03
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1332,13 +1390,13 @@
    "desc": "1 -> 0",
    "original": "        const int a = face.vi[i], b = face.vi[(i + 1) % k];",
    "mutated": "        const int a = face.vi[i], b = face.vi[(i + 0) % k];",
-   "build_seconds": 9.0,
+   "build_seconds": 9.6,
    "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: distance along the edges of a diagonal neighbour is 1 (two edges of 0.5)",
    "test_seconds": 0.06,
-   "seconds": 9.08
+   "seconds": 9.73
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1348,12 +1406,13 @@
    "desc": "delete statement",
    "original": "        adj[a].push_back(b);",
    "mutated": "        ;",
-   "build_seconds": 10.12,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.06,
-   "seconds": 10.26
+   "build_seconds": 10.28,
+   "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: selecting vertex 0 (a corner): vertex (i, j) follows with weight max(0, 1 - 0.5 (i + j)) (worst gap 2.50e+00)",
+   "test_seconds": 0.05,
+   "seconds": 10.36
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1363,12 +1422,13 @@
    "desc": "delete statement",
    "original": "        adj[b].push_back(a);",
    "mutated": "        ;",
-   "build_seconds": 8.49,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.08,
-   "seconds": 8.58
+   "build_seconds": 9.51,
+   "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: selecting vertex 0 (a corner): vertex (i, j) follows with weight max(0, 1 - 0.5 (i + j)) (worst gap 2.50e+00)",
+   "test_seconds": 0.06,
+   "seconds": 9.61
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1378,13 +1438,13 @@
    "desc": "delete statement",
    "original": "      dist[s] = 0.0;",
    "mutated": "      ;",
-   "build_seconds": 7.86,
+   "build_seconds": 9.68,
    "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: connected only: every vertex of the sheet follows with weight 1 - 0.5 (|i - a| + |j - b|) / 1.5 (worst gap 3.33e+00)",
-   "test_seconds": 0.06,
-   "seconds": 7.98
+   "test_seconds": 0.05,
+   "seconds": 9.75
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1394,13 +1454,13 @@
    "desc": "0.0 -> 1.0",
    "original": "      dist[s] = 0.0;",
    "mutated": "      dist[s] = 1.0;",
-   "build_seconds": 7.54,
+   "build_seconds": 10.67,
    "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: connected only: every vertex of the sheet follows with weight 1 - 0.5 (|i - a| + |j - b|) / 1.5 (worst gap 3.33e+00)",
-   "test_seconds": 0.04,
-   "seconds": 7.64
+   "test_seconds": 0.06,
+   "seconds": 10.78
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1410,13 +1470,13 @@
    "desc": "0.0 -> 1.0",
    "original": "      queue.push({0.0, s});",
    "mutated": "      queue.push({1.0, s});",
-   "build_seconds": 9.9,
+   "build_seconds": 10.24,
    "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: distance along the edges of a diagonal neighbour is 1 (two edges of 0.5)",
-   "test_seconds": 0.04,
-   "seconds": 9.96
+   "test_seconds": 0.03,
+   "seconds": 10.3
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1426,13 +1486,13 @@
    "desc": "delete statement",
    "original": "      queue.push({0.0, s});",
    "mutated": "      ;",
-   "build_seconds": 8.62,
+   "build_seconds": 8.42,
    "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: distance along the edges of a diagonal neighbour is 1 (two edges of 0.5)",
-   "test_seconds": 0.04,
-   "seconds": 8.73
+   "test_seconds": 0.05,
+   "seconds": 8.49
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1442,13 +1502,13 @@
    "desc": "remove !",
    "original": "    while (!queue.empty()) {",
    "mutated": "    while (queue.empty()) {",
-   "build_seconds": 9.78,
+   "build_seconds": 9.24,
    "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: distance along the edges of a diagonal neighbour is 1 (two edges of 0.5)",
-   "test_seconds": 0.03,
-   "seconds": 9.84
+   "test_seconds": 0.05,
+   "seconds": 9.33
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1458,13 +1518,13 @@
    "desc": "delete statement",
    "original": "      queue.pop();",
    "mutated": "      ;",
-   "build_seconds": 9.13,
+   "build_seconds": 9.17,
    "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
-   "test_seconds": 20.06,
-   "seconds": 29.27
+   "test_seconds": 20.07,
+   "seconds": 29.33
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1474,12 +1534,12 @@
    "desc": "> -> <",
    "original": "      if (d > dist[v]) continue;",
    "mutated": "      if (d < dist[v]) continue;",
-   "build_seconds": 7.41,
+   "build_seconds": 10.61,
    "status": "survived",
    "tag": null,
    "first_failing_check": null,
-   "test_seconds": 0.05,
-   "seconds": 7.5
+   "test_seconds": 0.08,
+   "seconds": 10.74
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1489,12 +1549,13 @@
    "desc": "continue -> break",
    "original": "      if (d > dist[v]) continue;",
    "mutated": "      if (d > dist[v]) break;",
-   "build_seconds": 7.53,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
+   "build_seconds": 10.63,
+   "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMatchesTheEdgeDistancesOfAnIrregularMesh",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: irregular mesh, connected only: every vertex follows with the weight of its Bellman-Ford edge distance (worst gap 9.70e+00)",
    "test_seconds": 0.07,
-   "seconds": 7.64
+   "seconds": 10.77
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1504,10 +1565,10 @@
    "desc": "- -> +",
    "original": "        const double nd = d + (p[v] - p[w]).Length();",
    "mutated": "        const double nd = d + (p[v] + p[w]).Length();",
-   "build_seconds": 2.99,
+   "build_seconds": 4.02,
    "status": "compile_failed",
    "message": "../src/dino8-kernel/src/mesh_sq21.cpp:313:45: error: \u2018class ON_3dPoint\u2019 has no member named \u2018Length\u2019",
-   "seconds": 3.04
+   "seconds": 4.05
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1517,13 +1578,13 @@
    "desc": "+ -> -",
    "original": "        const double nd = d + (p[v] - p[w]).Length();",
    "mutated": "        const double nd = d - (p[v] - p[w]).Length();",
-   "build_seconds": 7.5,
+   "build_seconds": 10.02,
    "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
-   "test_seconds": 20.21,
-   "seconds": 27.78
+   "test_seconds": 20.17,
+   "seconds": 30.23
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1533,13 +1594,13 @@
    "desc": "< -> >",
    "original": "        if (nd < dist[w]) {",
    "mutated": "        if (nd > dist[w]) {",
-   "build_seconds": 7.71,
+   "build_seconds": 10.29,
    "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: distance along the edges of a diagonal neighbour is 1 (two edges of 0.5)",
-   "test_seconds": 0.06,
-   "seconds": 7.82
+   "test_seconds": 0.05,
+   "seconds": 10.44
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1549,13 +1610,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "        if (nd < dist[w]) {",
    "mutated": "        if (!(nd < dist[w])) {",
-   "build_seconds": 10.27,
+   "build_seconds": 10.94,
    "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: distance along the edges of a diagonal neighbour is 1 (two edges of 0.5)",
-   "test_seconds": 0.05,
-   "seconds": 10.36
+   "test_seconds": 0.04,
+   "seconds": 11.01
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1565,13 +1626,13 @@
    "desc": "delete statement",
    "original": "          dist[w] = nd;",
    "mutated": "          ;",
-   "build_seconds": 8.09,
+   "build_seconds": 11.59,
    "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges",
    "status": "killed",
    "tag": "timeout",
    "first_failing_check": "timeout after 20s",
-   "test_seconds": 20.35,
-   "seconds": 28.52
+   "test_seconds": 20.37,
+   "seconds": 32.02
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1581,13 +1642,13 @@
    "desc": "delete statement",
    "original": "          queue.push({nd, w});",
    "mutated": "          ;",
-   "build_seconds": 9.17,
+   "build_seconds": 11.74,
    "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: distance along the edges of a diagonal neighbour is 1 (two edges of 0.5)",
    "test_seconds": 0.05,
-   "seconds": 9.28
+   "seconds": 11.85
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1597,13 +1658,13 @@
    "desc": "< -> <=",
    "original": "  for (int i = 0; i < n; ++i) {",
    "mutated": "  for (int i = 0; i <= n; ++i) {",
-   "build_seconds": 9.21,
+   "build_seconds": 12.41,
    "killed_by": "extra::Sq21MeshProportionalMoveFollowsTheFalloffOnAGrid",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 6",
    "test_seconds": 0.03,
-   "seconds": 9.28
+   "seconds": 12.46
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1613,13 +1674,13 @@
    "desc": "0 -> 1",
    "original": "  for (int i = 0; i < n; ++i) {",
    "mutated": "  for (int i = 1; i < n; ++i) {",
-   "build_seconds": 8.66,
+   "build_seconds": 10.65,
    "killed_by": "extra::Sq21MeshProportionalMoveFollowsTheFalloffOnAGrid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: two selected vertices, smooth falloff of radius 4, offset 2: each vertex follows the nearer one (worst gap 1.43e+00)",
-   "test_seconds": 0.03,
-   "seconds": 8.74
+   "test_seconds": 0.05,
+   "seconds": 10.76
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1629,12 +1690,13 @@
    "desc": "continue -> break",
    "original": "    if (!std::isfinite(dist[i])) continue;",
    "mutated": "    if (!std::isfinite(dist[i])) break;",
-   "build_seconds": 8.38,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.06,
-   "seconds": 8.48
+   "build_seconds": 10.1,
+   "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyMeasuresAlongEdges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: distance along the edges of a diagonal neighbour is 1 (two edges of 0.5)",
+   "test_seconds": 0.05,
+   "seconds": 10.18
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1644,13 +1706,13 @@
    "desc": "remove !",
    "original": "    if (!std::isfinite(dist[i])) continue;",
    "mutated": "    if (std::isfinite(dist[i])) continue;",
-   "build_seconds": 8.21,
+   "build_seconds": 11.23,
    "killed_by": "extra::Sq21MeshProportionalMoveFollowsTheFalloffOnAGrid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: linear falloff of radius 3: vertex (i, j) rises by max(0, 1 - distance / 3) (worst gap 1.00e+00), x and y untouched",
-   "test_seconds": 0.03,
-   "seconds": 8.3
+   "test_seconds": 0.05,
+   "seconds": 11.3
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1660,13 +1722,13 @@
    "desc": "== -> !=",
    "original": "    if (w == 0.0) continue;",
    "mutated": "    if (w != 0.0) continue;",
-   "build_seconds": 9.71,
+   "build_seconds": 10.72,
    "killed_by": "extra::Sq21MeshProportionalMoveFollowsTheFalloffOnAGrid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: linear falloff of radius 3: vertex (i, j) rises by max(0, 1 - distance / 3) (worst gap 1.00e+00), x and y untouched",
    "test_seconds": 0.04,
-   "seconds": 9.79
+   "seconds": 10.79
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1676,13 +1738,13 @@
    "desc": "0.0 -> 1.0",
    "original": "    if (w == 0.0) continue;",
    "mutated": "    if (w == 1.0) continue;",
-   "build_seconds": 9.05,
+   "build_seconds": 10.27,
    "killed_by": "extra::Sq21MeshProportionalMoveFollowsTheFalloffOnAGrid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: linear falloff of radius 3: vertex (i, j) rises by max(0, 1 - distance / 3) (worst gap 1.00e+00), x and y untouched",
-   "test_seconds": 0.04,
-   "seconds": 9.14
+   "test_seconds": 0.05,
+   "seconds": 10.36
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1692,13 +1754,13 @@
    "desc": "+ -> -",
    "original": "    const Point3d q = p[i] + offset * w;",
    "mutated": "    const Point3d q = p[i] - offset * w;",
-   "build_seconds": 6.94,
+   "build_seconds": 10.57,
    "killed_by": "extra::Sq21MeshProportionalMoveFollowsTheFalloffOnAGrid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: linear falloff of radius 3: vertex (i, j) rises by max(0, 1 - distance / 3) (worst gap 2.00e+00), x and y untouched",
-   "test_seconds": 0.02,
-   "seconds": 7.01
+   "test_seconds": 0.03,
+   "seconds": 10.65
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1708,13 +1770,13 @@
    "desc": "delete statement",
    "original": "    out.raw().m_V[i] = ON_3fPoint(static_cast<float>(q.x), static_cast<float>(q.y), static_cast<float>(q.z));",
    "mutated": "    ;",
-   "build_seconds": 7.3,
+   "build_seconds": 9.57,
    "killed_by": "extra::Sq21MeshProportionalMoveFollowsTheFalloffOnAGrid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: linear falloff of radius 3: vertex (i, j) rises by max(0, 1 - distance / 3) (worst gap 1.00e+00), x and y untouched",
-   "test_seconds": 0.02,
-   "seconds": 7.33
+   "test_seconds": 0.03,
+   "seconds": 9.69
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1724,12 +1786,13 @@
    "desc": "delete statement",
    "original": "  out.raw().m_N.Destroy();",
    "mutated": "  ;",
-   "build_seconds": 7.32,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.04,
-   "seconds": 7.38
+   "build_seconds": 9.68,
+   "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyFollowsTriangleEdgesAndDiagonals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: cached vertex and face normals of the input are not carried over to the moved mesh",
+   "test_seconds": 0.06,
+   "seconds": 9.84
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1739,12 +1802,13 @@
    "desc": "delete statement",
    "original": "  out.raw().m_FN.Destroy();",
    "mutated": "  ;",
-   "build_seconds": 6.7,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.05,
-   "seconds": 6.78
+   "build_seconds": 10.44,
+   "killed_by": "extra::Sq21MeshProportionalMoveConnectedOnlyFollowsTriangleEdgesAndDiagonals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: cached vertex and face normals of the input are not carried over to the moved mesh",
+   "test_seconds": 0.08,
+   "seconds": 10.57
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1754,13 +1818,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return out;",
    "mutated": "  return {};",
-   "build_seconds": 7.89,
+   "build_seconds": 11.09,
    "killed_by": "extra::Sq21MeshProportionalMoveFollowsTheFalloffOnAGrid",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.02,
-   "seconds": 7.92
+   "test_seconds": 0.04,
+   "seconds": 11.18
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -1770,13 +1834,13 @@
    "desc": "* -> /",
    "original": "    const Point3d q = p[i] + offset * w;",
    "mutated": "    const Point3d q = p[i] + offset / w;",
-   "build_seconds": 7.3,
+   "build_seconds": 10.58,
    "killed_by": "extra::Sq21MeshProportionalMoveFollowsTheFalloffOnAGrid",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: linear falloff of radius 3: vertex (i, j) rises by max(0, 1 - distance / 3) (worst gap 1.74e+01), x and y untouched",
-   "test_seconds": 0.02,
-   "seconds": 7.38
+   "test_seconds": 0.03,
+   "seconds": 10.64
   }
  ]
 }

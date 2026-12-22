@@ -9,7 +9,7 @@
  "files": [
   "dino8-kernel/src/mesh_sq21.cpp"
  ],
- "commit": "0ba3e8ecde1f37e4b1b5ca6102de0487aee4a9d2",
+ "commit": "e7dafc457979fe1d05c58a0bce3aefa8a185cdac",
  "seed": "1",
  "executed_line_count": 21,
  "candidate_mutants": 35,
@@ -34,23 +34,13 @@
   }
  },
  "mutants_tried": 19,
- "killed": 18,
- "survived": 1,
+ "killed": 19,
+ "survived": 0,
  "compile_failed": 0,
  "timeout_killed": 0,
  "crash_killed": 1,
- "kill_rate": 0.9474,
- "survivors": [
-  {
-   "file": "dino8-kernel/src/mesh_sq21.cpp",
-   "line": 250,
-   "function": "dino8::kernel::LowerMeshSmoothness(std::vector<dino8::kernel::SmoothMeshObject, std::allocator<dino8::kernel::SmoothMeshObject> >&, std::vector<int, std::allocator<int> > const&)",
-   "original": "    if (seen[i]) continue;",
-   "mutated": "    if (seen[i]) break;",
-   "operator": "break-continue",
-   "desc": "continue -> break"
-  }
- ],
+ "kill_rate": 1.0,
+ "survivors": [],
  "kills": [
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -174,6 +164,18 @@
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
+   "line": 250,
+   "function": "dino8::kernel::LowerMeshSmoothness(std::vector<dino8::kernel::SmoothMeshObject, std::allocator<dino8::kernel::SmoothMeshObject> >&, std::vector<int, std::allocator<int> > const&)",
+   "original": "    if (seen[i]) continue;",
+   "mutated": "    if (seen[i]) break;",
+   "operator": "break-continue",
+   "desc": "continue -> break",
+   "tag": "check",
+   "first_failing_check": "FAILED: an object selected twice is lowered by one only, and the selection goes on after the repeat (the level-0 object behind it is skipped)",
+   "killed_by": "extra::Sq21MeshSmoothLessLowersEligibleObjectsByOne"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq21.cpp",
    "line": 251,
    "function": "dino8::kernel::LowerMeshSmoothness(std::vector<dino8::kernel::SmoothMeshObject, std::allocator<dino8::kernel::SmoothMeshObject> >&, std::vector<int, std::allocator<int> > const&)",
    "original": "    seen[i] = true;",
@@ -181,7 +183,7 @@
    "operator": "bool-literal",
    "desc": "true -> false",
    "tag": "check",
-   "first_failing_check": "FAILED: an object selected twice is lowered by one only",
+   "first_failing_check": "FAILED: an object selected twice is lowered by one only, and the selection goes on after the repeat (the level-0 object behind it is skipped)",
    "killed_by": "extra::Sq21MeshSmoothLessLowersEligibleObjectsByOne"
   },
   {
@@ -193,7 +195,7 @@
    "operator": "delete-statement",
    "desc": "delete statement",
    "tag": "check",
-   "first_failing_check": "FAILED: an object selected twice is lowered by one only",
+   "first_failing_check": "FAILED: an object selected twice is lowered by one only, and the selection goes on after the repeat (the level-0 object behind it is skipped)",
    "killed_by": "extra::Sq21MeshSmoothLessLowersEligibleObjectsByOne"
   },
   {
@@ -307,8 +309,8 @@
    "compile_failed": 0
   },
   "break-continue": {
-   "killed": 0,
-   "survived": 1,
+   "killed": 1,
+   "survived": 0,
    "compile_failed": 0
   }
  },
@@ -319,16 +321,16 @@
    "compile_failed": 0
   },
   "dino8-kernel/src/mesh_sq21.cpp :: dino8::kernel::LowerMeshSmoothness(std::vector<dino8::kernel::SmoothMeshObject, std::allocator<dino8::kernel::SmoothMeshObject> >&, std::vector<int, std::allocator<int> > const&)": {
-   "killed": 12,
-   "survived": 1,
+   "killed": 13,
+   "survived": 0,
    "compile_failed": 0
   }
  },
  "seconds": {
-  "wall_total": 165.7,
-  "per_mutant_wall": 8.7,
-  "per_mutant_worker_mean": 8.7,
-  "build_mean": 8.6,
+  "wall_total": 216.9,
+  "per_mutant_wall": 11.4,
+  "per_mutant_worker_mean": 11.4,
+  "build_mean": 11.3,
   "test_mean": 0.0,
   "baseline_tests": 0.0,
   "jobs": 1
@@ -345,13 +347,13 @@
    "desc": "0 -> 1",
    "original": "  if (object.level < 0) throw std::invalid_argument(\"the smoothness level cannot be negative\");",
    "mutated": "  if (object.level < 1) throw std::invalid_argument(\"the smoothness level cannot be negative\");",
-   "build_seconds": 9.95,
+   "build_seconds": 11.0,
    "killed_by": "extra::Sq21MeshSmoothnessLevelDisplaysTheCatmullClarkCube",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq21MeshSmoothnessLevelDisplaysTheCatmullClarkCube threw an uncaught exception instead of completing (the smoothness level cannot be negative)",
-   "test_seconds": 0.02,
-   "seconds": 10.04
+   "test_seconds": 0.03,
+   "seconds": 11.08
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -361,13 +363,13 @@
    "desc": "< -> <=",
    "original": "  if (object.level < 0) throw std::invalid_argument(\"the smoothness level cannot be negative\");",
    "mutated": "  if (object.level <= 0) throw std::invalid_argument(\"the smoothness level cannot be negative\");",
-   "build_seconds": 9.13,
+   "build_seconds": 13.85,
    "killed_by": "extra::Sq21MeshSmoothnessLevelDisplaysTheCatmullClarkCube",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq21MeshSmoothnessLevelDisplaysTheCatmullClarkCube threw an uncaught exception instead of completing (the smoothness level cannot be negative)",
    "test_seconds": 0.02,
-   "seconds": 9.22
+   "seconds": 13.96
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -377,13 +379,13 @@
    "desc": "|| -> &&",
    "original": "  if (object.level == 0 || object.refined) return object.cage;",
    "mutated": "  if (object.level == 0 && object.refined) return object.cage;",
-   "build_seconds": 8.89,
+   "build_seconds": 10.75,
    "killed_by": "extra::Sq21MeshSmoothnessLevelDisplaysTheCatmullClarkCube",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: a refined object shows its cage as it is",
    "test_seconds": 0.02,
-   "seconds": 8.95
+   "seconds": 10.86
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -393,13 +395,13 @@
    "desc": "0 -> 1",
    "original": "  if (object.level == 0 || object.refined) return object.cage;",
    "mutated": "  if (object.level == 1 || object.refined) return object.cage;",
-   "build_seconds": 8.62,
+   "build_seconds": 12.0,
    "killed_by": "extra::Sq21MeshSmoothnessLevelDisplaysTheCatmullClarkCube",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: level 1: 26 vertices, 48 edges, 24 quads, closed",
    "test_seconds": 0.02,
-   "seconds": 8.66
+   "seconds": 12.05
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -409,13 +411,13 @@
    "desc": "delete statement",
    "original": "  subd.Subdivide(object.level);",
    "mutated": "  ;",
-   "build_seconds": 8.0,
+   "build_seconds": 11.2,
    "killed_by": "extra::Sq21MeshSmoothnessLevelDisplaysTheCatmullClarkCube",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: level 1: 26 vertices, 48 edges, 24 quads, closed",
-   "test_seconds": 0.02,
-   "seconds": 8.1
+   "test_seconds": 0.01,
+   "seconds": 11.24
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -425,13 +427,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return subd.ToApproximateMesh();",
    "mutated": "  return {};",
-   "build_seconds": 8.42,
+   "build_seconds": 10.97,
    "killed_by": "extra::Sq21MeshSmoothnessLevelDisplaysTheCatmullClarkCube",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: level 1: 26 vertices, 48 edges, 24 quads, closed",
-   "test_seconds": 0.02,
-   "seconds": 8.5
+   "test_seconds": 0.03,
+   "seconds": 11.09
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -441,13 +443,13 @@
    "desc": "false -> true",
    "original": "  std::vector<bool> seen(objects.size(), false);",
    "mutated": "  std::vector<bool> seen(objects.size(), true);",
-   "build_seconds": 9.0,
+   "build_seconds": 10.69,
    "killed_by": "extra::Sq21MeshSmoothLessLowersEligibleObjectsByOne",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: of four selected objects the level-2 and the level-1 plain ones are lowered; the level-0 and the refined one are skipped",
    "test_seconds": 0.03,
-   "seconds": 9.04
+   "seconds": 10.74
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -457,13 +459,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (i < 0 || i >= static_cast<int>(objects.size())) throw std::invalid_argument(\"a selected object does not exist\");",
    "mutated": "    if (!(i < 0 || i >= static_cast<int>(objects.size()))) throw std::invalid_argument(\"a selected object does not exist\");",
-   "build_seconds": 9.31,
+   "build_seconds": 11.76,
    "killed_by": "extra::Sq21MeshSmoothLessLowersEligibleObjectsByOne",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: extra::Sq21MeshSmoothLessLowersEligibleObjectsByOne threw an uncaught exception instead of completing (a selected object does not exist)",
-   "test_seconds": 0.06,
-   "seconds": 9.45
+   "test_seconds": 0.04,
+   "seconds": 11.84
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -473,13 +475,13 @@
    "desc": "|| -> &&",
    "original": "    if (i < 0 || i >= static_cast<int>(objects.size())) throw std::invalid_argument(\"a selected object does not exist\");",
    "mutated": "    if (i < 0 && i >= static_cast<int>(objects.size())) throw std::invalid_argument(\"a selected object does not exist\");",
-   "build_seconds": 8.86,
+   "build_seconds": 10.99,
    "killed_by": "extra::Sq21MeshSmoothLessLowersEligibleObjectsByOne",
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 6",
-   "test_seconds": 0.04,
-   "seconds": 8.92
+   "test_seconds": 0.05,
+   "seconds": 11.08
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -489,13 +491,13 @@
    "desc": "if (cond) -> if (!(cond))",
    "original": "    if (seen[i]) continue;",
    "mutated": "    if (!(seen[i])) continue;",
-   "build_seconds": 8.47,
+   "build_seconds": 11.43,
    "killed_by": "extra::Sq21MeshSmoothLessLowersEligibleObjectsByOne",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: of four selected objects the level-2 and the level-1 plain ones are lowered; the level-0 and the refined one are skipped",
-   "test_seconds": 0.02,
-   "seconds": 8.52
+   "test_seconds": 0.04,
+   "seconds": 11.53
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -505,12 +507,13 @@
    "desc": "continue -> break",
    "original": "    if (seen[i]) continue;",
    "mutated": "    if (seen[i]) break;",
-   "build_seconds": 9.71,
-   "status": "survived",
-   "tag": null,
-   "first_failing_check": null,
-   "test_seconds": 0.03,
-   "seconds": 9.79
+   "build_seconds": 12.65,
+   "killed_by": "extra::Sq21MeshSmoothLessLowersEligibleObjectsByOne",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an object selected twice is lowered by one only, and the selection goes on after the repeat (the level-0 object behind it is skipped)",
+   "test_seconds": 0.05,
+   "seconds": 12.75
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -520,13 +523,13 @@
    "desc": "true -> false",
    "original": "    seen[i] = true;",
    "mutated": "    seen[i] = false;",
-   "build_seconds": 8.6,
+   "build_seconds": 11.37,
    "killed_by": "extra::Sq21MeshSmoothLessLowersEligibleObjectsByOne",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: an object selected twice is lowered by one only",
-   "test_seconds": 0.04,
-   "seconds": 8.72
+   "first_failing_check": "FAILED: an object selected twice is lowered by one only, and the selection goes on after the repeat (the level-0 object behind it is skipped)",
+   "test_seconds": 0.05,
+   "seconds": 11.55
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -536,13 +539,13 @@
    "desc": "delete statement",
    "original": "    seen[i] = true;",
    "mutated": "    ;",
-   "build_seconds": 7.69,
+   "build_seconds": 11.37,
    "killed_by": "extra::Sq21MeshSmoothLessLowersEligibleObjectsByOne",
    "status": "killed",
    "tag": "check",
-   "first_failing_check": "FAILED: an object selected twice is lowered by one only",
-   "test_seconds": 0.03,
-   "seconds": 7.8
+   "first_failing_check": "FAILED: an object selected twice is lowered by one only, and the selection goes on after the repeat (the level-0 object behind it is skipped)",
+   "test_seconds": 0.04,
+   "seconds": 11.51
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -552,13 +555,13 @@
    "desc": "&& -> ||",
    "original": "    if (o.level >= 1 && !o.refined) {",
    "mutated": "    if (o.level >= 1 || !o.refined) {",
-   "build_seconds": 7.93,
+   "build_seconds": 9.64,
    "killed_by": "extra::Sq21MeshSmoothLessLowersEligibleObjectsByOne",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: of four selected objects the level-2 and the level-1 plain ones are lowered; the level-0 and the refined one are skipped",
    "test_seconds": 0.04,
-   "seconds": 8.0
+   "seconds": 9.7
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -568,13 +571,13 @@
    "desc": "1 -> 2",
    "original": "    if (o.level >= 1 && !o.refined) {",
    "mutated": "    if (o.level >= 2 && !o.refined) {",
-   "build_seconds": 7.23,
+   "build_seconds": 9.72,
    "killed_by": "extra::Sq21MeshSmoothLessLowersEligibleObjectsByOne",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: of four selected objects the level-2 and the level-1 plain ones are lowered; the level-0 and the refined one are skipped",
-   "test_seconds": 0.02,
-   "seconds": 7.29
+   "test_seconds": 0.04,
+   "seconds": 9.86
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -584,13 +587,13 @@
    "desc": "delete statement",
    "original": "      --o.level;",
    "mutated": "      ;",
-   "build_seconds": 7.08,
+   "build_seconds": 11.71,
    "killed_by": "extra::Sq21MeshSmoothLessLowersEligibleObjectsByOne",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: levels now 1, 0, 1 (refined, unchanged), 0",
    "test_seconds": 0.04,
-   "seconds": 7.15
+   "seconds": 11.85
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -600,13 +603,13 @@
    "desc": "delete statement",
    "original": "      ++report.lowered;",
    "mutated": "      ;",
-   "build_seconds": 9.06,
+   "build_seconds": 10.18,
    "killed_by": "extra::Sq21MeshSmoothLessLowersEligibleObjectsByOne",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: of four selected objects the level-2 and the level-1 plain ones are lowered; the level-0 and the refined one are skipped",
-   "test_seconds": 0.03,
-   "seconds": 9.17
+   "test_seconds": 0.04,
+   "seconds": 10.31
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -616,13 +619,13 @@
    "desc": "delete statement",
    "original": "      report.skipped.push_back(i);",
    "mutated": "      ;",
-   "build_seconds": 8.78,
+   "build_seconds": 11.27,
    "killed_by": "extra::Sq21MeshSmoothLessLowersEligibleObjectsByOne",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: of four selected objects the level-2 and the level-1 plain ones are lowered; the level-0 and the refined one are skipped",
-   "test_seconds": 0.01,
-   "seconds": 8.8
+   "test_seconds": 0.02,
+   "seconds": 11.34
   },
   {
    "file": "dino8-kernel/src/mesh_sq21.cpp",
@@ -632,13 +635,13 @@
    "desc": "return <expr> -> return {}",
    "original": "  return report;",
    "mutated": "  return {};",
-   "build_seconds": 9.48,
+   "build_seconds": 12.48,
    "killed_by": "extra::Sq21MeshSmoothLessLowersEligibleObjectsByOne",
    "status": "killed",
    "tag": "check",
    "first_failing_check": "FAILED: of four selected objects the level-2 and the level-1 plain ones are lowered; the level-0 and the refined one are skipped",
-   "test_seconds": 0.06,
-   "seconds": 9.6
+   "test_seconds": 0.03,
+   "seconds": 12.53
   }
  ]
 }
