@@ -265,6 +265,23 @@ D8_EXTRA_TEST(Sq23UxZoomToSelectionWithAMargin) {
   close.eye = Point3d(0, -0.5, 0);
   const auto fc = FrameSelection(close, one, 0.1);
   d8test::Check(FrameSelection(tall, one, 0.1) && !FrameSelection(down, one, 0.1) && fc && Near(fc->eye, 1, 1 - 2.2 * r1, 1, 1e-12), "a tall up direction is fine on a slanted view and refused on a view straight above the target; a view 0.5 from its old target is framed like any other");
+  // A box away from the origin with different extents on the three axes: (1, 2, 3)-(4, 6, 8) has sides 3, 4, 5, diagonal sqrt(50), radius sqrt(50) / 2, centre (2.5, 4, 5.5).
+  // The view looks from (4, 5, 1) at (1, 1, 1): the eye is (3, 4, 0) from its target, direction (0.6, 0.8, 0), and moves to centre + d (0.6, 0.8, 0) with d = 2 r (1 + 0.5).
+  ViewCamera off = v;
+  off.eye = Point3d(4, 5, 1);
+  off.target = Point3d(1, 1, 1);
+  const std::vector<Box3> shifted{{1, 2, 3, 4, 6, 8}};
+  const double r3 = std::sqrt(50.0) / 2.0, d3 = 2.0 * r3 * 1.5;
+  const auto sh = FrameSelection(off, shifted, 0.5);
+  d8test::Check(sh && Near(sh->target, 2.5, 4, 5.5) && Near(sh->eye, 2.5 + 0.6 * d3, 4 + 0.8 * d3, 5.5, 1e-12), "a box (1, 2, 3)-(4, 6, 8) seen from (4, 5, 1) at (1, 1, 1): target (2.5, 4, 5.5), eye on the old line of sight at 3 r");
+  // The field of view must be inside 0 to 180 degrees (exclusive); 179 is fine. The eye must not be on the target even away from the origin.
+  ViewCamera wide = v, flat_fov = v, huge_fov = v, same_pt = v;
+  wide.fov_degrees = 179.0;
+  flat_fov.fov_degrees = 180.0;
+  huge_fov.fov_degrees = 200.0;
+  same_pt.eye = Point3d(1, 1, 1);
+  same_pt.target = Point3d(1, 1, 1);
+  d8test::Check(FrameSelection(wide, one, 0.1) && !FrameSelection(flat_fov, one, 0.1) && !FrameSelection(huge_fov, one, 0.1) && !FrameSelection(same_pt, one, 0.1), "a field of view of 179 degrees is accepted, 180 and 200 are refused, an eye on its target away from the origin is refused");
   // A flat box (zero thickness) still has a radius.
   const std::vector<Box3> flat{{0, 0, 0, 4, 3, 0}};
   const auto fl = FrameSelection(v, flat, 0.0);
