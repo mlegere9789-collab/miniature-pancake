@@ -276,6 +276,9 @@ D8_EXTRA_TEST(Sq23ScriptLisp0546KeyState) {
   ExpectError(in, row, "(acet-sys-keystate 255)");
   ExpectError(in, row, "(acet-sys-keystate 256)");
   ExpectError(in, row, "(acet-sys-keystate -1)");
+  ExpectErrorHas(in, row, "(acet-sys-keystate 20.5)", "20.5");        // the message names the offending value and the expected type
+  ExpectErrorHas(in, row, "(acet-sys-keystate 20.5)", "integerp");
+  ExpectErrorHas(in, row, "(acet-sys-keystate \"abc\")", "\"abc\"");
   ExpectError(in, row, "(acet-sys-keystate 20.0)");
   ExpectError(in, row, "(acet-sys-keystate \"20\")");
   ExpectError(in, row, "(acet-sys-keystate nil)");
