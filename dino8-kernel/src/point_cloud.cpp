@@ -17,15 +17,13 @@ namespace dino8::kernel {
 void PointCloud::SetColors(const std::vector<ON_Color>& colors) {
   cloud_.m_C.SetCount(0);
   if (static_cast<int>(colors.size()) != cloud_.PointCount()) return;
-  cloud_.m_C.Reserve(static_cast<int>(colors.size()));
-  for (const ON_Color& c : colors) cloud_.m_C.Append(c);
+  cloud_.m_C.Append(static_cast<int>(colors.size()), colors.data());
 }
 
 void PointCloud::SetNormals(const std::vector<Vector3d>& normals) {
   cloud_.m_N.SetCount(0);
   if (static_cast<int>(normals.size()) != cloud_.PointCount()) return;
-  cloud_.m_N.Reserve(static_cast<int>(normals.size()));
-  for (const Vector3d& n : normals) cloud_.m_N.Append(n);
+  cloud_.m_N.Append(static_cast<int>(normals.size()), normals.data());
 }
 
 BoundingBox PointCloud::GetBoundingBox() const {
@@ -221,36 +219,30 @@ Result PointCloud::LoadXyz(const std::string& path, PointCloud& out_cloud) {
   std::ifstream in(path);
   if (!in) return Result::Failed;
 
-  std::vector<std::array<double, 3>> positions;
-  std::vector<std::array<double, 3>> normals;
-  int line_width = -1;  // fixed to 3 or 6 by the first non-blank line
+  std::vector<Point3d> positions;
+  std::vector<Vector3d> normals;
+  size_t line_width = 0;  // fixed to 3 or 6 by the first non-blank line
   std::string line;
   while (std::getline(in, line)) {
     std::istringstream iss(line);
     std::vector<double> values;
-    double value = 0;
-    while (iss >> value) values.push_back(value);
+    for (double value; iss >> value;) values.push_back(value);
     if (values.empty()) continue;  // blank/whitespace-only line
     if (!iss.eof()) return Result::Failed;  // stopped on a non-numeric token, not real EOF
     if (values.size() != 3 && values.size() != 6) return Result::Failed;
-    if (line_width < 0) {
-      line_width = static_cast<int>(values.size());
-    } else if (line_width != static_cast<int>(values.size())) {
+    if (line_width == 0) {
+      line_width = values.size();
+    } else if (line_width != values.size()) {
       return Result::Failed;  // mixed 3-/6-column lines in one file: genuinely ambiguous
     }
-    positions.push_back({values[0], values[1], values[2]});
-    if (values.size() == 6) normals.push_back({values[3], values[4], values[5]});
+    positions.push_back(Point3d(values[0], values[1], values[2]));
+    if (values.size() == 6) normals.push_back(Vector3d(values[3], values[4], values[5]));
   }
   if (positions.empty()) return Result::Failed;
 
   PointCloud cloud;
-  for (const auto& p : positions) cloud.AppendPoint(Point3d(p[0], p[1], p[2]));
-  if (!normals.empty()) {
-    std::vector<Vector3d> normal_vectors;
-    normal_vectors.reserve(normals.size());
-    for (const auto& n : normals) normal_vectors.push_back(Vector3d(n[0], n[1], n[2]));
-    cloud.SetNormals(normal_vectors);
-  }
+  for (const Point3d& p : positions) cloud.AppendPoint(p);
+  if (!normals.empty()) cloud.SetNormals(normals);
   out_cloud = std::move(cloud);
   return Result::Ok;
 }
@@ -290,7 +282,7 @@ Result PointCloud::LoadPts(const std::string& path, PointCloud& out_cloud) {
   long long declared_count = -1;
   while (std::getline(in, line)) {
     std::istringstream header(line);
-    double value = 0;
+    double value;
     if (!(header >> value)) continue;  // blank/whitespace-only line
     if (!header.eof() || !IsIntegerValued(value) || value <= 0) return Result::Failed;
     declared_count = static_cast<long long>(value);
@@ -298,35 +290,33 @@ Result PointCloud::LoadPts(const std::string& path, PointCloud& out_cloud) {
   }
   if (declared_count < 0) return Result::Failed;  // no header line found at all
 
-  std::vector<std::array<double, 3>> positions;
+  std::vector<Point3d> positions;
   std::vector<ON_Color> colors;
-  int line_width = -1;  // fixed to 3 or 6 by the first non-blank point line
+  size_t line_width = 0;  // fixed to 3 or 6 by the first non-blank point line
   while (std::getline(in, line)) {
     std::istringstream iss(line);
     std::vector<double> values;
-    double value = 0;
-    while (iss >> value) values.push_back(value);
+    for (double value; iss >> value;) values.push_back(value);
     if (values.empty()) continue;  // blank/whitespace-only line
     if (!iss.eof()) return Result::Failed;  // stopped on a non-numeric token, not real EOF
     if (values.size() != 3 && values.size() != 6) return Result::Failed;
-    if (line_width < 0) {
-      line_width = static_cast<int>(values.size());
-    } else if (line_width != static_cast<int>(values.size())) {
+    if (line_width == 0) {
+      line_width = values.size();
+    } else if (line_width != values.size()) {
       return Result::Failed;  // mixed 3-/6-column lines in one file: genuinely ambiguous
     }
-    positions.push_back({values[0], values[1], values[2]});
+    positions.push_back(Point3d(values[0], values[1], values[2]));
     if (values.size() == 6) {
       for (int k = 3; k < 6; ++k) {
         if (!IsIntegerValued(values[k]) || values[k] < 0 || values[k] > 255) return Result::Failed;
       }
-      colors.push_back(ON_Color(static_cast<int>(values[3]), static_cast<int>(values[4]),
-                                 static_cast<int>(values[5])));
+      colors.push_back(ON_Color(static_cast<int>(values[3]), static_cast<int>(values[4]), static_cast<int>(values[5])));
     }
   }
   if (static_cast<long long>(positions.size()) != declared_count) return Result::Failed;
 
   PointCloud cloud;
-  for (const auto& p : positions) cloud.AppendPoint(Point3d(p[0], p[1], p[2]));
+  for (const Point3d& p : positions) cloud.AppendPoint(p);
   if (!colors.empty()) cloud.SetColors(colors);
   out_cloud = std::move(cloud);
   return Result::Ok;

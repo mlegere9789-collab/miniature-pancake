@@ -1,0 +1,336 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "dino8-app/src/flow/FlowNodesSq15Flow.cpp:388-408"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq15Flow.cpp"
+ ],
+ "commit": "9a93b9c2206f5f39d77b511aa591cf5e6debc08c",
+ "seed": "2",
+ "executed_line_count": 9,
+ "candidate_mutants": 21,
+ "baseline": {
+  "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam": {
+   "seconds": 0.05,
+   "checks_ok": 67,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+   ]
+  }
+ },
+ "mutants_tried": 9,
+ "killed": 8,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 2,
+ "kill_rate": 0.8889,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 402,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#15}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        smooth = ta.Length() > 0.5 && tb.Length() > 0.5 && std::atan2(ON_CrossProduct(ta, tb).Length(), ON_DotProduct(ta, tb)) < 1e-6;",
+   "mutated": "        smooth = ta.Length() > 0.5 && tb.Length() > 0.5 && std::atan2(ON_CrossProduct(ta, tb).Length(), ON_DotProduct(ta, tb)) <= 1e-6;",
+   "operator": "relational",
+   "desc": "< -> <="
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 395,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#15}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).curve) { c.Fail(\"Is Periodic needs a curve\"); return; }",
+   "mutated": "      if (c.In(0).curve) { c.Fail(\"Is Periodic needs a curve\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Is Periodic circle [solved]: periodic",
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 395,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#15}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).curve) { c.Fail(\"Is Periodic needs a curve\"); return; }",
+   "mutated": "      if (!c.In(1).curve) { c.Fail(\"Is Periodic needs a curve\"); return; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Periodic circle [solved]: periodic",
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 396,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#15}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const kernel::NurbsCurve& k = *c.In(0).curve;",
+   "mutated": "      const kernel::NurbsCurve& k = *c.In(1).curve;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 397,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#15}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      bool smooth = false;",
+   "mutated": "      bool smooth = true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Periodic a point (all control points equal) [solved]: not periodic",
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 398,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#15}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (k.IsClosed()) {",
+   "mutated": "      if (!(k.IsClosed())) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Periodic circle [solved]: periodic",
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 402,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#15}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        smooth = ta.Length() > 0.5 && tb.Length() > 0.5 && std::atan2(ON_CrossProduct(ta, tb).Length(), ON_DotProduct(ta, tb)) < 1e-6;",
+   "mutated": "        ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Periodic circle [solved]: periodic",
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 404,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#15}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Boolean(smooth));",
+   "mutated": "      c.Out(1, Value::Boolean(smooth));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Periodic circle [solved]: periodic",
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 404,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#15}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Boolean(smooth));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Periodic circle [solved]: periodic",
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq15Flow.cpp :: dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#15}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 8,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 45.6,
+  "per_mutant_wall": 5.1,
+  "per_mutant_worker_mean": 5.1,
+  "build_mean": 5.0,
+  "test_mean": 0.0,
+  "baseline_tests": 0.1,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 30,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 395,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#15}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!c.In(0).curve) { c.Fail(\"Is Periodic needs a curve\"); return; }",
+   "mutated": "      if (c.In(0).curve) { c.Fail(\"Is Periodic needs a curve\"); return; }",
+   "build_seconds": 5.28,
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Is Periodic circle [solved]: periodic",
+   "test_seconds": 0.03,
+   "seconds": 5.37
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 395,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#15}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (!c.In(0).curve) { c.Fail(\"Is Periodic needs a curve\"); return; }",
+   "mutated": "      if (!c.In(1).curve) { c.Fail(\"Is Periodic needs a curve\"); return; }",
+   "build_seconds": 4.81,
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Periodic circle [solved]: periodic",
+   "test_seconds": 0.03,
+   "seconds": 4.87
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 396,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#15}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const kernel::NurbsCurve& k = *c.In(0).curve;",
+   "mutated": "      const kernel::NurbsCurve& k = *c.In(1).curve;",
+   "build_seconds": 5.68,
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.03,
+   "seconds": 5.76
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 397,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#15}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "      bool smooth = false;",
+   "mutated": "      bool smooth = true;",
+   "build_seconds": 5.39,
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Periodic a point (all control points equal) [solved]: not periodic",
+   "test_seconds": 0.05,
+   "seconds": 5.49
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 398,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#15}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (k.IsClosed()) {",
+   "mutated": "      if (!(k.IsClosed())) {",
+   "build_seconds": 5.05,
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Periodic circle [solved]: periodic",
+   "test_seconds": 0.05,
+   "seconds": 5.18
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 402,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#15}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "        smooth = ta.Length() > 0.5 && tb.Length() > 0.5 && std::atan2(ON_CrossProduct(ta, tb).Length(), ON_DotProduct(ta, tb)) < 1e-6;",
+   "mutated": "        smooth = ta.Length() > 0.5 && tb.Length() > 0.5 && std::atan2(ON_CrossProduct(ta, tb).Length(), ON_DotProduct(ta, tb)) <= 1e-6;",
+   "build_seconds": 5.69,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.03,
+   "seconds": 5.75
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 402,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#15}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "        smooth = ta.Length() > 0.5 && tb.Length() > 0.5 && std::atan2(ON_CrossProduct(ta, tb).Length(), ON_DotProduct(ta, tb)) < 1e-6;",
+   "mutated": "        ;",
+   "build_seconds": 4.56,
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Periodic circle [solved]: periodic",
+   "test_seconds": 0.03,
+   "seconds": 4.63
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 404,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#15}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::Boolean(smooth));",
+   "mutated": "      c.Out(1, Value::Boolean(smooth));",
+   "build_seconds": 4.36,
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Periodic circle [solved]: periodic",
+   "test_seconds": 0.04,
+   "seconds": 4.47
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 404,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#15}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::Boolean(smooth));",
+   "mutated": "      ;",
+   "build_seconds": 4.01,
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Periodic circle [solved]: periodic",
+   "test_seconds": 0.02,
+   "seconds": 4.06
+  }
+ ]
+}

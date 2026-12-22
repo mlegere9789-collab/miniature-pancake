@@ -397,8 +397,9 @@ void RegisterSq15FlowNodes() {
       bool smooth = false;
       if (k.IsClosed()) {
         const kernel::Interval dm = k.Domain();
+        // TangentAt returns a unit vector, or the zero vector where the curve has no tangent (a degenerate point): above one half is a tangent.
         const Vector3d ta = k.TangentAt(dm.min), tb = k.TangentAt(dm.max);
-        smooth = ta.Length() > 1e-12 && tb.Length() > 1e-12 && std::atan2(ON_CrossProduct(ta, tb).Length(), ON_DotProduct(ta, tb)) < 1e-6;
+        smooth = ta.Length() > 0.5 && tb.Length() > 0.5 && std::atan2(ON_CrossProduct(ta, tb).Length(), ON_DotProduct(ta, tb)) < 1e-6;
       }
       c.Out(0, Value::Boolean(smooth));
     };

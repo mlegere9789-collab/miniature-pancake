@@ -1,6 +1,7 @@
 #include "dino8/kernel/ux_journal.h"
 
 #include <algorithm>
+#include <array>
 #include <cstdio>
 #include <cstdlib>
 #include <filesystem>
@@ -46,12 +47,13 @@ bool ReadChecked(const std::string& path, std::string& content) {
 }  // namespace
 
 std::uint32_t Crc32(const std::string& data) {
-  static const std::vector<std::uint32_t> table = [] {
-    std::vector<std::uint32_t> t(256);
-    for (std::uint32_t i = 0; i < 256; ++i) {
-      std::uint32_t c = i;
+  static const std::array<std::uint32_t, 256> table = [] {
+    std::array<std::uint32_t, 256> t{};
+    std::uint32_t i = 0;
+    for (std::uint32_t& entry : t) {
+      std::uint32_t c = i++;
       for (int k = 0; k < 8; ++k) c = (c & 1u) ? 0xEDB88320u ^ (c >> 1) : c >> 1;
-      t[i] = c;
+      entry = c;
     }
     return t;
   }();
@@ -127,8 +129,7 @@ Recovered RecoverFile(const std::string& path) {
       return r;
     }
   }
-  r.content.clear();
-  return r;
+  return {};
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------

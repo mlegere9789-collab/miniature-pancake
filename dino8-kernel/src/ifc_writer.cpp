@@ -174,6 +174,11 @@ Vec Norm(Vec v, Vec fallback) {
   return l > 1e-12 ? Vec{v.x / l, v.y / l, v.z / l} : fallback;
 }
 double Dot(Vec a, Vec b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+// v minus its component along the unit vector z.
+Vec Orthogonal(Vec v, Vec z) {
+  const double d = Dot(v, z);
+  return {v.x - d * z.x, v.y - d * z.y, v.z - d * z.z};
+}
 
 const char* QtoName(IfcElementKind k) {
   switch (k) {
@@ -707,10 +712,14 @@ std::string WriteIfcImpl(const IfcModelSpec& m, std::vector<std::string>* report
         continue;
       }
       const Vec z = Norm({e.axis_z.x, e.axis_z.y, e.axis_z.z}, {0, 0, 1});
-      Vec x = {e.ref_x.x, e.ref_x.y, e.ref_x.z};
-      const double d = Dot(x, z);
-      x = Norm({x.x - d * z.x, x.y - d * z.y, x.z - d * z.z}, std::fabs(z.x) < 0.9 ? Vec{1, 0, 0} : Vec{0, 1, 0});
-      if (std::fabs(Dot(x, z)) > 0.5) x = std::fabs(z.x) < 0.9 ? Vec{1, 0, 0} : Vec{0, 1, 0};  // ref_x was parallel to the axis
+      // The reference direction is made orthogonal to the axis. When ref_x is (nearly) parallel to the axis a coordinate direction that is
+      // not close to the axis stands in for it, and that one is made orthogonal too.
+      const Vec none = {0, 0, 0};
+      Vec x = Norm(Orthogonal({e.ref_x.x, e.ref_x.y, e.ref_x.z}, z), none);
+      if (Dot(x, x) == 0) {
+        const Vec stand_in = std::fabs(z.x) < 0.9 ? Vec{1, 0, 0} : Vec{0, 1, 0};
+        x = Norm(Orthogonal(stand_in, z), stand_in);
+      }
 
       // Placement relative to the storey (the storey sits at its elevation).
       const int loc = o.Add(Pt(e.origin.x, e.origin.y, e.origin.z - si.elevation));
