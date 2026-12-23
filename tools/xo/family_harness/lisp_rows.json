@@ -190,7 +190,7 @@
   }
  },
  {
-  "cases": 164,
+  "cases": 170,
   "clauses": [
    {
     "id": "c1",
@@ -217,7 +217,7 @@
     "text": "the list utilities refuse too few and too many arguments"
    }
   ],
-  "corpus": "164 table cases in all (setup statements included). Content: ten generated lists of distinct integers and one of distinct strings: sorted order and sort indexes from Python sorted, filters, first-match positions and tails, quantifiers over one and two lists, and list lengths, compared by printed form",
+  "corpus": "170 table cases in all (setup statements included). Content: ten generated lists of distinct integers and one of distinct strings: sorted order and sort indexes from Python sorted, filters, first-match positions and tails, quantifiers over one and two lists, and list lengths, compared by printed form",
   "id": "D8-AUTOCAD-LISP-0023",
   "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to lists of distinct elements (the treatment of duplicates by vl-sort is not pinned). The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. The part not pinned stays open as D8-AUTOCAD-SPLITB-3207.",
   "statement": "The AutoLISP runtime provides vl-sort and vl-sort-i (ascending and descending by the given test on lists of distinct numbers or strings; the indexes of the sorted order), vl-remove-if, vl-position, vl-member-if, vl-some, vl-every and vl-list-length with the values of the list definitions.",
