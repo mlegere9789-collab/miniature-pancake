@@ -1,6 +1,6 @@
 [
  {
-  "cases": 260,
+  "cases": 265,
   "clauses": [
    {
     "id": "c1",
@@ -27,7 +27,7 @@
     "text": "too few and too many arguments are refused for the one-, two- and optional-argument functions of the row"
    }
   ],
-  "corpus": "260 table cases in all (setup statements included). Content: angles from -2 to 7 radians for sin and cos, y/x pairs in all four quadrants and on the axes for the two-argument atan, exp, log, sqrt and expt over small grids, integer division and remainder with all four sign pairs, shifts and bit patterns for lsh, logand and logior, and the eight symmetric boole codes (0, 1, 6, 7, 8, 9, 14, 15) on three operand pairs, each compared with Python math and integer operations",
+  "corpus": "265 table cases in all (setup statements included). Content: angles from -2 to 7 radians for sin and cos, y/x pairs in all four quadrants and on the axes for the two-argument atan, exp, log, sqrt and expt over small grids, integer division and remainder with all four sign pairs, shifts and bit patterns for lsh, logand and logior, and the eight symmetric boole codes (0, 1, 6, 7, 8, 9, 14, 15) on three operand pairs, each compared with Python math and integer operations",
   "id": "D8-AUTOCAD-LISP-0016",
   "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the numeric and bitwise functions listed, not to every function of the vendor reference; boole is claimed only for the function codes whose truth table is symmetric in the two arguments (0, 1, 6, 7, 8, 9, 14, 15), the non-symmetric codes (2, 4, 11, 13 and the like) are not claimed. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. The part not pinned stays open as D8-AUTOCAD-SPLITB-3203.",
   "statement": "The AutoLISP runtime evaluates the numeric functions sin, cos, atan (one and two arguments, radians), exp, log, sqrt, expt, abs, fix (a real again outside the 32-bit integer range), float, rem, gcd, min, max, 1+ and 1-, integer and real arithmetic with the integer or real type of the result, and the bitwise functions lsh, logand, logior, ~ and boole (only the function codes 0, 1, 6, 7, 8, 9, 14 and 15, whose truth table does not depend on the order of the two integers), giving the values of the real-number and integer definitions, and refuses a division by zero and a non-number argument.",
@@ -38,7 +38,7 @@
   }
  },
  {
-  "cases": 395,
+  "cases": 396,
   "clauses": [
    {
     "id": "c1",
@@ -69,7 +69,7 @@
     "text": "too few and too many arguments are refused for each function of the row"
    }
   ],
-  "corpus": "395 table cases in all (setup statements included). Content: rtos over five notations and precisions 0 to 4, distof of the printed texts, angtos over five notations at angles from 0 to 359 degrees, angtof of the printed texts, cvunit over length, angle and mass pairs, and trans of eight points through a tilted user coordinate system with origin (3, -2, 5), checked against printf-style formatting, the unit definitions and a rotation matrix",
+  "corpus": "396 table cases in all (setup statements included). Content: rtos over five notations and precisions 0 to 4, distof of the printed texts, angtos over five notations at angles from 0 to 359 degrees, angtof of the printed texts, cvunit over length, angle and mass pairs, and trans of eight points through a tilted user coordinate system with origin (3, -2, 5), checked against printf-style formatting, the unit definitions and a rotation matrix",
   "id": "D8-AUTOCAD-LISP-0017",
   "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the conversions and notations listed, not to every unit of the vendor unit file or to the display coordinate system. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. The part not pinned stays open as D8-AUTOCAD-SPLITB-3204.",
   "statement": "The AutoLISP runtime converts a real to text with rtos in the scientific, decimal, engineering, architectural and fractional notations at a stated precision, converts text back to a real with distof, converts an angle in radians to text with angtos in degrees, degrees-minutes-seconds, grads, radians and surveyor's bearings and back with angtof, converts lengths, angles and masses with cvunit using the exact definitions of the units, and translates a point between the world and a user coordinate system with trans, all equal to the values of the number-printing and geometry definitions.",
@@ -284,7 +284,7 @@
   }
  },
  {
-  "cases": 700,
+  "cases": 702,
   "clauses": [
    {
     "id": "c1",
@@ -311,7 +311,7 @@
     "text": "the string functions refuse too few and too many arguments"
    }
   ],
-  "corpus": "700 table cases in all (setup statements included). Content: strcase, strcat and strlen over ten strings, substr windows, wcmatch cases (nine string shapes against twenty-five patterns, expected from a regular-expression translation of the wildcard grammar), read texts, printed forms of values, and vl-string-* cases computed with Python string methods",
+  "corpus": "702 table cases in all (setup statements included). Content: strcase, strcat and strlen over ten strings, substr windows, wcmatch cases (nine string shapes against twenty-five patterns, expected from a regular-expression translation of the wildcard grammar), read texts, printed forms of values, and vl-string-* cases computed with Python string methods",
   "id": "D8-AUTOCAD-LISP-0072",
   "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the string functions listed. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. The part not pinned stays open as D8-AUTOCAD-SPLITB-3212.",
   "statement": "The AutoLISP runtime provides strcase, strcat, strlen, substr, wcmatch, read, vl-prin1-to-string, vl-princ-to-string, vl-string->list, vl-string-search, vl-string-subst, vl-string-position, vl-string-left-trim, vl-string-right-trim, vl-string-trim, vl-string-translate, vl-string-elt and vl-string-mismatch with the results of the string definitions (one-based substr, zero-based positions, wildcard characters # @ . * ? [] [~] ~ , and the escape character).",
@@ -322,7 +322,7 @@
   }
  },
  {
-  "cases": 117,
+  "cases": 118,
   "clauses": [
    {
     "id": "c1",
@@ -345,7 +345,7 @@
     "text": "the symbol functions refuse too few and too many arguments"
    }
   ],
-  "corpus": "117 table cases in all (setup statements included). Content: the type of values of each kind, atom/null/not/numberp over eight values, set and setq with computed symbol names for eight generated names, boundp before and after binding, vl-symbol-name and vl-symbol-value, with expected values from Python typing",
+  "corpus": "118 table cases in all (setup statements included). Content: the type of values of each kind, atom/null/not/numberp over eight values, set and setq with computed symbol names for eight generated names, boundp before and after binding, vl-symbol-name and vl-symbol-value, with expected values from Python typing",
   "id": "D8-AUTOCAD-LISP-0073",
   "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the symbol functions listed. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. The part not pinned stays open as D8-AUTOCAD-SPLITB-3213.",
   "statement": "The AutoLISP runtime gives the type name (INT, REAL, STR, SYM, LIST, SUBR, USUBR; nil for nil) of every kind of value, the truth values of atom, null, not, numberp, boundp and vl-symbolp, the symbol and value of set, setq and quote, the upper-case text of vl-symbol-name and the bound value of vl-symbol-value, as the symbol definitions state.",

@@ -425,6 +425,11 @@ def build():
         b.R("(abs %s)" % repr(x), abs(x))
     b.I("(min)", 0)
     b.I("(max)", 0)
+    b.I("(rem 7 1)", 0)
+    b.I("(rem -9 1)", 0)
+    b.R("(rem 7.5 1.0)", 0.5)
+    b.I("(/ 8 1)", 8)
+    b.R("(/ 8.0 1)", 8.0)
     b.I("(max 5)", 5)
     b.I("(min 7)", 7)
     b.R("(max 5.5)", 5.5)
@@ -552,6 +557,7 @@ def build():
     for text, deg in [("E", 0.0), ("N", 90.0), ("W", 180.0), ("S", 270.0)]:
         b.R("(angtof %s 4)" % lisp_str(text), math.radians(deg), 1e-9)
     b.R("(angtof \"n 45d e\" 4)", math.radians(45.0), 1e-9)
+    b.R("(angtof \"-45\" 1)", math.radians((-45.0) % 360.0), 1e-9)   # angles are read back in the range 0 to 360 degrees
     b.R("(angtof \"90\")", math.radians(90.0), 1e-9)
     b.R("(angtof \"90\" nil)", math.radians(90.0), 1e-9)
     for bad in ["d30'", "45d'", "45d30'x", "", "45d30'15", "45dd"]:
@@ -1083,7 +1089,7 @@ def build():
     b.I("(dq2 4)", 10)
     b.N("b")
     b.P("(trace sq)", Sym("SQ"))
-    b.X("(sq 3)")
+    b.I("(sq 3)", 9)
     b.C(True)
     b.P("(untrace sq)", Sym("SQ"))
     b.X("(sq 3)")
@@ -1170,6 +1176,8 @@ def build():
         txt = "(vl-string-position %d %s %d T)" % (code, lisp_str(w), st)
         (b.I(txt, hits[-1]) if hits else b.N(txt))
     b.N("(vl-string-position 0 \"abc\")")
+    b.I("(vl-string-position 98 \"banana\")", 0)
+    b.I("(vl-string-position 98 \"banana\" 0)", 0)
     for s1, s2 in [("abcdef", "abcxyz"), ("abc", "abc"), ("abc", "xbc"), ("", "abc"), ("abcd", "ab"), ("hello", "help")]:
         n = 0
         while n < min(len(s1), len(s2)) and s1[n] == s2[n]:
@@ -1255,6 +1263,7 @@ def build():
     b.T("(vl-symbolp 'a)")
     b.E("(vl-symbol-name 5)")
     b.E("(vl-symbol-name \"a\")")
+    b.S("(vl-symbol-name T)", "T")
     b.T("(vl-symbolp T)")
     b.T("(vl-symbol-value T)")
     b.T("(vl-symbol-value 'T)")
