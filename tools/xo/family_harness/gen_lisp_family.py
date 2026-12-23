@@ -488,6 +488,8 @@ def build():
     b.R("(angtof \"n 45d e\" 4)", math.radians(45.0), 1e-9)
     b.R("(angtof \"90\")", math.radians(90.0), 1e-9)
     b.R("(angtof \"90\" nil)", math.radians(90.0), 1e-9)
+    b.E("(angtof \"1\" 5)")
+    b.E("(angtof \"1\" -1)")
     b.R("(angtof \"45\" 1)", math.radians(45.0), 1e-9)
     b.R("(angtof \"12.5\" 1)", math.radians(12.5), 1e-9)
     for deg in [0.0, 45.0, 90.0, 180.0, 270.0, 33.5]:
@@ -1000,8 +1002,8 @@ def build():
     b.E("(substr \"abc\" 0)")
     b.E("(substr \"abc\" 1 -1)")
     b.at("c2")
-    shapes = ["LAYER1", "layer1", "Wall-12", "A1b2", "", "x.y", "ab,cd", "*star", "9"]
-    pats = ["LAY*", "*1", "*", "?*", "LAYER#", "@@@@@#", "[A-Z]*", "[~A-Z]*", "[lL]ayer#", "~LAYER*", "LAYER1,Wall*", "Wall-##", "*.*", "a?,x*", "`*star", "`**", "#", "?", "", "A#b#", "@#@#", "[a-c]*,[0-9]", "~*1", "x.y", "ab`,cd"]
+    shapes = ["LAYER1", "layer1", "Wall-12", "A1b2", "", "x.y", "ab,cd", "*star", "9", "zebra", "Layer1"]
+    pats = ["LAY*", "*1", "*", "?*", "LAYER#", "@@@@@#", "[A-Z]*", "[~A-Z]*", "[lL]ayer#", "~LAYER*", "LAYER1,Wall*", "Wall-##", "*.*", "a?,x*", "`*star", "`**", "#", "?", "", "A#b#", "@#@#", "[a-c]*,[0-9]", "~*1", "x.y", "ab`,cd", "[xz]*", "[lL]ayer#", "[~xz]*"]
     for s in shapes:
         for p in pats:
             if len(pats) and (hash((s, p)) & 3) == 0 and False:
@@ -1042,6 +1044,7 @@ def build():
         txt = "(vl-string-position %d %s%s)" % (code, lisp_str(w), "" if st is None else " %d" % st)
         (b.I if idx >= 0 else (lambda e, n: b.N(e)))(txt, idx)
     b.I("(vl-string-position 97 \"banana\" nil T)", 5)
+    b.N("(vl-string-position 0 \"abc\")")
     for s1, s2 in [("abcdef", "abcxyz"), ("abc", "abc"), ("abc", "xbc"), ("", "abc"), ("abcd", "ab"), ("hello", "help")]:
         n = 0
         while n < min(len(s1), len(s2)) and s1[n] == s2[n]:
@@ -1116,6 +1119,8 @@ def build():
     b.I("(vl-symbol-value 'vv)", 123)
     b.S("(vl-symbol-value 'ww)", "str")
     b.T("(vl-symbolp 'a)")
+    b.E("(vl-symbol-name 5)")
+    b.E("(vl-symbol-name \"a\")")
     b.T("(vl-symbolp T)")
     b.T("(vl-symbol-value T)")
     b.T("(vl-symbol-value 'T)")
@@ -1343,8 +1348,8 @@ def build():
                ("c2", "with a non-nil third argument the comparison distinguishes case and equals the wildcard model on the text as given"),
                ("c3", "a non-string string or pattern and too few or too many arguments are refused")],
               "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the wildcard grammar and the case switch. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.")
-    shapes2 = ["LAYER1", "layer1", "Wall-12", "A1b2", "", "x.y", "ab,cd", "*Star", "9", "Mixed Case"]
-    pats2 = ["LAY*", "*1", "*", "layer#", "@@@@@#", "[A-Z]*", "[~a-z]*", "~LAYER*", "layer1,wall*", "wall-##", "*.*", "A?,x*", "`*star", "#", "?", "a#B#", "[a-c]*,[0-9]", "ab`,cd", "mixed*"]
+    shapes2 = ["LAYER1", "layer1", "Wall-12", "A1b2", "", "x.y", "ab,cd", "*Star", "9", "Mixed Case", "Zebra"]
+    pats2 = ["LAY*", "*1", "*", "layer#", "@@@@@#", "[A-Z]*", "[~a-z]*", "~LAYER*", "layer1,wall*", "wall-##", "*.*", "A?,x*", "`*star", "#", "?", "a#B#", "[a-c]*,[0-9]", "ab`,cd", "mixed*", "[xz]*", "[lL]ayer#"]
     b.at("c1")
     for sh in shapes2:
         for pt in pats2:

@@ -38,7 +38,7 @@
   }
  },
  {
-  "cases": 279,
+  "cases": 281,
   "clauses": [
    {
     "id": "c1",
@@ -69,7 +69,7 @@
     "text": "too few and too many arguments are refused for each function of the row"
    }
   ],
-  "corpus": "279 table cases in all (setup statements included). Content: rtos over five notations and precisions 0 to 4, distof of the printed texts, angtos over five notations at angles from 0 to 359 degrees, angtof of the printed texts, cvunit over length, angle and mass pairs, and trans of eight points through a tilted user coordinate system with origin (3, -2, 5), checked against printf-style formatting, the unit definitions and a rotation matrix",
+  "corpus": "281 table cases in all (setup statements included). Content: rtos over five notations and precisions 0 to 4, distof of the printed texts, angtos over five notations at angles from 0 to 359 degrees, angtof of the printed texts, cvunit over length, angle and mass pairs, and trans of eight points through a tilted user coordinate system with origin (3, -2, 5), checked against printf-style formatting, the unit definitions and a rotation matrix",
   "id": "D8-AUTOCAD-LISP-0017",
   "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the conversions and notations listed, not to every unit of the vendor unit file or to the display coordinate system. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime converts a real to text with rtos in the scientific, decimal, engineering, architectural and fractional notations at a stated precision, converts text back to a real with distof, converts an angle in radians to text with angtos in degrees, degrees-minutes-seconds, grads, radians and surveyor's bearings and back with angtof, converts lengths, angles and masses with cvunit using the exact definitions of the units, and translates a point between the world and a user coordinate system with trans, all equal to the values of the number-printing and geometry definitions.",
@@ -284,7 +284,7 @@
   }
  },
  {
-  "cases": 401,
+  "cases": 485,
   "clauses": [
    {
     "id": "c1",
@@ -311,7 +311,7 @@
     "text": "the string functions refuse too few and too many arguments"
    }
   ],
-  "corpus": "401 table cases in all (setup statements included). Content: strcase, strcat and strlen over ten strings, substr windows, wcmatch cases (nine string shapes against twenty-five patterns, expected from a regular-expression translation of the wildcard grammar), read texts, printed forms of values, and vl-string-* cases computed with Python string methods",
+  "corpus": "485 table cases in all (setup statements included). Content: strcase, strcat and strlen over ten strings, substr windows, wcmatch cases (nine string shapes against twenty-five patterns, expected from a regular-expression translation of the wildcard grammar), read texts, printed forms of values, and vl-string-* cases computed with Python string methods",
   "id": "D8-AUTOCAD-LISP-0072",
   "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the string functions listed. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime provides strcase, strcat, strlen, substr, wcmatch, read, vl-prin1-to-string, vl-princ-to-string, vl-string->list, vl-string-search, vl-string-subst, vl-string-position, vl-string-left-trim, vl-string-right-trim, vl-string-trim, vl-string-translate, vl-string-elt and vl-string-mismatch with the results of the string definitions (one-based substr, zero-based positions, wildcard characters # @ . * ? [] [~] ~ , and the escape character).",
@@ -322,7 +322,7 @@
   }
  },
  {
-  "cases": 115,
+  "cases": 117,
   "clauses": [
    {
     "id": "c1",
@@ -345,7 +345,7 @@
     "text": "the symbol functions refuse too few and too many arguments"
    }
   ],
-  "corpus": "115 table cases in all (setup statements included). Content: the type of values of each kind, atom/null/not/numberp over eight values, set and setq with computed symbol names for eight generated names, boundp before and after binding, vl-symbol-name and vl-symbol-value, with expected values from Python typing",
+  "corpus": "117 table cases in all (setup statements included). Content: the type of values of each kind, atom/null/not/numberp over eight values, set and setq with computed symbol names for eight generated names, boundp before and after binding, vl-symbol-name and vl-symbol-value, with expected values from Python typing",
   "id": "D8-AUTOCAD-LISP-0073",
   "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the symbol functions listed. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime gives the type name (INT, REAL, STR, SYM, LIST, SUBR, USUBR; nil for nil) of every kind of value, the truth values of atom, null, not, numberp, boundp and vl-symbolp, the symbol and value of set, setq and quote, the upper-case text of vl-symbol-name and the bound value of vl-symbol-value, as the symbol definitions state.",
@@ -442,7 +442,7 @@
   }
  },
  {
-  "cases": 388,
+  "cases": 470,
   "clauses": [
    {
     "id": "c1",
@@ -457,7 +457,7 @@
     "text": "a non-string string or pattern and too few or too many arguments are refused"
    }
   ],
-  "corpus": "388 table cases in all (setup statements included). Content: ten strings against nineteen patterns with the case switch absent and with T (expected from the regular-expression translation of the wildcard grammar, folded to one case for the case-blind form), four with an explicit nil, and four argument errors",
+  "corpus": "470 table cases in all (setup statements included). Content: ten strings against nineteen patterns with the case switch absent and with T (expected from the regular-expression translation of the wildcard grammar, folded to one case for the case-blind form), four with an explicit nil, and four argument errors",
   "id": "D8-AUTOCAD-LISP-0542",
   "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the wildcard grammar and the case switch. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime provides acet-str-wcmatch, which compares a string with a wildcard pattern (the characters # @ . * ? [set] [~set] a leading ~ , and the escape character of wcmatch) ignoring the case of letters when the optional third argument is absent or nil, and distinguishing case when it is non-nil, and refuses a non-string argument.",
