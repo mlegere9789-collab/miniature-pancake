@@ -14,8 +14,9 @@ import os
 import shutil
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
-GROUP_OF = {"0113": "ang", "0112": "ang", "0152": "dist", "0141": "cv", "0539": "str", "0540": "str", "0510": "str",
-            "0560": "small", "0085": "small", "0086": "small", "0087": "small", "0227": "small"}
+# the gate runs (one per claim group, each over the lines its rows claim) that cover each row
+GROUP_OF = {"0113": ["ang_tos"], "0112": ["ang_tof"], "0152": ["dist"], "0141": ["cv"], "0539": ["str_a", "str_b"], "0540": ["str_a", "str_b"], "0510": ["str_a", "str_b"],
+            "0560": ["small"], "0085": ["small"], "0086": ["small"], "0087": ["small"], "0227": ["small"]}
 ap = argparse.ArgumentParser()
 ap.add_argument("--base", required=True)
 ap.add_argument("--gate", action="append", default=[])
@@ -44,11 +45,15 @@ manifest = {"batch_id": "p2-lispimpl", "branch": "w0-p2-lispimpl", "base": a.bas
             "split_rows": sorted(split.values()), "rows": []}
 lines = []
 for r in rows:
-    grp = GROUP_OF[r["id"][-4:]]
-    i = info[grp]
-    manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": [i["rel"]], "own_mutants": 0, "own_killed": 0, "split_rows": [split[r["id"]]]})
-    lines.append(json.dumps({"row": r["id"], "tests": [r["test"]], "files": i["files"], "gate_files": [i["rel"]], "gate_kill_rate": round(i["rate"], 4), "gate_mutants": i["valid"],
-                             "gate_group": "lispimpl_" + grp, "gate_scope": scopes.get(grp, ""), "survivors_justified": just.get(grp, []), "own_mutants": 0, "own_killed": 0}))
+    grps = GROUP_OF[r["id"][-4:]]
+    rels = [info[g]["rel"] for g in grps]
+    valid = sum(info[g]["valid"] for g in grps)
+    rate = sum(info[g]["rate"] * info[g]["valid"] for g in grps) / float(valid)   # weighted by the valid mutants of each run
+    files = sorted(set(f for g in grps for f in info[g]["files"]))
+    manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": rels, "own_mutants": 0, "own_killed": 0, "split_rows": [split[r["id"]]]})
+    lines.append(json.dumps({"row": r["id"], "tests": [r["test"]], "files": files, "gate_files": rels, "gate_kill_rate": round(rate, 4), "gate_mutants": valid,
+                             "gate_group": "lispimpl_" + "+".join(grps), "gate_scope": "; ".join("%s: %s" % (g, scopes.get(g, "")) for g in grps),
+                             "survivors_justified": [t for g in grps for t in just.get(g, [])], "own_mutants": 0, "own_killed": 0}))
 with open(os.path.join(ROOT, "tools", "xo", "batch_lispimpl.json"), "w", encoding="utf-8") as f:
     json.dump(manifest, f, indent=1)
     f.write("\n")
