@@ -12,8 +12,6 @@ D8_EXTRA_TEST(FamMeshOpsMesh0042) {
   fammo::CheckGeoShape("D8-BLENDER-MESH-0042", cases);
   // clause: D8-BLENDER-MESH-0042 c3
   fammo::CheckGeoThrows("D8-BLENDER-MESH-0042", cases);
-  // clause: D8-BLENDER-MESH-0042 c4
-  fammo::CheckGeoInputUnchanged("D8-BLENDER-MESH-0042", cases);
 }
 
 D8_EXTRA_TEST(FamMeshOpsMesh0040) {
@@ -24,8 +22,6 @@ D8_EXTRA_TEST(FamMeshOpsMesh0040) {
   fammo::CheckGeoShape("D8-BLENDER-MESH-0040", cases);
   // clause: D8-BLENDER-MESH-0040 c3
   fammo::CheckGeoThrows("D8-BLENDER-MESH-0040", cases);
-  // clause: D8-BLENDER-MESH-0040 c4
-  fammo::CheckGeoInputUnchanged("D8-BLENDER-MESH-0040", cases);
 }
 
 D8_EXTRA_TEST(FamMeshOpsMesh0038) {
@@ -36,8 +32,6 @@ D8_EXTRA_TEST(FamMeshOpsMesh0038) {
   fammo::CheckGeoShape("D8-BLENDER-MESH-0038", cases);
   // clause: D8-BLENDER-MESH-0038 c3
   fammo::CheckGeoThrows("D8-BLENDER-MESH-0038", cases);
-  // clause: D8-BLENDER-MESH-0038 c4
-  fammo::CheckGeoInputUnchanged("D8-BLENDER-MESH-0038", cases);
 }
 
 D8_EXTRA_TEST(FamMeshOpsMesh0039) {
@@ -48,8 +42,6 @@ D8_EXTRA_TEST(FamMeshOpsMesh0039) {
   fammo::CheckGeoShape("D8-BLENDER-MESH-0039", cases);
   // clause: D8-BLENDER-MESH-0039 c3
   fammo::CheckGeoThrows("D8-BLENDER-MESH-0039", cases);
-  // clause: D8-BLENDER-MESH-0039 c4
-  fammo::CheckGeoInputUnchanged("D8-BLENDER-MESH-0039", cases);
 }
 
 D8_EXTRA_TEST(FamMeshOpsMesh0044) {
@@ -58,8 +50,6 @@ D8_EXTRA_TEST(FamMeshOpsMesh0044) {
   fammo::CheckGeoCounts("D8-BLENDER-MESH-0044", cases);
   // clause: D8-BLENDER-MESH-0044 c2
   fammo::CheckGeoShape("D8-BLENDER-MESH-0044", cases);
-  // clause: D8-BLENDER-MESH-0044 c3
-  fammo::CheckGeoInputUnchanged("D8-BLENDER-MESH-0044", cases);
 }
 
 D8_EXTRA_TEST(FamMeshOpsMesh0047) {
@@ -70,8 +60,6 @@ D8_EXTRA_TEST(FamMeshOpsMesh0047) {
   fammo::CheckGeoShape("D8-BLENDER-MESH-0047", cases);
   // clause: D8-BLENDER-MESH-0047 c3
   fammo::CheckGeoThrows("D8-BLENDER-MESH-0047", cases);
-  // clause: D8-BLENDER-MESH-0047 c4
-  fammo::CheckGeoInputUnchanged("D8-BLENDER-MESH-0047", cases);
 }
 
 D8_EXTRA_TEST(FamMeshOpsMesh0048) {
@@ -82,8 +70,6 @@ D8_EXTRA_TEST(FamMeshOpsMesh0048) {
   fammo::CheckGeoShape("D8-BLENDER-MESH-0048", cases);
   // clause: D8-BLENDER-MESH-0048 c3
   fammo::CheckGeoThrows("D8-BLENDER-MESH-0048", cases);
-  // clause: D8-BLENDER-MESH-0048 c4
-  fammo::CheckGeoInputUnchanged("D8-BLENDER-MESH-0048", cases);
 }
 
 D8_EXTRA_TEST(FamMeshOpsMesh0152) {
@@ -94,8 +80,6 @@ D8_EXTRA_TEST(FamMeshOpsMesh0152) {
   fammo::CheckGeoShape("D8-BLENDER-MESH-0152", cases);
   // clause: D8-BLENDER-MESH-0152 c3
   fammo::CheckGeoThrows("D8-BLENDER-MESH-0152", cases);
-  // clause: D8-BLENDER-MESH-0152 c4
-  fammo::CheckGeoInputUnchanged("D8-BLENDER-MESH-0152", cases);
 }
 
 D8_EXTRA_TEST(FamMeshOpsMesh0056) {
@@ -106,8 +90,6 @@ D8_EXTRA_TEST(FamMeshOpsMesh0056) {
   fammo::CheckGeoShape("D8-BLENDER-MESH-0056", cases);
   // clause: D8-BLENDER-MESH-0056 c3
   fammo::CheckGeoThrows("D8-BLENDER-MESH-0056", cases);
-  // clause: D8-BLENDER-MESH-0056 c4
-  fammo::CheckGeoInputUnchanged("D8-BLENDER-MESH-0056", cases);
 }
 
 D8_EXTRA_TEST(FamMeshOpsMesh0060) {
@@ -118,8 +100,6 @@ D8_EXTRA_TEST(FamMeshOpsMesh0060) {
   fammo::CheckGeoShape("D8-BLENDER-MESH-0060", cases);
   // clause: D8-BLENDER-MESH-0060 c3
   fammo::CheckGeoThrows("D8-BLENDER-MESH-0060", cases);
-  // clause: D8-BLENDER-MESH-0060 c4
-  fammo::CheckGeoInputUnchanged("D8-BLENDER-MESH-0060", cases);
 }
 
 D8_EXTRA_TEST(FamMeshOpsMesh0055) {
@@ -128,8 +108,6 @@ D8_EXTRA_TEST(FamMeshOpsMesh0055) {
   fammo::CheckShadeResult("D8-BLENDER-MESH-0055", cases);
   // clause: D8-BLENDER-MESH-0055 c2
   fammo::CheckShadeThrows("D8-BLENDER-MESH-0055", cases);
-  // clause: D8-BLENDER-MESH-0055 c3
-  fammo::CheckShadeInputUnchanged("D8-BLENDER-MESH-0055", cases);
 }
 
 D8_EXTRA_TEST(FamMeshOpsObject0178) {
@@ -138,16 +116,12 @@ D8_EXTRA_TEST(FamMeshOpsObject0178) {
   fammo::CheckShadeResult("D8-BLENDER-OBJECT-0178", cases);
   // clause: D8-BLENDER-OBJECT-0178 c2
   fammo::CheckShadeThrows("D8-BLENDER-OBJECT-0178", cases);
-  // clause: D8-BLENDER-OBJECT-0178 c3
-  fammo::CheckShadeInputUnchanged("D8-BLENDER-OBJECT-0178", cases);
 }
 
 D8_EXTRA_TEST(FamMeshOpsObject0176) {
   const std::vector<fammo::ShadeCase>& cases = fammo::k0176_object;
   // clause: D8-BLENDER-OBJECT-0176 c1
   fammo::CheckShadeResult("D8-BLENDER-OBJECT-0176", cases);
-  // clause: D8-BLENDER-OBJECT-0176 c2
-  fammo::CheckShadeInputUnchanged("D8-BLENDER-OBJECT-0176", cases);
 }
 
 D8_EXTRA_TEST(FamMeshOpsObject0231) {

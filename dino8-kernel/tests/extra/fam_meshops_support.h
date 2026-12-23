@@ -191,30 +191,6 @@ inline void CheckGeoThrows(const char* row, const std::vector<GeoCase>& cases) {
   Ck(refused > 0, row, "table", "the case table holds at least one invalid input");
 }
 
-inline bool SameMesh(const Mesh& a, const Mesh& b) {
-  const ON_Mesh& x = a.raw();
-  const ON_Mesh& y = b.raw();
-  if (x.m_V.Count() != y.m_V.Count() || x.m_F.Count() != y.m_F.Count()) return false;
-  for (int i = 0; i < x.m_V.Count(); ++i)
-    if (x.m_V[i].x != y.m_V[i].x || x.m_V[i].y != y.m_V[i].y || x.m_V[i].z != y.m_V[i].z) return false;
-  for (int i = 0; i < x.m_F.Count(); ++i)
-    for (int k = 0; k < 4; ++k)
-      if (x.m_F[i].vi[k] != y.m_F[i].vi[k]) return false;
-  return true;
-}
-
-inline void CheckGeoInputUnchanged(const char* row, const std::vector<GeoCase>& cases) {
-  for (const GeoCase& c : cases) {
-    const Mesh before = Build(c.in);
-    const Mesh work = Build(c.in);
-    try {
-      (void)Apply(c, work);
-    } catch (...) {
-    }
-    Ck(SameMesh(before, work), row, c.label, "the input mesh is the same after the call");
-  }
-}
-
 inline std::vector<dino8::kernel::MeshEdgeKey> Keys(const std::vector<std::pair<int, int>>& v) {
   return std::vector<dino8::kernel::MeshEdgeKey>(v.begin(), v.end());
 }
@@ -248,18 +224,6 @@ inline void CheckShadeThrows(const char* row, const std::vector<ShadeCase>& case
     Ck(ok, row, c.label, "the invalid limit is refused with std::invalid_argument");
   }
   Ck(refused > 0, row, "table", "the case table holds at least one invalid input");
-}
-
-inline void CheckShadeInputUnchanged(const char* row, const std::vector<ShadeCase>& cases) {
-  for (const ShadeCase& c : cases) {
-    const Mesh before = Build(c.in);
-    const Mesh work = Build(c.in);
-    try {
-      (void)dino8::kernel::ShadeSmoothByAngle(work, c.angle, c.keep != 0, Keys(c.existing));
-    } catch (...) {
-    }
-    Ck(SameMesh(before, work), row, c.label, "the input mesh is the same after the call");
-  }
 }
 
 inline dino8::kernel::VertexGroupSet MakeSet(const WeightCase& c) {

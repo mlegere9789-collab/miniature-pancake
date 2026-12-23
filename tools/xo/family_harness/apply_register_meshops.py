@@ -33,6 +33,32 @@ for path in sorted(glob.glob(os.path.join(ROOT, "parity", "register", "**", "*.j
     if changed:
         with open(path, "w", encoding="utf-8", newline="") as f:
             f.write("\n".join(out))
+# the open remainder row of every narrowed row (D8-BLENDER-SPLITB-33nn): what the narrowed statement leaves out
+parents = {}
+for path in sorted(glob.glob(os.path.join(ROOT, "parity", "register", "blender", "*.jsonl"))):
+    for ln in open(path, encoding="utf-8"):
+        if ln.strip():
+            r = json.loads(ln)
+            if r.get("id") in rows:
+                parents[r["id"]] = r
+split_path = os.path.join(ROOT, "parity", "register", "blender", "SPLIT.jsonl")
+lines = [ln for ln in open(split_path, encoding="utf-8").read().split("\n") if ln.strip()]
+mine = {p["split_id"] for p in rows.values()}
+lines = [ln for ln in lines if json.loads(ln).get("id") not in mine]
+for rid, p in sorted(rows.items(), key=lambda kv: kv[1]["split_id"]):
+    par = parents[rid]
+    name = p["op"]
+    new = {"id": p["split_id"], "program": ["blender"],
+           "statement": "The part of %s not covered by its narrowed test (modelled with the kernel function %s): %s; and, for the whole operator, equality of its output data with the reference application's for the same input, the clear error the operator reports for invalid input, and one undo step restoring the original." % (rid, name, p["rest"]),
+           "source": par["source"], "tier_now": "None", "target": "Strong", "superiority": par.get("superiority", "Match the reference application's edit tools and exceed them with exact-kernel precision."),
+           "acceptance": [{"test_id": "T-" + p["split_id"], "corpus": "to be set by the squad that takes the row; the remainder of %s" % rid,
+                           "tolerance": {"class": "BEHAVIOURAL", "threshold": "every clause named in the statement gets a test that fails when that behaviour is removed"}}],
+           "budget_ref": None, "factory": par.get("factory", "mesh-subd-sculpt"), "domain": "SPLIT", "alias_of": None, "status": "open", "evidence": None,
+           "notes": "SPLIT 2026-12-23 by P1 meshops: remainder of %s, whose test pins the narrowed statement; this row keeps the clauses named here, which no test exercises yet." % rid}
+    lines.append(json.dumps(new, ensure_ascii=False))
+with open(split_path, "w", encoding="utf-8", newline="") as f:
+    f.write("\n".join(lines) + "\n")
+print("split rows written: %d" % len(rows))
 missing = set(rows) - done
 print("updated %d rows" % len(done))
 if missing:

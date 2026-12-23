@@ -35,7 +35,7 @@ manifest = {"batch_id": a.batch_id, "branch": a.branch, "scope_note": "These 14 
 lines = []
 for r in rows:
     manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": [rel],
-                             "own_mutants": a.own_mutants, "own_killed": a.own_killed})
+                             "own_mutants": a.own_mutants, "own_killed": a.own_killed, "split_rows": [r["split_id"]]})
     lines.append(json.dumps({"row": r["id"], "tests": [r["test"]], "files": g.get("files", []), "gate_files": [rel],
                              "gate_kill_rate": round(rate, 4), "gate_mutants": valid, "gate_group": a.family, "gate_scope": a.scope, "survivors_justified": a.justify,
                              "own_mutants": a.own_mutants, "own_killed": a.own_killed}, sort_keys=False))

@@ -8,7 +8,7 @@ and face geometry -- never by calling the C++ under test.  Outputs (byte-identic
   dino8-kernel/tests/extra/fam_meshops_tests.cpp     one D8_EXTRA_TEST per Register row
   tools/xo/family_harness/meshops_rows.json          Register edits (statement, acceptance, notes, clauses)
 `--check` fails if a committed output differs.  python3.9, standard library only."""
-import itertools, json, math, os, sys
+import itertools, json, math, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 OUT_DATA = os.path.join(ROOT, "dino8-kernel/tests/extra/data/fam_meshops_data.h")
@@ -82,12 +82,13 @@ def ngonprism(n, open_top=True):
         F += [[n, n + k, n + k + 1] for k in range(1, n - 1)]
     return P, F
 
-def lprism():
+def lprism(shift=0):
     """prism over the concave L hexagon (0,0) (2,0) (2,1) (1,1) (1,2) (0,2), height 1, top left open; the bottom is the four triangles of a valid triangulation facing down"""
     L = [(0.0, 0.0), (2.0, 0.0), (2.0, 1.0), (1.0, 1.0), (1.0, 2.0), (0.0, 2.0)]
+    L = L[shift:] + L[:shift]  # the ring is labelled from another corner, so the first ear candidate differs
     P = [(x, y, 0.0) for x, y in L] + [(x, y, 1.0) for x, y in L]
     F = [[k, (k + 1) % 6, 6 + (k + 1) % 6, 6 + k] for k in range(6)]
-    F += [[0, 2, 1], [0, 3, 2], [0, 4, 3], [0, 5, 4]]
+    F += [list(reversed(t)) for t in ear_clip(P, [0, 1, 2, 3, 4, 5])]
     return P, F
 
 def moved(mesh, axis=None, ang=0.0, shift=(0.0, 0.0, 0.0)):
@@ -465,8 +466,9 @@ def rows():
         case_region("cube corner of three faces in 0.5", cube(), [4, 2, 5], -0.5),
         case_region("tetra two faces out 1", tetra(), [3, 0], 1.0),
         case_region("cube top and bottom: two groups, each along its own normal", cube(), [0, 5], 2.0),
+        case_region("3x3 sheet quads 0 and 4 share only a corner: two independent groups", grid(3, 3), [0, 4], 1.0),
         case_region("face index out of range", cube(), [6], 1.0, throws=True)],
-        statement='Extrude Region and Shrink/Fatten on a selection whose faces are not coplanar (kernel ExtrudeFaceRegion on a cube and a tetrahedron): the selected group moves as one piece along the unit vector of the sum of its face area vectors by the distance, walls join it to its outline, and groups that only touch at a corner move separately; counts, area, volume, vertex positions and face geometry equal the closed-form construction, a face index out of range is refused with an invalid-argument error and the input mesh is not changed.',
+        statement='Extrude Region and Shrink/Fatten on a selection whose faces are not coplanar (kernel ExtrudeFaceRegion on a cube, a tetrahedron and a quad sheet; model: the group moves along its area-vector normal): the selected group moves as one piece along the unit vector of the sum of its face area vectors by the distance, walls join it to its outline, and groups that only touch at a corner move separately; counts, area, volume, vertex positions and face geometry equal the closed-form construction, a face index out of range is refused with an invalid-argument error and the input mesh is not changed.',
         c_ok="counts V, E, F, area, volume and closedness equal the closed form", c_geo="vertex positions (the group displaced by distance times the unit area-vector sum) and the face geometry equal the textbook construction"))
     # ---- D8-BLENDER-MESH-0048 Extrude Repeat
     R.append(dict(id="D8-BLENDER-MESH-0048", kind="geo", test="FamMeshOpsMesh0048", op="ExtrudeRepeat", cases=[
@@ -491,6 +493,7 @@ def rows():
         case_spin("rectangle profile spun about a shifted axis", [(3.0, 1.0, 0.0), (4.0, 1.0, 0.0), (4.0, 1.0, 1.0), (3.0, 1.0, 1.0)], (2.0, 1.0, 0.0), (0.0, 0.0, 1.0), 2 * math.pi, 5, True),
         case_spin("quarter turn in 2 steps repeated for 2 iterations: copies continue to a half turn", ring, (0.0, 0.0, 0.0), (0.0, 0.0, 1.0), math.pi / 2, 2, True, iters=2),
         case_spin("vertical line profile rising 2 over a half turn in 4 steps (screw offset)", [(1.5, 0.0, 0.0), (1.5, 0.0, 1.0)], (0.0, 0.0, 0.0), (0.0, 0.0, 1.0), math.pi, 4, False, offset=2.0),
+        case_spin("rectangle profile turned by 2 pi minus 1e-6 in 8 steps: not a full turn, so no ring closes", ring, (0.0, 0.0, 0.0), (0.0, 0.0, 1.0), 2 * math.pi - 1e-6, 8, True),
         case_spin("zero axis", ring, (0.0, 0.0, 0.0), (0.0, 0.0, 0.0), math.pi, 4, True, throws=True),
         case_spin("steps 0", ring, (0.0, 0.0, 0.0), (0.0, 0.0, 1.0), math.pi, 0, True, throws=True),
         case_spin("one profile point", [(1.0, 0.0, 0.0)], (0.0, 0.0, 0.0), (0.0, 0.0, 1.0), math.pi, 4, False, throws=True)],
@@ -506,6 +509,11 @@ def rows():
         case_fill("pentagonal prism without top: 5-edge loop gives 3 triangles", ngonprism(5), 5, check_faces=False),
         case_fill("hexagonal prism turned about (1,2,3) by 0.7 rad, hole in a tilted plane", moved(hexprism(True), (1.0, 2.0, 3.0), 0.7), 0, check_faces=False),
         case_fill("hexagonal prism turned a quarter turn about y: the hole faces along x", moved(hexprism(True), (0.0, 1.0, 0.0), math.pi / 2), 6, check_faces=False),
+        case_fill("concave L hole, ring labelled from the second corner", lprism(1), 6, check_faces=False),
+        case_fill("concave L hole, ring labelled from the third corner", lprism(2), 6, check_faces=False),
+        case_fill("concave L hole, ring labelled from the reflex corner", lprism(3), 6, check_faces=False),
+        case_fill("concave L hole, ring labelled from the fifth corner", lprism(4), 6, check_faces=False),
+        case_fill("concave L hole, ring labelled from the sixth corner", lprism(5), 6, check_faces=False),
         case_fill("concave L-shaped hole turned about (1,2,3) by 0.7 rad, shifted", moved(lprism(), (1.0, 2.0, 3.0), 0.7, (5.0, -3.0, 2.0)), 6, check_faces=False),
         case_fill("concave L-shaped hole of 6 edges (area 3): 4 triangles inside the outline", lprism(), 6, check_faces=False),
         case_fill("cube without top and bottom, limit 4: both loops closed", cube_without({0, 5}), 4),
@@ -516,6 +524,8 @@ def rows():
     # ---- D8-BLENDER-MESH-0060 Flatten (corners brought onto the plane of the face)
     skew = ([(0.0, 0.0, 0.5), (2.0, 0.0, -0.5), (2.0, 2.0, 0.5), (0.0, 2.0, -0.5)], [[0, 1, 2, 3]])
     twosk = ([(0.0, 0.0, 0.5), (1.0, 0.0, -0.5), (2.0, 0.0, 0.5), (0.0, 1.0, -0.5), (1.0, 1.0, 0.5), (2.0, 1.0, -0.5)], [[0, 1, 4, 3], [1, 2, 5, 4]])
+    tri = ([(0.0, 0.0, 1.0), (2.0, 0.0, 2.0), (0.0, 2.0, 3.0)], [[0, 1, 2]])
+    trisk = ([(0.0, 0.0, 0.5), (2.0, 0.0, -0.5), (2.0, 2.0, 0.5), (0.0, 2.0, -0.5), (4.0, 1.0, 1.0)], [[0, 1, 2, 3], [1, 4, 2]])
     R.append(dict(id="D8-BLENDER-MESH-0060", kind="geo", test="FamMeshOpsMesh0060", op="MakeFacesPlanar", cases=[
         case_planar("skew quad, factor 1: corners land on the mean plane z = 0", skew, [0], 1.0, 1),
         case_planar("skew quad, factor 0.5: half way to the plane", skew, [0], 0.5, 1),
@@ -526,6 +536,10 @@ def rows():
         case_planar("flat quad is left where it is", grid(1, 1), [0], 1.0, 1),
         case_planar("two skew quads sharing an edge: the shared corners move by the mean of both moves", twosk, [0, 1], 1.0, 1),
         case_planar("unlisted face keeps its corners", twosk, [0], 1.0, 1),
+        case_planar("triangle (always planar) is left where it is", tri, [0], 1.0, 1),
+        case_planar("a triangle and a skew quad sharing an edge", trisk, [0, 1], 1.0, 1),
+        case_planar("negative factor", skew, [0], -0.5, 1, throws=True),
+        case_planar("factor that is not a number", skew, [0], float("nan"), 1, throws=True),
         case_planar("factor above 1", skew, [0], 1.5, 1, throws=True),
         case_planar("face index equal to the face count", skew, [1], 1.0, 1, throws=True)],
         statement='Flatten on faces (kernel MakeFacesPlanar, the plane through the corner mean with the face normal): every corner of a listed face moves along the face normal toward that plane by factor times its distance, repeated for the given number of rounds, a corner shared by several listed faces moves by the mean of their moves and corners of unlisted faces stay; vertex positions and face geometry equal the closed-form construction, a factor outside [0, 1] or a face index out of range is refused with an invalid-argument error and the input mesh is not changed.',
@@ -533,6 +547,8 @@ def rows():
     # ---- shading rows
     fold = ([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 1.0, 0.0), (0.0, 1.0, 0.0), (1.0, 0.0, 1.0), (1.0, 1.0, 1.0)], [[0, 1, 2, 3], [1, 4, 5, 2]])
     cb = cube()
+    book = ([(0.0, 0.0, 0.0), (0.0, 0.0, 1.0), (1.0, 0.0, 0.0), (1.0, 0.0, 1.0), (0.0, 1.0, 0.0), (0.0, 1.0, 1.0), (-1.0, 0.0, 0.0), (-1.0, 0.0, 1.0)],
+            [[0, 2, 3, 1], [0, 1, 5, 4], [0, 1, 7, 6]])
     R.append(dict(id="D8-BLENDER-MESH-0055", kind="shade", test="FamMeshOpsMesh0055", op="ShadeSmoothByAngle", cases=[
         case_shade("cube, limit 180: every face smooth, no sharp edge", cb, 180.0, False, []),
         case_shade("cube, limit 180, two old sharp edges kept", cb, 180.0, True, [(0, 1), (6, 7)]),
@@ -557,15 +573,18 @@ def rows():
         case_shade("regular tetra, limit 110 degrees: none is sharp", rtetra(), 110.0, False, []),
         case_shade("fold of two quads, limit 89.5: the fold edge is sharp", fold, 89.5, False, []),
         case_shade("fold of two quads, limit 90.5: none", fold, 90.5, False, []),
+        case_shade("cube, limit exactly 90 degrees: edges exactly at the limit are not sharp", cb, 90.0, False, []),
+        case_shade("three pages on one edge (an edge of three faces is never marked), limit 10", book, 10.0, False, []),
         case_shade("cube, limit 0 degrees: every edge with a turn is sharp", cb, 0.0, False, []),
         case_shade("flat sheet, limit 0: no turn, no sharp edge", grid(2, 2), 0.0, False, []),
         case_shade("cube, limit 89.5, old marks kept", cb, 89.5, True, [(0, 1)])],
-        statement='Shade Auto Smooth (kernel ShadeSmoothByAngle with a limit angle) on a cube, a tetrahedron, a folded pair of quads and a flat sheet: every face is smooth-shaded and exactly the edges between two faces whose normals differ by more than the limit are marked sharp (a cube has 12 edges turning 90 degrees, a regular tetrahedron 6 edges whose face normals differ by 180 - 70.53 = 109.47 degrees, a flat sheet none); the sharp-edge list equals the dihedral-angle rule computed from the face normals and the input mesh is not changed.',
+        statement='Shade Auto Smooth (kernel ShadeSmoothByAngle with a limit angle) on a cube, a tetrahedron, a folded pair of quads and a flat sheet: every face is smooth-shaded and exactly the edges between two faces whose normals differ by more than the limit are marked sharp (an edge shared by three faces is never marked; a cube has 12 edges turning 90 degrees, none of them sharp at a limit of exactly 90, a regular tetrahedron 6 edges whose face normals differ by 180 - 70.53 = 109.47 degrees, a flat sheet none); the sharp-edge list equals the dihedral-angle rule computed from the face normals and the input mesh is not changed.',
         c_ok="the smooth flag is set and the sharp edge list equals the dihedral-angle rule", c_geo=None, no_throw=True))
     # ---- weights row
     R.append(dict(id="D8-BLENDER-OBJECT-0231", kind="weights", test="FamMeshOpsObject0231", op="NormalizeAllGroups", cases=[
         case_weights("three vertices, three groups, nothing locked", [[(0, 0.2), (1, 0.6)], [(0, 1.0), (1, 1.0), (2, 2.0)], [(2, 0.25)]], []),
         case_weights("group 0 locked: the others scale to fill the rest", [[(0, 0.5), (1, 0.25), (2, 0.25)], [(0, 0.2), (1, 0.6), (2, 0.2)]], [0]),
+        case_weights("group 0 locked at 0.4, free weights 0.1 and 0.1 rescale to 0.3 each", [[(0, 0.4), (1, 0.1), (2, 0.1)]], [0]),
         case_weights("locked weights at 1 or more zero the free ones", [[(0, 1.0), (1, 0.5)], [(0, 0.75), (1, 0.5), (2, 0.5)]], [0, 1]),
         case_weights("all-zero and empty vertices stay", [[(0, 0.0), (1, 0.0)], [], [(1, 0.4)]], []),
         case_weights("free weights all zero, locked below 1: left as it is", [[(0, 0.3), (1, 0.0)]], [0]),
@@ -654,16 +673,53 @@ def clause_list(r):
         L = [("c1", r["c_ok"] + "; no vertex is left that no face uses", "CheckGeoCounts"), ("c2", r["c_geo"], "CheckGeoShape")]
         if has_throw:
             L.append(("c3", "an invalid input of the case table is refused with an invalid-argument error", "CheckGeoThrows"))
-        L.append(("c%d" % (len(L) + 1), "the input mesh is unchanged by the call (so the previous state remains available for undo)", "CheckGeoInputUnchanged"))
     elif r["kind"] == "shade":
         L = [("c1", r["c_ok"], "CheckShadeResult")]
         if has_throw:
             L.append(("c2", "an invalid limit of the case table is refused with an invalid-argument error", "CheckShadeThrows"))
-        L.append(("c%d" % (len(L) + 1), "the input mesh is unchanged by the call (so the previous state remains available for undo)", "CheckShadeInputUnchanged"))
     else:
         L = [("c1", r["c_ok"], "CheckWeightValues"), ("c2", "the group memberships of every vertex are unchanged", "CheckWeightMembership"),
              ("c3", "a locked group index out of range is refused with an invalid-argument error", "CheckWeightThrows")]
     return L
+
+CORPUS = {
+    "D8-BLENDER-MESH-0042": "cube, tetrahedron and 2x2 quad sheet",
+    "D8-BLENDER-MESH-0040": "2x2 quad sheet and cube",
+    "D8-BLENDER-MESH-0038": "cube, tetrahedron and 2x2 quad sheet",
+    "D8-BLENDER-MESH-0039": "3x3 and 2x1 quad sheets",
+    "D8-BLENDER-MESH-0044": "cube and tetrahedron",
+    "D8-BLENDER-MESH-0047": "cube, tetrahedron and 3x3 quad sheet",
+    "D8-BLENDER-MESH-0048": "cube, tetrahedron and 2x1 quad strip",
+    "D8-BLENDER-MESH-0152": "a rectangle ring profile and a vertical line profile",
+    "D8-BLENDER-MESH-0056": "cube and tetrahedron with faces left out, and open hexagonal, pentagonal and L-shaped prisms (upright, turned and shifted)",
+    "D8-BLENDER-MESH-0060": "skew quads, a flat quad and triangles (upright, lifted, turned and shifted)",
+    "D8-BLENDER-MESH-0055": "cube and 2x2 flat sheet, limit 180 degrees in five cases and 100 degrees in one",
+    "D8-BLENDER-OBJECT-0178": "cube, tetrahedron, fold of two quads and 2x2 flat sheet, limit 180 degrees",
+    "D8-BLENDER-OBJECT-0176": "cube, regular tetrahedron, fold of two quads, three-page book and 2x2 flat sheet",
+    "D8-BLENDER-OBJECT-0231": "per-vertex group weight tables",
+}
+REST = {
+    "D8-BLENDER-MESH-0042": "how the reference application treats neighbouring selected faces (merged walls or separate), attribute and UV propagation to the new faces, and the operator's own selection afterwards",
+    "D8-BLENDER-MESH-0040": "the reference operator's handling of edge selections that share vertices (individual versus connected extrusion), the interactive move that follows it, and the selection it leaves",
+    "D8-BLENDER-MESH-0038": "the reference operator's choice of what to extrude from the active selection mode (vertices, edges or faces), and the interactive move that follows",
+    "D8-BLENDER-MESH-0039": "the interactive move after the extrusion with its constraint, orientation and proportional options, and the selection it leaves",
+    "D8-BLENDER-MESH-0044": "the reference operator's own manifold handling: removing the faces that the extrusion covers, joining with neighbouring geometry, and its limits on depth",
+    "D8-BLENDER-MESH-0047": "the reference operator's shrink/fatten after the extrusion, which moves vertices along their own vertex normals with optional even thickness, rather than the one group normal modelled here",
+    "D8-BLENDER-MESH-0048": "the reference operator's repeat offset (a vector set by the view and transform), its step count semantics, and the selection it leaves",
+    "D8-BLENDER-MESH-0152": "the reference operator's centre and axis taken from the cursor and view, optional duplication, merging of the seam, and its angle and step semantics",
+    "D8-BLENDER-MESH-0056": "the reference operator's choice of triangulation (beauty, fixed, or by selected edges), filling of loops that are not simple or not planar, and attribute and UV handling",
+    "D8-BLENDER-MESH-0060": "the reference operator's best-fit plane through any vertex selection (not only the corners of one face), its axis options, and its interactive factor",
+    "D8-BLENDER-MESH-0055": "the reference application's storage of smooth shading (custom normals and attributes), scoping to the selected faces, and the effect on existing sharp marks beyond the kept-edge rule modelled here",
+    "D8-BLENDER-OBJECT-0178": "the reference application's storage of smooth shading on objects, scoping to the selected objects, and the interplay with modifiers",
+    "D8-BLENDER-OBJECT-0176": "the reference operator's exact angle comparison and tolerance, scoping to selected objects, and its attribute and modifier representation of the sharp edges",
+    "D8-BLENDER-OBJECT-0231": "the reference operator's options (lock the active group, subset of groups), scoping to selected objects and vertex selections, and its handling of groups on several objects",
+}
+SPLIT_NO = {}
+
+def split_id(rid):
+    if rid not in SPLIT_NO:
+        SPLIT_NO[rid] = "D8-BLENDER-SPLITB-%d" % (3301 + len(SPLIT_NO))
+    return SPLIT_NO[rid]
 
 def row_json(r):
     n = r["id"]
@@ -677,12 +733,20 @@ def row_json(r):
     else:
         tol = {"class": "ABS", "threshold": "1e-6 on float weights"}
         corpus = "%d table cases of per-vertex group weights, expected values from tools/xo/family_harness/gen_meshops.py" % len(r["cases"])
-    return {"id": n, "test": "extra::" + r["test"], "statement": r["statement"],
+    if n in CORPUS:
+        corpus = "%d table cases on %s, expected values from tools/xo/family_harness/gen_meshops.py" % (len(r["cases"]), CORPUS[n])
+    sid = split_id(n)
+    return {"id": n, "split_id": sid, "rest": REST[n], "op": r["op"], "test": "extra::" + r["test"], "statement": r["statement"],
             "clauses": [{"id": a, "text": b} for a, b in clauses], "corpus": corpus, "tolerance": tol,
-            "notes": "P1 meshops 2026-12-23: table-driven family test (tests/extra/fam_meshops_tests.cpp, data from tools/xo/family_harness/gen_meshops.py); statement narrowed to the closed-form property the table pins for the kernel function %s; comparison with Blender's own output data is not claimed." % r["op"]}
+            "notes": "P1 meshops 2026-12-23: table-driven family test (tests/extra/fam_meshops_tests.cpp, data from tools/xo/family_harness/gen_meshops.py); statement narrowed to the closed-form property the table pins for the kernel function %s; the part not pinned lives in %s; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed." % (r["op"], sid)}
+
+def narrow(r):
+    r["statement"] = re.sub(r",? and the input mesh is not changed", "", r["statement"])
+    r["statement"] = r["statement"].replace("with a limit of 180 degrees or more)", "tested at a limit of 180 degrees and, in one case, 100 degrees)")
+    return r
 
 def build_outputs():
-    R = rows()
+    R = [narrow(r) for r in rows()]
     data, tests = render(R)
     return {OUT_DATA: data, OUT_TESTS: tests, OUT_ROWS: json.dumps([row_json(r) for r in R], indent=1, sort_keys=True) + "\n"}
 
