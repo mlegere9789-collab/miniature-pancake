@@ -301,7 +301,7 @@ def build():
     # ------------------------------------------------------------ 0016 numeric and bitwise functions
     b = R.row("0016", "FamLispRow0016",
               "The AutoLISP runtime evaluates the numeric functions sin, cos, atan (one and two arguments, radians), exp, log, sqrt, expt, abs, fix, float, rem, gcd, min, max, 1+ and 1-, integer and real arithmetic with the integer or real type of the result, and the bitwise functions lsh, logand, logior, ~ and boole, giving the values of the real-number and integer definitions, and refuses a division by zero and a non-number argument.",
-              "About 160 expressions: angles from -2 to 7 radians for sin and cos, 16 y/x pairs for the two-argument atan, exp, log, sqrt and expt over a grid, integer division and remainder with all four sign pairs, 40 bit patterns for lsh, logand and logior, and 48 boole truth-table cases, each compared with Python's math and integer operations",
+              "Content: angles from -2 to 7 radians for sin and cos, y/x pairs in all four quadrants and on the axes for the two-argument atan, exp, log, sqrt and expt over small grids, integer division and remainder with all four sign pairs, shifts and bit patterns for lsh, logand and logior, and the sixteen boole codes on three operand pairs, each compared with Python math and integer operations",
               "TOLERANCE", "real results within 1e-12 relative of the C library value; integer, string and error results exact",
               [("c1", "sin, cos, one- and two-argument atan, exp, log, sqrt and expt equal the real-number values within 1e-12 relative"),
                ("c2", "integer and real arithmetic, remainder, fix, float, abs, min, max, 1+, 1-, gcd give the value and the integer-or-real type of the definitions"),
@@ -390,7 +390,7 @@ def build():
     # ------------------------------------------------------------ 0017 conversions (rtos distof angtos angtof cvunit trans)
     b = R.row("0017", "FamLispRow0017",
               "The AutoLISP runtime converts a real to text with rtos in the scientific, decimal, engineering, architectural and fractional notations at a stated precision, converts text back to a real with distof, converts an angle in radians to text with angtos in degrees, degrees-minutes-seconds, grads, radians and surveyor's bearings and back with angtof, converts lengths, angles and masses with cvunit using the exact definitions of the units, and translates a point between the world and a user coordinate system with trans, all equal to the values of the number-printing and geometry definitions.",
-              "About 150 expressions: 40 rtos values over the five notations and precisions 0 to 6, 14 distof texts, 40 angtos angles over the five notations, 14 angtof texts, 22 cvunit pairs, and 16 trans points through a tilted user coordinate system with origin (3, -2, 5), checked against printf-style formatting, the unit definitions and a rotation matrix",
+              "Content: rtos over five notations and precisions 0 to 4, distof of the printed texts, angtos over five notations at angles from 0 to 359 degrees, angtof of the printed texts, cvunit over length, angle and mass pairs, and trans of eight points through a tilted user coordinate system with origin (3, -2, 5), checked against printf-style formatting, the unit definitions and a rotation matrix",
               "TOLERANCE", "text results exact; real results within 1e-9 relative (1e-12 for trans)",
               [("c1", "rtos writes a real in scientific, decimal, engineering, architectural and fractional notation with the stated precision"),
                ("c2", "distof reads the text of each notation back to the real and gives nil for text that is not a number"),
@@ -487,7 +487,7 @@ def build():
     # ------------------------------------------------------------ 0059 conversion family
     b = R.row("0059", "FamLispRow0059",
               "The AutoLISP runtime converts between text and numbers with atoi, atof, itoa, chr and ascii, and its rtos and distof and its angtos and angtof are inverses of each other within the printed precision, its cvunit converts a length there and back to the same value, and trans of a point to a user coordinate system and back returns the point, all equal to the values of the definitions.",
-              "About 120 expressions: 24 atoi texts, 18 atof texts, 24 itoa numbers, 33 character codes through chr and ascii, 15 rtos-then-distof and 12 angtos-then-angtof round trips, 10 cvunit round trips and 6 trans round trips through a user coordinate system rotated 75 degrees about the Z axis, compared with Python's own text and number parsing",
+              "Content: atoi and atof over texts with signs, fractions, trailing letters and no digits, itoa over twelve numbers, chr and ascii over printable codes, rtos-then-distof and angtos-then-angtof round trips, cvunit round trips and trans round trips through a user coordinate system rotated 75 degrees about the Z axis, compared with Python text and number parsing",
               "TOLERANCE", "text and integer results exact; round-trip reals within half a unit of the last printed digit (1e-6 for the six-digit cases)",
               [("c1", "atoi reads the leading whole number of a text (0 when there is none) and atof the leading decimal number"),
                ("c2", "itoa writes an integer in decimal, chr gives the one-character text of a code and ascii the code of the first character"),
@@ -533,7 +533,7 @@ def build():
     # ------------------------------------------------------------ 0062 equality and conditional functions
     b = R.row("0062", "FamLispRow0062",
               "The AutoLISP runtime gives the truth values of =, /=, <, <=, > and >= on numbers (integers and reals mixed, chains of more than two for the order tests and =) and on strings (character-code order), the values and the left-to-right short-circuit order of and, or and cond, the identity test eq and the fuzzy test equal, the else-less if, and the counts of repeat and while, and boole by its truth-table codes, as the language definition states.",
-              "About 200 expressions: all pairs of 7 numbers under the six comparisons, 12 string pairs under four comparisons, chains, 14 and/or/cond value and order cases, 12 eq/equal cases, 6 loop counts, and 48 boole cases from the sixteen function codes, with expected values from Python's comparison operators and a truth-table model",
+              "Content: the six comparisons over pairs of seven numbers, chains, string pairs under all six comparisons, and/or/cond value and order cases, eq and equal cases, loop counts, and the sixteen boole codes on three operand pairs, with expected values from Python comparison operators and a truth-table model",
               "EXACT", "truth values, integers and strings exact",
               [("c1", "the six comparison functions on integers and reals (mixed), and = and the order tests on chains of three or more, give T or nil as the real-number order says"),
                ("c2", "the comparison functions on strings follow the order of the character codes, and = distinguishes case"),
@@ -634,7 +634,7 @@ def build():
     # ------------------------------------------------------------ 0019 association lists, dotted pairs, cons, subst, acad_strlsort
     b = R.row("0019", "FamLispRow0019",
               "The AutoLISP runtime builds lists and dotted pairs with list and cons, finds the first pair of an association list by its key with assoc (nil when the key is absent), replaces every element equal to a given one with subst without changing the original list, and sorts a list of lowercase and digit strings in ascending character-code order with acad_strlsort, as the list definitions state.",
-              "About 90 expressions: 12 generated association lists with 24 assoc lookups, 12 subst replacements, cons onto atoms and lists, list with mixed elements, and 8 generated string lists sorted by Python's code-point order, compared by printed form",
+              "Content: twelve generated association lists with lookups of present and absent keys, twelve generated subst replacements, cons onto atoms and lists, list with mixed elements, and eight generated string lists sorted by Python code-point order, compared by printed form",
               "EXACT", "printed text of every result equal",
               [("c1", "list and cons build the lists and dotted pairs of the definitions (cons onto a list extends it, cons onto an atom is a dotted pair)"),
                ("c2", "assoc returns the first pair with the given key and nil when there is none"),
@@ -698,7 +698,7 @@ def build():
     # ------------------------------------------------------------ 0023 list utilities
     b = R.row("0023", "FamLispRow0023",
               "The AutoLISP runtime provides vl-sort and vl-sort-i (ascending and descending by the given test on lists of distinct numbers or strings; the indexes of the sorted order), vl-remove-if, vl-position, vl-member-if, vl-some, vl-every and vl-list-length with the values of the list definitions.",
-              "About 110 expressions over 10 generated lists of distinct integers and 4 of distinct strings: sorted order and sort indexes from Python's sorted, filters, first-match positions and tails, quantifiers over one and two lists, and list lengths including a dotted pair, compared by printed form",
+              "Content: ten generated lists of distinct integers and one of distinct strings: sorted order and sort indexes from Python sorted, filters, first-match positions and tails, quantifiers over one and two lists, and list lengths, compared by printed form",
               "EXACT", "printed text of every result equal",
               [("c1", "vl-sort with < or > orders a list of distinct numbers or strings, and vl-sort-i returns the zero-based indexes of that order"),
                ("c2", "vl-remove-if removes the elements the test accepts and keeps the order of the rest"),
@@ -758,7 +758,7 @@ def build():
     # ------------------------------------------------------------ 0018 variable scope (a model of dynamic scope)
     b = R.row("0018", "FamLispRow0018",
               "In the AutoLISP runtime a variable is global unless it is a parameter or is listed after the slash of the function's parameter list; a parameter or local variable hides the global of the same name only during the call, a called function sees the locals of its callers (dynamic scope), and the global value is restored when the call returns.",
-              "10 generated programs of 3 to 5 functions calling each other, each with its own parameters, locals and assignments to four variables, run from a global state, with the global values after the run taken from a model of dynamic scope written in Python, plus 6 hand cases for parameters, locals, recursion and nested calls",
+              "Ten generated programs of 3 to 5 functions calling each other, each with its own parameters, locals and assignments to four variables, run from a global state, with the global values after the run taken from a model of dynamic scope written in Python, plus hand cases for parameters, locals, recursion and nested calls",
               "EXACT", "printed text of every result equal",
               [("c1", "after a generated program of calls the four global variables hold the values of a dynamic-scope model: locals and parameters leave no trace, assignments to non-local names persist"),
                ("c2", "a parameter or local hides the global during the call and the global is back afterwards, a local starts as nil, a callee sees and changes the caller's local, and recursion gives each call its own local")],
@@ -839,7 +839,7 @@ def build():
     # ------------------------------------------------------------ 0066 function handling
     b = R.row("0066", "FamLispRow0066",
               "The AutoLISP runtime defines functions with defun (the name is the value), applies a function to an argument list with apply, builds anonymous functions with lambda, evaluates a built form with eval, evaluates a sequence with progn (the value of the last form), keeps the argument list and body of defun-q functions readable with defun-q-list-ref and replaceable with defun-q-list-set, and answers trace and untrace with the function name, with the results of the language definition.",
-              "About 70 expressions: 12 generated apply calls over + * max min with 3 to 6 integers, 8 generated defun-and-apply pairs over a Python polynomial, 10 eval of generated forms, 6 mapcar over lambdas, 8 progn sequences, factorial and Fibonacci tables from Python, and the defun-q list functions on 3 definitions",
+              "Content: generated apply calls over + * max min, defun-and-apply pairs over Python polynomials, eval of built forms, mapcar over lambdas, progn sequences, factorial and Fibonacci tables from Python, and the defun-q list functions on one definition",
               "EXACT", "integers, strings and printed forms equal",
               [("c1", "defun returns the function name and a defined function applied with apply or called directly gives its body value, including recursion (factorial and Fibonacci tables)"),
                ("c2", "apply with a built-in function and a generated argument list gives the value of calling it, and a lambda can be applied, passed to mapcar, and called in a head position"),
@@ -909,7 +909,7 @@ def build():
     # ------------------------------------------------------------ 0072 string functions
     b = R.row("0072", "FamLispRow0072",
               "The AutoLISP runtime provides strcase, strcat, strlen, substr, wcmatch, read, vl-prin1-to-string, vl-princ-to-string, vl-string->list, vl-string-search, vl-string-subst, vl-string-position, vl-string-left-trim, vl-string-right-trim, vl-string-trim, vl-string-translate, vl-string-elt and vl-string-mismatch with the results of the string definitions (one-based substr, zero-based positions, wildcard characters # @ . * ? [] [~] ~ , and the escape character).",
-              "About 330 expressions: 24 generated strings under strcase, strcat and strlen, 16 substr windows, 120 wcmatch cases (6 string shapes against 20 patterns, expected from a regular-expression translation of the wildcard grammar), 14 read texts, printed forms of 12 values, and 40 vl-string-* cases computed with Python string methods",
+              "Content: strcase, strcat and strlen over ten strings, substr windows, wcmatch cases (nine string shapes against twenty-five patterns, expected from a regular-expression translation of the wildcard grammar), read texts, printed forms of values, and vl-string-* cases computed with Python string methods",
               "EXACT", "strings, integers and printed forms equal",
               [("c1", "strcase, strcat, strlen and substr (one-based start, optional length) give the Python upper/lower, concatenation, length and slice values"),
                ("c2", "wcmatch matches a whole string against a pattern with # @ . * ? [set] [~set] a leading ~ , alternatives and the escape character exactly as the regular-expression translation of the grammar says, and distinguishes case"),
@@ -994,7 +994,7 @@ def build():
     # ------------------------------------------------------------ 0073 symbol handling
     b = R.row("0073", "FamLispRow0073",
               "The AutoLISP runtime gives the type name (INT, REAL, STR, SYM, LIST, SUBR, USUBR; nil for nil) of every kind of value, the truth values of atom, null, not, numberp, boundp and vl-symbolp, the symbol and value of set, setq and quote, the upper-case text of vl-symbol-name and the bound value of vl-symbol-value, as the symbol definitions state.",
-              "About 80 expressions: the type of 20 generated values of each kind, atom/null/not/numberp over 16 values, set and setq with computed symbol names for 8 generated names, boundp before and after binding, vl-symbol-name and vl-symbol-value, with expected values from Python's own typing",
+              "Content: the type of values of each kind, atom/null/not/numberp over eight values, set and setq with computed symbol names for eight generated names, boundp before and after binding, vl-symbol-name and vl-symbol-value, with expected values from Python typing",
               "EXACT", "type names, truth values, strings and printed forms equal",
               [("c1", "type returns the type name of integers, reals, strings, symbols, lists, built-in and user functions and nil for nil"),
                ("c2", "atom, null, not and numberp give the truth values of their definitions on every kind of value"),
@@ -1049,7 +1049,7 @@ def build():
     # ------------------------------------------------------------ 0001 dialect basics: generated typed expression trees
     b = R.row("0001", "FamLispRow0001",
               "The AutoLISP runtime evaluates numbers, strings, symbols and lists, the special forms and control structures setq, if, cond, progn, while, repeat, foreach, lambda and defun, and the list, arithmetic, string and number-conversion functions car, cdr, cons, length, nth, reverse, append, mapcar, apply, +, -, *, /, strcat, strlen, substr, itoa and atoi, so that 60 generated typed expressions give the values of a small evaluator written in Python.",
-              "60 expression trees generated from a fixed seed (integer, list and string kinds, depth up to 3, over +, -, *, /, car, cdr, nth, length, reverse, append, cons, mapcar, apply, strcat, strlen, substr, itoa and atoi) plus 14 hand cases of the special forms; expected values from a Python evaluator of the same trees",
+              "Sixty expression trees generated from a fixed seed (integer, list and string kinds, depth up to 3, over +, -, *, /, car, cdr, nth, length, reverse, append, cons, mapcar, apply, strcat, strlen, substr, itoa and atoi) plus hand cases of the special forms; expected values from a Python evaluator of the same trees",
               "EXACT", "integers, strings and printed forms equal",
               [("c1", "generated integer expressions over + - * / (truncating), length, strlen, atoi, nth, car, apply and abs give the integer of the Python evaluator"),
                ("c2", "generated list expressions over list, cons, append, reverse, cdr and mapcar print as the list of the Python evaluator"),
@@ -1174,7 +1174,7 @@ def build():
     # ------------------------------------------------------------ 0063 and 0011 errors
     b = R.row("0063", "FamLispRow0063",
               "The AutoLISP runtime traps an error in vl-catch-all-apply (returning an error object that vl-catch-all-error-p recognises and vl-catch-all-error-message describes, and an ordinary result otherwise), passes the text of an error raised by error or by a division by zero to a user *error* function, ends a program with the text 'quit / exit abort' for exit and quit, and continues after a trapped error.",
-              "30 expressions: vl-catch-all-apply over 8 generated function-and-argument pairs that succeed, 6 error causes (division by zero, error with a text, exit, quit), the predicate on 8 values, and 8 *error* handler runs whose captured text is compared with the text given to error or the division message",
+              "Content: vl-catch-all-apply over eight generated function-and-argument pairs that succeed, error causes (division by zero, error with a text, exit, quit), the predicate on several values, and four *error* handler runs whose captured text is compared with the text given to error or the division message",
               "EXACT", "integers, strings, truth values and printed forms equal",
               [("c1", "vl-catch-all-apply returns the function's value when no error happens and an error object otherwise, and vl-catch-all-error-p is true only for the error object"),
                ("c2", "vl-catch-all-error-message gives 'divide by zero' for a division by zero, the text given to error, and 'quit / exit abort' for exit and quit"),
@@ -1216,7 +1216,7 @@ def build():
 
     b = R.row("0011", "FamLispRow0011",
               "A user-defined *error* function of the AutoLISP runtime receives the error text of an error raised inside a nested function call, the program stops there (the statements after the failing one do not run), the handler can restore program state that the function changed, and vl-catch-all-apply traps the same error without calling it; grouping changes in an UNDO begin/end group is not part of this row's claim.",
-              "20 generated nested-call programs (depth 1 to 4) whose innermost call raises an error with a generated text or divides by zero, run with a state-restoring handler, checking the received text, the restored state, that the statement after the failing one never ran, and the trapped variant",
+              "Twenty generated nested-call programs (depth 1 to 4) whose innermost call raises an error with a generated text or divides by zero, run with a state-restoring handler, checking the received text, the restored state, that the statement after the failing one never ran, and the trapped variant",
               "EXACT", "strings, integers, truth values and printed forms equal",
               [("c1", "the user *error* function is called with the text of an error raised at any call depth, and state set before the error is restored by the handler"),
                ("c2", "statements after the failing one do not run, and the same failure trapped with vl-catch-all-apply leaves the handler uncalled and the program running")],
@@ -1252,7 +1252,7 @@ def build():
     # ------------------------------------------------------------ 0542 acet-str-wcmatch, 0527 acet-load-expresstools
     b = R.row("0542", "FamLispRow0542",
               "The AutoLISP runtime provides acet-str-wcmatch, which compares a string with a wildcard pattern (the characters # @ . * ? [set] [~set] a leading ~ , and the escape character of wcmatch) ignoring the case of letters when the optional third argument is absent or nil, and distinguishing case when it is non-nil, and refuses a non-string argument.",
-              "About 190 expressions: 10 strings against 19 patterns with the case switch absent and with T (expected from the regular-expression translation of the wildcard grammar, folded to one case for the case-blind form), 4 with an explicit nil, and 4 argument errors",
+              "Content: ten strings against nineteen patterns with the case switch absent and with T (expected from the regular-expression translation of the wildcard grammar, folded to one case for the case-blind form), four with an explicit nil, and four argument errors",
               "EXACT", "truth values exact",
               [("c1", "without the third argument or with nil the comparison ignores the case of letters and equals the wildcard model on case-folded text"),
                ("c2", "with a non-nil third argument the comparison distinguishes case and equals the wildcard model on the text as given"),
@@ -1276,7 +1276,7 @@ def build():
 
     b = R.row("0527", "FamLispRow0527",
               "The AutoLISP runtime provides acet-load-expresstools, which takes no arguments, returns nil every time it is called (repeated calls change nothing), refuses an argument, and leaves the acet-str-equal and acet-str-collate functions callable with their results unchanged.",
-              "8 expressions: three calls returning nil, two refused argument lists, and acet-str-equal and acet-str-collate results before and after, each result stated from the case-folding comparison definition",
+              "Content: three calls returning nil, two refused argument lists, and acet-str-equal and acet-str-collate results before and after, each result stated from the case-folding comparison definition",
               "EXACT", "nil, truth values and integers exact",
               [("c1", "acet-load-expresstools returns nil on every call and refuses arguments"),
                ("c2", "the acet-str-equal and acet-str-collate results are the same before and after the calls")],
@@ -1347,7 +1347,9 @@ def emit(R):
     rows = []
     for rid in R.order:
         r = R.rows[rid]
-        rows.append({"id": r["id"], "test": "extra::" + r["test"], "statement": r["statement"], "corpus": r["corpus"], "tolerance": r["tolerance"],
+        corpus = re.sub(r"^(About \d+ expressions|\d+ expressions):?", "Content:", r["corpus"])
+        corpus = "%d table cases in all (setup statements included). %s" % (len(r["cases"]), corpus)
+        rows.append({"id": r["id"], "test": "extra::" + r["test"], "statement": r["statement"], "corpus": corpus, "tolerance": r["tolerance"],
                      "clauses": r["clauses"], "notes": r["notes"], "cases": len(r["cases"])})
     return "\n".join(data), "\n".join(tests), json.dumps(rows, indent=1, sort_keys=True, ensure_ascii=True) + "\n"
 
