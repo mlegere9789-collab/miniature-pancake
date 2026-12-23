@@ -1072,6 +1072,7 @@ bool DistOf(const std::string& in_s, int mode, double& out) {
 double NormAngle(double a) {
   a = std::fmod(a, 2 * kRw2Pi);
   if (a < 0) a += 2 * kRw2Pi;
+  if (a == 0) a = 0;   // a negative zero (from a whole number of negative turns) is written as 0, not -0
   return a;
 }
 // Non-negative degrees as degrees, minutes and seconds: precision 0 whole degrees, 1-2 minutes, 3-4 seconds, 5 and
@@ -1195,7 +1196,9 @@ bool AngToF(const std::string& in_s, int mode, double& rad) {
 // ---- cvunit ----------------------------------------------------------------------------------------------------
 // Dimensions: length, mass, time, temperature, angle. Factors to the SI unit (meter, kilogram, second, kelvin, radian).
 struct UnitDef { const char* names; double f; int d[5]; double off; };
-const UnitDef kUnits[] = {
+// The table is a function-local static so that it is built on first use, after program start (the mutation gate switches code on at start-up).
+const std::vector<UnitDef>& UnitTable() {
+  static const std::vector<UnitDef> kUnits = {
   {"meter|meters|metre|metres|m", 1, {1, 0, 0, 0, 0}, 0},
   {"kilometer|kilometers|km", 1000, {1, 0, 0, 0, 0}, 0},
   {"centimeter|centimeters|cm", 0.01, {1, 0, 0, 0, 0}, 0},
@@ -1248,12 +1251,14 @@ const UnitDef kUnits[] = {
   {"watt|watts|w", 1, {2, 1, -3, 0, 0}, 0},
   {"kilowatt|kilowatts|kw", 1000, {2, 1, -3, 0, 0}, 0},
   {"horsepower|hp", 745.69987158227, {2, 1, -3, 0, 0}, 0},
-};
+  };
+  return kUnits;
+}
 
 struct UnitExpr { double f = 1; int d[5] = {0, 0, 0, 0, 0}; double off = 0; };
 
 bool UnitName(const std::string& name, const UnitDef*& out) {
-  for (const UnitDef& u : kUnits) {
+  for (const UnitDef& u : UnitTable()) {
     std::string all = std::string("|") + u.names + "|";
     if (all.find("|" + name + "|") != std::string::npos) { out = &u; return true; }
   }
@@ -2442,6 +2447,56 @@ struct Builtins {
         ++done;
       }
       if (at < src.size()) out.append(src, at, std::string::npos);
+      return Str(out);
+    };
+    // (acet-str-find pattern string [matchcase [regex]]): the 1-based character position of the first place where the pattern occurs in the string, nil when it
+    // does not. The ASCII letters are compared without regard to case unless matchcase is non-nil. A non-nil regex reads the pattern as an ECMAScript regular
+    // expression (the first match, counted from the left, is the one reported). An empty pattern finds nothing. A non-string argument reports the usage.
+    t["acet-str-find"] = [](Interp&, List& a) {
+      static const char* kUsage = "usage: (acet-str-find pattern string [matchcase [regex]])";
+      if (a.size() < 2 || a.size() > 4 || a[0].t != Value::T::Str || a[1].t != Value::T::Str) Fail(kUsage);
+      const bool match_case = a.size() > 2 && !IsNil(a[2]);
+      const bool rx = a.size() > 3 && !IsNil(a[3]);
+      const std::string& pat = a[0].s;
+      const std::string& hay = a[1].s;
+      if (pat.empty()) return Nil();
+      size_t at = std::string::npos;
+      if (rx) {
+        std::regex re;
+        try {
+          re = std::regex(pat, match_case ? std::regex::ECMAScript : std::regex::ECMAScript | std::regex::icase);
+        } catch (const std::regex_error&) {
+          Fail("bad argument value: the pattern of acet-str-find is not a regular expression");
+        }
+        std::smatch m;
+        if (std::regex_search(hay, m, re)) at = static_cast<size_t>(m.position(0));
+      } else {
+        at = match_case ? hay.find(pat) : Lower(hay).find(Lower(pat));
+      }
+      if (at == std::string::npos) return Nil();
+      return Int(static_cast<long long>(Utf8Decode(hay.substr(0, at)).size()) + 1);
+    };
+    // (acet-str-format format arg ...): the format with each %1 to %9 replaced by the argument of that number (the first argument after the format is 1, a
+    // placeholder may repeat or come in any order). An integer is written in decimal, a real as rtos writes it under the current LUNITS and LUPREC, a string as
+    // it is. A % that is not followed by a digit 1 to 9 is an ordinary character. A placeholder without an argument, or an argument of another kind, is refused.
+    t["acet-str-format"] = [](Interp& in, List& a) {
+      if (a.empty() || a[0].t != Value::T::Str) Fail("usage: (acet-str-format format arg ...)");
+      const std::string& fmt = a[0].s;
+      std::string out;
+      for (size_t i = 0; i < fmt.size(); ++i) {
+        if (fmt[i] != '%' || i + 1 >= fmt.size() || fmt[i + 1] < '1' || fmt[i + 1] > '9') { out += fmt[i]; continue; }
+        const size_t n = static_cast<size_t>(fmt[i + 1] - '0');
+        ++i;
+        if (n >= a.size()) Fail("bad argument value: the format of acet-str-format uses an argument that was not given");
+        const Value& v = a[n];
+        if (v.t == Value::T::Int) out += std::to_string(v.i);
+        else if (v.t == Value::T::Real) {
+          const long long mode = static_cast<long long>(HostNum(in, "LUNITS", 2)), prec = static_cast<long long>(HostNum(in, "LUPREC", 4));
+          if (mode < 1 || mode > 5 || prec < 0 || prec > 16) Fail("bad argument value: LUNITS or LUPREC out of range in acet-str-format");
+          out += RtosFormat(v.r, static_cast<int>(mode), static_cast<int>(prec));
+        } else if (v.t == Value::T::Str) out += v.s;
+        else Fail("bad argument type: an integer, real or string in acet-str-format");
+      }
       return Str(out);
     };
     // evaluation
@@ -3768,6 +3823,11 @@ struct Builtins {
       const bool match_case = a.size() == 3 && !IsNil(a[2]);
       return Bool(match_case ? WcMatch(a[0].s, a[1].s) : WcMatch(Lower(a[0].s), Lower(a[1].s)));
     };
+    // (*push-error-using-command*), (*push-error-using-stack*), (*pop-error-mode*): no arguments, each returns T. The first two declare how a custom *error*
+    // function reads variables, the last one cancels the latest declaration; this interpreter runs *error* functions the same way in every mode.
+    t["*push-error-using-command*"] = [](Interp&, List& a) { NeedArgs("*push-error-using-command*", a, 0, 0); return True(); };
+    t["*push-error-using-stack*"] = [](Interp&, List& a) { NeedArgs("*push-error-using-stack*", a, 0, 0); return True(); };
+    t["*pop-error-mode*"] = [](Interp&, List& a) { NeedArgs("*pop-error-mode*", a, 0, 0); return True(); };
     // (acet-load-expresstools): the utility functions of this family are built in, so there is nothing to load: takes no arguments, may be called any number of
     // times, and returns nil.
     t["acet-load-expresstools"] = [](Interp&, List& a) {
