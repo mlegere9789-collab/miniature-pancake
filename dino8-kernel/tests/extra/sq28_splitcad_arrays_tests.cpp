@@ -184,6 +184,8 @@ D8_EXTRA_TEST(Sq28SplitcadPolarArrayItemsAngleAndCentre) {
   sq28::Report("polar object", "not rotated: item 1 stays horizontal", ObjIs(fixed.ItemObjects(1).at(0), {-1, 4, 0, 4}), "wrong points");
   sq28::Report("polar object", "count 2: items at 0 and 180 degrees", a.SetCount(2) && a.items().size() == 2 && ObjIs(a.ItemObjects(1).at(0), {-4, -1, -5, -1}), "not re-evaluated");
   sq28::Report("polar object", "count 0 refused, nothing changed", !a.SetCount(0) && a.items().size() == 2, "state changed");
+  a.Detach();
+  sq28::Report("polar object", "an independent polar array refuses every edit", !a.SetCount(3) && a.items().size() == 2 && !a.associative(), "an edit was accepted");
   // clause: D8-AUTOCAD-SPLIT-0039 3
   // The 3-D polar array about a vertical axis through the centre or about a two-point axis: items level by level, row by row (rows outward from the axis), then by angle; the angle between items may be
   // given instead of the fill; refusals (with a message): count, rows or levels below 1, coincident axis points, a zero step for several items, rows with the original on the axis.

@@ -4,6 +4,7 @@
 // boundary crossing, a circle meeting a segment when the segment's nearest distance is at most r and its farthest end at least r). The scene and the random queries are fixed by a seed in the generator.
 #include <algorithm>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "data/sq28_splitcad_data.h"
@@ -112,6 +113,39 @@ D8_EXTRA_TEST(Sq28SplitcadSelectionFenceWindowPolygonCrossingPolygonAndLast) {
     pt.a = {pr.x, pr.y};
     s.Add(pt);
     sq28::Report("fence tolerance (vertical piece)", pr.what, s.Fence({{0, 0}, {0, 10}}) == pr.on, "wrong");
+  }
+  // A fence piece and a line cross properly when each straddles the other (cross products of unit size included, in every direction of travel): the unit line (0,0)-(1,0) is taken by the fence
+  // (0.5,-1)-(0.5,1) and by the same pieces reversed, and the vertical unit line (0,0)-(0,1) by (-1,0.5)-(1,0.5); a fence that stops 1e-4 short, or that only reaches an end, behaves as drawn.
+  struct Cross { double a0, a1, b0, b1, c0, c1, d0, d1; bool hit; };
+  const std::vector<Cross> crosses = {
+      {0, 0, 1, 0, 0.5, -1, 0.5, 1, true}, {1, 0, 0, 0, 0.5, -1, 0.5, 1, true}, {0, 0, 1, 0, 0.5, 1, 0.5, -1, true}, {1, 0, 0, 0, 0.5, 1, 0.5, -1, true},
+      {0, 0, 0, 1, -1, 0.5, 1, 0.5, true}, {0, 1, 0, 0, -1, 0.5, 1, 0.5, true}, {0, 0, 0, 1, 1, 0.5, -1, 0.5, true}, {0, 1, 0, 0, 1, 0.5, -1, 0.5, true},
+      {0, 0, 1, 0, 0.5, -1, 0.5, -1e-4, false}, {0, 0, 1, 0, 0.5, 0, 0.5, 1, true}, {0, 0, 1, 0, 1, -1, 1, 1, true}, {0, 0, 1, 0, 1.0001, -1, 1.0001, 1, false}};
+  for (const Cross& c : crosses) {
+    SelectionSession s;
+    s.Add(Seg(c.a0, c.a1, c.b0, c.b1));
+    sq28::Report("fence across a unit line", ("line " + std::to_string(c.a0) + "," + std::to_string(c.a1) + " fence " + std::to_string(c.c0) + "," + std::to_string(c.c1)).c_str(), s.Fence({{c.c0, c.c1}, {c.d0, c.d1}}) == c.hit, "wrong");
+  }
+  // A circle is met by a fence piece whose nearest distance is within r + 1e-12 (the value r + 1e-12 itself included): a fence along y = 2 + 1e-12 touches the circle of radius 2 about the origin,
+  // along y = 2 + 1e-11 it does not.
+  for (const std::pair<double, bool>& pr : std::vector<std::pair<double, bool>>{{2 + 1e-12, true}, {2 + 1e-11, false}, {2.0, true}, {2 - 1e-11, true}}) {
+    SelectionSession s;
+    SelObject ci;
+    ci.kind = SelObject::Circle;
+    ci.a = {0, 0};
+    ci.r = 2;
+    s.Add(ci);
+    sq28::Report("fence along a circle", ("height " + std::to_string(pr.first)).c_str(), s.Fence({{-5, pr.first}, {5, pr.first}}) == pr.second, "wrong");
+  }
+  // Undo after the selection ended in single mode re-opens it: the first method ends it, Undo restores the empty set and the next method works.
+  {
+    SelectionSession s;
+    s.Add(Seg(1, 1, 3, 1));
+    s.Add(Seg(6, 0, 6, 5));
+    s.SetSingle(true);
+    const bool first = s.Last();
+    const bool refused = !s.Last() && s.Done();
+    sq28::Report("single", "Undo re-opens the selection", first && refused && s.Undo() && !s.Done() && s.Selected().empty() && s.WPolygon({{0, 0}, {4, 0}, {4, 4}}) && s.Selected() == std::vector<int>({1}), "not re-opened");
   }
   // clause: D8-AUTOCAD-SPLIT-0003 5
   // The methods add to the set (an object chosen twice stays once), work in remove mode and end a single-pick selection: a Window polygon around objects 1 and 2 then a Fence across objects 2 and 3 (bent: up x = 3 then along y = 4) gives

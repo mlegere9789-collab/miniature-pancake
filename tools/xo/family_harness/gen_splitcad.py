@@ -310,6 +310,8 @@ for label, base, centre, use_axis, ax, bx_, count, fill, hb, bt, rows, rowd, lev
     ("count 0 refused", [3, 1, 0], [1, 1, 0], False, [0, 0, 0], [0, 0, 0], 0, 360, False, 0, 1, 0, 1, 0, True),
     ("rows 0 refused", [3, 1, 0], [1, 1, 0], False, [0, 0, 0], [0, 0, 0], 3, 360, False, 0, 0, 0, 1, 0, True),
     ("levels 0 refused", [3, 1, 0], [1, 1, 0], False, [0, 0, 0], [0, 0, 0], 3, 360, False, 0, 1, 0, 0, 0, True),
+    ("axis points 0.9e-12 apart count as coincident: refused", [3, 1, 0], [1, 1, 0], True, [2, 2, 2], [2, 2, 2.0 + 0.9e-12], 3, 360, False, 0, 1, 0, 1, 0, True),
+    ("axis points 1.1e-12 apart make an axis", [3, 1, 2], [1, 1, 0], True, [2, 2, 2], [2, 2, 2.0 + 1.1e-12], 3, 360, False, 0, 1, 0, 1, 0, True),
     ("coincident axis points refused", [3, 1, 0], [1, 1, 0], True, [2, 2, 2], [2, 2, 2], 3, 360, False, 0, 1, 0, 1, 0, True),
     ("zero angle between items refused", [3, 1, 0], [1, 1, 0], False, [0, 0, 0], [0, 0, 0], 3, 360, True, 0, 1, 0, 1, 0, True),
     ("zero fill with several items refused", [3, 1, 0], [1, 1, 0], False, [0, 0, 0], [0, 0, 0], 3, 0, False, 0, 1, 0, 1, 0, True),
@@ -654,6 +656,12 @@ for label, pts, dist, side, gap in [
     ("acute turn, outside, extended", [(0, 0), (10, 0), (0, 5)], 1, -1, 0),
     ("straight continuation through a vertex", [(0, 0), (5, 0), (10, 0)], 2, 1, 0),
     ("a bend of 1e-13 radians is treated as straight", [(0, 0), (10, 0), (20, 1e-12)], 2, 1, 0),
+    ("a straight continuation followed by a turn keeps the later vertices", [(0, 0), (5, 0), (10, 0), (10, 10)], 2, 1, 0),
+    ("a straight continuation followed by an outside turn with a chamfer", [(0, 0), (5, 0), (10, 0), (10, 10)], 2, -1, 2),
+    ("inside offset beyond the second leg only (legs 10 and 4, distance 5): refused", [(0, 0), (10, 0), (10, 4)], 5, 1, 0),
+    ("inside offset equal to the second leg (distance 4)", [(0, 0), (10, 0), (10, 4)], 4, 1, 0),
+    ("inside offset 5e-10 over the second leg", [(0, 0), (10, 0), (10, 4)], 4 + 5e-10, 1, 0),
+    ("inside offset 2e-9 over the second leg: refused", [(0, 0), (10, 0), (10, 4)], 4 + 2e-9, 1, 0),
     ("a reversal is refused", [(0, 0), (10, 0), (0, 0)], 1, 1, 0),
     ("a zero-length piece is refused", [(0, 0), (0, 0), (5, 5)], 1, 1, 0),
     ("one point is refused", [(0, 0)], 1, 1, 0),
@@ -696,6 +704,7 @@ for label, pts, q in [
     ("outside the corner, equally near both ends: the first piece decides", [(0, 0), (10, 0), (10, 10)], (13, -3)),
     ("a zero-length piece", [(0, 0), (0, 0), (4, 0)], (2, 3)),
     ("one point: refused", [(0, 0)], (1, 1)),
+    ("equally near the end of the first piece and the start of the second, on opposite sides: the first decides", [(0, 0), (10, 0), (2, 6)], (12, 1)),
     ("upward piece away from the origin, query to its left", [(2, 3), (2, 13)], (-1, 8)),
     ("upward piece away from the origin, query to its right", [(2, 3), (2, 13)], (6, 8)),
     ("downward piece away from the origin, query to its left", [(-4, 9), (-4, -1)], (-9, 4)),
@@ -830,7 +839,7 @@ SCENE = [
     ("L", (12, 8), (18, 14)), ("L", (4, 4), (4, 4)),
     ("C", (5, 5), 2), ("C", (14, 12), 3), ("C", (10, 10), 1), ("C", (3, 17), 2),
     ("P", (6, 6)), ("P", (14, 3)), ("P", (0, 0)), ("P", (10, 5)),
-    ("L", (1, 8), (9, 8)), ("C", (1, 5), 2),
+    ("L", (1, 8), (9, 8)), ("C", (1, 5), 2), ("L", (1, 4), (9, 4)),
 ]
 SEL = []  # (label, kind 0 window / 1 crossing / 2 fence, pts, ids)
 hand = [
@@ -859,6 +868,8 @@ hand = [
     ("crossing on the U shaped polygon", 1, [(0, 0), (10, 0), (10, 10), (7, 10), (7, 3), (3, 3), (3, 10), (0, 10)]),
     ("window on a square whose closing side cuts the circle (1,5) r 2", 0, [(0, 0), (10, 0), (10, 10), (0, 10)]),
     ("window on the same square listed from another corner", 0, [(10, 10), (0, 10), (0, 0), (10, 0)]),
+    ("window on a polygon with a reflex vertex touching the line (1,4)-(9,4) from below", 0, [(0, 0), (5, 4), (10, 0), (10, 10), (0, 10)]),
+    ("crossing on the same polygon", 1, [(0, 0), (5, 4), (10, 0), (10, 10), (0, 10)]),
     ("crossing on a square whose closing side cuts the circle", 1, [(0, 0), (10, 0), (10, 10), (0, 10)]),
 ]
 for label, kind, pts in hand:
