@@ -322,7 +322,8 @@ inline std::vector<std::string> NumberRooms(size_t count, const NumberingRule& r
   int n = r.start;
   while (out.size() < count) {
     const std::string s = FormatNumber(r, n);
-    n += r.step > 0 ? r.step : 1;
+    const int advance = r.step > 0 ? r.step : 1;  // a step of zero or below advances by one
+    n += advance;
     if (in_use.count(s)) continue;
     out.push_back(s);
   }
