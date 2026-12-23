@@ -55,10 +55,6 @@
     {
      "id": "1",
      "text": "factor multiplies every pattern length: repeats, closing dash, leftover, joined dashes, dots, tolerance boundaries, refusals"
-    },
-    {
-     "id": "2",
-     "text": "along a polyline the pattern runs over corners; dashes list ends and corners strictly between; refusals draw nothing"
     }
    ],
    "gate_files": [

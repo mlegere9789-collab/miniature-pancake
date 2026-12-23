@@ -7,8 +7,8 @@ import shutil
 import sys
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
-GATE_SRC = {"D8-AUTOCAD-SPLIT-0003": "sel_g3", "D8-AUTOCAD-SPLIT-0026": "rect_g3", "D8-AUTOCAD-SPLIT-0027": "path_g3", "D8-AUTOCAD-SPLIT-0039": "polar_g3",
-            "D8-AUTOCAD-SPLIT-0047": "area_g3", "D8-AUTOCAD-SPLIT-0048": "mass_g3", "D8-AUTOCAD-SPLIT-0045": "offset_g3", "D8-AUTOCAD-SPLIT-0023": "lt_g3"}
+GATE_SRC = {"D8-AUTOCAD-SPLIT-0003": "sel_g4", "D8-AUTOCAD-SPLIT-0026": "rect_g4", "D8-AUTOCAD-SPLIT-0027": "path_g4", "D8-AUTOCAD-SPLIT-0039": "polar_g4",
+            "D8-AUTOCAD-SPLIT-0047": "area_g4", "D8-AUTOCAD-SPLIT-0048": "mass_g4", "D8-AUTOCAD-SPLIT-0045": "offset_g4", "D8-AUTOCAD-SPLIT-0023": "lt_g4"}
 TESTS = {"D8-AUTOCAD-SPLIT-0003": "Sq28SplitcadSelectionFenceWindowPolygonCrossingPolygonAndLast", "D8-AUTOCAD-SPLIT-0026": "Sq28SplitcadRectArrayGridBaseSpacingAxisAndEdits",
          "D8-AUTOCAD-SPLIT-0027": "Sq28SplitcadPathArrayStationsOnPolylinesArcsAndCircles", "D8-AUTOCAD-SPLIT-0039": "Sq28SplitcadPolarArrayItemsAngleAndCentre",
          "D8-AUTOCAD-SPLIT-0047": "Sq28SplitcadAreaFiguresOfPolygonsCirclesRegionsAndTotals", "D8-AUTOCAD-SPLIT-0048": "Sq28SplitcadMassPropertiesOfGeneralRegionsAndPrincipalMoments",
