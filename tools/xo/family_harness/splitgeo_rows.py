@@ -94,6 +94,10 @@ ROWS = [
 ]
 
 
+DELIVERED = {"D8-SKETCHUP-SPLIT-0014"}  # the other rows built in this batch missed the mutation-gate policy and are not claimed
+ROWS = [r for r in ROWS if r["id"] in DELIVERED]
+
+
 def load(path):
     with open(path, encoding="utf-8", newline="") as f:
         return f.read().split("\n")

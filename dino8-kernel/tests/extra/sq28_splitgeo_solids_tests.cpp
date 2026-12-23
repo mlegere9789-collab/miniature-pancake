@@ -42,9 +42,9 @@ Brep Make(const sq28geo::SolidCase& c) {
 
 }  // namespace
 
-// clause: D8-RHINO-SPLIT-0031 c1 the volume of a sphere, a torus, a cylinder, a cone frustum and a box (welded and plain constructors, any centre and axis) equals the closed form to 1e-9 relative
-// clause: D8-RHINO-SPLIT-0031 c2 the surface area of the cap-free solids (sphere, torus) and of boxes equals the closed form to 1e-9 relative
-// clause: D8-RHINO-SPLIT-0031 c3 the volume is positive and does not depend on where the solid sits or how its axis points (same solid at the origin and moved)
+// pinned (row not claimed, gate below policy): D8-RHINO-SPLIT-0031 c1 the volume of a sphere, a torus, a cylinder, a cone frustum and a box (welded and plain constructors, any centre and axis) equals the closed form to 1e-9 relative
+// pinned (row not claimed, gate below policy): D8-RHINO-SPLIT-0031 c2 the surface area of the cap-free solids (sphere, torus) and of boxes equals the closed form to 1e-9 relative
+// pinned (row not claimed, gate below policy): D8-RHINO-SPLIT-0031 c3 the volume is positive and does not depend on where the solid sits or how its axis points (same solid at the origin and moved)
 D8_EXTRA_TEST(Sq28SplitGeoVolumeAndAreaOfTheBasicSolidsMatchTheClosedForms) {
   for (const auto& c : sq28geo::kSolidCases) {
     const std::string tag = std::string(c.name) + ": ";
@@ -91,10 +91,10 @@ NurbsCurve CurveFor(const sq28geo::SplitCase& c) {
 
 }  // namespace
 
-// clause: D8-RHINO-SPLIT-0003 c1 splitting a line, a Bezier curve of degree 3 or 4, a rational conic and a polyline at two parameters gives three pieces that keep the parent's parameter ranges
-// clause: D8-RHINO-SPLIT-0003 c2 the pieces have the closed-form lengths (oracle quadrature) and the two outer pieces together are the whole minus the middle
-// clause: D8-RHINO-SPLIT-0003 c3 every piece point is the parent's point at the same relative position, and the pieces share their cut points exactly
-// clause: D8-RHINO-SPLIT-0003 c4 a split at either end of the domain or outside it is refused
+// pinned (row not claimed, gate below policy): D8-RHINO-SPLIT-0003 c1 splitting a line, a Bezier curve of degree 3 or 4, a rational conic and a polyline at two parameters gives three pieces that keep the parent's parameter ranges
+// pinned (row not claimed, gate below policy): D8-RHINO-SPLIT-0003 c2 the pieces have the closed-form lengths (oracle quadrature) and the two outer pieces together are the whole minus the middle
+// pinned (row not claimed, gate below policy): D8-RHINO-SPLIT-0003 c3 every piece point is the parent's point at the same relative position, and the pieces share their cut points exactly
+// pinned (row not claimed, gate below policy): D8-RHINO-SPLIT-0003 c4 a split at either end of the domain or outside it is refused
 D8_EXTRA_TEST(Sq28SplitGeoSplittingCurvesAtTwoParametersGivesThePiecesOfTheClosedFormLengths) {
   for (const auto& c : sq28geo::kSplitCases) {
     const std::string tag = std::string(c.name) + ": ";

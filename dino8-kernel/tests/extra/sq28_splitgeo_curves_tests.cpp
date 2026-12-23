@@ -48,11 +48,11 @@ CurveInterpolationOptions OptionsFor(const sq28geo::InterpCase& c) {
 
 }  // namespace
 
-// clause: D8-RHINO-SPLIT-0004 c1 data parameters are the normalised cumulative chord length (or its square roots)
-// clause: D8-RHINO-SPLIT-0004 c2 the clamped knot vector is the average of `degree` consecutive data parameters
-// clause: D8-RHINO-SPLIT-0004 c3 one control point per data point, equal to the solution of the collocation system
-// clause: D8-RHINO-SPLIT-0004 c4 the curve equals the oracle's evaluation of that net everywhere on a 41 point grid
-// clause: D8-RHINO-SPLIT-0004 c5 the curve passes through every data point at its own data parameter
+// pinned (row not claimed, gate below policy): D8-RHINO-SPLIT-0004 c1 data parameters are the normalised cumulative chord length (or its square roots)
+// pinned (row not claimed, gate below policy): D8-RHINO-SPLIT-0004 c2 the clamped knot vector is the average of `degree` consecutive data parameters
+// pinned (row not claimed, gate below policy): D8-RHINO-SPLIT-0004 c3 one control point per data point, equal to the solution of the collocation system
+// pinned (row not claimed, gate below policy): D8-RHINO-SPLIT-0004 c4 the curve equals the oracle's evaluation of that net everywhere on a 41 point grid
+// pinned (row not claimed, gate below policy): D8-RHINO-SPLIT-0004 c5 the curve passes through every data point at its own data parameter
 D8_EXTRA_TEST(Sq28SplitGeoInterpolationChordAndSquareRootSpacingGiveTheGlobalInterpolantOfTheTextbook) {
   for (const auto& c : sq28geo::kInterpCases) {
     const std::string tag = std::string(c.name) + ": ";
@@ -94,8 +94,8 @@ D8_EXTRA_TEST(Sq28SplitGeoInterpolationChordAndSquareRootSpacingGiveTheGlobalInt
   }
 }
 
-// clause: D8-RHINO-SPLIT-0004 c6 the highest legal degree (points - 1) is accepted and one more is refused, leaving the output untouched
-// clause: D8-RHINO-SPLIT-0004 c7 coincident neighbours, fewer than two points and a non-finite coordinate are refused
+// pinned (row not claimed, gate below policy): D8-RHINO-SPLIT-0004 c6 the highest legal degree (points - 1) is accepted and one more is refused, leaving the output untouched
+// pinned (row not claimed, gate below policy): D8-RHINO-SPLIT-0004 c7 coincident neighbours, fewer than two points and a non-finite coordinate are refused
 D8_EXTRA_TEST(Sq28SplitGeoInterpolationRefusesWhatTheCollocationSystemCannotSolve) {
   const std::vector<Point3d> four = {Point3d(0, 0, 0), Point3d(1, 3, 0), Point3d(4, 3, 0), Point3d(5, 0, 2)};
   for (const bool centripetal : {false, true}) {
@@ -194,7 +194,7 @@ D8_EXTRA_TEST(Sq28SplitGeoCopyAlongBentAndCurvedPathsPutCopiesAtEqualArcLengthSt
       worst = std::max(worst, SetDistance(got, want));
       if (k == 0) d8test::Check(SetDistance(got, Corners(body)) < 1e-12, (tag + "copy 0 is the body itself").c_str());
     }
-    d8test::Check(worst < 1e-7, Msg(tag + "every copy corner is where the oracle puts it", worst).c_str());
+    d8test::Check(worst < 1e-9, Msg(tag + "every copy corner is where the oracle puts it", worst).c_str());
     // c4: the frame the copies are carried by, at each station (origin, unit tangent, unit normal up x tangent or its fallback, binormal tangent x normal)
     const std::vector<double> params = path.DivideByCount(c.count - 1, 1e-9);
     const dino8::kernel::Vector3d up(c.up.v[0], c.up.v[1], c.up.v[2]);
@@ -205,7 +205,7 @@ D8_EXTRA_TEST(Sq28SplitGeoCopyAlongBentAndCurvedPathsPutCopiesAtEqualArcLengthSt
       wf = std::max({wf, f.origin.DistanceTo(P3(at(0))), (f.tangent - dino8::kernel::Vector3d(at(1).v[0], at(1).v[1], at(1).v[2])).Length(),
                      (f.normal - dino8::kernel::Vector3d(at(2).v[0], at(2).v[1], at(2).v[2])).Length(), (f.binormal - dino8::kernel::Vector3d(at(3).v[0], at(3).v[1], at(3).v[2])).Length()});
     }
-    d8test::Check(wf < 1e-7, Msg(tag + "frames at the stations equal the oracle's orthonormal frames", wf).c_str());
+    d8test::Check(wf < 1e-9, Msg(tag + "frames at the stations equal the oracle's orthonormal frames", wf).c_str());
   }
   const NurbsCurve line = NurbsCurve::FromControlPoints({Point3d(0, 0, 0), Point3d(10, 0, 0)}, 1);
   for (const int bad : {1, 0, -3}) {

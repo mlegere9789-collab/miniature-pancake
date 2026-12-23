@@ -92,9 +92,9 @@ Point3d At(const NurbsSurface& s, double fu, double fv) {
 
 }  // namespace
 
-// clause: D8-RHINO-SPLIT-0040 c1 per direction, the point at normalised parameter s is the closed-form Moebius image k s / (1 + (k - 1) s) of the unmapped patch (flat patches and a rational cylinder)
-// clause: D8-RHINO-SPLIT-0040 c2 the other direction keeps its degree, control count and knots, and the geometry stays on the cylinder
-// clause: D8-RHINO-SPLIT-0040 c3 a shape factor of exactly 1 is a no-op, a non-positive or non-finite factor and a direction other than 0 and 1 are refused
+// pinned (row not claimed, gate below policy): D8-RHINO-SPLIT-0040 c1 per direction, the point at normalised parameter s is the closed-form Moebius image k s / (1 + (k - 1) s) of the unmapped patch (flat patches and a rational cylinder)
+// pinned (row not claimed, gate below policy): D8-RHINO-SPLIT-0040 c2 the other direction keeps its degree, control count and knots, and the geometry stays on the cylinder
+// pinned (row not claimed, gate below policy): D8-RHINO-SPLIT-0040 c3 a shape factor of exactly 1 is a no-op, a non-positive or non-finite factor and a direction other than 0 and 1 are refused
 D8_EXTRA_TEST(Sq28SplitGeoSurfaceReparameterizeRationalFollowsTheClosedFormMoebiusMapInEitherDirection) {
   for (const auto& c : sq28geo::kReparamCases) {
     const std::string tag = std::string(c.name) + ": ";
@@ -159,10 +159,10 @@ D8_EXTRA_TEST(Sq28SplitGeoSurfaceReparameterizeRationalFollowsTheClosedFormMoebi
   }
 }
 
-// clause: D8-RHINO-SPLIT-0038 c1 the two halves of a rational quarter cylinder split in U or in V merge back into the closed-form cylinder
-// clause: D8-RHINO-SPLIT-0038 c2 the merged surface has the original domain in both directions
-// clause: D8-RHINO-SPLIT-0038 c3 a half written with every homogeneous coordinate doubled (the same arc in another weight scale) merges to the same cylinder
-// clause: D8-RHINO-SPLIT-0038 c4 an edge gap inside the tolerance (5e-7 against 1e-6) is accepted and one outside (3e-6) is refused with the first surface untouched, a larger tolerance accepts the second
+// pinned (row not claimed, gate below policy): D8-RHINO-SPLIT-0038 c1 the two halves of a rational quarter cylinder split in U or in V merge back into the closed-form cylinder
+// pinned (row not claimed, gate below policy): D8-RHINO-SPLIT-0038 c2 the merged surface has the original domain in both directions
+// pinned (row not claimed, gate below policy): D8-RHINO-SPLIT-0038 c3 a half written with every homogeneous coordinate doubled (the same arc in another weight scale) merges to the same cylinder
+// pinned (row not claimed, gate below policy): D8-RHINO-SPLIT-0038 c4 an edge gap inside the tolerance (5e-7 against 1e-6) is accepted and one outside (3e-6) is refused with the first surface untouched, a larger tolerance accepts the second
 D8_EXTRA_TEST(Sq28SplitGeoMergeSrfJoinsTheHalvesOfARationalCylinderAndHonoursTheEdgeTolerance) {
   const NurbsSurface whole = QuarterCylinder();
   for (const auto& c : sq28geo::kJoinCases) {
@@ -229,10 +229,10 @@ D8_EXTRA_TEST(Sq28SplitGeoMergeSrfJoinsTheHalvesOfARationalCylinderAndHonoursThe
   d8test::Check(wide.Join(lifted(3e-6), 1e-5) == Result::Ok, "the same gap is accepted with a tolerance of 1e-5");
 }
 
-// clause: D8-RHINO-SPLIT-0039 c1 the rebuilt surface has exactly the requested degrees and control counts, non-rational, over the source domain, with the clamped uniform knots
-// clause: D8-RHINO-SPLIT-0039 c2 its control net equals the oracle's tensor-product least-squares solution (pinned ends, 64 x 64 uniform samples)
-// clause: D8-RHINO-SPLIT-0039 c3 the reported deviation equals the oracle's measurement on the half-step grid of twice the sample density plus the boundary, and the four corners are kept
-// clause: D8-RHINO-SPLIT-0039 c4 a net that can represent the source reproduces it (deviation below 1e-9), invalid degrees, counts and sample counts are refused
+// pinned (row not claimed, gate below policy): D8-RHINO-SPLIT-0039 c1 the rebuilt surface has exactly the requested degrees and control counts, non-rational, over the source domain, with the clamped uniform knots
+// pinned (row not claimed, gate below policy): D8-RHINO-SPLIT-0039 c2 its control net equals the oracle's tensor-product least-squares solution (pinned ends, 64 x 64 uniform samples)
+// pinned (row not claimed, gate below policy): D8-RHINO-SPLIT-0039 c3 the reported deviation equals the oracle's measurement on the half-step grid of twice the sample density plus the boundary, and the four corners are kept
+// pinned (row not claimed, gate below policy): D8-RHINO-SPLIT-0039 c4 a net that can represent the source reproduces it (deviation below 1e-9), invalid degrees, counts and sample counts are refused
 D8_EXTRA_TEST(Sq28SplitGeoRebuildSurfaceGivesTheRequestedNetAndTheLeastSquaresFit) {
   for (const auto& c : sq28geo::kRebuildCases) {
     const std::string tag = std::string(c.name) + ": ";
