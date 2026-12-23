@@ -392,6 +392,15 @@ def build():
     r_in = (8 * 6) / (8 + 6 + 10)  # inradius 2
     assert abs(tri["ridge"] - 0.5 * r_in) < 1e-9 and abs(tri["volume"] - 24.0 * (0.5 * r_in) / 3.0) < 1e-6
 
+    D["roof_refuse"] = [
+        ("clockwise rectangle with slopes", [(0, 0), (0, 6), (10, 6), (10, 0)], [T(0.5)] * 4),
+        ("edge list shorter than the footprint", [(0, 0), (10, 0), (10, 6), (0, 6)], [T(0.5)] * 3),
+        ("no sloped edge", [(0, 0), (10, 0), (10, 6), (0, 6)], [N()] * 4),
+        ("a sloped edge with slope 0", [(0, 0), (10, 0), (10, 6), (0, 6)], [T(0.0), N(), N(), N()]),
+        ("a sloped edge with a negative slope", [(0, 0), (10, 0), (10, 6), (0, 6)], [T(-0.5), T(0.5), T(0.5), T(0.5)]),
+        ("a two-point footprint", [(0, 0), (10, 0)], [T(0.5), T(0.5)]),
+    ]
+
     # ---- wall tops under roofs -------------------------------------------------------------------------------------------
     rect = [(0.0, 0.0), (10.0, 0.0), (10.0, 6.0), (0.0, 6.0)]
     trap = [(0.0, 0.0), (12.0, 0.0), (9.0, 5.0), (3.0, 5.0)]
@@ -539,7 +548,7 @@ def emit_data(D):
     A("// Inputs and independently computed expected values of the bim4 geometry residual family (rows D8-REVIT-SPLIT-0007 ...).")
     A("#pragma once")
     A("")
-    A('#include "fam_bimgeom_types.h"')
+    A('#include "../fam_bimgeom_types.h"')
     A("")
     A("namespace fambg {")
     A("")
@@ -556,6 +565,11 @@ def emit_data(D):
 
     roofs("kRoofsDiff", D["roofs_diff"], 2e-6)
     roofs("kRoofsFlags", D["roofs_flags"], 2e-6)
+    A("static const std::vector<RoofRefusal> kRoofRefusals = {")
+    for label, fp, e in D["roof_refuse"]:
+        A("  {\"%s\", %s, {%s}}," % (label, pts(fp), ", ".join("{%d, %s}" % (s_, f(sl)) for s_, sl in e)))
+    A("};")
+    A("")
     A("static const std::vector<WallCase> kWalls = {")
     for label, fp, e, ze, zb, a, b, area in D["walls"]:
         A("  {\"%s\", %s, {%s}, %s, %s, {%s, %s}, {%s, %s}, %s, %s}," % (label, pts(fp), ", ".join("{%d, %s}" % (s, f(sl)) for s, sl in e), f(ze), f(zb), f(a[0]), f(a[1]), f(b[0]), f(b[1]), f(area), f(1e-7)))
@@ -627,8 +641,9 @@ def rows_def(D):
         calls=[("c1", "the roof has one facet per sloped edge and each facet's plan area equals the level-set integral", "CheckRoofFacets(fambg::kRoofsDiff)"),
                ("c2", "the volume under the roof equals the integral of the plan area above each height", "CheckRoofVolume(fambg::kRoofsDiff)"),
                ("c3", "the true surface area equals the sum of facet plan area times sqrt(1 + slope^2)", "CheckRoofSurface(fambg::kRoofsDiff)"),
-               ("c4", "the ridge height equals the greatest height reached over the footprint", "CheckRoofRidge(fambg::kRoofsDiff)")],
-        statement="A roof over a convex footprint that is not a rectangle (trapezoid, right triangle, pentagon, regular hexagon, kite), or a rectangle whose four edges all carry a different slope, has one facet per sloped edge with the plan area of each facet, a volume under the roof, a true surface area and a ridge height that equal the values found by integrating the roof height over level sets of the footprint.",
+               ("c4", "the ridge height equals the greatest height reached over the footprint", "CheckRoofRidge(fambg::kRoofsDiff)"),
+               ("c5", "a clockwise or two-point footprint, a mismatching edge list, no sloped edge or a sloped edge with a slope of zero or less gives no roof", "CheckRoofRefusals(fambg::kRoofRefusals)")],
+        statement="A roof over a convex footprint that is not a rectangle (trapezoid, right triangle, pentagon, regular hexagon, kite), or a rectangle whose four edges all carry a different slope, has one facet per sloped edge with the plan area of each facet, a volume under the roof, a true surface area and a ridge height that equal the values found by integrating the roof height over level sets of the footprint; a clockwise or two-point footprint, a mismatching edge list, no sloped edge, or a sloped edge with a slope of zero or less gives no roof.",
         corpus="Six convex footprints with per-edge slopes (trapezoid 12 x 5, right triangle 8 x 6, pentagon, rectangle with four different slopes, regular hexagon, kite) built through ConvexRoof; expected facet areas, volume, surface and ridge from the level-set integral (half-plane clipping of the footprint at each height, Simpson's rule), checked in the generator against hand values for a square pyramid, a mono-pitch wedge and a triangle pyramid.",
         note="the sketching of the footprint, per-edge slopes on non-convex footprints and the footprint picking UI stay outside the claim."))
     r.append(dict(

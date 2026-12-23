@@ -16,12 +16,16 @@
    {
     "id": "c4",
     "text": "the ridge height equals the greatest height reached over the footprint"
+   },
+   {
+    "id": "c5",
+    "text": "a clockwise or two-point footprint, a mismatching edge list, no sloped edge or a sloped edge with a slope of zero or less gives no roof"
    }
   ],
   "corpus": "Six convex footprints with per-edge slopes (trapezoid 12 x 5, right triangle 8 x 6, pentagon, rectangle with four different slopes, regular hexagon, kite) built through ConvexRoof; expected facet areas, volume, surface and ridge from the level-set integral (half-plane clipping of the footprint at each height, Simpson's rule), checked in the generator against hand values for a square pyramid, a mono-pitch wedge and a triangle pyramid.",
   "id": "D8-REVIT-SPLIT-0007",
   "notes": "P1 splitbim 2026-12-23: table-driven family test (tests/extra/sq28_bimgeom_tests.cpp, data from tools/xo/family_harness/gen_bim_geom.py); statement narrowed to the cases the table pins; the sketching of the footprint, per-edge slopes on non-convex footprints and the footprint picking UI stay outside the claim.",
-  "statement": "A roof over a convex footprint that is not a rectangle (trapezoid, right triangle, pentagon, regular hexagon, kite), or a rectangle whose four edges all carry a different slope, has one facet per sloped edge with the plan area of each facet, a volume under the roof, a true surface area and a ridge height that equal the values found by integrating the roof height over level sets of the footprint.",
+  "statement": "A roof over a convex footprint that is not a rectangle (trapezoid, right triangle, pentagon, regular hexagon, kite), or a rectangle whose four edges all carry a different slope, has one facet per sloped edge with the plan area of each facet, a volume under the roof, a true surface area and a ridge height that equal the values found by integrating the roof height over level sets of the footprint; a clockwise or two-point footprint, a mismatching edge list, no sloped edge, or a sloped edge with a slope of zero or less gives no roof.",
   "test": "extra::Sq28BimGeomRoofFootprintsSlopes",
   "tolerance": {
    "class": "NUMERIC",

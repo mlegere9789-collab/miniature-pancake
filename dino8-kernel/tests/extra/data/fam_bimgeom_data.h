@@ -2,7 +2,7 @@
 // Inputs and independently computed expected values of the bim4 geometry residual family (rows D8-REVIT-SPLIT-0007 ...).
 #pragma once
 
-#include "fam_bimgeom_types.h"
+#include "../fam_bimgeom_types.h"
 
 namespace fambg {
 
@@ -55,6 +55,15 @@ static const std::vector<RoofCase> kRoofsFlags = {
   {"pentagon, alternate edges sloped 0.5", {{0.0, 0.0}, {8.0, 0.0}, {10.0, 4.0}, {4.0, 7.0}, {-2.0, 4.0}},
    {{1, 0.5}, {0, 0.0}, {1, 0.5}, {0, 0.0}, {1, 0.5}},
    3, {22.816554491230296, 0.0, 23.64139063226843, 0.0, 11.542054865235158}, 44.802363668317604, 64.84597133489801, 1.8541019662496843, 2e-06},
+};
+
+static const std::vector<RoofRefusal> kRoofRefusals = {
+  {"clockwise rectangle with slopes", {{0.0, 0.0}, {0.0, 6.0}, {10.0, 6.0}, {10.0, 0.0}}, {{1, 0.5}, {1, 0.5}, {1, 0.5}, {1, 0.5}}},
+  {"edge list shorter than the footprint", {{0.0, 0.0}, {10.0, 0.0}, {10.0, 6.0}, {0.0, 6.0}}, {{1, 0.5}, {1, 0.5}, {1, 0.5}}},
+  {"no sloped edge", {{0.0, 0.0}, {10.0, 0.0}, {10.0, 6.0}, {0.0, 6.0}}, {{0, 0.0}, {0, 0.0}, {0, 0.0}, {0, 0.0}}},
+  {"a sloped edge with slope 0", {{0.0, 0.0}, {10.0, 0.0}, {10.0, 6.0}, {0.0, 6.0}}, {{1, 0.0}, {0, 0.0}, {0, 0.0}, {0, 0.0}}},
+  {"a sloped edge with a negative slope", {{0.0, 0.0}, {10.0, 0.0}, {10.0, 6.0}, {0.0, 6.0}}, {{1, -0.5}, {1, 0.5}, {1, 0.5}, {1, 0.5}}},
+  {"a two-point footprint", {{0.0, 0.0}, {10.0, 0.0}}, {{1, 0.5}, {1, 0.5}}},
 };
 
 static const std::vector<WallCase> kWalls = {

@@ -21,6 +21,11 @@ struct RoofCase {
   std::vector<double> facet_plan;  // plan area of the facet on each edge (0: no facet)
   double volume, surface, ridge, rel_tol;
 };
+struct RoofRefusal {
+  const char* label;
+  std::vector<Pt> fp;
+  std::vector<Edge> e;
+};
 struct WallCase {
   const char* label;
   std::vector<Pt> fp;

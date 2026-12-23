@@ -70,6 +70,13 @@ inline void CheckRoofRidge(const char* row, const std::vector<RoofCase>& cases) 
     famh::CheckNumber(row, c.label, "ridge height", r.ridge_height, c.ridge, Scale(c.ridge, c.rel_tol));
   }
 }
+inline void CheckRoofRefusals(const char* row, const std::vector<RoofRefusal>& cases) {
+  for (const RoofRefusal& c : cases) {
+    b4::ConvexRoof r(ToP2(c.fp), ToEdges(c.e));
+    famh::CheckNumber(row, c.label, "roof refused", r.valid ? 1.0 : 0.0, 0.0, 0.0);
+    famh::CheckNumber(row, c.label, "no facets made", static_cast<double>(r.facets.size()), 0.0, 0.0);
+  }
+}
 inline void CheckWallAreas(const char* row, const std::vector<WallCase>& cases, bool reversed) {
   for (const WallCase& c : cases) {
     b4::ConvexRoof r(ToP2(c.fp), ToEdges(c.e));
