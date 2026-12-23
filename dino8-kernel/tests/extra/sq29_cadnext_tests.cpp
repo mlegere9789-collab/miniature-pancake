@@ -43,6 +43,12 @@ bool SameLineDirection(double a, double b, double tol) {
   if (d > 90.0) d = 180.0 - d;
   return d <= tol;
 }
+// Two angles in degrees name the same direction (modulo 360).
+bool SameDirection(double a, double b, double tol) {
+  double d = std::fmod(std::fabs(a - b), 360.0);
+  if (d > 180.0) d = 360.0 - d;
+  return d <= tol;
+}
 // The direction of a major axis is folded into 0 up to (not including) 180 degrees, 180 counting as 0 within 1e-9; away from the ends it must be the expected value itself.
 bool MajorDirectionOk(double got, double want) {
   if (!(got >= -1e-9 && got < 180.0 - 1e-9)) return false;
@@ -131,9 +137,9 @@ D8_EXTRA_TEST(Sq29CadnextChangePropertiesLinetypeLineweightThicknessTransparency
     o.material = "Global";
     o.ltscale = 2.5;
     o.thickness = 0.75;
-    o.lineweight = 50;
+    o.lineweight = c.start_lw;
     o.transparency = 30;
-    o.annotative = false;
+    o.annotative = c.start_annot;
     const bool ok = c2::ChangeProperty(o, c.which, c.value, ctx);
     const bool same = ok == c.ok && o.linetype == c.linetype && o.material == c.material && o.ltscale == c.ltscale && o.thickness == c.thickness && o.lineweight == c.lw &&
                       o.transparency == c.transp && o.annotative == c.annot && o.color == 7 && o.elevation == 1.5 && o.layer == "WALLS";
@@ -190,19 +196,34 @@ D8_EXTRA_TEST(Sq29CadnextEllipseSemiAxesAndEllipticalArcsOfScaledBlocks) {
     Report("elliptical arc of a scaled block", c.label, ok, why);
   }
   // clause: D8-AUTOCAD-SPLIT-0007 3
-  // With equal scales (equal in size to within 1e-12, mirrored or not) an arc stays an arc and a circle a circle: no ellipse is made.
+  // With equal scales (equal in size to within 1e-12, mirrored or not) an arc stays an arc and a circle a circle: no ellipse is made. The centre is the image of the
+  // centre, the radius the radius times the scale size, and the start and end angles of an arc are those of the images of its end points about the new centre, the
+  // old end point starting the new arc when the scales are mirrored; angles are compared as directions to 1e-9 degrees and lie in 0 up to (not including) 360 degrees; every content of the
+  // block is exploded.
   for (const sq29data::EqCase& c : sq29data::kEqual) {
     c2::BlockRef br;
+    br.insert = {c.ix, c.iy};
     br.sx = c.sx;
     br.sy = c.sy;
+    br.rot_deg = c.rot;
     c2::Ent e;
     e.kind = c.circle ? c2::EntKind::Circle : c2::EntKind::Arc;
-    e.r = 1;
+    e.c = {c.cx, c.cy};
+    e.r = c.r;
     e.a0 = c.a0;
     e.a1 = c.a1;
-    br.content = {e};
+    br.content = {e, e};  // two copies: every one of the contents is exploded
     const std::vector<c2::Ent> out = c2::ExplodeBlock(br);
-    Report("equal scales keep the kind", c.label, out.size() == 1 && out[0].kind == e.kind, "an ellipse or a different object was made");
+    bool ok = out.size() == 2 && out[0].kind == e.kind && out[1].kind == e.kind;
+    std::string why = "an ellipse, a different object or the wrong number of objects was made";
+    for (std::size_t k = 0; ok && k < out.size(); ++k) {
+      const c2::Ent& x = out[k];
+      ok = Near(x.c.x, c.centre[0], 1e-9) && Near(x.c.y, c.centre[1], 1e-9) && Near(x.r, c.radius, 1e-9);
+      if (ok && !c.circle) ok = SameDirection(x.a0, c.n0, 1e-9) && SameDirection(x.a1, c.n1, 1e-9) && x.a0 >= 0.0 && x.a0 < 360.0 && x.a1 >= 0.0 && x.a1 < 360.0;
+      why = "centre (" + Num(x.c.x) + ", " + Num(x.c.y) + "), radius " + Num(x.r) + ", angles " + Num(x.a0) + " and " + Num(x.a1) + " instead of centre (" + Num(c.centre[0]) + ", " +
+            Num(c.centre[1]) + "), radius " + Num(c.radius) + ", angles " + Num(c.n0) + " and " + Num(c.n1);
+    }
+    Report("equal scales keep the kind", c.label, ok, why);
   }
 }
 

@@ -9,6 +9,12 @@ import subprocess
 import sys
 
 K = "dino8-kernel/include/dino8/kernel/"
+LW_TABLE = [0, 5, 9, 13, 15, 18, 20, 25, 30, 35, 40, 50, 53, 60, 70, 80, 90, 100, 106, 120, 140, 158, 200, 211]
+LW_LINE = "static const std::array<int, 24> t = {" + ", ".join(str(x) for x in LW_TABLE) + "};"
+# the generated gate has no mutants in the initialiser of the table, so each of its 24 entries is changed by hand (one more than the entry)
+LW_MUTANTS = [(K + "cad2d_units_calc.h", LW_LINE, "static const std::array<int, 24> t = {" + ", ".join(str(x + (k == j)) for k, x in enumerate(LW_TABLE)) + "};",
+               "standard width %d changed to %d" % (LW_TABLE[j], LW_TABLE[j] + 1)) for j in range(24)]
+
 GROUPS = {
     "rot": ("Sq29CadnextRotateAboutAxisThroughPointWithReferenceAngle", [
         (K + "cad2d_geom.h", "s * Cross(axis_unit, v)", "-s * Cross(axis_unit, v)", "opposite handedness"),
@@ -36,6 +42,18 @@ GROUPS = {
     "ub": ("Sq29CadnextPolarEntryAbsoluteRelativeAnglesAndBearings", [
         (K + "cad2d_sysvars.h", "while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;", "while (b >= a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;", "trailing blanks loop reads before an empty string"),
     ], ["-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-D_GLIBCXX_ASSERTIONS"]),
+    "polar": ("Sq29CadnextPolarEntryAbsoluteRelativeAnglesAndBearings", [
+        (K + "cad2d_sq11_geom.h", "} else if (t[i] == 'R' && i + 1 == t.size()) {", "} else if (t[i] == 'R' && i + 1 == t.size()) {\n    plain = true;", "a radians suffix read as a bare number"),
+        (K + "cad2d_sq11_geom.h", "} else if (t[i] == 'G' && i + 1 == t.size()) {", "} else if (t[i] == 'G' && i + 1 == t.size()) {\n    plain = true;", "a grads suffix read as a bare number"),
+        (K + "cad2d_sq11_geom.h", "} else if (t[i] == 'D') {", "} else if (t[i] == 'D') {\n    plain = true;", "a degrees suffix read as a bare number"),
+        (K + "cad2d_sq11_geom.h", "} else if (plain) {", "} else if (true) {", "every angle read in the unit of the drawing"),
+        (K + "cad2d_sq11_geom.h", "radians = u.angbase + (u.angdir == 1 ? -rel : rel);", "radians = rel;", "base direction and sense ignored"),
+        (K + "cad2d_sq11_geom.h", "radians = u.angbase + (u.angdir == 1 ? -rel : rel);", "radians = u.angbase + rel;", "clockwise sense ignored"),
+        (K + "cad2d_sq11_geom.h", "radians = u.angbase + (u.angdir == 1 ? -rel : rel);", "radians = (u.angdir == 1 ? -rel : rel);", "base direction ignored"),
+        (K + "cad2d_sq11_geom.h", "(toward_west ? base + deg : base - deg) : (toward_west ? base - deg : base + deg)", "(toward_west ? base - deg : base + deg) : (toward_west ? base - deg : base + deg)", "north-west bearings turned the wrong way"),
+        (K + "cad2d_sq11_geom.h", "const double base = ns == 'N' ? 90.0 : 270.0;", "const double base = 90.0;", "south bearings measured from north"),
+    ]),
+    "lw": ("Sq29CadnextChangePropertiesLinetypeLineweightThicknessTransparencyMaterial", LW_MUTANTS),
     "num": ("Sq29CadnextRoomNumbersSkipHandTypedAndFormatWide", [
         (K + "bim4_calc.h", '"%0*d"', '"%*d"', "padded with blanks"),
         (K + "bim4_calc.h", "return r.prefix + b + r.suffix;", "return r.suffix + b + r.prefix;", "prefix and suffix swapped"),
@@ -44,7 +62,8 @@ GROUPS = {
         (K + "bim4_calc.h", "int n = r.start;", "int n = r.start + 1;", "start value skipped"),
         (K + "bim4_calc.h", "while (out.size() < count) {", "while (out.size() <= count) {", "one room too many"),
         (K + "bim4_calc.h", "if (in_use.count(s)) continue;", "if (in_use.count(s)) { out.push_back(s); continue; }", "a skipped number still counted as a room"),
-        (K + "bim4_calc.h", "r.digits, n);", "r.digits + 1, n);", "one digit too many"),
+        (K + "bim4_calc.h", "std::snprintf(&b[0], b.size(), fmt, r.digits, n);", "std::snprintf(&b[0], b.size(), fmt, r.digits + 1, n);", "one digit too many"),
+        (K + "bim4_calc.h", "const int len = std::snprintf(nullptr, 0, fmt, r.digits, n);", "const int len = 31;", "a text limited to 31 characters (the earlier fixed buffer)"),
         (K + "bim4_calc.h", "const int advance = r.step > 0 ? r.step : 1;", "const int advance = r.step > 0 ? r.step : 2;", "a non-positive step advances by two"),
     ]),
 }

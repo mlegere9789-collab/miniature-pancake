@@ -178,6 +178,17 @@ for args in [
     ("leading and trailing blanks round an absolute entry", "   5<90  ", (1.0, 2.0)),
 ]:
     POLAR.append(polar_case(*args))
+# bearings and every suffix with a base direction and a clockwise sense, absolute and relative, in each angle unit of the drawing
+for btxt in ["N30E", "S30W", "N0E", "N30W", "S30E", "N30dE", "N20d30'W", "S50gW", "N0.5rE"]:
+    for au, base, ad in [(0, 90.0, 0), (0, 0.0, 1), (0, 45.0, 1), (2, 30.0, 0), (3, 20.0, 1)]:
+        tag = "unit %d, base %g, %s" % (au, base, "clockwise" if ad else "counter-clockwise")
+        POLAR.append(polar_case("bearing %s absolute, %s" % (btxt, tag), "4<" + btxt, (7.0, -3.0), au, base, ad))
+        POLAR.append(polar_case("bearing %s relative, %s" % (btxt, tag), "@4<" + btxt, (7.0, -3.0), au, base, ad))
+for atxt in ["30d", "45d30'", "-20d15'30\"", "100g", "-50g", "1r", "0.5R", "30"]:
+    for au, base, ad in [(2, 0.0, 0), (3, 0.0, 0), (2, 40.0, 1), (3, 40.0, 1), (1, 40.0, 0), (4, 15.0, 1)]:
+        tag = "unit %d, base %g, %s" % (au, base, "clockwise" if ad else "counter-clockwise")
+        POLAR.append(polar_case("angle %s absolute, %s" % (atxt, tag), "3<" + atxt, (1.0, 1.0), au, base, ad))
+        POLAR.append(polar_case("angle %s relative, %s" % (atxt, tag), "@3<" + atxt, (-2.0, 5.0), au, base, ad))
 REFUSE = [
     ("no angle bracket", "5"), ("no distance", "<30"), ("no angle", "5<"), ("empty text", ""), ("only an at sign", "@"), ("at sign and bracket only", "@<"),
     ("a distance that is not a number", "a<30"), ("trailing letters on the distance", "5x<30"), ("an angle that is not an angle", "5<x"),
@@ -260,6 +271,8 @@ for k in range(40):
 # ------------------------------------------------------------------------------------------------------------- CHPROP
 LINETYPES = ["BYLAYER", "BYBLOCK", "CONTINUOUS", "DASHED", "Hidden2"]
 MATERIALS = ["ByLayer", "ByBlock", "Global", "Brick"]
+# The 24 standard lineweights in hundredths of a millimetre: the list of lineweight values published in the public DXF reference (0.00, 0.05, 0.09, 0.13, 0.15, 0.18,
+# 0.20, 0.25, 0.30, 0.35, 0.40, 0.50, 0.53, 0.60, 0.70, 0.80, 0.90, 1.00, 1.06, 1.20, 1.40, 1.58, 2.00, 2.11 mm), written out here from that public list, not from the code under test.
 LW_STD = [0, 5, 9, 13, 15, 18, 20, 25, 30, 35, 40, 50, 53, 60, 70, 80, 90, 100, 106, 120, 140, 158, 200, 211]
 START = dict(linetype="CONTINUOUS", material="Global", ltscale=2.5, thickness=0.75, lw=50, transp=30, annot=False)
 NUMRE = re.compile(r"^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$")
@@ -271,9 +284,11 @@ def isnum(v):
     return math.isfinite(float(v))
 
 
-def change(which, value):
-    """Oracle of the properties option: returns (ok, state dict)."""
-    st = dict(START)
+def change(which, value, lw0=50, annot0=False):
+    """Oracle of the properties option: returns (ok, state dict); the object starts with lineweight lw0 and annotative state annot0."""
+    start = dict(START)
+    start["lw"], start["annot"] = lw0, annot0
+    st = dict(start)
     w = which.lower()
     up = value.upper()
     if w == "ltype":
@@ -320,11 +335,11 @@ def change(which, value):
         if up in ("NO", "N"):
             st["annot"] = False
             return True, st
-    return False, dict(START)
+    return False, start
 
 
 CHP = []
-for which, value in [
+CHP_CASES = [
     ("LType", "DASHED"), ("LType", "dashed"), ("LTYPE", "hidden2"), ("ltype", "Hidden2"), ("LType", "BYBLOCK"), ("LType", "bylayer"), ("LType", "Continuous"),
     ("LType", "DASHDOT"), ("LType", ""), ("LType", "DASHE"), ("LType", "DASHEDX"),
     ("ltScale", "0.5"), ("ltScale", "2"), ("ltscale", "1e-3"), ("ltScale", "1e-300"), ("LTSCALE", "100"), ("ltScale", "0"), ("ltScale", "-1"), ("ltScale", "-1e-300"),
@@ -336,11 +351,30 @@ for which, value in [
     ("TRansparency", "50"), ("TRansparency", "0"), ("TRansparency", "90"), ("TRansparency", "1"), ("TRansparency", "91"), ("TRansparency", "-1"), ("TRansparency", "12.5"),
     ("TRansparency", "89"), ("TRansparency", "bylayer"), ("TRansparency", "ByBlock"), ("TRansparency", "abc"), ("TRansparency", ""), ("transparency", "100"),
     ("Material", "Brick"), ("Material", "brick"), ("MATERIAL", "BYBLOCK"), ("Material", "Global"), ("Material", "Stone"), ("Material", ""),
-    ("ANNotative", "Yes"), ("ANNotative", "Y"), ("ANNotative", "no"), ("annotative", "N"), ("ANNotative", "maybe"), ("ANNotative", "true"), ("ANNotative", ""),
     ("Bogus", "1"), ("", "1"), ("lt", "DASHED"), ("ltype ", "DASHED"),
-]:
-    ok, st = change(which, value)
-    CHP.append((which + "=" + value, which, value, ok, st["linetype"], st["material"], st["ltscale"], st["thickness"], st["lw"], st["transp"], st["annot"]))
+]
+for which, value in CHP_CASES:
+    CHP.append((which + "=" + value, which, value, 50, False) + change(which, value))
+# every one of the 24 standard widths is accepted (two decimals) and its neighbours one hundredth above and below are refused; the object starts at 50, so the width 0.50 is
+# typed on an object that starts at 25: a refusal or a no-op would then leave 25
+for w in LW_STD:
+    lw0 = 25 if w == 50 else 50
+    txt = "%.2f" % (w / 100.0)
+    CHP.append(("standard width " + txt + " from " + str(lw0), "LWeight", txt, lw0, False) + change("LWeight", txt, lw0))
+    for nb in (w - 1, w + 1):
+        if nb in LW_STD:
+            continue
+        ntxt = ("-%.2f" % (-nb / 100.0)) if nb < 0 else "%.2f" % (nb / 100.0)
+        ok, st = change("LWeight", ntxt, lw0)
+        assert not ok
+        CHP.append(("width " + ntxt + " next to the standard " + txt + " is refused", "LWeight", ntxt, lw0, False, ok, st))
+# annotative: the object starts annotative or not
+for which, value, an0 in [("ANNotative", "Yes", False), ("ANNotative", "Y", False), ("annotative", "yes", False), ("ANNotative", "no", False), ("ANNotative", "N", False),
+                          ("ANNotative", "Yes", True), ("ANNotative", "y", True), ("ANNotative", "no", True), ("ANNotative", "NO", True), ("ANNotative", "n", True), ("ANNotative", "N", True),
+                          ("annotative", "No", True), ("ANNotative", "maybe", True), ("ANNotative", "true", True), ("ANNotative", "", True), ("ANNotative", "1", True), ("ANNotative", "ye", True),
+                          ("ANNotative", "nope", True), ("ANNotative", "maybe", False), ("ANNotative", "true", False), ("ANNotative", "", False), ("ANNotative", "0", False)]:
+    ok, st = change(which, value, 50, an0)
+    CHP.append((which + "=" + value + " on an object that is " + ("" if an0 else "not ") + "annotative", which, value, 50, an0, ok, st))
 
 # ----------------------------------------------------------------------------------------------------- ellipses (axes and arcs)
 ELL = []  # label, centre, ex, ey, major, minor, dir (degrees in [0, 180))
@@ -434,11 +468,38 @@ explode("a circle scaled (1, 5) mirrored", "circle", 2, 2, 1, 0, 0, 1, -5, 12, 0
 explode("a circle scaled (0.5, 0.25) turned 120", "circle", 0, 0, 8, 0, 0, 0.5, 0.25, 120, 0, 0)
 explode("arc with a skew from turn and unequal scale (2.5, 0.5) at 80", "arc", 0.5, 0.5, 2, 80, 260, 2.5, 0.5, 80, -4, 4)
 
-EQ = []  # label, circle, a0, a1, sx, sy: equal scales keep an arc or a circle
+EQ = []  # equal scales keep an arc or a circle: label, circle, centre, radius, a0, a1, sx, sy, rot, insert, then the expected centre, radius and the arc angles in degrees (0 to 360)
+
+
+def equal(label, circle, cx, cy, r, a0, a1, sx, sy, rot, ix, iy):
+    """The image of the figure under p -> R(rot) diag(sx, sy) p + insertion with |sx| = |sy| (to within 1e-12) is a similarity: the centre goes to the image of the
+    centre, the radius to r |sx|; an arc keeps its sweep: its end points are the images of the old ones, and a mirror (sx sy < 0) reverses the sense, so the image of
+    the old end point starts the new arc.  The angles of the new arc are read off the images of the end points about the new centre."""
+    cs, sn = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+    M = [[cs * sx, -sn * sy], [sn * sx, cs * sy]]
+
+    def img(p):
+        return [M[0][0] * p[0] + M[0][1] * p[1] + ix, M[1][0] * p[0] + M[1][1] * p[1] + iy]
+
+    c2 = img([cx, cy])
+    p0 = img([cx + r * math.cos(math.radians(a0)), cy + r * math.sin(math.radians(a0))])
+    p1 = img([cx + r * math.cos(math.radians(a1)), cy + r * math.sin(math.radians(a1))])
+    ang = lambda p: math.degrees(math.atan2(p[1] - c2[1], p[0] - c2[0])) % 360.0
+    mirrored = sx * sy < 0
+    n0, n1 = (ang(p1), ang(p0)) if mirrored else (ang(p0), ang(p1))
+    EQ.append((label, circle, cx, cy, r, a0, a1, sx, sy, rot, ix, iy, c2, r * abs(sx), n0, n1))
+
+
 for lab, circ, a0, a1, sx, sy in [("arc, scale (2, 2)", False, 20, 100, 2, 2), ("arc, scale (2, -2) mirrored", False, 20, 100, 2, -2), ("arc, scale (-3, 3)", False, 200, 330, -3, 3),
                                   ("arc, scale (-1, -1)", False, 10, 50, -1, -1), ("circle, scale (2, 2)", True, 0, 0, 2, 2), ("circle, scale (-2, 2) mirrored", True, 0, 0, -2, 2),
                                   ("arc, scales that differ by 5e-13 are equal", False, 20, 100, 1, 1.0000000000005)]:
-    EQ.append((lab, circ, a0, a1, sx, sy))
+    equal(lab, circ, 0, 0, 1, a0, a1, sx, sy, 0, 0, 0)
+for sx, sy in [(2, 2), (2, -2), (-2, 2), (-2, -2), (0.5, 0.5), (1, -1), (3, 3.0000000000005)]:
+    for a0, a1 in [(20, 100), (300, 40), (200, 330), (0, 270)]:
+        for rot in (0, 35, -70, 200):
+            equal("arc %d to %d, scale (%g, %g), turn %d, centre away from the origin" % (a0, a1, sx, sy, rot), False, 1.5, -2.0, 2.5, a0, a1, sx, sy, rot, 3.0, -4.0)
+    for rot in (0, 35, -70):
+        equal("circle, scale (%g, %g), turn %d, centre away from the origin" % (sx, sy, rot), True, -1.5, 2.0, 2.5, 0, 0, sx, sy, rot, -3.0, 4.0)
 
 # ------------------------------------------------------------------------------------------------------------ stair risers
 STAIR = []
@@ -475,6 +536,10 @@ stairs("a riser 2e-12 below the smallest limit is recomputed", ["2.399999999968"
 stairs("recompute: quotient 5e-10 above a whole count rounds down", ["3.0000000001"], 12, "0.19", "0.2")
 stairs("recompute: quotient 2e-9 above a whole count rounds up", ["3.0000000004"], 12, "0.19", "0.2")
 stairs("recompute: quotient exactly a whole count", ["3.0"], 12, "0.19", "0.2")
+stairs("recompute: quotient 0.9e-9 above a whole count rounds down", ["3.00000000018"], 12, "0.19", "0.2")
+stairs("recompute: quotient 1.1e-9 above a whole count rounds up", ["3.00000000022"], 12, "0.19", "0.2")
+stairs("recompute: quotient 0.9e-9 above a whole count rounds down, other limits", ["4.00000000018"], 10, "0.1", "0.2")
+stairs("recompute: quotient 1.1e-9 above a whole count rounds up, other limits", ["4.00000000022"], 10, "0.1", "0.2")
 stairs("recompute: quotient 5e-10 above a whole count rounds down, other height", ["4.0000000001"], 10, "0.1", "0.2")
 stairs("changing one level height leaves the others alone (before)", ["3.0", "3.0", "3.0"], 17, "0.15", "0.19")
 stairs("changing one level height leaves the others alone (after)", ["3.0", "3.6", "3.0"], 17, "0.15", "0.19")
@@ -532,9 +597,15 @@ numbering("renumbering after a hand edit: the edited room now holds 103", "", ""
 numbering("renumbering after the edit is removed", "", "", 101, 1, 3, 4, [])
 numbering("a long run with every seventh number taken", "N", "", 1, 3, 3, 120, ["N%03d" % k for k in range(1, 1200) if k % 7 == 0])
 FORMATS = []
-for prefix, suffix, start, step, digits, n in [("", "", 1, 1, 1, 5), ("", "", 1, 1, 3, 5), ("P", "S", 1, 1, 3, 42), ("", "", 1, 1, 2, 123), ("", "", 1, 1, 4, 0), ("X", "", 1, 1, 3, -7),
-                                               ("", "", 1, 1, 0, 9), ("", "", 1, 1, 5, 99999), ("", "", 1, 1, 5, 100000)]:
+for prefix, suffix, start, step, digits, n in [("", "", 1, 1, 1, 5), ("", "", 1, 1, 3, 5), ("P", "S", 1, 1, 3, 42), ("", "", 1, 1, 2, 123), ("", "", 1, 1, 4, 0),
+                                               ("", "", 1, 1, 0, 9), ("", "", 1, 1, 5, 99999), ("", "", 1, 1, 5, 100000), ("", "", 1, 1, 10, 2147483647),
+                                               ("", "", 1, 1, 29, 5), ("", "", 1, 1, 30, 5), ("", "", 1, 1, 31, 7), ("", "", 1, 1, 32, 42), ("R", "x", 1, 1, 33, 123), ("", "", 1, 1, 40, 123),
+                                               ("A-", "-Z", 1, 1, 64, 9), ("", "", 1, 1, 100, 1), ("", "", 1, 1, 31, 2147483647), ("", "", 1, 1, 32, 2147483647)]:
     FORMATS.append((prefix, suffix, digits, n, prefix + ("%0*d" % (digits, n)) + suffix))
+numbering("padding of 30 digits", "", "", 1, 1, 30, 3, [])
+numbering("padding of 31 digits", "", "", 1, 1, 31, 3, [])
+numbering("padding of 32 digits", "N", "", 1, 1, 32, 3, [])
+numbering("padding of 40 digits with a number in use", "", "x", 1, 1, 40, 3, ["%040dx" % 2])
 
 
 # ----------------------------------------------------------------------------------------------------------------- emit
@@ -551,10 +622,10 @@ def emit():
     w("using V = std::vector<double>;")
     w("struct PolarCase { const char* label; const char* text; double lx, ly; int aunits; double angbase; int angdir; bool ok; double ex, ey; };")
     w("struct Rot3Case { const char* label; V p, pt, axis; double ref, now, turn; V want; };")
-    w("struct ChpCase { const char* label; const char* which; const char* value; bool ok; const char* linetype; const char* material; double ltscale, thickness; int lw, transp; bool annot; };")
+    w("struct ChpCase { const char* label; const char* which; const char* value; int start_lw; bool start_annot; bool ok; const char* linetype; const char* material; double ltscale, thickness; int lw, transp; bool annot; };")
     w("struct EllCase { const char* label; V c, ex, ey; double major, minor, dir; };")
     w("struct ExpCase { const char* label; bool circle; double cx, cy, r, a0, a1, sx, sy, rot, ix, iy; V centre, start, end; double sweep, major, minor, dir; };")
-    w("struct EqCase { const char* label; bool circle; double a0, a1, sx, sy; };")
+    w("struct EqCase { const char* label; bool circle; double cx, cy, r, a0, a1, sx, sy, rot, ix, iy; V centre; double radius, n0, n1; };")
     w("struct RiserOut { int n; double riser; };")
     w("struct StairCase { const char* label; V heights; int base; double lo, hi; std::vector<RiserOut> out; };")
     w("struct NumCase { const char* label; const char* prefix; const char* suffix; int start, step, digits; int count; std::vector<std::string> in_use; std::vector<std::string> want; };")
@@ -570,8 +641,9 @@ def emit():
         w("  {%s, %s, %s, %s, %s, %s, %s, %s}," % (s(lab), vec(p), vec(pt), vec(ax), num(ref), num(new), num(turn), vec(want)))
     w("};")
     w("inline const std::vector<ChpCase> kChp = {")
-    for lab, which, value, ok, lt, mat, lts, th, lw, tr, an in CHP:
-        w("  {%s, %s, %s, %s, %s, %s, %s, %s, %d, %d, %s}," % (s(lab), s(which), s(value), num(ok), s(lt), s(mat), num(lts), num(th), lw, tr, num(an)))
+    for lab, which, value, lw0, an0, ok, st in CHP:
+        w("  {%s, %s, %s, %d, %s, %s, %s, %s, %s, %s, %d, %d, %s}," % (s(lab), s(which), s(value), lw0, num(an0), num(ok), s(st["linetype"]), s(st["material"]), num(st["ltscale"]),
+                                                                   num(st["thickness"]), st["lw"], st["transp"], num(st["annot"])))
     w("};")
     w("inline const std::vector<EllCase> kEll = {")
     for lab, c, ex, ey, a, b, d in ELL:
@@ -583,8 +655,9 @@ def emit():
             s(lab), num(circ), num(cx), num(cy), num(r), num(a0), num(a1), num(sx), num(sy), num(rot), num(ix), num(iy), vec(c2), vec(s2), vec(e2), num(sw), num(mj), num(mn), num(dr)))
     w("};")
     w("inline const std::vector<EqCase> kEqual = {")
-    for lab, circ, a0, a1, sx, sy in EQ:
-        w("  {%s, %s, %s, %s, %s, %s}," % (s(lab), num(circ), num(a0), num(a1), num(sx), num(sy)))
+    for lab, circ, cx, cy, r, a0, a1, sx, sy, rot, ix, iy, c2, rad, n0, n1 in EQ:
+        w("  {%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s}," % (s(lab), num(circ), num(cx), num(cy), num(r), num(a0), num(a1), num(sx), num(sy), num(rot), num(ix), num(iy),
+                                                                              vec(c2), num(rad), num(n0), num(n1)))
     w("};")
     w("inline const std::vector<StairCase> kStair = {")
     for lab, hs, base, lo, hi, out in STAIR:
