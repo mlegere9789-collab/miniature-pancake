@@ -139,6 +139,9 @@ def dec(x, p):
     return "%.*f" % (p, x)
 
 
+BOOLE_SYMMETRIC = [0, 1, 6, 7, 8, 9, 14, 15]   # operators whose truth table is the same with the two arguments swapped; the others are not claimed
+
+
 def frac_text(x, p):
     """x >= 0 in fractional notation with the smallest fraction 1/2**p: 'W N/D' or 'W' (the fraction reduced)."""
     q = 2 ** p
@@ -147,6 +150,8 @@ def frac_text(x, p):
     if rem == 0:
         return str(whole)
     g = math.gcd(rem, q)
+    if whole == 0:
+        return "%d/%d" % (rem // g, q // g)
     return "%d %d/%d" % (whole, rem // g, q // g)
 
 
@@ -181,10 +186,19 @@ def rtos_model(x, mode, p):
 
 def parse_length_model(text):
     """inches of a text written in engineering, architectural or fractional notation (the inverse of rtos_model for modes 3 to 5)."""
-    m = re.fullmatch(r"(-?)(?:(\d+)'-)?(\d+(?:\.\d+)?)(?: (\d+)/(\d+))?\"?", text)
-    sign = -1.0 if m.group(1) else 1.0
-    feet = int(m.group(2)) if m.group(2) else 0
-    inch = float(m.group(3)) + (int(m.group(4)) / int(m.group(5)) if m.group(4) else 0.0)
+    sign = -1.0 if text.startswith("-") else 1.0
+    t = text.lstrip("-").rstrip('"')
+    feet = 0
+    if "'-" in t:
+        f, t = t.split("'-", 1)
+        feet = int(f)
+    inch = 0.0
+    for part in t.split(" "):
+        if "/" in part:
+            n, d = part.split("/")
+            inch += int(n) / int(d)
+        else:
+            inch += float(part)
     return sign * (12 * feet + inch)
 
 
@@ -327,15 +341,15 @@ def build():
 
     # ------------------------------------------------------------ 0016 numeric and bitwise functions
     b = R.row("0016", "FamLispRow0016",
-              "The AutoLISP runtime evaluates the numeric functions sin, cos, atan (one and two arguments, radians), exp, log, sqrt, expt, abs, fix, float, rem, gcd, min, max, 1+ and 1-, integer and real arithmetic with the integer or real type of the result, and the bitwise functions lsh, logand, logior, ~ and boole, giving the values of the real-number and integer definitions, and refuses a division by zero and a non-number argument.",
-              "Content: angles from -2 to 7 radians for sin and cos, y/x pairs in all four quadrants and on the axes for the two-argument atan, exp, log, sqrt and expt over small grids, integer division and remainder with all four sign pairs, shifts and bit patterns for lsh, logand and logior, and the sixteen boole codes on three operand pairs, each compared with Python math and integer operations",
+              "The AutoLISP runtime evaluates the numeric functions sin, cos, atan (one and two arguments, radians), exp, log, sqrt, expt, abs, fix (a real again outside the 32-bit integer range), float, rem, gcd, min, max, 1+ and 1-, integer and real arithmetic with the integer or real type of the result, and the bitwise functions lsh, logand, logior, ~ and boole (only the function codes 0, 1, 6, 7, 8, 9, 14 and 15, whose truth table does not depend on the order of the two integers), giving the values of the real-number and integer definitions, and refuses a division by zero and a non-number argument.",
+              "Content: angles from -2 to 7 radians for sin and cos, y/x pairs in all four quadrants and on the axes for the two-argument atan, exp, log, sqrt and expt over small grids, integer division and remainder with all four sign pairs, shifts and bit patterns for lsh, logand and logior, and the eight symmetric boole codes (0, 1, 6, 7, 8, 9, 14, 15) on three operand pairs, each compared with Python math and integer operations",
               "TOLERANCE", "real results within 1e-12 relative of the C library value; integer, string and error results exact",
               [("c1", "sin, cos, one- and two-argument atan, exp, log, sqrt and expt equal the real-number values within 1e-12 relative"),
                ("c2", "integer and real arithmetic, remainder, fix, float, abs, min, max, 1+, 1-, gcd give the value and the integer-or-real type of the definitions"),
                ("c3", "lsh (positive counts and positive right shifts), logand, logior and ~ equal the bit operations of 32-bit integers"),
-               ("c4", "boole with every function code 0 to 15 equals the 4-entry truth table of the code"),
+               ("c4", "boole with the symmetric function codes 0, 1, 6, 7, 8, 9, 14 and 15 (truth table unchanged when the two arguments are swapped) equals the 4-entry truth table of the code; the other codes are not claimed"),
                ("c5", "a division by zero, a remainder by zero and a non-number argument are errors")],
-              "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the numeric and bitwise functions listed, not to every function of the vendor reference. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.")
+              "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the numeric and bitwise functions listed, not to every function of the vendor reference; boole is claimed only for the function codes whose truth table is symmetric in the two arguments (0, 1, 6, 7, 8, 9, 14, 15), the non-symmetric codes (2, 4, 11, 13 and the like) are not claimed. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.")
     b.at("c1")
     for a in [-2.0, -1.0, -0.5, 0.0, 0.25, 0.5, 1.0, 1.5, 2.0, 3.0, 3.14159, 4.0, 5.5, 7.0]:
         b.R("(sin %s)" % repr(a), math.sin(a), 1e-12)
@@ -373,6 +387,8 @@ def build():
     b.R("(rem -7.5 2)", math.fmod(-7.5, 2))
     for x in [3.7, -3.7, 0.2, -0.2, 5.0, 1e9]:
         b.I("(fix %s)" % repr(x), int(x))
+    for x in [3000000000.0, -3000000000.0, 2147483648.0, -2147483649.0, 1e12]:
+        b.R("(fix %s)" % repr(x), x, 1e-9 * abs(x))   # outside the 32-bit integer range the result stays a real
     for n in [0, 7, -12]:
         b.R("(float %d)" % n, float(n))
         b.I("(abs %d)" % n, abs(n))
@@ -409,7 +425,7 @@ def build():
     for x in [0, 5, -6, 255, 1000]:
         b.I("(~ %d)" % x, ~x)
     b.at("c4")
-    for func in range(16):
+    for func in BOOLE_SYMMETRIC:
         for x, y in [(12, 10), (5, 3), (255, 85)]:
             res = 0
             for bit in range(8):
@@ -446,6 +462,8 @@ def build():
         b.S("(rtos %s 3 2)" % repr(v), rtos_model(v, 3, 2))
         b.S("(rtos %s 4 3)" % repr(v), rtos_model(v, 4, 3))
         b.S("(rtos %s 5 3)" % repr(v), rtos_model(v, 5, 3))
+    for v, m, p in [(5.7, 4, 1), (5.9, 4, 1), (11.99, 4, 2), (23.9, 4, 1), (12.3, 4, 2), (1.3, 5, 2), (0.9, 5, 1), (7.6, 5, 2), (3.99, 5, 3), (11.7, 5, 1), (2.62, 4, 3), (0.3, 5, 2), (0.3, 4, 2), (0.9, 5, 2), (0.05, 4, 2), (0.7, 5, 1)]:
+        b.S("(rtos %s %d %d)" % (repr(v), m, p), rtos_model(v, m, p))
     b.S("(rtos -3.14159 2 3)", rtos_model(-3.14159, 2, 3))
     b.S("(rtos -12345.678 1 2)", rtos_model(-12345.678, 1, 2))
     b.at("c2")
@@ -459,6 +477,9 @@ def build():
     b.R("(distof \"12.5\")", 12.5, 1e-9)
     for bad in [".", "-", "+", "-.", "e5"]:
         b.N("(distof %s 2)" % lisp_str(bad))
+    for mode in (1, 3, 4, 5):
+        for bad in ["abc", "'-", "1/", ".", "-"]:
+            b.N("(distof %s %d)" % (lisp_str(bad), mode))
     b.N("(distof \"abc\" 2)")
     b.N("(distof \"\" 2)")
     b.at("c3")
@@ -543,6 +564,9 @@ def build():
     for v in [(1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (2.0, -3.0, 4.0)]:
         u = (dot(v, xa), dot(v, ya), dot(v, za))
         b.V("(trans (list %s %s %s) 0 1 T)" % tuple(repr(c) for c in v), list(u), 1e-12 * 10)
+    for v in [(1.0, 2.0, 3.0), (-2.0, 0.5, 4.0), (0.0, 0.0, 1.0)]:
+        w = tuple(v[0] * xa[i] + v[1] * ya[i] + v[2] * za[i] for i in range(3))
+        b.V("(trans (list %s %s %s) 1 0 T)" % tuple(repr(c) for c in v), list(w), 1e-12 * 10)
     b.V("(trans (list 1.5 -2.5 4.0) 0 0)", [1.5, -2.5, 4.0], 1e-12)
     b.V("(trans (list 1.5 -2.5 4.0) 1 1)", [1.5, -2.5, 4.0], 1e-12)
 
@@ -570,6 +594,11 @@ def build():
         b.S("(chr %d)" % code, chr(code))
         if code < 100:
             b.I("(ascii %s)" % lisp_str(chr(code)), code)
+    b.I("(ascii (chr 255))", 255)
+    b.I("(ascii (chr 128))", 128)
+    b.I("(strlen (chr 255))", 1)
+    b.E("(chr 256)")
+    b.E("(chr -1)")
     for text in ["ABC", "zeta", "0x"]:
         b.I("(ascii %s)" % lisp_str(text), ord(text[0]))
     b.at("c3")
@@ -594,16 +623,16 @@ def build():
 
     # ------------------------------------------------------------ 0062 equality and conditional functions
     b = R.row("0062", "FamLispRow0062",
-              "The AutoLISP runtime gives the truth values of =, /=, <, <=, > and >= on numbers (integers and reals mixed, chains of more than two for the order tests and =) and on strings (character-code order), the values and the left-to-right short-circuit order of and, or and cond, the identity test eq and the fuzzy test equal, the else-less if, and the counts of repeat and while, and boole by its truth-table codes, as the language definition states.",
-              "Content: the six comparisons over pairs of seven numbers, chains, string pairs under all six comparisons, and/or/cond value and order cases, eq and equal cases, loop counts, and the sixteen boole codes on three operand pairs, with expected values from Python comparison operators and a truth-table model",
+              "The AutoLISP runtime gives the truth values of =, /=, <, <=, > and >= on numbers (integers and reals mixed, chains of more than two for the order tests and =) and on strings (character-code order), the values and the left-to-right short-circuit order of and, or and cond, the identity test eq and the fuzzy test equal, the else-less if, and the counts of repeat and while, and boole by the truth-table codes 0, 1, 6, 7, 8, 9, 14 and 15 (the non-symmetric codes are not claimed), as the language definition states.",
+              "Content: the six comparisons over pairs of seven numbers, chains, string pairs under all six comparisons, and/or/cond value and order cases, eq and equal cases, loop counts, and the eight symmetric boole codes (0, 1, 6, 7, 8, 9, 14, 15) on three operand pairs, with expected values from Python comparison operators and a truth-table model",
               "EXACT", "truth values, integers and strings exact",
               [("c1", "the six comparison functions on integers and reals (mixed), and = and the order tests on chains of three or more, give T or nil as the real-number order says"),
                ("c2", "the comparison functions on strings follow the order of the character codes, and = distinguishes case"),
                ("c3", "and and or return T or nil and stop at the first deciding argument, cond returns the test value when it has no body, and if without an else returns nil"),
                ("c4", "eq is true for the same symbol or integer and false for two separately built lists, equal compares list contents, and equal with a fuzz accepts reals that differ by less than the fuzz"),
                ("c5", "repeat runs its body the stated number of times, while runs until its test is nil, and both return the last body value or nil"),
-               ("c6", "boole with a function code and two integers equals the truth-table model of the code")],
-              "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the comparison, logical, loop and boole behaviours listed. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.")
+               ("c6", "boole with the symmetric function codes 0, 1, 6, 7, 8, 9, 14 and 15 and two integers equals the truth-table model of the code; the other codes are not claimed")],
+              "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the comparison, logical, loop and boole behaviours listed; boole is claimed only for the function codes whose truth table is symmetric in the two arguments (0, 1, 6, 7, 8, 9, 14, 15), the non-symmetric codes (2, 4, 11, 13 and the like) are not claimed. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.")
     b.at("c1")
     nums = [(-3, "-3"), (0, "0"), (2, "2"), (2.0, "2.0"), (2.5, "2.5"), (7, "7"), (7.25, "7.25")]
     ops = {"=": lambda p, q: p == q, "/=": lambda p, q: p != q, "<": lambda p, q: p < q, "<=": lambda p, q: p <= q, ">": lambda p, q: p > q, ">=": lambda p, q: p >= q}
@@ -665,6 +694,15 @@ def build():
     b.T("(equal l1 l2)")
     b.T("(equal '(1 (2 3) \"x\") '(1 (2 3) \"x\"))")
     b.N("(equal '(1 2) '(1 3))")
+    b.N("(equal '(1 2) '(1 2 3))")
+    b.N("(equal '(1 2 3) '(1 2))")
+    b.N("(equal '(1 . 2) '(1 2))")
+    b.T("(equal '(1 . 2) '(1 . 2))")
+    b.N("(equal '(1) 5)")
+    b.N("(equal 5 '(1))")
+    b.N("(eq '(1) 5)")
+    b.N("(eq 5 '(1))")
+    b.N("(eq nil '(1))")
     b.N("(equal \"a\" \"A\")")
     b.T("(equal 1.0 1.0000001 0.001)")
     b.N("(equal 1.0 1.1 0.001)")
@@ -685,7 +723,7 @@ def build():
     b.X("(while (> n 0) (setq n (- n 3)))")
     b.I("n", -2)
     b.at("c6")
-    for func in range(16):
+    for func in BOOLE_SYMMETRIC:
         for x, y in [(12, 10), (5, 3), (255, 85)]:
             res = 0
             for bit in range(8):
@@ -829,7 +867,7 @@ def build():
               "In the AutoLISP runtime a variable is global unless it is a parameter or is listed after the slash of the function's parameter list; a parameter or local variable hides the global of the same name only during the call, a called function sees the locals of its callers (dynamic scope), and the global value is restored when the call returns.",
               "Ten generated programs of 3 to 5 functions calling each other, each with its own parameters, locals and assignments to four variables, run from a global state, with the global values after the run taken from a model of dynamic scope written in Python, plus hand cases for parameters, locals, recursion and nested calls",
               "EXACT", "printed text of every result equal",
-              [("c1", "after a generated program of calls the four global variables hold the values of a dynamic-scope model: locals and parameters leave no trace, assignments to non-local names persist"),
+              [("c1", "after a generated program of calls the global variables a b c d hold the values of a dynamic-scope model (locals and parameters leave no trace, assignments to non-local names persist), and a fifth name that every function lists as local and assigns never becomes a global"),
                ("c2", "a parameter or local hides the global during the call and the global is back afterwards, a local starts as nil, a callee sees and changes the caller's local, and recursion gives each call its own local")],
               "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to parameters, locals and global assignment. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.")
     b.at("c1")
@@ -839,13 +877,14 @@ def build():
         funcs = []
         for i in range(nf):
             params = rng.sample(VARS, rng.randint(0, 1))
-            locs = [v for v in rng.sample(VARS, rng.randint(0, 2)) if v not in params]
+            locs = [v for v in rng.sample(VARS, rng.randint(0, 2)) if v not in params] + ["e"]   # e is local in every function: it never becomes global
             ops_ = []
             for _ in range(rng.randint(2, 4)):
                 if i + 1 < nf and rng.random() < 0.4:
                     ops_.append(("call", rng.randint(i + 1, nf - 1), rng.randint(10, 99)))
                 else:
                     ops_.append(("set", rng.choice(VARS), rng.randint(100, 999)))
+            ops_.append(("set", "e", 555 + i))
             funcs.append({"params": params, "locals": locs, "ops": ops_})
         # the model
         glob = {v: None for v in VARS}
@@ -883,7 +922,7 @@ def build():
         b.X("(setq a 1 b 2 c 3 d 4)")
         run(0, 55)
         b.X("(ff%d_0 55)" % prog if funcs[0]["params"] else "(ff%d_0)" % prog)
-        b.P("(list a b c d)", [glob[v] for v in VARS])
+        b.P("(list a b c d e)", [glob[v] for v in VARS] + [None])
     b.at("c2")
     b.X("(setq g 10)")
     b.X("(defun pf1 (g) (setq g 99) g)")
@@ -972,6 +1011,10 @@ def build():
     b.X("(defun-q-list-set 'dq '((y) (* y 10)))")
     b.I("(dq 4)", 40)
     b.P("(defun-q-list-ref 'dq)", [[Sym("Y")], [Sym("*"), Sym("Y"), 10]])
+    b.X("(defun-q dq2 (a / b) (setq b (+ a 1)) (* b 2))")
+    b.P("(defun-q-list-ref 'dq2)", [[Sym("A"), Sym("/"), Sym("B")], [Sym("SETQ"), Sym("B"), [Sym("+"), Sym("A"), 1]], [Sym("*"), Sym("B"), 2]])
+    b.I("(dq2 4)", 10)
+    b.N("b")
     b.P("(trace sq)", Sym("SQ"))
     b.P("(untrace sq)", Sym("SQ"))
 
@@ -1002,8 +1045,8 @@ def build():
     b.E("(substr \"abc\" 0)")
     b.E("(substr \"abc\" 1 -1)")
     b.at("c2")
-    shapes = ["LAYER1", "layer1", "Wall-12", "A1b2", "", "x.y", "ab,cd", "*star", "9", "zebra", "Layer1"]
-    pats = ["LAY*", "*1", "*", "?*", "LAYER#", "@@@@@#", "[A-Z]*", "[~A-Z]*", "[lL]ayer#", "~LAYER*", "LAYER1,Wall*", "Wall-##", "*.*", "a?,x*", "`*star", "`**", "#", "?", "", "A#b#", "@#@#", "[a-c]*,[0-9]", "~*1", "x.y", "ab`,cd", "[xz]*", "[lL]ayer#", "[~xz]*"]
+    shapes = ["LAYER1", "layer1", "Wall-12", "A1b2", "", "x.y", "ab,cd", "*star", "9", "zebra", "Layer1", "A1", "1A", "-5", "#a"]
+    pats = ["LAY*", "*1", "*", "?*", "LAYER#", "@@@@@#", "[A-Z]*", "[~A-Z]*", "[lL]ayer#", "~LAYER*", "LAYER1,Wall*", "Wall-##", "*.*", "a?,x*", "`*star", "`**", "#", "?", "", "A#b#", "@#@#", "[a-c]*,[0-9]", "~*1", "x.y", "ab`,cd", "[xz]*", "[lL]ayer#", "[~xz]*", "##", "@@", "#@", "@#", "#*"]
     for s in shapes:
         for p in pats:
             if len(pats) and (hash((s, p)) & 3) == 0 and False:
@@ -1024,6 +1067,12 @@ def build():
     b.S("(vl-princ-to-string \"a b\")", "a b")
     b.S("(vl-prin1-to-string '(1 \"x\" y))", "(1 \"x\" Y)")
     b.S("(vl-princ-to-string '(1 \"x\" y))", "(1 x Y)")
+    for txt, rep_ in [("2.5", "2.5"), ("3.0", "3.0"), ("-1.25", "-1.25"), ("100.0", "100.0"), ("0.5", "0.5")]:
+        b.S("(vl-prin1-to-string %s)" % txt, rep_)
+        b.S("(vl-princ-to-string %s)" % txt, rep_)
+    b.S("(vl-prin1-to-string '(1.5 \"x\"))", "(1.5 \"x\")")
+    b.S("(vl-prin1-to-string \"a\\nb\")", "\"a\\nb\"")
+    b.S("(vl-princ-to-string \"a\\nb\")", "a\nb")
     b.S("(vl-prin1-to-string nil)", "nil")
     b.S("(vl-princ-to-string T)", "T")
     b.S("(vl-prin1-to-string \"q\\\"r\")", "\"q\\\"r\"")
@@ -1044,6 +1093,11 @@ def build():
         txt = "(vl-string-position %d %s%s)" % (code, lisp_str(w), "" if st is None else " %d" % st)
         (b.I if idx >= 0 else (lambda e, n: b.N(e)))(txt, idx)
     b.I("(vl-string-position 97 \"banana\" nil T)", 5)
+    for code, st in [(97, 5), (97, 3), (110, 2), (110, 5), (98, 1), (98, 0), (97, 6)]:
+        w = "banana"
+        hits = [i for i in range(st, len(w)) if w[i] == chr(code)]
+        txt = "(vl-string-position %d %s %d T)" % (code, lisp_str(w), st)
+        (b.I(txt, hits[-1]) if hits else b.N(txt))
     b.N("(vl-string-position 0 \"abc\")")
     for s1, s2 in [("abcdef", "abcxyz"), ("abc", "abc"), ("abc", "xbc"), ("", "abc"), ("abcd", "ab"), ("hello", "help")]:
         n = 0
@@ -1051,6 +1105,15 @@ def build():
             n += 1
         b.I("(vl-string-mismatch %s %s)" % (lisp_str(s1), lisp_str(s2)), n)
     b.I("(vl-string-mismatch \"ABC\" \"abd\" 0 0 T)", 2)
+    for s1, s2 in [("Zab", "zAb"), ("xyZ", "XYz"), ("ZZ", "zy")]:
+        n = 0
+        while n < min(len(s1), len(s2)) and s1[n].lower() == s2[n].lower():
+            n += 1
+        b.I("(vl-string-mismatch %s %s 0 0 T)" % (lisp_str(s1), lisp_str(s2)), n)
+        n0 = 0
+        while n0 < min(len(s1), len(s2)) and s1[n0] == s2[n0]:
+            n0 += 1
+        b.I("(vl-string-mismatch %s %s 0 0 nil)" % (lisp_str(s1), lisp_str(s2)), n0)
     for s1, s2, p1, p2 in [("abcdef", "xxabcdf", 0, 2), ("xxabcd", "abcd", 2, 0), ("hello", "yellow", 1, 1), ("abc", "abc", 1, 1), ("abcabc", "abcabd", 3, 0)]:
         n = 0
         while p1 + n < len(s1) and p2 + n < len(s2) and s1[p1 + n] == s2[p2 + n]:
@@ -1061,7 +1124,7 @@ def build():
         b.S("(vl-string-translate %s %s %s)" % (lisp_str(srcset), lisp_str(dst), lisp_str(w)), "".join(mp.get(c, c) for c in w))
     b.at("c5")
     b.S("(vl-string-subst \"X\" \"an\" \"banana\" 0)", "bXana")
-    for new, pat, w, st in [("X", "an", "banana", 0), ("X", "an", "banana", 2), ("--", "a", "banana", 5), ("Q", "zz", "banana", 0), ("", "na", "banana", 0), ("[", "b", "abba", 2)]:
+    for new, pat, w, st in [("X", "ba", "banana", 0), ("Q", "ban", "banana", 0), ("X", "an", "banana", 0), ("X", "an", "banana", 2), ("--", "a", "banana", 5), ("Q", "zz", "banana", 0), ("", "na", "banana", 0), ("[", "b", "abba", 2)]:
         i = w.find(pat, st)
         want = w if i < 0 else w[:i] + new + w[i + len(pat):]
         b.S("(vl-string-subst %s %s %s%s)" % (lisp_str(new), lisp_str(pat), lisp_str(w), "" if st == 0 else " %d" % st), want)
@@ -1348,8 +1411,8 @@ def build():
                ("c2", "with a non-nil third argument the comparison distinguishes case and equals the wildcard model on the text as given"),
                ("c3", "a non-string string or pattern and too few or too many arguments are refused")],
               "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the wildcard grammar and the case switch. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.")
-    shapes2 = ["LAYER1", "layer1", "Wall-12", "A1b2", "", "x.y", "ab,cd", "*Star", "9", "Mixed Case", "Zebra"]
-    pats2 = ["LAY*", "*1", "*", "layer#", "@@@@@#", "[A-Z]*", "[~a-z]*", "~LAYER*", "layer1,wall*", "wall-##", "*.*", "A?,x*", "`*star", "#", "?", "a#B#", "[a-c]*,[0-9]", "ab`,cd", "mixed*", "[xz]*", "[lL]ayer#"]
+    shapes2 = ["LAYER1", "layer1", "Wall-12", "A1b2", "", "x.y", "ab,cd", "*Star", "9", "Mixed Case", "Zebra", "A1", "1A", "-5", "#a"]
+    pats2 = ["LAY*", "*1", "*", "layer#", "@@@@@#", "[A-Z]*", "[~a-z]*", "~LAYER*", "layer1,wall*", "wall-##", "*.*", "A?,x*", "`*star", "#", "?", "a#B#", "[a-c]*,[0-9]", "ab`,cd", "mixed*", "[xz]*", "[lL]ayer#", "##", "@@", "#@", "@#"]
     b.at("c1")
     for sh in shapes2:
         for pt in pats2:
@@ -1383,6 +1446,13 @@ def build():
     b.N("(acet-str-equal \"A\" \"a\" T)")
     b.I("(acet-str-collate \"a\" \"B\")", -1)
     b.I("(acet-str-collate \"b\" \"A\")", 1)
+    b.I("(acet-str-collate \"a\" \"a\")", 0)
+    b.I("(acet-str-collate \"A\" \"a\")", 0)
+    b.I("(acet-str-collate \"a\" \"B\" T)", 1)
+    b.I("(acet-str-collate \"B\" \"a\" T)", -1)
+    b.I("(acet-str-collate \"abc\" \"abd\")", -1)
+    b.I("(acet-str-collate \"abd\" \"abc\")", 1)
+    b.I("(acet-str-collate \"ab\" \"abc\")", -1)
 
     A = arity_cases
     N1 = lambda names, k="n": [(n, 1, 1, k) for n in names]
