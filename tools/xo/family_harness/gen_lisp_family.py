@@ -1545,6 +1545,8 @@ def build():
     b.at("c2")
     b.T("(acet-str-equal \"A\" \"a\")")
     b.N("(acet-str-equal \"A\" \"a\" T)")
+    for e in ["(acet-str-equal)", "(acet-str-equal \"a\")", "(acet-str-equal \"a\" \"a\" T T)", "(acet-str-collate \"a\")", "(acet-str-collate \"a\" \"b\" T T)", "(acet-str-equal \"a\" 5)"]:
+        b.E(e)
     b.T("(acet-str-equal \"A\" \"A\" T)")
     b.T("(acet-str-equal \"abc\" \"abc\" T)")
     b.N("(acet-str-equal \"abc\" \"abd\" T)")

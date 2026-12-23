@@ -1,0 +1,2 @@
+FAILED: D8-AUTOCAD-LISP-0527 c1: (acet-str-equal "A" "a") ->    [got nil (type 0)]
+FAILED: D8-AUTOCAD-LISP-0527 c2: (acet-str-equal "A" "a") ->    [got nil (type 0)]
