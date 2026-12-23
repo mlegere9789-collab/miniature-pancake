@@ -89,6 +89,55 @@ uses at most `--build-jobs` (cap 2) ninja jobs.  Timeouts still cost `max(20, 10
 * `--files` may be a header: every translation unit that includes it is rebuilt once per generation.
 * The tool assumes gcc/clang (`__attribute__((constructor(101)))`); CI portability is unaffected because nothing is committed to the repo.
 
-## Fallback delivery
 
-(see the end of this file for results of the acceptance runs)
+## Statement-level form (second tier)
+
+When the expression form fails with a `?:` type mismatch (for example a point plus a vector versus a point minus a vector), the
+mutant is retried as `if (::d8_mut_sel==K) { mutated statement } else { original statement }` when its line is one complete
+non-declaration statement.  Conditions of `if`/`while` are guarded as `static_cast<bool>(..)` on both sides, which is what the
+condition does itself.  Multi-line expressions (up to 10 lines) are guarded by wrapping the whole expression and writing the mutated
+alternative on one line (a segment containing comments or preprocessor lines stays a rebuild).  The tool keeps the line count and
+`__LINE__` of the original.
+
+## Safety against shared state
+
+With `--jobs > 1` every test thread has its own run directory and its own `TMPDIR`; a kill (check/exit) seen while other test
+processes ran is repeated alone in the plain environment of `mutgate.py` and the serial verdict is recorded (`--no-confirm` skips
+this).  This was needed: `G3-GLTF` tests write fixed-name temporary files, and two concurrent copies of one test produced a false kill.
+With `--jobs 1` the environment is exactly that of `mutgate.py`.
+
+## Acceptance evidence (commit tip of branch w0-p0-mut; build root with warm ccache, 4 shared cores, `--jobs 2 --build-jobs 2`)
+
+Verdict identity: mutant-by-mutant (file, line, mutated text) killed/survived/compile_failed list of mutgate2 vs the verdicts recorded
+in `parity/qc/*_gate/*.json` (seed as recorded) with `tools/xo/mutgate2_cmp.py`; all lines read `IDENTICAL`.
+
+| row (gate file) | file under test | mutants | old recorded wall | mutgate2 wall (mutant phase) | ratio | schemata / syntax-check compile_failed / rebuild |
+|---|---|---|---|---|---|---|
+| D8-RHINO-SPLIT-1007 | boolean.cpp (10865 lines) | 16 | 360.9 s | 2.3 s (22.6 s with a cold compiler cache) | 157x (15.5x cold) | 16 / 0 / 0 |
+| G3-GLTF | gltf.cpp | 24 | 513.5 s | 2.9 s (12.9 s cold) | 177x (15.9x cold) | 24 / 0 / 0 |
+| pointcloud_group | point_cloud.cpp | 60 | 831.6 s | 4.0 s (6.7 s cold) | 208x (53x cold) | 60 / 0 / 0 |
+| D8-AUTOCAD-SOLID3D-0008 | mesh_sq21.cpp | 60 | 762.1 s | 10.7 s (9.7 s cold) | 71x (32.6x cold) | 59 / 0 / 1 |
+| D8-RHINO-SURF-0066 | geom_ops.cpp | 27 | 262.1 s | 20.1 s (21.3 s cold) | 13.0x (11.1x cold) | 26 / 1 / 0 |
+| frame-group | sq24_bim_frame.cpp | 53 | 300.4 s | 11.5 s | 26x | 50 / 3 / 0 |
+| wind-group | sq24_bim_wind.cpp | 81 | 461.9 s | 9.4 s | 49x | 80 / 1 / 0 |
+| D8-GH-KUKAPRC-9212 | gcode_toolpath.cpp | 64 | 491.2 s | 31.1 s (3 timeout kills of 20 s) | 15.8x | 60 / 4 / 0 |
+| D8-RHINO-REQ-0030 | mesh_sq21.cpp | 61 | 733.8 s | 56.8 s (3 timeout kills of 20 s) | 12.9x | 59 / 2 / 0 |
+
+"cold" = a second comparison at seed 77 against a fresh run of `mutgate.py` on the same machine state (so its mutants were not in
+ccache: old wall 350.4 / 204.8 / 355.6 / 316.2 / 235.4 s), with `CCACHE_RECACHE=1` so the schemata compile is not a cache hit.  All five
+were IDENTICAL at that seed too.  Two flow rows with `--control` and `--lines` (D8-BLENDER-SPLIT-0042, D8-REVIT-CENSUS-1555) are
+IDENTICAL as well (their recorded runs were only 8 to 12 s, so no speed-up to claim).  An interrupted run (SIGINT in round 1) leaves
+every worktree clean.
+
+Rows whose tests dominate the cost cannot reach 10x with any mutation tool: D8-REVIT-CENSUS-0152 (a mutant makes the tests run for
+10 to 17 s before they crash) went 258 s to 49 s (5.2x), and every 20 s timeout kill still costs 20 s.
+
+## Fallback counts and what cannot be expressed
+
+Across the nine rows above (460 mutants) 448 took the schemata path, 11 were mutants that do not compile on their own (settled by a
+front-end-only compile of the plain mutated file, `path: "syntax"`), and 1 needed a real rebuild.  Self-test (252 mutants of a
+small program, all twelve operator classes): 248 schemata, every one producing exactly the output and exit status of its plain
+rebuild; 4 fallbacks.  Not expressible as a schema, so always a rebuild: sites at namespace/class scope, lines with `constexpr`-like
+contexts, `case` labels, expressions continuing over more than 10 lines or containing comments/preprocessor lines, and lines whose
+guarded form does not compile and is not a single non-declaration statement.  Header `--files` are supported in the same way (every
+including unit is rebuilt once per generation).
