@@ -30,7 +30,7 @@ std::vector<ON_Xform> ArrayAlongCurveTransforms(const NurbsCurve& path, int coun
     throw std::invalid_argument("dino8::kernel::ArrayAlongCurveTransforms: count must be at least 2 (got " + std::to_string(count) + ")");
   }
   if (!path.raw().IsValid()) throw std::invalid_argument("dino8::kernel::ArrayAlongCurveTransforms: the path curve is not valid");
-  const std::vector<double> params = path.DivideByCount(count - 1);
+  const std::vector<double> params = path.DivideByCount(count - 1, 1e-9);  // tolerance-bounded: the fixed-sample overload is off by 1e-3 on a bent polyline
   if (static_cast<int>(params.size()) != count) {
     throw std::invalid_argument("dino8::kernel::ArrayAlongCurveTransforms: the path could not be divided into " + std::to_string(count - 1) +
                                 " equal arc-length parts");
