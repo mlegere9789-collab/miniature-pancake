@@ -64,6 +64,10 @@ D8_EXTRA_TEST(Sq28SplitcadRectArrayGridBaseSpacingAxisAndEdits) {
   sq28::Report("rect edit", "rows and columns (3,1) accepted", a.SetRowsCols(3, 1) && a.items().size() == 3 && ObjIs(a.ItemObjects(2).at(0), {0, 12, 1, 12}), "not re-evaluated");
   sq28::Report("rect edit", "a request for no items is refused and changes nothing", !a.SetRowsCols(0, 2) && !a.SetRowsCols(2, 0) && a.items().size() == 3 && ObjIs(a.ItemObjects(2).at(0), {0, 12, 1, 12}), "state changed");
   sq28::Report("rect edit", "moving the base moves the source and the items", a.MoveBase({10, 10}) && ObjIs(a.ItemObjects(1).at(0), {10, 16, 11, 16}) && ObjIs(a.ItemObjects(0).at(0), {10, 10, 11, 10}), "wrong points");
+  // A second move, from (10,10) to (20,15), is by (10,5): the source becomes (20,15)-(21,15) and item 1 (20,21)-(21,21), then the third move back to (0,0) gives (0,0)-(1,0) and (0,6)-(1,6).
+  sq28::Report("rect edit", "moving the base again is relative to the new base", a.MoveBase({20, 15}) && ObjIs(a.ItemObjects(0).at(0), {20, 15, 21, 15}) && ObjIs(a.ItemObjects(1).at(0), {20, 21, 21, 21}) &&
+                                                                                    a.MoveBase({0, 0}) && ObjIs(a.ItemObjects(0).at(0), {0, 0, 1, 0}) && ObjIs(a.ItemObjects(1).at(0), {0, 6, 1, 6}), "wrong points");
+  a.MoveBase({10, 10});
   // clause: D8-AUTOCAD-SPLIT-0026 4
   // An independent array (made with ARRAYASSOCIATIVITY 0, or detached) refuses every edit and keeps its items.
   a.Detach();
@@ -153,12 +157,12 @@ D8_EXTRA_TEST(Sq28SplitcadPathArrayStationsOnPolylinesArcsAndCircles) {
   sq28::Report("path edit", "a count of 0 or a path without length is refused", !a.SetCount(0) && !a.SetPath(none) && sq28::NearVec(Flat(a.items(), false), {0, 0, 0, 4, 0, 8}, 1e-12, nullptr), "state changed");
   a.Detach();
   sq28::Report("path edit", "independent: edits refused", !a.SetCount(2) && !a.SetPath(line) && a.items().size() == 3, "an edit was accepted");
-  // an aligned array turns the source about its base point: along (0,0)-(4,0)-(4,4) three items are at (0,0), (4,0) (the corner, direction 0) and (4,4) (direction 90): the segment (0,0)-(1,0) becomes
-  // (4,4)-(4,5) in item 2.
+  // an aligned array turns the source about its base point: along (0,0)-(4,0)-(4,4) three items are at (0,0), (4,0) (the corner, direction 0) and (4,4) (direction 90): the segment (2,1)-(3,1) with
+  // base point (2,1) becomes (0,0)-(1,0) in item 0, (4,0)-(5,0) in item 1 and (4,4)-(4,5) in item 2 (the second end is one unit along the source direction, turned a quarter turn).
   PathCurve el;
   el.pts = {{0, 0}, {4, 0}, {4, 4}};
-  const ArrayObject al = ArrayObject::MakePath(s, {{{0, 0}, {1, 0}}}, {0, 0}, el, 3, true);
-  sq28::Report("path object", "aligned item 2 is turned by 90 degrees", ObjIs(al.ItemObjects(2).at(0), {4, 4, 4, 5}) && ObjIs(al.ItemObjects(1).at(0), {4, 0, 5, 0}), "wrong points");
+  const ArrayObject al = ArrayObject::MakePath(s, {{{2, 1}, {3, 1}}}, {2, 1}, el, 3, true);
+  sq28::Report("path object", "aligned item 2 is turned by 90 degrees", ObjIs(al.ItemObjects(2).at(0), {4, 4, 4, 5}) && ObjIs(al.ItemObjects(1).at(0), {4, 0, 5, 0}) && ObjIs(al.ItemObjects(0).at(0), {0, 0, 1, 0}), "wrong points");
 }
 
 // D8-AUTOCAD-SPLIT-0039 (narrowed): polar arrays by item count, fill angle and centre.
@@ -169,15 +173,16 @@ D8_EXTRA_TEST(Sq28SplitcadPolarArrayItemsAngleAndCentre) {
   for (const sq28data::Polar2Case& c : sq28data::kPolar2)
     sq28::ReportVec("polar 2d", c.label, Flat(PolarItems({c.bx, c.by}, {c.cx, c.cy}, c.count, c.fill, c.rotate), true), c.items, 1e-9);
   // clause: D8-AUTOCAD-SPLIT-0039 2
-  // As an array object: the source segment (4,0)-(5,0) with base (4,0) about (0,0), four items over 360: item 1 turns by 90 degrees and its base goes to (0,4): the segment becomes (0,4)-(0,5); item 2
-  // (180 degrees): (-4,0)-(-5,0). Without rotation the segment stays horizontal: item 1 is (0,4)-(1,4). Editing the count to 2 leaves items at 0 and 180 degrees; a count of 0 is refused.
+  // As an array object: the source segment (4,1)-(5,1) with base (4,1) about (0,0), four items over 360: item 1 turns by 90 degrees and its base goes to (-1,4): the segment becomes (-1,4)-(-1,5);
+  // item 2 (180 degrees): base (-4,-1), segment (-4,-1)-(-5,-1). Without rotation the segment stays horizontal: item 1 is (-1,4)-(0,4). Editing the count to 2 leaves items at 0 and 180 degrees;
+  // a count of 0 is refused.
   sv::Store s(false);
-  ArrayObject a = ArrayObject::MakePolar(s, {{{4, 0}, {5, 0}}}, {4, 0}, {0, 0}, 4, 360, true);
-  sq28::Report("polar object", "item 1 turned by 90", a.items().size() == 4 && ObjIs(a.ItemObjects(1).at(0), {0, 4, 0, 5}), "wrong points");
-  sq28::Report("polar object", "item 2 turned by 180", ObjIs(a.ItemObjects(2).at(0), {-4, 0, -5, 0}), "wrong points");
-  const ArrayObject fixed = ArrayObject::MakePolar(s, {{{4, 0}, {5, 0}}}, {4, 0}, {0, 0}, 4, 360, false);
-  sq28::Report("polar object", "not rotated: item 1 stays horizontal", ObjIs(fixed.ItemObjects(1).at(0), {0, 4, 1, 4}), "wrong points");
-  sq28::Report("polar object", "count 2: items at 0 and 180 degrees", a.SetCount(2) && a.items().size() == 2 && ObjIs(a.ItemObjects(1).at(0), {-4, 0, -5, 0}), "not re-evaluated");
+  ArrayObject a = ArrayObject::MakePolar(s, {{{4, 1}, {5, 1}}}, {4, 1}, {0, 0}, 4, 360, true);
+  sq28::Report("polar object", "item 1 turned by 90", a.items().size() == 4 && ObjIs(a.ItemObjects(1).at(0), {-1, 4, -1, 5}), "wrong points");
+  sq28::Report("polar object", "item 2 turned by 180", ObjIs(a.ItemObjects(2).at(0), {-4, -1, -5, -1}), "wrong points");
+  const ArrayObject fixed = ArrayObject::MakePolar(s, {{{4, 1}, {5, 1}}}, {4, 1}, {0, 0}, 4, 360, false);
+  sq28::Report("polar object", "not rotated: item 1 stays horizontal", ObjIs(fixed.ItemObjects(1).at(0), {-1, 4, 0, 4}), "wrong points");
+  sq28::Report("polar object", "count 2: items at 0 and 180 degrees", a.SetCount(2) && a.items().size() == 2 && ObjIs(a.ItemObjects(1).at(0), {-4, -1, -5, -1}), "not re-evaluated");
   sq28::Report("polar object", "count 0 refused, nothing changed", !a.SetCount(0) && a.items().size() == 2, "state changed");
   // clause: D8-AUTOCAD-SPLIT-0039 3
   // The 3-D polar array about a vertical axis through the centre or about a two-point axis: items level by level, row by row (rows outward from the axis), then by angle; the angle between items may be

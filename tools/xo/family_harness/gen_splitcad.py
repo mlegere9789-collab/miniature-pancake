@@ -114,6 +114,14 @@ for label, sel, ucs, rows, cols, levels, rd, cd, ld in [
 
 
 # ------------------------------------------------------------------------------------------------------------ path array
+def exact_len(dx, dy):
+    """exact length of a rational displacement whose length is rational (axis aligned or a scaled Pythagorean triple)"""
+    sq = F(dx) ** 2 + F(dy) ** 2
+    n, d = math.isqrt(sq.numerator), math.isqrt(sq.denominator)
+    assert n * n == sq.numerator and d * d == sq.denominator
+    return F(n, d)
+
+
 def path_polyline(pts, closed, count, align):
     """pts: integer points whose pieces have exact lengths (axis aligned or 3-4-5); returns [x,y,rot]*count or []."""
     n = len(pts)
@@ -121,10 +129,9 @@ def path_polyline(pts, closed, count, align):
     segs = []
     for i in range(n if is_closed else n - 1):
         a, b = pts[i], pts[(i + 1) % n]
-        dx, dy = b[0] - a[0], b[1] - a[1]
-        l = math.isqrt(dx * dx + dy * dy)
-        assert l * l == dx * dx + dy * dy
-        segs.append((a, b, l, math.degrees(math.atan2(dy, dx))))
+        dx, dy = F(b[0]) - F(a[0]), F(b[1]) - F(a[1])
+        l = exact_len(dx, dy)
+        segs.append((a, b, l, math.degrees(math.atan2(float(dy), float(dx)))))
     total = sum(sg[2] for sg in segs)
     if count < 1 or total <= 0:
         return []
@@ -137,9 +144,8 @@ def path_polyline(pts, closed, count, align):
         for i, (a, b, l, ang) in enumerate(segs):
             # a station on a vertex belongs to the piece that ends there, except the very first station
             if st <= acc + l or i == len(segs) - 1:
-                f = (st - acc) / l
-                f = min(f, F(1))
-                out += [float(a[0] + f * (b[0] - a[0])), float(a[1] + f * (b[1] - a[1])), (ang - t0) if align else 0.0]
+                f = min((st - acc) / l, F(1)) if l else F(0)
+                out += [float(F(a[0]) + f * (F(b[0]) - F(a[0]))), float(F(a[1]) + f * (F(b[1]) - F(a[1]))), (ang - t0) if align else 0.0]
                 break
             acc += l
     return out
@@ -175,12 +181,15 @@ for label, pts, closed, count, align in [
     ("two points open: a straight line of length 10", [(0, 0), (6, 8)], False, 6, True),
     ("pieces of lengths 5, 10, 6 with 3-4-5 slope", Z345, False, 5, True),
     ("open with 3 points flagged open stays open even when it returns to the start", [(0, 0), (4, 0), (0, 0)], False, 3, True),
+    ("short pieces of 0.5 and 1.5 (a piece under one unit): 6 items", [(0, 0), (0.5, 0), (0.5, 1.5), (3.5, 1.5)], False, 6, True),
+    ("a piece of 0.5 holds the middle stations", [(0, 0), (0.5, 0), (0.5, 0.5)], False, 5, False),
+    ("a repeated vertex gives a piece of no length, 4 items", [(0, 0), (4, 0), (4, 0), (4, 3)], False, 4, True),
     ("count 0: no items", L10, False, 0, True),
     ("negative count: no items", L10, False, -2, True),
     ("a path of one point: no items", [(2, 2)], False, 3, True),
     ("a path of repeated points has no length: no items", [(2, 2), (2, 2)], False, 3, True),
 ]:
-    PATH.append((label, 0, [c for p in pts for c in p], closed, 0.0, 0.0, 0.0, 0.0, 0.0, count, align, path_polyline(pts, closed, count, align)))
+    PATH.append((label, 0, [float(c) for p in pts for c in p], closed, 0.0, 0.0, 0.0, 0.0, 0.0, count, align, path_polyline(pts, closed, count, align)))
 for label, cx, cy, r, a0, sweep, count, align in [
     ("quarter arc r 5 from 30 degrees, 4 items aligned", 1, 2, 5, 30, 90, 4, True),
     ("quarter arc translated only", 1, 2, 5, 30, 90, 4, False),
@@ -294,9 +303,9 @@ for label, base, centre, use_axis, ax, bx_, count, fill, hb, bt, rows, rowd, lev
     ("negative angle between items", [3, 1, 0], [1, 1, 0], False, [0, 0, 0], [0, 0, 0], 3, 360, True, -40, 1, 0, 1, 0, True),
     ("3 rows 1.5 apart outward and 2 levels 4 apart", [3, 1, 0], [1, 1, 0], False, [0, 0, 0], [0, 0, 0], 3, 180, False, 0, 3, 1.5, 2, 4, True),
     ("not rotated", [3, 1, 0], [1, 1, 0], False, [0, 0, 0], [0, 0, 0], 4, 360, False, 0, 1, 0, 1, 0, False),
-    ("two-point axis along X", [0, 2, 0], [0, 0, 0], True, [-1, 0, 0], [5, 0, 0], 4, 270, False, 0, 1, 0, 2, 3, True),
-    ("two-point oblique axis (1,1,1)", [1, 0, 0], [0, 0, 0], True, [0, 0, 0], [2, 2, 2], 3, 360, False, 0, 1, 0, 1, 0, True),
-    ("two-point axis with rows and levels", [2, 1, 1], [0, 0, 0], True, [0, 0, 0], [0, 3, 4], 5, 200, False, 0, 2, 0.5, 2, 1.5, True),
+    ("two-point axis parallel to X at y = 1", [0, 3, 0], [0, 0, 0], True, [-1, 1, 0], [5, 1, 0], 4, 270, False, 0, 1, 0, 2, 3, True),
+    ("two-point oblique axis (1,1,1) through (1,0,0)", [3, 0, 0], [0, 0, 0], True, [1, 0, 0], [2, 1, 1], 3, 360, False, 0, 1, 0, 1, 0, True),
+    ("two-point axis with rows and levels, not through the origin", [3, 1, 1], [0, 0, 0], True, [1, -1, 2], [1, 2, 6], 5, 200, False, 0, 2, 0.5, 2, 1.5, True),
     ("one item", [3, 1, 0], [1, 1, 0], False, [0, 0, 0], [0, 0, 0], 1, 90, False, 0, 1, 0, 1, 0, True),
     ("count 0 refused", [3, 1, 0], [1, 1, 0], False, [0, 0, 0], [0, 0, 0], 0, 360, False, 0, 1, 0, 1, 0, True),
     ("rows 0 refused", [3, 1, 0], [1, 1, 0], False, [0, 0, 0], [0, 0, 0], 3, 360, False, 0, 0, 0, 1, 0, True),
@@ -687,6 +696,10 @@ for label, pts, q in [
     ("outside the corner, equally near both ends: the first piece decides", [(0, 0), (10, 0), (10, 10)], (13, -3)),
     ("a zero-length piece", [(0, 0), (0, 0), (4, 0)], (2, 3)),
     ("one point: refused", [(0, 0)], (1, 1)),
+    ("upward piece away from the origin, query to its left", [(2, 3), (2, 13)], (-1, 8)),
+    ("upward piece away from the origin, query to its right", [(2, 3), (2, 13)], (6, 8)),
+    ("downward piece away from the origin, query to its left", [(-4, 9), (-4, -1)], (-9, 4)),
+    ("oblique piece away from the origin", [(5, -2), (11, 6)], (3, 4)),
 ]:
     r = nearest(pts, q)
     NEAR.append((label, pts_flat(pts), q[0], q[1], r is not None, r[0] if r else 0.0, r[1] if r else 0))
@@ -817,6 +830,7 @@ SCENE = [
     ("L", (12, 8), (18, 14)), ("L", (4, 4), (4, 4)),
     ("C", (5, 5), 2), ("C", (14, 12), 3), ("C", (10, 10), 1), ("C", (3, 17), 2),
     ("P", (6, 6)), ("P", (14, 3)), ("P", (0, 0)), ("P", (10, 5)),
+    ("L", (1, 8), (9, 8)), ("C", (1, 5), 2),
 ]
 SEL = []  # (label, kind 0 window / 1 crossing / 2 fence, pts, ids)
 hand = [
@@ -841,6 +855,11 @@ hand = [
     ("fence of one point on a point object", 2, [(6, 6)]),
     ("fence of one point off every point object", 2, [(6, 7)]),
     ("fence over an overlapping collinear piece", 2, [(0, 3), (3, 3), (5, 3)]),
+    ("window on a U shaped polygon: the line across the notch leaves it and is not inside", 0, [(0, 0), (10, 0), (10, 10), (7, 10), (7, 3), (3, 3), (3, 10), (0, 10)]),
+    ("crossing on the U shaped polygon", 1, [(0, 0), (10, 0), (10, 10), (7, 10), (7, 3), (3, 3), (3, 10), (0, 10)]),
+    ("window on a square whose closing side cuts the circle (1,5) r 2", 0, [(0, 0), (10, 0), (10, 10), (0, 10)]),
+    ("window on the same square listed from another corner", 0, [(10, 10), (0, 10), (0, 0), (10, 0)]),
+    ("crossing on a square whose closing side cuts the circle", 1, [(0, 0), (10, 0), (10, 10), (0, 10)]),
 ]
 for label, kind, pts in hand:
     objs = SCENE
@@ -916,6 +935,9 @@ for label, pat, length, scale in [
     ("line of length 5 smaller than the pattern at factor 4: a single dash", [4, -2], 5, 4),
     ("default factor of 1 given explicitly gives the same", [5, -3, 1, -3], 40, 1),
     ("long line with a small factor", [5, -3, 1, -3], 40, 0.125),
+    ("a whole repeat short by 5e-10 of a unit is still counted (tolerance 1e-9 of a repeat)", [4, -2], 16 - 3e-9, 1),
+    ("a whole repeat short by 5e-7 of a repeat is not counted", [4, -2], 16 - 3e-6, 1),
+    ("a whole repeat long by 5e-10 is counted", [4, -2], 16 + 3e-9, 1),
     ("factor 0 is refused", [4, -2], 20, 0),
     ("negative factor is refused", [4, -2], 20, -1),
     ("zero length is refused", [4, -2], 0, 1),
@@ -941,6 +963,8 @@ for label, pat, poly, scale in [
     ("a dash that ends exactly on the corner does not list it twice", [5, -5], [(0, 0), (10, 0), (10, 10)], 1),
     ("factor 0.5 on a three-piece polyline", [4, -2], [(0, 0), (6, 0), (6, 8), (0, 8)], 0.5),
     ("a dot is one point", [3, 0, -2], [(0, 0), (12, 0), (12, 5)], 1),
+    ("a dash that ends 5e-10 past a corner lists the corner", [10.0000000005, -3], [(0, 0), (10, 0), (10, 10)], 1),
+    ("a dash that starts 5e-10 before a corner lists the corner", [5, -4.9999999995, 3, -2], [(0, 0), (10, 0), (10, 10)], 1),
     ("a polyline of one point: nothing", [4, -2], [(0, 0)], 1),
     ("a polyline of no length: nothing", [4, -2], [(1, 1), (1, 1)], 1),
     ("a refused factor: nothing", [4, -2], [(0, 0), (10, 0)], 0),

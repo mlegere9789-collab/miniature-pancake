@@ -77,9 +77,8 @@ D8_EXTRA_TEST(Sq28SplitcadSelectionFenceWindowPolygonCrossingPolygonAndLast) {
   {
     SelectionSession s;
     sq28::Report("last", "an empty drawing has no last object", !s.Last() && s.Selected().empty(), "selected");
-    s.Add(Seg(0, 0, 1, 0));
-    s.Add(Seg(0, 1, 1, 1));
-    s.Add(Seg(0, 2, 1, 2));
+    const int n1 = s.Add(Seg(0, 0, 1, 0)), n2 = s.Add(Seg(0, 1, 1, 1)), n3 = s.Add(Seg(0, 2, 1, 2));
+    sq28::Report("last", "objects are numbered 1, 2, 3 in the order added", n1 == 1 && n2 == 2 && n3 == 3, "wrong numbers");
     sq28::Report("last", "the newest of three is number 3", s.Last() && s.Selected() == std::vector<int>({3}), "wrong set");
     sq28::Report("last", "asking again changes nothing", !s.Last() && s.Selected() == std::vector<int>({3}), "changed");
     s.Add(Seg(0, 3, 1, 3));
@@ -89,6 +88,30 @@ D8_EXTRA_TEST(Sq28SplitcadSelectionFenceWindowPolygonCrossingPolygonAndLast) {
     sq28::Report("last", "remove mode: already out changes nothing", !s.Last() && s.Selected() == std::vector<int>({3}), "changed");
     s.SetRemoveMode(false);
     sq28::Report("last", "Undo goes back one change at a time", s.Undo() && s.Selected() == std::vector<int>({3, 4}) && s.Undo() && s.Selected() == std::vector<int>({3}) && s.Undo() && s.Selected().empty() && !s.Undo(), "wrong history");
+  }
+  // A point object counts as on a fence piece when it lies within the piece's box widened by 1e-12 and its cross product with the piece is within 1e-12 x (1 + length): a point 1e-12 past an end
+  // (the very value end + 1e-12) or 1e-13 off the line of a piece of length 10 is on it, 1e-11 past an end or 1e-10 off the line is not.
+  struct Probe { double x, y; bool on; const char* what; };
+  const std::vector<Probe> probes = {
+      {10 + 1e-12, 0, true, "1e-12 past the right end"}, {10 + 1e-11, 0, false, "1e-11 past the right end"}, {-1e-12, 0, true, "1e-12 before the left end"}, {-1e-11, 0, false, "1e-11 before the left end"},
+      {5, 1e-13, true, "1e-13 above the line of the piece"}, {5, 1e-10, false, "1e-10 above the line of the piece"}, {5, -1e-13, true, "1e-13 below the line of the piece"}};
+  for (const Probe& pr : probes) {
+    SelectionSession s;
+    SelObject pt;
+    pt.kind = SelObject::Point;
+    pt.a = {pr.x, pr.y};
+    s.Add(pt);
+    sq28::Report("fence tolerance (horizontal piece)", pr.what, s.Fence({{0, 0}, {10, 0}}) == pr.on, "wrong");
+  }
+  const std::vector<Probe> vprobes = {{0, 10 + 1e-12, true, "1e-12 past the top"}, {0, 10 + 1e-11, false, "1e-11 past the top"}, {0, -1e-12, true, "1e-12 below the bottom"}, {0, -1e-11, false, "1e-11 below the bottom"},
+                                      {1e-13, 5, true, "1e-13 beside the line"}, {1e-10, 5, false, "1e-10 beside the line"}};
+  for (const Probe& pr : vprobes) {
+    SelectionSession s;
+    SelObject pt;
+    pt.kind = SelObject::Point;
+    pt.a = {pr.x, pr.y};
+    s.Add(pt);
+    sq28::Report("fence tolerance (vertical piece)", pr.what, s.Fence({{0, 0}, {0, 10}}) == pr.on, "wrong");
   }
   // clause: D8-AUTOCAD-SPLIT-0003 5
   // The methods add to the set (an object chosen twice stays once), work in remove mode and end a single-pick selection: a Window polygon around objects 1 and 2 then a Fence across objects 2 and 3 (bent: up x = 3 then along y = 4) gives
