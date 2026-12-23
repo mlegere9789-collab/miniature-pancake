@@ -1,0 +1,214 @@
+[
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the roof has one facet per sloped edge and each facet's plan area equals the level-set integral"
+   },
+   {
+    "id": "c2",
+    "text": "the volume under the roof equals the integral of the plan area above each height"
+   },
+   {
+    "id": "c3",
+    "text": "the true surface area equals the sum of facet plan area times sqrt(1 + slope^2)"
+   },
+   {
+    "id": "c4",
+    "text": "the ridge height equals the greatest height reached over the footprint"
+   },
+   {
+    "id": "c5",
+    "text": "a clockwise or two-point footprint, a mismatching edge list, no sloped edge, a sloped edge with a slope of zero or less, or a negative overhang gives no roof"
+   },
+   {
+    "id": "c6",
+    "text": "a per-edge overhang grows the roof outline by the offset polygon area, tiles it with the facets and leaves the volume over the footprint and the ridge height unchanged"
+   }
+  ],
+  "corpus": "Six convex footprints with per-edge slopes (trapezoid 12 x 5, right triangle 8 x 6, pentagon, rectangle with four different slopes, regular hexagon, kite) built through ConvexRoof; expected facet areas, volume, surface and ridge from the level-set integral (half-plane clipping of the footprint at each height, Simpson's rule), checked in the generator against hand values for a square pyramid, a mono-pitch wedge and a triangle pyramid.",
+  "id": "D8-REVIT-SPLIT-0007",
+  "notes": "P1 splitbim 2026-12-23: table-driven family test (tests/extra/sq28_bimgeom_tests.cpp, data from tools/xo/family_harness/gen_bim_geom.py); statement narrowed to the cases the table pins; the sketching of the footprint, per-edge slopes on non-convex footprints and the footprint picking UI stay outside the claim.",
+  "statement": "A roof over a convex footprint that is not a rectangle (trapezoid, right triangle, pentagon, regular hexagon, kite), or a rectangle whose four edges all carry a different slope, has one facet per sloped edge with the plan area of each facet, a volume under the roof, a true surface area and a ridge height that equal the values found by integrating the roof height over level sets of the footprint; a clockwise or two-point footprint, a mismatching edge list, no sloped edge, or a sloped edge with a slope of zero or less, or a negative overhang gives no roof; a per-edge overhang (0.1 to 0.8) grows the outline to the offset polygon, the facets tile the outline, and the volume over the footprint and the ridge height stay the same.",
+  "test": "extra::Sq28BimGeomRoofFootprintsSlopes",
+  "tolerance": {
+   "class": "NUMERIC",
+   "threshold": "per case: roofs relative 2e-6 on volume, surface, ridge and facet areas; wall areas 1e-7 absolute; openings, ceilings 1e-11; rooms and offsets 1e-9 (column in the table)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the facet count and each facet's plan area for the flag mixture equal the level-set integral"
+   },
+   {
+    "id": "c2",
+    "text": "the volume under the roof for the flag mixture equals the level-set integral"
+   },
+   {
+    "id": "c3",
+    "text": "the true surface area for the flag mixture equals the sum of facet area times sqrt(1 + slope^2)"
+   },
+   {
+    "id": "c4",
+    "text": "the ridge height and its turning with the unflagged edges equals the greatest height over the footprint"
+   }
+  ],
+  "corpus": "Nine flag mixtures on rectangles, a trapezoid, a right triangle and a pentagon built through ConvexRoof; expected values from the level-set integral and the hand values of a mono-pitch wedge (volume 90, ridge 3).",
+  "id": "D8-REVIT-SPLIT-0011",
+  "notes": "P1 splitbim 2026-12-23: table-driven family test (tests/extra/sq28_bimgeom_tests.cpp, data from tools/xo/family_harness/gen_bim_geom.py); statement narrowed to the cases the table pins; the edge picking and the slope-defining toggle UI, and the hip, one-end hip and gable mixtures already pinned by the parent test, stay outside the claim.",
+  "statement": "When only some edges of a convex footprint carry the slope-defining flag, the roof has one facet per flagged edge with the plan area, volume, true surface area and ridge height of the level-set integral, for a single flagged edge (mono pitch), two adjacent flagged edges, a ridge turned along x on a 6 x 10 footprint, and flag mixtures on a trapezoid, a right triangle and a pentagon.",
+  "test": "extra::Sq28BimGeomRoofEdgeFlagMixtures",
+  "tolerance": {
+   "class": "NUMERIC",
+   "threshold": "per case: roofs relative 2e-6 on volume, surface, ridge and facet areas; wall areas 1e-7 absolute; openings, ceilings 1e-11; rooms and offsets 1e-9 (column in the table)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the area of a wall elevation under the roof equals the midpoint sum of eave plus roof height minus base along the wall"
+   },
+   {
+    "id": "c2",
+    "text": "the wall area does not depend on the direction in which the wall is given"
+   }
+  ],
+  "corpus": "Ten walls under six roofs built through ConvexRoof; expected areas by a 400000-sample midpoint sum of eave elevation plus min over edges of slope times distance, minus the base elevation.",
+  "id": "D8-REVIT-SPLIT-0010",
+  "notes": "P1 splitbim 2026-12-23: table-driven family test (tests/extra/sq28_bimgeom_tests.cpp, data from tools/xo/family_harness/gen_bim_geom.py); statement narrowed to the cases the table pins; join cut order between roof and wall solids and non-convex footprints stay outside the claim.",
+  "statement": "The elevation area of a wall whose top follows a roof, for walls under hip, mono-pitch, corner-shed and gable roofs and under trapezoid and pentagon roofs with a different slope per edge, along, across and diagonal to the facets and with a raised base, equals the midpoint sum of the roof height along the wall, and does not depend on the direction in which the wall is given.",
+  "test": "extra::Sq28BimGeomWallTopsUnderRoofFacets",
+  "tolerance": {
+   "class": "NUMERIC",
+   "threshold": "per case: roofs relative 2e-6 on volume, surface, ridge and facet areas; wall areas 1e-7 absolute; openings, ceilings 1e-11; rooms and offsets 1e-9 (column in the table)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the volume removed by a perpendicular cut equals the volume of the closed 3D prism mesh"
+   },
+   {
+    "id": "c2",
+    "text": "the plan area of the cut equals the shoelace area of the projected sketch"
+   },
+   {
+    "id": "c3",
+    "text": "the lower outline is shifted horizontally by the normal thickness times sine of the tilt, with the sign of the slope"
+   }
+  ],
+  "corpus": "Sixteen sketches (4 shapes x slopes 0, -0.4, 0.3, 1.0, thickness 0.2 or 0.35); expected values from explicit 3D vertices: closed triangle-mesh volume, shoelace plan area, vertex displacement.",
+  "id": "D8-REVIT-SPLIT-0020",
+  "notes": "P1 splitbim 2026-12-23: table-driven family test (tests/extra/sq28_bimgeom_tests.cpp, data from tools/xo/family_harness/gen_bim_geom.py); statement narrowed to the cases the table pins; sketching an opening and picking the host face stay outside the claim.",
+  "statement": "A cut perpendicular to a roof, floor or ceiling face for a sketch of area 4, 6, 2.598 or 1.2 (a square, triangle, hexagon and rectangle: shape names are labels of the sketched area) on a flat host, a descending host and rising hosts of slope 0.3 and 1.0 removes the volume of the closed prism built from the explicit 3D vertices, has the plan area of the projected sketch and a horizontal shift of the lower outline of thickness times slope over sqrt(1 + slope^2).",
+  "test": "extra::Sq28BimGeomOpeningPerpendicular",
+  "tolerance": {
+   "class": "NUMERIC",
+   "threshold": "per case: roofs relative 2e-6 on volume, surface, ridge and facet areas; wall areas 1e-7 absolute; openings, ceilings 1e-11; rooms and offsets 1e-9 (column in the table)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the face area of a vertical cut equals the Newell area of the sketch lifted onto the plane"
+   },
+   {
+    "id": "c2",
+    "text": "the removed volume equals the volume of the closed 3D prism mesh with the vertical thickness"
+   },
+   {
+    "id": "c3",
+    "text": "the upper and lower outlines coincide in plan: no shift and the plan area of the sketch"
+   },
+   {
+    "id": "c4",
+    "text": "the volume equals that of the perpendicular cut of the same face outline"
+   }
+  ],
+  "corpus": "Twenty sketches (4 shapes x slopes 0.25, 0.5, 1.0, 1.5, -0.6, thickness 0.15 or 0.3); expected values from explicit 3D vertices (Newell area, closed mesh volume).",
+  "id": "D8-REVIT-SPLIT-0021",
+  "notes": "P1 splitbim 2026-12-23: table-driven family test (tests/extra/sq28_bimgeom_tests.cpp, data from tools/xo/family_harness/gen_bim_geom.py); statement narrowed to the cases the table pins; shaft opening elements and the opening edit UI stay outside the claim.",
+  "statement": "A cut along the vertical direction through a roof or floor of slope 0.25, 0.5, 1.0, 1.5 or -0.6, for a sketch of area 4, 6, 2.598 or 1.2 (a square, triangle, hexagon and rectangle: shape names are labels of the sketched area), has the face area of the lifted sketch, removes the volume of the closed prism built from the explicit 3D vertices with the vertical thickness equal to the normal thickness over the cosine of the tilt, has no shift between the upper and lower outline, and removes the same volume as a perpendicular cut of the same face outline.",
+  "test": "extra::Sq28BimGeomOpeningVertical",
+  "tolerance": {
+   "class": "NUMERIC",
+   "threshold": "per case: roofs relative 2e-6 on volume, surface, ridge and facet areas; wall areas 1e-7 absolute; openings, ceilings 1e-11; rooms and offsets 1e-9 (column in the table)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the surface of a sloped ceiling over a boundary with openings equals the 3D polygon area of the boundary minus that of the openings"
+   },
+   {
+    "id": "c2",
+    "text": "the area does not depend on the winding of the boundary and the openings"
+   }
+  ],
+  "corpus": "Six boundaries with 0 to 3 openings; expected areas from the Newell vector of the 3D polygons on the plane z = 3 + s (x cos phi + y sin phi).",
+  "id": "D8-REVIT-SPLIT-0012",
+  "notes": "P1 splitbim 2026-12-23: table-driven family test (tests/extra/sq28_bimgeom_tests.cpp, data from tools/xo/family_harness/gen_bim_geom.py); statement narrowed to the cases the table pins; sketching the boundary in a ceiling plan and the slope-defining boundary line stay outside the claim.",
+  "statement": "The surface area of a sloped ceiling whose boundary is an L shape, a triangle, a hexagon, a square with three openings or a turned rectangle, with the plane built to rise along a direction turned by 0, 30, 90 or 180 degrees (the direction is a case label: the routine takes only the slope), including a descending slope, or flat, equals the 3D area of the boundary polygon on the sloped plane minus the 3D areas of its openings, whichever way round the boundary and the openings are wound.",
+  "test": "extra::Sq28BimGeomCeilingSurfaceArea",
+  "tolerance": {
+   "class": "NUMERIC",
+   "threshold": "per case: roofs relative 2e-6 on volume, surface, ridge and facet areas; wall areas 1e-7 absolute; openings, ceilings 1e-11; rooms and offsets 1e-9 (column in the table)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the distance from the wall centre line to the room boundary for the four boundary options equals the position of that boundary on the wall axis"
+   },
+   {
+    "id": "c2",
+    "text": "the room area of a 10 x 6 plan whose four walls have different layer stacks equals (W minus the side offsets) times (L minus the end offsets)"
+   }
+  ],
+  "corpus": "Five layer stacks times four boundary options, and six rooms with a different stack on each wall; expected distances from layer positions measured from the outer face of the wall.",
+  "id": "D8-REVIT-SPLIT-0022",
+  "notes": "P1 splitbim 2026-12-23: table-driven family test (tests/extra/sq28_bimgeom_tests.cpp, data from tools/xo/family_harness/gen_bim_geom.py); statement narrowed to the cases the table pins; which bounding elements bound each edge, curved walls and door openings stay outside the claim.",
+  "statement": "For wall stacks with unequal inner and outer finish and a core (five stacks, including one whose inner finish is thicker than the outer one), the distance from the centre line to the room boundary at the wall finish, the wall centre, the core face and the core centre equals the position of that boundary on the axis through the wall, and a 10 x 6 room whose four walls carry different stacks has the area given by those four distances.",
+  "test": "extra::Sq28BimGeomRoomBoundaryLayerStacks",
+  "tolerance": {
+   "class": "NUMERIC",
+   "threshold": "per case: roofs relative 2e-6 on volume, surface, ridge and facet areas; wall areas 1e-7 absolute; openings, ceilings 1e-11; rooms and offsets 1e-9 (column in the table)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a convex polygon moved inward by a different distance on every edge has the corners and area of the intersection of the offset half planes"
+   },
+   {
+    "id": "c2",
+    "text": "negative distances move edges outward and mixed signs are allowed"
+   },
+   {
+    "id": "c3",
+    "text": "the footprint at the outer finish face or the core outer face of walls with different stacks has the area and corners of the outward offset"
+   },
+   {
+    "id": "c4",
+    "text": "a polygon with adjacent parallel edges, a distance list of the wrong length or fewer than three points is refused"
+   }
+  ],
+  "corpus": "Seven unequal offsets of four footprints, two layered-wall outlines and three refusals; expected corners and areas from clipping a large box with the offset half planes.",
+  "id": "D8-REVIT-SPLIT-0029",
+  "notes": "P1 splitbim 2026-12-23: table-driven family test (tests/extra/sq28_bimgeom_tests.cpp, data from tools/xo/family_harness/gen_bim_geom.py); statement narrowed to the cases the table pins; non-convex footprints and which layer the offset is measured from in the wall type dialog stay outside the claim.",
+  "statement": "A convex footprint (trapezoid, pentagon, triangle, rectangle) moved by a different distance on each edge, inward, outward or mixed, has the corners and area of the intersection of the offset half planes; moving a rectangle outward from the wall centre line to the outer finish face or the core outer face of walls with different layer stacks gives the matching outline; a polygon with two adjacent parallel edges, a mismatching distance list or fewer than three points is refused.",
+  "test": "extra::Sq28BimGeomFootprintOffsetUnequal",
+  "tolerance": {
+   "class": "NUMERIC",
+   "threshold": "per case: roofs relative 2e-6 on volume, surface, ridge and facet areas; wall areas 1e-7 absolute; openings, ceilings 1e-11; rooms and offsets 1e-9 (column in the table)"
+  }
+ }
+]
