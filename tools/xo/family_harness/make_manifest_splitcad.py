@@ -50,7 +50,7 @@ def main():
     for rid in sorted(GATE_SRC):
         shutil.copyfile(os.path.join(src, GATE_SRC[rid] + ".json"), os.path.join(out_dir, rid + ".json"))
         rows.append({"id": rid, "tests": ["extra::" + TESTS[rid]], "clauses": [{"id": str(i + 1), "text": c} for i, c in enumerate(CLAUSES[rid])],
-                     "gate_files": ["parity/qc/w0_p1_splitcad_gate/" + rid + ".json"], "own_mutants": 0, "own_killed": 0, "split_rows": ["D8-AUTOCAD-SPLITB-" + SPLITB[rid]]})
+                     "gate_files": ["parity/qc/w0_p1_splitcad_gate/" + rid + ".json"], "own_mutants": 0, "own_killed": 0})
     man = {"batch_id": "p1-splitcad", "branch": "w0-p1-splitcad", "split_rows": ["D8-AUTOCAD-SPLITB-" + v for v in sorted(SPLITB.values())], "legacy": False, "rows": rows}
     with open(os.path.join(ROOT, "tools", "xo", "batch_splitcad.json"), "w") as f:
         json.dump(man, f, indent=1)

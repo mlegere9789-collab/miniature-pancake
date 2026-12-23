@@ -44,10 +44,7 @@
     "parity/qc/w0_p1_splitcad_gate/D8-AUTOCAD-SPLIT-0003.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-3607"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-SPLIT-0023",
@@ -68,10 +65,7 @@
     "parity/qc/w0_p1_splitcad_gate/D8-AUTOCAD-SPLIT-0023.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-3608"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-SPLIT-0026",
@@ -104,10 +98,7 @@
     "parity/qc/w0_p1_splitcad_gate/D8-AUTOCAD-SPLIT-0026.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-3601"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-SPLIT-0027",
@@ -132,10 +123,7 @@
     "parity/qc/w0_p1_splitcad_gate/D8-AUTOCAD-SPLIT-0027.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-3602"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-SPLIT-0039",
@@ -160,10 +148,7 @@
     "parity/qc/w0_p1_splitcad_gate/D8-AUTOCAD-SPLIT-0039.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-3603"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-SPLIT-0045",
@@ -188,10 +173,7 @@
     "parity/qc/w0_p1_splitcad_gate/D8-AUTOCAD-SPLIT-0045.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-3606"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-SPLIT-0047",
@@ -220,10 +202,7 @@
     "parity/qc/w0_p1_splitcad_gate/D8-AUTOCAD-SPLIT-0047.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-3604"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-SPLIT-0048",
@@ -248,10 +227,7 @@
     "parity/qc/w0_p1_splitcad_gate/D8-AUTOCAD-SPLIT-0048.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-3605"
-   ]
+   "own_killed": 0
   }
  ]
 }
