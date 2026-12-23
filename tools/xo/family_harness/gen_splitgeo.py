@@ -194,22 +194,25 @@ def rotation_between(f0, fi):
 BOX = [(2.0, 1.0, 0.0), (3.0, 1.0, 0.0), (3.0, 2.0, 0.0), (2.0, 2.0, 0.0), (2.0, 1.0, 1.0), (3.0, 1.0, 1.0), (3.0, 2.0, 1.0), (2.0, 2.0, 1.0)]
 
 
-def station_data(path_pos, path_tan, total, count, orient):
+def station_data(path_pos, path_tan, total, count, orient, up=(0.0, 0.0, 1.0)):
     stations = [total * k / (count - 1) for k in range(count)]
     o0 = path_pos(stations[0])
-    f0 = frame(path_tan(stations[0]))
+    f0 = frame(path_tan(stations[0]), up)
     copies = []
+    frames = []
     for k, s in enumerate(stations):
         oi = path_pos(s)
+        fk = frame(path_tan(s), up)
+        frames += [oi, fk[0], fk[1], fk[2]]
         if k == 0:
             copies.append([tuple(v) for v in BOX])
         elif orient:
-            fi = frame(path_tan(s))
+            fi = fk
             R = rotation_between(f0, fi)
             copies.append([add(oi, mat_vec(R, sub(v, o0))) for v in BOX])
         else:
             copies.append([add(v, sub(oi, o0)) for v in BOX])
-    return stations, copies
+    return stations, copies, frames
 
 
 def polyline_fns(pts):
@@ -247,34 +250,43 @@ def arc_fns(r, a0, a1):
     return pos, tan, total
 
 
+UP = (0.0, 0.0, 1.0)
+
+
 def emit_copyalong():
     cases = []
     poly_a = [(0, 0, 0), (7, 0, 0), (7, 5, 0), (7, 5, 6)]  # an L in the plane, then straight up: segments of length 7, 5, 6
     pos, tan, total, cum = polyline_fns(poly_a)
-    cases.append(("polyline_oriented_6", 0, poly_a, 0.0, 0.0, 0.0, 6, True, total, cum, pos, tan))
-    cases.append(("polyline_translated_6", 0, poly_a, 0.0, 0.0, 0.0, 6, False, total, cum, pos, tan))
+    cases.append(("polyline_oriented_6", 0, poly_a, 0.0, 0.0, 0.0, 6, True, total, cum, pos, tan, UP))
+    cases.append(("polyline_translated_6", 0, poly_a, 0.0, 0.0, 0.0, 6, False, total, cum, pos, tan, UP))
     line3 = [(2, 1, 0), (8, 9, 0)]
     pos, tan, total, cum = polyline_fns(line3)
-    cases.append(("line_oriented_5_is_translation", 0, line3, 0.0, 0.0, 0.0, 5, True, total, cum, pos, tan))
+    cases.append(("line_oriented_5_is_translation", 0, line3, 0.0, 0.0, 0.0, 5, True, total, cum, pos, tan, UP))
     vert = [(0, 0, 0), (0, 0, 9)]
     pos, tan, total, cum = polyline_fns(vert)
-    cases.append(("vertical_path_oriented_4", 0, vert, 0.0, 0.0, 0.0, 4, True, total, cum, pos, tan))
+    cases.append(("vertical_path_oriented_4", 0, vert, 0.0, 0.0, 0.0, 4, True, total, cum, pos, tan, UP))
+    ybend = [(0, 0, 0), (0, 8, 0), (0, 8, 9)]  # first leg along y = the chosen up direction, second leg along z
+    pos, tan, total, cum = polyline_fns(ybend)
+    cases.append(("custom_up_along_y_then_z", 0, ybend, 0.0, 0.0, 0.0, 5, True, total, cum, pos, tan, (0.0, 1.0, 0.0)))
+    slant = [(0, 0, 0), (0, 3, 4)]  # up chosen parallel to the slanted path: the fallback normal needs normalising
+    pos, tan, total, cum = polyline_fns(slant)
+    cases.append(("slanted_path_with_parallel_up", 0, slant, 0.0, 0.0, 0.0, 3, True, total, cum, pos, tan, (0.0, 0.6, 0.8)))
     for name, r, a0, a1, cnt, orient in [("arc_quarter_oriented_7", 5.0, 0.0, math.pi / 2, 7, True),
                                           ("arc_quarter_translated_7", 5.0, 0.0, math.pi / 2, 7, False),
                                           ("arc_three_quarter_oriented_4", 3.0, 0.0, 1.5 * math.pi, 4, True),
                                           ("arc_half_two_copies", 4.0, 0.0, math.pi, 2, True)]:
         pos, tan, total = arc_fns(r, a0, a1)
-        cases.append((name, 1, [], r, a0, a1, cnt, orient, total, [], pos, tan))
+        cases.append((name, 1, [], r, a0, a1, cnt, orient, total, [], pos, tan, UP))
     out = ["const CopyAlongCase kCopyAlongCases[] = {"]
-    for name, kind, pts, r, a0, a1, cnt, orient, total, cum, pos, tan in cases:
-        stations, copies = station_data(pos, tan, total, cnt, orient)
+    for name, kind, pts, r, a0, a1, cnt, orient, total, cum, pos, tan, up in cases:
+        stations, copies, frames = station_data(pos, tan, total, cnt, orient, up)
         if kind == 0:
             for s in stations[1:-1]:
                 for c in cum[1:-1]:
                     assert abs(s - c) > 1e-3, (name, s, c)
         flat = [v for c in copies for v in c]
-        out.append("  {\"%s\", %d, %s, %s, %s, %s, %d, %s, %s,\n   %s}," % (
-            name, kind, arr(pts), fmt(r), fmt(a0), fmt(a1), cnt, "true" if orient else "false", fmt(total), arr(flat)))
+        out.append("  {\"%s\", %d, %s, %s, %s, %s, %d, %s, %s,\n   %s,\n   %s,\n   %s}," % (
+            name, kind, arr(pts), fmt(r), fmt(a0), fmt(a1), cnt, "true" if orient else "false", fmt(total), arr(flat), vec(up), arr(frames)))
     out.append("};")
     return "\n".join(out)
 
@@ -623,7 +635,7 @@ def build():
                  "  std::vector<double> knots;  // full clamped vector, n + degree + 2 values\n  std::vector<V3> control_points;\n  std::vector<double> sample_t;\n  std::vector<V3> sample_points;\n};\n")
     parts.append(emit_interp())
     parts.append("\nstruct CopyAlongCase {\n  const char* name;\n  int kind;  // 0 polyline through `points`, 1 circular arc about the origin\n  std::vector<V3> points;\n  double radius, a0, a1;\n"
-                 "  int count;\n  bool orient;\n  double total_length;\n  std::vector<V3> corners;  // count * 8 expected box corners, copy after copy\n};\n")
+                 "  int count;\n  bool orient;\n  double total_length;\n  std::vector<V3> corners;  // count * 8 expected box corners, copy after copy\n  V3 up;\n  std::vector<V3> frames;  // per station: origin, tangent, normal, binormal\n};\n")
     parts.append(emit_copyalong())
     for fn in SECTIONS:
         parts.append(fn())

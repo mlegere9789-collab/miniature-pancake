@@ -169,6 +169,7 @@ double SetDistance(const std::vector<Point3d>& a, const std::vector<Point3d>& b)
 
 // clause: D8-SKETCHUP-SPLIT-0014 c1 count copies, the first one the body itself
 // clause: D8-SKETCHUP-SPLIT-0014 c2 copy k lands where the oracle puts it for equal arc-length stations on a bent or curved path (translated or turned with the path frame)
+// clause: D8-SKETCHUP-SPLIT-0014 c4 the frame at each station is the unit tangent, the unit normal up x tangent (world z, then world y when up is parallel to the path) and their cross product
 // clause: D8-SKETCHUP-SPLIT-0014 c3 a count below two is refused, count two gives both ends of the path
 D8_EXTRA_TEST(Sq28SplitGeoCopyAlongBentAndCurvedPathsPutCopiesAtEqualArcLengthStationsInThePathFrame) {
   const Brep body = Brep::BoxWelded(2, 1, 0, 3, 2, 1);
@@ -178,7 +179,7 @@ D8_EXTRA_TEST(Sq28SplitGeoCopyAlongBentAndCurvedPathsPutCopiesAtEqualArcLengthSt
     std::vector<Brep> copies;
     bool threw = false;
     try {
-      copies = dino8::kernel::ArrayBrepAlongCurve(body, path, c.count, c.orient);
+      copies = dino8::kernel::ArrayBrepAlongCurve(body, path, c.count, c.orient, dino8::kernel::Vector3d(c.up.v[0], c.up.v[1], c.up.v[2]));
     } catch (const std::exception&) {
       threw = true;
     }
@@ -193,7 +194,18 @@ D8_EXTRA_TEST(Sq28SplitGeoCopyAlongBentAndCurvedPathsPutCopiesAtEqualArcLengthSt
       worst = std::max(worst, SetDistance(got, want));
       if (k == 0) d8test::Check(SetDistance(got, Corners(body)) < 1e-12, (tag + "copy 0 is the body itself").c_str());
     }
-    d8test::Check(worst < 1e-6, Msg(tag + "every copy corner is where the oracle puts it", worst).c_str());
+    d8test::Check(worst < 1e-7, Msg(tag + "every copy corner is where the oracle puts it", worst).c_str());
+    // c4: the frame the copies are carried by, at each station (origin, unit tangent, unit normal up x tangent or its fallback, binormal tangent x normal)
+    const std::vector<double> params = path.DivideByCount(c.count - 1, 1e-9);
+    const dino8::kernel::Vector3d up(c.up.v[0], c.up.v[1], c.up.v[2]);
+    double wf = 0.0;
+    for (int k = 0; k < c.count && static_cast<int>(params.size()) == c.count; ++k) {
+      const dino8::kernel::CurveArrayFrame f = dino8::kernel::ArrayFrameOnCurve(path, params[static_cast<size_t>(k)], up);
+      const auto at = [&](int i) { return c.frames[static_cast<size_t>(k * 4 + i)]; };
+      wf = std::max({wf, f.origin.DistanceTo(P3(at(0))), (f.tangent - dino8::kernel::Vector3d(at(1).v[0], at(1).v[1], at(1).v[2])).Length(),
+                     (f.normal - dino8::kernel::Vector3d(at(2).v[0], at(2).v[1], at(2).v[2])).Length(), (f.binormal - dino8::kernel::Vector3d(at(3).v[0], at(3).v[1], at(3).v[2])).Length()});
+    }
+    d8test::Check(wf < 1e-7, Msg(tag + "frames at the stations equal the oracle's orthonormal frames", wf).c_str());
   }
   const NurbsCurve line = NurbsCurve::FromControlPoints({Point3d(0, 0, 0), Point3d(10, 0, 0)}, 1);
   for (const int bad : {1, 0, -3}) {
