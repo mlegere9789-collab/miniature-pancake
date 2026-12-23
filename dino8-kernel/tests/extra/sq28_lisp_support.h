@@ -21,7 +21,7 @@
 namespace sq28 {
 
 // kind: X evaluate only (must not raise) | I integer | R real within tol | S string | N nil | T the symbol T | P printed form (prin1 text) | V list of reals within tol |
-//       E the evaluation raises an error | U set the user coordinate system: want = "ox oy oz xx xy xz yx yy yz"
+//       E the evaluation raises an error | C the text printed since the previous C is empty (want "0") or not ("1") | U set the user coordinate system: want = "ox oy oz xx xy xz yx yy yz"
 struct Case {
   const char* clause;
   char kind;
@@ -38,6 +38,11 @@ struct Row {
 using dino8::lisp::Interp;
 using dino8::lisp::LispError;
 using dino8::lisp::Value;
+
+inline std::string& Printed() {
+  static std::string text;
+  return text;
+}
 
 inline std::vector<double> Numbers(const char* text) {
   std::vector<double> out;
@@ -62,6 +67,12 @@ inline void RunCase(Interp& in, const Row& row, const Case& c) {
       oo = o; xx = x; yy = y;
       return true;
     };
+    return;
+  }
+  if (c.kind == 'C') {
+    const bool printed = !Printed().empty();
+    Verdict(printed == (c.want[0] == '1'), row, c, printed ? "text was printed" : "nothing was printed");
+    Printed().clear();
     return;
   }
   bool threw = false;
@@ -96,6 +107,8 @@ inline void RunCase(Interp& in, const Row& row, const Case& c) {
 
 // Every case of one clause of the row, in table order (the cases of one row share one interpreter, so a setup case of an earlier clause is visible to later ones).
 inline void RunClause(Interp& in, const Row& row, const char* clause) {
+  Printed().clear();
+  in.host.print = [](const std::string& text) { Printed() += text; };
   std::size_t ran = 0;
   for (std::size_t k = 0; k < row.count; ++k) {
     if (std::strcmp(row.cases[k].clause, clause) != 0) continue;

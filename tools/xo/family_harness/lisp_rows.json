@@ -1,6 +1,6 @@
 [
  {
-  "cases": 252,
+  "cases": 258,
   "clauses": [
    {
     "id": "c1",
@@ -27,7 +27,7 @@
     "text": "too few and too many arguments are refused for the one-, two- and optional-argument functions of the row"
    }
   ],
-  "corpus": "252 table cases in all (setup statements included). Content: angles from -2 to 7 radians for sin and cos, y/x pairs in all four quadrants and on the axes for the two-argument atan, exp, log, sqrt and expt over small grids, integer division and remainder with all four sign pairs, shifts and bit patterns for lsh, logand and logior, and the eight symmetric boole codes (0, 1, 6, 7, 8, 9, 14, 15) on three operand pairs, each compared with Python math and integer operations",
+  "corpus": "258 table cases in all (setup statements included). Content: angles from -2 to 7 radians for sin and cos, y/x pairs in all four quadrants and on the axes for the two-argument atan, exp, log, sqrt and expt over small grids, integer division and remainder with all four sign pairs, shifts and bit patterns for lsh, logand and logior, and the eight symmetric boole codes (0, 1, 6, 7, 8, 9, 14, 15) on three operand pairs, each compared with Python math and integer operations",
   "id": "D8-AUTOCAD-LISP-0016",
   "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the numeric and bitwise functions listed, not to every function of the vendor reference; boole is claimed only for the function codes whose truth table is symmetric in the two arguments (0, 1, 6, 7, 8, 9, 14, 15), the non-symmetric codes (2, 4, 11, 13 and the like) are not claimed. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime evaluates the numeric functions sin, cos, atan (one and two arguments, radians), exp, log, sqrt, expt, abs, fix (a real again outside the 32-bit integer range), float, rem, gcd, min, max, 1+ and 1-, integer and real arithmetic with the integer or real type of the result, and the bitwise functions lsh, logand, logior, ~ and boole (only the function codes 0, 1, 6, 7, 8, 9, 14 and 15, whose truth table does not depend on the order of the two integers), giving the values of the real-number and integer definitions, and refuses a division by zero and a non-number argument.",
@@ -38,7 +38,7 @@
   }
  },
  {
-  "cases": 320,
+  "cases": 338,
   "clauses": [
    {
     "id": "c1",
@@ -69,7 +69,7 @@
     "text": "too few and too many arguments are refused for each function of the row"
    }
   ],
-  "corpus": "320 table cases in all (setup statements included). Content: rtos over five notations and precisions 0 to 4, distof of the printed texts, angtos over five notations at angles from 0 to 359 degrees, angtof of the printed texts, cvunit over length, angle and mass pairs, and trans of eight points through a tilted user coordinate system with origin (3, -2, 5), checked against printf-style formatting, the unit definitions and a rotation matrix",
+  "corpus": "338 table cases in all (setup statements included). Content: rtos over five notations and precisions 0 to 4, distof of the printed texts, angtos over five notations at angles from 0 to 359 degrees, angtof of the printed texts, cvunit over length, angle and mass pairs, and trans of eight points through a tilted user coordinate system with origin (3, -2, 5), checked against printf-style formatting, the unit definitions and a rotation matrix",
   "id": "D8-AUTOCAD-LISP-0017",
   "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the conversions and notations listed, not to every unit of the vendor unit file or to the display coordinate system. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime converts a real to text with rtos in the scientific, decimal, engineering, architectural and fractional notations at a stated precision, converts text back to a real with distof, converts an angle in radians to text with angtos in degrees, degrees-minutes-seconds, grads, radians and surveyor's bearings and back with angtof, converts lengths, angles and masses with cvunit using the exact definitions of the units, and translates a point between the world and a user coordinate system with trans, all equal to the values of the number-printing and geometry definitions.",
@@ -114,7 +114,7 @@
   }
  },
  {
-  "cases": 291,
+  "cases": 295,
   "clauses": [
    {
     "id": "c1",
@@ -145,7 +145,7 @@
     "text": "eq and equal refuse too few and too many arguments"
    }
   ],
-  "corpus": "291 table cases in all (setup statements included). Content: the six comparisons over pairs of seven numbers, chains, string pairs under all six comparisons, and/or/cond value and order cases, eq and equal cases, loop counts, and the eight symmetric boole codes (0, 1, 6, 7, 8, 9, 14, 15) on three operand pairs, with expected values from Python comparison operators and a truth-table model",
+  "corpus": "295 table cases in all (setup statements included). Content: the six comparisons over pairs of seven numbers, chains, string pairs under all six comparisons, and/or/cond value and order cases, eq and equal cases, loop counts, and the eight symmetric boole codes (0, 1, 6, 7, 8, 9, 14, 15) on three operand pairs, with expected values from Python comparison operators and a truth-table model",
   "id": "D8-AUTOCAD-LISP-0062",
   "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the comparison, logical, loop and boole behaviours listed; boole is claimed only for the function codes whose truth table is symmetric in the two arguments (0, 1, 6, 7, 8, 9, 14, 15), the non-symmetric codes (2, 4, 11, 13 and the like) are not claimed. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime gives the truth values of =, /=, <, <=, > and >= on numbers (integers and reals mixed, chains of more than two for the order tests and =) and on strings (character-code order), the values and the left-to-right short-circuit order of and, or and cond, the identity test eq and the fuzzy test equal, the else-less if, and the counts of repeat and while, and boole by the truth-table codes 0, 1, 6, 7, 8, 9, 14 and 15 (the non-symmetric codes are not claimed), as the language definition states.",
@@ -250,7 +250,7 @@
   }
  },
  {
-  "cases": 98,
+  "cases": 102,
   "clauses": [
    {
     "id": "c1",
@@ -273,9 +273,9 @@
     "text": "apply, eval, defun-q-list-ref and defun-q-list-set refuse too few and too many arguments"
    }
   ],
-  "corpus": "98 table cases in all (setup statements included). Content: generated apply calls over + * max min, defun-and-apply pairs over Python polynomials, eval of built forms, mapcar over lambdas, progn sequences, factorial and Fibonacci tables from Python, and the defun-q list functions on one definition",
+  "corpus": "102 table cases in all (setup statements included). Content: generated apply calls over + * max min, defun-and-apply pairs over Python polynomials, eval of built forms, mapcar over lambdas, progn sequences, factorial and Fibonacci tables from Python, and the defun-q list functions on one definition",
   "id": "D8-AUTOCAD-LISP-0066",
-  "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to results and values of the listed functions, not to the text printed by trace. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
+  "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to results and values of the listed functions, not to the wording of the text printed by trace (only that a traced call prints something and an untraced call prints nothing). The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime defines functions with defun (the name is the value), applies a function to an argument list with apply, builds anonymous functions with lambda, evaluates a built form with eval, evaluates a sequence with progn (the value of the last form), keeps the argument list and body of defun-q functions readable with defun-q-list-ref and replaceable with defun-q-list-set, and answers trace and untrace with the function name, with the results of the language definition.",
   "test": "extra::FamLispRow0066",
   "tolerance": {
@@ -356,7 +356,7 @@
   }
  },
  {
-  "cases": 99,
+  "cases": 104,
   "clauses": [
    {
     "id": "c1",
@@ -379,7 +379,7 @@
     "text": "the list and conversion functions of the row refuse too few and too many arguments"
    }
   ],
-  "corpus": "99 table cases in all (setup statements included). Sixty expression trees generated from a fixed seed (integer, list and string kinds, depth up to 3, over +, -, *, /, car, cdr, nth, length, reverse, append, cons, mapcar, apply, strcat, strlen, substr, itoa and atoi) plus hand cases of the special forms; expected values from a Python evaluator of the same trees",
+  "corpus": "104 table cases in all (setup statements included). Sixty expression trees generated from a fixed seed (integer, list and string kinds, depth up to 3, over +, -, *, /, car, cdr, nth, length, reverse, append, cons, mapcar, apply, strcat, strlen, substr, itoa and atoi) plus hand cases of the special forms; expected values from a Python evaluator of the same trees",
   "id": "D8-AUTOCAD-LISP-0001",
   "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the forms and functions listed, with no claim on the full vendor function set. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime evaluates numbers, strings, symbols and lists, the special forms and control structures setq, if, cond, progn, while, repeat, foreach, lambda and defun, and the list, arithmetic, string and number-conversion functions car, cdr, cons, length, nth, reverse, append, mapcar, apply, +, -, *, /, strcat, strlen, substr, itoa and atoi, so that 60 generated typed expressions give the values of a small evaluator written in Python.",

@@ -125,6 +125,7 @@ class Builder:
         t = 1e-12 * max([1.0] + [abs(v) for v in xs]) if tol is None else tol
         self.add("V", expr, " ".join(real_text(v) for v in xs), t)
     def E(self, expr): self.add("E", expr)
+    def C(self, nonempty): self.add("C", "(the text printed by the previous expressions)", "1" if nonempty else "0")
     def U(self, o, x, y): self.add("U", "(set the user coordinate system)", " ".join(real_text(v) for v in list(o) + list(x) + list(y)))
     def B(self, expr, flag):  # T or nil
         (self.T if flag else self.N)(expr)
@@ -367,6 +368,12 @@ def build():
     for x, e in [(2.0, 0.5), (2.0, 3.0), (9.0, 0.5), (2.5, 2.0), (10.0, -2.0), (7.0, 0.0)]:
         b.R("(expt %s %s)" % (repr(x), repr(e)), x ** e)
     b.R("(expt 2 -1)", 2.0 ** -1)
+    b.R("(expt 2.0 3)", 8.0)
+    b.R("(expt 2 3.0)", 8.0)
+    b.I("(expt 2 3)", 8)
+    b.I("(expt 3 0)", 1)
+    b.E("(log 0)")
+    b.E("(log -1.5)")
     b.R("pi", math.pi)
     b.at("c2")
     for x, y in [(7, 2), (-7, 2), (7, -2), (-7, -2), (100, 7), (5, 5), (3, 8), (0, 4)]:
@@ -475,6 +482,13 @@ def build():
             txt = rtos_model(v, mode, p)
             b.R("(distof %s %d)" % (lisp_str(txt), mode), parse_length_model(txt), 1e-9)
     b.R("(distof \"12.5\")", 12.5, 1e-9)
+    b.R("(distof \"123456789012345\" 5)", 123456789012345.0, 1e-3)
+    b.R("(distof \"1 1/123456789012345\" 5)", 1.0 + 1.0 / 123456789012345.0, 1e-9)
+    b.N("(distof \"1 1/1234567890123456\" 5)")
+    b.N("(distof \"1234567890123456/3\" 5)")
+    b.R("(distof \"6 1/2\" 4)", 6.5, 1e-9)
+    b.R("(distof \"5.5\" 3)", 5.5, 1e-9)
+    b.R("(distof \"7\" 4)", 7.0, 1e-9)
     for bad in [".", "-", "+", "-.", "e5"]:
         b.N("(distof %s 2)" % lisp_str(bad))
     for mode in (1, 3, 4, 5):
@@ -509,6 +523,10 @@ def build():
     b.R("(angtof \"n 45d e\" 4)", math.radians(45.0), 1e-9)
     b.R("(angtof \"90\")", math.radians(90.0), 1e-9)
     b.R("(angtof \"90\" nil)", math.radians(90.0), 1e-9)
+    for bad in ["d30'", "45d'", "45d30'x", "", "45d30'15", "45dd"]:
+        b.N("(angtof %s 1)" % lisp_str(bad))
+    for bad in ["N 95d E", "N -5d E", "N 45d", "X 45d E", "N 45d X"]:
+        b.N("(angtof %s 4)" % lisp_str(bad))
     b.E("(angtof \"1\" 5)")
     b.E("(angtof \"1\" -1)")
     b.R("(angtof \"45\" 1)", math.radians(45.0), 1e-9)
@@ -698,6 +716,10 @@ def build():
     b.N("(equal '(1 2 3) '(1 2))")
     b.N("(equal '(1 . 2) '(1 2))")
     b.T("(equal '(1 . 2) '(1 . 2))")
+    b.N("(equal 1 \"a\")")
+    b.N("(equal \"a\" 1)")
+    b.N("(equal 1 'a)")
+    b.N("(equal 'a 1)")
     b.N("(equal '(1) 5)")
     b.N("(equal 5 '(1))")
     b.N("(eq '(1) 5)")
@@ -953,7 +975,7 @@ def build():
                ("c2", "apply with a built-in function and a generated argument list gives the value of calling it, and a lambda can be applied, passed to mapcar, and called in a head position"),
                ("c3", "eval evaluates a built form and a quoted symbol, and progn gives the value of its last form after running the others in order"),
                ("c4", "defun-q-list-ref returns the list (parameters body...) of a defun-q function, defun-q-list-set installs a function from such a list, and trace and untrace return the function name")],
-              "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to results and values of the listed functions, not to the text printed by trace. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.")
+              "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to results and values of the listed functions, not to the wording of the text printed by trace (only that a traced call prints something and an untraced call prints nothing). The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.")
     b.at("c1")
     b.P("(defun sq (x) (* x x))", Sym("SQ"))
     for v in [0, 3, -4, 12, 100]:
@@ -1016,7 +1038,11 @@ def build():
     b.I("(dq2 4)", 10)
     b.N("b")
     b.P("(trace sq)", Sym("SQ"))
+    b.X("(sq 3)")
+    b.C(True)
     b.P("(untrace sq)", Sym("SQ"))
+    b.X("(sq 3)")
+    b.C(False)
 
     # ------------------------------------------------------------ 0072 string functions
     b = R.row("0072", "FamLispRow0072",
@@ -1318,6 +1344,11 @@ def build():
     b.P("(foreach z '(1 2 3) z)", 3)
     b.I("((lambda (a b) (+ a (* 2 b))) 3 4)", 11)
     b.P("(setq pr (cons 'k 5))", Dot(Sym("K"), 5))
+    b.I("(+ 1 2) ", 3)
+    b.I("(+ 1 2) ; trailing comment", 3)
+    b.I("(+ 1 2);", 3)
+    b.I("(+ 1 2) ;| block |; ", 3)
+    b.I("  \n (+ 1 2)\n\n", 3)
     b.E("(nth -1 '(1 2 3))")
     b.E("(nth 1.0 '(1 2 3))")
     b.N("(nth 3 '(1 2 3))")
