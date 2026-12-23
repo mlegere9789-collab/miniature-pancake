@@ -384,7 +384,7 @@ AREA = []  # (label, outer, islands, ok, area, per, cx, cy)
 for label, outer, islands in [
     ("right triangle legs 6 and 8", [(0, 0), (6, 0), (0, 8)], []),
     ("the same triangle clockwise", [(0, 8), (6, 0), (0, 0)], []),
-    ("L shape of area 18", [(0, 0), (6, 0), (6, 3), (3, 3), (3, 6), (0, 6)], []),
+    ("L shape of area 27", [(0, 0), (6, 0), (6, 3), (3, 3), (3, 6), (0, 6)], []),
     ("rectangle 7 x 3 far from the origin", [(1000, -2000), (1007, -2000), (1007, -1997), (1000, -1997)], []),
     ("concave arrow", [(0, 0), (4, 2), (8, 0), (4, 8)], []),
     ("pentagon with fractional vertices", [(0.5, 0.25), (3.75, 0.5), (4.5, 2.125), (2.0, 3.5), (-0.5, 2.0)], []),
@@ -534,7 +534,7 @@ MASS = []  # (label, [loops], ok, values17, tol)
 rect = [(0, 0), (10, 0), (10, 5), (0, 5)]
 for label, outer, islands, exact, tol in [
     ("triangle 6 x 8 with its principal moments", straight([(0, 0), (6, 0), (0, 8)]), [], True, 1e-10),
-    ("L shape of area 18", straight([(0, 0), (6, 0), (6, 3), (3, 3), (3, 6), (0, 6)]), [], True, 1e-10),
+    ("L shape of area 27", straight([(0, 0), (6, 0), (6, 3), (3, 3), (3, 6), (0, 6)]), [], True, 1e-10),
     ("rectangle 10 x 5 turned by 30 degrees: product of inertia, same principal moments", straight(rot(rect, 30)), [], True, 1e-10),
     ("rectangle 10 x 5 turned by 30 degrees, centre moved to (100,-40)", straight(rot(rect, 30, 100, -40)), [], True, 1e-9),
     ("concave arrow", straight([(0, 0), (4, 2), (8, 0), (4, 8)]), [], True, 1e-10),
