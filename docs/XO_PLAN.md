@@ -202,3 +202,32 @@ You get a message only when a batch is integrated, something fails, a kill crite
 **Storage.** This plan is saved in four places: the PDF in this chat; `/tmp/claude-0/s/182825443961/scratchpad/XO_PLAN.md` and `XO_PLAN.pdf`; a section at the top of `COORD_STATE.md`, the log I read first after any context loss; and `docs/XO_PLAN.md` on the repo branch `w0-xo-plan` (a branch that triggers no CI, and that I will include in the next integration to the PR branch so that it ships with the repository). The session has no separate persistent memory store, so `COORD_STATE.md` plus the repo copy are the permanent record.
 
 **What happens next.** Phase 0 starts when you read this. I start it unless you tell me to change something. You asked not to be asked for permission, so I will not wait for one. Items P0-1 to P0-5 start first.
+
+\newpage
+
+# Addendum v2 (23 Dec 2026): speed and usage efficiency, ordered by the owner
+
+Measured on the first 37 production rows (integration p1-wave-a): about 65,000 tokens per credited row, about 55% of it reviewer rounds and rework, and about 12 coordinator turns per batch. Lane yield varied from 25 rows (DXF family) to 0 of 140 (node and scene rows). Rules R1 to R30 stay in force. R11 (every batch independently reviewed) is **not** relaxed: v2 makes the review cheaper and automatic, not optional.
+
+## Levers, each with the number it must move
+
+| Id | Change | Expected effect |
+|---|---|---|
+| V1 | **Lane pipelines as workflows.** One workflow per lane runs author, independent reviewer, fixer and re-reviewer automatically (two rounds maximum). I am woken only when a lane finishes or fails. | coordinator turns per batch from about 12 to 3 |
+| V2 | **Exhaustive mutation in claimed code.** mutgate2 is 11 to 200 times faster, so authors gate every mutant of every claimed function (no sampling), and the gate scope is built from a claim map (function names to line ranges) that the author lists in the manifest. | removes the failure the reviewers found most (survivors in claimed code, gate-scope gaps); reviewer mutant work drops |
+| V3 | **Reviewer scope narrowed.** The reviewer no longer hunts for extra mutants. It checks statement against test, re-derives expected values independently, checks oracle circularity, and confirms the claim map. | reviewer cost from about 200k to about 100k tokens per batch |
+| V4 | **Author brief carries the rejection catalogue** (every reason a reviewer rejected a batch so far) as a checklist the author must tick in the report. | first-pass rejections down |
+| V5 | **Persistent lane worktrees and build directories** (S/w/lane1..3, S/b/lane1..3). Authors switch branches in a warm tree instead of cold-building for 25 minutes. | removes about 25 minutes of wall-clock per batch |
+| V6 | **Yield-first queue.** Lanes are chosen from measured yield, not statement text: implementation exists or is small, an independent oracle exists, no vendor-output demand. Lanes that fail STEP 1 are closed and their cause written down (node/scene 0/140, kernel-geometry 1/43 are already closed). | fewer wasted lanes |
+| V7 | **Implementation lanes.** Rows whose feature does not exist yet but has a clear public specification are built (small functions first: about 70 AutoLISP functions, about 12 mesh operators), each with an independent oracle. This is real parity work, not only testing. | rows that cannot be credited by testing become creditable |
+| V8 | **Compact reports.** Lane agents return a structured result (at most 25 lines); long evidence stays in files. | coordinator context growth per batch cut by about 70% |
+| V9 | **Fewer wakes.** The supervisor exits only on failure, a delivered lane, or a 3-hour digest. I stop relaying each agent message. | my turns per day cut by about half |
+| V10 | **Stall policy.** RED: stop that lane's workflow and resume it from its journal within 5 minutes (resumeFromRunId). AMBER twice: one nudge. Nothing waits on a stalled agent. | no idle lane |
+
+## Targets (measured from USAGE_LEDGER.md, reported at the 48-hour check, 25 Dec 00:30 UTC)
+
+- Tokens per credited row: 35,000 or less (from 65,000). The earlier 15,000 target is withdrawn for rows that need the full review, and kept for family-harness rows.
+- Coordinator turns per batch: 3 or fewer.
+- At least 3 lanes running continuously, no lane idle for more than 10 minutes.
+
+I cannot promise a multiple of the current speed beyond what these levers measure. The ceiling (30 to 35% upper bound for testable rows, lower in practice) is not changed by speed. Only implementation lanes and owner decisions on the census and vendor-output rows move it.
