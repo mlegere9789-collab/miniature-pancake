@@ -242,7 +242,7 @@
     "text": "a negative tolerance or a face index out of range is refused with an invalid-argument error"
    }
   ],
-  "corpus": "20 table cases on arrowhead quads (all four corner positions, turned, mirrored), convex and near-straight quads at several tolerances, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "corpus": "21 table cases on arrowhead quads (all four corner positions, turned, mirrored), convex and near-straight quads at several tolerances, expected values from tools/xo/family_harness/gen_meshimpl.py",
   "id": "D8-BLENDER-MESH-0166",
   "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function SplitConcaveFaces (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3910; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
   "op": "SplitConcaveFaces",
