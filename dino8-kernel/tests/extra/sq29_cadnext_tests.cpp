@@ -22,7 +22,6 @@
 namespace {
 namespace c2 = dino8::kernel::cad2d;
 namespace b4 = dino8::kernel::bim4;
-constexpr double kPi = 3.14159265358979323846;
 
 bool Near(double a, double b, double tol) { return std::fabs(a - b) <= tol * std::max(1.0, std::fabs(b)); }
 
