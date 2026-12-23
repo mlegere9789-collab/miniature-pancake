@@ -349,7 +349,7 @@
   "corpus": "9 table cases on a cube, a tetrahedron, a fold of two quads and a flat sheet, expected sharp edges from tools/xo/family_harness/gen_meshops.py",
   "id": "D8-BLENDER-OBJECT-0176",
   "notes": "P1 meshops 2026-12-23: table-driven family test (tests/extra/fam_meshops_tests.cpp, data from tools/xo/family_harness/gen_meshops.py); statement narrowed to the closed-form property the table pins for the kernel function ShadeSmoothByAngle; comparison with Blender's own output data is not claimed.",
-  "statement": "Shade Auto Smooth (kernel ShadeSmoothByAngle with a limit angle) on a cube, a tetrahedron, a folded pair of quads and a flat sheet: every face is smooth-shaded and exactly the edges between two faces whose normals differ by more than the limit are marked sharp (a cube has 12 edges turning 90 degrees, a regular tetrahedron 6 edges turning acos(1/3) = 70.53 degrees, a flat sheet none); the sharp-edge list equals the dihedral-angle rule computed from the face normals and the input mesh is not changed.",
+  "statement": "Shade Auto Smooth (kernel ShadeSmoothByAngle with a limit angle) on a cube, a tetrahedron, a folded pair of quads and a flat sheet: every face is smooth-shaded and exactly the edges between two faces whose normals differ by more than the limit are marked sharp (a cube has 12 edges turning 90 degrees, a regular tetrahedron 6 edges whose face normals differ by 180 - 70.53 = 109.47 degrees, a flat sheet none); the sharp-edge list equals the dihedral-angle rule computed from the face normals and the input mesh is not changed.",
   "test": "extra::FamMeshOpsObject0176",
   "tolerance": {
    "class": "EXACT",

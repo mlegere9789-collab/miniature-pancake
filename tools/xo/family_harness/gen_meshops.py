@@ -43,6 +43,17 @@ def tetra():
     F = [[0, 2, 1], [0, 1, 3], [0, 3, 2], [1, 2, 3]]
     return P, F
 
+def rtetra():
+    """regular tetrahedron on four corners of the cube [-1, 1]^3, outward windings (checked by the volume sign)"""
+    P = [(1.0, 1.0, 1.0), (1.0, -1.0, -1.0), (-1.0, 1.0, -1.0), (-1.0, -1.0, 1.0)]
+    F = []
+    for tri in ([0, 1, 2], [0, 2, 3], [0, 3, 1], [1, 3, 2]):
+        n = newell2(P, tri)
+        c = tuple(sum(P[v][k] for v in tri) / 3.0 for k in range(3))
+        F.append(tri if dot(n, c) > 0 else [tri[0], tri[2], tri[1]])
+    assert area_volume(P, F)[1] > 0
+    return P, F
+
 def grid(nx, ny, size=1.0):
     P = [(size * i, size * j, 0.0) for j in range(ny + 1) for i in range(nx + 1)]
     F = []
@@ -453,7 +464,6 @@ def rows():
         statement='Flatten on faces (kernel MakeFacesPlanar, the plane through the corner mean with the face normal): every corner of a listed face moves along the face normal toward that plane by factor times its distance, repeated for the given number of rounds, a corner shared by several listed faces moves by the mean of their moves and corners of unlisted faces stay; vertex positions and face geometry equal the closed-form construction, a factor outside [0, 1] is refused with an invalid-argument error and the input mesh is not changed.',
         c_ok="counts V, E, F and area equal the closed form (the topology is unchanged)", c_geo="vertex positions (each corner moved toward the plane by factor times its signed distance) and the face geometry equal the textbook construction"))
     # ---- shading rows
-    tet_dih = math.degrees(math.acos(1.0 / 3.0))
     fold = ([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 1.0, 0.0), (0.0, 1.0, 0.0), (1.0, 0.0, 1.0), (1.0, 1.0, 1.0)], [[0, 1, 2, 3], [1, 4, 5, 2]])
     cb = cube()
     R.append(dict(id="D8-BLENDER-MESH-0055", kind="shade", test="FamMeshOpsMesh0055", op="ShadeSmoothByAngle", cases=[
@@ -476,14 +486,14 @@ def rows():
     R.append(dict(id="D8-BLENDER-OBJECT-0176", kind="shade", test="FamMeshOpsObject0176", op="ShadeSmoothByAngle", cases=[
         case_shade("cube, limit 89.5 degrees: all 12 edges (90) are sharp", cb, 89.5, False, []),
         case_shade("cube, limit 90.5 degrees: none is sharp", cb, 90.5, False, []),
-        case_shade("tetra, limit 70 degrees: all 6 edges (70.53) are sharp", tetra(), 70.0, False, []),
-        case_shade("tetra, limit 71 degrees: none is sharp", tetra(), 71.0, False, []),
+        case_shade("regular tetra, limit 109 degrees: all 6 edges (normals 109.47 apart) are sharp", rtetra(), 109.0, False, []),
+        case_shade("regular tetra, limit 110 degrees: none is sharp", rtetra(), 110.0, False, []),
         case_shade("fold of two quads, limit 89.5: the fold edge is sharp", fold, 89.5, False, []),
         case_shade("fold of two quads, limit 90.5: none", fold, 90.5, False, []),
         case_shade("cube, limit 0 degrees: every edge with a turn is sharp", cb, 0.0, False, []),
         case_shade("flat sheet, limit 0: no turn, no sharp edge", grid(2, 2), 0.0, False, []),
         case_shade("cube, limit 89.5, old marks kept", cb, 89.5, True, [(0, 1)])],
-        statement='Shade Auto Smooth (kernel ShadeSmoothByAngle with a limit angle) on a cube, a tetrahedron, a folded pair of quads and a flat sheet: every face is smooth-shaded and exactly the edges between two faces whose normals differ by more than the limit are marked sharp (a cube has 12 edges turning 90 degrees, a regular tetrahedron 6 edges turning acos(1/3) = 70.53 degrees, a flat sheet none); the sharp-edge list equals the dihedral-angle rule computed from the face normals and the input mesh is not changed.',
+        statement='Shade Auto Smooth (kernel ShadeSmoothByAngle with a limit angle) on a cube, a tetrahedron, a folded pair of quads and a flat sheet: every face is smooth-shaded and exactly the edges between two faces whose normals differ by more than the limit are marked sharp (a cube has 12 edges turning 90 degrees, a regular tetrahedron 6 edges whose face normals differ by 180 - 70.53 = 109.47 degrees, a flat sheet none); the sharp-edge list equals the dihedral-angle rule computed from the face normals and the input mesh is not changed.',
         c_ok="the smooth flag is set and the sharp edge list equals the dihedral-angle rule", c_geo=None, no_throw=True))
     # ---- weights row
     R.append(dict(id="D8-BLENDER-OBJECT-0231", kind="weights", test="FamMeshOpsObject0231", op="NormalizeAllGroups", cases=[
