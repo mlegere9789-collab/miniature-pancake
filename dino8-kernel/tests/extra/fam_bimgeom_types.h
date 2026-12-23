@@ -25,6 +25,14 @@ struct RoofRefusal {
   const char* label;
   std::vector<Pt> fp;
   std::vector<Edge> e;
+  double overhang;
+};
+struct RoofOverhang {
+  const char* label;
+  std::vector<Pt> fp;
+  std::vector<Edge> e;
+  std::vector<double> ov;  // overhang per edge
+  double volume, ridge, outline, rel_tol;
 };
 struct WallCase {
   const char* label;

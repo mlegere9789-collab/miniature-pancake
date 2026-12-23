@@ -16,6 +16,8 @@ D8_EXTRA_TEST(Sq28BimGeomRoofFootprintsSlopes) {
   fambg::CheckRoofRidge("D8-REVIT-SPLIT-0007", fambg::kRoofsDiff);
   // clause: D8-REVIT-SPLIT-0007 c5
   fambg::CheckRoofRefusals("D8-REVIT-SPLIT-0007", fambg::kRoofRefusals);
+  // clause: D8-REVIT-SPLIT-0007 c6
+  fambg::CheckRoofOverhang("D8-REVIT-SPLIT-0007", fambg::kRoofsOverhang);
 }
 
 D8_EXTRA_TEST(Sq28BimGeomRoofEdgeFlagMixtures) {

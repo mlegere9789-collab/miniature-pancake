@@ -392,6 +392,18 @@ def build():
     r_in = (8 * 6) / (8 + 6 + 10)  # inradius 2
     assert abs(tri["ridge"] - 0.5 * r_in) < 1e-9 and abs(tri["volume"] - 24.0 * (0.5 * r_in) / 3.0) < 1e-6
 
+    ov_spec = [
+        ("trapezoid 12 x 5, slopes 0.5 0.8 0.4 0.8, overhangs 0.5 0.3 0.6 0.3", 0, [0.5, 0.3, 0.6, 0.3]),
+        ("pentagon, slopes 0.3 0.6 0.45 0.9 0.6, overhangs 0.2 0.4 0.3 0.5 0.1", 2, [0.2, 0.4, 0.3, 0.5, 0.1]),
+        ("rectangle 7 x 5, four slopes, overhangs 0.6 0.2 0.4 0.8", 3, [0.6, 0.2, 0.4, 0.8]),
+        ("kite, slopes 0.35 0.7 0.7 0.35, overhang 0.45 on every edge", 5, [0.45] * 4),
+    ]
+    D["roof_over"] = []
+    for label, idx, ov in ov_spec:
+        _, fp, e, o = D["roofs_diff"][idx]
+        fpf = [(float(a), float(b)) for a, b in fp]
+        outline = abs(shoelace(offset_oracle(fpf, [-x for x in ov])))
+        D["roof_over"].append((label, fp, e, ov, o["volume"], o["ridge"], outline))
     D["roof_refuse"] = [
         ("clockwise rectangle with slopes", [(0, 0), (0, 6), (10, 6), (10, 0)], [T(0.5)] * 4),
         ("edge list shorter than the footprint", [(0, 0), (10, 0), (10, 6), (0, 6)], [T(0.5)] * 3),
@@ -399,6 +411,8 @@ def build():
         ("a sloped edge with slope 0", [(0, 0), (10, 0), (10, 6), (0, 6)], [T(0.0), N(), N(), N()]),
         ("a sloped edge with a negative slope", [(0, 0), (10, 0), (10, 6), (0, 6)], [T(-0.5), T(0.5), T(0.5), T(0.5)]),
         ("a two-point footprint", [(0, 0), (10, 0)], [T(0.5), T(0.5)]),
+        ("edge list longer than the footprint", [(0, 0), (10, 0), (10, 6), (0, 6)], [T(0.5)] * 5),
+        ("a negative overhang", [(0, 0), (10, 0), (10, 6), (0, 6)], [T(0.5)] * 4, -0.1),
     ]
 
     # ---- wall tops under roofs -------------------------------------------------------------------------------------------
@@ -498,10 +512,13 @@ def build():
     nl.append(("three siblings of 1, 2 and 3 inside one room 20 x 5", [(sq(0, 0, 20, 5), -1), (sq(1, 1, 2, 2), 0), (sq(5, 1, 7, 3), 0), (sq(10, 1, 13, 4), 0)]))
     Lroom = [(0, 0), (8, 0), (8, 3), (4, 3), (4, 6), (0, 6)]
     nl.append(("L shaped room 36 with a closet whose corners lie on the line of the inner wall beyond its end", [(Lroom, -1), (sq(2, 3, 3, 4), 0)]))
+    nl.append(("L shaped room 36 with a closet whose corners lie on the line of the other wall beyond its end", [(Lroom, -1), (sq(3, 1, 4, 2), 0)]))
+    nl.append(("room 10 x 6 at (2, 3) with a closet 2e-8 above the south wall: a hole", [(sq(2, 3, 12, 9), -1), (sq(4, 3 + 2e-8, 6, 5), 0)]))
+    nl.append(("room 10 x 6 at (2, 3) with a closet 9.5e-9 above the south wall: touching, no hole", [(sq(2, 3, 12, 9), -1), (sq(4, 3 + 9.5e-9, 6, 5), -1)]))
     D["rooms_nest"] = []
     for label, loops in nl:
         segs, faces = nested_case(loops)
-        D["rooms_nest"].append((label, segs, faces, abs(shoelace(loops[0][0]))))
+        D["rooms_nest"].append((label, segs, faces, sum(abs(shoelace(p)) for p, par in loops if par == -1)))
 
     # ---- layered walls ---------------------------------------------------------------------------------------------------
     stacks = [(0.02, 0.20, 0.05), (0.10, 0.25, 0.02), (0.0, 0.30, 0.0), (0.015, 0.14, 0.03), (0.05, 0.10, 0.12)]
@@ -582,9 +599,15 @@ def emit_data(D):
 
     roofs("kRoofsDiff", D["roofs_diff"], 2e-6)
     roofs("kRoofsFlags", D["roofs_flags"], 2e-6)
+    A("static const std::vector<RoofOverhang> kRoofsOverhang = {")
+    for label, fp, e, ov, vol, ridge, outline in D["roof_over"]:
+        A("  {\"%s\", %s, {%s}, {%s}, %s, %s, %s, %s}," % (label, pts(fp), ", ".join("{%d, %s}" % (s_, f(sl)) for s_, sl in e), ", ".join(f(x) for x in ov), f(vol), f(ridge), f(outline), f(2e-6)))
+    A("};")
+    A("")
     A("static const std::vector<RoofRefusal> kRoofRefusals = {")
-    for label, fp, e in D["roof_refuse"]:
-        A("  {\"%s\", %s, {%s}}," % (label, pts(fp), ", ".join("{%d, %s}" % (s_, f(sl)) for s_, sl in e)))
+    for r_ in D["roof_refuse"]:
+        label, fp, e = r_[0], r_[1], r_[2]
+        A("  {\"%s\", %s, {%s}, %s}," % (label, pts(fp), ", ".join("{%d, %s}" % (s_, f(sl)) for s_, sl in e), f(r_[3] if len(r_) > 3 else 0.0)))
     A("};")
     A("")
     A("static const std::vector<WallCase> kWalls = {")
@@ -659,8 +682,9 @@ def rows_def(D):
                ("c2", "the volume under the roof equals the integral of the plan area above each height", "CheckRoofVolume(fambg::kRoofsDiff)"),
                ("c3", "the true surface area equals the sum of facet plan area times sqrt(1 + slope^2)", "CheckRoofSurface(fambg::kRoofsDiff)"),
                ("c4", "the ridge height equals the greatest height reached over the footprint", "CheckRoofRidge(fambg::kRoofsDiff)"),
-               ("c5", "a clockwise or two-point footprint, a mismatching edge list, no sloped edge or a sloped edge with a slope of zero or less gives no roof", "CheckRoofRefusals(fambg::kRoofRefusals)")],
-        statement="A roof over a convex footprint that is not a rectangle (trapezoid, right triangle, pentagon, regular hexagon, kite), or a rectangle whose four edges all carry a different slope, has one facet per sloped edge with the plan area of each facet, a volume under the roof, a true surface area and a ridge height that equal the values found by integrating the roof height over level sets of the footprint; a clockwise or two-point footprint, a mismatching edge list, no sloped edge, or a sloped edge with a slope of zero or less gives no roof.",
+               ("c5", "a clockwise or two-point footprint, a mismatching edge list, no sloped edge, a sloped edge with a slope of zero or less, or a negative overhang gives no roof", "CheckRoofRefusals(fambg::kRoofRefusals)"),
+               ("c6", "a per-edge overhang grows the roof outline by the offset polygon area, tiles it with the facets and leaves the volume over the footprint and the ridge height unchanged", "CheckRoofOverhang(fambg::kRoofsOverhang)")],
+        statement="A roof over a convex footprint that is not a rectangle (trapezoid, right triangle, pentagon, regular hexagon, kite), or a rectangle whose four edges all carry a different slope, has one facet per sloped edge with the plan area of each facet, a volume under the roof, a true surface area and a ridge height that equal the values found by integrating the roof height over level sets of the footprint; a clockwise or two-point footprint, a mismatching edge list, no sloped edge, or a sloped edge with a slope of zero or less, or a negative overhang gives no roof; a per-edge overhang (0.1 to 0.8) grows the outline to the offset polygon, the facets tile the outline, and the volume over the footprint and the ridge height stay the same.",
         corpus="Six convex footprints with per-edge slopes (trapezoid 12 x 5, right triangle 8 x 6, pentagon, rectangle with four different slopes, regular hexagon, kite) built through ConvexRoof; expected facet areas, volume, surface and ridge from the level-set integral (half-plane clipping of the footprint at each height, Simpson's rule), checked in the generator against hand values for a square pyramid, a mono-pitch wedge and a triangle pyramid.",
         note="the sketching of the footprint, per-edge slopes on non-convex footprints and the footprint picking UI stay outside the claim."))
     r.append(dict(
@@ -713,10 +737,10 @@ def rows_def(D):
     r.append(dict(
         id="D8-REVIT-SPLIT-0031", test="Sq28BimGeomRoomNestedLoops",
         calls=[("c1", "each closed loop inside a region is its own room and is removed from the net area of the region around it, with the holes counted", "CheckRegions(fambg::kRoomsNest, false)"),
-               ("c2", "the net areas of all regions add up to the area of the outermost loop", "CheckRegionNetSum(fambg::kRoomsNest)")],
-        statement="Closed loops inside a bounded region (three concentric squares, two closets with a pillar in one, a rotated diamond, three siblings of different sizes, a closet in an L shaped room whose corners lie on the line of a wall beyond its end) each give a room and are subtracted from the net area of the region directly around them, the hole counts are right, and the net areas of all regions add up to the area of the outermost loop.",
-        corpus="Five nested line-work cases; expected gross, net and hole counts from shoelace areas of the loops and their parents.",
-        note="creating the room element in each region with one command, walls with thickness and linked-model bounding stay outside the claim. The touch tolerance of the nesting test (1e-8) and the noding of crossing or T-meeting lines are not claimed."))
+               ("c2", "the net areas of all regions add up to the area of the loops that are not inside another", "CheckRegionNetSum(fambg::kRoomsNest)")],
+        statement="Closed loops inside a bounded region (three concentric squares, two closets with a pillar in one, a rotated diamond, three siblings of different sizes, a closet in an L shaped room whose corners lie on the line of a wall beyond its end, in two positions) each give a room and are subtracted from the net area of the region directly around them, the hole counts are right, the net areas of all regions add up to the area of the loops that are not inside another, a closet 2e-8 above the wall is a hole and one 9.5e-9 above it touches the wall (touch tolerance 1e-8) and is not.",
+        corpus="Seven nested line-work cases; expected gross, net and hole counts from shoelace areas of the loops and their parents.",
+        note="creating the room element in each region with one command, walls with thickness and linked-model bounding stay outside the claim. The noding of crossing or T-meeting lines is not claimed; the touch tolerance of the nesting test is pinned only by the 2e-8 and 9.5e-9 cases."))
     r.append(dict(
         id="D8-REVIT-SPLIT-0022", test="Sq28BimGeomRoomBoundaryLayerStacks",
         calls=[("c1", "the distance from the wall centre line to the room boundary for the four boundary options equals the position of that boundary on the wall axis", "CheckStackOffsets(fambg::kStacks)"),

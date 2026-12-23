@@ -25,13 +25,13 @@ inline std::vector<b3::P2> ToP2(const std::vector<Pt>& v) {
   for (const Pt& p : v) o.push_back({p.x, p.y});
   return o;
 }
-inline std::vector<b4::RoofEdgeSpec> ToEdges(const std::vector<Edge>& e) {
+inline std::vector<b4::RoofEdgeSpec> ToEdges(const std::vector<Edge>& e, const std::vector<double>& ov = {}, double all = 0.0) {
   std::vector<b4::RoofEdgeSpec> o;
   for (const Edge& x : e) {
     b4::RoofEdgeSpec s;
     s.sloped = x.sloped != 0;
     s.slope = x.slope;
-    s.overhang = 0.0;
+    s.overhang = ov.size() == e.size() ? ov[o.size()] : all;
     o.push_back(s);
   }
   return o;
@@ -81,9 +81,21 @@ inline void CheckRoofRidge(const char* row, const std::vector<RoofCase>& cases) 
 }
 inline void CheckRoofRefusals(const char* row, const std::vector<RoofRefusal>& cases) {
   for (const RoofRefusal& c : cases) {
-    b4::ConvexRoof r(ToP2(c.fp), ToEdges(c.e));
+    b4::ConvexRoof r(ToP2(c.fp), ToEdges(c.e, {}, c.overhang));
     famh::CheckNumber(row, c.label, "roof refused", r.valid ? 1.0 : 0.0, 0.0, 0.0);
     famh::CheckNumber(row, c.label, "no facets made", static_cast<double>(r.facets.size()), 0.0, 0.0);
+  }
+}
+inline void CheckRoofOverhang(const char* row, const std::vector<RoofOverhang>& cases) {
+  for (const RoofOverhang& c : cases) {
+    b4::ConvexRoof r(ToP2(c.fp), ToEdges(c.e, c.ov));
+    famh::CheckNumber(row, c.label, "roof built", r.valid ? 1.0 : 0.0, 1.0, 0.0);
+    famh::CheckNumber(row, c.label, "outline area", r.outline_area, c.outline, Scale(c.outline, c.rel_tol));
+    double tiled = 0;
+    for (const b4::RoofFacet& f : r.facets) tiled += f.plan_area;
+    famh::CheckNumber(row, c.label, "the facets tile the outline", tiled, c.outline, Scale(c.outline, c.rel_tol));
+    famh::CheckNumber(row, c.label, "volume over the footprint", r.volume, c.volume, Scale(c.volume, c.rel_tol));
+    famh::CheckNumber(row, c.label, "ridge height", r.ridge_height, c.ridge, Scale(c.ridge, c.rel_tol));
   }
 }
 inline void CheckWallAreas(const char* row, const std::vector<WallCase>& cases, bool reversed) {

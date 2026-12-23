@@ -19,13 +19,17 @@
    },
    {
     "id": "c5",
-    "text": "a clockwise or two-point footprint, a mismatching edge list, no sloped edge or a sloped edge with a slope of zero or less gives no roof"
+    "text": "a clockwise or two-point footprint, a mismatching edge list, no sloped edge, a sloped edge with a slope of zero or less, or a negative overhang gives no roof"
+   },
+   {
+    "id": "c6",
+    "text": "a per-edge overhang grows the roof outline by the offset polygon area, tiles it with the facets and leaves the volume over the footprint and the ridge height unchanged"
    }
   ],
   "corpus": "Six convex footprints with per-edge slopes (trapezoid 12 x 5, right triangle 8 x 6, pentagon, rectangle with four different slopes, regular hexagon, kite) built through ConvexRoof; expected facet areas, volume, surface and ridge from the level-set integral (half-plane clipping of the footprint at each height, Simpson's rule), checked in the generator against hand values for a square pyramid, a mono-pitch wedge and a triangle pyramid.",
   "id": "D8-REVIT-SPLIT-0007",
   "notes": "P1 splitbim 2026-12-23: table-driven family test (tests/extra/sq28_bimgeom_tests.cpp, data from tools/xo/family_harness/gen_bim_geom.py); statement narrowed to the cases the table pins; the sketching of the footprint, per-edge slopes on non-convex footprints and the footprint picking UI stay outside the claim.",
-  "statement": "A roof over a convex footprint that is not a rectangle (trapezoid, right triangle, pentagon, regular hexagon, kite), or a rectangle whose four edges all carry a different slope, has one facet per sloped edge with the plan area of each facet, a volume under the roof, a true surface area and a ridge height that equal the values found by integrating the roof height over level sets of the footprint; a clockwise or two-point footprint, a mismatching edge list, no sloped edge, or a sloped edge with a slope of zero or less gives no roof.",
+  "statement": "A roof over a convex footprint that is not a rectangle (trapezoid, right triangle, pentagon, regular hexagon, kite), or a rectangle whose four edges all carry a different slope, has one facet per sloped edge with the plan area of each facet, a volume under the roof, a true surface area and a ridge height that equal the values found by integrating the roof height over level sets of the footprint; a clockwise or two-point footprint, a mismatching edge list, no sloped edge, or a sloped edge with a slope of zero or less, or a negative overhang gives no roof; a per-edge overhang (0.1 to 0.8) grows the outline to the offset polygon, the facets tile the outline, and the volume over the footprint and the ridge height stay the same.",
   "test": "extra::Sq28BimGeomRoofFootprintsSlopes",
   "tolerance": {
    "class": "NUMERIC",
@@ -186,13 +190,13 @@
    },
    {
     "id": "c2",
-    "text": "the net areas of all regions add up to the area of the outermost loop"
+    "text": "the net areas of all regions add up to the area of the loops that are not inside another"
    }
   ],
-  "corpus": "Five nested line-work cases; expected gross, net and hole counts from shoelace areas of the loops and their parents.",
+  "corpus": "Seven nested line-work cases; expected gross, net and hole counts from shoelace areas of the loops and their parents.",
   "id": "D8-REVIT-SPLIT-0031",
-  "notes": "P1 splitbim 2026-12-23: table-driven family test (tests/extra/sq28_bimgeom_tests.cpp, data from tools/xo/family_harness/gen_bim_geom.py); statement narrowed to the cases the table pins; creating the room element in each region with one command, walls with thickness and linked-model bounding stay outside the claim. The touch tolerance of the nesting test (1e-8) and the noding of crossing or T-meeting lines are not claimed.",
-  "statement": "Closed loops inside a bounded region (three concentric squares, two closets with a pillar in one, a rotated diamond, three siblings of different sizes, a closet in an L shaped room whose corners lie on the line of a wall beyond its end) each give a room and are subtracted from the net area of the region directly around them, the hole counts are right, and the net areas of all regions add up to the area of the outermost loop.",
+  "notes": "P1 splitbim 2026-12-23: table-driven family test (tests/extra/sq28_bimgeom_tests.cpp, data from tools/xo/family_harness/gen_bim_geom.py); statement narrowed to the cases the table pins; creating the room element in each region with one command, walls with thickness and linked-model bounding stay outside the claim. The noding of crossing or T-meeting lines is not claimed; the touch tolerance of the nesting test is pinned only by the 2e-8 and 9.5e-9 cases.",
+  "statement": "Closed loops inside a bounded region (three concentric squares, two closets with a pillar in one, a rotated diamond, three siblings of different sizes, a closet in an L shaped room whose corners lie on the line of a wall beyond its end, in two positions) each give a room and are subtracted from the net area of the region directly around them, the hole counts are right, the net areas of all regions add up to the area of the loops that are not inside another, a closet 2e-8 above the wall is a hole and one 9.5e-9 above it touches the wall (touch tolerance 1e-8) and is not.",
   "test": "extra::Sq28BimGeomRoomNestedLoops",
   "tolerance": {
    "class": "NUMERIC",
