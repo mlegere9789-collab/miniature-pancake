@@ -1,0 +1,257 @@
+{
+ "batch_id": "p1-splitcad",
+ "branch": "w0-p1-splitcad",
+ "split_rows": [
+  "D8-AUTOCAD-SPLITB-3601",
+  "D8-AUTOCAD-SPLITB-3602",
+  "D8-AUTOCAD-SPLITB-3603",
+  "D8-AUTOCAD-SPLITB-3604",
+  "D8-AUTOCAD-SPLITB-3605",
+  "D8-AUTOCAD-SPLITB-3606",
+  "D8-AUTOCAD-SPLITB-3607",
+  "D8-AUTOCAD-SPLITB-3608"
+ ],
+ "legacy": false,
+ "rows": [
+  {
+   "id": "D8-AUTOCAD-SPLIT-0003",
+   "tests": [
+    "extra::Sq28SplitcadSelectionFenceWindowPolygonCrossingPolygonAndLast"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "Window polygon: wholly inside, boundary inclusive, line/circle/point rules, fewer than three points"
+    },
+    {
+     "id": "2",
+     "text": "Crossing polygon: inside or touching, circle curve rule"
+    },
+    {
+     "id": "3",
+     "text": "Fence: open polyline contact with lines, points and circle curves, tolerances at the boundary, one-point fence"
+    },
+    {
+     "id": "4",
+     "text": "Last: newest object, repeat changes nothing, numbering, remove mode, undo"
+    },
+    {
+     "id": "5",
+     "text": "methods add, remove, end a single-pick selection and undo"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_splitcad_gate/D8-AUTOCAD-SPLIT-0003.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3607"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-SPLIT-0023",
+   "tests": [
+    "extra::Sq28SplitcadLinetypeFactorMultipliesEveryPatternLength"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "factor multiplies every pattern length: repeats, closing dash, leftover, joined dashes, dots, tolerance boundaries, refusals"
+    },
+    {
+     "id": "2",
+     "text": "along a polyline the pattern runs over corners; dashes list ends and corners strictly between; refusals draw nothing"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_splitcad_gate/D8-AUTOCAD-SPLIT-0023.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3608"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-SPLIT-0026",
+   "tests": [
+    "extra::Sq28SplitcadRectArrayGridBaseSpacingAxisAndEdits"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "item positions of the grid: any base point, independent signed spacings, any axis angle, no turning of items, no items for fewer than one row or column"
+    },
+    {
+     "id": "2",
+     "text": "the array object moves each source object to its item without turning it, for an axis at any angle"
+    },
+    {
+     "id": "3",
+     "text": "associative edits of rows and columns, spacing and base point re-evaluate every item; a request that leaves no items is refused and changes nothing"
+    },
+    {
+     "id": "4",
+     "text": "an independent array (detached or made with the associativity variable at 0) refuses every edit and keeps its items"
+    },
+    {
+     "id": "5",
+     "text": "the 3-D array steps levels along the UCS Z axis after rows and columns, ignores the UCS origin and refuses counts below one or an empty selection"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_splitcad_gate/D8-AUTOCAD-SPLIT-0026.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3601"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-SPLIT-0027",
+   "tests": [
+    "extra::Sq28SplitcadPathArrayStationsOnPolylinesArcsAndCircles"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "items at evenly divided stations of polylines, arcs and circles: open spacing length/(count-1), closed length/count, alignment turn, one item, empty requests"
+    },
+    {
+     "id": "2",
+     "text": "the path curve: lengths, open/closed rules, the point and direction at a distance, clamping beyond the end, refusals"
+    },
+    {
+     "id": "3",
+     "text": "an associative path array re-evaluates on count and path edits, refuses an edit that leaves no items, and an independent array refuses every edit"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_splitcad_gate/D8-AUTOCAD-SPLIT-0027.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3602"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-SPLIT-0039",
+   "tests": [
+    "extra::Sq28SplitcadPolarArrayItemsAngleAndCentre"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "2-D polar items: step rule with the 1e-9 full-turn tolerance, sense, one item, rotation or translation only, no items for count below one"
+    },
+    {
+     "id": "2",
+     "text": "the polar array object moves each source object to its item (turned or not), edits the count and refuses edits when independent or empty"
+    },
+    {
+     "id": "3",
+     "text": "3-D polar array about a vertical or two-point axis: fill angle or angle between items, rows outward, levels along the axis, refusals with a message"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_splitcad_gate/D8-AUTOCAD-SPLIT-0039.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3603"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-SPLIT-0045",
+   "tests": [
+    "extra::Sq28SplitcadOffsetOfOpenPolylinesAndTheThroughPointDistance"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "offset of an open polyline: normal shift, inside trimming with the 1e-9 refusal boundary, outside gap types, straight bends, refusals leaving the result untouched"
+    },
+    {
+     "id": "2",
+     "text": "distance and side of a through point from the nearest piece, first of equals"
+    },
+    {
+     "id": "3",
+     "text": "OFFSETDIST default distance versus the through-point distance"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_splitcad_gate/D8-AUTOCAD-SPLIT-0045.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3606"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-SPLIT-0047",
+   "tests": [
+    "extra::Sq28SplitcadAreaFiguresOfPolygonsCirclesRegionsAndTotals"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "polygon area, perimeter and centroid in either sense, with the refusals and the 1e-14 doubled-area threshold, leaving the result untouched"
+    },
+    {
+     "id": "2",
+     "text": "circle area, perimeter and centroid"
+    },
+    {
+     "id": "3",
+     "text": "region with islands: area less islands, every boundary in the perimeter, weighted centroid, refusals"
+    },
+    {
+     "id": "4",
+     "text": "running total with add and subtract, negative totals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_splitcad_gate/D8-AUTOCAD-SPLIT-0047.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3604"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-SPLIT-0048",
+   "tests": [
+    "extra::Sq28SplitcadMassPropertiesOfGeneralRegionsAndPrincipalMoments"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "all 17 figures of general planar regions: polygons, arc sides of either sign, circles, islands, either sense, moved and turned"
+    },
+    {
+     "id": "2",
+     "text": "principal moments: ordered, sum to the polar moment, product Ixc Iyc - Ixyc^2, unchanged by turning"
+    },
+    {
+     "id": "3",
+     "text": "refusals leave a result that is not ok"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_splitcad_gate/D8-AUTOCAD-SPLIT-0048.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3605"
+   ]
+  }
+ ]
+}
