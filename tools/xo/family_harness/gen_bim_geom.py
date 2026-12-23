@@ -545,6 +545,11 @@ def build():
         segs += box_segs(*b_)
     cen = sorted(((b_[2] - b_[0]) * (b_[3] - b_[1]), (b_[1] + b_[3]) / 2.0) for b_ in bx)
     D["rooms_order"].append(("three separate boxes of areas 4, 9 and 1.5 at centroid heights 1, 4.5 and 1.75", segs, [(a, a, 0) for a, cy in sorted(cen, key=lambda t: t[1])]))
+    ties = [(8.0, 0.0, 10.0, 2.0), (0.0, 0.0, 1.0, 2.0), (3.0, 0.0, 6.0, 2.0)]
+    segs = []
+    for b_ in ties:
+        segs += box_segs(*b_)
+    D["rooms_order"].append(("three boxes at the same height listed right to left: ordered by x, areas 2, 6, 4", segs, [(2.0, 2.0, 0), (6.0, 6.0, 0), (4.0, 4.0, 0)]))
     D["rooms_nest"] = []
     for label, loops in nl:
         segs, faces = nested_case(loops)
