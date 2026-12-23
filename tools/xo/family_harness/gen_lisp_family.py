@@ -310,6 +310,8 @@ def arity_cases(b, clause, table):
                 b.E("(%s %s)" % (name, args(lo - 1)))
         if name in ("exit", "quit"):   # an extra argument must not be swallowed by the quit text
             b.N("(= (vl-catch-all-error-message (vl-catch-all-apply '%s '(1))) \"quit / exit abort\")" % name)
+        elif name == "error":          # an extra argument must not be swallowed: the message is the argument-count refusal, not the given text
+            b.N("(= (vl-catch-all-error-message (vl-catch-all-apply 'error '(\"a\" 1))) \"a\")")
         else:
             b.E("(%s %s)" % (name, args(hi + 1)))
 
@@ -378,6 +380,9 @@ def build():
         b.I("(1- %d)" % n, n - 1)
     for x in [-2.5, 0.0, 4.25]:
         b.R("(abs %s)" % repr(x), abs(x))
+    b.I("(max 5)", 5)
+    b.I("(min 7)", 7)
+    b.R("(max 5.5)", 5.5)
     b.I("(max 3 9 4)", 9)
     b.I("(min 3 9 4)", 3)
     b.R("(max 3 4.5)", 4.5)
@@ -449,6 +454,7 @@ def build():
         for mode in (3, 4, 5):
             txt = rtos_model(v, mode, p)
             b.R("(distof %s %d)" % (lisp_str(txt), mode), parse_length_model(txt), 1e-9)
+    b.R("(distof \"12.5\")", 12.5, 1e-9)
     b.N("(distof \"abc\" 2)")
     b.N("(distof \"\" 2)")
     b.at("c3")
@@ -473,6 +479,8 @@ def build():
         a = math.radians(deg)
         b.S("(angtos %s 4 0)" % real_text(a), angtos_model(math.radians(deg % 360.0), 4, 0))
     b.at("c4")
+    b.R("(angtof \"n 45d e\" 4)", math.radians(45.0), 1e-9)
+    b.R("(angtof \"90\")", math.radians(90.0), 1e-9)
     b.R("(angtof \"45\" 1)", math.radians(45.0), 1e-9)
     b.R("(angtof \"12.5\" 1)", math.radians(12.5), 1e-9)
     for deg in [0.0, 45.0, 90.0, 180.0, 270.0, 33.5]:
@@ -1009,7 +1017,7 @@ def build():
         b.P("(vl-string->list %s)" % lisp_str(w), [ord(c) for c in w] if w else None)
     for w, i in [("hello", 0), ("hello", 4), ("Zz9", 1)]:
         b.I("(vl-string-elt %s %d)" % (lisp_str(w), i), ord(w[i]))
-    for pat, w, st in [("an", "banana", 0), ("an", "banana", 2), ("na", "banana", 3), ("x", "banana", 0), ("", "abc", 0), ("ab", "abab", 1), ("A", "banana", 0), ("ana", "banana", 0)]:
+    for pat, w, st in [("ban", "banana", 0), ("an", "banana", 0), ("an", "banana", 2), ("na", "banana", 3), ("x", "banana", 0), ("", "abc", 0), ("ab", "abab", 1), ("A", "banana", 0), ("ana", "banana", 0)]:
         idx = w.find(pat, st)
         (b.I if idx >= 0 else (lambda e, n: b.N(e)))("(vl-string-search %s %s%s)" % (lisp_str(pat), lisp_str(w), "" if st == 0 else " %d" % st), idx)
     for code, w, st in [(97, "banana", 0), (110, "banana", 0), (97, "banana", 2), (120, "banana", 0), (97, "banana", None)]:
@@ -1027,6 +1035,7 @@ def build():
         mp = {srcset[i]: dst[i] for i in range(len(srcset))}
         b.S("(vl-string-translate %s %s %s)" % (lisp_str(srcset), lisp_str(dst), lisp_str(w)), "".join(mp.get(c, c) for c in w))
     b.at("c5")
+    b.S("(vl-string-subst \"X\" \"an\" \"banana\" 0)", "bXana")
     for new, pat, w, st in [("X", "an", "banana", 0), ("X", "an", "banana", 2), ("--", "a", "banana", 5), ("Q", "zz", "banana", 0), ("", "na", "banana", 0), ("[", "b", "abba", 2)]:
         i = w.find(pat, st)
         want = w if i < 0 else w[:i] + new + w[i + len(pat):]
@@ -1086,6 +1095,9 @@ def build():
     b.S("(vl-symbol-value 'ww)", "str")
     b.T("(vl-symbolp 'a)")
     b.T("(vl-symbolp T)")
+    b.T("(vl-symbol-value T)")
+    b.T("(vl-symbol-value 'T)")
+    b.N("(vl-symbol-value nil)")
     b.N("(vl-symbolp 1)")
     b.N("(vl-symbolp \"a\")")
     b.N("(vl-symbolp '(a))")
@@ -1352,7 +1364,7 @@ def build():
     add_clause(R, "0062", "c7", "eq and equal refuse too few and too many arguments")
     A(Builder(R.rows["0019"]), "c5", [("assoc", 2, 2, "nl"), ("subst", 3, 3, "nnl"), ("cons", 2, 2, "nl"), ("acad_strlsort", 1, 1, "l")])
     add_clause(R, "0019", "c5", "assoc, subst, cons and acad_strlsort refuse too few and too many arguments")
-    A(Builder(R.rows["0023"]), "c6", [("vl-sort", 2, 2, "lf"), ("vl-sort-i", 2, 2, "lf"), ("vl-remove-if", 2, 2, "fl"), ("vl-position", 2, 2, "nl"), ("vl-member-if", 2, 2, "fl"), ("vl-list-length", 1, 1, "l")])
+    A(Builder(R.rows["0023"]), "c6", [("vl-sort", 2, 2, "lf"), ("vl-sort-i", 2, 2, "lf"), ("vl-remove-if", 2, 2, "fl"), ("vl-remove-if-not", 2, 2, "fl"), ("vl-position", 2, 2, "nl"), ("vl-member-if", 2, 2, "fl"), ("vl-list-length", 1, 1, "l")])
     add_clause(R, "0023", "c6", "the list utilities refuse too few and too many arguments")
     A(Builder(R.rows["0066"]), "c5", [("apply", 2, 2, "fl"), ("eval", 1, 1, "n"), ("defun-q-list-ref", 1, 1, "p"), ("defun-q-list-set", 2, 2, "pl")])
     add_clause(R, "0066", "c5", "apply, eval, defun-q-list-ref and defun-q-list-set refuse too few and too many arguments")
