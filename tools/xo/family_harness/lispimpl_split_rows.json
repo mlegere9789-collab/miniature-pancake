@@ -32,7 +32,7 @@
  {
   "id": "D8-AUTOCAD-SPLITB-3807",
   "parent": "D8-AUTOCAD-LISP-0510",
-  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0510 that its test does not cover: the case switch of acet-str-collate and acet-str-equal for non-ASCII text, regular-expression dialects beyond the tested subset in acet-str-find and acet-str-replace, empty patterns and counts above the number of matches, and the summary table of the vendor library."
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0510 that its test does not cover: acet-str-wcmatch (pinned by D8-AUTOCAD-LISP-0542), the case switch of acet-str-collate and acet-str-equal for non-ASCII text, regular-expression dialects beyond the tested subset in acet-str-find and acet-str-replace, empty patterns and counts above the number of matches, and the summary table of the vendor library."
  },
  {
   "id": "D8-AUTOCAD-SPLITB-3808",

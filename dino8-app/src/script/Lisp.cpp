@@ -945,11 +945,12 @@ long long NeedWhole(const char* fn, const Value& v) {
   return v.i;
 }
 
+// The text without the blanks (space, tab, newline, vertical tab, form feed, carriage return) at either end.
 std::string Trim(const std::string& s) {
-  size_t b = 0, e = s.size();
-  while (b < e && std::isspace(static_cast<unsigned char>(s[b]))) ++b;
-  while (e > b && std::isspace(static_cast<unsigned char>(s[e - 1]))) --e;
-  return s.substr(b, e - b);
+  static const char* const kBlank = " \t\n\v\f\r";
+  const size_t b = s.find_first_not_of(kBlank);
+  if (b == std::string::npos) return "";
+  return s.substr(b, s.find_last_not_of(kBlank) - b + 1);
 }
 
 long long Gcd64(long long a, long long b) { while (b) { const long long t = a % b; a = b; b = t; } return a; }
@@ -1124,7 +1125,7 @@ std::string AngTos(double rad, int mode, int prec, bool compact) {
   if (std::fabs(deg - 180.0) < eps) return cardinal("W");
   if (std::fabs(deg - 270.0) < eps) return cardinal("S");
   char ns, ew;
-  double th;
+  double th = 0;
   if (deg < 90) { ns = 'N'; ew = 'E'; th = 90 - deg; }
   else if (deg < 180) { ns = 'N'; ew = 'W'; th = deg - 90; }
   else if (deg < 270) { ns = 'S'; ew = 'W'; th = 270 - deg; }
@@ -1182,7 +1183,7 @@ bool AngToF(const std::string& in_s, int mode, double& rad) {
     else if (s == "S") rad = 3 * kRw2Pi / 2;
     else {
       if (s.size() < 3 || (s.front() != 'N' && s.front() != 'S') || (s.back() != 'E' && s.back() != 'W')) return false;
-      double th;
+      double th = 0;
       if (!ParseDms(Lower(s.substr(1, s.size() - 2)), th) || th < 0 || th > 90) return false;
       const bool north = s.front() == 'N', east = s.back() == 'E';
       const double deg = north ? (east ? 90 - th : 90 + th) : (east ? 270 + th : 270 - th);
@@ -1195,7 +1196,7 @@ bool AngToF(const std::string& in_s, int mode, double& rad) {
 
 // ---- cvunit ----------------------------------------------------------------------------------------------------
 // Dimensions: length, mass, time, temperature, angle. Factors to the SI unit (meter, kilogram, second, kelvin, radian).
-struct UnitDef { const char* names; double f; int d[5]; double off; };
+struct UnitDef { const char* names; double f; std::array<int, 5> d; double off; };
 // The table is a function-local static so that it is built on first use, after program start (the mutation gate switches code on at start-up).
 const std::vector<UnitDef>& UnitTable() {
   static const std::vector<UnitDef> kUnits = {
@@ -1255,7 +1256,7 @@ const std::vector<UnitDef>& UnitTable() {
   return kUnits;
 }
 
-struct UnitExpr { double f = 1; int d[5] = {0, 0, 0, 0, 0}; double off = 0; };
+struct UnitExpr { double f = 1; std::array<int, 5> d{{0, 0, 0, 0, 0}}; double off = 0; };
 
 bool UnitName(const std::string& name, const UnitDef*& out) {
   for (const UnitDef& u : UnitTable()) {
@@ -1292,7 +1293,7 @@ bool ParseUnitExpr(const std::string& text, UnitExpr& out) {
     ++terms;
     const int p = sign * power;
     r.f *= std::pow(u->f, p);
-    for (int k = 0; k < 5; ++k) r.d[k] += u->d[k] * p;
+    std::transform(r.d.begin(), r.d.end(), u->d.begin(), r.d.begin(), [p](int sum, int each) { return sum + each * p; });
     if (terms == 1 && p == 1) r.off = u->off;
     if (j >= s.size()) break;
     sign = s[j] == '/' ? -1 : 1;
@@ -1303,7 +1304,7 @@ bool ParseUnitExpr(const std::string& text, UnitExpr& out) {
   return true;
 }
 bool CvUnit(double v, const UnitExpr& from, const UnitExpr& to, double& out) {
-  for (int k = 0; k < 5; ++k) if (from.d[k] != to.d[k]) return false;
+  if (from.d != to.d) return false;
   out = ((v * from.f + from.off) - to.off) / to.f;
   return true;
 }
