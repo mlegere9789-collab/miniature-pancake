@@ -267,7 +267,7 @@ Mesh RingCut(const Mesh& mesh, MeshEdgeKey start_edge, const std::vector<double>
     for (size_t k = 0; k < c.size(); ++k) edge_faces[Key(c[k], c[(k + 1) % c.size()])].push_back(static_cast<int>(i));
   }
   const auto start_it = edge_faces.find(Key(start_edge.first, start_edge.second));
-  if (start_it == edge_faces.end() || start_edge.first == start_edge.second)
+  if (start_it == edge_faces.end())
     throw std::invalid_argument("dino8::kernel::RingCut: the start edge is not an edge of the mesh");
   const Crossing start{start_edge.first, start_edge.second};
   std::set<int> seen;
@@ -366,8 +366,8 @@ Mesh SplitConcaveFaces(const Mesh& mesh, const std::vector<int>& faces, double t
       for (size_t k = 0; k < 4 && reflex < 0; ++k) {
         const V3 e1 = s.p[static_cast<size_t>(c[k])] - s.p[static_cast<size_t>(c[(k + 3) % 4])];
         const V3 e2 = s.p[static_cast<size_t>(c[(k + 1) % 4])] - s.p[static_cast<size_t>(c[k])];
-        const double scale = Len(e1) * Len(e2);
-        if (scale > 0.0 && Dot(Cross(e1, e2), normal) / scale < -tolerance) reflex = static_cast<int>(k);
+        // the sine of the turn is below -tolerance (compared without dividing, so a zero-length edge never counts as a turn)
+        if (Dot(Cross(e1, e2), normal) < -tolerance * Len(e1) * Len(e2)) reflex = static_cast<int>(k);
       }
     }
     if (reflex < 0) {
@@ -397,10 +397,8 @@ Mesh SplitNonPlanarFaces(const Mesh& mesh, const std::vector<int>& faces, double
       const V3 p0 = s.p[static_cast<size_t>(c[0])], p1 = s.p[static_cast<size_t>(c[1])], p2 = s.p[static_cast<size_t>(c[2])],
                p3 = s.p[static_cast<size_t>(c[3])];
       const V3 n1 = Unit(Cross(p1 - p0, p2 - p0)), n2 = Unit(Cross(p2 - p0, p3 - p0));
-      if (Len(n1) > 0.0 && Len(n2) > 0.0) {
-        const double angle = std::atan2(Len(Cross(n1, n2)), Dot(n1, n2)) * 180.0 / pi;
-        split = angle > limit_degrees;
-      }
+      // a zero normal (collinear corners) gives angle 0, which never exceeds a limit of 0 or more
+      split = std::atan2(Len(Cross(n1, n2)), Dot(n1, n2)) * 180.0 / pi > limit_degrees;
     }
     if (split) {
       out.push_back({c[0], c[1], c[2]});
@@ -431,9 +429,9 @@ Mesh RelaxEdgeLoop(const Mesh& mesh, const std::vector<int>& loop, bool closed, 
   for (size_t i = 1; i < (closed ? n : n - 1); ++i) {
     const double target = total * static_cast<double>(i) / static_cast<double>(spans);
     size_t seg = 1;
-    while (seg + 1 < pts.size() && arc[seg] < target) ++seg;
-    const double len = arc[seg] - arc[seg - 1];
-    const double t = len > 0.0 ? (target - arc[seg - 1]) / len : 0.0;
+    // 0 < target < total, so the segment found has arc[seg - 1] < target <= arc[seg] and a positive length
+    while (arc[seg] < target) ++seg;
+    const double t = (target - arc[seg - 1]) / (arc[seg] - arc[seg - 1]);
     const V3 goal = pts[seg - 1] + (pts[seg] - pts[seg - 1]) * t;
     V3& cur = s.p[static_cast<size_t>(loop[i])];
     cur = cur + (goal - cur) * factor;

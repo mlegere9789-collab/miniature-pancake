@@ -340,6 +340,10 @@ def three_on_an_edge():
     P = [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 1.0, 0.0), (0.0, 1.0, 0.0), (1.0, -1.0, 0.0), (0.0, -1.0, 0.0), (1.0, 0.0, 1.0), (0.0, 0.0, 1.0)]
     return P, [[0, 1, 2, 3], [1, 0, 5, 4], [0, 1, 6, 7]]   # three quads share the edge 0-1
 
+def ring_with_a_busy_edge():
+    P = [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (2.0, 0.0, 0.0), (0.0, 1.0, 0.0), (1.0, 1.0, 0.0), (2.0, 1.0, 0.0), (2.0, 0.0, 1.0), (2.0, 1.0, 1.0), (2.0, 0.0, -1.0), (2.0, 1.0, -1.0)]
+    return P, [[0, 1, 4, 3], [1, 2, 5, 4], [2, 6, 7, 5], [5, 9, 8, 2]]   # the edge 2-5 has three faces
+
 def sheet_with_end_triangle():
     P = [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (2.0, 0.0, 0.0), (0.0, 1.0, 0.0), (1.0, 1.0, 0.0), (2.0, 1.0, 0.0), (3.0, 0.5, 0.0)]
     return P, [[0, 1, 4, 3], [1, 2, 5, 4], [2, 6, 5]]
@@ -370,6 +374,7 @@ def ring_row_cases(sub_ring):
         add_case("ring meets a triangle", sheet_with_end_triangle(), (1, 4), 1, throws=True)
         add_case("ring closes with a twist", mobius(), (0, 4), 1, throws=True)
         add_case("edge used by three faces", three_on_an_edge(), (0, 1), 1, throws=True)
+        add_case("a later edge of the ring used by three faces", ring_with_a_busy_edge(), (1, 4), 1, throws=True)
     else:
         add_case("cube, middle cut", cb, (0, 1), 0.5)
         add_case("cube, cut a quarter from vertex 0", cb, (0, 1), 0.25)
@@ -608,6 +613,7 @@ def norm_cases(kind):
                   norm_case("factor above 1", 6, g, vn=vn, factor=1.5, repeat=1, throws=True),
                   norm_case("factor negative", 6, g, vn=vn, factor=-0.1, repeat=1, throws=True),
                   norm_case("negative repeat", 6, g, vn=vn, factor=0.5, repeat=-1, throws=True),
+                  norm_case("triangle with a repeated corner has no self neighbour", 6, ([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0)], [[0, 0, 1]]), vn=[(0.0, 0.0, 2.0), (0.0, 1.0, 0.0)], factor=0.5, repeat=1),
                   norm_case("one normal too few", 6, g, vn=vn[:5], factor=0.5, repeat=1, throws=True)]
     return cases
 

@@ -158,7 +158,7 @@
     "text": "a factor outside [0, 1], a negative round count or a wrong number of normals is refused with an invalid-argument error"
    }
   ],
-  "corpus": "13 table cases on a 2x1 sheet, cube corner normals, a triangle and a mesh with an unused vertex, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "corpus": "14 table cases on a 2x1 sheet, cube corner normals, a triangle and a mesh with an unused vertex, expected values from tools/xo/family_harness/gen_meshimpl.py",
   "id": "D8-BLENDER-MESH-0148",
   "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function SmoothNormalVectors (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3907; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
   "op": "SmoothNormalVectors",
@@ -214,7 +214,7 @@
     "text": "fewer than one cut, an edge not in the mesh, an edge of three faces, a twisted ring or a ring through a triangle is refused with an invalid-argument error"
    }
   ],
-  "corpus": "14 table cases on cube, 3x2, 3x3 and 2x2 quad sheets; a twisted band, an edge of three faces and a sheet with a triangle, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "corpus": "15 table cases on cube, 3x2, 3x3 and 2x2 quad sheets; a twisted band, an edge of three faces and a sheet with a triangle, expected values from tools/xo/family_harness/gen_meshimpl.py",
   "id": "D8-BLENDER-MESH-0156",
   "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function SubdivideEdgeRing (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3909; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
   "op": "SubdivideEdgeRing",
