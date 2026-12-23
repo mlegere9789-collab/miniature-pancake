@@ -1,6 +1,6 @@
-# Survivors of the generated mutation gate (batch p2-cadnext, seed 3, at the branch tip)
+# Survivors of the generated mutation gate (batch p2-cadnext, seed 4, at the branch tip; tuning runs used seeds 1 to 3, and survivors that only other seeds drew are labelled too)
 
-Raw rates per claim group (killed / valid): D8-AUTOCAD-SPLIT-0011 218/232, 0036 13/13, 0034 98/98, 0007 79/80, D8-REVIT-SPLIT-0016 13/13, 0023 15/16.
+Raw rates per claim group (killed / valid): D8-AUTOCAD-SPLIT-0011 219/232, 0036 13/13, 0034 98/98, 0007 78/80, D8-REVIT-SPLIT-0016 13/13, 0023 15/16.
 Groups with fewer than 20 valid mutants (0036, REVIT-0016, REVIT-0023) also carry 9 hand-written mutants each, all killed (own_mutants.txt, tool
 tools/xo/family_harness/own_mutants_cadnext.py). Every survivor is labelled below; no survivor is discounted from the rates above.
 
@@ -17,6 +17,7 @@ tools/xo/family_harness/own_mutants_cadnext.py). Every survivor is labelled belo
 - cad2d_sysvars.h:75 `b - a -> b + a`: outside the claim. It differs only for a text with both leading and trailing blanks; the callers of this claim (the polar parser and the real parser it calls) remove the leading blanks before the real parser sees the text, so the claim cannot reach it.
 
 ## D8-AUTOCAD-SPLIT-0007
+- cad2d_geom.h:424 `>= -> >`: outside the claim. It differs only when the raw direction is exactly the double 180 - 1e-9; the fold itself is pinned from both sides (an axis at 180 degrees folds to 0, an axis at 180 - 1e-7 degrees is not folded).
 - cad2d_geom.h:443 `< -> <=`: outside the claim. It differs only when the two scale magnitudes differ by exactly the double 1e-12 (a floating-point tie that no decimal input produces); scales that differ by 5e-12 and by 5e-13 are tested on both sides.
 
 ## D8-REVIT-SPLIT-0023
