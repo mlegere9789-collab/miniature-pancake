@@ -1899,6 +1899,7 @@ def main():
     ap.add_argument("--control", default=None, help="test name(s) whose executed lines are NOT credited to --filter")
     ap.add_argument("--lines", action="append", default=[], help="FILE:A-B[,C-D] restrict mutation to these line ranges of FILE (repeatable)")
     ap.add_argument("--gcov", default=None, help="gcov executable (default: the one matching the compiler)")
+    ap.add_argument("--no-confirm", action="store_true", help="with --jobs > 1: do not repeat kills alone (faster, but tests that share files can give false kills)")
     ap.add_argument("--no-schemata", action="store_true", help="old behaviour: every mutant is a separate rebuild (for comparison)")
     ap.add_argument("--dump-schemata", default=None, help="directory that receives the generated schemata source of every generation")
     ap.add_argument("--selftest", action="store_true", help="prove the transformation on a small standalone program (needs only g++) and exit")
@@ -2149,12 +2150,17 @@ def main():
         return dict(file=rel, line=m["line"], function=m["function"], operator=m["operator"], desc=m["desc"],
                     original=src_lines[rel][m["line"] - 1], mutated=m["new_line"], mutant_id=m["id"])
 
-    def run_schema_mutant(m, rundir):
+    def run_schema_mutant(m, rundir, isolate=False):
         rec = base_rec(m)
         rec["path"] = "schemata"
         t1 = time.time()
         e = dict(ws.env)
         e["D8_MUT"] = str(m["id"])
+        if isolate:
+            # concurrent test processes must not share a temporary directory (tests write files there)
+            tdir = os.path.join(rundir, "tmp")
+            os.makedirs(tdir, exist_ok=True)
+            e["TMPDIR"] = e["TMP"] = e["TEMP"] = tdir
         binary = test_binary(ws.bdir)
         tsec, status, tag, txt = 0.0, "survived", None, None
         for name in tests:
@@ -2288,7 +2294,7 @@ def main():
                         if not sq:
                             return
                         m = sq.pop(0)
-                    rec = run_schema_mutant(m, rundir)
+                    rec = run_schema_mutant(m, rundir, isolate=(len(rundirs) > 1 and a.jobs > 1))
                     with lock:
                         got[m["id"]] = rec
                         log("mutant %-15s %s:%d %-16s %s (%.1fs) [schemata]" % (rec["status"] + (("/" + rec["tag"]) if rec.get("tag") else ""),
@@ -2298,6 +2304,20 @@ def main():
                 th.start()
             for th in ths:
                 th.join()
+            if a.jobs > 1 and not a.no_confirm:
+                # tests may share state outside the run directory (fixed file names); a kill that was observed while other test
+                # processes ran is repeated alone, in the environment of mutgate.py, and the serial verdict is the one recorded
+                nconf = 0
+                for m in sm:
+                    rec = got.get(m["id"])
+                    if rec and rec["status"] == "killed" and rec.get("tag") in ("check", "exit"):
+                        r2 = run_schema_mutant(m, rundirs[0], isolate=False)
+                        nconf += 1
+                        if r2["status"] != rec["status"] or r2.get("tag") != rec.get("tag"):
+                            log("kill of %s:%d (%s) was not reproduced alone: %s" % (os.path.basename(rec["file"]), rec["line"], rec["desc"], r2["status"]))
+                        r2["confirmed_alone"] = True
+                        got[m["id"]] = r2
+                log("confirmed %d kills alone" % nconf)
             if fb_thread is not None:
                 fb_thread.join()
                 if fb_err:
