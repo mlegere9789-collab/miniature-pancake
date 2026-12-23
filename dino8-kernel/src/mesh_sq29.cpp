@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <iterator>
 #include <map>
 #include <set>
 #include <string>
@@ -104,8 +105,8 @@ double Weight(const Soup& s, const std::vector<int>& c, size_t k, NormalWeight w
 V3 FaceUnitNormal(const Soup& s, const std::vector<int>& c) { return Unit(VectorArea(s, c)); }
 
 // Normalised weighted sum of the unit normals of the faces at `vertex` (restricted to smooth faces when `smooth` is given).
-// `ok` is false when the sum is zero.
-V3 VertexNormal(const Soup& s, int vertex, NormalWeight w, const std::vector<bool>* smooth, bool& ok) {
+// Returns false (and leaves `out` alone) when the sum is zero.
+bool VertexNormal(const Soup& s, int vertex, NormalWeight w, const std::vector<bool>* smooth, V3& out) {
   V3 sum;
   for (size_t i = 0; i < s.f.size(); ++i) {
     if (smooth != nullptr && !(*smooth)[i]) continue;
@@ -113,8 +114,9 @@ V3 VertexNormal(const Soup& s, int vertex, NormalWeight w, const std::vector<boo
       if (s.f[i][k] == vertex) sum = sum + FaceUnitNormal(s, s.f[i]) * Weight(s, s.f[i], k, w);
   }
   const double l = Len(sum);
-  ok = l > 0.0;
-  return ok ? sum * (1.0 / l) : V3{};
+  if (!(l > 0.0)) return false;
+  out = sum * (1.0 / l);
+  return true;
 }
 
 }  // namespace
@@ -138,11 +140,7 @@ CornerNormals ShadedCornerNormals(const Mesh& mesh, const std::vector<bool>& fac
     const V3 own = FaceUnitNormal(s, s.f[i]);
     for (size_t k = 0; k < s.f[i].size(); ++k) {
       V3 n = own;
-      if (face_smooth[i]) {
-        bool ok = false;
-        const V3 avg = VertexNormal(s, s.f[i][k], weight, &face_smooth, ok);
-        if (ok) n = avg;
-      }
+      if (face_smooth[i]) VertexNormal(s, s.f[i][k], weight, &face_smooth, n);
       out[i].push_back(ToVec(n));
     }
   }
@@ -168,9 +166,8 @@ CornerNormals AverageNormals(const Mesh& mesh, const CornerNormals& current, con
   const std::set<int> wanted(vertices.begin(), vertices.end());
   CornerNormals out = current;
   for (int v : wanted) {
-    bool ok = false;
-    const V3 avg = VertexNormal(s, v, weight, nullptr, ok);
-    if (!ok) continue;
+    V3 avg;
+    if (!VertexNormal(s, v, weight, nullptr, avg)) continue;
     for (size_t i = 0; i < s.f.size(); ++i)
       for (size_t k = 0; k < s.f[i].size(); ++k)
         if (s.f[i][k] == v) out[i][k] = ToVec(avg);
@@ -251,11 +248,9 @@ std::pair<int, int> Key(int a, int b) { return {std::min(a, b), std::max(a, b)};
 
 // The edge of quad `c` opposite to the crossing `e`, directed the same way (start side first).
 Crossing Across(const std::vector<int>& c, const Crossing& e) {
-  for (int i = 0; i < 4; ++i) {
-    if (c[static_cast<size_t>(i)] != e.p) continue;
-    if (c[static_cast<size_t>((i + 1) % 4)] == e.q) return {c[static_cast<size_t>((i + 3) % 4)], c[static_cast<size_t>((i + 2) % 4)]};
-    if (c[static_cast<size_t>((i + 3) % 4)] == e.q) return {c[static_cast<size_t>((i + 1) % 4)], c[static_cast<size_t>((i + 2) % 4)]};
-  }
+  const size_t i = static_cast<size_t>(std::find(c.begin(), c.end(), e.p) - c.begin());  // 4 when absent, which no test below matches
+  if (c[(i + 1) % 4] == e.q) return {c[(i + 3) % 4], c[(i + 2) % 4]};
+  if (c[(i + 3) % 4] == e.q) return {c[(i + 1) % 4], c[(i + 2) % 4]};
   throw std::invalid_argument("dino8::kernel::RingCut: a ring face does not contain its crossing edge");
 }
 
@@ -315,9 +310,8 @@ Mesh RingCut(const Mesh& mesh, MeshEdgeKey start_edge, const std::vector<double>
   for (const RingFace& rf : ring) {
     const std::vector<int> a = cut_edge(rf.in), b = cut_edge(rf.out);
     const std::vector<int>& c = s.f[static_cast<size_t>(rf.face)];
-    bool forward = false;
-    for (int i = 0; i < 4; ++i)
-      if (c[static_cast<size_t>(i)] == rf.in.p && c[static_cast<size_t>((i + 1) % 4)] == rf.in.q) forward = true;
+    const size_t at = static_cast<size_t>(std::find(c.begin(), c.end(), rf.in.p) - c.begin());  // the ring face contains the crossing edge
+    const bool forward = c[(at + 1) % 4] == rf.in.q;
     std::vector<std::vector<int>> pieces;
     for (size_t k = 0; k + 1 < a.size(); ++k) {
       if (forward)
@@ -426,14 +420,13 @@ Mesh RelaxEdgeLoop(const Mesh& mesh, const std::vector<int>& loop, bool closed, 
   const double total = arc.back();
   if (!(total > 0.0)) throw std::invalid_argument("dino8::kernel::RelaxEdgeLoop: the loop has zero length");
   const size_t spans = closed ? n : n - 1;
-  for (size_t i = 1; i < (closed ? n : n - 1); ++i) {
+  for (size_t i = 1; i < spans; ++i) {
     const double target = total * static_cast<double>(i) / static_cast<double>(spans);
-    size_t seg = 1;
     // 0 < target < total, so the segment found has arc[seg - 1] < target <= arc[seg] and a positive length
-    while (arc[seg] < target) ++seg;
+    const size_t seg = static_cast<size_t>(std::lower_bound(std::next(arc.begin()), arc.end(), target) - arc.begin());
     const double t = (target - arc[seg - 1]) / (arc[seg] - arc[seg - 1]);
     const V3 goal = pts[seg - 1] + (pts[seg] - pts[seg - 1]) * t;
-    V3& cur = s.p[static_cast<size_t>(loop[i])];
+    V3& cur = s.p[static_cast<size_t>(loop.at(i))];
     cur = cur + (goal - cur) * factor;
   }
   return FromSoup(s);

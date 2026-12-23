@@ -110,7 +110,7 @@
     "text": "a mismatching normal table or a vertex index out of range is refused with an invalid-argument error"
    }
   ],
-  "corpus": "14 table cases on cube, 1x2x3 box, 3x2x1 tetrahedron and opposed triangles; three weightings, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "corpus": "15 table cases on cube, 1x2x3 box, 3x2x1 tetrahedron and opposed triangles; three weightings, expected values from tools/xo/family_harness/gen_meshimpl.py",
   "id": "D8-BLENDER-MESH-0002",
   "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function AverageNormals (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3905; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
   "op": "AverageNormals",
@@ -134,7 +134,7 @@
     "text": "a mismatching normal table or a vertex index out of range is refused with an invalid-argument error"
    }
   ],
-  "corpus": "10 table cases on cube with unequal custom normals, flat normals of cube, tetrahedron and opposed triangles, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "corpus": "12 table cases on cube with unequal custom normals, flat normals of cube, tetrahedron and opposed triangles, expected values from tools/xo/family_harness/gen_meshimpl.py",
   "id": "D8-BLENDER-MESH-0078",
   "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function MergeNormals (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3906; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
   "op": "MergeNormals",
@@ -155,16 +155,16 @@
    },
    {
     "id": "c2",
-    "text": "a factor outside [0, 1], a negative round count or a wrong number of normals is refused with an invalid-argument error"
+    "text": "a factor outside [0, 1] or not a number, a negative round count, a wrong number of normals or a non-finite normal component is refused with an invalid-argument error"
    }
   ],
-  "corpus": "14 table cases on a 2x1 sheet, cube corner normals, a triangle and a mesh with an unused vertex, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "corpus": "19 table cases on a 2x1 sheet, cube corner normals, a triangle and a mesh with an unused vertex, expected values from tools/xo/family_harness/gen_meshimpl.py",
   "id": "D8-BLENDER-MESH-0148",
   "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function SmoothNormalVectors (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3907; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
   "op": "SmoothNormalVectors",
   "rest": "the reference operator's own blending rule and its factor semantics, its use on stored corner normals instead of per-vertex vectors, and its selection scoping",
   "split_id": "D8-BLENDER-SPLITB-3907",
-  "statement": "Smooth Normal Vectors (kernel SmoothNormalVectors): in each of the given number of rounds the normal of every vertex with edge neighbours becomes the normalisation of (1 - factor) times its own plus factor times the mean of its neighbours' normals of the previous round; a vertex without neighbours, or with a zero result, keeps its normal, zero rounds return the input unchanged; a factor outside [0, 1], a negative round count or a wrong number of normals is refused with an invalid-argument error.",
+  "statement": "Smooth Normal Vectors (kernel SmoothNormalVectors): in each of the given number of rounds the normal of every vertex with edge neighbours becomes the normalisation of (1 - factor) times its own plus factor times the mean of its neighbours' normals of the previous round; a vertex without neighbours, or with a zero result, keeps its normal, zero rounds return the input unchanged; a factor outside [0, 1] (or not a number), a negative round count, a wrong number of normals or a normal with a non-finite component is refused with an invalid-argument error.",
   "test": "extra::FamMeshImplSmoothNormalVectors",
   "tolerance": {
    "class": "ABS",
@@ -242,13 +242,13 @@
     "text": "a negative tolerance or a face index out of range is refused with an invalid-argument error"
    }
   ],
-  "corpus": "21 table cases on arrowhead quads (all four corner positions, turned, mirrored), convex and near-straight quads at several tolerances, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "corpus": "26 table cases on arrowhead quads (all four corner positions, turned, mirrored), convex and near-straight quads at several tolerances, expected values from tools/xo/family_harness/gen_meshimpl.py",
   "id": "D8-BLENDER-MESH-0166",
   "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function SplitConcaveFaces (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3910; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
   "op": "SplitConcaveFaces",
   "rest": "the reference operator's handling of faces with more than four corners, its selection scoping, and its choice of diagonal when a face has several reflex corners",
   "split_id": "D8-BLENDER-SPLITB-3910",
-  "statement": "Split Concave Faces (kernel SplitConcaveFaces): every listed quad with a reflex corner (the sine of its turning angle below minus the tolerance) is replaced by the two triangles that share the diagonal from that corner, so area is kept and both triangles wind like the quad; convex quads, quads with a straight corner, triangles and unlisted faces stay; a negative tolerance or a face index out of range is refused with an invalid-argument error.",
+  "statement": "Split Concave Faces (kernel SplitConcaveFaces): every listed quad with a reflex corner (the sine of its turning angle below minus the tolerance) is replaced by the two triangles that share the diagonal from its first reflex corner in corner order, so area is kept and both triangles wind like the quad; convex quads, quads with a straight corner, triangles and unlisted faces stay; a negative tolerance or a face index out of range is refused with an invalid-argument error.",
   "test": "extra::FamMeshImplSplitConcave",
   "tolerance": {
    "class": "ABS",
@@ -270,7 +270,7 @@
     "text": "a limit outside [0, 180] or a face index out of range is refused with an invalid-argument error"
    }
   ],
-  "corpus": "19 table cases on skew and folded quads at limits on both sides of the measured angle, flat quads, triangles and a degenerate quad, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "corpus": "23 table cases on skew and folded quads at limits on both sides of the measured angle, flat quads, triangles and a degenerate quad, expected values from tools/xo/family_harness/gen_meshimpl.py",
   "id": "D8-BLENDER-MESH-0167",
   "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function SplitNonPlanarFaces (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3911; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
   "op": "SplitNonPlanarFaces",
@@ -298,7 +298,7 @@
     "text": "a factor outside [0, 1], too few vertices, a repeated or out-of-range vertex or a zero-length loop is refused with an invalid-argument error"
    }
   ],
-  "corpus": "21 table cases on straight, L-shaped and closed loops of 3 to 6 vertices on strips and polygon fans, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "corpus": "22 table cases on straight, L-shaped and closed loops of 3 to 6 vertices on strips and polygon fans, expected values from tools/xo/family_harness/gen_meshimpl.py",
   "id": "D8-BLENDER-MESH-0109",
   "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function RelaxEdgeLoop (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3912; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
   "op": "RelaxEdgeLoop",

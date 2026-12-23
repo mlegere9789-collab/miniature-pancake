@@ -19,7 +19,14 @@ OUT_DATA = os.path.join(ROOT, "dino8-kernel/tests/extra/data/fam_meshimpl_data.h
 OUT_TESTS = os.path.join(ROOT, "dino8-kernel/tests/extra/fam_meshimpl_tests.cpp")
 OUT_ROWS = os.path.join(ROOT, "tools/xo/family_harness/meshimpl_rows.json")
 add, sub, mul, dot, cross, norm = G.add, G.sub, G.mul, G.dot, G.cross, G.norm
-f17, pts_lit, faces_lit, ints_lit = G.f17, G.pts_lit, G.faces_lit, G.ints_lit
+pts_lit, faces_lit, ints_lit = G.pts_lit, G.faces_lit, G.ints_lit
+def _f17(x):
+    if isinstance(x, float) and math.isinf(x):
+        return ("-" if x < 0 else "") + "std::numeric_limits<double>::infinity()"
+    return _f17_orig(x)
+_f17_orig = G.f17
+G.f17 = _f17
+f17 = _f17
 NTOL = 1e-9
 GTOL = 1e-5
 S3 = 1.0 / math.sqrt(3.0)
@@ -165,6 +172,9 @@ def norm_case(label, op, mesh, sel=(), flags=(), weight=0, cur=None, vn=(), fact
         c["verts_exp"] = cur_n
     return c
 
+def fn2():
+    return [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, -1.0, 0.0), (-1.0, 0.0, 0.0), (2.0, 2.0, 2.0)], [[0, 1, 2], [0, 3, 4], [1, 2, 5]]
+
 def smooth_cur(mesh, w=0):
     P, F = mesh
     return shaded(P, F, [True] * len(F), w)
@@ -261,7 +271,7 @@ def check_reflex(P, f, r):
     assert s1 * s2 > 0.0
     assert abs(s1) < abs(s2)
 
-def op_concave(P, F, sel, tol):
+def op_concave(P, F, sel, tol, check=True):
     out = []
     for i, f in enumerate(F):
         reflex = -1
@@ -273,7 +283,8 @@ def op_concave(P, F, sel, tol):
                 sc = norm(e1) * norm(e2)
                 if sc > 0.0 and dot(cross(e1, e2), n) / sc < -tol:
                     reflex = k
-                    check_reflex(P, f, k)
+                    if check:
+                        check_reflex(P, f, k)
                     break
         if reflex < 0:
             out.append(list(f))
@@ -413,10 +424,10 @@ def concave_row_cases():
     def tilt(pts, ang):
         ca, sa = math.cos(ang), math.sin(ang)
         return [(p[0], p[1] * ca - p[2] * sa, p[1] * sa + p[2] * ca) for p in pts]
-    def mk(label, pts, faces_list, sel, prm=(), throws=False, tol=1e-6, exp_faces=True):
+    def mk(label, pts, faces_list, sel, prm=(), throws=False, tol=1e-6, check=True):
         mesh = (pts, faces_list)
         cases.append(geo_case(label, "CONCAVE", mesh, sel=sel, prm=prm, throws=throws,
-                              build=None if throws else (lambda: op_concave(pts, faces_list, set(sel), tol))))
+                              build=None if throws else (lambda: op_concave(pts, faces_list, set(sel), tol, check))))
     for shift in range(4):
         pts = [arrow[(i + shift) % 4] for i in range(4)]
         mk("arrowhead quad, reflex corner at index %d" % ((3 - shift) % 4), pts, [[0, 1, 2, 3]], [0])
@@ -430,6 +441,12 @@ def concave_row_cases():
     mk("nearly straight (2e-8) split with tolerance 1e-9", [(0.0, 0.0, 0.0), (1.0, 1e-8, 0.0), (2.0, 0.0, 0.0), (2.0, 2.0, 0.0)], [[0, 1, 2, 3]], [0], prm=[1e-9], tol=1e-9)
     mk("nearly straight (2e-8) split with tolerance 0", [(0.0, 0.0, 0.0), (1.0, 1e-8, 0.0), (2.0, 0.0, 0.0), (2.0, 2.0, 0.0)], [[0, 1, 2, 3]], [0], prm=[0.0], tol=0.0)
     mk("slightly concave (2e-4) kept with tolerance 1e-3", [(0.0, 0.0, 0.0), (1.0, 1e-4, 0.0), (2.0, 0.0, 0.0), (2.0, 2.0, 0.0)], [[0, 1, 2, 3]], [0], prm=[1e-3], tol=1e-3)
+    mk("straight corner kept even with tolerance 0", [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (2.0, 0.0, 0.0), (2.0, 2.0, 0.0)], [[0, 1, 2, 3]], [0], prm=[0.0], tol=0.0)
+    for y, what in ((-0.0125, "turn sine 0.05 splits at tolerance 0.01"), (-0.0012, "turn sine 0.005 is kept at tolerance 0.01")):
+        mk("unequal edge lengths (4 and 0.25), " + what, [(0.0, 0.0, 0.0), (4.0, 0.0, 0.0), (4.25, y, 0.0), (2.0, 3.0, 0.0)], [[0, 1, 2, 3]], [0], prm=[0.01], tol=0.01)
+    cross = [(0.0, 0.0, 0.0), (4.0, 2.0, 0.0), (4.0, 0.0, 0.0), (0.0, 3.0, 0.0)]   # self-crossing quad with reflex corners at index 1 and 2
+    mk("self-crossing quad, first reflex corner is index 1", cross, [[0, 1, 2, 3]], [0], check=False)
+    mk("self-crossing quad turned so that the first reflex corner is index 0", cross[1:] + cross[:1], [[0, 1, 2, 3]], [0], check=False)
     two = [(0.0, -2.0, 0.0), (4.0, 0.0, 0.0), (0.0, 2.0, 0.0), (1.0, 0.0, 0.0), (5.0, -2.0, 0.0), (9.0, 0.0, 0.0), (5.0, 2.0, 0.0), (6.0, 0.0, 0.0)]
     mk("two arrowheads, only the second listed", two, [[0, 1, 2, 3], [4, 5, 6, 7]], [1])
     mk("two arrowheads, both listed, one listed twice", two, [[0, 1, 2, 3], [4, 5, 6, 7]], [0, 1, 1])
@@ -457,6 +474,13 @@ def nonplanar_row_cases():
     assert abs(tri_angle_deg(skew(0.25), [0, 1, 2, 3]) - a2) < 1e-9
     mk("lifted corner 0.25, limit 0.1 percent below", skew(0.25), [0], a2 * 0.999)
     mk("lifted corner 0.25, limit 0.1 percent above", skew(0.25), [0], a2 * 1.001)
+    def moved(pts, shift):
+        return [(p[0] + shift[0], p[1] + shift[1], p[2] + shift[2]) for p in pts]
+    mk("lifted corner 1 moved away from the origin, limit below", moved(skew(1.0), (5.0, -3.0, 2.0)), [0], a1 * 0.999)
+    mk("lifted corner 1 moved away from the origin, limit above", moved(skew(1.0), (5.0, -3.0, 2.0)), [0], a1 * 1.001)
+    turned = [(p[2], p[0], p[1]) for p in moved(skew(1.0), (0.0, 0.0, 0.0))]
+    mk("lifted corner 1 with axes permuted and shifted, limit below", moved(turned, (-2.0, 4.0, 1.0)), [0], a1 * 0.999)
+    mk("lifted corner 1 with axes permuted and shifted, limit above", moved(turned, (-2.0, 4.0, 1.0)), [0], a1 * 1.001)
     mk("flat square, limit 0", skew(0.0), [0], 0.0)
     mk("flat square, limit 5", skew(0.0), [0], 5.0)
     mk("slightly lifted corner 0.001, limit 0", skew(0.001), [0], 0.0)
@@ -504,6 +528,8 @@ def relax_row_cases():
     sq = [(0.0, 0.0, 0.0), (2.0, 0.0, 0.0), (2.0, 2.0, 0.0), (0.0, 2.0, 0.0)]
     mk("closed square loop with evenly spaced corners stays", fan(sq, (1.0, 1.0, 0.0)), [0, 1, 2, 3], True, 1.0)
     mk("closed triangle loop", fan([(0.0, 0.0, 0.0), (4.0, 0.0, 0.0), (0.0, 3.0, 0.0)], (1.0, 1.0, 0.0)), [0, 1, 2], True, 1.0)
+    twin = strip([0.0, 0.0, 2.0, 3.0, 7.0], [3.0] * 5)
+    mk("open loop whose first two vertices coincide", twin, [0, 1, 2, 3, 4], False, 1.0)
     mk("factor above 1", uneven, [0, 1, 2], False, 1.5, throws=True)
     mk("factor negative", uneven, [0, 1, 2], False, -0.5, throws=True)
     mk("repeated vertex", uneven, [0, 1, 1, 2], False, 1.0, throws=True)
@@ -581,6 +607,7 @@ def norm_cases(kind):
                   norm_case("tetrahedron flat normals, vertex 0 equal weights", 4, tt, sel=[0], cur=flat_cur(tt), weight=2),
                   norm_case("vertex listed twice", 4, bx, sel=[2, 2], cur=flat_cur(bx), weight=0),
                   norm_case("cancelling faces keep the current normals", 4, fn, sel=[0], cur=flat_cur(fn), weight=0),
+                  norm_case("a cancelling vertex listed before a normal one", 4, ([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, -1.0, 0.0), (-1.0, 0.0, 0.0), (2.0, 2.0, 2.0)], [[0, 1, 2], [0, 3, 4], [1, 2, 5]]), sel=[0, 1], cur=flat_cur(([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, -1.0, 0.0), (-1.0, 0.0, 0.0), (2.0, 2.0, 2.0)], [[0, 1, 2], [0, 3, 4], [1, 2, 5]])), weight=0),
                   norm_case("vertex index out of range", 4, cb, sel=[8], cur=flat_cur(cb), throws=True),
                   norm_case("negative vertex index", 4, cb, sel=[-1], cur=flat_cur(cb), throws=True),
                   norm_case("current table with too few faces", 4, cb, sel=[0], cur=flat_cur(cb)[:4], throws=True)]
@@ -594,6 +621,8 @@ def norm_cases(kind):
                   norm_case("cube flat normals, every vertex", 5, cb, sel=list(range(8)), cur=flat_cur(cb)),
                   norm_case("opposite normals cancel and are kept", 5, fn, sel=[0], cur=flat_cur(fn)),
                   norm_case("tetrahedron flat normals, vertex 3", 5, tt, sel=[3], cur=flat_cur(tt)),
+                  norm_case("short normals still merge", 5, tt, sel=[0, 1], cur=[[mul(v, 0.1) for v in r] for r in flat_cur(tt)]),
+                  norm_case("a cancelling vertex listed before a normal one", 5, fn2(), sel=[0, 1], cur=flat_cur(fn2())),
                   norm_case("vertex index out of range", 5, cb, sel=[8], cur=cur, throws=True),
                   norm_case("negative vertex index", 5, cb, sel=[-2], cur=cur, throws=True),
                   norm_case("current table with a wrong corner count", 5, cb, sel=[0], cur=[r[:2] if i == 0 else r for i, r in enumerate(cur)], throws=True)]
@@ -611,6 +640,11 @@ def norm_cases(kind):
                   norm_case("cube corner normals, factor 0.5", 6, G.cube(), vn=[(S3 if i & 1 else -S3, S3 if i & 2 else -S3, S3 if i & 4 else -S3) for i in range(8)], factor=0.5, repeat=2),
                   norm_case("triangle, result zero at one vertex keeps its normal", 6, tri, vn=[(0.0, 0.0, 1.0), (0.0, 0.0, -1.0), (0.0, 0.0, -1.0)], factor=0.5, repeat=1),
                   norm_case("vertex without neighbours is left alone", 6, isolated, vn=[(0.0, 0.0, 2.0), (0.0, 1.0, 0.0), (1.0, 0.0, 0.0), (0.0, 0.0, 3.0)], factor=0.5, repeat=1),
+                  norm_case("unused vertex before the used ones is left alone", 6, ([(5.0, 5.0, 5.0), (0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0)], [[1, 2, 3]]), vn=[(0.0, 0.0, 2.0), (0.0, 0.0, 3.0), (0.0, 4.0, 0.0), (5.0, 0.0, 0.0)], factor=0.5, repeat=1),
+                  norm_case("a normal with a not-a-number z component", 6, g, vn=vn[:5] + [(0.0, 0.0, float("nan"))], factor=0.5, repeat=1, throws=True),
+                  norm_case("a normal with a not-a-number y component", 6, g, vn=vn[:5] + [(0.0, float("nan"), 0.0)], factor=0.5, repeat=1, throws=True),
+                  norm_case("a normal with an infinite x component", 6, g, vn=vn[:5] + [(float("inf"), 0.0, 0.0)], factor=0.5, repeat=1, throws=True),
+                  norm_case("a not-a-number factor", 6, g, vn=vn, factor=float("nan"), repeat=1, throws=True),
                   norm_case("factor above 1", 6, g, vn=vn, factor=1.5, repeat=1, throws=True),
                   norm_case("factor negative", 6, g, vn=vn, factor=-0.1, repeat=1, throws=True),
                   norm_case("negative repeat", 6, g, vn=vn, factor=0.5, repeat=-1, throws=True),
@@ -739,9 +773,9 @@ def rows():
              ("c2", "a mismatching normal table or a vertex index out of range is refused with an invalid-argument error", "CheckNormThrows")],
             "the reference operator's selection-driven grouping of loops, its option to keep the length of the normals, and its use on custom normals together with smooth fans", "cube with unequal custom normals, flat normals of cube, tetrahedron and opposed triangles", norm_tol)
     add_row("D8-BLENDER-MESH-0148", "FamMeshImplSmoothNormalVectors", "norm", "SmoothNormalVectors", norm_cases("smooth"),
-            "Smooth Normal Vectors (kernel SmoothNormalVectors): in each of the given number of rounds the normal of every vertex with edge neighbours becomes the normalisation of (1 - factor) times its own plus factor times the mean of its neighbours' normals of the previous round; a vertex without neighbours, or with a zero result, keeps its normal, zero rounds return the input unchanged; a factor outside [0, 1], a negative round count or a wrong number of normals is refused with an invalid-argument error.",
+            "Smooth Normal Vectors (kernel SmoothNormalVectors): in each of the given number of rounds the normal of every vertex with edge neighbours becomes the normalisation of (1 - factor) times its own plus factor times the mean of its neighbours' normals of the previous round; a vertex without neighbours, or with a zero result, keeps its normal, zero rounds return the input unchanged; a factor outside [0, 1] (or not a number), a negative round count, a wrong number of normals or a normal with a non-finite component is refused with an invalid-argument error.",
             [("c1", "the vertex normals equal the closed-form rounds of blending with the neighbour mean (also factor 0 only normalising and the cases that keep a normal)", "CheckNormVerts"),
-             ("c2", "a factor outside [0, 1], a negative round count or a wrong number of normals is refused with an invalid-argument error", "CheckNormThrows")],
+             ("c2", "a factor outside [0, 1] or not a number, a negative round count, a wrong number of normals or a non-finite normal component is refused with an invalid-argument error", "CheckNormThrows")],
             "the reference operator's own blending rule and its factor semantics, its use on stored corner normals instead of per-vertex vectors, and its selection scoping", "a 2x1 sheet, cube corner normals, a triangle and a mesh with an unused vertex", norm_tol)
     ring1 = ring_row_cases(False)
     ring2 = ring_row_cases(True)
@@ -758,7 +792,7 @@ def rows():
              ("c3", "fewer than one cut, an edge not in the mesh, an edge of three faces, a twisted ring or a ring through a triangle is refused with an invalid-argument error", "CheckGeoThrowsI")],
             "the reference operator's smoothness and falloff options, the cut across non-quad faces, multi-edge selections, and the selection it leaves", "cube, 3x2, 3x3 and 2x2 quad sheets; a twisted band, an edge of three faces and a sheet with a triangle", geo_tol)
     add_row("D8-BLENDER-MESH-0166", "FamMeshImplSplitConcave", "geo", "SplitConcaveFaces", concave_row_cases(),
-            "Split Concave Faces (kernel SplitConcaveFaces): every listed quad with a reflex corner (the sine of its turning angle below minus the tolerance) is replaced by the two triangles that share the diagonal from that corner, so area is kept and both triangles wind like the quad; convex quads, quads with a straight corner, triangles and unlisted faces stay; a negative tolerance or a face index out of range is refused with an invalid-argument error.",
+            "Split Concave Faces (kernel SplitConcaveFaces): every listed quad with a reflex corner (the sine of its turning angle below minus the tolerance) is replaced by the two triangles that share the diagonal from its first reflex corner in corner order, so area is kept and both triangles wind like the quad; convex quads, quads with a straight corner, triangles and unlisted faces stay; a negative tolerance or a face index out of range is refused with an invalid-argument error.",
             [("c1", "counts V, E, F and the area equal the closed form (a split adds one face and one edge, the area is kept)", "CheckGeoCountsI"),
              ("c2", "the triangles share the diagonal from the reflex corner and every face tuple (centroid, vector area, corner count) equals the construction, also for turned, mirrored and clockwise quads", "CheckGeoShapeI"),
              ("c3", "a negative tolerance or a face index out of range is refused with an invalid-argument error", "CheckGeoThrowsI")],
