@@ -464,7 +464,17 @@ def build():
     for deg in [0.0, 90.0, 180.0, 270.0, 30.0, 60.0, 120.0, 150.0, 210.0, 240.0, 300.0, 330.0]:
         a = math.radians(deg)
         b.S("(angtos %s 4 0)" % real_text(a), angtos_model(a, 4, 0))
+    for deg in [-45.0, -90.0, -135.0, -300.0, 450.0, 405.0, 720.5]:
+        a = math.radians(deg)
+        dn = (deg % 360.0)
+        b.S("(angtos %s 0 2)" % real_text(a), angtos_model(math.radians(dn), 0, 2))
+        b.S("(angtos %s 1 2)" % real_text(a), angtos_model(math.radians(dn), 1, 2))
+    for deg in [-45.0, -120.0, 400.0]:
+        a = math.radians(deg)
+        b.S("(angtos %s 4 0)" % real_text(a), angtos_model(math.radians(deg % 360.0), 4, 0))
     b.at("c4")
+    b.R("(angtof \"45\" 1)", math.radians(45.0), 1e-9)
+    b.R("(angtof \"12.5\" 1)", math.radians(12.5), 1e-9)
     for deg in [0.0, 45.0, 90.0, 180.0, 270.0, 33.5]:
         b.R("(angtof %s 0)" % lisp_str(dec(deg, 2)), math.radians(deg), 1e-9)
     for g in [0.0, 50.0, 100.0, 200.0, 399.5]:
@@ -488,6 +498,10 @@ def build():
         f = {"pound": 0.45359237, "kilogram": 1.0, "gram": 0.001}
         b.R("(cvunit %s %s %s)" % (repr(v), lisp_str(u1), lisp_str(u2)), v * f[u1] / f[u2], 1e-9 * max(1.0, abs(v * f[u1] / f[u2])))
     b.N("(cvunit 1.0 \"inch\" \"kilogram\")")
+    b.R("(cvunit 2.0 \"inch^2\" \"millimeter^2\")", 2.0 * (inch_in_m / 0.001) ** 2, 1e-9 * 2.0 * (inch_in_m / 0.001) ** 2)
+    b.R("(cvunit 1.0 \"foot*foot\" \"inch*inch\")", 144.0, 1e-9 * 144.0)
+    b.R("(cvunit 3.0 \"mile/hour\" \"kilometer/hour\")", 3.0 * 63360 * inch_in_m / 1000.0, 1e-9 * 5.0)
+    b.R("(cvunit 1.0 \"meter^3\" \"centimeter^3\")", 1e6, 1e-9 * 1e6)
     b.at("c6")
     th = math.radians(30.0)
     tilt = math.radians(20.0)
@@ -764,6 +778,7 @@ def build():
         name = "il%d" % k
         key = lst[len(lst) // 2]
         b.I("(vl-position %d %s)" % (key, name), lst.index(key))
+        b.I("(vl-position %d %s)" % (lst[0], name), 0)
         absent = 100 + k
         b.N("(vl-position %d %s)" % (absent, name))
         idx = next((i for i, x in enumerate(lst) if x > 15), None)
@@ -1070,6 +1085,7 @@ def build():
     b.I("(vl-symbol-value 'vv)", 123)
     b.S("(vl-symbol-value 'ww)", "str")
     b.T("(vl-symbolp 'a)")
+    b.T("(vl-symbolp T)")
     b.N("(vl-symbolp 1)")
     b.N("(vl-symbolp \"a\")")
     b.N("(vl-symbolp '(a))")
