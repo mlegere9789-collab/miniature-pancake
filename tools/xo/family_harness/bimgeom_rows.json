@@ -193,10 +193,10 @@
     "text": "the net areas of all regions add up to the area of the loops that are not inside another"
    }
   ],
-  "corpus": "Seven nested line-work cases; expected gross, net and hole counts from shoelace areas of the loops and their parents.",
+  "corpus": "Eleven nested line-work cases; expected gross, net and hole counts from shoelace areas of the loops and their parents.",
   "id": "D8-REVIT-SPLIT-0031",
   "notes": "P1 splitbim 2026-12-23: table-driven family test (tests/extra/sq28_bimgeom_tests.cpp, data from tools/xo/family_harness/gen_bim_geom.py); statement narrowed to the cases the table pins; creating the room element in each region with one command, walls with thickness and linked-model bounding stay outside the claim. The noding of crossing or T-meeting lines is not claimed; the touch tolerance of the nesting test is pinned only by the 2e-8 and 9.5e-9 cases.",
-  "statement": "Closed loops inside a bounded region (three concentric squares, two closets with a pillar in one, a rotated diamond, three siblings of different sizes, a closet in an L shaped room whose corners lie on the line of a wall beyond its end, in two positions) each give a room and are subtracted from the net area of the region directly around them, the hole counts are right, the net areas of all regions add up to the area of the loops that are not inside another, a closet 2e-8 above the wall is a hole and one 9.5e-9 above it touches the wall (touch tolerance 1e-8) and is not.",
+  "statement": "Closed loops inside a bounded region (three concentric squares, two closets with a pillar in one, a rotated diamond, three siblings of different sizes, a closet in an L shaped room whose corners lie on the line of a wall beyond its end, in two positions) each give a room and are subtracted from the net area of the region directly around them, the hole counts are right, the net areas of all regions add up to the area of the loops that are not inside another, a closet 2e-8 above the wall is a hole and one 9.5e-9 above it touches the wall (touch tolerance 1e-8) and is not (the same against an oblique wall), and closets in a triangular and a pentagonal room are holes.",
   "test": "extra::Sq28BimGeomRoomNestedLoops",
   "tolerance": {
    "class": "NUMERIC",

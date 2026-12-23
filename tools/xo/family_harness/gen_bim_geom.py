@@ -515,6 +515,12 @@ def build():
     nl.append(("L shaped room 36 with a closet whose corners lie on the line of the other wall beyond its end", [(Lroom, -1), (sq(3, 1, 4, 2), 0)]))
     nl.append(("room 10 x 6 at (2, 3) with a closet 2e-8 above the south wall: a hole", [(sq(2, 3, 12, 9), -1), (sq(4, 3 + 2e-8, 6, 5), 0)]))
     nl.append(("room 10 x 6 at (2, 3) with a closet 9.5e-9 above the south wall: touching, no hole", [(sq(2, 3, 12, 9), -1), (sq(4, 3 + 9.5e-9, 6, 5), -1)]))
+    dia = [(5, 0), (10, 5), (5, 10), (0, 5)]
+    for g_, lab in ((2e-8, "a hole"), (9.5e-9, "touching, no hole")):
+        px, py = 7.5 - g_ / math.sqrt(2), 2.5 + g_ / math.sqrt(2)
+        nl.append(("diamond room of side 7.07 with a triangular closet whose tip is %s from the oblique wall: %s" % (g_, lab), [(dia, -1), ([(px, py), (6, 3), (6, 4.5)], 0 if g_ > 1e-8 else -1)]))
+    nl.append(("triangular room 12 x 9 with a closet 2 x 1", [([(0, 0), (12, 0), (0, 9)], -1), (sq(2, 1, 4, 2), 0)]))
+    nl.append(("pentagonal room with a closet 2 x 1", [([(0, 0), (8, 0), (10, 4), (4, 7), (-2, 4)], -1), (sq(3, 2, 5, 3), 0)]))
     D["rooms_nest"] = []
     for label, loops in nl:
         segs, faces = nested_case(loops)
@@ -738,8 +744,8 @@ def rows_def(D):
         id="D8-REVIT-SPLIT-0031", test="Sq28BimGeomRoomNestedLoops",
         calls=[("c1", "each closed loop inside a region is its own room and is removed from the net area of the region around it, with the holes counted", "CheckRegions(fambg::kRoomsNest, false)"),
                ("c2", "the net areas of all regions add up to the area of the loops that are not inside another", "CheckRegionNetSum(fambg::kRoomsNest)")],
-        statement="Closed loops inside a bounded region (three concentric squares, two closets with a pillar in one, a rotated diamond, three siblings of different sizes, a closet in an L shaped room whose corners lie on the line of a wall beyond its end, in two positions) each give a room and are subtracted from the net area of the region directly around them, the hole counts are right, the net areas of all regions add up to the area of the loops that are not inside another, a closet 2e-8 above the wall is a hole and one 9.5e-9 above it touches the wall (touch tolerance 1e-8) and is not.",
-        corpus="Seven nested line-work cases; expected gross, net and hole counts from shoelace areas of the loops and their parents.",
+        statement="Closed loops inside a bounded region (three concentric squares, two closets with a pillar in one, a rotated diamond, three siblings of different sizes, a closet in an L shaped room whose corners lie on the line of a wall beyond its end, in two positions) each give a room and are subtracted from the net area of the region directly around them, the hole counts are right, the net areas of all regions add up to the area of the loops that are not inside another, a closet 2e-8 above the wall is a hole and one 9.5e-9 above it touches the wall (touch tolerance 1e-8) and is not (the same against an oblique wall), and closets in a triangular and a pentagonal room are holes.",
+        corpus="Eleven nested line-work cases; expected gross, net and hole counts from shoelace areas of the loops and their parents.",
         note="creating the room element in each region with one command, walls with thickness and linked-model bounding stay outside the claim. The noding of crossing or T-meeting lines is not claimed; the touch tolerance of the nesting test is pinned only by the 2e-8 and 9.5e-9 cases."))
     r.append(dict(
         id="D8-REVIT-SPLIT-0022", test="Sq28BimGeomRoomBoundaryLayerStacks",
