@@ -593,7 +593,7 @@ def build_conversions(R):
     b.V("(cvunit '(12 24 36) \"inch\" \"foot\")", [1.0, 2.0, 3.0], 1e-9 * 4)
     b.V("(cvunit (list 90.0 180.0) \"degree\" \"radian\")", [math.pi / 2, math.pi], 1e-9 * 4)
     b.at("c7")
-    for e in ["(cvunit 1.0 \"meter^7\" \"meter^7\")", "(cvunit 1.0 \"meter^-7\" \"meter^-7\")", "(cvunit 1.0 \"meter^\" \"meter\")", "(cvunit 1.0 \"meter^x\" \"meter\")", "(cvunit 1.0 \"meter^2x\" \"meter\")",
+    for e in ["(cvunit 1.0 \"meter^7\" \"meter^7\")", "(cvunit 1.0 \"meter^-7\" \"meter^-7\")", "(cvunit 1.0 \"meter^\" \"meter\")", "(cvunit 1.0 \"meter^\" \"foot^\")", "(cvunit 1.0 \"meter^x\" \"meter\")", "(cvunit 1.0 \"meter^2x\" \"meter\")",
               "(cvunit 1.0 \"foo\" \"bar\")", "(cvunit 5.0 \"meter/nosuch\" \"foot/nosuch2\")", "(cvunit 1.0 \"meter/nosuch\" \"meter\")", "(cvunit 1.0 \"nosuch*meter\" \"meter\")", "(cvunit 1.0 \"meter\" \"meter/nosuch\")",
               "(cvunit 1.0 \"inch\" \"kilogram\")", "(cvunit 1.0 \"kilogram\" \"inch\")", "(cvunit 1.0 \"inch\" \"second\")", "(cvunit 1.0 \"celsius\" \"inch\")", "(cvunit 1.0 \"inch\" \"inch^2\")",
               "(cvunit 1.0 \"furlongish\" \"inch\")", "(cvunit 1.0 \"inch\" \"nosuchunit\")", "(cvunit 1.0 \"\" \"inch\")", "(cvunit (list 1.0 2.0) \"inch\" \"kilogram\")", "(cvunit 1.0 \"inch\" \"inch^x\")"]:
@@ -658,7 +658,7 @@ def build_acet(R):
             "EXACT", "integer positions and nil exact",
             [("c1", "a literal pattern gives the 1-based position of its first occurrence, or nil"),
              ("c2", "letters match without regard to case by default and exactly when matchcase is non-nil"),
-             ("c3", "positions count characters, not bytes, in text with non-ASCII characters"),
+             ("c3", "positions count characters, not bytes, in text with non-ASCII characters, and a different character is never taken for the pattern"),
              ("c4", "a regular expression of the tested subset gives the start of its first match, with the two case settings"),
              ("c5", "non-string arguments, too few or too many arguments, and an unbalanced regular expression are refused")],
             NOTE + ": table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to the literal and regular-expression searches listed, with the optional arguments in the order matchcase, regex. The unpinned remainder is open as %s." % sid("0539"))
@@ -689,7 +689,8 @@ def build_acet(R):
     b.at("c3")
     for pat, s in (("b", "\u00e9b"), ("b", "\u00e9\u00e9\u00e9b"), ("\u00e9", "ab\u00e9"), ("\u00e9b", "a\u00e9b\u00e9b"), ("z", "\u00e9\u00e9"), ("\u00fc", "gr\u00fc\u00dfe"), ("e", "caf\u00e9 e"),
                    ("b", "\u20acb"), ("b", "\u20ac\u20acb"), ("b", "\U0001d11eb"), ("b", "\U0001d11e\U0001d11eb"), ("x", "\u00e9\u20ac\U0001d11ex"), ("\u20ac", "a\u20ac"), ("\U0001d11e", "ab\U0001d11e"),
-                   ("b", "\udcffb"), ("b", "\udc80\udc80b"), ("b", "\udcc3b"), ("b", "a\udce2\udc82b"), ("b", "\u00e9\udcc3b"), ("b", "a\udcc3(b"), ("b", "a\udcf0\udc9d\udc84b"), ("(", "\udcc3(")):
+                   ("b", "\udcffb"), ("b", "\udc80\udc80b"), ("b", "\udcc3b"), ("b", "a\udce2\udc82b"), ("b", "\u00e9\udcc3b"), ("b", "a\udcc3(b"), ("b", "a\udcf0\udc9d\udc84b"), ("(", "\udcc3("),
+                   ("i", "\u00e9"), ("\u00e8", "\u00e9"), ("\u01a9", "\u00e9"), ("\u20ac", "\u30ac"), ("\U0001d11e", "a\U0001d11f"), ("\u00e9", "i")):
         e = "(acet-str-find %s %s)" % (lisp_str(pat), lisp_str(s))
         want = s.find(pat) + 1
         b.add("I", e, str(want)) if want else b.N(e)

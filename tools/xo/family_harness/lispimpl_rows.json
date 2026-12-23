@@ -134,7 +134,7 @@
   }
  },
  {
-  "cases": 119,
+  "cases": 120,
   "clauses": [
    {
     "id": "c1",
@@ -165,7 +165,7 @@
     "text": "unknown units and units of different kinds give nil, and non-numeric and wrong-count arguments are refused"
    }
   ],
-  "corpus": "119 table cases in all (setup statements included). Content: conversions over lengths, masses, times, areas, volumes, temperatures, angles and compound units, point lists of two and three numbers, unknown and incompatible units and refused arguments; factors from the exact definitions, computed in Python",
+  "corpus": "120 table cases in all (setup statements included). Content: conversions over lengths, masses, times, areas, volumes, temperatures, angles and compound units, point lists of two and three numbers, unknown and incompatible units and refused arguments; factors from the exact definitions, computed in Python",
   "id": "D8-AUTOCAD-LISP-0141",
   "notes": "P2 lispimpl 2026-12-23: table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to the units listed, not to the unit-definition file of the vendor. The unpinned remainder is open as D8-AUTOCAD-SPLITB-3804. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime converts with cvunit a number, or a two- or three-number point list, from one unit to another for the lengths, masses, times, areas, volumes, temperatures and angles named in the table (by the exact definitions of the units: inch = 0.0254 m, pound = 0.45359237 kg, US gallon = 231 cubic inches, degree = pi/180 rad, and so on), including compound units written with ^ (powers from -6 to 6), * and /, and gives nil for a unit it does not know and for units of different kinds.",
@@ -176,7 +176,7 @@
   }
  },
  {
-  "cases": 126,
+  "cases": 132,
   "clauses": [
    {
     "id": "c1",
@@ -188,7 +188,7 @@
    },
    {
     "id": "c3",
-    "text": "positions count characters, not bytes, in text with non-ASCII characters"
+    "text": "positions count characters, not bytes, in text with non-ASCII characters, and a different character is never taken for the pattern"
    },
    {
     "id": "c4",
@@ -199,7 +199,7 @@
     "text": "non-string arguments, too few or too many arguments, and an unbalanced regular expression are refused"
    }
   ],
-  "corpus": "126 table cases in all (setup statements included). Content: literal searches (first of several occurrences, start and end of the string, absent text, the two case settings, text with non-ASCII characters counted as characters), regular-expression searches over the tested subset with the two case settings, and refused arguments; positions from Python's str.find and re.search",
+  "corpus": "132 table cases in all (setup statements included). Content: literal searches (first of several occurrences, start and end of the string, absent text, the two case settings, text with non-ASCII characters counted as characters), regular-expression searches over the tested subset with the two case settings, and refused arguments; positions from Python's str.find and re.search",
   "id": "D8-AUTOCAD-LISP-0539",
   "notes": "P2 lispimpl 2026-12-23: table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to the literal and regular-expression searches listed, with the optional arguments in the order matchcase, regex. The unpinned remainder is open as D8-AUTOCAD-SPLITB-3805. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime provides acet-str-find (pattern string [matchcase [regex]]), which gives the 1-based character position of the first place where the pattern occurs in the string and nil when it does not occur; the ASCII letters match without regard to case unless matchcase is non-nil; a non-nil regex reads the pattern as a regular expression of the tested subset (. * + ^ $, character classes, groups with a back-reference) and gives the position where the first match starts; non-string arguments, the wrong number of arguments and an unbalanced regular expression are refused.",
