@@ -712,8 +712,6 @@ ok: D8-AUTOCAD-LISP-0017 c2: (distof "E+3" 1) ->
 ok: D8-AUTOCAD-LISP-0017 c2: (distof "1E+x" 1) -> 
 ok: D8-AUTOCAD-LISP-0017 c2: (distof "123456789012345" 5) -> 123456789012345
 ok: D8-AUTOCAD-LISP-0017 c2: (distof "1 1/123456789012345" 5) -> 1.000000000000008
-ok: D8-AUTOCAD-LISP-0017 c2: (distof "1 1/1234567890123456" 5) -> 
-ok: D8-AUTOCAD-LISP-0017 c2: (distof "1234567890123456/3" 5) -> 
 ok: D8-AUTOCAD-LISP-0017 c2: (distof "6 1/2" 4) -> 6.5
 ok: D8-AUTOCAD-LISP-0017 c2: (distof "5.5" 3) -> 5.5
 ok: D8-AUTOCAD-LISP-0017 c2: (distof "7" 4) -> 7
@@ -2601,6 +2599,14 @@ ok: D8-AUTOCAD-LISP-0072 c3: (vl-prin1-to-string 100.0) -> 100.0
 ok: D8-AUTOCAD-LISP-0072 c3: (vl-princ-to-string 100.0) -> 100.0
 ok: D8-AUTOCAD-LISP-0072 c3: (vl-prin1-to-string 0.5) -> 0.5
 ok: D8-AUTOCAD-LISP-0072 c3: (vl-princ-to-string 0.5) -> 0.5
+ok: D8-AUTOCAD-LISP-0072 c3: (vl-prin1-to-string -0.0) -> 0.0
+ok: D8-AUTOCAD-LISP-0072 c3: (vl-princ-to-string -0.0) -> 0.0
+ok: D8-AUTOCAD-LISP-0072 c3: (vl-prin1-to-string 0.1) -> 0.1
+ok: D8-AUTOCAD-LISP-0072 c3: (vl-princ-to-string 0.1) -> 0.1
+ok: D8-AUTOCAD-LISP-0072 c3: (vl-prin1-to-string 123456.0) -> 123456.0
+ok: D8-AUTOCAD-LISP-0072 c3: (vl-princ-to-string 123456.0) -> 123456.0
+ok: D8-AUTOCAD-LISP-0072 c3: (vl-prin1-to-string 0.25) -> 0.25
+ok: D8-AUTOCAD-LISP-0072 c3: (vl-princ-to-string 0.25) -> 0.25
 ok: D8-AUTOCAD-LISP-0072 c3: (vl-prin1-to-string '(1.5 "x")) -> (1.5 "x")
 ok: D8-AUTOCAD-LISP-0072 c3: (vl-prin1-to-string "a\nb") -> "a\nb"
 ok: D8-AUTOCAD-LISP-0072 c3: (vl-princ-to-string "a\nb") -> a
@@ -2630,6 +2636,24 @@ ok: D8-AUTOCAD-LISP-0072 c4: (vl-string-search "" "abc") -> 0
 ok: D8-AUTOCAD-LISP-0072 c4: (vl-string-search "ab" "abab" 1) -> 2
 ok: D8-AUTOCAD-LISP-0072 c4: (vl-string-search "A" "banana") -> 
 ok: D8-AUTOCAD-LISP-0072 c4: (vl-string-search "ana" "banana") -> 1
+ok: D8-AUTOCAD-LISP-0072 c4: (vl-string-position 97 "banana" 0) -> 1
+ok: D8-AUTOCAD-LISP-0072 c4: (vl-string-position 110 "banana" 0) -> 2
+ok: D8-AUTOCAD-LISP-0072 c4: (vl-string-position 97 "banana" 2) -> 3
+ok: D8-AUTOCAD-LISP-0072 c4: (vl-string-position 120 "banana" 0) -> 
+ok: D8-AUTOCAD-LISP-0072 c4: (vl-string-position 97 "banana") -> 1
+ok: D8-AUTOCAD-LISP-0072 c4: (vl-string-position 97 "banana" nil T) -> 5
+ok: D8-AUTOCAD-LISP-0072 c4: (vl-string-position 97 "banana" 5 T) -> 5
+ok: D8-AUTOCAD-LISP-0072 c4: (vl-string-position 97 "banana" 3 T) -> 5
+ok: D8-AUTOCAD-LISP-0072 c4: (vl-string-position 110 "banana" 2 T) -> 4
+ok: D8-AUTOCAD-LISP-0072 c4: (vl-string-position 110 "banana" 5 T) -> 
+ok: D8-AUTOCAD-LISP-0072 c4: (vl-string-position 98 "banana" 1 T) -> 
+ok: D8-AUTOCAD-LISP-0072 c4: (vl-string-position 98 "banana" 0 T) -> 0
+ok: D8-AUTOCAD-LISP-0072 c4: (vl-string-position 97 "banana" 6 T) -> 
+ok: D8-AUTOCAD-LISP-0072 c4: (vl-string-position 0 "abc") -> 
+ok: D8-AUTOCAD-LISP-0072 c4: (vl-string-position -1 "a") -> 
+ok: D8-AUTOCAD-LISP-0072 c4: (vl-string-position 1114111 "abc") -> 
+ok: D8-AUTOCAD-LISP-0072 c4: (vl-string-position 98 "banana") -> 0
+ok: D8-AUTOCAD-LISP-0072 c4: (vl-string-position 98 "banana" 0) -> 0
 ok: D8-AUTOCAD-LISP-0072 c4: (vl-string-mismatch "abcdef" "abcxyz") -> 3
 ok: D8-AUTOCAD-LISP-0072 c4: (vl-string-mismatch "abc" "abc") -> 3
 ok: D8-AUTOCAD-LISP-0072 c4: (vl-string-mismatch "abc" "xbc") -> 0
@@ -2858,6 +2882,12 @@ ok: D8-AUTOCAD-LISP-0527 c1: (acet-load-expresstools nil nil) ->
 ok: D8-AUTOCAD-LISP-0527 c1: the clause has cases
 ok: D8-AUTOCAD-LISP-0527 c2: (acet-str-equal "A" "a") -> 
 ok: D8-AUTOCAD-LISP-0527 c2: (acet-str-equal "A" "a" T) -> 
+ok: D8-AUTOCAD-LISP-0527 c2: (acet-str-equal) -> 
+ok: D8-AUTOCAD-LISP-0527 c2: (acet-str-equal "a") -> 
+ok: D8-AUTOCAD-LISP-0527 c2: (acet-str-equal "a" "a" T T) -> 
+ok: D8-AUTOCAD-LISP-0527 c2: (acet-str-collate "a") -> 
+ok: D8-AUTOCAD-LISP-0527 c2: (acet-str-collate "a" "b" T T) -> 
+ok: D8-AUTOCAD-LISP-0527 c2: (acet-str-equal "a" 5) -> 
 ok: D8-AUTOCAD-LISP-0527 c2: (acet-str-equal "A" "A" T) -> 
 ok: D8-AUTOCAD-LISP-0527 c2: (acet-str-equal "abc" "abc" T) -> 
 ok: D8-AUTOCAD-LISP-0527 c2: (acet-str-equal "abc" "abd" T) -> 

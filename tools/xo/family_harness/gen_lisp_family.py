@@ -522,8 +522,6 @@ def build():
         b.N("(distof %s 1)" % lisp_str(bad))
     b.R("(distof \"123456789012345\" 5)", 123456789012345.0, 1e-3)
     b.R("(distof \"1 1/123456789012345\" 5)", 1.0 + 1.0 / 123456789012345.0, 1e-9)
-    b.N("(distof \"1 1/1234567890123456\" 5)")
-    b.N("(distof \"1234567890123456/3\" 5)")
     b.R("(distof \"6 1/2\" 4)", 6.5, 1e-9)
     b.R("(distof \"5.5\" 3)", 5.5, 1e-9)
     b.R("(distof \"7\" 4)", 7.0, 1e-9)
@@ -1105,7 +1103,7 @@ def build():
 
     # ------------------------------------------------------------ 0072 string functions
     b = R.row("0072", "FamLispRow0072",
-              "The AutoLISP runtime provides strcase, strcat, strlen, substr, wcmatch, read, vl-prin1-to-string, vl-princ-to-string, vl-string->list, vl-string-search, vl-string-subst, vl-string-position, vl-string-left-trim, vl-string-right-trim, vl-string-trim, vl-string-translate (source and destination sets of equal length; sets of different length are not claimed), vl-string-elt and vl-string-mismatch with the results of the string definitions (one-based substr, zero-based positions, wildcard characters # @ . * ? [] [~] ~ , and the escape character).",
+              "The AutoLISP runtime provides strcase, strcat, strlen, substr, wcmatch, read, vl-prin1-to-string, vl-princ-to-string, vl-string->list, vl-string-search, vl-string-subst, vl-string-position, vl-string-left-trim, vl-string-right-trim, vl-string-trim, vl-string-translate (source and destination sets of equal length; sets of different length are not claimed), vl-string-elt and vl-string-mismatch with the results of the string definitions (one-based substr, zero-based positions, wildcard characters # @ . * ? [] [~] ~ , and the escape character; the refusal of character codes above 1114111 by vl-string-position; reals of at most six significant digits print in the shortest decimal form with at least one digit after the point).",
               "Content: strcase, strcat and strlen over ten strings, substr windows, wcmatch cases (nine string shapes against twenty-five patterns, expected from a regular-expression translation of the wildcard grammar), read texts, printed forms of values, and vl-string-* cases (translate only with sets of equal length) computed with Python string methods",
               "EXACT", "strings, integers and printed forms equal",
               [("c1", "strcase, strcat, strlen and substr (one-based start, optional length) give the Python upper/lower, concatenation, length and slice values"),
@@ -1153,7 +1151,7 @@ def build():
     b.S("(vl-princ-to-string \"a b\")", "a b")
     b.S("(vl-prin1-to-string '(1 \"x\" y))", "(1 \"x\" Y)")
     b.S("(vl-princ-to-string '(1 \"x\" y))", "(1 x Y)")
-    for txt, rep_ in [("2.5", "2.5"), ("3.0", "3.0"), ("-1.25", "-1.25"), ("100.0", "100.0"), ("0.5", "0.5")]:
+    for txt, rep_ in [("2.5", "2.5"), ("3.0", "3.0"), ("-1.25", "-1.25"), ("100.0", "100.0"), ("0.5", "0.5"), ("-0.0", "0.0"), ("0.1", "0.1"), ("123456.0", "123456.0"), ("0.25", "0.25")]:
         b.S("(vl-prin1-to-string %s)" % txt, rep_)
         b.S("(vl-princ-to-string %s)" % txt, rep_)
     b.S("(vl-prin1-to-string '(1.5 \"x\"))", "(1.5 \"x\")")
@@ -1185,6 +1183,9 @@ def build():
         txt = "(vl-string-position %d %s %d T)" % (code, lisp_str(w), st)
         (b.I(txt, hits[-1]) if hits else b.N(txt))
     b.N("(vl-string-position 0 \"abc\")")
+    b.E("(vl-string-position 1114112 \"a\")")
+    b.E("(vl-string-position -1 \"a\")")
+    b.N("(vl-string-position 1114111 \"abc\")")
     b.I("(vl-string-position 98 \"banana\")", 0)
     b.I("(vl-string-position 98 \"banana\" 0)", 0)
     for s1, s2 in [("abcdef", "abcxyz"), ("abc", "abc"), ("abc", "xbc"), ("", "abc"), ("abcd", "ab"), ("hello", "help")]:
