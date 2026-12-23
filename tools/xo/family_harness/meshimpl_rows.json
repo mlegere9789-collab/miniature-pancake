@@ -14,7 +14,7 @@
     "text": "a flag list of the wrong size or a face index out of range is refused with an invalid-argument error"
    }
   ],
-  "corpus": "12 table cases on cube, box, tetrahedron with unequal faces, selections of none, some and all faces, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "corpus": "19 table cases on cube, box, tetrahedron with unequal faces, a quad with two triangles (the quad not a parallelogram) and a fan of two non-planar quads with two triangles at one vertex, selections of none, some and all faces, expected values from tools/xo/family_harness/gen_meshimpl.py",
   "id": "D8-BLENDER-MESH-0054",
   "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function ShadeFlatFaces (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3901; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
   "op": "ShadeFlatFaces",
@@ -62,7 +62,7 @@
     "text": "a flag list of the wrong size is refused with an invalid-argument error"
    }
   ],
-  "corpus": "17 table cases on cube, 1x2x3 box, 3x2x1 tetrahedron, opposed triangles, square with a zero-area triangle; three weightings, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "corpus": "27 table cases on cube, 1x2x3 box, 3x2x1 tetrahedron, opposed triangles, square with a zero-area triangle, a quad with two triangles (the quad not a parallelogram) and a fan of two non-planar quads with two triangles at one vertex; three weightings, expected values from tools/xo/family_harness/gen_meshimpl.py",
   "id": "D8-BLENDER-MESH-0143",
   "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function ShadedCornerNormals (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3903; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
   "op": "ShadedCornerNormals",
@@ -110,7 +110,7 @@
     "text": "a mismatching normal table or a vertex index out of range is refused with an invalid-argument error"
    }
   ],
-  "corpus": "15 table cases on cube, 1x2x3 box, 3x2x1 tetrahedron and opposed triangles; three weightings, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "corpus": "23 table cases on cube, 1x2x3 box, 3x2x1 tetrahedron, opposed triangles, a quad with two triangles (the quad not a parallelogram) and a fan of two non-planar quads with two triangles at one vertex; three weightings, expected values from tools/xo/family_harness/gen_meshimpl.py",
   "id": "D8-BLENDER-MESH-0002",
   "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function AverageNormals (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3905; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
   "op": "AverageNormals",
@@ -242,7 +242,7 @@
     "text": "a negative tolerance or a face index out of range is refused with an invalid-argument error"
    }
   ],
-  "corpus": "26 table cases on arrowhead quads (all four corner positions, turned, mirrored), convex and near-straight quads at several tolerances, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "corpus": "38 table cases on arrowhead quads (all four corner positions, turned, mirrored), convex and near-straight quads at several tolerances, and twelve quads whose reflex corner turns by 0.999, 0.9995, 1.0005 and 1.001 times the tolerance (0.01, 0.2 and 0.0015) at unequal edge lengths, expected values from tools/xo/family_harness/gen_meshimpl.py",
   "id": "D8-BLENDER-MESH-0166",
   "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function SplitConcaveFaces (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3910; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
   "op": "SplitConcaveFaces",

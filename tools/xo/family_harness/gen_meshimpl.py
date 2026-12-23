@@ -9,7 +9,7 @@ ring counts V+m*c, E+2*m*c, F+m*c, arc-length targets) the sanity pass asserts t
   dino8-kernel/tests/extra/fam_meshimpl_tests.cpp     one D8_EXTRA_TEST per Register row
   tools/xo/family_harness/meshimpl_rows.json          Register edits (statement, acceptance, notes, clauses)
 `--check` fails if a committed output differs.  python3.9, standard library only."""
-import json, math, os, sys
+import json, math, os, struct, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_meshops as G  # vector helpers, small meshes, measures and C++ literal emitters (pure Python oracle code)
@@ -53,6 +53,16 @@ def sheet_with_flat_triangle():
 
 def two_row_sheet():
     return G.grid(2, 1)
+
+def mixed_fan():
+    """a quad (not a parallelogram: its first triangle has area 3, the whole quad 5) and two triangles around vertex 0; the corner angles
+    at vertex 0 are 135 (quad), about 108.4 and about 63.4 degrees, the face areas 5, 1.5 and 3, the unit normals (0,0,1), (2,2,-1)/3, (0,1,0)"""
+    return [(0.0, 0.0, 0.0), (3.0, 0.0, 0.0), (2.0, 2.0, 0.0), (-1.0, 1.0, 0.0), (1.0, 0.0, 2.0)], [[0, 1, 2, 3], [0, 3, 4], [0, 4, 1]]
+
+def mixed_two():
+    """a closed fan of four faces around vertex 0: a quad that is not planar, two triangles and a second quad that is not planar"""
+    return [(0.0, 0.0, 0.0), (2.0, 0.0, 0.0), (2.5, 1.5, 0.5), (0.0, 1.0, 0.0), (-1.0, 0.5, 1.0), (0.5, -1.0, 0.75), (-0.5, -0.5, 1.25)], \
+           [[0, 1, 2, 3], [0, 3, 4], [0, 5, 1], [0, 4, 6, 5]]
 
 # ---------------------------------------------------------------- normals oracle
 def face_vec_area(P, f):
@@ -444,6 +454,24 @@ def concave_row_cases():
     mk("straight corner kept even with tolerance 0", [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (2.0, 0.0, 0.0), (2.0, 2.0, 0.0)], [[0, 1, 2, 3]], [0], prm=[0.0], tol=0.0)
     for y, what in ((-0.0125, "turn sine 0.05 splits at tolerance 0.01"), (-0.0012, "turn sine 0.005 is kept at tolerance 0.01")):
         mk("unequal edge lengths (4 and 0.25), " + what, [(0.0, 0.0, 0.0), (4.0, 0.0, 0.0), (4.25, y, 0.0), (2.0, 3.0, 0.0)], [[0, 1, 2, 3]], [0], prm=[0.01], tol=0.01)
+    # boundary of the tolerance: a quad whose only reflex corner (index 1) has a turning sine of ratio * tolerance, with edge lengths
+    # first and second at that corner; the ratio is checked on the corners as the mesh stores them (single precision)
+    def f32(x):
+        return struct.unpack("f", struct.pack("f", x))[0]
+    def edge_case(tol, first, second, ratio, tag):
+        s = ratio * tol
+        pts = [(0.0, 0.0, 0.0), (first, 0.0, 0.0), (first + second * math.sqrt(1.0 - s * s), -second * s, 0.0), (first * 0.5, 2.0 * first, 0.0)]
+        q = [tuple(f32(c) for c in p) for p in pts]
+        e1, e2 = sub(q[1], q[0]), sub(q[2], q[1])
+        got = -G.cross(e1, e2)[2] / (norm(e1) * norm(e2))
+        assert abs(got / tol - ratio) < 2e-5, (tag, got / tol, ratio)
+        want = ratio > 1.0
+        mk("edge lengths %g and %g, turn sine %g times the tolerance %g, %s" % (first, second, ratio, tol, "split" if want else "kept"),
+           pts, [[0, 1, 2, 3]], [0], prm=[tol], tol=tol)
+        assert len(cases[-1]["exp"]["faces"]) == (2 if want else 1), (tol, ratio)
+    for tol, first, second in ((0.01, 4.0, 0.25), (0.2, 3.0, 0.8), (0.0015, 2.0, 1.5)):
+        for ratio in (0.999, 0.9995, 1.0005, 1.001):
+            edge_case(tol, first, second, ratio, (tol, ratio))
     cross = [(0.0, 0.0, 0.0), (4.0, 2.0, 0.0), (4.0, 0.0, 0.0), (0.0, 3.0, 0.0)]   # self-crossing quad with reflex corners at index 1 and 2
     mk("self-crossing quad, first reflex corner is index 1", cross, [[0, 1, 2, 3]], [0], check=False)
     mk("self-crossing quad turned so that the first reflex corner is index 0", cross[1:] + cross[:1], [[0, 1, 2, 3]], [0], check=False)
@@ -544,6 +572,7 @@ def relax_row_cases():
 # ---------------------------------------------------------------- the normals cases
 def norm_cases(kind):
     cb, bx, tt, fn, sq = G.cube(), box(1.0, 2.0, 3.0), tet3(), fin(), sheet_with_flat_triangle()
+    mf, m2 = mixed_fan(), mixed_two()
     cases = []
     def smooth_mixed(F, picks):
         return [1 if i in picks else 0 for i in range(len(F))]
@@ -557,6 +586,13 @@ def norm_cases(kind):
                   norm_case("box 1x2x3, face 5 flat, corners by area", 0, bx, sel=[5], flags=allsm(bx), weight=0),
                   norm_case("box 1x2x3, face 5 flat, corners by angle", 0, bx, sel=[5], flags=allsm(bx), weight=1),
                   norm_case("tetrahedron with unequal faces, face 3 flat, corners equal weights", 0, tt, sel=[3], flags=[1, 1, 1, 1], weight=2),
+                  norm_case("quad and two triangles at vertex 0, quad flat, by area", 0, mf, sel=[0], flags=[1, 1, 1], weight=0),
+                  norm_case("quad and two triangles at vertex 0, quad flat, by angle", 0, mf, sel=[0], flags=[1, 1, 1], weight=1),
+                  norm_case("quad and two triangles at vertex 0, one triangle flat, by area", 0, mf, sel=[1], flags=[1, 1, 1], weight=0),
+                  norm_case("quad and two triangles at vertex 0, one triangle flat, by angle", 0, mf, sel=[1], flags=[1, 1, 1], weight=1),
+                  norm_case("quad and two triangles at vertex 0, one triangle flat, equal weights", 0, mf, sel=[1], flags=[1, 1, 1], weight=2),
+                  norm_case("fan of two non-planar quads and two triangles, one quad flat, by area", 0, m2, sel=[3], flags=[1, 1, 1, 1], weight=0),
+                  norm_case("fan of two non-planar quads and two triangles, one triangle flat, by angle", 0, m2, sel=[2], flags=[1, 1, 1, 1], weight=1),
                   norm_case("flag list too short", 0, cb, sel=[0], flags=[1, 1], throws=True),
                   norm_case("flag list too long", 0, cb, sel=[0], flags=[1] * 7, throws=True),
                   norm_case("face index out of range", 0, cb, sel=[6], flags=allsm(cb), throws=True),
@@ -582,6 +618,16 @@ def norm_cases(kind):
                   norm_case("opposite triangles at one vertex cancel, equal weights", 2, fn, flags=[1, 1], weight=2),
                   norm_case("opposite triangles at one vertex cancel, by angle", 2, fn, flags=[1, 1], weight=1),
                   norm_case("square plus a zero-area triangle, all smooth", 2, sq, flags=[1, 1], weight=0),
+                  norm_case("quad and two triangles at vertex 0, all smooth, by area", 2, mf, flags=[1, 1, 1], weight=0),
+                  norm_case("quad and two triangles at vertex 0, all smooth, by angle", 2, mf, flags=[1, 1, 1], weight=1),
+                  norm_case("quad and two triangles at vertex 0, all smooth, equal weights", 2, mf, flags=[1, 1, 1], weight=2),
+                  norm_case("quad and two triangles at vertex 0, quad and one triangle smooth, by area", 2, mf, flags=[1, 0, 1], weight=0),
+                  norm_case("quad and two triangles at vertex 0, quad and one triangle smooth, by angle", 2, mf, flags=[1, 0, 1], weight=1),
+                  norm_case("quad and two triangles at vertex 0, the two triangles smooth, by area", 2, mf, flags=[0, 1, 1], weight=0),
+                  norm_case("fan of two non-planar quads and two triangles, all smooth, by area", 2, m2, flags=[1, 1, 1, 1], weight=0),
+                  norm_case("fan of two non-planar quads and two triangles, all smooth, by angle", 2, m2, flags=[1, 1, 1, 1], weight=1),
+                  norm_case("fan of two non-planar quads and two triangles, all smooth, equal weights", 2, m2, flags=[1, 1, 1, 1], weight=2),
+                  norm_case("fan of two non-planar quads and two triangles, three smooth, by area", 2, m2, flags=[1, 0, 1, 1], weight=0),
                   norm_case("flag list too short", 2, cb, flags=[1], throws=True),
                   norm_case("flag list too long", 2, cb, flags=[1] * 9, throws=True)]
     elif kind == "split":
@@ -605,6 +651,14 @@ def norm_cases(kind):
                   norm_case("tetrahedron flat normals, vertex 0 by area", 4, tt, sel=[0], cur=flat_cur(tt), weight=0),
                   norm_case("tetrahedron flat normals, vertex 0 by angle", 4, tt, sel=[0], cur=flat_cur(tt), weight=1),
                   norm_case("tetrahedron flat normals, vertex 0 equal weights", 4, tt, sel=[0], cur=flat_cur(tt), weight=2),
+                  norm_case("quad and two triangles, flat normals, vertex 0 by area", 4, mf, sel=[0], cur=flat_cur(mf), weight=0),
+                  norm_case("quad and two triangles, flat normals, vertex 0 by angle", 4, mf, sel=[0], cur=flat_cur(mf), weight=1),
+                  norm_case("quad and two triangles, flat normals, vertex 0 equal weights", 4, mf, sel=[0], cur=flat_cur(mf), weight=2),
+                  norm_case("quad and two triangles, flat normals, vertices 0, 3 and 4 by area", 4, mf, sel=[0, 3, 4], cur=flat_cur(mf), weight=0),
+                  norm_case("quad and two triangles, flat normals, vertices 1 and 3 by angle", 4, mf, sel=[1, 3], cur=flat_cur(mf), weight=1),
+                  norm_case("fan of two non-planar quads and two triangles, vertex 0 by area", 4, m2, sel=[0], cur=flat_cur(m2), weight=0),
+                  norm_case("fan of two non-planar quads and two triangles, vertex 0 by angle", 4, m2, sel=[0], cur=flat_cur(m2), weight=1),
+                  norm_case("fan of two non-planar quads and two triangles, vertices 0 and 2 equal weights", 4, m2, sel=[0, 2], cur=flat_cur(m2), weight=2),
                   norm_case("vertex listed twice", 4, bx, sel=[2, 2], cur=flat_cur(bx), weight=0),
                   norm_case("cancelling faces keep the current normals", 4, fn, sel=[0], cur=flat_cur(fn), weight=0),
                   norm_case("a cancelling vertex listed before a normal one", 4, ([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, -1.0, 0.0), (-1.0, 0.0, 0.0), (2.0, 2.0, 2.0)], [[0, 1, 2], [0, 3, 4], [1, 2, 5]]), sel=[0, 1], cur=flat_cur(([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, -1.0, 0.0), (-1.0, 0.0, 0.0), (2.0, 2.0, 2.0)], [[0, 1, 2], [0, 3, 4], [1, 2, 5]])), weight=0),
@@ -746,7 +800,7 @@ def rows():
             [("c1", "the face flags equal the expected list: listed faces false, all others as before", "CheckNormFlags"),
              ("c2", "the corner normals computed from the resulting flags equal the closed-form face and vertex normals", "CheckNormCorners"),
              ("c3", "a flag list of the wrong size or a face index out of range is refused with an invalid-argument error", "CheckNormThrows")],
-            "the reference operator's scoping to the mesh selection mode, its effect on stored custom normals and sharp marks, and the viewport result", "cube, box, tetrahedron with unequal faces, selections of none, some and all faces", norm_tol)
+            "the reference operator's scoping to the mesh selection mode, its effect on stored custom normals and sharp marks, and the viewport result", "cube, box, tetrahedron with unequal faces, a quad with two triangles (the quad not a parallelogram) and a fan of two non-planar quads with two triangles at one vertex, selections of none, some and all faces", norm_tol)
     add_row("D8-BLENDER-OBJECT-0177", "FamMeshImplShadeFlatAll", "norm", "ShadeFlatAllFaces", norm_cases("shade_all"),
             "Shade Flat on a whole object (kernel ShadeFlatAllFaces, with ShadedCornerNormals for the normals that follow): every face of the mesh is flat, and the corner normals that follow are the unit normal of their own face, also on a mesh with two faces that point opposite ways and on a face of zero area.",
             [("c1", "one flag per face of the mesh, all false", "CheckNormFlags"),
@@ -756,7 +810,7 @@ def rows():
             "Set Normals from Faces (kernel ShadedCornerNormals): a corner of a flat face carries the unit face normal; a corner of a smooth face carries the normalised sum of the unit normals of the smooth faces at its vertex, each weighted by face area, by corner angle or equally; flat faces take no part in the sum, a sum of zero falls back to the face normal, and a zero-area face contributes nothing; a flag list of the wrong size is refused with an invalid-argument error.",
             [("c1", "corner normals equal the closed-form weighted vertex normals for each weighting (cube corners give (1,1,1)/sqrt 3 and a box separates area from angle weights)", "CheckNormCorners"),
              ("c2", "a flag list of the wrong size is refused with an invalid-argument error", "CheckNormThrows")],
-            "the reference operator's options (keep sharp edges, face-influence weights, mix factor), its handling of custom normals already present, and loose edges", "cube, 1x2x3 box, 3x2x1 tetrahedron, opposed triangles, square with a zero-area triangle; three weightings", norm_tol)
+            "the reference operator's options (keep sharp edges, face-influence weights, mix factor), its handling of custom normals already present, and loose edges", "cube, 1x2x3 box, 3x2x1 tetrahedron, opposed triangles, square with a zero-area triangle, a quad with two triangles (the quad not a parallelogram) and a fan of two non-planar quads with two triangles at one vertex; three weightings", norm_tol)
     add_row("D8-BLENDER-MESH-0154", "FamMeshImplSplitNormals", "norm", "SplitNormals", norm_cases("split"),
             "Split Normals on a face selection (kernel SplitNormals): every corner of every listed face gets that face's unit normal, listing a face twice changes nothing more, the corners of unlisted faces keep the normals they had, and a zero-area face gets the zero vector; a normal table that does not match the mesh or a face index out of range is refused with an invalid-argument error.",
             [("c1", "corner normals equal the expected table: listed faces carry the face normal, the others are as given", "CheckNormCorners"),
@@ -766,7 +820,7 @@ def rows():
             "Average Normals on a vertex selection (kernel AverageNormals): every corner at a listed vertex gets one shared normal, the normalised sum of the unit normals of all faces at the vertex weighted by face area, by corner angle or equally; corners at unlisted vertices keep the normals they had, and a sum of zero keeps the current normals; a normal table that does not match the mesh or a vertex index out of range is refused with an invalid-argument error.",
             [("c1", "corner normals equal the closed-form weighted vertex normal at listed vertices and the given normals elsewhere, for each weighting", "CheckNormCorners"),
              ("c2", "a mismatching normal table or a vertex index out of range is refused with an invalid-argument error", "CheckNormThrows")],
-            "the reference operator's custom-normal averaging mode (averaging the normals already stored), its per-loop-fan grouping, and its weight and threshold options", "cube, 1x2x3 box, 3x2x1 tetrahedron and opposed triangles; three weightings", norm_tol)
+            "the reference operator's custom-normal averaging mode (averaging the normals already stored), its per-loop-fan grouping, and its weight and threshold options", "cube, 1x2x3 box, 3x2x1 tetrahedron, opposed triangles, a quad with two triangles (the quad not a parallelogram) and a fan of two non-planar quads with two triangles at one vertex; three weightings", norm_tol)
     add_row("D8-BLENDER-MESH-0078", "FamMeshImplMergeNormals", "norm", "MergeNormals", norm_cases("merge"),
             "Merge Normals on a vertex selection (kernel MergeNormals): every corner at a listed vertex gets the normalised plain sum of the current normals of all corners at that vertex (so longer normals count for more and the corners then agree); corners at unlisted vertices keep their normals, and a sum of zero keeps the corners as they were; a normal table that does not match the mesh or a vertex index out of range is refused with an invalid-argument error.",
             [("c1", "corner normals equal the normalised sum of the current normals at each listed vertex and the given normals elsewhere", "CheckNormCorners"),
@@ -796,7 +850,7 @@ def rows():
             [("c1", "counts V, E, F and the area equal the closed form (a split adds one face and one edge, the area is kept)", "CheckGeoCountsI"),
              ("c2", "the triangles share the diagonal from the reflex corner and every face tuple (centroid, vector area, corner count) equals the construction, also for turned, mirrored and clockwise quads", "CheckGeoShapeI"),
              ("c3", "a negative tolerance or a face index out of range is refused with an invalid-argument error", "CheckGeoThrowsI")],
-            "the reference operator's handling of faces with more than four corners, its selection scoping, and its choice of diagonal when a face has several reflex corners", "arrowhead quads (all four corner positions, turned, mirrored), convex and near-straight quads at several tolerances", geo_tol)
+            "the reference operator's handling of faces with more than four corners, its selection scoping, and its choice of diagonal when a face has several reflex corners", "arrowhead quads (all four corner positions, turned, mirrored), convex and near-straight quads at several tolerances, and twelve quads whose reflex corner turns by 0.999, 0.9995, 1.0005 and 1.001 times the tolerance (0.01, 0.2 and 0.0015) at unequal edge lengths", geo_tol)
     add_row("D8-BLENDER-MESH-0167", "FamMeshImplSplitNonPlanar", "geo", "SplitNonPlanarFaces", nonplanar_row_cases(),
             "Split Non-Planar Faces (kernel SplitNonPlanarFaces): every listed quad whose triangles (c0, c1, c2) and (c0, c2, c3) have unit normals more than the limit apart (degrees) is replaced by those two triangles; flat quads, triangles and unlisted faces stay, a fully folded quad is split at any limit below 180 and kept at 180; the limit is tested within 0.1 percent of the measured angle; a limit outside [0, 180] or a face index out of range is refused with an invalid-argument error.",
             [("c1", "counts V, E, F and the area equal the closed form (a split adds one face and one edge)", "CheckGeoCountsI"),
