@@ -482,7 +482,10 @@ stairs("no levels", [], 17, "0.15", "0.19")
 stairs("one level", ["3.3"], 18, "0.15", "0.19")
 stairs("tiny risers: a riser 1e-13 above the largest is at it", ["0.01000000001"], 100, "0.00005", "0.0001")
 stairs("tiny risers: a riser 2e-9 above the largest is recomputed", ["0.0100000002"], 100, "0.00005", "0.0001")
-STAIR.append(("a riser exactly the slack above the largest (as a double) is kept", [0.5 + 1e-12], 1, 0.1, 0.5, [(1, 0.5 + 1e-12)]))
+# base 128 (a power of two) keeps h / 128 exact, so the riser is exactly the double that the code compares with the limit plus or minus its slack
+H_HI, H_LO = 128 * (0.0001 + 1e-12), 128 * (0.00005 - 1e-12)
+STAIR.append(("a riser exactly the slack above the largest (as a double) is kept", [H_HI], 128, 0.00005, 0.0001, [(128, H_HI / 128)]))
+STAIR.append(("a riser exactly the slack below the smallest (as a double) is kept", [H_LO], 128, 0.00005, 0.0001, [(128, H_LO / 128)]))
 stairs("a base of one riser per level is recomputed", ["2.7"], 1, "0.1", "0.18")
 for base, lo, hi in [(16, "0.15", "0.19"), (14, "0.1", "0.2"), (20, "0.14", "0.18")]:
     stairs("sweep of heights 2.00 to 6.00 in steps of 0.01, base %d" % base, ["%d.%02d" % (k // 100, k % 100) for k in range(200, 601)], base, lo, hi)
