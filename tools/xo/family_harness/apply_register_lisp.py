@@ -38,3 +38,38 @@ print("updated %d rows" % len(done))
 if missing:
     print("NOT FOUND: %s" % sorted(missing))
     sys.exit(1)
+
+# the open remainder rows (SPLIT) of the narrowed rows: appended to SPLIT.jsonl, or replaced when already there
+split = json.load(open(os.path.join(ROOT, "tools", "xo", "family_harness", "lisp_split_rows.json"), encoding="utf-8"))
+spath = os.path.join(ROOT, "parity", "register", "autocad", "SPLIT.jsonl")
+lisp = {}
+with open(os.path.join(ROOT, "parity", "register", "autocad", "lisp.jsonl"), encoding="utf-8") as f:
+    for ln in f:
+        if ln.strip():
+            r = json.loads(ln)
+            lisp[r["id"]] = r
+with open(spath, encoding="utf-8", newline="") as f:
+    lines = f.read().split("\n")
+ids = {s["id"]: s for s in split}
+out = []
+seen = set()
+for ln in lines:
+    if ln.strip():
+        r = json.loads(ln)
+        if r["id"] in ids:
+            ln = None
+            continue
+    out.append(ln)
+while out and not out[-1].strip():
+    out.pop()
+for s in split:
+    par = lisp[s["parent"]]
+    row = {"id": s["id"], "program": ["autocad"], "statement": s["statement"], "source": par["source"], "tier_now": "None", "target": "Best", "superiority": "Same.",
+           "acceptance": [{"test_id": "T-" + s["id"], "corpus": "to be set from the parent row statement and notes",
+                           "tolerance": {"class": "BEHAVIOURAL", "threshold": "every clause named in the statement gets a test that fails when that behaviour is removed"}}],
+           "budget_ref": None, "factory": par.get("factory", "scripting-api-ai"), "domain": "SPLIT", "alias_of": None, "status": "open", "evidence": None,
+           "notes": "SPLIT 2026-12-23 by P1 lisp: parent %s is narrowed to the behaviour its test pins; the remainder named here is open." % s["parent"]}
+    out.append(json.dumps(row, ensure_ascii=False))
+with open(spath, "w", encoding="utf-8", newline="") as f:
+    f.write("\n".join(out) + "\n")
+print("split rows: %d" % len(split))

@@ -25,6 +25,26 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 DATA_H = os.path.join(ROOT, "dino8-kernel", "tests", "extra", "data", "sq28_lisp_data.h")
 TESTS_CPP = os.path.join(ROOT, "dino8-kernel", "tests", "extra", "sq28_lisp_tests.cpp")
 ROWS_JSON = os.path.join(ROOT, "tools", "xo", "family_harness", "lisp_rows.json")
+SPLIT_JSON = os.path.join(ROOT, "tools", "xo", "family_harness", "lisp_split_rows.json")
+# What each narrowed row leaves unpinned, in our own words: one open remainder row per narrowed row (id D8-AUTOCAD-SPLITB-32nn).
+REMAINDERS = [
+    ("0001", "the parts of the dialect beyond the listed forms and functions: foreach over several lists, vlax-for, the remaining list, string and number-conversion functions, sandboxing, tracing and tail-call optimisation"),
+    ("0011", "grouping a routine's changes in one UNDO begin/end group, an *error* function that reads the local variables of the failing function, and error texts other than those raised by error and by a division by zero"),
+    ("0016", "the boole function codes whose truth table depends on the order of the two integers (2, 4, 11, 13 and the like), lsh with a negative number shifted right or a count of 32 or more, integer overflow beyond 32 bits, and the numeric functions not listed"),
+    ("0017", "the display coordinate system and entity frames in trans, the unit definitions beyond the lengths, angles and masses tested, rtos and angtos under system-variable settings other than the defaults (LUNITS, LUPREC, AUNITS, AUPREC, DIMZIN), and text that does not follow the printed notations"),
+    ("0018", "separate-namespace applications and document namespaces, and the locals of a failing function being visible to an *error* function"),
+    ("0019", "improper lists with more than two elements, entity data lists, the order of acad_strlsort on mixed-case or non-ASCII strings, and subst and assoc on very long lists"),
+    ("0023", "the treatment of duplicate elements by vl-sort and vl-sort-i, predicates that raise errors, and improper lists in vl-list-length"),
+    ("0059", "atoi and atof on text with leading blanks or exponents, chr and ascii outside the 7-bit range and ascii of an empty string, and conversions that depend on drawing settings"),
+    ("0062", "the boole function codes whose truth table depends on the order of the two integers, the chain meaning of /= with more than two arguments, eq on reals, and equal between an integer and a real"),
+    ("0063", "alert, the push/pop error-mode functions (*push-error-using-command*, *push-error-using-stack*, *pop-error-mode*), the texts of errors other than those of a division by zero, error and exit or quit, and the behaviour of exit and quit at the command prompt"),
+    ("0066", "the wording of the text printed by trace, defun-q forms other than the listed ones, and eval across separate namespaces"),
+    ("0072", "strlen with several arguments, wildcard matching of non-ASCII text, vl-string-translate with source and destination sets of different length, read of malformed text, and the printing of reals with more than six significant digits"),
+    ("0073", "atoms-family, type names of entity names, files and other object kinds, vl-symbol-value of an unbound symbol, and symbols across namespaces"),
+    ("0527", "the vendor Express Tools library initialisation (loading the library files and registering its commands) and the other functions of the Express Tools utility group"),
+    ("0542", "the other acet-str functions (find, format, replace, collate with its case switch for non-ASCII text) and matching of non-ASCII text with acet-str-wcmatch"),
+]
+ORDER_NOTE = "P1 lisp 2026-12-23"
 PREFIX = "D8-AUTOCAD-LISP-"
 
 
@@ -418,6 +438,8 @@ def build():
     def wrap32(v):
         v &= 0xFFFFFFFF
         return v - 2 ** 32 if v >= 2 ** 31 else v
+    b.I("(lsh)", 0)
+    b.I("(lsh 5)", 5)
     for x, k in [(1, 3), (5, 4), (3, 10), (255, 8), (1, 30), (7, 0), (1, 1), (12345, 5), (1, 31), (3, 31), (5, 30), (-1, 4)]:
         b.I("(lsh %d %d)" % (x, k), wrap32(x << k))
     for x, k in [(1, -31), (7, -1), (2 ** 30, -29)]:
@@ -473,6 +495,15 @@ def build():
         b.S("(rtos %s %d %d)" % (repr(v), m, p), rtos_model(v, m, p))
     b.S("(rtos -3.14159 2 3)", rtos_model(-3.14159, 2, 3))
     b.S("(rtos -12345.678 1 2)", rtos_model(-12345.678, 1, 2))
+    for v in [12.5, 3.14159265, 98765.4321, 0.0625]:
+        b.S("(rtos %s)" % repr(v), rtos_model(v, 2, 4))
+        b.S("(rtos %s 2)" % repr(v), rtos_model(v, 2, 4))
+        b.S("(rtos %s 1)" % repr(v), rtos_model(v, 1, 4))
+    for deg in [45.7, 30.2, 90.0, 270.4]:
+        a = math.radians(deg)
+        b.S("(angtos %s)" % real_text(a), angtos_model(a, 0, 0))
+        b.S("(angtos %s 0)" % real_text(a), angtos_model(a, 0, 0))
+        b.S("(angtos %s 1)" % real_text(a), angtos_model(a, 1, 0))
     b.at("c2")
     for text, val in [("1.5E+02", 150.0), ("1.23E+04", 12300.0), ("12.5", 12.5), ("-3.25", -3.25), ("0.0625", 0.0625)]:
         mode = 1 if "E" in text else 2
@@ -492,7 +523,7 @@ def build():
     for bad in [".", "-", "+", "-.", "e5"]:
         b.N("(distof %s 2)" % lisp_str(bad))
     for mode in (1, 3, 4, 5):
-        for bad in ["abc", "'-", "1/", ".", "-"]:
+        for bad in ["abc", "'-", "1/", ".", "-", "1/a", "a/2", "1 a/2", "1 1/b", "1 1/2a"]:
             b.N("(distof %s %d)" % (lisp_str(bad), mode))
     b.N("(distof \"abc\" 2)")
     b.N("(distof \"\" 2)")
@@ -585,6 +616,18 @@ def build():
     for v in [(1.0, 2.0, 3.0), (-2.0, 0.5, 4.0), (0.0, 0.0, 1.0)]:
         w = tuple(v[0] * xa[i] + v[1] * ya[i] + v[2] * za[i] for i in range(3))
         b.V("(trans (list %s %s %s) 1 0 T)" % tuple(repr(c) for c in v), list(w), 1e-12 * 10)
+    xg, yg = (0.36, 0.48, 0.8), (0.8, -0.6, 0.0)   # a second user coordinate system whose axes all have three nonzero or mixed components
+    zg = (xg[1] * yg[2] - xg[2] * yg[1], xg[2] * yg[0] - xg[0] * yg[2], xg[0] * yg[1] - xg[1] * yg[0])
+    og = (-4.0, 7.0, 1.5)
+    b.U(og, xg, yg)
+    for p in [(0.0, 0.0, 0.0), (1.0, 2.0, 3.0), (-6.0, 0.5, 9.0), (2.5, -3.5, 0.25)]:
+        d = tuple(p[i] - og[i] for i in range(3))
+        u = (dot(d, xg), dot(d, yg), dot(d, zg))
+        b.V("(trans (list %s %s %s) 0 1)" % tuple(repr(c) for c in p), list(u), 1e-12 * 50)
+        w = tuple(og[i] + p[0] * xg[i] + p[1] * yg[i] + p[2] * zg[i] for i in range(3))
+        b.V("(trans (list %s %s %s) 1 0)" % tuple(repr(c) for c in p), list(w), 1e-12 * 50)
+        wd = tuple(p[0] * xg[i] + p[1] * yg[i] + p[2] * zg[i] for i in range(3))
+        b.V("(trans (list %s %s %s) 1 0 T)" % tuple(repr(c) for c in p), list(wd), 1e-12 * 50)
     b.V("(trans (list 1.5 -2.5 4.0) 0 0)", [1.5, -2.5, 4.0], 1e-12)
     b.V("(trans (list 1.5 -2.5 4.0) 1 1)", [1.5, -2.5, 4.0], 1e-12)
 
@@ -866,6 +909,8 @@ def build():
         idx = next((i for i, x in enumerate(lst) if x > 15), None)
         b.P("(vl-member-if '(lambda (x) (> x 15)) %s)" % name, lst[idx:] if idx is not None else None)
     b.at("c4")
+    b.E("(vl-some 'numberp)")
+    b.E("(vl-every 'numberp)")
     b.T("(vl-some 'minusp '(1 -2 3))")
     b.N("(vl-some 'minusp '(1 2 3))")
     b.N("(vl-some 'minusp nil)")
@@ -1429,6 +1474,11 @@ def build():
     b.T("(vl-catch-all-error-p res)")
     b.I("ran", 0)
     b.I("(- hits before)", 0)
+    b.X("(setq *error* nil)")
+    b.E("(vl-exit-with-value 5)")
+    b.X("(defun *error* (m) (vl-exit-with-value 77))")
+    b.I("(/ 1 0)", 77)
+    b.X("(setq *error* nil)")
     b.X("(setq res (vl-catch-all-apply (function (lambda () (setq ran 5) 77)) nil))")
     b.I("res", 77)
     b.I("ran", 5)
@@ -1569,14 +1619,28 @@ def emit(R):
         r = R.rows[rid]
         corpus = re.sub(r"^(About \d+ expressions|\d+ expressions):?", "Content:", r["corpus"])
         corpus = "%d table cases in all (setup statements included). %s" % (len(r["cases"]), corpus)
+        rem = next(1 + i for i, x in enumerate(REMAINDERS) if x[0] == rid)
+        r["notes"] += " The part not pinned stays open as D8-AUTOCAD-SPLITB-%d." % (3200 + rem)
         rows.append({"id": r["id"], "test": "extra::" + r["test"], "statement": r["statement"], "corpus": corpus, "tolerance": r["tolerance"],
                      "clauses": r["clauses"], "notes": r["notes"], "cases": len(r["cases"])})
     return "\n".join(data), "\n".join(tests), json.dumps(rows, indent=1, sort_keys=True, ensure_ascii=True) + "\n"
 
 
+def split_rows(R):
+    out = []
+    for k, (rid, text) in enumerate(REMAINDERS):
+        parent = PREFIX + rid
+        new = "D8-AUTOCAD-SPLITB-%d" % (3201 + k)
+        out.append({"parent": parent, "id": new,
+                    "statement": "Everything in the statement of %s that its test does not cover: %s." % (parent, text)})
+    return out
+
+
 def main():
     R = build()
     outputs = dict(zip([DATA_H, TESTS_CPP, ROWS_JSON], emit(R)))
+    assert [r[0] for r in REMAINDERS] == R.order or sorted(r[0] for r in REMAINDERS) == sorted(R.order)
+    outputs[SPLIT_JSON] = json.dumps(split_rows(R), indent=1, sort_keys=True) + "\n"
     if "--check" in sys.argv:
         bad = [p for p, t in outputs.items() if not os.path.exists(p) or open(p, encoding="utf-8", newline="").read() != t]
         if bad:
