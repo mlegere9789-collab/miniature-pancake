@@ -275,10 +275,10 @@
     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
    }
   ],
-  "corpus": "10 table cases on cubes, tetrahedra, quad sheets and a hexagonal prism, expected values from tools/xo/family_harness/gen_meshops.py",
+  "corpus": "11 table cases on cubes, tetrahedra, quad sheets and a hexagonal prism, expected values from tools/xo/family_harness/gen_meshops.py",
   "id": "D8-BLENDER-MESH-0060",
   "notes": "P1 meshops 2026-12-23: table-driven family test (tests/extra/fam_meshops_tests.cpp, data from tools/xo/family_harness/gen_meshops.py); statement narrowed to the closed-form property the table pins for the kernel function MakeFacesPlanar; comparison with Blender's own output data is not claimed.",
-  "statement": "Flatten on faces (kernel MakeFacesPlanar, the plane through the corner mean with the face normal): every corner of a listed face moves along the face normal toward that plane by factor times its distance, repeated for the given number of rounds, a corner shared by several listed faces moves by the mean of their moves and corners of unlisted faces stay; vertex positions and face geometry equal the closed-form construction, a factor outside [0, 1] is refused with an invalid-argument error and the input mesh is not changed.",
+  "statement": "Flatten on faces (kernel MakeFacesPlanar, the plane through the corner mean with the face normal): every corner of a listed face moves along the face normal toward that plane by factor times its distance, repeated for the given number of rounds, a corner shared by several listed faces moves by the mean of their moves and corners of unlisted faces stay; vertex positions and face geometry equal the closed-form construction, a factor outside [0, 1] or a face index out of range is refused with an invalid-argument error and the input mesh is not changed.",
   "test": "extra::FamMeshOpsMesh0060",
   "tolerance": {
    "class": "ABS",

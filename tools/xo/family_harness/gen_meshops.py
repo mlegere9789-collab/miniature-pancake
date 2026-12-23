@@ -526,8 +526,9 @@ def rows():
         case_planar("flat quad is left where it is", grid(1, 1), [0], 1.0, 1),
         case_planar("two skew quads sharing an edge: the shared corners move by the mean of both moves", twosk, [0, 1], 1.0, 1),
         case_planar("unlisted face keeps its corners", twosk, [0], 1.0, 1),
-        case_planar("factor above 1", skew, [0], 1.5, 1, throws=True)],
-        statement='Flatten on faces (kernel MakeFacesPlanar, the plane through the corner mean with the face normal): every corner of a listed face moves along the face normal toward that plane by factor times its distance, repeated for the given number of rounds, a corner shared by several listed faces moves by the mean of their moves and corners of unlisted faces stay; vertex positions and face geometry equal the closed-form construction, a factor outside [0, 1] is refused with an invalid-argument error and the input mesh is not changed.',
+        case_planar("factor above 1", skew, [0], 1.5, 1, throws=True),
+        case_planar("face index equal to the face count", skew, [1], 1.0, 1, throws=True)],
+        statement='Flatten on faces (kernel MakeFacesPlanar, the plane through the corner mean with the face normal): every corner of a listed face moves along the face normal toward that plane by factor times its distance, repeated for the given number of rounds, a corner shared by several listed faces moves by the mean of their moves and corners of unlisted faces stay; vertex positions and face geometry equal the closed-form construction, a factor outside [0, 1] or a face index out of range is refused with an invalid-argument error and the input mesh is not changed.',
         c_ok="counts V, E, F and area equal the closed form (the topology is unchanged)", c_geo="vertex positions (each corner moved toward the plane by factor times its signed distance) and the face geometry equal the textbook construction"))
     # ---- shading rows
     fold = ([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 1.0, 0.0), (0.0, 1.0, 0.0), (1.0, 0.0, 1.0), (1.0, 1.0, 1.0)], [[0, 1, 2, 3], [1, 4, 5, 2]])
