@@ -3760,6 +3760,20 @@ struct Builtins {
       const bool match_case = a.size() == 3 && !IsNil(a[2]);
       return Bool(match_case ? a[0].s == a[1].s : Lower(a[0].s) == Lower(a[1].s));
     };
+    // (acet-str-wcmatch string pattern [matchCase]): the wildcard comparison of (wcmatch), but without regard to the case of the ASCII letters unless matchCase is
+    // non-nil. A non-string argument reports the usage.
+    t["acet-str-wcmatch"] = [](Interp&, List& a) {
+      static const char* kUsage = "usage: (acet-str-wcmatch string pattern [matchCase])";
+      if (a.size() < 2 || a.size() > 3 || a[0].t != Value::T::Str || a[1].t != Value::T::Str) Fail(kUsage);
+      const bool match_case = a.size() == 3 && !IsNil(a[2]);
+      return Bool(match_case ? WcMatch(a[0].s, a[1].s) : WcMatch(Lower(a[0].s), Lower(a[1].s)));
+    };
+    // (acet-load-expresstools): the utility functions of this family are built in, so there is nothing to load: takes no arguments, may be called any number of
+    // times, and returns nil.
+    t["acet-load-expresstools"] = [](Interp&, List& a) {
+      NeedArgs("acet-load-expresstools", a, 0, 0);
+      return Nil();
+    };
     // (acet-sys-keystate vk): the state of the virtual key with the code vk (1 to 254, an integer): 0x8000 when the key is down plus 1 when it is toggled on (Caps
     // Lock); 0 for the other keys, and for every key when the host has no key state.
     t["acet-sys-keystate"] = [](Interp& in, List& a) {
