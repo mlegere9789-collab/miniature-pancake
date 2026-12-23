@@ -1,0 +1,257 @@
+{
+ "batch_id": "p1-splitbim",
+ "branch": "w0-p1-splitbim",
+ "scope_note": "include/dino8/kernel/bim4_calc.h lines 72-170 (ConvexRoof, WallAreaToRoof), 203-212 (OpeningPerpendicular, OpeningVertical), 242-259 (RoomRegions), 274-312 (OffsetPolygonInward, RoomBoundaryOffset), 333-335 (CeilingSurfaceArea); excluded: StrictlyInside (228-239, its boundary-distance branch is reached only by points that coincide with a loop node) and the default tolerance of RoomRegions (241); seed 37, 70 mutants, tuning seeds 11 and 23",
+ "rows": [
+  {
+   "id": "D8-REVIT-SPLIT-0007",
+   "tests": [
+    "extra::Sq28BimGeomRoofFootprintsSlopes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the roof has one facet per sloped edge and each facet's plan area equals the level-set integral"
+    },
+    {
+     "id": "c2",
+     "text": "the volume under the roof equals the integral of the plan area above each height"
+    },
+    {
+     "id": "c3",
+     "text": "the true surface area equals the sum of facet plan area times sqrt(1 + slope^2)"
+    },
+    {
+     "id": "c4",
+     "text": "the ridge height equals the greatest height reached over the footprint"
+    },
+    {
+     "id": "c5",
+     "text": "a clockwise or two-point footprint, a mismatching edge list, no sloped edge or a sloped edge with a slope of zero or less gives no roof"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_splitbim_gate/bimgeom_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-REVIT-SPLIT-0011",
+   "tests": [
+    "extra::Sq28BimGeomRoofEdgeFlagMixtures"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the facet count and each facet's plan area for the flag mixture equal the level-set integral"
+    },
+    {
+     "id": "c2",
+     "text": "the volume under the roof for the flag mixture equals the level-set integral"
+    },
+    {
+     "id": "c3",
+     "text": "the true surface area for the flag mixture equals the sum of facet area times sqrt(1 + slope^2)"
+    },
+    {
+     "id": "c4",
+     "text": "the ridge height and its turning with the unflagged edges equals the greatest height over the footprint"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_splitbim_gate/bimgeom_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-REVIT-SPLIT-0010",
+   "tests": [
+    "extra::Sq28BimGeomWallTopsUnderRoofFacets"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the area of a wall elevation under the roof equals the midpoint sum of eave plus roof height minus base along the wall"
+    },
+    {
+     "id": "c2",
+     "text": "the wall area does not depend on the direction in which the wall is given"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_splitbim_gate/bimgeom_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-REVIT-SPLIT-0020",
+   "tests": [
+    "extra::Sq28BimGeomOpeningPerpendicular"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the volume removed by a perpendicular cut equals the volume of the closed 3D prism mesh"
+    },
+    {
+     "id": "c2",
+     "text": "the plan area of the cut equals the shoelace area of the projected sketch"
+    },
+    {
+     "id": "c3",
+     "text": "the lower outline is shifted horizontally by the normal thickness times sine of the tilt, with the sign of the slope"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_splitbim_gate/bimgeom_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-REVIT-SPLIT-0021",
+   "tests": [
+    "extra::Sq28BimGeomOpeningVertical"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the face area of a vertical cut equals the Newell area of the sketch lifted onto the plane"
+    },
+    {
+     "id": "c2",
+     "text": "the removed volume equals the volume of the closed 3D prism mesh with the vertical thickness"
+    },
+    {
+     "id": "c3",
+     "text": "the upper and lower outlines coincide in plan: no shift and the plan area of the sketch"
+    },
+    {
+     "id": "c4",
+     "text": "the volume equals that of the perpendicular cut of the same face outline"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_splitbim_gate/bimgeom_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-REVIT-SPLIT-0012",
+   "tests": [
+    "extra::Sq28BimGeomCeilingSurfaceArea"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the surface of a sloped ceiling over a boundary with openings equals the 3D polygon area of the boundary minus that of the openings"
+    },
+    {
+     "id": "c2",
+     "text": "the area does not depend on the winding of the boundary and the openings"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_splitbim_gate/bimgeom_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-REVIT-SPLIT-0018",
+   "tests": [
+    "extra::Sq28BimGeomRoomSeparationGrids"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the rooms found in a plan divided by separation lines have the areas of the connected cells"
+    },
+    {
+     "id": "c2",
+     "text": "the rooms found do not depend on the order or direction of the line work"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_splitbim_gate/bimgeom_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-REVIT-SPLIT-0031",
+   "tests": [
+    "extra::Sq28BimGeomRoomNestedLoops"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each closed loop inside a region is its own room and is removed from the net area of the region around it, with the holes counted"
+    },
+    {
+     "id": "c2",
+     "text": "the net areas of all regions add up to the area of the outermost loop"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_splitbim_gate/bimgeom_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-REVIT-SPLIT-0022",
+   "tests": [
+    "extra::Sq28BimGeomRoomBoundaryLayerStacks"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the distance from the wall centre line to the room boundary for the four boundary options equals the position of that boundary on the wall axis"
+    },
+    {
+     "id": "c2",
+     "text": "the room area of a 10 x 6 plan whose four walls have different layer stacks equals (W minus the side offsets) times (L minus the end offsets)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_splitbim_gate/bimgeom_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-REVIT-SPLIT-0029",
+   "tests": [
+    "extra::Sq28BimGeomFootprintOffsetUnequal"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a convex polygon moved inward by a different distance on every edge has the corners and area of the intersection of the offset half planes"
+    },
+    {
+     "id": "c2",
+     "text": "negative distances move edges outward and mixed signs are allowed"
+    },
+    {
+     "id": "c3",
+     "text": "the footprint at the outer finish face or the core outer face of walls with different stacks has the area and corners of the outward offset"
+    },
+    {
+     "id": "c4",
+     "text": "a polygon with adjacent parallel edges, a distance list of the wrong length or fewer than three points is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_splitbim_gate/bimgeom_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  }
+ ]
+}
