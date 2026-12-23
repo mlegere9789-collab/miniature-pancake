@@ -218,6 +218,25 @@ D8_EXTRA_TEST(Sq28SplitcadSelectionFenceWindowPolygonCrossingPolygonAndLast) {
     s.Add(pt);
     sq28::Report("fence tolerance (short oblique piece)", ("x offset " + std::to_string(pr.first - 5e-4)).c_str(), s.Fence({{0, 0}, {1e-3, 1e-3}}) == pr.second, "wrong");
   }
+  // The allowance uses the length of the piece itself: on (10,10)-(20,20) the point (15, 15 + 2.5e-12) (cross product 2.5e-11, above 1.51e-11) is not on it.
+  {
+    SelectionSession s;
+    SelObject pt;
+    pt.kind = SelObject::Point;
+    pt.a = {15, 15 + 2.5e-12};
+    s.Add(pt);
+    sq28::Report("fence tolerance (piece away from the origin)", "cross product 2.5e-11 on (10,10)-(20,20)", !s.Fence({{10, 10}, {20, 20}}), "selected");
+  }
+  // A fence piece stopping 5e-13 short of the circle's radius from its centre still meets the circle (the 1e-12 allowance), one stopping 5e-10 short does not.
+  for (const std::pair<double, bool>& pr : std::vector<std::pair<double, bool>>{{5 - 5e-13, true}, {5 - 5e-10, false}}) {
+    SelectionSession s;
+    SelObject ci;
+    ci.kind = SelObject::Circle;
+    ci.a = {0, 0};
+    ci.r = 5;
+    s.Add(ci);
+    sq28::Report("fence stopping short of a circle", ("end height " + std::to_string(pr.first)).c_str(), s.Fence({{0, 0}, {0, pr.first}}) == pr.second, "wrong");
+  }
   // A circle is met by a fence piece whose nearest distance is within r + 1e-12 (the value r + 1e-12 itself included): a fence along y = 2 + 1e-12 touches the circle of radius 2 about the origin,
   // along y = 2 + 1e-11 it does not.
   for (const std::pair<double, bool>& pr : std::vector<std::pair<double, bool>>{{2 + 1e-12, true}, {2 + 1e-11, false}, {2.0, true}, {2 - 1e-11, true}}) {

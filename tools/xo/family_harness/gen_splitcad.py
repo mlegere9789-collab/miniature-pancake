@@ -909,7 +909,11 @@ SCENE = [
     ("C", (5, 5), 2), ("C", (14, 12), 3), ("C", (10, 10), 1), ("C", (3, 17), 2),
     ("P", (6, 6)), ("P", (14, 3)), ("P", (0, 0)), ("P", (10, 5)),
     ("L", (1, 8), (9, 8)), ("C", (1, 5), 2), ("L", (1, 4), (9, 4)), ("L", (2, 7), (8, 7)),
+    ("L", (1, 8), (18, 8)), ("L", (18, 8), (1, 8)), ("L", (1, 8), (7, 8)), ("L", (7, 8), (1, 8)), ("L", (1, 7), (18, 7)),
 ]
+WIDE = [(0, 0), (20, 0), (20, 10), (17, 10), (17, 3), (13, 3), (13, 10), (0, 10)]  # a wide left arm, a notch 13..17
+WIDE2 = [(0, 0), (20, 0), (20, 10), (17, 10), (17, 7), (17, 5), (13, 5), (13, 7), (13, 10), (0, 10)]  # the notch walls have corners on y = 7
+UNOTCH = [(0, 0), (10, 0), (10, 10), (7, 10), (7, 3), (3, 3), (3, 10), (0, 10)]
 NOTCH = [(0, 0), (10, 0), (10, 10), (6, 10), (6, 7), (6, 5), (4, 5), (4, 7), (4, 10), (0, 10)]
 SEL = []  # (label, kind 0 window / 1 crossing / 2 fence, pts, ids)
 hand = [
@@ -948,6 +952,15 @@ hand = [
     ("window on the notched polygon, reversed list", 0, NOTCH[::-1]),
     ("window on the notched polygon, reversed and rotated list", 0, NOTCH[::-1][4:] + NOTCH[::-1][:4]),
     ("crossing on the notched polygon, reversed list", 1, NOTCH[::-1]),
+    ("window on the wide-armed polygon: the line (1,8)-(18,8) crosses the notch but its middle is inside", 0, WIDE),
+    ("window on the wide-armed polygon, reversed list", 0, WIDE[::-1]),
+    ("window on the wide-armed polygon, list from the 5th corner", 0, WIDE[4:] + WIDE[:4]),
+    ("crossing on the wide-armed polygon", 1, WIDE),
+    ("window on the wide polygon with corners on the line y = 7: through the notch walls' corners", 0, WIDE2),
+    ("window on the wide polygon with corners on y = 7, reversed", 0, WIDE2[::-1]),
+    ("window on the wide polygon with corners on y = 7, from the 6th corner", 0, WIDE2[5:] + WIDE2[:5]),
+    ("window on the U polygon: lines ending on the far wall of the notch", 0, UNOTCH),
+    ("window on the U polygon reversed", 0, UNOTCH[::-1]),
     ("window on the notch polygon with no corners on the line (the lower half)", 0, [(0, 0), (10, 0), (10, 4), (0, 4)]),
     ("crossing on a square whose closing side cuts the circle", 1, [(0, 0), (10, 0), (10, 10), (0, 10)]),
 ]
@@ -1025,6 +1038,12 @@ def lines_for(rnd, poly):
 
 
 SEGIN = []  # (label, poly flat, lines flat, ids)
+for _lab, _pl, _ln in [("short lines through the notch walls' corners (scaled by 0.05, so the line is shorter than one unit)", WIDE2, [((1, 7), (18, 7)), ((1, 8), (18, 8)), ((1, 5), (19, 5)), ((0, 5), (20, 5))])]:
+    for _rev in (0, 1):
+        _p = [(0.05 * x, 0.05 * y) for x, y in (_pl[::-1] if _rev else _pl)]
+        _l = [((0.05 * a[0], 0.05 * a[1]), (0.05 * b[0], 0.05 * b[1])) for a, b in _ln]
+        _ids = [i + 1 for i, (a, b) in enumerate(_l) if seg_inside_poly((F(a[0]), F(a[1])), (F(b[0]), F(b[1])), [(F(x), F(y)) for x, y in _p])]
+        SEGIN.append((_lab + (", reversed" if _rev else ""), pts_flat(_p), [c for a, b in _l for c in (a[0], a[1], b[0], b[1])], _ids))
 _rnd = random.Random(4412)
 while len(SEGIN) < 90:
     poly = star_polygon(_rnd)
