@@ -505,6 +505,8 @@ def build():
     tiny = [((0.0, 0.0), (1e-4, 0.0)), ((1e-4, 0.0), (1e-4, 9.5e-5)), ((1e-4, 9.5e-5), (0.0, 9.5e-5)), ((0.0, 9.5e-5), (0.0, 0.0)),
             ((5.0, 5.0), (5.0001, 5.0)), ((5.0001, 5.0), (5.0001, 5.000105)), ((5.0001, 5.000105), (5.0, 5.000105)), ((5.0, 5.000105), (5.0, 5.0))]
     D["rooms_sep"].append(("two tiny closed loops of 9.5e-9 and 1.05e-8: only the larger is a region", tiny, [(abs(shoelace([(5.0, 5.0), (5.0001, 5.0), (5.0001, 5.000105), (5.0, 5.000105)])),) * 2 + (0,)]))
+    zero = [((1.0, 1.0), (1.0, 1.0))] + [((0.0, 0.0), (4.0, 0.0)), ((4.0, 0.0), (4.0, 2.0)), ((4.0, 2.0), (0.0, 2.0)), ((0.0, 2.0), (0.0, 0.0)), ((2.0, 0.0), (2.0, 2.0))]
+    D["rooms_sep"].append(("4 x 2 box with a partition, and a zero-length segment listed first: two rooms of 4", zero, [(4.0, 4.0, 0), (4.0, 4.0, 0)]))
     D["rooms_sep"].append(("4 x 2 box, partition with a 5e-7 gap between its two collinear segments: one room of 8", gap_segs, [(8.0, 8.0, 0)]))
 
     # ---- rooms: nested loops ---------------------------------------------------------------------------------------------
@@ -527,6 +529,22 @@ def build():
         nl.append(("diamond room of side 7.07 with a triangular closet whose tip is %s from the oblique wall: %s" % (g_, lab), [(dia, -1), ([(px, py), (6, 3), (6, 4.5)], 0 if g_ > 1e-8 else -1)]))
     nl.append(("triangular room 12 x 9 with a closet 2 x 1", [([(0, 0), (12, 0), (0, 9)], -1), (sq(2, 1, 4, 2), 0)]))
     nl.append(("pentagonal room with a closet 2 x 1", [([(0, 0), (8, 0), (10, 4), (4, 7), (-2, 4)], -1), (sq(3, 2, 5, 3), 0)]))
+    def box_segs(x0, y0, x1, y1):
+        return [((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))]
+
+    D["rooms_order"] = []
+    for label, ys in (("4 x 6 plan with dividers at y = 1 and 3: heights 1, 2, 3", (0, 1, 3, 6)), ("4 x 6 plan with dividers at y = 3 and 5: heights 3, 2, 1", (0, 3, 5, 6))):
+        segs = []
+        for a_, b_ in zip(ys, ys[1:]):
+            segs += box_segs(0.0, float(a_), 4.0, float(b_))
+        rooms_ = [(4.0 * (b_ - a_), (a_ + b_) / 2.0) for a_, b_ in zip(ys, ys[1:])]
+        D["rooms_order"].append((label, segs, [(a, a, 0) for a, cy in sorted(rooms_, key=lambda t: t[1])]))
+    bx = [(0.0, 0.0, 2.0, 2.0), (3.0, 3.0, 6.0, 6.0), (7.0, 1.0, 8.0, 2.5)]
+    segs = []
+    for b_ in bx:
+        segs += box_segs(*b_)
+    cen = sorted(((b_[2] - b_[0]) * (b_[3] - b_[1]), (b_[1] + b_[3]) / 2.0) for b_ in bx)
+    D["rooms_order"].append(("three separate boxes of areas 4, 9 and 1.5 at centroid heights 1, 4.5 and 1.75", segs, [(a, a, 0) for a, cy in sorted(cen, key=lambda t: t[1])]))
     D["rooms_nest"] = []
     for label, loops in nl:
         segs, faces = nested_case(loops)
@@ -655,6 +673,7 @@ def emit_data(D):
 
     rooms("kRoomsSep", D["rooms_sep"], False)
     rooms("kRoomsNest", D["rooms_nest"], True)
+    rooms("kRoomsOrder", [(l_, sg, fc) for l_, sg, fc in D["rooms_order"]], False)
     A("static const std::vector<StackCase> kStacks = {")
     for fin, core, fout, d, t in D["stacks"]:
         A("  {%s, %s, %s, {%s}, %s}," % (f(fin), f(core), f(fout), ", ".join(f(x) for x in d), f(1e-12)))
@@ -743,9 +762,10 @@ def rows_def(D):
         id="D8-REVIT-SPLIT-0018", test="Sq28BimGeomRoomSeparationGrids",
         calls=[("c1", "the rooms found in a plan divided by separation lines have the areas of the connected cells", "CheckRegions(fambg::kRoomsSep, false)"),
                ("c2", "the rooms found do not depend on the order or direction of the line work", "CheckRegions(fambg::kRoomsSep, true)"),
-               ("c3", "the plain region finder with its default tolerance finds the same room areas", "CheckPlainRegions(fambg::kRoomsSep)")],
-        statement="For line work given as segments that already end on each other's end points, dividing a plan with separation lines that are closed at both ends splits it into the rooms of its connected cells, and a gap in a separation line keeps the neighbouring rooms joined, for a 6 x 4 plan with two dividers, with and without a gap, an L shaped plan, a 4 x 4 grid of 16 rooms, a 3 x 3 grid with three openings, a T of dividers, and closets flush with one or two walls (not nested, so no hole), whatever the order and direction of the lines; a gap of 5e-7 between two collinear separation segments does not close the plan; a closed loop enclosing less than about 1e-8 m2 is not a region (9.5e-9 is dropped, 1.05e-8 is kept); the plain region finder with its default tolerance gives the same rooms.",
-        corpus="Nine cell-grid plans (cell side 1, 1.5 or 2; every side is its own segment, so all segments end on each other's end points) one plan with a 5e-7 gap in a divider, a T of dividers and two tiny loops; expected room areas by breadth-first connected components of the cells over open sides.",
+               ("c3", "the plain region finder with its default tolerance finds the same room areas", "CheckPlainRegions(fambg::kRoomsSep)"),
+               ("c4", "the regions are listed from the lowest centroid upward", "CheckRegionOrder(fambg::kRoomsOrder)")],
+        statement="For line work given as segments that already end on each other's end points, dividing a plan with separation lines that are closed at both ends splits it into the rooms of its connected cells, and a gap in a separation line keeps the neighbouring rooms joined, for a 6 x 4 plan with two dividers, with and without a gap, an L shaped plan, a 4 x 4 grid of 16 rooms, a 3 x 3 grid with three openings, a T of dividers, and closets flush with one or two walls (not nested, so no hole), whatever the order and direction of the lines; a gap of 5e-7 between two collinear separation segments does not close the plan; a closed loop enclosing less than about 1e-8 m2 is not a region (9.5e-9 is dropped, 1.05e-8 is kept); the plain region finder with its default tolerance gives the same rooms; a zero-length segment is ignored; rooms are listed from the lowest centroid upward (checked where the centroid heights differ).",
+        corpus="Nine cell-grid plans (cell side 1, 1.5 or 2; every side is its own segment, so all segments end on each other's end points) one plan with a 5e-7 gap in a divider, a T of dividers, a zero-length segment, two tiny loops and three plans for the order of the regions; expected room areas by breadth-first connected components of the cells over open sides.",
         note="drawing a separation line as an element, its display and curved separators stay outside the claim. Splitting of crossing or T-meeting line work (the noding of BoundedRegions) is not claimed, and the noding tolerance is pinned only by a 5e-7 gap staying open, and the smallest region by the 9.5e-9 and 1.05e-8 loops."))
     r.append(dict(
         id="D8-REVIT-SPLIT-0031", test="Sq28BimGeomRoomNestedLoops",

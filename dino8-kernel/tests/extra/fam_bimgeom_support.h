@@ -188,6 +188,13 @@ inline void CheckPlainRegions(const char* row, const std::vector<RoomCase>& case
     for (std::size_t i = 0; i < got.size() && i < c.faces.size(); ++i) famh::CheckNumber(row, c.label, "plain region area " + std::to_string(i), got[i].area, c.faces[i].gross, c.tol);
   }
 }
+inline void CheckRegionOrder(const char* row, const std::vector<RoomCase>& cases) {
+  for (const RoomCase& c : cases) {
+    const std::vector<b4::RoomRegion> got = b4::RoomRegions(ToSegs(c.segs, false));
+    famh::CheckNumber(row, c.label, "number of regions", static_cast<double>(got.size()), static_cast<double>(c.faces.size()), 0.0);
+    for (std::size_t i = 0; i < got.size() && i < c.faces.size(); ++i) famh::CheckNumber(row, c.label, "gross area of region " + std::to_string(i) + " in listing order", got[i].gross_area, c.faces[i].gross, c.tol);
+  }
+}
 inline void CheckRegionNetSum(const char* row, const std::vector<RoomCase>& cases) {
   for (const RoomCase& c : cases) {
     double sum = 0;

@@ -72,6 +72,8 @@ D8_EXTRA_TEST(Sq28BimGeomRoomSeparationGrids) {
   fambg::CheckRegions("D8-REVIT-SPLIT-0018", fambg::kRoomsSep, true);
   // clause: D8-REVIT-SPLIT-0018 c3
   fambg::CheckPlainRegions("D8-REVIT-SPLIT-0018", fambg::kRoomsSep);
+  // clause: D8-REVIT-SPLIT-0018 c4
+  fambg::CheckRegionOrder("D8-REVIT-SPLIT-0018", fambg::kRoomsOrder);
 }
 
 D8_EXTRA_TEST(Sq28BimGeomRoomNestedLoops) {
