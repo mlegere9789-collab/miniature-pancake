@@ -2397,14 +2397,14 @@ struct Builtins {
     // An empty pattern (or an empty regex match) replaces nothing.
     t["acet-str-replace"] = [](Interp&, List& a) {
       NeedArgs("acet-str-replace", a, 3, 6);
-      const std::string pat = NeedStr("acet-str-replace", a[0]);
-      const std::string rep = NeedStr("acet-str-replace", a[1]);
-      const std::string src = NeedStr("acet-str-replace", a[2]);
-      const bool icase = a.size() > 3 && Truthy(a[3]);
-      const bool rx = a.size() > 4 && Truthy(a[4]);
+      const std::string pat = NeedStr("acet-str-replace", a.at(0));
+      const std::string rep = NeedStr("acet-str-replace", a.at(1));
+      const std::string src = NeedStr("acet-str-replace", a.at(2));
+      const bool icase = a.size() > 3 && Truthy(a.at(3));
+      const bool rx = a.size() > 4 && Truthy(a.at(4));
       long long limit = 0;
-      if (a.size() > 5 && !IsNil(a[5])) {
-        limit = NeedWhole("acet-str-replace", a[5]);
+      if (a.size() > 5 && !IsNil(a.at(5))) {
+        limit = NeedWhole("acet-str-replace", a.at(5));
         if (limit < 0) Fail("bad argument value: the count of acet-str-replace must not be negative");
       }
       if (pat.empty()) return Str(src);
@@ -2455,11 +2455,11 @@ struct Builtins {
     // expression (the first match, counted from the left, is the one reported). An empty pattern finds nothing. A non-string argument reports the usage.
     t["acet-str-find"] = [](Interp&, List& a) {
       static const char* kUsage = "usage: (acet-str-find pattern string [matchcase [regex]])";
-      if (a.size() < 2 || a.size() > 4 || a[0].t != Value::T::Str || a[1].t != Value::T::Str) Fail(kUsage);
-      const bool match_case = a.size() > 2 && !IsNil(a[2]);
-      const bool rx = a.size() > 3 && !IsNil(a[3]);
-      const std::string& pat = a[0].s;
-      const std::string& hay = a[1].s;
+      if (a.size() < 2 || a.size() > 4 || a.at(0).t != Value::T::Str || a.at(1).t != Value::T::Str) Fail(kUsage);
+      const bool match_case = a.size() > 2 && !IsNil(a.at(2));
+      const bool rx = a.size() > 3 && !IsNil(a.at(3));
+      const std::string& pat = a.at(0).s;
+      const std::string& hay = a.at(1).s;
       if (pat.empty()) return Nil();
       size_t at = std::string::npos;
       if (rx) {
@@ -2481,15 +2481,15 @@ struct Builtins {
     // placeholder may repeat or come in any order). An integer is written in decimal, a real as rtos writes it under the current LUNITS and LUPREC, a string as
     // it is. A % that is not followed by a digit 1 to 9 is an ordinary character. A placeholder without an argument, or an argument of another kind, is refused.
     t["acet-str-format"] = [](Interp& in, List& a) {
-      if (a.empty() || a[0].t != Value::T::Str) Fail("usage: (acet-str-format format arg ...)");
-      const std::string& fmt = a[0].s;
+      if (a.empty() || a.at(0).t != Value::T::Str) Fail("usage: (acet-str-format format arg ...)");
+      const std::string& fmt = a.at(0).s;
       std::string out;
       for (size_t i = 0; i < fmt.size(); ++i) {
         if (fmt[i] != '%' || i + 1 >= fmt.size() || fmt[i + 1] < '1' || fmt[i + 1] > '9') { out += fmt[i]; continue; }
         const size_t n = static_cast<size_t>(fmt[i + 1] - '0');
         ++i;
         if (n >= a.size()) Fail("bad argument value: the format of acet-str-format uses an argument that was not given");
-        const Value& v = a[n];
+        const Value& v = a.at(n);
         if (v.t == Value::T::Int) out += std::to_string(v.i);
         else if (v.t == Value::T::Real) {
           const long long mode = static_cast<long long>(HostNum(in, "LUNITS", 2)), prec = static_cast<long long>(HostNum(in, "LUPREC", 4));
@@ -3802,9 +3802,9 @@ struct Builtins {
     // compared without regard to case unless matchCase is non-nil. A non-string argument reports the usage.
     t["acet-str-collate"] = [](Interp&, List& a) {
       static const char* kUsage = "usage: (acet-str-collate str1 str2 [matchCase])";
-      if (a.size() < 2 || a.size() > 3 || a[0].t != Value::T::Str || a[1].t != Value::T::Str) Fail(kUsage);
-      const bool match_case = a.size() == 3 && !IsNil(a[2]);
-      const std::string x = match_case ? a[0].s : Lower(a[0].s), y = match_case ? a[1].s : Lower(a[1].s);
+      if (a.size() < 2 || a.size() > 3 || a.at(0).t != Value::T::Str || a.at(1).t != Value::T::Str) Fail(kUsage);
+      const bool match_case = a.size() == 3 && !IsNil(a.at(2));
+      const std::string x = match_case ? a.at(0).s : Lower(a.at(0).s), y = match_case ? a.at(1).s : Lower(a.at(1).s);
       const int c = x.compare(y);   // std::string compares as unsigned char: the UTF-8 byte order
       return Int(c < 0 ? -1 : c > 0 ? 1 : 0);
     };
@@ -3812,9 +3812,9 @@ struct Builtins {
     // is non-nil. A non-string argument reports the usage.
     t["acet-str-equal"] = [](Interp&, List& a) {
       static const char* kUsage = "usage: (acet-str-equal str1 str2 [matchCase])";
-      if (a.size() < 2 || a.size() > 3 || a[0].t != Value::T::Str || a[1].t != Value::T::Str) Fail(kUsage);
-      const bool match_case = a.size() == 3 && !IsNil(a[2]);
-      return Bool(match_case ? a[0].s == a[1].s : Lower(a[0].s) == Lower(a[1].s));
+      if (a.size() < 2 || a.size() > 3 || a.at(0).t != Value::T::Str || a.at(1).t != Value::T::Str) Fail(kUsage);
+      const bool match_case = a.size() == 3 && !IsNil(a.at(2));
+      return Bool(match_case ? a.at(0).s == a.at(1).s : Lower(a.at(0).s) == Lower(a.at(1).s));
     };
     // (acet-str-wcmatch string pattern [matchCase]): the wildcard comparison of (wcmatch), but without regard to the case of the ASCII letters unless matchCase is
     // non-nil. A non-string argument reports the usage.
@@ -4253,7 +4253,7 @@ Value Interp::EvalList(const Value& form) {
   const std::string& n = head.s;
   // special forms (these names cannot be redefined)
   if (n == "quote") { if (items.size() != 2) Fail("quote takes one argument"); return items[1]; }
-  if (n == "function") { if (items.size() != 2) Fail("function takes one argument"); return items[1].t == Value::T::List ? Eval(items[1]) : items[1]; }
+  if (n == "function") { if (items.size() != 2) Fail("function takes one argument"); return items.at(1).t == Value::T::List ? Eval(items.at(1)) : items.at(1); }
   if (n == "setq") {
     if (items.size() < 3 || items.size() % 2 == 0) Fail("setq needs symbol/value pairs");
     Value last = Nil();
