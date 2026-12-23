@@ -36,6 +36,11 @@ inline std::vector<b4::RoofEdgeSpec> ToEdges(const std::vector<Edge>& e) {
   }
   return o;
 }
+inline double Shoelace(const std::vector<Pt>& p) {
+  double a = 0;
+  for (std::size_t i = 0; i < p.size(); ++i) a += p[i].x * p[(i + 1) % p.size()].y - p[(i + 1) % p.size()].x * p[i].y;
+  return std::fabs(a) / 2.0;
+}
 inline double Scale(double want, double tol) { return tol * std::max(1.0, std::fabs(want)); }
 
 // ---- roofs -----------------------------------------------------------------------------------------------------------------------
@@ -44,6 +49,10 @@ inline void CheckRoofFacets(const char* row, const std::vector<RoofCase>& cases)
     b4::ConvexRoof r(ToP2(c.fp), ToEdges(c.e));
     famh::CheckNumber(row, c.label, "roof built", r.valid ? 1.0 : 0.0, 1.0, 0.0);
     famh::CheckNumber(row, c.label, "number of facets", static_cast<double>(r.facets.size()), static_cast<double>(c.nfacets), 0.0);
+    double tiled = 0;
+    for (const b4::RoofFacet& f : r.facets) tiled += f.plan_area;
+    famh::CheckNumber(row, c.label, "the facets tile the footprint", tiled, Shoelace(c.fp), Scale(Shoelace(c.fp), 1e-12));
+    famh::CheckNumber(row, c.label, "outline area equals the footprint area without overhang", r.outline_area, Shoelace(c.fp), Scale(Shoelace(c.fp), 1e-12));
     for (std::size_t i = 0; i < c.facet_plan.size(); ++i) {
       double got = 0;
       for (const b4::RoofFacet& f : r.facets)
