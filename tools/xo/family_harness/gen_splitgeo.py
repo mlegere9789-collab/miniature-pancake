@@ -278,6 +278,12 @@ def emit_copyalong():
     ybend = [(0, 0, 0), (0, 8, 0), (0, 8, 9)]  # first leg along y = the chosen up direction, second leg along z
     pos, tan, total, cum = polyline_fns(ybend)
     cases.append(("custom_up_along_y_then_z", 0, ybend, 0.0, 0.0, 0.0, 5, True, total, cum, pos, tan, (0.0, 1.0, 0.0)))
+    sloped = [(0, 0, 0), (3, 0, 4)]  # default up (world z), tangent tilted off it: z cross tangent has length 0.6 and must be normalised
+    pos, tan, total, cum = polyline_fns(sloped)
+    cases.append(("sloped_path_default_up", 0, sloped, 0.0, 0.0, 0.0, 4, True, total, cum, pos, tan, UP))
+    sloped2 = [(1, 2, 0), (1, 6, 3), (4, 6, 3)]
+    pos, tan, total, cum = polyline_fns(sloped2)
+    cases.append(("sloped_then_flat_default_up", 0, sloped2, 0.0, 0.0, 0.0, 5, True, total, cum, pos, tan, UP))
     slant = [(0, 0, 0), (0, 3, 4)]  # up chosen parallel to the slanted path: the fallback normal needs normalising
     pos, tan, total, cum = polyline_fns(slant)
     cases.append(("slanted_path_with_parallel_up", 0, slant, 0.0, 0.0, 0.0, 3, True, total, cum, pos, tan, (0.0, 0.6, 0.8)))
