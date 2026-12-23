@@ -380,6 +380,8 @@ def build():
         b.I("(1- %d)" % n, n - 1)
     for x in [-2.5, 0.0, 4.25]:
         b.R("(abs %s)" % repr(x), abs(x))
+    b.I("(min)", 0)
+    b.I("(max)", 0)
     b.I("(max 5)", 5)
     b.I("(min 7)", 7)
     b.R("(max 5.5)", 5.5)
@@ -455,6 +457,8 @@ def build():
             txt = rtos_model(v, mode, p)
             b.R("(distof %s %d)" % (lisp_str(txt), mode), parse_length_model(txt), 1e-9)
     b.R("(distof \"12.5\")", 12.5, 1e-9)
+    for bad in [".", "-", "+", "-.", "e5"]:
+        b.N("(distof %s 2)" % lisp_str(bad))
     b.N("(distof \"abc\" 2)")
     b.N("(distof \"\" 2)")
     b.at("c3")
@@ -481,6 +485,7 @@ def build():
     b.at("c4")
     b.R("(angtof \"n 45d e\" 4)", math.radians(45.0), 1e-9)
     b.R("(angtof \"90\")", math.radians(90.0), 1e-9)
+    b.R("(angtof \"90\" nil)", math.radians(90.0), 1e-9)
     b.R("(angtof \"45\" 1)", math.radians(45.0), 1e-9)
     b.R("(angtof \"12.5\" 1)", math.radians(12.5), 1e-9)
     for deg in [0.0, 45.0, 90.0, 180.0, 270.0, 33.5]:
@@ -506,6 +511,7 @@ def build():
         f = {"pound": 0.45359237, "kilogram": 1.0, "gram": 0.001}
         b.R("(cvunit %s %s %s)" % (repr(v), lisp_str(u1), lisp_str(u2)), v * f[u1] / f[u2], 1e-9 * max(1.0, abs(v * f[u1] / f[u2])))
     b.N("(cvunit 1.0 \"inch\" \"kilogram\")")
+    b.V("(cvunit (list 1.0 2.0 3.0) \"inch\" \"millimeter\")", [25.4, 50.8, 76.2], 1e-9 * 80)
     b.R("(cvunit 2.0 \"inch^2\" \"millimeter^2\")", 2.0 * (inch_in_m / 0.001) ** 2, 1e-9 * 2.0 * (inch_in_m / 0.001) ** 2)
     b.R("(cvunit 1.0 \"foot*foot\" \"inch*inch\")", 144.0, 1e-9 * 144.0)
     b.R("(cvunit 3.0 \"mile/hour\" \"kilometer/hour\")", 3.0 * 63360 * inch_in_m / 1000.0, 1e-9 * 5.0)
@@ -608,6 +614,9 @@ def build():
         b.B("(<= %s)" % t, all(xs[i] <= xs[i + 1] for i in range(len(xs) - 1)))
         b.B("(> %s)" % t, all(xs[i] > xs[i + 1] for i in range(len(xs) - 1)))
         b.B("(= %s)" % t, all(xs[i] == xs[i + 1] for i in range(len(xs) - 1)))
+    b.E("(< 1 \"a\")")
+    b.E("(> \"a\" 1)")
+    b.N("(= 1 \"a\")")
     b.at("c2")
     strs = ["a", "b", "abc", "abd", "ABC", "", "abcd", "Z", "z", "10", "9", "a b"]
     for op in ("=", "/=", "<", ">", "<=", ">="):
@@ -642,6 +651,7 @@ def build():
     b.I("(if nil 1 2)", 2)
     b.I("(if 0 1 2)", 1)
     b.at("c4")
+    b.N("(eq 1 1.0)")
     b.T("(eq 'a 'a)")
     b.N("(eq 'a 'b)")
     b.T("(eq 5 5)")
@@ -807,6 +817,8 @@ def build():
     for lst in [[], [1], [1, 2, 3], list(range(17))]:
         b.I("(vl-list-length '%s)" % src(lst), len(lst)) if lst else b.I("(vl-list-length nil)", 0)
     b.N("(vl-list-length (cons 1 2))")
+    b.E("(vl-list-length 5)")
+    b.E("(vl-list-length \"abc\")")
 
     # ------------------------------------------------------------ 0018 variable scope (a model of dynamic scope)
     b = R.row("0018", "FamLispRow0018",
@@ -1031,6 +1043,11 @@ def build():
             n += 1
         b.I("(vl-string-mismatch %s %s)" % (lisp_str(s1), lisp_str(s2)), n)
     b.I("(vl-string-mismatch \"ABC\" \"abd\" 0 0 T)", 2)
+    for s1, s2, p1, p2 in [("abcdef", "xxabcdf", 0, 2), ("xxabcd", "abcd", 2, 0), ("hello", "yellow", 1, 1), ("abc", "abc", 1, 1), ("abcabc", "abcabd", 3, 0)]:
+        n = 0
+        while p1 + n < len(s1) and p2 + n < len(s2) and s1[p1 + n] == s2[p2 + n]:
+            n += 1
+        b.I("(vl-string-mismatch %s %s %d %d)" % (lisp_str(s1), lisp_str(s2), p1, p2), n)
     for srcset, dst, w in [("abc", "xyz", "aabbcc"), ("-_", "  ", "a-b_c"), ("l", "L", "hello world"), ("xyz", "123", "abc")]:
         mp = {srcset[i]: dst[i] for i in range(len(srcset))}
         b.S("(vl-string-translate %s %s %s)" % (lisp_str(srcset), lisp_str(dst), lisp_str(w)), "".join(mp.get(c, c) for c in w))
@@ -1228,6 +1245,11 @@ def build():
     b.P("(foreach z '(1 2 3) z)", 3)
     b.I("((lambda (a b) (+ a (* 2 b))) 3 4)", 11)
     b.P("(setq pr (cons 'k 5))", Dot(Sym("K"), 5))
+    b.E("(nth -1 '(1 2 3))")
+    b.E("(nth 1.0 '(1 2 3))")
+    b.N("(nth 3 '(1 2 3))")
+    b.I("(nth 2 '(1 2 3))", 3)
+    b.I("(nth 0 '(7 8 9))", 7)
 
     # ------------------------------------------------------------ 0063 and 0011 errors
     b = R.row("0063", "FamLispRow0063",
