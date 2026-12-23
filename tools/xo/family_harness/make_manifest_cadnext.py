@@ -31,18 +31,21 @@ CLAUSES = {
 }
 
 
+# hand-written mutants (own_mutants_cadnext.py): the groups with fewer than 20 generated mutants
+OWN = {"D8-AUTOCAD-SPLIT-0036": (9, 9), "D8-REVIT-SPLIT-0016": (9, 9), "D8-REVIT-SPLIT-0023": (9, 9)}
+
+
 def main():
     src = sys.argv[1]
     out_dir = os.path.join(ROOT, "parity", "qc", "w0_p2_cadnext_gate")
     os.makedirs(out_dir, exist_ok=True)
     rows = []
     for rid in sorted(TESTS):
-        files = sorted(f for f in os.listdir(src) if f.startswith(rid + "__") or f == rid + ".json")
-        gate = []
-        for f in files:
-            shutil.copyfile(os.path.join(src, f), os.path.join(out_dir, f))
-            gate.append("parity/qc/w0_p2_cadnext_gate/" + f)
-        rows.append({"id": rid, "tests": ["extra::" + TESTS[rid]], "clauses": [{"id": str(i + 1), "text": c} for i, c in enumerate(CLAUSES[rid])], "gate_files": gate, "own_mutants": 0, "own_killed": 0})
+        files = sorted(f for f in os.listdir(src) if f.startswith(rid + "__") and f.endswith(".json"))
+        assert len(files) == 1, (rid, files)
+        shutil.copyfile(os.path.join(src, files[0]), os.path.join(out_dir, rid + ".json"))  # byte-identical copy of the gate output
+        gate = ["parity/qc/w0_p2_cadnext_gate/" + rid + ".json"]
+        rows.append({"id": rid, "tests": ["extra::" + TESTS[rid]], "clauses": [{"id": str(i + 1), "text": c} for i, c in enumerate(CLAUSES[rid])], "gate_files": gate, "own_mutants": OWN.get(rid, (0, 0))[0], "own_killed": OWN.get(rid, (0, 0))[1]})
     man = {"batch_id": "p2-cadnext", "branch": "w0-p2-cadnext", "split_rows": sorted(SPLITB.values()), "legacy": False, "rows": rows}
     with open(os.path.join(ROOT, "tools", "xo", "batch_cadnext.json"), "w") as f:
         json.dump(man, f, indent=1)

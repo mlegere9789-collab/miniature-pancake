@@ -1,0 +1,32 @@
+rot #1 killed  opposite handedness
+rot #2 killed  axis component with 1 + cos
+rot #3 killed  axis point not added back
+rot #4 killed  axis point not subtracted
+rot #5 killed  half angle
+rot #6 killed  cosine term of the component across the axis dropped
+rot #7 killed  cross product operands swapped
+rot #8 killed  reference turn reversed
+rot #9 killed  reference angle ignored
+own mutants rot: 9 of 9 killed
+stair #1 killed  loose slack above the largest riser
+stair #2 killed  loose slack on the recomputed count
+stair #3 killed  count rounded down
+stair #4 killed  loose slack below the smallest riser
+stair #5 killed  riser from the base count
+stair #6 killed  base count off by one
+stair #7 killed  either limit becomes both
+stair #8 killed  count from the smallest riser
+stair #9 killed  never recomputed
+own mutants stair: 9 of 9 killed
+num #1 killed  padded with blanks
+num #2 killed  prefix and suffix swapped
+num #3 killed  a non-positive step used as given
+num #4 killed  numbers in use not skipped
+num #5 killed  start value skipped
+num #6 killed  one room too many
+num #7 killed  a skipped number still counted as a room
+num #8 killed  one digit too many
+num #9 killed  a non-positive step advances by two
+own mutants num: 9 of 9 killed
+ub #1 killed  trailing blanks loop reads before an empty string
+own mutants ub: 1 of 1 killed
