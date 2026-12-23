@@ -34,7 +34,13 @@ PREFIX = G.PREFIX
 SPLIT_BASE = 3801
 NOTE = "P2 lispimpl 2026-12-23"
 
-lisp_str = lambda text: G.lisp_str(text).replace("\t", "\\t")   # a tab is written as the escape \t in the Lisp source
+def lisp_str(text):
+    """Lisp source of a string: a tab is written as the escape \\t, a stray byte (surrogate escape) as the octal escape of that byte."""
+    out = G.lisp_str("".join("\u0001" if 0xDC80 <= ord(c) <= 0xDCFF else c for c in text)).replace("\t", "\\t")
+    stray = [("\\%03o" % (ord(c) - 0xDC00)) for c in text if 0xDC80 <= ord(c) <= 0xDCFF]
+    for esc in stray:
+        out = out.replace("\u0001", esc, 1)
+    return out
 real_text = G.real_text
 dec = G.dec
 sci = G.sci
