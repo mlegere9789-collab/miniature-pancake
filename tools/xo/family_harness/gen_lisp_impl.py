@@ -445,8 +445,12 @@ def build_conversions(R):
     tl = lambda x: 1e-9 * max(1.0, abs(x))
     b.at("c1")
     b.R("(distof \"12.5\")", 12.5, tl(12.5))
+    b.N("(distof \"5'-3\\\"\")")
+    b.N("(distof \"1.5E+02\")")
     b.H(False)
     b.R("(distof \"12.5\")", 12.5, tl(12.5))
+    b.N("(distof \"5'-3\\\"\")")
+    b.N("(distof \"1.5E+02\")")
     b.R("(distof \"-3.25\")", -3.25, tl(3.25))
     b.H(True)
     for text in (" 12.5", "12.5 ", "  12.5  ", "\t12.5"):
@@ -573,6 +577,7 @@ def build_conversions(R):
     b.R("(cvunit 1.0 \"foot^3\" \"inch^3\")", 1728.0, 1e-9 * 1728)
     b.R("(cvunit 1.0 \"inch*inch*inch\" \"millimeter^3\")", (inch / 0.001) ** 3, 1e-9 * (inch / 0.001) ** 3)
     b.R("(cvunit 10.0 \"kilogram*meter/second^2\" \"pound*foot/second^2\")", 10.0 / pound / foot, 1e-9 * 100)
+    b.R("(cvunit 1.0 \"foot*foot\" \"inch^2\")", 144.0, 1e-9 * 144)
     b.R("(cvunit 1.0 \"meter^6\" \"centimeter^6\")", 1e12, 1e-9 * 1e12)
     b.R("(cvunit 1.0 \"meter^-6\" \"centimeter^-6\")", 1e-12, 1e-9 * 1e-12)
     b.R("(cvunit 1.0 \"meter^-1\" \"centimeter^-1\")", 0.01, 1e-9 * 0.01)
@@ -583,7 +588,7 @@ def build_conversions(R):
     b.V("(cvunit (list 90.0 180.0) \"degree\" \"radian\")", [math.pi / 2, math.pi], 1e-9 * 4)
     b.at("c7")
     for e in ["(cvunit 1.0 \"meter^7\" \"meter^7\")", "(cvunit 1.0 \"meter^-7\" \"meter^-7\")", "(cvunit 1.0 \"meter^\" \"meter\")", "(cvunit 1.0 \"meter^x\" \"meter\")", "(cvunit 1.0 \"meter^2x\" \"meter\")",
-              "(cvunit 1.0 \"meter/nosuch\" \"meter\")", "(cvunit 1.0 \"nosuch*meter\" \"meter\")", "(cvunit 1.0 \"meter\" \"meter/nosuch\")",
+              "(cvunit 1.0 \"foo\" \"bar\")", "(cvunit 5.0 \"meter/nosuch\" \"foot/nosuch2\")", "(cvunit 1.0 \"meter/nosuch\" \"meter\")", "(cvunit 1.0 \"nosuch*meter\" \"meter\")", "(cvunit 1.0 \"meter\" \"meter/nosuch\")",
               "(cvunit 1.0 \"inch\" \"kilogram\")", "(cvunit 1.0 \"kilogram\" \"inch\")", "(cvunit 1.0 \"inch\" \"second\")", "(cvunit 1.0 \"celsius\" \"inch\")", "(cvunit 1.0 \"inch\" \"inch^2\")",
               "(cvunit 1.0 \"furlongish\" \"inch\")", "(cvunit 1.0 \"inch\" \"nosuchunit\")", "(cvunit 1.0 \"\" \"inch\")", "(cvunit (list 1.0 2.0) \"inch\" \"kilogram\")", "(cvunit 1.0 \"inch\" \"inch^x\")"]:
         b.N(e)
@@ -603,8 +608,9 @@ def py_find(pat, s, matchcase=False, regex=False):
 
 
 def fmt_real(x, lunits, luprec):
-    if lunits == 5 and x < 0:
-        return "-" + G.rtos_model(-x, 5, luprec)   # the fractional notation is written for the magnitude, with the sign in front
+    if lunits >= 3 and x < 0:
+        t = G.rtos_model(-x, lunits, luprec)   # the notations with feet, inches and fractions are written for the magnitude, with the sign in front
+        return t if length_inches(t) == 0 else "-" + t   # a value that rounds to zero has no sign
     return G.rtos_model(x, lunits, luprec)
 
 
@@ -735,7 +741,7 @@ def build_acet(R):
         for x in xs:
             if margin(x, 10 ** lp) or lu >= 4:
                 FM("%1", [x], lu, lp)
-    for lu, lp, xs in ((3, 1, (30.27, 5.37, 47.81, -30.27)), (3, 3, (30.2713, -5.3719)), (3, 0, (30.27, 150.8)), (4, 3, (-5.5, 30.25)), (5, 3, (-1.3, -7.625)), (2, 2, (-7.131, -0.004))):
+    for lu, lp, xs in ((3, 1, (30.27, 5.37, 47.81, -30.27, 0.45, -0.001)), (3, 3, (30.2713, -5.3719)), (3, 0, (30.27, 150.8)), (4, 3, (-5.5, 30.25, 0.75, -0.0001, 150.3)), (5, 3, (-1.3, -7.625, 7.0, 3.0, 0.6, -0.0001)), (2, 2, (-7.131, -0.004))):
         b.G("LUNITS", lu)
         b.G("LUPREC", lp)
         for x in xs:

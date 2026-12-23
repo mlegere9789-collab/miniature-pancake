@@ -92,7 +92,7 @@
   }
  },
  {
-  "cases": 280,
+  "cases": 284,
   "clauses": [
    {
     "id": "c1",
@@ -123,7 +123,7 @@
     "text": "modes outside 1 to 5 and non-string or missing arguments are refused"
    }
   ],
-  "corpus": "280 table cases in all (setup statements included). Content: length text in the five notations (scientific and decimal read with Python's float, the feet-and-inches and fractional texts split on the marks ' - \" and /), malformed text, the LUNITS default, and printed length text of each notation at several precisions",
+  "corpus": "284 table cases in all (setup statements included). Content: length text in the five notations (scientific and decimal read with Python's float, the feet-and-inches and fractional texts split on the marks ' - \" and /), malformed text, the LUNITS default, and printed length text of each notation at several precisions",
   "id": "D8-AUTOCAD-LISP-0152",
   "notes": "P2 lispimpl 2026-12-23: table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to the notations listed and to unsigned feet-and-inch and fraction text. The unpinned remainder is open as D8-AUTOCAD-SPLITB-3803. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime reads length text with distof in the notation named by its mode (1 scientific, 2 decimal, 3 engineering, 4 architectural, 5 fractional; modes 3 and 4 read each other's text) and gives the length (in inches for the notations with feet and inches), reading text with spaces around it, a leading + or - sign and any number of digits in a fraction, gives nil for text that is not a length of that notation, takes the mode from LUNITS when none is given, and reads the text in the forms rtos writes.",
@@ -134,7 +134,7 @@
   }
  },
  {
-  "cases": 116,
+  "cases": 119,
   "clauses": [
    {
     "id": "c1",
@@ -165,7 +165,7 @@
     "text": "unknown units and units of different kinds give nil, and non-numeric and wrong-count arguments are refused"
    }
   ],
-  "corpus": "116 table cases in all (setup statements included). Content: conversions over lengths, masses, times, areas, volumes, temperatures, angles and compound units, point lists of two and three numbers, unknown and incompatible units and refused arguments; factors from the exact definitions, computed in Python",
+  "corpus": "119 table cases in all (setup statements included). Content: conversions over lengths, masses, times, areas, volumes, temperatures, angles and compound units, point lists of two and three numbers, unknown and incompatible units and refused arguments; factors from the exact definitions, computed in Python",
   "id": "D8-AUTOCAD-LISP-0141",
   "notes": "P2 lispimpl 2026-12-23: table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to the units listed, not to the unit-definition file of the vendor. The unpinned remainder is open as D8-AUTOCAD-SPLITB-3804. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime converts with cvunit a number, or a two- or three-number point list, from one unit to another for the lengths, masses, times, areas, volumes, temperatures and angles named in the table (by the exact definitions of the units: inch = 0.0254 m, pound = 0.45359237 kg, US gallon = 231 cubic inches, degree = pi/180 rad, and so on), including compound units written with ^ (powers from -6 to 6), * and /, and gives nil for a unit it does not know and for units of different kinds.",
@@ -210,7 +210,7 @@
   }
  },
  {
-  "cases": 123,
+  "cases": 131,
   "clauses": [
    {
     "id": "c1",
@@ -233,7 +233,7 @@
     "text": "a format that is not a string, a call with no argument, and a placeholder for which no argument was given are refused"
    }
   ],
-  "corpus": "123 table cases in all (setup statements included). Content: formats with strings and integers in several orders and repeats, formats with reals under the default LUNITS 2 / LUPREC 4 and under scientific, engineering, architectural and fractional settings, text that is returned unchanged, and refused arguments; texts built by Python's re.sub and the printf-style rtos printer",
+  "corpus": "131 table cases in all (setup statements included). Content: formats with strings and integers in several orders and repeats, formats with reals under the default LUNITS 2 / LUPREC 4 and under scientific, engineering, architectural and fractional settings, text that is returned unchanged, and refused arguments; texts built by Python's re.sub and the printf-style rtos printer",
   "id": "D8-AUTOCAD-LISP-0540",
   "notes": "P2 lispimpl 2026-12-23: table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to the single-digit placeholders and the argument kinds listed. The unpinned remainder is open as D8-AUTOCAD-SPLITB-3806. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime provides acet-str-format (format arg ...), which gives the format with each placeholder %1 to %9 replaced by the argument of that number (the first argument after the format is 1; a placeholder may repeat and may come in any order): an integer is written in decimal, a real as rtos writes it under the current LUNITS and LUPREC, a string as it is; a percent sign not followed by a digit from 1 to 9 stands for itself (this runtime's rule); a format that is not a string, no argument at all, and a placeholder for which no argument was given are refused.",
