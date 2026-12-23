@@ -54,7 +54,7 @@ REMAINDERS = [
     ("0539", "which value of the third argument ignores case and which matches it, a regular-expression search of text whose result depends on the case treatment, an empty pattern, patterns of the regular-expression dialect beyond the tested subset, a search of non-ASCII text for letters of another case, and the position returned for a match that starts inside a combined character"),
     ("0540", "placeholders above %9, %0, a percent sign that is not followed by a digit, a placeholder without an argument, arguments that are lists or symbols, and the formatting of reals when LUNITS or LUPREC are out of range"),
     ("0510", "acet-str-wcmatch (pinned by D8-AUTOCAD-LISP-0542), the third argument of acet-str-find, the case switch of acet-str-collate and acet-str-equal for non-ASCII text, regular-expression dialects beyond the tested subset in acet-str-find and acet-str-replace, empty patterns and counts above the number of matches, and the summary table of the vendor library"),
-    ("0560", "the linking and optimisation of built-in functions in compiled code, the debugging information kept for compiled lambdas, and function applied to a list that is not a lambda expression"),
+    ("0560", "the linking and optimisation of built-in functions in compiled code, the debugging information kept for compiled lambdas, function applied to a list that is not a lambda expression, a symbol that names a function the program defined, a lambda written with a parameter list that is not a list of symbols, the limit on the depth of calls and the type name of a function"),
     ("0085", "the effect of the pop on the stack of error modes (the earlier handler being put back), a pop without a push, and the visibility of local variables to the *error* function"),
     ("0086", "the effect of the declaration on the variables an *error* function can read, the overriding of the declaration by a later *push-error-using-stack*, and a pop without a push"),
     ("0087", "the visibility of the local variables of the failing function to the *error* function, the overriding of an earlier *push-error-using-command*, and the default mode when neither push function is called"),
@@ -828,12 +828,12 @@ def build_acet(R):
 def build_small(R):
     # ------------------------------------------------------------ 0560 function
     b = row(R, "0560", "FamLispImplRow0560",
-            "The AutoLISP runtime provides function with one argument: given a symbol it gives the symbol, unevaluated, as quote does; given a lambda expression it gives a function, which is an atom and not a list, that apply, mapcar, vl-sort, vl-remove-if and vl-remove-if-not call with their arguments and whose parameters and local variables follow the rules of lambda; no argument or more than one is refused.",
+            "The AutoLISP runtime provides function with one argument: given a symbol it gives the symbol, unevaluated, as quote does, and apply, mapcar and vl-sort call it when it names a built-in function; given a lambda expression it gives a function, which is an atom and not a list, that apply, mapcar, vl-sort, vl-remove-if and vl-remove-if-not call with their arguments and whose parameters and local variables follow the rules of lambda; no argument or more than one is refused.",
             "Content: symbols passed through function (compared and called through apply, mapcar and vl-sort) and lambda expressions called through apply, mapcar, vl-sort and vl-remove-if, expected values from Python's own arithmetic and sorting",
             "EXACT", "printed text of lists, integers and T exact",
-            [("c1", "function applied to a symbol gives the symbol itself, which apply, mapcar and vl-sort call as a function"),
+            [("c1", "function applied to a symbol gives the symbol itself, which apply, mapcar and vl-sort call as a function when it names a built-in function"),
              ("c2", "function applied to a lambda expression gives a function (an atom, not a list) that apply, mapcar, vl-sort, vl-remove-if and vl-remove-if-not call"),
-             ("c3", "the parameters and the local variables of such a function are local to each call"),
+             ("c3", "the parameters and the local variables of such a function are local to each call, a missing argument is nil and an extra argument is refused"),
              ("c4", "function with no argument or with two arguments is refused")],
             NOTE + ": table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to symbols and lambda expressions, not to compilation. The unpinned remainder is open as %s." % sid("0560"))
     b.at("c1")
@@ -857,6 +857,11 @@ def build_small(R):
     b.P("(mapcar (function (lambda (x y) (+ x (* 10 y)))) '(1 2 3) '(4 5 6))", [x + 10 * y for x, y in zip((1, 2, 3), (4, 5, 6))])
     b.P("(vl-sort '(3 1 2) (function (lambda (a b) (> a b))))", [3, 2, 1])
     b.P("(vl-sort '(\"pear\" \"fig\" \"apple\") (function (lambda (a b) (< (strlen a) (strlen b)))))", sorted(["pear", "fig", "apple"], key=len))
+    for seq in ([5, 3, 9, 1, 7, 2, 8, 4, 6], [9, 8, 7, 6, 5, 4, 3, 2, 1, 0], [4, 4, 1, 3, 3, 2, 2, 5, 1, 0, 6], [1, 2, 3, 4, 5, 6, 7]):
+        b.P("(vl-sort '(%s) (function (lambda (a b) (< a b))))" % " ".join(map(str, seq)), sorted(seq))
+        b.P("(vl-sort '(%s) (function (lambda (a b) (> a b))))" % " ".join(map(str, seq)), sorted(seq, reverse=True))
+    words = ["kiwi", "fig", "plum", "apple", "pear", "lime", "date", "cherry", "yam"]
+    b.P("(vl-sort '(%s) (function (lambda (a b) (< (strlen a) (strlen b)))))" % " ".join('"%s"' % w for w in words), sorted(words, key=len))
     b.P("(vl-remove-if (function (lambda (x) (> x 2))) '(1 2 3 4))", [1, 2])
     b.P("(vl-remove-if-not (function (lambda (x) (> x 2))) '(1 2 3 4))", [3, 4])
     b.P("(mapcar (function (lambda (s) (strcat s \"!\"))) '(\"a\" \"b\"))", ["a!", "b!"])
@@ -868,6 +873,14 @@ def build_small(R):
     b.I("(apply (function (lambda (x) (+ x 1))) '(5))", 6)
     b.I("x", 100)
     b.I("(apply (function (lambda (a / x) (setq x (* a 2)) x)) '(8))", 16)
+    b.E("(apply (function (lambda (a / x) x)) '(8 9))")
+    b.E("(apply (function (lambda (a) a)) '(1 2))")
+    b.E("(apply (function (lambda () 1)) '(1))")
+    b.P("(apply (function (lambda (a b) (list a b))) '(1))", [1, None])
+    b.P("(apply (function (lambda (a b c) (list a b c))) '(1 2))", [1, 2, None])
+    b.I("(apply (function (lambda (a / x) (if x 1 0))) '(8))", 0)
+    b.I("(apply (function (lambda (qq) qq)) '(5))", 5)
+    b.B("(boundp 'qq)", False)
     b.I("x", 100)
     b.I("y", 200)
     b.at("c4")

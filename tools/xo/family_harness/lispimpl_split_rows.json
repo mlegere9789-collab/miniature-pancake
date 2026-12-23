@@ -37,7 +37,7 @@
  {
   "id": "D8-AUTOCAD-SPLITB-3808",
   "parent": "D8-AUTOCAD-LISP-0560",
-  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0560 that its test does not cover: the linking and optimisation of built-in functions in compiled code, the debugging information kept for compiled lambdas, and function applied to a list that is not a lambda expression."
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0560 that its test does not cover: the linking and optimisation of built-in functions in compiled code, the debugging information kept for compiled lambdas, function applied to a list that is not a lambda expression, a symbol that names a function the program defined, a lambda written with a parameter list that is not a list of symbols, the limit on the depth of calls and the type name of a function."
  },
  {
   "id": "D8-AUTOCAD-SPLITB-3809",
