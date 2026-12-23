@@ -1429,7 +1429,7 @@ void AddRw2(std::map<std::string, BuiltinFn>& t) {
   t["angtos"] = [](Interp& in, List& a) {
     NeedArgs("angtos", a, 1, 3);
     const double ang = NeedNum("angtos", a[0]);
-    const long long mode = a.size() >= 2 && !IsNil(a[1]) ? NeedWhole("angtos", a[1]) : static_cast<long long>(HostNum(in, "AUNITS", 0));
+    const long long mode = a.size() > 1 && !IsNil(a.at(1)) ? NeedWhole("angtos", a.at(1)) : static_cast<long long>(HostNum(in, "AUNITS", 0));
     const long long prec = a.size() == 3 && !IsNil(a[2]) ? NeedWhole("angtos", a[2]) : static_cast<long long>(HostNum(in, "AUPREC", 0));
     if (mode < 0 || mode > 4) Fail("bad argument value: angtos mode must be 0 to 4");
     if (prec < 0 || prec > 8) Fail("bad argument value: angtos precision must be 0 to 8");
@@ -1466,8 +1466,8 @@ void AddRw2(std::map<std::string, BuiltinFn>& t) {
   // (cvunit value from-unit to-unit): a number or a list of numbers; nil for an unknown or incompatible unit.
   t["cvunit"] = [](Interp&, List& a) {
     NeedArgs("cvunit", a, 3, 3);
-    const std::string& from = NeedStr("cvunit", a[1]);
-    const std::string& to = NeedStr("cvunit", a[2]);
+    const std::string& from = NeedStr("cvunit", a.at(1));
+    const std::string& to = NeedStr("cvunit", a.at(2));
     if (!IsNum(a[0]) && !IsList(a[0])) Fail("bad argument type: numberp or point list: " + Interp::Format(a[0], true) + " in cvunit");
     UnitExpr f, g;
     if (!ParseUnitExpr(from, f) || !ParseUnitExpr(to, g)) return Nil();
