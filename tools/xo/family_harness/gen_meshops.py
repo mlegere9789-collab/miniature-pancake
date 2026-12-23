@@ -90,6 +90,13 @@ def lprism():
     F += [[0, 2, 1], [0, 3, 2], [0, 4, 3], [0, 5, 4]]
     return P, F
 
+def moved(mesh, axis=None, ang=0.0, shift=(0.0, 0.0, 0.0)):
+    """the mesh turned about an axis through the origin by ang, then shifted"""
+    P, F = mesh
+    if axis is not None:
+        P = [rotate_about(p, (0.0, 0.0, 0.0), axis, ang) for p in P]
+    return [add(p, shift) for p in P], [list(f) for f in F]
+
 def cube_without(face_ids):
     P, F = cube()
     return P, [f for i, f in enumerate(F) if i not in face_ids]
@@ -495,6 +502,8 @@ def rows():
         case_fill("hexagonal prism without top, limit 6", hexprism(True), 6, check_faces=False),
         case_fill("hexagonal prism without top, limit 5 leaves it open", hexprism(True), 5),
         case_fill("pentagonal prism without top: 5-edge loop gives 3 triangles", ngonprism(5), 5, check_faces=False),
+        case_fill("hexagonal prism turned about (1,2,3) by 0.7 rad, hole in a tilted plane", moved(hexprism(True), (1.0, 2.0, 3.0), 0.7), 0, check_faces=False),
+        case_fill("concave L-shaped hole turned about (1,2,3) by 0.7 rad, shifted", moved(lprism(), (1.0, 2.0, 3.0), 0.7, (5.0, -3.0, 2.0)), 6, check_faces=False),
         case_fill("concave L-shaped hole of 6 edges (area 3): 4 triangles inside the outline", lprism(), 6, check_faces=False),
         case_fill("cube without top and bottom, limit 4: both loops closed", cube_without({0, 5}), 4),
         case_fill("closed cube has nothing to fill", cube(), 4),
@@ -508,6 +517,8 @@ def rows():
         case_planar("skew quad, factor 1: corners land on the mean plane z = 0", skew, [0], 1.0, 1),
         case_planar("skew quad, factor 0.5: half way to the plane", skew, [0], 0.5, 1),
         case_planar("skew quad, factor 0.5 repeated twice: three quarters of the way", skew, [0], 0.5, 2),
+        case_planar("skew quad lifted to height 3: the plane goes through the corner mean at z = 3", moved(skew, None, 0.0, (0.0, 0.0, 3.0)), [0], 1.0, 1),
+        case_planar("skew quad turned about (1,1,0) by 0.5 rad and shifted: the plane follows the face", moved(skew, (1.0, 1.0, 0.0), 0.5, (2.0, 3.0, -1.0)), [0], 1.0, 1),
         case_planar("flat quad is left where it is", grid(1, 1), [0], 1.0, 1),
         case_planar("two skew quads sharing an edge: the shared corners move by the mean of both moves", twosk, [0, 1], 1.0, 1),
         case_planar("unlisted face keeps its corners", twosk, [0], 1.0, 1),
