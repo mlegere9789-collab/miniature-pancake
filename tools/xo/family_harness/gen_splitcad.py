@@ -204,6 +204,8 @@ for label, cx, cy, r, a0, sweep, count, align in [
     ("sweep of exactly 360 closes the loop", 0, 0, 2, 0, 360, 3, True),
     ("half circle 5 items", 4, -4, 2, 180, 180, 5, True),
     ("one item on an arc", 4, -4, 2, 180, 180, 1, True),
+    ("arc of radius 0.5 from 10 degrees, 3 items", 1, 2, 0.5, 10, 90, 3, True),
+    ("arc of radius 0.25, translated only", 0, 0, 0.25, 0, 180, 4, False),
     ("arc count 0: no items", 0, 0, 2, 0, 90, 0, True),
     ("arc of radius 0: no items", 0, 0, 0, 0, 90, 3, True),
     ("arc of negative radius: no items", 0, 0, -1, 0, 90, 3, True),
@@ -311,6 +313,11 @@ for label, base, centre, use_axis, ax, bx_, count, fill, hb, bt, rows, rowd, lev
     ("two-point axis parallel to X at y = 1", [0, 3, 0], [0, 0, 0], True, [-1, 1, 0], [5, 1, 0], 4, 270, False, 0, 1, 0, 2, 3, True),
     ("two-point oblique axis (1,1,1) through (1,0,0)", [3, 0, 0], [0, 0, 0], True, [1, 0, 0], [2, 1, 1], 3, 360, False, 0, 1, 0, 1, 0, True),
     ("two-point axis with rows and levels, not through the origin", [3, 1, 1], [0, 0, 0], True, [1, -1, 2], [1, 2, 6], 5, 200, False, 0, 2, 0.5, 2, 1.5, True),
+    ("two items over 360 are opposite", [3, 1, 0], [1, 1, 0], False, [0, 0, 0], [0, 0, 0], 2, 360, False, 0, 1, 0, 1, 0, True),
+    ("two items over 180 are first and last", [3, 1, 0], [1, 1, 0], False, [0, 0, 0], [0, 0, 0], 2, 180, False, 0, 1, 0, 1, 0, True),
+    ("3-D fill 360 + 5e-10 is a full turn", [3, 1, 0], [1, 1, 0], False, [0, 0, 0], [0, 0, 0], 4, 360 + 5e-10, False, 0, 1, 0, 1, 0, True),
+    ("3-D fill 360 + 2e-9 is not a full turn", [3, 1, 0], [1, 1, 0], False, [0, 0, 0], [0, 0, 0], 4, 360 + 2e-9, False, 0, 1, 0, 1, 0, True),
+    ("3-D fill -360 - 5e-10 is a full turn", [3, 1, 0], [1, 1, 0], False, [0, 0, 0], [0, 0, 0], 4, -360 - 5e-10, False, 0, 1, 0, 1, 0, True),
     ("one item", [3, 1, 0], [1, 1, 0], False, [0, 0, 0], [0, 0, 0], 1, 90, False, 0, 1, 0, 1, 0, True),
     ("count 0 refused", [3, 1, 0], [1, 1, 0], False, [0, 0, 0], [0, 0, 0], 0, 360, False, 0, 1, 0, 1, 0, True),
     ("rows 0 refused", [3, 1, 0], [1, 1, 0], False, [0, 0, 0], [0, 0, 0], 3, 360, False, 0, 0, 0, 1, 0, True),
@@ -774,6 +781,9 @@ for label, pts, q in [
     ("a short oblique piece of length 0.5", [(1, 1), (1.3, 1.4)], (1.4, 1.1)),
     ("a through point 5e-11 above a piece of length 10 (cross product 5e-10) is on the left", [(0, 0), (10, 0)], (5, 5e-11)),
     ("a through point 5e-14 above a piece of length 10 (cross product 5e-13) is on its line", [(0, 0), (10, 0)], (5, 5e-14)),
+    ("a through point 5e-11 below a piece of length 10 (cross product -5e-10) is on the right", [(0, 0), (10, 0)], (5, -5e-11)),
+    ("a through point 2e-10 below a piece of length 10 (cross product -2e-9) is on the right", [(0, 0), (10, 0)], (5, -2e-10)),
+    ("a through point 5e-14 below a piece of length 10 (cross product -5e-13) is on its line", [(0, 0), (10, 0)], (5, -5e-14)),
     ("upward piece away from the origin, query to its left", [(2, 3), (2, 13)], (-1, 8)),
     ("upward piece away from the origin, query to its right", [(2, 3), (2, 13)], (6, 8)),
     ("downward piece away from the origin, query to its left", [(-4, 9), (-4, -1)], (-9, 4)),
@@ -804,15 +814,14 @@ def pt_in_poly(p, poly):
     for i in range(n):
         if on_seg(p, poly[i], poly[(i + 1) % n]):
             return True
-    wn = 0
+    inside = False  # even-odd rule: a ray towards +x crosses an odd number of edges
     for i in range(n):
         a, b = poly[i], poly[(i + 1) % n]
-        if a[1] <= p[1]:
-            if b[1] > p[1] and cross(a, b, p) > 0:
-                wn += 1
-        elif b[1] <= p[1] and cross(a, b, p) < 0:
-            wn -= 1
-    return wn != 0
+        if (a[1] > p[1]) != (b[1] > p[1]):
+            xi = F(a[0]) + (F(p[1]) - F(a[1])) * (F(b[0]) - F(a[0])) / (F(b[1]) - F(a[1]))
+            if F(p[0]) < xi:
+                inside = not inside
+    return inside
 
 
 def seg_params(a, b, c, d):
@@ -1057,6 +1066,23 @@ while len(SEGIN) < 90:
         ids = [i + 1 for i, (_, _, a, b) in enumerate(ls) if seg_inside_poly((F(a[0]), F(a[1])), (F(b[0]), F(b[1])), [(F(x), F(y)) for x, y in pl])]
         SEGIN.append(("random concave polygon %d, %d corners%s, %d lines" % (len(SEGIN), len(pl), ", reversed" if variant else "", len(ls)), pts_flat(pl),
                       [c for l in ls for c in (l[0][0], l[0][1], l[1][0], l[1][1])], ids))
+
+
+HAND_SEGIN = [
+    ("off-centre notch: the line (0,4)-(7,2) crosses the notch walls away from its middle", [(8, 0), (4, 0), (0, 0), (0, 8), (3, 8), (3, 3), (5, 3), (5, 8), (8, 8)], [((0, 4), (7, 2)), ((0, 1), (7, 1)), ((0, 7), (8, 7)), ((1, 6), (7, 4))]),
+    ("a six-corner star: the line (4,4)-(7,2)", [(3, 2), (7, 7), (7, 5), (8, 1), (2, 5), (5, 4)], [((4, 4), (7, 2)), ((5, 4), (7, 6)), ((3, 2), (8, 1))]),
+    ("an eight-corner shape: the line (5,3)-(8,6) along the boundary", [(8, 8), (4, 4), (4, 1), (5, 3), (8, 6), (4, 3), (0, 6), (5, 2)], [((5, 3), (8, 6)), ((4, 4), (4, 1)), ((0, 6), (8, 8))]),
+    ("zero-length lines on a corner, on an edge, inside and outside: (11,1)", [(9, 8), (6, 13), (3, 7), (7, 3), (11, 1)], [((11, 1), (11, 1)), ((6, 13), (6, 13)), ((7, 7), (7, 7)), ((1, 1), (1, 1)), ((5, 5), (5, 5))]),
+    ("zero-length lines on the corners of a triangle: (7,5)", [(7, 5), (2, 8), (1, 5)], [((7, 5), (7, 5)), ((2, 8), (2, 8)), ((4.5, 6.5), (4.5, 6.5)), ((0, 0), (0, 0))]),
+    ("zero-length lines at the notch corners of the notched polygon", NOTCH, [((6, 7), (6, 7)), ((4, 7), (4, 7)), ((5, 5), (5, 5)), ((5, 7), (5, 7)), ((2, 2), (2, 2))]),
+    ("lines leaving the wide-armed polygon through the notch away from their middles", WIDE, [((1, 8), (18, 8)), ((5, 9), (19, 9)), ((12, 9), (18, 9)), ((2, 2), (19, 8)), ((14, 9), (19, 9)), ((0, 9), (19, 4)), ((1, 8), (14, 8)), ((16, 8), (19, 8))]),
+    ("lines leaving the U polygon through the notch", UNOTCH, [((1, 8), (9, 8)), ((1, 5), (9, 7)), ((2, 9), (8, 1)), ((0.5, 8), (7, 8)), ((1, 3), (9, 3.5))]),
+]
+for _lab, _pl, _ln in HAND_SEGIN:
+    for _var in range(3):
+        _p = list(_pl) if _var == 0 else (_pl[::-1] if _var == 1 else _pl[3:] + _pl[:3])
+        _ids = [i + 1 for i, (a, b) in enumerate(_ln) if seg_inside_poly((F(a[0]), F(a[1])), (F(b[0]), F(b[1])), [(F(x), F(y)) for x, y in _p])]
+        SEGIN.append((_lab + [", as listed", ", reversed", ", from the 4th corner"][_var], pts_flat(_p), [float(c) for a, b in _ln for c in (a[0], a[1], b[0], b[1])], _ids))
 
 
 # -------------------------------------------------------------------------------------------------------------- linetype

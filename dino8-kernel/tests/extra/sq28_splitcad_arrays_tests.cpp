@@ -57,6 +57,12 @@ D8_EXTRA_TEST(Sq28SplitcadRectArrayGridBaseSpacingAxisAndEdits) {
   sq28::Report("rect object", "item 4 is the source moved by (4,5)", ObjIs(a.ItemObjects(4).at(0), {4, 5, 5, 5}), "wrong points");
   const ArrayObject turned = ArrayObject::MakeRect(s, {{{0, 0}, {1, 0}}}, {0, 0}, 1, 2, 1, 3, 90);
   sq28::Report("rect object", "axis at 90 degrees: item 1 at (0,3), still horizontal", ObjIs(turned.ItemObjects(1).at(0), {0, 3, 1, 3}), "wrong points");
+  // A source with extent in both directions: the triangle (1,1),(3,1),(3,4) with base (1,1), 2 rows 10 apart and 2 columns 20 apart: item 3 (row 1, column 1) is moved by (20,10): (21,11),(23,11),(23,14);
+  // item 1 (column 1 of row 0) is (21,1),(23,1),(23,4); item 2 (row 1) is (1,11),(3,11),(3,14).
+  {
+    const ArrayObject tri = ArrayObject::MakeRect(s, {{{1, 1}, {3, 1}, {3, 4}}}, {1, 1}, 2, 2, 10, 20, 0);
+    sq28::Report("rect object", "a triangle source moves rigidly to every item", ObjIs(tri.ItemObjects(3).at(0), {21, 11, 23, 11, 23, 14}) && ObjIs(tri.ItemObjects(1).at(0), {21, 1, 23, 1, 23, 4}) && ObjIs(tri.ItemObjects(2).at(0), {1, 11, 3, 11, 3, 14}), "wrong points");
+  }
   // clause: D8-AUTOCAD-SPLIT-0026 3
   // An associative array re-evaluates every item when its parameters are edited. Spacing (6,2): item 5 (row 1, column 2) moves by (2 x 2, 6) = (4,6): (4,6)-(5,6). Rows and columns (3,1): three items,
   // item 2 (row 2) moves by (0,12). Moving the base to (10,10) moves the source with it (11,10 for the far end) and item 1 (row 1 of the 3 x 1 grid, spacing 6) by (0,6): (10,16)-(11,16).
@@ -224,6 +230,9 @@ D8_EXTRA_TEST(Sq28SplitcadPathArrayStationsOnPolylinesArcsAndCircles) {
   PathCurve el;
   el.pts = {{0, 0}, {4, 0}, {4, 4}};
   const ArrayObject al = ArrayObject::MakePath(s, {{{2, 1}, {3, 1}}}, {2, 1}, el, 3, true);
+  // A triangle source (2,1),(3,1),(3,3) with base (2,1): item 1 (position (4,0), no turn) is (4,0),(5,0),(5,2); item 2 (position (4,4), turned 90 degrees: (x,y) becomes (-y,x) about the base) is (4,4),(4,5),(2,5).
+  const ArrayObject alt = ArrayObject::MakePath(s, {{{2, 1}, {3, 1}, {3, 3}}}, {2, 1}, el, 3, true);
+  sq28::Report("path object", "a triangle source is turned rigidly in item 2 and not in item 1", ObjIs(alt.ItemObjects(1).at(0), {4, 0, 5, 0, 5, 2}) && ObjIs(alt.ItemObjects(2).at(0), {4, 4, 4, 5, 2, 5}), "wrong points");
   sq28::Report("path object", "aligned item 2 is turned by 90 degrees", ObjIs(al.ItemObjects(2).at(0), {4, 4, 4, 5}) && ObjIs(al.ItemObjects(1).at(0), {4, 0, 5, 0}) && ObjIs(al.ItemObjects(0).at(0), {0, 0, 1, 0}), "wrong points");
 }
 
@@ -241,6 +250,9 @@ D8_EXTRA_TEST(Sq28SplitcadPolarArrayItemsAngleAndCentre) {
   sv::Store s(false);
   ArrayObject a = ArrayObject::MakePolar(s, {{{4, 1}, {5, 1}}}, {4, 1}, {0, 0}, 4, 360, true);
   sq28::Report("polar object", "item 1 turned by 90", a.items().size() == 4 && ObjIs(a.ItemObjects(1).at(0), {-1, 4, -1, 5}), "wrong points");
+  // A triangle source (4,1),(5,1),(5,3) with base (4,1): item 1 (90 degrees, base to (-1,4)) is (-1,4),(-1,5),(-3,5); item 2 (180 degrees, base to (-4,-1)) is (-4,-1),(-5,-1),(-5,-3).
+  const ArrayObject pt = ArrayObject::MakePolar(s, {{{4, 1}, {5, 1}, {5, 3}}}, {4, 1}, {0, 0}, 4, 360, true);
+  sq28::Report("polar object", "a triangle source is turned rigidly", ObjIs(pt.ItemObjects(1).at(0), {-1, 4, -1, 5, -3, 5}) && ObjIs(pt.ItemObjects(2).at(0), {-4, -1, -5, -1, -5, -3}), "wrong points");
   sq28::Report("polar object", "item 2 turned by 180", ObjIs(a.ItemObjects(2).at(0), {-4, -1, -5, -1}), "wrong points");
   const ArrayObject fixed = ArrayObject::MakePolar(s, {{{4, 1}, {5, 1}}}, {4, 1}, {0, 0}, 4, 360, false);
   sq28::Report("polar object", "not rotated: item 1 stays horizontal", ObjIs(fixed.ItemObjects(1).at(0), {-1, 4, 0, 4}), "wrong points");

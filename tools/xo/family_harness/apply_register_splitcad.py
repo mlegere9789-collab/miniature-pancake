@@ -69,7 +69,7 @@ ROWS = [
     {
         "id": "D8-AUTOCAD-SPLIT-0003", "remainder": "D8-AUTOCAD-SPLITB-3607",
         "test": "extra::Sq28SplitcadSelectionFenceWindowPolygonCrossingPolygonAndLast",
-        "statement": "The Fence, Window polygon, Crossing polygon and Last selection methods in the kernel: a Window polygon takes the objects wholly inside a closed polygon (the boundary counts as inside; a line when no part of it leaves the polygon, a circle when its whole disc fits, a point when inside), a Crossing polygon takes those inside or touching the polygon (a circle when its curve meets the polygon), a Fence takes the lines, points and circle curves met by an open polyline (its closing side is not part of it, a one-point fence takes a point at exactly that place), a polygon of fewer than three points selects nothing, Last adds the newest object alone and changes nothing when asked twice, and every method adds to the set, takes objects out in remove mode, ends a single-pick selection and can be undone.",
+        "statement": "The Fence, Window polygon, Crossing polygon and Last selection methods in the kernel: a Window polygon takes the objects wholly inside a closed polygon (the boundary counts as inside; a line when no part of it leaves the polygon, a circle when its whole disc fits, a point when inside), a Crossing polygon takes those inside or touching the polygon (a circle when its curve meets the polygon), a Fence takes the lines, points and circle curves met by an open polyline (its closing side is not part of it, a one-point fence takes a point at exactly that place), a polygon that crosses itself is taken by the even-odd rule, a polygon of fewer than three points selects nothing, Last adds the newest object alone and changes nothing when asked twice, and every method adds to the set, takes objects out in remove mode, ends a single-pick selection and can be undone.",
         "corpus": "sq28_splitcad_select_tests.cpp with data/sq28_splitcad_data.h (gen_splitcad.py): a fixed scene of 15 lines, circles and points with 20 hand-chosen and 60 seeded queries (convex and concave polygons, tangent and collinear contacts, fences), decided by exact rational geometry, plus hand-worked Last, remove, single and undo sequences",
         "tolerance": {"class": "EXACT", "threshold": "the selected object number lists equal the oracle lists exactly"},
         "remainder_text": "Everything in the statement of D8-AUTOCAD-SPLIT-0003 that its tests leave unpinned: the prompt option letters of each selection method, reusing a set through the Previous method after a Last, picking the first points of a polygon or fence on screen, and showing the rubber band of the method.",
@@ -100,8 +100,8 @@ def main():
         r["statement"] = spec["statement"]
         r["acceptance"] = [{"test_id": spec["test"], "corpus": spec["corpus"], "tolerance": spec["tolerance"]}]
         note = r.get("notes", "")
-        if NOTE_DATE not in note:
-            r["notes"] = (note + " " if note else "") + NOTE_DATE + ": " + spec["note"]
+        base_note = note.split(NOTE_DATE)[0].rstrip()
+        r["notes"] = (base_note + " " if base_note else "") + NOTE_DATE + ": " + spec["note"]
         parent_stmt = lines[i]
         rem_id = spec["remainder"]
         rem = {
