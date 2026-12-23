@@ -355,7 +355,7 @@ def build_conversions(R):
             "The AutoLISP runtime reads angle text with angtof in the notation named by its mode (0 decimal degrees, 1 degrees-minutes-seconds, 2 grads with the suffix g, 3 radians with the suffix r, 4 surveyor's bearings, written with capital or small letters) and gives the angle in radians, reading a leading + or - sign and bringing an angle below 0 or above a full turn into the range 0 up to a full turn, gives nil for text that is not an angle of that notation (including a surveyor's bearing whose angle has a minus sign), takes the mode from AUNITS when none is given, and reads the text in the forms angtos writes.",
             "Content: angle text in all five notations (plain and with each form of suffix and mark), malformed text of each notation, the defaults from AUNITS, and printed angle text of each notation at several precisions, expected values from Python's own parsing of the digits (float and splitting on the d ' \" marks)",
             "TOLERANCE", "real results within 1e-9 relative; nil and refusals exact",
-            [("c1", "decimal degrees, grads and radians text is read with and without its suffix"),
+            [("c1", "decimal degrees text is read as the number it spells, and grads and radians text with and without its suffix"),
              ("c2", "degrees-minutes-seconds text is read with degrees, minutes and seconds, with decimal seconds, and with fewer marks"),
              ("c3", "surveyor's bearings are read in each quadrant, at the cardinal letters, with and without spaces"),
              ("c4", "text that is not an angle of the mode gives nil, a bearing with a negative angle or an angle above 90 degrees included"),
@@ -391,7 +391,7 @@ def build_conversions(R):
     for text, deg in (("E", 0.0), ("N", 90.0), ("W", 180.0), ("S", 270.0)):
         b.R("(angtof %s 4)" % lisp_str(text), math.radians(deg), tol(1))
     b.at("c4")
-    for mode, bads in ((0, ["", " ", "abc", "1.2.3", "12x", "d", "--5", "-", "+", "."]), (2, ["", "g", "abc", "1.2.3"]), (3, ["", "r", "abc", "1.2.3"]),
+    for mode, bads in ((0, ["", " ", "abc", "1.2.3", "12x", "d", "--5", "-", "+", ".", "0x10", "inf", "nan"]), (2, ["", "g", "abc", "1.2.3", "0x10", "inf"]), (3, ["", "r", "abc", "1.2.3", "0x10", "nan"]),
                        (1, ["", "abc", "30dd", "d15'", "30d15''", "30x15'", "1.2.3d", "30d'", "30d15'\"", "30d15'30x", "30d15'30\"x", "30d15'30\"\"", "-", "d", "30d15x", "30d15d"]),
                        (4, ["", "N", "NE", "N 45d", "45d E", "N 45d X", "X 45d E", "N 100d E", "S 91d W", "N abc E", "N E",
                             "N -5d E", "S -5d W", "N -0.5d E", "S -30d15' W", "N -90d W", "N-5dE", "n -1d e"])):

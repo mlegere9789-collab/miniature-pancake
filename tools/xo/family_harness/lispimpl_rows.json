@@ -46,11 +46,11 @@
   }
  },
  {
-  "cases": 354,
+  "cases": 361,
   "clauses": [
    {
     "id": "c1",
-    "text": "decimal degrees, grads and radians text is read with and without its suffix"
+    "text": "decimal degrees text is read as the number it spells, and grads and radians text with and without its suffix"
    },
    {
     "id": "c2",
@@ -81,7 +81,7 @@
     "text": "a leading sign is read and an angle below 0 or above a full turn is brought into the range 0 up to a full turn"
    }
   ],
-  "corpus": "354 table cases in all (setup statements included). Content: angle text in all five notations (plain and with each form of suffix and mark), malformed text of each notation, the defaults from AUNITS, and printed angle text of each notation at several precisions, expected values from Python's own parsing of the digits (float and splitting on the d ' \" marks)",
+  "corpus": "361 table cases in all (setup statements included). Content: angle text in all five notations (plain and with each form of suffix and mark), malformed text of each notation, the defaults from AUNITS, and printed angle text of each notation at several precisions, expected values from Python's own parsing of the digits (float and splitting on the d ' \" marks)",
   "id": "D8-AUTOCAD-LISP-0112",
   "notes": "P2 lispimpl 2026-12-23: table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to the notations listed. The unpinned remainder is open as D8-AUTOCAD-SPLITB-3801. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime reads angle text with angtof in the notation named by its mode (0 decimal degrees, 1 degrees-minutes-seconds, 2 grads with the suffix g, 3 radians with the suffix r, 4 surveyor's bearings, written with capital or small letters) and gives the angle in radians, reading a leading + or - sign and bringing an angle below 0 or above a full turn into the range 0 up to a full turn, gives nil for text that is not an angle of that notation (including a surveyor's bearing whose angle has a minus sign), takes the mode from AUNITS when none is given, and reads the text in the forms angtos writes.",
