@@ -518,6 +518,8 @@ def build():
             txt = rtos_model(v, mode, p)
             b.R("(distof %s %d)" % (lisp_str(txt), mode), parse_length_model(txt), 1e-9)
     b.R("(distof \"12.5\")", 12.5, 1e-9)
+    for bad in ["1E", "1E+", "1.5E", "E+3", "1E+x"]:
+        b.N("(distof %s 1)" % lisp_str(bad))
     b.R("(distof \"123456789012345\" 5)", 123456789012345.0, 1e-3)
     b.R("(distof \"1 1/123456789012345\" 5)", 1.0 + 1.0 / 123456789012345.0, 1e-9)
     b.N("(distof \"1 1/1234567890123456\" 5)")
@@ -1103,13 +1105,13 @@ def build():
 
     # ------------------------------------------------------------ 0072 string functions
     b = R.row("0072", "FamLispRow0072",
-              "The AutoLISP runtime provides strcase, strcat, strlen, substr, wcmatch, read, vl-prin1-to-string, vl-princ-to-string, vl-string->list, vl-string-search, vl-string-subst, vl-string-position, vl-string-left-trim, vl-string-right-trim, vl-string-trim, vl-string-translate, vl-string-elt and vl-string-mismatch with the results of the string definitions (one-based substr, zero-based positions, wildcard characters # @ . * ? [] [~] ~ , and the escape character).",
-              "Content: strcase, strcat and strlen over ten strings, substr windows, wcmatch cases (nine string shapes against twenty-five patterns, expected from a regular-expression translation of the wildcard grammar), read texts, printed forms of values, and vl-string-* cases computed with Python string methods",
+              "The AutoLISP runtime provides strcase, strcat, strlen, substr, wcmatch, read, vl-prin1-to-string, vl-princ-to-string, vl-string->list, vl-string-search, vl-string-subst, vl-string-position, vl-string-left-trim, vl-string-right-trim, vl-string-trim, vl-string-translate (source and destination sets of equal length; sets of different length are not claimed), vl-string-elt and vl-string-mismatch with the results of the string definitions (one-based substr, zero-based positions, wildcard characters # @ . * ? [] [~] ~ , and the escape character).",
+              "Content: strcase, strcat and strlen over ten strings, substr windows, wcmatch cases (nine string shapes against twenty-five patterns, expected from a regular-expression translation of the wildcard grammar), read texts, printed forms of values, and vl-string-* cases (translate only with sets of equal length) computed with Python string methods",
               "EXACT", "strings, integers and printed forms equal",
               [("c1", "strcase, strcat, strlen and substr (one-based start, optional length) give the Python upper/lower, concatenation, length and slice values"),
                ("c2", "wcmatch matches a whole string against a pattern with # @ . * ? [set] [~set] a leading ~ , alternatives and the escape character exactly as the regular-expression translation of the grammar says, and distinguishes case"),
                ("c3", "read turns text into the number, symbol, string or list it names, and vl-prin1-to-string and vl-princ-to-string print values with and without string quotes"),
-               ("c4", "vl-string->list gives the character codes, and vl-string-elt, vl-string-search, vl-string-position, vl-string-mismatch and vl-string-translate give the positions, codes and mapped text of the definitions"),
+               ("c4", "vl-string->list gives the character codes, and vl-string-elt, vl-string-search, vl-string-position, vl-string-mismatch and vl-string-translate (sets of equal length) give the positions, codes and mapped text of the definitions"),
                ("c5", "vl-string-subst replaces the first occurrence from a start position, and the left, right and two-sided trims remove the listed characters from the ends only")],
               "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the string functions listed. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.")
     words = ["Hello World", "abc", "ABC", "MiXeD 123", "", "layer-1_x", "a b c", "tab\\x", "Zebra", "0123456789"]
@@ -1140,6 +1142,7 @@ def build():
     b.I("(read \"-7\")", -7)
     b.R("(read \"2.5\")", 2.5, 1e-12)
     b.P("(read \"abc\")", Sym("ABC"))
+    b.E("(read \"1\" \"2\")")
     b.S("(read \"\\\"hi\\\"\")", "hi")
     b.P("(read \"(1 2 3)\")", [1, 2, 3])
     b.P("(read \"(a \\\"b\\\" 4)\")", [Sym("A"), "b", 4])
@@ -1409,6 +1412,8 @@ def build():
     b.I("(+ 1 2);", 3)
     b.I("(+ 1 2) ;| block |; ", 3)
     b.I("  \n (+ 1 2)\n\n", 3)
+    b.P("(quote (1 . (2 3)))", [1, 2, 3])
+    b.P("(quote (a . (b)))", [Sym("A"), Sym("B")])
     b.E("(nth -1 '(1 2 3))")
     b.E("(nth 1.0 '(1 2 3))")
     b.N("(nth 3 '(1 2 3))")
