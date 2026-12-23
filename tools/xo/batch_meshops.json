@@ -1,0 +1,389 @@
+{
+ "batch_id": "p1-meshops",
+ "branch": "w0-p1-meshops",
+ "scope_note": "These 14 credits cover small Blender-style mesh data operations (extrude individual faces, edges and regions, repeat, spin, fill, flatten, shade smooth by angle, normalize all vertex groups) pinned by closed-form tables; none claims equality with Blender output data.",
+ "rows": [
+  {
+   "id": "D8-BLENDER-MESH-0042",
+   "tests": [
+    "extra::FamMeshOpsMesh0042"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "counts V, E, F, area, volume and closedness equal the closed form of the extruded prisms; no vertex is left that no face uses"
+    },
+    {
+     "id": "c2",
+     "text": "vertex positions and the face geometry (centroid, vector area, corner count) equal the textbook construction"
+    },
+    {
+     "id": "c3",
+     "text": "an invalid input of the case table is refused with an invalid-argument error"
+    },
+    {
+     "id": "c4",
+     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_meshops_gate/meshops_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-MESH-0040",
+   "tests": [
+    "extra::FamMeshOpsMesh0040"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "counts V, E, F, area and closedness equal the closed form (one new vertex per listed edge end, one wall quad per edge); no vertex is left that no face uses"
+    },
+    {
+     "id": "c2",
+     "text": "vertex positions and the face geometry of the walls and of the untouched faces equal the textbook construction"
+    },
+    {
+     "id": "c3",
+     "text": "an invalid input of the case table is refused with an invalid-argument error"
+    },
+    {
+     "id": "c4",
+     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_meshops_gate/meshops_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-MESH-0038",
+   "tests": [
+    "extra::FamMeshOpsMesh0038"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "counts V, E, F, area, volume and closedness equal the closed form; no vertex is left that no face uses"
+    },
+    {
+     "id": "c2",
+     "text": "vertex positions and the face geometry equal the textbook construction"
+    },
+    {
+     "id": "c3",
+     "text": "an invalid input of the case table is refused with an invalid-argument error"
+    },
+    {
+     "id": "c4",
+     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_meshops_gate/meshops_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-MESH-0039",
+   "tests": [
+    "extra::FamMeshOpsMesh0039"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "counts V, E, F and area equal the closed form (outline length of the region sets the number of walls); no vertex is left that no face uses"
+    },
+    {
+     "id": "c2",
+     "text": "vertex positions and the face geometry equal the textbook construction"
+    },
+    {
+     "id": "c3",
+     "text": "an invalid input of the case table is refused with an invalid-argument error"
+    },
+    {
+     "id": "c4",
+     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_meshops_gate/meshops_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-MESH-0044",
+   "tests": [
+    "extra::FamMeshOpsMesh0044"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "counts, Euler characteristic, closedness, area and volume equal the closed form; no vertex is left that no face uses"
+    },
+    {
+     "id": "c2",
+     "text": "vertex positions and the face geometry equal the textbook construction"
+    },
+    {
+     "id": "c3",
+     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_meshops_gate/meshops_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-MESH-0047",
+   "tests": [
+    "extra::FamMeshOpsMesh0047"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "counts V, E, F, area, volume and closedness equal the closed form; no vertex is left that no face uses"
+    },
+    {
+     "id": "c2",
+     "text": "vertex positions (the group displaced by distance times the unit area-vector sum) and the face geometry equal the textbook construction"
+    },
+    {
+     "id": "c3",
+     "text": "an invalid input of the case table is refused with an invalid-argument error"
+    },
+    {
+     "id": "c4",
+     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_meshops_gate/meshops_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-MESH-0048",
+   "tests": [
+    "extra::FamMeshOpsMesh0048"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "counts V, E, F, area, volume and closedness equal the closed form (one wall ring per step); no vertex is left that no face uses"
+    },
+    {
+     "id": "c2",
+     "text": "vertex positions and the face geometry equal the textbook construction"
+    },
+    {
+     "id": "c3",
+     "text": "an invalid input of the case table is refused with an invalid-argument error"
+    },
+    {
+     "id": "c4",
+     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_meshops_gate/meshops_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-MESH-0152",
+   "tests": [
+    "extra::FamMeshOpsMesh0152"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "counts V, E, F, area, volume and closedness equal the closed form; no vertex is left that no face uses"
+    },
+    {
+     "id": "c2",
+     "text": "vertex positions (profile points rotated by the step angle) and the face geometry equal the textbook construction"
+    },
+    {
+     "id": "c3",
+     "text": "an invalid input of the case table is refused with an invalid-argument error"
+    },
+    {
+     "id": "c4",
+     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_meshops_gate/meshops_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-MESH-0056",
+   "tests": [
+    "extra::FamMeshOpsMesh0056"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "counts V, E, F, area, volume and closedness equal the closed form (n - 2 triangles for n > 4); no vertex is left that no face uses"
+    },
+    {
+     "id": "c2",
+     "text": "vertex positions and, where the filling polygon is one face, its geometry equal the textbook construction"
+    },
+    {
+     "id": "c3",
+     "text": "an invalid input of the case table is refused with an invalid-argument error"
+    },
+    {
+     "id": "c4",
+     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_meshops_gate/meshops_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-MESH-0060",
+   "tests": [
+    "extra::FamMeshOpsMesh0060"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "counts V, E, F and area equal the closed form (the topology is unchanged); no vertex is left that no face uses"
+    },
+    {
+     "id": "c2",
+     "text": "vertex positions (each corner moved toward the plane by factor times its signed distance) and the face geometry equal the textbook construction"
+    },
+    {
+     "id": "c3",
+     "text": "an invalid input of the case table is refused with an invalid-argument error"
+    },
+    {
+     "id": "c4",
+     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_meshops_gate/meshops_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-MESH-0055",
+   "tests": [
+    "extra::FamMeshOpsMesh0055"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the smooth flag is set and the sharp edge list equals the dihedral rule plus the kept old marks"
+    },
+    {
+     "id": "c2",
+     "text": "an invalid limit of the case table is refused with an invalid-argument error"
+    },
+    {
+     "id": "c3",
+     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_meshops_gate/meshops_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0178",
+   "tests": [
+    "extra::FamMeshOpsObject0178"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the smooth flag is set and the sharp edge list is empty (old marks replaced)"
+    },
+    {
+     "id": "c2",
+     "text": "an invalid limit of the case table is refused with an invalid-argument error"
+    },
+    {
+     "id": "c3",
+     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_meshops_gate/meshops_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0176",
+   "tests": [
+    "extra::FamMeshOpsObject0176"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the smooth flag is set and the sharp edge list equals the dihedral-angle rule"
+    },
+    {
+     "id": "c2",
+     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_meshops_gate/meshops_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0231",
+   "tests": [
+    "extra::FamMeshOpsObject0231"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every weight equals the closed form scaling and the memberships are unchanged"
+    },
+    {
+     "id": "c2",
+     "text": "the group memberships of every vertex are unchanged"
+    },
+    {
+     "id": "c3",
+     "text": "a locked group index out of range is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_meshops_gate/meshops_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  }
+ ]
+}

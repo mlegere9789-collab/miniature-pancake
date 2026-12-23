@@ -39,6 +39,6 @@ for r in rows:
     lines.append(json.dumps({"row": r["id"], "tests": [r["test"]], "files": g.get("files", []), "gate_files": [rel],
                              "gate_kill_rate": round(rate, 4), "gate_mutants": valid, "gate_group": a.family, "gate_scope": a.scope, "survivors_justified": a.justify,
                              "own_mutants": a.own_mutants, "own_killed": a.own_killed}, sort_keys=False))
-json.dump(manifest, open(os.path.join(ROOT, "tools", "xo", "family_harness", "meshops_batch.json"), "w"), indent=1)
+json.dump(manifest, open(os.path.join(ROOT, "tools", "xo", "batch_meshops.json"), "w"), indent=1)
 open(os.path.join(ROOT, "parity", "qc", "w0_p1_meshops_mutants.jsonl"), "w").write("\n".join(lines) + "\n")
 print("rows %d, gate valid %d, killed %d, rate %.3f" % (len(rows), valid, g["killed"], rate))
