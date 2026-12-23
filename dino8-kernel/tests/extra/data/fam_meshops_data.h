@@ -2,7 +2,7 @@
 // Expected values come from the Python oracle (textbook construction of each operation), not from the C++ under test.
 #pragma once
 #include <limits>
-#include "fam_meshops_types.h"
+#include "../fam_meshops_types.h"
 
 namespace fammo {
 
