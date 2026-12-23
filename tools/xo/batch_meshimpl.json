@@ -4,7 +4,7 @@
  "scope_note": "These credits cover new kernel functions (src/mesh_sq29.cpp) for Blender-style mesh data operations (shade flat, corner normals, split, average, merge and smooth normals, loop cut and edge-ring subdivision, split concave and non-planar faces, relax edge loops, reverse and rotate corner UVs and colours) pinned by closed-form tables; none claims equality with Blender output data.",
  "claim_map": {
   "file": "dino8-kernel/src/mesh_sq29.cpp",
-  "note": "Every line of the file that holds code is inside one of the four gated ranges (all mutants of each range were run, --max-per-line 9, seed 7, at the branch tip).",
+  "note": "Every line of the file that holds code is inside one of the four gated ranges (all mutants of each range were run, --max-per-line 9, seed 23, at the branch tip).",
   "groups": [
    {
     "gate": "parity/qc/w0_p2_meshimpl_gate/helpers.json",
