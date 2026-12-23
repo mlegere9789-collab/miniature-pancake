@@ -1,0 +1,384 @@
+[
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "counts V, E, F, area, volume and closedness equal the closed form of the extruded prisms"
+   },
+   {
+    "id": "c2",
+    "text": "vertex positions and the face geometry (centroid, vector area, corner count) equal the textbook construction"
+   },
+   {
+    "id": "c3",
+    "text": "an invalid input of the case table is refused with an invalid-argument error"
+   },
+   {
+    "id": "c4",
+    "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
+   }
+  ],
+  "corpus": "8 table cases on cubes, tetrahedra, quad sheets and a hexagonal prism, expected values from tools/xo/family_harness/gen_meshops.py",
+  "id": "D8-BLENDER-MESH-0042",
+  "notes": "P1 meshops 2026-12-23: table-driven family test (tests/extra/fam_meshops_tests.cpp, data from tools/xo/family_harness/gen_meshops.py); statement narrowed to the closed-form property the table pins for the kernel function ExtrudeIndividualFaces; comparison with Blender's own output data is not claimed.",
+  "statement": "Extrude Individual Faces (kernel ExtrudeIndividualFaces) on the faces listed from a closed cube, a tetrahedron and a quad sheet: each listed face moves along its own unit normal by the distance and is joined to its old outline by one wall quad per edge, so the counts, area, volume, closedness, vertex positions and face geometry equal the closed-form construction; a face index out of range is refused with an invalid-argument error and the input mesh is not changed.",
+  "test": "extra::FamMeshOpsMesh0042",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-4 on areas and volumes, positions and face tuples; counts and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "counts V, E, F, area and closedness equal the closed form (one new vertex per listed edge end, one wall quad per edge)"
+   },
+   {
+    "id": "c2",
+    "text": "vertex positions and the face geometry of the walls and of the untouched faces equal the textbook construction"
+   },
+   {
+    "id": "c3",
+    "text": "an invalid input of the case table is refused with an invalid-argument error"
+   },
+   {
+    "id": "c4",
+    "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
+   }
+  ],
+  "corpus": "6 table cases on cubes, tetrahedra, quad sheets and a hexagonal prism, expected values from tools/xo/family_harness/gen_meshops.py",
+  "id": "D8-BLENDER-MESH-0040",
+  "notes": "P1 meshops 2026-12-23: table-driven family test (tests/extra/fam_meshops_tests.cpp, data from tools/xo/family_harness/gen_meshops.py); statement narrowed to the closed-form property the table pins for the kernel function ExtrudeMeshEdges; comparison with Blender's own output data is not claimed.",
+  "statement": "Extrude Edges (kernel ExtrudeMeshEdges) on the edges listed from a quad sheet and a cube: each listed edge is copied and moved by the offset, a vertex shared by listed edges is copied once, one wall quad joins every edge to its copy, and the faces of the input stay; counts, area, vertex positions and face geometry equal the closed-form construction; an edge that is not in the mesh is refused with an invalid-argument error and the input mesh is not changed.",
+  "test": "extra::FamMeshOpsMesh0040",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-4 on areas and volumes, positions and face tuples; counts and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "counts V, E, F, area, volume and closedness equal the closed form"
+   },
+   {
+    "id": "c2",
+    "text": "vertex positions and the face geometry equal the textbook construction"
+   },
+   {
+    "id": "c3",
+    "text": "an invalid input of the case table is refused with an invalid-argument error"
+   },
+   {
+    "id": "c4",
+    "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
+   }
+  ],
+  "corpus": "6 table cases on cubes, tetrahedra, quad sheets and a hexagonal prism, expected values from tools/xo/family_harness/gen_meshops.py",
+  "id": "D8-BLENDER-MESH-0038",
+  "notes": "P1 meshops 2026-12-23: table-driven family test (tests/extra/fam_meshops_tests.cpp, data from tools/xo/family_harness/gen_meshops.py); statement narrowed to the closed-form property the table pins for the kernel function ExtrudeFaceRegion; comparison with Blender's own output data is not claimed.",
+  "statement": "Extrude Context on a face selection (kernel ExtrudeFaceRegion) of a cube, a tetrahedron and a quad sheet: the selected faces move along their unit normal by the distance and walls join them to the outline of the selection (no wall between two selected faces), so counts, area, volume, closedness, vertex positions and face geometry equal the closed-form construction; a face index out of range is refused with an invalid-argument error and the input mesh is not changed.",
+  "test": "extra::FamMeshOpsMesh0038",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-4 on areas and volumes, positions and face tuples; counts and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "counts V, E, F and area equal the closed form (outline length of the region sets the number of walls)"
+   },
+   {
+    "id": "c2",
+    "text": "vertex positions and the face geometry equal the textbook construction"
+   },
+   {
+    "id": "c3",
+    "text": "an invalid input of the case table is refused with an invalid-argument error"
+   },
+   {
+    "id": "c4",
+    "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
+   }
+  ],
+  "corpus": "6 table cases on cubes, tetrahedra, quad sheets and a hexagonal prism, expected values from tools/xo/family_harness/gen_meshops.py",
+  "id": "D8-BLENDER-MESH-0039",
+  "notes": "P1 meshops 2026-12-23: table-driven family test (tests/extra/fam_meshops_tests.cpp, data from tools/xo/family_harness/gen_meshops.py); statement narrowed to the closed-form property the table pins for the kernel function ExtrudeFaceRegion; comparison with Blender's own output data is not claimed.",
+  "statement": "Extrude Region and Move on faces selected from a flat quad sheet (kernel ExtrudeFaceRegion): every group of selected faces that touch along edges moves along its own normal by the distance, one wall quad per outline edge of the group, separate groups move independently; counts, area, vertex positions and face geometry equal the closed-form construction, a face index out of range is refused with an invalid-argument error and the input mesh is not changed.",
+  "test": "extra::FamMeshOpsMesh0039",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-4 on areas and volumes, positions and face tuples; counts and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "counts, Euler characteristic, closedness, area and volume equal the closed form"
+   },
+   {
+    "id": "c2",
+    "text": "vertex positions and the face geometry equal the textbook construction"
+   },
+   {
+    "id": "c3",
+    "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
+   }
+  ],
+  "corpus": "6 table cases on cubes, tetrahedra, quad sheets and a hexagonal prism, expected values from tools/xo/family_harness/gen_meshops.py",
+  "id": "D8-BLENDER-MESH-0044",
+  "notes": "P1 meshops 2026-12-23: table-driven family test (tests/extra/fam_meshops_tests.cpp, data from tools/xo/family_harness/gen_meshops.py); statement narrowed to the closed-form property the table pins for the kernel function ExtrudeFaceRegion; comparison with Blender's own output data is not claimed.",
+  "statement": "Extrude Manifold on faces of a closed solid (kernel ExtrudeFaceRegion on a cube and a tetrahedron): the result is again a closed manifold, the Euler characteristic of the solid is kept, and the volume changes by the prism swept by the selection (cube top face of area 4 pushed out by d adds 4 d, pushed in removes 4 |d|); counts, area, volume, vertex positions and face geometry equal the closed-form construction.",
+  "test": "extra::FamMeshOpsMesh0044",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-4 on areas and volumes, positions and face tuples; counts and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "counts V, E, F, area, volume and closedness equal the closed form"
+   },
+   {
+    "id": "c2",
+    "text": "vertex positions (the group displaced by distance times the unit area-vector sum) and the face geometry equal the textbook construction"
+   },
+   {
+    "id": "c3",
+    "text": "an invalid input of the case table is refused with an invalid-argument error"
+   },
+   {
+    "id": "c4",
+    "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
+   }
+  ],
+  "corpus": "6 table cases on cubes, tetrahedra, quad sheets and a hexagonal prism, expected values from tools/xo/family_harness/gen_meshops.py",
+  "id": "D8-BLENDER-MESH-0047",
+  "notes": "P1 meshops 2026-12-23: table-driven family test (tests/extra/fam_meshops_tests.cpp, data from tools/xo/family_harness/gen_meshops.py); statement narrowed to the closed-form property the table pins for the kernel function ExtrudeFaceRegion; comparison with Blender's own output data is not claimed.",
+  "statement": "Extrude Region and Shrink/Fatten on a selection whose faces are not coplanar (kernel ExtrudeFaceRegion on a cube and a tetrahedron): the selected group moves as one piece along the unit vector of the sum of its face area vectors by the distance, walls join it to its outline, and groups that only touch at a corner move separately; counts, area, volume, vertex positions and face geometry equal the closed-form construction, a face index out of range is refused with an invalid-argument error and the input mesh is not changed.",
+  "test": "extra::FamMeshOpsMesh0047",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-4 on areas and volumes, positions and face tuples; counts and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "counts V, E, F, area, volume and closedness equal the closed form (one wall ring per step)"
+   },
+   {
+    "id": "c2",
+    "text": "vertex positions and the face geometry equal the textbook construction"
+   },
+   {
+    "id": "c3",
+    "text": "an invalid input of the case table is refused with an invalid-argument error"
+   },
+   {
+    "id": "c4",
+    "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
+   }
+  ],
+  "corpus": "7 table cases on cubes, tetrahedra, quad sheets and a hexagonal prism, expected values from tools/xo/family_harness/gen_meshops.py",
+  "id": "D8-BLENDER-MESH-0048",
+  "notes": "P1 meshops 2026-12-23: table-driven family test (tests/extra/fam_meshops_tests.cpp, data from tools/xo/family_harness/gen_meshops.py); statement narrowed to the closed-form property the table pins for the kernel function ExtrudeRepeat; comparison with Blender's own output data is not claimed.",
+  "statement": "Extrude Repeat (kernel ExtrudeRepeat) of a face selection of a cube, a tetrahedron and a quad strip: the selection is extruded count times along its normal by the step, so it ends at count times the step from the start and the walls of the steps stack (one wall ring per step); counts, area, volume, vertex positions and face geometry equal the closed-form construction; a negative count or a face index out of range is refused with an invalid-argument error and the input mesh is not changed.",
+  "test": "extra::FamMeshOpsMesh0048",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-4 on areas and volumes, positions and face tuples; counts and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "counts V, E, F, area, volume and closedness equal the closed form"
+   },
+   {
+    "id": "c2",
+    "text": "vertex positions (profile points rotated by the step angle) and the face geometry equal the textbook construction"
+   },
+   {
+    "id": "c3",
+    "text": "an invalid input of the case table is refused with an invalid-argument error"
+   },
+   {
+    "id": "c4",
+    "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
+   }
+  ],
+  "corpus": "8 table cases on cubes, tetrahedra, quad sheets and a hexagonal prism, expected values from tools/xo/family_harness/gen_meshops.py",
+  "id": "D8-BLENDER-MESH-0152",
+  "notes": "P1 meshops 2026-12-23: table-driven family test (tests/extra/fam_meshops_tests.cpp, data from tools/xo/family_harness/gen_meshops.py); statement narrowed to the closed-form property the table pins for the kernel function ScrewPolyline; comparison with Blender's own output data is not claimed.",
+  "statement": "Spin (kernel ScrewPolyline with no screw offset and one iteration) of a profile polyline about an axis: the profile is copied at equal angle steps, consecutive copies are joined by quads whose normals follow the sweep-direction cross profile-direction rule, a full turn closes onto the first copy; counts, area, volume (a rectangle profile of radii a < b and height h over n steps encloses n/2 sin(2 pi / n) (b^2 - a^2) h), vertex positions and face geometry equal the closed-form construction; fewer than two profile points, zero steps or a zero axis are refused with an invalid-argument error.",
+  "test": "extra::FamMeshOpsMesh0152",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-4 on areas and volumes, positions and face tuples; counts and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "counts V, E, F, area, volume and closedness equal the closed form (n - 2 triangles for n > 4)"
+   },
+   {
+    "id": "c2",
+    "text": "vertex positions and, where the filling polygon is one face, its geometry equal the textbook construction"
+   },
+   {
+    "id": "c3",
+    "text": "an invalid input of the case table is refused with an invalid-argument error"
+   },
+   {
+    "id": "c4",
+    "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
+   }
+  ],
+  "corpus": "8 table cases on cubes, tetrahedra, quad sheets and a hexagonal prism, expected values from tools/xo/family_harness/gen_meshops.py",
+  "id": "D8-BLENDER-MESH-0056",
+  "notes": "P1 meshops 2026-12-23: table-driven family test (tests/extra/fam_meshops_tests.cpp, data from tools/xo/family_harness/gen_meshops.py); statement narrowed to the closed-form property the table pins for the kernel function FillHolesBySides; comparison with Blender's own output data is not claimed.",
+  "statement": "Fill on open boundary loops (kernel FillHolesBySides on a cube or tetrahedron with faces left out and on an open hexagonal prism): a loop of n edges (within the size limit) is closed by a polygon wound against the faces that border the hole, one triangle for 3 edges, one quad for 4, n - 2 triangles beyond, so the result is a closed manifold whose area and volume equal the closed form (the closed hexagonal prism of side 1 and height 1 has area 3 sqrt3 + 6 and volume 3 sqrt3 / 2); loops longer than the limit stay open, a negative limit is refused with an invalid-argument error and the input mesh is not changed.",
+  "test": "extra::FamMeshOpsMesh0056",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-4 on areas and volumes, positions and face tuples; counts and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "counts V, E, F and area equal the closed form (the topology is unchanged)"
+   },
+   {
+    "id": "c2",
+    "text": "vertex positions (each corner moved toward the plane by factor times its signed distance) and the face geometry equal the textbook construction"
+   },
+   {
+    "id": "c3",
+    "text": "an invalid input of the case table is refused with an invalid-argument error"
+   },
+   {
+    "id": "c4",
+    "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
+   }
+  ],
+  "corpus": "7 table cases on cubes, tetrahedra, quad sheets and a hexagonal prism, expected values from tools/xo/family_harness/gen_meshops.py",
+  "id": "D8-BLENDER-MESH-0060",
+  "notes": "P1 meshops 2026-12-23: table-driven family test (tests/extra/fam_meshops_tests.cpp, data from tools/xo/family_harness/gen_meshops.py); statement narrowed to the closed-form property the table pins for the kernel function MakeFacesPlanar; comparison with Blender's own output data is not claimed.",
+  "statement": "Flatten on faces (kernel MakeFacesPlanar, the plane through the corner mean with the face normal): every corner of a listed face moves along the face normal toward that plane by factor times its distance, repeated for the given number of rounds, a corner shared by several listed faces moves by the mean of their moves and corners of unlisted faces stay; vertex positions and face geometry equal the closed-form construction, a factor outside [0, 1] is refused with an invalid-argument error and the input mesh is not changed.",
+  "test": "extra::FamMeshOpsMesh0060",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-4 on areas and volumes, positions and face tuples; counts and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the smooth flag is set and the sharp edge list equals the dihedral rule plus the kept old marks"
+   },
+   {
+    "id": "c2",
+    "text": "an invalid limit of the case table is refused with an invalid-argument error"
+   },
+   {
+    "id": "c3",
+    "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
+   }
+  ],
+  "corpus": "6 table cases on a cube, a tetrahedron, a fold of two quads and a flat sheet, expected sharp edges from tools/xo/family_harness/gen_meshops.py",
+  "id": "D8-BLENDER-MESH-0055",
+  "notes": "P1 meshops 2026-12-23: table-driven family test (tests/extra/fam_meshops_tests.cpp, data from tools/xo/family_harness/gen_meshops.py); statement narrowed to the closed-form property the table pins for the kernel function ShadeSmoothByAngle; comparison with Blender's own output data is not claimed.",
+  "statement": "Shade Smooth (kernel ShadeSmoothByAngle with a limit of 180 degrees or more) on a cube and a flat sheet: every face is smooth-shaded and no edge becomes sharp, and with the keep option the old sharp marks that are edges of the mesh stay while marks on pairs that are not edges are dropped; the sharp-edge list equals the dihedral-angle rule computed from the face normals, a negative limit is refused with an invalid-argument error and the input mesh is not changed.",
+  "test": "extra::FamMeshOpsMesh0055",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "sharp edge lists and flags equal the dihedral rule exactly (limits chosen away from the knife edge)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the smooth flag is set and the sharp edge list is empty (old marks replaced)"
+   },
+   {
+    "id": "c2",
+    "text": "an invalid limit of the case table is refused with an invalid-argument error"
+   },
+   {
+    "id": "c3",
+    "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
+   }
+  ],
+  "corpus": "5 table cases on a cube, a tetrahedron, a fold of two quads and a flat sheet, expected sharp edges from tools/xo/family_harness/gen_meshops.py",
+  "id": "D8-BLENDER-OBJECT-0178",
+  "notes": "P1 meshops 2026-12-23: table-driven family test (tests/extra/fam_meshops_tests.cpp, data from tools/xo/family_harness/gen_meshops.py); statement narrowed to the closed-form property the table pins for the kernel function ShadeSmoothByAngle; comparison with Blender's own output data is not claimed.",
+  "statement": "Shade Smooth on an object (kernel ShadeSmoothByAngle with a limit of 180 degrees and without the keep option): every face becomes smooth-shaded, no edge is sharp and the old sharp marks are replaced, for a cube, a tetrahedron, a folded pair of quads and a flat sheet; a limit that is not finite is refused with an invalid-argument error and the input mesh is not changed.",
+  "test": "extra::FamMeshOpsObject0178",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "sharp edge lists and flags equal the dihedral rule exactly (limits chosen away from the knife edge)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the smooth flag is set and the sharp edge list equals the dihedral-angle rule"
+   },
+   {
+    "id": "c2",
+    "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
+   }
+  ],
+  "corpus": "9 table cases on a cube, a tetrahedron, a fold of two quads and a flat sheet, expected sharp edges from tools/xo/family_harness/gen_meshops.py",
+  "id": "D8-BLENDER-OBJECT-0176",
+  "notes": "P1 meshops 2026-12-23: table-driven family test (tests/extra/fam_meshops_tests.cpp, data from tools/xo/family_harness/gen_meshops.py); statement narrowed to the closed-form property the table pins for the kernel function ShadeSmoothByAngle; comparison with Blender's own output data is not claimed.",
+  "statement": "Shade Auto Smooth (kernel ShadeSmoothByAngle with a limit angle) on a cube, a tetrahedron, a folded pair of quads and a flat sheet: every face is smooth-shaded and exactly the edges between two faces whose normals differ by more than the limit are marked sharp (a cube has 12 edges turning 90 degrees, a regular tetrahedron 6 edges turning acos(1/3) = 70.53 degrees, a flat sheet none); the sharp-edge list equals the dihedral-angle rule computed from the face normals and the input mesh is not changed.",
+  "test": "extra::FamMeshOpsObject0176",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "sharp edge lists and flags equal the dihedral rule exactly (limits chosen away from the knife edge)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every weight equals the closed form scaling and the memberships are unchanged"
+   },
+   {
+    "id": "c2",
+    "text": "the group memberships of every vertex are unchanged"
+   },
+   {
+    "id": "c3",
+    "text": "a locked group index out of range is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "7 table cases of per-vertex group weights, expected values from tools/xo/family_harness/gen_meshops.py",
+  "id": "D8-BLENDER-OBJECT-0231",
+  "notes": "P1 meshops 2026-12-23: table-driven family test (tests/extra/fam_meshops_tests.cpp, data from tools/xo/family_harness/gen_meshops.py); statement narrowed to the closed-form property the table pins for the kernel function NormalizeAllGroups; comparison with Blender's own output data is not claimed.",
+  "statement": "Normalize All on vertex groups (kernel NormalizeAllGroups): for every vertex the weights over its groups are scaled so that they add up to 1, groups listed as locked keep their weights and the free ones scale to fill the rest (zero when the locked ones already add up to 1 or more), vertices without weights or with all-zero free weights stay, membership never changes; every weight equals the closed form, a locked group index out of range is refused with an invalid-argument error.",
+  "test": "extra::FamMeshOpsObject0231",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-6 on float weights"
+  }
+ }
+]
