@@ -26,11 +26,22 @@ rows = json.load(open(os.path.join(ROOT, "tools", "xo", "family_harness", "bimge
 held = json.load(open(os.path.join(ROOT, "tools", "xo", "family_harness", "bimgeom_rows_held.json"), encoding="utf-8"))
 
 
+REMAINDER = {"D8-REVIT-SPLIT-0007": "D8-REVIT-SPLITB-3401", "D8-REVIT-SPLIT-0010": "D8-REVIT-SPLITB-3402", "D8-REVIT-SPLIT-0011": "D8-REVIT-SPLITB-3403", "D8-REVIT-SPLIT-0012": "D8-REVIT-SPLITB-3404",
+             "D8-REVIT-SPLIT-0020": "D8-REVIT-SPLITB-3405", "D8-REVIT-SPLIT-0021": "D8-REVIT-SPLITB-3406", "D8-REVIT-SPLIT-0022": "D8-REVIT-SPLITB-3407", "D8-REVIT-SPLIT-0029": "D8-REVIT-SPLITB-3408"}
+
+
 def entry(r, keys):
+    e = entry0(r, keys)
+    if r["id"] in REMAINDER:
+        e["split_rows"] = [REMAINDER[r["id"]]]
+    return e
+
+
+def entry0(r, keys):
     return {"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": [rel[k] for k in keys], "own_mutants": 0, "own_killed": 0}
 
 
-man = {"batch_id": "p1-splitbim", "branch": "w0-p1-splitbim", "scope_note": a.scope, "rows": [entry(r, ["g4", "g3a"] if r["id"] in AREA_ROWS else ["g4"]) for r in rows]}
+man = {"batch_id": "p1-splitbim", "branch": "w0-p1-splitbim", "scope_note": a.scope, "split_rows": [REMAINDER[r["id"]] for r in rows if r["id"] in REMAINDER], "rows": [entry(r, ["g4", "g3a"] if r["id"] in AREA_ROWS else ["g4"]) for r in rows]}
 json.dump(man, open(os.path.join(ROOT, "tools", "xo", "batch_splitbim.json"), "w"), indent=1)
 hm = {"batch_id": "p1-splitbim-held", "branch": "w0-p1-splitbim", "scope_note": "NOT READY: BoundedRegions gate under 90 percent (equivalent loop-tracing mutants); informational for the XO", "rows": [entry(r, ["g4", "g3r"]) for r in held]}
 json.dump(hm, open(os.path.join(ROOT, "tools", "xo", "batch_splitbim_held.json"), "w"), indent=1)
