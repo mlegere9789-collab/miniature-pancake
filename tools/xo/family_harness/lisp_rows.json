@@ -1,0 +1,448 @@
+[
+ {
+  "cases": 228,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "sin, cos, one- and two-argument atan, exp, log, sqrt and expt equal the real-number values within 1e-12 relative"
+   },
+   {
+    "id": "c2",
+    "text": "integer and real arithmetic, remainder, fix, float, abs, min, max, 1+, 1-, gcd give the value and the integer-or-real type of the definitions"
+   },
+   {
+    "id": "c3",
+    "text": "lsh (positive counts and positive right shifts), logand, logior and ~ equal the bit operations of 32-bit integers"
+   },
+   {
+    "id": "c4",
+    "text": "boole with every function code 0 to 15 equals the 4-entry truth table of the code"
+   },
+   {
+    "id": "c5",
+    "text": "a division by zero, a remainder by zero and a non-number argument are errors"
+   }
+  ],
+  "corpus": "About 160 expressions: angles from -2 to 7 radians for sin and cos, 16 y/x pairs for the two-argument atan, exp, log, sqrt and expt over a grid, integer division and remainder with all four sign pairs, 40 bit patterns for lsh, logand and logior, and 48 boole truth-table cases, each compared with Python's math and integer operations",
+  "id": "D8-AUTOCAD-LISP-0016",
+  "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the numeric and bitwise functions listed, not to every function of the vendor reference. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
+  "statement": "The AutoLISP runtime evaluates the numeric functions sin, cos, atan (one and two arguments, radians), exp, log, sqrt, expt, abs, fix, float, rem, gcd, min, max, 1+ and 1-, integer and real arithmetic with the integer or real type of the result, and the bitwise functions lsh, logand, logior, ~ and boole, giving the values of the real-number and integer definitions, and refuses a division by zero and a non-number argument.",
+  "test": "extra::FamLispRow0016",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "real results within 1e-12 relative of the C library value; integer, string and error results exact"
+  }
+ },
+ {
+  "cases": 228,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "rtos writes a real in scientific, decimal, engineering, architectural and fractional notation with the stated precision"
+   },
+   {
+    "id": "c2",
+    "text": "distof reads the text of each notation back to the real and gives nil for text that is not a number"
+   },
+   {
+    "id": "c3",
+    "text": "angtos writes an angle in degrees, degrees-minutes-seconds, grads, radians and surveyor's bearings with the stated precision"
+   },
+   {
+    "id": "c4",
+    "text": "angtof reads the angle text of each notation back to radians"
+   },
+   {
+    "id": "c5",
+    "text": "cvunit converts lengths, angles and masses by the exact definitions of the units"
+   },
+   {
+    "id": "c6",
+    "text": "trans of a point from the world to a tilted user coordinate system, back, and as a displacement equals the rotation-matrix values"
+   }
+  ],
+  "corpus": "About 150 expressions: 40 rtos values over the five notations and precisions 0 to 6, 14 distof texts, 40 angtos angles over the five notations, 14 angtof texts, 22 cvunit pairs, and 16 trans points through a tilted user coordinate system with origin (3, -2, 5), checked against printf-style formatting, the unit definitions and a rotation matrix",
+  "id": "D8-AUTOCAD-LISP-0017",
+  "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the conversions and notations listed, not to every unit of the vendor unit file or to the display coordinate system. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
+  "statement": "The AutoLISP runtime converts a real to text with rtos in the scientific, decimal, engineering, architectural and fractional notations at a stated precision, converts text back to a real with distof, converts an angle in radians to text with angtos in degrees, degrees-minutes-seconds, grads, radians and surveyor's bearings and back with angtof, converts lengths, angles and masses with cvunit using the exact definitions of the units, and translates a point between the world and a user coordinate system with trans, all equal to the values of the number-printing and geometry definitions.",
+  "test": "extra::FamLispRow0017",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "text results exact; real results within 1e-9 relative (1e-12 for trans)"
+  }
+ },
+ {
+  "cases": 161,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "atoi reads the leading whole number of a text (0 when there is none) and atof the leading decimal number"
+   },
+   {
+    "id": "c2",
+    "text": "itoa writes an integer in decimal, chr gives the one-character text of a code and ascii the code of the first character"
+   },
+   {
+    "id": "c3",
+    "text": "distof of rtos in the decimal, scientific and fractional notations returns the number within the printed precision, and angtof of angtos in degrees returns the angle"
+   },
+   {
+    "id": "c4",
+    "text": "cvunit there and back returns the value and trans to a user coordinate system and back returns the point"
+   }
+  ],
+  "corpus": "About 120 expressions: 24 atoi texts, 18 atof texts, 24 itoa numbers, 33 character codes through chr and ascii, 15 rtos-then-distof and 12 angtos-then-angtof round trips, 10 cvunit round trips and 6 trans round trips through a user coordinate system rotated 75 degrees about the Z axis, compared with Python's own text and number parsing",
+  "id": "D8-AUTOCAD-LISP-0059",
+  "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the text/number conversions and round trips listed, not to every option of the vendor reference. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
+  "statement": "The AutoLISP runtime converts between text and numbers with atoi, atof, itoa, chr and ascii, and its rtos and distof and its angtos and angtof are inverses of each other within the printed precision, its cvunit converts a length there and back to the same value, and trans of a point to a user coordinate system and back returns the point, all equal to the values of the definitions.",
+  "test": "extra::FamLispRow0059",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "text and integer results exact; round-trip reals within half a unit of the last printed digit (1e-6 for the six-digit cases)"
+  }
+ },
+ {
+  "cases": 296,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the six comparison functions on integers and reals (mixed), and = and the order tests on chains of three or more, give T or nil as the real-number order says"
+   },
+   {
+    "id": "c2",
+    "text": "the comparison functions on strings follow the order of the character codes, and = distinguishes case"
+   },
+   {
+    "id": "c3",
+    "text": "and and or return T or nil and stop at the first deciding argument, cond returns the test value when it has no body, and if without an else returns nil"
+   },
+   {
+    "id": "c4",
+    "text": "eq is true for the same symbol or integer and false for two separately built lists, equal compares list contents, and equal with a fuzz accepts reals that differ by less than the fuzz"
+   },
+   {
+    "id": "c5",
+    "text": "repeat runs its body the stated number of times, while runs until its test is nil, and both return the last body value or nil"
+   },
+   {
+    "id": "c6",
+    "text": "boole with a function code and two integers equals the truth-table model of the code"
+   }
+  ],
+  "corpus": "About 200 expressions: all pairs of 7 numbers under the six comparisons, 12 string pairs under four comparisons, chains, 14 and/or/cond value and order cases, 12 eq/equal cases, 6 loop counts, and 48 boole cases from the sixteen function codes, with expected values from Python's comparison operators and a truth-table model",
+  "id": "D8-AUTOCAD-LISP-0062",
+  "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the comparison, logical, loop and boole behaviours listed. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
+  "statement": "The AutoLISP runtime gives the truth values of =, /=, <, <=, > and >= on numbers (integers and reals mixed, chains of more than two for the order tests and =) and on strings (character-code order), the values and the left-to-right short-circuit order of and, or and cond, the identity test eq and the fuzzy test equal, the else-less if, and the counts of repeat and while, and boole by its truth-table codes, as the language definition states.",
+  "test": "extra::FamLispRow0062",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "truth values, integers and strings exact"
+  }
+ },
+ {
+  "cases": 112,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "list and cons build the lists and dotted pairs of the definitions (cons onto a list extends it, cons onto an atom is a dotted pair)"
+   },
+   {
+    "id": "c2",
+    "text": "assoc returns the first pair with the given key and nil when there is none"
+   },
+   {
+    "id": "c3",
+    "text": "subst replaces every equal element, leaves other elements and the original list unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "acad_strlsort returns the strings in ascending character-code order, keeping duplicates and leaving the argument unchanged"
+   }
+  ],
+  "corpus": "About 90 expressions: 12 generated association lists with 24 assoc lookups, 12 subst replacements, cons onto atoms and lists, list with mixed elements, and 8 generated string lists sorted by Python's code-point order, compared by printed form",
+  "id": "D8-AUTOCAD-LISP-0019",
+  "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to lists, dotted pairs, assoc, subst and acad_strlsort on lowercase-and-digit strings. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
+  "statement": "The AutoLISP runtime builds lists and dotted pairs with list and cons, finds the first pair of an association list by its key with assoc (nil when the key is absent), replaces every element equal to a given one with subst without changing the original list, and sorts a list of lowercase and digit strings in ascending character-code order with acad_strlsort, as the list definitions state.",
+  "test": "extra::FamLispRow0019",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "printed text of every result equal"
+  }
+ },
+ {
+  "cases": 130,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "vl-sort with < or > orders a list of distinct numbers or strings, and vl-sort-i returns the zero-based indexes of that order"
+   },
+   {
+    "id": "c2",
+    "text": "vl-remove-if removes the elements the test accepts and keeps the order of the rest"
+   },
+   {
+    "id": "c3",
+    "text": "vl-position gives the zero-based index of the first element equal to the key (nil when absent) and vl-member-if the tail from the first accepted element"
+   },
+   {
+    "id": "c4",
+    "text": "vl-some and vl-every apply their test over one or several lists and stop at the shortest"
+   },
+   {
+    "id": "c5",
+    "text": "vl-list-length gives the length of a proper list and nil for a dotted pair"
+   }
+  ],
+  "corpus": "About 110 expressions over 10 generated lists of distinct integers and 4 of distinct strings: sorted order and sort indexes from Python's sorted, filters, first-match positions and tails, quantifiers over one and two lists, and list lengths including a dotted pair, compared by printed form",
+  "id": "D8-AUTOCAD-LISP-0023",
+  "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to lists of distinct elements (the treatment of duplicates by vl-sort is not pinned). The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
+  "statement": "The AutoLISP runtime provides vl-sort and vl-sort-i (ascending and descending by the given test on lists of distinct numbers or strings; the indexes of the sorted order), vl-remove-if, vl-position, vl-member-if, vl-some, vl-every and vl-list-length with the values of the list definitions.",
+  "test": "extra::FamLispRow0023",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "printed text of every result equal"
+  }
+ },
+ {
+  "cases": 88,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "after a generated program of calls the four global variables hold the values of a dynamic-scope model: locals and parameters leave no trace, assignments to non-local names persist"
+   },
+   {
+    "id": "c2",
+    "text": "a parameter or local hides the global during the call and the global is back afterwards, a local starts as nil, a callee sees and changes the caller's local, and recursion gives each call its own local"
+   }
+  ],
+  "corpus": "10 generated programs of 3 to 5 functions calling each other, each with its own parameters, locals and assignments to four variables, run from a global state, with the global values after the run taken from a model of dynamic scope written in Python, plus 6 hand cases for parameters, locals, recursion and nested calls",
+  "id": "D8-AUTOCAD-LISP-0018",
+  "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to parameters, locals and global assignment. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
+  "statement": "In the AutoLISP runtime a variable is global unless it is a parameter or is listed after the slash of the function's parameter list; a parameter or local variable hides the global of the same name only during the call, a called function sees the locals of its callers (dynamic scope), and the global value is restored when the call returns.",
+  "test": "extra::FamLispRow0018",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "printed text of every result equal"
+  }
+ },
+ {
+  "cases": 84,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "defun returns the function name and a defined function applied with apply or called directly gives its body value, including recursion (factorial and Fibonacci tables)"
+   },
+   {
+    "id": "c2",
+    "text": "apply with a built-in function and a generated argument list gives the value of calling it, and a lambda can be applied, passed to mapcar, and called in a head position"
+   },
+   {
+    "id": "c3",
+    "text": "eval evaluates a built form and a quoted symbol, and progn gives the value of its last form after running the others in order"
+   },
+   {
+    "id": "c4",
+    "text": "defun-q-list-ref returns the list (parameters body...) of a defun-q function, defun-q-list-set installs a function from such a list, and trace and untrace return the function name"
+   }
+  ],
+  "corpus": "About 70 expressions: 12 generated apply calls over + * max min with 3 to 6 integers, 8 generated defun-and-apply pairs over a Python polynomial, 10 eval of generated forms, 6 mapcar over lambdas, 8 progn sequences, factorial and Fibonacci tables from Python, and the defun-q list functions on 3 definitions",
+  "id": "D8-AUTOCAD-LISP-0066",
+  "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to results and values of the listed functions, not to the text printed by trace. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
+  "statement": "The AutoLISP runtime defines functions with defun (the name is the value), applies a function to an argument list with apply, builds anonymous functions with lambda, evaluates a built form with eval, evaluates a sequence with progn (the value of the last form), keeps the argument list and body of defun-q functions readable with defun-q-list-ref and replaceable with defun-q-list-set, and answers trace and untrace with the function name, with the results of the language definition.",
+  "test": "extra::FamLispRow0066",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integers, strings and printed forms equal"
+  }
+ },
+ {
+  "cases": 350,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "strcase, strcat, strlen and substr (one-based start, optional length) give the Python upper/lower, concatenation, length and slice values"
+   },
+   {
+    "id": "c2",
+    "text": "wcmatch matches a whole string against a pattern with # @ . * ? [set] [~set] a leading ~ , alternatives and the escape character exactly as the regular-expression translation of the grammar says, and distinguishes case"
+   },
+   {
+    "id": "c3",
+    "text": "read turns text into the number, symbol, string or list it names, and vl-prin1-to-string and vl-princ-to-string print values with and without string quotes"
+   },
+   {
+    "id": "c4",
+    "text": "vl-string->list gives the character codes, and vl-string-elt, vl-string-search, vl-string-position, vl-string-mismatch and vl-string-translate give the positions, codes and mapped text of the definitions"
+   },
+   {
+    "id": "c5",
+    "text": "vl-string-subst replaces the first occurrence from a start position, and the left, right and two-sided trims remove the listed characters from the ends only"
+   }
+  ],
+  "corpus": "About 330 expressions: 24 generated strings under strcase, strcat and strlen, 16 substr windows, 120 wcmatch cases (6 string shapes against 20 patterns, expected from a regular-expression translation of the wildcard grammar), 14 read texts, printed forms of 12 values, and 40 vl-string-* cases computed with Python string methods",
+  "id": "D8-AUTOCAD-LISP-0072",
+  "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the string functions listed. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
+  "statement": "The AutoLISP runtime provides strcase, strcat, strlen, substr, wcmatch, read, vl-prin1-to-string, vl-princ-to-string, vl-string->list, vl-string-search, vl-string-subst, vl-string-position, vl-string-left-trim, vl-string-right-trim, vl-string-trim, vl-string-translate, vl-string-elt and vl-string-mismatch with the results of the string definitions (one-based substr, zero-based positions, wildcard characters # @ . * ? [] [~] ~ , and the escape character).",
+  "test": "extra::FamLispRow0072",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "strings, integers and printed forms equal"
+  }
+ },
+ {
+  "cases": 93,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "type returns the type name of integers, reals, strings, symbols, lists, built-in and user functions and nil for nil"
+   },
+   {
+    "id": "c2",
+    "text": "atom, null, not and numberp give the truth values of their definitions on every kind of value"
+   },
+   {
+    "id": "c3",
+    "text": "set and setq bind a symbol (set through a computed symbol name) and give the value, quote does not evaluate, and boundp is nil before binding and T after"
+   },
+   {
+    "id": "c4",
+    "text": "vl-symbol-name gives the upper-case name, vl-symbol-value the bound value, and vl-symbolp is true for symbols only"
+   }
+  ],
+  "corpus": "About 80 expressions: the type of 20 generated values of each kind, atom/null/not/numberp over 16 values, set and setq with computed symbol names for 8 generated names, boundp before and after binding, vl-symbol-name and vl-symbol-value, with expected values from Python's own typing",
+  "id": "D8-AUTOCAD-LISP-0073",
+  "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the symbol functions listed. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
+  "statement": "The AutoLISP runtime gives the type name (INT, REAL, STR, SYM, LIST, SUBR, USUBR; nil for nil) of every kind of value, the truth values of atom, null, not, numberp, boundp and vl-symbolp, the symbol and value of set, setq and quote, the upper-case text of vl-symbol-name and the bound value of vl-symbol-value, as the symbol definitions state.",
+  "test": "extra::FamLispRow0073",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "type names, truth values, strings and printed forms equal"
+  }
+ },
+ {
+  "cases": 81,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "generated integer expressions over + - * / (truncating), length, strlen, atoi, nth, car, apply and abs give the integer of the Python evaluator"
+   },
+   {
+    "id": "c2",
+    "text": "generated list expressions over list, cons, append, reverse, cdr and mapcar print as the list of the Python evaluator"
+   },
+   {
+    "id": "c3",
+    "text": "generated string expressions over strcat, substr, itoa and strcase give the string of the Python evaluator"
+   },
+   {
+    "id": "c4",
+    "text": "setq, if, cond, progn, while, repeat, foreach and lambda give the values of the language definition on hand cases"
+   }
+  ],
+  "corpus": "60 expression trees generated from a fixed seed (integer, list and string kinds, depth up to 3, over +, -, *, /, car, cdr, nth, length, reverse, append, cons, mapcar, apply, strcat, strlen, substr, itoa and atoi) plus 14 hand cases of the special forms; expected values from a Python evaluator of the same trees",
+  "id": "D8-AUTOCAD-LISP-0001",
+  "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the forms and functions listed, with no claim on the full vendor function set. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
+  "statement": "The AutoLISP runtime evaluates numbers, strings, symbols and lists, the special forms and control structures setq, if, cond, progn, while, repeat, foreach, lambda and defun, and the list, arithmetic, string and number-conversion functions car, cdr, cons, length, nth, reverse, append, mapcar, apply, +, -, *, /, strcat, strlen, substr, itoa and atoi, so that 60 generated typed expressions give the values of a small evaluator written in Python.",
+  "test": "extra::FamLispRow0001",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integers, strings and printed forms equal"
+  }
+ },
+ {
+  "cases": 55,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "vl-catch-all-apply returns the function's value when no error happens and an error object otherwise, and vl-catch-all-error-p is true only for the error object"
+   },
+   {
+    "id": "c2",
+    "text": "vl-catch-all-error-message gives 'divide by zero' for a division by zero, the text given to error, and 'quit / exit abort' for exit and quit"
+   },
+   {
+    "id": "c3",
+    "text": "an error that reaches the top level calls a user *error* function once with the message text, no *error* call happens for an error that is trapped, and evaluation continues after a trapped error"
+   }
+  ],
+  "corpus": "30 expressions: vl-catch-all-apply over 8 generated function-and-argument pairs that succeed, 6 error causes (division by zero, error with a text, exit, quit), the predicate on 8 values, and 8 *error* handler runs whose captured text is compared with the text given to error or the division message",
+  "id": "D8-AUTOCAD-LISP-0063",
+  "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to trapping, the predicate, the message text and the user *error* function; alert and the push/pop error-mode functions are outside this row's claim. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
+  "statement": "The AutoLISP runtime traps an error in vl-catch-all-apply (returning an error object that vl-catch-all-error-p recognises and vl-catch-all-error-message describes, and an ordinary result otherwise), passes the text of an error raised by error or by a division by zero to a user *error* function, ends a program with the text 'quit / exit abort' for exit and quit, and continues after a trapped error.",
+  "test": "extra::FamLispRow0063",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integers, strings, truth values and printed forms equal"
+  }
+ },
+ {
+  "cases": 182,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the user *error* function is called with the text of an error raised at any call depth, and state set before the error is restored by the handler"
+   },
+   {
+    "id": "c2",
+    "text": "statements after the failing one do not run, and the same failure trapped with vl-catch-all-apply leaves the handler uncalled and the program running"
+   }
+  ],
+  "corpus": "20 generated nested-call programs (depth 1 to 4) whose innermost call raises an error with a generated text or divides by zero, run with a state-restoring handler, checking the received text, the restored state, that the statement after the failing one never ran, and the trapped variant",
+  "id": "D8-AUTOCAD-LISP-0011",
+  "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the *error* function and vl-catch-all-apply, with the UNDO grouping out of scope. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
+  "statement": "A user-defined *error* function of the AutoLISP runtime receives the error text of an error raised inside a nested function call, the program stops there (the statements after the failing one do not run), the handler can restore program state that the function changed, and vl-catch-all-apply traps the same error without calling it; grouping changes in an UNDO begin/end group is not part of this row's claim.",
+  "test": "extra::FamLispRow0011",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "strings, integers, truth values and printed forms equal"
+  }
+ },
+ {
+  "cases": 388,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "without the third argument or with nil the comparison ignores the case of letters and equals the wildcard model on case-folded text"
+   },
+   {
+    "id": "c2",
+    "text": "with a non-nil third argument the comparison distinguishes case and equals the wildcard model on the text as given"
+   },
+   {
+    "id": "c3",
+    "text": "a non-string string or pattern and too few or too many arguments are refused"
+   }
+  ],
+  "corpus": "About 190 expressions: 10 strings against 19 patterns with the case switch absent and with T (expected from the regular-expression translation of the wildcard grammar, folded to one case for the case-blind form), 4 with an explicit nil, and 4 argument errors",
+  "id": "D8-AUTOCAD-LISP-0542",
+  "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the wildcard grammar and the case switch. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
+  "statement": "The AutoLISP runtime provides acet-str-wcmatch, which compares a string with a wildcard pattern (the characters # @ . * ? [set] [~set] a leading ~ , and the escape character of wcmatch) ignoring the case of letters when the optional third argument is absent or nil, and distinguishing case when it is non-nil, and refuses a non-string argument.",
+  "test": "extra::FamLispRow0542",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "truth values exact"
+  }
+ },
+ {
+  "cases": 10,
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "acet-load-expresstools returns nil on every call and refuses arguments"
+   },
+   {
+    "id": "c2",
+    "text": "the acet-str-equal and acet-str-collate results are the same before and after the calls"
+   }
+  ],
+  "corpus": "8 expressions: three calls returning nil, two refused argument lists, and acet-str-equal and acet-str-collate results before and after, each result stated from the case-folding comparison definition",
+  "id": "D8-AUTOCAD-LISP-0527",
+  "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the return value, the refusal of arguments and the unchanged neighbours. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
+  "statement": "The AutoLISP runtime provides acet-load-expresstools, which takes no arguments, returns nil every time it is called (repeated calls change nothing), refuses an argument, and leaves the acet-str-equal and acet-str-collate functions callable with their results unchanged.",
+  "test": "extra::FamLispRow0527",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "nil, truth values and integers exact"
+  }
+ }
+]
