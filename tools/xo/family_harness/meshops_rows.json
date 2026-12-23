@@ -3,7 +3,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "counts V, E, F, area, volume and closedness equal the closed form of the extruded prisms"
+    "text": "counts V, E, F, area, volume and closedness equal the closed form of the extruded prisms; no vertex is left that no face uses"
    },
    {
     "id": "c2",
@@ -18,7 +18,7 @@
     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
    }
   ],
-  "corpus": "8 table cases on cubes, tetrahedra, quad sheets and a hexagonal prism, expected values from tools/xo/family_harness/gen_meshops.py",
+  "corpus": "9 table cases on cubes, tetrahedra, quad sheets and a hexagonal prism, expected values from tools/xo/family_harness/gen_meshops.py",
   "id": "D8-BLENDER-MESH-0042",
   "notes": "P1 meshops 2026-12-23: table-driven family test (tests/extra/fam_meshops_tests.cpp, data from tools/xo/family_harness/gen_meshops.py); statement narrowed to the closed-form property the table pins for the kernel function ExtrudeIndividualFaces; comparison with Blender's own output data is not claimed.",
   "statement": "Extrude Individual Faces (kernel ExtrudeIndividualFaces) on the faces listed from a closed cube, a tetrahedron and a quad sheet: each listed face moves along its own unit normal by the distance and is joined to its old outline by one wall quad per edge, so the counts, area, volume, closedness, vertex positions and face geometry equal the closed-form construction; a face index out of range is refused with an invalid-argument error and the input mesh is not changed.",
@@ -32,7 +32,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "counts V, E, F, area and closedness equal the closed form (one new vertex per listed edge end, one wall quad per edge)"
+    "text": "counts V, E, F, area and closedness equal the closed form (one new vertex per listed edge end, one wall quad per edge); no vertex is left that no face uses"
    },
    {
     "id": "c2",
@@ -61,7 +61,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "counts V, E, F, area, volume and closedness equal the closed form"
+    "text": "counts V, E, F, area, volume and closedness equal the closed form; no vertex is left that no face uses"
    },
    {
     "id": "c2",
@@ -76,7 +76,7 @@
     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
    }
   ],
-  "corpus": "6 table cases on cubes, tetrahedra, quad sheets and a hexagonal prism, expected values from tools/xo/family_harness/gen_meshops.py",
+  "corpus": "7 table cases on cubes, tetrahedra, quad sheets and a hexagonal prism, expected values from tools/xo/family_harness/gen_meshops.py",
   "id": "D8-BLENDER-MESH-0038",
   "notes": "P1 meshops 2026-12-23: table-driven family test (tests/extra/fam_meshops_tests.cpp, data from tools/xo/family_harness/gen_meshops.py); statement narrowed to the closed-form property the table pins for the kernel function ExtrudeFaceRegion; comparison with Blender's own output data is not claimed.",
   "statement": "Extrude Context on a face selection (kernel ExtrudeFaceRegion) of a cube, a tetrahedron and a quad sheet: the selected faces move along their unit normal by the distance and walls join them to the outline of the selection (no wall between two selected faces), so counts, area, volume, closedness, vertex positions and face geometry equal the closed-form construction; a face index out of range is refused with an invalid-argument error and the input mesh is not changed.",
@@ -90,7 +90,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "counts V, E, F and area equal the closed form (outline length of the region sets the number of walls)"
+    "text": "counts V, E, F and area equal the closed form (outline length of the region sets the number of walls); no vertex is left that no face uses"
    },
    {
     "id": "c2",
@@ -119,7 +119,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "counts, Euler characteristic, closedness, area and volume equal the closed form"
+    "text": "counts, Euler characteristic, closedness, area and volume equal the closed form; no vertex is left that no face uses"
    },
    {
     "id": "c2",
@@ -144,7 +144,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "counts V, E, F, area, volume and closedness equal the closed form"
+    "text": "counts V, E, F, area, volume and closedness equal the closed form; no vertex is left that no face uses"
    },
    {
     "id": "c2",
@@ -173,7 +173,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "counts V, E, F, area, volume and closedness equal the closed form (one wall ring per step)"
+    "text": "counts V, E, F, area, volume and closedness equal the closed form (one wall ring per step); no vertex is left that no face uses"
    },
    {
     "id": "c2",
@@ -188,7 +188,7 @@
     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
    }
   ],
-  "corpus": "7 table cases on cubes, tetrahedra, quad sheets and a hexagonal prism, expected values from tools/xo/family_harness/gen_meshops.py",
+  "corpus": "8 table cases on cubes, tetrahedra, quad sheets and a hexagonal prism, expected values from tools/xo/family_harness/gen_meshops.py",
   "id": "D8-BLENDER-MESH-0048",
   "notes": "P1 meshops 2026-12-23: table-driven family test (tests/extra/fam_meshops_tests.cpp, data from tools/xo/family_harness/gen_meshops.py); statement narrowed to the closed-form property the table pins for the kernel function ExtrudeRepeat; comparison with Blender's own output data is not claimed.",
   "statement": "Extrude Repeat (kernel ExtrudeRepeat) of a face selection of a cube, a tetrahedron and a quad strip: the selection is extruded count times along its normal by the step, so it ends at count times the step from the start and the walls of the steps stack (one wall ring per step); counts, area, volume, vertex positions and face geometry equal the closed-form construction; a negative count or a face index out of range is refused with an invalid-argument error and the input mesh is not changed.",
@@ -202,7 +202,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "counts V, E, F, area, volume and closedness equal the closed form"
+    "text": "counts V, E, F, area, volume and closedness equal the closed form; no vertex is left that no face uses"
    },
    {
     "id": "c2",
@@ -217,10 +217,10 @@
     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
    }
   ],
-  "corpus": "8 table cases on cubes, tetrahedra, quad sheets and a hexagonal prism, expected values from tools/xo/family_harness/gen_meshops.py",
+  "corpus": "9 table cases on cubes, tetrahedra, quad sheets and a hexagonal prism, expected values from tools/xo/family_harness/gen_meshops.py",
   "id": "D8-BLENDER-MESH-0152",
   "notes": "P1 meshops 2026-12-23: table-driven family test (tests/extra/fam_meshops_tests.cpp, data from tools/xo/family_harness/gen_meshops.py); statement narrowed to the closed-form property the table pins for the kernel function ScrewPolyline; comparison with Blender's own output data is not claimed.",
-  "statement": "Spin (kernel ScrewPolyline with no screw offset and one iteration) of a profile polyline about an axis: the profile is copied at equal angle steps, consecutive copies are joined by quads whose normals follow the sweep-direction cross profile-direction rule, a full turn closes onto the first copy; counts, area, volume (a rectangle profile of radii a < b and height h over n steps encloses n/2 sin(2 pi / n) (b^2 - a^2) h), vertex positions and face geometry equal the closed-form construction; fewer than two profile points, zero steps or a zero axis are refused with an invalid-argument error.",
+  "statement": "Spin (kernel ScrewPolyline with no screw offset, one or more iterations) of a profile polyline about an axis: the profile is copied at equal angle steps (each further iteration continues the turn), consecutive copies are joined by quads whose normals follow the sweep-direction cross profile-direction rule, a full turn closes onto the first copy; counts, area, volume (a rectangle profile of radii a < b and height h over n steps encloses n/2 sin(2 pi / n) (b^2 - a^2) h), vertex positions and face geometry equal the closed-form construction; fewer than two profile points, zero steps or a zero axis are refused with an invalid-argument error.",
   "test": "extra::FamMeshOpsMesh0152",
   "tolerance": {
    "class": "ABS",
@@ -231,7 +231,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "counts V, E, F, area, volume and closedness equal the closed form (n - 2 triangles for n > 4)"
+    "text": "counts V, E, F, area, volume and closedness equal the closed form (n - 2 triangles for n > 4); no vertex is left that no face uses"
    },
    {
     "id": "c2",
@@ -246,7 +246,7 @@
     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
    }
   ],
-  "corpus": "8 table cases on cubes, tetrahedra, quad sheets and a hexagonal prism, expected values from tools/xo/family_harness/gen_meshops.py",
+  "corpus": "10 table cases on cubes, tetrahedra, quad sheets and a hexagonal prism, expected values from tools/xo/family_harness/gen_meshops.py",
   "id": "D8-BLENDER-MESH-0056",
   "notes": "P1 meshops 2026-12-23: table-driven family test (tests/extra/fam_meshops_tests.cpp, data from tools/xo/family_harness/gen_meshops.py); statement narrowed to the closed-form property the table pins for the kernel function FillHolesBySides; comparison with Blender's own output data is not claimed.",
   "statement": "Fill on open boundary loops (kernel FillHolesBySides on a cube or tetrahedron with faces left out and on an open hexagonal prism): a loop of n edges (within the size limit) is closed by a polygon wound against the faces that border the hole, one triangle for 3 edges, one quad for 4, n - 2 triangles beyond, so the result is a closed manifold whose area and volume equal the closed form (the closed hexagonal prism of side 1 and height 1 has area 3 sqrt3 + 6 and volume 3 sqrt3 / 2); loops longer than the limit stay open, a negative limit is refused with an invalid-argument error and the input mesh is not changed.",
@@ -260,7 +260,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "counts V, E, F and area equal the closed form (the topology is unchanged)"
+    "text": "counts V, E, F and area equal the closed form (the topology is unchanged); no vertex is left that no face uses"
    },
    {
     "id": "c2",

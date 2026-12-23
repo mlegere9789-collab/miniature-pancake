@@ -45,7 +45,7 @@ inline Mesh Build(const MeshIn& in) {
 
 // What is measured on a result mesh (only vertices that a face uses count).
 struct Measured {
-  int V = 0, E = 0, F = 0;
+  int V = 0, E = 0, F = 0, raw_vertices = 0;
   double area = 0.0, volume = 0.0;
   bool closed = false;
   std::vector<Pt3> pts;
@@ -79,6 +79,7 @@ inline Measured Measure(const Mesh& m) {
   r.V = static_cast<int>(used.size());
   r.E = static_cast<int>(edges.size());
   r.F = raw.m_F.Count();
+  r.raw_vertices = raw.m_V.Count();
   r.area = m.Area();
   r.closed = m.IsClosedManifold();
   r.volume = r.closed ? m.Volume() : 0.0;
@@ -98,7 +99,7 @@ inline Mesh Apply(const GeoCase& c, const Mesh& in) {
     case 4: {
       std::vector<Point3d> profile;
       for (const Pt3& p : c.in.v) profile.push_back(Point3d(p.x, p.y, p.z));
-      return ScrewPolyline(profile, Point3d(c.vec[0], c.vec[1], c.vec[2]), Vector3d(c.prm[0], c.prm[1], c.prm[2]), c.d, c.count, 0.0, 1, c.ip != 0);
+      return ScrewPolyline(profile, Point3d(c.vec[0], c.vec[1], c.vec[2]), Vector3d(c.prm[0], c.prm[1], c.prm[2]), c.d, c.count, 0.0, c.prm.size() > 3 ? static_cast<int>(c.prm[3]) : 1, c.ip != 0);
     }
     case 5: return FillHolesBySides(in, c.ip);
     default: return MakeFacesPlanar(in, c.sel, c.d, c.count);
@@ -137,6 +138,7 @@ inline void CheckGeoCounts(const char* row, const std::vector<GeoCase>& cases) {
     if (threw) continue;
     const GeoExpect& x = c.exp;
     Ck(m.V == x.V, row, c.label, "vertex count " + std::to_string(m.V) + " expected " + std::to_string(x.V));
+    Ck(m.raw_vertices == m.V, row, c.label, "no unused vertex is left in the result (stored " + std::to_string(m.raw_vertices) + ", used " + std::to_string(m.V) + ")");
     Ck(m.E == x.E, row, c.label, "edge count " + std::to_string(m.E) + " expected " + std::to_string(x.E));
     Ck(m.F == x.F, row, c.label, "face count " + std::to_string(m.F) + " expected " + std::to_string(x.F));
     Ck(Within(m.area, x.area, c.tol), row, c.label, "area " + std::to_string(m.area) + " expected " + std::to_string(x.area));

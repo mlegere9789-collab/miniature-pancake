@@ -72,6 +72,24 @@ def hexprism(open_top=True):
         F += [[6, 6 + k, 6 + k + 1] for k in range(1, 5)]
     return P, F
 
+def ngonprism(n, open_top=True):
+    """regular n-gon prism of circumradius 1 and height 1; the bottom is a fan of n - 2 triangles facing down"""
+    P = [(math.cos(2 * math.pi * k / n), math.sin(2 * math.pi * k / n), 0.0) for k in range(n)]
+    P += [(x, y, 1.0) for (x, y, _) in P[:n]]
+    F = [[k, (k + 1) % n, n + (k + 1) % n, n + k] for k in range(n)]
+    F += [[0, k + 1, k] for k in range(1, n - 1)]
+    if not open_top:
+        F += [[n, n + k, n + k + 1] for k in range(1, n - 1)]
+    return P, F
+
+def lprism():
+    """prism over the concave L hexagon (0,0) (2,0) (2,1) (1,1) (1,2) (0,2), height 1, top left open; the bottom is the four triangles of a valid triangulation facing down"""
+    L = [(0.0, 0.0), (2.0, 0.0), (2.0, 1.0), (1.0, 1.0), (1.0, 2.0), (0.0, 2.0)]
+    P = [(x, y, 0.0) for x, y in L] + [(x, y, 1.0) for x, y in L]
+    F = [[k, (k + 1) % 6, 6 + (k + 1) % 6, 6 + k] for k in range(6)]
+    F += [[0, 2, 1], [0, 3, 2], [0, 4, 3], [0, 5, 4]]
+    return P, F
+
 def cube_without(face_ids):
     P, F = cube()
     return P, [f for i, f in enumerate(F) if i not in face_ids]
@@ -233,6 +251,34 @@ def op_planar(P, F, sel, factor, repeat):
             P[v] = add(P[v], m)
     return P, F
 
+def ear_clip(P, loop):
+    """textbook ear clipping of a simple polygon given by 3-d points in loop order: n - 2 triangles with the loop's winding"""
+    n = unit(newell2(P, loop))
+    ref = (1.0, 0.0, 0.0) if abs(n[0]) < 0.9 else (0.0, 1.0, 0.0)
+    u = unit(sub(ref, mul(n, dot(ref, n))))
+    w = cross(n, u)
+    q = {v: (dot(P[v], u), dot(P[v], w)) for v in loop}
+    def orient(a, b, c):
+        return (q[b][0] - q[a][0]) * (q[c][1] - q[a][1]) - (q[b][1] - q[a][1]) * (q[c][0] - q[a][0])
+    def inside(a, b, c, p):
+        return orient(a, b, p) >= -1e-12 and orient(b, c, p) >= -1e-12 and orient(c, a, p) >= -1e-12
+    rest = list(loop)
+    tris = []
+    while len(rest) > 3:
+        for i in range(len(rest)):
+            a, b, c = rest[i - 1], rest[i], rest[(i + 1) % len(rest)]
+            if orient(a, b, c) <= 1e-12:
+                continue
+            if any(inside(a, b, c, p) for p in rest if p not in (a, b, c)):
+                continue
+            tris.append([a, b, c])
+            del rest[i]
+            break
+        else:
+            raise AssertionError("no ear")
+    tris.append(list(rest))
+    return tris
+
 def op_fill(P, F, max_sides):
     nxt = {}
     directed = {(f[k], f[(k + 1) % len(f)]) for f in F for k in range(len(f))}
@@ -254,8 +300,7 @@ def op_fill(P, F, max_sides):
         if len(loop) <= 4:
             F2.append(loop)
         else:
-            for k in range(1, len(loop) - 1):
-                F2.append([loop[0], loop[k], loop[k + 1]])
+            F2 += ear_clip(P, loop)
     return P, F2
 
 def sharp_edges(P, F, angle, keep, existing):
@@ -327,12 +372,12 @@ def case_fill(label, mesh, max_sides, check_faces=True, throws=False):
     P, F = mesh
     return geo_case(label, "FILL", P, F, ip=max_sides, throws=throws, check_faces=check_faces, build=lambda: op_fill(P, F, max_sides))
 
-def case_spin(label, profile, c, axis, ang, steps, close, throws=False):
+def case_spin(label, profile, c, axis, ang, steps, close, throws=False, iters=1):
     P, F = [], []
     cs = {"label": label, "op": OPS["SCREW"], "P": list(profile), "F": [], "sel": [], "edges": [], "d": ang, "vec": c, "count": steps,
-          "ip": 1 if close else 0, "prm": list(axis), "throws": throws, "tol": GEO_TOL}
+          "ip": 1 if close else 0, "prm": list(axis) + [float(iters)], "throws": throws, "tol": GEO_TOL}
     if not throws:
-        P, F = op_spin(profile, c, axis, ang, steps, close)
+        P, F = op_spin(profile, c, axis, ang * iters, steps * iters, close)
         cs["exp"] = expect_of(P, F, True)
     return cs
 
@@ -360,7 +405,8 @@ def rows():
         case_indiv("tetrahedron slanted face out 1", tetra(), [3], 1.0),
         case_indiv("sheet one quad up 2", grid(2, 2), [3], 2.0),
         case_indiv("sheet all four quads up 0.5", grid(2, 2), [0, 1, 2, 3], 0.5),
-        case_indiv("face index out of range", cube(), [9], 1.0, throws=True)],
+        case_indiv("face index equal to the face count", cube(), [6], 1.0, throws=True),
+        case_indiv("negative face index", cube(), [-1], 1.0, throws=True)],
         statement='Extrude Individual Faces (kernel ExtrudeIndividualFaces) on the faces listed from a closed cube, a tetrahedron and a quad sheet: each listed face moves along its own unit normal by the distance and is joined to its old outline by one wall quad per edge, so the counts, area, volume, closedness, vertex positions and face geometry equal the closed-form construction; a face index out of range is refused with an invalid-argument error and the input mesh is not changed.',
         c_ok="counts V, E, F, area, volume and closedness equal the closed form of the extruded prisms", c_geo="vertex positions and the face geometry (centroid, vector area, corner count) equal the textbook construction"))
     # ---- D8-BLENDER-MESH-0040 Extrude Only Edges
@@ -381,7 +427,8 @@ def rows():
         case_region("tetra bottom face out 2", tetra(), [0], 2.0),
         case_region("sheet whole 2x2 region up 1.5 (one outline of four sides)", grid(2, 2), [0, 1, 2, 3], 1.5),
         case_region("sheet corner quad down 1", grid(2, 2), [0], -1.0),
-        case_region("face index out of range", cube(), [-1], 1.0, throws=True)],
+        case_region("negative face index", cube(), [-1], 1.0, throws=True),
+        case_region("face index equal to the face count", cube(), [6], 1.0, throws=True)],
         statement='Extrude Context on a face selection (kernel ExtrudeFaceRegion) of a cube, a tetrahedron and a quad sheet: the selected faces move along their unit normal by the distance and walls join them to the outline of the selection (no wall between two selected faces), so counts, area, volume, closedness, vertex positions and face geometry equal the closed-form construction; a face index out of range is refused with an invalid-argument error and the input mesh is not changed.',
         c_ok="counts V, E, F, area, volume and closedness equal the closed form", c_geo="vertex positions and the face geometry equal the textbook construction"))
     # ---- D8-BLENDER-MESH-0039 Extrude Region and Move (partial regions of a sheet)
@@ -422,7 +469,8 @@ def rows():
         case_repeat("tetra slanted face 2 steps of 0.5", tetra(), [3], 0.5, 2),
         case_repeat("count 0 leaves the mesh as it is", cube(), [5], 1.0, 0),
         case_repeat("negative count", cube(), [5], 1.0, -1, throws=True),
-        case_repeat("face index out of range", cube(), [12], 1.0, 2, throws=True)],
+        case_repeat("face index equal to the face count", cube(), [6], 1.0, 2, throws=True),
+        case_repeat("negative face index", cube(), [-1], 1.0, 2, throws=True)],
         statement='Extrude Repeat (kernel ExtrudeRepeat) of a face selection of a cube, a tetrahedron and a quad strip: the selection is extruded count times along its normal by the step, so it ends at count times the step from the start and the walls of the steps stack (one wall ring per step); counts, area, volume, vertex positions and face geometry equal the closed-form construction; a negative count or a face index out of range is refused with an invalid-argument error and the input mesh is not changed.',
         c_ok="counts V, E, F, area, volume and closedness equal the closed form (one wall ring per step)", c_geo="vertex positions and the face geometry equal the textbook construction"))
     # ---- D8-BLENDER-MESH-0152 Spin
@@ -433,10 +481,11 @@ def rows():
         case_spin("same profile quarter turn in 3 steps (open, 4 profile copies)", ring, (0.0, 0.0, 0.0), (0.0, 0.0, 1.0), math.pi / 2, 3, True),
         case_spin("open vertical line profile, half turn in 4 steps", [(1.5, 0.0, 0.0), (1.5, 0.0, 2.0)], (0.0, 0.0, 0.0), (0.0, 0.0, 1.0), math.pi, 4, False),
         case_spin("rectangle profile spun about a shifted axis", [(3.0, 1.0, 0.0), (4.0, 1.0, 0.0), (4.0, 1.0, 1.0), (3.0, 1.0, 1.0)], (2.0, 1.0, 0.0), (0.0, 0.0, 1.0), 2 * math.pi, 5, True),
+        case_spin("quarter turn in 2 steps repeated for 2 iterations: copies continue to a half turn", ring, (0.0, 0.0, 0.0), (0.0, 0.0, 1.0), math.pi / 2, 2, True, iters=2),
         case_spin("zero axis", ring, (0.0, 0.0, 0.0), (0.0, 0.0, 0.0), math.pi, 4, True, throws=True),
         case_spin("steps 0", ring, (0.0, 0.0, 0.0), (0.0, 0.0, 1.0), math.pi, 0, True, throws=True),
         case_spin("one profile point", [(1.0, 0.0, 0.0)], (0.0, 0.0, 0.0), (0.0, 0.0, 1.0), math.pi, 4, False, throws=True)],
-        statement='Spin (kernel ScrewPolyline with no screw offset and one iteration) of a profile polyline about an axis: the profile is copied at equal angle steps, consecutive copies are joined by quads whose normals follow the sweep-direction cross profile-direction rule, a full turn closes onto the first copy; counts, area, volume (a rectangle profile of radii a < b and height h over n steps encloses n/2 sin(2 pi / n) (b^2 - a^2) h), vertex positions and face geometry equal the closed-form construction; fewer than two profile points, zero steps or a zero axis are refused with an invalid-argument error.',
+        statement='Spin (kernel ScrewPolyline with no screw offset, one or more iterations) of a profile polyline about an axis: the profile is copied at equal angle steps (each further iteration continues the turn), consecutive copies are joined by quads whose normals follow the sweep-direction cross profile-direction rule, a full turn closes onto the first copy; counts, area, volume (a rectangle profile of radii a < b and height h over n steps encloses n/2 sin(2 pi / n) (b^2 - a^2) h), vertex positions and face geometry equal the closed-form construction; fewer than two profile points, zero steps or a zero axis are refused with an invalid-argument error.',
         c_ok="counts V, E, F, area, volume and closedness equal the closed form", c_geo="vertex positions (profile points rotated by the step angle) and the face geometry equal the textbook construction"))
     # ---- D8-BLENDER-MESH-0056 Fill (boundary loops closed with faces)
     R.append(dict(id="D8-BLENDER-MESH-0056", kind="geo", test="FamMeshOpsMesh0056", op="FillHolesBySides", cases=[
@@ -445,6 +494,8 @@ def rows():
         case_fill("hexagonal prism without top, any size: 6-edge loop gives 4 triangles", hexprism(True), 0, check_faces=False),
         case_fill("hexagonal prism without top, limit 6", hexprism(True), 6, check_faces=False),
         case_fill("hexagonal prism without top, limit 5 leaves it open", hexprism(True), 5),
+        case_fill("pentagonal prism without top: 5-edge loop gives 3 triangles", ngonprism(5), 5, check_faces=False),
+        case_fill("concave L-shaped hole of 6 edges (area 3): 4 triangles inside the outline", lprism(), 6, check_faces=False),
         case_fill("cube without top and bottom, limit 4: both loops closed", cube_without({0, 5}), 4),
         case_fill("closed cube has nothing to fill", cube(), 4),
         case_fill("negative limit", cube_without({5}), -1, throws=True)],
@@ -584,7 +635,7 @@ def clause_list(r):
     """(id, text, C++ call) per clause of a row; one list drives both the tests and the Register edit"""
     has_throw = any(c["throws"] for c in r["cases"])
     if r["kind"] == "geo":
-        L = [("c1", r["c_ok"], "CheckGeoCounts"), ("c2", r["c_geo"], "CheckGeoShape")]
+        L = [("c1", r["c_ok"] + "; no vertex is left that no face uses", "CheckGeoCounts"), ("c2", r["c_geo"], "CheckGeoShape")]
         if has_throw:
             L.append(("c3", "an invalid input of the case table is refused with an invalid-argument error", "CheckGeoThrows"))
         L.append(("c%d" % (len(L) + 1), "the input mesh is unchanged by the call (so the previous state remains available for undo)", "CheckGeoInputUnchanged"))
