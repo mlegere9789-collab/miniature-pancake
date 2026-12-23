@@ -1,0 +1,77 @@
+[
+ {
+  "id": "D8-AUTOCAD-SPLITB-3201",
+  "parent": "D8-AUTOCAD-LISP-0001",
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0001 that its test does not cover: the parts of the dialect beyond the listed forms and functions: foreach over several lists, vlax-for, the remaining list, string and number-conversion functions, sandboxing, tracing and tail-call optimisation."
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3202",
+  "parent": "D8-AUTOCAD-LISP-0011",
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0011 that its test does not cover: grouping a routine's changes in one UNDO begin/end group, an *error* function that reads the local variables of the failing function, and error texts other than those raised by error and by a division by zero."
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3203",
+  "parent": "D8-AUTOCAD-LISP-0016",
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0016 that its test does not cover: the boole function codes whose truth table depends on the order of the two integers (2, 4, 11, 13 and the like), lsh with a negative number shifted right or a count of 32 or more, integer overflow beyond 32 bits, and the numeric functions not listed."
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3204",
+  "parent": "D8-AUTOCAD-LISP-0017",
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0017 that its test does not cover: the display coordinate system and entity frames in trans, the unit definitions beyond the lengths, angles and masses tested, rtos and angtos under system-variable settings other than the defaults (LUNITS, LUPREC, AUNITS, AUPREC, DIMZIN), and text that does not follow the printed notations."
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3205",
+  "parent": "D8-AUTOCAD-LISP-0018",
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0018 that its test does not cover: separate-namespace applications and document namespaces, and the locals of a failing function being visible to an *error* function."
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3206",
+  "parent": "D8-AUTOCAD-LISP-0019",
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0019 that its test does not cover: improper lists with more than two elements, entity data lists, the order of acad_strlsort on mixed-case or non-ASCII strings, and subst and assoc on very long lists."
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3207",
+  "parent": "D8-AUTOCAD-LISP-0023",
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0023 that its test does not cover: the treatment of duplicate elements by vl-sort and vl-sort-i, predicates that raise errors, and improper lists in vl-list-length."
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3208",
+  "parent": "D8-AUTOCAD-LISP-0059",
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0059 that its test does not cover: atoi and atof on text with leading blanks or exponents, chr and ascii outside the 7-bit range and ascii of an empty string, and conversions that depend on drawing settings."
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3209",
+  "parent": "D8-AUTOCAD-LISP-0062",
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0062 that its test does not cover: the boole function codes whose truth table depends on the order of the two integers, the chain meaning of /= with more than two arguments, eq on reals, and equal between an integer and a real."
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3210",
+  "parent": "D8-AUTOCAD-LISP-0063",
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0063 that its test does not cover: alert, the push/pop error-mode functions (*push-error-using-command*, *push-error-using-stack*, *pop-error-mode*), the texts of errors other than those of a division by zero, error and exit or quit, and the behaviour of exit and quit at the command prompt."
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3211",
+  "parent": "D8-AUTOCAD-LISP-0066",
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0066 that its test does not cover: the wording of the text printed by trace, defun-q forms other than the listed ones, and eval across separate namespaces."
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3212",
+  "parent": "D8-AUTOCAD-LISP-0072",
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0072 that its test does not cover: strlen with several arguments, wildcard matching of non-ASCII text, vl-string-translate with source and destination sets of different length, read of malformed text, and the printing of reals with more than six significant digits."
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3213",
+  "parent": "D8-AUTOCAD-LISP-0073",
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0073 that its test does not cover: atoms-family, type names of entity names, files and other object kinds, vl-symbol-value of an unbound symbol, and symbols across namespaces."
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3214",
+  "parent": "D8-AUTOCAD-LISP-0527",
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0527 that its test does not cover: the vendor Express Tools library initialisation (loading the library files and registering its commands) and the other functions of the Express Tools utility group."
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3215",
+  "parent": "D8-AUTOCAD-LISP-0542",
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0542 that its test does not cover: the other acet-str functions (find, format, replace, collate with its case switch for non-ASCII text) and matching of non-ASCII text with acet-str-wcmatch."
+ }
+]

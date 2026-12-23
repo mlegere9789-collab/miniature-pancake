@@ -1,0 +1,63 @@
+=================================================================
+==12505==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50b0001b8000 at pc 0x56070393a876 bp 0x7ffd960d75e0 sp 0x7ffd960d75d0
+READ of size 4 at 0x50b0001b8000 thread T0
+    #0 0x56070393a875 in NeedStr /tmp/claude-0/s/182825443961/scratchpad/lisp1/asan/m1909.cpp:127
+    #1 0x5607039fab24 in dino8::lisp::Builtins::TrimBoth(char const*, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&, bool, bool) /tmp/claude-0/s/182825443961/scratchpad/lisp1/asan/m1909.cpp:1911
+    #2 0x5607039fb731 in dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#183}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const /tmp/claude-0/s/182825443961/scratchpad/lisp1/asan/m1909.cpp:3533
+    #3 0x5607039fb731 in dino8::lisp::Value std::__invoke_impl<dino8::lisp::Value, dino8::lisp::Builtins::Make()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#183}&, dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&>(std::__invoke_other, dino8::lisp::Builtins::Make()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#183}&, dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) /usr/include/c++/13/bits/invoke.h:61
+    #4 0x5607039fb731 in std::enable_if<is_invocable_r_v<dino8::lisp::Value, dino8::lisp::Builtins::Make()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#183}&, dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&>, dino8::lisp::Value>::type std::__invoke_r<dino8::lisp::Value, dino8::lisp::Builtins::Make()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#183}&, dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&>(dino8::lisp::Builtins::Make()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#183}&, dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) /usr/include/c++/13/bits/invoke.h:116
+    #5 0x5607039fb731 in std::_Function_handler<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&), dino8::lisp::Builtins::Make()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#183}>::_M_invoke(std::_Any_data const&, dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) /usr/include/c++/13/bits/std_function.h:291
+    #6 0x56070396bdbe in std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const /usr/include/c++/13/bits/std_function.h:591
+    #7 0x56070396bdbe in dino8::lisp::Interp::EvalList(dino8::lisp::Value const&) /tmp/claude-0/s/182825443961/scratchpad/lisp1/asan/m1909.cpp:4310
+    #8 0x56070396d3d1 in dino8::lisp::Interp::Eval(dino8::lisp::Value const&) /tmp/claude-0/s/182825443961/scratchpad/lisp1/asan/m1909.cpp:4120
+    #9 0x56070397660a in dino8::lisp::Interp::EvalText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) /tmp/claude-0/s/182825443961/scratchpad/lisp1/asan/m1909.cpp:4066
+    #10 0x56070392d3cd in sq28::RunCase(dino8::lisp::Interp&, sq28::Row const&, sq28::Case const&) (/tmp/claude-0/s/182825443961/scratchpad/lisp1/asan/bin1909+0x623cd) (BuildId: 399de1d688142e195810e3b8e2d33c8c70467bd6)
+    #11 0x56070392f02b in sq28::RunClause(dino8::lisp::Interp&, sq28::Row const&, char const*) (/tmp/claude-0/s/182825443961/scratchpad/lisp1/asan/bin1909+0x6402b) (BuildId: 399de1d688142e195810e3b8e2d33c8c70467bd6)
+    #12 0x56070392ae90 in d8_extra_test_FamLispRow0072() (/tmp/claude-0/s/182825443961/scratchpad/lisp1/asan/bin1909+0x5fe90) (BuildId: 399de1d688142e195810e3b8e2d33c8c70467bd6)
+    #13 0x560703b1f61c in d8test::RunExtras() (/tmp/claude-0/s/182825443961/scratchpad/lisp1/asan/bin1909+0x25461c) (BuildId: 399de1d688142e195810e3b8e2d33c8c70467bd6)
+    #14 0x560703b229a8 in main (/tmp/claude-0/s/182825443961/scratchpad/lisp1/asan/bin1909+0x2579a8) (BuildId: 399de1d688142e195810e3b8e2d33c8c70467bd6)
+    #15 0x7f0378c2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #16 0x7f0378c2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #17 0x56070392a844 in _start (/tmp/claude-0/s/182825443961/scratchpad/lisp1/asan/bin1909+0x5f844) (BuildId: 399de1d688142e195810e3b8e2d33c8c70467bd6)
+
+0x50b0001b8000 is located 0 bytes after 112-byte region [0x50b0001b7f90,0x50b0001b8000)
+allocated by thread T0 here:
+    #0 0x7f03794fe548 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x56070398b46e in std::__new_allocator<dino8::lisp::Value>::allocate(unsigned long, void const*) /usr/include/c++/13/bits/new_allocator.h:151
+    #2 0x56070398b46e in std::allocator_traits<std::allocator<dino8::lisp::Value> >::allocate(std::allocator<dino8::lisp::Value>&, unsigned long) /usr/include/c++/13/bits/alloc_traits.h:482
+    #3 0x56070398b46e in std::_Vector_base<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >::_M_allocate(unsigned long) /usr/include/c++/13/bits/stl_vector.h:381
+    #4 0x56070398b46e in std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >::reserve(unsigned long) /usr/include/c++/13/bits/vector.tcc:79
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /tmp/claude-0/s/182825443961/scratchpad/lisp1/asan/m1909.cpp:127 in NeedStr
+Shadow bytes around the buggy address:
+  0x50b0001b7d80: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fa fa
+  0x50b0001b7e00: fa fa fa fa fa fa fd fd fd fd fd fd fd fd fd fd
+  0x50b0001b7e80: fd fd fd fd fa fa fa fa fa fa fa fa 00 00 00 00
+  0x50b0001b7f00: 00 00 00 00 00 00 00 00 00 00 fa fa fa fa fa fa
+  0x50b0001b7f80: fa fa 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x50b0001b8000:[fa]fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50b0001b8080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50b0001b8100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50b0001b8180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50b0001b8200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50b0001b8280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==12505==ABORTING
