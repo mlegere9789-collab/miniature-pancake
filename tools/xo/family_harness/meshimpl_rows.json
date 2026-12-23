@@ -1,0 +1,410 @@
+[
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the face flags equal the expected list: listed faces false, all others as before"
+   },
+   {
+    "id": "c2",
+    "text": "the corner normals computed from the resulting flags equal the closed-form face and vertex normals"
+   },
+   {
+    "id": "c3",
+    "text": "a flag list of the wrong size or a face index out of range is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "12 table cases on cube, box, tetrahedron with unequal faces, selections of none, some and all faces, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "id": "D8-BLENDER-MESH-0054",
+  "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function ShadeFlatFaces (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3901; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "ShadeFlatFaces",
+  "rest": "the reference operator's scoping to the mesh selection mode, its effect on stored custom normals and sharp marks, and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-3901",
+  "statement": "Shade Flat on a face selection (kernel ShadeFlatFaces, with ShadedCornerNormals for the normals that follow): every listed face becomes flat, every other face keeps its flag (listing a face twice or listing a flat face changes nothing), and the corner normals that follow carry the unit face normal on every corner of a flat face and the weighted vertex normal of the smooth faces on the others; a flag list of the wrong size or a face index out of range is refused with an invalid-argument error.",
+  "test": "extra::FamMeshImplShadeFlatSel",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-9 on normal components (a 0.1 percent error in a weight is caught); flags and counts exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "one flag per face of the mesh, all false"
+   },
+   {
+    "id": "c2",
+    "text": "the corner normals computed from the flags equal the unit normal of the face at every corner (zero for a zero-area face)"
+   }
+  ],
+  "corpus": "6 table cases on cube, box, tetrahedron, two opposed triangles, a square with a zero-area triangle and a 2x1 sheet, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "id": "D8-BLENDER-OBJECT-0177",
+  "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function ShadeFlatAllFaces (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3902; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "ShadeFlatAllFaces",
+  "rest": "the reference operator's scoping to the selected objects, the interplay with modifiers, and the stored shading attribute",
+  "split_id": "D8-BLENDER-SPLITB-3902",
+  "statement": "Shade Flat on a whole object (kernel ShadeFlatAllFaces, with ShadedCornerNormals for the normals that follow): every face of the mesh is flat, and the corner normals that follow are the unit normal of their own face, also on a mesh with two faces that point opposite ways and on a face of zero area.",
+  "test": "extra::FamMeshImplShadeFlatAll",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-9 on normal components (a 0.1 percent error in a weight is caught); flags and counts exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "corner normals equal the closed-form weighted vertex normals for each weighting (cube corners give (1,1,1)/sqrt 3 and a box separates area from angle weights)"
+   },
+   {
+    "id": "c2",
+    "text": "a flag list of the wrong size is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "17 table cases on cube, 1x2x3 box, 3x2x1 tetrahedron, opposed triangles, square with a zero-area triangle; three weightings, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "id": "D8-BLENDER-MESH-0143",
+  "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function ShadedCornerNormals (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3903; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "ShadedCornerNormals",
+  "rest": "the reference operator's options (keep sharp edges, face-influence weights, mix factor), its handling of custom normals already present, and loose edges",
+  "split_id": "D8-BLENDER-SPLITB-3903",
+  "statement": "Set Normals from Faces (kernel ShadedCornerNormals): a corner of a flat face carries the unit face normal; a corner of a smooth face carries the normalised sum of the unit normals of the smooth faces at its vertex, each weighted by face area, by corner angle or equally; flat faces take no part in the sum, a sum of zero falls back to the face normal, and a zero-area face contributes nothing; a flag list of the wrong size is refused with an invalid-argument error.",
+  "test": "extra::FamMeshImplNormalsFromFaces",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-9 on normal components (a 0.1 percent error in a weight is caught); flags and counts exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "corner normals equal the expected table: listed faces carry the face normal, the others are as given"
+   },
+   {
+    "id": "c2",
+    "text": "a mismatching normal table or a face index out of range is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "10 table cases on cube, box, tetrahedron and a square with a zero-area triangle, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "id": "D8-BLENDER-MESH-0154",
+  "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function SplitNormals (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3904; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "SplitNormals",
+  "rest": "the reference operator's own definition of splitting (which corners it separates, how it treats vertices shared by selected and unselected faces), its mix and weight options, and the stored custom normal layer",
+  "split_id": "D8-BLENDER-SPLITB-3904",
+  "statement": "Split Normals on a face selection (kernel SplitNormals): every corner of every listed face gets that face's unit normal, listing a face twice changes nothing more, the corners of unlisted faces keep the normals they had, and a zero-area face gets the zero vector; a normal table that does not match the mesh or a face index out of range is refused with an invalid-argument error.",
+  "test": "extra::FamMeshImplSplitNormals",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-9 on normal components (a 0.1 percent error in a weight is caught); flags and counts exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "corner normals equal the closed-form weighted vertex normal at listed vertices and the given normals elsewhere, for each weighting"
+   },
+   {
+    "id": "c2",
+    "text": "a mismatching normal table or a vertex index out of range is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "14 table cases on cube, 1x2x3 box, 3x2x1 tetrahedron and opposed triangles; three weightings, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "id": "D8-BLENDER-MESH-0002",
+  "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function AverageNormals (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3905; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "AverageNormals",
+  "rest": "the reference operator's custom-normal averaging mode (averaging the normals already stored), its per-loop-fan grouping, and its weight and threshold options",
+  "split_id": "D8-BLENDER-SPLITB-3905",
+  "statement": "Average Normals on a vertex selection (kernel AverageNormals): every corner at a listed vertex gets one shared normal, the normalised sum of the unit normals of all faces at the vertex weighted by face area, by corner angle or equally; corners at unlisted vertices keep the normals they had, and a sum of zero keeps the current normals; a normal table that does not match the mesh or a vertex index out of range is refused with an invalid-argument error.",
+  "test": "extra::FamMeshImplAverageNormals",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-9 on normal components (a 0.1 percent error in a weight is caught); flags and counts exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "corner normals equal the normalised sum of the current normals at each listed vertex and the given normals elsewhere"
+   },
+   {
+    "id": "c2",
+    "text": "a mismatching normal table or a vertex index out of range is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "10 table cases on cube with unequal custom normals, flat normals of cube, tetrahedron and opposed triangles, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "id": "D8-BLENDER-MESH-0078",
+  "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function MergeNormals (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3906; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "MergeNormals",
+  "rest": "the reference operator's selection-driven grouping of loops, its option to keep the length of the normals, and its use on custom normals together with smooth fans",
+  "split_id": "D8-BLENDER-SPLITB-3906",
+  "statement": "Merge Normals on a vertex selection (kernel MergeNormals): every corner at a listed vertex gets the normalised plain sum of the current normals of all corners at that vertex (so longer normals count for more and the corners then agree); corners at unlisted vertices keep their normals, and a sum of zero keeps the corners as they were; a normal table that does not match the mesh or a vertex index out of range is refused with an invalid-argument error.",
+  "test": "extra::FamMeshImplMergeNormals",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-9 on normal components (a 0.1 percent error in a weight is caught); flags and counts exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the vertex normals equal the closed-form rounds of blending with the neighbour mean (also factor 0 only normalising and the cases that keep a normal)"
+   },
+   {
+    "id": "c2",
+    "text": "a factor outside [0, 1], a negative round count or a wrong number of normals is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "13 table cases on a 2x1 sheet, cube corner normals, a triangle and a mesh with an unused vertex, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "id": "D8-BLENDER-MESH-0148",
+  "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function SmoothNormalVectors (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3907; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "SmoothNormalVectors",
+  "rest": "the reference operator's own blending rule and its factor semantics, its use on stored corner normals instead of per-vertex vectors, and its selection scoping",
+  "split_id": "D8-BLENDER-SPLITB-3907",
+  "statement": "Smooth Normal Vectors (kernel SmoothNormalVectors): in each of the given number of rounds the normal of every vertex with edge neighbours becomes the normalisation of (1 - factor) times its own plus factor times the mean of its neighbours' normals of the previous round; a vertex without neighbours, or with a zero result, keeps its normal, zero rounds return the input unchanged; a factor outside [0, 1], a negative round count or a wrong number of normals is refused with an invalid-argument error.",
+  "test": "extra::FamMeshImplSmoothNormalVectors",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-9 on normal components (a 0.1 percent error in a weight is caught); flags and counts exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "counts V, E, F, area, volume and closedness equal the closed form; no vertex is left that no face uses"
+   },
+   {
+    "id": "c2",
+    "text": "vertex positions (cut at the fraction from the start side) and the face geometry (centroid, vector area, corner count) equal the textbook construction"
+   },
+   {
+    "id": "c3",
+    "text": "a fraction outside (0, 1), an edge not in the mesh or a ring that meets a triangle is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "13 table cases on cube, 3x2 and 3x3 quad sheets, a 2x2 sheet and meshes that must be refused, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "id": "D8-BLENDER-MESH-0072",
+  "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function LoopCutAt (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3908; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "LoopCutAt",
+  "rest": "the reference operator's interactive slide and its even and flip options, the cut across non-quad faces, multi-edge selections, and the selection it leaves",
+  "split_id": "D8-BLENDER-SPLITB-3908",
+  "statement": "Loop Cut (kernel LoopCutAt): the ring of quads crossed by the start edge is cut once, the new vertex on each crossed edge lying at the given fraction of its length measured from the end on the start edge's first vertex side; every ring quad becomes two quads of the same winding, a closed ring on a cube gives V+4, E+8, F+4 with the volume unchanged, a ring on a sheet ends at its boundary and quads outside the ring stay; a fraction outside (0, 1), an edge that is not in the mesh or a ring that meets a triangle is refused with an invalid-argument error.",
+  "test": "extra::FamMeshImplLoopCut",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-5 on areas, volumes, positions and face tuples (a 0.1 percent error moves a position by 1e-3 or more); counts and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "counts V, E, F, area, volume and closedness equal the closed form; no vertex is left that no face uses"
+   },
+   {
+    "id": "c2",
+    "text": "vertex positions (evenly spaced from the start side) and the face geometry equal the textbook construction"
+   },
+   {
+    "id": "c3",
+    "text": "fewer than one cut, an edge not in the mesh, an edge of three faces, a twisted ring or a ring through a triangle is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "14 table cases on cube, 3x2, 3x3 and 2x2 quad sheets; a twisted band, an edge of three faces and a sheet with a triangle, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "id": "D8-BLENDER-MESH-0156",
+  "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function SubdivideEdgeRing (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3909; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "SubdivideEdgeRing",
+  "rest": "the reference operator's smoothness and falloff options, the cut across non-quad faces, multi-edge selections, and the selection it leaves",
+  "split_id": "D8-BLENDER-SPLITB-3909",
+  "statement": "Subdivide Edge-Ring (kernel SubdivideEdgeRing): the ring of quads crossed by the start edge is cut by the given number of loops spaced evenly along each crossed edge (fractions k/(cuts+1) from the start-side end); every ring quad becomes cuts+1 quads of the same winding, a closed ring of m quads gives V+m*cuts, E+2*m*cuts, F+m*cuts, an open ring ends at the boundary and quads outside it stay; fewer than one cut, an edge that is not in the mesh, an edge shared by three faces, a twisted ring or a ring that meets a triangle is refused with an invalid-argument error.",
+  "test": "extra::FamMeshImplSubdivideEdgeRing",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-5 on areas, volumes, positions and face tuples (a 0.1 percent error moves a position by 1e-3 or more); counts and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "counts V, E, F and the area equal the closed form (a split adds one face and one edge, the area is kept)"
+   },
+   {
+    "id": "c2",
+    "text": "the triangles share the diagonal from the reflex corner and every face tuple (centroid, vector area, corner count) equals the construction, also for turned, mirrored and clockwise quads"
+   },
+   {
+    "id": "c3",
+    "text": "a negative tolerance or a face index out of range is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "20 table cases on arrowhead quads (all four corner positions, turned, mirrored), convex and near-straight quads at several tolerances, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "id": "D8-BLENDER-MESH-0166",
+  "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function SplitConcaveFaces (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3910; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "SplitConcaveFaces",
+  "rest": "the reference operator's handling of faces with more than four corners, its selection scoping, and its choice of diagonal when a face has several reflex corners",
+  "split_id": "D8-BLENDER-SPLITB-3910",
+  "statement": "Split Concave Faces (kernel SplitConcaveFaces): every listed quad with a reflex corner (the sine of its turning angle below minus the tolerance) is replaced by the two triangles that share the diagonal from that corner, so area is kept and both triangles wind like the quad; convex quads, quads with a straight corner, triangles and unlisted faces stay; a negative tolerance or a face index out of range is refused with an invalid-argument error.",
+  "test": "extra::FamMeshImplSplitConcave",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-5 on areas, volumes, positions and face tuples (a 0.1 percent error moves a position by 1e-3 or more); counts and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "counts V, E, F and the area equal the closed form (a split adds one face and one edge)"
+   },
+   {
+    "id": "c2",
+    "text": "split quads become the two triangles about the c0-c2 diagonal and every face tuple equals the construction, limits placed 0.1 percent either side of the measured angle"
+   },
+   {
+    "id": "c3",
+    "text": "a limit outside [0, 180] or a face index out of range is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "19 table cases on skew and folded quads at limits on both sides of the measured angle, flat quads, triangles and a degenerate quad, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "id": "D8-BLENDER-MESH-0167",
+  "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function SplitNonPlanarFaces (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3911; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "SplitNonPlanarFaces",
+  "rest": "the reference operator's own planarity measure (it may use face-to-corner normals rather than the c0-c2 diagonal), its choice of diagonal, and faces with more than four corners",
+  "split_id": "D8-BLENDER-SPLITB-3911",
+  "statement": "Split Non-Planar Faces (kernel SplitNonPlanarFaces): every listed quad whose triangles (c0, c1, c2) and (c0, c2, c3) have unit normals more than the limit apart (degrees) is replaced by those two triangles; flat quads, triangles and unlisted faces stay, a fully folded quad is split at any limit below 180 and kept at 180; the limit is tested within 0.1 percent of the measured angle; a limit outside [0, 180] or a face index out of range is refused with an invalid-argument error.",
+  "test": "extra::FamMeshImplSplitNonPlanar",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-5 on areas, volumes, positions and face tuples (a 0.1 percent error moves a position by 1e-3 or more); counts and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "counts V, E, F and closedness are those of the input and the area equals the area after the move"
+   },
+   {
+    "id": "c2",
+    "text": "the moved vertex positions equal the arc-length targets of the original polyline blended by the factor, and every face tuple follows"
+   },
+   {
+    "id": "c3",
+    "text": "a factor outside [0, 1], too few vertices, a repeated or out-of-range vertex or a zero-length loop is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "21 table cases on straight, L-shaped and closed loops of 3 to 6 vertices on strips and polygon fans, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "id": "D8-BLENDER-MESH-0109",
+  "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function RelaxEdgeLoop (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3912; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "RelaxEdgeLoop",
+  "rest": "the reference operator's own relaxing rule and interpolation, its keep-ends and regular-spacing options, and loops found from the mesh selection rather than listed",
+  "split_id": "D8-BLENDER-SPLITB-3912",
+  "statement": "Relax Edge Loops (kernel RelaxEdgeLoop): the listed loop vertices move toward equal spacing by arc length along the original polyline (open loops keep their two ends and vertex i of n goes to L*i/(n-1); closed loops keep the first vertex and use L*i/n over the closed perimeter), moving only the given factor of the way, faces unchanged; a factor outside [0, 1], too few vertices, a repeated or missing vertex or a loop of zero length is refused with an invalid-argument error.",
+  "test": "extra::FamMeshImplRelaxLoop",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-5 on areas, volumes, positions and face tuples (a 0.1 percent error moves a position by 1e-3 or more); counts and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "per-corner pairs equal the expected table exactly"
+   },
+   {
+    "id": "c2",
+    "text": "a mismatching table or a face index out of range is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "11 table cases on a 2x1 quad sheet, a quad with a triangle and a cube, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "id": "D8-BLENDER-MESH-0163",
+  "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function ReverseCornerValues (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3913; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "ReverseCornerValues",
+  "rest": "the reference operator's axis options and its effect on UV selection and seams, and its handling of mesh selection modes",
+  "split_id": "D8-BLENDER-SPLITB-3913",
+  "statement": "Reverse UVs on a face selection (kernel ReverseCornerValues on pairs): in every listed face the UV pair of corner k becomes the pair of corner n-1-k, other faces keep their pairs, a face listed twice is reversed once; a table that does not match the mesh's faces and corners or a face index out of range is refused with an invalid-argument error.",
+  "test": "extra::FamMeshImplReverseUvs",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "values are copies of the input values, compared with equality"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "per-corner colours equal the expected table exactly"
+   },
+   {
+    "id": "c2",
+    "text": "a mismatching table or a face index out of range is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "11 table cases on a 2x1 quad sheet, a quad with a triangle and a cube, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "id": "D8-BLENDER-MESH-0009",
+  "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function ReverseCornerValues (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3914; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "ReverseCornerValues",
+  "rest": "the reference operator's choice of colour attribute layer and its colour-space handling, and its mesh selection scoping",
+  "split_id": "D8-BLENDER-SPLITB-3914",
+  "statement": "Reverse Colors on a face selection (kernel ReverseCornerValues on four-component values): in every listed face the colour of corner k becomes the colour of corner n-1-k, other faces keep their colours, a face listed twice is reversed once; a table that does not match the mesh's faces and corners or a face index out of range is refused with an invalid-argument error.",
+  "test": "extra::FamMeshImplReverseColors",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "values are copies of the input values, compared with equality"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "per-corner pairs equal the expected table exactly, for steps of either sign, zero, a full turn and more"
+   },
+   {
+    "id": "c2",
+    "text": "a mismatching table or a face index out of range is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "18 table cases on a 2x1 quad sheet, a quad with a triangle and a cube, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "id": "D8-BLENDER-MESH-0164",
+  "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function RotateCornerValues (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3915; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "RotateCornerValues",
+  "rest": "the reference operator's direction convention, its UV selection and seam handling, and the interactive step",
+  "split_id": "D8-BLENDER-SPLITB-3915",
+  "statement": "Rotate UVs on a face selection (kernel RotateCornerValues on pairs): in every listed face of n corners the UV pair of corner k becomes the pair of corner (k + steps) mod n for any whole number of steps, other faces keep their pairs, a face listed twice rotates once; a table that does not match the mesh's faces and corners or a face index out of range is refused with an invalid-argument error.",
+  "test": "extra::FamMeshImplRotateUvs",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "values are copies of the input values, compared with equality"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "per-corner colours equal the expected table exactly, for steps of either sign, zero, a full turn and more"
+   },
+   {
+    "id": "c2",
+    "text": "a mismatching table or a face index out of range is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "18 table cases on a 2x1 quad sheet, a quad with a triangle and a cube, expected values from tools/xo/family_harness/gen_meshimpl.py",
+  "id": "D8-BLENDER-MESH-0010",
+  "notes": "P2 meshimpl 2026-12-23: table-driven family test (tests/extra/fam_meshimpl_tests.cpp, data from tools/xo/family_harness/gen_meshimpl.py) of the kernel function RotateCornerValues (new code in src/mesh_sq29.cpp); statement narrowed to the model the table pins; the vendor operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-3916; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "RotateCornerValues",
+  "rest": "the reference operator's direction convention, its colour attribute layer choice and its mesh selection scoping",
+  "split_id": "D8-BLENDER-SPLITB-3916",
+  "statement": "Rotate Colors on a face selection (kernel RotateCornerValues on four-component values): in every listed face of n corners the colour of corner k becomes the colour of corner (k + steps) mod n for any whole number of steps, other faces keep their colours, a face listed twice rotates once; a table that does not match the mesh's faces and corners or a face index out of range is refused with an invalid-argument error.",
+  "test": "extra::FamMeshImplRotateColors",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "values are copies of the input values, compared with equality"
+  }
+ }
+]
