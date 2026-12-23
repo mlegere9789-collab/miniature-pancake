@@ -323,7 +323,7 @@
     },
     {
      "id": "c4",
-     "text": "vl-string->list gives the character codes, and vl-string-elt, vl-string-search, vl-string-position, vl-string-mismatch and vl-string-translate give the positions, codes and mapped text of the definitions"
+     "text": "vl-string->list gives the character codes, and vl-string-elt, vl-string-search, vl-string-position, vl-string-mismatch and vl-string-translate (sets of equal length) give the positions, codes and mapped text of the definitions"
     },
     {
      "id": "c5",
