@@ -25,9 +25,11 @@ rate = g["killed"] / float(g["killed"] + g["survived"])
 manifest = {"batch_id": "p1-lisp", "branch": "w0-p1-lisp",
             "scope_note": "The credits cover the AutoLISP interpreter (dino8-app/src/script/Lisp.cpp) through one table-driven harness; each statement is narrowed to the functions its table pins.",
             "rows": []}
+split = {x["parent"]: x["id"] for x in json.load(open(os.path.join(ROOT, "tools", "xo", "family_harness", "lisp_split_rows.json"), encoding="utf-8"))}
+manifest["split_rows"] = sorted(split.values())
 lines = []
 for r in rows:
-    manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": [rel], "own_mutants": 0, "own_killed": 0})
+    manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": [rel], "own_mutants": 0, "own_killed": 0, "split_rows": [split[r["id"]]]})
     lines.append(json.dumps({"row": r["id"], "tests": [r["test"]], "files": g.get("files", []), "gate_files": [rel], "gate_kill_rate": round(rate, 4), "gate_mutants": valid,
                              "gate_group": "lisp_family", "gate_scope": a.scope, "survivors_justified": a.justify, "own_mutants": 0, "own_killed": 0}))
 with open(os.path.join(ROOT, "tools", "xo", "batch_lisp.json"), "w", encoding="utf-8") as f:

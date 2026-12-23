@@ -23,7 +23,7 @@
     },
     {
      "id": "c4",
-     "text": "boole with every function code 0 to 15 equals the 4-entry truth table of the code"
+     "text": "boole with the symmetric function codes 0, 1, 6, 7, 8, 9, 14 and 15 (truth table unchanged when the two arguments are swapped) equals the 4-entry truth table of the code; the other codes are not claimed"
     },
     {
      "id": "c5",
@@ -38,7 +38,10 @@
     "parity/qc/w0_p1_lisp_gate/lisp_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3203"
+   ]
   },
   {
    "id": "D8-AUTOCAD-LISP-0017",
@@ -79,7 +82,10 @@
     "parity/qc/w0_p1_lisp_gate/lisp_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3204"
+   ]
   },
   {
    "id": "D8-AUTOCAD-LISP-0059",
@@ -112,7 +118,10 @@
     "parity/qc/w0_p1_lisp_gate/lisp_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3208"
+   ]
   },
   {
    "id": "D8-AUTOCAD-LISP-0062",
@@ -142,7 +151,7 @@
     },
     {
      "id": "c6",
-     "text": "boole with a function code and two integers equals the truth-table model of the code"
+     "text": "boole with the symmetric function codes 0, 1, 6, 7, 8, 9, 14 and 15 and two integers equals the truth-table model of the code; the other codes are not claimed"
     },
     {
      "id": "c7",
@@ -153,7 +162,10 @@
     "parity/qc/w0_p1_lisp_gate/lisp_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3209"
+   ]
   },
   {
    "id": "D8-AUTOCAD-LISP-0019",
@@ -186,7 +198,10 @@
     "parity/qc/w0_p1_lisp_gate/lisp_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3206"
+   ]
   },
   {
    "id": "D8-AUTOCAD-LISP-0023",
@@ -223,7 +238,10 @@
     "parity/qc/w0_p1_lisp_gate/lisp_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3207"
+   ]
   },
   {
    "id": "D8-AUTOCAD-LISP-0018",
@@ -233,7 +251,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "after a generated program of calls the four global variables hold the values of a dynamic-scope model: locals and parameters leave no trace, assignments to non-local names persist"
+     "text": "after a generated program of calls the global variables a b c d hold the values of a dynamic-scope model (locals and parameters leave no trace, assignments to non-local names persist), and a fifth name that every function lists as local and assigns never becomes a global"
     },
     {
      "id": "c2",
@@ -244,7 +262,10 @@
     "parity/qc/w0_p1_lisp_gate/lisp_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3205"
+   ]
   },
   {
    "id": "D8-AUTOCAD-LISP-0066",
@@ -277,7 +298,10 @@
     "parity/qc/w0_p1_lisp_gate/lisp_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3211"
+   ]
   },
   {
    "id": "D8-AUTOCAD-LISP-0072",
@@ -314,7 +338,10 @@
     "parity/qc/w0_p1_lisp_gate/lisp_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3212"
+   ]
   },
   {
    "id": "D8-AUTOCAD-LISP-0073",
@@ -347,7 +374,10 @@
     "parity/qc/w0_p1_lisp_gate/lisp_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3213"
+   ]
   },
   {
    "id": "D8-AUTOCAD-LISP-0001",
@@ -380,7 +410,10 @@
     "parity/qc/w0_p1_lisp_gate/lisp_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3201"
+   ]
   },
   {
    "id": "D8-AUTOCAD-LISP-0063",
@@ -409,7 +442,10 @@
     "parity/qc/w0_p1_lisp_gate/lisp_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3210"
+   ]
   },
   {
    "id": "D8-AUTOCAD-LISP-0011",
@@ -430,7 +466,10 @@
     "parity/qc/w0_p1_lisp_gate/lisp_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3202"
+   ]
   },
   {
    "id": "D8-AUTOCAD-LISP-0542",
@@ -455,7 +494,10 @@
     "parity/qc/w0_p1_lisp_gate/lisp_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3215"
+   ]
   },
   {
    "id": "D8-AUTOCAD-LISP-0527",
@@ -476,7 +518,27 @@
     "parity/qc/w0_p1_lisp_gate/lisp_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3214"
+   ]
   }
+ ],
+ "split_rows": [
+  "D8-AUTOCAD-SPLITB-3201",
+  "D8-AUTOCAD-SPLITB-3202",
+  "D8-AUTOCAD-SPLITB-3203",
+  "D8-AUTOCAD-SPLITB-3204",
+  "D8-AUTOCAD-SPLITB-3205",
+  "D8-AUTOCAD-SPLITB-3206",
+  "D8-AUTOCAD-SPLITB-3207",
+  "D8-AUTOCAD-SPLITB-3208",
+  "D8-AUTOCAD-SPLITB-3209",
+  "D8-AUTOCAD-SPLITB-3210",
+  "D8-AUTOCAD-SPLITB-3211",
+  "D8-AUTOCAD-SPLITB-3212",
+  "D8-AUTOCAD-SPLITB-3213",
+  "D8-AUTOCAD-SPLITB-3214",
+  "D8-AUTOCAD-SPLITB-3215"
  ]
 }
