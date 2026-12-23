@@ -282,7 +282,7 @@
   }
  },
  {
-  "cases": 51,
+  "cases": 54,
   "clauses": [
    {
     "id": "c1",
@@ -301,7 +301,7 @@
     "text": "function with no argument or with two arguments is refused"
    }
   ],
-  "corpus": "51 table cases in all (setup statements included). Content: symbols passed through function (compared and called through apply, mapcar and vl-sort) and lambda expressions called through apply, mapcar, vl-sort and vl-remove-if, expected values from Python's own arithmetic and sorting",
+  "corpus": "54 table cases in all (setup statements included). Content: symbols passed through function (compared and called through apply, mapcar and vl-sort) and lambda expressions called through apply, mapcar, vl-sort and vl-remove-if, expected values from Python's own arithmetic and sorting",
   "id": "D8-AUTOCAD-LISP-0560",
   "notes": "P2 lispimpl 2026-12-23: table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to symbols and lambda expressions, not to compilation. The unpinned remainder is open as D8-AUTOCAD-SPLITB-3808. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime provides function with one argument: given a symbol it gives the symbol, unevaluated, as quote does, and apply, mapcar and vl-sort call it when it names a built-in function; given a lambda expression it gives a function, which is an atom and not a list, that apply, mapcar, vl-sort, vl-remove-if and vl-remove-if-not call with their arguments and whose parameters and local variables follow the rules of lambda; no argument or more than one is refused.",
