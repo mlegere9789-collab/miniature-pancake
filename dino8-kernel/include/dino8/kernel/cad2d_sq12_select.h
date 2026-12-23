@@ -75,15 +75,32 @@ inline bool ChainTouches(const SelObject& o, const std::vector<P2>& pts, bool cl
   }
   return false;
 }
+// The closed segment a-b lies in the closed polygon: both ends are in it and so is the middle of every piece the boundary cuts the segment into. The cuts are the polygon corners that lie on the
+// segment and the points where an edge crosses it properly, so a segment that leaves through a notch and comes back is not inside even when it only touches corners.
+inline bool SegmentInside(P2 a, P2 b, const std::vector<P2>& poly) {
+  if (!InPoly(a, poly) || !InPoly(b, poly)) return false;
+  const double dx = b.x - a.x, dy = b.y - a.y, l2 = dx * dx + dy * dy;
+  std::vector<double> ts = {0.0, 1.0};
+  const size_t n = poly.size();
+  for (size_t i = 0; i < n; ++i) {
+    const P2 c = poly[i], d = poly[(i + 1) % n];
+    if (l2 > 0 && OnSeg(c, a, b)) ts.push_back(((c.x - a.x) * dx + (c.y - a.y) * dy) / l2);
+    if (SegsCross(a, b, c, d)) {
+      const double d3 = Cr(c, d, a), d4 = Cr(c, d, b);
+      ts.push_back(d3 / (d3 - d4));
+    }
+  }
+  std::sort(ts.begin(), ts.end());
+  for (size_t i = 0; i + 1 < ts.size(); ++i) {
+    const double m = 0.5 * (ts[i] + ts[i + 1]);
+    if (!InPoly({a.x + m * dx, a.y + m * dy}, poly)) return false;
+  }
+  return true;
+}
 inline bool Inside(const SelObject& o, const std::vector<P2>& poly) {
   const size_t n = poly.size();
   if (o.kind == SelObject::Point) return InPoly(o.a, poly);
-  if (o.kind == SelObject::Line) {
-    if (!InPoly(o.a, poly) || !InPoly(o.b, poly)) return false;
-    for (size_t i = 0; i < n; ++i)
-      if (SegsCross(o.a, o.b, poly[i], poly[(i + 1) % n])) return false;
-    return true;
-  }
+  if (o.kind == SelObject::Line) return SegmentInside(o.a, o.b, poly);
   if (!InPoly(o.a, poly)) return false;
   for (size_t i = 0; i < n; ++i)
     if (DistSeg(o.a, poly[i], poly[(i + 1) % n]) < o.r - 1e-12) return false;
