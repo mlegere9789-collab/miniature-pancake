@@ -317,6 +317,8 @@ for label, base, centre, use_axis, ax, bx_, count, fill, hb, bt, rows, rowd, lev
     ("zero fill with several items refused", [3, 1, 0], [1, 1, 0], False, [0, 0, 0], [0, 0, 0], 3, 0, False, 0, 1, 0, 1, 0, True),
     ("zero fill with one item is fine", [3, 1, 0], [1, 1, 0], False, [0, 0, 0], [0, 0, 0], 1, 0, False, 0, 1, 0, 1, 0, True),
     ("rows on the axis have no direction: refused", [1, 1, 5], [1, 1, 0], False, [0, 0, 0], [0, 0, 0], 3, 360, False, 0, 2, 1, 1, 0, True),
+    ("original 5e-12 from the axis still has a direction for rows", [1 + 5e-12, 1, 5], [1, 1, 0], False, [0, 0, 0], [0, 0, 0], 3, 360, False, 0, 2, 1, 1, 0, True),
+    ("original 5e-15 from the axis has no direction for rows: refused", [1 + 5e-15, 1, 5], [1, 1, 0], False, [0, 0, 0], [0, 0, 0], 3, 360, False, 0, 2, 1, 1, 0, True),
     ("one row on the axis is fine", [1, 1, 5], [1, 1, 0], False, [0, 0, 0], [0, 0, 0], 3, 360, False, 0, 1, 1, 1, 0, True),
 ]:
     res = polar3(base, centre, use_axis, ax, bx_, count, fill, hb, bt, rows, rowd, levels, leveld, rotate)
@@ -549,6 +551,8 @@ for label, outer, islands, exact, tol in [
     ("rectangle with a notch: negative bulge", [(0, 0, 0.0), (8, 0, 0.0), (8, 4, -0.5), (0, 4, 0.0)], [], False, 1e-9),
     ("major arc: bulge 2.5 on a short chord", [(0, 0, 2.5), (2, 0, 0.0)], [], False, 1e-9),
     ("annulus: circle r 5 with an off-centre circular hole r 2", [(-5, 0, 1.0), (5, 0, 1.0)], [[(0.0, 0.0, 1.0), (4.0, 0.0, 1.0)]], False, 1e-9),
+    ("small rectangle 0.5 x 0.25: area below one", straight([(0, 0), (0.5, 0), (0.5, 0.25), (0, 0.25)]), [], True, 1e-10),
+    ("small circle of radius 0.3: area below one", [(-0.3, 0, 1.0), (0.3, 0, 1.0)], [], False, 1e-9),
 ]:
     S = region_sums(outer, islands, exact)
     MASS.append((label, [outer] + islands, True, mass_from_sums(S), tol))
@@ -656,6 +660,18 @@ for label, pts, dist, side, gap in [
     ("acute turn, outside, extended", [(0, 0), (10, 0), (0, 5)], 1, -1, 0),
     ("straight continuation through a vertex", [(0, 0), (5, 0), (10, 0)], 2, 1, 0),
     ("a bend of 1e-13 radians is treated as straight", [(0, 0), (10, 0), (20, 1e-12)], 2, 1, 0),
+    ("obtuse left turn, inside offset 1", [(0, 0), (10, 0), (14, 3)], 1, 1, 0),
+    ("acute left turn, inside offset 1", [(0, 0), (10, 0), (2, 6)], 1, 1, 0),
+    ("obtuse left turn, inside offset 2.5", [(0, 0), (10, 0), (14, 3)], 2.5, 1, 0),
+    ("acute left turn, inside offset 2.5", [(0, 0), (10, 0), (2, 6)], 2.5, 1, 0),
+    ("obtuse left turn, inside offset 4", [(0, 0), (10, 0), (14, 3)], 4, 1, 0),
+    ("acute left turn, inside offset 4", [(0, 0), (10, 0), (2, 6)], 4, 1, 0),
+    ("obtuse left turn, inside offset 6", [(0, 0), (10, 0), (14, 3)], 6, 1, 0),
+    ("acute left turn, inside offset 6", [(0, 0), (10, 0), (2, 6)], 6, 1, 0),
+    ("obtuse left turn, inside offset 9", [(0, 0), (10, 0), (14, 3)], 9, 1, 0),
+    ("acute left turn, inside offset 9", [(0, 0), (10, 0), (2, 6)], 9, 1, 0),
+    ("obtuse left turn, inside offset 12", [(0, 0), (10, 0), (14, 3)], 12, 1, 0),
+    ("acute left turn, inside offset 12", [(0, 0), (10, 0), (2, 6)], 12, 1, 0),
     ("a straight continuation followed by a turn keeps the later vertices", [(0, 0), (5, 0), (10, 0), (10, 10)], 2, 1, 0),
     ("a straight continuation followed by an outside turn with a chamfer", [(0, 0), (5, 0), (10, 0), (10, 10)], 2, -1, 2),
     ("inside offset beyond the second leg only (legs 10 and 4, distance 5): refused", [(0, 0), (10, 0), (10, 4)], 5, 1, 0),
@@ -705,6 +721,8 @@ for label, pts, q in [
     ("a zero-length piece", [(0, 0), (0, 0), (4, 0)], (2, 3)),
     ("one point: refused", [(0, 0)], (1, 1)),
     ("equally near the end of the first piece and the start of the second, on opposite sides: the first decides", [(0, 0), (10, 0), (2, 6)], (12, 1)),
+    ("far beyond the end of a 3-4-5 piece: the side comes from its line (cross product -4)", [(0, 0), (8, 6)], (10, 7)),
+    ("beyond the end of a piece away from the origin (cross product -4)", [(2, 2), (10, 8)], (12, 9)),
     ("upward piece away from the origin, query to its left", [(2, 3), (2, 13)], (-1, 8)),
     ("upward piece away from the origin, query to its right", [(2, 3), (2, 13)], (6, 8)),
     ("downward piece away from the origin, query to its left", [(-4, 9), (-4, -1)], (-9, 4)),

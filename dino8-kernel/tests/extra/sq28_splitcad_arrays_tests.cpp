@@ -140,6 +140,47 @@ D8_EXTRA_TEST(Sq28SplitcadPathArrayStationsOnPolylinesArcsAndCircles) {
   const bool closed_360 = arc.Closed();
   arc.sweep_deg = 450;
   sq28::Report("path curve", "sweep 359.9 open, 360 and 450 closed", open_359 && closed_360 && arc.Closed(), "wrong flag");
+  // The point and direction of travel at a distance along the path (degrees): on the L (0,0)-(10,0)-(10,10) distance 0 is (0,0) heading 0, 10 (and up to 1e-12 more) is the corner still heading 0 (the piece that
+  // ends there), 10 + 2e-12 is on the second piece heading 90, 15 is (10,5), 20 is (10,10) and 25 stays at the end; on the closed square of side 8 the distance 28 is (0,4) heading -90 and 40 stays at (0,0);
+  // on the arc about (1,2) of radius 5 from 30 degrees the distance 5 pi / 3 (60 degrees along) is (1,7) heading 180 and the start is (1 + 5 cos 30, 2 + 2.5) heading 120; one point, no point, a radius of 0 or less
+  // give no position.
+  {
+    struct At { double s; double x, y, h; };
+    PathCurve el;
+    el.pts = {{0, 0}, {10, 0}, {10, 10}};
+    const std::vector<At> ats = {{0, 0, 0, 0}, {10, 10, 0, 0}, {10 + 1e-12, 10, 0, 0}, {10 + 2e-12, 10, 2e-12, 90}, {15, 10, 5, 90}, {20, 10, 10, 90}, {25, 10, 10, 90}};
+    for (const At& a : ats) {
+      P2 p;
+      double h = -999;
+      sq28::Report("path at", ("L at " + std::to_string(a.s)).c_str(), el.At(a.s, p, h) && sq28::Near(p.x, a.x, 1e-9) && sq28::Near(p.y, a.y, 1e-9) && sq28::Near(h, a.h, 1e-9), "wrong point or direction");
+    }
+    PathCurve sqr;
+    sqr.pts = {{0, 0}, {8, 0}, {8, 8}, {0, 8}};
+    sqr.closed = true;
+    P2 p;
+    double h = 0;
+    sq28::Report("path at", "closed square at 28", sqr.At(28, p, h) && sq28::Near(p.x, 0) && sq28::Near(p.y, 4) && sq28::Near(h, -90), "wrong");
+    sq28::Report("path at", "closed square at 40 stays at the end", sqr.At(40, p, h) && sq28::Near(p.x, 0) && sq28::Near(p.y, 0) && sq28::Near(h, -90), "wrong");
+    PathCurve ar;
+    ar.arc = true;
+    ar.c = {1, 2};
+    ar.r = 5;
+    ar.a0_deg = 30;
+    ar.sweep_deg = 90;
+    const double pi = 3.14159265358979323846;
+    sq28::Report("path at", "arc at 60 degrees along", ar.At(5 * pi / 3, p, h) && sq28::Near(p.x, 1) && sq28::Near(p.y, 7) && sq28::Near(h, 180), "wrong");
+    sq28::Report("path at", "arc at the start", ar.At(0, p, h) && sq28::Near(p.x, 1 + 5 * std::sqrt(3.0) / 2) && sq28::Near(p.y, 4.5) && sq28::Near(h, 120), "wrong");
+    PathCurve one;
+    one.pts = {{3, 3}};
+    PathCurve none;
+    PathCurve flat;
+    flat.arc = true;
+    flat.r = 0;
+    PathCurve neg;
+    neg.arc = true;
+    neg.r = -2;
+    sq28::Report("path at", "one point, no point, radius 0 and a negative radius give no position", !one.At(0, p, h) && !none.At(0, p, h) && !flat.At(0, p, h) && !neg.At(0, p, h), "a position was given");
+  }
   // clause: D8-AUTOCAD-SPLIT-0027 3
   // An associative path array re-evaluates when its count or its path is edited: along (0,0)-(12,0) five items are at x = 0, 3, 6, 9, 12; three items at 0, 6, 12; the path replaced by (0,0)-(0,8) puts
   // three items at y = 0, 4, 8 (translated only: the array was made without alignment); a count of 0 or a path without length is refused and changes nothing; an independent array refuses every edit.
