@@ -138,10 +138,20 @@ INTERP_CASES = [
 ]
 
 
+PIVOT_CASES = [
+    # found by a deterministic search (random.Random(11)): sets whose collocation matrix makes the banded elimination swap rows
+    ("pivot_quintic_chord_clustered", 5, "chord", [(5, 0.05, 1.17), (5.02, 1.82, 0.95), (5.52, 1.76, 0.19), (8.52, -2.15, 1.08), (8.53, 0.57, 0.79), (13.53, 0.92, 1.23), (13.55, 0.74, 1.66), (13.56, -2.64, 0.38), (13.58, 0.6, 1.56), (16.58, -0.36, 1.68)]),
+    ("pivot_quartic_chord_clustered", 4, "chord", [(0.01, 0.97, 0.91), (3.01, -0.56, 1.1), (3.02, 1.25, 0.63), (3.04, 0.08, 0.06), (3.54, 1.6, 0.8), (6.54, -0.68, 1.92), (6.55, -1.72, 1.85), (6.56, -0.18, 1.96), (11.56, -0.48, 1.13)]),
+    ("pivot_quartic_centripetal_clustered", 4, "centripetal", [(0.01, -1.13, 0.03), (5.01, 1.55, 0.24), (5.03, 1.24, 0.02), (10.03, 1.78, 0.36), (10.53, -1.87, 1.02), (10.55, -0.48, 0.77), (15.55, -0.48, 0.43), (18.55, 2.19, 1.95)]),
+]
+
+
 def emit_interp():
     out = []
     out.append("const InterpCase kInterpCases[] = {")
-    for name, p, mode, pts in INTERP_CASES:
+    for name, p, mode, pts in INTERP_CASES + PIVOT_CASES:
+        if not name.startswith("pivot"):
+            pts = [(x + 3.0, y - 2.0, z + 5.0) for (x, y, z) in pts]  # the first point is not the origin
         t, u, cps = interpolate(pts, p, mode)
         samples = [i / 40.0 for i in range(41)]
         sp = [curve_point(cps, p, u, s) for s in samples]
@@ -316,10 +326,24 @@ def flat_point(kind, s, t):
     return (10.0 * s, 6.0 * t, 0.0)
 
 
+def half_cyl_point(s, t):
+    """half cylinder of radius 2 about z made of two quarter arcs (two spans), z from 0 to 5"""
+    w = 2.0 * s
+    idx = min(int(w), 1)
+    loc = w - idx
+    r = CYL_R
+    quarters = [([(r, 0, 0), (r, r, 0), (0, r, 0)], [1, W45, 1]), ([(0, r, 0), (-r, r, 0), (-r, 0, 0)], [1, W45, 1])]
+    ctrl, wt = quarters[idx]
+    p = rational_bezier_point(ctrl, wt, loc)
+    return (p[0], p[1], 5.0 * t)
+
+
 REPARAM = [
     # name, surface kind (0 bilinear flat, 1 bicubic flat, 2 rational quarter cylinder), direction, shape factor
     ("flat_bilinear_u_k3", 0, 0, 3.0), ("flat_bilinear_v_k_quarter", 0, 1, 0.25), ("flat_bicubic_u_k7_5", 1, 0, 7.5),
     ("flat_bicubic_v_k2", 1, 1, 2.0), ("cylinder_u_k3", 2, 0, 3.0), ("cylinder_u_k0_4", 2, 0, 0.4), ("cylinder_v_k2_5", 2, 1, 2.5),
+    ("flat_four_span_u_k3", 3, 0, 3.0), ("flat_four_span_u_k0_4", 3, 0, 0.4), ("half_cylinder_two_spans_u_k3", 4, 0, 3.0),
+    ("half_cylinder_two_spans_u_k0_3", 4, 0, 0.3), ("flat_four_span_v_k2", 5, 1, 2.0),
 ]
 SAMPLES_S = [0.0, 0.1, 0.25, 0.5, 0.75, 0.9, 1.0]
 SAMPLES_T = [0.2, 0.8]
@@ -333,7 +357,7 @@ def emit_reparam():
             for t in SAMPLES_T:
                 ms = moebius(k, s)
                 a, b = (ms, t) if d == 0 else (t, ms)
-                pts.append(cyl_point(a, b) if kind == 2 else flat_point(kind, a, b))
+                pts.append(cyl_point(a, b) if kind == 2 else half_cyl_point(a, b) if kind == 4 else flat_point(kind, a, b))
         out.append("  {\"%s\", %d, %d, %s, %s,\n   %s}," % (name, kind, d, fmt(k), darr(SAMPLES_S), arr(pts)))
     out.append("};")
     return "\n".join(out)
@@ -452,21 +476,23 @@ def src_grid(name):
         return 5, 4, 2, 3, [(i * 2.0, j * 1.0, math.cos(1.1 * i) + 0.3 * j * j - 0.4 * i * j) for i in range(5) for j in range(4)], (3, 3, 2, 2)
     if name == "lossy_6x6_to_4x4_cubic":
         return 6, 6, 3, 3, [(i * 1.0, j * 1.0, 0.5 * math.sin(1.3 * i) + 0.5 * math.cos(1.7 * j) + 0.1 * i * j) for i in range(6) for j in range(6)], (4, 4, 3, 3)
+    if name == "lossy_6x6_to_2x2_bilinear":
+        return 6, 6, 3, 3, [(i * 1.0, j * 1.0, 0.5 * math.sin(1.3 * i) + 0.5 * math.cos(1.7 * j) + 0.1 * i * j) for i in range(6) for j in range(6)], (2, 2, 1, 1)
     raise KeyError(name)
 
 
-REBUILD_NAMES = ["lossy_7x7_to_5x6", "exact_cubic_4x4_to_6x5", "lossy_5x4_deg23_to_3x3_quadratic", "lossy_6x6_to_4x4_cubic"]
+REBUILD_NAMES = ["lossy_7x7_to_5x6", "exact_cubic_4x4_to_6x5", "lossy_5x4_deg23_to_3x3_quadratic", "lossy_6x6_to_4x4_cubic", "lossy_6x6_to_2x2_bilinear"]
 
 
 def emit_rebuild():
     out = ["const RebuildCase kRebuildCases[] = {"]
     for name in REBUILD_NAMES:
         nu, nv, du, dv, grid, (cu, cv, pu, pv) = src_grid(name)
-        dom_u = (0.0, float(nu - du))
-        dom_v = (0.0, float(nv - dv))
+        dom_u = (1.5, 1.5 + 0.75 * (nu - du))  # the source domain is moved and scaled, so no knot of it is 0 or an integer
+        dom_v = (-2.0, -2.0 + 1.25 * (nv - dv))
         net, ku, kv, dev = rebuild(grid, nu, nv, du, dv, cu, cv, pu, pv, dom_u, dom_v)
-        out.append("  {\"%s\", %d, %d, %d, %d, %s,\n   %d, %d, %d, %d,\n   %s,\n   %s,\n   %s, %s}," % (
-            name, nu, nv, du, dv, arr(grid), cu, cv, pu, pv, arr(net), fmt(dev), darr(ku), darr(kv)))
+        out.append("  {\"%s\", %d, %d, %d, %d, %s, %s, %s, %s, %s,\n   %d, %d, %d, %d,\n   %s,\n   %s,\n   %s, %s}," % (
+            name, nu, nv, du, dv, fmt(dom_u[0]), fmt(dom_u[1]), fmt(dom_v[0]), fmt(dom_v[1]), arr(grid), cu, cv, pu, pv, arr(net), fmt(dev), darr(ku), darr(kv)))
     out.append("};")
     return "\n".join(out)
 
@@ -596,6 +622,7 @@ struct JoinCase {
 struct RebuildCase {
   const char* name;
   int nu, nv, du, dv;
+  double u0, u1, v0, v1;  // the source domain
   std::vector<V3> grid;
   int cu, cv, pu, pv;
   std::vector<V3> net;  // expected control points, u-major

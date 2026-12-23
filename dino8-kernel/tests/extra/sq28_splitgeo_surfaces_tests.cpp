@@ -53,6 +53,38 @@ NurbsSurface FlatPatch(int kind) {
   return NurbsSurface::FromControlGrid(grid, n, n, n - 1, n - 1);
 }
 
+// Four spans of degree 3 along one direction (control abscissae at the Greville points of the knots 0,0,0,0,1,2,3,4,4,4,4, so the
+// coordinate along that direction is linear in the parameter), degree 1 across.
+NurbsSurface FourSpanFlat(bool along_v) {
+  const double greville[7] = {0.0, 1.0 / 3.0, 1.0, 2.0, 3.0, 11.0 / 3.0, 4.0};
+  std::vector<Point3d> grid;
+  if (!along_v) {
+    for (int i = 0; i < 7; ++i)
+      for (int j = 0; j < 2; ++j) grid.push_back(Point3d(10.0 * greville[i] / 4.0, 6.0 * j, 0.0));
+    return NurbsSurface::FromControlGrid(grid, 7, 2, 3, 1);
+  }
+  for (int i = 0; i < 2; ++i)
+    for (int j = 0; j < 7; ++j) grid.push_back(Point3d(10.0 * i, 6.0 * greville[j] / 4.0, 0.0));
+  return NurbsSurface::FromControlGrid(grid, 2, 7, 1, 3);
+}
+
+// Half cylinder of radius 2 about the z axis from two rational quarter arcs (two spans of degree 2 along u), z from 0 to 5 along v.
+NurbsSurface HalfCylinder() {
+  ON_NurbsSurface ns;
+  ns.Create(3, true, 3, 2, 5, 2);
+  const double kn[6] = {0, 0, 1, 1, 2, 2};
+  for (int i = 0; i < 6; ++i) ns.SetKnot(0, i, kn[i]);
+  ns.SetKnot(1, 0, 0.0);
+  ns.SetKnot(1, 1, 1.0);
+  const double r = 2.0, h = std::sqrt(0.5);
+  const double x[5] = {r, r, 0.0, -r, -r}, y[5] = {0.0, r, r, r, 0.0}, w[5] = {1.0, h, 1.0, h, 1.0};
+  for (int i = 0; i < 5; ++i)
+    for (int j = 0; j < 2; ++j) ns.SetCV(i, j, ON_4dPoint(w[i] * x[i], w[i] * y[i], w[i] * 5.0 * j, w[i]));
+  NurbsSurface s;
+  s.raw() = ns;
+  return s;
+}
+
 Point3d At(const NurbsSurface& s, double fu, double fv) {
   const auto du = s.Domain(0), dv = s.Domain(1);
   return s.PointAt(du.min + fu * (du.max - du.min), dv.min + fv * (dv.max - dv.min));
@@ -66,7 +98,7 @@ Point3d At(const NurbsSurface& s, double fu, double fv) {
 D8_EXTRA_TEST(Sq28SplitGeoSurfaceReparameterizeRationalFollowsTheClosedFormMoebiusMapInEitherDirection) {
   for (const auto& c : sq28geo::kReparamCases) {
     const std::string tag = std::string(c.name) + ": ";
-    const NurbsSurface src = c.kind == 2 ? QuarterCylinder() : FlatPatch(c.kind);
+    const NurbsSurface src = c.kind == 2 ? QuarterCylinder() : c.kind == 3 ? FourSpanFlat(false) : c.kind == 4 ? HalfCylinder() : c.kind == 5 ? FourSpanFlat(true) : FlatPatch(c.kind);
     NurbsSurface out;
     const Result res = src.ReparameterizeRational(c.direction, c.k, out);
     d8test::Check(res == Result::Ok, (tag + "reparameterisation succeeds").c_str());
@@ -77,15 +109,31 @@ D8_EXTRA_TEST(Sq28SplitGeoSurfaceReparameterizeRationalFollowsTheClosedFormMoebi
       for (const double t : {0.2, 0.8}) {
         const Point3d p = c.direction == 0 ? At(out, s, t) : At(out, t, s);
         worst = std::max(worst, p.DistanceTo(P3(c.points[idx++])));
-        if (c.kind == 2) radius = std::max(radius, std::fabs(std::hypot(p.x, p.y) - 2.0));
+        if (c.kind == 2 || c.kind == 4) radius = std::max(radius, std::fabs(std::hypot(p.x, p.y) - 2.0));
       }
     d8test::Check(worst < 1e-9, Msg(tag + "every sample is the oracle's point", worst).c_str());
-    if (c.kind == 2) d8test::Check(radius < 1e-9, Msg(tag + "the geometry is still the cylinder of radius 2", radius).c_str());
+    if (c.kind == 2 || c.kind == 4) d8test::Check(radius < 1e-9, Msg(tag + "the geometry is still the cylinder of radius 2", radius).c_str());
     const int other = 1 - c.direction;
     bool same = out.raw().Degree(other) == src.raw().Degree(other) && out.raw().CVCount(other) == src.raw().CVCount(other) && out.raw().KnotCount(other) == src.raw().KnotCount(other);
     for (int i = 0; same && i < src.raw().KnotCount(other); ++i) same = src.raw().Knot(other, i) == out.raw().Knot(other, i);
     d8test::Check(same, (tag + "the other direction is untouched").c_str());
     d8test::Check(out.raw().IsRational(), (tag + "a factor other than 1 makes the surface rational").c_str());
+  }
+  {
+    // a periodic surface (a closed tube in u) is refused and `out` is left alone
+    ON_NurbsSurface ns;
+    ns.Create(3, false, 3, 2, 6, 2);
+    ns.MakePeriodicUniformKnotVector(0, 1.0);
+    ns.SetKnot(1, 0, 0.0);
+    ns.SetKnot(1, 1, 1.0);
+    for (int i = 0; i < 6; ++i)
+      for (int j = 0; j < 2; ++j) ns.SetCV(i, j, ON_3dPoint(2.0 * std::cos((i % 4) * 1.5707963267948966), 2.0 * std::sin((i % 4) * 1.5707963267948966), double(j)));
+    NurbsSurface tube;
+    tube.raw() = ns;
+    d8test::Check(tube.raw().IsPeriodic(0), "the fixture is periodic in u");
+    NurbsSurface kept = FlatPatch(0);
+    d8test::Check(tube.ReparameterizeRational(0, 2.0, kept) == Result::Failed, "a periodic direction is refused");
+    d8test::Check(kept.raw().CVCount(0) == 2, "a refusal leaves the output untouched");
   }
   const NurbsSurface flat = FlatPatch(1);
   NurbsSurface out;
@@ -190,7 +238,9 @@ D8_EXTRA_TEST(Sq28SplitGeoRebuildSurfaceGivesTheRequestedNetAndTheLeastSquaresFi
     const std::string tag = std::string(c.name) + ": ";
     std::vector<Point3d> grid;
     for (const auto& g : c.grid) grid.push_back(P3(g));
-    const NurbsSurface src = NurbsSurface::FromControlGrid(grid, c.nu, c.nv, c.du, c.dv);
+    NurbsSurface src = NurbsSurface::FromControlGrid(grid, c.nu, c.nv, c.du, c.dv);
+    src.raw().SetDomain(0, c.u0, c.u1);
+    src.raw().SetDomain(1, c.v0, c.v1);
     NurbsSurface out;
     double dev = -1.0;
     const bool ok = src.Rebuild(c.cu, c.cv, c.pu, c.pv, out, &dev) == Result::Ok;
@@ -198,6 +248,7 @@ D8_EXTRA_TEST(Sq28SplitGeoRebuildSurfaceGivesTheRequestedNetAndTheLeastSquaresFi
     if (!ok) continue;
     const ON_NurbsSurface& r = out.raw();
     d8test::Check(r.Degree(0) == c.pu && r.Degree(1) == c.pv && r.CVCount(0) == c.cu && r.CVCount(1) == c.cv && !r.IsRational(), (tag + "requested degrees and counts, non-rational").c_str());
+    d8test::Check(std::fabs(src.Domain(0).min - c.u0) < 1e-12 && std::fabs(src.Domain(1).max - c.v1) < 1e-12, (tag + "the fixture has the moved source domain").c_str());
     d8test::Check(std::fabs(out.Domain(0).min - src.Domain(0).min) < 1e-12 && std::fabs(out.Domain(0).max - src.Domain(0).max) < 1e-12 &&
                       std::fabs(out.Domain(1).min - src.Domain(1).min) < 1e-12 && std::fabs(out.Domain(1).max - src.Domain(1).max) < 1e-12,
                   (tag + "both domains are kept").c_str());
