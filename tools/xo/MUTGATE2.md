@@ -134,7 +134,7 @@ Rows whose tests dominate the cost cannot reach 10x with any mutation tool: D8-R
 
 ## Fallback counts and what cannot be expressed
 
-Across the nine rows above (460 mutants) 448 took the schemata path, 11 were mutants that do not compile on their own (settled by a
+Across the nine rows above (446 mutants) 434 took the schemata path, 11 were mutants that do not compile on their own (settled by a
 front-end-only compile of the plain mutated file, `path: "syntax"`), and 1 needed a real rebuild.  Self-test (252 mutants of a
 small program, all twelve operator classes): 248 schemata, every one producing exactly the output and exit status of its plain
 rebuild; 4 fallbacks.  Not expressible as a schema, so always a rebuild: sites at namespace/class scope, lines with `constexpr`-like
