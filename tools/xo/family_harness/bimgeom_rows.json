@@ -170,12 +170,16 @@
    {
     "id": "c2",
     "text": "the rooms found do not depend on the order or direction of the line work"
+   },
+   {
+    "id": "c3",
+    "text": "the plain region finder with its default tolerance finds the same room areas"
    }
   ],
-  "corpus": "Nine cell-grid plans (cell side 1, 1.5 or 2; every side is its own segment, so all segments end on each other's end points) and one plan with a 5e-7 gap in a divider; expected room areas by breadth-first connected components of the cells over open sides.",
+  "corpus": "Nine cell-grid plans (cell side 1, 1.5 or 2; every side is its own segment, so all segments end on each other's end points) one plan with a 5e-7 gap in a divider, a T of dividers and two tiny loops; expected room areas by breadth-first connected components of the cells over open sides.",
   "id": "D8-REVIT-SPLIT-0018",
-  "notes": "P1 splitbim 2026-12-23: table-driven family test (tests/extra/sq28_bimgeom_tests.cpp, data from tools/xo/family_harness/gen_bim_geom.py); statement narrowed to the cases the table pins; drawing a separation line as an element, its display and curved separators stay outside the claim. Splitting of crossing or T-meeting line work (the noding of BoundedRegions) is not claimed, and the noding tolerance is pinned only by a 5e-7 gap staying open.",
-  "statement": "For line work given as segments that already end on each other's end points, dividing a plan with separation lines that are closed at both ends splits it into the rooms of its connected cells, and a gap in a separation line keeps the neighbouring rooms joined, for a 6 x 4 plan with two dividers, with and without a gap, an L shaped plan, a 4 x 4 grid of 16 rooms, a 3 x 3 grid with three openings, a T of dividers, and closets flush with one or two walls (not nested, so no hole), whatever the order and direction of the lines; a gap of 5e-7 between two collinear separation segments does not close the plan.",
+  "notes": "P1 splitbim 2026-12-23: table-driven family test (tests/extra/sq28_bimgeom_tests.cpp, data from tools/xo/family_harness/gen_bim_geom.py); statement narrowed to the cases the table pins; drawing a separation line as an element, its display and curved separators stay outside the claim. Splitting of crossing or T-meeting line work (the noding of BoundedRegions) is not claimed, and the noding tolerance is pinned only by a 5e-7 gap staying open, and the smallest region by the 9.5e-9 and 1.05e-8 loops.",
+  "statement": "For line work given as segments that already end on each other's end points, dividing a plan with separation lines that are closed at both ends splits it into the rooms of its connected cells, and a gap in a separation line keeps the neighbouring rooms joined, for a 6 x 4 plan with two dividers, with and without a gap, an L shaped plan, a 4 x 4 grid of 16 rooms, a 3 x 3 grid with three openings, a T of dividers, and closets flush with one or two walls (not nested, so no hole), whatever the order and direction of the lines; a gap of 5e-7 between two collinear separation segments does not close the plan; a closed loop enclosing less than about 1e-8 m2 is not a region (9.5e-9 is dropped, 1.05e-8 is kept); the plain region finder with its default tolerance gives the same rooms.",
   "test": "extra::Sq28BimGeomRoomSeparationGrids",
   "tolerance": {
    "class": "NUMERIC",

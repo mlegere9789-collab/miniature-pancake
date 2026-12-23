@@ -499,6 +499,12 @@ def build():
     for label, cs, cells, closed in g:
         segs, faces = grid_case(cells, closed, cs)
         D["rooms_sep"].append((label, segs, faces))
+    tee = [((0.0, 0.0), (3.0, 0.0)), ((3.0, 0.0), (6.0, 0.0)), ((6.0, 0.0), (6.0, 4.0)), ((6.0, 4.0), (3.0, 4.0)), ((3.0, 4.0), (0.0, 4.0)), ((0.0, 4.0), (0.0, 2.0)), ((0.0, 2.0), (0.0, 0.0)),
+           ((0.0, 2.0), (3.0, 2.0)), ((3.0, 0.0), (3.0, 2.0)), ((3.0, 4.0), (3.0, 2.0))]
+    D["rooms_sep"].append(("6 x 4 plan, a T of dividers meeting at (3, 2) as the last node listed: rooms 6, 6 and 12", tee, [(6.0, 6.0, 0), (6.0, 6.0, 0), (12.0, 12.0, 0)]))
+    tiny = [((0.0, 0.0), (1e-4, 0.0)), ((1e-4, 0.0), (1e-4, 9.5e-5)), ((1e-4, 9.5e-5), (0.0, 9.5e-5)), ((0.0, 9.5e-5), (0.0, 0.0)),
+            ((5.0, 5.0), (5.0001, 5.0)), ((5.0001, 5.0), (5.0001, 5.000105)), ((5.0001, 5.000105), (5.0, 5.000105)), ((5.0, 5.000105), (5.0, 5.0))]
+    D["rooms_sep"].append(("two tiny closed loops of 9.5e-9 and 1.05e-8: only the larger is a region", tiny, [(abs(shoelace([(5.0, 5.0), (5.0001, 5.0), (5.0001, 5.000105), (5.0, 5.000105)])),) * 2 + (0,)]))
     D["rooms_sep"].append(("4 x 2 box, partition with a 5e-7 gap between its two collinear segments: one room of 8", gap_segs, [(8.0, 8.0, 0)]))
 
     # ---- rooms: nested loops ---------------------------------------------------------------------------------------------
@@ -736,10 +742,11 @@ def rows_def(D):
     r.append(dict(
         id="D8-REVIT-SPLIT-0018", test="Sq28BimGeomRoomSeparationGrids",
         calls=[("c1", "the rooms found in a plan divided by separation lines have the areas of the connected cells", "CheckRegions(fambg::kRoomsSep, false)"),
-               ("c2", "the rooms found do not depend on the order or direction of the line work", "CheckRegions(fambg::kRoomsSep, true)")],
-        statement="For line work given as segments that already end on each other's end points, dividing a plan with separation lines that are closed at both ends splits it into the rooms of its connected cells, and a gap in a separation line keeps the neighbouring rooms joined, for a 6 x 4 plan with two dividers, with and without a gap, an L shaped plan, a 4 x 4 grid of 16 rooms, a 3 x 3 grid with three openings, a T of dividers, and closets flush with one or two walls (not nested, so no hole), whatever the order and direction of the lines; a gap of 5e-7 between two collinear separation segments does not close the plan.",
-        corpus="Nine cell-grid plans (cell side 1, 1.5 or 2; every side is its own segment, so all segments end on each other's end points) and one plan with a 5e-7 gap in a divider; expected room areas by breadth-first connected components of the cells over open sides.",
-        note="drawing a separation line as an element, its display and curved separators stay outside the claim. Splitting of crossing or T-meeting line work (the noding of BoundedRegions) is not claimed, and the noding tolerance is pinned only by a 5e-7 gap staying open."))
+               ("c2", "the rooms found do not depend on the order or direction of the line work", "CheckRegions(fambg::kRoomsSep, true)"),
+               ("c3", "the plain region finder with its default tolerance finds the same room areas", "CheckPlainRegions(fambg::kRoomsSep)")],
+        statement="For line work given as segments that already end on each other's end points, dividing a plan with separation lines that are closed at both ends splits it into the rooms of its connected cells, and a gap in a separation line keeps the neighbouring rooms joined, for a 6 x 4 plan with two dividers, with and without a gap, an L shaped plan, a 4 x 4 grid of 16 rooms, a 3 x 3 grid with three openings, a T of dividers, and closets flush with one or two walls (not nested, so no hole), whatever the order and direction of the lines; a gap of 5e-7 between two collinear separation segments does not close the plan; a closed loop enclosing less than about 1e-8 m2 is not a region (9.5e-9 is dropped, 1.05e-8 is kept); the plain region finder with its default tolerance gives the same rooms.",
+        corpus="Nine cell-grid plans (cell side 1, 1.5 or 2; every side is its own segment, so all segments end on each other's end points) one plan with a 5e-7 gap in a divider, a T of dividers and two tiny loops; expected room areas by breadth-first connected components of the cells over open sides.",
+        note="drawing a separation line as an element, its display and curved separators stay outside the claim. Splitting of crossing or T-meeting line work (the noding of BoundedRegions) is not claimed, and the noding tolerance is pinned only by a 5e-7 gap staying open, and the smallest region by the 9.5e-9 and 1.05e-8 loops."))
     r.append(dict(
         id="D8-REVIT-SPLIT-0031", test="Sq28BimGeomRoomNestedLoops",
         calls=[("c1", "each closed loop inside a region is its own room and is removed from the net area of the region around it, with the holes counted", "CheckRegions(fambg::kRoomsNest, false)"),

@@ -180,6 +180,14 @@ inline void CheckRegions(const char* row, const std::vector<RoomCase>& cases, bo
     }
   }
 }
+inline void CheckPlainRegions(const char* row, const std::vector<RoomCase>& cases) {
+  for (const RoomCase& c : cases) {
+    std::vector<b3::Region> got = b3::BoundedRegions(ToSegs(c.segs, false));
+    std::sort(got.begin(), got.end(), [](const b3::Region& a, const b3::Region& b) { return std::round(a.area * 1e6) < std::round(b.area * 1e6); });
+    famh::CheckNumber(row, c.label, "number of plain regions", static_cast<double>(got.size()), static_cast<double>(c.faces.size()), 0.0);
+    for (std::size_t i = 0; i < got.size() && i < c.faces.size(); ++i) famh::CheckNumber(row, c.label, "plain region area " + std::to_string(i), got[i].area, c.faces[i].gross, c.tol);
+  }
+}
 inline void CheckRegionNetSum(const char* row, const std::vector<RoomCase>& cases) {
   for (const RoomCase& c : cases) {
     double sum = 0;
