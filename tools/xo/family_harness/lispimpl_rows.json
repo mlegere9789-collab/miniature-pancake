@@ -1,6 +1,6 @@
 [
  {
-  "cases": 385,
+  "cases": 444,
   "clauses": [
    {
     "id": "c1",
@@ -12,7 +12,7 @@
    },
    {
     "id": "c3",
-    "text": "surveyor's bearings name the quadrant and the angle from north or south, with single letters at the four cardinal directions"
+    "text": "surveyor's bearings name the quadrant and the angle from north or south, with single letters at the four cardinal directions and within 1e-9 degree of them (not at 5e-9 degree)"
    },
    {
     "id": "c4",
@@ -35,10 +35,10 @@
     "text": "modes outside 0 to 4, precisions outside 0 to 8, and non-numeric or missing arguments are refused"
    }
   ],
-  "corpus": "385 table cases in all (setup statements included). Content: 14 angles in five notations at several precisions, negative and over-turn angles, angles that round up to a full turn, defaults from AUNITS, AUPREC and UNITMODE, and refused modes, precisions and arguments, each text written by a Python printer working from degrees (floor-based rounding)",
+  "corpus": "444 table cases in all (setup statements included). Content: 14 angles in five notations at several precisions, negative and over-turn angles, angles that round up to a full turn, defaults from AUNITS, AUPREC and UNITMODE, and refused modes, precisions and arguments, each text written by a Python printer working from degrees (floor-based rounding)",
   "id": "D8-AUTOCAD-LISP-0113",
   "notes": "P2 lispimpl 2026-12-23: table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to the notations, precisions and defaults the table pins. The unpinned remainder is open as D8-AUTOCAD-SPLITB-3802. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
-  "statement": "The AutoLISP runtime writes an angle given in radians as text with angtos: in decimal degrees, degrees-minutes-seconds (precisions 0, 2, 4, 5 and 6), grads with the suffix g, radians with the suffix r and surveyor's bearings (N 45d E, with the four cardinal letters at multiples of a quarter turn), at a precision of 0 to 8 digits; the mode and the precision default to the system variables AUNITS and AUPREC; a negative angle or one above a full turn is written as the equal angle from 0 up to a full turn, and one that rounds up to a full turn is written as 0; UNITMODE 1 closes the spaces of a surveyor's bearing.",
+  "statement": "The AutoLISP runtime writes an angle given in radians as text with angtos: in decimal degrees, degrees-minutes-seconds (precisions 0, 2, 4, 5 and 6), grads with the suffix g, radians with the suffix r and surveyor's bearings (N 45d E, with the four cardinal letters at multiples of a quarter turn and within 1e-9 degree of one), at a precision of 0 to 8 digits; the mode and the precision default to the system variables AUNITS and AUPREC; a negative angle or one above a full turn is written as the equal angle from 0 up to a full turn, and one that rounds up to a full turn is written as 0; UNITMODE 1 closes the spaces of a surveyor's bearing.",
   "test": "extra::FamLispImplRow0113",
   "tolerance": {
    "class": "EXACT",
@@ -46,7 +46,7 @@
   }
  },
  {
-  "cases": 304,
+  "cases": 353,
   "clauses": [
    {
     "id": "c1",
@@ -66,7 +66,7 @@
    },
    {
     "id": "c5",
-    "text": "the text written by angtos in each notation is read back to the angle that text names"
+    "text": "text in the forms angtos writes, in each notation and at several precisions, is read as the angle that text names"
    },
    {
     "id": "c6",
@@ -74,13 +74,17 @@
    },
    {
     "id": "c7",
-    "text": "modes outside 0 to 4 and non-string or missing arguments are refused"
+    "text": "modes outside 0 to 4, modes that are not whole numbers, and non-string or missing arguments are refused"
+   },
+   {
+    "id": "c8",
+    "text": "a leading sign is read and an angle below 0 or above a full turn is brought into the range 0 up to a full turn"
    }
   ],
-  "corpus": "304 table cases in all (setup statements included). Content: angle text in all five notations (plain and with each form of suffix and mark), malformed text of each notation, the defaults from AUNITS, and the text written by angtos read back, expected values from Python's own parsing of the digits (float and splitting on the d ' \" marks)",
+  "corpus": "353 table cases in all (setup statements included). Content: angle text in all five notations (plain and with each form of suffix and mark), malformed text of each notation, the defaults from AUNITS, and printed angle text of each notation at several precisions, expected values from Python's own parsing of the digits (float and splitting on the d ' \" marks)",
   "id": "D8-AUTOCAD-LISP-0112",
-  "notes": "P2 lispimpl 2026-12-23: table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to the notations listed and to unsigned angle text below a full turn. The unpinned remainder is open as D8-AUTOCAD-SPLITB-3801. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
-  "statement": "The AutoLISP runtime reads angle text with angtof in the notation named by its mode (0 decimal degrees, 1 degrees-minutes-seconds, 2 grads with the suffix g, 3 radians with the suffix r, 4 surveyor's bearings) and gives the angle in radians, gives nil for text that is not an angle of that notation, takes the mode from AUNITS when none is given, and returns for the text written by angtos the angle that text names.",
+  "notes": "P2 lispimpl 2026-12-23: table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to the notations listed. The unpinned remainder is open as D8-AUTOCAD-SPLITB-3801. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
+  "statement": "The AutoLISP runtime reads angle text with angtof in the notation named by its mode (0 decimal degrees, 1 degrees-minutes-seconds, 2 grads with the suffix g, 3 radians with the suffix r, 4 surveyor's bearings, written with capital or small letters) and gives the angle in radians, reading a leading + or - sign and bringing an angle below 0 or above a full turn into the range 0 up to a full turn, gives nil for text that is not an angle of that notation, takes the mode from AUNITS when none is given, and reads the text in the forms angtos writes.",
   "test": "extra::FamLispImplRow0112",
   "tolerance": {
    "class": "TOLERANCE",
@@ -88,7 +92,7 @@
   }
  },
  {
-  "cases": 192,
+  "cases": 276,
   "clauses": [
    {
     "id": "c1",
@@ -108,7 +112,7 @@
    },
    {
     "id": "c5",
-    "text": "the text written by rtos in each notation is read back to the length that text names"
+    "text": "text in the forms rtos writes, in each notation and at several precisions, is read as the length that text names"
    },
    {
     "id": "c6",
@@ -119,10 +123,10 @@
     "text": "modes outside 1 to 5 and non-string or missing arguments are refused"
    }
   ],
-  "corpus": "192 table cases in all (setup statements included). Content: length text in the five notations (scientific and decimal read with Python's float, the feet-and-inches and fractional texts split on the marks ' - \" and /), malformed text, the LUNITS default and rtos text read back",
+  "corpus": "276 table cases in all (setup statements included). Content: length text in the five notations (scientific and decimal read with Python's float, the feet-and-inches and fractional texts split on the marks ' - \" and /), malformed text, the LUNITS default, and printed length text of each notation at several precisions",
   "id": "D8-AUTOCAD-LISP-0152",
   "notes": "P2 lispimpl 2026-12-23: table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to the notations listed and to unsigned feet-and-inch and fraction text. The unpinned remainder is open as D8-AUTOCAD-SPLITB-3803. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
-  "statement": "The AutoLISP runtime reads length text with distof in the notation named by its mode (1 scientific, 2 decimal, 3 engineering, 4 architectural, 5 fractional; modes 3 and 4 read each other's text) and gives the length (in inches for the notations with feet and inches), gives nil for text that is not a length of that notation, takes the mode from LUNITS when none is given, and returns for the text written by rtos the length that text names.",
+  "statement": "The AutoLISP runtime reads length text with distof in the notation named by its mode (1 scientific, 2 decimal, 3 engineering, 4 architectural, 5 fractional; modes 3 and 4 read each other's text) and gives the length (in inches for the notations with feet and inches), reading text with spaces around it, a leading + or - sign and any number of digits in a fraction, gives nil for text that is not a length of that notation, takes the mode from LUNITS when none is given, and reads the text in the forms rtos writes.",
   "test": "extra::FamLispImplRow0152",
   "tolerance": {
    "class": "TOLERANCE",

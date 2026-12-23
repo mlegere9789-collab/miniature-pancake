@@ -2,7 +2,7 @@
  {
   "id": "D8-AUTOCAD-SPLITB-3801",
   "parent": "D8-AUTOCAD-LISP-0112",
-  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0112 that its test does not cover: angle text with a sign or more than a full turn, bearings written with lower-case letters or without spaces, an angle given with a precision above the displayed units, angtof under system-variable settings other than AUNITS, and the cases where the vendor accepts text that this table treats as malformed."
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0112 that its test does not cover: angle text with an exponent, with spaces inside a number or with a suffix of another notation, a bearing with the minutes or seconds marks left out, angtof under system-variable settings other than AUNITS, and the cases where the vendor accepts text that this table treats as malformed."
  },
  {
   "id": "D8-AUTOCAD-SPLITB-3802",
@@ -12,7 +12,7 @@
  {
   "id": "D8-AUTOCAD-SPLITB-3803",
   "parent": "D8-AUTOCAD-LISP-0152",
-  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0152 that its test does not cover: text with a sign or a space inside the number, a precision larger than 15 digits, text in the engineering and architectural notations with feet only or inches only, distof under a LUNITS setting that is a fractional notation with an odd denominator, and non-ASCII text."
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0152 that its test does not cover: text with a space or a sign inside a number, an exponent in the feet-and-inches notations, text with a fraction whose denominator is not a whole number, distof under LUNITS settings other than the five tested values, and non-ASCII text."
  },
  {
   "id": "D8-AUTOCAD-SPLITB-3804",

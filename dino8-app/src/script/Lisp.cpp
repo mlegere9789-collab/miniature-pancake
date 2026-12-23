@@ -1006,10 +1006,11 @@ bool ParsePlain(const std::string& s, bool allow_exp, double& out) {
   out = std::strtod(s.c_str(), &end);
   return end && *end == 0;
 }
-bool ParseWholeDigits(const std::string& s, long long& out) {
-  if (s.empty() || s.size() > 15) return false;
+// A whole number written with digits only (any number of digits).
+bool ParseWholeDigits(const std::string& s, double& out) {
+  if (s.empty()) return false;
   for (char c : s) if (!std::isdigit(static_cast<unsigned char>(c))) return false;
-  out = std::atoll(s.c_str());
+  out = std::strtod(s.c_str(), nullptr);
   return true;
 }
 // "17", "17.5", "1/2", "17 1/2" (the inches or the units part, no sign).
@@ -1020,9 +1021,9 @@ bool ParseMixed(const std::string& in_s, bool allow_decimal, double& out) {
   auto frac = [](const std::string& t, double& v) {
     const size_t sl = t.find('/');
     if (sl == std::string::npos) return false;
-    long long n, d;
+    double n, d;
     if (!ParseWholeDigits(t.substr(0, sl), n) || !ParseWholeDigits(t.substr(sl + 1), d) || d == 0) return false;
-    v = static_cast<double>(n) / static_cast<double>(d);
+    v = n / d;
     return true;
   };
   if (sp == std::string::npos) {
@@ -1030,10 +1031,9 @@ bool ParseMixed(const std::string& in_s, bool allow_decimal, double& out) {
     if (s.find_first_of("+-") != std::string::npos) return false;
     return allow_decimal && ParsePlain(s, false, out);
   }
-  long long w;
-  double f;
+  double w, f;
   if (!ParseWholeDigits(s.substr(0, sp), w) || !frac(Trim(s.substr(sp + 1)), f)) return false;
-  out = static_cast<double>(w) + f;
+  out = w + f;
   return true;
 }
 // mode 1..5 as rtos writes them (3 and 4 are interchangeable); false: not in that format.

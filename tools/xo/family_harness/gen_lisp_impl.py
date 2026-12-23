@@ -34,16 +34,16 @@ PREFIX = G.PREFIX
 SPLIT_BASE = 3801
 NOTE = "P2 lispimpl 2026-12-23"
 
-lisp_str = G.lisp_str
+lisp_str = lambda text: G.lisp_str(text).replace("\t", "\\t")   # a tab is written as the escape \t in the Lisp source
 real_text = G.real_text
 dec = G.dec
 sci = G.sci
 
 # What each narrowed row leaves unpinned, in our own words: one open remainder row per narrowed row (id D8-AUTOCAD-SPLITB-38nn).
 REMAINDERS = [
-    ("0112", "angle text with a sign or more than a full turn, bearings written with lower-case letters or without spaces, an angle given with a precision above the displayed units, angtof under system-variable settings other than AUNITS, and the cases where the vendor accepts text that this table treats as malformed"),
+    ("0112", "angle text with an exponent, with spaces inside a number or with a suffix of another notation, a bearing with the minutes or seconds marks left out, angtof under system-variable settings other than AUNITS, and the cases where the vendor accepts text that this table treats as malformed"),
     ("0113", "angtos precisions of 1 and 3 and above 6 for degrees-minutes-seconds, radians written to more than 8 digits, surveyor's bearings that round to a full quadrant, non-finite angles, and the drawing-setting variables other than AUNITS, AUPREC and UNITMODE"),
-    ("0152", "text with a sign or a space inside the number, a precision larger than 15 digits, text in the engineering and architectural notations with feet only or inches only, distof under a LUNITS setting that is a fractional notation with an odd denominator, and non-ASCII text"),
+    ("0152", "text with a space or a sign inside a number, an exponent in the feet-and-inches notations, text with a fraction whose denominator is not a whole number, distof under LUNITS settings other than the five tested values, and non-ASCII text"),
     ("0141", "the unit-definition file and every unit of it beyond the lengths, masses, times, areas, volumes, temperatures and angles tested, units named in upper case or with the prefixes sq and cu, compound units that mix a temperature with another unit, and point lists with a non-numeric member"),
     ("0539", "an empty pattern, patterns of the regular-expression dialect beyond the tested subset, a search of non-ASCII text for letters of another case, and the position returned for a match that starts inside a combined character"),
     ("0540", "placeholders above %9, %0, a percent sign that is not followed by a digit, a placeholder without an argument, arguments that are lists or symbols, and the formatting of reals when LUNITS or LUPREC are out of range"),
@@ -96,6 +96,9 @@ class B2(G.Builder):
 
     def F(self, name, content):
         self.add("F", name, content)
+
+    def H(self, on):
+        self.add("H", "(the host's system-variable reader)", "1" if on else "0")
 
 
 def row(R, rid, test, statement, corpus, tol_class, tol_text, clauses, notes):
@@ -169,7 +172,7 @@ def parse_ang_text(text, mode):
         return math.degrees(float(text[:-1]))
     if mode == 1:
         return dms_deg(text)
-    t = text.replace(" ", "")
+    t = text.replace(" ", "").upper()
     base = {"E": 0.0, "N": 90.0, "W": 180.0, "S": 270.0}
     if t in base:
         return base[t]
@@ -181,11 +184,36 @@ def parse_ang_text(text, mode):
 
 
 def dms_deg(text):
-    m = re.fullmatch(r"(\d+)d(?:(\d+)'(?:([0-9.]+)\")?)?", text)
+    m = re.fullmatch(r"([0-9.]+)(?:d(?:([0-9.]+)'(?:([0-9.]+)\")?)?)?", text, re.I)
     d = float(m.group(1))
     mi = float(m.group(2)) if m.group(2) else 0.0
     s = float(m.group(3)) if m.group(3) else 0.0
     return d + mi / 60.0 + s / 3600.0
+
+
+def length_inches(text):
+    """inches of a length written in engineering, architectural or fractional notation (own parser, no call into the repository)."""
+    t = text.strip()
+    sign = 1.0
+    if t[:1] in ("+", "-"):
+        sign = -1.0 if t[0] == "-" else 1.0
+        t = t[1:].strip()
+    feet = 0.0
+    if "'" in t:
+        f, t = t.split("'", 1)
+        feet = float(f)
+        t = t.strip()
+        if t.startswith("-"):
+            t = t[1:].strip()
+    t = t.rstrip('"').strip()
+    inch = 0.0
+    for part in t.split():
+        if "/" in part:
+            n, d = part.split("/")
+            inch += int(n) / int(d)
+        else:
+            inch += float(part)
+    return sign * (12 * feet + inch)
 
 
 def r12(x, scale=1.0):
@@ -207,12 +235,12 @@ def build():
 def build_conversions(R):
     # ------------------------------------------------------------ 0113 angtos
     b = row(R, "0113", "FamLispImplRow0113",
-            "The AutoLISP runtime writes an angle given in radians as text with angtos: in decimal degrees, degrees-minutes-seconds (precisions 0, 2, 4, 5 and 6), grads with the suffix g, radians with the suffix r and surveyor's bearings (N 45d E, with the four cardinal letters at multiples of a quarter turn), at a precision of 0 to 8 digits; the mode and the precision default to the system variables AUNITS and AUPREC; a negative angle or one above a full turn is written as the equal angle from 0 up to a full turn, and one that rounds up to a full turn is written as 0; UNITMODE 1 closes the spaces of a surveyor's bearing.",
+            "The AutoLISP runtime writes an angle given in radians as text with angtos: in decimal degrees, degrees-minutes-seconds (precisions 0, 2, 4, 5 and 6), grads with the suffix g, radians with the suffix r and surveyor's bearings (N 45d E, with the four cardinal letters at multiples of a quarter turn and within 1e-9 degree of one), at a precision of 0 to 8 digits; the mode and the precision default to the system variables AUNITS and AUPREC; a negative angle or one above a full turn is written as the equal angle from 0 up to a full turn, and one that rounds up to a full turn is written as 0; UNITMODE 1 closes the spaces of a surveyor's bearing.",
             "Content: 14 angles in five notations at several precisions, negative and over-turn angles, angles that round up to a full turn, defaults from AUNITS, AUPREC and UNITMODE, and refused modes, precisions and arguments, each text written by a Python printer working from degrees (floor-based rounding)",
             "EXACT", "text exact; the angle in radians is the Python value of math.radians of the degrees named in the case",
             [("c1", "decimal degrees, grads and radians are written with the stated precision and their suffixes"),
              ("c2", "degrees-minutes-seconds is written with minutes at precision 2 and seconds at 4, 5 and 6, whole degrees at 0"),
-             ("c3", "surveyor's bearings name the quadrant and the angle from north or south, with single letters at the four cardinal directions"),
+             ("c3", "surveyor's bearings name the quadrant and the angle from north or south, with single letters at the four cardinal directions and within 1e-9 degree of them (not at 5e-9 degree)"),
              ("c4", "negative angles and angles above a full turn are written as the equal angle from 0 up to a full turn"),
              ("c5", "an angle that rounds up to a full turn is written as 0 in degrees, degrees-minutes-seconds and grads"),
              ("c6", "mode and precision default to AUNITS and AUPREC and an explicit value overrides them"),
@@ -240,6 +268,17 @@ def build_conversions(R):
                 b.S("(angtos %s 4 %d)" % (rad(deg), p), ang_text(deg, 4, p))
     for deg in (0.0, 90.0, 180.0, 270.0):
         b.S("(angtos %s 4 4)" % rad(deg), ang_text(deg, 4, 4))
+    for deg in (0.5, 89.5, 90.5, 179.5, 180.5, 269.5, 270.5, 359.5):
+        for p in (0, 2, 4):
+            if ang_ok(deg, 4, p):
+                b.S("(angtos %s 4 %d)" % (rad(deg), p), ang_text(deg, 4, p))
+    # an angle within 1e-9 degree of a quarter turn is that direction (floating-point noise); 5e-9 degree away it is not
+    for base in (0.0, 90.0, 180.0, 270.0, 360.0):
+        for off in (-5e-10, 5e-10):
+            if 0.0 <= base + off <= 360.0 or base in (0.0, 360.0):
+                b.S("(angtos %s 4 4)" % rad(base + off), {0.0: "E", 360.0: "E", 90.0: "N", 180.0: "W", 270.0: "S"}[base])
+    for base, off in ((90.0, 5e-9), (90.0, -5e-9), (180.0, 5e-9), (180.0, -5e-9), (270.0, 5e-9), (270.0, -5e-9), (0.0, 5e-9), (360.0, -5e-9)):
+        b.S("(angtos %s 4 4)" % rad(base + off), ang_text(base + off, 4, 4))
     b.at("c4")
     for deg in (-30.0, -90.0, -180.0, -270.0, -359.0, -400.0, 400.0, 450.0, 720.5, 1080.25):
         for mode, p in ((0, 2), (1, 2), (2, 2), (4, 0)):
@@ -251,7 +290,16 @@ def build_conversions(R):
     b.at("c5")
     for deg, mode, p in ((359.996, 0, 2), (359.9996, 0, 3), (359.9999, 0, 0), (359.9999, 1, 0), (359.9999, 1, 2), (359.99999, 1, 4), (359.9997, 2, 3), (359.9999, 2, 0), (-0.001, 0, 1), (-0.0001, 1, 2)):
         b.S("(angtos %s %d %d)" % (rad(deg), mode, p), ang_text(deg, mode, p))
+    for a, p in ((6.28318, 4), (6.2831, 4), (6.28318, 3)):
+        b.S("(angtos %s 3 %d)" % (real_text(a), p), dec(a, p) + "r")
     b.at("c6")
+    # no system variable set: AUNITS 0 and AUPREC 0
+    for deg in (30.0, 75.3, 250.6):
+        b.S("(angtos %s)" % rad(deg), ang_text(deg, 0, 0))
+        b.S("(angtos %s 1)" % rad(deg), ang_text(deg, 1, 0))
+        b.S("(angtos %s 0)" % rad(deg), ang_text(deg, 0, 0))
+        b.S("(angtos %s nil 2)" % rad(deg), ang_text(deg, 0, 2))
+        b.S("(angtos %s 2 nil)" % rad(deg), ang_text(deg, 2, 0))
     for au, ap in ((0, 3), (1, 2), (2, 1), (3, 5), (4, 0), (4, 4)):
         b.G("AUNITS", au)
         b.G("AUPREC", ap)
@@ -268,6 +316,10 @@ def build_conversions(R):
     b.G("AUPREC", 1)
     b.S("(angtos %s)" % rad(75.3), ang_text(75.3, 2, 1))
     b.S("(angtos %s 0)" % rad(75.3), ang_text(75.3, 0, 1))
+    b.G("AUNITS", 4)
+    b.G("AUPREC", 2)
+    b.S("(angtos %s nil 4)" % rad(75.3), ang_text(75.3, 4, 4))
+    b.S("(angtos %s 0 nil)" % rad(75.3), ang_text(75.3, 0, 2))
     b.G("AUNITS", 0)
     b.G("AUPREC", 0)
     b.at("c7")
@@ -284,22 +336,23 @@ def build_conversions(R):
     b.S("(angtos %s 0 2)" % rad(75.3), ang_text(75.3, 0, 2))
     b.G("UNITMODE", 0)
     b.at("c8")
-    for e in ["(angtos 1.0 5)", "(angtos 1.0 -1)", "(angtos 1.0 0 -1)", "(angtos 1.0 0 9)", "(angtos \"1\")", "(angtos 'a)", "(angtos 1.0 \"0\")", "(angtos 1.0 0 \"2\")", "(angtos)", "(angtos 1.0 0 2 3)"]:
+    for e in ["(angtos 1.0 5)", "(angtos 1.0 -1)", "(angtos 1.0 0 -1)", "(angtos 1.0 0 9)", "(angtos \"1\")", "(angtos 'a)", "(angtos 1.0 \"0\")", "(angtos 1.0 0 \"2\")", "(angtos 1.0 1.0)", "(angtos 1.0 0 2.0)", "(angtos 1.0 3.5 2)", "(angtos)", "(angtos 1.0 0 2 3)"]:
         b.E(e)
 
     # ------------------------------------------------------------ 0112 angtof
     b = row(R, "0112", "FamLispImplRow0112",
-            "The AutoLISP runtime reads angle text with angtof in the notation named by its mode (0 decimal degrees, 1 degrees-minutes-seconds, 2 grads with the suffix g, 3 radians with the suffix r, 4 surveyor's bearings) and gives the angle in radians, gives nil for text that is not an angle of that notation, takes the mode from AUNITS when none is given, and returns for the text written by angtos the angle that text names.",
-            "Content: angle text in all five notations (plain and with each form of suffix and mark), malformed text of each notation, the defaults from AUNITS, and the text written by angtos read back, expected values from Python's own parsing of the digits (float and splitting on the d ' \" marks)",
+            "The AutoLISP runtime reads angle text with angtof in the notation named by its mode (0 decimal degrees, 1 degrees-minutes-seconds, 2 grads with the suffix g, 3 radians with the suffix r, 4 surveyor's bearings, written with capital or small letters) and gives the angle in radians, reading a leading + or - sign and bringing an angle below 0 or above a full turn into the range 0 up to a full turn, gives nil for text that is not an angle of that notation, takes the mode from AUNITS when none is given, and reads the text in the forms angtos writes.",
+            "Content: angle text in all five notations (plain and with each form of suffix and mark), malformed text of each notation, the defaults from AUNITS, and printed angle text of each notation at several precisions, expected values from Python's own parsing of the digits (float and splitting on the d ' \" marks)",
             "TOLERANCE", "real results within 1e-9 relative; nil and refusals exact",
             [("c1", "decimal degrees, grads and radians text is read with and without its suffix"),
              ("c2", "degrees-minutes-seconds text is read with degrees, minutes and seconds, with decimal seconds, and with fewer marks"),
              ("c3", "surveyor's bearings are read in each quadrant, at the cardinal letters, with and without spaces"),
              ("c4", "text that is not an angle of the mode gives nil"),
-             ("c5", "the text written by angtos in each notation is read back to the angle that text names"),
+             ("c5", "text in the forms angtos writes, in each notation and at several precisions, is read as the angle that text names"),
              ("c6", "the mode defaults to AUNITS and an explicit mode overrides it"),
-             ("c7", "modes outside 0 to 4 and non-string or missing arguments are refused")],
-            NOTE + ": table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to the notations listed and to unsigned angle text below a full turn. The unpinned remainder is open as %s." % sid("0112"))
+             ("c7", "modes outside 0 to 4, modes that are not whole numbers, and non-string or missing arguments are refused"),
+             ("c8", "a leading sign is read and an angle below 0 or above a full turn is brought into the range 0 up to a full turn")],
+            NOTE + ": table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to the notations listed. The unpinned remainder is open as %s." % sid("0112"))
     tol = lambda x: 1e-9 * max(1.0, abs(x))
     b.at("c1")
     for text in ("0", "30", "45.5", "90.25", "180", "359.99", "12.345"):
@@ -318,13 +371,13 @@ def build_conversions(R):
     b.at("c3")
     for text in ("N 45d E", "N 30d15' E", "N 10d20'30\" W", "S 45d W", "S 80d0'30\" W", "S 5d E", "S 60d30' E", "N 89d59'59\" E", "N 1d W", "N 90d E", "N 90d W", "S 90d W", "S 90d E", "N 0d E", "S 0d W"):
         b.R("(angtof %s 4)" % lisp_str(text), math.radians(parse_ang_text(text, 4) % 360.0), tol(1))
-    for text in ("N45dE", "S30d15'W", "N10d20'30\"W", "S5dE"):
+    for text in ("N45dE", "S30d15'W", "N10d20'30\"W", "S5dE", "n 45d e", "s 10d30' w", "N 5 E", "s5w"):
         b.R("(angtof %s 4)" % lisp_str(text), math.radians(parse_ang_text(text, 4) % 360.0), tol(1))
     for text, deg in (("E", 0.0), ("N", 90.0), ("W", 180.0), ("S", 270.0)):
         b.R("(angtof %s 4)" % lisp_str(text), math.radians(deg), tol(1))
     b.at("c4")
-    for mode, bads in ((0, ["", " ", "abc", "1.2.3", "12x", "d", "--5", "5e"]), (2, ["", "g", "abc", "1.2.3", "12r"]), (3, ["", "r", "abc", "1.2.3", "12g"]),
-                       (1, ["", "abc", "30dd", "30d15", "30d15'30", "d15'", "30d15''", "30x15'", "1.2.3d"]),
+    for mode, bads in ((0, ["", " ", "abc", "1.2.3", "12x", "d", "--5", "5e", "12r", "12g", "1.5e3", "1e3", "e5", "-", "+", "."]), (2, ["", "g", "abc", "1.2.3", "12r", "1.5e3", "5e"]), (3, ["", "r", "abc", "1.2.3", "12g", "1.5e3", "5e"]),
+                       (1, ["", "abc", "30dd", "30d15", "30d15'30", "d15'", "30d15''", "30x15'", "1.2.3d", "30d'", "30d15'\"", "30d15'30x", "30d15'30\"x", "30d15'30\"\"", "-", "d"]),
                        (4, ["", "N", "NE", "N 45d", "45d E", "N 45d X", "X 45d E", "N 100d E", "S 91d W", "N abc E", "N E", "N 45d45 E"])):
         for t in bads:
             if mode == 4 and t in ("N", "E", "S", "W"):
@@ -337,9 +390,12 @@ def build_conversions(R):
                 if ang_ok(deg, mode, p) and not (mode == 3 and deg == 0.0):
                     text = ang_text(deg, mode, p)
                     want = parse_ang_text(text, mode) % 360.0
-                    b.R("(angtof (angtos %s %d %d) %d)" % (rad(deg), mode, p, mode), math.radians(want), tol(1))
-    b.R("(angtof (angtos 0.0 3 3) 3)", 0.0, 1e-9)
+                    b.R("(angtof %s %d)" % (lisp_str(text), mode), math.radians(want), tol(1))
+    b.R("(angtof \"0.000r\" 3)", 0.0, 1e-9)
     b.at("c6")
+    b.R("(angtof \"30.5\")", math.radians(30.5), tol(1))
+    b.R("(angtof \"30.5\" nil)", math.radians(30.5), tol(1))
+    b.R("(angtof \"30d30'\" 1)", math.radians(30.5), tol(1))
     for au, text in ((0, "30.5"), (1, "30d30'"), (2, "33.5g"), (3, "0.5r"), (4, "N 45d E"), (4, "S 10d W")):
         b.G("AUNITS", au)
         b.R("(angtof %s)" % lisp_str(text), math.radians(parse_ang_text(text, au) % 360.0) if au != 3 else 0.5, tol(1))
@@ -350,41 +406,66 @@ def build_conversions(R):
     b.R("(angtof \"45.5\" 0)", math.radians(45.5), tol(1))
     b.G("AUNITS", 0)
     b.N("(angtof \"N 45d E\")")
+    b.at("c8")
+    for text, deg in (("-30", -30.0), ("+30", 30.0), ("370", 370.0), ("720.5", 720.5), ("-370", -370.0), ("-0.5", -0.5), ("360", 360.0), ("+45.25", 45.25)):
+        b.R("(angtof %s 0)" % lisp_str(text), math.radians(deg % 360.0), tol(1))
+    for text, deg in (("-30d15'", -30.25), ("+30d", 30.0), ("370d", 370.0), ("-45", -45.0), ("400d30'", 400.5)):
+        b.R("(angtof %s 1)" % lisp_str(text), math.radians(deg % 360.0), tol(1))
+    for text, g in (("-50g", -50.0), ("450g", 450.0), ("+25", 25.0)):
+        b.R("(angtof %s 2)" % lisp_str(text), math.radians((g * 0.9) % 360.0), tol(1))
+    for text, r in (("-1r", -1.0), ("45", 45.0), ("7r", 7.0), ("+2", 2.0), ("-7", -7.0)):
+        b.R("(angtof %s 3)" % lisp_str(text), r % (2 * math.pi), tol(1))
     b.at("c7")
-    for e in ["(angtof \"1\" 5)", "(angtof \"1\" -1)", "(angtof 1.0 0)", "(angtof 'a)", "(angtof \"1\" \"0\")", "(angtof)", "(angtof \"1\" 0 0)"]:
+    for e in ["(angtof \"1\" 1.0)", "(angtof \"1\" 0.0)", "(angtof \"1\" 5)", "(angtof \"1\" -1)", "(angtof 1.0 0)", "(angtof 'a)", "(angtof \"1\" \"0\")", "(angtof)", "(angtof \"1\" 0 0)"]:
         b.E(e)
 
     # ------------------------------------------------------------ 0152 distof
     b = row(R, "0152", "FamLispImplRow0152",
-            "The AutoLISP runtime reads length text with distof in the notation named by its mode (1 scientific, 2 decimal, 3 engineering, 4 architectural, 5 fractional; modes 3 and 4 read each other's text) and gives the length (in inches for the notations with feet and inches), gives nil for text that is not a length of that notation, takes the mode from LUNITS when none is given, and returns for the text written by rtos the length that text names.",
-            "Content: length text in the five notations (scientific and decimal read with Python's float, the feet-and-inches and fractional texts split on the marks ' - \" and /), malformed text, the LUNITS default and rtos text read back",
+            "The AutoLISP runtime reads length text with distof in the notation named by its mode (1 scientific, 2 decimal, 3 engineering, 4 architectural, 5 fractional; modes 3 and 4 read each other's text) and gives the length (in inches for the notations with feet and inches), reading text with spaces around it, a leading + or - sign and any number of digits in a fraction, gives nil for text that is not a length of that notation, takes the mode from LUNITS when none is given, and reads the text in the forms rtos writes.",
+            "Content: length text in the five notations (scientific and decimal read with Python's float, the feet-and-inches and fractional texts split on the marks ' - \" and /), malformed text, the LUNITS default, and printed length text of each notation at several precisions",
             "TOLERANCE", "real results within 1e-9 relative; nil and refusals exact",
             [("c1", "scientific and decimal text is read as the number it spells"),
              ("c2", "engineering and architectural text is read as feet and inches, with fractions of an inch, and the two modes read each other's text"),
              ("c3", "fractional text is read as a whole number and a fraction"),
              ("c4", "text that is not a length of the mode gives nil"),
-             ("c5", "the text written by rtos in each notation is read back to the length that text names"),
+             ("c5", "text in the forms rtos writes, in each notation and at several precisions, is read as the length that text names"),
              ("c6", "the mode defaults to LUNITS and an explicit mode overrides it"),
              ("c7", "modes outside 1 to 5 and non-string or missing arguments are refused")],
             NOTE + ": table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to the notations listed and to unsigned feet-and-inch and fraction text. The unpinned remainder is open as %s." % sid("0152"))
     tl = lambda x: 1e-9 * max(1.0, abs(x))
     b.at("c1")
+    b.R("(distof \"12.5\")", 12.5, tl(12.5))
+    b.H(False)
+    b.R("(distof \"12.5\")", 12.5, tl(12.5))
+    b.R("(distof \"-3.25\")", -3.25, tl(3.25))
+    b.H(True)
+    for text in (" 12.5", "12.5 ", "  12.5  ", "\t12.5"):
+        for mode in (1, 2):
+            b.R("(distof %s %d)" % (lisp_str(text), mode), 12.5, tl(12.5))
     for text in ("1.2346E+04", "5.0000E-01", "3.1E+00", "-2.5E+03", "1E3", "7", "1.5e2", "0"):
         b.R("(distof %s 1)" % lisp_str(text), float(text), tl(float(text)))
     for text in ("12.5", "0.0625", "1000", "-3.25", "7", "0", "123456.789", "-0.5"):
         b.R("(distof %s 2)" % lisp_str(text), float(text), tl(float(text)))
     b.at("c2")
+    for text in ("5'", "5'3\"", "5' 3\"", "+5'-3\"", "+7", "+3 1/2", " 5'-3.50\" ", "5'-3.50\"  ", "\t5'-3 1/2\"", "5'-3\"", "0'", "12'-0\""):
+        for mode in (3, 4):
+            b.R("(distof %s %d)" % (lisp_str(text), mode), length_inches(text), tl(60))
     for text in ("5'-3.50\"", "0'-0.25\"", "12'-0.00\"", "100'-11.75\"", "-2'-6.00\"", "5'-3 1/2\"", "0'-7 3/16\"", "1'-0\"", "10'-1 1/4\"", "-3'-4 7/8\"", "3.5", "27", "6 1/2", "1/4", "-5.5"):
         for mode in (3, 4):
-            b.R("(distof %s %d)" % (lisp_str(text), mode), G.parse_length_model(text), tl(G.parse_length_model(text)))
+            b.R("(distof %s %d)" % (lisp_str(text), mode), length_inches(text), tl(length_inches(text)))
     b.at("c3")
-    for text in ("3", "3 1/2", "1/4", "12 7/8", "0 1/8", "100", "-2 1/2", "2.75", "-0.5", "15/16"):
-        v = G.parse_length_model(text)
+    for text in ("3", "3 1/2", "1/4", "12 7/8", "0 1/8", "100", "-2 1/2", "2.75", "-0.5", "15/16", "+3 1/2", " 3 1/2 ", "3  1/2", "+1/4"):
+        v = length_inches(text)
         b.R("(distof %s 5)" % lisp_str(text), v, tl(v))
+    b.R("(distof \"1 1/123456789012345678\" 5)", 1.0 + 1.0 / 123456789012345678.0, 1e-9)
+    b.R("(distof \"123456789012345678901234567890 1/2\" 5)", 123456789012345678901234567890.0 + 0.5, 1e-9 * 1.2e29)
+    b.R("(distof \"1234567890123456/2\" 5)", 1234567890123456 / 2.0, 1e-9 * 6.2e14)
     b.at("c4")
-    for mode, bads in ((1, ["", "abc", "1.2.3", "12x", "E5", "--5", "1/2"]), (2, ["", "abc", "1.2.3", "12x", "1E5x", "1/2", "5'-3\"", "1 1/2"]),
-                       (3, ["", "abc", "5'-x\"", "5'-3 1/\"", "5' 3 1/0\"", "1.2.3", "1 2", "3 x/2"]), (4, ["", "abc", "5'-x\"", "1.2.3", "1 2", "3 x/2"]),
-                       (5, ["", "abc", "1.2.3", "1 x/2", "1/0", "1 1/", "x 1/2", "1'-2\""])):
+    for mode, bads in ((1, ["", "abc", "1.2.3", "12x", "E5", "--5", "1/2", "inf", "nan", "0x10", "Infinity", "-", "+", ".", "   "]),
+                       (2, ["", "abc", "1.2.3", "12x", "1E5x", "1/2", "5'-3\"", "1 1/2", "1.5E+02", "1e5", "inf", "nan", "0x10", "-", "+", ".", "   "]),
+                       (3, ["", "abc", "5'-x\"", "5'-3 1/\"", "5' 3 1/0\"", "1.2.3", "1 2", "3 x/2", "'-3\"", "x'-3\"", "--5'-3\"", "1e1'-3\"", "-", "+", "1.5e2", "5'-1.5e2\"", "-5'-3\"x"]),
+                       (4, ["", "abc", "5'-x\"", "1.2.3", "1 2", "3 x/2", "'-3\"", "x'-3\"", "--5'-3\"", "-", "+", "1.5e2"]),
+                       (5, ["", "abc", "1.2.3", "1 x/2", "1/0", "1 1/", "x 1/2", "1'-2\"", "1.5e2", "-", "+", "1/2/3", "1 1/2/3", "/2", "1/"])):
         for t in bads:
             b.N("(distof %s %d)" % (lisp_str(t), mode))
     b.at("c5")
@@ -392,26 +473,27 @@ def build_conversions(R):
         for mode, ps in ((1, (0, 2, 4)), (2, (0, 2, 4))):
             for p in ps:
                 t = G.rtos_model(v, mode, p)
-                b.R("(distof (rtos %s %d %d) %d)" % (repr(v), mode, p, mode), float(t), tl(float(t)))
+                b.R("(distof %s %d)" % (lisp_str(t), mode), float(t), tl(float(t)))
     for v, ps in ((5.5, (2,)), (12.5, (2,)), (30.25, (2,)), (47.75, (2,)), (100.1275, (2,)), (11.9, (2,)), (150.3, (2,))):
         for p in ps:
             t = G.rtos_model(v, 3, p)
-            b.R("(distof (rtos %s 3 %d) 3)" % (repr(v), p), G.parse_length_model(t), tl(v))
+            b.R("(distof %s 3)" % lisp_str(t), length_inches(t), tl(v))
     for v, p in ((5.7, 1), (5.9, 2), (11.99, 2), (23.9, 3), (12.3, 2), (2.62, 3), (0.3, 2), (30.25, 3), (100.5, 4)):
         t = G.rtos_model(v, 4, p)
-        b.R("(distof (rtos %s 4 %d) 4)" % (repr(v), p), G.parse_length_model(t), tl(v))
+        b.R("(distof %s 4)" % lisp_str(t), length_inches(t), tl(v))
         t = G.rtos_model(v, 5, p)
-        b.R("(distof (rtos %s 5 %d) 5)" % (repr(v), p), G.parse_length_model(t), tl(v))
+        b.R("(distof %s 5)" % lisp_str(t), length_inches(t), tl(v))
     b.at("c6")
     for lu, text in ((1, "1.5E+02"), (2, "12.5"), (3, "2'-3.50\""), (4, "2'-3 1/2\""), (5, "3 1/2")):
         b.G("LUNITS", lu)
-        v = float(text) if lu <= 2 else G.parse_length_model(text)
+        v = float(text) if lu <= 2 else length_inches(text)
         b.R("(distof %s)" % lisp_str(text), v, tl(v))
     b.G("LUNITS", 4)
+    b.R("(distof \"12.5\" nil)", length_inches("12.5"), tl(12.5))
     b.R("(distof \"12.5\" 2)", 12.5, tl(12.5))
     b.N("(distof \"12.5E+01x\" 1)")
     b.G("LUNITS", 1)
-    b.R("(distof \"2'-3 1/2\\\"\" 4)", G.parse_length_model("2'-3 1/2\""), tl(27.5))
+    b.R("(distof \"2'-3 1/2\\\"\" 4)", length_inches("2'-3 1/2\""), tl(27.5))
     b.G("LUNITS", 2)
     b.R("(distof \"12.5\")", 12.5, tl(12.5))
     b.N("(distof \"3 1/2\")")
