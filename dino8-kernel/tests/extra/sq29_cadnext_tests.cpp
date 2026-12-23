@@ -44,6 +44,12 @@ bool SameLineDirection(double a, double b, double tol) {
   if (d > 90.0) d = 180.0 - d;
   return d <= tol;
 }
+// The direction of a major axis is folded into 0 up to (not including) 180 degrees, 180 counting as 0 within 1e-9; away from the ends it must be the expected value itself.
+bool MajorDirectionOk(double got, double want) {
+  if (!(got >= -1e-9 && got < 180.0 - 1e-9)) return false;
+  if (want > 1e-8 && want < 180.0 - 1e-8) return std::fabs(got - want) <= 1e-8;
+  return SameLineDirection(got, want, 1e-8);
+}
 }  // namespace
 
 // D8-AUTOCAD-SPLIT-0011 (narrowed): the typed polar point "distance<angle", absolute from the origin or relative with @.
@@ -149,8 +155,7 @@ D8_EXTRA_TEST(Sq29CadnextEllipseSemiAxesAndEllipticalArcsOfScaledBlocks) {
     e.ex = {c.ex[0], c.ex[1]};
     e.ey = {c.ey[0], c.ey[1]};
     const c2::EllipseAxes ax = c2::EllipseSemiAxes(e);
-    const bool ok = Near(ax.major, c.major, 1e-12) && Near(ax.minor, c.minor, 1e-9) && ax.major_dir_deg >= 0 && ax.major_dir_deg < 180.0 + 1e-9 &&
-                    SameLineDirection(ax.major_dir_deg, c.dir, 1e-8);
+    const bool ok = Near(ax.major, c.major, 1e-12) && Near(ax.minor, c.minor, 1e-9) && MajorDirectionOk(ax.major_dir_deg, c.dir);
     Report("ellipse axes", c.label, ok, "major " + Num(ax.major) + ", minor " + Num(ax.minor) + ", direction " + Num(ax.major_dir_deg));
   }
   // clause: D8-AUTOCAD-SPLIT-0007 2
@@ -180,10 +185,25 @@ D8_EXTRA_TEST(Sq29CadnextEllipseSemiAxesAndEllipticalArcsOfScaledBlocks) {
       const c2::EllipseAxes ax = c2::EllipseSemiAxes(x);
       ok = Near(x.c.x, c.centre[0], 1e-12) && Near(x.c.y, c.centre[1], 1e-12) && Near(s0.x, c.start[0], 1e-12) && Near(s0.y, c.start[1], 1e-12) &&
            Near(s1.x, c.end[0], 1e-12) && Near(s1.y, c.end[1], 1e-12) && Near(x.t1 - x.t0, c.sweep, 1e-12) && Near(ax.major, c.major, 1e-11) && Near(ax.minor, c.minor, 1e-11) &&
-           (c.dir < 0 || SameLineDirection(ax.major_dir_deg, c.dir, 1e-7));
+           (c.dir < 0 || MajorDirectionOk(ax.major_dir_deg, c.dir));
       why = "start (" + Num(s0.x) + ", " + Num(s0.y) + "), end (" + Num(s1.x) + ", " + Num(s1.y) + "), sweep " + Num(x.t1 - x.t0) + ", axes " + Num(ax.major) + " and " + Num(ax.minor);
     }
     Report("elliptical arc of a scaled block", c.label, ok, why);
+  }
+  // clause: D8-AUTOCAD-SPLIT-0007 3
+  // With equal scales (equal in size to within 1e-12, mirrored or not) an arc stays an arc and a circle a circle: no ellipse is made.
+  for (const sq29data::EqCase& c : sq29data::kEqual) {
+    c2::BlockRef br;
+    br.sx = c.sx;
+    br.sy = c.sy;
+    c2::Ent e;
+    e.kind = c.circle ? c2::EntKind::Circle : c2::EntKind::Arc;
+    e.r = 1;
+    e.a0 = c.a0;
+    e.a1 = c.a1;
+    br.content = {e};
+    const std::vector<c2::Ent> out = c2::ExplodeBlock(br);
+    Report("equal scales keep the kind", c.label, out.size() == 1 && out[0].kind == e.kind, "an ellipse or a different object was made");
   }
 }
 

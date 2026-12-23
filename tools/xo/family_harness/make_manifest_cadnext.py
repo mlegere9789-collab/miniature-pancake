@@ -25,7 +25,7 @@ CLAUSES = {
     "D8-AUTOCAD-SPLIT-0034": ["linetype: loaded names in any case, loaded spelling stored, others refused", "linetype scale: positive finite numbers only",
                               "lineweight: BYLAYER, BYBLOCK, DEFAULT or a standard width in hundredths of a millimetre", "thickness: any finite number", "transparency: BYLAYER, BYBLOCK or 0 to 90 whole percent",
                               "material and annotative values; unknown property or refused value changes nothing"],
-    "D8-AUTOCAD-SPLIT-0007": ["semi-axes and major axis direction of an ellipse given by centre and the images of the unit vectors", "an arc or circle of a block with unequal scales explodes to an elliptical arc over the same sweep with the images of the start and end points"],
+    "D8-AUTOCAD-SPLIT-0007": ["semi-axes and major axis direction of an ellipse given by centre and the images of the unit vectors", "an arc or circle of a block with unequal scales explodes to an elliptical arc over the same sweep with the images of the start and end points", "equal scales keep an arc an arc and a circle a circle"],
     "D8-REVIT-SPLIT-0016": ["base riser count kept while the riser is in range, recomputed to the smallest count otherwise, with the stated slacks", "risers divide the level height and each level is decided on its own"],
     "D8-REVIT-SPLIT-0023": ["sequence from start by step with prefix, padded number and suffix, repeatable", "numbers in use are skipped as whole texts, partitions start separately"],
 }

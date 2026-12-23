@@ -174,6 +174,8 @@ for args in [
     ("base direction north with a clockwise sense", "5<30", (0.0, 0.0), 0, 90.0, 1),
     ("base direction and clockwise sense on a relative entry", "@5<45", (3.0, 3.0), 0, 30.0, 1),
     ("base direction in grads", "5<100", (0.0, 0.0), 2, 45.0),
+    ("leading blanks before the at sign", "   @5<90", (1.0, 2.0)),
+    ("leading and trailing blanks round an absolute entry", "   5<90  ", (1.0, 2.0)),
 ]:
     POLAR.append(polar_case(*args))
 REFUSE = [
@@ -184,6 +186,8 @@ REFUSE = [
     ("a suffix that is not a unit", "5<45x"), ("radians suffix followed by more", "5<1rx"), ("grads suffix followed by more", "5<1gx"),
     ("a bearing that is too short", "5<NE"), ("a bearing that does not end in east or west", "5<N30"), ("a bearing that is not 0 to 90", "5<N90.5E"),
     ("a negative bearing angle", "5<N-5E"), ("a bearing with no angle", "5<N E"), ("a bearing starting with east", "5<E30N"),
+    ("an angle that is only the radians suffix", "5<r"), ("an angle that is only the grads suffix", "5<g"), ("an angle that is only the degrees suffix", "5<d"),
+    ("minutes that are only an apostrophe", "5<45d'"), ("minutes followed by something other than an apostrophe", "5<45d30x"), ("seconds that are only a quote", "5<45d30'\""),
     ("a second at sign", "@@5<30"), ("a comma point is not a polar entry", "3,4"),
 ]
 for lab, txt in REFUSE:
@@ -361,6 +365,9 @@ ell("major axis at 120 degrees", 5, 2, 120)
 ell("major axis at 150 degrees", 4, 1, 150)
 ell("major axis at 179 degrees", 4, 1, 179)
 ell("major axis at 1 degree", 4, 1, 1)
+ell("major axis at 180 degrees is the direction 0", 3, 1.5, 180)
+ell("major axis just under 180 degrees is not folded", 3, 1.5, 180 - 1e-7)
+ell("major axis just over 0 degrees", 3, 1.5, 1e-7)
 ell("a turned direction beyond 180 folds into 0 to 180", 3, 1.5, 200)
 ell("a negative direction folds into 0 to 180", 3, 1.5, -20)
 ell("start phase 90 degrees", 5, 2, 30, 90)
@@ -427,6 +434,12 @@ explode("a circle scaled (1, 5) mirrored", "circle", 2, 2, 1, 0, 0, 1, -5, 12, 0
 explode("a circle scaled (0.5, 0.25) turned 120", "circle", 0, 0, 8, 0, 0, 0.5, 0.25, 120, 0, 0)
 explode("arc with a skew from turn and unequal scale (2.5, 0.5) at 80", "arc", 0.5, 0.5, 2, 80, 260, 2.5, 0.5, 80, -4, 4)
 
+EQ = []  # label, circle, a0, a1, sx, sy: equal scales keep an arc or a circle
+for lab, circ, a0, a1, sx, sy in [("arc, scale (2, 2)", False, 20, 100, 2, 2), ("arc, scale (2, -2) mirrored", False, 20, 100, 2, -2), ("arc, scale (-3, 3)", False, 200, 330, -3, 3),
+                                  ("arc, scale (-1, -1)", False, 10, 50, -1, -1), ("circle, scale (2, 2)", True, 0, 0, 2, 2), ("circle, scale (-2, 2) mirrored", True, 0, 0, -2, 2),
+                                  ("arc, scales that differ by 5e-13 are equal", False, 20, 100, 1, 1.0000000000005)]:
+    EQ.append((lab, circ, a0, a1, sx, sy))
+
 # ------------------------------------------------------------------------------------------------------------ stair risers
 STAIR = []
 
@@ -467,6 +480,9 @@ stairs("changing one level height leaves the others alone (before)", ["3.0", "3.
 stairs("changing one level height leaves the others alone (after)", ["3.0", "3.6", "3.0"], 17, "0.15", "0.19")
 stairs("no levels", [], 17, "0.15", "0.19")
 stairs("one level", ["3.3"], 18, "0.15", "0.19")
+stairs("tiny risers: a riser 1e-13 above the largest is at it", ["0.01000000001"], 100, "0.00005", "0.0001")
+stairs("tiny risers: a riser 2e-9 above the largest is recomputed", ["0.0100000002"], 100, "0.00005", "0.0001")
+STAIR.append(("a riser exactly the slack above the largest (as a double) is kept", [0.5 + 1e-12], 1, 0.1, 0.5, [(1, 0.5 + 1e-12)]))
 stairs("a base of one riser per level is recomputed", ["2.7"], 1, "0.1", "0.18")
 for base, lo, hi in [(16, "0.15", "0.19"), (14, "0.1", "0.2"), (20, "0.14", "0.18")]:
     stairs("sweep of heights 2.00 to 6.00 in steps of 0.01, base %d" % base, ["%d.%02d" % (k // 100, k % 100) for k in range(200, 601)], base, lo, hi)
@@ -535,6 +551,7 @@ def emit():
     w("struct ChpCase { const char* label; const char* which; const char* value; bool ok; const char* linetype; const char* material; double ltscale, thickness; int lw, transp; bool annot; };")
     w("struct EllCase { const char* label; V c, ex, ey; double major, minor, dir; };")
     w("struct ExpCase { const char* label; bool circle; double cx, cy, r, a0, a1, sx, sy, rot, ix, iy; V centre, start, end; double sweep, major, minor, dir; };")
+    w("struct EqCase { const char* label; bool circle; double a0, a1, sx, sy; };")
     w("struct RiserOut { int n; double riser; };")
     w("struct StairCase { const char* label; V heights; int base; double lo, hi; std::vector<RiserOut> out; };")
     w("struct NumCase { const char* label; const char* prefix; const char* suffix; int start, step, digits; int count; std::vector<std::string> in_use; std::vector<std::string> want; };")
@@ -561,6 +578,10 @@ def emit():
     for lab, circ, cx, cy, r, a0, a1, sx, sy, rot, ix, iy, c2, s2, e2, sw, mj, mn, dr in EXP:
         w("  {%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s}," % (
             s(lab), num(circ), num(cx), num(cy), num(r), num(a0), num(a1), num(sx), num(sy), num(rot), num(ix), num(iy), vec(c2), vec(s2), vec(e2), num(sw), num(mj), num(mn), num(dr)))
+    w("};")
+    w("inline const std::vector<EqCase> kEqual = {")
+    for lab, circ, a0, a1, sx, sy in EQ:
+        w("  {%s, %s, %s, %s, %s, %s}," % (s(lab), num(circ), num(a0), num(a1), num(sx), num(sy)))
     w("};")
     w("inline const std::vector<StairCase> kStair = {")
     for lab, hs, base, lo, hi, out in STAIR:
