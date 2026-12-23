@@ -42,7 +42,7 @@ for grp, path in gates.items():
     info[grp] = {"rel": rel, "valid": valid, "rate": g["killed"] / float(g["killed"] + g["survived"]), "files": g.get("files", [])}
 manifest = {"batch_id": "p2-lispimpl", "branch": "w0-p2-lispimpl", "base": a.base,
             "scope_note": "The credits cover the AutoLISP interpreter (dino8-app/src/script/Lisp.cpp) through one table-driven harness; each statement is narrowed to the functions and notations its table pins.",
-            "split_rows": sorted(split.values()), "rows": []}
+            "rows": []}
 lines = []
 for r in rows:
     grps = GROUP_OF[r["id"][-4:]]
