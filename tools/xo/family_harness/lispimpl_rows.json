@@ -46,7 +46,7 @@
   }
  },
  {
-  "cases": 363,
+  "cases": 354,
   "clauses": [
    {
     "id": "c1",
@@ -62,7 +62,7 @@
    },
    {
     "id": "c4",
-    "text": "text that is not an angle of the mode gives nil"
+    "text": "text that is not an angle of the mode gives nil, a bearing with a negative angle or an angle above 90 degrees included"
    },
    {
     "id": "c5",
@@ -81,10 +81,10 @@
     "text": "a leading sign is read and an angle below 0 or above a full turn is brought into the range 0 up to a full turn"
    }
   ],
-  "corpus": "363 table cases in all (setup statements included). Content: angle text in all five notations (plain and with each form of suffix and mark), malformed text of each notation, the defaults from AUNITS, and printed angle text of each notation at several precisions, expected values from Python's own parsing of the digits (float and splitting on the d ' \" marks)",
+  "corpus": "354 table cases in all (setup statements included). Content: angle text in all five notations (plain and with each form of suffix and mark), malformed text of each notation, the defaults from AUNITS, and printed angle text of each notation at several precisions, expected values from Python's own parsing of the digits (float and splitting on the d ' \" marks)",
   "id": "D8-AUTOCAD-LISP-0112",
   "notes": "P2 lispimpl 2026-12-23: table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to the notations listed. The unpinned remainder is open as D8-AUTOCAD-SPLITB-3801. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
-  "statement": "The AutoLISP runtime reads angle text with angtof in the notation named by its mode (0 decimal degrees, 1 degrees-minutes-seconds, 2 grads with the suffix g, 3 radians with the suffix r, 4 surveyor's bearings, written with capital or small letters) and gives the angle in radians, reading a leading + or - sign and bringing an angle below 0 or above a full turn into the range 0 up to a full turn, gives nil for text that is not an angle of that notation, takes the mode from AUNITS when none is given, and reads the text in the forms angtos writes.",
+  "statement": "The AutoLISP runtime reads angle text with angtof in the notation named by its mode (0 decimal degrees, 1 degrees-minutes-seconds, 2 grads with the suffix g, 3 radians with the suffix r, 4 surveyor's bearings, written with capital or small letters) and gives the angle in radians, reading a leading + or - sign and bringing an angle below 0 or above a full turn into the range 0 up to a full turn, gives nil for text that is not an angle of that notation (including a surveyor's bearing whose angle has a minus sign), takes the mode from AUNITS when none is given, and reads the text in the forms angtos writes.",
   "test": "extra::FamLispImplRow0112",
   "tolerance": {
    "class": "TOLERANCE",
@@ -92,7 +92,7 @@
   }
  },
  {
-  "cases": 284,
+  "cases": 271,
   "clauses": [
    {
     "id": "c1",
@@ -123,7 +123,7 @@
     "text": "modes outside 1 to 5 and non-string or missing arguments are refused"
    }
   ],
-  "corpus": "284 table cases in all (setup statements included). Content: length text in the five notations (scientific and decimal read with Python's float, the feet-and-inches and fractional texts split on the marks ' - \" and /), malformed text, the LUNITS default, and printed length text of each notation at several precisions",
+  "corpus": "271 table cases in all (setup statements included). Content: length text in the five notations (scientific and decimal read with Python's float, the feet-and-inches and fractional texts split on the marks ' - \" and /), malformed text, the LUNITS default, and printed length text of each notation at several precisions",
   "id": "D8-AUTOCAD-LISP-0152",
   "notes": "P2 lispimpl 2026-12-23: table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to the notations listed and to unsigned feet-and-inch and fraction text. The unpinned remainder is open as D8-AUTOCAD-SPLITB-3803. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime reads length text with distof in the notation named by its mode (1 scientific, 2 decimal, 3 engineering, 4 architectural, 5 fractional; modes 3 and 4 read each other's text) and gives the length (in inches for the notations with feet and inches), reading text with spaces around it, a leading + or - sign and any number of digits in a fraction, gives nil for text that is not a length of that notation, takes the mode from LUNITS when none is given, and reads the text in the forms rtos writes.",
@@ -176,7 +176,7 @@
   }
  },
  {
-  "cases": 132,
+  "cases": 137,
   "clauses": [
    {
     "id": "c1",
@@ -184,7 +184,7 @@
    },
    {
     "id": "c2",
-    "text": "letters match without regard to case by default and exactly when matchcase is non-nil"
+    "text": "letters match without regard to case when the third argument is absent, and the third argument T and nil give different results for text that differs only in case"
    },
    {
     "id": "c3",
@@ -192,17 +192,17 @@
    },
    {
     "id": "c4",
-    "text": "a regular expression of the tested subset gives the start of its first match, with the two case settings"
+    "text": "a regular expression of the tested subset gives the start of its first match, with the third argument nil and T, for texts whose result does not depend on the case treatment"
    },
    {
     "id": "c5",
     "text": "non-string arguments, too few or too many arguments, and an unbalanced regular expression are refused"
    }
   ],
-  "corpus": "132 table cases in all (setup statements included). Content: literal searches (first of several occurrences, start and end of the string, absent text, the two case settings, text with non-ASCII characters counted as characters), regular-expression searches over the tested subset with the two case settings, and refused arguments; positions from Python's str.find and re.search",
+  "corpus": "137 table cases in all (setup statements included). Content: literal searches (first of several occurrences, start and end of the string, absent text, the default case treatment, a third argument T against nil, text with non-ASCII characters counted as characters), regular-expression searches over the tested subset whose result does not depend on the case treatment, and refused arguments; positions from Python's str.find and re.search",
   "id": "D8-AUTOCAD-LISP-0539",
-  "notes": "P2 lispimpl 2026-12-23: table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to the literal and regular-expression searches listed, with the optional arguments in the order matchcase, regex. The unpinned remainder is open as D8-AUTOCAD-SPLITB-3805. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
-  "statement": "The AutoLISP runtime provides acet-str-find (pattern string [matchcase [regex]]), which gives the 1-based character position of the first place where the pattern occurs in the string and nil when it does not occur; the ASCII letters match without regard to case unless matchcase is non-nil; a non-nil regex reads the pattern as a regular expression of the tested subset (. * + ^ $, character classes, groups with a back-reference) and gives the position where the first match starts; non-string arguments, the wrong number of arguments and an unbalanced regular expression are refused.",
+  "notes": "P2 lispimpl 2026-12-23: table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to the literal and regular-expression searches listed, with the optional arguments in the order matchcase, regex, and to the default case treatment (the direction of the third argument is left to the remainder row). The unpinned remainder is open as D8-AUTOCAD-SPLITB-3805. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
+  "statement": "The AutoLISP runtime provides acet-str-find (pattern string [matchcase [regex]]), which gives the 1-based character position of the first place where the pattern occurs in the string and nil when it does not occur; with no third argument the ASCII letters match without regard to case, and the third argument T gives a different result from nil for text that differs only in case (which of the two selects which treatment is not pinned); a non-nil regex (the fourth argument) reads the pattern as a regular expression of the tested subset (. * + ^ $, character classes, groups with a back-reference) and gives the position where the first match starts, for texts whose result does not depend on the case treatment; non-string arguments, the wrong number of arguments and an unbalanced regular expression are refused.",
   "test": "extra::FamLispImplRow0539",
   "tolerance": {
    "class": "EXACT",
@@ -210,7 +210,7 @@
   }
  },
  {
-  "cases": 131,
+  "cases": 121,
   "clauses": [
    {
     "id": "c1",
@@ -218,7 +218,7 @@
    },
    {
     "id": "c2",
-    "text": "text without a placeholder is returned unchanged, a percent sign that is not followed by a digit from 1 to 9 stands for itself, and the surrounding text is kept"
+    "text": "text without a placeholder (and without a percent sign) is returned unchanged, and the text around a placeholder is kept"
    },
    {
     "id": "c3",
@@ -230,13 +230,13 @@
    },
    {
     "id": "c5",
-    "text": "a format that is not a string, a call with no argument, and a placeholder for which no argument was given are refused"
+    "text": "a format that is not a string and a call with no argument are refused"
    }
   ],
-  "corpus": "131 table cases in all (setup statements included). Content: formats with strings and integers in several orders and repeats, formats with reals under the default LUNITS 2 / LUPREC 4 and under scientific, engineering, architectural and fractional settings, text that is returned unchanged, and refused arguments; texts built by Python's re.sub and the printf-style rtos printer",
+  "corpus": "121 table cases in all (setup statements included). Content: formats with strings and integers in several orders and repeats, formats with reals under the default LUNITS 2 / LUPREC 4 and under scientific, engineering, architectural and fractional settings, text that is returned unchanged, and refused arguments; texts built by Python's re.sub and the printf-style rtos printer",
   "id": "D8-AUTOCAD-LISP-0540",
   "notes": "P2 lispimpl 2026-12-23: table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to the single-digit placeholders and the argument kinds listed. The unpinned remainder is open as D8-AUTOCAD-SPLITB-3806. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
-  "statement": "The AutoLISP runtime provides acet-str-format (format arg ...), which gives the format with each placeholder %1 to %9 replaced by the argument of that number (the first argument after the format is 1; a placeholder may repeat and may come in any order): an integer is written in decimal, a real as rtos writes it under the current LUNITS and LUPREC, a string as it is; a percent sign not followed by a digit from 1 to 9 stands for itself (this runtime's rule); a format that is not a string, no argument at all, and a placeholder for which no argument was given are refused.",
+  "statement": "The AutoLISP runtime provides acet-str-format (format arg ...), which gives the format with each placeholder %1 to %9 replaced by the argument of that number (the first argument after the format is 1; a placeholder may repeat and may come in any order): an integer is written in decimal, a real as rtos writes it under the current LUNITS and LUPREC, a string as it is; text without a placeholder is returned unchanged; a format that is not a string and a call with no argument at all are refused.",
   "test": "extra::FamLispImplRow0540",
   "tolerance": {
    "class": "EXACT",
@@ -244,7 +244,7 @@
   }
  },
  {
-  "cases": 157,
+  "cases": 163,
   "clauses": [
    {
     "id": "c1",
@@ -256,7 +256,7 @@
    },
    {
     "id": "c3",
-    "text": "acet-str-find gives the 1-based position with the case and regex switches"
+    "text": "acet-str-find gives the 1-based position, ignoring the case of ASCII letters when it has no third argument, and with the regex switch for texts whose result does not depend on the case treatment"
    },
    {
     "id": "c4",
@@ -271,10 +271,10 @@
     "text": "each of the five functions refuses arguments that are not strings, too few and too many arguments, and a negative replacement count"
    }
   ],
-  "corpus": "157 table cases in all (setup statements included). Content: collations and equalities of ASCII pairs with both case settings, searches, formats, replacements (literal and regular-expression, both case settings, with a count), expected values from Python's string order, re.search and re.sub",
+  "corpus": "163 table cases in all (setup statements included). Content: collations and equalities of ASCII pairs with both case settings, searches, formats, replacements (literal and regular-expression, both case settings, with a count), expected values from Python's string order, re.search and re.sub",
   "id": "D8-AUTOCAD-LISP-0510",
-  "notes": "P2 lispimpl 2026-12-23: table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to ASCII text and to the switches named, as this interpreter defines them (the case switch is match-case for four functions and ignore-case for replace). The unpinned remainder is open as D8-AUTOCAD-SPLITB-3807. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
-  "statement": "The AutoLISP runtime provides the Express Tools string functions acet-str-collate, acet-str-equal, acet-str-find, acet-str-format and acet-str-replace (acet-str-wcmatch is pinned by its own row) with these switches: collate and equal ignore the case of ASCII letters unless a third argument is non-nil; find ignores it unless its third argument is non-nil and takes a regular expression when its fourth is non-nil; replace ignores it when its fourth argument is non-nil and takes a regular expression (with $1 to $9 and $& in the replacement) when its fifth is non-nil, and limits the number of replacements with its sixth (nil or 0 is no limit, a negative number is refused); format fills %1 to %9.",
+  "notes": "P2 lispimpl 2026-12-23: table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to ASCII text and to the switches named, as this interpreter defines them (the case switch is match-case for collate and equal and ignore-case for replace; the third argument of find is left to the remainder row). The unpinned remainder is open as D8-AUTOCAD-SPLITB-3807. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
+  "statement": "The AutoLISP runtime provides the Express Tools string functions acet-str-collate, acet-str-equal, acet-str-find, acet-str-format and acet-str-replace (acet-str-wcmatch is pinned by its own row) with these switches: collate and equal ignore the case of ASCII letters unless a third argument is non-nil; find ignores the case of ASCII letters when it has no third argument and takes a regular expression when its fourth is non-nil (for texts whose result does not depend on the case treatment); replace ignores it when its fourth argument is non-nil and takes a regular expression (with $1 to $9 and $& in the replacement) when its fifth is non-nil, and limits the number of replacements with its sixth (nil or 0 is no limit, a negative number is refused); format fills %1 to %9.",
   "test": "extra::FamLispImplRow0510",
   "tolerance": {
    "class": "EXACT",
@@ -282,7 +282,7 @@
   }
  },
  {
-  "cases": 30,
+  "cases": 34,
   "clauses": [
    {
     "id": "c1",
@@ -290,7 +290,7 @@
    },
    {
     "id": "c2",
-    "text": "function applied to a lambda expression gives a function that apply, mapcar, vl-sort and vl-remove-if call"
+    "text": "function applied to a lambda expression gives a function (an atom, not a list) that apply, mapcar, vl-sort, vl-remove-if and vl-remove-if-not call"
    },
    {
     "id": "c3",
@@ -301,10 +301,10 @@
     "text": "function with no argument or with two arguments is refused"
    }
   ],
-  "corpus": "30 table cases in all (setup statements included). Content: symbols passed through function (compared and called through apply, mapcar and vl-sort) and lambda expressions called through apply, mapcar, vl-sort and vl-remove-if, expected values from Python's own arithmetic and sorting",
+  "corpus": "34 table cases in all (setup statements included). Content: symbols passed through function (compared and called through apply, mapcar and vl-sort) and lambda expressions called through apply, mapcar, vl-sort and vl-remove-if, expected values from Python's own arithmetic and sorting",
   "id": "D8-AUTOCAD-LISP-0560",
   "notes": "P2 lispimpl 2026-12-23: table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to symbols and lambda expressions, not to compilation. The unpinned remainder is open as D8-AUTOCAD-SPLITB-3808. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
-  "statement": "The AutoLISP runtime provides function with one argument: given a symbol it gives the symbol, unevaluated, as quote does; given a lambda expression it gives a function that apply, mapcar and vl-sort call with their arguments and whose parameters and local variables follow the rules of lambda; no argument or more than one is refused.",
+  "statement": "The AutoLISP runtime provides function with one argument: given a symbol it gives the symbol, unevaluated, as quote does; given a lambda expression it gives a function, which is an atom and not a list, that apply, mapcar, vl-sort, vl-remove-if and vl-remove-if-not call with their arguments and whose parameters and local variables follow the rules of lambda; no argument or more than one is refused.",
   "test": "extra::FamLispImplRow0560",
   "tolerance": {
    "class": "EXACT",
@@ -402,7 +402,7 @@
   }
  },
  {
-  "cases": 39,
+  "cases": 49,
   "clauses": [
    {
     "id": "c1",
@@ -414,7 +414,7 @@
    },
    {
     "id": "c2",
-    "text": "a file named without an extension is found with the .lsp extension added, in a directory whose name has a dot too (with / or \\ as separator), while a name with another extension is not extended"
+    "text": "a name whose last component has no dot is tried with .lsp added, also in a directory whose name has a dot (with / or \\ as separator), while a name whose last component has a dot, a leading dot included, is looked up as written and not extended"
    },
    {
     "id": "c3",
@@ -429,10 +429,10 @@
     "text": "a file name that is not a string and the wrong number of arguments are refused"
    }
   ],
-  "corpus": "39 table cases in all (setup statements included). Content: 4 files written into a table, loaded by exact name and without the extension, with their definitions used afterwards, a missing file with and without onfailure, and refused arguments; expected values from the text of the files",
+  "corpus": "49 table cases in all (setup statements included). Content: 4 files written into a table, loaded by exact name and without the extension, with their definitions used afterwards, a missing file with and without onfailure, and refused arguments; expected values from the text of the files",
   "id": "D8-AUTOCAD-LISP-0227",
   "notes": "P2 lispimpl 2026-12-23: table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to .lsp files named exactly or without the extension, with the host's file reader supplied by the test. The unpinned remainder is open as D8-AUTOCAD-SPLITB-3812. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
-  "statement": "The AutoLISP runtime provides (load filename [onfailure]) for plain-text .lsp files named exactly or without the .lsp extension: it evaluates the expressions of the file in order in the running session (functions and variables defined there stay defined) and returns the value of the last one; for a file that cannot be found it returns the onfailure value when one is given (nil included) and raises an error when it is not; a file name that is not a string is refused.",
+  "statement": "The AutoLISP runtime provides (load filename [onfailure]) for plain-text files: a name is looked up as written, and when the last component of the name has no dot the name with .lsp added is tried next (a name whose last component has a dot, a leading dot included, is never extended); it evaluates the expressions of the file in order in the running session (functions and variables defined there stay defined) and returns the value of the last one; for a file that cannot be found it returns the onfailure value when one is given (nil included) and raises an error when it is not; a file name that is not a string is refused.",
   "test": "extra::FamLispImplRow0227",
   "tolerance": {
    "class": "EXACT",

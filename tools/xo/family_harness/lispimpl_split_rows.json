@@ -12,7 +12,7 @@
  {
   "id": "D8-AUTOCAD-SPLITB-3803",
   "parent": "D8-AUTOCAD-LISP-0152",
-  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0152 that its test does not cover: text with a space or a sign inside a number, an exponent in the feet-and-inches notations, text with a fraction whose denominator is not a whole number, distof under LUNITS settings other than the five tested values, and non-ASCII text."
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0152 that its test does not cover: text with a space or a sign inside a number, text with an exponent other than in the scientific notation, text with a fraction whose denominator is not a whole number, distof under LUNITS settings other than the five tested values, and non-ASCII text."
  },
  {
   "id": "D8-AUTOCAD-SPLITB-3804",
@@ -22,7 +22,7 @@
  {
   "id": "D8-AUTOCAD-SPLITB-3805",
   "parent": "D8-AUTOCAD-LISP-0539",
-  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0539 that its test does not cover: an empty pattern, patterns of the regular-expression dialect beyond the tested subset, a search of non-ASCII text for letters of another case, and the position returned for a match that starts inside a combined character."
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0539 that its test does not cover: which value of the third argument ignores case and which matches it, a regular-expression search of text whose result depends on the case treatment, an empty pattern, patterns of the regular-expression dialect beyond the tested subset, a search of non-ASCII text for letters of another case, and the position returned for a match that starts inside a combined character."
  },
  {
   "id": "D8-AUTOCAD-SPLITB-3806",
@@ -32,7 +32,7 @@
  {
   "id": "D8-AUTOCAD-SPLITB-3807",
   "parent": "D8-AUTOCAD-LISP-0510",
-  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0510 that its test does not cover: acet-str-wcmatch (pinned by D8-AUTOCAD-LISP-0542), the case switch of acet-str-collate and acet-str-equal for non-ASCII text, regular-expression dialects beyond the tested subset in acet-str-find and acet-str-replace, empty patterns and counts above the number of matches, and the summary table of the vendor library."
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0510 that its test does not cover: acet-str-wcmatch (pinned by D8-AUTOCAD-LISP-0542), the third argument of acet-str-find, the case switch of acet-str-collate and acet-str-equal for non-ASCII text, regular-expression dialects beyond the tested subset in acet-str-find and acet-str-replace, empty patterns and counts above the number of matches, and the summary table of the vendor library."
  },
  {
   "id": "D8-AUTOCAD-SPLITB-3808",

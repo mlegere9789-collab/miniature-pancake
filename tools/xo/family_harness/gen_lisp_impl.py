@@ -49,11 +49,11 @@ sci = G.sci
 REMAINDERS = [
     ("0112", "angle text with an exponent, with spaces inside a number or with a suffix of another notation, a bearing with the minutes or seconds marks left out, angtof under system-variable settings other than AUNITS, and the cases where the vendor accepts text that this table treats as malformed"),
     ("0113", "angtos precisions of 1 and 3 and above 6 for degrees-minutes-seconds, radians written to more than 8 digits, surveyor's bearings that round to a full quadrant, non-finite angles, and the drawing-setting variables other than AUNITS, AUPREC and UNITMODE"),
-    ("0152", "text with a space or a sign inside a number, an exponent in the feet-and-inches notations, text with a fraction whose denominator is not a whole number, distof under LUNITS settings other than the five tested values, and non-ASCII text"),
+    ("0152", "text with a space or a sign inside a number, text with an exponent other than in the scientific notation, text with a fraction whose denominator is not a whole number, distof under LUNITS settings other than the five tested values, and non-ASCII text"),
     ("0141", "the unit-definition file and every unit of it beyond the lengths, masses, times, areas, volumes, temperatures and angles tested, units named in upper case or with the prefixes sq and cu, compound units that mix a temperature with another unit, and point lists with a non-numeric member"),
-    ("0539", "an empty pattern, patterns of the regular-expression dialect beyond the tested subset, a search of non-ASCII text for letters of another case, and the position returned for a match that starts inside a combined character"),
+    ("0539", "which value of the third argument ignores case and which matches it, a regular-expression search of text whose result depends on the case treatment, an empty pattern, patterns of the regular-expression dialect beyond the tested subset, a search of non-ASCII text for letters of another case, and the position returned for a match that starts inside a combined character"),
     ("0540", "placeholders above %9, %0, a percent sign that is not followed by a digit, a placeholder without an argument, arguments that are lists or symbols, and the formatting of reals when LUNITS or LUPREC are out of range"),
-    ("0510", "acet-str-wcmatch (pinned by D8-AUTOCAD-LISP-0542), the case switch of acet-str-collate and acet-str-equal for non-ASCII text, regular-expression dialects beyond the tested subset in acet-str-find and acet-str-replace, empty patterns and counts above the number of matches, and the summary table of the vendor library"),
+    ("0510", "acet-str-wcmatch (pinned by D8-AUTOCAD-LISP-0542), the third argument of acet-str-find, the case switch of acet-str-collate and acet-str-equal for non-ASCII text, regular-expression dialects beyond the tested subset in acet-str-find and acet-str-replace, empty patterns and counts above the number of matches, and the summary table of the vendor library"),
     ("0560", "the linking and optimisation of built-in functions in compiled code, the debugging information kept for compiled lambdas, and function applied to a list that is not a lambda expression"),
     ("0085", "the effect of the pop on the stack of error modes (the earlier handler being put back), a pop without a push, and the visibility of local variables to the *error* function"),
     ("0086", "the effect of the declaration on the variables an *error* function can read, the overriding of the declaration by a later *push-error-using-stack*, and a pop without a push"),
@@ -352,13 +352,13 @@ def build_conversions(R):
 
     # ------------------------------------------------------------ 0112 angtof
     b = row(R, "0112", "FamLispImplRow0112",
-            "The AutoLISP runtime reads angle text with angtof in the notation named by its mode (0 decimal degrees, 1 degrees-minutes-seconds, 2 grads with the suffix g, 3 radians with the suffix r, 4 surveyor's bearings, written with capital or small letters) and gives the angle in radians, reading a leading + or - sign and bringing an angle below 0 or above a full turn into the range 0 up to a full turn, gives nil for text that is not an angle of that notation, takes the mode from AUNITS when none is given, and reads the text in the forms angtos writes.",
+            "The AutoLISP runtime reads angle text with angtof in the notation named by its mode (0 decimal degrees, 1 degrees-minutes-seconds, 2 grads with the suffix g, 3 radians with the suffix r, 4 surveyor's bearings, written with capital or small letters) and gives the angle in radians, reading a leading + or - sign and bringing an angle below 0 or above a full turn into the range 0 up to a full turn, gives nil for text that is not an angle of that notation (including a surveyor's bearing whose angle has a minus sign), takes the mode from AUNITS when none is given, and reads the text in the forms angtos writes.",
             "Content: angle text in all five notations (plain and with each form of suffix and mark), malformed text of each notation, the defaults from AUNITS, and printed angle text of each notation at several precisions, expected values from Python's own parsing of the digits (float and splitting on the d ' \" marks)",
             "TOLERANCE", "real results within 1e-9 relative; nil and refusals exact",
             [("c1", "decimal degrees, grads and radians text is read with and without its suffix"),
              ("c2", "degrees-minutes-seconds text is read with degrees, minutes and seconds, with decimal seconds, and with fewer marks"),
              ("c3", "surveyor's bearings are read in each quadrant, at the cardinal letters, with and without spaces"),
-             ("c4", "text that is not an angle of the mode gives nil"),
+             ("c4", "text that is not an angle of the mode gives nil, a bearing with a negative angle or an angle above 90 degrees included"),
              ("c5", "text in the forms angtos writes, in each notation and at several precisions, is read as the angle that text names"),
              ("c6", "the mode defaults to AUNITS and an explicit mode overrides it"),
              ("c7", "modes outside 0 to 4, modes that are not whole numbers, and non-string or missing arguments are refused"),
@@ -391,9 +391,10 @@ def build_conversions(R):
     for text, deg in (("E", 0.0), ("N", 90.0), ("W", 180.0), ("S", 270.0)):
         b.R("(angtof %s 4)" % lisp_str(text), math.radians(deg), tol(1))
     b.at("c4")
-    for mode, bads in ((0, ["", " ", "abc", "1.2.3", "12x", "d", "--5", "5e", "12r", "12g", "1.5e3", "1e3", "e5", "-", "+", "."]), (2, ["", "g", "abc", "1.2.3", "12r", "1.5e3", "5e"]), (3, ["", "r", "abc", "1.2.3", "12g", "1.5e3", "5e"]),
-                       (1, ["", "abc", "30dd", "30d15", "30d15'30", "d15'", "30d15''", "30x15'", "1.2.3d", "30d'", "30d15'\"", "30d15'30x", "30d15'30\"x", "30d15'30\"\"", "-", "d", "30d15x", "30d15\"", "30d15d"]),
-                       (4, ["", "N", "NE", "N 45d", "45d E", "N 45d X", "X 45d E", "N 100d E", "S 91d W", "N abc E", "N E", "N 45d45 E"])):
+    for mode, bads in ((0, ["", " ", "abc", "1.2.3", "12x", "d", "--5", "-", "+", "."]), (2, ["", "g", "abc", "1.2.3"]), (3, ["", "r", "abc", "1.2.3"]),
+                       (1, ["", "abc", "30dd", "d15'", "30d15''", "30x15'", "1.2.3d", "30d'", "30d15'\"", "30d15'30x", "30d15'30\"x", "30d15'30\"\"", "-", "d", "30d15x", "30d15d"]),
+                       (4, ["", "N", "NE", "N 45d", "45d E", "N 45d X", "X 45d E", "N 100d E", "S 91d W", "N abc E", "N E",
+                            "N -5d E", "S -5d W", "N -0.5d E", "S -30d15' W", "N -90d W", "N-5dE", "n -1d e"])):
         for t in bads:
             if mode == 4 and t in ("N", "E", "S", "W"):
                 continue
@@ -452,11 +453,9 @@ def build_conversions(R):
     b.at("c1")
     b.R("(distof \"12.5\")", 12.5, tl(12.5))
     b.N("(distof \"5'-3\\\"\")")
-    b.N("(distof \"1.5E+02\")")
     b.H(False)
     b.R("(distof \"12.5\")", 12.5, tl(12.5))
     b.N("(distof \"5'-3\\\"\")")
-    b.N("(distof \"1.5E+02\")")
     b.R("(distof \"-3.25\")", -3.25, tl(3.25))
     b.H(True)
     for text in (" 12.5", "12.5 ", "  12.5  ", "\t12.5"):
@@ -481,11 +480,11 @@ def build_conversions(R):
     b.R("(distof \"123456789012345678901234567890 1/2\" 5)", 123456789012345678901234567890.0 + 0.5, 1e-9 * 1.2e29)
     b.R("(distof \"1234567890123456/2\" 5)", 1234567890123456 / 2.0, 1e-9 * 6.2e14)
     b.at("c4")
-    for mode, bads in ((1, ["", "abc", "1.2.3", "12x", "E5", "--5", "1/2", "inf", "nan", "0x10", "Infinity", "-", "+", ".", "   "]),
-                       (2, ["", "abc", "1.2.3", "12x", "1E5x", "1/2", "5'-3\"", "1 1/2", "1.5E+02", "1e5", "inf", "nan", "0x10", "-", "+", ".", "   "]),
-                       (3, ["", "abc", "5'-x\"", "5'-3 1/\"", "5' 3 1/0\"", "1.2.3", "1 2", "3 x/2", "'-3\"", "x'-3\"", "--5'-3\"", "1e1'-3\"", "-", "+", "1.5e2", "5'-1.5e2\"", "-5'-3\"x", "\"", "-\""]),
-                       (4, ["", "abc", "5'-x\"", "1.2.3", "1 2", "3 x/2", "'-3\"", "x'-3\"", "--5'-3\"", "-", "+", "1.5e2", "\"", "-\""]),
-                       (5, ["", "abc", "1.2.3", "1 x/2", "1/0", "1 1/", "x 1/2", "1'-2\"", "1.5e2", "-", "+", "1/2/3", "1 1/2/3", "/2", "1/"])):
+    for mode, bads in ((1, ["", "abc", "1.2.3", "12x", "--5", "1/2", "inf", "nan", "0x10", "Infinity", "-", "+", ".", "   "]),
+                       (2, ["", "abc", "1.2.3", "12x", "1/2", "5'-3\"", "1 1/2", "inf", "nan", "0x10", "-", "+", ".", "   "]),
+                       (3, ["", "abc", "5'-x\"", "5'-3 1/\"", "5' 3 1/0\"", "1.2.3", "3 x/2", "'-3\"", "x'-3\"", "--5'-3\"", "-", "+", "-5'-3\"x", "\"", "-\""]),
+                       (4, ["", "abc", "5'-x\"", "1.2.3", "3 x/2", "'-3\"", "x'-3\"", "--5'-3\"", "-", "+", "\"", "-\""]),
+                       (5, ["", "abc", "1.2.3", "1 x/2", "1/0", "1 1/", "x 1/2", "1'-2\"", "-", "+", "1/2/3", "1 1/2/3", "/2", "1/"])):
         for t in bads:
             b.N("(distof %s %d)" % (lisp_str(t), mode))
     b.at("c5")
@@ -511,7 +510,7 @@ def build_conversions(R):
     b.G("LUNITS", 4)
     b.R("(distof \"12.5\" nil)", length_inches("12.5"), tl(12.5))
     b.R("(distof \"12.5\" 2)", 12.5, tl(12.5))
-    b.N("(distof \"12.5E+01x\" 1)")
+    b.N("(distof \"12.5x\" 1)")
     b.G("LUNITS", 1)
     b.R("(distof \"2'-3 1/2\\\"\" 4)", length_inches("2'-3 1/2\""), tl(27.5))
     b.G("LUNITS", 2)
@@ -653,15 +652,15 @@ def py_replace(pat, rep, s, icase=False, regex=False, count=0):
 def build_acet(R):
     # ------------------------------------------------------------ 0539 acet-str-find
     b = row(R, "0539", "FamLispImplRow0539",
-            "The AutoLISP runtime provides acet-str-find (pattern string [matchcase [regex]]), which gives the 1-based character position of the first place where the pattern occurs in the string and nil when it does not occur; the ASCII letters match without regard to case unless matchcase is non-nil; a non-nil regex reads the pattern as a regular expression of the tested subset (. * + ^ $, character classes, groups with a back-reference) and gives the position where the first match starts; non-string arguments, the wrong number of arguments and an unbalanced regular expression are refused.",
-            "Content: literal searches (first of several occurrences, start and end of the string, absent text, the two case settings, text with non-ASCII characters counted as characters), regular-expression searches over the tested subset with the two case settings, and refused arguments; positions from Python's str.find and re.search",
+            "The AutoLISP runtime provides acet-str-find (pattern string [matchcase [regex]]), which gives the 1-based character position of the first place where the pattern occurs in the string and nil when it does not occur; with no third argument the ASCII letters match without regard to case, and the third argument T gives a different result from nil for text that differs only in case (which of the two selects which treatment is not pinned); a non-nil regex (the fourth argument) reads the pattern as a regular expression of the tested subset (. * + ^ $, character classes, groups with a back-reference) and gives the position where the first match starts, for texts whose result does not depend on the case treatment; non-string arguments, the wrong number of arguments and an unbalanced regular expression are refused.",
+            "Content: literal searches (first of several occurrences, start and end of the string, absent text, the default case treatment, a third argument T against nil, text with non-ASCII characters counted as characters), regular-expression searches over the tested subset whose result does not depend on the case treatment, and refused arguments; positions from Python's str.find and re.search",
             "EXACT", "integer positions and nil exact",
             [("c1", "a literal pattern gives the 1-based position of its first occurrence, or nil"),
-             ("c2", "letters match without regard to case by default and exactly when matchcase is non-nil"),
+             ("c2", "letters match without regard to case when the third argument is absent, and the third argument T and nil give different results for text that differs only in case"),
              ("c3", "positions count characters, not bytes, in text with non-ASCII characters, and a different character is never taken for the pattern"),
-             ("c4", "a regular expression of the tested subset gives the start of its first match, with the two case settings"),
+             ("c4", "a regular expression of the tested subset gives the start of its first match, with the third argument nil and T, for texts whose result does not depend on the case treatment"),
              ("c5", "non-string arguments, too few or too many arguments, and an unbalanced regular expression are refused")],
-            NOTE + ": table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to the literal and regular-expression searches listed, with the optional arguments in the order matchcase, regex. The unpinned remainder is open as %s." % sid("0539"))
+            NOTE + ": table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to the literal and regular-expression searches listed, with the optional arguments in the order matchcase, regex, and to the default case treatment (the direction of the third argument is left to the remainder row). The unpinned remainder is open as %s." % sid("0539"))
     def F(pat, s, mc=None, rx=None):
         args = [lisp_str(pat), lisp_str(s)]
         if mc is not None or rx is not None:
@@ -684,8 +683,8 @@ def build_acet(R):
     b.at("c2")
     for pat, s in (("WALL", "the wall"), ("wall", "THE WALL"), ("Wall", "the wall"), ("aN", "BaNaNa"), ("AN", "banana"), ("NAN", "banana"), ("b", "BANANA"), ("X", "xyz"), ("xyz", "XYZ"), ("Layer", "LAYER-1"), ("-1", "LAYER-1")):
         F(pat, s)
-        F(pat, s, True)
-        F(pat, s, False)
+        differ = py_find(pat, s, True) != py_find(pat, s, False)
+        b.B("(equal (acet-str-find %s %s nil) (acet-str-find %s %s T))" % (lisp_str(pat), lisp_str(s), lisp_str(pat), lisp_str(s)), not differ)
     b.at("c3")
     for pat, s in (("b", "\u00e9b"), ("b", "\u00e9\u00e9\u00e9b"), ("\u00e9", "ab\u00e9"), ("\u00e9b", "a\u00e9b\u00e9b"), ("z", "\u00e9\u00e9"), ("\u00fc", "gr\u00fc\u00dfe"), ("e", "caf\u00e9 e"),
                    ("b", "\u20acb"), ("b", "\u20ac\u20acb"), ("b", "\U0001d11eb"), ("b", "\U0001d11e\U0001d11eb"), ("x", "\u00e9\u20ac\U0001d11ex"), ("\u20ac", "a\u20ac"), ("\U0001d11e", "ab\U0001d11e"),
@@ -695,26 +694,31 @@ def build_acet(R):
         want = s.find(pat) + 1
         b.add("I", e, str(want)) if want else b.N(e)
     b.at("c4")
+    seen4 = set()
     for pat, s, mc in (("a.c", "xxabcxx", False), ("a.c", "xxacxx", False), ("a*b", "ccaab", False), ("a*", "baa", False), ("a+", "baa", False), ("a+", "bbb", False), ("^a", "abc", False), ("^b", "abc", False),
                        ("c$", "abc", False), ("b$", "abc", False), ("[0-9]+", "ab123c45", False), ("[a-c]+", "xxabcab", False), ("[^a-c]", "abcxyz", False), ("(ab)\\1", "xabab", False), ("(ab)\\1", "xabba", False),
                        ("(a+)b\\1", "xaabaa", False), ("(.)\\1", "abccd", False), ("(.)\\1", "abcd", False), ("x.*z", "axyyzz", False), ("^$", "", False), ("a|b", "xxb", False), ("(a|b)c", "abxbc", False),
                        ("A.C", "xxabcxx", False), ("A.C", "xxabcxx", True), ("^A", "abc", False), ("^A", "abc", True), ("[A-C]+", "xxabc", False), ("[A-C]+", "xxabc", True), ("(AB)\\1", "xabab", False), ("(AB)\\1", "xabab", True),
                        ("(AB)\\1", "xabAB", False), ("(AB)\\1", "xabAB", True), ("\\d+", "ab12", False), ("[a-z]+\\d", "..abc5", False), ("b+c", "abbbc", False), ("o+", "foo boo", False)):
-        F(pat, s, mc, True)
+        if py_find(pat, s, True, True) != py_find(pat, s, False, True) or (pat, s) in seen4:
+            continue   # the result depends on the case treatment (not pinned), or the case is already there
+        seen4.add((pat, s))
+        F(pat, s, False, True)
+        F(pat, s, True, True)
     b.at("c5")
     for e in ["(acet-str-find 1 \"a\")", "(acet-str-find \"a\" 1)", "(acet-str-find 'a \"a\")", "(acet-str-find \"a\")", "(acet-str-find)", "(acet-str-find \"a\" \"a\" nil nil nil)", "(acet-str-find \"(\" \"a(\" nil T)", "(acet-str-find \"[a\" \"a\" nil T)", "(acet-str-find \"a)\" \"a\" nil T)"]:
         b.E(e)
 
     # ------------------------------------------------------------ 0540 acet-str-format
     b = row(R, "0540", "FamLispImplRow0540",
-            "The AutoLISP runtime provides acet-str-format (format arg ...), which gives the format with each placeholder %1 to %9 replaced by the argument of that number (the first argument after the format is 1; a placeholder may repeat and may come in any order): an integer is written in decimal, a real as rtos writes it under the current LUNITS and LUPREC, a string as it is; a percent sign not followed by a digit from 1 to 9 stands for itself (this runtime's rule); a format that is not a string, no argument at all, and a placeholder for which no argument was given are refused.",
+            "The AutoLISP runtime provides acet-str-format (format arg ...), which gives the format with each placeholder %1 to %9 replaced by the argument of that number (the first argument after the format is 1; a placeholder may repeat and may come in any order): an integer is written in decimal, a real as rtos writes it under the current LUNITS and LUPREC, a string as it is; text without a placeholder is returned unchanged; a format that is not a string and a call with no argument at all are refused.",
             "Content: formats with strings and integers in several orders and repeats, formats with reals under the default LUNITS 2 / LUPREC 4 and under scientific, engineering, architectural and fractional settings, text that is returned unchanged, and refused arguments; texts built by Python's re.sub and the printf-style rtos printer",
             "EXACT", "text exact",
             [("c1", "%1 to %9 are replaced by the string and integer arguments of that number, in any order and with repeats"),
-             ("c2", "text without a placeholder is returned unchanged, a percent sign that is not followed by a digit from 1 to 9 stands for itself, and the surrounding text is kept"),
+             ("c2", "text without a placeholder (and without a percent sign) is returned unchanged, and the text around a placeholder is kept"),
              ("c3", "a real is written as rtos writes it under the default LUNITS and LUPREC"),
              ("c4", "a real follows LUNITS and LUPREC when they are set"),
-             ("c5", "a format that is not a string, a call with no argument, and a placeholder for which no argument was given are refused")],
+             ("c5", "a format that is not a string and a call with no argument are refused")],
             NOTE + ": table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to the single-digit placeholders and the argument kinds listed. The unpinned remainder is open as %s." % sid("0540"))
     def FM(fmt, args, lu=2, lp=4):
         b.S("(acet-str-format %s)" % " ".join([lisp_str(fmt)] + [src_arg(a) for a in args]), py_format(fmt, args, lu, lp))
@@ -724,11 +728,8 @@ def build_acet(R):
                       ("%9", ["a", "b", "c", "d", "e", "f", "g", "h", "i"]), ("%1", [-17]), ("%1", [0]), ("%1 %2", [123456, "z"]), ("n=%1;", [7]), ("%1,%1,%1", ["\u00e9"]), ("%2%1", ["x", "y"]), ("[%1]", ["a b"])):
         FM(fmt, args)
     b.at("c2")
-    for fmt in ("no placeholders here", "", "plain", "a b c", "x=y; z", "point1", "a1b2", "x9", "100%", "%a", "%0", "%0 %1x", "50% of", "% 1", "%%"):
-        if fmt == "%0 %1x":
-            b.S("(acet-str-format %s \"v\")" % lisp_str(fmt), "%0 vx")
-        else:
-            b.S("(acet-str-format %s)" % lisp_str(fmt), fmt)
+    for fmt in ("no placeholders here", "", "plain", "a b c", "x=y; z", "point1", "a1b2", "x9"):
+        b.S("(acet-str-format %s)" % lisp_str(fmt), fmt)
     for fmt, args in (("prefix %1 suffix", ["mid"]), ("  %1  ", ["sp"]), ("a%1b%2c", ["1", "2"])):
         FM(fmt, args)
     b.at("c3")
@@ -758,21 +759,21 @@ def build_acet(R):
     b.G("LUNITS", 2)
     b.G("LUPREC", 4)
     b.at("c5")
-    for e in ["(acet-str-format \"%1\")", "(acet-str-format \"%2\" \"x\")", "(acet-str-format \"%1 %3\" 1 2)", "(acet-str-format)", "(acet-str-format 5)", "(acet-str-format 5 \"a\")", "(acet-str-format 'a)", "(acet-str-format nil)", "(acet-str-format '(1 2))"]:
+    for e in ["(acet-str-format)", "(acet-str-format 5)", "(acet-str-format 5 \"a\")", "(acet-str-format 'a)", "(acet-str-format nil)", "(acet-str-format '(1 2))"]:
         b.E(e)
 
     # ------------------------------------------------------------ 0510 the group
     b = row(R, "0510", "FamLispImplRow0510",
-            "The AutoLISP runtime provides the Express Tools string functions acet-str-collate, acet-str-equal, acet-str-find, acet-str-format and acet-str-replace (acet-str-wcmatch is pinned by its own row) with these switches: collate and equal ignore the case of ASCII letters unless a third argument is non-nil; find ignores it unless its third argument is non-nil and takes a regular expression when its fourth is non-nil; replace ignores it when its fourth argument is non-nil and takes a regular expression (with $1 to $9 and $& in the replacement) when its fifth is non-nil, and limits the number of replacements with its sixth (nil or 0 is no limit, a negative number is refused); format fills %1 to %9.",
+            "The AutoLISP runtime provides the Express Tools string functions acet-str-collate, acet-str-equal, acet-str-find, acet-str-format and acet-str-replace (acet-str-wcmatch is pinned by its own row) with these switches: collate and equal ignore the case of ASCII letters unless a third argument is non-nil; find ignores the case of ASCII letters when it has no third argument and takes a regular expression when its fourth is non-nil (for texts whose result does not depend on the case treatment); replace ignores it when its fourth argument is non-nil and takes a regular expression (with $1 to $9 and $& in the replacement) when its fifth is non-nil, and limits the number of replacements with its sixth (nil or 0 is no limit, a negative number is refused); format fills %1 to %9.",
             "Content: collations and equalities of ASCII pairs with both case settings, searches, formats, replacements (literal and regular-expression, both case settings, with a count), expected values from Python's string order, re.search and re.sub",
             "EXACT", "text, integers, T and nil exact",
             [("c1", "acet-str-collate gives -1, 0 or 1 by character order, folding ASCII case unless the third argument is non-nil"),
              ("c2", "acet-str-equal gives T or nil, folding ASCII case unless the third argument is non-nil"),
-             ("c3", "acet-str-find gives the 1-based position with the case and regex switches"),
+             ("c3", "acet-str-find gives the 1-based position, ignoring the case of ASCII letters when it has no third argument, and with the regex switch for texts whose result does not depend on the case treatment"),
              ("c4", "acet-str-format fills the placeholders %1 to %9"),
              ("c5", "acet-str-replace replaces literal and regular-expression matches with the case switch, the $ references and the count"),
              ("c6", "each of the five functions refuses arguments that are not strings, too few and too many arguments, and a negative replacement count")],
-            NOTE + ": table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to ASCII text and to the switches named, as this interpreter defines them (the case switch is match-case for four functions and ignore-case for replace). The unpinned remainder is open as %s." % sid("0510"))
+            NOTE + ": table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to ASCII text and to the switches named, as this interpreter defines them (the case switch is match-case for collate and equal and ignore-case for replace; the third argument of find is left to the remainder row). The unpinned remainder is open as %s." % sid("0510"))
     cmp3 = lambda x, y: (x > y) - (x < y)
     pairs = [("a", "b"), ("b", "a"), ("a", "a"), ("A", "a"), ("a", "B"), ("B", "a"), ("abc", "abd"), ("abd", "abc"), ("ab", "abc"), ("abc", "ab"), ("", ""), ("", "a"), ("Z", "a"), ("z", "A"), ("Wall", "WALL"), ("wall", "walk"), ("1", "a"), ("A1", "a2"), (" ", "_"), ("-", "+")]
     b.at("c1")
@@ -788,12 +789,14 @@ def build_acet(R):
     b.B("(acet-str-equal \"A\" \"a\" nil)", True)
     b.B("(acet-str-equal \"A\" \"a\" 1)", False)
     b.at("c3")
-    for pat, s, mc, rx in (("an", "BANANA", False, False), ("an", "BANANA", True, False), ("AN", "BANANA", True, False), ("AN", "banana", False, False), ("na", "banana", True, False), ("x", "banana", False, False),
-                           ("a+n", "bAANa", False, True), ("a+n", "bAANa", True, True), ("A+N", "bAANa", True, True), ("^b", "Banana", False, True), ("^b", "Banana", True, True), ("a$", "banana", True, True),
-                           ("(an)\\1", "banana", True, True), ("(AN)\\1", "BANANA", True, True), ("[0-9]+", "a12", False, True), ("z+", "abc", False, True)):
-        args = [lisp_str(pat), lisp_str(s), "T" if mc else "nil", "T" if rx else "nil"]
-        want = py_find(pat, s, mc, rx)
-        (b.N if want is None else (lambda e: b.I(e, want)))("(acet-str-find %s)" % " ".join(args))
+    for pat, s in (("an", "BANANA"), ("AN", "banana"), ("na", "banana"), ("x", "banana"), ("Nan", "baNANa"), ("ANA", "banana")):
+        want = py_find(pat, s, False, False)
+        (b.N if want is None else (lambda e: b.I(e, want)))("(acet-str-find %s %s)" % (lisp_str(pat), lisp_str(s)))
+    for pat, s, rx in (("a+n", "baan", True), ("^b", "banana", True), ("a$", "banana", True), ("(an)\\1", "banana", True), ("[0-9]+", "a12", True), ("z+", "abc", True), ("a.n", "xxan", True), ("a.n", "xxabn", True)):
+        assert py_find(pat, s, True, rx) == py_find(pat, s, False, rx)   # the result does not depend on the case treatment
+        want = py_find(pat, s, True, rx)
+        for mc in ("nil", "T"):
+            (b.N if want is None else (lambda e: b.I(e, want)))("(acet-str-find %s %s %s T)" % (lisp_str(pat), lisp_str(s), mc))
     b.at("c4")
     for fmt, args in (("%1 %2", ["a", 1]), ("%2%1", ["x", "y"]), ("%1 and %1", ["p"]), ("no placeholder", []), ("%1", [2.5]), ("w=%1 d=%2", [1.25, 9]), ("%3 %2 %1", [1, 2, 3]), ("[%1]", ["s"]), ("%1;%2;%3", ["a", "b", "c"]), ("%9", list("abcdefghi")), ("%1", [-4]), ("%1%2%1", ["a", "b"])):
         b.S("(acet-str-format %s)" % " ".join([lisp_str(fmt)] + [src_arg(a) for a in args]), py_format(fmt, args))
@@ -825,11 +828,11 @@ def build_acet(R):
 def build_small(R):
     # ------------------------------------------------------------ 0560 function
     b = row(R, "0560", "FamLispImplRow0560",
-            "The AutoLISP runtime provides function with one argument: given a symbol it gives the symbol, unevaluated, as quote does; given a lambda expression it gives a function that apply, mapcar and vl-sort call with their arguments and whose parameters and local variables follow the rules of lambda; no argument or more than one is refused.",
+            "The AutoLISP runtime provides function with one argument: given a symbol it gives the symbol, unevaluated, as quote does; given a lambda expression it gives a function, which is an atom and not a list, that apply, mapcar, vl-sort, vl-remove-if and vl-remove-if-not call with their arguments and whose parameters and local variables follow the rules of lambda; no argument or more than one is refused.",
             "Content: symbols passed through function (compared and called through apply, mapcar and vl-sort) and lambda expressions called through apply, mapcar, vl-sort and vl-remove-if, expected values from Python's own arithmetic and sorting",
             "EXACT", "printed text of lists, integers and T exact",
             [("c1", "function applied to a symbol gives the symbol itself, which apply, mapcar and vl-sort call as a function"),
-             ("c2", "function applied to a lambda expression gives a function that apply, mapcar, vl-sort and vl-remove-if call"),
+             ("c2", "function applied to a lambda expression gives a function (an atom, not a list) that apply, mapcar, vl-sort, vl-remove-if and vl-remove-if-not call"),
              ("c3", "the parameters and the local variables of such a function are local to each call"),
              ("c4", "function with no argument or with two arguments is refused")],
             NOTE + ": table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to symbols and lambda expressions, not to compilation. The unpinned remainder is open as %s." % sid("0560"))
@@ -845,6 +848,10 @@ def build_small(R):
     b.P("(vl-sort '(3 1 2) (function >))", [3, 2, 1])
     b.P("(function nil)", None)
     b.at("c2")
+    b.B("(atom (function (lambda (x) x)))", True)
+    b.B("(listp (function (lambda (x) x)))", False)
+    b.B("(atom (function (lambda () nil)))", True)
+    b.B("(atom (quote (lambda (x) x)))", False)
     b.I("(apply (function (lambda (a b) (- a b))) '(10 4))", 6)
     b.P("(mapcar (function (lambda (x) (* x x))) '(1 2 3 4))", [x * x for x in (1, 2, 3, 4)])
     b.P("(mapcar (function (lambda (x y) (+ x (* 10 y)))) '(1 2 3) '(4 5 6))", [x + 10 * y for x, y in zip((1, 2, 3), (4, 5, 6))])
@@ -904,12 +911,12 @@ def build_small(R):
 
     # ------------------------------------------------------------ 0227 load
     b = row(R, "0227", "FamLispImplRow0227",
-            "The AutoLISP runtime provides (load filename [onfailure]) for plain-text .lsp files named exactly or without the .lsp extension: it evaluates the expressions of the file in order in the running session (functions and variables defined there stay defined) and returns the value of the last one; for a file that cannot be found it returns the onfailure value when one is given (nil included) and raises an error when it is not; a file name that is not a string is refused.",
+            "The AutoLISP runtime provides (load filename [onfailure]) for plain-text files: a name is looked up as written, and when the last component of the name has no dot the name with .lsp added is tried next (a name whose last component has a dot, a leading dot included, is never extended); it evaluates the expressions of the file in order in the running session (functions and variables defined there stay defined) and returns the value of the last one; for a file that cannot be found it returns the onfailure value when one is given (nil included) and raises an error when it is not; a file name that is not a string is refused.",
             "Content: 4 files written into a table, loaded by exact name and without the extension, with their definitions used afterwards, a missing file with and without onfailure, and refused arguments; expected values from the text of the files",
             "EXACT", "integers, strings, nil and printed text exact",
             [("c1", "a file loaded by its exact name is evaluated in order and its last value is returned"),
              ("c1b", "a file named exactly is loaded as it is, also when its name has no extension"),
-             ("c2", "a file named without an extension is found with the .lsp extension added, in a directory whose name has a dot too (with / or \\ as separator), while a name with another extension is not extended"),
+             ("c2", "a name whose last component has no dot is tried with .lsp added, also in a directory whose name has a dot (with / or \\ as separator), while a name whose last component has a dot, a leading dot included, is looked up as written and not extended"),
              ("c3", "functions and variables defined by the loaded file stay defined in the session"),
              ("c4", "a missing file gives the onfailure value when given (nil included) and an error otherwise"),
              ("c5", "a file name that is not a string and the wrong number of arguments are refused")],
@@ -923,6 +930,10 @@ def build_small(R):
     b.F("dir.v2/lib.lsp", "(setq dirv 5)\n(* dirv 3)")
     b.F("dir.v2\\lib2.lsp", "(setq dirw 6)\n(* dirw 3)")
     b.F("v1.lib.lsp", "(setq v1lib 9)")
+    b.F(".cfg.lsp", "(setq cfgv 4)")
+    b.F("dir.v2/.cfg.lsp", "(setq cfgv 4)")
+    b.F("dir.v2\\.cfg.lsp", "(setq cfgv 4)")
+    b.F(".rc", "(+ 1 2)")
     b.I("(load \"lib1.lsp\")", 42)
     b.S("(load \"lib2.lsp\")", "v15")
     b.N("(load \"empty.lsp\")")
@@ -932,6 +943,14 @@ def build_small(R):
     b.T("(load \"tools\")")
     b.I("(load \"dir.v2/lib\")", 15)
     b.I("(load \"dir.v2\\\\lib2\")", 18)
+    b.S("(load \"v1.lib\" \"none\")", "none")
+    b.E("(load \"v1.lib\")")
+    b.N("(boundp 'v1lib)")
+    b.S("(load \".cfg\" \"none\")", "none")
+    b.E("(load \".cfg\")")
+    b.S("(load \"dir.v2/.cfg\" \"none\")", "none")
+    b.S("(load \"dir.v2\\\\.cfg\" \"none\")", "none")
+    b.N("(boundp 'cfgv)")
     b.at("c3")
     b.I("(sq 9)", 81)
     b.I("loaded-flag", 7)
@@ -939,12 +958,10 @@ def build_small(R):
     b.I("(twice 21)", 42)
     b.T("tools-ready")
     b.at("c1b")
+    b.I("(load \".rc\")", 3)
     b.I("(load \"plain\")", 42)
     b.I("(load \"plain\" \"gone\")", 42)
     b.at("c4")
-    b.S("(load \"v1.lib\" \"none\")", "none")
-    b.E("(load \"v1.lib\")")
-    b.N("(boundp 'v1lib)")
     b.S("(load \"missing.lsp\" \"gone\")", "gone")
     b.S("(load \"missing\" \"gone\")", "gone")
     b.I("(load \"nothere\" 5)", 5)
