@@ -168,10 +168,10 @@
     "text": "the rooms found do not depend on the order or direction of the line work"
    }
   ],
-  "corpus": "Six cell-grid plans (cell side 1, 1.5 or 2); expected room areas by breadth-first connected components of the cells over open sides.",
+  "corpus": "Nine cell-grid plans (cell side 1, 1.5 or 2); expected room areas by breadth-first connected components of the cells over open sides.",
   "id": "D8-REVIT-SPLIT-0018",
   "notes": "P1 splitbim 2026-12-23: table-driven family test (tests/extra/sq28_bimgeom_tests.cpp, data from tools/xo/family_harness/gen_bim_geom.py); statement narrowed to the cases the table pins; drawing a separation line as an element, its display and curved separators stay outside the claim.",
-  "statement": "Dividing a plan with separation lines that are closed at both ends splits it into the rooms of its connected cells, and a gap in a separation line keeps the neighbouring rooms joined, for a 6 x 4 plan with two dividers, with and without a gap, an L shaped plan, a 4 x 4 grid of 16 rooms, a 3 x 3 grid with three openings and a T of dividers, whatever the order and direction of the lines.",
+  "statement": "Dividing a plan with separation lines that are closed at both ends splits it into the rooms of its connected cells, and a gap in a separation line keeps the neighbouring rooms joined, for a 6 x 4 plan with two dividers, with and without a gap, an L shaped plan, a 4 x 4 grid of 16 rooms, a 3 x 3 grid with three openings, a T of dividers, and closets flush with one or two walls (not nested, so no hole), whatever the order and direction of the lines.",
   "test": "extra::Sq28BimGeomRoomSeparationGrids",
   "tolerance": {
    "class": "NUMERIC",
@@ -189,10 +189,10 @@
     "text": "the net areas of all regions add up to the area of the outermost loop"
    }
   ],
-  "corpus": "Four nested line-work cases; expected gross, net and hole counts from shoelace areas of the loops and their parents.",
+  "corpus": "Five nested line-work cases; expected gross, net and hole counts from shoelace areas of the loops and their parents.",
   "id": "D8-REVIT-SPLIT-0031",
   "notes": "P1 splitbim 2026-12-23: table-driven family test (tests/extra/sq28_bimgeom_tests.cpp, data from tools/xo/family_harness/gen_bim_geom.py); statement narrowed to the cases the table pins; creating the room element in each region with one command, walls with thickness and linked-model bounding stay outside the claim.",
-  "statement": "Closed loops inside a bounded region (three concentric squares, two closets with a pillar in one, a rotated diamond, three siblings of different sizes) each give a room and are subtracted from the net area of the region directly around them, the hole counts are right, and the net areas of all regions add up to the area of the outermost loop.",
+  "statement": "Closed loops inside a bounded region (three concentric squares, two closets with a pillar in one, a rotated diamond, three siblings of different sizes, a closet in an L shaped room whose corners lie on the line of a wall beyond its end) each give a room and are subtracted from the net area of the region directly around them, the hole counts are right, and the net areas of all regions add up to the area of the outermost loop.",
   "test": "extra::Sq28BimGeomRoomNestedLoops",
   "tolerance": {
    "class": "NUMERIC",

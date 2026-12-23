@@ -467,6 +467,19 @@ def build():
     g.append(("3 x 3 cells of 2, all separated except two openings: rooms by connectivity", 2.0, cg2, walls_between(cg2, lines_x=(1, 2), lines_y=(1, 2), gaps=[((0, 0), (1, 0)), ((1, 0), (1, 1)), ((2, 2), (2, 1))])))
     ct = rect_cells(6, 4)
     g.append(("6 x 4 cells, a T of dividers (full at x = 3, half at y = 2 on the right): rooms 12, 6, 6", 1.0, ct, walls_between(ct, lines_x=(3,), lines_y=(2,)) - {frozenset({(i, j), (i, j - 1)}) for i in range(0, 3) for j in (2,)}))
+    def closet_walls(cells, closet):
+        out = set()
+        for (i, j) in closet:
+            for di, dj in ((0, -1), (1, 0), (0, 1), (-1, 0)):
+                o = (i + di, j + dj)
+                if o in cells and o not in closet:
+                    out.add(frozenset({(i, j), o}))
+        return out
+
+    cf = rect_cells(6, 5)
+    g.append(("6 x 5 cells, a 2 x 1 closet in the south-west corner, flush with two walls: rooms 2 and 28", 1.0, cf, closet_walls(cf, {(0, 0), (1, 0)})))
+    g.append(("6 x 5 cells, a 2 x 1 closet flush with the south wall away from the corners: rooms 2 and 28", 1.0, cf, closet_walls(cf, {(2, 0), (3, 0)})))
+    g.append(("6 x 5 cells of 1.5, a 1 x 2 closet flush with the west wall: rooms 4.5 and 63", 1.5, cf, closet_walls(cf, {(0, 2), (0, 3)})))
     D["rooms_sep"] = []
     for label, cs, cells, closed in g:
         segs, faces = grid_case(cells, closed, cs)
@@ -481,6 +494,8 @@ def build():
     nl.append(("room 12 x 8 with closets 3 x 3 and 2 x 2 and a 1 x 1 pillar inside the larger closet", [(sq(0, 0, 12, 8), -1), (sq(1, 1, 4, 4), 0), (sq(7, 2, 9, 4), 0), (sq(2, 2, 3, 3), 1)]))
     nl.append(("room 10 x 6 with a diamond loop inside", [(sq(0, 0, 10, 6), -1), ([(5, 1), (8, 3), (5, 5), (2, 3)], 0)]))
     nl.append(("three siblings of 1, 2 and 3 inside one room 20 x 5", [(sq(0, 0, 20, 5), -1), (sq(1, 1, 2, 2), 0), (sq(5, 1, 7, 3), 0), (sq(10, 1, 13, 4), 0)]))
+    Lroom = [(0, 0), (8, 0), (8, 3), (4, 3), (4, 6), (0, 6)]
+    nl.append(("L shaped room 36 with a closet whose corners lie on the line of the inner wall beyond its end", [(Lroom, -1), (sq(2, 3, 3, 4), 0)]))
     D["rooms_nest"] = []
     for label, loops in nl:
         segs, faces = nested_case(loops)
@@ -690,15 +705,15 @@ def rows_def(D):
         id="D8-REVIT-SPLIT-0018", test="Sq28BimGeomRoomSeparationGrids",
         calls=[("c1", "the rooms found in a plan divided by separation lines have the areas of the connected cells", "CheckRegions(fambg::kRoomsSep, false)"),
                ("c2", "the rooms found do not depend on the order or direction of the line work", "CheckRegions(fambg::kRoomsSep, true)")],
-        statement="Dividing a plan with separation lines that are closed at both ends splits it into the rooms of its connected cells, and a gap in a separation line keeps the neighbouring rooms joined, for a 6 x 4 plan with two dividers, with and without a gap, an L shaped plan, a 4 x 4 grid of 16 rooms, a 3 x 3 grid with three openings and a T of dividers, whatever the order and direction of the lines.",
-        corpus="Six cell-grid plans (cell side 1, 1.5 or 2); expected room areas by breadth-first connected components of the cells over open sides.",
+        statement="Dividing a plan with separation lines that are closed at both ends splits it into the rooms of its connected cells, and a gap in a separation line keeps the neighbouring rooms joined, for a 6 x 4 plan with two dividers, with and without a gap, an L shaped plan, a 4 x 4 grid of 16 rooms, a 3 x 3 grid with three openings, a T of dividers, and closets flush with one or two walls (not nested, so no hole), whatever the order and direction of the lines.",
+        corpus="Nine cell-grid plans (cell side 1, 1.5 or 2); expected room areas by breadth-first connected components of the cells over open sides.",
         note="drawing a separation line as an element, its display and curved separators stay outside the claim."))
     r.append(dict(
         id="D8-REVIT-SPLIT-0031", test="Sq28BimGeomRoomNestedLoops",
         calls=[("c1", "each closed loop inside a region is its own room and is removed from the net area of the region around it, with the holes counted", "CheckRegions(fambg::kRoomsNest, false)"),
                ("c2", "the net areas of all regions add up to the area of the outermost loop", "CheckRegionNetSum(fambg::kRoomsNest)")],
-        statement="Closed loops inside a bounded region (three concentric squares, two closets with a pillar in one, a rotated diamond, three siblings of different sizes) each give a room and are subtracted from the net area of the region directly around them, the hole counts are right, and the net areas of all regions add up to the area of the outermost loop.",
-        corpus="Four nested line-work cases; expected gross, net and hole counts from shoelace areas of the loops and their parents.",
+        statement="Closed loops inside a bounded region (three concentric squares, two closets with a pillar in one, a rotated diamond, three siblings of different sizes, a closet in an L shaped room whose corners lie on the line of a wall beyond its end) each give a room and are subtracted from the net area of the region directly around them, the hole counts are right, and the net areas of all regions add up to the area of the outermost loop.",
+        corpus="Five nested line-work cases; expected gross, net and hole counts from shoelace areas of the loops and their parents.",
         note="creating the room element in each region with one command, walls with thickness and linked-model bounding stay outside the claim."))
     r.append(dict(
         id="D8-REVIT-SPLIT-0022", test="Sq28BimGeomRoomBoundaryLayerStacks",

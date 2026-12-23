@@ -192,7 +192,7 @@ inline void CheckOffsets(const char* row, const std::vector<OffCase>& cases, int
     bool any_neg = false;
     for (double x : c.dist) any_neg = any_neg || x < 0;
     if ((mode == 1) != any_neg) continue;
-    std::vector<b3::P2> out;
+    std::vector<b3::P2> out = {{9, 9}, {8, 8}, {7, 7}};  // earlier content must be replaced
     famh::CheckNumber(row, c.label, "offset accepted", b4::OffsetPolygonInward(ToP2(c.poly), c.dist, out) ? 1.0 : 0.0, 1.0, 0.0);
     famh::CheckNumber(row, c.label, "area of the moved polygon", b3::PolygonArea(out), c.area, Scale(c.area, c.tol));
     famh::CheckNumber(row, c.label, "number of corners", static_cast<double>(out.size()), static_cast<double>(c.verts.size()), 0.0);
