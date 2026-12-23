@@ -468,7 +468,7 @@
   }
  },
  {
-  "cases": 17,
+  "cases": 22,
   "clauses": [
    {
     "id": "c1",
@@ -479,7 +479,7 @@
     "text": "the acet-str-equal and acet-str-collate results are the same before and after the calls"
    }
   ],
-  "corpus": "17 table cases in all (setup statements included). Content: three calls returning nil, two refused argument lists, and acet-str-equal and acet-str-collate results before and after, each result stated from the case-folding comparison definition",
+  "corpus": "22 table cases in all (setup statements included). Content: three calls returning nil, two refused argument lists, and acet-str-equal and acet-str-collate results before and after, each result stated from the case-folding comparison definition",
   "id": "D8-AUTOCAD-LISP-0527",
   "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the return value, the refusal of arguments and the unchanged neighbours. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement. The part not pinned stays open as D8-AUTOCAD-SPLITB-3214.",
   "statement": "The AutoLISP runtime provides acet-load-expresstools, which takes no arguments, returns nil every time it is called (repeated calls change nothing), refuses an argument, and leaves the acet-str-equal and acet-str-collate functions callable with their results unchanged.",
