@@ -82,14 +82,22 @@ def ngonprism(n, open_top=True):
         F += [[n, n + k, n + k + 1] for k in range(1, n - 1)]
     return P, F
 
-def lprism(shift=0):
-    """prism over the concave L hexagon (0,0) (2,0) (2,1) (1,1) (1,2) (0,2), height 1, top left open; the bottom is the four triangles of a valid triangulation facing down"""
-    L = [(0.0, 0.0), (2.0, 0.0), (2.0, 1.0), (1.0, 1.0), (1.0, 2.0), (0.0, 2.0)]
-    L = L[shift:] + L[:shift]  # the ring is labelled from another corner, so the first ear candidate differs
+def polyprism(pts, shift=0):
+    """prism of height 1 over a simple counter-clockwise polygon, top left open; the bottom is an ear-clipped triangulation facing down; the ring is labelled from corner `shift`"""
+    L = pts[shift:] + pts[:shift]
+    n = len(L)
     P = [(x, y, 0.0) for x, y in L] + [(x, y, 1.0) for x, y in L]
-    F = [[k, (k + 1) % 6, 6 + (k + 1) % 6, 6 + k] for k in range(6)]
-    F += [list(reversed(t)) for t in ear_clip(P, [0, 1, 2, 3, 4, 5])]
+    F = [[k, (k + 1) % n, n + (k + 1) % n, n + k] for k in range(n)]
+    F += [list(reversed(t)) for t in ear_clip(P, list(range(n)))]
     return P, F
+
+def lprism(shift=0):
+    """the concave L hexagon (0,0) (2,0) (2,1) (1,1) (1,2) (0,2)"""
+    return polyprism([(0.0, 0.0), (2.0, 0.0), (2.0, 1.0), (1.0, 1.0), (1.0, 2.0), (0.0, 2.0)], shift)
+
+def chevron(shift=0):
+    """the concave pentagon (0,0) (4,0) (4,3) (2,1) (0,3): the ear at the first corner holds the reflex corner strictly inside"""
+    return polyprism([(0.0, 0.0), (4.0, 0.0), (4.0, 3.0), (2.0, 1.0), (0.0, 3.0)], shift)
 
 def moved(mesh, axis=None, ang=0.0, shift=(0.0, 0.0, 0.0)):
     """the mesh turned about an axis through the origin by ang, then shifted"""
@@ -514,12 +522,17 @@ def rows():
         case_fill("concave L hole, ring labelled from the reflex corner", lprism(3), 6, check_faces=False),
         case_fill("concave L hole, ring labelled from the fifth corner", lprism(4), 6, check_faces=False),
         case_fill("concave L hole, ring labelled from the sixth corner", lprism(5), 6, check_faces=False),
+        case_fill("concave chevron hole of 5 edges: the first ear candidate holds the reflex corner inside", chevron(0), 5, check_faces=False),
+        case_fill("chevron hole, ring labelled from the second corner", chevron(1), 5, check_faces=False),
+        case_fill("chevron hole, ring labelled from the third corner", chevron(2), 5, check_faces=False),
+        case_fill("chevron hole, ring labelled from the reflex corner", chevron(3), 5, check_faces=False),
+        case_fill("chevron hole, ring labelled from the last corner", chevron(4), 5, check_faces=False),
         case_fill("concave L-shaped hole turned about (1,2,3) by 0.7 rad, shifted", moved(lprism(), (1.0, 2.0, 3.0), 0.7, (5.0, -3.0, 2.0)), 6, check_faces=False),
         case_fill("concave L-shaped hole of 6 edges (area 3): 4 triangles inside the outline", lprism(), 6, check_faces=False),
         case_fill("cube without top and bottom, limit 4: both loops closed", cube_without({0, 5}), 4),
         case_fill("closed cube has nothing to fill", cube(), 4),
         case_fill("negative limit", cube_without({5}), -1, throws=True)],
-        statement='Fill on open boundary loops (kernel FillHolesBySides on a cube or tetrahedron with faces left out and on an open hexagonal prism): a loop of n edges (within the size limit) is closed by a polygon wound against the faces that border the hole, one triangle for 3 edges, one quad for 4, n - 2 triangles beyond, so the result is a closed manifold whose area and volume equal the closed form (the closed hexagonal prism of side 1 and height 1 has area 3 sqrt3 + 6 and volume 3 sqrt3 / 2); loops longer than the limit stay open, a negative limit is refused with an invalid-argument error and the input mesh is not changed.',
+        statement='Fill on open boundary loops (kernel FillHolesBySides on a cube or tetrahedron with faces left out and on open prisms over a regular hexagon, a regular pentagon, a concave L hexagon and a concave pentagon): a loop of n edges (within the size limit) is closed by a polygon wound against the faces that border the hole, one triangle for 3 edges, one quad for 4, n - 2 triangles beyond, so the result is a closed manifold whose area and volume equal the closed form (the closed hexagonal prism of side 1 and height 1 has area 3 sqrt3 + 6 and volume 3 sqrt3 / 2); loops longer than the limit stay open, a negative limit is refused with an invalid-argument error and the input mesh is not changed.',
         c_ok="counts V, E, F, area, volume and closedness equal the closed form (n - 2 triangles for n > 4)", c_geo="vertex positions and, where the filling polygon is one face, its geometry equal the textbook construction"))
     # ---- D8-BLENDER-MESH-0060 Flatten (corners brought onto the plane of the face)
     skew = ([(0.0, 0.0, 0.5), (2.0, 0.0, -0.5), (2.0, 2.0, 0.5), (0.0, 2.0, -0.5)], [[0, 1, 2, 3]])
@@ -691,7 +704,7 @@ CORPUS = {
     "D8-BLENDER-MESH-0047": "cube, tetrahedron and 3x3 quad sheet",
     "D8-BLENDER-MESH-0048": "cube, tetrahedron and 2x1 quad strip",
     "D8-BLENDER-MESH-0152": "a rectangle ring profile and a vertical line profile",
-    "D8-BLENDER-MESH-0056": "cube and tetrahedron with faces left out, and open hexagonal, pentagonal and L-shaped prisms (upright, turned and shifted)",
+    "D8-BLENDER-MESH-0056": "cube and tetrahedron with faces left out, and open hexagonal, pentagonal, L-shaped and chevron-shaped prisms (upright, turned and shifted)",
     "D8-BLENDER-MESH-0060": "skew quads, a flat quad and triangles (upright, lifted, turned and shifted)",
     "D8-BLENDER-MESH-0055": "cube and 2x2 flat sheet, limit 180 degrees in five cases and 100 degrees in one",
     "D8-BLENDER-OBJECT-0178": "cube, tetrahedron, fold of two quads and 2x2 flat sheet, limit 180 degrees",

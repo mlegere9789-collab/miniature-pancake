@@ -234,13 +234,13 @@
     "text": "an invalid input of the case table is refused with an invalid-argument error"
    }
   ],
-  "corpus": "18 table cases on cube and tetrahedron with faces left out, and open hexagonal, pentagonal and L-shaped prisms (upright, turned and shifted), expected values from tools/xo/family_harness/gen_meshops.py",
+  "corpus": "23 table cases on cube and tetrahedron with faces left out, and open hexagonal, pentagonal, L-shaped and chevron-shaped prisms (upright, turned and shifted), expected values from tools/xo/family_harness/gen_meshops.py",
   "id": "D8-BLENDER-MESH-0056",
   "notes": "P1 meshops 2026-12-23: table-driven family test (tests/extra/fam_meshops_tests.cpp, data from tools/xo/family_harness/gen_meshops.py); statement narrowed to the closed-form property the table pins for the kernel function FillHolesBySides; the part not pinned lives in D8-BLENDER-SPLITB-3309; the operations take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
   "op": "FillHolesBySides",
   "rest": "the reference operator's choice of triangulation (beauty, fixed, or by selected edges), filling of loops that are not simple or not planar, and attribute and UV handling",
   "split_id": "D8-BLENDER-SPLITB-3309",
-  "statement": "Fill on open boundary loops (kernel FillHolesBySides on a cube or tetrahedron with faces left out and on an open hexagonal prism): a loop of n edges (within the size limit) is closed by a polygon wound against the faces that border the hole, one triangle for 3 edges, one quad for 4, n - 2 triangles beyond, so the result is a closed manifold whose area and volume equal the closed form (the closed hexagonal prism of side 1 and height 1 has area 3 sqrt3 + 6 and volume 3 sqrt3 / 2); loops longer than the limit stay open, a negative limit is refused with an invalid-argument error.",
+  "statement": "Fill on open boundary loops (kernel FillHolesBySides on a cube or tetrahedron with faces left out and on open prisms over a regular hexagon, a regular pentagon, a concave L hexagon and a concave pentagon): a loop of n edges (within the size limit) is closed by a polygon wound against the faces that border the hole, one triangle for 3 edges, one quad for 4, n - 2 triangles beyond, so the result is a closed manifold whose area and volume equal the closed form (the closed hexagonal prism of side 1 and height 1 has area 3 sqrt3 + 6 and volume 3 sqrt3 / 2); loops longer than the limit stay open, a negative limit is refused with an invalid-argument error.",
   "test": "extra::FamMeshOpsMesh0056",
   "tolerance": {
    "class": "ABS",
