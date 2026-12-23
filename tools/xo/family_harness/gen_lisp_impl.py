@@ -316,7 +316,7 @@ def build_conversions(R):
     b.R("(angtof \"45\" 1)", math.radians(45.0), tol(1))
     b.R("(angtof \"12.5\" 1)", math.radians(12.5), tol(1))
     b.at("c3")
-    for text in ("N 45d E", "N 30d15' E", "N 10d20'30\" W", "S 45d W", "S 80d0'30\" W", "S 5d E", "S 60d30' E", "N 89d59'59\" E", "N 1d W"):
+    for text in ("N 45d E", "N 30d15' E", "N 10d20'30\" W", "S 45d W", "S 80d0'30\" W", "S 5d E", "S 60d30' E", "N 89d59'59\" E", "N 1d W", "N 90d E", "N 90d W", "S 90d W", "S 90d E", "N 0d E", "S 0d W"):
         b.R("(angtof %s 4)" % lisp_str(text), math.radians(parse_ang_text(text, 4) % 360.0), tol(1))
     for text in ("N45dE", "S30d15'W", "N10d20'30\"W", "S5dE"):
         b.R("(angtof %s 4)" % lisp_str(text), math.radians(parse_ang_text(text, 4) % 360.0), tol(1))
@@ -422,7 +422,7 @@ def build_conversions(R):
     # ------------------------------------------------------------ 0141 cvunit
     b = row(R, "0141", "FamLispImplRow0141",
             "The AutoLISP runtime converts with cvunit a number, or a two- or three-number point list, from one unit to another for the lengths, masses, times, areas, volumes, temperatures and angles named in the table (by the exact definitions of the units: inch = 0.0254 m, pound = 0.45359237 kg, US gallon = 231 cubic inches, degree = pi/180 rad, and so on), including compound units written with ^, * and /, and gives nil for a unit it does not know and for units of different kinds.",
-            "Content: 70 conversions over lengths, masses, times, areas, volumes, temperatures, angles and compound units, point lists of two and three numbers, unknown and incompatible units and refused arguments; factors from the exact definitions, computed in Python",
+            "Content: conversions over lengths, masses, times, areas, volumes, temperatures, angles and compound units, point lists of two and three numbers, unknown and incompatible units and refused arguments; factors from the exact definitions, computed in Python",
             "TOLERANCE", "real results within 1e-9 relative",
             [("c1", "lengths convert by the exact definitions of the inch, foot, yard, mile and the metric units"),
              ("c2", "masses and times convert by the exact definitions of the pound, ounce, minute, hour, day and week"),
@@ -542,7 +542,7 @@ def build_acet(R):
     # ------------------------------------------------------------ 0539 acet-str-find
     b = row(R, "0539", "FamLispImplRow0539",
             "The AutoLISP runtime provides acet-str-find (pattern string [matchcase [regex]]), which gives the 1-based character position of the first place where the pattern occurs in the string and nil when it does not occur; the ASCII letters match without regard to case unless matchcase is non-nil; a non-nil regex reads the pattern as a regular expression of the tested subset (. * + ^ $, character classes, groups with a back-reference) and gives the position where the first match starts; non-string arguments, the wrong number of arguments and an unbalanced regular expression are refused.",
-            "Content: 40 literal searches (first of several occurrences, start and end of the string, absent text, the two case settings, text with non-ASCII characters counted as characters), 36 regular-expression searches over the tested subset with the two case settings, and refused arguments; positions from Python's str.find and re.search",
+            "Content: literal searches (first of several occurrences, start and end of the string, absent text, the two case settings, text with non-ASCII characters counted as characters), regular-expression searches over the tested subset with the two case settings, and refused arguments; positions from Python's str.find and re.search",
             "EXACT", "integer positions and nil exact",
             [("c1", "a literal pattern gives the 1-based position of its first occurrence, or nil"),
              ("c2", "letters match without regard to case by default and exactly when matchcase is non-nil"),
@@ -593,7 +593,7 @@ def build_acet(R):
     # ------------------------------------------------------------ 0540 acet-str-format
     b = row(R, "0540", "FamLispImplRow0540",
             "The AutoLISP runtime provides acet-str-format (format arg ...), which gives the format with each placeholder %1 to %9 replaced by the argument of that number (the first argument after the format is 1; a placeholder may repeat and may come in any order): an integer is written in decimal, a real as rtos writes it under the current LUNITS and LUPREC, a string as it is; a format that is not a string, or no argument at all, is refused.",
-            "Content: 30 formats with strings and integers in several orders and repeats, 18 formats with reals under the default LUNITS 2 / LUPREC 4 and under scientific, engineering, architectural and fractional settings, text that is returned unchanged, and refused arguments; texts built by Python's re.sub and the printf-style rtos printer",
+            "Content: formats with strings and integers in several orders and repeats, formats with reals under the default LUNITS 2 / LUPREC 4 and under scientific, engineering, architectural and fractional settings, text that is returned unchanged, and refused arguments; texts built by Python's re.sub and the printf-style rtos printer",
             "EXACT", "text exact",
             [("c1", "%1 to %9 are replaced by the string and integer arguments of that number, in any order and with repeats"),
              ("c2", "text without a placeholder is returned unchanged and the surrounding text is kept"),
@@ -635,7 +635,7 @@ def build_acet(R):
     # ------------------------------------------------------------ 0510 the group
     b = row(R, "0510", "FamLispImplRow0510",
             "The AutoLISP runtime provides the Express Tools string group acet-str-collate, acet-str-equal, acet-str-find, acet-str-format, acet-str-replace and acet-str-wcmatch with these switches: collate, equal and wcmatch ignore the case of ASCII letters unless a third argument is non-nil; find ignores it unless its third argument is non-nil and takes a regular expression when its fourth is non-nil; replace ignores it when its fourth argument is non-nil and takes a regular expression (with $1 to $9 and $& in the replacement) when its fifth is non-nil, and limits the number of replacements with its sixth; format fills %1 to %9.",
-            "Content: 22 collations and 22 equalities of ASCII pairs with both case settings, 16 searches, 12 formats, 30 replacements (literal and regular-expression, both case settings, with a count) and 22 wildcard comparisons with both case settings, expected values from Python's string order, re.search and re.sub",
+            "Content: collations and equalities of ASCII pairs with both case settings, searches, formats, replacements (literal and regular-expression, both case settings, with a count) and wildcard comparisons with both case settings, expected values from Python's string order, re.search and re.sub",
             "EXACT", "text, integers, T and nil exact",
             [("c1", "acet-str-collate gives -1, 0 or 1 by character order, folding ASCII case unless the third argument is non-nil"),
              ("c2", "acet-str-equal gives T or nil, folding ASCII case unless the third argument is non-nil"),
@@ -703,7 +703,7 @@ def build_small(R):
     # ------------------------------------------------------------ 0560 function
     b = row(R, "0560", "FamLispImplRow0560",
             "The AutoLISP runtime provides function with one argument: given a symbol it gives the symbol, unevaluated, as quote does; given a lambda expression it gives a function that apply, mapcar and vl-sort call with their arguments and whose parameters and local variables follow the rules of lambda; no argument or more than one is refused.",
-            "Content: 8 symbols passed through function (compared and called through apply, mapcar and vl-sort) and 14 lambda expressions called through apply, mapcar, vl-sort and vl-remove-if, expected values from Python's own arithmetic and sorting",
+            "Content: symbols passed through function (compared and called through apply, mapcar and vl-sort) and lambda expressions called through apply, mapcar, vl-sort and vl-remove-if, expected values from Python's own arithmetic and sorting",
             "EXACT", "printed text of lists, integers and T exact",
             [("c1", "function applied to a symbol gives the symbol itself, which apply, mapcar and vl-sort call as a function"),
              ("c2", "function applied to a lambda expression gives a function that apply, mapcar, vl-sort and vl-remove-if call"),
@@ -750,7 +750,7 @@ def build_small(R):
                                    ("0087", "*push-error-using-stack*", ("*push-error-using-command*", "*pop-error-mode*"), "a declaration that the *error* function uses the stack")):
         b = row(R, rid, "FamLispImplRow" + rid,
                 "The AutoLISP runtime provides %s, which takes no arguments and returns T each time it is called, alone and in any order with %s and %s, leaves variables and functions defined by the program unchanged, and refuses an argument." % (name, other[0], other[1]),
-                "Content: 6 calls of the function alone, 6 calls interleaved with the other two error-mode functions, 4 checks that variables and functions are unchanged, and 4 refused argument lists; expected values are the documented return value T and nil for refusals",
+                "Content: calls of the function alone, calls interleaved with the other two error-mode functions, checks that variables and functions are unchanged, and refused argument lists; expected values are the documented return value T and nil for refusals",
                 "EXACT", "T and printed text exact",
                 [("c1", "the function returns T on every call and returns the symbol T, not another true value"),
                  ("c2", "in any order with the other two error-mode functions it still returns T"),
@@ -856,6 +856,7 @@ def emit(R):
     for rid in R.order:
         r = R.rows[rid]
         corpus = "%d table cases in all (setup statements included). %s" % (len(r["cases"]), r["corpus"])
+        r["notes"] += " The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement."
         rows.append({"id": r["id"], "test": "extra::" + r["test"], "statement": r["statement"], "corpus": corpus, "tolerance": r["tolerance"],
                      "clauses": r["clauses"], "notes": r["notes"], "cases": len(r["cases"])})
     return "\n".join(data), "\n".join(tests), json.dumps(rows, indent=1, sort_keys=True, ensure_ascii=True) + "\n"
