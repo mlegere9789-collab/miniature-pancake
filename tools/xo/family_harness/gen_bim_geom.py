@@ -481,9 +481,11 @@ def build():
     g.append(("6 x 5 cells, a 2 x 1 closet flush with the south wall away from the corners: rooms 2 and 28", 1.0, cf, closet_walls(cf, {(2, 0), (3, 0)})))
     g.append(("6 x 5 cells of 1.5, a 1 x 2 closet flush with the west wall: rooms 4.5 and 63", 1.5, cf, closet_walls(cf, {(0, 2), (0, 3)})))
     D["rooms_sep"] = []
+    gap_segs = [((0.0, 0.0), (4.0, 0.0)), ((4.0, 0.0), (4.0, 2.0)), ((4.0, 2.0), (0.0, 2.0)), ((0.0, 2.0), (0.0, 0.0)), ((2.0, 0.0), (2.0, 1.0)), ((2.0, 1.0 + 5e-7), (2.0, 2.0))]
     for label, cs, cells, closed in g:
         segs, faces = grid_case(cells, closed, cs)
         D["rooms_sep"].append((label, segs, faces))
+    D["rooms_sep"].append(("4 x 2 box, partition with a 5e-7 gap between its two collinear segments: one room of 8", gap_segs, [(8.0, 8.0, 0)]))
 
     # ---- rooms: nested loops ---------------------------------------------------------------------------------------------
     def sq(x0, y0, x1, y1):
@@ -682,7 +684,7 @@ def rows_def(D):
         calls=[("c1", "the volume removed by a perpendicular cut equals the volume of the closed 3D prism mesh", "CheckOpenPerpVolume(fambg::kOpenPerp)"),
                ("c2", "the plan area of the cut equals the shoelace area of the projected sketch", "CheckOpenPerpPlan(fambg::kOpenPerp)"),
                ("c3", "the lower outline is shifted horizontally by the normal thickness times sine of the tilt, with the sign of the slope", "CheckOpenPerpShift(fambg::kOpenPerp)")],
-        statement="A cut perpendicular to a roof, floor or ceiling face for a sketched square, triangle, hexagon or rectangle on a flat host, a descending host and rising hosts of slope 0.3 and 1.0 removes the volume of the closed prism built from the explicit 3D vertices, has the plan area of the projected sketch and a horizontal shift of the lower outline of thickness times slope over sqrt(1 + slope^2).",
+        statement="A cut perpendicular to a roof, floor or ceiling face for a sketch of area 4, 6, 2.598 or 1.2 (a square, triangle, hexagon and rectangle: shape names are labels of the sketched area) on a flat host, a descending host and rising hosts of slope 0.3 and 1.0 removes the volume of the closed prism built from the explicit 3D vertices, has the plan area of the projected sketch and a horizontal shift of the lower outline of thickness times slope over sqrt(1 + slope^2).",
         corpus="Sixteen sketches (4 shapes x slopes 0, -0.4, 0.3, 1.0, thickness 0.2 or 0.35); expected values from explicit 3D vertices: closed triangle-mesh volume, shoelace plan area, vertex displacement.",
         note="sketching an opening and picking the host face stay outside the claim."))
     r.append(dict(
@@ -691,30 +693,30 @@ def rows_def(D):
                ("c2", "the removed volume equals the volume of the closed 3D prism mesh with the vertical thickness", "CheckOpenVertVolume(fambg::kOpenVert)"),
                ("c3", "the upper and lower outlines coincide in plan: no shift and the plan area of the sketch", "CheckOpenVertNoShift(fambg::kOpenVert)"),
                ("c4", "the volume equals that of the perpendicular cut of the same face outline", "CheckOpenVertEqualsPerp(fambg::kOpenVert)")],
-        statement="A cut along the vertical direction through a roof or floor of slope 0.25, 0.5, 1.0, 1.5 or -0.6, for a sketched square, triangle, hexagon or rectangle, has the face area of the lifted sketch, removes the volume of the closed prism built from the explicit 3D vertices with the vertical thickness equal to the normal thickness over the cosine of the tilt, has no shift between the upper and lower outline, and removes the same volume as a perpendicular cut of the same face outline.",
+        statement="A cut along the vertical direction through a roof or floor of slope 0.25, 0.5, 1.0, 1.5 or -0.6, for a sketch of area 4, 6, 2.598 or 1.2 (a square, triangle, hexagon and rectangle: shape names are labels of the sketched area), has the face area of the lifted sketch, removes the volume of the closed prism built from the explicit 3D vertices with the vertical thickness equal to the normal thickness over the cosine of the tilt, has no shift between the upper and lower outline, and removes the same volume as a perpendicular cut of the same face outline.",
         corpus="Twenty sketches (4 shapes x slopes 0.25, 0.5, 1.0, 1.5, -0.6, thickness 0.15 or 0.3); expected values from explicit 3D vertices (Newell area, closed mesh volume).",
         note="shaft opening elements and the opening edit UI stay outside the claim."))
     r.append(dict(
         id="D8-REVIT-SPLIT-0012", test="Sq28BimGeomCeilingSurfaceArea",
         calls=[("c1", "the surface of a sloped ceiling over a boundary with openings equals the 3D polygon area of the boundary minus that of the openings", "CheckCeilingArea(fambg::kCeilings, false)"),
                ("c2", "the area does not depend on the winding of the boundary and the openings", "CheckCeilingArea(fambg::kCeilings, true)")],
-        statement="The surface area of a sloped ceiling whose boundary is an L shape, a triangle, a hexagon, a square with three openings or a turned rectangle, with the slope in any direction (including a descending slope) or flat, equals the 3D area of the boundary polygon on the sloped plane minus the 3D areas of its openings, whichever way round the boundary and the openings are wound.",
+        statement="The surface area of a sloped ceiling whose boundary is an L shape, a triangle, a hexagon, a square with three openings or a turned rectangle, with the plane built to rise along a direction turned by 0, 30, 90 or 180 degrees (the direction is a case label: the routine takes only the slope), including a descending slope, or flat, equals the 3D area of the boundary polygon on the sloped plane minus the 3D areas of its openings, whichever way round the boundary and the openings are wound.",
         corpus="Six boundaries with 0 to 3 openings; expected areas from the Newell vector of the 3D polygons on the plane z = 3 + s (x cos phi + y sin phi).",
         note="sketching the boundary in a ceiling plan and the slope-defining boundary line stay outside the claim."))
     r.append(dict(
         id="D8-REVIT-SPLIT-0018", test="Sq28BimGeomRoomSeparationGrids",
         calls=[("c1", "the rooms found in a plan divided by separation lines have the areas of the connected cells", "CheckRegions(fambg::kRoomsSep, false)"),
                ("c2", "the rooms found do not depend on the order or direction of the line work", "CheckRegions(fambg::kRoomsSep, true)")],
-        statement="Dividing a plan with separation lines that are closed at both ends splits it into the rooms of its connected cells, and a gap in a separation line keeps the neighbouring rooms joined, for a 6 x 4 plan with two dividers, with and without a gap, an L shaped plan, a 4 x 4 grid of 16 rooms, a 3 x 3 grid with three openings, a T of dividers, and closets flush with one or two walls (not nested, so no hole), whatever the order and direction of the lines.",
-        corpus="Nine cell-grid plans (cell side 1, 1.5 or 2); expected room areas by breadth-first connected components of the cells over open sides.",
-        note="drawing a separation line as an element, its display and curved separators stay outside the claim."))
+        statement="For line work given as segments that already end on each other's end points, dividing a plan with separation lines that are closed at both ends splits it into the rooms of its connected cells, and a gap in a separation line keeps the neighbouring rooms joined, for a 6 x 4 plan with two dividers, with and without a gap, an L shaped plan, a 4 x 4 grid of 16 rooms, a 3 x 3 grid with three openings, a T of dividers, and closets flush with one or two walls (not nested, so no hole), whatever the order and direction of the lines; a gap of 5e-7 between two collinear separation segments does not close the plan.",
+        corpus="Nine cell-grid plans (cell side 1, 1.5 or 2; every side is its own segment, so all segments end on each other's end points) and one plan with a 5e-7 gap in a divider; expected room areas by breadth-first connected components of the cells over open sides.",
+        note="drawing a separation line as an element, its display and curved separators stay outside the claim. Splitting of crossing or T-meeting line work (the noding of BoundedRegions) is not claimed, and the noding tolerance is pinned only by a 5e-7 gap staying open."))
     r.append(dict(
         id="D8-REVIT-SPLIT-0031", test="Sq28BimGeomRoomNestedLoops",
         calls=[("c1", "each closed loop inside a region is its own room and is removed from the net area of the region around it, with the holes counted", "CheckRegions(fambg::kRoomsNest, false)"),
                ("c2", "the net areas of all regions add up to the area of the outermost loop", "CheckRegionNetSum(fambg::kRoomsNest)")],
         statement="Closed loops inside a bounded region (three concentric squares, two closets with a pillar in one, a rotated diamond, three siblings of different sizes, a closet in an L shaped room whose corners lie on the line of a wall beyond its end) each give a room and are subtracted from the net area of the region directly around them, the hole counts are right, and the net areas of all regions add up to the area of the outermost loop.",
         corpus="Five nested line-work cases; expected gross, net and hole counts from shoelace areas of the loops and their parents.",
-        note="creating the room element in each region with one command, walls with thickness and linked-model bounding stay outside the claim."))
+        note="creating the room element in each region with one command, walls with thickness and linked-model bounding stay outside the claim. The touch tolerance of the nesting test (1e-8) and the noding of crossing or T-meeting lines are not claimed."))
     r.append(dict(
         id="D8-REVIT-SPLIT-0022", test="Sq28BimGeomRoomBoundaryLayerStacks",
         calls=[("c1", "the distance from the wall centre line to the room boundary for the four boundary options equals the position of that boundary on the wall axis", "CheckStackOffsets(fambg::kStacks)"),
