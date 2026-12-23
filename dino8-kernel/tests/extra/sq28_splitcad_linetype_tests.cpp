@@ -43,7 +43,7 @@ D8_EXTRA_TEST(Sq28SplitcadLinetypeFactorMultipliesEveryPatternLength) {
   sq28::Report("linetype factor", "dash counts 3, 7 and 13 for the factors 1, 0.5 and 0.25", dashes(1) == 3 && dashes(0.5) == 7 && dashes(0.25) == 13, "wrong counts");
   const c2::sq12::LtLayout dflt = c2::sq12::LayoutLinetype({4, -2}, 20);
   sq28::Report("linetype factor", "the default factor is 1", dflt.ok && dflt.pieces.size() == 3 && dflt.pieces[1].from == 6 && dflt.pieces[1].to == 10, "wrong default");
-  // clause: D8-AUTOCAD-SPLIT-0023 2
+  // (not claimed by the row, kept as a regression check)
   // Along a polyline the pattern runs on over the corners measured along the polyline: each dash lists its two ends and every corner strictly between them, a dot is one point; a polyline of one point, of no
   // length or with a refused factor draws nothing and reports not ok.
   for (const sq28data::LtpCase& c : sq28data::kLtp) {

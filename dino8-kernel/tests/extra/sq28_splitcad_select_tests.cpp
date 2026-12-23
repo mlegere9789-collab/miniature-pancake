@@ -130,7 +130,8 @@ D8_EXTRA_TEST(Sq28SplitcadSelectionFenceWindowPolygonCrossingPolygonAndLast) {
   const std::vector<Cross> crosses = {
       {0, 0, 1, 0, 0.5, -1, 0.5, 1, true}, {1, 0, 0, 0, 0.5, -1, 0.5, 1, true}, {0, 0, 1, 0, 0.5, 1, 0.5, -1, true}, {1, 0, 0, 0, 0.5, 1, 0.5, -1, true},
       {0, 0, 0, 1, -1, 0.5, 1, 0.5, true}, {0, 1, 0, 0, -1, 0.5, 1, 0.5, true}, {0, 0, 0, 1, 1, 0.5, -1, 0.5, true}, {0, 1, 0, 0, 1, 0.5, -1, 0.5, true},
-      {0, 0, 1, 0, 0.5, -1, 0.5, -1e-4, false}, {0, 0, 1, 0, 0.5, 0, 0.5, 1, true}, {0, 0, 1, 0, 1, -1, 1, 1, true}, {0, 0, 1, 0, 1.0001, -1, 1.0001, 1, false}};
+      {0, 0, 1, 0, 0.5, -1, 0.5, -1e-4, false}, {0, 0, 1, 0, 0.5, 0.1, 0.5, 0.9, false}, {1, 0, 0, 0, 0.5, 0.1, 0.5, 0.9, false}, {0, 0, 1, 0, 0.5, -0.1, 0.5, -0.9, false}, {0, 0, 1, 0, 0.5, -0.9, 0.5, -0.1, false},
+      {0, 0, 0, 1, 0.1, 0.5, 0.9, 0.5, false}, {0, 0, 0, 1, -0.9, 0.5, -0.1, 0.5, false}, {0, 0, 1, 0, 0.5, 0, 0.5, 1, true}, {0, 0, 1, 0, 1, -1, 1, 1, true}, {0, 0, 1, 0, 1.0001, -1, 1.0001, 1, false}};
   for (const Cross& c : crosses) {
     SelectionSession s;
     s.Add(Seg(c.a0, c.a1, c.b0, c.b1));
@@ -187,6 +188,26 @@ D8_EXTRA_TEST(Sq28SplitcadSelectionFenceWindowPolygonCrossingPolygonAndLast) {
         sq28::Report("window polygon on a notched shape", ("line " + std::to_string(ln.first[0]) + "," + std::to_string(ln.first[2]) + (rev ? " reversed polygon" : "")).c_str(), s.WPolygon(rev ? ur : u) == ln.second, "wrong");
       }
     }
+  }
+  // The allowance on the cross product is exactly 1e-12 x (1 + length): on (0,0)-(10,10) (length 14.142) it is 1.514e-11, so a point 1.45e-12 above the line (cross product 1.45e-11) is on it and one
+  // 1.56e-12 above (1.56e-11) is not.
+  for (const std::pair<double, bool>& pr : std::vector<std::pair<double, bool>>{{5 + 1.45e-12, true}, {5 + 1.56e-12, false}}) {
+    SelectionSession s;
+    SelObject pt;
+    pt.kind = SelObject::Point;
+    pt.a = {5, pr.first};
+    s.Add(pt);
+    sq28::Report("fence tolerance (allowance 1 + length)", ("height " + std::to_string(pr.first)).c_str(), s.Fence({{0, 0}, {10, 10}}) == pr.second, "wrong");
+  }
+  // A fence that ends exactly on a circle meets it (the farthest end of the piece is at distance r): from the centre (0,0) of the circle of radius 5 to (3,4) it does, to (3,3.999) it stays inside.
+  for (const std::pair<double, bool>& pr : std::vector<std::pair<double, bool>>{{4.0, true}, {3.999, false}}) {
+    SelectionSession s;
+    SelObject ci;
+    ci.kind = SelObject::Circle;
+    ci.a = {0, 0};
+    ci.r = 5;
+    s.Add(ci);
+    sq28::Report("fence ending on a circle", ("end height " + std::to_string(pr.first)).c_str(), s.Fence({{0, 0}, {3, pr.first}}) == pr.second, "wrong");
   }
   // The allowance is 1e-12 x (1 + length), not 1e-12 x length: on the short oblique piece (0,0)-(0.001,0.001) a point whose cross product with the piece is 5e-13 is on it, one with 5e-11 is not.
   for (const std::pair<double, bool>& pr : std::vector<std::pair<double, bool>>{{5e-4 + 5e-10, true}, {5e-4 + 5e-8, false}}) {

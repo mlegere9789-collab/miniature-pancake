@@ -1097,6 +1097,7 @@ for label, pat, length, scale in [
     ("a whole repeat short by 5e-7 of a repeat is not counted", [4, -2], 16 - 3e-6, 1),
     ("a whole repeat long by 5e-10 is counted", [4, -2], 16 + 3e-9, 1),
     ("a line 5e-10 short of one repeat and a closing dash is one dash", [4, -2], 10 - 5e-10, 1),
+    ("a line shorter than one unit is laid out", [0.1, -0.1], 0.5, 1),
     ("a first dash shorter than one unit is a dash", [0.5, -0.5], 3, 1),
     ("a first element of 0 (a dot) is refused", [0, -2], 20, 1),
     ("factor 0 is refused", [4, -2], 20, 0),

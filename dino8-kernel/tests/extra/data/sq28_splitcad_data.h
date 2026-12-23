@@ -512,6 +512,7 @@ inline const std::vector<LtCase> kLt = {
   {"a whole repeat short by 5e-7 of a repeat is not counted", {4, -2}, 15.999997, 1, true, {0.0, 4.0, 0, 11.999997, 15.999997, 0}},
   {"a whole repeat long by 5e-10 is counted", {4, -2}, 16.000000003, 1, true, {0.0, 4.0, 0, 6.0, 10.0, 0, 12.000000003, 16.000000003, 0}},
   {"a line 5e-10 short of one repeat and a closing dash is one dash", {4, -2}, 9.9999999995, 1, true, {0.0, 9.9999999995, 0}},
+  {"a line shorter than one unit is laid out", {0.1, -0.1}, 0.5, 1, true, {0.0, 0.1, 0, 0.2, 0.30000000000000004, 0, 0.4, 0.5, 0}},
   {"a first dash shorter than one unit is a dash", {0.5, -0.5}, 3, 1, true, {0.0, 0.5, 0, 1.0, 1.5, 0, 2.5, 3.0, 0}},
   {"a first element of 0 (a dot) is refused", {0, -2}, 20, 1, false, {}},
   {"factor 0 is refused", {4, -2}, 20, 0, false, {}},

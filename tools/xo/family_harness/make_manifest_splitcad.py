@@ -7,8 +7,8 @@ import shutil
 import sys
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
-GATE_SRC = {"D8-AUTOCAD-SPLIT-0003": "sel_f5", "D8-AUTOCAD-SPLIT-0026": "rect_f3", "D8-AUTOCAD-SPLIT-0027": "path_f3", "D8-AUTOCAD-SPLIT-0039": "polar_f3",
-            "D8-AUTOCAD-SPLIT-0047": "area_f3", "D8-AUTOCAD-SPLIT-0048": "massfull_f3", "D8-AUTOCAD-SPLIT-0045": "offset_f5", "D8-AUTOCAD-SPLIT-0023": "lt_f4"}
+GATE_SRC = {"D8-AUTOCAD-SPLIT-0003": "sel_g3", "D8-AUTOCAD-SPLIT-0026": "rect_g3", "D8-AUTOCAD-SPLIT-0027": "path_g3", "D8-AUTOCAD-SPLIT-0039": "polar_g3",
+            "D8-AUTOCAD-SPLIT-0047": "area_g3", "D8-AUTOCAD-SPLIT-0048": "mass_g3", "D8-AUTOCAD-SPLIT-0045": "offset_g3", "D8-AUTOCAD-SPLIT-0023": "lt_g3"}
 TESTS = {"D8-AUTOCAD-SPLIT-0003": "Sq28SplitcadSelectionFenceWindowPolygonCrossingPolygonAndLast", "D8-AUTOCAD-SPLIT-0026": "Sq28SplitcadRectArrayGridBaseSpacingAxisAndEdits",
          "D8-AUTOCAD-SPLIT-0027": "Sq28SplitcadPathArrayStationsOnPolylinesArcsAndCircles", "D8-AUTOCAD-SPLIT-0039": "Sq28SplitcadPolarArrayItemsAngleAndCentre",
          "D8-AUTOCAD-SPLIT-0047": "Sq28SplitcadAreaFiguresOfPolygonsCirclesRegionsAndTotals", "D8-AUTOCAD-SPLIT-0048": "Sq28SplitcadMassPropertiesOfGeneralRegionsAndPrincipalMoments",
@@ -37,8 +37,7 @@ CLAUSES = {
     "D8-AUTOCAD-SPLIT-0003": ["Window polygon: wholly inside, boundary inclusive, line/circle/point rules, fewer than three points", "Crossing polygon: inside or touching, circle curve rule",
                               "Fence: open polyline contact with lines, points and circle curves, tolerances at the boundary, one-point fence", "Last: newest object, repeat changes nothing, numbering, remove mode, undo",
                               "methods add, remove, end a single-pick selection and undo"],
-    "D8-AUTOCAD-SPLIT-0023": ["factor multiplies every pattern length: repeats, closing dash, leftover, joined dashes, dots, tolerance boundaries, refusals",
-                              "along a polyline the pattern runs over corners; dashes list ends and corners strictly between; refusals draw nothing"],
+    "D8-AUTOCAD-SPLIT-0023": ["factor multiplies every pattern length: repeats, closing dash, leftover, joined dashes, dots, tolerance boundaries, refusals"],
 }
 
 
