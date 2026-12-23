@@ -358,8 +358,9 @@ Mesh SplitConcaveFaces(const Mesh& mesh, const std::vector<int>& faces, double t
     if (wanted.count(static_cast<int>(i)) != 0 && c.size() == 4) {
       const V3 normal = FaceUnitNormal(s, c);
       for (size_t k = 0; k < 4 && reflex < 0; ++k) {
-        const V3 e1 = s.p[static_cast<size_t>(c[k])] - s.p[static_cast<size_t>(c[(k + 3) % 4])];
-        const V3 e2 = s.p[static_cast<size_t>(c[(k + 1) % 4])] - s.p[static_cast<size_t>(c[k])];
+        const V3 here = s.p[static_cast<size_t>(c[k % 4])];
+        const V3 e1 = here - s.p[static_cast<size_t>(c[(k + 3) % 4])];
+        const V3 e2 = s.p[static_cast<size_t>(c[(k + 1) % 4])] - here;
         // the sine of the turn is below -tolerance (compared without dividing, so a zero-length edge never counts as a turn)
         if (Dot(Cross(e1, e2), normal) < -tolerance * Len(e1) * Len(e2)) reflex = static_cast<int>(k);
       }
