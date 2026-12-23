@@ -293,6 +293,31 @@ def wcmatch_model(s, pattern):
     return (not hit) if negate else hit
 
 
+# ---------------------------------------------------------------- argument counts of the documented signatures (min, max, argument kinds by position)
+KIND_ARG = {"n": "1", "s": '"a"', "l": "'(1)", "p": "'a", "f": "'+"}
+
+
+def arity_cases(b, clause, table):
+    """Too few and too many arguments are refused: for each function, a call with fewer than the minimum and one with more than the maximum."""
+    b.at(clause)
+    for name, lo, hi, kinds in table:
+        def args(k):
+            ks = (kinds + "n" * 8)[:k]
+            return " ".join(KIND_ARG[c] for c in ks)
+        if lo > 0:
+            b.E("(%s)" % name)
+            if lo > 1:
+                b.E("(%s %s)" % (name, args(lo - 1)))
+        if name in ("exit", "quit"):   # an extra argument must not be swallowed by the quit text
+            b.N("(= (vl-catch-all-error-message (vl-catch-all-apply '%s '(1))) \"quit / exit abort\")" % name)
+        else:
+            b.E("(%s %s)" % (name, args(hi + 1)))
+
+
+def add_clause(R, rid, cid, text):
+    R.rows[rid]["clauses"].append({"id": cid, "text": text})
+
+
 # ================================================================ rows
 def build():
     R = Rows()
@@ -360,8 +385,13 @@ def build():
     for x, y in [(12, 18), (17, 5), (100, 75), (1, 9), (48, 36), (7, 7)]:
         b.I("(gcd %d %d)" % (x, y), math.gcd(x, y))
     b.at("c3")
-    for x, k in [(1, 3), (5, 4), (3, 10), (255, 8), (1, 30), (7, 0), (1, 1), (12345, 5)]:
-        b.I("(lsh %d %d)" % (x, k), (x << k) & 0xFFFFFFFF if (x << k) < 2 ** 31 else ((x << k) & 0xFFFFFFFF) - 2 ** 32)
+    def wrap32(v):
+        v &= 0xFFFFFFFF
+        return v - 2 ** 32 if v >= 2 ** 31 else v
+    for x, k in [(1, 3), (5, 4), (3, 10), (255, 8), (1, 30), (7, 0), (1, 1), (12345, 5), (1, 31), (3, 31), (5, 30), (-1, 4)]:
+        b.I("(lsh %d %d)" % (x, k), wrap32(x << k))
+    for x, k in [(1, -31), (7, -1), (2 ** 30, -29)]:
+        b.I("(lsh %d %d)" % (x, k), x >> -k)
     for x, k in [(8, -1), (255, -4), (1024, -10), (100, -2), (9, -3), (1, -1)]:
         b.I("(lsh %d %d)" % (x, k), x >> -k)
     for x, y in [(12, 10), (255, 15), (0, 7), (6, 3), (1023, 512), (170, 85), (-1, 99), (-8, 12)]:
@@ -1294,6 +1324,33 @@ def build():
     b.I("(acet-str-collate \"a\" \"B\")", -1)
     b.I("(acet-str-collate \"b\" \"A\")", 1)
 
+    A = arity_cases
+    N1 = lambda names, k="n": [(n, 1, 1, k) for n in names]
+    A(Builder(R.rows["0016"]), "c6", N1(["sin", "cos", "exp", "log", "sqrt", "abs", "fix", "float", "1+", "1-", "~"]) + [("atan", 1, 2, "nn"), ("expt", 2, 2, "nn"), ("gcd", 2, 2, "nn"), ("lsh", 0, 2, "nn")])
+    add_clause(R, "0016", "c6", "too few and too many arguments are refused for the one-, two- and optional-argument functions of the row")
+    A(Builder(R.rows["0017"]), "c7", [("rtos", 1, 3, "nnn"), ("distof", 1, 2, "sn"), ("angtos", 1, 3, "nnn"), ("angtof", 1, 2, "sn"), ("cvunit", 3, 3, "nss"), ("trans", 3, 4, "lnnn")])
+    add_clause(R, "0017", "c7", "too few and too many arguments are refused for each function of the row")
+    A(Builder(R.rows["0059"]), "c5", [("atoi", 1, 1, "s"), ("atof", 1, 1, "s"), ("itoa", 1, 1, "n"), ("chr", 1, 1, "n"), ("ascii", 1, 1, "s")])
+    add_clause(R, "0059", "c5", "too few and too many arguments are refused for each function of the row")
+    A(Builder(R.rows["0062"]), "c7", [("eq", 2, 2, "pp"), ("equal", 2, 3, "ppn")])
+    add_clause(R, "0062", "c7", "eq and equal refuse too few and too many arguments")
+    A(Builder(R.rows["0019"]), "c5", [("assoc", 2, 2, "nl"), ("subst", 3, 3, "nnl"), ("cons", 2, 2, "nl"), ("acad_strlsort", 1, 1, "l")])
+    add_clause(R, "0019", "c5", "assoc, subst, cons and acad_strlsort refuse too few and too many arguments")
+    A(Builder(R.rows["0023"]), "c6", [("vl-sort", 2, 2, "lf"), ("vl-sort-i", 2, 2, "lf"), ("vl-remove-if", 2, 2, "fl"), ("vl-position", 2, 2, "nl"), ("vl-member-if", 2, 2, "fl"), ("vl-list-length", 1, 1, "l")])
+    add_clause(R, "0023", "c6", "the list utilities refuse too few and too many arguments")
+    A(Builder(R.rows["0066"]), "c5", [("apply", 2, 2, "fl"), ("eval", 1, 1, "n"), ("defun-q-list-ref", 1, 1, "p"), ("defun-q-list-set", 2, 2, "pl")])
+    add_clause(R, "0066", "c5", "apply, eval, defun-q-list-ref and defun-q-list-set refuse too few and too many arguments")
+    A(Builder(R.rows["0072"]), "c6", [("strcase", 1, 2, "sn"), ("substr", 2, 3, "snn"), ("wcmatch", 2, 2, "ss"), ("vl-prin1-to-string", 1, 1, "n"), ("vl-princ-to-string", 1, 1, "n"), ("vl-string->list", 1, 1, "s"),
+                                       ("vl-string-search", 2, 3, "ssn"), ("vl-string-subst", 3, 4, "sssn"), ("vl-string-position", 2, 4, "nsnn"), ("vl-string-left-trim", 2, 2, "ss"), ("vl-string-right-trim", 2, 2, "ss"),
+                                       ("vl-string-trim", 2, 2, "ss"), ("vl-string-translate", 3, 3, "sss"), ("vl-string-elt", 2, 2, "sn"), ("vl-string-mismatch", 2, 5, "ssnnn")])
+    add_clause(R, "0072", "c6", "the string functions refuse too few and too many arguments")
+    A(Builder(R.rows["0073"]), "c5", N1(["atom", "not", "null", "numberp", "boundp", "type", "vl-symbol-name", "vl-symbol-value", "vl-symbolp"], "p"))
+    add_clause(R, "0073", "c5", "the symbol functions refuse too few and too many arguments")
+    Builder(R.rows["0063"]).at("c3").X("(setq *error* nil)")
+    A(Builder(R.rows["0063"]), "c4", [("vl-catch-all-apply", 2, 2, "fl"), ("vl-catch-all-error-p", 1, 1, "n"), ("vl-catch-all-error-message", 1, 1, "n"), ("error", 1, 1, "s"), ("exit", 0, 0, ""), ("quit", 0, 0, "")])
+    add_clause(R, "0063", "c4", "the error functions refuse too few and too many arguments (an argument given to exit or quit is not swallowed by the quit text)")
+    A(Builder(R.rows["0001"]), "c5", [("car", 1, 1, "l"), ("cdr", 1, 1, "l"), ("length", 1, 1, "l"), ("reverse", 1, 1, "l"), ("nth", 2, 2, "nl"), ("itoa", 1, 1, "n")])
+    add_clause(R, "0001", "c5", "the list and conversion functions of the row refuse too few and too many arguments")
     return R
 
 

@@ -19,6 +19,8 @@ D8_EXTRA_TEST(FamLispRow0016) {
   sq28::RunClause(in, sq28data::kRow_0016, "c4");
   // clause: D8-AUTOCAD-LISP-0016 c5
   sq28::RunClause(in, sq28data::kRow_0016, "c5");
+  // clause: D8-AUTOCAD-LISP-0016 c6
+  sq28::RunClause(in, sq28data::kRow_0016, "c6");
 }
 
 D8_EXTRA_TEST(FamLispRow0017) {
@@ -35,6 +37,8 @@ D8_EXTRA_TEST(FamLispRow0017) {
   sq28::RunClause(in, sq28data::kRow_0017, "c5");
   // clause: D8-AUTOCAD-LISP-0017 c6
   sq28::RunClause(in, sq28data::kRow_0017, "c6");
+  // clause: D8-AUTOCAD-LISP-0017 c7
+  sq28::RunClause(in, sq28data::kRow_0017, "c7");
 }
 
 D8_EXTRA_TEST(FamLispRow0059) {
@@ -47,6 +51,8 @@ D8_EXTRA_TEST(FamLispRow0059) {
   sq28::RunClause(in, sq28data::kRow_0059, "c3");
   // clause: D8-AUTOCAD-LISP-0059 c4
   sq28::RunClause(in, sq28data::kRow_0059, "c4");
+  // clause: D8-AUTOCAD-LISP-0059 c5
+  sq28::RunClause(in, sq28data::kRow_0059, "c5");
 }
 
 D8_EXTRA_TEST(FamLispRow0062) {
@@ -63,6 +69,8 @@ D8_EXTRA_TEST(FamLispRow0062) {
   sq28::RunClause(in, sq28data::kRow_0062, "c5");
   // clause: D8-AUTOCAD-LISP-0062 c6
   sq28::RunClause(in, sq28data::kRow_0062, "c6");
+  // clause: D8-AUTOCAD-LISP-0062 c7
+  sq28::RunClause(in, sq28data::kRow_0062, "c7");
 }
 
 D8_EXTRA_TEST(FamLispRow0019) {
@@ -75,6 +83,8 @@ D8_EXTRA_TEST(FamLispRow0019) {
   sq28::RunClause(in, sq28data::kRow_0019, "c3");
   // clause: D8-AUTOCAD-LISP-0019 c4
   sq28::RunClause(in, sq28data::kRow_0019, "c4");
+  // clause: D8-AUTOCAD-LISP-0019 c5
+  sq28::RunClause(in, sq28data::kRow_0019, "c5");
 }
 
 D8_EXTRA_TEST(FamLispRow0023) {
@@ -89,6 +99,8 @@ D8_EXTRA_TEST(FamLispRow0023) {
   sq28::RunClause(in, sq28data::kRow_0023, "c4");
   // clause: D8-AUTOCAD-LISP-0023 c5
   sq28::RunClause(in, sq28data::kRow_0023, "c5");
+  // clause: D8-AUTOCAD-LISP-0023 c6
+  sq28::RunClause(in, sq28data::kRow_0023, "c6");
 }
 
 D8_EXTRA_TEST(FamLispRow0018) {
@@ -109,6 +121,8 @@ D8_EXTRA_TEST(FamLispRow0066) {
   sq28::RunClause(in, sq28data::kRow_0066, "c3");
   // clause: D8-AUTOCAD-LISP-0066 c4
   sq28::RunClause(in, sq28data::kRow_0066, "c4");
+  // clause: D8-AUTOCAD-LISP-0066 c5
+  sq28::RunClause(in, sq28data::kRow_0066, "c5");
 }
 
 D8_EXTRA_TEST(FamLispRow0072) {
@@ -123,6 +137,8 @@ D8_EXTRA_TEST(FamLispRow0072) {
   sq28::RunClause(in, sq28data::kRow_0072, "c4");
   // clause: D8-AUTOCAD-LISP-0072 c5
   sq28::RunClause(in, sq28data::kRow_0072, "c5");
+  // clause: D8-AUTOCAD-LISP-0072 c6
+  sq28::RunClause(in, sq28data::kRow_0072, "c6");
 }
 
 D8_EXTRA_TEST(FamLispRow0073) {
@@ -135,6 +151,8 @@ D8_EXTRA_TEST(FamLispRow0073) {
   sq28::RunClause(in, sq28data::kRow_0073, "c3");
   // clause: D8-AUTOCAD-LISP-0073 c4
   sq28::RunClause(in, sq28data::kRow_0073, "c4");
+  // clause: D8-AUTOCAD-LISP-0073 c5
+  sq28::RunClause(in, sq28data::kRow_0073, "c5");
 }
 
 D8_EXTRA_TEST(FamLispRow0001) {
@@ -147,6 +165,8 @@ D8_EXTRA_TEST(FamLispRow0001) {
   sq28::RunClause(in, sq28data::kRow_0001, "c3");
   // clause: D8-AUTOCAD-LISP-0001 c4
   sq28::RunClause(in, sq28data::kRow_0001, "c4");
+  // clause: D8-AUTOCAD-LISP-0001 c5
+  sq28::RunClause(in, sq28data::kRow_0001, "c5");
 }
 
 D8_EXTRA_TEST(FamLispRow0063) {
@@ -157,6 +177,8 @@ D8_EXTRA_TEST(FamLispRow0063) {
   sq28::RunClause(in, sq28data::kRow_0063, "c2");
   // clause: D8-AUTOCAD-LISP-0063 c3
   sq28::RunClause(in, sq28data::kRow_0063, "c3");
+  // clause: D8-AUTOCAD-LISP-0063 c4
+  sq28::RunClause(in, sq28data::kRow_0063, "c4");
 }
 
 D8_EXTRA_TEST(FamLispRow0011) {

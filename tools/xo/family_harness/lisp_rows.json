@@ -1,6 +1,6 @@
 [
  {
-  "cases": 228,
+  "cases": 266,
   "clauses": [
    {
     "id": "c1",
@@ -21,9 +21,13 @@
    {
     "id": "c5",
     "text": "a division by zero, a remainder by zero and a non-number argument are errors"
+   },
+   {
+    "id": "c6",
+    "text": "too few and too many arguments are refused for the one-, two- and optional-argument functions of the row"
    }
   ],
-  "corpus": "228 table cases in all (setup statements included). Content: angles from -2 to 7 radians for sin and cos, y/x pairs in all four quadrants and on the axes for the two-argument atan, exp, log, sqrt and expt over small grids, integer division and remainder with all four sign pairs, shifts and bit patterns for lsh, logand and logior, and the sixteen boole codes on three operand pairs, each compared with Python math and integer operations",
+  "corpus": "266 table cases in all (setup statements included). Content: angles from -2 to 7 radians for sin and cos, y/x pairs in all four quadrants and on the axes for the two-argument atan, exp, log, sqrt and expt over small grids, integer division and remainder with all four sign pairs, shifts and bit patterns for lsh, logand and logior, and the sixteen boole codes on three operand pairs, each compared with Python math and integer operations",
   "id": "D8-AUTOCAD-LISP-0016",
   "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the numeric and bitwise functions listed, not to every function of the vendor reference. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime evaluates the numeric functions sin, cos, atan (one and two arguments, radians), exp, log, sqrt, expt, abs, fix, float, rem, gcd, min, max, 1+ and 1-, integer and real arithmetic with the integer or real type of the result, and the bitwise functions lsh, logand, logior, ~ and boole, giving the values of the real-number and integer definitions, and refuses a division by zero and a non-number argument.",
@@ -34,7 +38,7 @@
   }
  },
  {
-  "cases": 228,
+  "cases": 242,
   "clauses": [
    {
     "id": "c1",
@@ -59,9 +63,13 @@
    {
     "id": "c6",
     "text": "trans of a point from the world to a tilted user coordinate system, back, and as a displacement equals the rotation-matrix values"
+   },
+   {
+    "id": "c7",
+    "text": "too few and too many arguments are refused for each function of the row"
    }
   ],
-  "corpus": "228 table cases in all (setup statements included). Content: rtos over five notations and precisions 0 to 4, distof of the printed texts, angtos over five notations at angles from 0 to 359 degrees, angtof of the printed texts, cvunit over length, angle and mass pairs, and trans of eight points through a tilted user coordinate system with origin (3, -2, 5), checked against printf-style formatting, the unit definitions and a rotation matrix",
+  "corpus": "242 table cases in all (setup statements included). Content: rtos over five notations and precisions 0 to 4, distof of the printed texts, angtos over five notations at angles from 0 to 359 degrees, angtof of the printed texts, cvunit over length, angle and mass pairs, and trans of eight points through a tilted user coordinate system with origin (3, -2, 5), checked against printf-style formatting, the unit definitions and a rotation matrix",
   "id": "D8-AUTOCAD-LISP-0017",
   "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the conversions and notations listed, not to every unit of the vendor unit file or to the display coordinate system. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime converts a real to text with rtos in the scientific, decimal, engineering, architectural and fractional notations at a stated precision, converts text back to a real with distof, converts an angle in radians to text with angtos in degrees, degrees-minutes-seconds, grads, radians and surveyor's bearings and back with angtof, converts lengths, angles and masses with cvunit using the exact definitions of the units, and translates a point between the world and a user coordinate system with trans, all equal to the values of the number-printing and geometry definitions.",
@@ -72,7 +80,7 @@
   }
  },
  {
-  "cases": 161,
+  "cases": 171,
   "clauses": [
    {
     "id": "c1",
@@ -89,9 +97,13 @@
    {
     "id": "c4",
     "text": "cvunit there and back returns the value and trans to a user coordinate system and back returns the point"
+   },
+   {
+    "id": "c5",
+    "text": "too few and too many arguments are refused for each function of the row"
    }
   ],
-  "corpus": "161 table cases in all (setup statements included). Content: atoi and atof over texts with signs, fractions, trailing letters and no digits, itoa over twelve numbers, chr and ascii over printable codes, rtos-then-distof and angtos-then-angtof round trips, cvunit round trips and trans round trips through a user coordinate system rotated 75 degrees about the Z axis, compared with Python text and number parsing",
+  "corpus": "171 table cases in all (setup statements included). Content: atoi and atof over texts with signs, fractions, trailing letters and no digits, itoa over twelve numbers, chr and ascii over printable codes, rtos-then-distof and angtos-then-angtof round trips, cvunit round trips and trans round trips through a user coordinate system rotated 75 degrees about the Z axis, compared with Python text and number parsing",
   "id": "D8-AUTOCAD-LISP-0059",
   "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the text/number conversions and round trips listed, not to every option of the vendor reference. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime converts between text and numbers with atoi, atof, itoa, chr and ascii, and its rtos and distof and its angtos and angtof are inverses of each other within the printed precision, its cvunit converts a length there and back to the same value, and trans of a point to a user coordinate system and back returns the point, all equal to the values of the definitions.",
@@ -102,7 +114,7 @@
   }
  },
  {
-  "cases": 296,
+  "cases": 302,
   "clauses": [
    {
     "id": "c1",
@@ -127,9 +139,13 @@
    {
     "id": "c6",
     "text": "boole with a function code and two integers equals the truth-table model of the code"
+   },
+   {
+    "id": "c7",
+    "text": "eq and equal refuse too few and too many arguments"
    }
   ],
-  "corpus": "296 table cases in all (setup statements included). Content: the six comparisons over pairs of seven numbers, chains, string pairs under all six comparisons, and/or/cond value and order cases, eq and equal cases, loop counts, and the sixteen boole codes on three operand pairs, with expected values from Python comparison operators and a truth-table model",
+  "corpus": "302 table cases in all (setup statements included). Content: the six comparisons over pairs of seven numbers, chains, string pairs under all six comparisons, and/or/cond value and order cases, eq and equal cases, loop counts, and the sixteen boole codes on three operand pairs, with expected values from Python comparison operators and a truth-table model",
   "id": "D8-AUTOCAD-LISP-0062",
   "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the comparison, logical, loop and boole behaviours listed. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime gives the truth values of =, /=, <, <=, > and >= on numbers (integers and reals mixed, chains of more than two for the order tests and =) and on strings (character-code order), the values and the left-to-right short-circuit order of and, or and cond, the identity test eq and the fuzzy test equal, the else-less if, and the counts of repeat and while, and boole by its truth-table codes, as the language definition states.",
@@ -140,7 +156,7 @@
   }
  },
  {
-  "cases": 112,
+  "cases": 123,
   "clauses": [
    {
     "id": "c1",
@@ -157,9 +173,13 @@
    {
     "id": "c4",
     "text": "acad_strlsort returns the strings in ascending character-code order, keeping duplicates and leaving the argument unchanged"
+   },
+   {
+    "id": "c5",
+    "text": "assoc, subst, cons and acad_strlsort refuse too few and too many arguments"
    }
   ],
-  "corpus": "112 table cases in all (setup statements included). Content: twelve generated association lists with lookups of present and absent keys, twelve generated subst replacements, cons onto atoms and lists, list with mixed elements, and eight generated string lists sorted by Python code-point order, compared by printed form",
+  "corpus": "123 table cases in all (setup statements included). Content: twelve generated association lists with lookups of present and absent keys, twelve generated subst replacements, cons onto atoms and lists, list with mixed elements, and eight generated string lists sorted by Python code-point order, compared by printed form",
   "id": "D8-AUTOCAD-LISP-0019",
   "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to lists, dotted pairs, assoc, subst and acad_strlsort on lowercase-and-digit strings. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime builds lists and dotted pairs with list and cons, finds the first pair of an association list by its key with assoc (nil when the key is absent), replaces every element equal to a given one with subst without changing the original list, and sorts a list of lowercase and digit strings in ascending character-code order with acad_strlsort, as the list definitions state.",
@@ -170,7 +190,7 @@
   }
  },
  {
-  "cases": 130,
+  "cases": 147,
   "clauses": [
    {
     "id": "c1",
@@ -191,9 +211,13 @@
    {
     "id": "c5",
     "text": "vl-list-length gives the length of a proper list and nil for a dotted pair"
+   },
+   {
+    "id": "c6",
+    "text": "the list utilities refuse too few and too many arguments"
    }
   ],
-  "corpus": "130 table cases in all (setup statements included). Content: ten generated lists of distinct integers and one of distinct strings: sorted order and sort indexes from Python sorted, filters, first-match positions and tails, quantifiers over one and two lists, and list lengths, compared by printed form",
+  "corpus": "147 table cases in all (setup statements included). Content: ten generated lists of distinct integers and one of distinct strings: sorted order and sort indexes from Python sorted, filters, first-match positions and tails, quantifiers over one and two lists, and list lengths, compared by printed form",
   "id": "D8-AUTOCAD-LISP-0023",
   "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to lists of distinct elements (the treatment of duplicates by vl-sort is not pinned). The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime provides vl-sort and vl-sort-i (ascending and descending by the given test on lists of distinct numbers or strings; the indexes of the sorted order), vl-remove-if, vl-position, vl-member-if, vl-some, vl-every and vl-list-length with the values of the list definitions.",
@@ -226,7 +250,7 @@
   }
  },
  {
-  "cases": 84,
+  "cases": 94,
   "clauses": [
    {
     "id": "c1",
@@ -243,9 +267,13 @@
    {
     "id": "c4",
     "text": "defun-q-list-ref returns the list (parameters body...) of a defun-q function, defun-q-list-set installs a function from such a list, and trace and untrace return the function name"
+   },
+   {
+    "id": "c5",
+    "text": "apply, eval, defun-q-list-ref and defun-q-list-set refuse too few and too many arguments"
    }
   ],
-  "corpus": "84 table cases in all (setup statements included). Content: generated apply calls over + * max min, defun-and-apply pairs over Python polynomials, eval of built forms, mapcar over lambdas, progn sequences, factorial and Fibonacci tables from Python, and the defun-q list functions on one definition",
+  "corpus": "94 table cases in all (setup statements included). Content: generated apply calls over + * max min, defun-and-apply pairs over Python polynomials, eval of built forms, mapcar over lambdas, progn sequences, factorial and Fibonacci tables from Python, and the defun-q list functions on one definition",
   "id": "D8-AUTOCAD-LISP-0066",
   "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to results and values of the listed functions, not to the text printed by trace. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime defines functions with defun (the name is the value), applies a function to an argument list with apply, builds anonymous functions with lambda, evaluates a built form with eval, evaluates a sequence with progn (the value of the last form), keeps the argument list and body of defun-q functions readable with defun-q-list-ref and replaceable with defun-q-list-set, and answers trace and untrace with the function name, with the results of the language definition.",
@@ -256,7 +284,7 @@
   }
  },
  {
-  "cases": 350,
+  "cases": 391,
   "clauses": [
    {
     "id": "c1",
@@ -277,9 +305,13 @@
    {
     "id": "c5",
     "text": "vl-string-subst replaces the first occurrence from a start position, and the left, right and two-sided trims remove the listed characters from the ends only"
+   },
+   {
+    "id": "c6",
+    "text": "the string functions refuse too few and too many arguments"
    }
   ],
-  "corpus": "350 table cases in all (setup statements included). Content: strcase, strcat and strlen over ten strings, substr windows, wcmatch cases (nine string shapes against twenty-five patterns, expected from a regular-expression translation of the wildcard grammar), read texts, printed forms of values, and vl-string-* cases computed with Python string methods",
+  "corpus": "391 table cases in all (setup statements included). Content: strcase, strcat and strlen over ten strings, substr windows, wcmatch cases (nine string shapes against twenty-five patterns, expected from a regular-expression translation of the wildcard grammar), read texts, printed forms of values, and vl-string-* cases computed with Python string methods",
   "id": "D8-AUTOCAD-LISP-0072",
   "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the string functions listed. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime provides strcase, strcat, strlen, substr, wcmatch, read, vl-prin1-to-string, vl-princ-to-string, vl-string->list, vl-string-search, vl-string-subst, vl-string-position, vl-string-left-trim, vl-string-right-trim, vl-string-trim, vl-string-translate, vl-string-elt and vl-string-mismatch with the results of the string definitions (one-based substr, zero-based positions, wildcard characters # @ . * ? [] [~] ~ , and the escape character).",
@@ -290,7 +322,7 @@
   }
  },
  {
-  "cases": 93,
+  "cases": 111,
   "clauses": [
    {
     "id": "c1",
@@ -307,9 +339,13 @@
    {
     "id": "c4",
     "text": "vl-symbol-name gives the upper-case name, vl-symbol-value the bound value, and vl-symbolp is true for symbols only"
+   },
+   {
+    "id": "c5",
+    "text": "the symbol functions refuse too few and too many arguments"
    }
   ],
-  "corpus": "93 table cases in all (setup statements included). Content: the type of values of each kind, atom/null/not/numberp over eight values, set and setq with computed symbol names for eight generated names, boundp before and after binding, vl-symbol-name and vl-symbol-value, with expected values from Python typing",
+  "corpus": "111 table cases in all (setup statements included). Content: the type of values of each kind, atom/null/not/numberp over eight values, set and setq with computed symbol names for eight generated names, boundp before and after binding, vl-symbol-name and vl-symbol-value, with expected values from Python typing",
   "id": "D8-AUTOCAD-LISP-0073",
   "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the symbol functions listed. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime gives the type name (INT, REAL, STR, SYM, LIST, SUBR, USUBR; nil for nil) of every kind of value, the truth values of atom, null, not, numberp, boundp and vl-symbolp, the symbol and value of set, setq and quote, the upper-case text of vl-symbol-name and the bound value of vl-symbol-value, as the symbol definitions state.",
@@ -320,7 +356,7 @@
   }
  },
  {
-  "cases": 81,
+  "cases": 94,
   "clauses": [
    {
     "id": "c1",
@@ -337,9 +373,13 @@
    {
     "id": "c4",
     "text": "setq, if, cond, progn, while, repeat, foreach and lambda give the values of the language definition on hand cases"
+   },
+   {
+    "id": "c5",
+    "text": "the list and conversion functions of the row refuse too few and too many arguments"
    }
   ],
-  "corpus": "81 table cases in all (setup statements included). Sixty expression trees generated from a fixed seed (integer, list and string kinds, depth up to 3, over +, -, *, /, car, cdr, nth, length, reverse, append, cons, mapcar, apply, strcat, strlen, substr, itoa and atoi) plus hand cases of the special forms; expected values from a Python evaluator of the same trees",
+  "corpus": "94 table cases in all (setup statements included). Sixty expression trees generated from a fixed seed (integer, list and string kinds, depth up to 3, over +, -, *, /, car, cdr, nth, length, reverse, append, cons, mapcar, apply, strcat, strlen, substr, itoa and atoi) plus hand cases of the special forms; expected values from a Python evaluator of the same trees",
   "id": "D8-AUTOCAD-LISP-0001",
   "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to the forms and functions listed, with no claim on the full vendor function set. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime evaluates numbers, strings, symbols and lists, the special forms and control structures setq, if, cond, progn, while, repeat, foreach, lambda and defun, and the list, arithmetic, string and number-conversion functions car, cdr, cons, length, nth, reverse, append, mapcar, apply, +, -, *, /, strcat, strlen, substr, itoa and atoi, so that 60 generated typed expressions give the values of a small evaluator written in Python.",
@@ -350,7 +390,7 @@
   }
  },
  {
-  "cases": 55,
+  "cases": 67,
   "clauses": [
    {
     "id": "c1",
@@ -363,9 +403,13 @@
    {
     "id": "c3",
     "text": "an error that reaches the top level calls a user *error* function once with the message text, no *error* call happens for an error that is trapped, and evaluation continues after a trapped error"
+   },
+   {
+    "id": "c4",
+    "text": "the error functions refuse too few and too many arguments (an argument given to exit or quit is not swallowed by the quit text)"
    }
   ],
-  "corpus": "55 table cases in all (setup statements included). Content: vl-catch-all-apply over eight generated function-and-argument pairs that succeed, error causes (division by zero, error with a text, exit, quit), the predicate on several values, and four *error* handler runs whose captured text is compared with the text given to error or the division message",
+  "corpus": "67 table cases in all (setup statements included). Content: vl-catch-all-apply over eight generated function-and-argument pairs that succeed, error causes (division by zero, error with a text, exit, quit), the predicate on several values, and four *error* handler runs whose captured text is compared with the text given to error or the division message",
   "id": "D8-AUTOCAD-LISP-0063",
   "notes": "P1 lisp 2026-12-23: table-driven family test (tests/extra/sq28_lisp_tests.cpp, data from tools/xo/family_harness/gen_lisp_family.py); statement narrowed to trapping, the predicate, the message text and the user *error* function; alert and the push/pop error-mode functions are outside this row's claim. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime traps an error in vl-catch-all-apply (returning an error object that vl-catch-all-error-p recognises and vl-catch-all-error-message describes, and an ordinary result otherwise), passes the text of an error raised by error or by a division by zero to a user *error* function, ends a program with the text 'quit / exit abort' for exit and quit, and continues after a trapped error.",
