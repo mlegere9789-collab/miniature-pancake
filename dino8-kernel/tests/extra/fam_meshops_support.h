@@ -99,7 +99,7 @@ inline Mesh Apply(const GeoCase& c, const Mesh& in) {
     case 4: {
       std::vector<Point3d> profile;
       for (const Pt3& p : c.in.v) profile.push_back(Point3d(p.x, p.y, p.z));
-      return ScrewPolyline(profile, Point3d(c.vec[0], c.vec[1], c.vec[2]), Vector3d(c.prm[0], c.prm[1], c.prm[2]), c.d, c.count, 0.0, c.prm.size() > 3 ? static_cast<int>(c.prm[3]) : 1, c.ip != 0);
+      return ScrewPolyline(profile, Point3d(c.vec[0], c.vec[1], c.vec[2]), Vector3d(c.prm[0], c.prm[1], c.prm[2]), c.d, c.count, c.prm.size() > 4 ? c.prm[4] : 0.0, c.prm.size() > 3 ? static_cast<int>(c.prm[3]) : 1, c.ip != 0);
     }
     case 5: return FillHolesBySides(in, c.ip);
     default: return MakeFacesPlanar(in, c.sel, c.d, c.count);

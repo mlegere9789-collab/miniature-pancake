@@ -217,13 +217,13 @@ def rotate_about(p, c, axis, ang):
     r = add(add(mul(v, math.cos(ang)), mul(cross(k, v), math.sin(ang))), mul(k, dot(k, v) * (1 - math.cos(ang))))
     return add(c, r)
 
-def op_spin(profile, c, axis, ang, steps, close):
-    full = abs(abs(ang) - 2 * math.pi) < 1e-12
+def op_spin(profile, c, axis, ang, steps, close, offset=0.0, iters=1):
+    full = abs(abs(ang) - 2 * math.pi) < 1e-12 and offset == 0.0 and iters == 1
     copies = steps if full else steps + 1
     P = []
     for i in range(copies):
         for p in profile:
-            P.append(rotate_about(p, c, axis, ang * i / steps))
+            P.append(add(rotate_about(p, c, axis, ang * i / steps), mul(unit(axis), offset * i / steps)))
     m = len(profile)
     F = []
     segs = m if close else m - 1
@@ -379,12 +379,12 @@ def case_fill(label, mesh, max_sides, check_faces=True, throws=False):
     P, F = mesh
     return geo_case(label, "FILL", P, F, ip=max_sides, throws=throws, check_faces=check_faces, build=lambda: op_fill(P, F, max_sides))
 
-def case_spin(label, profile, c, axis, ang, steps, close, throws=False, iters=1):
+def case_spin(label, profile, c, axis, ang, steps, close, throws=False, iters=1, offset=0.0):
     P, F = [], []
     cs = {"label": label, "op": OPS["SCREW"], "P": list(profile), "F": [], "sel": [], "edges": [], "d": ang, "vec": c, "count": steps,
-          "ip": 1 if close else 0, "prm": list(axis) + [float(iters)], "throws": throws, "tol": GEO_TOL}
+          "ip": 1 if close else 0, "prm": list(axis) + [float(iters), float(offset)], "throws": throws, "tol": GEO_TOL}
     if not throws:
-        P, F = op_spin(profile, c, axis, ang * iters, steps * iters, close)
+        P, F = op_spin(profile, c, axis, ang * iters, steps * iters, close, offset * iters, iters)
         cs["exp"] = expect_of(P, F, True)
     return cs
 
@@ -475,6 +475,7 @@ def rows():
         case_repeat("cube top 4 steps of -0.25 (pocket)", cube(), [5], -0.25, 4),
         case_repeat("tetra slanted face 2 steps of 0.5", tetra(), [3], 0.5, 2),
         case_repeat("count 0 leaves the mesh as it is", cube(), [5], 1.0, 0),
+        case_repeat("count 0 still refuses a face index equal to the face count", cube(), [6], 1.0, 0, throws=True),
         case_repeat("negative count", cube(), [5], 1.0, -1, throws=True),
         case_repeat("face index equal to the face count", cube(), [6], 1.0, 2, throws=True),
         case_repeat("negative face index", cube(), [-1], 1.0, 2, throws=True)],
@@ -489,10 +490,11 @@ def rows():
         case_spin("open vertical line profile, half turn in 4 steps", [(1.5, 0.0, 0.0), (1.5, 0.0, 2.0)], (0.0, 0.0, 0.0), (0.0, 0.0, 1.0), math.pi, 4, False),
         case_spin("rectangle profile spun about a shifted axis", [(3.0, 1.0, 0.0), (4.0, 1.0, 0.0), (4.0, 1.0, 1.0), (3.0, 1.0, 1.0)], (2.0, 1.0, 0.0), (0.0, 0.0, 1.0), 2 * math.pi, 5, True),
         case_spin("quarter turn in 2 steps repeated for 2 iterations: copies continue to a half turn", ring, (0.0, 0.0, 0.0), (0.0, 0.0, 1.0), math.pi / 2, 2, True, iters=2),
+        case_spin("vertical line profile rising 2 over a half turn in 4 steps (screw offset)", [(1.5, 0.0, 0.0), (1.5, 0.0, 1.0)], (0.0, 0.0, 0.0), (0.0, 0.0, 1.0), math.pi, 4, False, offset=2.0),
         case_spin("zero axis", ring, (0.0, 0.0, 0.0), (0.0, 0.0, 0.0), math.pi, 4, True, throws=True),
         case_spin("steps 0", ring, (0.0, 0.0, 0.0), (0.0, 0.0, 1.0), math.pi, 0, True, throws=True),
         case_spin("one profile point", [(1.0, 0.0, 0.0)], (0.0, 0.0, 0.0), (0.0, 0.0, 1.0), math.pi, 4, False, throws=True)],
-        statement='Spin (kernel ScrewPolyline with no screw offset, one or more iterations) of a profile polyline about an axis: the profile is copied at equal angle steps (each further iteration continues the turn), consecutive copies are joined by quads whose normals follow the sweep-direction cross profile-direction rule, a full turn closes onto the first copy; counts, area, volume (a rectangle profile of radii a < b and height h over n steps encloses n/2 sin(2 pi / n) (b^2 - a^2) h), vertex positions and face geometry equal the closed-form construction; fewer than two profile points, zero steps or a zero axis are refused with an invalid-argument error.',
+        statement='Spin (kernel ScrewPolyline with its screw offset and iterations) of a profile polyline about an axis: the profile is copied at equal angle steps (each further iteration continues the turn) and lifted along the axis by the offset share of its step, consecutive copies are joined by quads whose normals follow the sweep-direction cross profile-direction rule, a full turn closes onto the first copy; counts, area, volume (a rectangle profile of radii a < b and height h over n steps encloses n/2 sin(2 pi / n) (b^2 - a^2) h), vertex positions and face geometry equal the closed-form construction; fewer than two profile points, zero steps or a zero axis are refused with an invalid-argument error.',
         c_ok="counts V, E, F, area, volume and closedness equal the closed form", c_geo="vertex positions (profile points rotated by the step angle) and the face geometry equal the textbook construction"))
     # ---- D8-BLENDER-MESH-0056 Fill (boundary loops closed with faces)
     R.append(dict(id="D8-BLENDER-MESH-0056", kind="geo", test="FamMeshOpsMesh0056", op="FillHolesBySides", cases=[

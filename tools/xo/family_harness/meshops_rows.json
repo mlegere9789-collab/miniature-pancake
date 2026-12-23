@@ -188,7 +188,7 @@
     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
    }
   ],
-  "corpus": "8 table cases on cubes, tetrahedra, quad sheets and a hexagonal prism, expected values from tools/xo/family_harness/gen_meshops.py",
+  "corpus": "9 table cases on cubes, tetrahedra, quad sheets and a hexagonal prism, expected values from tools/xo/family_harness/gen_meshops.py",
   "id": "D8-BLENDER-MESH-0048",
   "notes": "P1 meshops 2026-12-23: table-driven family test (tests/extra/fam_meshops_tests.cpp, data from tools/xo/family_harness/gen_meshops.py); statement narrowed to the closed-form property the table pins for the kernel function ExtrudeRepeat; comparison with Blender's own output data is not claimed.",
   "statement": "Extrude Repeat (kernel ExtrudeRepeat) of a face selection of a cube, a tetrahedron and a quad strip: the selection is extruded count times along its normal by the step, so it ends at count times the step from the start and the walls of the steps stack (one wall ring per step); counts, area, volume, vertex positions and face geometry equal the closed-form construction; a negative count or a face index out of range is refused with an invalid-argument error and the input mesh is not changed.",
@@ -217,10 +217,10 @@
     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
    }
   ],
-  "corpus": "9 table cases on cubes, tetrahedra, quad sheets and a hexagonal prism, expected values from tools/xo/family_harness/gen_meshops.py",
+  "corpus": "10 table cases on cubes, tetrahedra, quad sheets and a hexagonal prism, expected values from tools/xo/family_harness/gen_meshops.py",
   "id": "D8-BLENDER-MESH-0152",
   "notes": "P1 meshops 2026-12-23: table-driven family test (tests/extra/fam_meshops_tests.cpp, data from tools/xo/family_harness/gen_meshops.py); statement narrowed to the closed-form property the table pins for the kernel function ScrewPolyline; comparison with Blender's own output data is not claimed.",
-  "statement": "Spin (kernel ScrewPolyline with no screw offset, one or more iterations) of a profile polyline about an axis: the profile is copied at equal angle steps (each further iteration continues the turn), consecutive copies are joined by quads whose normals follow the sweep-direction cross profile-direction rule, a full turn closes onto the first copy; counts, area, volume (a rectangle profile of radii a < b and height h over n steps encloses n/2 sin(2 pi / n) (b^2 - a^2) h), vertex positions and face geometry equal the closed-form construction; fewer than two profile points, zero steps or a zero axis are refused with an invalid-argument error.",
+  "statement": "Spin (kernel ScrewPolyline with its screw offset and iterations) of a profile polyline about an axis: the profile is copied at equal angle steps (each further iteration continues the turn) and lifted along the axis by the offset share of its step, consecutive copies are joined by quads whose normals follow the sweep-direction cross profile-direction rule, a full turn closes onto the first copy; counts, area, volume (a rectangle profile of radii a < b and height h over n steps encloses n/2 sin(2 pi / n) (b^2 - a^2) h), vertex positions and face geometry equal the closed-form construction; fewer than two profile points, zero steps or a zero axis are refused with an invalid-argument error.",
   "test": "extra::FamMeshOpsMesh0152",
   "tolerance": {
    "class": "ABS",
