@@ -4,6 +4,8 @@
 // evaluates the cases of one clause of one row, in order, in the interpreter of that row's test.
 #pragma once
 
+#ifdef DINO8_TEST_HAS_APP_DRAFTING
+
 #include "script/Lisp.h"
 #include "test_registry.h"
 
@@ -104,3 +106,5 @@ inline void RunClause(Interp& in, const Row& row, const char* clause) {
 }
 
 }  // namespace sq28
+
+#endif  // DINO8_TEST_HAS_APP_DRAFTING

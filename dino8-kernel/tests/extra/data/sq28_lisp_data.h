@@ -3,6 +3,8 @@
 // computed by the script (Python), never by the interpreter under test.
 #pragma once
 
+#ifdef DINO8_TEST_HAS_APP_DRAFTING
+
 #include "../sq28_lisp_support.h"
 
 namespace sq28data {
@@ -2994,3 +2996,5 @@ static const sq28::Case kCases_0527[] = {
 static const sq28::Row kRow_0527 = {"D8-AUTOCAD-LISP-0527", kCases_0527, sizeof(kCases_0527) / sizeof(kCases_0527[0])};
 
 }  // namespace sq28data
+
+#endif  // DINO8_TEST_HAS_APP_DRAFTING
