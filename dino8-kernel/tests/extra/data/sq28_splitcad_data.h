@@ -227,6 +227,9 @@ inline const std::vector<OffsetCase> kOffset = {
   {"inside offset 5e-10 over the second leg", {0, 0, 10, 0, 10, 4}, 4.0000000005, 1, 0, true, {0.0, 4.0000000005, 0.0, 5.9999999995, 4.0000000005, 0.0, 5.9999999995, 4.0, 0.0}},
   {"inside offset 2e-9 over the second leg: refused", {0, 0, 10, 0, 10, 4}, 4.000000002, 1, 0, false, {}},
   {"a reversal is refused", {0, 0, 10, 0, 0, 0}, 1, 1, 0, false, {}},
+  {"a diagonal reversal is refused", {0, 0, 6, 8, 0, 0}, 1, 1, 0, false, {}},
+  {"a diagonal straight continuation", {0, 0, 6, 8, 12, 16}, 2, 1, 0, true, {-1.6, 1.2, 0.0, 4.4, 9.2, 0.0, 10.4, 17.2, 0.0}},
+  {"a piece of 5e-10 is long enough", {0, 0, 5e-10, 0, 10, 0}, 1, 1, 0, true, {0.0, 1.0, 0.0, 5e-10, 1.0, 0.0, 10.0, 1.0, 0.0}},
   {"a zero-length piece is refused", {0, 0, 0, 0, 5, 5}, 1, 1, 0, false, {}},
   {"one point is refused", {0, 0}, 1, 1, 0, false, {}},
   {"negative distance is refused", {0, 0, 10, 0, 10, 10}, -1, 1, 0, false, {}},
@@ -393,6 +396,7 @@ inline const std::vector<LtCase> kLt = {
   {"a pattern with no space is refused", {4, 2}, 20, 1, false, {}},
   {"an empty pattern is refused", {}, 20, 1, false, {}},
   {"a dash and a dot with no space is refused", {3, 0}, 20, 1, false, {}},
+  {"a gap of 5e-10 between dashes keeps them apart", {4, -5e-10, 2, -1}, 20, 1, true, {0.0, 4.0, 0, 4.0000000005, 6.0000000005, 0, 7.0000000005, 11.0000000005, 0, 11.000000001, 13.000000001, 0, 16.0, 20.0, 0}},
 };
 inline const std::vector<LtpCase> kLtp = {
   {"dashes run over the corner of an L of length 20", {4, -2}, {0, 0, 10, 0, 10, 10}, 1, true, {0, 0, 0}, {{0.0, 0.0, 4.0, 0.0}, {6.0, 0.0, 10.0, 0.0}, {10.0, 6.0, 10.0, 10.0}}},
@@ -402,6 +406,7 @@ inline const std::vector<LtpCase> kLtp = {
   {"a dash that ends 5e-10 past a corner lists the corner", {10.0000000005, -3}, {0, 0, 10, 0, 10, 10}, 1, true, {0}, {{0.0, 0.0, 10.0, 0.0, 10.0, 10.0}}},
   {"a dash that starts 5e-10 before a corner lists the corner", {5, -4.9999999995, 3, -2}, {0, 0, 10, 0, 10, 10}, 1, true, {0, 0, 0}, {{0.0, 0.0, 5.0, 0.0}, {9.9999999995, 0.0, 10.0, 0.0, 10.0, 2.9999999995}, {10.0, 5.0, 10.0, 10.0}}},
   {"a straight polyline of two points, factor 0.5", {4, -2}, {0, 0, 10, 0}, 0.5, true, {0, 0, 0}, {{0.0, 0.0, 2.0, 0.0}, {3.0, 0.0, 5.0, 0.0}, {8.0, 0.0, 10.0, 0.0}}},
+  {"a repeated first vertex gives a piece of no length", {4, -2}, {0, 0, 0, 0, 10, 0}, 1, true, {0, 0}, {{0.0, 0.0, 4.0, 0.0}, {6.0, 0.0, 10.0, 0.0}}},
   {"a polyline of one point: nothing", {4, -2}, {0, 0}, 1, false, {}, {}},
   {"a polyline of no length: nothing", {4, -2}, {1, 1, 1, 1}, 1, false, {}, {}},
   {"a refused factor: nothing", {4, -2}, {0, 0, 10, 0}, 0, false, {}, {}},

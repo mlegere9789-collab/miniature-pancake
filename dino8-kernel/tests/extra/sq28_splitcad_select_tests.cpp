@@ -126,6 +126,39 @@ D8_EXTRA_TEST(Sq28SplitcadSelectionFenceWindowPolygonCrossingPolygonAndLast) {
     s.Add(Seg(c.a0, c.a1, c.b0, c.b1));
     sq28::Report("fence across a unit line", ("line " + std::to_string(c.a0) + "," + std::to_string(c.a1) + " fence " + std::to_string(c.c0) + "," + std::to_string(c.c1)).c_str(), s.Fence({{c.c0, c.c1}, {c.d0, c.d1}}) == c.hit, "wrong");
   }
+  // An oblique piece (0,0)-(10,10) has the tolerance 1e-12 x (1 + 14.14) on the cross product: a point 1e-13 off its line is on it, 1e-10 off is not.
+  for (const std::pair<double, bool>& pr : std::vector<std::pair<double, bool>>{{5 + 1e-13, true}, {5 - 1e-13, true}, {5 + 1e-10, false}, {5 - 1e-10, false}}) {
+    SelectionSession s;
+    SelObject pt;
+    pt.kind = SelObject::Point;
+    pt.a = {5, pr.first};
+    s.Add(pt);
+    sq28::Report("fence tolerance (oblique piece)", ("height " + std::to_string(pr.first)).c_str(), s.Fence({{0, 0}, {10, 10}}) == pr.second, "wrong");
+  }
+  // Pieces of unit length: the circle about (0.5,1) of radius 1 touches the unit piece (0,0)-(1,0) from above (nearest point (0.5,0)), radius 1.05 crosses it, radius 0.9 stays clear above it.
+  for (const std::pair<double, bool>& pr : std::vector<std::pair<double, bool>>{{1.0, true}, {1.05, true}, {0.9, false}}) {
+    SelectionSession s;
+    SelObject ci;
+    ci.kind = SelObject::Circle;
+    ci.a = {0.5, 1};
+    ci.r = pr.first;
+    s.Add(ci);
+    sq28::Report("fence on a unit piece", ("radius " + std::to_string(pr.first)).c_str(), s.Fence({{0, 0}, {1, 0}}) == pr.second, "wrong");
+  }
+  // A line with both ends inside a notched polygon but crossing the notch (cross products of size 1 and 0.5, both senses of the line and of the polygon) is not wholly inside: the U with arms
+  // x -1..0.25 and 0.75..2 and a notch 0.25..0.75 holds (0,0)-(0.2,0) but not (0,0)-(1,0).
+  {
+    const std::vector<P2> u = {{-1, -1}, {2, -1}, {2, 1}, {0.75, 1}, {0.75, -0.5}, {0.25, -0.5}, {0.25, 1}, {-1, 1}};
+    std::vector<P2> ur(u.rbegin(), u.rend());
+    const std::vector<std::pair<std::vector<double>, bool>> lines = {{{0, 0, 1, 0}, false}, {{1, 0, 0, 0}, false}, {{0, 0, 0.2, 0}, true}, {{1, 0, 0.9, 0}, true}, {{0, -0.25, 1, -0.25}, false}, {{1, -0.25, 0, -0.25}, false}};
+    for (const auto& ln : lines) {
+      for (int rev = 0; rev < 2; ++rev) {
+        SelectionSession s;
+        s.Add(Seg(ln.first[0], ln.first[1], ln.first[2], ln.first[3]));
+        sq28::Report("window polygon on a notched shape", ("line " + std::to_string(ln.first[0]) + "," + std::to_string(ln.first[2]) + (rev ? " reversed polygon" : "")).c_str(), s.WPolygon(rev ? ur : u) == ln.second, "wrong");
+      }
+    }
+  }
   // A circle is met by a fence piece whose nearest distance is within r + 1e-12 (the value r + 1e-12 itself included): a fence along y = 2 + 1e-12 touches the circle of radius 2 about the origin,
   // along y = 2 + 1e-11 it does not.
   for (const std::pair<double, bool>& pr : std::vector<std::pair<double, bool>>{{2 + 1e-12, true}, {2 + 1e-11, false}, {2.0, true}, {2 - 1e-11, true}}) {

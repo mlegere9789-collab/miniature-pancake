@@ -679,6 +679,9 @@ for label, pts, dist, side, gap in [
     ("inside offset 5e-10 over the second leg", [(0, 0), (10, 0), (10, 4)], 4 + 5e-10, 1, 0),
     ("inside offset 2e-9 over the second leg: refused", [(0, 0), (10, 0), (10, 4)], 4 + 2e-9, 1, 0),
     ("a reversal is refused", [(0, 0), (10, 0), (0, 0)], 1, 1, 0),
+    ("a diagonal reversal is refused", [(0, 0), (6, 8), (0, 0)], 1, 1, 0),
+    ("a diagonal straight continuation", [(0, 0), (6, 8), (12, 16)], 2, 1, 0),
+    ("a piece of 5e-10 is long enough", [(0, 0), (5e-10, 0), (10, 0)], 1, 1, 0),
     ("a zero-length piece is refused", [(0, 0), (0, 0), (5, 5)], 1, 1, 0),
     ("one point is refused", [(0, 0)], 1, 1, 0),
     ("negative distance is refused", Lp, -1, 1, 0),
@@ -977,6 +980,7 @@ for label, pat, length, scale in [
     ("a pattern with no space is refused", [4, 2], 20, 1),
     ("an empty pattern is refused", [], 20, 1),
     ("a dash and a dot with no space is refused", [3, 0], 20, 1),
+    ("a gap of 5e-10 between dashes keeps them apart", [4, -5e-10, 2, -1], 20, 1),
 ]:
     res = lt_layout(pat, length, scale)
     LT.append((label, pat, length, scale, res is not None, [v for pc in (res or []) for v in pc]))
@@ -999,6 +1003,7 @@ for label, pat, poly, scale in [
     ("a dash that ends 5e-10 past a corner lists the corner", [10.0000000005, -3], [(0, 0), (10, 0), (10, 10)], 1),
     ("a dash that starts 5e-10 before a corner lists the corner", [5, -4.9999999995, 3, -2], [(0, 0), (10, 0), (10, 10)], 1),
     ("a straight polyline of two points, factor 0.5", [4, -2], [(0, 0), (10, 0)], 0.5),
+    ("a repeated first vertex gives a piece of no length", [4, -2], [(0, 0), (0, 0), (10, 0)], 1),
     ("a polyline of one point: nothing", [4, -2], [(0, 0)], 1),
     ("a polyline of no length: nothing", [4, -2], [(1, 1), (1, 1)], 1),
     ("a refused factor: nothing", [4, -2], [(0, 0), (10, 0)], 0),
