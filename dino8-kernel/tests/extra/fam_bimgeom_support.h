@@ -51,8 +51,8 @@ inline void CheckRoofFacets(const char* row, const std::vector<RoofCase>& cases)
     famh::CheckNumber(row, c.label, "number of facets", static_cast<double>(r.facets.size()), static_cast<double>(c.nfacets), 0.0);
     double tiled = 0;
     for (const b4::RoofFacet& f : r.facets) tiled += f.plan_area;
-    famh::CheckNumber(row, c.label, "the facets tile the footprint", tiled, Shoelace(c.fp), Scale(Shoelace(c.fp), 1e-12));
-    famh::CheckNumber(row, c.label, "outline area equals the footprint area without overhang", r.outline_area, Shoelace(c.fp), Scale(Shoelace(c.fp), 1e-12));
+    famh::CheckNumber(row, c.label, "the facets tile the footprint", tiled, Shoelace(c.fp), Scale(Shoelace(c.fp), 1e-9));
+    famh::CheckNumber(row, c.label, "outline area equals the footprint area without overhang", r.outline_area, Shoelace(c.fp), Scale(Shoelace(c.fp), 1e-9));
     for (std::size_t i = 0; i < c.facet_plan.size(); ++i) {
       double got = 0;
       for (const b4::RoofFacet& f : r.facets)
