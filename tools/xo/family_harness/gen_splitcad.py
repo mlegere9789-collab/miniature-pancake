@@ -972,6 +972,74 @@ for i in range(60):
     SEL.append((label, kind, pts_flat(pts), ids))
 
 
+def star_polygon(rnd):
+    cx, cy = rnd.randint(3, 7), rnd.randint(3, 7)
+    pts, angs = [], set()
+    for _ in range(40):
+        x, y = rnd.randint(0, 10), rnd.randint(0, 10)
+        if (x, y) == (cx, cy):
+            continue
+        a = math.atan2(y - cy, x - cx)
+        key = (F(x - cx) / (abs(x - cx) + abs(y - cy)), F(y - cy) / (abs(x - cx) + abs(y - cy)))  # same direction from the centre
+        if key in angs:
+            continue
+        angs.add(key)
+        pts.append((a, x, y))
+        if len(pts) >= rnd.randint(5, 9):
+            break
+    pts.sort()
+    poly = [(x, y) for _, x, y in pts]
+    if len(poly) < 4:
+        return None
+    # no three consecutive corners on one line (a straight corner is legal but keep the table about real shapes), centre strictly inside
+    if not pt_in_poly((cx, cy), poly) or any(on_seg((cx, cy), poly[i], poly[(i + 1) % len(poly)]) for i in range(len(poly))):
+        return None
+    return poly
+
+
+def lines_for(rnd, poly):
+    out = []
+    n = len(poly)
+    for _ in range(14):
+        k = rnd.choice(["any", "edge", "chord", "ext"])
+        if k == "any":
+            a, b = (rnd.randint(0, 10), rnd.randint(0, 10)), (rnd.randint(0, 10), rnd.randint(0, 10))
+        elif k == "edge":  # part of an edge, or along it
+            i = rnd.randrange(n)
+            c, d = poly[i], poly[(i + 1) % n]
+            f0, f1 = sorted((F(rnd.randint(0, 4), 4), F(rnd.randint(0, 4), 4)))
+            a = (c[0] + f0 * (d[0] - c[0]), c[1] + f0 * (d[1] - c[1]))
+            b = (c[0] + f1 * (d[0] - c[0]), c[1] + f1 * (d[1] - c[1]))
+        elif k == "chord":  # between two corners
+            a, b = poly[rnd.randrange(n)], poly[rnd.randrange(n)]
+        else:  # an edge's line, running past its ends
+            i = rnd.randrange(n)
+            c, d = poly[i], poly[(i + 1) % n]
+            f0, f1 = rnd.randint(-2, 1), rnd.randint(2, 3)
+            a = (c[0] + f0 * (d[0] - c[0]), c[1] + f0 * (d[1] - c[1]))
+            b = (c[0] + f1 * (d[0] - c[0]), c[1] + f1 * (d[1] - c[1]))
+        if a == b:
+            continue
+        out.append(((float(a[0]), float(a[1])), (float(b[0]), float(b[1])), a, b))
+    return out
+
+
+SEGIN = []  # (label, poly flat, lines flat, ids)
+_rnd = random.Random(4412)
+while len(SEGIN) < 90:
+    poly = star_polygon(_rnd)
+    if poly is None:
+        continue
+    for variant in range(2):
+        pl = poly[::-1] if variant else poly
+        rot = _rnd.randrange(len(pl))
+        pl = pl[rot:] + pl[:rot]
+        ls = lines_for(_rnd, poly)
+        ids = [i + 1 for i, (_, _, a, b) in enumerate(ls) if seg_inside_poly((F(a[0]), F(a[1])), (F(b[0]), F(b[1])), [(F(x), F(y)) for x, y in pl])]
+        SEGIN.append(("random concave polygon %d, %d corners%s, %d lines" % (len(SEGIN), len(pl), ", reversed" if variant else "", len(ls)), pts_flat(pl),
+                      [c for l in ls for c in (l[0][0], l[0][1], l[1][0], l[1][1])], ids))
+
+
 # -------------------------------------------------------------------------------------------------------------- linetype
 def lt_layout(pattern, length, scale):
     """returns None for a refusal, else [[from, to, dot]]"""
@@ -1111,6 +1179,7 @@ def emit():
     w("struct NearCase { const char* label; V pts; double qx, qy; bool ok; double dist; int side; };")
     w("struct ObjCase { int kind; double a, b, c, d, r; };")
     w("struct SelCase { const char* label; int kind; V pts; std::vector<int> ids; };")
+    w("struct SegInCase { const char* label; V poly; V lines; std::vector<int> ids; };")
     w("struct LtCase { const char* label; V pattern; double length, scale; bool ok; V pieces; };")
     w("struct LtpCase { const char* label; V pattern; V poly; double scale; bool ok; std::vector<int> dots; std::vector<V> pieces; };")
     w("")
@@ -1170,6 +1239,10 @@ def emit():
     w("inline const std::vector<SelCase> kSel = {")
     for lab, kind, pts, ids in SEL:
         w("  {%s, %d, %s, {%s}}," % (s(lab), kind, vec(pts), ", ".join(str(i) for i in ids)))
+    w("};")
+    w("inline const std::vector<SegInCase> kSegIn = {")
+    for lab, poly, lines, ids in SEGIN:
+        w("  {%s, %s, %s, {%s}}," % (s(lab), vec(poly), vec(lines), ", ".join(str(i) for i in ids)))
     w("};")
     w("inline const std::vector<LtCase> kLt = {")
     for lab, pat, length, scale, ok, pcs in LT:

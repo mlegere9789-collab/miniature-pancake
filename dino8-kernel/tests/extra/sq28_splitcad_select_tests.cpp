@@ -62,6 +62,16 @@ D8_EXTRA_TEST(Sq28SplitcadSelectionFenceWindowPolygonCrossingPolygonAndLast) {
     for (int i : c.ids) why += std::to_string(i) + " ";
     sq28::Report(c.kind == 0 ? "window polygon" : (c.kind == 1 ? "crossing polygon" : "fence"), c.label, got == c.ids && hit == !c.ids.empty(), why);
   }
+  // Window polygon on lines of every relation to a concave polygon (random simple polygons star-shaped about an inner point, listed from any corner in either sense; lines inside, partly inside, along
+  // an edge, along an edge and past its ends, through corners, across notches, outside): a line is taken exactly when the exact rational oracle finds the whole segment in the closed polygon.
+  for (const sq28data::SegInCase& c : sq28data::kSegIn) {
+    SelectionSession s;
+    for (std::size_t i = 0; i + 3 < c.lines.size(); i += 4) s.Add(Seg(c.lines[i], c.lines[i + 1], c.lines[i + 2], c.lines[i + 3]));
+    s.WPolygon(Pts(c.poly));
+    std::vector<int> got = s.Selected();
+    std::sort(got.begin(), got.end());
+    sq28::Report("window polygon on lines", c.label, got == c.ids, "wrong lines selected");
+  }
   {
     SelectionSession s;
     FillScene(s);
