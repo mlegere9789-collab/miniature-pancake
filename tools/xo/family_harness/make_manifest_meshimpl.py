@@ -42,7 +42,7 @@ for spec in a.gate:
 rate = killed / float(killed + survived)
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
             "scope_note": "These credits cover new kernel functions (src/mesh_sq29.cpp) for Blender-style mesh data operations (shade flat, corner normals, split, average, merge and smooth normals, loop cut and edge-ring subdivision, split concave and non-planar faces, relax edge loops, reverse and rotate corner UVs and colours) pinned by closed-form tables; none claims equality with Blender output data.",
-            "split_rows": [r["split_id"] for r in rows], "claim_map": claims, "rows": []}
+            "claim_map": claims, "rows": []}
 lines = []
 for r in rows:
     manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": gates,
