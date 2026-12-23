@@ -1,0 +1,49 @@
+{
+ "file": "dino8-kernel/src/mesh_sq29.cpp",
+ "note": "Every line of the file that holds code is inside one of the four gated ranges (all mutants of each range were run, --max-per-line 9, seed 7, at the branch tip).",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_meshimpl_gate/helpers.json",
+   "lines": "11-122",
+   "what": "shared helpers: V3 algebra, ToSoup, FromSoup, VectorArea, CornerAngle, CheckFaceIds, CheckVertexIds, CheckCorners, Weight, FaceUnitNormal, VertexNormal",
+   "relied_on_by": "every row"
+  },
+  {
+   "gate": "parity/qc/w0_p2_meshimpl_gate/normals.json",
+   "lines": "124-233",
+   "what": "ShadeFlatFaces, ShadeFlatAllFaces, ShadedCornerNormals, SplitNormals, AverageNormals, MergeNormals, SmoothNormalVectors",
+   "rows": [
+    "D8-BLENDER-MESH-0054",
+    "D8-BLENDER-OBJECT-0177",
+    "D8-BLENDER-MESH-0143",
+    "D8-BLENDER-MESH-0154",
+    "D8-BLENDER-MESH-0002",
+    "D8-BLENDER-MESH-0078",
+    "D8-BLENDER-MESH-0148"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_meshimpl_gate/rings.json",
+   "lines": "235-347",
+   "what": "Key, Across, RingCut, SubdivideEdgeRing, LoopCutAt",
+   "rows": [
+    "D8-BLENDER-MESH-0072",
+    "D8-BLENDER-MESH-0156"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_meshimpl_gate/split_relax_values.json",
+   "lines": "349-466",
+   "what": "SplitConcaveFaces, SplitNonPlanarFaces, RelaxEdgeLoop, CheckValues, ReverseCornerValues, RotateCornerValues",
+   "rows": [
+    "D8-BLENDER-MESH-0166",
+    "D8-BLENDER-MESH-0167",
+    "D8-BLENDER-MESH-0109",
+    "D8-BLENDER-MESH-0163",
+    "D8-BLENDER-MESH-0009",
+    "D8-BLENDER-MESH-0164",
+    "D8-BLENDER-MESH-0010"
+   ]
+  }
+ ]
+}
