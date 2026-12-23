@@ -392,6 +392,7 @@ inline const std::vector<LtCase> kLt = {
   {"a pattern that starts with a space is refused", {-2, 4}, 20, 1, false, {}},
   {"a pattern with no space is refused", {4, 2}, 20, 1, false, {}},
   {"an empty pattern is refused", {}, 20, 1, false, {}},
+  {"a dash and a dot with no space is refused", {3, 0}, 20, 1, false, {}},
 };
 inline const std::vector<LtpCase> kLtp = {
   {"dashes run over the corner of an L of length 20", {4, -2}, {0, 0, 10, 0, 10, 10}, 1, true, {0, 0, 0}, {{0.0, 0.0, 4.0, 0.0}, {6.0, 0.0, 10.0, 0.0}, {10.0, 6.0, 10.0, 10.0}}},
@@ -400,6 +401,7 @@ inline const std::vector<LtpCase> kLtp = {
   {"a dot is one point", {3, 0, -2}, {0, 0, 12, 0, 12, 5}, 1, true, {0, 1, 0, 1, 0}, {{0.0, 0.0, 3.0, 0.0}, {3.0, 0.0}, {5.0, 0.0, 8.0, 0.0}, {8.0, 0.0}, {12.0, 2.0, 12.0, 5.0}}},
   {"a dash that ends 5e-10 past a corner lists the corner", {10.0000000005, -3}, {0, 0, 10, 0, 10, 10}, 1, true, {0}, {{0.0, 0.0, 10.0, 0.0, 10.0, 10.0}}},
   {"a dash that starts 5e-10 before a corner lists the corner", {5, -4.9999999995, 3, -2}, {0, 0, 10, 0, 10, 10}, 1, true, {0, 0, 0}, {{0.0, 0.0, 5.0, 0.0}, {9.9999999995, 0.0, 10.0, 0.0, 10.0, 2.9999999995}, {10.0, 5.0, 10.0, 10.0}}},
+  {"a straight polyline of two points, factor 0.5", {4, -2}, {0, 0, 10, 0}, 0.5, true, {0, 0, 0}, {{0.0, 0.0, 2.0, 0.0}, {3.0, 0.0, 5.0, 0.0}, {8.0, 0.0, 10.0, 0.0}}},
   {"a polyline of one point: nothing", {4, -2}, {0, 0}, 1, false, {}, {}},
   {"a polyline of no length: nothing", {4, -2}, {1, 1, 1, 1}, 1, false, {}, {}},
   {"a refused factor: nothing", {4, -2}, {0, 0, 10, 0}, 0, false, {}, {}},

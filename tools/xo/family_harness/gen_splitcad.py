@@ -976,6 +976,7 @@ for label, pat, length, scale in [
     ("a pattern that starts with a space is refused", [-2, 4], 20, 1),
     ("a pattern with no space is refused", [4, 2], 20, 1),
     ("an empty pattern is refused", [], 20, 1),
+    ("a dash and a dot with no space is refused", [3, 0], 20, 1),
 ]:
     res = lt_layout(pat, length, scale)
     LT.append((label, pat, length, scale, res is not None, [v for pc in (res or []) for v in pc]))
@@ -997,6 +998,7 @@ for label, pat, poly, scale in [
     ("a dot is one point", [3, 0, -2], [(0, 0), (12, 0), (12, 5)], 1),
     ("a dash that ends 5e-10 past a corner lists the corner", [10.0000000005, -3], [(0, 0), (10, 0), (10, 10)], 1),
     ("a dash that starts 5e-10 before a corner lists the corner", [5, -4.9999999995, 3, -2], [(0, 0), (10, 0), (10, 10)], 1),
+    ("a straight polyline of two points, factor 0.5", [4, -2], [(0, 0), (10, 0)], 0.5),
     ("a polyline of one point: nothing", [4, -2], [(0, 0)], 1),
     ("a polyline of no length: nothing", [4, -2], [(1, 1), (1, 1)], 1),
     ("a refused factor: nothing", [4, -2], [(0, 0), (10, 0)], 0),
