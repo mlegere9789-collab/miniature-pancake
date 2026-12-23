@@ -20,17 +20,16 @@
     {
      "id": "c3",
      "text": "an invalid input of the case table is refused with an invalid-argument error"
-    },
-    {
-     "id": "c4",
-     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p1_meshops_gate/meshops_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3301"
+   ]
   },
   {
    "id": "D8-BLENDER-MESH-0040",
@@ -49,17 +48,16 @@
     {
      "id": "c3",
      "text": "an invalid input of the case table is refused with an invalid-argument error"
-    },
-    {
-     "id": "c4",
-     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p1_meshops_gate/meshops_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3302"
+   ]
   },
   {
    "id": "D8-BLENDER-MESH-0038",
@@ -78,17 +76,16 @@
     {
      "id": "c3",
      "text": "an invalid input of the case table is refused with an invalid-argument error"
-    },
-    {
-     "id": "c4",
-     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p1_meshops_gate/meshops_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3303"
+   ]
   },
   {
    "id": "D8-BLENDER-MESH-0039",
@@ -107,17 +104,16 @@
     {
      "id": "c3",
      "text": "an invalid input of the case table is refused with an invalid-argument error"
-    },
-    {
-     "id": "c4",
-     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p1_meshops_gate/meshops_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3304"
+   ]
   },
   {
    "id": "D8-BLENDER-MESH-0044",
@@ -132,17 +128,16 @@
     {
      "id": "c2",
      "text": "vertex positions and the face geometry equal the textbook construction"
-    },
-    {
-     "id": "c3",
-     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p1_meshops_gate/meshops_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3305"
+   ]
   },
   {
    "id": "D8-BLENDER-MESH-0047",
@@ -161,17 +156,16 @@
     {
      "id": "c3",
      "text": "an invalid input of the case table is refused with an invalid-argument error"
-    },
-    {
-     "id": "c4",
-     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p1_meshops_gate/meshops_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3306"
+   ]
   },
   {
    "id": "D8-BLENDER-MESH-0048",
@@ -190,17 +184,16 @@
     {
      "id": "c3",
      "text": "an invalid input of the case table is refused with an invalid-argument error"
-    },
-    {
-     "id": "c4",
-     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p1_meshops_gate/meshops_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3307"
+   ]
   },
   {
    "id": "D8-BLENDER-MESH-0152",
@@ -219,17 +212,16 @@
     {
      "id": "c3",
      "text": "an invalid input of the case table is refused with an invalid-argument error"
-    },
-    {
-     "id": "c4",
-     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p1_meshops_gate/meshops_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3308"
+   ]
   },
   {
    "id": "D8-BLENDER-MESH-0056",
@@ -248,17 +240,16 @@
     {
      "id": "c3",
      "text": "an invalid input of the case table is refused with an invalid-argument error"
-    },
-    {
-     "id": "c4",
-     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p1_meshops_gate/meshops_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3309"
+   ]
   },
   {
    "id": "D8-BLENDER-MESH-0060",
@@ -277,17 +268,16 @@
     {
      "id": "c3",
      "text": "an invalid input of the case table is refused with an invalid-argument error"
-    },
-    {
-     "id": "c4",
-     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p1_meshops_gate/meshops_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3310"
+   ]
   },
   {
    "id": "D8-BLENDER-MESH-0055",
@@ -302,17 +292,16 @@
     {
      "id": "c2",
      "text": "an invalid limit of the case table is refused with an invalid-argument error"
-    },
-    {
-     "id": "c3",
-     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p1_meshops_gate/meshops_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3311"
+   ]
   },
   {
    "id": "D8-BLENDER-OBJECT-0178",
@@ -327,17 +316,16 @@
     {
      "id": "c2",
      "text": "an invalid limit of the case table is refused with an invalid-argument error"
-    },
-    {
-     "id": "c3",
-     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p1_meshops_gate/meshops_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3312"
+   ]
   },
   {
    "id": "D8-BLENDER-OBJECT-0176",
@@ -348,17 +336,16 @@
     {
      "id": "c1",
      "text": "the smooth flag is set and the sharp edge list equals the dihedral-angle rule"
-    },
-    {
-     "id": "c2",
-     "text": "the input mesh is unchanged by the call (so the previous state remains available for undo)"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p1_meshops_gate/meshops_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3313"
+   ]
   },
   {
    "id": "D8-BLENDER-OBJECT-0231",
@@ -383,7 +370,10 @@
     "parity/qc/w0_p1_meshops_gate/meshops_family.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-3314"
+   ]
   }
  ]
 }
