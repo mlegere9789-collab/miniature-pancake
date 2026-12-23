@@ -483,6 +483,8 @@ def build():
         a = math.radians(deg)
         b.S("(angtos %s 4 0)" % real_text(a), angtos_model(math.radians(deg % 360.0), 4, 0))
     b.at("c4")
+    for text, deg in [("E", 0.0), ("N", 90.0), ("W", 180.0), ("S", 270.0)]:
+        b.R("(angtof %s 4)" % lisp_str(text), math.radians(deg), 1e-9)
     b.R("(angtof \"n 45d e\" 4)", math.radians(45.0), 1e-9)
     b.R("(angtof \"90\")", math.radians(90.0), 1e-9)
     b.R("(angtof \"90\" nil)", math.radians(90.0), 1e-9)
@@ -1027,6 +1029,9 @@ def build():
     b.at("c4")
     for w in ["AB", "abc", "Zz9", "a b", ""]:
         b.P("(vl-string->list %s)" % lisp_str(w), [ord(c) for c in w] if w else None)
+    b.E("(vl-string-elt \"abc\" 3)")
+    b.E("(vl-string-elt \"abc\" -1)")
+    b.E("(vl-string-elt \"\" 0)")
     for w, i in [("hello", 0), ("hello", 4), ("Zz9", 1)]:
         b.I("(vl-string-elt %s %d)" % (lisp_str(w), i), ord(w[i]))
     for pat, w, st in [("ban", "banana", 0), ("an", "banana", 0), ("an", "banana", 2), ("na", "banana", 3), ("x", "banana", 0), ("", "abc", 0), ("ab", "abab", 1), ("A", "banana", 0), ("ana", "banana", 0)]:
