@@ -26,7 +26,43 @@ num #5 killed  start value skipped
 num #6 killed  one room too many
 num #7 killed  a skipped number still counted as a room
 num #8 killed  one digit too many
-num #9 killed  a non-positive step advances by two
-own mutants num: 9 of 9 killed
+num #9 killed  a text limited to 31 characters (the earlier fixed buffer)
+num #10 killed  a non-positive step advances by two
+own mutants num: 10 of 10 killed
 ub #1 killed  trailing blanks loop reads before an empty string
 own mutants ub: 1 of 1 killed
+polar #1 killed  a radians suffix read as a bare number
+polar #2 killed  a grads suffix read as a bare number
+polar #3 killed  a degrees suffix read as a bare number
+polar #4 killed  every angle read in the unit of the drawing
+polar #5 killed  base direction and sense ignored
+polar #6 killed  clockwise sense ignored
+polar #7 killed  base direction ignored
+polar #8 killed  north-west bearings turned the wrong way
+polar #9 killed  south bearings measured from north
+own mutants polar: 9 of 9 killed
+lw #1 killed  standard width 0 changed to 1
+lw #2 killed  standard width 5 changed to 6
+lw #3 killed  standard width 9 changed to 10
+lw #4 killed  standard width 13 changed to 14
+lw #5 killed  standard width 15 changed to 16
+lw #6 killed  standard width 18 changed to 19
+lw #7 killed  standard width 20 changed to 21
+lw #8 killed  standard width 25 changed to 26
+lw #9 killed  standard width 30 changed to 31
+lw #10 killed  standard width 35 changed to 36
+lw #11 killed  standard width 40 changed to 41
+lw #12 killed  standard width 50 changed to 51
+lw #13 killed  standard width 53 changed to 54
+lw #14 killed  standard width 60 changed to 61
+lw #15 killed  standard width 70 changed to 71
+lw #16 killed  standard width 80 changed to 81
+lw #17 killed  standard width 90 changed to 91
+lw #18 killed  standard width 100 changed to 101
+lw #19 killed  standard width 106 changed to 107
+lw #20 killed  standard width 120 changed to 121
+lw #21 killed  standard width 140 changed to 141
+lw #22 killed  standard width 158 changed to 159
+lw #23 killed  standard width 200 changed to 201
+lw #24 killed  standard width 211 changed to 212
+own mutants lw: 24 of 24 killed

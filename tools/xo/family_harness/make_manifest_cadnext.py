@@ -31,8 +31,8 @@ CLAUSES = {
 }
 
 
-# hand-written mutants (own_mutants_cadnext.py): the groups with fewer than 20 generated mutants
-OWN = {"D8-AUTOCAD-SPLIT-0036": (9, 9), "D8-REVIT-SPLIT-0016": (9, 9), "D8-REVIT-SPLIT-0023": (9, 9)}
+# hand-written mutants (own_mutants_cadnext.py): the groups with fewer than 20 generated mutants, and extra ones for the polar angles and the lineweight table (no generated mutants in its initialiser)
+OWN = {"D8-AUTOCAD-SPLIT-0036": (9, 9), "D8-REVIT-SPLIT-0016": (9, 9), "D8-REVIT-SPLIT-0023": (10, 10), "D8-AUTOCAD-SPLIT-0011": (10, 10), "D8-AUTOCAD-SPLIT-0034": (24, 24)}
 
 
 def main():

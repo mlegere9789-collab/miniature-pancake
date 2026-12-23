@@ -27,7 +27,7 @@
     },
     {
      "id": "3",
-     "text": "equal scales keep an arc an arc and a circle a circle"
+     "text": "equal scales keep an arc an arc and a circle a circle, with the image centre, the scaled radius and the image end angles"
     }
    ],
    "gate_files": [
@@ -66,8 +66,8 @@
    "gate_files": [
     "parity/qc/w0_p2_cadnext_gate/D8-AUTOCAD-SPLIT-0011.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 10,
+   "own_killed": 10
   },
   {
    "id": "D8-AUTOCAD-SPLIT-0034",
@@ -103,8 +103,8 @@
    "gate_files": [
     "parity/qc/w0_p2_cadnext_gate/D8-AUTOCAD-SPLIT-0034.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 24,
+   "own_killed": 24
   },
   {
    "id": "D8-AUTOCAD-SPLIT-0036",
@@ -135,7 +135,7 @@
    "clauses": [
     {
      "id": "1",
-     "text": "base riser count kept while the riser is in range, recomputed to the smallest count otherwise, with the stated slacks"
+     "text": "base riser count kept while the riser is in range, recomputed to the smallest count otherwise, with the stated slacks, for positive level heights"
     },
     {
      "id": "2",
@@ -156,7 +156,7 @@
    "clauses": [
     {
      "id": "1",
-     "text": "sequence from start by step with prefix, padded number and suffix, repeatable"
+     "text": "sequence from start by step with prefix, padded non-negative number of any digit count and suffix, repeatable"
     },
     {
      "id": "2",
@@ -166,8 +166,8 @@
    "gate_files": [
     "parity/qc/w0_p2_cadnext_gate/D8-REVIT-SPLIT-0023.json"
    ],
-   "own_mutants": 9,
-   "own_killed": 9
+   "own_mutants": 10,
+   "own_killed": 10
   }
  ]
 }
