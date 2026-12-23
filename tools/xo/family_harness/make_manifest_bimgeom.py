@@ -41,7 +41,7 @@ def entry0(r, keys):
     return {"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": [rel[k] for k in keys], "own_mutants": 0, "own_killed": 0}
 
 
-man = {"batch_id": "p1-splitbim", "branch": "w0-p1-splitbim", "scope_note": a.scope, "split_rows": [REMAINDER[r["id"]] for r in rows if r["id"] in REMAINDER], "rows": [entry(r, ["g4", "g3a"] if r["id"] in AREA_ROWS else ["g4"]) for r in rows]}
+man = {"batch_id": "p1-splitbim", "branch": "w0-p1-splitbim", "scope_note": a.scope, "rows": [entry(r, ["g4", "g3a"] if r["id"] in AREA_ROWS else ["g4"]) for r in rows]}
 json.dump(man, open(os.path.join(ROOT, "tools", "xo", "batch_splitbim.json"), "w"), indent=1)
 hm = {"batch_id": "p1-splitbim-held", "branch": "w0-p1-splitbim", "scope_note": "NOT READY: BoundedRegions gate under 90 percent (equivalent loop-tracing mutants); informational for the XO", "rows": [entry(r, ["g4", "g3r"]) for r in held]}
 json.dump(hm, open(os.path.join(ROOT, "tools", "xo", "batch_splitbim_held.json"), "w"), indent=1)

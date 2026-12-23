@@ -2,16 +2,6 @@
  "batch_id": "p1-splitbim",
  "branch": "w0-p1-splitbim",
  "scope_note": "bim4_calc.h lines 72-170 (ConvexRoof, WallAreaToRoof), 203-212 (openings), 228-259 (StrictlyInside, RoomRegions), 274-312 (OffsetPolygonInward, RoomBoundaryOffset), 333-335 (CeilingSurfaceArea), seed 93, 90 mutants; bim3_calc.h lines 118-127 and 133-150 (SignedArea, PolygonArea, PolygonCentroid, AreaWithHoles), seed 97, 29 mutants; tuning seeds 11, 23, 37, 51, 61, 71, 81, 91, 95",
- "split_rows": [
-  "D8-REVIT-SPLITB-3401",
-  "D8-REVIT-SPLITB-3403",
-  "D8-REVIT-SPLITB-3402",
-  "D8-REVIT-SPLITB-3405",
-  "D8-REVIT-SPLITB-3406",
-  "D8-REVIT-SPLITB-3404",
-  "D8-REVIT-SPLITB-3407",
-  "D8-REVIT-SPLITB-3408"
- ],
  "rows": [
   {
    "id": "D8-REVIT-SPLIT-0007",
