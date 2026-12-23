@@ -116,6 +116,7 @@ def norm_case(label, op, mesh, sel=(), flags=(), weight=0, cur=None, vn=(), fact
          "flags_exp": [], "corners_exp": [], "verts_exp": []}
     if throws:
         return c
+    assert op != 7, "op 7 (ShadeFlatFaces alone) is only used for refusals"
     if op == 0:
         fl = [bool(x) for x in flags]
         for i in sel:
@@ -184,6 +185,16 @@ def norm_case(label, op, mesh, sel=(), flags=(), weight=0, cur=None, vn=(), fact
 
 def fn2():
     return [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, -1.0, 0.0), (-1.0, 0.0, 0.0), (2.0, 2.0, 2.0)], [[0, 1, 2], [0, 3, 4], [1, 2, 5]]
+
+def bad_tables(cur):
+    """tables that do not match the mesh, one defect each: a face too few, a face too many, one corner fewer or one corner more in the
+    first, a middle and the last face"""
+    mid = len(cur) // 2
+    out = [("with one face too few", cur[:-1]), ("with one face too many", cur + [list(cur[0])])]
+    for i, name in ((0, "first"), (mid, "middle"), (len(cur) - 1, "last")):
+        out.append(("with one corner fewer in the %s face" % name, [r[:-1] if j == i else r for j, r in enumerate(cur)]))
+        out.append(("with one corner more in the %s face" % name, [r + [r[0]] if j == i else r for j, r in enumerate(cur)]))
+    return out
 
 def smooth_cur(mesh, w=0):
     P, F = mesh
@@ -526,6 +537,8 @@ def nonplanar_row_cases():
     mk("limit negative", skew(1.0), [0], -1.0, throws=True)
     mk("limit above 180", skew(1.0), [0], 180.5, throws=True)
     mk("face index out of range", skew(1.0), [1], 5.0, throws=True)
+    mk("negative face index", skew(1.0), [-1], 5.0, throws=True)
+    mk("face index out of range after a valid one", skew(1.0), [0, 1], 5.0, throws=True)
     return cases
 
 def relax_row_cases():
@@ -563,6 +576,8 @@ def relax_row_cases():
     mk("repeated vertex", uneven, [0, 1, 1, 2], False, 1.0, throws=True)
     mk("vertex out of range", uneven, [0, 1, 99], False, 1.0, throws=True)
     mk("negative vertex", uneven, [-1, 1, 2], False, 1.0, throws=True)
+    mk("vertex id equal to the vertex count", uneven, [0, 1, len(uneven[0])], False, 1.0, throws=True)
+    mk("closed loop with a vertex id equal to the vertex count", uneven, [0, 1, 2, len(uneven[0])], True, 1.0, throws=True)
     mk("open loop of one vertex", uneven, [1], False, 1.0, throws=True)
     mk("closed loop of two vertices", uneven, [1, 2], True, 1.0, throws=True)
     flatpts = [(1.0, 1.0, 1.0)] * 3 + [(2.0, 2.0, 2.0)]
@@ -595,6 +610,10 @@ def norm_cases(kind):
                   norm_case("fan of two non-planar quads and two triangles, one triangle flat, by angle", 0, m2, sel=[2], flags=[1, 1, 1, 1], weight=1),
                   norm_case("flag list too short", 0, cb, sel=[0], flags=[1, 1], throws=True),
                   norm_case("flag list too long", 0, cb, sel=[0], flags=[1] * 7, throws=True),
+                  norm_case("ShadeFlatFaces alone, one flag too few, face in range", 7, cb, sel=[0], flags=[1] * 5, throws=True),
+                  norm_case("ShadeFlatFaces alone, one flag too many, face in range", 7, cb, sel=[0], flags=[1] * 7, throws=True),
+                  norm_case("ShadeFlatFaces alone, no flags, nothing listed", 7, cb, sel=[], flags=[], throws=True),
+                  norm_case("ShadeFlatFaces alone, a flag list twice as long, nothing listed", 7, cb, sel=[], flags=[1] * 12, throws=True),
                   norm_case("face index out of range", 0, cb, sel=[6], flags=allsm(cb), throws=True),
                   norm_case("negative face index", 0, cb, sel=[-1], flags=allsm(cb), throws=True)]
     elif kind == "shade_all":
@@ -641,6 +660,7 @@ def norm_cases(kind):
                   norm_case("negative face index", 3, cb, sel=[-1], cur=smooth_cur(cb), throws=True),
                   norm_case("current table with too few faces", 3, cb, sel=[0], cur=smooth_cur(cb)[:5], throws=True),
                   norm_case("current table with a wrong corner count", 3, cb, sel=[0], cur=[r[:3] if i == 2 else r for i, r in enumerate(smooth_cur(cb))], throws=True)]
+        cases += [norm_case("current table " + lab, 3, cb, sel=[0], cur=tab, throws=True) for lab, tab in bad_tables(smooth_cur(cb))]
     elif kind == "average":
         cases += [norm_case("box 1x2x3 flat normals, corner 0 by area", 4, bx, sel=[0], cur=flat_cur(bx), weight=0),
                   norm_case("box 1x2x3 flat normals, corners 0 and 7 by area", 4, bx, sel=[0, 7], cur=flat_cur(bx), weight=0),
@@ -665,6 +685,7 @@ def norm_cases(kind):
                   norm_case("vertex index out of range", 4, cb, sel=[8], cur=flat_cur(cb), throws=True),
                   norm_case("negative vertex index", 4, cb, sel=[-1], cur=flat_cur(cb), throws=True),
                   norm_case("current table with too few faces", 4, cb, sel=[0], cur=flat_cur(cb)[:4], throws=True)]
+        cases += [norm_case("current table " + lab, 4, cb, sel=[0], cur=tab, throws=True) for lab, tab in bad_tables(flat_cur(cb))]
     elif kind == "merge":
         cur = [[(0.0, 0.0, 2.0)] * 4, [(2.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 1.0, 0.0), (0.0, 1.0, 0.0)], [(0.0, 0.0, 1.0)] * 4,
                [(0.0, 0.0, 1.0)] * 4, [(0.0, 0.0, 1.0)] * 4, [(0.0, 0.0, 1.0)] * 4]
@@ -680,6 +701,7 @@ def norm_cases(kind):
                   norm_case("vertex index out of range", 5, cb, sel=[8], cur=cur, throws=True),
                   norm_case("negative vertex index", 5, cb, sel=[-2], cur=cur, throws=True),
                   norm_case("current table with a wrong corner count", 5, cb, sel=[0], cur=[r[:2] if i == 0 else r for i, r in enumerate(cur)], throws=True)]
+        cases += [norm_case("current table " + lab, 5, cb, sel=[0], cur=tab, throws=True) for lab, tab in bad_tables(cur)]
     else:   # smooth vectors
         g = two_row_sheet()
         vn = [(0.0, 0.0, 2.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0), (0.0, 3.0, 0.0), (-1.0, 0.0, 0.0)]
@@ -703,7 +725,8 @@ def norm_cases(kind):
                   norm_case("factor negative", 6, g, vn=vn, factor=-0.1, repeat=1, throws=True),
                   norm_case("negative repeat", 6, g, vn=vn, factor=0.5, repeat=-1, throws=True),
                   norm_case("triangle with a repeated corner has no self neighbour", 6, ([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0)], [[0, 0, 1]]), vn=[(0.0, 0.0, 2.0), (0.0, 1.0, 0.0)], factor=0.5, repeat=1),
-                  norm_case("one normal too few", 6, g, vn=vn[:5], factor=0.5, repeat=1, throws=True)]
+                  norm_case("one normal too few", 6, g, vn=vn[:5], factor=0.5, repeat=1, throws=True),
+                  norm_case("one normal too many", 6, g, vn=vn + [(0.0, 0.0, 1.0)], factor=0.5, repeat=1, throws=True)]
     return cases
 
 def sanity_normals():
@@ -727,6 +750,14 @@ def sanity_normals():
     assert shaded(P, F, [True] * 6, 1) == shaded(P, F, [True] * 6, 2) or max(abs(x[a] - y[a]) for r1, r2 in zip(shaded(P, F, [True] * 6, 1), shaded(P, F, [True] * 6, 2)) for x, y in zip(r1, r2) for a in range(3)) < 1e-12
 
 # ---------------------------------------------------------------- per-corner values
+def bad_values(mesh, v, other):
+    """value tables that do not match the mesh, one defect each: one face too few, one too many, one corner fewer or more in each face"""
+    out = [("with one face too few", v[:-1]), ("with one face too many", v + [other[0]]), ("with no face at all", [])]
+    for i in range(len(v)):
+        out.append(("with one corner fewer in face %d" % i, [r[:-1] if j == i else r for j, r in enumerate(v)]))
+        out.append(("with one corner more in face %d" % i, [r + [r[0]] if j == i else r for j, r in enumerate(v)]))
+    return out
+
 def value_cases(kind):
     sheet = G.grid(2, 1)                      # two quads
     mixed = ([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 1.0, 0.0), (0.0, 1.0, 0.0), (2.0, 0.5, 0.0)], [[0, 1, 2, 3], [1, 4, 2]])
@@ -758,10 +789,8 @@ def value_cases(kind):
         mk("cube, one face listed twice", 0, cube, [3, 3])
         mk("face index out of range", 0, sheet, [2], throws=True)
         mk("negative face index", 0, sheet, [-1], throws=True)
-        mk("values for too few faces", 0, sheet, [0], throws=True, values=vals(sheet, 1)[:1])
-        bad = vals(sheet, 1)
-        bad[1] = bad[1][:3]
-        mk("a face with the wrong corner count", 0, sheet, [0], throws=True, values=bad)
+        for lab, tab in bad_values(sheet, vals(sheet, 1), vals(sheet, 2)):
+            mk("values " + lab, 0, sheet, [0], throws=True, values=tab)
     else:
         mk("2x1 sheet, first quad, one step", 1, sheet, [0], 1)
         mk("2x1 sheet, both quads, one step", 1, sheet, [0, 1], 1)
@@ -779,10 +808,8 @@ def value_cases(kind):
         mk("cube, one face listed twice rotates once", 1, cube, [3, 3], 1)
         mk("face index out of range", 1, sheet, [2], 1, throws=True)
         mk("negative face index", 1, sheet, [-1], 1, throws=True)
-        mk("values for too many faces", 1, sheet, [0], 1, throws=True, values=vals(sheet, 1) + vals(sheet, 2)[:1])
-        bad = vals(sheet, 1)
-        bad[0] = bad[0] + [bad[0][0]]
-        mk("a face with the wrong corner count", 1, sheet, [0], 1, throws=True, values=bad)
+        for lab, tab in bad_values(sheet, vals(sheet, 1), vals(sheet, 2)):
+            mk("values " + lab, 1, sheet, [0], 1, throws=True, values=tab)
     return out
 
 # ---------------------------------------------------------------- rows
@@ -802,7 +829,7 @@ def rows():
              ("c3", "a flag list of the wrong size or a face index out of range is refused with an invalid-argument error", "CheckNormThrows")],
             "the reference operator's scoping to the mesh selection mode, its effect on stored custom normals and sharp marks, and the viewport result", "cube, box, tetrahedron with unequal faces, a quad with two triangles (the quad not a parallelogram) and a fan of two non-planar quads with two triangles at one vertex, selections of none, some and all faces", norm_tol)
     add_row("D8-BLENDER-OBJECT-0177", "FamMeshImplShadeFlatAll", "norm", "ShadeFlatAllFaces", norm_cases("shade_all"),
-            "Shade Flat on a whole object (kernel ShadeFlatAllFaces, with ShadedCornerNormals for the normals that follow): every face of the mesh is flat, and the corner normals that follow are the unit normal of their own face, also on a mesh with two faces that point opposite ways and on a face of zero area.",
+            "Shade Flat on a whole object (kernel ShadeFlatAllFaces, with ShadedCornerNormals for the normals that follow): every face of the mesh is flat, and the corner normals that follow are the unit normal of their own face (the zero vector for a face of zero area, which has no direction), also on a mesh with two faces that point opposite ways.",
             [("c1", "one flag per face of the mesh, all false", "CheckNormFlags"),
              ("c2", "the corner normals computed from the flags equal the unit normal of the face at every corner (zero for a zero-area face)", "CheckNormCorners")],
             "the reference operator's scoping to the selected objects, the interplay with modifiers, and the stored shading attribute", "cube, box, tetrahedron, two opposed triangles, a square with a zero-area triangle and a 2x1 sheet", norm_tol)

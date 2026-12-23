@@ -62,6 +62,11 @@ inline NormOut RunNorm(const NormCase& c) {
       break;
     }
     case 2: o.corners = ShadedCornerNormals(mesh, FlagsOf(c.flags), W(c.weight)); break;
+    case 7: {
+      const std::vector<bool> r = ShadeFlatFaces(mesh, FlagsOf(c.flags), c.sel);
+      o.flags.assign(r.begin(), r.end());
+      break;
+    }
     case 3: o.corners = SplitNormals(mesh, ToCorner(c.cur), c.sel); break;
     case 4: o.corners = AverageNormals(mesh, ToCorner(c.cur), c.sel, W(c.weight)); break;
     case 5: o.corners = MergeNormals(mesh, ToCorner(c.cur), c.sel); break;

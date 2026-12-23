@@ -1,6 +1,7 @@
 {
  "file": "dino8-kernel/src/mesh_sq29.cpp",
- "note": "Every line of the file that holds code is inside one of the four gated ranges (all mutants of each range were run, --max-per-line 9, seed 23, at the branch tip).",
+ "note": "Claimed code: every line of src/mesh_sq29.cpp that holds code lies in one of the four gated ranges. Each range was gated with every mutant the tool generates for it (--max-per-line 30, above the largest per-line count, --max 2000, above the candidate count, so nothing is sampled out), seed 41, at the branch tip; the earlier --max-per-line 9 runs are superseded.",
+ "tests_run": "all sixteen FamMeshImpl tests against every range",
  "groups": [
   {
    "gate": "parity/qc/w0_p2_meshimpl_gate/helpers.json",

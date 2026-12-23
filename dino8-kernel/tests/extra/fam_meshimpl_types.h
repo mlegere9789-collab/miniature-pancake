@@ -13,7 +13,7 @@ using fammo::Pt3;
 using CornerPts = std::vector<std::vector<Pt3>>;
 
 // op: 0 ShadeFlatFaces, 1 ShadeFlatAllFaces, 2 ShadedCornerNormals, 3 SplitNormals, 4 AverageNormals, 5 MergeNormals,
-// 6 SmoothNormalVectors. weight: 0 area, 1 angle, 2 equal.
+// 6 SmoothNormalVectors, 7 ShadeFlatFaces alone (refusals only). weight: 0 area, 1 angle, 2 equal.
 struct NormCase {
   const char* label;
   int op;
