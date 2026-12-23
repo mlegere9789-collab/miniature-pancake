@@ -135,6 +135,25 @@ D8_EXTRA_TEST(Sq28SplitcadSelectionFenceWindowPolygonCrossingPolygonAndLast) {
     s.Add(pt);
     sq28::Report("fence tolerance (oblique piece)", ("height " + std::to_string(pr.first)).c_str(), s.Fence({{0, 0}, {10, 10}}) == pr.second, "wrong");
   }
+  // The same tolerance for a piece away from the origin, (0,10)-(10,20): the allowance is 1e-12 x (1 + 14.14) = 1.5e-11 on the cross product, so 2.5e-12 off the line (cross product 2.5e-11) is not on it.
+  for (const std::pair<double, bool>& pr : std::vector<std::pair<double, bool>>{{15 + 1e-13, true}, {15 + 2.5e-12, false}, {15 - 2.5e-12, false}}) {
+    SelectionSession s;
+    SelObject pt;
+    pt.kind = SelObject::Point;
+    pt.a = {5, pr.first};
+    s.Add(pt);
+    sq28::Report("fence tolerance (piece away from the origin)", ("height " + std::to_string(pr.first)).c_str(), s.Fence({{0, 10}, {10, 20}}) == pr.second, "wrong");
+  }
+  // A circle just fits a polygon edge at distance r - 1e-12 (the value itself) and no longer fits at r - 2e-12: the square with its top side at y = 2 - 1e-12 holds the circle of radius 2 about the origin.
+  for (const std::pair<double, bool>& pr : std::vector<std::pair<double, bool>>{{2 - 1e-12, true}, {2 - 2e-12, false}, {2.0, true}}) {
+    SelectionSession s;
+    SelObject ci;
+    ci.kind = SelObject::Circle;
+    ci.a = {0, 0};
+    ci.r = 2;
+    s.Add(ci);
+    sq28::Report("window polygon on a circle", ("top side at " + std::to_string(pr.first)).c_str(), s.WPolygon({{-5, -5}, {5, -5}, {5, pr.first}, {-5, pr.first}}) == pr.second, "wrong");
+  }
   // Pieces of unit length: the circle about (0.5,1) of radius 1 touches the unit piece (0,0)-(1,0) from above (nearest point (0.5,0)), radius 1.05 crosses it, radius 0.9 stays clear above it.
   for (const std::pair<double, bool>& pr : std::vector<std::pair<double, bool>>{{1.0, true}, {1.05, true}, {0.9, false}}) {
     SelectionSession s;
