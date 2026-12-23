@@ -893,9 +893,38 @@ def _bracket_balanced(x):
     return not any(d.values())
 
 
+DECL_LIKE = re.compile(r"^(?:(?:const|static|constexpr|volatile|inline|extern|typename|struct|class|enum)\s+)*[A-Za-z_][\w:<>,\s\*&]*?[\s\*&]+[A-Za-z_]\w*\s*(?:=|;|\(|\{|\[)")
+
+
+def dup_site(info, k, m):
+    """Statement-level form for a line that is one complete non-declaration statement: `if (sel==K) { mutated } else { original }`.  Used
+    when the expression-level form needs a common type for the two alternatives and there is none."""
+    orig, mk, new = info.lines[k], info.masked[k], m["new_line"]
+    st = mk.strip()
+    if not st.endswith(";") or not balanced(st) or DECL_LIKE.match(st):
+        return "dup not applicable"
+    ft = st.split()[0]
+    if re.match(r"^(return|throw|delete|else|do|case|default|goto|break|continue|using|typedef|static_assert|template)\b", ft):
+        return "dup not applicable"
+    if not left_edge_ok(info.prev_sig[k]):
+        return "dup not applicable"
+    s0 = len(mk) - len(mk.lstrip())
+    semi = mk.rfind(";")
+    nmk = mask_source(new)[1][0]
+    semn = nmk.rfind(";")
+    if semn < 0 or orig[:s0] != new[:s0] or orig[semi + 1:] != new[semn + 1:]:
+        return "dup not applicable"
+    if info.scope_at(k, s0) != "func":
+        return "static scope"
+    base = info.off[k]
+    return Node("dup", base + s0, base + semi + 1, [(m["id"], new[s0:semn + 1])])
+
+
 def site_for(info, k, m):
     """Plan the guarded form of mutant m (line index k).  Returns a Node (absolute offsets), or a string naming why the mutant cannot
     be a schema."""
+    if m.get("dup"):
+        return dup_site(info, k, m)
     orig, mk, new = info.lines[k], info.masked[k], m["new_line"]
     base = info.off[k]
     mid = m["id"]
@@ -1000,6 +1029,8 @@ def wrap_node(orig, node):
             s = "(::d8_mut_sel==%d?(%s):%s)" % (k, new, s)
         return s
     k, new = node.muts[0]
+    if node.kind == "dup":
+        return "if (::d8_mut_sel==%d) { %s } else { %s }" % (k, new, inner)
     if node.kind == "ret":
         return "{ if (::d8_mut_sel==%d) return {}; %s }" % (k, inner)
     if node.kind == "del":
@@ -1012,6 +1043,9 @@ def mutant_marker(node, k, new):
     if node.kind == "expr":
         head = "(::d8_mut_sel==%d?" % k
         return head, len(head) + len(("static_cast<bool>(%s)" if node.cond else "(%s)") % new) + 1
+    if node.kind == "dup":
+        head = "if (::d8_mut_sel==%d) { %s } else {" % (k, new)
+        return head, len(head)
     if node.kind == "ret":
         head = "{ if (::d8_mut_sel==%d) return {};" % k
         return head, len(head)
@@ -1071,7 +1105,7 @@ def plan_file(info, muts):
     for m in sorted(muts, key=lambda m: (m["line"], m["id"])):
         r = site_for(info, m["line"] - 1, m)
         if isinstance(r, str):
-            rejected[m["id"]] = r
+            rejected[m["id"]] = "guarded form did not compile" if m.get("dup") else r
         else:
             nodes.append(r)
     if not nodes:
@@ -1108,11 +1142,11 @@ def diag_error_lines(output, rel):
 def diag_error_locs(output, rel):
     """(line, column) of every primary error message located in file rel."""
     res = []
-    pat = re.compile(re.escape(rel) + r":(\d+):(\d+):\s*(?:fatal )?error:")
+    pat = re.compile(re.escape(rel) + r":(\d+):(\d+):\s*(?:fatal )?error:(.*)")
     for line in output.splitlines():
         mm = pat.search(line)
         if mm:
-            res.append((int(mm.group(1)), int(mm.group(2))))
+            res.append((int(mm.group(1)), int(mm.group(2)), mm.group(3)))
     return res
 
 
@@ -1144,21 +1178,21 @@ class Schemata(object):
 
     def _culprits(self, out, texts, regions):
         """Mutants whose own guard contains a compiler error position; None when some error cannot be placed."""
-        culprits, unplaced = set(), False
+        culprits, unplaced = {}, False
         for f in texts:
             lines = texts[f].split("\n")
             offs, o = [], 0
             for l in lines:
                 offs.append(o)
                 o += len(l) + 1
-            for ln, col in diag_error_locs(out, f):
+            for ln, col, msg in diag_error_locs(out, f):
                 if ln < 1 or ln > len(lines):
                     unplaced = True
                     continue
                 pos = offs[ln - 1] + display_col_to_index(lines[ln - 1], col)
                 hit = [(e - s, i) for i, (s, e) in regions.get(f, {}).items() if s <= pos < e]
                 if hit:
-                    culprits.add(min(hit)[1])
+                    culprits.setdefault(min(hit)[1], []).append(msg)
                 else:
                     unplaced = True
         return culprits, unplaced
@@ -1204,8 +1238,18 @@ class Schemata(object):
                 self.accepted = {i: cand[i] for i in ok_ids}
                 self.gen += 1
                 break
-            dropped, unplaced = self._culprits(out, texts, regions)
-            dropped &= ok_ids
+            cul, unplaced = self._culprits(out, texts, regions)
+            dropped = set(i for i in cul if i in ok_ids)
+            if dropped and not unplaced:
+                # a type mismatch between the two alternatives of ?: is not a compile error of the mutant itself: try the statement form
+                for i in list(dropped):
+                    if not cand[i].get("dup") and any("?:" in x or "conditional expression" in x for x in cul[i]):
+                        cand[i]["dup"] = True
+                        dropped.discard(i)
+                        retry = True
+                if not dropped:
+                    self.log("schemata iteration %d: type-mismatch site(s) retried in statement form" % (it + 1))
+                    continue
             if not dropped or unplaced:
                 for radius in (0, 3, 10):
                     for f in texts:
