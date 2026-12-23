@@ -178,6 +178,15 @@ D8_EXTRA_TEST(Sq28SplitcadSelectionFenceWindowPolygonCrossingPolygonAndLast) {
       }
     }
   }
+  // The allowance is 1e-12 x (1 + length), not 1e-12 x length: on the short oblique piece (0,0)-(0.001,0.001) a point whose cross product with the piece is 5e-13 is on it, one with 5e-11 is not.
+  for (const std::pair<double, bool>& pr : std::vector<std::pair<double, bool>>{{5e-4 + 5e-10, true}, {5e-4 + 5e-8, false}}) {
+    SelectionSession s;
+    SelObject pt;
+    pt.kind = SelObject::Point;
+    pt.a = {pr.first, 5e-4};
+    s.Add(pt);
+    sq28::Report("fence tolerance (short oblique piece)", ("x offset " + std::to_string(pr.first - 5e-4)).c_str(), s.Fence({{0, 0}, {1e-3, 1e-3}}) == pr.second, "wrong");
+  }
   // A circle is met by a fence piece whose nearest distance is within r + 1e-12 (the value r + 1e-12 itself included): a fence along y = 2 + 1e-12 touches the circle of radius 2 about the origin,
   // along y = 2 + 1e-11 it does not.
   for (const std::pair<double, bool>& pr : std::vector<std::pair<double, bool>>{{2 + 1e-12, true}, {2 + 1e-11, false}, {2.0, true}, {2 - 1e-11, true}}) {

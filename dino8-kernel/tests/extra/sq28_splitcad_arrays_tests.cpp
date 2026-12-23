@@ -181,6 +181,27 @@ D8_EXTRA_TEST(Sq28SplitcadPathArrayStationsOnPolylinesArcsAndCircles) {
     neg.r = -2;
     sq28::Report("path at", "one point, no point, radius 0 and a negative radius give no position", !one.At(0, p, h) && !none.At(0, p, h) && !flat.At(0, p, h) && !neg.At(0, p, h), "a position was given");
   }
+  // Closed polygons whose first vertex is not at the origin: the triangle (1,1),(4,5),(4,1) has sides 5, 4, 3 (length 12, closing side from (4,1) back to (1,1)); the rhombus (2,2),(5,6),(8,2),(5,-2)
+  // has four sides of 5 (length 20); the square (5,3),(13,3),(13,11),(5,11) has length 32. At 12 on the triangle is the start (1,1) heading 180 (the closing side), at 9 it is (4,1) (heading -90).
+  {
+    PathCurve tri;
+    tri.pts = {{1, 1}, {4, 5}, {4, 1}};
+    tri.closed = true;
+    PathCurve rh;
+    rh.pts = {{2, 2}, {5, 6}, {8, 2}, {5, -2}};
+    rh.closed = true;
+    PathCurve sq;
+    sq.pts = {{5, 3}, {13, 3}, {13, 11}, {5, 11}};
+    sq.closed = true;
+    sq28::Report("path curve", "closed polygons away from the origin have the full perimeter and are closed", sq28::Near(tri.Length(), 12) && sq28::Near(rh.Length(), 20) && sq28::Near(sq.Length(), 32) && tri.Closed() && rh.Closed() && sq.Closed(), "wrong length or flag");
+    P2 p;
+    double h = 0;
+    sq28::Report("path at", "triangle at 12 is back at the start heading 180", tri.At(12, p, h) && sq28::Near(p.x, 1) && sq28::Near(p.y, 1) && sq28::Near(std::fabs(h), 180), "wrong");
+    sq28::Report("path at", "triangle at 11 is on the closing side", tri.At(11, p, h) && sq28::Near(p.x, 2) && sq28::Near(p.y, 1) && sq28::Near(std::fabs(h), 180), "wrong");
+    sq28::Report("path at", "triangle at 9 is the corner (4,1)", tri.At(9, p, h) && sq28::Near(p.x, 4) && sq28::Near(p.y, 1) && sq28::Near(h, -90), "wrong");
+    // the rhombus: sides end at distances 5, 10, 15, 20; the third side runs (8,2) to (5,-2): at 12.5 the middle (6.5,0) heading atan2(-4,-3) = -126.869898 degrees; the fourth runs (5,-2) to (2,2), at 17.5 (3.5,0).
+    sq28::Report("path at", "rhombus at 12.5 and 17.5", rh.At(12.5, p, h) && sq28::Near(p.x, 6.5) && sq28::Near(p.y, 0) && sq28::Near(h, -126.86989764584402, 1e-7) && rh.At(17.5, p, h) && sq28::Near(p.x, 3.5) && sq28::Near(p.y, 0), "wrong");
+  }
   // clause: D8-AUTOCAD-SPLIT-0027 3
   // An associative path array re-evaluates when its count or its path is edited: along (0,0)-(12,0) five items are at x = 0, 3, 6, 9, 12; three items at 0, 6, 12; the path replaced by (0,0)-(0,8) puts
   // three items at y = 0, 4, 8 (translated only: the array was made without alignment); a count of 0 or a path without length is refused and changes nothing; an independent array refuses every edit.

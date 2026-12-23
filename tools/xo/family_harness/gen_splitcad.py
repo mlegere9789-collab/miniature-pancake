@@ -184,6 +184,11 @@ for label, pts, closed, count, align in [
     ("short pieces of 0.5 and 1.5 (a piece under one unit): 6 items", [(0, 0), (0.5, 0), (0.5, 1.5), (3.5, 1.5)], False, 6, True),
     ("a piece of 0.5 holds the middle stations", [(0, 0), (0.5, 0), (0.5, 0.5)], False, 5, False),
     ("a repeated vertex gives a piece of no length, 4 items", [(0, 0), (4, 0), (4, 0), (4, 3)], False, 4, True),
+    ("closed square of side 8 with its first vertex at (5,3), 4 items", [(5, 3), (13, 3), (13, 11), (5, 11)], True, 4, True),
+    ("closed square at (5,3), 6 items translated only", [(5, 3), (13, 3), (13, 11), (5, 11)], True, 6, False),
+    ("closed 3-4-5 triangle with its first vertex at (1,1), 5 items", [(1, 1), (4, 5), (4, 1)], True, 5, True),
+    ("closed skew polygon: a rhombus of side 5 with its first vertex at (2,2), 7 items", [(2, 2), (5, 6), (8, 2), (5, -2)], True, 7, True),
+    ("closed rhombus, 10 items translated only", [(2, 2), (5, 6), (8, 2), (5, -2)], True, 10, False),
     ("count 0: no items", L10, False, 0, True),
     ("negative count: no items", L10, False, -2, True),
     ("a path of one point: no items", [(2, 2)], False, 3, True),
@@ -621,7 +626,7 @@ def offset_open(pts, dist, side, gap):
             # sanity: the arc about the corner point has radius dist
             sweep = 4 * math.atan(bulge)
             chord = math.hypot(a[j][0] - b[j - 1][0], a[j][1] - b[j - 1][1])
-            if dist > 0:
+            if dist > 0 and turn > 1e-3:
                 assert abs(chord / (2 * math.sin(abs(sweep) / 2)) - dist) < 1e-9
         else:
             out.append((b[j - 1][0], b[j - 1][1], 0.0))
@@ -630,11 +635,37 @@ def offset_open(pts, dist, side, gap):
     return out
 
 
+def second_leg_ratio(pts, side):
+    """distance along the second offset piece per unit of offset distance for an inside corner (u is linear in the distance)"""
+    r = offset_open_u(pts, side)
+    return r
+
+
+def offset_open_u(pts, side):
+    d0 = (pts[1][0] - pts[0][0], pts[1][1] - pts[0][1])
+    l0 = math.hypot(*d0)
+    d0 = (d0[0] / l0, d0[1] / l0)
+    d1 = (pts[2][0] - pts[1][0], pts[2][1] - pts[1][1])
+    l1 = math.hypot(*d1)
+    d1 = (d1[0] / l1, d1[1] / l1)
+    cross = d0[0] * d1[1] - d0[1] * d1[0]
+    a0 = (-d0[1] * side, d0[0] * side)
+    a1 = (-d1[1] * side, d1[0] * side)
+    rx = (pts[1][0] + a1[0]) - (pts[0][0] + a0[0])
+    ry = (pts[1][1] + a1[1]) - (pts[0][1] + a0[1])
+    return (rx * d0[1] - ry * d0[0]) / cross
+
+
 OFFSET = []
 Lp = [(0, 0), (10, 0), (10, 10)]  # left turn at the corner
 Rp = [(0, 0), (10, 0), (10, -10)]  # right turn
 Zp = [(0, 0), (10, 0), (10, 10), (20, 10)]
 Sp = [(0, 0), (6, 0), (6, 8)]  # legs 6 and 8
+C30 = (10 + 3 * math.cos(math.radians(30)), 3 * math.sin(math.radians(30)))
+OBL = [(0, 0), (10, 0), C30]  # legs 10 and 3, a bend of 30 degrees
+T345 = [(0, 0), (10, 0), (13, 4)]  # legs 10 and 5
+OBL_K = offset_open_u(OBL, 1)
+T345_K = offset_open_u(T345, 1)
 for label, pts, dist, side, gap in [
     ("single segment, left by 2", [(0, 0), (10, 0)], 2, 1, 0),
     ("single segment, right by 2", [(0, 0), (10, 0)], 2, -1, 0),
@@ -672,12 +703,23 @@ for label, pts, dist, side, gap in [
     ("acute left turn, inside offset 9", [(0, 0), (10, 0), (2, 6)], 9, 1, 0),
     ("obtuse left turn, inside offset 12", [(0, 0), (10, 0), (14, 3)], 12, 1, 0),
     ("acute left turn, inside offset 12", [(0, 0), (10, 0), (2, 6)], 12, 1, 0),
+    ("oblique inside corner, legs 10 and 3 at 30 degrees: well inside", OBL, 1, 1, 0),
+    ("oblique inside corner: the second leg just inside the limit (+5e-10) is accepted", OBL, (3 + 5e-10) / OBL_K, 1, 0),
+    ("oblique inside corner: the second leg just past the limit (+2e-9) is refused", OBL, (3 + 2e-9) / OBL_K, 1, 0),
+    ("oblique inside corner: the second leg 1e-9 under the limit is accepted", OBL, (3 - 1e-9) / OBL_K, 1, 0),
+    ("3-4-5 corner, legs 10 and 5: second leg +5e-10 accepted", T345, (5 + 5e-10) / T345_K, 1, 0),
+    ("3-4-5 corner: second leg +2e-9 refused", T345, (5 + 2e-9) / T345_K, 1, 0),
+    ("3-4-5 corner: second leg 0.5 under the limit accepted", T345, (5 - 0.5) / T345_K, 1, 0),
     ("a straight continuation followed by a turn keeps the later vertices", [(0, 0), (5, 0), (10, 0), (10, 10)], 2, 1, 0),
     ("a straight continuation followed by an outside turn with a chamfer", [(0, 0), (5, 0), (10, 0), (10, 10)], 2, -1, 2),
     ("inside offset beyond the second leg only (legs 10 and 4, distance 5): refused", [(0, 0), (10, 0), (10, 4)], 5, 1, 0),
     ("inside offset equal to the second leg (distance 4)", [(0, 0), (10, 0), (10, 4)], 4, 1, 0),
     ("inside offset 5e-10 over the second leg", [(0, 0), (10, 0), (10, 4)], 4 + 5e-10, 1, 0),
     ("inside offset 2e-9 over the second leg: refused", [(0, 0), (10, 0), (10, 4)], 4 + 2e-9, 1, 0),
+    ("a bend of 5e-11 on the outside (right side) with arcs keeps a real corner", [(0, 0), (10, 0), (20, 5e-10)], 1, -1, 1),
+    ("a bend of 5e-11 on the outside with a chamfer keeps a real corner", [(0, 0), (10, 0), (20, 5e-10)], 1, -1, 2),
+    ("a bend of 5e-10 on the outside with arcs keeps a real corner", [(0, 0), (10, 0), (20, 5e-9)], 3, -1, 1),
+    ("a bend of 1e-13 on the outside with arcs is straight", [(0, 0), (10, 0), (20, 1e-12)], 3, -1, 1),
     ("a reversal is refused", [(0, 0), (10, 0), (0, 0)], 1, 1, 0),
     ("a diagonal reversal is refused", [(0, 0), (6, 8), (0, 0)], 1, 1, 0),
     ("a diagonal straight continuation", [(0, 0), (6, 8), (12, 16)], 2, 1, 0),
@@ -730,6 +772,8 @@ for label, pts, q in [
     ("beyond the end of a piece away from the origin (cross product -4)", [(2, 2), (10, 8)], (12, 9)),
     ("a short piece of length 0.5, query above its middle", [(0, 0), (0.5, 0)], (0.25, 2)),
     ("a short oblique piece of length 0.5", [(1, 1), (1.3, 1.4)], (1.4, 1.1)),
+    ("a through point 5e-11 above a piece of length 10 (cross product 5e-10) is on the left", [(0, 0), (10, 0)], (5, 5e-11)),
+    ("a through point 5e-14 above a piece of length 10 (cross product 5e-13) is on its line", [(0, 0), (10, 0)], (5, 5e-14)),
     ("upward piece away from the origin, query to its left", [(2, 3), (2, 13)], (-1, 8)),
     ("upward piece away from the origin, query to its right", [(2, 3), (2, 13)], (6, 8)),
     ("downward piece away from the origin, query to its left", [(-4, 9), (-4, -1)], (-9, 4)),
@@ -864,8 +908,9 @@ SCENE = [
     ("L", (12, 8), (18, 14)), ("L", (4, 4), (4, 4)),
     ("C", (5, 5), 2), ("C", (14, 12), 3), ("C", (10, 10), 1), ("C", (3, 17), 2),
     ("P", (6, 6)), ("P", (14, 3)), ("P", (0, 0)), ("P", (10, 5)),
-    ("L", (1, 8), (9, 8)), ("C", (1, 5), 2), ("L", (1, 4), (9, 4)),
+    ("L", (1, 8), (9, 8)), ("C", (1, 5), 2), ("L", (1, 4), (9, 4)), ("L", (2, 7), (8, 7)),
 ]
+NOTCH = [(0, 0), (10, 0), (10, 10), (6, 10), (6, 7), (6, 5), (4, 5), (4, 7), (4, 10), (0, 10)]
 SEL = []  # (label, kind 0 window / 1 crossing / 2 fence, pts, ids)
 hand = [
     ("window over the lower left block", 0, [(0, 0), (9, 0), (9, 8), (0, 8)]),
@@ -895,6 +940,15 @@ hand = [
     ("window on the same square listed from another corner", 0, [(10, 10), (0, 10), (0, 0), (10, 0)]),
     ("window on a polygon with a reflex vertex touching the line (1,4)-(9,4) from below", 0, [(0, 0), (5, 4), (10, 0), (10, 10), (0, 10)]),
     ("crossing on the same polygon", 1, [(0, 0), (5, 4), (10, 0), (10, 10), (0, 10)]),
+    ("window on a notched polygon: the line (2,7)-(8,7) runs through corners of the notch walls and across the notch", 0, NOTCH),
+    ("crossing on the notched polygon", 1, NOTCH),
+    ("window on the notched polygon, list started at the 4th vertex", 0, NOTCH[3:] + NOTCH[:3]),
+    ("window on the notched polygon, list started at the 6th vertex", 0, NOTCH[5:] + NOTCH[:5]),
+    ("window on the notched polygon, list started at the last vertex", 0, NOTCH[-1:] + NOTCH[:-1]),
+    ("window on the notched polygon, reversed list", 0, NOTCH[::-1]),
+    ("window on the notched polygon, reversed and rotated list", 0, NOTCH[::-1][4:] + NOTCH[::-1][:4]),
+    ("crossing on the notched polygon, reversed list", 1, NOTCH[::-1]),
+    ("window on the notch polygon with no corners on the line (the lower half)", 0, [(0, 0), (10, 0), (10, 4), (0, 4)]),
     ("crossing on a square whose closing side cuts the circle", 1, [(0, 0), (10, 0), (10, 10), (0, 10)]),
 ]
 for label, kind, pts in hand:

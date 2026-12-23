@@ -75,15 +75,42 @@ inline bool ChainTouches(const SelObject& o, const std::vector<P2>& pts, bool cl
   }
   return false;
 }
+// The closed segment a-b lies in the closed polygon: both ends are in it and so is the middle of every piece the boundary cuts the segment into (the cuts are the points where the segment meets
+// an edge, a corner included, and the ends of an edge lying along it), so a segment that leaves through a notch and comes back is not inside even when it only touches corners.
+inline bool SegmentInside(P2 a, P2 b, const std::vector<P2>& poly) {
+  if (!InPoly(a, poly) || !InPoly(b, poly)) return false;
+  const double dx = b.x - a.x, dy = b.y - a.y, l2 = dx * dx + dy * dy;
+  if (l2 == 0) return true;
+  const double len = std::sqrt(l2);
+  std::vector<double> ts = {0.0, 1.0};
+  const size_t n = poly.size();
+  for (size_t i = 0; i < n; ++i) {
+    const P2 c = poly[i], d = poly[(i + 1) % n];
+    const double ex = d.x - c.x, ey = d.y - c.y, elen = std::hypot(ex, ey);
+    const double den = dx * ey - dy * ex;
+    if (std::fabs(den) > 1e-12 * len * elen) {
+      const double t = ((c.x - a.x) * ey - (c.y - a.y) * ex) / den;
+      const double u = ((c.x - a.x) * dy - (c.y - a.y) * dx) / den;
+      if (t > 0 && t < 1 && u >= -1e-12 && u <= 1 + 1e-12) ts.push_back(t);
+    } else if (std::fabs(Cr(a, b, c)) <= 1e-12 * (1 + len)) {
+      for (const P2 q : {c, d}) {
+        const double t = ((q.x - a.x) * dx + (q.y - a.y) * dy) / l2;
+        if (t > 0 && t < 1) ts.push_back(t);
+      }
+    }
+  }
+  std::sort(ts.begin(), ts.end());
+  for (size_t i = 0; i + 1 < ts.size(); ++i) {
+    if (ts[i + 1] - ts[i] <= 1e-12) continue;
+    const double m = 0.5 * (ts[i] + ts[i + 1]);
+    if (!InPoly({a.x + m * dx, a.y + m * dy}, poly)) return false;
+  }
+  return true;
+}
 inline bool Inside(const SelObject& o, const std::vector<P2>& poly) {
   const size_t n = poly.size();
   if (o.kind == SelObject::Point) return InPoly(o.a, poly);
-  if (o.kind == SelObject::Line) {
-    if (!InPoly(o.a, poly) || !InPoly(o.b, poly)) return false;
-    for (size_t i = 0; i < n; ++i)
-      if (SegsCross(o.a, o.b, poly[i], poly[(i + 1) % n])) return false;
-    return true;
-  }
+  if (o.kind == SelObject::Line) return SegmentInside(o.a, o.b, poly);
   if (!InPoly(o.a, poly)) return false;
   for (size_t i = 0; i < n; ++i)
     if (DistSeg(o.a, poly[i], poly[(i + 1) % n]) < o.r - 1e-12) return false;
