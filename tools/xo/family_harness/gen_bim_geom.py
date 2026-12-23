@@ -28,6 +28,10 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 OUT_DATA = os.path.join(ROOT, "dino8-kernel", "tests", "extra", "data", "fam_bimgeom_data.h")
 OUT_TESTS = os.path.join(ROOT, "dino8-kernel", "tests", "extra", "sq28_bimgeom_tests.cpp")
 OUT_ROWS = os.path.join(ROOT, "tools", "xo", "family_harness", "bimgeom_rows.json")
+OUT_ROWS_HELD = os.path.join(ROOT, "tools", "xo", "family_harness", "bimgeom_rows_held.json")
+# Rows whose tests are in the tree but whose Register edit is withheld: their gate on BoundedRegions (bim3_calc.h) is under the 90% rule
+# because of equivalent loop-tracing mutants; the XO decides.
+HELD = {"D8-REVIT-SPLIT-0018", "D8-REVIT-SPLIT-0031"}
 
 
 def f(x):
@@ -835,7 +839,8 @@ def main():
             "notes": "P1 splitbim 2026-12-23: table-driven family test (tests/extra/sq28_bimgeom_tests.cpp, data from tools/xo/family_harness/gen_bim_geom.py); statement narrowed to the cases the table pins; " + r["note"],
             "clauses": [{"id": c, "text": t} for c, t, _ in r["calls"]],
         })
-    outs[OUT_ROWS] = json.dumps(jr, indent=1, sort_keys=True) + "\n"
+    outs[OUT_ROWS] = json.dumps([r for r in jr if r["id"] not in HELD], indent=1, sort_keys=True) + "\n"
+    outs[OUT_ROWS_HELD] = json.dumps([r for r in jr if r["id"] in HELD], indent=1, sort_keys=True) + "\n"
     bad = 0
     for path, text in outs.items():
         if a.check:

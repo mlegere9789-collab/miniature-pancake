@@ -1,0 +1,59 @@
+{
+ "batch_id": "p1-splitbim-held",
+ "branch": "w0-p1-splitbim",
+ "scope_note": "NOT READY: BoundedRegions gate under 90 percent (equivalent loop-tracing mutants); informational for the XO",
+ "rows": [
+  {
+   "id": "D8-REVIT-SPLIT-0018",
+   "tests": [
+    "extra::Sq28BimGeomRoomSeparationGrids"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the rooms found in a plan divided by separation lines have the areas of the connected cells"
+    },
+    {
+     "id": "c2",
+     "text": "the rooms found do not depend on the order or direction of the line work"
+    },
+    {
+     "id": "c3",
+     "text": "the plain region finder with its default tolerance finds the same room areas"
+    },
+    {
+     "id": "c4",
+     "text": "the regions are listed from the lowest centroid upward"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_splitbim_gate/bim4_family.json",
+    "parity/qc/w0_p1_splitbim_gate/bim3_regions_held.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-REVIT-SPLIT-0031",
+   "tests": [
+    "extra::Sq28BimGeomRoomNestedLoops"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each closed loop inside a region is its own room and is removed from the net area of the region around it, with the holes counted"
+    },
+    {
+     "id": "c2",
+     "text": "the net areas of all regions add up to the area of the loops that are not inside another"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_splitbim_gate/bim4_family.json",
+    "parity/qc/w0_p1_splitbim_gate/bim3_regions_held.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  }
+ ]
+}

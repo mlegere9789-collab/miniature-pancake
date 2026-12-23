@@ -1,7 +1,7 @@
 {
  "batch_id": "p1-splitbim",
  "branch": "w0-p1-splitbim",
- "scope_note": "include/dino8/kernel/bim4_calc.h lines 72-170 (ConvexRoof, WallAreaToRoof), 203-212 (OpeningPerpendicular, OpeningVertical), 242-259 (RoomRegions), 274-312 (OffsetPolygonInward, RoomBoundaryOffset), 333-335 (CeilingSurfaceArea); excluded: StrictlyInside (228-239, its boundary-distance branch is reached only by points that coincide with a loop node) and the default tolerance of RoomRegions (241); seed 37, 70 mutants, tuning seeds 11 and 23",
+ "scope_note": "bim4_calc.h lines 72-170 (ConvexRoof, WallAreaToRoof), 203-212 (openings), 228-259 (StrictlyInside, RoomRegions), 274-312 (OffsetPolygonInward, RoomBoundaryOffset), 333-335 (CeilingSurfaceArea), seed 93, 90 mutants; bim3_calc.h lines 118-127 and 133-150 (SignedArea, PolygonArea, PolygonCentroid, AreaWithHoles), seed 97, 29 mutants; tuning seeds 11, 23, 37, 51, 61, 71, 81, 91, 95",
  "rows": [
   {
    "id": "D8-REVIT-SPLIT-0007",
@@ -27,11 +27,16 @@
     },
     {
      "id": "c5",
-     "text": "a clockwise or two-point footprint, a mismatching edge list, no sloped edge or a sloped edge with a slope of zero or less gives no roof"
+     "text": "a clockwise or two-point footprint, a mismatching edge list, no sloped edge, a sloped edge with a slope of zero or less, or a negative overhang gives no roof"
+    },
+    {
+     "id": "c6",
+     "text": "a per-edge overhang grows the roof outline by the offset polygon area, tiles it with the facets and leaves the volume over the footprint and the ridge height unchanged"
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p1_splitbim_gate/bimgeom_family.json"
+    "parity/qc/w0_p1_splitbim_gate/bim4_family.json",
+    "parity/qc/w0_p1_splitbim_gate/bim3_area.json"
    ],
    "own_mutants": 0,
    "own_killed": 0
@@ -60,7 +65,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p1_splitbim_gate/bimgeom_family.json"
+    "parity/qc/w0_p1_splitbim_gate/bim4_family.json",
+    "parity/qc/w0_p1_splitbim_gate/bim3_area.json"
    ],
    "own_mutants": 0,
    "own_killed": 0
@@ -81,7 +87,7 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p1_splitbim_gate/bimgeom_family.json"
+    "parity/qc/w0_p1_splitbim_gate/bim4_family.json"
    ],
    "own_mutants": 0,
    "own_killed": 0
@@ -106,7 +112,7 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p1_splitbim_gate/bimgeom_family.json"
+    "parity/qc/w0_p1_splitbim_gate/bim4_family.json"
    ],
    "own_mutants": 0,
    "own_killed": 0
@@ -135,7 +141,7 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p1_splitbim_gate/bimgeom_family.json"
+    "parity/qc/w0_p1_splitbim_gate/bim4_family.json"
    ],
    "own_mutants": 0,
    "own_killed": 0
@@ -156,49 +162,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p1_splitbim_gate/bimgeom_family.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0
-  },
-  {
-   "id": "D8-REVIT-SPLIT-0018",
-   "tests": [
-    "extra::Sq28BimGeomRoomSeparationGrids"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "the rooms found in a plan divided by separation lines have the areas of the connected cells"
-    },
-    {
-     "id": "c2",
-     "text": "the rooms found do not depend on the order or direction of the line work"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p1_splitbim_gate/bimgeom_family.json"
-   ],
-   "own_mutants": 0,
-   "own_killed": 0
-  },
-  {
-   "id": "D8-REVIT-SPLIT-0031",
-   "tests": [
-    "extra::Sq28BimGeomRoomNestedLoops"
-   ],
-   "clauses": [
-    {
-     "id": "c1",
-     "text": "each closed loop inside a region is its own room and is removed from the net area of the region around it, with the holes counted"
-    },
-    {
-     "id": "c2",
-     "text": "the net areas of all regions add up to the area of the outermost loop"
-    }
-   ],
-   "gate_files": [
-    "parity/qc/w0_p1_splitbim_gate/bimgeom_family.json"
+    "parity/qc/w0_p1_splitbim_gate/bim4_family.json",
+    "parity/qc/w0_p1_splitbim_gate/bim3_area.json"
    ],
    "own_mutants": 0,
    "own_killed": 0
@@ -219,7 +184,7 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p1_splitbim_gate/bimgeom_family.json"
+    "parity/qc/w0_p1_splitbim_gate/bim4_family.json"
    ],
    "own_mutants": 0,
    "own_killed": 0
@@ -248,7 +213,7 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p1_splitbim_gate/bimgeom_family.json"
+    "parity/qc/w0_p1_splitbim_gate/bim4_family.json"
    ],
    "own_mutants": 0,
    "own_killed": 0
