@@ -191,7 +191,7 @@ ROWS = [
         "The kernel reads the list of 3D object snap modes (vertex, midpoint on edge, center of face, knot, perpendicular, nearest to face) as words ZVERTEX, ZMIDPOINT, ZCENTER, ZKNOT, ZPERPENDICULAR, "
         "ZNEAREST separated by commas, in any letter case, each in full or cut to at least its first three letters, blanks around them ignored, into the set of modes switched on; NONE "
         "(at least NON) alone clears the set; an unknown or ambiguous word, an empty item, an empty list or NONE next to other items is refused and leaves the set as it was.",
-        "56 texts (the six words in full, in mixed case, and cut to three or more letters, comma lists, duplicates, blanks and tabs, NONE spelled NON and in any case, 31 refusals with a non-empty "
+        "59 texts (the six words in full, in mixed case, and cut to three or more letters, comma lists, duplicates, blanks and tabs, NONE spelled NON and in any case, 26 refusals with a non-empty "
         "starting set: two-letter cuts, empty items, trailing and leading commas, unknown words, NONE with others, near-miss spellings)",
         "bit sets equal the hand-written expectations exactly (bits in the order vertex 1, midpoint 2, center 4, knot 8, perpendicular 16, nearest 32); refusals leave the starting set",
         ["each of the six words, in any letter case and cut to three letters or more, switches on exactly its mode", "comma lists combine modes, blanks around words are ignored",
@@ -201,21 +201,21 @@ ROWS = [
         "narrowed to the mode-word list of the 3D snap setting (ParseOsnap3d); dialog, the snapping itself and the status-bar toggle are in D8-AUTOCAD-SPLITB-4818."),
     row("D8-AUTOCAD-CENSUS-1346", "D8-AUTOCAD-SPLITB-4819", "Osnap3dModeWords",
         "The kernel switches on the midpoint-on-edge 3D snap mode for the word ZMIDPOINT (any letter case, or cut to ZMI or more), alone or in a comma list, without changing the other modes.",
-        "the 56 texts of the 3D snap word table, of which the ZMIDPOINT cases (full, mixed case, ZMID cut, lists, combination with other modes) pin this mode, and the refusals leave it unchanged",
+        "the 59 texts of the 3D snap word table, of which the ZMIDPOINT cases (full, mixed case, ZMID cut, lists, combination with other modes) pin this mode, and the refusals leave it unchanged",
         "bit sets exactly equal (midpoint is bit value 2)",
         ["ZMIDPOINT in any case or cut to three letters or more switches on the midpoint mode only"],
         "Everything in the statement of D8-AUTOCAD-CENSUS-1346 that its test leaves unpinned: the snapping to the middle of a 3D solid edge itself and its marker.",
         "narrowed to the mode word (ParseOsnap3d); the snap computation on 3D edges and its marker are in D8-AUTOCAD-SPLITB-4819.", "EXACT"),
     row("D8-AUTOCAD-CENSUS-1347", "D8-AUTOCAD-SPLITB-4820", "Osnap3dModeWords",
         "The kernel switches on the center-of-face 3D snap mode for the word ZCENTER (any letter case, or cut to ZCE or more), alone or in a comma list, without changing the other modes.",
-        "the 56 texts of the 3D snap word table, of which the ZCENTER cases pin this mode",
+        "the 59 texts of the 3D snap word table, of which the ZCENTER cases pin this mode",
         "bit sets exactly equal (center is bit value 4)",
         ["ZCENTER in any case or cut to three letters or more switches on the center-of-face mode only"],
         "Everything in the statement of D8-AUTOCAD-CENSUS-1347 that its test leaves unpinned: the snapping to the centroid of a 3D face itself and its marker.",
         "narrowed to the mode word (ParseOsnap3d); the snap computation on faces and its marker are in D8-AUTOCAD-SPLITB-4820.", "EXACT"),
     row("D8-AUTOCAD-CENSUS-1348", "D8-AUTOCAD-SPLITB-4821", "Osnap3dModeWords",
         "The kernel switches on the nearest-to-face 3D snap mode for the word ZNEAREST (any letter case, or cut to ZNE or more), alone or in a comma list, without changing the other modes.",
-        "the 56 texts of the 3D snap word table, of which the ZNEAREST cases pin this mode",
+        "the 59 texts of the 3D snap word table, of which the ZNEAREST cases pin this mode",
         "bit sets exactly equal (nearest is bit value 32)",
         ["ZNEAREST in any case or cut to three letters or more switches on the nearest-to-face mode only"],
         "Everything in the statement of D8-AUTOCAD-CENSUS-1348 that its test leaves unpinned: the snapping to the closest point on a 3D face itself and its marker.",

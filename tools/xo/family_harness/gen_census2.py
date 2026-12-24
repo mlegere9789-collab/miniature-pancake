@@ -801,7 +801,7 @@ ZV, ZM, ZC, ZK, ZP, ZN = 1, 2, 4, 8, 16, 32
 for text, start, ok, want in (
         ("ZVERTEX", 0, True, ZV), ("ZMIDPOINT", 0, True, ZM), ("ZCENTER", 0, True, ZC), ("ZKNOT", 0, True, ZK), ("ZPERPENDICULAR", 0, True, ZP), ("ZNEAREST", 0, True, ZN),
         ("zvertex", 0, True, ZV), ("ZMidPoint", 0, True, ZM), ("zcenter", 0, True, ZC), ("zKnot", 0, True, ZK), ("zperpendicular", 0, True, ZP), ("zNearest", 0, True, ZN),
-        ("ZVE", 0, True, ZV), ("ZMID", 0, True, ZM), ("ZCEN", 0, True, ZC), ("ZKN", 0, True, ZK), ("ZPER", 0, True, ZP), ("ZNEA", 0, True, ZN),
+        ("ZVE", 0, True, ZV), ("ZMI", 0, True, ZM), ("ZCE", 0, True, ZC), ("ZNE", 0, True, ZN), ("ZMID", 0, True, ZM), ("ZCEN", 0, True, ZC), ("ZKN", 0, True, ZK), ("ZPER", 0, True, ZP), ("ZNEA", 0, True, ZN),
         ("ZVERTEX,ZMIDPOINT", 0, True, ZV | ZM), ("zmid, zcen, znea", 0, True, ZM | ZC | ZN),
         ("ZVERTEX, ZMIDPOINT, ZCENTER, ZKNOT, ZPERPENDICULAR, ZNEAREST", 0, True, 63), ("ZKNOT,ZKNOT", 0, True, ZK),
         ("  ZNEAREST  ", 0, True, ZN), ("\tZVERTEX\t,\tZKNOT", 0, True, ZV | ZK),
