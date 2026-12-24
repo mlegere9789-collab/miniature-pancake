@@ -95,25 +95,33 @@ inline bool WithinTolerance(double got, double want, double tol) {
   return std::fabs(got - want) <= tol * std::fabs(want) + 1e-14;
 }
 
+// the expression with control characters made visible, so that a check name stays on one line
+inline std::string Printable(const char* text) {
+  std::string out;
+  for (const char* p = text; *p; ++p) out += (*p == '\n' ? '~' : *p == '\t' ? '^' : *p);
+  return out;
+}
+
 inline void CheckFormulas(const char* row, const char* clause, const std::vector<FCase>& cases) {
   for (const FCase& c : cases) {
     const sq::EvalResult r = sq::Evaluate(c.expr, ParseVars(c.vars));
+    const std::string shown = Printable(c.expr);
     const std::string what = std::string(clause) + " " + c.vars;
     if (c.kind == 'e') {
-      d8test::Check(!r.ok, famh::Where(row, c.expr, (what + " is refused").c_str()).c_str());
+      d8test::Check(!r.ok, famh::Where(row, shown.c_str(), (what + " is refused").c_str()).c_str());
       continue;
     }
     if (!r.ok) {
-      d8test::Check(false, famh::Where(row, c.expr, (what + " is accepted (error: " + r.error + ")").c_str()).c_str());
+      d8test::Check(false, famh::Where(row, shown.c_str(), (what + " is accepted (error: " + r.error + ")").c_str()).c_str());
       continue;
     }
     if (c.kind == 'n') {
-      d8test::Check(r.value.kind == sq::Value::Kind::Number && r.value.dim == DimOf(c.dim), famh::Where(row, c.expr, (what + " is a number of the expected dimension").c_str()).c_str());
-      d8test::Check(r.value.kind == sq::Value::Kind::Number && WithinTolerance(r.value.num, c.num, c.tol), famh::Where(row, c.expr, (what + " has the expected value").c_str()).c_str());
+      d8test::Check(r.value.kind == sq::Value::Kind::Number && r.value.dim == DimOf(c.dim), famh::Where(row, shown.c_str(), (what + " is a number of the expected dimension").c_str()).c_str());
+      d8test::Check(r.value.kind == sq::Value::Kind::Number && WithinTolerance(r.value.num, c.num, c.tol), famh::Where(row, shown.c_str(), (what + " has the expected value").c_str()).c_str());
     } else if (c.kind == 'b') {
-      d8test::Check(r.value.kind == sq::Value::Kind::Bool && r.value.flag == c.flag, famh::Where(row, c.expr, (what + " is the expected boolean").c_str()).c_str());
+      d8test::Check(r.value.kind == sq::Value::Kind::Bool && r.value.flag == c.flag, famh::Where(row, shown.c_str(), (what + " is the expected boolean").c_str()).c_str());
     } else {
-      d8test::Check(r.value.kind == sq::Value::Kind::Text && r.value.text == c.text, famh::Where(row, c.expr, (what + " is the expected text").c_str()).c_str());
+      d8test::Check(r.value.kind == sq::Value::Kind::Text && r.value.text == c.text, famh::Where(row, shown.c_str(), (what + " is the expected text").c_str()).c_str());
     }
   }
 }
