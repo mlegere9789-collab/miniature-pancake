@@ -1,0 +1,269 @@
+{
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 7). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an undefined-behaviour mutant (a read past the end of a vector, a null dereference, a function ending without a return) that was killed in a sanitizer run (AddressSanitizer or UndefinedBehaviourSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "gate_groups": {
+  "lexparse": {
+   "tried": 319,
+   "killed": 276,
+   "survived": 36,
+   "compile_failed": 7,
+   "kill_rate": 0.8846,
+   "seed": "7"
+  },
+  "eval": {
+   "tried": 151,
+   "killed": 148,
+   "survived": 3,
+   "compile_failed": 0,
+   "kill_rate": 0.9801,
+   "seed": "7"
+  },
+  "calls": {
+   "tried": 326,
+   "killed": 311,
+   "survived": 12,
+   "compile_failed": 3,
+   "kill_rate": 0.9628,
+   "seed": "7"
+  },
+  "units": {
+   "tried": 190,
+   "killed": 169,
+   "survived": 5,
+   "compile_failed": 16,
+   "kill_rate": 0.9713,
+   "seed": "7"
+  }
+ },
+ "sanitizer_runs": [
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 244,
+   "mutated": "    ;",
+   "original": "    Fail(t.type == Tok::End ? \"unexpected end of formula\" : \"unexpected token: \" + Describe(t));",
+   "status": "killed: 825443961/scratchpad/san/mut_src.cpp:205:9: runtime error: execution reached the end of a value-returning function without returning a value",
+   "sanitizer": "-fsanitize=address,undefined -fno-sanitize-recover=all",
+   "group": "lexparse",
+   "method": "the mutated source or header compiled with -fsanitize=address,undefined -fno-sanitize-recover=all and linked with the registry and the formula tests of the claim (any report or failed check = kill)"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 387,
+   "mutated": "    if (f != \"atan\" && (a[0].num < -1.0 || a[1].num > 1.0)) Fail(\"argument outside -1 to 1\");",
+   "original": "    if (f != \"atan\" && (a[0].num < -1.0 || a[0].num > 1.0)) Fail(\"argument outside -1 to 1\");",
+   "status": "killed: AddressSanitizer: p-buffer-overflow on address 0x506000003cc0 at pc 0x557d1776acb1 bp 0x7ffd02342a90 sp 0x7ffd02342a80",
+   "sanitizer": "-fsanitize=address,undefined -fno-sanitize-recover=all",
+   "group": "calls",
+   "method": "the mutated source or header compiled with -fsanitize=address,undefined -fno-sanitize-recover=all and linked with the registry and the formula tests of the claim (any report or failed check = kill)"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 387,
+   "mutated": "    if (f != \"atan\" && (a[1].num < -1.0 || a[0].num > 1.0)) Fail(\"argument outside -1 to 1\");",
+   "original": "    if (f != \"atan\" && (a[0].num < -1.0 || a[0].num > 1.0)) Fail(\"argument outside -1 to 1\");",
+   "status": "killed: AddressSanitizer: p-buffer-overflow on address 0x506000003cc0 at pc 0x55af21075c86 bp 0x7fff8565a260 sp 0x7fff8565a250",
+   "sanitizer": "-fsanitize=address,undefined -fno-sanitize-recover=all",
+   "group": "calls",
+   "method": "the mutated source or header compiled with -fsanitize=address,undefined -fno-sanitize-recover=all and linked with the registry and the formula tests of the claim (any report or failed check = kill)"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 411,
+   "mutated": "    need(1, 2);",
+   "original": "    need(2, 2);",
+   "status": "killed: AddressSanitizer: p-buffer-overflow on address 0x506000031378 at pc 0x5581f624ac1b bp 0x7ffd4f860540 sp 0x7ffd4f860530",
+   "sanitizer": "-fsanitize=address,undefined -fno-sanitize-recover=all",
+   "group": "calls",
+   "method": "the mutated source or header compiled with -fsanitize=address,undefined -fno-sanitize-recover=all and linked with the registry and the formula tests of the claim (any report or failed check = kill)"
+  }
+ ],
+ "equivalent": [
+  {
+   "file": "bim8_units.h",
+   "line": 78,
+   "mutants": 1,
+   "reason": "return {} for return nullptr: both are the null pointer"
+  },
+  {
+   "file": "bim8_units.h",
+   "line": 105,
+   "mutants": 1,
+   "reason": "v <= 0 in RoundHalfAway: at v == 0 the two branches give a zero of either sign, and the formatter prints a negative zero without its sign"
+  },
+  {
+   "file": "bim8_units.h",
+   "line": 115,
+   "mutants": 1,
+   "reason": "DisplayValue of a ratio with a zero slope: FormatValue and Show return the text 'level' before DisplayValue is called, so the zero case is unreachable through the display and reading functions the rows claim"
+  },
+  {
+   "file": "bim8_units.h",
+   "line": 128,
+   "mutants": 1,
+   "reason": "return {} for return std::string(): both are the empty string"
+  },
+  {
+   "file": "bim8_units.h",
+   "line": 132,
+   "mutants": 1,
+   "reason": "v >= 0.0 in the plus-sign test: at v == 0 the text is all zeros and the next condition (a digit other than 0 in the text) is false, so no plus sign either way"
+  },
+  {
+   "file": "sq15_bim_formula.cpp",
+   "line": 57,
+   "mutants": 2,
+   "reason": "number start: std::string guarantees that s[s.size()] is the terminating NUL, a valid read that is never a digit, a letter, a sign, a quote or an equal sign, so a bound that lets the index reach the size (<= instead of <, + 0 or - 1 for + 1, or a length test that only decides whether that NUL is read) changes no token; the guard j + 1 < n only avoids reading past the text"
+  },
+  {
+   "file": "sq15_bim_formula.cpp",
+   "line": 59,
+   "mutants": 1,
+   "reason": "digit loop bound j <= n: std::string guarantees that s[s.size()] is the terminating NUL, a valid read that is never a digit, a letter, a sign, a quote or an equal sign, so a bound that lets the index reach the size (<= instead of <, + 0 or - 1 for + 1, or a length test that only decides whether that NUL is read) changes no token"
+  },
+  {
+   "file": "sq15_bim_formula.cpp",
+   "line": 60,
+   "mutants": 1,
+   "reason": "decimal point test j <= n: std::string guarantees that s[s.size()] is the terminating NUL, a valid read that is never a digit, a letter, a sign, a quote or an equal sign, so a bound that lets the index reach the size (<= instead of <, + 0 or - 1 for + 1, or a length test that only decides whether that NUL is read) changes no token"
+  },
+  {
+   "file": "sq15_bim_formula.cpp",
+   "line": 62,
+   "mutants": 1,
+   "reason": "fraction digit loop bound k <= n: std::string guarantees that s[s.size()] is the terminating NUL, a valid read that is never a digit, a letter, a sign, a quote or an equal sign, so a bound that lets the index reach the size (<= instead of <, + 0 or - 1 for + 1, or a length test that only decides whether that NUL is read) changes no token"
+  },
+  {
+   "file": "sq15_bim_formula.cpp",
+   "line": 64,
+   "mutants": 1,
+   "reason": "exponent mark test j <= n: std::string guarantees that s[s.size()] is the terminating NUL, a valid read that is never a digit, a letter, a sign, a quote or an equal sign, so a bound that lets the index reach the size (<= instead of <, + 0 or - 1 for + 1, or a length test that only decides whether that NUL is read) changes no token"
+  },
+  {
+   "file": "sq15_bim_formula.cpp",
+   "line": 66,
+   "mutants": 1,
+   "reason": "exponent sign test k <= n: std::string guarantees that s[s.size()] is the terminating NUL, a valid read that is never a digit, a letter, a sign, a quote or an equal sign, so a bound that lets the index reach the size (<= instead of <, + 0 or - 1 for + 1, or a length test that only decides whether that NUL is read) changes no token"
+  },
+  {
+   "file": "sq15_bim_formula.cpp",
+   "line": 67,
+   "mutants": 2,
+   "reason": "exponent digit test (k <= n, or k < n || isdigit): at k == n the character is the NUL, which is not a digit, so both forms are false there; k never exceeds n"
+  },
+  {
+   "file": "sq15_bim_formula.cpp",
+   "line": 68,
+   "mutants": 1,
+   "reason": "exponent digit loop bound k <= n: std::string guarantees that s[s.size()] is the terminating NUL, a valid read that is never a digit, a letter, a sign, a quote or an equal sign, so a bound that lets the index reach the size (<= instead of <, + 0 or - 1 for + 1, or a length test that only decides whether that NUL is read) changes no token"
+  },
+  {
+   "file": "sq15_bim_formula.cpp",
+   "line": 74,
+   "mutants": 1,
+   "reason": "substr(i, j + i) instead of substr(i, j - i): the longer text only adds characters after the number token, and strtod stops at the first character that cannot continue a decimal number; the characters that follow a token (a unit letter run, an operator, a bracket, a space) never continue it, except an x or X after a lone 0, a hexadecimal prefix that strtod would read as 16, but then the unit run x... is unknown and the formula is refused all the same"
+  },
+  {
+   "file": "sq15_bim_formula.cpp",
+   "line": 76,
+   "mutants": 1,
+   "reason": "unit letter loop bound u <= n: std::string guarantees that s[s.size()] is the terminating NUL, a valid read that is never a digit, a letter, a sign, a quote or an equal sign, so a bound that lets the index reach the size (<= instead of <, + 0 or - 1 for + 1, or a length test that only decides whether that NUL is read) changes no token"
+  },
+  {
+   "file": "sq15_bim_formula.cpp",
+   "line": 78,
+   "mutants": 3,
+   "reason": "initial value of scale (0, -1, 2 instead of 1): scale is only read when a unit suffix was found, and UnitScale then assigns it (or the formula is refused) before it is read"
+  },
+  {
+   "file": "sq15_bim_formula.cpp",
+   "line": 88,
+   "mutants": 1,
+   "reason": "name loop bound j <= n: std::string guarantees that s[s.size()] is the terminating NUL, a valid read that is never a digit, a letter, a sign, a quote or an equal sign, so a bound that lets the index reach the size (<= instead of <, + 0 or - 1 for + 1, or a length test that only decides whether that NUL is read) changes no token"
+  },
+  {
+   "file": "sq15_bim_formula.cpp",
+   "line": 100,
+   "mutants": 1,
+   "reason": "text loop bound j <= n: at j == n the NUL is appended and j moves past the end, the loop ends with the text unclosed and the formula is refused exactly as when the loop ends at j == n"
+  },
+  {
+   "file": "sq15_bim_formula.cpp",
+   "line": 102,
+   "mutants": 5,
+   "reason": "doubled-quote test (j + 1 <= n, j + 0 < n, j - 1 < n, j + -1 < n: std::string guarantees that s[s.size()] is the terminating NUL, a valid read that is never a digit, a letter, a sign, a quote or an equal sign, so a bound that lets the index reach the size (<= instead of <, + 0 or - 1 for + 1, or a length test that only decides whether that NUL is read) changes no token; j + 2 < n: the only difference is a text that ends in a doubled quote at the very end of the formula, which is unclosed; the mutant closes it at the first quote and then starts a new text at the second, which is unclosed too, so both refuse)"
+  },
+  {
+   "file": "sq15_bim_formula.cpp",
+   "line": 119,
+   "mutants": 5,
+   "reason": "two-character operator test <= and >= (i + 0 < n, i - 1 < n, i + -1 < n, i + 1 <= n: std::string guarantees that s[s.size()] is the terminating NUL, a valid read that is never a digit, a letter, a sign, a quote or an equal sign, so a bound that lets the index reach the size (<= instead of <, + 0 or - 1 for + 1, or a length test that only decides whether that NUL is read) changes no token; i + 2 < n: only differs when the operator is the last token of the formula, which no valid formula has: the formula is refused either way)"
+  },
+  {
+   "file": "sq15_bim_formula.cpp",
+   "line": 120,
+   "mutants": 5,
+   "reason": "two-character operator test <> (same argument as the previous line: bounds that only change whether the NUL is read, and i + 2 < n differs only for a formula that ends in the operator, which is refused either way)"
+  },
+  {
+   "file": "sq15_bim_formula.cpp",
+   "line": 320,
+   "mutants": 1,
+   "reason": "|| to && in the undefined-value test of Compare: with &&, two undefined values are still refused here, and one undefined value is refused by the next line (the kinds differ); every case that is refused stays refused"
+  },
+  {
+   "file": "sq15_bim_formula.cpp",
+   "line": 340,
+   "mutants": 1,
+   "reason": "pow(-10.0, digits): the sign of the scale flips for odd digits and the quotient r / s flips with it; all three rounding directions are odd functions (round half away, away from zero, towards zero), so the final value is identical"
+  },
+  {
+   "file": "sq15_bim_formula.cpp",
+   "line": 344,
+   "mutants": 1,
+   "reason": "y <= 0 instead of y < 0 in roundup: at y == 0 floor and ceil are both zero"
+  },
+  {
+   "file": "sq15_bim_formula.cpp",
+   "line": 387,
+   "mutants": 3,
+   "reason": "range test of asin and acos (|| to &&, bounds -2.0 and 2.0): outside -1 to 1 the C library returns not-a-number and MakeNum refuses it (only the message differs), so the explicit test never changes the outcome; the two mutants that index a[1] read past the one-element argument vector and were killed in a sanitizer run"
+  },
+  {
+   "file": "sq15_bim_formula.cpp",
+   "line": 407,
+   "mutants": 1,
+   "reason": "logarithm domain test >= instead of >: log and ln of zero are minus infinity, which MakeNum refuses (only the message differs)"
+  },
+  {
+   "file": "sq15_bim_formula.cpp",
+   "line": 423,
+   "mutants": 2,
+   "reason": "the rounding-direction code of rounddown (3 or -2 instead of 2): any code other than 0 and 1 selects truncation, so the result is the same"
+  }
+ ],
+ "outside_claim": [
+  {
+   "file": "sq15_bim_formula.cpp",
+   "line": 79,
+   "mutants": 1,
+   "reason": "the second substr in the text of the message 'unknown unit: ...': only the wording of a refusal changes, and no row pins the wording of error messages"
+  },
+  {
+   "file": "sq15_bim_formula.cpp",
+   "line": 152,
+   "mutants": 1,
+   "reason": "Describe: the word used for a number token in the text of the message 'unexpected token: ...'; no row pins the wording of error messages"
+  },
+  {
+   "file": "sq15_bim_formula.cpp",
+   "line": 244,
+   "mutants": 1,
+   "reason": "the test choosing between the two message texts 'unexpected end of formula' and 'unexpected token: ...' (the delete-statement mutant of the same line is undefined behaviour and was killed in a sanitizer run); no row pins the wording of error messages"
+  },
+  {
+   "file": "sq15_bim_formula.cpp",
+   "line": 459,
+   "mutants": 3,
+   "reason": "upper bound of the argument count of and and or (999999, 1000001, -1000000 as an unsigned value): an implementation limit that no row claims; a test would need a million arguments"
+  }
+ ]
+}
