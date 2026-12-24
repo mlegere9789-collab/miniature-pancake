@@ -6,7 +6,7 @@
 #include <utility>
 #include <vector>
 
-namespace fammd {
+namespace fam_modifiers {
 
 struct P3 {
   double x, y, z;
@@ -33,4 +33,4 @@ struct Case {
   std::vector<double> exp_w;
 };
 
-}  // namespace fammd
+}  // namespace fam_modifiers

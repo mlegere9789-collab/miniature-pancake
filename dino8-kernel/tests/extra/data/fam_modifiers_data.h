@@ -7,7 +7,7 @@
 
 #include "../fam_modifiers_types.h"
 
-namespace fammd {
+namespace fam_modifiers {
 
 // D8-BLENDER-MODIFIER-0006: CastVertices
 inline const std::vector<Case> k0006 = {
@@ -984,4 +984,4 @@ inline const std::vector<Case> k0081 = {
   {"a vertex z coordinate +infinity refused", {{-1.0, -1.0, std::numeric_limits<double>::infinity()}, {1.0, -1.0, -1.0}, {-1.0, 1.0, -1.0}, {1.0, 1.0, -1.0}, {-1.0, -1.0, 1.0}, {1.0, -1.0, 1.0}, {-1.0, 1.0, 1.0}, {1.0, 1.0, 1.0}}, {{0, 2, 3, 1}, {4, 5, 7, 6}, {0, 1, 5, 4}, {2, 6, 7, 3}, {0, 4, 6, 2}, {1, 3, 7, 5}}, {0.0}, {}, {}, {}, {}, {}, 1, 1e-12, 0, 0, {0, 0, 0, 0, 0}, {}, {}, {}}
 };
 
-}  // namespace fammd
+}  // namespace fam_modifiers
