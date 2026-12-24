@@ -589,7 +589,7 @@
    },
    {
     "id": "c4",
-    "text": "a format is accepted when its unit is an area unit, decimals are 0 to 8 and rounding is finite and not negative; a refused format changes nothing"
+    "text": "a format is accepted when its unit is an area unit, decimals are 0 to 8 and rounding is finite and not negative; a refused format changes nothing; showing a value in a unit that is not one of its units gives no text"
    },
    {
     "id": "c5",
@@ -626,7 +626,7 @@
    },
    {
     "id": "c4",
-    "text": "a format is accepted when its unit is a volume unit, decimals are 0 to 8 and rounding is finite and not negative; a refused format changes nothing"
+    "text": "a format is accepted when its unit is a volume unit, decimals are 0 to 8 and rounding is finite and not negative; a refused format changes nothing; showing a value in a unit that is not one of its units gives no text"
    },
    {
     "id": "c5",
@@ -663,7 +663,7 @@
    },
    {
     "id": "c4",
-    "text": "a format is accepted when its unit is an angle unit (deg, rad, grad), decimals are 0 to 8 and rounding is finite and not negative; a refused format changes nothing (the default degree, 2 decimals display stays)"
+    "text": "a format is accepted when its unit is an angle unit (deg, rad, grad), decimals are 0 to 8 and rounding is finite and not negative; a refused format changes nothing (the default degree, 2 decimals display stays); showing a value in a unit that is not one of its units gives no text"
    },
    {
     "id": "c5",
@@ -700,7 +700,7 @@
    },
    {
     "id": "c4",
-    "text": "a format is accepted when its unit is one of percent, degrees, ratio, rise12, decimals are 0 to 8 and rounding is finite and not negative; a refused format changes nothing (the default percent, 2 decimals display stays)"
+    "text": "a format is accepted when its unit is one of percent, degrees, ratio, rise12, decimals are 0 to 8 and rounding is finite and not negative; a refused format changes nothing (the default percent, 2 decimals display stays); showing a value in a unit that is not one of its units gives no text"
    },
    {
     "id": "c5",
@@ -737,7 +737,7 @@
    },
    {
     "id": "c4",
-    "text": "a format is accepted when its unit is usd, eur or gbp, decimals are 0 to 8 and rounding is finite and not negative; a refused format changes nothing and an untouched setting shows usd with 2 decimals"
+    "text": "a format is accepted when its unit is usd, eur or gbp, decimals are 0 to 8 and rounding is finite and not negative; a refused format changes nothing and an untouched setting shows usd with 2 decimals; showing a value in a unit that is not one of its units gives no text"
    },
    {
     "id": "c5",

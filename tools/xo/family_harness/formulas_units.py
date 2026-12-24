@@ -303,6 +303,8 @@ def build_unit_rows():
     for k, cl in rows.items():
         for cid, txt, cases in cl:
             if cid == "c4":
+                if "gives no text" not in txt:
+                    cl[cl.index((cid, txt, cases))] = (cid, txt + "; showing a value in a unit that is not one of its units gives no text", cases)
                 cases.extend([fcase(k, "furlong", 12.5), fcase(k, "", 12.5), fcase(k, OTHER_UNIT[k], 12.5)])
     # negative values below a half step with a rounding increment (the step goes towards zero)
     neg = {"Length": ("m", -2.4), "Area": ("m2", -2.4), "Volume": ("m3", -2.4), "Angle": ("rad", -2.4), "Slope": ("percent", -0.024)}
