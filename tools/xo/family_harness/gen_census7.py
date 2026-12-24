@@ -777,7 +777,7 @@ def define_rows():
     meta("D8-RHINO-CENSUS-0059", "FamCensusSevenDimLengthFactor", [("CheckDimTextGroup", "k_dimfactor_cases"), ("CheckDimValidGroup", "k_dimfactor_valid")], "rhino", "D8-RHINO-SPLITB-5404", "LinearText and SetDimStyle", "exact decimal arithmetic on the stored numbers",
          "The kernel writes the length text of a decimal dimension from the measured length times the length factor (kernel LinearText): the product is rounded to the nearest multiple of the rounding step when there is one (a half "
          "goes away from zero) and then written with the chosen number of decimals; the factor is any finite number other than zero (a negative one is allowed); a style with a zero or not-finite factor is refused and the "
-         "previous style stays, as it does for a decimals, rounding step, unit code, fraction mode, angle unit or angle decimals outside its range; the alternate-unit text uses the raw measured length, not the factor.",
+         "previous style stays, and so it does for decimals, a rounding step, a unit code, a fraction mode, an angle unit or angle decimals outside their range; the alternate-unit text uses the raw measured length, not the factor.",
          {"c1": "the text is the measured length times the factor with the chosen decimals, for factors of 1, 2, 0.5, 25.4, 0.001, -1, 0.3048, 2.54 and 1/3",
           "c2": "the factor is applied before the rounding step, and a half (of a step) goes away from zero in both signs",
           "c3": "the alternate text takes the raw measured length, whatever the factor",
@@ -810,7 +810,7 @@ def define_rows():
          "the zeros at the end of the decimals (and the point when none are left), both together do both, the bits of value 1 and 2 have no effect on decimal text, a value that rounds to zero is written without a minus sign, and a setting "
          "outside 0 to 15 is refused and the previous style stays.",
          {"c1": "bit 4 gives .5, -.5, .05 and .00 for 0.5, -0.5, 0.05 and 0, and leaves 1.5 alone",
-          "c2": "bit 8 gives 1.5, 2, 0, 10, 100 and .125-style texts without trailing zeros, never cutting zeros of the whole part",
+          "c2": "bit 8 drops the zeros at the end of the decimals (1.5, 2, 0, 10, 100, 0.125, -3.5 and 0.1 at 8 decimals) and never zeros of the whole part",
           "c3": "both bits together give .5, 0, .25 and 2",
           "c4": "the bits 1 and 2 change nothing, and 5, 14 and 15 act as their bit 4 and bit 8 parts",
           "c5": "a negative value that rounds to zero, and negative zero, are written without a sign",

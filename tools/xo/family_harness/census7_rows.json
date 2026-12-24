@@ -104,7 +104,7 @@
   "test": "extra::FamCensusSevenDimLengthFactor",
   "program": "rhino",
   "op": "LinearText and SetDimStyle",
-  "statement": "The kernel writes the length text of a decimal dimension from the measured length times the length factor (kernel LinearText): the product is rounded to the nearest multiple of the rounding step when there is one (a half goes away from zero) and then written with the chosen number of decimals; the factor is any finite number other than zero (a negative one is allowed); a style with a zero or not-finite factor is refused and the previous style stays, as it does for a decimals, rounding step, unit code, fraction mode, angle unit or angle decimals outside its range; the alternate-unit text uses the raw measured length, not the factor.",
+  "statement": "The kernel writes the length text of a decimal dimension from the measured length times the length factor (kernel LinearText): the product is rounded to the nearest multiple of the rounding step when there is one (a half goes away from zero) and then written with the chosen number of decimals; the factor is any finite number other than zero (a negative one is allowed); a style with a zero or not-finite factor is refused and the previous style stays, and so it does for decimals, a rounding step, a unit code, a fraction mode, an angle unit or angle decimals outside their range; the alternate-unit text uses the raw measured length, not the factor.",
   "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 62 cases in 5 clause groups (c1 12, c2 8, c3 3, c4 8, c5 31) against exact decimal arithmetic on the stored numbers",
   "tolerance": {
    "class": "EXACT",
@@ -232,7 +232,7 @@
    },
    {
     "id": "c2",
-    "text": "bit 8 gives 1.5, 2, 0, 10, 100 and .125-style texts without trailing zeros, never cutting zeros of the whole part"
+    "text": "bit 8 drops the zeros at the end of the decimals (1.5, 2, 0, 10, 100, 0.125, -3.5 and 0.1 at 8 decimals) and never zeros of the whole part"
    },
    {
     "id": "c3",
