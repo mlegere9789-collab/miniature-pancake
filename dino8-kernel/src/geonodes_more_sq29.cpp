@@ -2,7 +2,9 @@
 
 #include <algorithm>
 #include <cmath>
+#include <initializer_list>
 #include <map>
+#include <numeric>
 #include <stdexcept>
 #include <utility>
 
@@ -37,12 +39,15 @@ void CheckTriangles(const Mesh& m) {
 
 std::pair<int, int> EdgeKey(int a, int b) { return {std::min(a, b), std::max(a, b)}; }
 
-int Find(std::vector<int>* parent, int x) {
-  while ((*parent)[static_cast<std::size_t>(x)] != x) {
-    (*parent)[static_cast<std::size_t>(x)] = (*parent)[static_cast<std::size_t>((*parent)[static_cast<std::size_t>(x)])];
-    x = (*parent)[static_cast<std::size_t>(x)];
-  }
+int Find(const std::vector<int>& parent, int x) {
+  while (parent[static_cast<std::size_t>(x)] != x) x = parent[static_cast<std::size_t>(x)];
   return x;
+}
+
+// Calls fn(a, b) for each side of a face: corner k to corner k + 1, the last corner back to the first.
+template <typename Fn>
+void ForEachSide(const std::vector<int>& face, Fn fn) {
+  for (std::size_t k = 0; k < face.size(); ++k) fn(face.at(k), face.at(k + 1 < face.size() ? k + 1 : 0));
 }
 
 V3 TransformPoint(const Mat4& m, V3 p) {
@@ -54,8 +59,8 @@ Mat4 Multiply(const Mat4& a, const Mat4& b) {
   for (int i = 0; i < 4; ++i)
     for (int j = 0; j < 4; ++j) {
       double s = 0;
-      for (int k = 0; k < 4; ++k) s += a[static_cast<std::size_t>(4 * i + k)] * b[static_cast<std::size_t>(4 * k + j)];
-      r[static_cast<std::size_t>(4 * i + j)] = s;
+      for (int k = 0; k < 4; ++k) s += a.at(static_cast<std::size_t>(4 * i + k)) * b.at(static_cast<std::size_t>(4 * k + j));
+      r.at(static_cast<std::size_t>(4 * i + j)) = s;
     }
   return r;
 }
@@ -69,9 +74,7 @@ double Length3(double a, double b, double c) { return std::sqrt(a * a + b * b + 
 // The point of the segment a-b closest to p.
 V3 ClosestOnSegment(V3 p, V3 a, V3 b) {
   const V3 ab = Minus(b, a);
-  double t = Dot3(Minus(p, a), ab) / Dot3(ab, ab);
-  if (t < 0.0) t = 0.0;
-  if (t > 1.0) t = 1.0;
+  const double t = std::min(std::max(Dot3(Minus(p, a), ab) / Dot3(ab, ab), 0.0), 1.0);
   return Plus(a, Scaled(ab, t));
 }
 
@@ -81,21 +84,13 @@ V3 ClosestOnTriangle(V3 p, V3 a, V3 b, V3 c) {
   const V3 n = Cross3(Minus(b, a), Minus(c, a));
   const double nn = Dot3(n, n);
   const V3 q = Minus(p, Scaled(n, Dot3(Minus(p, a), n) / nn));
-  const double wa = Dot3(Cross3(Minus(c, b), Minus(q, b)), n) / nn;
-  const double wb = Dot3(Cross3(Minus(a, c), Minus(q, c)), n) / nn;
-  const double wc = Dot3(Cross3(Minus(b, a), Minus(q, a)), n) / nn;
+  // the signs of these three are the signs of the barycentric weights of q (nn is positive)
+  const double wa = Dot3(Cross3(Minus(c, b), Minus(q, b)), n);
+  const double wb = Dot3(Cross3(Minus(a, c), Minus(q, c)), n);
+  const double wc = Dot3(Cross3(Minus(b, a), Minus(q, a)), n);
   if (wa >= 0.0 && wb >= 0.0 && wc >= 0.0) return q;
   const V3 cand[3] = {ClosestOnSegment(p, a, b), ClosestOnSegment(p, b, c), ClosestOnSegment(p, c, a)};
-  int best = 0;
-  double best_d = Dot3(Minus(p, cand[0]), Minus(p, cand[0]));
-  for (int i = 1; i < 3; ++i) {
-    const double d = Dot3(Minus(p, cand[i]), Minus(p, cand[i]));
-    if (d < best_d) {
-      best_d = d;
-      best = i;
-    }
-  }
-  return cand[best];
+  return *std::min_element(cand, cand + 3, [&p](V3 x, V3 y) { return Dot3(Minus(p, x), Minus(p, x)) < Dot3(Minus(p, y), Minus(p, y)); });
 }
 
 }  // namespace
@@ -108,57 +103,53 @@ std::vector<int> FaceGroupsByEdges(const Mesh& m, const std::vector<char>& edge_
   std::map<std::pair<int, int>, std::size_t> number;
   for (std::size_t i = 0; i < edges.size(); ++i) number[EdgeKey(edges[i].a, edges[i].b)] = i;
   std::vector<int> parent(m.f.size());
-  for (std::size_t i = 0; i < parent.size(); ++i) parent[i] = static_cast<int>(i);
+  std::iota(parent.begin(), parent.end(), 0);
   std::map<std::pair<int, int>, int> first_face;
   for (std::size_t fi = 0; fi < m.f.size(); ++fi) {
-    const auto& f = m.f[fi];
-    for (std::size_t k = 0; k < f.size(); ++k) {
-      const std::pair<int, int> key = EdgeKey(f[k], f[(k + 1) % f.size()]);
+    ForEachSide(m.f[fi], [&](int a, int b) {
+      const std::pair<int, int> key = EdgeKey(a, b);
       const auto it = first_face.find(key);
-      if (it == first_face.end()) {
+      if (it == first_face.end())
         first_face[key] = static_cast<int>(fi);
-      } else if (edge_selected[number[key]] == 0) {
-        const int a = Find(&parent, it->second), b = Find(&parent, static_cast<int>(fi));
-        if (a != b) parent[static_cast<std::size_t>(std::max(a, b))] = std::min(a, b);
-      }
-    }
+      else if (edge_selected[number.at(key)] == 0)
+        parent[static_cast<std::size_t>(Find(parent, static_cast<int>(fi)))] = Find(parent, it->second);
+    });
   }
-  std::vector<int> label(m.f.size(), -1), out(m.f.size());
-  int next = 0;
+  std::map<int, int> label;
+  std::vector<int> out;
   for (std::size_t i = 0; i < m.f.size(); ++i) {
-    const std::size_t root = static_cast<std::size_t>(Find(&parent, static_cast<int>(i)));
-    if (label[root] < 0) label[root] = next++;
-    out[i] = label[root];
+    const int root = Find(parent, static_cast<int>(i));
+    auto it = label.find(root);
+    if (it == label.end()) it = label.emplace(root, static_cast<int>(label.size())).first;
+    out.push_back(it->second);
   }
   return out;
 }
 
 // One flag per edge (the numbering of geonodes::MeshEdges): 1 when the edge is used by at least two faces and those faces do not all carry the
-// same group number, else 0. A group list of another length than the face list is refused.
+// same group number, else 0 (an edge of one face never differs from itself). A group list of another length than the face list is refused.
 std::vector<char> FaceGroupBoundaries(const Mesh& m, const std::vector<int>& face_group) {
   const std::vector<geonodes::Edge> edges = geonodes::MeshEdges(m);
   CheckSize(face_group.size(), m.f.size(), "one group number per face");
   struct Use {
-    int count = 0, first = 0;
-    bool differs = false;
+    int first = 0;
+    bool seen = false, differs = false;
   };
   std::map<std::pair<int, int>, Use> uses;
   for (std::size_t fi = 0; fi < m.f.size(); ++fi) {
-    const auto& f = m.f[fi];
-    for (std::size_t k = 0; k < f.size(); ++k) {
-      Use& u = uses[EdgeKey(f[k], f[(k + 1) % f.size()])];
-      if (u.count == 0)
-        u.first = face_group[fi];
-      else if (face_group[fi] != u.first)
+    const int group = face_group[fi];
+    ForEachSide(m.f[fi], [&](int a, int b) {
+      Use& u = uses[EdgeKey(a, b)];
+      if (!u.seen) {
+        u.seen = true;
+        u.first = group;
+      } else if (group != u.first) {
         u.differs = true;
-      ++u.count;
-    }
+      }
+    });
   }
   std::vector<char> out;
-  for (const geonodes::Edge& e : edges) {
-    const Use& u = uses[EdgeKey(e.a, e.b)];
-    out.push_back(u.count >= 2 && u.differs ? 1 : 0);
-  }
+  for (const geonodes::Edge& e : edges) out.push_back(uses.at(EdgeKey(e.a, e.b)).differs ? 1 : 0);
   return out;
 }
 
@@ -197,14 +188,13 @@ std::vector<V3> InstanceRotations(const Instances& inst) {
     if (l0 <= 0.0 || l1 <= 0.0 || l2 <= 0.0) throw std::invalid_argument("a matrix with a zero-length axis has no rotation");
     const double r00 = m[0] / l0, r10 = m[4] / l0, r20 = m[8] / l0, r01 = m[1] / l1, r11 = m[5] / l1, r21 = m[9] / l1, r22 = m[10] / l2;
     const double cy = std::sqrt(r00 * r00 + r10 * r10);
-    V3 e;
+    V3 e;  // z stays 0 when gimbal-locked
     e.y = std::atan2(-r20, cy);
     if (cy > kGimbalCos) {
       e.x = std::atan2(r21, r22);
       e.z = std::atan2(r10, r00);
     } else {
-      e.x = std::atan2(r01 * -r20, r11);
-      e.z = 0.0;
+      e.x = std::atan2(std::signbit(r20) ? r01 : -r01, r11);  // r20 is -1 or 1 here: r01 is sin(x) for y = +pi/2 and -sin(x) for y = -pi/2
     }
     out.push_back(e);
   }
@@ -261,7 +251,7 @@ std::vector<Sampled> SampleIndex(const std::vector<double>& values, const std::v
   const long long n = static_cast<long long>(values.size());
   for (long long i : index) {
     Sampled s;
-    if (n > 0 && clamp) i = std::min(std::max(i, 0LL), n - 1);
+    if (clamp) i = std::min(std::max(i, 0LL), n - 1);
     if (i >= 0 && i < n) {
       s.value = values[static_cast<std::size_t>(i)];
       s.valid = true;
@@ -307,7 +297,7 @@ std::vector<double> SetPointRadius(const std::vector<double>& old_radius, const 
   for (std::size_t i = 0; i < out.size(); ++i) {
     if (!Picked(mask, i)) continue;
     if (std::isnan(value[i])) throw std::invalid_argument("radius must be a number");
-    out[i] = value[i] < 0.0 ? 0.0 : value[i];
+    out[i] = std::max(value[i], 0.0);
   }
   return out;
 }
@@ -377,7 +367,7 @@ std::vector<UvHit> SampleUvSurface(const Mesh& m, const std::vector<double>& cor
       const double b1 = ((q[0] - uv[0]) * (uv[5] - uv[1]) - (uv[4] - uv[0]) * (q[1] - uv[1])) / det;
       const double b2 = ((uv[2] - uv[0]) * (q[1] - uv[1]) - (q[0] - uv[0]) * (uv[3] - uv[1])) / det;
       const double b0 = 1.0 - b1 - b2;
-      if (b0 < -kInsideSlack || b1 < -kInsideSlack || b2 < -kInsideSlack) continue;
+      if (std::min({b0, b1, b2}) < -kInsideSlack) continue;
       const auto& f = m.f[fi];
       hit.valid = true;
       hit.face = static_cast<int>(fi);
@@ -396,18 +386,23 @@ Merged MergePoints(const std::vector<V3>& pts, const std::vector<char>& mask, do
   CheckMask(mask, pts.size());
   if (!(distance >= 0.0)) throw std::invalid_argument("distance must not be negative");
   Merged out;
-  out.map.assign(pts.size(), -1);
+  out.map.assign(pts.size(), 0);
+  std::vector<char> placed(pts.size(), 0);
   const double limit = distance * distance;
   for (std::size_t i = 0; i < pts.size(); ++i) {
-    if (out.map[i] >= 0) continue;
+    if (placed.at(i) != 0) continue;
     const int id = static_cast<int>(out.points.size());
     out.points.push_back(pts[i]);
     out.map[i] = id;
+    placed[i] = 1;
     if (!Picked(mask, i)) continue;
     for (std::size_t j = i + 1; j < pts.size(); ++j) {
-      if (out.map[j] >= 0 || !Picked(mask, j)) continue;
+      if (placed.at(j) != 0 || !Picked(mask, j)) continue;
       const V3 d = Minus(pts[j], pts[i]);
-      if (Dot3(d, d) <= limit) out.map[j] = id;
+      if (Dot3(d, d) <= limit) {
+        out.map[j] = id;
+        placed[j] = 1;
+      }
     }
   }
   return out;

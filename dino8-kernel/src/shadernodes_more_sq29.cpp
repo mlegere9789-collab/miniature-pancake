@@ -1,5 +1,6 @@
 #include "dino8/kernel/shadernodes_more_sq29.h"
 
+#include <algorithm>
 #include <cmath>
 #include <stdexcept>
 
@@ -32,13 +33,17 @@ void CheckCurve(const CurveXY& c) {
     if (!(c.x[i] > c.x[i - 1])) throw std::invalid_argument("curve x values must strictly increase");
 }
 
+// v mapped so that lo becomes 0 and hi becomes 1; 0 when the range has no size.
+double UnitCoordinate(double v, double lo, double hi) { return hi > lo ? (v - lo) / (hi - lo) : 0.0; }
+
+double Mix(double from, double to, double t) { return from + t * (to - from); }
+
 double EvalCurve(const CurveXY& c, double v) {
   if (v <= c.x.front()) return c.y.front();
   if (v >= c.x.back()) return c.y.back();
-  std::size_t k = 1;
-  while (c.x[k] < v) ++k;
-  const double t = (v - c.x[k - 1]) / (c.x[k] - c.x[k - 1]);
-  return c.y[k - 1] + t * (c.y[k] - c.y[k - 1]);
+  const std::size_t k = static_cast<std::size_t>(std::lower_bound(c.x.begin(), c.x.end(), v) - c.x.begin());
+  const double t = (v - c.x.at(k - 1)) / (c.x.at(k) - c.x.at(k - 1));
+  return Mix(c.y.at(k - 1), c.y.at(k), t);
 }
 
 }  // namespace
@@ -52,19 +57,16 @@ LayerWeight LayerWeightEval(double blend, V3 normal, V3 incoming) {
   if (!std::isfinite(blend) || !Finite3(normal) || !Finite3(incoming)) throw std::invalid_argument("inputs must be finite");
   const double ln = Len3(normal), li = Len3(incoming);
   if (ln == 0.0 || li == 0.0) throw std::invalid_argument("a direction must have a length");
-  double c = std::fabs(Dot3(normal, incoming)) / (ln * li);
-  if (c > 1.0) c = 1.0;
-  double b = blend;
-  if (b < 0.0) b = 0.0;
-  if (b > kMaxBlend) b = kMaxBlend;
+  const double c = std::min(std::fabs(Dot3(normal, incoming)) / (ln * li), 1.0);
+  const double b = std::min(std::max(blend, 0.0), kMaxBlend);
   const double e = b < 0.5 ? 2.0 * b : 0.5 / (1.0 - b);
   LayerWeight out;
   out.facing = std::pow(1.0 - c, e);
   if (c == 0.0) {
     out.fresnel = 1.0;
   } else {
-    const double eta = 1.0 / (1.0 - b);
-    const double g = std::sqrt(eta * eta - 1.0 + c * c);
+    const double eta_squared = 1.0 / ((1.0 - b) * (1.0 - b));
+    const double g = std::sqrt(eta_squared - 1.0 + c * c);
     const double A = (g - c) / (g + c);
     const double B = (c * (g + c) - 1.0) / (c * (g - c) + 1.0);
     out.fresnel = 0.5 * A * A * (1.0 + B * B);
@@ -100,13 +102,7 @@ TexCoords TextureCoordinates(const Mat4& object_to_world, V3 bbox_min, V3 bbox_m
   if (bbox_max.x < bbox_min.x || bbox_max.y < bbox_min.y || bbox_max.z < bbox_min.z) throw std::invalid_argument("box max below min");
   TexCoords out;
   out.object = ToLocal(object_to_world, world_point);
-  const double lo[3] = {bbox_min.x, bbox_min.y, bbox_min.z}, hi[3] = {bbox_max.x, bbox_max.y, bbox_max.z}, o[3] = {out.object.x, out.object.y, out.object.z};
-  double g[3];
-  for (int i = 0; i < 3; ++i) {
-    const double size = hi[i] - lo[i];
-    g[i] = size > 0.0 ? (o[i] - lo[i]) / size : 0.0;
-  }
-  out.generated = {g[0], g[1], g[2]};
+  out.generated = {UnitCoordinate(out.object.x, bbox_min.x, bbox_max.x), UnitCoordinate(out.object.y, bbox_min.y, bbox_max.y), UnitCoordinate(out.object.z, bbox_min.z, bbox_max.z)};
   return out;
 }
 
@@ -117,12 +113,8 @@ V3 VectorCurves(const CurveXY& cx, const CurveXY& cy, const CurveXY& cz, V3 valu
   CheckCurve(cy);
   CheckCurve(cz);
   if (std::isnan(fac)) throw std::invalid_argument("fac must be a number");
-  const double f = fac < 0.0 ? 0.0 : (fac > 1.0 ? 1.0 : fac);
-  const double in[3] = {value.x, value.y, value.z};
-  const CurveXY* cv[3] = {&cx, &cy, &cz};
-  double out[3];
-  for (int i = 0; i < 3; ++i) out[i] = in[i] + f * (EvalCurve(*cv[i], in[i]) - in[i]);
-  return {out[0], out[1], out[2]};
+  const double f = std::min(std::max(fac, 0.0), 1.0);
+  return {Mix(value.x, EvalCurve(cx, value.x), f), Mix(value.y, EvalCurve(cy, value.y), f), Mix(value.z, EvalCurve(cz, value.z), f)};
 }
 
 }  // namespace dino8::kernel::shadernodes_more

@@ -277,7 +277,7 @@ def gen_g0125():
     for sgn in (1.0, -1.0):
         for ez in (0.0, 0.7):
             e = (0.9, sgn * PI / 2, ez)
-            x = trs((0, 0, 0), e, (2, 3, 5))
+            x = trs((1, 2, 3), e, (2, 3, 5))
             got = euler_py(x)
             back = mat(mm3(rot3((got[0], got[1], got[2])), [[1, 0, 0], [0, 1, 0], [0, 0, 1]]), (0, 0, 0))
             ref = mat(rot3(e), (0, 0, 0))
@@ -287,6 +287,8 @@ def gen_g0125():
     add_case("y = pi/2 - 2e-9 is not (cosine above 1e-9): z is reported", [trs((0, 0, 0), (0.9, PI / 2 - 2e-9, 0.4), (1, 1, 1))], group=2)
     add_case("y = -pi/2 + 5e-10 is gimbal-locked", [trs((0, 0, 0), (-0.8, -PI / 2 + 5e-10, 0.4), (1, 1, 1))], group=2)
     add_case("y = -pi/2 + 2e-9 is not", [trs((0, 0, 0), (-0.8, -PI / 2 + 2e-9, 0.4), (1, 1, 1))], group=2)
+    cos9 = mat([[1e-9, 0.0, 1.0], [0.0, 1.0, 0.0], [-1.0, 0.0, 1e-9]], (1, 2, 3))
+    add_case("a cosine of y of exactly 1e-9 is still gimbal-locked", [cos9], group=2)
     add_case("the identity", [IDENT], group=2)
     add_case("no instances", [], group=2)
     for k, s in enumerate([(0, 1, 1), (1, 0, 1), (1, 1, 0)]):
@@ -686,6 +688,8 @@ def gen_g0217():
     add_case("two faces that overlap in UV space: face 0 wins", m2, [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 5, 5, 6, 5, 5, 6], [(0.25, 0.25), (5.25, 5.25)])
     add_case("a face of zero UV area contains nothing and is skipped", m2, [0, 0, 1, 1, 2, 2, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], [(0.5, 0.5), (0.25, 0.25)], group=2)
     add_case("a collinear UV triangle holds no query even on its line", m1, [0, 0, 1, 1, 2, 2], [(1, 1), (0.5, 0.5)], group=2)
+    add_case("a general UV triangle with no zero difference: corners, inside and outside", m1, [1, 2, 4, 3, 2, 6], [(1, 2), (4, 3), (2, 6), (2.3, 3.7), (2.5, 3.5), (3, 4), (0, 0), (2.9, 3.9)])
+    add_case("a weight of exactly -1e-12 is still inside", m1, uv1, [(-1e-12, 0.5), (0.5, -1e-12)], group=2)
     add_case("barycentric slack: -5e-13 is inside, -2e-12 is outside", m1, uv1, [(-5e-13, 0.5), (-2e-12, 0.5), (0.5, -5e-13), (0.5, -2e-12), (0.5 + 3e-13, 0.5 + 3e-13), (0.5 + 2e-12, 0.5 + 2e-12)], group=2)
     add_case("no faces and a query", ([(0, 0, 0)], []), [], [(0.5, 0.5)], group=2)
     add_case("no queries", m1, uv1, [], group=2)
@@ -849,6 +853,8 @@ def gen_s0022():
     add_case("a general rotated and translated camera", trs((1, -2, 3), (0.4, -0.3, 1.1), (1, 1, 1)), (4, 5, -6))
     add_case("a scaled camera frame", trs((1, 2, 3), (0.2, 0.3, 0.4), (2, 3, 0.5)), (0, 0, 0))
     add_case("a mirrored camera frame", trs((0, 0, 0), (0, 0, 0), (-1, 1, 1)), (3, 4, -5))
+    add_case("a point closer than one unit: the vector is still a unit vector", IDENT, (0.1, 0.2, -0.3), group=2)
+    add_case("a point closer than one unit to a scaled camera", trs((0, 0, 0), (0, 0, 0), (4, 4, 4)), (0.5, 0.25, -0.125), group=2)
     add_case("a point at the camera: zero vector, zero depth, zero distance", trs((1, 2, 3), (0.3, 0.2, 0.1), (1, 1, 1)), (1, 2, 3), group=2)
     add_case("a point on the viewing plane has zero depth", IDENT, (3, 4, 0), group=2)
     for k, name in [(12, "x"), (13, "y"), (14, "z")]:
@@ -935,6 +941,7 @@ def gen_s0094():
     add_case("a factor of 0.25 with values outside the curves", (2.0, -5.0, 0.0), 0.25, group=2)
     add_case("single-point curves on every channel are constants", (0.1, 0.2, 0.3), 1.0, curves=(([0.0], [5.0]), ([1.0], [-5.0]), ([2.0], [0.0])), group=2)
     add_case("a steep segment", (0.001, 0.0, 0.0), 1.0, curves=(([0.0, 0.002], [0.0, 10.0]), CY, CZ), group=2)
+    add_case("the end values stay exact beside an infinite neighbour", (0.0, 1.0, 0.5), 1.0, curves=(([0.0, 1.0], [0.0, INF]), ([0.0, 1.0], [-INF, 5.0]), CZ), group=2)
     ok = curve_enc([0.0, 1.0])
     for k, bad in enumerate([curve_enc([]), curve_enc([0.0, 0.0]), curve_enc([1.0, 0.0]), curve_enc([0.0, 1.0, 0.5]), curve_enc([0.0, 1.0], [0.0]), curve_enc([0.0], [0.0, 1.0]), [0, 0]]):
         for ch, name in enumerate("abc"):
