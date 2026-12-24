@@ -35,8 +35,8 @@
   "ranges": "115-121,126-129,932,1203-1208,1210-1212,1214-1216,1218-1220,1222-1229,1231-1241,1261-1267,1269-1288,1291-1310,1467-1484",
   "justify": [
    "116, 119, 127, 131, 944, 1471: outside the claim, the wording of the refusal messages is not pinned (that the argument is refused is)",
-   "1271: equivalent, an empty unit text is refused later because no unit has an empty name; 1277: equivalent, s[size()] is NUL and the substring is clipped to the text; 1284 base 9 or 11: equivalent, valid exponents are 0 to 6 and every other digit string is refused in both bases; 1296: equivalent, the mutant negates every dimension vector, and only equality of two vectors and a zero test are read",
-   "1297 and 1302 logical: outside the claim, compound units that mix a temperature with another unit and temperatures with powers are in the remainder row D8-AUTOCAD-SPLITB-3804; 1302 off=1: numerically inert, the same offset is added and removed again (equal to rounding of the last bit); 1476 size < 0: equivalent, an unsigned size is never below 0 and the list case is covered by the second test"
+   "1277: equivalent, s[size()] is NUL and the substring is clipped to the text; 1284 base 9 or 11: equivalent, valid exponents are 0 to 6 and every other digit string is refused in both bases; 1296: equivalent, the mutant negates every dimension vector, and only equality of two vectors and a zero test are read",
+   "1297 and 1302 logical: outside the claim, compound units that mix a temperature with another unit and temperatures with powers (celsius^2 and the like) are named in the text of the remainder row D8-AUTOCAD-SPLITB-3804; 1302 off=1: numerically inert, the same offset is added and removed again (equal to rounding of the last bit); 1476 size < 0: equivalent, an unsigned size is never below 0 and the list case is covered by the second test"
   ]
  },
  "str_a": {
@@ -76,9 +76,10 @@
   "justify": []
  },
  "load": {
-  "ranges": "115-117,126-129,2512-2523,2526-2528",
+  "ranges": "115-117,126-129,2512-2528",
   "justify": [
-   "116, 119, 127, 131, 944, 1471: outside the claim, the wording of the refusal messages is not pinned (that the argument is refused is)"
+   "116, 119, 127, 131, 944, 1471: outside the claim, the wording of the refusal messages is not pinned (that the argument is refused is)",
+   "Lisp.cpp 2524-2525 (the run of the file when onfailure is given) is in the group; every mutant of it is killed by the c1b and c4b cases"
   ]
  }
 }
