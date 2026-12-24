@@ -1,5 +1,6 @@
 #include "dino8/kernel/objops_sq29.h"
 
+#include <algorithm>
 #include <cmath>
 #include <cstddef>
 #include <limits>
@@ -18,13 +19,17 @@ void CheckFinite(const std::vector<double>& v) {
     if (!std::isfinite(d)) Refuse("coordinate is not finite");
 }
 
-void CheckGraph(int count, const std::vector<ElementEdge>& edges, const ElementFlags& selected) {
+void CheckEdges(int count, const std::vector<ElementEdge>& edges) {
   if (count < 0) Refuse("negative element count");
-  CheckSize(selected.size(), static_cast<std::size_t>(count), "flag list size differs from the element count");
   for (const ElementEdge& e : edges) {
     if (e.first < 0 || e.first >= count || e.second < 0 || e.second >= count) Refuse("edge endpoint out of range");
     if (e.first == e.second) Refuse("edge joins an element to itself");
   }
+}
+
+void CheckGraph(int count, const std::vector<ElementEdge>& edges, const ElementFlags& selected) {
+  CheckEdges(count, edges);
+  CheckSize(selected.size(), static_cast<std::size_t>(count), "flag list size differs from the element count");
 }
 
 void CheckChains(int total, const std::vector<PointChain>& chains, const ElementFlags& selected) {
@@ -34,18 +39,18 @@ void CheckChains(int total, const std::vector<PointChain>& chains, const Element
   for (const PointChain& c : chains) {
     if (c.count < 1 || c.first < 0 || c.first + c.count > total) Refuse("chain outside the points");
     for (int i = c.first; i < c.first + c.count; ++i) {
-      if (used[i]) Refuse("two chains share a point");
-      used[i] = true;
+      if (used.at(i)) Refuse("two chains share a point");
+      used.at(i) = true;
     }
   }
 }
 
 ElementFlags Combine(const ElementFlags& selected, const ElementFlags& hit, PickMode mode) {
-  ElementFlags out(selected.size(), false);
-  for (std::size_t i = 0; i < out.size(); ++i) {
-    if (mode == PickMode::Set) out[i] = hit[i];
-    else if (mode == PickMode::Add) out[i] = selected[i] || hit[i];
-    else out[i] = selected[i] && !hit[i];
+  ElementFlags out;
+  for (std::size_t i = 0; i < selected.size(); ++i) {
+    if (mode == PickMode::Set) out.push_back(hit.at(i));
+    else if (mode == PickMode::Add) out.push_back(selected.at(i) || hit.at(i));
+    else out.push_back(selected.at(i) && !hit.at(i));
   }
   return out;
 }
@@ -68,13 +73,14 @@ std::uint64_t SplitMix(std::uint64_t& state) {
 }  // namespace
 
 ElementFlags SelectAllElements(const ElementFlags& selected, SelectAllMode mode) {
-  ElementFlags out(selected.size(), false);
   bool any = false;
   for (bool b : selected) any = any || b;
-  for (std::size_t i = 0; i < out.size(); ++i) {
-    if (mode == SelectAllMode::Toggle) out[i] = !any;
-    else if (mode == SelectAllMode::Select) out[i] = true;
-    else if (mode == SelectAllMode::Invert) out[i] = !selected[i];
+  ElementFlags out;
+  for (bool b : selected) {
+    if (mode == SelectAllMode::Toggle) out.push_back(!any);
+    else if (mode == SelectAllMode::Select) out.push_back(true);
+    else if (mode == SelectAllMode::Deselect) out.push_back(false);
+    else out.push_back(!b);
   }
   return out;
 }
@@ -83,8 +89,8 @@ ElementFlags SelectMoreElements(int count, const std::vector<ElementEdge>& edges
   CheckGraph(count, edges, selected);
   ElementFlags out = selected;
   for (const ElementEdge& e : edges) {
-    if (selected[e.first]) out[e.second] = true;
-    if (selected[e.second]) out[e.first] = true;
+    if (selected.at(e.first)) out.at(e.second) = true;
+    if (selected.at(e.second)) out.at(e.first) = true;
   }
   return out;
 }
@@ -93,19 +99,19 @@ ElementFlags SelectLessElements(int count, const std::vector<ElementEdge>& edges
   CheckGraph(count, edges, selected);
   ElementFlags out = selected;
   for (const ElementEdge& e : edges) {
-    if (!selected[e.first]) out[e.second] = false;
-    if (!selected[e.second]) out[e.first] = false;
+    if (!selected.at(e.first)) out.at(e.second) = false;
+    if (!selected.at(e.second)) out.at(e.first) = false;
   }
   return out;
 }
 
 ElementFlags SelectRandomElements(const ElementFlags& selected, double ratio, std::uint64_t seed, bool deselect) {
   if (!(ratio >= 0.0 && ratio <= 1.0)) Refuse("ratio outside [0, 1]");
-  ElementFlags out = selected;
+  ElementFlags out;
   std::uint64_t state = seed;
-  for (std::size_t i = 0; i < out.size(); ++i) {
+  for (bool was : selected) {
     const double u = static_cast<double>(SplitMix(state) >> 11) * (1.0 / 9007199254740992.0);
-    if (u < ratio) out[i] = !deselect;
+    out.push_back(u < ratio ? !deselect : was);
   }
   return out;
 }
@@ -114,45 +120,40 @@ ElementFlags SelectSimilarElements(const std::vector<double>& values, const Elem
   CheckSize(values.size(), selected.size(), "value list size differs from the flag list");
   CheckFinite(values);
   if (!std::isfinite(threshold) || threshold < 0.0) Refuse("threshold is negative or not finite");
+  std::vector<double> chosen;
+  for (std::size_t i = 0; i < values.size(); ++i)
+    if (selected.at(i)) chosen.push_back(values.at(i));
   ElementFlags out = selected;
-  bool any = false;
-  double lo = 0.0, hi = 0.0;
+  if (chosen.empty()) return out;
+  const double lo = *std::min_element(chosen.begin(), chosen.end());
+  const double hi = *std::max_element(chosen.begin(), chosen.end());
   for (std::size_t i = 0; i < values.size(); ++i) {
-    if (!selected[i]) continue;
-    if (!any || values[i] < lo) lo = values[i];
-    if (!any || values[i] > hi) hi = values[i];
-    any = true;
-  }
-  if (!any) return out;
-  for (std::size_t i = 0; i < values.size(); ++i) {
+    bool similar = false;
     if (compare == SimilarCompare::Greater) {
-      if (values[i] >= lo) out[i] = true;
+      similar = values.at(i) >= lo;
     } else if (compare == SimilarCompare::Less) {
-      if (values[i] <= hi) out[i] = true;
+      similar = values.at(i) <= hi;
     } else {
-      for (std::size_t j = 0; j < values.size(); ++j)
-        if (selected[j] && std::fabs(values[i] - values[j]) <= threshold) out[i] = true;
+      for (double c : chosen) similar = similar || std::fabs(values.at(i) - c) <= threshold;
     }
+    if (similar) out.at(i) = true;
   }
   return out;
 }
 
 std::vector<int> MirrorPartners(const std::vector<std::string>& names) {
   static const char* const kSuffix[8] = {".L", ".R", ".l", ".r", "_L", "_R", "_l", "_r"};
-  std::vector<int> out(names.size(), -1);
-  for (std::size_t i = 0; i < names.size(); ++i) {
-    const std::string& n = names[i];
-    if (n.size() < 2) continue;
-    const std::string tail = n.substr(n.size() - 2);
+  std::vector<int> out;
+  for (const std::string& n : names) {
+    int partner = -1;
+    const std::string tail = n.size() >= 2 ? n.substr(n.size() - 2) : std::string();
     for (int k = 0; k < 8; ++k) {
       if (tail != kSuffix[k]) continue;
       const std::string flipped = n.substr(0, n.size() - 2) + kSuffix[k ^ 1];
-      for (std::size_t j = 0; j < names.size(); ++j)
-        if (names[j] == flipped) {
-          out[i] = static_cast<int>(j);
-          break;
-        }
+      for (std::size_t j = 0; j < names.size() && partner < 0; ++j)
+        if (names.at(j) == flipped) partner = static_cast<int>(j);
     }
+    out.push_back(partner);
   }
   return out;
 }
@@ -163,7 +164,7 @@ ElementFlags SelectMirrorElements(const std::vector<int>& partners, const Elemen
     if (p < -1 || p >= static_cast<int>(partners.size())) Refuse("partner out of range");
   ElementFlags out = extend ? selected : ElementFlags(selected.size(), false);
   for (std::size_t i = 0; i < selected.size(); ++i)
-    if (selected[i] && partners[i] >= 0) out[partners[i]] = true;
+    if (selected.at(i) && partners.at(i) >= 0) out.at(partners.at(i)) = true;
   return out;
 }
 
@@ -171,25 +172,28 @@ namespace {
 void CheckVisibility(const ElementFlags& hidden, const ElementFlags& selected) {
   CheckSize(hidden.size(), selected.size(), "hidden and selected lists differ in size");
   for (std::size_t i = 0; i < hidden.size(); ++i)
-    if (hidden[i] && selected[i]) Refuse("an element is both hidden and selected");
+    if (hidden.at(i) && selected.at(i)) Refuse("an element is both hidden and selected");
 }
 }  // namespace
 
 VisibilityState HideElements(const ElementFlags& hidden, const ElementFlags& selected, bool unselected) {
   CheckVisibility(hidden, selected);
-  VisibilityState out{hidden, selected};
+  VisibilityState out;
   for (std::size_t i = 0; i < hidden.size(); ++i) {
-    if (selected[i] != unselected) out.hidden[i] = true;
-    if (out.hidden[i]) out.selected[i] = false;
+    const bool now_hidden = hidden.at(i) || selected.at(i) != unselected;
+    out.hidden.push_back(now_hidden);
+    out.selected.push_back(selected.at(i) && !now_hidden);
   }
   return out;
 }
 
 VisibilityState RevealElements(const ElementFlags& hidden, const ElementFlags& selected, bool select) {
   CheckVisibility(hidden, selected);
-  VisibilityState out{ElementFlags(hidden.size(), false), selected};
-  for (std::size_t i = 0; i < hidden.size(); ++i)
-    if (select && hidden[i]) out.selected[i] = true;
+  VisibilityState out;
+  for (std::size_t i = 0; i < hidden.size(); ++i) {
+    out.hidden.push_back(false);
+    out.selected.push_back(selected.at(i) || (select && hidden.at(i)));
+  }
   return out;
 }
 
@@ -198,13 +202,13 @@ ElementFlags SelectChainNeighbours(int total, const std::vector<PointChain>& cha
   ElementFlags out = selected;
   for (const PointChain& c : chains) {
     for (int k = 0; k < c.count; ++k) {
-      if (!selected[c.first + k]) continue;
+      if (!selected.at(c.first + k)) continue;
       int to = k + (next ? 1 : -1);
       if (to < 0 || to >= c.count) {
         if (!c.cyclic) continue;
         to = (to + c.count) % c.count;
       }
-      out[c.first + to] = true;
+      out.at(c.first + to) = true;
     }
   }
   return out;
@@ -215,7 +219,7 @@ ElementFlags ToggleChainEnds(int total, const std::vector<PointChain>& chains, c
   ElementFlags out = selected;
   for (const PointChain& c : chains) {
     const int at = last ? c.first + c.count - 1 : c.first;
-    out[at] = !out[at];
+    out.at(at) = !out.at(at);
   }
   return out;
 }
@@ -223,13 +227,12 @@ ElementFlags ToggleChainEnds(int total, const std::vector<PointChain>& chains, c
 ElementFlags CheckerDeselectElements(const ElementFlags& selected, int skip, int nth, int offset) {
   if (skip < 1 || nth < 1) Refuse("skip and nth must be at least 1");
   const long long period = static_cast<long long>(skip) + nth;
-  ElementFlags out = selected;
+  ElementFlags out;
   long long rank = 0;
-  for (std::size_t i = 0; i < out.size(); ++i) {
-    if (!selected[i]) continue;
+  for (bool was : selected) {
     const long long phase = ((rank + offset) % period + period) % period;
-    out[i] = phase < nth;
-    ++rank;
+    out.push_back(was && phase < nth);
+    if (was) ++rank;
   }
   return out;
 }
@@ -238,30 +241,34 @@ ElementFlags SelectHierarchyElements(const std::vector<int>& parents, const Elem
   const int n = static_cast<int>(parents.size());
   CheckSize(selected.size(), parents.size(), "flag list size differs from the parent list");
   for (int i = 0; i < n; ++i) {
-    if (parents[i] < -1 || parents[i] >= n) Refuse("parent out of range");
-    if (parents[i] == i) Refuse("element is its own parent");
+    if (parents.at(i) < -1 || parents.at(i) >= n) Refuse("parent out of range");
+    if (parents.at(i) == i) Refuse("element is its own parent");
   }
-  for (int i = 0; i < n; ++i) {
-    int at = i, steps = 0;
-    while (at >= 0 && steps <= n) {
-      at = parents[at];
-      ++steps;
+  // Every element must reach a root: roots are resolved first, then each element whose parent is resolved, until nothing changes.
+  ElementFlags resolved(parents.size(), false);
+  for (bool changed = true; changed;) {
+    changed = false;
+    for (int i = 0; i < n; ++i) {
+      if (resolved.at(i) || (parents.at(i) >= 0 && !resolved.at(parents.at(i)))) continue;
+      resolved.at(i) = true;
+      changed = true;
     }
-    if (at >= 0) Refuse("parent list has a cycle");
   }
+  for (bool r : resolved)
+    if (!r) Refuse("parent list has a cycle");
   ElementFlags found(parents.size(), false);
-  bool any = false;
   for (int i = 0; i < n; ++i) {
     if (towards_children) {
-      if (parents[i] >= 0 && selected[parents[i]]) found[i] = true;
-    } else if (selected[i] && parents[i] >= 0) {
-      found[parents[i]] = true;
+      if (parents.at(i) >= 0 && selected.at(parents.at(i))) found.at(i) = true;
+    } else if (selected.at(i) && parents.at(i) >= 0) {
+      found.at(parents.at(i)) = true;
     }
   }
+  bool any = false;
   for (bool b : found) any = any || b;
   if (!any) return selected;
   if (extend)
-    for (int i = 0; i < n; ++i) found[i] = found[i] || selected[i];
+    for (int i = 0; i < n; ++i) found.at(i) = found.at(i) || selected.at(i);
   return found;
 }
 
@@ -269,10 +276,10 @@ ElementFlags BoxSelectPoints(const std::vector<double>& x, const std::vector<dou
                              double y1, PickMode mode) {
   CheckPoints(x, y, selected);
   if (!std::isfinite(x0) || !std::isfinite(y0) || !std::isfinite(x1) || !std::isfinite(y1)) Refuse("corner is not finite");
-  const double lx = x0 < x1 ? x0 : x1, hx = x0 < x1 ? x1 : x0;
-  const double ly = y0 < y1 ? y0 : y1, hy = y0 < y1 ? y1 : y0;
-  ElementFlags hit(x.size(), false);
-  for (std::size_t i = 0; i < x.size(); ++i) hit[i] = x[i] >= lx && x[i] <= hx && y[i] >= ly && y[i] <= hy;
+  const double lx = std::min(x0, x1), hx = std::max(x0, x1);
+  const double ly = std::min(y0, y1), hy = std::max(y0, y1);
+  ElementFlags hit;
+  for (std::size_t i = 0; i < x.size(); ++i) hit.push_back(x.at(i) >= lx && x.at(i) <= hx && y.at(i) >= ly && y.at(i) <= hy);
   return Combine(selected, hit, mode);
 }
 
@@ -280,10 +287,10 @@ ElementFlags CircleSelectPoints(const std::vector<double>& x, const std::vector<
                                 double radius, PickMode mode) {
   CheckPoints(x, y, selected);
   if (!std::isfinite(cx) || !std::isfinite(cy) || !std::isfinite(radius) || radius < 0.0) Refuse("centre or radius is not valid");
-  ElementFlags hit(x.size(), false);
+  ElementFlags hit;
   for (std::size_t i = 0; i < x.size(); ++i) {
-    const double dx = x[i] - cx, dy = y[i] - cy;
-    hit[i] = dx * dx + dy * dy <= radius * radius;
+    const double dx = x.at(i) - cx, dy = y.at(i) - cy;
+    hit.push_back(dx * dx + dy * dy <= radius * radius);
   }
   return Combine(selected, hit, mode);
 }
@@ -296,15 +303,15 @@ ElementFlags LassoSelectPoints(const std::vector<double>& x, const std::vector<d
   CheckFinite(poly_x);
   CheckFinite(poly_y);
   const std::size_t m = poly_x.size();
-  ElementFlags hit(x.size(), false);
+  ElementFlags hit;
   for (std::size_t i = 0; i < x.size(); ++i) {
     bool inside = false;
     for (std::size_t a = 0, b = m - 1; a < m; b = a++) {
-      if ((poly_y[a] > y[i]) == (poly_y[b] > y[i])) continue;
-      const double cross_x = poly_x[a] + (y[i] - poly_y[a]) * (poly_x[b] - poly_x[a]) / (poly_y[b] - poly_y[a]);
-      if (x[i] < cross_x) inside = !inside;
+      if ((poly_y.at(a) > y.at(i)) == (poly_y.at(b) > y.at(i))) continue;
+      const double cross_x = poly_x.at(a) + (y.at(i) - poly_y.at(a)) * (poly_x.at(b) - poly_x.at(a)) / (poly_y.at(b) - poly_y.at(a));
+      if (x.at(i) < cross_x) inside = !inside;
     }
-    hit[i] = inside;
+    hit.push_back(inside);
   }
   return Combine(selected, hit, mode);
 }
@@ -314,17 +321,17 @@ ElementFlags SelectFacesByWinding(const std::vector<double>& u, const std::vecto
   CheckSize(u.size(), v.size(), "u and v differ in size");
   CheckFinite(u);
   CheckFinite(v);
-  ElementFlags out(faces.size(), false);
-  for (std::size_t f = 0; f < faces.size(); ++f) {
-    const std::vector<int>& loop = faces[f];
+  ElementFlags out;
+  for (const std::vector<int>& loop : faces) {
     if (loop.size() < 3) Refuse("face needs three corners");
+    for (int idx : loop)
+      if (idx < 0 || idx >= static_cast<int>(u.size())) Refuse("face index out of range");
     double twice_area = 0.0;
     for (std::size_t k = 0; k < loop.size(); ++k) {
-      const int a = loop[k], b = loop[(k + 1) % loop.size()];
-      if (a < 0 || b < 0 || a >= static_cast<int>(u.size()) || b >= static_cast<int>(u.size())) Refuse("face index out of range");
-      twice_area += u[a] * v[b] - u[b] * v[a];
+      const int a = loop.at(k), b = loop.at((k + 1) % loop.size());
+      twice_area += u.at(a) * v.at(b) - u.at(b) * v.at(a);
     }
-    out[f] = counter_clockwise ? twice_area > 0.0 : twice_area < 0.0;
+    out.push_back(counter_clockwise ? twice_area > 0.0 : twice_area < 0.0);
   }
   return out;
 }
@@ -333,8 +340,8 @@ ElementFlags SelectTilePoints(const std::vector<double>& u, const std::vector<do
   CheckSize(u.size(), v.size(), "u and v differ in size");
   CheckFinite(u);
   CheckFinite(v);
-  ElementFlags out(u.size(), false);
-  for (std::size_t i = 0; i < u.size(); ++i) out[i] = std::floor(u[i]) == tile_u && std::floor(v[i]) == tile_v;
+  ElementFlags out;
+  for (std::size_t i = 0; i < u.size(); ++i) out.push_back(std::floor(u.at(i)) == tile_u && std::floor(v.at(i)) == tile_v);
   return out;
 }
 
@@ -349,40 +356,44 @@ ElementFlags SelectSplitCorners(const std::vector<int>& vertex_ids, const std::v
   ElementFlags out(vertex_ids.size(), false);
   for (std::size_t i = 0; i < out.size(); ++i)
     for (std::size_t j = 0; j < out.size(); ++j)
-      if (vertex_ids[i] == vertex_ids[j] && (std::fabs(u[i] - u[j]) > eps || std::fabs(v[i] - v[j]) > eps)) out[i] = true;
+      if (vertex_ids.at(i) == vertex_ids.at(j) && (std::fabs(u.at(i) - u.at(j)) > eps || std::fabs(v.at(i) - v.at(j)) > eps)) out.at(i) = true;
   return out;
 }
 
 std::vector<int> ShortestPathElements(int count, const std::vector<ElementEdge>& edges, const std::vector<double>& costs, int from, int to) {
-  CheckGraph(count, edges, ElementFlags(static_cast<std::size_t>(count < 0 ? 0 : count), false));
+  CheckEdges(count, edges);
   CheckSize(costs.size(), edges.size(), "cost count differs from the edge count");
   for (double c : costs)
     if (!std::isfinite(c) || c < 0.0) Refuse("cost is negative or not finite");
   if (from < 0 || from >= count || to < 0 || to >= count) Refuse("endpoint out of range");
   const double inf = std::numeric_limits<double>::infinity();
   std::vector<double> dist(count, inf);
-  std::vector<int> prev(count, -1);
+  std::vector<int> prev(count, from);
   ElementFlags done(count, false);
-  dist[from] = 0.0;
-  for (int round = 0; round < count; ++round) {
-    int at = -1;
+  dist.at(from) = 0.0;
+  for (;;) {
+    int at = count;  // the unfinished element with the smallest distance, the lowest index winning a tie
     for (int i = 0; i < count; ++i)
-      if (!done[i] && dist[i] < inf && (at < 0 || dist[i] < dist[at])) at = i;
-    if (at < 0) break;
-    done[at] = true;
+      if (!done.at(i) && (at == count || dist.at(i) < dist.at(at))) at = i;
+    if (at == count || dist.at(at) == inf) break;
+    done.at(at) = true;
     for (std::size_t e = 0; e < edges.size(); ++e) {
-      int other = -1;
-      if (edges[e].first == at) other = edges[e].second;
-      else if (edges[e].second == at) other = edges[e].first;
-      if (other >= 0 && dist[at] + costs[e] < dist[other]) {
-        dist[other] = dist[at] + costs[e];
-        prev[other] = at;
+      int other = count;
+      if (edges.at(e).first == at) other = edges.at(e).second;
+      else if (edges.at(e).second == at) other = edges.at(e).first;
+      if (other != count && dist.at(at) + costs.at(e) < dist.at(other)) {
+        dist.at(other) = dist.at(at) + costs.at(e);
+        prev.at(other) = at;
       }
     }
   }
   std::vector<int> path;
-  if (dist[to] == inf) return path;
-  for (int at = to; at >= 0; at = prev[at]) path.insert(path.begin(), at);
+  if (dist.at(to) < inf) {
+    for (int at = to;; at = prev.at(at)) {
+      path.insert(path.begin(), at);
+      if (at == from) break;
+    }
+  }
   return path;
 }
 

@@ -236,12 +236,13 @@ def o_path(n, edges, costs, a, b):
                 if D[i][k] + D[k][j] < D[i][j]: D[i][j] = D[i][k] + D[k][j]
     if D[a][b] == INF: return []
     # walk from a: the next vertex is a neighbour w with cost(a,w) + D[w][b] == D[a][b]; the case must have exactly one such path
-    def walk(u):
-        if u == b: return [b]
-        nxt = [w for (p, q), c in zip(edges, costs) for (x, w) in ((p, q), (q, p)) if x == u and c + D[w][b] == D[u][b] and c > 0]
-        assert len(set(nxt)) == 1 and len(nxt) == 1, "path not unique"
-        return [u] + walk(nxt[0])
-    return walk(a)
+    path = [a]
+    while path[-1] != b:
+        u = path[-1]
+        nxt = [w for (p, q), c in zip(edges, costs) for (x, w) in ((p, q), (q, p)) if x == u and w not in path and c + D[w][b] == D[u][b]]
+        assert len(nxt) == 1, "path not unique"
+        path.append(nxt[0])
+    return path
 
 # ------------------------------------------------------------------ row specs
 ROWS = []
@@ -282,6 +283,7 @@ def graph_cases(rid, fnname, fn, kind, n, edges, extra_graphs=()):
     case(rid, "first endpoint equal to the count", 1, 2, a=[0] * n0, b=flat(e0) + [n0, 0], c=[n0], throws=1)
     case(rid, "edge from an element to itself", 1, 2, a=[0] * n0, b=flat(e0) + [1, 1], c=[n0], throws=1)
     case(rid, "negative count", 1, 2, a=[], b=[], c=[-1], throws=1)
+    case(rid, "no elements is accepted", 1, 1, a=[], b=[], c=[0], exp=[])
 
 def fix_ops(rid, op):  # more = op 1, less = op 2 (the builder above used the function name to choose)
     for k in CASES[rid]: k["op"] = op
@@ -438,10 +440,12 @@ MIR_CL = [{"id": "c1", "text": "a name ending in .L .R .l .r _L _R _l or _r has 
 def mirror_row(rid, kind, what, rest, split):
     row(rid, "MirrorPartners", "extra::FamObjOps%sSelectMirror" % kind,
         "Select Mirror on %s paired by name (kernel MirrorPartners and SelectMirrorElements): a name ending in .L .R .l .r _L _R _l or _r pairs with the first element whose name has the opposite suffix and is otherwise equal; the selection becomes the partners of the selected elements (partner -1 ignored), keeping the old selection only with extend; a partner list of the wrong size or outside the elements is refused with an invalid-argument error." % what,
-        MIR_CL, "%d table cases on two name lists of " + what + " (partners, every single selection, none, all, every other, replace and extend) and five checks of the refusals", rest, "partner and flag lists exact", split, "MirrorPartners")
-add_mirror("D8-BLENDER-OBJECT-0171", "objects", [("scene A", NAMES_A), ("scene B", NAMES_B)])
+        MIR_CL, "%d table cases on four name lists of " + what + " (partners, every single selection, none, all, every other, replace and extend) and five checks of the refusals", rest, "partner and flag lists exact", split, "MirrorPartners")
+NAMES_C = ["a.L", "a.R", "a.R", "b_l", "b_r", "c"]
+NAMES_D = ["x.R", "x.L", "_l", "_r"]
+add_mirror("D8-BLENDER-OBJECT-0171", "objects", [("scene A", NAMES_A), ("scene B", NAMES_B), ("scene C", NAMES_C), ("scene D", NAMES_D)])
 mirror_row("D8-BLENDER-OBJECT-0171", "Object", "scene objects", "the reference operator's pairing by position across the mirror plane and by its own naming flip rules, the active object and the viewport result", 4512)
-add_mirror("D8-BLENDER-ARMATURE-0041", "bones", [("rig A", NAMES_A), ("rig B", NAMES_B)])
+add_mirror("D8-BLENDER-ARMATURE-0041", "bones", [("rig A", NAMES_A), ("rig B", NAMES_B), ("rig C", NAMES_C), ("rig D", NAMES_D)])
 mirror_row("D8-BLENDER-ARMATURE-0041", "Armature", "bones", "the reference operator's pairing by position in the armature's local mirror axis and by its own naming flip rules, its handling of active bones and the viewport result", 4513)
 
 # hide / reveal: OBJECT-0065 hide, OBJECT-0064 show hidden, CURVE-0013 hide, CURVE-0024 reveal
@@ -505,6 +509,7 @@ def add_chain_refusals(rid, op, tail, g):
     case(rid, "two chains that overlap", op, g, a=[0] * 8, b=[0, 3, 0, 2, 3, 1], c=[8] + tail, throws=1)
     case(rid, "chain ending exactly at the points is accepted", op, 1, a=[0] * 8, b=[4, 4, 0], c=[8] + tail, exp=(o_chain_nb if op == 9 else o_toggle_ends)(8, [(4, 4, 0)], [0] * 8, tail[0]))
     case(rid, "negative total", op, g, a=[], b=[], c=[-1] + tail, throws=1)
+    case(rid, "no points and no chains is accepted", op, 1, a=[], b=[], c=[0] + tail, exp=[])
 NB_CL = [{"id": "c1", "text": "the successor (Next) or predecessor (Previous) of every selected point joins the selection, wrapping from the last point to the first only in a cyclic chain, never beyond the ends of an open chain or into another chain, and the old selection stays (all single points, none, all, every third on two layouts including chains of one point)"},
          {"id": "c2", "text": "a flag list of the wrong size, a chain of count below 1, a chain starting below 0 or ending beyond the points, two overlapping chains and a negative total are refused with an invalid-argument error"}]
 END_CL = [{"id": "c1", "text": "the first (or last) point of every chain has its flag flipped and every other flag is unchanged, a chain of one point flipping once (all single points, none, all, every third on two layouts)"},
@@ -548,7 +553,7 @@ row(rid, "CheckerDeselectElements", "extra::FamObjOpsCurveCheckerDeselect",
 
 # hierarchy: ARMATURE-0037
 rid = "D8-BLENDER-ARMATURE-0037"
-for pn, par in (("rig", [-1, 0, 1, 1, 3, -1, 5]), ("chain", [-1, 0, 1, 2, 3]), ("star", [-1, 0, 0, 0, 0, 0])):
+for pn, par in (("rig", [-1, 0, 1, 1, 3, -1, 5]), ("chain", [-1, 0, 1, 2, 3]), ("star", [-1, 0, 0, 0, 0, 0]), ("reversed", [3, 0, 0, -1, 2])):
     n = len(par)
     sels = [[0] * n, [1] * n] + [[1 if i == k else 0 for i in range(n)] for k in range(n)] + [[1 if i in (1, n - 1) else 0 for i in range(n)]]
     for sel in sels:
@@ -565,7 +570,7 @@ row(rid, "SelectHierarchyElements", "extra::FamObjOpsArmatureSelectHierarchy",
     "Select Hierarchy on bones with a parent list (kernel SelectHierarchyElements): towards the parents the selection becomes the parents of the selected bones, towards the children the bones whose parent is selected, adding to the old selection only with extend, and the selection stays as it was when nothing is found; a list of the wrong size, a parent outside the bones, a bone that is its own parent and a cycle are refused with an invalid-argument error.",
     [{"id": "c1", "text": "towards the parents or the children the found bones replace the selection or, with extend, join it; when nothing is found the selection stays as it was (every single bone, none, all and one more pattern on a rig, a chain and a star, in both directions and both extend settings)"},
      {"id": "c2", "text": "a list of the wrong size, a parent at the count or below -1, a bone that is its own parent and a parent cycle (also one that does not contain bone 0) are refused with an invalid-argument error"}],
-    "%d table cases on three bone hierarchies (a rig with two roots, a chain of 5 and a star of 6) in both directions and both extend settings, and six refusals", "the reference operator's active bone, its handling of connected bones and of hidden bones, and the viewport result", "flag lists exact", 4523, "SelectHierarchyElements")
+    "%d table cases on four bone hierarchies (a rig with two roots, a chain of 5, a star of 6 and one whose first bone has a parent) in both directions and both extend settings, and six refusals", "the reference operator's active bone, its handling of connected bones and of hidden bones, and the viewport result", "flag lists exact", 4523, "SelectHierarchyElements")
 
 # UV point picks: box 0031, circle 0033, lasso 0035
 GRID = [(float(i) / 2.0, float(j) / 2.0) for i in range(-2, 5) for j in range(-1, 4)]
@@ -583,6 +588,8 @@ def add_box(rid):
     case(rid, "x and y differ in size", 13, 2, a=[0, 0], d=[0.0, 1.0], e=[0.0], b=[0], x=0.0, y=0.0, z=1.0, w=1.0, throws=1)
     case(rid, "flag list differs in size", 13, 2, a=[0], d=[0.0, 1.0], e=[0.0, 1.0], b=[0], x=0.0, y=0.0, z=1.0, w=1.0, throws=1)
     case(rid, "point not a number", 13, 2, a=[0], d=[float("nan")], e=[0.0], b=[0], x=0.0, y=0.0, z=1.0, w=1.0, throws=1)
+    case(rid, "point y not a number", 13, 2, a=[0], d=[0.0], e=[float("nan")], b=[0], x=0.0, y=0.0, z=1.0, w=1.0, throws=1)
+    case(rid, "point x infinite", 13, 2, a=[0], d=[float("inf")], e=[0.0], b=[0], x=0.0, y=0.0, z=1.0, w=1.0, throws=1)
 def add_circle(rid):
     pts = [(3.0, 4.0), (0.0, 0.0), (5.0, 0.0), (0.0, -5.0), (3.0, 4.000000001), (3.0, 3.999999999), (-3.0, -4.0), (5.0, 0.000001), (4.0, 3.0), (2.5, 2.5), (10.0, 10.0)]
     xs, ys = [p[0] for p in pts], [p[1] for p in pts]
@@ -598,6 +605,8 @@ def add_circle(rid):
     case(rid, "radius infinite", 14, 2, a=[0], d=[0.0], e=[0.0], b=[0], x=0.0, y=0.0, z=float("inf"), throws=1)
     case(rid, "x and y differ in size", 14, 2, a=[0, 0], d=[0.0, 1.0], e=[0.0], b=[0], x=0.0, y=0.0, z=1.0, throws=1)
     case(rid, "flag list differs in size", 14, 2, a=[0], d=[0.0, 1.0], e=[0.0, 1.0], b=[0], x=0.0, y=0.0, z=1.0, throws=1)
+    case(rid, "point y infinite", 14, 2, a=[0], d=[0.0], e=[float("inf")], b=[0], x=0.0, y=0.0, z=1.0, throws=1)
+    case(rid, "point x not a number", 14, 2, a=[0], d=[float("nan")], e=[0.0], b=[0], x=0.0, y=0.0, z=1.0, throws=1)
 def add_lasso(rid):
     shapes = {"triangle": ([0.0, 4.0, 0.0], [0.0, 0.0, 4.0]),
               "L shape": ([0.0, 4.0, 4.0, 2.0, 2.0, 0.0], [0.0, 0.0, 2.0, 2.0, 4.0, 4.0]),
@@ -636,6 +645,8 @@ def add_lasso(rid):
     case(rid, "polygon point not a number", 15, 2, a=[0], d=[0.0], e=[0.0], f=[0.0, 1.0, float("nan")], g=[0.0, 1.0, 2.0], b=[0], throws=1)
     case(rid, "polygon y not a number", 15, 2, a=[0], d=[0.0], e=[0.0], f=[0.0, 1.0, 2.0], g=[0.0, 1.0, float("nan")], b=[0], throws=1)
     case(rid, "probe not a number", 15, 2, a=[0], d=[float("nan")], e=[0.0], f=[0.0, 1.0, 2.0], g=[0.0, 1.0, 0.0], b=[0], throws=1)
+    case(rid, "probe y not a number", 15, 2, a=[0], d=[0.0], e=[float("nan")], f=[0.0, 1.0, 2.0], g=[0.0, 1.0, 0.0], b=[0], throws=1)
+    case(rid, "probe x and y differ in size", 15, 2, a=[0], d=[0.0], e=[0.0, 1.0], f=[0.0, 1.0, 2.0], g=[0.0, 1.0, 0.0], b=[0], throws=1)
     case(rid, "probe flag list differs", 15, 2, a=[0, 0], d=[0.0], e=[0.0], f=[0.0, 1.0, 2.0], g=[0.0, 1.0, 0.0], b=[0], throws=1)
 PICK_REST = "the reference operator's own handling of selection mode (vertex, edge, face), of sticky selection, of pixel versus UV units and of hidden faces, and the viewport result"
 add_box("D8-BLENDER-UV-0031")
@@ -670,6 +681,8 @@ case(rid, "face of two corners", 16, 2, d=U, e=V, faces=[[0, 1]], c=[1], throws=
 case(rid, "face index equal to the point count", 16, 2, d=[0.0, 1.0, 1.0], e=[0.0, 0.0, 1.0], faces=[[0, 1, 3]], c=[1], throws=1)
 case(rid, "negative face index", 16, 2, d=[0.0, 1.0, 1.0], e=[0.0, 0.0, 1.0], faces=[[0, 1, -1]], c=[1], throws=1)
 case(rid, "first corner out of range", 16, 2, d=[0.0, 1.0, 1.0], e=[0.0, 0.0, 1.0], faces=[[5, 1, 2]], c=[1], throws=1)
+case(rid, "first corner equal to the point count", 16, 2, d=[0.0, 1.0, 1.0], e=[0.0, 0.0, 1.0], faces=[[3, 1, 2]], c=[1], throws=1)
+case(rid, "last corner equal to the point count", 16, 2, d=[0.0, 1.0, 1.0], e=[0.0, 0.0, 1.0], faces=[[0, 1, 3]], c=[1], throws=1)
 case(rid, "u and v differ in size", 16, 2, d=[0.0, 1.0, 1.0], e=[0.0, 0.0], faces=[[0, 1, 2]], c=[1], throws=1)
 case(rid, "coordinate not a number", 16, 2, d=[0.0, 1.0, float("nan")], e=[0.0, 0.0, 1.0], faces=[[0, 1, 2]], c=[1], throws=1)
 case(rid, "v infinite", 16, 2, d=[0.0, 1.0, 1.0], e=[0.0, 0.0, float("inf")], faces=[[0, 1, 2]], c=[1], throws=1)
@@ -735,6 +748,10 @@ WE = [(0, 1), (1, 2), (0, 2), (2, 3), (3, 4), (1, 4), (4, 5), (5, 6), (3, 6)]
 WC = [1.0, 1.0, 3.0, 2.0, 1.0, 5.0, 1.0, 0.5, 4.0]
 for a_, b_ in ((0, 2), (0, 4), (0, 6), (6, 0), (2, 6), (1, 3), (5, 5), (4, 2)):
     case(rid, "weighted %d to %d" % (a_, b_), 19, 1, b=flat(WE), d=WC, c=[8, a_, b_], exp=o_path(8, WE, WC, a_, b_))
+ZE = [(0, 1), (1, 2), (0, 2)]
+for a_, b_, cost in ((0, 2, [0.0, 1.0, 5.0]), (2, 0, [0.0, 1.0, 5.0]), (0, 2, [1e-17, 1e-17, 3e-17]), (2, 0, [1e-17, 1e-17, 3e-17])):
+    case(rid, "zero or tiny costs %s from %d to %d" % (cost, a_, b_), 19, 1, b=flat(ZE), d=cost, c=[3, a_, b_], exp=o_path(3, ZE, cost, a_, b_))
+case(rid, "no elements", 19, 3, b=[], d=[], c=[0, 0, 0], throws=1)
 case(rid, "two islands, no path", 19, 2, b=[0, 1, 2, 3], d=[1.0, 1.0], c=[4, 0, 3], exp=[])
 case(rid, "isolated element to itself", 19, 2, b=[0, 1], d=[1.0], c=[3, 2, 2], exp=[2])
 case(rid, "no edges, two elements", 19, 2, b=[], d=[], c=[2, 0, 1], exp=[])
@@ -755,7 +772,7 @@ row(rid, "ShortestPathElements", "extra::FamObjOpsMeshShortestPath",
     [{"id": "c1", "text": "the returned vertex list equals the unique cheapest path found by an all-pairs search (a wireframe cube with 12 distinct edge costs and an 8-vertex graph with a cheaper long way round), including equal ends"},
      {"id": "c2", "text": "an unreachable end gives an empty list and a lone element is its own path"},
      {"id": "c3", "text": "a cost count that differs from the edge count, a negative or non-finite cost, an endpoint or edge vertex out of range, a self edge and a negative count are refused with an invalid-argument error"}],
-    "%d table cases: unique shortest paths on a wireframe cube and on a weighted graph, three unreachable or trivial cases and thirteen refusals", "the reference operator's tie-breaking between equal paths, its edge-length metric versus topological steps, face and seam options, and the viewport result", "vertex lists exact", 4530, "ShortestPathElements")
+    "%d table cases: unique shortest paths on a wireframe cube and on a weighted graph, three unreachable or trivial cases, four zero-cost and tiny-cost cases and fourteen refusals", "the reference operator's tie-breaking between equal paths, its edge-length metric versus topological steps, face and seam options, and the viewport result", "vertex lists exact", 4530, "ShortestPathElements")
 
 # ------------------------------------------------------------------ emit
 def main():
