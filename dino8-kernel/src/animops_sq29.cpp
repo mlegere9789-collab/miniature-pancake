@@ -14,6 +14,7 @@ namespace {
 
 constexpr double kPi = 3.14159265358979323846;
 constexpr int kBisectSteps = 64;
+constexpr int kMaxSampleSpan = 4096;
 
 void Refuse(const char* what) { throw std::invalid_argument(std::string("animation operation: ") + what); }
 
@@ -122,6 +123,10 @@ double Extrapolate(const Curve& c, double frame, bool after) {
     slope = (other.y - end.y) / (other.x - end.x);
   }
   return end.y + slope * (frame - end.x);
+}
+
+void SortByFrame(std::vector<Key>& keys) {
+  std::stable_sort(keys.begin(), keys.end(), [](const Key& a, const Key& b) { return a.x < b.x; });
 }
 
 Curve Replace(const Curve& c, std::vector<Key> keys) {
@@ -278,7 +283,7 @@ Curve DecimateKeys(const Curve& c, double margin) {
     double best_dev = 0.0;
     for (std::size_t i = 1; i + 1 < keys.size(); ++i) {
       if (!keys[i].selected) continue;
-      const double dev = std::fabs(keys[i].y - Lerp(keys[i - 1], keys[i + 1], keys[i].x));
+      const double dev = std::fabs(keys[i].y - Lerp(keys.at(i - 1), keys.at(i + 1), keys[i].x));
       if (best == 0 || dev < best_dev) {
         best = i;
         best_dev = dev;
@@ -291,7 +296,6 @@ Curve DecimateKeys(const Curve& c, double margin) {
 }
 
 Curve GaussianSmooth(const Curve& c, double sigma, int radius) {
-  Require(c);
   if (!std::isfinite(sigma) || sigma <= 0.0 || radius < 1) Refuse("smoothing needs a positive sigma and radius");
   std::vector<Key> keys = c.keys;
   const long n = static_cast<long>(keys.size());
@@ -312,7 +316,7 @@ Curve GaussianSmooth(const Curve& c, double sigma, int radius) {
 }
 
 std::vector<double> KeysToSamples(const Curve& c, int first_frame, int last_frame) {
-  if (last_frame < first_frame || last_frame - first_frame > 100000) Refuse("sample range is empty or too long");
+  if (last_frame < first_frame || last_frame - first_frame > kMaxSampleSpan) Refuse("sample range is empty or too long");
   std::vector<double> out;
   for (int f = first_frame; f <= last_frame; ++f) out.push_back(EvaluateCurve(c, static_cast<double>(f)));
   return out;
@@ -322,14 +326,9 @@ Curve SamplesToKeys(int first_frame, const std::vector<double>& values) {
   if (values.empty()) Refuse("no samples");
   Curve out;
   for (std::size_t i = 0; i < values.size(); ++i) {
-    RequireFinite(values[i]);
     Key k;
     k.x = static_cast<double>(first_frame) + static_cast<double>(i);
     k.y = values[i];
-    k.lx = k.x;
-    k.ly = k.y;
-    k.rx = k.x;
-    k.ry = k.y;
     k.selected = true;
     out.keys.push_back(k);
   }
@@ -380,7 +379,7 @@ Curve MirrorKeys(const Curve& c, int axis, double center) {
       k.ry = 2.0 * center - k.ry;
     }
   }
-  std::stable_sort(keys.begin(), keys.end(), [](const Key& a, const Key& b) { return a.x < b.x; });
+  SortByFrame(keys);
   return Replace(c, keys);
 }
 
@@ -398,17 +397,16 @@ Curve TimeOffsetKeys(const Curve& c, double current_frame) {
   for (Key& k : keys) {
     if (k.selected) Shift(k, current_frame - first, 0.0);
   }
-  std::stable_sort(keys.begin(), keys.end(), [](const Key& a, const Key& b) { return a.x < b.x; });
+  SortByFrame(keys);
   return Replace(c, keys);
 }
 
 Curve PushPullKeys(const Curve& c, double factor) {
-  Require(c);
   RequireFinite(factor);
   std::vector<Key> keys = c.keys;
   for (std::size_t i = 1; i + 1 < keys.size(); ++i) {
     if (!keys[i].selected) continue;
-    Shift(keys[i], 0.0, factor * (keys[i].y - Lerp(c.keys[i - 1], c.keys[i + 1], keys[i].x)));
+    Shift(keys[i], 0.0, factor * (keys[i].y - Lerp(c.keys.at(i - 1), c.keys.at(i + 1), keys[i].x)));
   }
   return Replace(c, keys);
 }
@@ -434,7 +432,6 @@ Curve ScaleKeysAboutAverage(const Curve& c, double factor) {
 }
 
 Curve ScaleKeysFromNeighbor(const Curve& c, double factor, int side) {
-  Require(c);
   RequireFinite(factor);
   if (side < 0 || side > 1) Refuse("neighbour side out of range");
   std::vector<Key> keys = c.keys;
@@ -443,9 +440,9 @@ Curve ScaleKeysFromNeighbor(const Curve& c, double factor, int side) {
   for (long i = 0; i < n; ++i) {
     if (!c.keys[static_cast<std::size_t>(i)].selected) continue;
     long r = i;
-    while (r >= 0 && r < n && c.keys[static_cast<std::size_t>(r)].selected) r += step;
+    while (r >= 0 && r < n && c.keys.at(static_cast<std::size_t>(r)).selected) r += step;
     if (r < 0 || r >= n) continue;
-    const double ref = c.keys[static_cast<std::size_t>(r)].y;
+    const double ref = c.keys.at(static_cast<std::size_t>(r)).y;
     Key& k = keys[static_cast<std::size_t>(i)];
     Shift(k, 0.0, ref + factor * (k.y - ref) - k.y);
   }
@@ -453,18 +450,16 @@ Curve ScaleKeysFromNeighbor(const Curve& c, double factor, int side) {
 }
 
 Curve BreakdownKeys(const Curve& c, double factor) {
-  Require(c);
   if (!std::isfinite(factor) || factor < 0.0 || factor > 1.0) Refuse("breakdown factor outside 0 to 1");
   std::vector<Key> keys = c.keys;
   for (std::size_t i = 1; i + 1 < keys.size(); ++i) {
     if (!keys[i].selected) continue;
-    Shift(keys[i], 0.0, c.keys[i - 1].y + factor * (c.keys[i + 1].y - c.keys[i - 1].y) - keys[i].y);
+    Shift(keys[i], 0.0, c.keys.at(i - 1).y + factor * (c.keys.at(i + 1).y - c.keys.at(i - 1).y) - keys[i].y);
   }
   return Replace(c, keys);
 }
 
 Curve BlendKeysToDefault(const Curve& c, double factor, double default_value) {
-  Require(c);
   RequireFinite(default_value);
   if (!std::isfinite(factor) || factor < 0.0 || factor > 1.0) Refuse("blend factor outside 0 to 1");
   std::vector<Key> keys = c.keys;
@@ -501,10 +496,6 @@ std::vector<Curve> InsertKeysAtFrame(const std::vector<Curve>& curves, double fr
     Key k;
     k.x = frame;
     k.y = value;
-    k.lx = frame;
-    k.ly = value;
-    k.rx = frame;
-    k.ry = value;
     k.interp = model.interp;
     k.easing = model.easing;
     k.selected = true;
@@ -548,15 +539,14 @@ Curve PasteKeys(const Curve& c, const std::vector<Key>& buffer, double frame, in
     }
   }
   keys.insert(keys.end(), pasted.begin(), pasted.end());
-  std::stable_sort(keys.begin(), keys.end(), [](const Key& a, const Key& b) { return a.x < b.x; });
+  SortByFrame(keys);
   return Replace(c, keys);
 }
 
 Curve EulerDiscontinuityFilter(const Curve& c) {
-  Require(c);
   std::vector<Key> keys = c.keys;
   for (std::size_t i = 1; i < keys.size(); ++i) {
-    const double turns = std::floor((keys[i].y - keys[i - 1].y) / (2.0 * kPi) + 0.5);
+    const double turns = std::floor((keys[i].y - keys.at(i - 1).y) / (2.0 * kPi) + 0.5);
     Shift(keys[i], 0.0, -turns * 2.0 * kPi);
   }
   return Replace(c, keys);
@@ -693,8 +683,8 @@ std::vector<PoseBone> ApplyPoseAsRest(const std::vector<PoseBone>& bones) {
     for (int r = 0; r < 4; ++r) {
       for (int col = 0; col < 4; ++col) {
         double s = 0.0;
-        for (int k = 0; k < 4; ++k) s += b.rest[static_cast<std::size_t>(r * 4 + k)] * p[static_cast<std::size_t>(k * 4 + col)];
-        m[static_cast<std::size_t>(r * 4 + col)] = s;
+        for (int k = 0; k < 4; ++k) s += b.rest.at(static_cast<std::size_t>(r * 4 + k)) * p.at(static_cast<std::size_t>(k * 4 + col));
+        m.at(static_cast<std::size_t>(r * 4 + col)) = s;
       }
     }
     b.rest = m;
@@ -727,18 +717,18 @@ std::string FlipName(const std::string& name) {
   // a trailing number group ".001" is kept out of the way
   std::size_t end = name.size();
   std::size_t digits = end;
-  while (digits > 0 && name[digits - 1] >= '0' && name[digits - 1] <= '9') --digits;
-  if (digits < end && digits > 0 && name[digits - 1] == '.') end = digits - 1;
+  while (digits > 0 && name.at(digits - 1) >= '0' && name.at(digits - 1) <= '9') --digits;
+  if (digits < end && digits > 0 && name.at(digits - 1) == '.') end = digits - 1;
   // the word after the last separator
   std::size_t sep = end;
-  while (sep > 0 && !IsSeparator(name[sep - 1])) --sep;
+  while (sep > 0 && !IsSeparator(name.at(sep - 1))) --sep;
   if (sep > 0) {
     const std::string flipped = FlipWord(name.substr(sep, end - sep));
     if (!flipped.empty()) return name.substr(0, sep) + flipped + name.substr(end);
   }
   // the word before the first separator
   std::size_t first = 0;
-  while (first < end && !IsSeparator(name[first])) ++first;
+  while (first < end && !IsSeparator(name.at(first))) ++first;
   if (first < end) {
     const std::string flipped = FlipWord(name.substr(0, first));
     if (!flipped.empty()) return flipped + name.substr(first);
@@ -758,11 +748,11 @@ std::vector<Channel> MoveChannels(const std::vector<Channel>& channels, int dire
   const std::size_t n = out.size();
   if (direction == 0) {
     for (std::size_t i = 1; i < n; ++i) {
-      if (out[i].selected && !out[i - 1].selected) std::swap(out[i], out[i - 1]);
+      if (out.at(i).selected && !out.at(i - 1).selected) std::swap(out.at(i), out.at(i - 1));
     }
   } else {
     for (std::size_t i = n; i-- > 1;) {
-      if (out[i - 1].selected && !out[i].selected) std::swap(out[i], out[i - 1]);
+      if (out.at(i - 1).selected && !out.at(i).selected) std::swap(out.at(i), out.at(i - 1));
     }
   }
   return out;

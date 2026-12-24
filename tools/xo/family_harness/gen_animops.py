@@ -310,7 +310,7 @@ def o_gauss(c, sigma, radius):
 
 
 def o_k2s(c, a, b):
-    need(b >= a and b - a <= 100000)
+    need(b >= a and b - a <= 4096)
     return [ev(c, float(f)) for f in range(a, b + 1)]
 
 
@@ -751,7 +751,9 @@ def refusals_curve_inputs(kind, prm, fn):
     """the invalid-curve refusals shared by every single-curve operation: unsorted frames, a non-finite number, a handle type, an interpolation, an easing and an extrapolation out of range"""
     return [rc("keys with equal frames", kind, bad_unsorted(), prm, fn), rc("a handle with an infinite value", kind, bad_inf(), prm, fn),
             rc("handle type 5 on a key", kind, bad_enum(LT, 5), prm, fn), rc("interpolation 10 on a key", kind, bad_enum(IP, 10), prm, fn),
-            rc("easing 3 on a key", kind, bad_enum(EA, 3), prm, fn), rc("extrapolation 2 on the curve", kind, bad_ex(), prm, fn)]
+            rc("easing 3 on a key", kind, bad_enum(EA, 3), prm, fn), rc("extrapolation 2 on the curve", kind, bad_ex(), prm, fn),
+            rc("right handle type 5 on a key", kind, bad_enum(RT, 5), prm, fn), rc("left handle type -1 on a key", kind, bad_enum(LT, -1), prm, fn), rc("right handle type -1 on a key", kind, bad_enum(RT, -1), prm, fn),
+            rc("interpolation -1 on a key", kind, bad_enum(IP, -1), prm, fn), rc("easing -1 on a key", kind, bad_enum(EA, -1), prm, fn)]
 
 
 FR5 = [-5.0, 0.0, 2.5, 10.0, 12.5, 17.0, 20.0, 29.0, 30.0, 35.0, 39.5, 40.0, 45.0]
@@ -789,11 +791,12 @@ def rows_a():
     R = []
     mid5 = [2.5, 5.0, 7.5, 10.0, 15.0, 20.0, 25.0, 30.0, 35.0, 39.0]
     # ------------------------------------------------ GRAPH-0035 Set Keyframe Interpolation (+ evaluation of the three basic modes)
-    pair = [(0.0, 1.0), (8.0, 4.0)]
+    pair = [(3.0, 1.0), (11.0, 4.0)]
     ov = free_handles(pair, [((-2, 0), (3, 10)), ((-3, -6), (2, 0))])
     ov_far = free_handles(pair, [((-2, 0), (20, 3)), ((-12, 2), (2, 0))])
     ov_back = free_handles(pair, [((-2, 0), (-2, 9)), ((2, 9), (2, 0))])
     ov_vert = free_handles(pair, [((-2, 0), (0, 9)), ((-3, -2), (2, 0))])
+    ov_vert2 = free_handles(pair, [((-2, 0), (3, 9)), ((0, -2), (2, 0))])
     ov_tiny = free_handles(pair, [((-2, 0), (1e-9, 9)), ((-1e-9, -2), (2, 0))])
     ov_vec = mk(pair, lt=2, rt=2)
     cs = []
@@ -808,23 +811,27 @@ def rows_a():
     cs.append(ec("keys 1 and 3 to linear, the others stay bezier", "set_interp_eval", sels(A, [1, 0, 1, 0, 0]), 1, mid5, tol=TOLB, fn=o_set_interp))
     mixed = with_ip(sels(A, [0, 0, 0, 0, 0]), [0, 1, 2, 2, 2])
     cs.append(ec("no key selected keeps constant, linear and bezier segments as they were", "set_interp_eval", mixed, 3, mid5, tol=TOLB, fn=o_set_interp))
-    cs.append(ec("free handles that overshoot", "set_interp_eval", sels(ov, [1, 1]), 2, [0.5, 1, 2, 3, 4, 5, 6, 7, 7.9], tol=TOLB, fn=o_set_interp))
-    cs.append(ec("handles reaching past the segment are scaled down together", "set_interp_eval", sels(ov_far, [1, 1]), 2, [0.5, 1, 2, 3, 4, 5, 6, 7, 7.9], tol=TOLB, fn=o_set_interp))
-    cs.append(ec("handles pointing backwards collapse onto their keys", "set_interp_eval", sels(ov_back, [1, 1]), 2, [0.5, 1, 2, 4, 6, 7.5], tol=TOLB, fn=o_set_interp))
-    cs.append(ec("a vertical handle collapses onto its key", "set_interp_eval", sels(ov_vert, [1, 1]), 2, [0.5, 1, 2, 4, 6, 7.5], tol=TOLB, fn=o_set_interp))
-    cs.append(ec("a handle one billionth of a frame long keeps its direction", "set_interp_eval", sels(ov_tiny, [1, 1]), 2, [0.5, 1, 2, 4, 6, 7.5], tol=TOLB, fn=o_set_interp))
-    cs.append(ec("vector handles make the frame-linear cubic", "set_interp_eval", sels(ov_vec, [1, 1]), 2, [0.5, 1, 2, 3, 4, 5, 6, 7], tol=TOLB, fn=o_set_interp))
+    cs.append(ec("free handles that overshoot", "set_interp_eval", sels(ov, [1, 1]), 2, [3.5, 4, 5, 6, 7, 8, 9, 10, 10.9], tol=TOLB, fn=o_set_interp))
+    cs.append(ec("handles reaching past the segment are scaled down together", "set_interp_eval", sels(ov_far, [1, 1]), 2, [3.5, 4, 5, 6, 7, 8, 9, 10, 10.9], tol=TOLB, fn=o_set_interp))
+    cs.append(ec("handles pointing backwards collapse onto their keys", "set_interp_eval", sels(ov_back, [1, 1]), 2, [3.5, 4, 5, 7, 9, 10.5], tol=TOLB, fn=o_set_interp))
+    cs.append(ec("a vertical handle collapses onto its key", "set_interp_eval", sels(ov_vert, [1, 1]), 2, [3.5, 4, 5, 7, 9, 10.5], tol=TOLB, fn=o_set_interp))
+    cs.append(ec("a vertical handle on the left of the right key collapses onto that key", "set_interp_eval", sels(ov_vert2, [1, 1]), 2, [3.5, 4, 5, 7, 9, 10.5], tol=TOLB, fn=o_set_interp))
+    cs.append(ec("a handle one billionth of a frame long keeps its direction", "set_interp_eval", sels(ov_tiny, [1, 1]), 2, [3.5, 4, 5, 7, 9, 10.5], tol=TOLB, fn=o_set_interp))
+    cs.append(ec("vector handles make the frame-linear cubic", "set_interp_eval", sels(ov_vec, [1, 1]), 2, [3.5, 4, 5, 6, 7, 8, 9, 10], tol=TOLB, fn=o_set_interp))
     cs.append(ec("uneven spacing, all bezier", "set_interp_eval", sels(D, [1] * 6), 2, [0.5, 1, 2, 3, 3.5, 4, 5, 6.5, 8, 9], tol=TOLB, fn=o_set_interp))
     cs.append(ec("uneven spacing, all sine", "set_interp_eval", sels(D, [1] * 6), 3, [0.5, 1, 2, 3, 3.5, 4, 5, 6.5, 8, 9], fn=o_set_interp))
     g2 = [ec("a single key holds its value everywhere", "set_interp_eval", sels(S1, [1]), 1, [0.0, 5.0, 12.0], group=2, fn=o_set_interp),
           ec("evaluation exactly on the keys gives the key values", "set_interp_eval", sels(A, ALL5), 2, [0.0, 10.0, 20.0, 30.0, 40.0], group=2, fn=o_set_interp),
           ec("two keys, linear, at the quarter points", "set_interp_eval", sels(B, [1, 1]), 1, [0.0, 2.0, 4.0, 6.0, 8.0], group=2, fn=o_set_interp),
+          ec("two shifted keys, bezier, at the ends and inside", "set_interp_eval", sels(mk([(3, 1), (11, 4)]), [1, 1]), 2, [3.0, 4.0, 7.0, 10.9, 11.0], group=2, tol=TOLB, fn=o_set_interp),
           ec("two keys, constant, just before the second", "set_interp_eval", sels(B, [1, 1]), 0, [0.0, 7.999, 8.0], group=2, fn=o_set_interp),
           Case("evaluating a curve directly with its stored modes", 2, K("eval"), f_curve(with_ip(A, [1, 0, 2, 3, 2])), (), mid5, (), evalvals(with_ip(A, [1, 0, 2, 3, 2]), mid5), (), TOLB)]
     g4 = [rc("mode 10", "set_interp", sels(A, ALL5), [10.0], o_set_interp), rc("mode -1", "set_interp", sels(A, ALL5), [-1.0], o_set_interp),
           rc("evaluating a curve without keys", "eval", EMPTY, [1.0], lambda c, f: ev(c, f)),
           rc("evaluating at a frame that is not a number", "eval", A, [NAN], lambda c, f: ev(c, f)),
-          rc("evaluating at an infinite frame", "eval", A, [INF], lambda c, f: ev(c, f))] + refusals_curve_inputs("set_interp", [1.0], o_set_interp)
+          rc("evaluating at an infinite frame", "eval", A, [INF], lambda c, f: ev(c, f)),
+          rc("evaluating a curve with equal key frames", "eval", bad_unsorted(), [5.0], lambda c, f: ev(c, f)), rc("evaluating a curve with an infinite handle", "eval", bad_inf(), [1.0], lambda c, f: ev(c, f)),
+          rc("evaluating a curve with a handle type out of range", "eval", bad_enum(LT, 5), [1.0], lambda c, f: ev(c, f)), rc("evaluating a curve with extrapolation 2", "eval", bad_ex(), [1.0], lambda c, f: ev(c, f))] + refusals_curve_inputs("set_interp", [1.0], o_set_interp)
     R.append(dict(id="D8-BLENDER-GRAPH-0035", name="SetInterpolation", op="SetInterpolation, EvaluateCurve", const="Set Keyframe Interpolation", cases=cs + g2 + g4,
         what='sets the interpolation mode (constant, linear, Bezier or one of the seven easing curves) of the selected keys only, leaving every other key, handle and setting alone, and the curve then evaluates between its keys by those modes: constant holds the left key\'s value, linear is the straight line, Bezier is the cubic through the keys with the stored handles (handle frames limited to the segment and scaled together when they overreach, a handle pointing backwards or straight up collapsing onto its key) solved on the frame, and the value on a key frame is the key\'s value',
         edge="a single key, evaluation exactly on key frames, two-key curves and a Bezier curve evaluated with stored modes",
@@ -857,25 +864,28 @@ def rows_a():
         edge="the ends of the fraction range, both sides of the in-out midpoint, the exponential special cases at 0 and 1, and keys that keep their own easing when unselected",
         rest="the automatic easing choice of the reference application, easing of Bezier and other modes in the editor, the strength parameters of back and elastic easing, and the key-type and handle interplay of the real editor"))
     # ------------------------------------------------ GRAPH-0024 Set F-Curve Extrapolation
-    vec5 = mk(PA, lt=2, rt=2, ex=1)
-    lin5 = mk(PA, ip=1, ex=1)
+    PAs = [(5, 2), (15, 7), (25, 4), (35, 10), (45, 5)]
+    vec5 = mk(PAs, lt=2, rt=2, ex=1)
+    lin5 = mk(PAs, ip=1, ex=1)
     cs = [lc("curves 1 and 3 of three to linear", "set_extrap", [withc(A, sel=1), withc(D, sel=0), withc(B, sel=1, ex=0)], [1.0], o_set_extrap),
           lc("the selected curve back to constant", "set_extrap", [withc(vec5, sel=1), withc(lin5, sel=0)], [0.0], o_set_extrap),
-          ev_case("vector end handles: the slope of the first and last segment continues", vec5, [-20.0, -5.0, 0.0, 40.0, 41.0, 60.0]),
-          ev_case("linear keys: the line through the two end keys continues", lin5, [-20.0, -5.0, 0.0, 40.0, 41.0, 60.0]),
-          ev_case("constant extrapolation holds the end values", withc(vec5, ex=0), [-20.0, -5.0, 0.0, 40.0, 41.0, 60.0]),
+          ev_case("vector end handles: the slope of the first and last segment continues", vec5, [-15.0, 0.0, 4.9, 45.0, 46.0, 65.0]),
+          ev_case("linear keys: the line through the two end keys continues", lin5, [-15.0, 0.0, 4.9, 45.0, 46.0, 65.0]),
+          ev_case("constant extrapolation holds the end values", withc(vec5, ex=0), [-15.0, 0.0, 4.9, 45.0, 46.0, 65.0]),
           ev_case("easing keys use the line through the two end keys", withc(with_ip(vec5, [4, 4, 4, 4, 4]), ex=1), [-7.0, 47.0]),
           ev_case("constant-interpolated keys use the line through the two end keys", withc(with_ip(vec5, [0, 0, 0, 0, 0]), ex=1), [-7.0, 47.0]),
-          ev_case("two keys", withc(mk([(0, 1), (8, 4)], ip=1), ex=1), [-8.0, 16.0]),
-          ev_case("two Bezier keys with vector handles", withc(mk([(0, 1), (8, 4)], lt=2, rt=2), ex=1), [-8.0, 16.0])]
-    fe = free_handles([(0.0, 2.0), (10.0, 6.0)], [((2, 1), (3, 0)), ((-3, 0), (2, -4))])
+          ev_case("two keys", withc(mk([(3, 1), (11, 4)], ip=1), ex=1), [-8.0, 16.0]),
+          ev_case("two Bezier keys with vector handles", withc(mk([(3, 1), (11, 4)], lt=2, rt=2), ex=1), [-8.0, 16.0])]
+    fe = free_handles([(4.0, 2.0), (14.0, 6.0)], [((2, 1), (3, 0)), ((-3, 0), (2, -4))])
     fe = withc(fe, ex=1)
-    fv = withc(free_handles([(0.0, 2.0), (10.0, 6.0)], [((0, 3), (3, 0)), ((-3, 0), (0, -4))]), ex=1)
-    cs += [ev_case("free end handles: the slope is dy/dx of the handle, whichever side of the key it lies on", fe, [-10.0, -2.0, 12.0, 30.0]),
-           ev_case("vertical end handles give a flat extrapolation", fv, [-10.0, -2.0, 12.0, 30.0])]
+    fv = withc(free_handles([(4.0, 2.0), (14.0, 6.0)], [((0, 3), (3, 0)), ((-3, 0), (0, -4))]), ex=1)
+    cs += [ev_case("free end handles: the slope is dy/dx of the handle, whichever side of the key it lies on", fe, [-6.0, 2.0, 16.0, 34.0]),
+           ev_case("vertical end handles give a flat extrapolation", fv, [-6.0, 2.0, 16.0, 34.0])]
+    one_free = withc(free_handles([(5.0, 2.0)], [((-2, -1), (3, 2))]), ex=1)
     g2 = [ev_case("a single key stays constant", withc(S1, ex=1), [-4.0, 5.0, 20.0], group=2),
-          ev_case("exactly on the end keys", vec5, [0.0, 40.0], group=2),
-          ev_case("just outside the end keys", vec5, [-1e-6, 40.000001], group=2),
+          ev_case("a single key with sloped handles stays constant", one_free, [-4.0, 5.0, 20.0], group=2),
+          ev_case("exactly on the end keys", vec5, [5.0, 45.0], group=2),
+          ev_case("just outside the end keys", vec5, [4.999999, 45.000001], group=2),
           lc("an empty list", "set_extrap", [], [1.0], o_set_extrap, group=2),
           lc("a selected curve without keys takes the setting", "set_extrap", [withc(EMPTY, sel=1)], [1.0], o_set_extrap, group=2)]
     g4 = [lrc("mode 2", "set_extrap", [withc(A, sel=1)], [2.0], o_set_extrap), lrc("mode -1", "set_extrap", [withc(A, sel=1)], [-1.0], o_set_extrap),
@@ -888,6 +898,28 @@ def rows_a():
     return R
 
 
+def find_tie_case():
+    """a curve and margin where removing the earliest of several equally deviating keys gives another result than removing the last one"""
+    import itertools
+    def run(c, margin, last):
+        ks = [k[:] for k in c["keys"]]
+        while True:
+            cand = [(abs(ks[i][Y] - lerp(ks[i - 1], ks[i + 1], ks[i][X])), i) for i in range(1, len(ks) - 1) if ks[i][SL]]
+            if not cand: break
+            m = min(d for d, _ in cand)
+            if m > margin: break
+            pick = max(i for d, i in cand if d == m) if last else min(i for d, i in cand if d == m)
+            del ks[pick]
+        return [k[X] for k in ks]
+    for ys in itertools.product([0, 1, 2, 3], repeat=5):
+        c = mk([(i, ys[i]) for i in range(5)], ip=1, sels=[1] * 5)
+        for margin in (0.5, 1.0):
+            first, last = run(c, margin, False), run(c, margin, True)
+            if first != last:
+                return (c, margin)
+    raise AssertionError("no tie case found")
+
+
 def rows_b():
     R = []
     # ------------------------------------------------ GRAPH-0033 Set Keyframe Handle Type
@@ -898,6 +930,11 @@ def rows_b():
             cs.append(cc("%s on %s of every key" % (tn, sn), "handle_type", sels(F5, ALL5), [float(t), float(side)], o_handle_type))
     for t in (4, 3, 2, 1):
         cs.append(cc("type %d on keys 2 and 4 only" % t, "handle_type", sels(F5, ODD5), [float(t), 2.0], o_handle_type))
+    PAo = [(3, 1.5), (13, 6.5), (23, 3.5), (33, 9.5), (43, 4.5)]
+    F5o = free_handles(PAo, [((-3, -1), (2, 2)), ((-2, 1), (4, -1)), ((-4, 0), (3, 1)), ((-1, -2), (2, 2)), ((-3, 1), (2, 0))])
+    for t, tn in [(4, "auto-clamped"), (3, "auto"), (2, "vector"), (1, "aligned")]:
+        for side, sn in [(2, "both sides"), (0, "left sides"), (1, "right sides")]:
+            cs.append(cc("%s on %s of every key, curve away from the origin" % (tn, sn), "handle_type", sels(F5o, ALL5), [float(t), float(side)], o_handle_type))
     ASL = free_handles(PA, [((-3, -1), (2, 2)), ((-2, 1), (4, -1)), ((-4, 0), (3, 1)), ((-1, -2), (2, 2)), ((-3, 1), (2, 0))], types=(1, 1))
     cs.append(cc("aligned on both sides: the left handle follows the right one, keeping its length", "handle_type", sels(ASL, ALL5), [1.0, 2.0], o_handle_type))
     ASR = setk(setk(F5, 1, lt=3), 2, lt=0)
@@ -916,8 +953,12 @@ def rows_b():
     g2.append(cc("two keys, vector", "handle_type", sels(mk([(0, 1), (9, 4)], lt=0, rt=0, calc=False), [1, 1]), [2.0, 2.0], o_handle_type, group=2))
     g2.append(cc("a curve without keys", "handle_type", EMPTY, [3.0, 2.0], o_handle_type, group=2))
     g2.append(cc("aligned handle with a zero-length opposite handle stays put", "handle_type", sels(free_handles([(0.0, 0.0), (6.0, 1.0)], [((-2, 1), (0, 0)), ((-2, 0), (2, 0))]), [1, 0]), [1.0, 0.0], o_handle_type, group=2))
+    g2.append(cc("aligned handle follows a short opposite handle (0.5 long)", "handle_type", sels(free_handles([(0.0, 0.0), (6.0, 1.0)], [((-2, 1), (0.5, 0)), ((-2, 0), (2, 0))]), [1, 0]), [1.0, 0.0], o_handle_type, group=2))
+    g2.append(cc("aligned right handle follows a short left handle (0.3 long)", "handle_type", sels(free_handles([(0.0, 0.0), (6.0, 1.0)], [((-0.3, 0), (2, 1)), ((-2, 0), (2, 0))]), [1, 0]), [1.0, 1.0], o_handle_type, group=2))
     g2.append(cc("aligned right handle with a zero-length left handle stays put", "handle_type", sels(free_handles([(0.0, 0.0), (6.0, 1.0)], [((0, 0), (2, 1)), ((-2, 0), (2, 0))]), [1, 0]), [1.0, 1.0], o_handle_type, group=2))
-    g4 = [rc("type 5", "handle_type", sels(F5, ALL5), [5.0, 2.0], o_handle_type), rc("type -1", "handle_type", sels(F5, ALL5), [-1.0, 2.0], o_handle_type),
+    g4 = [rc("type 5 with no key selected", "handle_type", F5, [5.0, 2.0], o_handle_type), rc("side 3 with no key selected", "handle_type", F5, [3.0, 3.0], o_handle_type),
+          rc("a selected key with an invalid handle type is refused even though the new type is valid", "handle_type", sels(withc(bad_enum(LT, 5)), [1, 1]), [3.0, 2.0], o_handle_type),
+          rc("type 5", "handle_type", sels(F5, ALL5), [5.0, 2.0], o_handle_type), rc("type -1", "handle_type", sels(F5, ALL5), [-1.0, 2.0], o_handle_type),
           rc("side 3", "handle_type", sels(F5, ALL5), [3.0, 3.0], o_handle_type), rc("side -1", "handle_type", sels(F5, ALL5), [3.0, -1.0], o_handle_type)] + refusals_curve_inputs("handle_type", [3.0, 2.0], o_handle_type)
     R.append(dict(id="D8-BLENDER-GRAPH-0033", name="SetHandleType", op="SetHandleType, RecalcHandles", const="Set Keyframe Handle Type", cases=cs + g2 + g4,
         what='sets the handle type (free, aligned, vector, auto or auto-clamped) of the left, the right or both handles of the selected keys, then recomputes every handle whose type is a formula: vector puts the handle a third of the way to the neighbouring key (an end key mirrors the handle of its other side), auto puts both handles on the line with the slope between the neighbours at a third of the frame distance to each (slope 0 at an end key), auto-clamped uses slope 0 at a key that is not below and not above both neighbours, and aligned turns the handle to point away from the opposite one keeping its own length (the left follows the right when both are aligned); free handles keep their place',
@@ -940,12 +981,18 @@ def rows_b():
           cc("no key selected", "clean", sels(ramp, [0] * 6), [10.0], o_clean, group=2), cc("a curve without keys", "clean", EMPTY, [1.0], o_clean, group=2),
           cc("the last interior key next to an unselected end key", "clean", sels(ramp, [0, 0, 0, 0, 1, 0]), [0.0], o_clean, group=2),
           cc("the first interior key next to an unselected end key", "clean", sels(ramp, [0, 1, 0, 0, 0, 0]), [10.0], o_clean, group=2)]
-    g4 = [rc("negative threshold", "clean", ramp, [-0.1], o_clean), rc("threshold not a number", "clean", ramp, [NAN], o_clean), rc("infinite threshold", "clean", ramp, [INF], o_clean)] + refusals_curve_inputs("clean", [0.5], o_clean)
+    badmid = [key(0, 0), key(5, 1, sel=1), key(10, 2)]
+    badmid[1][LY] = INF
+    badmid_c = {"sel": 0, "ex": 0, "keys": badmid}
+    badtype_c = {"sel": 0, "ex": 0, "keys": [key(0, 0), key(5, 1, sel=1, lt=7), key(10, 2)]}
+    g4 = [rc("an invalid key that the clean would remove", "clean", badmid_c, [5.0], o_clean), rc("a key with an invalid handle type that the clean would remove", "clean", badtype_c, [5.0], o_clean),
+          rc("negative threshold", "clean", ramp, [-0.1], o_clean), rc("threshold not a number", "clean", ramp, [NAN], o_clean), rc("infinite threshold", "clean", ramp, [INF], o_clean)] + refusals_curve_inputs("clean", [0.5], o_clean)
     R.append(dict(id="D8-BLENDER-GRAPH-0008", name="CleanKeys", op="CleanKeys", const="Clean Keyframes", cases=cs + g2 + g4,
         what='removes a selected interior key when its value is within the threshold of the straight line (in frame and value) from the last key kept before it to the next key of the curve (a deviation equal to the threshold counts as within), going from the first key to the last, never removes the first or last key or an unselected key, and recomputes the formula handles afterwards',
         edge="curves of zero, one and two keys, no selection, and selected keys next to unselected end keys",
         rest="the channel-clean option and the removal of curves that become flat, the reference application's own deviation measure and handle test, the effect on keys of other types, and its undo step"))
     # ------------------------------------------------ GRAPH-0013 Decimate Keyframes
+    tie = find_tie_case()
     dec = mk([(0, 0), (1, 1), (2, 1.2), (3, 3), (4, 3.1), (5, 3.0), (6, 6), (7, 2)])
     cs = [cc("margin 0 removes only keys exactly on their neighbours' line", "decimate", sels(mk([(0, 0), (1, 1), (2, 2), (3, 5), (4, 5)]), [1] * 5), [0.0], o_decimate),
           cc("margin 0.5 removes the keys in order of smallness", "decimate", sels(dec, [1] * 8), [0.5], o_decimate),
@@ -955,12 +1002,14 @@ def rows_b():
           cc("only selected keys are candidates", "decimate", sels(dec, [0, 1, 1, 0, 0, 1, 0, 0]), [100.0], o_decimate),
           cc("deviations are measured against the neighbours that remain", "decimate", sels(mk([(0, 0), (1, 1), (2, 2), (3, 3.5), (4, 3)], ip=1), [1] * 5), [0.6], o_decimate),
           cc("equal deviations: the earlier key goes first", "decimate", sels(mk([(0, 0), (2, 1), (4, 0), (6, 1), (8, 0)], ip=1), [1] * 5), [1.0], o_decimate),
+          cc("equal smallest deviations with different consequences: the earliest key goes first", "decimate", tie[0], [tie[1]], o_decimate),
           cc("a deviation exactly equal to the margin is removed", "decimate", sels(mk([(0, 0), (4, 1), (8, 3), (12, 3)], ip=1), [1] * 4), [0.5], o_decimate)]
     g2 = [cc("a curve of two keys", "decimate", sels(B, [1, 1]), [5.0], o_decimate, group=2), cc("a curve of one key", "decimate", sels(S1, [1]), [5.0], o_decimate, group=2),
           cc("no key selected", "decimate", sels(dec, [0] * 8), [100.0], o_decimate, group=2), cc("a curve without keys", "decimate", EMPTY, [1.0], o_decimate, group=2),
           cc("three keys, the middle removed", "decimate", sels(mk([(0, 0), (3, 1), (6, 2)], ip=1), [1, 1, 1]), [0.0], o_decimate, group=2),
           cc("a margin just below the smallest deviation removes nothing", "decimate", sels(mk([(0, 0), (4, 1), (8, 3)], ip=1), [1, 1, 1]), [0.9999], o_decimate, group=2)]
-    g4 = [rc("negative margin", "decimate", dec, [-1.0], o_decimate), rc("margin not a number", "decimate", dec, [NAN], o_decimate), rc("infinite margin", "decimate", dec, [INF], o_decimate)] + refusals_curve_inputs("decimate", [0.5], o_decimate)
+    g4 = [rc("an invalid key that the decimation would remove", "decimate", badmid_c, [5.0], o_decimate), rc("a key with an invalid handle type that the decimation would remove", "decimate", badtype_c, [5.0], o_decimate),
+          rc("negative margin", "decimate", dec, [-1.0], o_decimate), rc("margin not a number", "decimate", dec, [NAN], o_decimate), rc("infinite margin", "decimate", dec, [INF], o_decimate)] + refusals_curve_inputs("decimate", [0.5], o_decimate)
     R.append(dict(id="D8-BLENDER-GRAPH-0013", name="DecimateKeys", op="DecimateKeys", const="Decimate Keyframes", cases=cs + g2 + g4,
         what='repeatedly removes the selected interior key whose value is closest to the straight line between its present neighbours (the earlier key when two are equally close) for as long as that distance is not more than the error margin, never removes the first or last key or an unselected key, and recomputes the formula handles afterwards',
         edge="curves of zero, one, two and three keys, no selection, and a margin just below the smallest deviation",
@@ -997,11 +1046,11 @@ def rows_c():
           k2s("extrapolated linear before and after the keys", withc(mk(PD, ip=1), ex=1), -3, 14), k2s("frames before the first key hold its value", mk(PD, ip=1), -4, 2),
           k2s("expo in-out keys", setk(setk(with_ip(A, [8] * 5), 1, ea=2), 3, ea=1), 0, 40)]
     g2 = [k2s("a single frame", A, 12, 12, group=2, tol=TOLB), k2s("a single key curve", S1, 0, 9, group=2), k2s("negative frames", mk([(-5, 1), (5, 3)], ip=1), -6, 6, group=2),
-          k2s("the first and last key frames", mk(PD, ip=1), 0, 10, group=2)]
-    g4 = [rc("last frame before the first", "k2s", A, [10.0, 9.0], lambda c, a, b: o_k2s(c, int(a), int(b))), rc("range of more than 100000 frames", "k2s", A, [0.0, 100001.0], lambda c, a, b: o_k2s(c, int(a), int(b))),
+          k2s("the first and last key frames", mk(PD, ip=1), 0, 10, group=2), k2s("the longest range, 4096 frames beyond the first", withc(mk(PD, ip=1), ex=1), -50, 4046, group=2), k2s("a long range at large frame numbers", withc(mk(PD, ip=1), ex=1), 4000, 4090, group=2), k2s("a range of the longest length at large frame numbers", withc(mk(PD, ip=0), ex=0), 5000, 9096, group=2)]
+    g4 = [rc("last frame before the first", "k2s", A, [10.0, 9.0], lambda c, a, b: o_k2s(c, int(a), int(b))), rc("a range of 4097 frames beyond the first", "k2s", mk(PD, ip=1), [0.0, 4097.0], lambda c, a, b: o_k2s(c, int(a), int(b))), rc("a late range of the same length", "k2s", mk(PD, ip=1), [5000.0, 9097.0], lambda c, a, b: o_k2s(c, int(a), int(b))),
           rc("a curve without keys", "k2s", EMPTY, [0.0, 3.0], lambda c, a, b: o_k2s(c, int(a), int(b)))]
     R.append(dict(id="D8-BLENDER-GRAPH-0038", name="KeysToSamples", op="KeysToSamples", const="Keys to Samples", cases=cs + g2 + g4,
-        what='turns the curve into one value per whole frame from the first to the last frame asked for, each value being the curve\'s evaluation at that frame (extrapolation included), and refuses an empty or longer than 100000 frame range',
+        what='turns the curve into one value per whole frame from the first to the last frame asked for, each value being the curve\'s evaluation at that frame (extrapolation included), and refuses a range that is empty or spans more than 4096 frames',
         edge="a single frame, a one-key curve, negative frames and the frames of the end keys",
         rest="the sampled-curve storage of the reference application and its handling of the selected range, key removal and the setting of the new samples as the curve's own data, and the return of baked samples as editable keys"))
     # ------------------------------------------------ GRAPH-0046 Samples to Keys
@@ -1050,7 +1099,8 @@ def rows_c():
           cc("a negative centre", "mirror", sels(MKf, [1] * 4), [0.0, -10.0], o_mirror, group=2)]
     g4 = [rc("axis 2", "mirror", MKf, [2.0, 0.0], o_mirror), rc("axis -1", "mirror", MKf, [-1.0, 0.0], o_mirror), rc("centre not a number", "mirror", MKf, [0.0, NAN], o_mirror),
           rc("infinite centre", "mirror", MKf, [1.0, INF], o_mirror),
-          rc("a mirrored key lands on an unselected key", "mirror", sels(MKf, [0, 1, 0, 0]), [0.0, 5.0], o_mirror)] + refusals_curve_inputs("mirror", [0.0, 5.0], o_mirror)
+          rc("a mirrored key lands on an unselected key", "mirror", sels(MKf, [0, 1, 0, 0]), [0.0, 5.0], o_mirror),
+          rc("a curve whose frames run backwards is refused although the mirror would sort it", "mirror", {"sel": 0, "ex": 0, "keys": [key(9, 1, sel=1), key(5, 2, sel=1), key(1, 3, sel=1)]}, [0.0, 0.0], o_mirror)] + refusals_curve_inputs("mirror", [0.0, 5.0], o_mirror)
     R.append(dict(id="D8-BLENDER-GRAPH-0041", name="MirrorKeys", op="MirrorKeys", const="Mirror Keys", cases=cs + g2 + g4,
         what='mirrors the frames (axis 0) or the values (axis 1) of the selected keys about a centre, taking the handles with them (a frame mirror swaps the left and right handles and their types), sorts the keys by frame, recomputes the formula handles, and refuses a mirror that puts two keys on one frame',
         edge="a single key, no selection, a key on the mirror line, a negative centre and a curve without keys",
@@ -1066,9 +1116,11 @@ def rows_c():
           cc("every key selected moves the whole curve", "time_offset", sels(TO, ALL5), [-7.0], o_time_offset),
           cc("a fractional frame", "time_offset", sels(TO, [0, 0, 0, 1, 0]), [12.25], o_time_offset)]
     g2 = [cc("no key selected leaves the curve as it is", "time_offset", sels(TO, [0] * 5), [50.0], o_time_offset, group=2), cc("a single key", "time_offset", sels(S1, [1]), [9.0], o_time_offset, group=2),
-          cc("a curve without keys", "time_offset", EMPTY, [3.0], o_time_offset, group=2), cc("selection of the last key only", "time_offset", sels(TO, [0, 0, 0, 0, 1]), [-5.0], o_time_offset, group=2)]
+          cc("a curve without keys", "time_offset", EMPTY, [3.0], o_time_offset, group=2), cc("selection of the last key only", "time_offset", sels(TO, [0, 0, 0, 0, 1]), [-5.0], o_time_offset, group=2),
+          cc("no key selected leaves stale automatic handles as they are", "time_offset", sels(mk(PA, calc=False), [0] * 5), [50.0], o_time_offset, group=2)]
     g4 = [rc("frame not a number", "time_offset", TO, [NAN], o_time_offset), rc("infinite frame", "time_offset", TO, [INF], o_time_offset),
-          rc("the moved key lands on an unselected key", "time_offset", sels(TO, [0, 1, 0, 0, 0]), [20.0], o_time_offset)] + refusals_curve_inputs("time_offset", [3.0], o_time_offset)
+          rc("the moved key lands on an unselected key", "time_offset", sels(TO, [0, 1, 0, 0, 0]), [20.0], o_time_offset),
+          rc("a curve whose frames run backwards is refused although the move would sort it", "time_offset", {"sel": 0, "ex": 0, "keys": [key(10, 1, sel=1), key(2, 2)]}, [0.0], o_time_offset)] + refusals_curve_inputs("time_offset", [3.0], o_time_offset)
     R.append(dict(id="D8-BLENDER-GRAPH-0064", name="TimeOffset", op="TimeOffsetKeys", const="Time Offset Keyframes", cases=cs + g2 + g4,
         what='moves the selected keys, with their handles, by the same amount so that the earliest selected key lands on the given frame, keeps their values, sorts the keys by frame, recomputes the formula handles, leaves the curve alone when no key is selected and refuses a move that puts two keys on one frame',
         edge="no selection, a single key, a curve without keys and a move of the last key",
@@ -1105,7 +1157,9 @@ def rows_d():
           cc("factor 1 changes nothing", "scale_avg", sels(PP, [1, 1, 0, 0, 0]), [1.0], o_scale_avg),
           cc("free handles move with their key", "scale_avg", sels(PPf, [1, 0, 1, 0, 1]), [1.5], o_scale_avg)]
     g2 = [cc("a single selected key stays on its own average", "scale_avg", sels(PP, [0, 0, 1, 0, 0]), [3.0], o_scale_avg, group=2), cc("no key selected", "scale_avg", sels(PP, [0] * 5), [2.0], o_scale_avg, group=2),
-          cc("a curve without keys", "scale_avg", EMPTY, [2.0], o_scale_avg, group=2), cc("two selected keys", "scale_avg", sels(B, [1, 1]), [2.0], o_scale_avg, group=2)]
+          cc("a curve without keys", "scale_avg", EMPTY, [2.0], o_scale_avg, group=2), cc("two selected keys", "scale_avg", sels(B, [1, 1]), [2.0], o_scale_avg, group=2),
+          cc("no key selected leaves stale automatic handles as they are", "scale_avg", sels(mk(PA, calc=False), [0] * 5), [2.0], o_scale_avg, group=2),
+          cc("one selected key still has the automatic handles recomputed", "scale_avg", sels(mk(PA, calc=False), [0, 0, 1, 0, 0]), [2.0], o_scale_avg, group=2)]
     g4 = [rc("factor not a number", "scale_avg", PP, [NAN], o_scale_avg), rc("infinite factor", "scale_avg", PP, [INF], o_scale_avg)] + refusals_curve_inputs("scale_avg", [2.0], o_scale_avg)
     R.append(dict(id="D8-BLENDER-GRAPH-0047", name="ScaleAverage", op="ScaleKeysAboutAverage", const="Scale Average Keyframes", cases=cs + g2 + g4,
         what='scales the values of the selected keys by the factor about the mean of the selected keys\' values (a factor of 1 changes nothing, 0 puts them all on the mean, a negative factor flips them), moves the handles with their key and recomputes the formula handles afterwards, and leaves the curve alone when no key is selected',
@@ -1124,6 +1178,8 @@ def rows_d():
           cc("a run that ends at the last key has no right reference and stays", "scale_nb", sels(SN, [0, 0, 0, 0, 1, 1]), [2.0, 1.0], o_scale_nb, group=2),
           cc("a run that starts at the first key has a right reference", "scale_nb", sels(SN, [1, 1, 0, 0, 0, 0]), [2.0, 1.0], o_scale_nb, group=2),
           cc("a run that ends at the last key has a left reference", "scale_nb", sels(SN, [0, 0, 0, 0, 1, 1]), [2.0, 0.0], o_scale_nb, group=2),
+          cc("a run without a reference does not stop the later runs", "scale_nb", sels(SN, [1, 1, 0, 1, 0, 0]), [2.0, 0.0], o_scale_nb, group=2),
+          cc("a run without a reference at the end does not stop the earlier runs", "scale_nb", sels(SN, [0, 1, 0, 1, 1, 1]), [2.0, 1.0], o_scale_nb, group=2),
           cc("every key selected", "scale_nb", sels(SN, [1] * 6), [2.0, 0.0], o_scale_nb, group=2), cc("no key selected", "scale_nb", sels(SN, [0] * 6), [2.0, 0.0], o_scale_nb, group=2),
           cc("a curve without keys", "scale_nb", EMPTY, [2.0, 0.0], o_scale_nb, group=2)]
     g4 = [rc("side 2", "scale_nb", SN, [2.0, 2.0], o_scale_nb), rc("side -1", "scale_nb", SN, [2.0, -1.0], o_scale_nb), rc("factor not a number", "scale_nb", SN, [NAN, 0.0], o_scale_nb),
@@ -1170,7 +1226,8 @@ def rows_d():
           dl("the first and last keys can be deleted", [sels(PP, [1, 0, 0, 0, 1])]), dl("curve order is kept", [sels(B, [1, 1]), sels(PP, [0, 1, 0, 0, 0]), sels(S1, [1]), sels(D, [0] * 6)])]
     g2 = [dl("an empty list", [], group=2), dl("a curve without keys stays in the list", [EMPTY, sels(PP, [0, 1, 0, 0, 0])], group=2), dl("nothing selected anywhere", [PP, D], group=2),
           dl("a single selected key removes its curve", [sels(S1, [1])], group=2), dl("selected flags of the remaining keys and curve settings are kept", [withc(sels(PP, [1, 0, 1, 0, 1]), ex=1, sel=1)], group=2)]
-    g4 = [lrc("an unsorted curve in the list", "delete", [PP, bad_unsorted()], (), o_delete), lrc("a curve with a non-finite handle", "delete", [bad_inf()], (), o_delete),
+    badsel = [key(0, 0), key(5, 1, sel=1, lt=7), key(10, 2)]
+    g4 = [lrc("an invalid key that the delete would remove", "delete", [{"sel": 0, "ex": 0, "keys": badsel}], (), o_delete), lrc("an unsorted curve in the list", "delete", [PP, bad_unsorted()], (), o_delete), lrc("a curve with a non-finite handle", "delete", [bad_inf()], (), o_delete),
           lrc("a curve with an easing out of range", "delete", [bad_enum(EA, 3)], (), o_delete)]
     R.append(dict(id="D8-BLENDER-GRAPH-0014", name="DeleteKeys", op="DeleteSelectedKeys", const="Delete Keyframes", cases=cs + g2 + g4,
         what='removes every selected key from every curve of the list, keeps the order of the curves and of the remaining keys and all other settings, recomputes the formula handles of the curves it changed, and drops a curve whose keys were all removed (a curve that had no keys stays)',
@@ -1188,7 +1245,12 @@ def rows_d():
     g2 = [ik("a frame that already holds a key leaves the curve as it was", [sa], 20.0), ik("an empty list", [], 4.0, group=2), ik("no curve selected", [PP, D], 4.0, group=2),
           ik("the new key is selected and the others keep their selection flags", [withc(sels(PP, [1, 0, 1, 0, 0]), sel=1)], 25.0, group=2, tol=TOLB),
           ik("a frame just next to a key", [lin], 1.0000001, group=2), ik("a curve with a single key", [withc(S1, sel=1)], 9.0, group=2)]
-    g4 = [lrc("a selected curve without keys", "insert", [withc(EMPTY, sel=1)], [3.0], o_insert), lrc("frame not a number", "insert", [sa], [NAN], o_insert),
+    MI = withc(setk(with_ip(PP, [4, 5, 6, 7, 8]), 3, ea=1), sel=1)
+    cs += [ik("a frame before the first key of keys with different modes", [MI], -2.0), ik("a frame after the last key of keys with different modes", [withc(MI, ex=1)], 47.0, tol=TOLB),
+           ik("a frame between the second and third key of keys with different modes", [MI], 15.0, tol=TOLB), ik("a frame between the fourth and last key of keys with different modes", [MI], 35.0, tol=TOLB),
+           ik("a curve with an existing key does not stop the curves after it", [withc(PP, sel=1), withc(MI, sel=1)], 20.0, tol=TOLB)]
+    g4 = [lrc("frame not a number with no selected curve", "insert", [PP], [NAN], o_insert), lrc("infinite frame with no selected curve", "insert", [PP, D], [INF], o_insert),
+          lrc("a selected curve without keys", "insert", [withc(EMPTY, sel=1)], [3.0], o_insert), lrc("frame not a number", "insert", [sa], [NAN], o_insert),
           lrc("infinite frame", "insert", [sa], [INF], o_insert), lrc("an unsorted selected curve", "insert", [withc(bad_unsorted(), sel=1)], [3.0], o_insert)]
     R.append(dict(id="D8-BLENDER-GRAPH-0036", name="InsertKeys", op="InsertKeysAtFrame", const="Insert Keyframes", cases=cs + g2 + g4,
         what='inserts into every selected curve a selected key at the given frame whose value is the curve\'s own value there (extrapolation included) and whose interpolation and easing are those of the key to its left (of the first key before the curve starts), with auto-clamped handles, then recomputes the formula handles; a frame that already holds a key leaves the curve unchanged, and a selected curve without keys is refused',
@@ -1230,7 +1292,9 @@ def rows_d():
         else:
             raise AssertionError(label)
         return Case(label, 4, K("paste"), f_curve(c), f_keys(buf), prm)
-    g4 = [prc("an empty buffer", tgt, [], [5.0, 0.0, 0.0]), prc("offset mode 3", tgt, BUF2, [5.0, 3.0, 0.0]), prc("offset mode -1", tgt, BUF2, [5.0, -1.0, 0.0]), prc("merge mode 2", tgt, BUF2, [5.0, 0.0, 2.0]),
+    g4 = [prc("frame not a number with offset mode 2", tgt, BUF2, [NAN, 2.0, 0.0]), prc("infinite frame with offset mode 2", tgt, BUF2, [INF, 2.0, 1.0]),
+          prc("a buffer whose frames run backwards", tgt, [key(9, 1), key(4, 2)], [5.0, 2.0, 0.0]), prc("a buffer with a handle type out of range", tgt, [key(1, 1, lt=6), key(4, 2)], [5.0, 2.0, 0.0]),
+          prc("an empty buffer", tgt, [], [5.0, 0.0, 0.0]), prc("offset mode 3", tgt, BUF2, [5.0, 3.0, 0.0]), prc("offset mode -1", tgt, BUF2, [5.0, -1.0, 0.0]), prc("merge mode 2", tgt, BUF2, [5.0, 0.0, 2.0]),
           prc("merge mode -1", tgt, BUF2, [5.0, 0.0, -1.0]), prc("frame not a number", tgt, BUF2, [NAN, 0.0, 0.0]), prc("a buffer with two keys on one frame", tgt, badbuf, [5.0, 0.0, 0.0]),
           prc("a buffer key with an invalid mode", tgt, [bad_enum(IP, 12)["keys"][0]], [5.0, 0.0, 0.0])] + [rc("curve with equal key frames", "paste", bad_unsorted(), [5.0, 0.0, 0.0], lambda c, a, b, d: o_paste(c, BUF2, a, b, d))]
     for g in g4[-1:]:
@@ -1285,10 +1349,10 @@ def rows_e():
     r1 = rest_mat((0, 1, 0), (0.1, 0.2, 0.3))
     r2 = rest_mat((0.5, 2, -1), (-0.4, 0.3, 0.9))
     r3 = rest_mat((-1, 0.5, 2), (0.7, -0.2, 0.1))
-    arm = [bone(-1, r1, loc=(1, 2, 3), quat=(0.5, 0.5, 0.5, 0.5), euler=(0.3, 0.4, 0.5), aa=(1.0, 0, 1, 0), mode=0, scale=(2, 3, 4), sel=1),
+    arm = [bone(-1, r1, loc=(1, 2, 3), quat=(0.3, -0.5, 0.7, 0.2), euler=(0.3, 0.4, 0.5), aa=(1.0, 0, 1, 0), mode=0, scale=(2, 3, 4), sel=1),
            bone(0, r2, loc=(-1, 0.5, 2), quat=(0.8, 0.6, 0, 0), euler=(0.1, -0.2, 0.3), aa=(0.7, 1, 1, 0), mode=1, scale=(0.5, 1.5, 2), sel=1),
-           bone(1, r3, loc=(4, 5, 6), quat=(0.1, 0.2, 0.3, 0.9), euler=(1.0, 1.1, 1.2), aa=(2.0, 0, 0, 3), mode=2, scale=(1.2, 0.8, 1.1), sel=0),
-           bone(0, r3, loc=(7, 8, 9), quat=(0, 1, 0, 0), euler=(0.2, 0.2, 0.2), aa=(0.4, 1, 2, 3), mode=0, scale=(3, 3, 3), sel=1)]
+           bone(1, r3, loc=(4, 5, 6), quat=(0.1, 0.2, 0.3, 0.9), euler=(1.0, 1.1, 1.2), aa=(1.1, 0.3, -0.6, 0.8), mode=2, scale=(1.2, 0.8, 1.1), sel=0),
+           bone(0, r3, loc=(7, 8, 9), quat=(1.2, 0.4, -0.9, 0.3), euler=(0.2, 0.2, 0.2), aa=(0.4, 1, 2, 3), mode=0, scale=(3, 3, 3), sel=1)]
     def setb(bs, i, **kw):
         bs = [b[:] for b in bs]
         idx = {"sel": BSEL, "mode": MODE}
@@ -1367,7 +1431,9 @@ def rows_e():
             assert all(abs(a[i][j] - b[i][j]) < 1e-9 for i in range(4) for j in range(4)), label
         return pc(label, "apply_rest", bs, o_apply_rest, group=group)
     cs = [apc("a three-bone chain: quaternion, euler and axis-angle poses", arm[:3]), apc("all four bones with a branch", arm), apc("a single bone with a pure translation pose", [bone(-1, r1, loc=(1, 2, 3))]),
-          apc("a single bone with a pure scale pose", [bone(-1, r2, scale=(2, 3, 4))]), apc("quaternion pose that needs normalising", [bone(-1, r1, quat=(2, 0, 0, 0), loc=(0, 1, 0))]),
+          apc("a single bone with a pure scale pose", [bone(-1, r2, scale=(2, 3, 4))]), apc("quaternion pose that needs normalising", [bone(-1, r1, quat=(2, 0, 0, 0), loc=(0, 1, 0))]), apc("a quaternion with four different components", [bone(-1, r2, quat=(0.7, -0.2, 0.5, 0.35), loc=(0.5, -1, 2), scale=(1.5, 0.5, 2))]),
+          apc("a quaternion that is its own negative twin", [bone(-1, r2, quat=(-0.4, 0.3, -0.8, 0.2))]), apc("an axis-angle pose with three different axis components and a negative angle", [bone(-1, r1, aa=(-0.9, 0.5, -1.5, 2.0), mode=2, loc=(2, 0, 1))]),
+          apc("an axis-angle pose of a large angle", [bone(-1, r3, aa=(2.8, -1.0, 0.7, 0.2), mode=2, scale=(2, 1, 0.5))]),
           apc("euler pose with all three angles", [bone(-1, r3, euler=(0.5, -0.4, 0.9), mode=1, loc=(1, 1, 1), scale=(1, 2, 3))]), apc("axis-angle pose about a non-unit axis", [bone(-1, r3, aa=(1.2, 3, 0, 4), mode=2, scale=(1.5, 1, 1))]),
           apc("poses of the inactive rotation modes are reset as well", [bone(-1, r1, quat=(0.5, 0.5, 0.5, 0.5), euler=(0.3, 0.2, 0.1), aa=(1, 1, 0, 0), mode=1, sel=1, ll=(1, 0, 0), lr=(1, 0, 1, 0), ls=(0, 1, 0))])]
     g2 = [apc("a list without bones", [], group=2), apc("a zero quaternion is the identity rotation", [bone(-1, r1, quat=(0, 0, 0, 0), loc=(1, 0, 0))], group=2),
@@ -1383,11 +1449,13 @@ def rows_e():
     cs = [fn_("dot suffix L to R", "Arm.L"), fn_("dot suffix R to L", "Arm.R"), fn_("lower case suffix", "hand.l"), fn_("lower case r", "hand.r"), fn_("underscore separator", "leg_L"), fn_("dash separator", "foot-R"),
           fn_("Left to Right", "Arm.Left"), fn_("Right to Left", "Arm.Right"), fn_("left to right", "arm_left"), fn_("right to left", "arm_right"), fn_("LEFT to RIGHT", "ARM.LEFT"), fn_("RIGHT to LEFT", "ARM.RIGHT"),
           fn_("prefix word Left", "Left_Arm"), fn_("prefix word r", "r.leg"), fn_("a number suffix is kept", "Arm.L.001"), fn_("a number suffix on a prefixed name", "Left_Arm.012"), fn_("deeper name", "spine.upper.arm.L"),
-          fn_("the suffix wins over the prefix", "L_arm_R"), fn_("a name with two separators and a side prefix", "Left_hand_01")]
+          fn_("the suffix wins over the prefix", "L_arm_R"), fn_("a name with two separators and a side prefix", "Left_hand_01"),
+          fn_("number groups with the digits 0 and 9", "Arm.L.100"), fn_("a number group of nines", "Arm.L.909"), fn_("a number group ending in 0", "Arm.R.0"), fn_("a number group of one digit", "Arm.L.9"), fn_("a prefix word with a number group of nines", "Left_Arm.99")]
     g2 = [fn_("a name without a separator is unchanged", "L", group=2), fn_("a name with no side word", "spine.001", group=2), fn_("a number only", ".5", group=2), fn_("an empty name", "", group=2),
           fn_("a side word that is only part of a word", "Cool.Lamp", group=2), fn_("mixed case Left is not a side word", "Arm.lEFT", group=2), fn_("a side letter in the middle", "a.L.b", group=2),
           fn_("a leading separator then the side letter", ".L", group=2), fn_("a trailing separator after a prefix side letter", "L.", group=2), fn_("a prefix side word with a number suffix only", "L.001", group=2),
-          fn_("a trailing dot and digits that are not a number group", "Arm.L5", group=2), fn_("digits glued to the name", "Arm5", group=2), fn_("two number groups", "Arm.L.001.002", group=2), fn_("a suffix side word after a prefix side word", "Left.Arm.Right", group=2)]
+          fn_("a trailing dot and digits that are not a number group", "Arm.L5", group=2), fn_("digits glued to the name", "Arm5", group=2), fn_("two number groups", "Arm.L.001.002", group=2), fn_("a trailing dot without digits", "Arm.L.", group=2), fn_("digits only", "123", group=2), fn_("two characters ending in a side letter, no separator", "xL", group=2),
+          fn_("two characters ending in a right-hand letter, no separator", "aR", group=2), fn_("a trailing dot after a name", "Arm.", group=2), fn_("a side prefix word and a bare number group", "Left.001", group=2), fn_("a side prefix with a number group", "L.arm.001", group=2), fn_("a suffix side word after a prefix side word", "Left.Arm.Right", group=2)]
     R.append(dict(id="D8-BLENDER-POSE-0011", name="FlipNames", op="FlipName", const="Flip Names", model="name", cases=cs + g2,
         what='turns the side of a bone name: after setting aside a trailing number group (a dot and digits), the word after the last separator (dot, underscore or dash) is flipped when it is one of L, l, Left, left, LEFT and their right-hand counterparts, otherwise the word before the first separator is flipped by the same rule, and a name with no such word is returned unchanged',
         edge="names without separators, with no side word, with number groups, with side words that are only part of a word or have another case, and the empty name",
@@ -1421,7 +1489,9 @@ def rows_e():
           dc("order of the remaining channels is kept", [(5, 0, -1, 0), (3, 0, -1, 1), (9, 0, -1, 0), (1, 0, -1, 0)])]
     g2 = [dc("an empty list", [], group=2), dc("nothing selected", chs_([0, 0, 0]), group=2), dc("everything selected", chs_([1, 1, 1]), group=2),
           dc("a selected curve channel whose id equals a group id does not remove that group's members", [(1, 1, -1, 0), (2, 0, 1, 0), (1, 0, -1, 1)], group=2),
-          dc("a curve channel that names a missing group stays", [(1, 0, 7, 0), (2, 0, -1, 0)], group=2), dc("a selected group without members", [(1, 1, -1, 1), (2, 0, -1, 0)], group=2)]
+          dc("a curve channel that names a missing group stays", [(1, 0, 7, 0), (2, 0, -1, 0)], group=2), dc("a selected group without members", [(1, 1, -1, 1), (2, 0, -1, 0)], group=2),
+          dc("a group with id 0 takes its members", [(0, 1, -1, 1), (1, 0, 0, 0), (2, 0, -1, 0)], group=2), dc("a group nested in a selected group stays: only curve channels follow their group", [(1, 1, -1, 1), (2, 1, 1, 0), (3, 0, 1, 0), (4, 0, 2, 0)], group=2),
+          dc("a member of a group with a negative id is not removed by a selected group", [(5, 1, -1, 1), (6, 0, -1, 0), (7, 0, 5, 0)], group=2)]
     R.append(dict(id="D8-BLENDER-ANIM-0008", name="DeleteChannels", op="DeleteChannels", const="Delete Channels", model="chan", cases=cs + g2,
         what='removes the selected channels from a flat channel list, and with a selected group channel (kind 1) every curve channel (kind 0) that names it as its group, keeps the order and the fields of all other channels, and leaves a group whose members were removed but which is not selected in place',
         edge="an empty list, nothing or everything selected, an id shared by a group and a curve channel, a curve channel naming a missing group and a selected group without members",

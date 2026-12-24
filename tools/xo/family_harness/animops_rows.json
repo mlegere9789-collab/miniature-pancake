@@ -15,7 +15,7 @@
    }
   ],
   "const": "Set Keyframe Interpolation",
-  "corpus": "35 table cases (19 main, 5 edge, 11 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "46 table cases (20 main, 6 edge, 20 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-GRAPH-0035",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function SetInterpolation, EvaluateCurve in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5501.",
   "op": "SetInterpolation, EvaluateCurve",
@@ -44,7 +44,7 @@
    }
   ],
   "const": "Set Keyframe Easing Type",
-  "corpus": "75 table cases (37 main, 22 edge, 16 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "80 table cases (37 main, 22 edge, 21 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-GRAPH-0021",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function SetEasing, Ease in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5502.",
   "op": "SetEasing, Ease",
@@ -73,7 +73,7 @@
    }
   ],
   "const": "Set F-Curve Extrapolation",
-  "corpus": "20 table cases (11 main, 5 edge, 4 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "21 table cases (11 main, 6 edge, 4 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-GRAPH-0024",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function SetExtrapolation, EvaluateCurve in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5503.",
   "op": "SetExtrapolation, EvaluateCurve",
@@ -102,7 +102,7 @@
    }
   ],
   "const": "Set Keyframe Handle Type",
-  "corpus": "43 table cases (22 main, 11 edge, 10 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "65 table cases (34 main, 13 edge, 18 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-GRAPH-0033",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function SetHandleType, RecalcHandles in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5504.",
   "op": "SetHandleType, RecalcHandles",
@@ -131,7 +131,7 @@
    }
   ],
   "const": "Clean Keyframes",
-  "corpus": "25 table cases (10 main, 6 edge, 9 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "32 table cases (10 main, 6 edge, 16 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-GRAPH-0008",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function CleanKeys in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5505.",
   "op": "CleanKeys",
@@ -160,7 +160,7 @@
    }
   ],
   "const": "Decimate Keyframes",
-  "corpus": "24 table cases (9 main, 6 edge, 9 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "32 table cases (10 main, 6 edge, 16 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-GRAPH-0013",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function DecimateKeys in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5506.",
   "op": "DecimateKeys",
@@ -189,7 +189,7 @@
    }
   ],
   "const": "Gaussian Smooth",
-  "corpus": "25 table cases (8 main, 5 edge, 12 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "30 table cases (8 main, 5 edge, 17 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-GRAPH-0030",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function GaussianSmooth in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5507.",
   "op": "GaussianSmooth",
@@ -206,7 +206,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "the result equals the closed form on every main table case: turns the curve into one value per whole frame from the first to the last frame asked for, each value being the curve's evaluation at that frame (extrapolation included), and refuses an empty or longer than 100000 frame range"
+    "text": "the result equals the closed form on every main table case: turns the curve into one value per whole frame from the first to the last frame asked for, each value being the curve's evaluation at that frame (extrapolation included), and refuses a range that is empty or spans more than 4096 frames"
    },
    {
     "id": "c2",
@@ -218,13 +218,13 @@
    }
   ],
   "const": "Keys to Samples",
-  "corpus": "14 table cases (7 main, 4 edge, 3 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "18 table cases (7 main, 7 edge, 4 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-GRAPH-0038",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function KeysToSamples in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5508.",
   "op": "KeysToSamples",
   "rest": "the sampled-curve storage of the reference application and its handling of the selected range, key removal and the setting of the new samples as the curve's own data, and the return of baked samples as editable keys",
   "split_id": "D8-BLENDER-SPLITB-5508",
-  "statement": "In the kernel's animation operations model (functions of animops_sq29.h: a curve is a frame-sorted list of keys, each with a value, a left and a right handle, an interpolation mode, an easing, a handle type per side and a selected flag; every operation is a pure function that acts on the selected keys), the \"Keys to Samples\" operation turns the curve into one value per whole frame from the first to the last frame asked for, each value being the curve's evaluation at that frame (extrapolation included), and refuses an empty or longer than 100000 frame range; every invalid argument is refused with an invalid-argument error.",
+  "statement": "In the kernel's animation operations model (functions of animops_sq29.h: a curve is a frame-sorted list of keys, each with a value, a left and a right handle, an interpolation mode, an easing, a handle type per side and a selected flag; every operation is a pure function that acts on the selected keys), the \"Keys to Samples\" operation turns the curve into one value per whole frame from the first to the last frame asked for, each value being the curve's evaluation at that frame (extrapolation included), and refuses a range that is empty or spans more than 4096 frames; every invalid argument is refused with an invalid-argument error.",
   "test": "extra::FamAnimopsKeysToSamples",
   "tolerance": {
    "class": "ABS",
@@ -276,7 +276,7 @@
    }
   ],
   "const": "Equalize Handles",
-  "corpus": "21 table cases (5 main, 5 edge, 11 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "26 table cases (5 main, 5 edge, 16 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-GRAPH-0022",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function EqualizeHandles in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5510.",
   "op": "EqualizeHandles",
@@ -305,7 +305,7 @@
    }
   ],
   "const": "Mirror Keys",
-  "corpus": "24 table cases (8 main, 5 edge, 11 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "30 table cases (8 main, 5 edge, 17 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-GRAPH-0041",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function MirrorKeys in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5511.",
   "op": "MirrorKeys",
@@ -334,7 +334,7 @@
    }
   ],
   "const": "Time Offset Keyframes",
-  "corpus": "20 table cases (7 main, 4 edge, 9 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "27 table cases (7 main, 5 edge, 15 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-GRAPH-0064",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function TimeOffsetKeys in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5512.",
   "op": "TimeOffsetKeys",
@@ -363,7 +363,7 @@
    }
   ],
   "const": "Push Pull Keyframes",
-  "corpus": "20 table cases (7 main, 5 edge, 8 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "25 table cases (7 main, 5 edge, 13 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-GRAPH-0044",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function PushPullKeys in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5513.",
   "op": "PushPullKeys",
@@ -392,7 +392,7 @@
    }
   ],
   "const": "Scale Average Keyframes",
-  "corpus": "18 table cases (6 main, 4 edge, 8 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "25 table cases (6 main, 6 edge, 13 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-GRAPH-0047",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function ScaleKeysAboutAverage in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5514.",
   "op": "ScaleKeysAboutAverage",
@@ -421,7 +421,7 @@
    }
   ],
   "const": "Scale from Neighbor",
-  "corpus": "24 table cases (7 main, 7 edge, 10 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "31 table cases (7 main, 9 edge, 15 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-GRAPH-0048",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function ScaleKeysFromNeighbor in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5515.",
   "op": "ScaleKeysFromNeighbor",
@@ -450,7 +450,7 @@
    }
   ],
   "const": "Breakdown",
-  "corpus": "19 table cases (6 main, 4 edge, 9 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "24 table cases (6 main, 4 edge, 14 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-GRAPH-0006",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function BreakdownKeys in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5516.",
   "op": "BreakdownKeys",
@@ -479,7 +479,7 @@
    }
   ],
   "const": "Blend to Default Value",
-  "corpus": "20 table cases (5 main, 4 edge, 11 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "25 table cases (5 main, 4 edge, 16 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-GRAPH-0003",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function BlendKeysToDefault in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5517.",
   "op": "BlendKeysToDefault",
@@ -508,7 +508,7 @@
    }
   ],
   "const": "Delete Keyframes",
-  "corpus": "14 table cases (6 main, 5 edge, 3 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "15 table cases (6 main, 5 edge, 4 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-GRAPH-0014",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function DeleteSelectedKeys in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5518.",
   "op": "DeleteSelectedKeys",
@@ -537,7 +537,7 @@
    }
   ],
   "const": "Insert Keyframes",
-  "corpus": "18 table cases (9 main, 5 edge, 4 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "25 table cases (14 main, 5 edge, 6 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-GRAPH-0036",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function InsertKeysAtFrame in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5519.",
   "op": "InsertKeysAtFrame",
@@ -566,7 +566,7 @@
    }
   ],
   "const": "Copy Keyframes",
-  "corpus": "13 table cases (4 main, 3 edge, 6 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "18 table cases (4 main, 3 edge, 11 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-GRAPH-0011",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function CopySelectedKeys in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5520.",
   "op": "CopySelectedKeys",
@@ -595,7 +595,7 @@
    }
   ],
   "const": "Paste Keyframes",
-  "corpus": "25 table cases (10 main, 6 edge, 9 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "29 table cases (10 main, 6 edge, 13 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-GRAPH-0042",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function PasteKeys in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5521.",
   "op": "PasteKeys",
@@ -624,7 +624,7 @@
    }
   ],
   "const": "Euler Discontinuity Filter",
-  "corpus": "19 table cases (6 main, 7 edge, 6 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "24 table cases (6 main, 7 edge, 11 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-GRAPH-0023",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function EulerDiscontinuityFilter in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5522.",
   "op": "EulerDiscontinuityFilter",
@@ -769,7 +769,7 @@
    }
   ],
   "const": "Apply Pose as Rest Pose",
-  "corpus": "20 table cases (8 main, 5 edge, 7 refusals) on hand-built bone lists, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "24 table cases (12 main, 5 edge, 7 refusals) on hand-built bone lists, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-POSE-0001",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function ApplyPoseAsRest, PoseMatrix in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5527.",
   "op": "ApplyPoseAsRest, PoseMatrix",
@@ -794,7 +794,7 @@
    }
   ],
   "const": "Flip Names",
-  "corpus": "33 table cases (19 main, 14 edge) on hand-built names, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "45 table cases (24 main, 21 edge) on hand-built names, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-POSE-0011",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function FlipName in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5528.",
   "op": "FlipName",
@@ -848,7 +848,7 @@
    }
   ],
   "const": "Delete Channels",
-  "corpus": "13 table cases (7 main, 6 edge) on hand-built channel lists, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "16 table cases (7 main, 9 edge) on hand-built channel lists, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-ANIM-0008",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function DeleteChannels in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5530.",
   "op": "DeleteChannels",
