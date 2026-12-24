@@ -57,6 +57,10 @@
    {
     "id": "c2",
     "text": "point sources, negative sides, other unit types, unparsed profiles, non-finite directions and directions from 90 degrees up"
+   },
+   {
+    "id": "c3",
+    "text": "the table read on 2 x 2, 3 x 3, 3 x 4 and 6 x 5 tables at and between the grid angles, with horizontal angles folded, held at the first and last angle, and the 1e-9 degree tolerance of the vertical range"
    }
   ],
   "rest": "the unit handling of photometric files inside the renderer's light loader and the area light being drawn from the opening (equality with the reference application's lights)",

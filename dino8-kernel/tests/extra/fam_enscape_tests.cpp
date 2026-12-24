@@ -26,6 +26,8 @@ D8_EXTRA_TEST(FamEnscapeOpeningAreaLight) {
   fam_enscape::CheckGroup("D8-ENSCAPE-SPLITB-0606", cases, fam_enscape::Run0606, 1);
   // clause: D8-ENSCAPE-SPLITB-0606 c2
   fam_enscape::CheckGroup("D8-ENSCAPE-SPLITB-0606", cases, fam_enscape::Run0606, 2);
+  // clause: D8-ENSCAPE-SPLITB-0606 c3
+  fam_enscape::CheckGroup("D8-ENSCAPE-SPLITB-0606", cases, fam_enscape::Run0606, 3);
 }
 
 D8_EXTRA_TEST(FamEnscapeLampPoseTurnsPattern) {
