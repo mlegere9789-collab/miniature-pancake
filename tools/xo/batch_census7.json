@@ -4,7 +4,7 @@
  "scope_note": "These credits cover 18 census rows of the Rhino, SketchUp and Archicad programs (kernel-geometry, direct-modeling and drafting-docs factories) whose feature the kernel has as a small closed-form function (line options, decimal dimension text, regular polygons, move arrays, slope and lens angles, print scale and paper size), each rewritten into a measurable clause set and pinned by closed-form tables from an independent Python oracle; none claims equality with the reference application's output data.",
  "claim_map": {
   "file": "six files, see the groups",
-  "note": "Claimed code: the kernel functions named in each group, each gated with every mutant the tool generates for the listed lines (--max-per-line 30, above the largest per-line count, --max 3000, above the candidate count, so nothing is sampled out), at the branch tip. Lines left out are named under 'excluded'; the rows' statements do not claim them.",
+  "note": "Claimed code: the kernel functions named in each group, each gated with every mutant the tool generates for the listed lines (--max-per-line 100, above the largest per-line count, --max 3000, above the candidate count; every group ends with 'candidate pool exhausted' and tried equal to the candidates, so nothing is sampled out), at the branch tip. Lines left out are named under 'excluded'; the rows' statements do not claim them. The tool generates no mutant for the kPi definition (bim3_calc.h:24): it is in the sheets ranges, and nine hand variants of its literal are in own_mutants_0165.json.",
   "tests_run": "all tests of the group against its ranges",
   "groups": [
    {
@@ -49,9 +49,9 @@
    },
    {
     "gate": "parity/qc/w0_p2_census7_gate/sheets.json",
-    "file": "four files: bim4_calc.h 495,497; outscape_camera_model.h 26-36,43-45; cad2d_sq14_plot.h 88-94,97-103,114-119; cad2d_sysvars.h 68-75,87-93",
+    "file": "five files: bim4_calc.h 495,497; outscape_camera_model.h 26-37,43-45; bim3_calc.h 24; cad2d_sq14_plot.h 88-94,97-103,114-119; cad2d_sysvars.h 68-75,87-93",
     "lines": "see file",
-    "what": "SlopeFromRiseRun and SlopeToDegrees; SensorExtentForFit and FieldOfViewForFit; PaperSizeMm, ParsePlotScale and SheetOf; and the helpers Up, Trim and ParseReal that the scale and paper texts rely on",
+    "what": "SlopeFromRiseRun and SlopeToDegrees; SensorExtentForFit and FieldOfViewForFit; PaperSizeMm, ParsePlotScale and SheetOf; and the helpers Up, Trim and ParseReal that the scale and paper texts rely on; the early and final returns of SensorExtentForFit (lines 27 and 37) and the pi constant that SlopeToDegrees divides by (bim3_calc.h:24)",
     "excluded": "the other slope conversions, the fisheye and projection functions of the camera header, the page-setup manager and plot-area functions of the plot header, ParseInt and ParsePoint: no row of this batch claims them",
     "rows": [
      "D8-SKETCHUP-CENSUS-0165",
@@ -180,11 +180,11 @@
     },
     {
      "id": "c4",
-     "text": "a zero, not-a-number or infinite factor is refused and the earlier style stays, while 2, -2 and 0.001 are taken"
+     "text": "a zero, not-a-number or infinite (either sign) factor is refused and every field of the earlier style stays, while 2, -2 and 0.001 are taken"
     },
     {
      "id": "c5",
-     "text": "every other field of a style is range-checked the same way (decimals 0 to 8, rounding step not negative and finite, unit code 1 to 5, fraction mode 0 to 2, angle unit 0 to 3, angle decimals 0 to 8, alternate unit code 1 to 5): a value outside is refused and the earlier style stays, and the limits themselves are taken"
+     "text": "every other field of a style is range-checked the same way (decimals 0 to 8, rounding step not negative and finite, unit code 1 to 5, fraction mode 0 to 2, angle unit 0 to 3, angle decimals 0 to 8, alternate unit code 1 to 5): a value outside is refused and every field of the earlier style stays, and the limits themselves are taken"
     }
    ],
    "gate_files": [
@@ -300,7 +300,7 @@
     },
     {
      "id": "c6",
-     "text": "settings -1 and 16 are refused and 0, 8 and 15 are taken"
+     "text": "settings -1 and 16 are refused with every field of the earlier style kept, and 0, 8 and 15 are taken"
     }
    ],
    "gate_files": [
@@ -344,7 +344,7 @@
     },
     {
      "id": "c7",
-     "text": "a zero, negative, infinite or not-a-number alternate factor, decimals outside 0 to 8, a suppression outside 0 to 15 and a negative rounding step are refused, and the limits themselves are taken"
+     "text": "a zero, negative, infinite (either sign) or not-a-number alternate factor, decimals of -1 and 9, a suppression of -1 and 16, and a rounding step that is negative, infinite (either sign) or not a number are refused with every field of the earlier style kept, and the limits themselves (0, 8, 0, 15, 0) are taken"
     }
    ],
    "gate_files": [
@@ -526,8 +526,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census7_gate/sheets.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 9,
+   "own_killed": 7,
    "split_rows": [
     "D8-SKETCHUP-SPLITB-5415"
    ]
@@ -620,7 +620,11 @@
     },
     {
      "id": "c3",
-     "text": "an unknown or empty paper name, a drawing side of 0 and a scale without a colon are refused"
+     "text": "an unknown or empty paper name, a drawing side of 0, a scale without a colon, with two colons, with a negative paper side, with a drawing side that is not a number, and an empty scale are refused"
+    },
+    {
+     "id": "c4",
+     "text": "the scale FIT, in upper or lower case and with spaces round it, gives the sheet (swapped when landscape) with a covered extent of 0 by 0, and an unknown paper name is still refused with it"
     }
    ],
    "gate_files": [
