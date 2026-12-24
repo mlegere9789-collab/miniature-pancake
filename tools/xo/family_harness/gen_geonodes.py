@@ -267,6 +267,7 @@ def gen_0185():
     case(r, "descending weights reverse the order", 1, 0.0, [2, 3, 1, 3, 0, 3], a=[3], b=[3.0, 2.0, 1.0], c=[0, 0, 0, 1, 0, 2])
     case(r, "a curve number outside the list gives -1 and 0", 2, 0.0, [-1, 0, -1, 0, -1, 0], a=sizes, c=[-1, 0, 3, 0, 99, 2])
     case(r, "weights of the wrong count are refused", 2, 0.0, refuse=True, a=sizes, b=[1.0, 2.0], c=[0, 0])
+    case(r, "one weight more than the points is refused", 2, 0.0, refuse=True, a=sizes, b=[1.0] * (sum(sizes) + 1), c=[0, 0])
     case(r, "a curve with no point is refused", 2, 0.0, refuse=True, a=[3, 0], c=[0, 0])
     case(r, "a single point curve always gives its point", 2, 0.0, [0, 1, 0, 1, 0, 1], a=[1], c=[0, 0, 0, 5, 0, -3])
     ROWS[r] = dict(op="geonodes::PointsOfCurve", name="Points of Curve", test="FamGeoNodes0185", tol="exact", kind="map",
@@ -311,6 +312,7 @@ def gen_0183():
     case(r, "a point outside every curve is not valid", 2, 0.0, [0, -1, 0, -1, 0, -1], a=sizes, b=cyc, c=[-1, 0, 13, 0, 400, 1])
     case(r, "a very large offset still wraps on a cyclic curve", 2, 0.0, [1, (1 + 4000000000) % 4, 1, (3 + 4000000007) % 4], a=[4], b=[1], c=[1, 4000000000, 3, 4000000007])
     case(r, "one cyclic flag per curve is required", 2, 0.0, refuse=True, a=sizes, b=[1, 0], c=[0, 1])
+    case(r, "one cyclic flag more than the curves is refused", 2, 0.0, refuse=True, a=sizes, b=cyc + [0], c=[0, 1])
     case(r, "a curve with no point is refused", 2, 0.0, refuse=True, a=[2, 0], b=[0, 0], c=[0, 1])
     ROWS[r] = dict(op="geonodes::OffsetPointInCurve", name="Offset Point in Curve", test="FamGeoNodes0183", tol="exact", kind="map",
                    statement="The Offset Point in Curve field, modelled by geonodes::OffsetPointInCurve: for curves of given point counts and cyclic flags it returns the point reached by moving a point number by an offset along its own curve, wrapping around a cyclic curve (any number of turns) and, on an open curve, reporting 'not valid' with point -1 when the move leaves the curve; a point number outside every curve is not valid, and a cyclic flag list of another length or a curve with fewer than 1 point is refused.",
@@ -646,6 +648,8 @@ def gen_0042():
     case(r, "an empty selection list is refused (vertex domain)", 2, 0.0, refuse=True, p=[0], a=enc(cube()), b=[])
     case(r, "a mask of the wrong length is refused (face domain)", 2, 0.0, refuse=True, p=[1], a=enc(cube()), b=[1, 0])
     case(r, "a mask of the wrong length is refused (vertex domain)", 2, 0.0, refuse=True, p=[0], a=enc(cube()), b=[0] * 6)
+    case(r, "a mask one longer than the faces is refused (face domain)", 2, 0.0, refuse=True, p=[1], a=enc(cube()), b=[0] * 7)
+    case(r, "a mask one longer than the vertices is refused (vertex domain)", 2, 0.0, refuse=True, p=[0], a=enc(cube()), b=[0] * 9)
     case(r, "a domain other than 0 and 1 is refused", 2, 0.0, refuse=True, p=[2], a=enc(cube()), b=[0] * 6)
     case(r, "a negative domain is refused", 2, 0.0, refuse=True, p=[-1], a=enc(cube()), b=[0] * 6)
     case(r, "a corner index outside the vertices is refused", 2, 0.0, refuse=True, p=[1], a=enc(BAD_MESHES[1][1]), b=[0])
@@ -710,6 +714,7 @@ def gen_0053():
     add("a face without area extrudes by zero", ([(0, 0, 0), (1, 0, 0), (2, 0, 0), (3, 0, 0)], [[0, 1, 2, 3]]), {0}, 1.0, 2)
     case(r, "an empty selection list is refused", 2, 0.0, refuse=True, p=[1.0], a=enc(cube()), b=[])
     case(r, "a mask of the wrong length is refused", 2, 0.0, refuse=True, p=[1.0], a=enc(cube()), b=[1, 0])
+    case(r, "a mask one longer than the faces is refused", 2, 0.0, refuse=True, p=[1.0], a=enc(cube()), b=[0] * 7)
     case(r, "a corner index outside the vertices is refused", 2, 0.0, refuse=True, p=[1.0], a=enc(BAD_MESHES[1][1]), b=[1])
     ROWS[r] = dict(op="geonodes::ExtrudeFacesIndividual", name="Extrude Mesh", test="FamGeoNodes0053", tol="1e-12", kind="mesh",
                    statement="The Extrude Mesh node in its individual-faces mode on a polygon mesh, modelled by geonodes::ExtrudeFacesIndividual: each selected face is copied along its own unit normal by the distance (negative inward) and the copy replaces the face, one outward-wound quad per edge joins the old edge to the new one, and the old vertices stay, so extruding every face of a unit cube by d gives 32 vertices, 30 faces, area 6 + 24 d and volume 1 + 6 d, and one face of area A gains the volume A d; a face without area moves by zero, and a selection of the wrong length, a face with fewer than 3 corners or a corner index outside the vertices is refused.",
@@ -751,6 +756,7 @@ def gen_0222():
     assert len(s[0]) + len(rst[0]) <= 12 and all(v != (5.0, 5.0, 5.0) for v in s[0] + rst[0])
     case(r, "an empty selection list is refused", 2, 0.0, refuse=True, a=enc(cube()), b=[])
     case(r, "a mask of the wrong length is refused", 2, 0.0, refuse=True, a=enc(cube()), b=[1, 0, 0])
+    case(r, "a mask one longer than the faces is refused", 2, 0.0, refuse=True, a=enc(cube()), b=[0] * 7)
     case(r, "a face with two corners is refused", 2, 0.0, refuse=True, a=enc(BAD_MESHES[0][1]), b=[1])
     ROWS[r] = dict(op="geonodes::SeparateFaces", name="Separate Geometry", test="FamGeoNodes0222", tol="1e-12", kind="mesh",
                    statement="The Separate Geometry node on the face domain of a polygon mesh, modelled by geonodes::SeparateFaces: it returns the selected faces and the other faces as two meshes, each keeping only the vertices its faces use (original order) and the face order, so the two parts' face counts add up to the original's and a loose vertex belongs to neither; a selection of the wrong length, a face with fewer than 3 corners or a corner index outside the vertices is refused.",
@@ -824,6 +830,7 @@ def gen_0218():
     o = add("mixed mesh: the pentagon and the triangle", house(), {0, 1}, 0.8, 2)
     case(r, "an empty selection list is refused", 2, 0.0, refuse=True, p=[2.0], a=enc(cube()), b=[])
     case(r, "a mask of the wrong length is refused", 2, 0.0, refuse=True, p=[2.0], a=enc(cube()), b=[1, 0])
+    case(r, "a mask one longer than the faces is refused", 2, 0.0, refuse=True, p=[2.0], a=enc(cube()), b=[0] * 7)
     case(r, "a corner index outside the vertices is refused", 2, 0.0, refuse=True, p=[2.0], a=enc(BAD_MESHES[1][1]), b=[1])
     ROWS[r] = dict(op="geonodes::ScaleFaceIslands", name="Scale Elements", test="FamGeoNodes0218", tol="1e-12", kind="mesh",
                    statement="The Scale Elements node on the face domain of a polygon mesh, modelled by geonodes::ScaleFaceIslands: selected faces that share a vertex form an island and every vertex of an island moves to centre + factor (p - centre), the centre being the average of the island's distinct vertices (so the top face of a unit cube scaled by s gives a frustum of volume (1 + s + s^2) / 3, and the whole cube scaled by s has volume s^3), unselected faces on those vertices follow; factor 1 or no selection changes nothing and a selection of the wrong length or a corner index outside the vertices is refused.",
@@ -899,13 +906,13 @@ def gen_0063():
     assert abs(length(o, True) - (2 * (10 - 2) + 4 * 3 * 2 * 1.0 * math.sin(PI / 12))) < 1e-10
     add("the same rectangle listed from another corner", rect[1:] + rect[:1], True, 3.0, 3)
     add("closed 2 x 10 rectangle, radius 0.5 (no shrinking)", rect, True, 0.5, 2)
-    for sn, lab in ((1e-9, "sin 1e-9 exactly: left alone (the straightness limit is inclusive)"), (2e-9, "sin 2e-9: just past the limit, filleted"), (1e-7, "sin 1e-7: filleted")):
+    for sn, lab in ((0.9e-9, "sin 0.9e-9: left alone"), (1e-9, "sin 1e-9 exactly: left alone (the straightness limit is inclusive)"), (1.1e-9, "sin 1.1e-9: just past the limit, filleted"), (2e-9, "sin 2e-9: past the limit, filleted"), (1e-7, "sin 1e-7: filleted")):
         Pn = [(1, 0, 0), (0, 0, 0), (-1, sn, 0)]
         u, w = unit(sub(Pn[0], Pn[1])), unit(sub(Pn[2], Pn[1]))
         if sn == 1e-9:
             assert norm(cross(u, w)) == 1e-9, norm(cross(u, w))
         o = add("open corner with " + lab, Pn, False, 1.0, 2, 2)
-        assert (len(o) == 3) == (sn == 1e-9)
+        assert (len(o) == 3) == (sn <= 1e-9)
     add("radius 0 leaves every point", sq, True, 0.0, 4, 2)
     add("a straight middle point is left alone", [(0, 0, 0), (1, 0, 0), (2, 0, 0), (2, 2, 0)], False, 0.3, 3, 2)
     add("a point where the line doubles back is left alone", [(0, 0, 0), (2, 0, 0), (1, 0, 0)], False, 0.3, 3, 2)
@@ -994,6 +1001,7 @@ def gen_0112():
     add("no points", [], [], 2)
     add("negative and large group numbers", [(0, 0, 0), (1, 0, 0), (0, 2, 0), (1, 2, 0)], [-4, 1000000, -4, 1000000], 2)
     case(r, "one group number per point is required", 2, 0.0, refuse=True, a=flat3(P[:3]), b=[0, 0])
+    case(r, "one group number more than the points is refused", 2, 0.0, refuse=True, a=flat3(P[:3]), b=[0, 0, 0, 0])
     ROWS[r] = dict(op="geonodes::IndexOfNearest", name="Index of Nearest", test="FamGeoNodes0112", tol="exact", kind="field",
                    statement="The Index of Nearest field, modelled by geonodes::IndexOfNearest: for each point it returns the number of the other point of the same group at the least Euclidean distance (the lower number on a tie) and 'has neighbour' = true; a point alone in its group names itself with 'has neighbour' = false; a group list of another length than the point list is refused.",
                    rest="the field form over a whole geometry, the position input as a field and the reference application's choice among equidistant points")
@@ -1030,6 +1038,7 @@ def gen_0248():
     add("negative zero and zero tie", [0.0, -0.0, 0.0, -0.0], [0] * 4, 2)
     case(r, "a NaN key is refused", 2, 0.0, refuse=True, a=[1.0, float("nan"), 2.0], b=[0, 0, 0])
     case(r, "one group number per key is required", 2, 0.0, refuse=True, a=[1.0, 2.0], b=[0])
+    case(r, "one group number more than the keys is refused", 2, 0.0, refuse=True, a=[1.0, 2.0], b=[0, 0, 0])
     ROWS[r] = dict(op="geonodes::SortOrder", name="Sort Elements", test="FamGeoNodes0248", tol="exact", kind="field",
                    statement="The Sort Elements node on an index list, modelled by geonodes::SortOrder: it returns the element numbers ordered by group number ascending, then sort key ascending (infinite keys at the ends, equal keys keeping element order); a NaN key, or a group list of another length than the key list, is refused.",
                    rest="reordering the elements of a real geometry domain with its attributes, the domain selection and the reference application's handling of NaN keys")
@@ -1075,6 +1084,9 @@ def gen_0150():
     case(r, "a selection of the wrong length is refused", 2, 0.0, refuse=True, p=[1, 0.0], a=flat3(P), b=[1, 0])
     case(r, "rotations of the wrong count are refused", 2, 0.0, refuse=True, p=[1, 0.0], a=flat3(P), c=flat3([(0, 0, 0)]))
     case(r, "scales of the wrong count are refused", 2, 0.0, refuse=True, p=[1, 0.0], a=flat3(P), d=flat3([(1, 1, 1)] * 3))
+    case(r, "a selection one longer than the points is refused", 2, 0.0, refuse=True, p=[1, 0.0], a=flat3(P), b=[1, 0, 1, 0, 1])
+    case(r, "one rotation more than the points is refused", 2, 0.0, refuse=True, p=[1, 0.0], a=flat3(P), c=flat3([(0, 0, 0)] * 5))
+    case(r, "one scale more than the points is refused", 2, 0.0, refuse=True, p=[1, 0.0], a=flat3(P), d=flat3([(1, 1, 1)] * 5))
     ROWS[r] = dict(op="geonodes::InstanceOnPoints", name="Instance on Points", test="FamGeoNodes0150", tol="1e-12", kind="inst",
                    statement="The Instance on Points node, modelled by geonodes::InstanceOnPoints: it makes one instance for each selected point (none for an unselected one) with the transform T(point) Rz Ry Rx S(scale) from optional per-point Euler angles in radians and scales, and the reference is reference 0, or with 'pick instance' the point's own number modulo the reference count; no reference, a selection or rotation or scale list of another length than the points is refused.",
                    rest="the instance-index and pick-by-index inputs, the instance geometry as a real geometry input, attribute propagation, and mesh, curve and volume point sources")
@@ -1143,6 +1155,7 @@ def gen_0152():
     add("no instances", [], (), 2)
     add("nothing selected", xs, [0] * 5, 2)
     case(r, "a selection of the wrong length is refused", 2, 0.0, refuse=True, b=[1, 0], c=inst_flat(xs))
+    case(r, "a selection one longer than the instances is refused", 2, 0.0, refuse=True, b=[1, 0, 1, 0, 1, 1], c=inst_flat(xs))
     case(r, "a reference list of another length than the transforms is refused", 2, 0.0, refuse=True, c=inst_flat(xs), d=[0, 0, 0])
     ROWS[r] = dict(op="geonodes::InstancesToPoints", name="Instances to Points", test="FamGeoNodes0152", tol="exact", kind="inst",
                    statement="The Instances to Points node, modelled by geonodes::InstancesToPoints: it returns one point for each selected instance, at the translation of the instance's matrix, in instance order, whatever its rotation and scale; a selection of another length than the instance list is refused.",
@@ -1176,6 +1189,7 @@ def inst_ops(r, name, fn, params_list, rest, statement, op):
             out += fn(x, par) if (not mask or mask[i]) else x
         case(r, label, group, 1e-11, out, p=par["p"], b=list(mask), c=inst_flat(xs))
     case(r, "a selection of the wrong length is refused", 2, 0.0, refuse=True, p=params_list(xs)[0][2]["p"], b=[1, 0], c=inst_flat(xs))
+    case(r, "a selection one longer than the instances is refused", 2, 0.0, refuse=True, p=params_list(xs)[0][2]["p"], b=[1, 0, 1, 0, 1, 1], c=inst_flat(xs))
     case(r, "a reference list of another length than the transforms is refused", 2, 0.0, refuse=True, p=params_list(xs)[0][2]["p"], c=inst_flat(xs), d=[0, 0, 0])
     ROWS[r] = dict(op=op, name=name, test="FamGeoNodes" + r[-4:], tol="1e-11", kind="inst", statement=statement, rest=rest)
 
