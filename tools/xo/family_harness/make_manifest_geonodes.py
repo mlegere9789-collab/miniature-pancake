@@ -33,7 +33,7 @@ for i, g in enumerate(a.gate):
 rate = killed / float(killed + survived)
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
             "scope_note": "These 26 credits cover pure-data models of Blender geometry nodes (curve and mesh index maps, edge angles and planarity, delete, individual-face extrude, separate and scale of faces, polyline fillet, curve tangents, nearest and sort fields, and the instance nodes) pinned by closed-form Python tables and a second Python implementation of each stated model; none claims equality with the reference application's output or graph wiring, which stay in the open remainder rows.",
-            "split_rows": [r["split_id"] for r in rows], "rows": []}
+            "rows": []}
 SRC = "dino8-kernel/src/geonodes_sq29.cpp"
 src = open(os.path.join(ROOT, SRC), encoding="utf-8").read().split("\n")
 funcs, anon, cur, anon_start = {}, [], None, None
