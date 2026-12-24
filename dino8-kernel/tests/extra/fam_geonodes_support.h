@@ -18,7 +18,7 @@
 #include "fam_harness.h"
 #include "test_registry.h"
 
-namespace famgn {
+namespace fam_geonodes {
 
 namespace gn = dino8::kernel::geonodes;
 using Runner = std::vector<double> (*)(const Case&);
@@ -375,4 +375,4 @@ inline void CheckGroup(const char* row, const std::vector<Case>& cases, Runner r
   d8test::Check(seen > 0, name.c_str());
 }
 
-}  // namespace famgn
+}  // namespace fam_geonodes
