@@ -8,11 +8,14 @@
 // like outscape_calc.h. Colours are scene-linear Rec.709 RGB; lengths are in metres unless a function says otherwise. Nothing here claims what a graphics card produces.
 
 #include <algorithm>
+#include <array>
+#include <cctype>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 #include <limits>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -55,11 +58,12 @@ struct DecalSample {
 };
 // The decal image read at (u, v) (0..1, v downwards from the top edge). Nearest takes the texel containing the point (the far edges belong to the last texel); Bilinear mixes
 // the four texels around the point, with texel centres at (i + 1/2) / width, and repeats the edge texels beyond the outermost centres, for colour and alpha alike. An image
-// whose buffers do not match its size, or a point that is not finite, gives colour black and alpha 0.
+// whose buffers do not match its size gives colour black and alpha 0.
 inline DecalSample SampleDecalImage(const DecalImage& img, double u, double v, DecalFilter filter) {
   DecalSample s;
-  const std::size_t n = static_cast<std::size_t>(std::max(img.width, 0)) * static_cast<std::size_t>(std::max(img.height, 0));
-  if (img.width < 1 || img.height < 1 || img.colour.size() != n || img.alpha.size() != n || !std::isfinite(u) || !std::isfinite(v)) return s;
+  if (img.width < 1 || img.height < 1) return s;
+  const std::size_t n = static_cast<std::size_t>(img.width) * static_cast<std::size_t>(img.height);
+  if (img.colour.size() != n || img.alpha.size() != n) return s;
   auto cx = [&](long long x) { return static_cast<int>(std::min<long long>(std::max<long long>(x, 0), img.width - 1)); };
   auto cy = [&](long long y) { return static_cast<int>(std::min<long long>(std::max<long long>(y, 0), img.height - 1)); };
   auto at = [&](long long x, long long y) { return static_cast<std::size_t>(cy(y)) * static_cast<std::size_t>(img.width) + static_cast<std::size_t>(cx(x)); };
@@ -115,12 +119,9 @@ inline DecalSize DecalSizeFromTypedLengths(int imageWidthPx, int imageHeightPx, 
 // ---- Host unit names and the lengths of materials and sound ----------------------------------------------------------------
 namespace detail29 {
 inline std::string LowerTrimmed(const std::string& text) {
-  std::size_t a = 0, b = text.size();
-  while (a < b && (text[a] == ' ' || text[a] == '\t')) ++a;
-  while (b > a && (text[b - 1] == ' ' || text[b - 1] == '\t')) --b;
-  std::string r = text.substr(a, b - a);
-  for (char& c : r)
-    if (c >= 'A' && c <= 'Z') c = static_cast<char>(c - 'A' + 'a');
+  const std::size_t first = text.find_first_not_of(" \t"), last = text.find_last_not_of(" \t");
+  std::string r = first == std::string::npos ? std::string() : text.substr(first, last - first + 1);
+  for (char& c : r) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
   return r;
 }
 }  // namespace detail29
@@ -168,23 +169,18 @@ inline HostSoundSource HostToMetres(const HostSoundSource& s, ModelUnit u) {
 
 // ---- Photometric opening as an area light, and a lamp turned by a pose ----------------------------------------------------
 // The area of the luminous opening of a photometric file in square metres: width x length after the unit conversion of IesOpeningMetres (a foot is 0.3048 m, so a square foot is
-// 0.09290304 m2). A rectangle needs both sides above 0; an opening with a side that is 0 (a point source) has area 0; a profile that did not parse or has another unit type gives
-// NaN.
+// 0.09290304 m2). A side that is not above 0 counts as 0, so a point source (or a negative side) has area 0; a profile that did not parse or has another unit type gives NaN.
 inline double IesOpeningArea(const IesProfile& p) {
   const OpeningMetres o = IesOpeningMetres(p);
-  if (!std::isfinite(o.width) || !std::isfinite(o.length)) return std::numeric_limits<double>::quiet_NaN();
-  if (!(o.width > 0.0) || !(o.length > 0.0)) return 0.0;
-  return o.width * o.length;
+  return std::max(o.width, 0.0) * std::max(o.length, 0.0);
 }
 // The luminance of the opening seen from the direction (vDeg from the downward axis, hDeg) when it is a flat panel facing down that gives the file's candela: L = I / (A cos v),
-// the intensity over the area projected toward the viewer. From v = 90 degrees or more (cosine below 1e-9: edge-on or from behind) it is 0; an opening without area, an
-// unparsed profile or a direction that is not finite gives NaN.
+// the intensity over the area projected toward the viewer. From v = 90 degrees up (edge-on or from behind) it is 0; an opening without area, an unparsed profile or a direction
+// that is not finite gives NaN.
 inline double IesOpeningLuminance(const IesProfile& p, double vDeg, double hDeg) {
   const double area = IesOpeningArea(p);
   if (!(area > 0.0) || !std::isfinite(vDeg) || !std::isfinite(hDeg)) return std::numeric_limits<double>::quiet_NaN();
-  const double c = std::cos(vDeg * kDegToRad);
-  if (!(c > 1e-9)) return 0.0;
-  return p.CandelaAt(vDeg, hDeg) / (area * c);
+  return vDeg >= 90.0 ? 0.0 : p.CandelaAt(vDeg, hDeg) / (area * std::cos(vDeg * kDegToRad));
 }
 // The orientation of a lamp in the world: the world directions of its three local axes (an orthonormal right-handed triple). The photometric nadir of the lamp (vertical
 // angle 0) is along -axisZ and its horizontal angle 0 along axisX, growing toward axisY.
@@ -205,15 +201,12 @@ inline LampPose LampPoseFromYawPitchRoll(double yawDeg, double pitchDeg, double 
   return p;
 }
 // The candela a lamp of this pose sends toward a world direction: the direction is taken into the lamp's own frame, its vertical angle is the angle from the lamp's nadir
-// and its horizontal angle is atan2(local y, local x) (0 on the axis itself), and the table is read there. A zero or non-finite direction gives 0.
+// (atan2 of the horizontal part over -z) and its horizontal angle is atan2(local y, local x), and the table is read there. A zero or non-finite direction gives 0.
 inline double IesCandelaTowardWorld(const IesProfile& p, const LampPose& pose, const Pt3& worldDir) {
-  if (!std::isfinite(worldDir.x) || !std::isfinite(worldDir.y) || !std::isfinite(worldDir.z)) return 0.0;
   const Pt3 d = Unit(worldDir);
-  if (Norm(d) == 0.0) return 0.0;
   const double lx = Dot(d, pose.axisX), ly = Dot(d, pose.axisY), lz = Dot(d, pose.axisZ);
-  const double vDeg = std::acos(std::min(1.0, std::max(-1.0, -lz))) * kRadToDeg;
-  const double hDeg = (lx == 0.0 && ly == 0.0) ? 0.0 : std::atan2(ly, lx) * kRadToDeg;
-  return p.CandelaAt(vDeg, hDeg);
+  const double vDeg = std::atan2(std::sqrt(lx * lx + ly * ly), -lz) * kRadToDeg;
+  return Norm(d) > 0.0 ? p.CandelaAt(vDeg, std::atan2(ly, lx) * kRadToDeg) : 0.0;
 }
 
 // ---- Distance haze per pixel -----------------------------------------------------------------------------------------------
@@ -246,7 +239,7 @@ inline std::vector<Rgb3> ApplyDepthHaze(const std::vector<Rgb3>& image, const st
 // sigma_s x phase x E. `density` multiplies both coefficients (1 = as given). As the steps grow it approaches ShaftRadiance. Fewer than 1 step, a ray length, scattering,
 // extinction, illuminance or density that is not above 0 (or not finite for the density) gives 0.
 inline double MarchShaftRadiance(const FogMedium& fog, const SlitWall& wall, const Pt3& toSun, double sunIlluminance, const Pt3& rayOrigin, const Pt3& rayDir, double length,
-                                 int steps, double density = 1.0) {
+                                 int steps, double density) {
   if (steps < 1 || !(length > 0.0) || !(fog.sigmaS > 0.0) || !(fog.sigmaT > 0.0) || !(sunIlluminance > 0.0) || !(density > 0.0) || !std::isfinite(density)) return 0.0;
   const double sigmaT = fog.sigmaT * density, sigmaS = fog.sigmaS * density, dt = length / steps;
   double sum = 0.0;
@@ -269,7 +262,6 @@ struct MeteredFrame {
 inline MeteredFrame AutoExposeFrame(const std::vector<Rgb3>& frame, double key = 0.18) {
   MeteredFrame m;
   m.exposed = frame;
-  if (frame.empty()) return m;
   std::vector<double> lum;
   lum.reserve(frame.size());
   for (const Rgb3& p : frame) lum.push_back(Rec709Luminance(p));
@@ -284,10 +276,9 @@ inline MeteredFrame AutoExposeFrame(const std::vector<Rgb3>& frame, double key =
 inline std::vector<Rgb3> LampLitFloorFrame(int w, int h, double pixelPitch, double lumens, double lampHeight, double albedo) {
   std::vector<Rgb3> out;
   auto ok = [](double v) { return v > 0.0 && std::isfinite(v); };
-  if (w < 1 || h < 1 || !ok(pixelPitch) || !ok(lumens) || !ok(lampHeight)) return out;
+  const bool usable = ok(pixelPitch) && ok(lumens) && ok(lampHeight);
   const double intensity = lumens / (4.0 * kPi);
-  out.reserve(static_cast<std::size_t>(w) * static_cast<std::size_t>(h));
-  for (int y = 0; y < h; ++y)
+  for (int y = 0; usable && y < h; ++y)
     for (int x = 0; x < w; ++x) {
       const double px = (x + 0.5 - w / 2.0) * pixelPitch, py = (y + 0.5 - h / 2.0) * pixelPitch;
       const double d = std::sqrt(px * px + py * py + lampHeight * lampHeight);
@@ -305,7 +296,7 @@ enum class TextureFilter { Nearest, Bilinear };
 // wrong size or an output below 1 x 1.
 inline std::vector<double> RenderTextureOnQuad(const std::vector<double>& texels, int tw, int th, int outW, int outH, const TexTransform& t, TextureWrap wrap, TextureFilter filter) {
   std::vector<double> out;
-  if (tw < 1 || th < 1 || outW < 1 || outH < 1 || texels.size() != static_cast<std::size_t>(tw) * static_cast<std::size_t>(th)) return out;
+  const bool usable = tw >= 1 && th >= 1 && texels.size() == static_cast<std::size_t>(tw) * static_cast<std::size_t>(th);
   auto index = [&](long long i, int n) -> int {
     if (wrap == TextureWrap::Clamp) return static_cast<int>(std::min<long long>(std::max<long long>(i, 0), n - 1));
     if (wrap == TextureWrap::Repeat) return static_cast<int>(((i % n) + n) % n);
@@ -313,8 +304,7 @@ inline std::vector<double> RenderTextureOnQuad(const std::vector<double>& texels
     const long long m = ((i % period) + period) % period;
     return static_cast<int>(m < n ? m : period - 1 - m);
   };
-  out.reserve(static_cast<std::size_t>(outW) * static_cast<std::size_t>(outH));
-  for (int y = 0; y < outH; ++y)
+  for (int y = 0; usable && y < outH; ++y)
     for (int x = 0; x < outW; ++x) {
       const TexCoord q = InverseTransformTexCoord({(x + 0.5) / outW, 1.0 - (y + 0.5) / outH}, t);
       const double ui = q.u, vi = 1.0 - q.v;
@@ -334,24 +324,18 @@ inline std::vector<double> RenderTextureOnQuad(const std::vector<double>& texels
 // a pitch that is not positive and finite or a scale that is not finite gives flat normals; a size below 1 gives none.
 inline std::vector<BumpVec> HeightTextureNormals(const std::vector<int>& codes, int w, int h, double pitch, double heightScale) {
   std::vector<BumpVec> out;
-  if (w < 1 || h < 1) return out;
-  const std::size_t n = static_cast<std::size_t>(w) * static_cast<std::size_t>(h);
   std::vector<double> height;
-  if (codes.size() == n)
+  if (codes.size() == static_cast<std::size_t>(w) * static_cast<std::size_t>(h))
     for (int c : codes) height.push_back(static_cast<double>(std::min(std::max(c, 0), 255)) / 255.0);
-  out.reserve(n);
   for (int y = 0; y < h; ++y)
     for (int x = 0; x < w; ++x) out.push_back(BumpNormalFromHeightMap(height, w, h, x, y, pitch, pitch, heightScale));
   return out;
 }
 // The diffuse factor max(0, n . l) at each texel for the light direction `toLight` in tangent space (normalised here; a zero or non-finite direction gives 0 everywhere).
 inline std::vector<double> HeightTextureDiffuse(const std::vector<int>& codes, int w, int h, double pitch, double heightScale, const Pt3& toLight) {
-  const std::vector<BumpVec> normals = HeightTextureNormals(codes, w, h, pitch, heightScale);
   std::vector<double> out;
-  out.reserve(normals.size());
-  const bool finite = std::isfinite(toLight.x) && std::isfinite(toLight.y) && std::isfinite(toLight.z);
-  const Pt3 l = finite ? Unit(toLight) : Pt3{};
-  for (const BumpVec& n : normals) out.push_back(std::max(0.0, n.x * l.x + n.y * l.y + n.z * l.z));
+  const Pt3 l = Unit(toLight);
+  for (const BumpVec& n : HeightTextureNormals(codes, w, h, pitch, heightScale)) out.push_back(std::max(0.0, n.x * l.x + n.y * l.y + n.z * l.z));
   return out;
 }
 
@@ -359,24 +343,21 @@ inline std::vector<double> HeightTextureDiffuse(const std::vector<int>& codes, i
 struct SceneTriangle {
   Pt3 a, b, c;
 };
-// The distance parameter t > 1e-9 where the ray o + t d meets the triangle, from either side (no back-face culling: the sign of the determinant does not matter), by the
-// Moller-Trumbore construction. A degenerate triangle or a ray parallel to it does not meet it.
-inline bool RayMeetsTriangle(const Pt3& o, const Pt3& d, const SceneTriangle& tri, double* tOut) {
+// The distance parameter t > 1e-9 where the ray o + t d meets the closed triangle, from either side (no back-face culling: the sign of the determinant does not matter), by the
+// Moller-Trumbore construction; +infinity when it does not (also for a degenerate triangle or a ray parallel to it, where the division gives no number above 1e-9).
+inline double RayTriangleDistance(const Pt3& o, const Pt3& d, const SceneTriangle& tri) {
+  const double miss = std::numeric_limits<double>::infinity();
   const Pt3 e1 = tri.b - tri.a, e2 = tri.c - tri.a;
   const Pt3 pv = Cross(d, e2);
-  const double det = Dot(e1, pv);
-  if (std::fabs(det) < 1e-14) return false;
-  const double inv = 1.0 / det;
+  const double inv = 1.0 / Dot(e1, pv);
   const Pt3 tv = o - tri.a;
   const double u = Dot(tv, pv) * inv;
-  if (u < 0.0 || u > 1.0) return false;
+  if (u < 0.0 || u > 1.0) return miss;
   const Pt3 qv = Cross(tv, e1);
   const double v = Dot(d, qv) * inv;
-  if (v < 0.0 || u + v > 1.0) return false;
+  if (v < 0.0 || u + v > 1.0) return miss;
   const double t = Dot(e2, qv) * inv;
-  if (!(t > 1e-9)) return false;
-  *tOut = t;
-  return true;
+  return t > 1e-9 ? t : miss;
 }
 struct TwoSidedFrame {
   std::vector<double> depth;     // camera-space distance of the nearest surface, +infinity where nothing is hit
@@ -384,80 +365,72 @@ struct TwoSidedFrame {
 };
 // A pinhole image (pixel centres as in DepthPassOfPlane) of triangles lit by the sun, every surface shaded from both sides: the nearest hit of the pixel ray (a triangle seen from
 // behind is hit as well), the shading normal is TwoSidedNormal of its geometric normal toward the viewer, the diffuse factor is max(0, n . toSun), and with `shadows` a ray
-// from the point (moved 1e-6 along the shading normal) toward the sun that meets any triangle takes the light away. A size below 1 or an unusable field of view gives empty buffers.
+// from the hit point toward the sun that meets any triangle takes the light away; pixels that hit nothing have depth +infinity and radiance 0. A size below 1 or a field of view
+// that is not above 0 and below pi gives empty buffers.
 inline TwoSidedFrame RenderTwoSidedFrame(const std::vector<SceneTriangle>& tris, const CameraPose& cam, double hfov, int w, int h, const Pt3& toSun, double sunIlluminance,
                                          double albedo, bool shadows) {
   TwoSidedFrame f;
-  if (w < 1 || h < 1 || !(hfov > 0.0) || !(hfov < 3.14159265358979)) return f;
+  const bool usable = hfov > 0.0 && hfov < 3.14159265358979;
   const double tx = std::tan(hfov / 2.0), ty = tx * static_cast<double>(h) / static_cast<double>(w);
   const Pt3 sun = Unit(toSun);
-  f.depth.assign(static_cast<std::size_t>(w) * static_cast<std::size_t>(h), std::numeric_limits<double>::infinity());
-  f.radiance.assign(f.depth.size(), 0.0);
-  for (int y = 0; y < h; ++y)
+  for (int y = 0; usable && y < h; ++y)
     for (int x = 0; x < w; ++x) {
       const double nx = 2.0 * (x + 0.5) / w - 1.0, ny = 1.0 - 2.0 * (y + 0.5) / h;
       const Pt3 dir = cam.forward + cam.right * (nx * tx) + cam.up * (ny * ty);
       double best = std::numeric_limits<double>::infinity();
       const SceneTriangle* hit = nullptr;
       for (const SceneTriangle& tri : tris) {
-        double t = 0.0;
-        if (RayMeetsTriangle(cam.position, dir, tri, &t) && t < best) {
+        const double t = RayTriangleDistance(cam.position, dir, tri);
+        if (t < best) {
           best = t;
           hit = &tri;
         }
       }
-      if (hit == nullptr) continue;
-      const std::size_t i = static_cast<std::size_t>(y) * static_cast<std::size_t>(w) + static_cast<std::size_t>(x);
-      f.depth[i] = best * Dot(dir, cam.forward);
-      const Pt3 normal = Unit(Cross(hit->b - hit->a, hit->c - hit->a));
-      const Pt3 shading = TwoSidedNormal(normal, Unit(dir) * -1.0);
-      double factor = std::max(0.0, Dot(shading, sun));
-      if (shadows && factor > 0.0) {
-        const Pt3 origin = cam.position + dir * best + shading * 1e-6;
-        for (const SceneTriangle& tri : tris) {
-          double t = 0.0;
-          if (RayMeetsTriangle(origin, sun, tri, &t)) {
-            factor = 0.0;
-            break;
-          }
-        }
+      if (hit == nullptr) {
+        f.depth.push_back(best);
+        f.radiance.push_back(0.0);
+        continue;
       }
-      f.radiance[i] = albedo / kPi * sunIlluminance * factor;
+      const Pt3 point = cam.position + dir * best;
+      const Pt3 shading = TwoSidedNormal(Unit(Cross(hit->b - hit->a, hit->c - hit->a)), Pt3{} - dir);
+      const bool blocked = shadows && std::any_of(tris.begin(), tris.end(), [&](const SceneTriangle& tri) { return std::isfinite(RayTriangleDistance(point, sun, tri)); });
+      f.depth.push_back(CameraSpaceDepth(cam, point));
+      f.radiance.push_back(blocked ? 0.0 : albedo / kPi * sunIlluminance * std::max(0.0, Dot(shading, sun)));
     }
   return f;
 }
 
 // ---- Clip planes of a whole scene and the depth buffer value --------------------------------------------------------------------
 struct SceneBox {
-  double lo[3] = {0.0, 0.0, 0.0}, hi[3] = {0.0, 0.0, 0.0};
+  std::array<double, 3> lo{{0.0, 0.0, 0.0}}, hi{{0.0, 0.0, 0.0}};
 };
 // The near and far clip distances for the whole scene: the bounding box of all boxes that are usable (finite, no corner below its opposite corner) goes to ClipPlanesForBox
-// (so a box added, moved or deleted in the model moves the planes with it). A scene with no usable box is refused (ok = false).
+// (so a box added, moved or deleted in the model moves the planes with it). A scene with no usable box is refused (ok = false). `minNear` as in ClipPlanesForBox.
 inline ClipPlanes ClipPlanesForScene(const std::vector<SceneBox>& boxes, const double* p, const double* dir, double minNear = 0.01) {
-  double lo[3] = {0, 0, 0}, hi[3] = {0, 0, 0};
+  const double inf = std::numeric_limits<double>::infinity();
+  std::array<double, 3> lo{{inf, inf, inf}}, hi{{-inf, -inf, -inf}};
   bool any = false;
   for (const SceneBox& b : boxes) {
     bool usable = true;
-    for (int i = 0; i < 3; ++i)
-      if (!std::isfinite(b.lo[i]) || !std::isfinite(b.hi[i]) || b.lo[i] > b.hi[i]) usable = false;
+    for (std::size_t i = 0; i < 3; ++i)
+      if (!std::isfinite(b.lo.at(i)) || !std::isfinite(b.hi.at(i)) || b.lo.at(i) > b.hi.at(i)) usable = false;
     if (!usable) continue;
-    for (int i = 0; i < 3; ++i) {
-      lo[i] = any ? std::min(lo[i], b.lo[i]) : b.lo[i];
-      hi[i] = any ? std::max(hi[i], b.hi[i]) : b.hi[i];
+    for (std::size_t i = 0; i < 3; ++i) {
+      lo.at(i) = std::min(lo.at(i), b.lo.at(i));
+      hi.at(i) = std::max(hi.at(i), b.hi.at(i));
     }
     any = true;
   }
-  if (!any) return {};
-  return ClipPlanesForBox(p, dir, lo, hi, minNear);
+  return any ? ClipPlanesForBox(p, dir, lo.data(), hi.data(), minNear) : ClipPlanes{};
 }
 // The depth buffer value of a point at distance z along the viewing direction for the planes near and far: f (z - n) / (z (f - n)), which is 0 at the near plane and 1 at the far
-// plane and grows with z in between. NaN unless 0 < near < far and z > 0 (z outside the planes leaves 0..1; nothing is clamped here).
+// plane and grows with z in between. NaN unless 0 < n < f < infinity and z > 0 (an infinite z gives NaN too; z outside the planes leaves 0..1, nothing is clamped here).
 inline double DepthBufferValue(double z, double nearDist, double farDist) {
-  if (!(nearDist > 0.0) || !(farDist > nearDist) || !(z > 0.0) || !std::isfinite(farDist) || !std::isfinite(z)) return std::numeric_limits<double>::quiet_NaN();
+  if (!(nearDist > 0.0) || !(farDist > nearDist) || !(z > 0.0)) return std::numeric_limits<double>::quiet_NaN();
   return farDist * (z - nearDist) / (z * (farDist - nearDist));
 }
 // The distance a depth buffer value stands for: n f / (f - d (f - n)), the inverse of DepthBufferValue; +infinity where the denominator is not above 0; NaN for planes that are
-// not 0 < near < far or a value that is not a number.
+// not 0 < near < far < infinity or a value that is not finite.
 inline double DepthBufferDistance(double d, double nearDist, double farDist) {
   if (!(nearDist > 0.0) || !(farDist > nearDist) || !std::isfinite(farDist) || !std::isfinite(d)) return std::numeric_limits<double>::quiet_NaN();
   const double den = farDist - d * (farDist - nearDist);
@@ -465,112 +438,100 @@ inline double DepthBufferDistance(double d, double nearDist, double farDist) {
 }
 
 // ---- Colour tags of EXR and TGA files ------------------------------------------------------------------------------------------
+// The bytes of 32-bit and 16-bit fields are copied as they lie in memory: every target Dino 8 builds for (x64 and ARM on Windows, macOS and Linux) is little-endian, as the EXR and
+// TGA files are.
 namespace detail29 {
 inline std::uint32_t ReadLe32(const std::vector<std::uint8_t>& v, std::size_t at) {
-  return static_cast<std::uint32_t>(v[at]) | (static_cast<std::uint32_t>(v[at + 1]) << 8) | (static_cast<std::uint32_t>(v[at + 2]) << 16) | (static_cast<std::uint32_t>(v[at + 3]) << 24);
+  if (v.size() < at + 4) throw std::out_of_range("four bytes past the end");
+  std::uint32_t x = 0;
+  std::memcpy(&x, v.data() + at, 4);
+  return x;
 }
-inline void PutLe32(std::vector<std::uint8_t>& v, std::size_t at, std::uint32_t x) {
-  for (int i = 0; i < 4; ++i) v[at + static_cast<std::size_t>(i)] = static_cast<std::uint8_t>((x >> (8 * i)) & 0xFFu);
-}
-inline void PutLe16(std::vector<std::uint8_t>& v, std::size_t at, std::uint32_t x) {
-  v[at] = static_cast<std::uint8_t>(x & 0xFFu);
-  v[at + 1] = static_cast<std::uint8_t>((x >> 8) & 0xFFu);
-}
-// the 32 bytes of the chromaticities value: red, green, blue and white point as eight little-endian 32-bit floats (the sRGB and Rec.709 primaries and the D65 white point).
-inline std::vector<std::uint8_t> SrgbChromaticitiesBytes() {
-  static const float values[8] = {0.64f, 0.33f, 0.30f, 0.60f, 0.15f, 0.06f, 0.3127f, 0.3290f};
-  std::vector<std::uint8_t> b(32, 0);
-  for (std::size_t i = 0; i < 8; ++i) {
-    std::uint32_t bits = 0;
-    std::memcpy(&bits, &values[i], 4);
-    PutLe32(b, i * 4, bits);
-  }
-  return b;
-}
+inline void PutLe32(std::vector<std::uint8_t>& v, std::size_t at, std::uint32_t x) { std::memcpy(v.data() + at, &x, 4); }
+inline void PutLe16(std::vector<std::uint8_t>& v, std::size_t at, std::uint16_t x) { std::memcpy(v.data() + at, &x, 2); }
 }  // namespace detail29
-// The sRGB colour tag of an OpenEXR file: the header attribute named "chromaticities" of type "chromaticities" (32 bytes, sRGB primaries, D65 white). An attribute of that name
-// is replaced in place (only when it is of that type and 32 bytes long); otherwise the attribute is added after the last one, just before the header's terminating zero byte. The
-// rest of the file stays byte for byte. Refused (false, file unchanged): a buffer that does not start with the EXR magic number and version 2, a multi-part file, a header that is
-// cut off or has an attribute running past the end, and a chromaticities attribute of the wrong type or size.
+// The sRGB colour tag of an OpenEXR file: the header attribute named "chromaticities" of type "chromaticities" (32 bytes: the red, green, blue and white point of sRGB and
+// Rec.709 as eight 32-bit floats: 0.64, 0.33, 0.30, 0.60, 0.15, 0.06, 0.3127, 0.3290). An attribute of that name is replaced in place (only when it is of that type and 32 bytes
+// long); otherwise the attribute is added after the last one, just before the header's terminating zero byte. The rest of the file stays byte for byte. Refused (false, file
+// unchanged): a buffer that does not start with the EXR magic number and version 2, a multi-part file, a header that is cut off or has an attribute running past the end, and a
+// chromaticities attribute of the wrong type or size.
 inline bool ExrTagSrgbChromaticities(std::vector<std::uint8_t>& exr) {
-  static const std::uint8_t magic[4] = {0x76, 0x2F, 0x31, 0x01};
-  if (exr.size() < 9 || std::memcmp(exr.data(), magic, 4) != 0 || exr[4] != 2 || (exr[5] & 0x10) != 0) return false;
-  std::size_t pos = 8;
-  std::size_t valueAt = 0;
-  bool found = false;
-  while (true) {
-    if (pos >= exr.size()) return false;
-    if (exr[pos] == 0) break;
-    std::size_t nameEnd = pos;
-    while (nameEnd < exr.size() && exr[nameEnd] != 0) ++nameEnd;
-    if (nameEnd >= exr.size()) return false;
-    std::size_t typeEnd = nameEnd + 1;
-    while (typeEnd < exr.size() && exr[typeEnd] != 0) ++typeEnd;
-    if (typeEnd + 4 >= exr.size()) return false;
-    const std::uint32_t size = detail29::ReadLe32(exr, typeEnd + 1);
-    const std::size_t value = typeEnd + 5;
-    if (size > exr.size() - value) return false;
-    const std::string name(reinterpret_cast<const char*>(exr.data()) + pos, nameEnd - pos);
-    const std::string type(reinterpret_cast<const char*>(exr.data()) + nameEnd + 1, typeEnd - nameEnd - 1);
-    if (name == "chromaticities") {
-      if (type != "chromaticities" || size != 32) return false;
-      found = true;
-      valueAt = value;
+  static const std::uint8_t head[5] = {0x76, 0x2F, 0x31, 0x01, 0x02};
+  static const float values[8] = {0.64f, 0.33f, 0.30f, 0.60f, 0.15f, 0.06f, 0.3127f, 0.3290f};
+  std::vector<std::uint8_t> bytes(32, 0);
+  std::memcpy(bytes.data(), values, 32);
+  try {
+    for (std::size_t i = 0; i < 5; ++i)
+      if (exr.at(i) != head[i]) return false;
+    if ((exr.at(5) & 0x10) != 0) return false;
+    std::size_t pos = 8, valueAt = 0;
+    bool found = false;
+    while (exr.at(pos) != 0) {
+      const auto nameEnd = std::find(exr.begin() + static_cast<std::ptrdiff_t>(pos), exr.end(), 0);
+      if (nameEnd == exr.end()) return false;
+      const auto typeEnd = std::find(nameEnd + 1, exr.end(), 0);
+      if (typeEnd == exr.end()) return false;
+      const std::size_t sizeAt = static_cast<std::size_t>(typeEnd - exr.begin()) + 1;
+      const std::uint32_t size = detail29::ReadLe32(exr, sizeAt);
+      const std::size_t value = sizeAt + 4;
+      if (std::string(exr.begin() + static_cast<std::ptrdiff_t>(pos), nameEnd) == "chromaticities") {
+        if (std::string(nameEnd + 1, typeEnd) != "chromaticities" || size != 32) return false;
+        found = true;
+        valueAt = value;
+      }
+      pos = value + size;
     }
-    pos = value + size;
-  }
-  const std::vector<std::uint8_t> bytes = detail29::SrgbChromaticitiesBytes();
-  if (found) {
-    std::copy(bytes.begin(), bytes.end(), exr.begin() + static_cast<std::ptrdiff_t>(valueAt));
-    return true;
-  }
-  std::vector<std::uint8_t> attr;
-  const char* head = "chromaticities";
-  attr.insert(attr.end(), head, head + 14);
-  attr.push_back(0);
-  attr.insert(attr.end(), head, head + 14);
-  attr.push_back(0);
-  attr.resize(attr.size() + 4);
-  detail29::PutLe32(attr, attr.size() - 4, 32);
-  attr.insert(attr.end(), bytes.begin(), bytes.end());
-  exr.insert(exr.begin() + static_cast<std::ptrdiff_t>(pos), attr.begin(), attr.end());
-  return true;
-}
-// The gamma tag of a TGA file (version 2 extension area): the gamma value field is two 16-bit numbers, numerator and denominator (22 and 10 for 2.2, the nearest plain gamma
-// to the sRGB curve). A file whose footer (the last 26 bytes, ending with "TRUEVISION-XFILE.\0") points at an extension area of 495 bytes gets that field set in place; a footer
-// without extension area gets a zeroed 495-byte area (size field 495) inserted in front of the footer and the footer's offset set to it; a file without footer gets the area and a new
-// footer appended. Refused (false, file unchanged): a buffer shorter than the 18-byte header or with an image type other than 1, 2, 3, 9, 10 or 11, an extension area that is not
-// 495 bytes or does not fit before the footer, and a denominator of 0 or a number above 65535 (or a negative one).
-inline bool TgaTagGamma(std::vector<std::uint8_t>& tga, int numerator = 22, int denominator = 10) {
-  static const char signature[] = "TRUEVISION-XFILE.";  // 17 characters, the terminating zero is the 18th byte
-  const int type = tga.size() >= 18 ? tga[2] : -1;
-  if (!(type == 1 || type == 2 || type == 3 || type == 9 || type == 10 || type == 11)) return false;
-  if (numerator < 0 || numerator > 65535 || denominator < 1 || denominator > 65535) return false;
-  const bool footer = tga.size() >= 18 + 26 && std::memcmp(tga.data() + tga.size() - 18, signature, 18) == 0;
-  if (footer) {
-    const std::size_t foot = tga.size() - 26;
-    const std::uint32_t ext = detail29::ReadLe32(tga, foot);
-    if (ext != 0) {
-      if (ext > foot || foot - ext < 495 || (tga[ext] | (tga[ext + 1] << 8)) != 495) return false;
-      detail29::PutLe16(tga, ext + 478, static_cast<std::uint32_t>(numerator));
-      detail29::PutLe16(tga, ext + 480, static_cast<std::uint32_t>(denominator));
+    if (found) {
+      std::copy(bytes.begin(), bytes.end(), exr.begin() + static_cast<std::ptrdiff_t>(valueAt));
       return true;
     }
-    std::vector<std::uint8_t> area(495, 0);
-    detail29::PutLe16(area, 0, 495);
-    detail29::PutLe16(area, 478, static_cast<std::uint32_t>(numerator));
-    detail29::PutLe16(area, 480, static_cast<std::uint32_t>(denominator));
+    static const char name[] = "chromaticities";  // 14 characters, used for the name and for the type
+    std::vector<std::uint8_t> attr(name, name + 15);
+    attr.insert(attr.end(), name, name + 15);
+    attr.resize(attr.size() + 4);
+    detail29::PutLe32(attr, attr.size() - 4, 32);
+    attr.insert(attr.end(), bytes.begin(), bytes.end());
+    exr.insert(exr.begin() + static_cast<std::ptrdiff_t>(pos), attr.begin(), attr.end());
+    return true;
+  } catch (const std::out_of_range&) {
+    return false;
+  }
+}
+// The gamma tag of a TGA file (version 2 extension area): the gamma value field is two 16-bit numbers, numerator and denominator (22 and 10 for 2.2, the nearest plain gamma
+// to the sRGB curve). A file whose footer (the last 26 bytes: extension offset, developer directory offset and "TRUEVISION-XFILE.\0") points at an extension area of 495 bytes gets that
+// field (offset 478 of the area) set in place; a footer without extension area gets a zeroed 495-byte area (size field 495) inserted in front of the footer and the footer's offset
+// set to it; a file without footer gets the area and a new footer appended. Refused (false, file unchanged): a buffer shorter than the 18-byte header or with an image type other
+// than 1, 2, 3, 9, 10 or 11, an extension area that is not 495 bytes or does not fit before the footer, and a denominator of 0 or a number above 65535 (or a negative one).
+inline bool TgaTagGamma(std::vector<std::uint8_t>& tga, int numerator = 22, int denominator = 10) {
+  static const char signature[] = "TRUEVISION-XFILE.";  // 17 characters, the terminating zero is the 18th byte
+  if (tga.size() < 18 || !(tga[2] == 1 || tga[2] == 2 || tga[2] == 3 || tga[2] == 9 || tga[2] == 10 || tga[2] == 11)) return false;
+  if (numerator < 0 || numerator > 65535 || denominator < 1 || denominator > 65535) return false;
+  const std::size_t footerSize = 26;
+  const bool footer = tga.size() >= 18 + footerSize && std::memcmp(tga.data() + tga.size() - 18, signature, 18) == 0;
+  std::vector<std::uint8_t> area(495, 0);
+  detail29::PutLe16(area, 0, 495);
+  detail29::PutLe16(area, 478, static_cast<std::uint16_t>(numerator));
+  detail29::PutLe16(area, 480, static_cast<std::uint16_t>(denominator));
+  if (!footer) {
+    const std::size_t base = tga.size();
+    tga.insert(tga.end(), area.begin(), area.end());
+    tga.resize(tga.size() + footerSize, 0);
+    detail29::PutLe32(tga, base + 495, static_cast<std::uint32_t>(base));
+    std::memcpy(tga.data() + base + 495 + 8, signature, 18);
+    return true;
+  }
+  const std::size_t foot = tga.size() - footerSize;
+  const std::size_t ext = detail29::ReadLe32(tga, foot);
+  if (ext == 0) {
     tga.insert(tga.begin() + static_cast<std::ptrdiff_t>(foot), area.begin(), area.end());
     detail29::PutLe32(tga, foot + 495, static_cast<std::uint32_t>(foot));
     return true;
   }
-  const std::size_t base = tga.size();
-  tga.resize(base + 495 + 26, 0);
-  detail29::PutLe16(tga, base, 495);
-  detail29::PutLe16(tga, base + 478, static_cast<std::uint32_t>(numerator));
-  detail29::PutLe16(tga, base + 480, static_cast<std::uint32_t>(denominator));
-  detail29::PutLe32(tga, base + 495, static_cast<std::uint32_t>(base));
-  std::memcpy(tga.data() + base + 495 + 8, signature, 18);
+  std::uint16_t size = 0;
+  if (ext + 495 > foot) return false;
+  std::memcpy(&size, tga.data() + ext, 2);
+  if (size != 495) return false;
+  std::copy(area.begin() + 478, area.begin() + 482, tga.begin() + static_cast<std::ptrdiff_t>(ext + 478));
   return true;
 }
 
@@ -588,16 +549,14 @@ struct OutputPathFrame {
 // linear values; only the file adds codes. A buffer that does not match its size, or a size below 1, gives an empty frame.
 inline OutputPathFrame RenderOutputPath(const std::vector<Rgb3>& scene, int w, int h, const OutputPathSettings& s, bool imageFile) {
   OutputPathFrame r;
-  if (w < 1 || h < 1 || scene.size() != static_cast<std::size_t>(w) * static_cast<std::size_t>(h)) return r;
-  const std::vector<Rgb3> lensed = ApplyLensStage(scene, w, h, s.lens, LensStageOps{});
-  r.linear.reserve(lensed.size());
+  const bool usable = w >= 1 && h >= 1 && scene.size() == static_cast<std::size_t>(w) * static_cast<std::size_t>(h);
+  const std::vector<Rgb3> lensed = usable ? ApplyLensStage(scene, w, h, s.lens, LensStageOps{}) : std::vector<Rgb3>();
   for (const Rgb3& p : lensed) r.linear.push_back(RunGrade(s.grade, p).toneMapped);
-  if (imageFile)
-    for (const Rgb3& p : r.linear) {
-      r.codes.push_back(LinearToSrgb8(p.r));
-      r.codes.push_back(LinearToSrgb8(p.g));
-      r.codes.push_back(LinearToSrgb8(p.b));
-    }
+  for (std::size_t i = 0; imageFile && i < r.linear.size(); ++i) {
+    r.codes.push_back(LinearToSrgb8(r.linear[i].r));
+    r.codes.push_back(LinearToSrgb8(r.linear[i].g));
+    r.codes.push_back(LinearToSrgb8(r.linear[i].b));
+  }
   return r;
 }
 

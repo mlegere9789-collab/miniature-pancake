@@ -75,9 +75,9 @@ def decal_project(fr, p):
     return (x / w + 0.5, 0.5 - y / h)
 
 
-def read_image(b):
+def read_image(b, adrop=0, cdrop=0):
     iw, ih = int(b[0]), int(b[1])
-    texels = [tuple(b[2 + 4 * k:2 + 4 * k + 4]) for k in range(iw * ih)] if len(b) - 2 == 4 * max(iw, 0) * max(ih, 0) else []
+    texels = [tuple(b[2 + 4 * k:2 + 4 * k + 4]) for k in range(iw * ih)] if (len(b) - 2 == 4 * max(iw, 0) * max(ih, 0) and adrop == 0 and cdrop == 0) else []
     return iw, ih, texels
 
 
@@ -99,12 +99,12 @@ def sample_image(iw, ih, texels, u, v, bilinear):
     return tuple(out)
 
 
-def decal_pass(surface, buf, fr, b, opacity, bilinear, fade_cos):
+def decal_pass(surface, buf, fr, b, opacity, bilinear, fade_cos, adrop=0, cdrop=0):
     out = list(surface)
     n = len(surface) // 3
     if len(buf) // 7 != n:
         return out
-    iw, ih, texels = read_image(b)
+    iw, ih, texels = read_image(b, adrop, cdrop)
     for i in range(n):
         px = buf[7 * i:7 * i + 7]
         if px[6] == 0:
@@ -133,9 +133,9 @@ def px(x, y, z, n=(0, -1, 0), cov=1):
     return [x, y, z, n[0], n[1], n[2], cov]
 
 
-def run_decal(row, label, group, fr, img, surface, buf, opacity=1.0, bil=0, fade=0.0):
-    want = decal_pass(surface, buf, fr, img, opacity, bil, fade)
-    case(row, label, group, want, tol=1e-12, p=[opacity, bil, fade], a=fr, b=img, c=surface, d=buf)
+def run_decal(row, label, group, fr, img, surface, buf, opacity=1.0, bil=0, fade=0.0, adrop=0, cdrop=0):
+    want = decal_pass(surface, buf, fr, img, opacity, bil, fade, adrop, cdrop)
+    case(row, label, group, want, tol=1e-12, p=[opacity, bil, fade, adrop, cdrop], a=fr, b=img, c=surface, d=buf)
 
 
 def gen_decal():
@@ -145,10 +145,11 @@ def gen_decal():
     row = "D8-ENSCAPE-SPLITB-0610"
     pts = [(-0.75, 0.1, 0.25), (-0.25, 0.1, 0.25), (0.25, 0.1, 0.25), (0.75, 0.1, 0.25), (-0.75, 0.1, -0.25), (-0.25, 0.1, -0.25), (0.25, 0.1, -0.25), (0.75, 0.1, -0.25)]
     buf = [v for p_ in pts for v in px(*p_)]
+    buf8 = list(buf)
     run_decal(row, "grid of 8 pixels on the wall, 2x2 image", 1, WALL, IMG2, surf(8), buf)
-    pts2 = [(1.0, 0.25, 0.5), (-1.0, -0.25, -0.5), (1.0000001, 0.0, 0.0), (0.0, 0.0, 0.5000001), (0.0, 0.2500001, 0.0), (0.0, -0.2500001, 0.0), (0.0, 0.0, 0.0), (1.5, 0.1, 0.2)]
+    pts2 = [(1.0, 0.25, 0.5), (-1.0, -0.25, -0.5), (1.0000001, 0.0, 0.2), (-0.5, 0.0, 0.2), (0.0, 0.0, 0.5000001), (0.0, 0.2500001, 0.0), (0.5, 0.1, 0.2), (0.0, -0.2500001, 0.0), (-1.5, 0.1, 0.2), (0.5, 0.0, -0.2)]
     buf = [v for p_ in pts2 for v in px(*p_)]
-    run_decal(row, "box edges are inside, a hair beyond is outside", 1, WALL, IMG2, surf(8), buf)
+    run_decal(row, "box edges are inside, a hair beyond is outside", 1, WALL, IMG2, surf(10), buf)
     rot = [0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 1.0, 2.0, 1.0]  # a wall seen along +x: right = +y, up = +z, size 1 x 2
     pts3 = [(0.3, -0.25, 0.5), (0.3, 0.25, 0.5), (0.3, -0.25, -0.5), (0.3, 0.25, -0.5), (-0.4, 0.0, 0.0), (0.51, 0.0, 0.0), (0.2, 0.6, 0.0)]
     buf = [v for p_ in pts3 for v in px(*p_, n=(-1, 0, 0))]
@@ -168,7 +169,14 @@ def gen_decal():
     bad = list(WALL)
     bad[14] = NAN
     run_decal(row, "box of depth NaN draws nothing", 2, bad, IMG2, surf(2), [v for p_ in pts[:2] for v in px(*p_)])
-    run_decal(row, "image with a wrong texel count draws nothing", 2, WALL, [2, 2, 1, 0, 0, 1.0], surf(2), [v for p_ in pts[:2] for v in px(*p_)])
+    two = [v for p_ in pts[:2] for v in px(*p_)]
+    run_decal(row, "image with a wrong texel count draws nothing", 2, WALL, [2, 2, 1, 0, 0, 1.0], surf(2), two)
+    run_decal(row, "an alpha plane one entry short draws nothing", 2, WALL, IMG2, surf(2), two, adrop=1)
+    run_decal(row, "a colour plane one entry short draws nothing", 2, WALL, IMG2, surf(2), two, cdrop=1)
+    run_decal(row, "an image of width 0 draws nothing", 2, WALL, [0, 3], surf(2), two)
+    run_decal(row, "an image of height 0 draws nothing", 2, WALL, [3, 0], surf(2), two)
+    run_decal(row, "an image of 1 x 1 texel is read everywhere", 1, WALL, [1, 1, 0.3, 0.6, 0.9, 0.75], surf(2), two)
+    run_decal(row, "an image of 1 x 3 texels", 1, WALL, [1, 3, 1, 0, 0, 1.0, 0, 1, 0, 1.0, 0, 0, 1, 1.0], surf(8), buf8)
     run_decal(row, "position not finite draws nothing", 2, WALL, IMG2, surf(2), px(NAN, 0.1, 0.0) + px(0.0, INF, 0.0))
     # --- 0601: the opacity on screen
     row = "D8-ENSCAPE-SPLITB-0601"
@@ -205,11 +213,11 @@ def gen_decal():
     one = [1, 1, 0.2, 0.4, 0.6, 0.5]
     run_decal(row, "one texel image: every point reads it", 1, cyl, one, s10, buf, bil=1)
     # bilinear at texel centres, between texels and beyond the outermost centres on a flat wall
-    img4 = [4, 2] + [round(rng.uniform(0, 1), 3) for _ in range(8 * 4)]
+    img4 = [4, 3] + [round(rng.uniform(0, 1), 3) for _ in range(12 * 4)]
     xs = [-0.99, -0.875, -0.6, -0.375, 0.0, 0.2, 0.4, 0.99]
     zs = [0.45, 0.25, -0.25]
     buf = [v for z in zs for x in xs for v in px(x, 0.0, z)]
-    run_decal(row, "bilinear on a flat wall over 24 points, 4x2 image", 1, [0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 2.0, 1.0, 0.5], img4, surf(24), buf, bil=1)
+    run_decal(row, "bilinear on a flat wall over 24 points, 4x3 image", 1, [0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 2.0, 1.0, 0.5], img4, surf(24), buf, bil=1)
     run_decal(row, "nearest on the same 24 points", 1, [0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 2.0, 1.0, 0.5], img4, surf(24), buf, bil=0)
 
 
@@ -253,10 +261,10 @@ def gen_size():
 def gen_units():
     row = "D8-ENSCAPE-SPLITB-0603"
     for name in ["mm", "MM", "Millimetre", "millimeters", "cm", "Centimetres", "centimeter", "m", "Metre", "metres", "METER", "meters", "km", "kilometre", "Kilometers",
-                 "in", "Inch", "inches", "ft", "Foot", "FEET", "yd", "yard", "Yards", "mi", "Mile", "miles", "  ft ", "\tInches\t", "kilometers"]:
+                 "in", "Inch", "inches", "ft", "Foot", "FEET", "yd", "yard", "Yards", "YARD", "YARDS", "mi", "Mile", "miles", "  ft ", "\tInches\t", "kilometers", " ft", "ft ", " \t m \t ", "\t\tcm"]:
         key = name.strip(" \t").lower()
         case(row, "unit name '%s'" % name.replace("\t", "<tab>"), 1, [1.0, float(UNIT_NAMES[key])], tol=0.0, s=name)
-    for name in ["", " ", "furlong", "fe et", "meterss", "millimetre s", "feetx", "x", "inchs", "mile s", "kms", "mm.", "metre\n", "1", "cm2"]:
+    for name in ["", " ", " \t ", "furlong", "Z", "ZZ", "ft x", "x ft", "fe et", "meterss", "millimetre s", "feetx", "x", "inchs", "mile s", "kms", "mm.", "metre\n", "1", "cm2"]:
         case(row, "refused text '%s'" % name.replace("\n", "<nl>"), 1, [0.0, -1.0], tol=0.0, s=name)
     rng = random.Random(603)
     for ui, (nm, f) in enumerate(UNITS):
@@ -332,9 +340,8 @@ def opening_area(ok, units, w, l, hgt):
     o = opening_metres(ok, units, w, l, hgt)
     if o is None:
         return NAN
-    if not (o[0] > 0 and o[1] > 0):
-        return 0.0
-    return o[0] * o[1]
+    mx = lambda a: a if (a != a or a > 0.0) else 0.0
+    return mx(o[0]) * mx(o[1])
 
 
 def gen_opening():
@@ -348,8 +355,7 @@ def gen_opening():
             if not (area > 0) or not math.isfinite(v) or not math.isfinite(h):
                 want.append(NAN)
                 continue
-            c = math.cos(math.radians(v))
-            want.append(0.0 if not (c > 1e-9) else candela_at(t, v, h) / (area * c))
+            want.append(0.0 if v >= 90.0 else candela_at(t, v, h) / (area * math.cos(math.radians(v))))
         case(row, label, group, want, tol=tolof([x for x in want if x == x and abs(x) != INF], 1e-12), p=ies_p(ok, units, w, l, hgt), a=IES_V, b=IES_H, c=ies_cd(t), d=[x for q in qlist for x in q])
     run("opening in feet 2 x 3", 1, True, 1, 2.0, 3.0, 0.5, qs)
     run("opening in metres 0.6 x 0.6", 1, True, 2, 0.6, 0.6, 0.0, qs)
@@ -361,7 +367,12 @@ def gen_opening():
     run("another unit type gives NaN", 2, True, 3, 1.0, 1.0, 0.0, qs[:3])
     run("units type 0 gives NaN", 2, True, 0, 1.0, 1.0, 0.0, qs[:3])
     run("a profile that did not parse gives NaN", 2, False, 2, 1.0, 1.0, 0.0, qs[:3])
-    run("direction not finite gives NaN", 2, True, 2, 1.0, 1.0, 0.0, [(NAN, 0.0), (0.0, NAN), (INF, 0.0), (10.0, INF)])
+    run("direction not finite gives NaN", 2, True, 2, 1.0, 1.0, 0.0, [(NAN, 0.0), (0.0, NAN), (INF, 0.0), (10.0, INF), (-INF, 3.0), (10.0, -INF)])
+    run("a side that is not a number gives NaN", 2, True, 2, NAN, 0.5, 0.0, qs[:3])
+    run("the other side not a number gives NaN", 2, True, 2, 0.5, NAN, 0.0, qs[:3])
+    run("a side that is negative infinity counts as 0", 2, True, 2, -INF, 0.5, 0.0, qs[:3])
+    run("directions at and around 90 degrees and below 0", 2, True, 2, 0.6, 0.6, 0.0, [(89.5, 20.0), (89.999, 20.0), (90.0, 20.0), (90.001, 20.0), (91.0, 20.0), (-10.0, 20.0), (-0.001, 20.0), (180.0, 0.0), (0.0, 0.0), (30.0, 0.0), (30.0, 360.0), (30.0, -360.0), (30.0, 720.0)])
+    run("a very wide opening 4 x 0.01 feet", 1, True, 1, 4.0, 0.01, 0.0, qs[:4])
     run("a slender opening 0.1 x 2 feet", 1, True, 1, 0.1, 2.0, 0.0, qs[:5])
 
 
@@ -377,14 +388,14 @@ def lamp_candela(t, ang, d):
     if not all(math.isfinite(x) for x in d):
         return 0.0
     n = norm(d)
-    if n == 0:
+    if not n > 0:
         return 0.0
     d = mul(d, 1.0 / n)
     yaw, pitch, roll = [x if math.isfinite(x) else 0.0 for x in ang]
     R = rotmat(yaw, pitch, roll)
     loc = [sum(R[i][j] * d[i] for i in range(3)) for j in range(3)]  # R^T d
-    v = math.degrees(math.acos(min(1.0, max(-1.0, -loc[2]))))
-    h = 0.0 if (loc[0] == 0 and loc[1] == 0) else math.degrees(math.atan2(loc[1], loc[0]))
+    v = math.degrees(math.atan2(math.hypot(loc[0], loc[1]), -loc[2]))
+    h = math.degrees(math.atan2(loc[1], loc[0]))
     return candela_at(t, v, h)
 
 
@@ -444,6 +455,9 @@ def gen_haze():
     run("visibility 200 m (dense haze)", 1, [5.0, 50.0, 200.0, 400.0, 800.0, 1600.0], V=200.0)
     run("density 2 doubles the extinction", 1, [10.0, 100.0, 300.0, 500.0, 700.0, 900.0], dens=2.0)
     run("density 0.5", 1, [10.0, 100.0, 300.0, 500.0, 700.0, 900.0], dens=0.5)
+    run("visibility 1 m", 1, [0.1, 0.5, 1.0, 2.0, 3.0, 10.0], V=1.0)
+    run("visibility 0.5 m", 1, [0.1, 0.5, 1.0, 2.0, 3.0, 10.0], V=0.5)
+    run("a tiny density 1e-6 at 500 m", 1, [10.0, 100.0, 300.0, 500.0, 700.0, 900.0], dens=1e-6)
     run("another air colour", 1, [10.0, 100.0, 300.0, 500.0, 700.0, 900.0], ai=(1.0, 0.8, 0.2))
     run("background pixels keep their colour (infinite depth)", 2, [INF, 10.0, INF, 100.0, -INF, 500.0])
     run("depth not a number keeps the colour", 2, [NAN, NAN, 100.0, NAN, 10.0, 0.0])
@@ -495,7 +509,7 @@ WALLS = [0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0.5]  # point, normal (0,1,0), slit
 def gen_shaft():
     row = "D8-ENSCAPE-SPLITB-0620"
     sun = unit((0.3, 0.8, 0.5))
-    base = dict(fog=(0.02, 0.025, 0.6), wall=WALLS, sun=sun, E=80000.0, o=(-4.0, -3.0, 0.0), d=unit((1.0, 0.05, 0.0)), length=10.0)
+    base = dict(fog=(0.02, 0.025, 0.6), wall=WALLS, sun=sun, E=80000.0, o=(-5.9, -3.0, 0.0), d=unit((1.0, 0.05, 0.0)), length=10.0)
     def run(label, group, steps, tol=None, **kw):
         a = dict(base)
         a.update(kw)
@@ -516,14 +530,22 @@ def gen_shaft():
     run("a ray that misses the beam is dark", 1, 40, o=(6.0, -3.0, 0.0), d=unit((1.0, 0.0, 0.0)), length=5.0, wall=WALLS[:12] + [0.01])
     run("a sun parallel to the wall is not blocked", 1, 20, sun=(1.0, 0.0, 0.0))
     run("steps 0 gives 0", 2, 0)
+    run("one step is enough when its midpoint is lit", 1, 1)
     run("steps negative gives 0", 2, -4)
-    run("length 0 gives 0", 2, 10, length=0.0)
-    run("no scattering gives 0", 2, 10, fog=(0.0, 0.025, 0.0))
-    run("no extinction gives 0", 2, 10, fog=(0.02, 0.0, 0.0))
-    run("no sun gives 0", 2, 10, E=0.0)
-    run("density 0 gives 0", 2, 10, dens=0.0)
-    run("density NaN gives 0", 2, 10, dens=NAN)
-    run("density infinite gives 0", 2, 10, dens=INF)
+    run("length 0 gives 0", 2, 40, length=0.0)
+    run("negative length gives 0", 2, 40, length=-10.0)
+    run("no scattering gives 0", 2, 40, fog=(0.0, 0.025, 0.0))
+    run("negative scattering gives 0", 2, 40, fog=(-0.02, 0.025, 0.0))
+    run("no extinction gives 0", 2, 40, fog=(0.02, 0.0, 0.0))
+    run("negative extinction gives 0", 2, 40, fog=(0.02, -0.025, 0.0))
+    run("no sun gives 0", 2, 40, E=0.0)
+    run("negative sun gives 0", 2, 40, E=-5.0)
+    run("density 0 gives 0", 2, 40, dens=0.0)
+    run("negative density gives 0", 2, 40, dens=-1.0)
+    run("density NaN gives 0", 2, 40, dens=NAN)
+    run("density infinite gives 0", 2, 40, dens=INF)
+    lit1 = march(base["fog"], base["wall"], base["sun"], base["E"], base["o"], base["d"], base["length"], 1)
+    assert lit1 > 0
     # convergence to the closed form: the lit set is a union of intervals; a very fine march of the same model is the reference
     for st, lab in ((4000, "4000"), (1500, "1500")):
         ref = march(base["fog"], base["wall"], base["sun"], base["E"], base["o"], base["d"], base["length"], 300000)
@@ -582,13 +604,14 @@ def gen_meter():
                       ("pitch NaN", (4, 4, NAN, 800.0, 2.5, 0.5))):
         case(row, "lamp-lit floor refused: " + lab, 2, lamp_frame(*args), p=list(args))
     def meter(label, group, frame, key=0.18):
-        la, sc, ex = auto_expose(frame, key)
+        la, sc, ex = auto_expose(frame, 0.18 if key == -12345.0 else key)
         case(row, label, group, [la, sc] + ex, p=[key], a=frame, tol=tolof([la, sc] + ex, 1e-12))
     meter("grey frame 0.18 stays", 3, [0.18, 0.18, 0.18] * 4)
     meter("coloured pixels with the Rec.709 weights", 3, [0.5, 0.1, 0.02, 0.01, 0.2, 0.9, 0.3, 0.3, 0.3, 2.0, 1.0, 0.5])
     meter("black pixels stay finite (offset 1e-4)", 3, [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.4, 0.4, 0.4])
     meter("an all black frame", 3, [0.0] * 9)
     meter("negative luminances count as 0", 3, [-1.0, -1.0, -1.0, 0.3, 0.3, 0.3])
+    meter("the default key 0.18 when none is given", 3, [0.4, 0.2, 0.1, 0.05, 0.3, 0.2, 2.0, 1.0, 0.5], key=-12345.0)
     meter("a custom key 0.5", 3, [0.05, 0.1, 0.02, 0.2, 0.2, 0.2], key=0.5)
     meter("a custom key 0.09", 3, [3.0, 2.0, 1.0, 0.5, 0.5, 0.5, 0.1, 0.2, 0.3], key=0.09)
     meter("one pixel", 3, [7.0, 3.0, 1.0])
@@ -637,6 +660,8 @@ def tex_read(tex, tw, th, u, v, mode, bil):
 
 def quad(tex, tw, th, ow, oh, rot, fu, fv, mode, bil, check=True):
     out = []
+    if tw < 1 or th < 1 or len(tex) != tw * th:
+        return out
     for y in range(oh):
         for x in range(ow):
             iu, iv = rot_inv_point((x + 0.5) / ow, 1.0 - (y + 0.5) / oh, rot, fu, fv)
@@ -675,11 +700,21 @@ def gen_texture():
         run("rotate 30, bilinear, %s" % nm, 2, tex4, 4, 4, 8, 8, rot=30.0, mode=mode, bil=1)
     run("rotate -50.5 and flip u, bilinear mirror", 2, tex4, 4, 4, 7, 5, rot=-50.5, fu=1, mode=2, bil=1)
     run("rotate 135 with flip v, nearest repeat", 2, tex32, 3, 2, 8, 7, rot=135.0, fv=1, mode=0)
+    run("a 1 x 1 texture on a 3 x 3 quad", 1, [0.7], 1, 1, 3, 3, rot=33.0, mode=0, bil=1)
+    run("a 1 x 1 texture on a 1 x 1 quad", 1, [0.7], 1, 1, 1, 1)
+    run("a 1 x 3 texture on a 3 x 3 quad, nearest", 1, [0.1, 0.5, 0.9], 1, 3, 3, 3, rot=90.0)
+    run("a 3 x 1 texture on a 3 x 3 quad, bilinear, mirror", 1, [0.1, 0.5, 0.9], 3, 1, 3, 3, rot=90.0, mode=2, bil=1)
+    run("a quad of 1 x 4 pixels", 1, tex32, 3, 2, 1, 4, mode=0)
+    run("a quad of 4 x 1 pixels", 1, tex32, 3, 2, 4, 1, mode=0, bil=1)
     run("angle NaN counts as 0", 2, tex4, 4, 4, 4, 4, rot=NAN)
     run("angle infinite counts as 0", 2, tex4, 4, 4, 4, 4, rot=INF, fu=1)
     case(row, "texture of the wrong size gives nothing", 2, [], p=[4, 4, 4, 4, 0.0, 0, 0, 1, 0], a=tex4[:15])
+    case(row, "texture one entry too long gives nothing", 2, [], p=[4, 4, 4, 4, 0.0, 0, 0, 1, 0], a=tex4 + [0.5])
     case(row, "output of width 0 gives nothing", 2, [], p=[4, 4, 0, 4, 0.0, 0, 0, 1, 0], a=tex4)
+    case(row, "output of height 0 gives nothing", 2, [], p=[4, 4, 4, 0, 0.0, 0, 0, 1, 0], a=tex4)
     case(row, "texture of height 0 gives nothing", 2, [], p=[4, 0, 4, 4, 0.0, 0, 0, 1, 0], a=[])
+    case(row, "texture of width 0 gives nothing", 2, [], p=[0, 4, 4, 4, 0.0, 0, 0, 1, 0], a=[])
+    case(row, "texture of width 0 and a stray entry gives nothing", 2, [], p=[0, 1, 4, 4, 0.0, 0, 0, 1, 0], a=[])
 
 
 # ================================================================================================================ 1808 height texture
@@ -752,7 +787,7 @@ def tri_hit(o, d, tri):
     e1, e2 = sub(b, a), sub(c, a)
     pv = cross(d, e2)
     det = dot(e1, pv)
-    if abs(det) < 1e-14:
+    if det == 0.0:
         return None
     inv = 1.0 / det
     tv = sub(o, a)
@@ -766,7 +801,7 @@ def tri_hit(o, d, tri):
     t = dot(e2, qv) * inv
     if not (t > 1e-9):
         return None
-    return t, min(u, 1 - u, v, 1 - u - v, abs(u), abs(v))
+    return t, min(u, v, 1 - u - v)
 
 
 def render2(tris, cam, hfov, w, h, sun, E, alb, shadows, margins):
@@ -789,20 +824,21 @@ def render2(tris, cam, hfov, w, h, sun, E, alb, shadows, margins):
                 rad.append(0.0)
                 continue
             margins.append(mg)
-            depth.append(best * dot(d, fw))
+            P = add(pos, mul(d, best))
+            depth.append(dot(sub(P, pos), fw))
             n = unit(cross(sub(hit[1], hit[0]), sub(hit[2], hit[0])))
-            tv = mul(unit(d), -1.0)
+            tv = mul(d, -1.0)
             sn = mul(n, -1.0) if dot(n, tv) < 0 else n
             f = max(0.0, dot(sn, sun))
-            if shadows and f > 0:
-                o = add(add(pos, mul(d, best)), mul(sn, 1e-6))
+            blocked = False
+            if shadows:
                 for tri in tris:
-                    r = tri_hit(o, sun, tri)
+                    r = tri_hit(P, sun, tri)
                     if r:
                         margins.append(r[1])
-                        f = 0.0
+                        blocked = True
                         break
-            rad.append(alb / PI * E * f)
+            rad.append(0.0 if blocked else alb / PI * E * f)
     return depth + rad
 
 
@@ -814,8 +850,9 @@ def gen_twosided():
         return [(a, c, b), (a, d, c)] if flip else [(a, b, c), (a, c, d)]
     front = ((0.13, -5.0, 0.07), (0.0, 1.0, 0.0), (1.0, 0.0, 0.0), (0.0, 0.0, 1.0))
     back = ((0.13, 5.0, 0.07), (0.0, -1.0, 0.0), (-1.0, 0.0, 0.0), (0.0, 0.0, 1.0))
-    def run(label, group, tris, cam, sun, E=3.0, alb=0.6, shadows=0, w=7, h=5, hfov=1.0):
-        want = render2(tris, cam, hfov, w, h, sun, E, alb, shadows, margins)
+    def run(label, group, tris, cam, sun, E=3.0, alb=0.6, shadows=0, w=7, h=5, hfov=1.0, edge=False):
+        mg = [] if edge else margins
+        want = render2(tris, cam, hfov, w, h, sun, E, alb, shadows, mg)
         flatt = [c for t in tris for p in t for c in p]
         p = [hfov, w, h, sun[0], sun[1], sun[2], E, alb, shadows] + list(cam[0]) + list(cam[1]) + list(cam[2]) + list(cam[3])
         case(row, label, group, want, p=p, a=flatt, tol=1e-12)
@@ -832,6 +869,10 @@ def gen_twosided():
     run("sun on the other side, viewer behind", 1, plane, back, sun_front)
     run("sun grazing the plane is dark", 1, plane, front, (1.0, 0.0, 0.0))
     run("a larger image 11 x 9", 1, plane, front, sun_front, w=11, h=9, hfov=0.9)
+    run("an image 1 pixel wide", 1, plane, front, sun_front, w=1, h=6)
+    run("an image 1 pixel high", 1, plane, front, sun_front, w=6, h=1)
+    run("a wide field of view 3.1 radians", 1, plane, front, sun_front, w=5, h=3, hfov=3.1)
+    run("a tiny field of view 0.01 radians", 1, plane, front, sun_front, w=5, h=3, hfov=0.01)
     occ = [((-0.5, -1.0, -0.4), (0.7, -1.0, -0.4), (0.1, -1.0, 0.8))]
     sun_s = unit((0.3, -0.9, 0.3))
     run("a shadow of a triangle in front of the plane", 2, plane + occ, front, sun_s, shadows=1, w=11, h=9)
@@ -842,12 +883,33 @@ def gen_twosided():
     run("a degenerate triangle is never hit", 2, [((0, 0, 0), (1, 0, 0), (2, 0, 0))] + plane, front, sun_front)
     run("a triangle behind the camera is not hit", 2, quadtris(-9.0, -2, 2, -2, 2), front, sun_front)
     run("nearer of two planes wins", 2, plane + quadtris(-1.0, -1, 1, -1, 1), front, sun_front, w=9, h=7)
+    tri1 = [((0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 0.0, 1.0))]
+    def edge_cam(px_, py_=-5.0, pz_=0.0): return ((px_, py_, pz_), (0.0, 1.0, 0.0), (1.0, 0.0, 0.0), (0.0, 0.0, 1.0))
+    def edge(label, px_, pz_, py_=-5.0):
+        run(label, 2, tri1, edge_cam(px_, py_, pz_), (0.0, -1.0, 0.0), w=1, h=1, edge=True)
+    edge("a ray through the first vertex hits", 0.0, 0.0)
+    edge("a ray through the second vertex hits", 1.0, 0.0)
+    edge("a ray through the third vertex hits", 0.0, 1.0)
+    edge("a ray along the first edge hits", 0.5, 0.0)
+    edge("a ray along the second edge hits", 0.0, 0.5)
+    edge("a ray along the third edge hits", 0.5, 0.5)
+    edge("a ray inside hits", 0.25, 0.25)
+    edge("a ray beyond the first edge misses", 0.5, -0.001)
+    edge("a ray beyond the second edge misses", -0.001, 0.5)
+    edge("a ray beyond the third edge misses", 0.5, 0.501)
+    edge("a ray beyond the second vertex misses", 1.001, 0.0)
+    edge("a camera 5e-8 in front of the triangle sees it", 0.25, 0.25, py_=-5e-8)
+    edge("a camera 5e-10 in front of the triangle does not see it", 0.25, 0.25, py_=-5e-10)
+    edge("a camera exactly on the triangle does not see it", 0.25, 0.25, py_=0.0)
     case(row, "width 0 gives empty buffers", 2, [], p=[1.0, 0, 5, 0, -1, 0, 3.0, 0.6, 0] + list(front[0]) + list(front[1]) + list(front[2]) + list(front[3]), a=[c for t in plane for p_ in t for c in p_])
+    case(row, "height 0 gives empty buffers", 2, [], p=[1.0, 7, 0, 0, -1, 0, 3.0, 0.6, 0] + list(front[0]) + list(front[1]) + list(front[2]) + list(front[3]), a=[c for t in plane for p_ in t for c in p_])
     case(row, "field of view 0 gives empty buffers", 2, [], p=[0.0, 7, 5, 0, -1, 0, 3.0, 0.6, 0] + list(front[0]) + list(front[1]) + list(front[2]) + list(front[3]), a=[c for t in plane for p_ in t for c in p_])
     case(row, "field of view 180 degrees gives empty buffers", 2, [], p=[3.14159265358979, 7, 5, 0, -1, 0, 3.0, 0.6, 0] + list(front[0]) + list(front[1]) + list(front[2]) + list(front[3]), a=[c for t in plane for p_ in t for c in p_])
     mg = min(margins)
     print("1809 smallest barycentric margin: %.3g" % mg)
     assert mg > 1e-5
+    for lab_, v_ in (("1.0", 1.0),):
+        pass
 
 
 # ================================================================================================================ 2601 clip planes
@@ -871,7 +933,7 @@ def clip_scene(boxes, pos, dr, min_near):
 
 
 def depth_value(z, n, f):
-    if not (n > 0 and f > n and z > 0 and math.isfinite(f) and math.isfinite(z)):
+    if not (n > 0 and f > n and z > 0):
         return NAN
     return f * (z - n) / (z * (f - n))
 
@@ -890,7 +952,7 @@ def gen_clip():
     boxB = (10.0, 20.0, 0.0, 12.0, 30.0, 40.0)
     boxC = (-1.0, -12.0, 0.0, 1.0, -11.0, 2.0)
     def planes(label, group, boxes, pos=pos, dr=dr, mn=0.01):
-        r = clip_scene(boxes, pos, dr, mn)
+        r = clip_scene(boxes, pos, dr, 0.01 if mn == -12345.0 else mn)
         want = [0.0, 0.0, 0.0] if r is None else [1.0, r[0], r[1]]
         case(row, label, group, want, p=list(pos) + list(dr) + [mn], a=[x for b in boxes for x in b])
     def corner_values(label, group, boxes, pos=pos, dr=dr, mn=0.01):
@@ -915,7 +977,19 @@ def gen_clip():
     planes("oblique view", 1, [boxA, boxB], pos=(-8.0, -8.0, 6.0), dr=(1.0, 1.0, -0.2))
     planes("camera looking down the z axis", 1, [boxA, boxB], pos=(0.0, 0.0, 100.0), dr=(0.0, 0.0, -1.0))
     planes("a box partly behind the camera still gets its far distance", 1, [(-1.0, -15.0, 0.0, 1.0, -5.0, 2.0)])
+    wide = (-50.0, -50.0, -50.0, 50.0, 50.0, -60.0)  # z corners reversed: would stretch the union if it were used
     planes("an unusable box in the list is ignored", 2, [boxA, (5.0, 5.0, 5.0, 1.0, 1.0, 1.0), (NAN, 0.0, 0.0, 1.0, 1.0, 1.0)])
+    planes("unusable boxes before a usable one are skipped", 2, [wide, (NAN, -50.0, -50.0, 50.0, 50.0, 50.0), boxA])
+    planes("a box with a reversed first axis is unusable", 2, [boxA, (60.0, -50.0, -50.0, -60.0, 50.0, 50.0)])
+    planes("a box with a reversed second axis is unusable", 2, [boxA, (-50.0, 60.0, -50.0, 50.0, -60.0, 50.0)])
+    planes("a box with a lower corner that is not a number in each axis is unusable", 2, [boxA, (-50.0, NAN, -50.0, 50.0, 50.0, 50.0), (-50.0, -50.0, NAN, 50.0, 50.0, 50.0)])
+    planes("a box with an upper corner that is not a number in each axis is unusable", 2, [boxA, (-50.0, -50.0, -50.0, NAN, 50.0, 50.0), (-50.0, -50.0, -50.0, 50.0, NAN, 50.0), (-50.0, -50.0, -50.0, 50.0, 50.0, NAN)])
+    planes("boxes with an infinite corner in each place are unusable", 2, [boxA, (-INF, -50.0, -50.0, 50.0, 50.0, 50.0), (-50.0, -INF, -50.0, 50.0, 50.0, 50.0), (-50.0, -50.0, -INF, 50.0, 50.0, 50.0), (-50.0, -50.0, -50.0, INF, 50.0, 50.0), (-50.0, -50.0, -50.0, 50.0, INF, 50.0), (-50.0, -50.0, -50.0, 50.0, 50.0, INF)])
+    planes("a flat box (a point) is usable", 1, [(2.0, 3.0, 1.0, 2.0, 3.0, 1.0)])
+    planes("a flat box (a plane) among others", 1, [boxA, (-1.0, 20.0, 0.0, 1.0, 20.0, 5.0)])
+    planes("the default minimum near distance is 0.01", 1, [(-5.0, -20.0, -5.0, 5.0, 20.0, 5.0)], mn=-12345.0)
+    planes("the default minimum near distance with a box ahead", 1, [boxA], mn=-12345.0)
+    planes("the third axis decides the far plane", 1, [(-1.0, -1.0, 0.0, 1.0, 1.0, 300.0)], pos=(0.0, 0.0, -10.0), dr=(0.0, 0.0, 1.0))
     planes("only unusable boxes are refused", 2, [(5.0, 5.0, 5.0, 1.0, 1.0, 1.0)])
     planes("no box is refused", 2, [])
     planes("a box wholly behind the camera is refused", 2, [boxC])
@@ -1051,7 +1125,7 @@ def gen_tags():
         ok, out = exr_tag_expect(data)
         case(row, label, group, [1.0 if ok else 0.0] + list(out), tol=0.0, p=[0.0, 22, 10], a=list(data))
     def tga_case(label, group, data, num=22, den=10):
-        ok, out = tga_expect(data, num, den)
+        ok, out = tga_expect(data, 22 if num == -12345 else num, 10 if den == -12345 else den)
         case(row, label, group, [1.0 if ok else 0.0] + list(out), tol=0.0, p=[1.0, num, den], a=list(data))
     exr_case("a plain header gets the attribute before the terminating zero", 1, exr_file(STD_ATTRS))
     old = struct.pack("<8f", 0.7, 0.3, 0.2, 0.7, 0.1, 0.05, 0.33, 0.33)
@@ -1073,6 +1147,21 @@ def gen_tags():
     exr_case("a chromaticities attribute of another type is refused", 2, exr_file(STD_ATTRS + [exr_attr("chromaticities", "float", SRGB32)]))
     exr_case("a chromaticities attribute of 16 bytes is refused", 2, exr_file(STD_ATTRS + [exr_attr("chromaticities", "chromaticities", SRGB32[:16])]))
     exr_case("a chromaticities attribute of 36 bytes is refused", 2, exr_file(STD_ATTRS + [exr_attr("chromaticities", "chromaticities", SRGB32 + b"\0\0\0\0")]))
+    exr_case("an attribute size with the high byte set runs past the end", 2, exr_file(STD_ATTRS[:2], tail=b"")[:-1] + b"x\0t\0" + struct.pack("<I", 0x01000010) + b"0123456789abcdef" + b"\0")
+    exr_case("a size field cut off after three bytes", 2, exr_file(STD_ATTRS[:2], tail=b"")[:-1] + b"x\0t\0\x01\x02\x03")
+    exr_case("a size field of exactly four bytes at the end", 2, exr_file(STD_ATTRS[:2], tail=b"")[:-1] + b"x\0t\0" + struct.pack("<I", 0))
+    exr_case("a name running to the end of the buffer", 2, exr_file(STD_ATTRS[:2], tail=b"")[:-1] + b"abc")
+    exr_case("an attribute with a 300 byte value is skipped correctly", 1, exr_file(STD_ATTRS[:2] + [exr_attr("big", "blob", bytes(range(256)) + bytes(44))] + STD_ATTRS[2:]))
+    exr_case("a chromaticities attribute of 31 bytes is refused", 2, exr_file(STD_ATTRS + [exr_attr("chromaticities", "chromaticities", SRGB32[:31])]))
+    exr_case("a chromaticities attribute of 33 bytes is refused", 2, exr_file(STD_ATTRS + [exr_attr("chromaticities", "chromaticities", SRGB32 + b"\0")]))
+    exr_case("a type named like the attribute plus a letter is refused", 2, exr_file(STD_ATTRS + [exr_attr("chromaticities", "chromaticitiesX", SRGB32)]))
+    exr_case("a name that differs in case is another attribute", 1, exr_file(STD_ATTRS + [exr_attr("Chromaticities", "chromaticities", old)]))
+    exr_case("a name that is a prefix is another attribute", 1, exr_file(STD_ATTRS + [exr_attr("chromaticitie", "chromaticities", old)]))
+    for fl in (0x01, 0x02, 0x04, 0x08, 0x0E, 0x20, 0xE0):
+        exr_case("flags %#04x do not stop the tagging" % fl, 1, exr_file(STD_ATTRS, flags=fl))
+    for fl in (0x10, 0x11, 0x1E, 0xFF):
+        exr_case("flags %#04x (multi-part bit) are refused" % fl, 2, exr_file(STD_ATTRS, flags=fl))
+    exr_case("byte 6 and 7 of the version field are not looked at", 1, exr_file(STD_ATTRS)[:6] + b"\xff\xff" + exr_file(STD_ATTRS)[8:])
     exr_case("a short buffer is refused", 2, b"v/1\x01\x02\0\0\0")
     exr_case("an empty buffer is refused", 2, b"")
     exr_case("the header ends exactly at the end of the buffer", 2, exr_file(STD_ATTRS, tail=b""))
@@ -1105,9 +1194,30 @@ def gen_tags():
     tga_case("an empty buffer is refused", 4, b"")
     tga_case("an extension area of another size is refused", 4, tga_file(extdata=ext_area(size=494)))
     tga_case("an extension offset that leaves no room for the area is refused", 4, tga_file(ext=500, extdata=ex))
+    f3 = bytearray(tga_file(extdata=ex))
+    f3[-26:-22] = struct.pack("<I", 30 + (1 << 24))
+    tga_case("an extension offset with the high byte set is refused", 4, bytes(f3))
+    f4 = bytearray(tga_file(extdata=ex))
+    f4[-26:-22] = struct.pack("<I", 31)
+    tga_case("an extension area with exactly 494 bytes before the footer is refused", 4, bytes(f4))
+    f5 = bytearray(tga_file(extdata=ex))
+    f5[-26:-22] = struct.pack("<I", 30 + 65536)
+    tga_case("an extension offset with the third byte set is refused", 4, bytes(f5))
+    tga_case("image type 8 is refused", 4, tga_file(imgtype=8, footer=False))
     f2 = tga_file(extdata=ex)
     tga_case("an extension area that does not fit before the footer is refused", 4, f2[:-26 - 300] + f2[-26:])
     tga_case("exactly 18 bytes and no footer gets one", 3, body[:18])
+    tga_case("a header and an empty footer (44 bytes) gets an area", 3, body[:18] + struct.pack("<II", 0, 0) + b"TRUEVISION-XFILE.\0")
+    tga_case("43 bytes ending like a footer have no footer", 3, body[:25] + b"TRUEVISION-XFILE.\0")
+    tga_case("45 bytes with a footer", 3, body[:19] + struct.pack("<II", 0, 0) + b"TRUEVISION-XFILE.\0")
+    tga_case("gamma 4660 / 2571 in a file without footer", 3, body, num=4660, den=2571)
+    tga_case("gamma 4660 / 2571 set in place", 3, tga_file(extdata=ext_area()), num=4660, den=2571)
+    tga_case("gamma 255 / 256 and 256 / 255", 3, body, num=255, den=256)
+    tga_case("gamma 256 / 255", 3, body, num=256, den=255)
+    tga_case("the default gamma 22 / 10 when no numbers are given", 3, body, num=-12345, den=-12345)
+    tga_case("the default gamma set in place", 3, tga_file(extdata=ext_area()), num=-12345, den=-12345)
+    tga_case("denominator 1 is allowed", 3, body, num=5, den=1)
+    tga_case("numerator 65535 with denominator 1", 3, body, num=65535, den=1)
     tga_case("a file whose last bytes only look like a signature has no footer", 3, body + b"TRUEVISION-XFILE.\1")
 
 
@@ -1151,6 +1261,7 @@ def gen_outpath():
     run("every control neutral: the plain tone-mapped image (live window)", 1, scene, 4, 3, tol=1e-14)
     run("every control neutral: the plain tone-mapped image and its file codes", 1, scene, 4, 3, file_=1, tol=1e-14)
     run("a single pixel, neutral", 1, [0.25, 1.5, 0.0], 1, 1, tol=1e-14, file_=1)
+    run("a single column of two pixels, neutral", 1, [0.25, 1.5, 0.0, 2.0, 0.1, 0.01], 1, 2, tol=1e-14, file_=1)
     run("black stays black", 1, [0.0] * 6, 2, 1, tol=0.0, file_=1)
     run("exposure scale 2", 2, scene, 4, 3, expo=2.0, file_=1)
     run("exposure scale 0.25", 2, scene, 4, 3, expo=0.25)
@@ -1162,6 +1273,9 @@ def gen_outpath():
     run("a negative vignette strength is off", 3, scene, 4, 3, vig=-0.5, tol=1e-14)
     case(row, "a buffer of the wrong size gives an empty frame", 3, [], p=[4, 3, 1.0, 1.0, 0.0, 1, 6500.0, 0.0], a=scene[:35])
     case(row, "a width of 0 gives an empty frame", 3, [], p=[0, 3, 1.0, 1.0, 0.0, 1, 6500.0, 0.0], a=[])
+    case(row, "a height of 0 gives an empty frame", 3, [], p=[3, 0, 1.0, 1.0, 0.0, 1, 6500.0, 0.0], a=[])
+    case(row, "a buffer one pixel too long gives an empty frame", 3, [], p=[4, 3, 1.0, 1.0, 0.0, 1, 6500.0, 0.0], a=scene + [0.1, 0.1, 0.1])
+    case(row, "a buffer of three numbers too few gives an empty frame", 3, [], p=[4, 3, 1.0, 1.0, 0.0, 0, 6500.0, 0.0], a=scene[:33])
     # the codes of neutral cases must not sit near a rounding boundary of the 8-bit conversion
     for cs in CASES[row]:
         if cs["p"][5] and cs["want"]:
@@ -1304,7 +1418,7 @@ def write_all():
         out.append("inline const std::vector<Case> k%sc = {" % suf)
         for c in CASES[r["id"]]:
             lab = c["label"].replace("\\", "\\\\").replace('"', '\\"')
-            s = "".join(("\\x%02x" % ord(ch)) if (ord(ch) < 32 or ord(ch) > 126) else ("\\\\" if ch == "\\" else ('\\"' if ch == '"' else ch)) for ch in c["s"])
+            s = "".join(("\\%03o" % ord(ch)) if (ord(ch) < 32 or ord(ch) > 126) else ("\\\\" if ch == "\\" else ('\\"' if ch == '"' else ch)) for ch in c["s"])
             out.append('  {"%s", %d, %r, %s, %s, %s, %s, %s, %s, "%s"},' % (lab, c["group"], float(c["tol"]), vec(c["p"]), vec(c["a"]), vec(c["b"]), vec(c["c"]), vec(c["d"]), vec(c["want"]), s))
         out.append("};")
         out.append("")

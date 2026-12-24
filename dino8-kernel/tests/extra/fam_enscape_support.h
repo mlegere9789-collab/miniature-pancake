@@ -67,6 +67,8 @@ inline Vec RunDecal(const Case& c) {
     img.colour.push_back({c.b[i], c.b[i + 1], c.b[i + 2]});
     img.alpha.push_back(c.b[i + 3]);
   }
+  if (c.p.size() > 3 && c.p[3] > 0.0 && !img.alpha.empty()) img.alpha.resize(img.alpha.size() - static_cast<std::size_t>(c.p[3]));
+  if (c.p.size() > 4 && c.p[4] > 0.0 && !img.colour.empty()) img.colour.resize(img.colour.size() - static_cast<std::size_t>(c.p[4]));
   std::vector<os::DecalPixel> buf;
   for (std::size_t i = 0; i + 6 < c.d.size(); i += 7) {
     os::DecalPixel px;
@@ -171,7 +173,7 @@ inline Vec Run1804(const Case& c) {
   if (c.group == 1 || c.group == 2)
     return Flat(os::LampLitFloorFrame(static_cast<int>(c.p.at(0)), static_cast<int>(c.p.at(1)), c.p.at(2), c.p.at(3), c.p.at(4), c.p.at(5)));
   if (c.group == 3) {
-    const os::MeteredFrame m = os::AutoExposeFrame(Colours(c.a), c.p.at(0));
+    const os::MeteredFrame m = c.p.at(0) == -12345.0 ? os::AutoExposeFrame(Colours(c.a)) : os::AutoExposeFrame(Colours(c.a), c.p.at(0));
     Vec out{m.logAverage, m.scale};
     for (const os::Rgb3& px : m.exposed) Put(&out, px);
     return out;
@@ -231,30 +233,28 @@ inline Vec Run2601(const Case& c) {
   std::vector<os::SceneBox> boxes;
   for (std::size_t i = 0; i + 5 < c.a.size(); i += 6) {
     os::SceneBox b;
-    for (int k = 0; k < 3; ++k) {
-      b.lo[k] = c.a[i + static_cast<std::size_t>(k)];
-      b.hi[k] = c.a[i + 3 + static_cast<std::size_t>(k)];
+    for (std::size_t k = 0; k < 3; ++k) {
+      b.lo.at(k) = c.a[i + k];
+      b.hi.at(k) = c.a[i + 3 + k];
     }
     boxes.push_back(b);
   }
   const double pos[3] = {c.p.at(0), c.p.at(1), c.p.at(2)}, dir[3] = {c.p.at(3), c.p.at(4), c.p.at(5)};
-  const os::ClipPlanes planes = os::ClipPlanesForScene(boxes, pos, dir, c.p.at(6));
+  const os::ClipPlanes planes = c.p.at(6) == -12345.0 ? os::ClipPlanesForScene(boxes, pos, dir) : os::ClipPlanesForScene(boxes, pos, dir, c.p.at(6));
   if (c.group != 3) return {planes.ok ? 1.0 : 0.0, planes.nearDist, planes.farDist};
   // every corner of the box that holds the usable boxes: its depth value between the planes
   Vec out;
   if (!planes.ok) return out;
-  double lo[3] = {0, 0, 0}, hi[3] = {0, 0, 0};
-  bool any = false;
+  double lo[3] = {kInf, kInf, kInf}, hi[3] = {-kInf, -kInf, -kInf};
   for (const os::SceneBox& b : boxes) {
     bool usable = true;
-    for (int k = 0; k < 3; ++k)
-      if (!std::isfinite(b.lo[k]) || !std::isfinite(b.hi[k]) || b.lo[k] > b.hi[k]) usable = false;
+    for (std::size_t k = 0; k < 3; ++k)
+      if (!std::isfinite(b.lo.at(k)) || !std::isfinite(b.hi.at(k)) || b.lo.at(k) > b.hi.at(k)) usable = false;
     if (!usable) continue;
-    for (int k = 0; k < 3; ++k) {
-      lo[k] = any ? std::min(lo[k], b.lo[k]) : b.lo[k];
-      hi[k] = any ? std::max(hi[k], b.hi[k]) : b.hi[k];
+    for (std::size_t k = 0; k < 3; ++k) {
+      lo[k] = std::min(lo[k], b.lo.at(k));
+      hi[k] = std::max(hi[k], b.hi.at(k));
     }
-    any = true;
   }
   const double len = std::sqrt(dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2]);
   for (int ix = 0; ix < 2; ++ix)
@@ -271,7 +271,9 @@ inline Vec Run2601(const Case& c) {
 inline Vec Run2603(const Case& c) {
   std::vector<std::uint8_t> bytes;
   for (double v : c.a) bytes.push_back(static_cast<std::uint8_t>(v));
-  const bool ok = c.p.at(0) == 0.0 ? os::ExrTagSrgbChromaticities(bytes) : os::TgaTagGamma(bytes, static_cast<int>(c.p.at(1)), static_cast<int>(c.p.at(2)));
+  const bool useDefault = c.p.at(1) == -12345.0;
+  const bool ok = c.p.at(0) == 0.0 ? os::ExrTagSrgbChromaticities(bytes)
+                                   : (useDefault ? os::TgaTagGamma(bytes) : os::TgaTagGamma(bytes, static_cast<int>(c.p.at(1)), static_cast<int>(c.p.at(2))));
   Vec out{ok ? 1.0 : 0.0};
   for (std::uint8_t b : bytes) out.push_back(b);
   return out;
