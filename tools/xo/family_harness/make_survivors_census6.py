@@ -77,8 +77,13 @@ for grp, s in asan_used:
     run = [r for r in asan_runs if (os.path.basename(r["file"]), r["line"], r["mutated"].strip()) == key and r.get("status", "").startswith("killed")][0]
     run = dict(run)
     run["group"] = grp
-    run["method"] = ("the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
-                     if "assertion" in run["status"] else "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)")
+    if "assertion" in run["status"]:
+        run["method"] = "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+    elif "pattern" in run["status"]:
+        run["method"] = ("the mutant deletes the initialisation of a local that the claimed code then reads (an uninitialised read is undefined behaviour and its value is whatever the stack holds, so a plain run may or may not notice it); "
+                         "compiled with -ftrivial-auto-var-init=pattern (every uninitialised local starts with a fixed non-zero byte pattern) and linked with the family tests, the tests fail (kill)")
+    else:
+        run["method"] = "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
     out["sanitizer_runs"].append(run)
 os.makedirs(os.path.dirname(a.out), exist_ok=True)
 with open(a.out, "w", encoding="utf-8", newline="\n") as f:

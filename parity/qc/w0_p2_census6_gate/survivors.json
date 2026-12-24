@@ -1,5 +1,5 @@
 {
- "note": "Survivors of the mutgate2 runs at the branch tip (seed  (seed 53)). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 67). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
  "gate_groups": {
   "gA": {
    "tried": 186,
@@ -7,15 +7,15 @@
    "survived": 10,
    "compile_failed": 0,
    "kill_rate": 0.9462,
-   "seed": "53"
+   "seed": "67"
   },
   "gB": {
-   "tried": 227,
-   "killed": 223,
-   "survived": 4,
-   "compile_failed": 0,
-   "kill_rate": 0.9824,
-   "seed": "53"
+   "tried": 230,
+   "killed": 222,
+   "survived": 5,
+   "compile_failed": 3,
+   "kill_rate": 0.978,
+   "seed": "67"
   },
   "gC": {
    "tried": 32,
@@ -23,7 +23,7 @@
    "survived": 1,
    "compile_failed": 2,
    "kill_rate": 0.9667,
-   "seed": "53"
+   "seed": "67"
   },
   "gD": {
    "tried": 219,
@@ -31,7 +31,7 @@
    "survived": 16,
    "compile_failed": 2,
    "kill_rate": 0.9263,
-   "seed": "53"
+   "seed": "67"
   },
   "gE": {
    "tried": 102,
@@ -39,15 +39,15 @@
    "survived": 3,
    "compile_failed": 0,
    "kill_rate": 0.9706,
-   "seed": "53"
+   "seed": "67"
   },
   "gF": {
-   "tried": 104,
-   "killed": 98,
+   "tried": 106,
+   "killed": 100,
    "survived": 6,
    "compile_failed": 0,
-   "kill_rate": 0.9423,
-   "seed": "53"
+   "kill_rate": 0.9434,
+   "seed": "67"
   },
   "gG": {
    "tried": 30,
@@ -55,7 +55,7 @@
    "survived": 1,
    "compile_failed": 0,
    "kill_rate": 0.9667,
-   "seed": "53"
+   "seed": "67"
   }
  },
  "sanitizer_runs": [
@@ -65,9 +65,19 @@
    "original": "  if (k.size() < 2 || time < k.front().time || time > k.back().time) return 0.0;",
    "mutated": "  if (k.size() < 1 || time < k.front().time || time > k.back().time) return 0.0;",
    "status": "killed (asan)",
-   "asan": "==14833==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x503000012bf8 at pc 0x5603c56944c1 bp 0x7fff4c6bc4a0 sp 0x7fff4c6bc490",
+   "asan": "==12399==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x503000016df8 at pc 0x5606324fe329 bp 0x7ffc7ba33f80 sp 0x7ffc7ba33f70",
    "group": "gA",
    "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 221,
+   "original": "      c3 = 0.0;",
+   "mutated": "      ;",
+   "status": "killed (uninitialised read, pattern fill)",
+   "asan": "",
+   "group": "gB",
+   "method": "the mutant deletes the initialisation of a local that the claimed code then reads (an uninitialised read is undefined behaviour and its value is whatever the stack holds, so a plain run may or may not notice it); compiled with -ftrivial-auto-var-init=pattern (every uninitialised local starts with a fixed non-zero byte pattern) and linked with the family tests, the tests fail (kill)"
   },
   {
    "file": "dino8-kernel/src/mesh.cpp",
@@ -75,7 +85,7 @@
    "original": "  if (face_index < 0 || face_index >= mesh_.m_F.Count()) {",
    "mutated": "  if (face_index < 0 && face_index >= mesh_.m_F.Count()) {",
    "status": "killed (asan)",
-   "asan": "==16110==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000003e80 at pc 0x55690cc4c253 bp 0x7fff854f0d70 sp 0x7fff854f0d60",
+   "asan": "==13631==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000004060 at pc 0x5569b2783b49 bp 0x7ffc7e361840 sp 0x7ffc7e361830",
    "group": "gD",
    "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
   },
@@ -85,7 +95,7 @@
    "original": "  if (face_index < 0 || face_index >= mesh_.m_F.Count()) {",
    "mutated": "  if (face_index < 0 || face_index > mesh_.m_F.Count()) {",
    "status": "killed (asan)",
-   "asan": "==16723==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000003f80 at pc 0x560edeaf1255 bp 0x7ffd38518430 sp 0x7ffd38518420",
+   "asan": "==14334==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000004160 at pc 0x5563dd8bcb4b bp 0x7ffff4569640 sp 0x7ffff4569630",
    "group": "gD",
    "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
   },
@@ -105,7 +115,7 @@
    "original": "  inner.vi[3] = (n == 4) ? base + 3 : base + 2;",
    "mutated": "  inner.vi[4] = (n == 4) ? base + 3 : base + 2;",
    "status": "killed (asan)",
-   "asan": "==20952==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f5297e02d10 at pc 0x55f3cf9301df bp 0x7ffcbaebed80 sp 0x7ffcbaebed70",
+   "asan": "==14924==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f73a4e02d10 at pc 0x563175440ad5 bp 0x7ffea97429b0 sp 0x7ffea97429a0",
    "group": "gD",
    "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
   },
@@ -115,7 +125,7 @@
    "original": "  double lowest = items[0].lo, highest = items[0].hi;",
    "mutated": "  double lowest = items[0].lo, highest = items[1].hi;",
    "status": "killed (asan)",
-   "asan": "==15061==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000002608 at pc 0x55574b533f9a bp 0x7ffdca0ec630 sp 0x7ffdca0ec620",
+   "asan": "==15133==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000002768 at pc 0x556ef6fae890 bp 0x7ffe2549b0c0 sp 0x7ffe2549b0b0",
    "group": "gF",
    "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
   },
@@ -125,7 +135,7 @@
    "original": "  Point3d lo = pts[0], hi = pts[0];",
    "mutated": "  Point3d lo = pts[0], hi = pts[1];",
    "status": "killed (asan)",
-   "asan": "==15212==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x503000041848 at pc 0x55c54cd6b2a9 bp 0x7ffe67fdb650 sp 0x7ffe67fdb640",
+   "asan": "==15202==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x5030000468e8 at pc 0x55a1317e8111 bp 0x7fff669a3cb0 sp 0x7fff669a3ca0",
    "group": "gG",
    "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
   }
