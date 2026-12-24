@@ -4,14 +4,14 @@
  "scope_note": "These credits cover 29 census rows of the drafting-docs factory whose feature the kernel has as a small function or gets one for this batch: the filter-rule operators of the Revit filter list (equals to has no value), the phase status of an element and five phase-filter presets (Dino 8's own preset definition), and the decimal text of dimensions with alternate units (decimals, rounding, zero suppression, affixes, placement), each rewritten into a measurable clause set and pinned by closed-form tables from an independent Python oracle; none claims equality with the reference application's output.",
  "claim_map": {
   "file": "three files, see the groups",
-  "note": "Claimed code: the kernel functions named in each group, each gated with every mutant the tool generates for the listed lines (--max-per-line 30, above the largest per-line count, --max 3000, above the candidate count, so nothing is sampled out), at the branch tip. Lines left out are named under 'excluded'; the rows' statements do not claim them.",
+  "note": "Claimed code: the kernel functions named in each group, each gated with every mutant the tool generates for the listed lines, at the branch tip. The tool was run with --max-per-line 100 and --max 3000; the largest per-line candidate count is 16 in the filter group (line 258), 14 in the phase group (line 1159) and 56 in the dim group (line 51), and the candidate counts are 95, 67 and 200, so in every group mutants_tried equals candidate_mutants and no mutant is sampled out. Lines left out are named under 'excluded'; the rows' statements do not claim them.",
   "tests_run": "all tests of the group against its ranges",
   "groups": [
    {
     "gate": "parity/qc/w0_p2_census5_gate/filter.json",
     "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
-    "lines": "44-45,56,58-60,235,242-244,246,248-265",
-    "what": "Get, the negative-decimals path of FormatNumber, and Test for the operators Eq, Ne, Gt, Ge, Lt, Le, Contains, NotContains, BeginsWith, NotBeginsWith, EndsWith, NotEndsWith, HasValue, HasNoValue (absent-parameter rule included)",
+    "lines": "39,44-45,56,58-60,235,242-244,246,248-265",
+    "what": "Value::Defined, Get, the negative-decimals path of FormatNumber, and Test for the operators Eq, Ne, Gt, Ge, Lt, Le, Contains, NotContains, BeginsWith, NotBeginsWith, EndsWith, NotEndsWith, HasValue, HasNoValue (absent-parameter rule included)",
     "excluded": "lines 236-241 (the global-parameter operators), 245 (the absent-parameter rule of ClassIsNot), 266-270 (AssocGlobal, ClassIs, ClassIsNot, ClassUnder and the default arm): operators that no row of this batch claims; line 57 (FormatNumber with a non-negative decimals argument), which Test never calls",
     "rows": [
      "D8-REVIT-CENSUS-0636",
@@ -90,9 +90,7 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
-    "parity/qc/w0_p2_census5_gate/dim.json"
+    "parity/qc/w0_p2_census5_gate/filter.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -124,9 +122,7 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
-    "parity/qc/w0_p2_census5_gate/dim.json"
+    "parity/qc/w0_p2_census5_gate/filter.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -158,9 +154,7 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
-    "parity/qc/w0_p2_census5_gate/dim.json"
+    "parity/qc/w0_p2_census5_gate/filter.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -192,9 +186,7 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
-    "parity/qc/w0_p2_census5_gate/dim.json"
+    "parity/qc/w0_p2_census5_gate/filter.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -226,9 +218,7 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
-    "parity/qc/w0_p2_census5_gate/dim.json"
+    "parity/qc/w0_p2_census5_gate/filter.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -260,9 +250,7 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
-    "parity/qc/w0_p2_census5_gate/dim.json"
+    "parity/qc/w0_p2_census5_gate/filter.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -290,9 +278,7 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
-    "parity/qc/w0_p2_census5_gate/dim.json"
+    "parity/qc/w0_p2_census5_gate/filter.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -320,9 +306,7 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
-    "parity/qc/w0_p2_census5_gate/dim.json"
+    "parity/qc/w0_p2_census5_gate/filter.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -350,9 +334,7 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
-    "parity/qc/w0_p2_census5_gate/dim.json"
+    "parity/qc/w0_p2_census5_gate/filter.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -380,9 +362,7 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
-    "parity/qc/w0_p2_census5_gate/dim.json"
+    "parity/qc/w0_p2_census5_gate/filter.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -410,9 +390,7 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
-    "parity/qc/w0_p2_census5_gate/dim.json"
+    "parity/qc/w0_p2_census5_gate/filter.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -440,9 +418,7 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
-    "parity/qc/w0_p2_census5_gate/dim.json"
+    "parity/qc/w0_p2_census5_gate/filter.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -466,9 +442,7 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
-    "parity/qc/w0_p2_census5_gate/dim.json"
+    "parity/qc/w0_p2_census5_gate/filter.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -492,9 +466,7 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
-    "parity/qc/w0_p2_census5_gate/dim.json"
+    "parity/qc/w0_p2_census5_gate/filter.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -522,9 +494,7 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
-    "parity/qc/w0_p2_census5_gate/dim.json"
+    "parity/qc/w0_p2_census5_gate/phase.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -552,9 +522,7 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
-    "parity/qc/w0_p2_census5_gate/dim.json"
+    "parity/qc/w0_p2_census5_gate/phase.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -582,9 +550,7 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
-    "parity/qc/w0_p2_census5_gate/dim.json"
+    "parity/qc/w0_p2_census5_gate/phase.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -612,9 +578,7 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
-    "parity/qc/w0_p2_census5_gate/dim.json"
+    "parity/qc/w0_p2_census5_gate/phase.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -642,9 +606,7 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
-    "parity/qc/w0_p2_census5_gate/dim.json"
+    "parity/qc/w0_p2_census5_gate/phase.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -672,9 +634,7 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
-    "parity/qc/w0_p2_census5_gate/dim.json"
+    "parity/qc/w0_p2_census5_gate/phase.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -702,8 +662,6 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
     "parity/qc/w0_p2_census5_gate/dim.json"
    ],
    "own_mutants": 0,
@@ -732,8 +690,6 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
     "parity/qc/w0_p2_census5_gate/dim.json"
    ],
    "own_mutants": 0,
@@ -766,8 +722,6 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
     "parity/qc/w0_p2_census5_gate/dim.json"
    ],
    "own_mutants": 0,
@@ -808,8 +762,6 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
     "parity/qc/w0_p2_census5_gate/dim.json"
    ],
    "own_mutants": 0,
@@ -842,8 +794,6 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
     "parity/qc/w0_p2_census5_gate/dim.json"
    ],
    "own_mutants": 0,
@@ -872,8 +822,6 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
     "parity/qc/w0_p2_census5_gate/dim.json"
    ],
    "own_mutants": 0,
@@ -902,8 +850,6 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
     "parity/qc/w0_p2_census5_gate/dim.json"
    ],
    "own_mutants": 0,
@@ -936,8 +882,6 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
     "parity/qc/w0_p2_census5_gate/dim.json"
    ],
    "own_mutants": 0,
@@ -974,8 +918,6 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_census5_gate/filter.json",
-    "parity/qc/w0_p2_census5_gate/phase.json",
     "parity/qc/w0_p2_census5_gate/dim.json"
    ],
    "own_mutants": 0,

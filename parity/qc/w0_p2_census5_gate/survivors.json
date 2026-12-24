@@ -1,13 +1,13 @@
 {
- "note": "Survivors of the three mutgate2 runs at the branch tip (seed 11). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "note": "Survivors of the three mutgate2 runs at the branch tip (seed 23). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
  "gate_groups": {
   "filter": {
-   "tried": 94,
-   "killed": 87,
+   "tried": 95,
+   "killed": 88,
    "survived": 7,
    "compile_failed": 0,
-   "kill_rate": 0.9255,
-   "seed": "11"
+   "kill_rate": 0.9263,
+   "seed": "23"
   },
   "phase": {
    "tried": 67,
@@ -15,15 +15,15 @@
    "survived": 2,
    "compile_failed": 0,
    "kill_rate": 0.9701,
-   "seed": "11"
+   "seed": "23"
   },
   "dim": {
-   "tried": 173,
-   "killed": 164,
+   "tried": 200,
+   "killed": 191,
    "survived": 3,
    "compile_failed": 6,
-   "kill_rate": 0.982,
-   "seed": "11"
+   "kill_rate": 0.9845,
+   "seed": "23"
   }
  },
  "sanitizer_runs": [
@@ -33,7 +33,7 @@
    "original": "  auto idx = [&](const std::string& n) { for (size_t i = 0; i < order.size(); ++i) if (order[i] == n) return (int)i; return -1; };",
    "mutated": "  auto idx = [&](const std::string& n) { for (size_t i = 0; i <= order.size(); ++i) if (order[i] == n) return (int)i; return -1; };",
    "status": "killed (asan)",
-   "asan": "==12829==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50c0000000c8 at pc 0x55c7b39b527a bp 0x7ffd938a70a0 sp 0x7ffd938a7090",
+   "asan": "==2812==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50c0000000c8 at pc 0x55992fae91a6 bp 0x7fff02716e10 sp 0x7fff02716e00",
    "group": "phase",
    "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
   }

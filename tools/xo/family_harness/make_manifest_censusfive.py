@@ -6,7 +6,7 @@
 
 Every --gate is NAME=PATH of one mutgate2 output (one claim group). The gate JSONs are copied unchanged to
 parity/qc/w0_p2_census5_gate/<NAME>.json. Outputs: tools/xo/batch_census5.json (manifest for tools/xo/presubmit.sh, with the claim
-map and the remainder rows) and parity/qc/w0_p2_census5_mutants.jsonl (one line per row).
+map and the remainder rows) and parity/qc/w0_p2_census5_mutants.jsonl (one line per row; each row carries the gate file, mutant count and rate of its own claim group).
 """
 import argparse
 import json
@@ -28,19 +28,21 @@ rows = json.load(open(a.rows, encoding="utf-8"))
 claims = json.load(open(a.claims, encoding="utf-8")) if os.path.exists(a.claims) else {}
 gates = []
 os.makedirs(os.path.join(ROOT, "parity", "qc", "w0_p2_census5_gate"), exist_ok=True)
-valid = killed = survived = 0
 files = set()
+grp = {}  # gate name -> {"rel", "files", "valid", "killed", "survived"}
 for spec in a.gate:
     name, path = spec.split("=", 1)
     g = json.load(open(path, encoding="utf-8"))
     rel = "parity/qc/w0_p2_census5_gate/%s.json" % name
     shutil.copyfile(path, os.path.join(ROOT, rel))
     gates.append(rel)
-    valid += g["mutants_tried"] - g.get("compile_failed", 0)
-    killed += g["killed"]
-    survived += g["survived"]
+    grp[name] = {"rel": rel, "files": sorted(g.get("files", [])), "valid": g["mutants_tried"] - g.get("compile_failed", 0), "killed": g["killed"], "survived": g["survived"]}
     files.update(g.get("files", []))
-rate = killed / float(killed + survived)
+row_group = {}
+for cg in claims.get("groups", []):
+    gname = os.path.splitext(os.path.basename(cg["gate"]))[0]
+    for rid in cg["rows"]:
+        row_group[rid] = gname
 own = {}
 for spec in a.own_mutants:
     rid, path = spec.split("=", 1)
@@ -53,11 +55,14 @@ manifest = {"batch_id": a.batch_id, "branch": a.branch,
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:
-    manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": gates,
+    gn = row_group[r["id"]]
+    G = grp[gn]
+    rate = G["killed"] / float(G["killed"] + G["survived"])
+    manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": [G["rel"]],
                              "own_mutants": own.get(r["id"], (0, 0))[0], "own_killed": own.get(r["id"], (0, 0))[1], "split_rows": [r["split_id"]]})
-    lines.append(json.dumps({"row": r["id"], "tests": [r["test"]], "files": sorted(files), "gate_files": gates,
-                             "gate_kill_rate": round(rate, 4), "gate_mutants": valid, "gate_group": "census5_family", "gate_scope": a.scope,
+    lines.append(json.dumps({"row": r["id"], "tests": [r["test"]], "files": G["files"], "gate_files": [G["rel"]],
+                             "gate_kill_rate": round(rate, 4), "gate_mutants": G["valid"], "gate_group": "census5_" + gn, "gate_scope": a.scope,
                              "survivors_justified": a.justify, "own_mutants": own.get(r["id"], (0, 0))[0], "own_killed": own.get(r["id"], (0, 0))[1]}, sort_keys=False))
 json.dump(manifest, open(os.path.join(ROOT, "tools", "xo", "batch_census5.json"), "w"), indent=1)
 open(os.path.join(ROOT, "parity", "qc", "w0_p2_census5_mutants.jsonl"), "w").write("\n".join(lines) + "\n")
-print("rows %d, gate files %d, valid %d, killed %d, survived %d, rate %.3f" % (len(rows), len(gates), valid, killed, survived, rate))
+print("rows %d, gate files %d; " % (len(rows), len(gates)) + "; ".join("%s valid %d killed %d survived %d" % (k, v["valid"], v["killed"], v["survived"]) for k, v in grp.items()))
