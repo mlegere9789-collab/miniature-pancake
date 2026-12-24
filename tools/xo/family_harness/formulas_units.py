@@ -20,6 +20,7 @@ UNITS = {
     "gal": ("Volume", 231.0 * IN * IN * IN, "gal", False, True),
     "deg": ("Angle", PI / 180.0, "\xc2\xb0", False, False), "rad": ("Angle", 1.0, "rad", False, True), "grad": ("Angle", PI / 200.0, "gon", False, True),
     "percent": ("Slope", 0.0, "%", False, False), "degrees": ("Slope", 0.0, "\xc2\xb0", False, False), "ratio": ("Slope", 0.0, "", False, False), "rise12": ("Slope", 0.0, "", False, False),
+    "lmm": ("Layout", 0.001, "mm", False, True), "lcm": ("Layout", 0.01, "cm", False, True), "lin": ("Layout", IN, "in", False, True),
     "usd": ("Currency", 1.0, "$", True, False), "eur": ("Currency", 1.0, "\xe2\x82\xac", True, False), "gbp": ("Currency", 1.0, "\xc2\xa3", True, False),
 }
 QINDEX = {"Length": 0, "Area": 1, "Volume": 2, "Angle": 3, "Slope": 4, "Currency": 5}
@@ -114,7 +115,8 @@ def parse(q, setting_unit, text):
     unit = setting_unit if rest == "" else rest
     if unit not in UNITS:
         return None
-    if UNITS[unit][0] != q:
+    lengthlike = q == "Length" and UNITS[unit][0] in ("Length", "Layout")
+    if UNITS[unit][0] != q and not lengthlike:
         return None
     return v * UNITS[unit][1]
 
@@ -202,13 +204,13 @@ def build_unit_rows():
            + [scase("Length", "m", 2, r, 12.5) for r in (0.0, 0.5, 5.0, -0.5, -1e-9, float("inf"))]
            + [scase("Length", u, 2, 0.0, 12.5) for u in ["m2", "m3", "deg", "rad", "percent", "usd", "none", "furlong", "", "M", "FT", "Ft", "feet", "metre"]])
     lc5 = [pcase("Length", "m", t) for t in ["2.5 ft", "120cm", "2.5", "  3 m  ", "1e2 mm", "-2 in", "1 yd", "2.5 km", "0.5", "10mm", ".5 m", "5. m", "+4 cm", "2.5 ft ", "7 in", "1e3", "12 yd", "3 mm", "0", "-0.25 m",
-                                  "abc", "", "  ", "2.5 furlong", "2.5 m2", "2.5 deg", "0x10", "0X1F m", "inf", "-inf", "nan", "2.5 ft ft", "2..5", "m", "ft 2.5", "1e500", "1e", "5e m", "2,5 m", "2.5 FT", "2.5 M", "1 1 m"]]
+                                  "abc", "", "  ", "2.5 furlong", "2.5 m2", "2.5 deg", "0x10", "0X1F m", "inf", "-inf", "nan", "2.5 ft ft", "2..5", "m", "ft 2.5", "1e500", "1e", "5e m", "2,5 m", "2.5 FT", "2.5 M", "1 1 m", "5 lmm", "5 lcm", "2 lin", "-3 lmm"]]
     lc5 += [pcase("Length", "ft", t) for t in ["2.5", "10", "2.5 m", "-3", "0.5 in", "1e1"]]
     rows["Length"] = [("c1", "every length unit (mm, cm, m, km, in, ft, yd) shows base-unit lengths divided by its metre size: 1 in is 0.0254 m, 1 ft is 0.3048 m, 1 yd is 0.9144 m (so a yard is three feet and a foot twelve inches), 1 km is 1000 m", lc1),
                       ("c2", "the unit symbol follows the number after one space when shown, is left out when symbol display is off, the decimals setting 0 to 8 gives that many digits after the point, and a value that shows as zero has no minus sign", lc2),
                       ("c3", "a rounding increment (in the display unit) rounds the value to the nearest multiple of it with a tie going away from zero before the decimals are cut; zero suppression drops trailing zeros and a bare point; the plus option puts a + before a positive value that does not show as zero", lc3),
                       ("c4", "a format is accepted when its unit is a length unit, its decimals are 0 to 8 and its rounding is a finite number that is not negative; a refused format changes nothing (the default metre, 2 decimals display stays)", lc4),
-                      ("c5", "typed text is a number with an optional length unit id (an unknown unit, a unit of another quantity, a hexadecimal number, text that is not a number and a number that is not finite are refused); without a unit id the number is in the unit of the current setting", lc5)]
+                      ("c5", "typed text is a number with an optional length unit id, or a sheet-length id (lmm, lcm, lin: millimetre, centimetre, inch) that reads as the same length (an unknown unit, a unit of another quantity, a hexadecimal number, text that is not a number and a number that is not finite are refused); without a unit id the number is in the unit of the current setting", lc5)]
     # ---- area
     a_exact = [fcase("Area", "in2", IN * IN, 6), fcase("Area", "ft2", FT * FT, 6), fcase("Area", "yd2", YD * YD, 6), fcase("Area", "ft2", 9 * FT * FT, 6), fcase("Area", "yd2", 9 * FT * FT, 6), fcase("Area", "mm2", 1e-6, 6), fcase("Area", "cm2", 1e-4, 6),
                fcase("Area", "ha", 1e4, 6), fcase("Area", "ha", 5e3, 6), fcase("Area", "m2", 1.0, 6), fcase("Area", "ha", 1.0, 8), fcase("Area", "mm2", 1.0, 6), fcase("Area", "cm2", 1.0, 6), fcase("Area", "in2", 144 * IN * IN, 6), fcase("Area", "ft2", 144 * IN * IN, 6)]
@@ -221,7 +223,7 @@ def build_unit_rows():
            fcase("Area", "m2", 7.3, 4, 0.25), fcase("Area", "m2", 7.4, 4, 0.25)]
     ac4 = ([scase("Area", u, 2, 0.0, 12.5) for u in AREA_UNITS] + [scase("Area", "m2", d, 0.0, 12.5) for d in (0, 8, 9, -1)] + [scase("Area", "m2", 2, r, 12.5) for r in (0.0, 0.5, -0.5)]
            + [scase("Area", u, 2, 0.0, 12.5) for u in ["m", "ft", "m3", "L", "deg", "usd", "sqft", "HA", "acre", "", "M2"]])
-    ac5 = [pcase("Area", "m2", t) for t in ["2.5 ft2", "120 cm2", "2.5", "3 ha", "1e2 mm2", "4 yd2", "-1 in2", "0.5 m2", "10", "2 ha ", "abc", "", "2.5 m", "2.5 m3", "2.5 acre", "0x10", "inf", "2.5 ha ha", "1e500", "2.5 HA"]]
+    ac5 = [pcase("Area", "m2", t) for t in ["2.5 ft2", "120 cm2", "2.5", "3 ha", "1e2 mm2", "4 yd2", "-1 in2", "0.5 m2", "10", "2 ha ", "abc", "", "2.5 m", "2.5 m3", "2.5 acre", "0x10", "inf", "2.5 ha ha", "1e500", "2.5 HA", "5 lmm", "5 lcm", "5 lin"]]
     ac5 += [pcase("Area", "ha", t) for t in ["2", "10 m2", "-0.5"]]
     rows["Area"] = [("c1", "every area unit (mm2, cm2, m2, ha, in2, ft2, yd2) shows square metres divided by its square-metre size: in2 is the square of 0.0254 m, ft2 of 0.3048 m, yd2 of 0.9144 m (so a square yard is nine square feet), a hectare is 10000 m2", ac1),
                     ("c2", "the symbol follows after one space when shown and is left out when symbol display is off, the decimals 0 to 8 give that many digits, and a value that shows as zero has no minus sign", ac2),

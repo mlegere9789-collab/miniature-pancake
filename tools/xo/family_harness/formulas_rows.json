@@ -1,6 +1,6 @@
 [
  {
-  "cases": 138,
+  "cases": 145,
   "clauses": [
    {
     "id": "c1",
@@ -19,7 +19,7 @@
     "text": "exactly three arguments are accepted (none, one, two or four are refused), and a missing closing bracket, a missing separator or an extra separator is refused"
    }
   ],
-  "corpus": "table of 138 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
+  "corpus": "table of 145 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
   "id": "D8-REVIT-CENSUS-1255",
   "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the conditional function if; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5201; comparison with the reference application's own results is not claimed.",
   "op": "the conditional function if",
@@ -128,7 +128,7 @@
   }
  },
  {
-  "cases": 114,
+  "cases": 116,
   "clauses": [
    {
     "id": "c1",
@@ -151,13 +151,13 @@
     "text": "one or two arguments are accepted; the number of decimals must be a plain whole number from -15 to 15; non-numbers and failing arguments are refused"
    }
   ],
-  "corpus": "table of 114 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
+  "corpus": "table of 116 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
   "id": "D8-REVIT-CENSUS-1259",
   "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the function roundup; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5205; comparison with the reference application's own results is not claimed.",
   "op": "the function roundup",
   "rest": "the reference application's own noise handling for roundup, rounding of values that sit on a binary tie, the formula dialog, and equality of results with the reference application for the same family file",
   "split_id": "D8-REVIT-SPLITB-5205",
-  "statement": "Formulas provide roundup(x) and roundup(x, d): rounding away from zero (2.1 gives 3, -2.1 gives -3, a whole number stays) to a whole number or d decimals with d from -15 to 15, negative d going to tens and hundreds; a product within 1e-9 of a whole number (relative to its size, at least 1e-9 absolute) counts as that whole number so floating-point noise adds no step (0.1 + 0.2 at one decimal gives 0.3) while 2e-9 away is a real fraction; the result keeps the dimension of x; a bad decimals value, a non-number, a failing argument and a wrong argument count are refused.",
+  "statement": "Formulas provide roundup(x) and roundup(x, d): rounding away from zero (2.1 gives 3, -2.1 gives -3, a whole number stays) to a whole number or d decimals with d from -15 to 15, negative d going to tens and hundreds; a product within 1e-9 of a whole number (relative to its size, at least 1e-9 absolute, the bound included) counts as that whole number so floating-point noise adds no step (0.1 + 0.2 at one decimal gives 0.3) while 2e-9 away is a real fraction; the result keeps the dimension of x; a bad decimals value, a non-number, a failing argument and a wrong argument count are refused.",
   "test": "extra::FamFormulaFunctionsRoundup",
   "tolerance": {
    "class": "EXACT",
@@ -487,7 +487,7 @@
   }
  },
  {
-  "cases": 383,
+  "cases": 425,
   "clauses": [
    {
     "id": "c1",
@@ -522,7 +522,7 @@
     "text": "arithmetic is unit-aware: + and - need one dimension, a plain number scales any dimension, length times length is an area, length times area is a volume, area over length is a length, volume over length is an area, volume over area is a length, equal dimensions divide to a plain number, products beyond a volume, quotients that would leave a negative power, an angle times a length and a division by zero are refused, and brackets, unary signs and spaces do not change the result"
    }
   ],
-  "corpus": "table of 383 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
+  "corpus": "table of 425 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
   "id": "D8-REVIT-CENSUS-1273",
   "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the power operator and its operator and unit syntax; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5216; comparison with the reference application's own results is not claimed.",
   "op": "the power operator and its operator and unit syntax",
@@ -536,7 +536,7 @@
   }
  },
  {
-  "cases": 209,
+  "cases": 213,
   "clauses": [
    {
     "id": "c1",
@@ -556,16 +556,16 @@
    },
    {
     "id": "c5",
-    "text": "typed text is a number with an optional length unit id (an unknown unit, a unit of another quantity, a hexadecimal number, text that is not a number and a number that is not finite are refused); without a unit id the number is in the unit of the current setting"
+    "text": "typed text is a number with an optional length unit id, or a sheet-length id (lmm, lcm, lin: millimetre, centimetre, inch) that reads as the same length (an unknown unit, a unit of another quantity, a hexadecimal number, text that is not a number and a number that is not finite are refused); without a unit id the number is in the unit of the current setting"
    }
   ],
-  "corpus": "table of 209 cases: display of base-unit values per unit, symbols and decimals, rounding increments, zero suppression and plus sign, accepted and refused formats, typed text",
+  "corpus": "table of 213 cases: display of base-unit values per unit, symbols and decimals, rounding increments, zero suppression and plus sign, accepted and refused formats, typed text",
   "id": "D8-REVIT-CENSUS-1015",
   "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the unit display and reading of length values (bim8_units.h); statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5217; comparison with the reference application's own results is not claimed.",
   "op": "the unit display and reading of length values (bim8_units.h)",
   "rest": "the per-discipline and per-project scoping of the settings, feet-and-inch and fractional-inch display styles, the digit grouping and decimal symbol, the settings dialog, and equality with the reference application's displayed text",
   "split_id": "D8-REVIT-SPLITB-5217",
-  "statement": "Length unit settings: a base-unit length (metres) is shown in mm, cm, m, km, in, ft or yd (inch 0.0254 m, foot 0.3048 m, yard 0.9144 m) with 0 to 8 decimals, the unit symbol after one space or none, an optional rounding increment (nearest multiple, tie away from zero), optional zero suppression and optional plus sign, a value that shows as zero without a minus sign; a format with a unit of another quantity, decimals outside 0 to 8 or a negative or non-finite rounding is refused and changes nothing; typed text is read as a number with an optional length unit id, and unknown ids, ids of other quantities, hexadecimal numbers and non-finite numbers are refused.",
+  "statement": "Length unit settings: a base-unit length (metres) is shown in mm, cm, m, km, in, ft or yd (inch 0.0254 m, foot 0.3048 m, yard 0.9144 m) with 0 to 8 decimals, the unit symbol after one space or none, an optional rounding increment (nearest multiple, tie away from zero), optional zero suppression and optional plus sign, a value that shows as zero without a minus sign; a format with a unit of another quantity, decimals outside 0 to 8 or a negative or non-finite rounding is refused and changes nothing; typed text is read as a number with an optional length unit id (or a sheet-length id lmm, lcm, lin meaning mm, cm, in), and unknown ids, ids of other quantities, hexadecimal numbers and non-finite numbers are refused.",
   "test": "extra::FamFormulaFunctionsUnitsLength",
   "tolerance": {
    "class": "TOLERANCE",
@@ -573,7 +573,7 @@
   }
  },
  {
-  "cases": 147,
+  "cases": 150,
   "clauses": [
    {
     "id": "c1",
@@ -596,7 +596,7 @@
     "text": "typed text is a number with an optional area unit id (length and volume ids, unknown ids, hexadecimal and non-finite numbers are refused); without a unit id the number is in the unit of the current setting"
    }
   ],
-  "corpus": "table of 147 cases: display of base-unit values per unit, symbols and decimals, rounding increments, zero suppression and plus sign, accepted and refused formats, typed text",
+  "corpus": "table of 150 cases: display of base-unit values per unit, symbols and decimals, rounding increments, zero suppression and plus sign, accepted and refused formats, typed text",
   "id": "D8-REVIT-CENSUS-1016",
   "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the unit display and reading of area values (bim8_units.h); statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5218; comparison with the reference application's own results is not claimed.",
   "op": "the unit display and reading of area values (bim8_units.h)",

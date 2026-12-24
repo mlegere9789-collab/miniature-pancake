@@ -332,7 +332,7 @@ def compare(op, a, b):
 def round_digits(x, d, mode):
     q = Decimal(x) * (Decimal(10) ** d)
     r = q.to_integral_value(rounding="ROUND_HALF_UP")  # half away from zero for Decimal's ROUND_HALF_UP
-    if abs(q - r) <= Decimal("1e-9") * max(Decimal(1), abs(q)):
+    if abs(q - r) <= Decimal(1e-9) * max(Decimal(1), abs(q)):  # the bound is the double 1e-9 and it is inclusive
         q = r
     if mode == 0:
         t = q.to_integral_value(rounding="ROUND_HALF_UP")
