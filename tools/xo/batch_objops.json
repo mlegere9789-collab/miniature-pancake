@@ -1,0 +1,943 @@
+{
+ "batch_id": "p2-objops",
+ "branch": "w0-p2-objops",
+ "scope_note": "These credits cover new kernel functions (src/objops_sq29.cpp) for Blender-style selection, hide and pick arithmetic (select all, more, less, random with a fixed pattern, similar, mirror, hierarchy, next and previous point, first and last point, checker deselect, hide and reveal, UV box, circle and lasso picks, select by winding, tile and split, shortest path) pinned by set-arithmetic tables from an independent Python oracle; none claims equality with Blender output data.",
+ "claim_map": {
+  "file": "dino8-kernel/src/objops_sq29.cpp",
+  "note": "Claimed code: every line of src/objops_sq29.cpp that holds code lies in one of the four gated ranges (lines 1-8 are includes and namespace openers, 107, 199 and 274 are blank). Each range was gated with every mutant the tool generates for it (--max-per-line 30, above the largest per-line count, --max 3000, above the candidate count, so nothing is sampled out), at the branch tip.",
+  "tests_run": "all thirty FamObjOps tests against every range",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_objops_gate/basic.json",
+    "lines": "9-106",
+    "what": "shared helpers (Refuse, CheckSize, CheckFinite, CheckEdges, CheckGraph, CheckChains, Combine, CheckPoints, SplitMix) and SelectAllElements, SelectMoreElements, SelectLessElements",
+    "relied_on_by": "every row (helpers)",
+    "rows": [
+     "D8-BLENDER-OBJECT-0164",
+     "D8-BLENDER-CURVE-0025",
+     "D8-BLENDER-OBJECT-0172",
+     "D8-BLENDER-CURVE-0029",
+     "D8-BLENDER-OBJECT-0169",
+     "D8-BLENDER-CURVE-0026"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "lines": "108-198",
+    "what": "SelectRandomElements, SelectSimilarElements, MirrorPartners, SelectMirrorElements, CheckVisibility, HideElements, RevealElements",
+    "rows": [
+     "D8-BLENDER-OBJECT-0174",
+     "D8-BLENDER-CURVE-0033",
+     "D8-BLENDER-OBJECT-0170",
+     "D8-BLENDER-CURVE-0035",
+     "D8-BLENDER-ARMATURE-0043",
+     "D8-BLENDER-OBJECT-0171",
+     "D8-BLENDER-ARMATURE-0041",
+     "D8-BLENDER-OBJECT-0065",
+     "D8-BLENDER-CURVE-0013",
+     "D8-BLENDER-OBJECT-0064",
+     "D8-BLENDER-CURVE-0024"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "lines": "200-273",
+    "what": "SelectChainNeighbours, ToggleChainEnds, CheckerDeselectElements, SelectHierarchyElements",
+    "rows": [
+     "D8-BLENDER-CURVE-0030",
+     "D8-BLENDER-CURVE-0032",
+     "D8-BLENDER-CURVE-0002",
+     "D8-BLENDER-CURVE-0003",
+     "D8-BLENDER-CURVE-0031",
+     "D8-BLENDER-ARMATURE-0037"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_objops_gate/uv_picks_path.json",
+    "lines": "275-399",
+    "what": "BoxSelectPoints, CircleSelectPoints, LassoSelectPoints, SelectFacesByWinding, SelectTilePoints, SelectSplitCorners, ShortestPathElements",
+    "rows": [
+     "D8-BLENDER-UV-0031",
+     "D8-BLENDER-UV-0033",
+     "D8-BLENDER-UV-0035",
+     "D8-BLENDER-UV-0032",
+     "D8-BLENDER-UV-0046",
+     "D8-BLENDER-UV-0045",
+     "D8-BLENDER-MESH-0146"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-BLENDER-OBJECT-0164",
+   "tests": [
+    "extra::FamObjOpsObjectSelectAll"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "Toggle selects every element when none is selected and clears every element when any is selected, leaving an empty list empty"
+    },
+    {
+     "id": "c2",
+     "text": "Select sets every flag and leaves an empty list empty"
+    },
+    {
+     "id": "c3",
+     "text": "Deselect clears every flag and leaves an empty list empty"
+    },
+    {
+     "id": "c4",
+     "text": "Invert flips every flag and leaves an empty list empty"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4501"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CURVE-0025",
+   "tests": [
+    "extra::FamObjOpsCurveSelectAll"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "Toggle selects every element when none is selected and clears every element when any is selected, leaving an empty list empty"
+    },
+    {
+     "id": "c2",
+     "text": "Select sets every flag and leaves an empty list empty"
+    },
+    {
+     "id": "c3",
+     "text": "Deselect clears every flag and leaves an empty list empty"
+    },
+    {
+     "id": "c4",
+     "text": "Invert flips every flag and leaves an empty list empty"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4502"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0172",
+   "tests": [
+    "extra::FamObjOpsObjectSelectMore"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "an element is selected afterwards exactly when it was selected or shares an edge with a selected element (every subset of the small graphs)"
+    },
+    {
+     "id": "c2",
+     "text": "a flag list of the wrong size, an edge endpoint outside the elements (below 0 or at the count, either endpoint), an edge from an element to itself and a negative count are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4503"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0169",
+   "tests": [
+    "extra::FamObjOpsObjectSelectLess"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "an element stays selected exactly when it was selected and every element it shares an edge with is selected too, an element without an edge staying selected (every subset of the small graphs)"
+    },
+    {
+     "id": "c2",
+     "text": "a flag list of the wrong size, an edge endpoint outside the elements (below 0 or at the count, either endpoint), an edge from an element to itself and a negative count are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4504"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CURVE-0029",
+   "tests": [
+    "extra::FamObjOpsCurveSelectMore"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "an element is selected afterwards exactly when it was selected or shares an edge with a selected element (every subset of the small graphs)"
+    },
+    {
+     "id": "c2",
+     "text": "a flag list of the wrong size, an edge endpoint outside the elements (below 0 or at the count, either endpoint), an edge from an element to itself and a negative count are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4505"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CURVE-0026",
+   "tests": [
+    "extra::FamObjOpsCurveSelectLess"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "an element stays selected exactly when it was selected and every element it shares an edge with is selected too, an element without an edge staying selected (every subset of the small graphs)"
+    },
+    {
+     "id": "c2",
+     "text": "a flag list of the wrong size, an edge endpoint outside the elements (below 0 or at the count, either endpoint), an edge from an element to itself and a negative count are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4506"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0174",
+   "tests": [
+    "extra::FamObjOpsObjectSelectRandom"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each element i is picked when the i-th splitmix64 number of the seed (top 53 bits over 2^53) is below the ratio; picked elements are added to the old selection, or removed from it with deselect (ratios 0, 0.25, 0.5, 0.75 and 1, two seeds)"
+    },
+    {
+     "id": "c2",
+     "text": "a ratio exactly equal to an element's number does not pick it and the next representable ratio does"
+    },
+    {
+     "id": "c3",
+     "text": "a larger ratio with the same seed picks a superset of what a smaller one picks"
+    },
+    {
+     "id": "c4",
+     "text": "a ratio below 0, above 1, not a number or infinite is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4507"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CURVE-0033",
+   "tests": [
+    "extra::FamObjOpsCurveSelectRandom"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each element i is picked when the i-th splitmix64 number of the seed (top 53 bits over 2^53) is below the ratio; picked elements are added to the old selection, or removed from it with deselect (ratios 0, 0.25, 0.5, 0.75 and 1, two seeds)"
+    },
+    {
+     "id": "c2",
+     "text": "a ratio exactly equal to an element's number does not pick it and the next representable ratio does"
+    },
+    {
+     "id": "c3",
+     "text": "a larger ratio with the same seed picks a superset of what a smaller one picks"
+    },
+    {
+     "id": "c4",
+     "text": "a ratio below 0, above 1, not a number or infinite is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4508"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0170",
+   "tests": [
+    "extra::FamObjOpsObjectSelectLinked"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "Equal adds every element whose value is within the threshold of the value of some selected element, the old selection stays, and nothing is added when nothing is selected"
+    },
+    {
+     "id": "c2",
+     "text": "the threshold is inclusive (values 0.5 apart are similar at threshold 0.5, not at 0.25)"
+    },
+    {
+     "id": "c3",
+     "text": "a value list of the wrong size, a non-finite value and a negative or non-finite threshold are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4509"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CURVE-0035",
+   "tests": [
+    "extra::FamObjOpsCurveSelectSimilar"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "Equal adds every element whose value is within the threshold of the value of some selected element, the old selection stays, and nothing is added when nothing is selected"
+    },
+    {
+     "id": "c2",
+     "text": "the threshold is inclusive (values 0.5 apart are similar at threshold 0.5, not at 0.25)"
+    },
+    {
+     "id": "c3",
+     "text": "Greater adds the elements not below the smallest selected value and Less those not above the largest selected value"
+    },
+    {
+     "id": "c4",
+     "text": "a value list of the wrong size, a non-finite value and a negative or non-finite threshold are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4510"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ARMATURE-0043",
+   "tests": [
+    "extra::FamObjOpsArmatureSelectSimilar"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "Equal adds every element whose value is within the threshold of the value of some selected element, the old selection stays, and nothing is added when nothing is selected"
+    },
+    {
+     "id": "c2",
+     "text": "the threshold is inclusive (values 0.5 apart are similar at threshold 0.5, not at 0.25)"
+    },
+    {
+     "id": "c3",
+     "text": "a value list of the wrong size, a non-finite value and a negative or non-finite threshold are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4511"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0171",
+   "tests": [
+    "extra::FamObjOpsObjectSelectMirror"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a name ending in .L .R .l .r _L _R _l or _r has the partner of the first element named with the opposite suffix; a name without a suffix, with no such element, or too short has partner -1 (duplicates give the first, a name that is only a suffix works, a capital against a small letter does not pair)"
+    },
+    {
+     "id": "c2",
+     "text": "Select Mirror selects the partners of the selected elements, ignoring partner -1, and keeps the old selection only with extend"
+    },
+    {
+     "id": "c3",
+     "text": "a partner list of the wrong size and a partner at the count or below -1 are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4512"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ARMATURE-0041",
+   "tests": [
+    "extra::FamObjOpsArmatureSelectMirror"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a name ending in .L .R .l .r _L _R _l or _r has the partner of the first element named with the opposite suffix; a name without a suffix, with no such element, or too short has partner -1 (duplicates give the first, a name that is only a suffix works, a capital against a small letter does not pair)"
+    },
+    {
+     "id": "c2",
+     "text": "Select Mirror selects the partners of the selected elements, ignoring partner -1, and keeps the old selection only with extend"
+    },
+    {
+     "id": "c3",
+     "text": "a partner list of the wrong size and a partner at the count or below -1 are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4513"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0065",
+   "tests": [
+    "extra::FamObjOpsObjectHide"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "Hide Selected hides the selected elements and Hide Unselected the unselected ones, elements hidden before stay hidden, and every hidden element is deselected afterwards (both lists compared)"
+    },
+    {
+     "id": "c2",
+     "text": "an element that is both hidden and selected and lists of different sizes are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4514"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-OBJECT-0064",
+   "tests": [
+    "extra::FamObjOpsObjectReveal"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "Reveal clears every hidden flag; with select the elements that were hidden become selected, otherwise the selection is unchanged (both lists compared)"
+    },
+    {
+     "id": "c2",
+     "text": "an element that is both hidden and selected and lists of different sizes are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4515"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CURVE-0013",
+   "tests": [
+    "extra::FamObjOpsCurveHide"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "Hide Selected hides the selected elements and Hide Unselected the unselected ones, elements hidden before stay hidden, and every hidden element is deselected afterwards (both lists compared)"
+    },
+    {
+     "id": "c2",
+     "text": "an element that is both hidden and selected and lists of different sizes are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4516"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CURVE-0024",
+   "tests": [
+    "extra::FamObjOpsCurveReveal"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "Reveal clears every hidden flag; with select the elements that were hidden become selected, otherwise the selection is unchanged (both lists compared)"
+    },
+    {
+     "id": "c2",
+     "text": "an element that is both hidden and selected and lists of different sizes are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4517"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CURVE-0030",
+   "tests": [
+    "extra::FamObjOpsCurveSelectNext"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the successor (Next) or predecessor (Previous) of every selected point joins the selection, wrapping from the last point to the first only in a cyclic chain, never beyond the ends of an open chain or into another chain, and the old selection stays (all single points, none, all, every third on two layouts including chains of one point)"
+    },
+    {
+     "id": "c2",
+     "text": "a flag list of the wrong size, a chain of count below 1, a chain starting below 0 or ending beyond the points, two overlapping chains and a negative total are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4518"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CURVE-0032",
+   "tests": [
+    "extra::FamObjOpsCurveSelectPrevious"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the successor (Next) or predecessor (Previous) of every selected point joins the selection, wrapping from the last point to the first only in a cyclic chain, never beyond the ends of an open chain or into another chain, and the old selection stays (all single points, none, all, every third on two layouts including chains of one point)"
+    },
+    {
+     "id": "c2",
+     "text": "a flag list of the wrong size, a chain of count below 1, a chain starting below 0 or ending beyond the points, two overlapping chains and a negative total are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4519"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CURVE-0002",
+   "tests": [
+    "extra::FamObjOpsCurveToggleFirst"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the first (or last) point of every chain has its flag flipped and every other flag is unchanged, a chain of one point flipping once (all single points, none, all, every third on two layouts)"
+    },
+    {
+     "id": "c2",
+     "text": "a flag list of the wrong size, a chain of count below 1, a chain starting below 0 or ending beyond the points, two overlapping chains and a negative total are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4520"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CURVE-0003",
+   "tests": [
+    "extra::FamObjOpsCurveToggleLast"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the first (or last) point of every chain has its flag flipped and every other flag is unchanged, a chain of one point flipping once (all single points, none, all, every third on two layouts)"
+    },
+    {
+     "id": "c2",
+     "text": "a flag list of the wrong size, a chain of count below 1, a chain starting below 0 or ending beyond the points, two overlapping chains and a negative total are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4521"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CURVE-0031",
+   "tests": [
+    "extra::FamObjOpsCurveCheckerDeselect"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the selected points of rank r keep their selection exactly when ((r + offset) mod (skip + nth)) < nth, for several skip, nth and offset values including negative and large offsets and selections with gaps; unselected points stay unselected"
+    },
+    {
+     "id": "c2",
+     "text": "skip or nth below 1 is refused with an invalid-argument error and 1 and 1 is accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4522"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-ARMATURE-0037",
+   "tests": [
+    "extra::FamObjOpsArmatureSelectHierarchy"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "towards the parents or the children the found bones replace the selection or, with extend, join it; when nothing is found the selection stays as it was (every single bone, none, all and one more pattern on a rig, a chain and a star, in both directions and both extend settings)"
+    },
+    {
+     "id": "c2",
+     "text": "a list of the wrong size, a parent at the count or below -1, a bone that is its own parent and a parent cycle (also one that does not contain bone 0) are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4523"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-UV-0031",
+   "tests": [
+    "extra::FamObjOpsUvBoxSelect"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "points inside or on the boundary of the rectangle are hit (corners given in either order, a zero-size box, a box missing every point) and combine with the old selection by Set, Add and Subtract"
+    },
+    {
+     "id": "c2",
+     "text": "a non-finite corner or point coordinate and lists of different sizes are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4524"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-UV-0033",
+   "tests": [
+    "extra::FamObjOpsUvCircleSelect"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "points at distance at most the radius are hit, including the boundary exactly and excluding a point 1e-9 beyond it, radius 0 hitting only the centre, and the hits combine with the old selection by Set, Add and Subtract"
+    },
+    {
+     "id": "c2",
+     "text": "a negative or non-finite radius, a non-finite centre and lists of different sizes are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4525"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-UV-0035",
+   "tests": [
+    "extra::FamObjOpsUvLassoSelect"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "points off the boundary are hit exactly when a winding-number test finds them inside the polygon (triangle, L shape, bow tie, diamond, probes level with vertices and 1e-9 off an edge) and combine with the old selection by Set, Add and Subtract"
+    },
+    {
+     "id": "c2",
+     "text": "a polygon of two points, polygon or point lists of different sizes and a non-finite coordinate are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4526"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-UV-0032",
+   "tests": [
+    "extra::FamObjOpsUvSelectByWinding"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each face is selected exactly when its signed UV area is positive (counter-clockwise setting) or negative (clockwise setting), triangles, quads, a face with a notch and a ten-corner face included, and a zero-area face is selected in neither"
+    },
+    {
+     "id": "c2",
+     "text": "a face of two corners, an index at the point count or below 0, lists of different sizes and a non-finite coordinate are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4527"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-UV-0046",
+   "tests": [
+    "extra::FamObjOpsUvSelectTile"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a point is selected exactly when floor(u) and floor(v) equal the tile numbers, boundaries 0.999999 and 1.0, negative values just below 0 and exact negative integers, tiles up to 10 and the empty list included"
+    },
+    {
+     "id": "c2",
+     "text": "a non-finite u or v and lists of different sizes are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4528"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-UV-0045",
+   "tests": [
+    "extra::FamObjOpsUvSelectSplit"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a corner is selected exactly when a corner of the same vertex differs by more than eps in u or in v (eps 0 to 1 on 11 corners of 4 vertices; differences of exactly eps are not splits, differences just beyond are)"
+    },
+    {
+     "id": "c2",
+     "text": "lists of different sizes, a negative vertex id, a non-finite coordinate and a negative or non-finite eps are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4529"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0146",
+   "tests": [
+    "extra::FamObjOpsMeshShortestPath"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the returned vertex list equals the unique cheapest path found by an all-pairs search (a wireframe cube with 12 distinct edge costs and an 8-vertex graph with a cheaper long way round), including equal ends"
+    },
+    {
+     "id": "c2",
+     "text": "an unreachable end gives an empty list and a lone element is its own path"
+    },
+    {
+     "id": "c3",
+     "text": "a cost count that differs from the edge count, a negative or non-finite cost, an endpoint or edge vertex out of range, a self edge and a negative count are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_objops_gate/basic.json",
+    "parity/qc/w0_p2_objops_gate/random_similar_mirror_hide.json",
+    "parity/qc/w0_p2_objops_gate/chains_checker_hierarchy.json",
+    "parity/qc/w0_p2_objops_gate/uv_picks_path.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4530"
+   ]
+  }
+ ]
+}
