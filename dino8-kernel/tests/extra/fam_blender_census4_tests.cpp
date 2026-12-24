@@ -21,7 +21,11 @@ namespace fam_blender_census4 {
 namespace rc = dino8::kernel::rendercensus4;
 namespace rm = dino8::kernel::rendermath;
 
-bool Near(double got, double want, double tol) { return got == want || std::fabs(got - want) <= tol * std::max(1.0, std::fabs(want)); }
+bool Near(double got, double want, double tol) {
+  if (got == want) return true;
+  if (std::isinf(got) || std::isinf(want) || std::isnan(got) || std::isnan(want)) return false;  // an infinite or undefined value must match exactly
+  return std::fabs(got - want) <= tol * std::max(1.0, std::fabs(want));
+}
 std::string Num(double v) {
   char b[64];
   std::snprintf(b, sizeof b, "%.17g", v);
