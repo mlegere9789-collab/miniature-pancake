@@ -443,7 +443,7 @@
     },
     {
      "id": "c1b",
-     "text": "a file named exactly is loaded as it is, also when its name has no extension"
+     "text": "a file named exactly is loaded as it is, also when its name has no extension, and it is preferred to the same name with .lsp added when both files exist (with different contents)"
     },
     {
      "id": "c2",
@@ -456,6 +456,10 @@
     {
      "id": "c4",
      "text": "a missing file gives the onfailure value when given (nil included) and an error otherwise"
+    },
+    {
+     "id": "c4b",
+     "text": "runtime's own choice, pinned but outside the claim (open as the remainder row): a found file whose evaluation raises an error gives the onfailure value when one is given and the error otherwise"
     },
     {
      "id": "c5",
