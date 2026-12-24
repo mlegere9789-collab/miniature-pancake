@@ -1039,12 +1039,12 @@ def build_small(R):
     b.at("c6")
     b.F("bom1.lsp", "\ufeff42")
     b.F("bom2.lsp", "\ufeff(setq bomv 7)\n(+ bomv 35)")
-    b.F("spin.lsp", "(setq spin-i 0)\n(while (< spin-i 120000) (setq spin-i (1+ spin-i)))\nspin-i")
+    b.F("spin.lsp", "(setq spin-i 0)\n(while (< spin-i 200000) (setq spin-i (1+ spin-i)))\nspin-i")
     b.I("(load \"bom1.lsp\")", 42)
     b.I("(load \"bom2\")", 42)
     b.I("bomv", 7)
     for _ in range(4):
-        b.I("(load \"spin.lsp\")", 120000)
+        b.I("(load \"spin.lsp\")", 200000)
 
 
 # ================================================================ output
