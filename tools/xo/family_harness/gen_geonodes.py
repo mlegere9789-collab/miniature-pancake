@@ -653,6 +653,11 @@ def gen_0042():
     case(r, "a domain other than 0 and 1 is refused", 2, 0.0, refuse=True, p=[2], a=enc(cube()), b=[0] * 6)
     case(r, "a negative domain is refused", 2, 0.0, refuse=True, p=[-1], a=enc(cube()), b=[0] * 6)
     case(r, "a corner index outside the vertices is refused", 2, 0.0, refuse=True, p=[1], a=enc(BAD_MESHES[1][1]), b=[0])
+    case(r, "a corner index outside the vertices is refused (vertex domain)", 2, 0.0, refuse=True, p=[0], a=enc(BAD_MESHES[1][1]), b=[0, 0, 0])
+    case(r, "a negative corner index is refused (face domain)", 2, 0.0, refuse=True, p=[1], a=enc(BAD_MESHES[2][1]), b=[0])
+    case(r, "a negative corner index is refused (vertex domain)", 2, 0.0, refuse=True, p=[0], a=enc(BAD_MESHES[2][1]), b=[0, 0, 0])
+    case(r, "a face with two corners is refused (face domain)", 2, 0.0, refuse=True, p=[1], a=enc(BAD_MESHES[0][1]), b=[0])
+    case(r, "a face with two corners is refused (vertex domain)", 2, 0.0, refuse=True, p=[0], a=enc(BAD_MESHES[0][1]), b=[0, 0, 0])
     ROWS[r] = dict(op="geonodes::DeleteGeometry", name="Delete Geometry", test="FamGeoNodes0042", tol="1e-12", kind="mesh",
                    statement="The Delete Geometry node on a polygon mesh, modelled by geonodes::DeleteGeometry: in the vertex domain the selected vertices are removed together with every face that uses one (unselected vertices all stay, in order); in the face domain the selected faces are removed together with every vertex only they used (vertices no face used stay); the remaining vertices and faces keep their order and are renumbered, so deleting one vertex of a cube leaves 7 vertices and 3 faces and deleting the top face leaves 8 vertices and 5 faces; a selection of the wrong length, a domain other than vertex or face, a face with fewer than 3 corners or a corner index outside the vertices is refused.",
                    rest="the edge domain, curve and point-cloud geometry, the 'only faces' and 'only edges and faces' modes, and the instance and volume components")
@@ -716,6 +721,8 @@ def gen_0053():
     case(r, "a mask of the wrong length is refused", 2, 0.0, refuse=True, p=[1.0], a=enc(cube()), b=[1, 0])
     case(r, "a mask one longer than the faces is refused", 2, 0.0, refuse=True, p=[1.0], a=enc(cube()), b=[0] * 7)
     case(r, "a corner index outside the vertices is refused", 2, 0.0, refuse=True, p=[1.0], a=enc(BAD_MESHES[1][1]), b=[1])
+    case(r, "a negative corner index is refused", 2, 0.0, refuse=True, p=[1.0], a=enc(BAD_MESHES[2][1]), b=[1])
+    case(r, "a face with two corners is refused", 2, 0.0, refuse=True, p=[1.0], a=enc(BAD_MESHES[0][1]), b=[1])
     ROWS[r] = dict(op="geonodes::ExtrudeFacesIndividual", name="Extrude Mesh", test="FamGeoNodes0053", tol="1e-12", kind="mesh",
                    statement="The Extrude Mesh node in its individual-faces mode on a polygon mesh, modelled by geonodes::ExtrudeFacesIndividual: each selected face is copied along its own unit normal by the distance (negative inward) and the copy replaces the face, one outward-wound quad per edge joins the old edge to the new one, and the old vertices stay, so extruding every face of a unit cube by d gives 32 vertices, 30 faces, area 6 + 24 d and volume 1 + 6 d, and one face of area A gains the volume A d; a face without area moves by zero, and a selection of the wrong length, a face with fewer than 3 corners or a corner index outside the vertices is refused.",
                    rest="the vertex and edge domains, the region mode with its offset scale and shared-edge handling, per-element offsets, and the node's top and side selection outputs")
@@ -758,6 +765,8 @@ def gen_0222():
     case(r, "a mask of the wrong length is refused", 2, 0.0, refuse=True, a=enc(cube()), b=[1, 0, 0])
     case(r, "a mask one longer than the faces is refused", 2, 0.0, refuse=True, a=enc(cube()), b=[0] * 7)
     case(r, "a face with two corners is refused", 2, 0.0, refuse=True, a=enc(BAD_MESHES[0][1]), b=[1])
+    case(r, "a corner index outside the vertices is refused", 2, 0.0, refuse=True, a=enc(BAD_MESHES[1][1]), b=[1])
+    case(r, "a negative corner index is refused", 2, 0.0, refuse=True, a=enc(BAD_MESHES[2][1]), b=[1])
     ROWS[r] = dict(op="geonodes::SeparateFaces", name="Separate Geometry", test="FamGeoNodes0222", tol="1e-12", kind="mesh",
                    statement="The Separate Geometry node on the face domain of a polygon mesh, modelled by geonodes::SeparateFaces: it returns the selected faces and the other faces as two meshes, each keeping only the vertices its faces use (original order) and the face order, so the two parts' face counts add up to the original's and a loose vertex belongs to neither; a selection of the wrong length, a face with fewer than 3 corners or a corner index outside the vertices is refused.",
                    rest="the point and edge domains, curve, point-cloud and instance geometry, and attribute propagation to the two outputs")
@@ -832,6 +841,7 @@ def gen_0218():
     case(r, "a mask of the wrong length is refused", 2, 0.0, refuse=True, p=[2.0], a=enc(cube()), b=[1, 0])
     case(r, "a mask one longer than the faces is refused", 2, 0.0, refuse=True, p=[2.0], a=enc(cube()), b=[0] * 7)
     case(r, "a corner index outside the vertices is refused", 2, 0.0, refuse=True, p=[2.0], a=enc(BAD_MESHES[1][1]), b=[1])
+    case(r, "a negative corner index is refused", 2, 0.0, refuse=True, p=[2.0], a=enc(BAD_MESHES[2][1]), b=[1])
     ROWS[r] = dict(op="geonodes::ScaleFaceIslands", name="Scale Elements", test="FamGeoNodes0218", tol="1e-12", kind="mesh",
                    statement="The Scale Elements node on the face domain of a polygon mesh, modelled by geonodes::ScaleFaceIslands: selected faces that share a vertex form an island and every vertex of an island moves to centre + factor (p - centre), the centre being the average of the island's distinct vertices (so the top face of a unit cube scaled by s gives a frustum of volume (1 + s + s^2) / 3, and the whole cube scaled by s has volume s^3), unselected faces on those vertices follow; factor 1 or no selection changes nothing and a selection of the wrong length or a corner index outside the vertices is refused.",
                    rest="the vertex and edge domains, the single-axis scaling mode with its axis input, a per-element scale field and an explicit centre input")
@@ -1088,7 +1098,7 @@ def gen_0150():
     case(r, "one rotation more than the points is refused", 2, 0.0, refuse=True, p=[1, 0.0], a=flat3(P), c=flat3([(0, 0, 0)] * 5))
     case(r, "one scale more than the points is refused", 2, 0.0, refuse=True, p=[1, 0.0], a=flat3(P), d=flat3([(1, 1, 1)] * 5))
     ROWS[r] = dict(op="geonodes::InstanceOnPoints", name="Instance on Points", test="FamGeoNodes0150", tol="1e-12", kind="inst",
-                   statement="The Instance on Points node, modelled by geonodes::InstanceOnPoints: it makes one instance for each selected point (none for an unselected one) with the transform T(point) Rz Ry Rx S(scale) from optional per-point Euler angles in radians and scales, and the reference is reference 0, or with 'pick instance' the point's own number modulo the reference count; no reference, a selection or rotation or scale list of another length than the points is refused.",
+                   statement="The Instance on Points node, modelled by geonodes::InstanceOnPoints: it makes one instance for each selected point (none for an unselected one) with the transform T(point) Rz Ry Rx S(scale) from optional per-point Euler angles in radians and scales, and the reference is reference 0, or with 'pick instance' the point's own number modulo the reference count; no reference, or a non-empty selection, rotation list or scale list of another length than the points, is refused (an empty selection list means every point, an empty rotation or scale list means no turn or no scaling).",
                    rest="the instance-index and pick-by-index inputs, the instance geometry as a real geometry input, attribute propagation, and mesh, curve and volume point sources")
 
 
@@ -1156,9 +1166,10 @@ def gen_0152():
     add("nothing selected", xs, [0] * 5, 2)
     case(r, "a selection of the wrong length is refused", 2, 0.0, refuse=True, b=[1, 0], c=inst_flat(xs))
     case(r, "a selection one longer than the instances is refused", 2, 0.0, refuse=True, b=[1, 0, 1, 0, 1, 1], c=inst_flat(xs))
-    case(r, "a reference list of another length than the transforms is refused", 2, 0.0, refuse=True, c=inst_flat(xs), d=[0, 0, 0])
+    case(r, "a reference list shorter than the transforms is refused", 2, 0.0, refuse=True, c=inst_flat(xs), d=[0, 0, 0])
+    case(r, "a reference list one longer than the transforms is refused", 2, 0.0, refuse=True, c=inst_flat(xs), d=[0] * 6)
     ROWS[r] = dict(op="geonodes::InstancesToPoints", name="Instances to Points", test="FamGeoNodes0152", tol="exact", kind="inst",
-                   statement="The Instances to Points node, modelled by geonodes::InstancesToPoints: it returns one point for each selected instance, at the translation of the instance's matrix, in instance order, whatever its rotation and scale; a selection of another length than the instance list is refused.",
+                   statement="The Instances to Points node, modelled by geonodes::InstancesToPoints: it returns one point for each selected instance, at the translation of the instance's matrix, in instance order, whatever its rotation and scale; a non-empty selection of another length than the instance list is refused (an empty selection means every instance).",
                    rest="the point radius input, attribute propagation, and the node's behaviour for non-instance geometry")
 
 
@@ -1190,7 +1201,8 @@ def inst_ops(r, name, fn, params_list, rest, statement, op):
         case(r, label, group, 1e-11, out, p=par["p"], b=list(mask), c=inst_flat(xs))
     case(r, "a selection of the wrong length is refused", 2, 0.0, refuse=True, p=params_list(xs)[0][2]["p"], b=[1, 0], c=inst_flat(xs))
     case(r, "a selection one longer than the instances is refused", 2, 0.0, refuse=True, p=params_list(xs)[0][2]["p"], b=[1, 0, 1, 0, 1, 1], c=inst_flat(xs))
-    case(r, "a reference list of another length than the transforms is refused", 2, 0.0, refuse=True, p=params_list(xs)[0][2]["p"], c=inst_flat(xs), d=[0, 0, 0])
+    case(r, "a reference list shorter than the transforms is refused", 2, 0.0, refuse=True, p=params_list(xs)[0][2]["p"], c=inst_flat(xs), d=[0, 0, 0])
+    case(r, "a reference list one longer than the transforms is refused", 2, 0.0, refuse=True, p=params_list(xs)[0][2]["p"], c=inst_flat(xs), d=[0] * 6)
     ROWS[r] = dict(op=op, name=name, test="FamGeoNodes" + r[-4:], tol="1e-11", kind="inst", statement=statement, rest=rest)
 
 
@@ -1215,7 +1227,7 @@ def gen_0272():
                 ("nothing selected changes nothing", [0] * 5, dict(p=[9, 9, 9, 0], off=(9, 9, 9), local=False), 2)]
     inst_ops(r, "Translate Instances", fn, pl,
              "the node's selection and translation as fields, and the translation of non-instance geometry",
-             "The Translate Instances node, modelled by geonodes::TranslateInstances: in world space each selected instance's matrix M becomes T(offset) M (the origin moves by the offset), in local space M T(offset) (the origin moves by the offset turned and scaled by the instance's own axes); unselected instances and a zero offset change nothing, and a selection of another length than the instance list is refused.",
+             "The Translate Instances node, modelled by geonodes::TranslateInstances: in world space each selected instance's matrix M becomes T(offset) M (the origin moves by the offset), in local space M T(offset) (the origin moves by the offset turned and scaled by the instance's own axes); unselected instances and a zero offset change nothing, and a non-empty selection of another length than the instance list is refused (an empty selection means every instance).",
              "geonodes::TranslateInstances")
 
 
@@ -1241,7 +1253,7 @@ def gen_0202():
                 ("nothing selected changes nothing", [0] * 5, dict(p=[1, 1, 1, 0, 0, 0, 0, 0], e=(1, 1, 1), local=False, use=False, c=(0, 0, 0)), 2)]
     inst_ops(r, "Rotate Instances", fn, pl,
              "the node's selection, rotation and pivot as fields, the rotation-mode choices other than Euler angles, and the rotation of non-instance geometry",
-             "The Rotate Instances node, modelled by geonodes::RotateInstances: in world space each selected instance's matrix M becomes T(c) R T(-c) M with R = Rz Ry Rx of the Euler angles and the pivot c (the instance's own origin unless a pivot is given), so an instance turned about its own origin keeps its position; in local space it becomes M R and the pivot is not used; unselected instances and a zero turn change nothing and a selection of another length than the instance list is refused.",
+             "The Rotate Instances node, modelled by geonodes::RotateInstances: in world space each selected instance's matrix M becomes T(c) R T(-c) M with R = Rz Ry Rx of the Euler angles and the pivot c (the instance's own origin unless a pivot is given), so an instance turned about its own origin keeps its position; in local space it becomes M R and the pivot is not used; unselected instances and a zero turn change nothing and a non-empty selection of another length than the instance list is refused (an empty selection means every instance).",
              "geonodes::RotateInstances")
 
 
@@ -1268,7 +1280,7 @@ def gen_0219():
                 ("nothing selected changes nothing", [0] * 5, dict(p=[2, 2, 2, 0, 0, 0, 0, 0], s=(2, 2, 2), local=False, use=False, c=(0, 0, 0)), 2)]
     inst_ops(r, "Scale Instances", fn, pl,
              "the node's selection, scale and centre as fields, and the scaling of non-instance geometry",
-             "The Scale Instances node, modelled by geonodes::ScaleInstances: in world space each selected instance's matrix M becomes T(c) S T(-c) M with the per-axis scale S and the centre c (the instance's own origin unless a centre is given), so an instance scaled about its own origin keeps its position; in local space it becomes M S and the centre is not used; unselected instances and a scale of 1 change nothing and a selection of another length than the instance list is refused.",
+             "The Scale Instances node, modelled by geonodes::ScaleInstances: in world space each selected instance's matrix M becomes T(c) S T(-c) M with the per-axis scale S and the centre c (the instance's own origin unless a centre is given), so an instance scaled about its own origin keeps its position; in local space it becomes M S and the centre is not used; unselected instances and a scale of 1 change nothing and a non-empty selection of another length than the instance list is refused (an empty selection means every instance).",
              "geonodes::ScaleInstances")
 
 
@@ -1299,7 +1311,7 @@ def main():
         g()
     out = ["// GENERATED by tools/xo/family_harness/gen_geonodes.py - do not edit; regenerate with the script.",
            "// Expected values come from the Python oracle (closed forms and a second implementation written from each statement), not from the C++ under test.",
-           "#pragma once", '#include "../fam_geonodes_types.h"', "", "namespace famgn {", ""]
+           "#pragma once", '#include "../fam_geonodes_types.h"', "", "namespace fam_geonodes {", ""]
     for rid in sorted(CASES):
         out.append("static const std::vector<Case> k%sc = {" % rid[-4:])
         for c in CASES[rid]:
@@ -1307,7 +1319,7 @@ def main():
                                                                           vec(c["b"]), vec(c["c"]), vec(c["d"]), vec(c["want"]), "true" if c["refuse"] else "false"))
         out.append("};")
         out.append("")
-    out.append("}  // namespace famgn")
+    out.append("}  // namespace fam_geonodes")
     with open(os.path.join(ROOT, "dino8-kernel", "tests", "extra", "data", "fam_geonodes_data.h"), "w", encoding="utf-8") as f:
         f.write("\n".join(out) + "\n")
     t = ["// GENERATED by tools/xo/family_harness/gen_geonodes.py - do not edit; regenerate with the script.",
@@ -1318,10 +1330,10 @@ def main():
         row = ROWS[rid]
         short = rid[-4:]
         t.append("D8_EXTRA_TEST(%s) {" % row["test"])
-        t.append("  const std::vector<famgn::Case>& cases = famgn::k%sc;" % short)
+        t.append("  const std::vector<fam_geonodes::Case>& cases = fam_geonodes::k%sc;" % short)
         for cl in ("c1", "c2"):
             t.append("  // clause: %s %s" % (rid, cl))
-            t.append('  famgn::CheckGroup("%s", cases, famgn::Run%s, %d);' % (rid, short, 1 if cl == "c1" else 2))
+            t.append('  fam_geonodes::CheckGroup("%s", cases, fam_geonodes::Run%s, %d);' % (rid, short, 1 if cl == "c1" else 2))
         t.append("}")
         t.append("")
         cs = CASES[rid]
