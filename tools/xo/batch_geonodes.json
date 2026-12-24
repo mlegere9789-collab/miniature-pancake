@@ -1,0 +1,1142 @@
+{
+ "batch_id": "p2-geonodes",
+ "branch": "w0-p2-geonodes",
+ "scope_note": "These 26 credits cover pure-data models of Blender geometry nodes (curve and mesh index maps, edge angles and planarity, delete, individual-face extrude, separate and scale of faces, polyline fillet, curve tangents, nearest and sort fields, and the instance nodes) pinned by closed-form Python tables and a second Python implementation of each stated model; none claims equality with the reference application's output or graph wiring, which stay in the open remainder rows.",
+ "split_rows": [
+  "D8-BLENDER-SPLITB-4401",
+  "D8-BLENDER-SPLITB-4402",
+  "D8-BLENDER-SPLITB-4403",
+  "D8-BLENDER-SPLITB-4404",
+  "D8-BLENDER-SPLITB-4405",
+  "D8-BLENDER-SPLITB-4406",
+  "D8-BLENDER-SPLITB-4407",
+  "D8-BLENDER-SPLITB-4408",
+  "D8-BLENDER-SPLITB-4409",
+  "D8-BLENDER-SPLITB-4410",
+  "D8-BLENDER-SPLITB-4411",
+  "D8-BLENDER-SPLITB-4412",
+  "D8-BLENDER-SPLITB-4413",
+  "D8-BLENDER-SPLITB-4414",
+  "D8-BLENDER-SPLITB-4415",
+  "D8-BLENDER-SPLITB-4416",
+  "D8-BLENDER-SPLITB-4417",
+  "D8-BLENDER-SPLITB-4418",
+  "D8-BLENDER-SPLITB-4419",
+  "D8-BLENDER-SPLITB-4420",
+  "D8-BLENDER-SPLITB-4421",
+  "D8-BLENDER-SPLITB-4422",
+  "D8-BLENDER-SPLITB-4423",
+  "D8-BLENDER-SPLITB-4424",
+  "D8-BLENDER-SPLITB-4425",
+  "D8-BLENDER-SPLITB-4426"
+ ],
+ "rows": [
+  {
+   "id": "D8-BLENDER-GEONODE-0019",
+   "tests": [
+    "extra::FamGeoNodes0019"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (closed-form and generated inputs of several shapes and sizes) give exactly the result of the stated model, every number of every case compared within the stated tolerance"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, out-of-range numbers, degenerate shapes, thresholds on both sides, identities) give the stated result, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_geonodes_gate/geonodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4401"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/geonodes_sq29.cpp",
+    "functions": {
+     "CornersOfEdge": [
+      [
+       181,
+       194
+      ]
+     ],
+     "MeshEdges": [
+      [
+       153,
+       163
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      13,
+      104
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-GEONODE-0027",
+   "tests": [
+    "extra::FamGeoNodes0027"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (closed-form and generated inputs of several shapes and sizes) give exactly the result of the stated model, every number of every case compared within the stated tolerance"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, out-of-range numbers, degenerate shapes, thresholds on both sides, identities) give the stated result, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_geonodes_gate/geonodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4402"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/geonodes_sq29.cpp",
+    "functions": {
+     "CurveOfPoint": [
+      [
+       107,
+       117
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      13,
+      104
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-GEONODE-0042",
+   "tests": [
+    "extra::FamGeoNodes0042"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (closed-form and generated inputs of several shapes and sizes) give exactly the result of the stated model, every number of every case compared within the stated tolerance"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, out-of-range numbers, degenerate shapes, thresholds on both sides, identities) give the stated result, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_geonodes_gate/geonodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4403"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/geonodes_sq29.cpp",
+    "functions": {
+     "DeleteGeometry": [
+      [
+       292,
+       327
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      13,
+      104
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-GEONODE-0050",
+   "tests": [
+    "extra::FamGeoNodes0050"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (closed-form and generated inputs of several shapes and sizes) give exactly the result of the stated model, every number of every case compared within the stated tolerance"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, out-of-range numbers, degenerate shapes, thresholds on both sides, identities) give the stated result, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_geonodes_gate/geonodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4404"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/geonodes_sq29.cpp",
+    "functions": {
+     "EdgesOfCorner": [
+      [
+       197,
+       210
+      ]
+     ],
+     "MeshEdges": [
+      [
+       153,
+       163
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      13,
+      104
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-GEONODE-0053",
+   "tests": [
+    "extra::FamGeoNodes0053"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (closed-form and generated inputs of several shapes and sizes) give exactly the result of the stated model, every number of every case compared within the stated tolerance"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, out-of-range numbers, degenerate shapes, thresholds on both sides, identities) give the stated result, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_geonodes_gate/geonodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4405"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/geonodes_sq29.cpp",
+    "functions": {
+     "ExtrudeFacesIndividual": [
+      [
+       332,
+       354
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      13,
+      104
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-GEONODE-0063",
+   "tests": [
+    "extra::FamGeoNodes0063"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (closed-form and generated inputs of several shapes and sizes) give exactly the result of the stated model, every number of every case compared within the stated tolerance"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, out-of-range numbers, degenerate shapes, thresholds on both sides, identities) give the stated result, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_geonodes_gate/geonodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4406"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/geonodes_sq29.cpp",
+    "functions": {
+     "FilletPolyline": [
+      [
+       424,
+       458
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      13,
+      104
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-GEONODE-0069",
+   "tests": [
+    "extra::FamGeoNodes0069"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (closed-form and generated inputs of several shapes and sizes) give exactly the result of the stated model, every number of every case compared within the stated tolerance"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, out-of-range numbers, degenerate shapes, thresholds on both sides, identities) give the stated result, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_geonodes_gate/geonodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4407"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/geonodes_sq29.cpp",
+    "functions": {
+     "GeometryToInstance": [
+      [
+       582,
+       589
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      13,
+      104
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-GEONODE-0112",
+   "tests": [
+    "extra::FamGeoNodes0112"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (closed-form and generated inputs of several shapes and sizes) give exactly the result of the stated model, every number of every case compared within the stated tolerance"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, out-of-range numbers, degenerate shapes, thresholds on both sides, identities) give the stated result, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_geonodes_gate/geonodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4408"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/geonodes_sq29.cpp",
+    "functions": {
+     "IndexOfNearest": [
+      [
+       478,
+       496
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      13,
+      104
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-GEONODE-0129",
+   "tests": [
+    "extra::FamGeoNodes0129"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (closed-form and generated inputs of several shapes and sizes) give exactly the result of the stated model, every number of every case compared within the stated tolerance"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, out-of-range numbers, degenerate shapes, thresholds on both sides, identities) give the stated result, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_geonodes_gate/geonodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4409"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/geonodes_sq29.cpp",
+    "functions": {
+     "EdgeAngles": [
+      [
+       253,
+       270
+      ]
+     ],
+     "MeshEdges": [
+      [
+       153,
+       163
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      13,
+      104
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-GEONODE-0130",
+   "tests": [
+    "extra::FamGeoNodes0130"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (closed-form and generated inputs of several shapes and sizes) give exactly the result of the stated model, every number of every case compared within the stated tolerance"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, out-of-range numbers, degenerate shapes, thresholds on both sides, identities) give the stated result, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_geonodes_gate/geonodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4410"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/geonodes_sq29.cpp",
+    "functions": {
+     "EdgeNeighbors": [
+      [
+       213,
+       220
+      ]
+     ],
+     "MeshEdges": [
+      [
+       153,
+       163
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      13,
+      104
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-GEONODE-0131",
+   "tests": [
+    "extra::FamGeoNodes0131"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (closed-form and generated inputs of several shapes and sizes) give exactly the result of the stated model, every number of every case compared within the stated tolerance"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, out-of-range numbers, degenerate shapes, thresholds on both sides, identities) give the stated result, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_geonodes_gate/geonodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4411"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/geonodes_sq29.cpp",
+    "functions": {
+     "EdgeVertices": [
+      [
+       222,
+       226
+      ]
+     ],
+     "MeshEdges": [
+      [
+       153,
+       163
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      13,
+      104
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-GEONODE-0133",
+   "tests": [
+    "extra::FamGeoNodes0133"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (closed-form and generated inputs of several shapes and sizes) give exactly the result of the stated model, every number of every case compared within the stated tolerance"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, out-of-range numbers, degenerate shapes, thresholds on both sides, identities) give the stated result, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_geonodes_gate/geonodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4412"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/geonodes_sq29.cpp",
+    "functions": {
+     "FacePlanar": [
+      [
+       274,
+       288
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      13,
+      104
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-GEONODE-0134",
+   "tests": [
+    "extra::FamGeoNodes0134"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (closed-form and generated inputs of several shapes and sizes) give exactly the result of the stated model, every number of every case compared within the stated tolerance"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, out-of-range numbers, degenerate shapes, thresholds on both sides, identities) give the stated result, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_geonodes_gate/geonodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4413"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/geonodes_sq29.cpp",
+    "functions": {
+     "FaceNeighbors": [
+      [
+       229,
+       247
+      ]
+     ],
+     "MeshEdges": [
+      [
+       153,
+       163
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      13,
+      104
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-GEONODE-0148",
+   "tests": [
+    "extra::FamGeoNodes0148"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (closed-form and generated inputs of several shapes and sizes) give exactly the result of the stated model, every number of every case compared within the stated tolerance"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, out-of-range numbers, degenerate shapes, thresholds on both sides, identities) give the stated result, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_geonodes_gate/geonodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4414"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/geonodes_sq29.cpp",
+    "functions": {
+     "CurveTangents": [
+      [
+       463,
+       474
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      13,
+      104
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-GEONODE-0150",
+   "tests": [
+    "extra::FamGeoNodes0150"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (closed-form and generated inputs of several shapes and sizes) give exactly the result of the stated model, every number of every case compared within the stated tolerance"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, out-of-range numbers, degenerate shapes, thresholds on both sides, identities) give the stated result, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_geonodes_gate/geonodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4415"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/geonodes_sq29.cpp",
+    "functions": {},
+    "helpers_anonymous_namespace_lines": [
+     [
+      13,
+      104
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-GEONODE-0152",
+   "tests": [
+    "extra::FamGeoNodes0152"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (closed-form and generated inputs of several shapes and sizes) give exactly the result of the stated model, every number of every case compared within the stated tolerance"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, out-of-range numbers, degenerate shapes, thresholds on both sides, identities) give the stated result, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_geonodes_gate/geonodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4416"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/geonodes_sq29.cpp",
+    "functions": {
+     "InstancesToPoints": [
+      [
+       572,
+       579
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      13,
+      104
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-GEONODE-0182",
+   "tests": [
+    "extra::FamGeoNodes0182"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (closed-form and generated inputs of several shapes and sizes) give exactly the result of the stated model, every number of every case compared within the stated tolerance"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, out-of-range numbers, degenerate shapes, thresholds on both sides, identities) give the stated result, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_geonodes_gate/geonodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4417"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/geonodes_sq29.cpp",
+    "functions": {
+     "OffsetCornerInFace": [
+      [
+       167,
+       177
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      13,
+      104
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-GEONODE-0183",
+   "tests": [
+    "extra::FamGeoNodes0183"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (closed-form and generated inputs of several shapes and sizes) give exactly the result of the stated model, every number of every case compared within the stated tolerance"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, out-of-range numbers, degenerate shapes, thresholds on both sides, identities) give the stated result, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_geonodes_gate/geonodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4418"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/geonodes_sq29.cpp",
+    "functions": {
+     "CurveOfPoint": [
+      [
+       107,
+       117
+      ]
+     ],
+     "OffsetPointInCurve": [
+      [
+       139,
+       151
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      13,
+      104
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-GEONODE-0185",
+   "tests": [
+    "extra::FamGeoNodes0185"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (closed-form and generated inputs of several shapes and sizes) give exactly the result of the stated model, every number of every case compared within the stated tolerance"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, out-of-range numbers, degenerate shapes, thresholds on both sides, identities) give the stated result, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_geonodes_gate/geonodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4419"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/geonodes_sq29.cpp",
+    "functions": {
+     "PointsOfCurve": [
+      [
+       121,
+       136
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      13,
+      104
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-GEONODE-0194",
+   "tests": [
+    "extra::FamGeoNodes0194"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (closed-form and generated inputs of several shapes and sizes) give exactly the result of the stated model, every number of every case compared within the stated tolerance"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, out-of-range numbers, degenerate shapes, thresholds on both sides, identities) give the stated result, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_geonodes_gate/geonodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4420"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/geonodes_sq29.cpp",
+    "functions": {
+     "RealizeInstances": [
+      [
+       553,
+       569
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      13,
+      104
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-GEONODE-0202",
+   "tests": [
+    "extra::FamGeoNodes0202"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (closed-form and generated inputs of several shapes and sizes) give exactly the result of the stated model, every number of every case compared within the stated tolerance"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, out-of-range numbers, degenerate shapes, thresholds on both sides, identities) give the stated result, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_geonodes_gate/geonodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4421"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/geonodes_sq29.cpp",
+    "functions": {
+     "EulerMatrix": [
+      [
+       515,
+       531
+      ]
+     ],
+     "RotateInstances": [
+      [
+       603,
+       618
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      13,
+      104
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-GEONODE-0218",
+   "tests": [
+    "extra::FamGeoNodes0218"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (closed-form and generated inputs of several shapes and sizes) give exactly the result of the stated model, every number of every case compared within the stated tolerance"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, out-of-range numbers, degenerate shapes, thresholds on both sides, identities) give the stated result, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_geonodes_gate/geonodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4422"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/geonodes_sq29.cpp",
+    "functions": {
+     "ScaleFaceIslands": [
+      [
+       385,
+       418
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      13,
+      104
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-GEONODE-0219",
+   "tests": [
+    "extra::FamGeoNodes0219"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (closed-form and generated inputs of several shapes and sizes) give exactly the result of the stated model, every number of every case compared within the stated tolerance"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, out-of-range numbers, degenerate shapes, thresholds on both sides, identities) give the stated result, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_geonodes_gate/geonodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4423"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/geonodes_sq29.cpp",
+    "functions": {
+     "ScaleInstances": [
+      [
+       621,
+       636
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      13,
+      104
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-GEONODE-0222",
+   "tests": [
+    "extra::FamGeoNodes0222"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (closed-form and generated inputs of several shapes and sizes) give exactly the result of the stated model, every number of every case compared within the stated tolerance"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, out-of-range numbers, degenerate shapes, thresholds on both sides, identities) give the stated result, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_geonodes_gate/geonodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4424"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/geonodes_sq29.cpp",
+    "functions": {
+     "SeparateFaces": [
+      [
+       357,
+       381
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      13,
+      104
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-GEONODE-0248",
+   "tests": [
+    "extra::FamGeoNodes0248"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (closed-form and generated inputs of several shapes and sizes) give exactly the result of the stated model, every number of every case compared within the stated tolerance"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, out-of-range numbers, degenerate shapes, thresholds on both sides, identities) give the stated result, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_geonodes_gate/geonodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4425"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/geonodes_sq29.cpp",
+    "functions": {
+     "SortOrder": [
+      [
+       499,
+       512
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      13,
+      104
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-GEONODE-0272",
+   "tests": [
+    "extra::FamGeoNodes0272"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (closed-form and generated inputs of several shapes and sizes) give exactly the result of the stated model, every number of every case compared within the stated tolerance"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (empty inputs, out-of-range numbers, degenerate shapes, thresholds on both sides, identities) give the stated result, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_geonodes_gate/geonodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4426"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/geonodes_sq29.cpp",
+    "functions": {
+     "TranslateInstances": [
+      [
+       592,
+       599
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      13,
+      104
+     ]
+    ]
+   }
+  }
+ ]
+}
