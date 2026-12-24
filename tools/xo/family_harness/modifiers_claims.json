@@ -1,0 +1,75 @@
+{
+ "file": "dino8-kernel/src/modifiers_sq29.cpp",
+ "note": "Claimed code: every line of src/modifiers_sq29.cpp that holds code lies in one of the seven gated ranges (lines 11-619; lines 1-10 are includes). Each range was gated with every mutant the tool generates for it (--max-per-line 30, above the largest per-line count, --max 3000, above the candidate count, so nothing is sampled out; the tool's own pool drops duplicate mutants), seed 37, at the code and test commit df14dcbc that is also the branch's code tip (re-run after the reviewer fixes; the earlier seed-17 run and the seed-31 run at df018bce are superseded).",
+ "tests_run": "all twenty FamModifiers tests against every range",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_modifiers_gate/helpers_falloff.json",
+   "lines": "11-76",
+   "what": "shared helpers: Need, vector algebra, Unit, UnitOrZero, NeedFinite, NeedFiniteNumber, CheckSoup, TwiceVectorArea, and FalloffWeight",
+   "relied_on_by": "every row (FalloffWeight: Warp, Anchor)"
+  },
+  {
+   "gate": "parity/qc/w0_p2_modifiers_gate/maps_a.json",
+   "lines": "77-234",
+   "what": "CastVertices, VertexNormals, DisplaceVertices, LatticeDeform, WarpVertices, WaveVertices, ShrinkwrapToPlane, ShrinkwrapToSphere, CurveBend",
+   "rows": [
+    "D8-BLENDER-MODIFIER-0006",
+    "D8-BLENDER-MODIFIER-0013",
+    "D8-BLENDER-MODIFIER-0047",
+    "D8-BLENDER-MODIFIER-0079",
+    "D8-BLENDER-MODIFIER-0080",
+    "D8-BLENDER-MODIFIER-0034",
+    "D8-BLENDER-MODIFIER-0010"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_modifiers_gate/maps_b.json",
+   "lines": "235-365",
+   "what": "ArmatureDeform, AnchorDeform, LaplacianSmooth, UvProject, UvWarp, WeightMix",
+   "rows": [
+    "D8-BLENDER-MODIFIER-0001",
+    "D8-BLENDER-MODIFIER-0024",
+    "D8-BLENDER-MODIFIER-0046",
+    "D8-BLENDER-MODIFIER-0072",
+    "D8-BLENDER-MODIFIER-0073",
+    "D8-BLENDER-MODIFIER-0075"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_modifiers_gate/subdiv.json",
+   "lines": "366-450",
+   "what": "SubdivideOnce, Subdivide (smooth and flat)",
+   "rows": [
+    "D8-BLENDER-MODIFIER-0037",
+    "D8-BLENDER-MODIFIER-0054"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_modifiers_gate/wire_skin.json",
+   "lines": "451-502",
+   "what": "Wireframe, SkinChain",
+   "rows": [
+    "D8-BLENDER-MODIFIER-0083",
+    "D8-BLENDER-MODIFIER-0064"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_modifiers_gate/remesh.json",
+   "lines": "503-579",
+   "what": "RemeshBlocks",
+   "rows": [
+    "D8-BLENDER-MODIFIER-0060"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_modifiers_gate/normals.json",
+   "lines": "580-619",
+   "what": "NormalEdit, WeightedNormals",
+   "rows": [
+    "D8-BLENDER-MODIFIER-0056",
+    "D8-BLENDER-MODIFIER-0081"
+   ]
+  }
+ ]
+}
