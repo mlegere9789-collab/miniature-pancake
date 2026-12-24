@@ -32,7 +32,7 @@
   "op": "DisplaceVertices",
   "test": "extra::FamModifiersDisplace",
   "statement": "Displace modifier, closed-form model (kernel DisplaceVertices with VertexNormals): every vertex moves by (texture - midlevel) * strength along the unit vertex normal (the normalised sum of the vector areas of its faces; a vertex of no face does not move) or along the x, y or z axis, where the texture is a constant or a ramp clamp((p[axis] - lo) / (hi - lo), 0, 1) of the vertex's own original coordinate; a ramp with hi not above lo or an axis outside 0..2, a non-finite number or vertex, and a malformed face (fewer than 3 corners, a repeated or out-of-range corner) are refused with an invalid-argument error.",
-  "corpus": "37 table cases (18 refusals) on a cube, a tetrahedron with unequal faces, a flat sheet and a vertex row, expected values from tools/xo/family_harness/gen_modifiers.py",
+  "corpus": "39 table cases (20 refusals) on a cube, a tetrahedron with unequal faces, a flat sheet and a vertex row, expected values from tools/xo/family_harness/gen_modifiers.py",
   "rest": "the reference modifier's texture types, texture coordinates, direction options (including its RGB-to-XYZ and custom-space modes), vertex-group scoping and its handling of normals that change while displacing",
   "tolerance": {
    "class": "ABS",
@@ -53,7 +53,7 @@
    },
    {
     "id": "c4",
-    "text": "an empty or reversed ramp range, a ramp axis of 3 or -1, NaN or infinite numbers, a face of two corners, a corner index equal to the vertex count or negative, a repeated corner and a non-finite vertex are refused with an invalid-argument error"
+    "text": "an empty or reversed ramp range, a ramp end that is NaN or -infinity (lower) or +infinity (upper), a ramp axis of 3 or -1, NaN or infinite numbers, a face of two corners, a corner index equal to the vertex count or negative, a repeated corner and a non-finite vertex are refused with an invalid-argument error"
    }
   ],
   "split_id": "D8-BLENDER-SPLITB-4202",
@@ -64,7 +64,7 @@
   "op": "LatticeDeform",
   "test": "extra::FamModifiersLattice",
   "statement": "Lattice modifier, closed-form model (kernel LatticeDeform): a box with nx*ny*nz (each at least 2) control points, given where the lattice has been moved to, carries each point to the piecewise trilinear interpolation of the control points of the cell that holds it (a point outside the box acts as the nearest point of the box); a lattice at rest returns the points, a uniform scale or shift of the control points scales or shifts them, and a count that does not match, a size under 2, a box with no extent and non-finite numbers are refused with an invalid-argument error.",
-  "corpus": "24 table cases (13 refusals) on a cube box and a shifted box, five lattice sizes, expected values from tools/xo/family_harness/gen_modifiers.py (sum over the 8 cell corners)",
+  "corpus": "26 table cases (15 refusals) on a cube box and a shifted box, five lattice sizes, expected values from tools/xo/family_harness/gen_modifiers.py (sum over the 8 cell corners)",
   "rest": "the reference modifier's higher-order (B-spline) lattice interpolation, its binding of a lattice object and its object space, the lattice resolution and shape-key interplay and vertex-group scoping",
   "tolerance": {
    "class": "ABS",
@@ -85,7 +85,7 @@
    },
    {
     "id": "c4",
-    "text": "sizes under 2 on each axis, 7 or 9 control points for a 2x2x2 lattice, a box without extent on each axis or with a reversed extent, and NaN or infinite points, control points or box corners are refused with an invalid-argument error"
+    "text": "sizes under 2 on each axis, 7 or 9 control points for a 2x2x2 lattice, a box without extent on each axis or with a reversed extent, and NaN or infinite points, control points or box corners (the lower corner at -infinity on x and z, the upper one at +infinity) are refused with an invalid-argument error"
    }
   ],
   "split_id": "D8-BLENDER-SPLITB-4203",
@@ -96,7 +96,7 @@
   "op": "WarpVertices",
   "test": "extra::FamModifiersWarp",
   "statement": "Warp modifier, closed-form translation model (kernel WarpVertices with FalloffWeight): every point moves by strength * w * (to - from), where w depends on the point's distance d to `from` and the radius R through t = d / R: no falloff 1 everywhere, otherwise 0 from t = 1 and, below it, Linear 1 - t, Smooth 1 - (3t^2 - 2t^3), Root sqrt(1 - t), Sphere sqrt(1 - t^2) or Sharp (1 - t)^2; a radius that is not positive and finite and non-finite numbers are refused with an invalid-argument error.",
-  "corpus": "20 table cases (7 refusals) for six falloffs on points at known distances, expected values from tools/xo/family_harness/gen_modifiers.py",
+  "corpus": "21 table cases (8 refusals) for six falloffs on points at known distances, expected values from tools/xo/family_harness/gen_modifiers.py",
   "rest": "the reference modifier's rotation and scaling between the two centres (this model only translates), its texture-driven falloff, the object-centre options and vertex-group scoping",
   "tolerance": {
    "class": "ABS",
@@ -113,7 +113,7 @@
    },
    {
     "id": "c3",
-    "text": "radius zero, negative or NaN, NaN strength, NaN from, infinite to and a NaN point are refused with an invalid-argument error"
+    "text": "radius zero, negative, NaN or +infinity, NaN strength, NaN from, infinite to and a NaN point are refused with an invalid-argument error"
    }
   ],
   "split_id": "D8-BLENDER-SPLITB-4204",
@@ -124,7 +124,7 @@
   "op": "WaveVertices",
   "test": "extra::FamModifiersWave",
   "statement": "Wave modifier, closed-form model (kernel WaveVertices): z changes by height * damp * sin(2 pi (d - speed * time) / width + phase), where d is x - x0 (axis 0), y - y0 (axis 1) or the distance to (x0, y0) (axis 2), and damp is max(0, 1 - |d| / falloff) when falloff is above 0 and 1 when it is 0; x and y never change; a width that is not positive and finite, a negative or non-finite falloff, an axis outside 0..2 and non-finite numbers or points are refused with an invalid-argument error.",
-  "corpus": "26 table cases (14 refusals) on points spread over four quadrants, expected values from tools/xo/family_harness/gen_modifiers.py",
+  "corpus": "28 table cases (16 refusals) on points spread over four quadrants, expected values from tools/xo/family_harness/gen_modifiers.py",
   "rest": "the reference modifier's lifetime and start-delay window, its normal-direction displacement option, cyclic and falloff options, texture and vertex-group scoping, and the per-axis Normals mode",
   "tolerance": {
    "class": "ABS",
@@ -141,7 +141,7 @@
    },
    {
     "id": "c3",
-    "text": "width zero, negative or NaN, a negative or NaN falloff, axis 3 or -1, NaN in height, speed, time, phase, an infinite start coordinate and a NaN point are refused with an invalid-argument error"
+    "text": "width zero, negative, NaN or +infinity, a negative, NaN or +infinity falloff, axis 3 or -1, NaN in height, speed, time, phase, an infinite start coordinate and a NaN point are refused with an invalid-argument error"
    }
   ],
   "split_id": "D8-BLENDER-SPLITB-4205",
@@ -152,7 +152,7 @@
   "op": "ShrinkwrapToPlane / ShrinkwrapToSphere",
   "test": "extra::FamModifiersShrinkwrap",
   "statement": "Shrinkwrap modifier to a plane or a sphere, closed-form nearest-point model (kernel ShrinkwrapToPlane and ShrinkwrapToSphere): each point moves to its nearest point of the target and then by `offset` further to the side it came from (plane: along the unit normal, sign by the side, on the plane counts as the positive side; sphere: radially, the sphere's radius growing by the offset); a point at the sphere's centre stays; a zero or non-finite normal, a radius that is not positive and finite and non-finite numbers or points are refused with an invalid-argument error.",
-  "corpus": "22 table cases (11 refusals) on points on both sides of each target, expected values from tools/xo/family_harness/gen_modifiers.py",
+  "corpus": "25 table cases (14 refusals) on points on both sides of each target, expected values from tools/xo/family_harness/gen_modifiers.py",
   "rest": "the reference modifier's other target kinds (nearest surface point of an arbitrary mesh, projection along an axis, nearest vertex, target normal project), its wrap-on-surface mode choices, the limit and vertex-group scoping",
   "tolerance": {
    "class": "ABS",
@@ -169,7 +169,7 @@
    },
    {
     "id": "c3",
-    "text": "a zero or NaN normal, an infinite plane point, NaN offsets, sphere radius zero, negative or NaN, a NaN sphere centre and NaN points are refused with an invalid-argument error"
+    "text": "a zero, NaN or infinite normal (on z and on x), an infinite plane point, NaN offsets, sphere radius zero, negative, NaN or +infinity, a NaN sphere centre and NaN points are refused with an invalid-argument error"
    }
   ],
   "split_id": "D8-BLENDER-SPLITB-4206",
@@ -208,7 +208,7 @@
   "op": "ArmatureDeform",
   "test": "extra::FamModifiersArmature",
   "statement": "Armature modifier, closed-form rigid-bone skinning model (kernel ArmatureDeform): each bone turns by an angle about its axis (any length, normalised) through a pivot and then shifts by a translation; a vertex goes to the mean of its images under the bones that carry weight for it, weighted by the weights divided by their sum (a bone listed twice adds its weights); a vertex with no weight entries or a zero weight sum stays; a bone index out of range, a negative or non-finite weight, a zero or non-finite axis, a non-finite pivot, angle or translation and a weight list count that differs from the vertex count are refused with an invalid-argument error.",
-  "corpus": "28 table cases (13 refusals) on four vertices and two bones, expected values from tools/xo/family_harness/gen_modifiers.py (quaternion rotation, independent of the C++ axis-angle form)",
+  "corpus": "34 table cases (19 refusals) on four vertices and two bones, expected values from tools/xo/family_harness/gen_modifiers.py (quaternion rotation, independent of the C++ axis-angle form)",
   "rest": "the reference modifier's bone envelopes, bone-to-vertex-group matching, dual-quaternion skinning, bone roll and scale handling and rest-pose matrices",
   "tolerance": {
    "class": "ABS",
@@ -225,7 +225,7 @@
    },
    {
     "id": "c3",
-    "text": "a bone index of -1 or equal to the bone count, a negative, NaN or infinite weight, a zero or infinite axis, NaN angle, NaN pivot, infinite translation, one weight list too few or too many and a NaN point are refused with an invalid-argument error"
+    "text": "a bone index of -1 or equal to the bone count, a negative, NaN or infinite weight, a zero or infinite axis, NaN angle, NaN pivot, infinite translation, one weight list too few or too many and a NaN point are refused, and so is a bone with a zero or infinite axis, a NaN pivot or angle or an infinite translation that no weight list refers to (every bone is checked, also with all weight lists empty) with an invalid-argument error"
    }
   ],
   "split_id": "D8-BLENDER-SPLITB-4208",
@@ -236,7 +236,7 @@
   "op": "AnchorDeform",
   "test": "extra::FamModifiersAnchor",
   "statement": "Anchor modifier (vertices following a moving anchor), closed-form model (kernel AnchorDeform with FalloffWeight): each point p moves to p + strength * w * (q - p), where q = centre + scale * (p - centre) + translation, and w is the point's own vertex weight (all 1 when the list is empty) times the falloff of its distance to the centre over the radius (none, linear, smooth, root, sphere, sharp as for Warp); a radius that is not positive and finite, a weight list of the wrong size, a weight outside [0, 1] and non-finite numbers or points are refused with an invalid-argument error.",
-  "corpus": "24 table cases (11 refusals) on six points at known distances from the centre, expected values from tools/xo/family_harness/gen_modifiers.py",
+  "corpus": "25 table cases (12 refusals) on six points at known distances from the centre, expected values from tools/xo/family_harness/gen_modifiers.py",
   "rest": "the reference modifier's binding to a moving object and bone through its matrices, the stored rest matrix, its falloff types and curve, uniform-falloff and vertex-group scoping and the interplay with other modifiers",
   "tolerance": {
    "class": "ABS",
@@ -253,7 +253,7 @@
    },
    {
     "id": "c3",
-    "text": "radius zero or NaN, a weight list one short or one long, weights 1.0000001 and -1e-9, NaN scale, NaN strength, NaN centre, infinite translation and a NaN point are refused with an invalid-argument error"
+    "text": "radius zero, NaN or +infinity, a weight list one short or one long, weights 1.0000001 and -1e-9, NaN scale, NaN strength, NaN centre, infinite translation and a NaN point are refused with an invalid-argument error"
    }
   ],
   "split_id": "D8-BLENDER-SPLITB-4209",
@@ -264,7 +264,7 @@
   "op": "LaplacianSmooth",
   "test": "extra::FamModifiersLaplacianSmooth",
   "statement": "Laplacian smooth modifier, closed-form uniform-weight model (kernel LaplacianSmooth): `iterations` rounds in each of which every vertex that has edge neighbours moves to p + lambda * w * (mean of its neighbours' positions of the previous round - p), with w its vertex weight in [0, 1] (1 when no list is given); a vertex without neighbours stays; on a centred cube a corner scales by (1 - 2 lambda / 3) per round; a negative iteration count, a non-finite lambda or vertex, a weight list of the wrong size or a weight outside [0, 1] and a malformed face are refused with an invalid-argument error.",
-  "corpus": "27 table cases (11 refusals) on a cube, a bumped 3x3 sheet, a tetrahedron with a lone vertex and two triangles, expected values from tools/xo/family_harness/gen_modifiers.py",
+  "corpus": "28 table cases (12 refusals) on a cube, a bumped 3x3 sheet, a tetrahedron with a lone vertex and two triangles, expected values from tools/xo/family_harness/gen_modifiers.py",
   "rest": "the reference modifier's cotangent-weighted Laplacian, its volume-preservation option, its per-axis switches, the boundary handling and its vertex-group scoping",
   "tolerance": {
    "class": "ABS",
@@ -281,7 +281,7 @@
    },
    {
     "id": "c3",
-    "text": "a negative iteration count, NaN and infinite lambda, a weight list one short, weights 1.5 and -0.25, a face with a repeated corner, an out-of-range corner and a NaN vertex are refused with an invalid-argument error"
+    "text": "a negative iteration count, NaN and infinite lambda, a weight list one short or one long, weights 1.5 and -0.25, a face with a repeated corner, an out-of-range corner and a NaN vertex are refused with an invalid-argument error"
    }
   ],
   "split_id": "D8-BLENDER-SPLITB-4210",
@@ -292,7 +292,7 @@
   "op": "UvProject",
   "test": "extra::FamModifiersUvProject",
   "statement": "UV Project modifier, closed-form planar projector model (kernel UvProject): a point p gets the coordinates u = (p - origin) . eu / scale_u + offset_u and v = (p - origin) . ev / scale_v + offset_v, with eu and ev the normalised projector axes (of any positive length, not necessarily perpendicular); a zero or non-finite axis, a scale that is not positive and finite, non-finite offsets, origin or points are refused with an invalid-argument error.",
-  "corpus": "23 table cases (14 refusals) on four points and eight projector set-ups, expected values from tools/xo/family_harness/gen_modifiers.py",
+  "corpus": "25 table cases (16 refusals) on four points and eight projector set-ups, expected values from tools/xo/family_harness/gen_modifiers.py",
   "rest": "the reference modifier's perspective and orthographic camera projectors, its aspect and image-size handling, its projector objects, the UV map selection and polygon scoping",
   "tolerance": {
    "class": "ABS",
@@ -309,7 +309,7 @@
    },
    {
     "id": "c3",
-    "text": "each zero axis, scale zero, negative, NaN and infinite in each slot, NaN offsets, an infinite origin, NaN and infinite axes and a NaN point are refused with an invalid-argument error"
+    "text": "each zero axis, scale zero, negative, NaN and infinite in each slot, NaN offsets, an infinite origin, NaN and infinite axes (u and v) and a NaN point are refused with an invalid-argument error"
    }
   ],
   "split_id": "D8-BLENDER-SPLITB-4211",
@@ -348,7 +348,7 @@
   "op": "WeightMix",
   "test": "extra::FamModifiersWeightMix",
   "statement": "Vertex weight mix modifier, closed-form model (kernel WeightMix): for the vertices that the set selects (all, a > 0, b > 0, either, both), the weight becomes a + factor * (mix(a, b) - a) clamped to [0, 1], with mix one of b, a + b, a - b, a * b, a / b (a when b is 0), |a - b| and (a + b) / 2; the other vertices keep a; weight lists of different sizes, weights outside [0, 1], a factor outside [0, 1] and NaN are refused with an invalid-argument error.",
-  "corpus": "57 table cases (9 refusals), every mode and set combination, expected values from tools/xo/family_harness/gen_modifiers.py",
+  "corpus": "58 table cases (10 refusals), every mode and set combination, expected values from tools/xo/family_harness/gen_modifiers.py",
   "rest": "the reference modifier's vertex-group names and its missing-group handling, its global influence mask and falloff-curve options, its normalisation switches and its texture-driven mixing",
   "tolerance": {
    "class": "ABS",
@@ -365,7 +365,7 @@
    },
    {
     "id": "c3",
-    "text": "unequal sizes, weights of 1.1 and -0.1 in either list, NaN weights and factors 1.1, -0.1 and NaN are refused with an invalid-argument error"
+    "text": "a longer than b, a shorter than b, weights of 1.1 and -0.1 in either list, NaN weights and factors 1.1, -0.1 and NaN are refused with an invalid-argument error"
    }
   ],
   "split_id": "D8-BLENDER-SPLITB-4213",
@@ -376,7 +376,7 @@
   "op": "Subdivide (smooth)",
   "test": "extra::FamModifiersSubdivision",
   "statement": "Subdivision modifier, closed-form Catmull-Clark model (kernel Subdivide with smooth = true): each level replaces every polygon corner by a quad (old vertex, edge point to the next corner, face point, edge point from the previous corner); new vertices are the old ones, then one face point per face (centroid), then one point per edge in order of first appearance; an edge with two faces gets (a + b + fa + fb) / 4, a boundary edge its midpoint, a vertex with n edges and no boundary edge (F + 2R + (n - 3) P) / n, a vertex on exactly two boundary edges (6P + e1 + e2) / 8, any other vertex stays; counts follow V' = V + E + F, E' = 2E + sum of face sizes, F' = sum of face sizes (a centred cube at level 1 has corner 5/9 of its old position, 26 vertices, 48 edges, 24 faces); levels outside 0..5, an edge with more than two faces, a malformed face and a non-finite vertex are refused with an invalid-argument error.",
-  "corpus": "30 table cases (9 refusals), exact output lists for 19 meshes and counts, area and volume up to level 5, expected values from tools/xo/family_harness/gen_modifiers.py",
+  "corpus": "31 table cases (9 refusals); 20 cases tabulate exact vertex and face lists (levels 0, 1, 2) on 14 distinct meshes, and all 22 non-refusal cases on 14 distinct meshes (levels 0, 1, 2, 3, 5) check counts, area and volume; expected values from tools/xo/family_harness/gen_modifiers.py",
   "rest": "the reference modifier's limit-surface evaluation (this model tabulates levels only), creases and edge-crease weights, UV smoothing options, quality and optimal-display settings, the viewport/render level split and its adaptive and GPU variants",
   "tolerance": {
    "class": "ABS",
@@ -385,7 +385,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "vertex lists and quad lists equal the oracle's exactly in order, for a cube (levels 0, 1, 2), an unequal tetrahedron (1, 2), an octahedron, pentagonal and hexagonal prisms, single quad and triangle, sheets, a bow-tie vertex, a lone unused vertex, an open fan and an empty mesh"
+    "text": "vertex lists and quad lists equal the oracle's exactly in order, for a cube (levels 0, 1, 2), an unequal tetrahedron (1, 2), an octahedron, pentagonal and hexagonal prisms, single quad and triangle, sheets, two quads meeting only at a vertex (a symmetric pair and an unequal pair, whose pinch vertex has four boundary edges and stays), a lone unused vertex, an open fan and an empty mesh"
    },
    {
     "id": "c2",
@@ -404,7 +404,7 @@
   "op": "Subdivide (flat)",
   "test": "extra::FamModifiersMultires",
   "statement": "Multiresolution modifier, closed-form flat-subdivision model (kernel Subdivide with smooth = false): each level replaces every polygon corner by a quad (old vertex, edge midpoint to the next corner, face centroid, edge midpoint from the previous corner) without moving any old vertex, so that the surface does not change (area and volume of a cube stay 24 and 8 at every level) while the counts follow V' = V + E + F, E' = 2E + sum of face sizes, F' = sum of face sizes; levels outside 0..5, an edge with more than two faces, a malformed face and a non-finite vertex are refused with an invalid-argument error.",
-  "corpus": "30 table cases (9 refusals), exact output lists for 19 meshes and counts, area and volume up to level 5, expected values from tools/xo/family_harness/gen_modifiers.py",
+  "corpus": "31 table cases (9 refusals); 20 cases tabulate exact vertex and face lists (levels 0, 1, 2) on 14 distinct meshes, and all 22 non-refusal cases on 14 distinct meshes (levels 0, 1, 2, 3, 5) check counts, area and volume; expected values from tools/xo/family_harness/gen_modifiers.py",
   "rest": "the reference modifier's stored displacement levels, its sculpt, reshape and apply operations, its Catmull-Clark and linear smoothing variants, UV and boundary smoothing options and the level-switching behaviour",
   "tolerance": {
    "class": "ABS",
@@ -413,7 +413,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "vertex lists and quad lists equal the oracle's exactly in order, for a cube (levels 0, 1, 2), an unequal tetrahedron (1, 2), an octahedron, pentagonal and hexagonal prisms, single quad and triangle, sheets, a bow-tie vertex, a lone unused vertex, an open fan and an empty mesh"
+    "text": "vertex lists and quad lists equal the oracle's exactly in order, for a cube (levels 0, 1, 2), an unequal tetrahedron (1, 2), an octahedron, pentagonal and hexagonal prisms, single quad and triangle, sheets, two quads meeting only at a vertex (a symmetric pair and an unequal pair, whose pinch vertex has four boundary edges and stays), a lone unused vertex, an open fan and an empty mesh"
    },
    {
     "id": "c2",
@@ -460,7 +460,7 @@
   "op": "SkinChain",
   "test": "extra::FamModifiersSkin",
   "statement": "Skin modifier, closed-form straight-chain model (kernel SkinChain): a chain of collinear points with a square section of half-side radii[i] at point i becomes a box tube: four corners per point at +-u +-v with u = unit(d x e) for the unit axis e of the smallest component of the chain direction d (ties x before y before z) and v = d x u, four side quads per segment and two end caps, outward oriented, so that equal radii r over length L give volume (2r)^2 L and a taper from half-side r1 to r2 gives the square frustum volume L / 3 (A1 + A2 + sqrt(A1 A2)), A = (2r)^2; fewer than two points, radii of another count or not positive and finite, a first pair of coincident points, a bend or reversal and a deviation above 1e-9 of the segment length are refused with an invalid-argument error.",
-  "corpus": "30 table cases (13 refusals), expected values from tools/xo/family_harness/gen_modifiers.py (frame by the stated rule; counts, area and volume are closed forms)",
+  "corpus": "31 table cases (14 refusals), expected values from tools/xo/family_harness/gen_modifiers.py (frame by the stated rule; counts, area and volume are closed forms)",
   "rest": "the reference modifier's branching skeletons and loose-ends handling, its per-axis radius, smoothing and symmetry options, bent chains (joint frames and mitres), its root marking and its vertex-group and armature creation",
   "tolerance": {
    "class": "ABS",
@@ -477,7 +477,7 @@
    },
    {
     "id": "c3",
-    "text": "one point, radii of another count, radius zero, negative, NaN or infinite, coincident points, a bend, a reversal, a deviation of 2e-9 of a segment length and a NaN point are refused with an invalid-argument error"
+    "text": "one point, fewer or more radii than points, radius zero, negative, NaN or infinite, coincident points, a bend, a reversal, a deviation of 2e-9 of a segment length and a NaN point are refused with an invalid-argument error"
    }
   ],
   "split_id": "D8-BLENDER-SPLITB-4217",
@@ -487,8 +487,8 @@
   "id": "D8-BLENDER-MODIFIER-0060",
   "op": "RemeshBlocks",
   "test": "extra::FamModifiersRemesh",
-  "statement": "Remesh modifier in blocks mode on a closed outward-oriented convex polyhedron, closed-form voxel model (kernel RemeshBlocks): a grid of cubes of side `voxel` aligned to an origin covers the bounding box rounded out to whole cubes; a cube is solid when its centre lies strictly behind every face plane, and the output is the surface of the union of the solid cubes (one outward quad per solid-empty neighbour pair, lattice vertices shared), so that its volume is the solid count times voxel^3 and its area the quad count times voxel^2; a cube of side 2 at voxel 0.5 gives 64 cubes, 96 quads, 98 vertices, 192 edges, area 24, volume 8; a centre exactly on a face plane is not inside; a grid of more than 100000 cubes, a voxel that is not positive and finite, a face of no area, an empty solid and non-finite numbers are refused with an invalid-argument error.",
-  "corpus": "26 table cases (12 refusals) on cube, box, two octahedra, a tetrahedron and large boxes, expected counts from tools/xo/family_harness/gen_modifiers.py (inequalities of each solid, independent of the C++ face-plane test)",
+  "statement": "Remesh modifier in blocks mode on a closed outward-oriented convex polyhedron, closed-form voxel model (kernel RemeshBlocks): a grid of cubes of side `voxel` aligned to an origin covers the bounding box rounded out to whole cubes; a cube is solid when its centre lies strictly behind every face plane, and the output is the surface of the union of the solid cubes (one outward quad per solid-empty neighbour pair, lattice vertices shared), so that its volume is the solid count times voxel^3 and its area the quad count times voxel^2; a cube of side 2 at voxel 0.5 gives 64 cubes, 96 quads, 98 vertices, 192 edges, area 24, volume 8; a centre exactly on a face plane is not inside; a grid of more than 100000 cubes, a grid with an index beyond 1e9 voxels from the origin on either side (worked out in floating point before any conversion to an integer, so a huge box or a far one is refused and never overflows), a voxel that is not positive and finite, a face of no area, an empty solid and non-finite numbers are refused with an invalid-argument error.",
+  "corpus": "34 table cases (18 refusals) on cube, box, two octahedra, a tetrahedron and large boxes, expected counts from tools/xo/family_harness/gen_modifiers.py (inequalities of each solid, independent of the C++ face-plane test)",
   "rest": "the reference modifier's octree-depth, scale, smooth and sharp modes, its voxel-mode hole filling, non-convex and open input, remeshed attribute transfer and its own grid placement",
   "tolerance": {
    "class": "ABS",
@@ -497,11 +497,11 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "vertex, edge, face counts, area and volume of the output equal the oracle's (solid cubes counted from the solid's inequalities) for a cube at voxel 0.5, 1, 0.7 and with shifted origins, a box, two octahedra, a regular tetrahedron and a 1 x 100 x 1000 box of exactly 100000 cubes (counts and area only; the volume of that case is left out because fan-volume rounding exceeds the tolerance)"
+    "text": "vertex, edge, face counts, area and volume of the output equal the oracle's (solid cubes counted from the solid's inequalities) for a cube at voxel 0.5, 1, 0.7 and with shifted origins, a box, two octahedra, a regular tetrahedron and a 1 x 100 x 1000 box of exactly 100000 cubes (counts and area only; the volume of that case is left out because fan-volume rounding exceeds the tolerance); two boxes at grid index exactly +1e9 and -1e9 (counts, area and bounds) are accepted"
    },
    {
     "id": "c2",
-    "text": "cell centres lying exactly on faces are not solid (origin shifted so that centres land on the cube's faces), a voxel larger than the solid gives an empty result, and a grid of 100001 cubes is refused"
+    "text": "cell centres lying exactly on faces are not solid (origin shifted so that centres land on the cube's faces), a voxel larger than the solid gives an empty result, a grid of 100001 cubes is refused, and so are a one-cube box with its upper index at 1e9+1, one with its lower index at -1e9-1, boxes near +-1e12 voxels, a cube of half-side 3e9 and a voxel of 1e-300"
    },
    {
     "id": "c3",

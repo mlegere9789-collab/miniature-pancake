@@ -137,7 +137,8 @@ Soup SkinChain(const std::vector<V3>& pts, const std::vector<double>& radii);
 // Remesh in blocks: a grid of cubes of side `voxel` aligned to `origin`; a cube is solid when its centre lies strictly inside the
 // closed outward-oriented CONVEX polyhedron (strictly behind every face plane), and the result is the surface of the union of the
 // solid cubes (one outward quad per solid-empty cube pair, vertices shared). The grid spans the bounding box of the input rounded out
-// to whole cubes; more than 100000 cubes in it, voxel <= 0 or a face of no area is refused.
+// to whole cubes; more than 100000 cubes in it, a grid index beyond 1e9 voxels from the origin (refused before any integer conversion),
+// voxel <= 0 or a face of no area is refused.
 Soup RemeshBlocks(const Soup& convex_solid, double voxel, V3 origin);
 
 // Normal Edit: the normal of each point becomes unit((1 - mix) * current + mix * dir) where dir is the unit direction from `target`

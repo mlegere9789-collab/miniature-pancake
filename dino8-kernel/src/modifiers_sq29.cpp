@@ -511,7 +511,8 @@ Soup RemeshBlocks(const Soup& solid, double h, V3 origin) {
     pn.push_back(Unit(n));  // refuses a face of no area
     pp.push_back(solid.v.at(f[0]));
   }
-  int lo[3], cnt[3];
+  // The grid extent is worked out in double first and refused before any value is converted to int (a converted out-of-range double is undefined).
+  double lo_d[3], cnt_d[3];
   double count = 1.0;
   for (int a = 0; a < 3; ++a) {
     double mn = Axis(solid.v.front(), a), mx = mn;
@@ -520,11 +521,18 @@ Soup RemeshBlocks(const Soup& solid, double h, V3 origin) {
       mx = std::max(mx, Axis(p, a));
     }
     const double o = Axis(origin, a);
-    lo[a] = static_cast<int>(std::floor((mn - o) / h));
-    cnt[a] = static_cast<int>(std::ceil((mx - o) / h)) - lo[a];
-    count *= cnt[a];
+    lo_d[a] = std::floor((mn - o) / h);
+    const double hi_d = std::ceil((mx - o) / h);
+    Need(std::fabs(lo_d[a]) <= 1e9 && std::fabs(hi_d) <= 1e9, "grid more than 1e9 voxels from the origin");
+    cnt_d[a] = hi_d - lo_d[a];
+    count *= cnt_d[a];
   }
   Need(count <= 100000.0, "more than 100000 cubes in the grid");
+  int lo[3], cnt[3];
+  for (int a = 0; a < 3; ++a) {
+    lo[a] = static_cast<int>(lo_d[a]);
+    cnt[a] = static_cast<int>(cnt_d[a]);
+  }
   std::vector<char> solid_cell(static_cast<std::size_t>(count));
   const auto idx = [&](int i, int j, int k) { return static_cast<std::size_t>((i * cnt[1] + j) * cnt[2] + k); };
   const auto is_solid = [&](int i, int j, int k) { return i >= 0 && j >= 0 && k >= 0 && i < cnt[0] && j < cnt[1] && k < cnt[2] && solid_cell.at(idx(i, j, k)) != 0; };
