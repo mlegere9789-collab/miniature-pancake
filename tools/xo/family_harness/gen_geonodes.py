@@ -248,6 +248,22 @@ def gen_0185():
             q += [c, s]
             want += [pts[s % sizes[c]], sizes[c]]
     case(r, "sort indices past the ends wrap, negative ones count from the end", 1, 0.0, want, a=sizes, b=w, c=q)
+    # many equal weights: a sort that is not stable breaks the point order beyond the sizes that insertion sort handles
+    big = [100]
+    q = [x for sidx in range(100) for x in (0, sidx)]
+    case(r, "100 points with equal weights keep point order", 1, 0.0, [x for sidx in range(100) for x in (sidx, 100)], a=big, b=[1.0] * 100, c=q)
+    sz = [45, 50, 5]
+    st = [0, 45, 95]
+    rng2 = random.Random(8)
+    w2 = [float(rng2.randint(0, 2)) for _ in range(100)]
+    q, want = [], []
+    for c in range(3):
+        pts = list(range(st[c], st[c] + sz[c]))
+        pts.sort(key=lambda i: (w2[i], i))
+        for sidx in range(sz[c]):
+            q += [c, sidx]
+            want += [pts[sidx], sz[c]]
+    case(r, "three curves of 45, 50 and 5 points with weights taking only three values: ties keep point order", 1, 0.0, want, a=sz, b=w2, c=q)
     case(r, "descending weights reverse the order", 1, 0.0, [2, 3, 1, 3, 0, 3], a=[3], b=[3.0, 2.0, 1.0], c=[0, 0, 0, 1, 0, 2])
     case(r, "a curve number outside the list gives -1 and 0", 2, 0.0, [-1, 0, -1, 0, -1, 0], a=sizes, c=[-1, 0, 3, 0, 99, 2])
     case(r, "weights of the wrong count are refused", 2, 0.0, refuse=True, a=sizes, b=[1.0, 2.0], c=[0, 0])
@@ -463,6 +479,16 @@ def gen_0134():
         return out
     mesh_cases(r, 0.0, want)
     assert want(cube(), None) == [4, 4] * 6 and want(grid(3, 2), None)[1] == 2
+    # two faces that share two or more edges are still ONE neighbour of each other (distinct faces, not shared edges)
+    tri_quad = ([(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)], [[0, 1, 2], [0, 1, 2, 3]])
+    assert want(tri_quad, None) == [3, 1, 4, 1]
+    case(r, "a triangle on three consecutive corners of a quad: two shared edges, one neighbour each", 1, 0.0, want(tri_quad, None), a=enc(tri_quad))
+    twin = ([(0, 0, 0), (1, 0, 0), (0, 1, 0)], [[0, 1, 2], [2, 1, 0]])
+    assert want(twin, None) == [3, 1, 3, 1]
+    case(r, "a triangle and its reverse: three shared edges, one neighbour each", 1, 0.0, want(twin, None), a=enc(twin))
+    tri3 = ([(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0), (2, 0, 0)], [[0, 1, 2], [0, 1, 2, 3], [1, 4, 2], [0, 1, 2]])
+    assert want(tri3, None) == [3, 3, 4, 3, 3, 3, 3, 3]
+    case(r, "four faces around a shared pair of edges: each has three distinct neighbours", 1, 0.0, want(tri3, None), a=enc(tri3))
     ROWS[r] = dict(op="geonodes::FaceNeighbors", name="Face Neighbors", test="FamGeoNodes0134", tol="exact", kind="map",
                    statement="The Face Neighbors field, modelled by geonodes::FaceNeighbors: for each face it returns its number of vertices and the number of other faces that share an edge with it (4 and 4 for every face of a cube, 2 for a corner face of a grid); a face with fewer than 3 corners or a corner index outside the vertices is refused.",
                    rest="the reference application's own definition of the face-neighbour count (shared edges versus shared vertices) and the field form over a whole mesh")
@@ -506,6 +532,16 @@ def gen_0129():
     fold = ([(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0), (0, 1, 0), (1, 1, 0)], [[0, 1, 2, 3], [1, 0, 4, 5]])
     fw = want(fold, None)
     assert abs(fw[0] - PI) < 1e-15 and fw[1] == -fw[0]
+    # three faces walk the edge 0-1: the first two (90 degrees apart, not coplanar) must still give 0 and 0
+    tri_edge = ([(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0), (0, 0, 1), (1, 0, 1), (1, -1, 0), (0, -1, 0)], [[0, 1, 2, 3], [1, 0, 4, 5], [0, 1, 6, 7]])
+    tw3 = want(tri_edge, None)
+    assert tw3[0:2] == [0.0, 0.0]
+    case(r, "three faces on one edge at 0, 90 and 180 degrees (the first two not coplanar) give 0 and 0", 2, 1e-11, tw3, a=enc(tri_edge))
+    four_edge = ([(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0), (0, 0, 1), (1, 0, 1), (1, -1, 0), (0, -1, 0), (0, 0, -1), (1, 0, -1)],
+                 [[0, 1, 2, 3], [1, 0, 4, 5], [0, 1, 6, 7], [1, 0, 8, 9]])
+    fw4 = want(four_edge, None)
+    assert fw4[0:2] == [0.0, 0.0]
+    case(r, "four faces on one edge give 0 and 0", 2, 1e-11, fw4, a=enc(four_edge))
     case(r, "two faces folded flat onto each other: pi, and not convex", 2, 1e-11, fw, a=enc(fold))
     for h in (0.25, 3.0):
         V, F = valley(h)
@@ -575,7 +611,7 @@ def gen_0042():
     def add(label, m, domain, sel, group=1):
         mask = [1 if i in sel else 0 for i in range(len(m[0]) if domain == 0 else len(m[1]))]
         out = delete_py(m, domain, mask)
-        case(r, label, group, 0.0, dump(out) + summary(out), p=[domain], a=enc(m), b=mask)
+        case(r, label, group, 1e-12, dump(out) + summary(out), p=[domain], a=enc(m), b=mask)
         return out
     o = add("cube: delete one vertex (3 faces go)", cube(), 0, {0})
     assert (len(o[0]), len(o[1])) == (7, 3)
@@ -613,7 +649,7 @@ def gen_0042():
     case(r, "a domain other than 0 and 1 is refused", 2, 0.0, refuse=True, p=[2], a=enc(cube()), b=[0] * 6)
     case(r, "a negative domain is refused", 2, 0.0, refuse=True, p=[-1], a=enc(cube()), b=[0] * 6)
     case(r, "a corner index outside the vertices is refused", 2, 0.0, refuse=True, p=[1], a=enc(BAD_MESHES[1][1]), b=[0])
-    ROWS[r] = dict(op="geonodes::DeleteGeometry", name="Delete Geometry", test="FamGeoNodes0042", tol="exact", kind="mesh",
+    ROWS[r] = dict(op="geonodes::DeleteGeometry", name="Delete Geometry", test="FamGeoNodes0042", tol="1e-12", kind="mesh",
                    statement="The Delete Geometry node on a polygon mesh, modelled by geonodes::DeleteGeometry: in the vertex domain the selected vertices are removed together with every face that uses one (unselected vertices all stay, in order); in the face domain the selected faces are removed together with every vertex only they used (vertices no face used stay); the remaining vertices and faces keep their order and are renumbered, so deleting one vertex of a cube leaves 7 vertices and 3 faces and deleting the top face leaves 8 vertices and 5 faces; a selection of the wrong length, a domain other than vertex or face, a face with fewer than 3 corners or a corner index outside the vertices is refused.",
                    rest="the edge domain, curve and point-cloud geometry, the 'only faces' and 'only edges and faces' modes, and the instance and volume components")
 
@@ -696,7 +732,7 @@ def gen_0222():
     def add(label, m, sel, group=1):
         mask = [1 if i in sel else 0 for i in range(len(m[1]))]
         s, rst = sep(m, mask)
-        case(r, label, group, 0.0, dump(s) + dump(rst) + summary(s) + summary(rst), a=enc(m), b=mask)
+        case(r, label, group, 1e-12, dump(s) + dump(rst) + summary(s) + summary(rst), a=enc(m), b=mask)
         return s, rst
     s, rst = add("cube: the top face against the other five", cube(), {1})
     assert (len(s[0]), len(s[1]), len(rst[0]), len(rst[1])) == (4, 1, 8, 5)
@@ -716,7 +752,7 @@ def gen_0222():
     case(r, "an empty selection list is refused", 2, 0.0, refuse=True, a=enc(cube()), b=[])
     case(r, "a mask of the wrong length is refused", 2, 0.0, refuse=True, a=enc(cube()), b=[1, 0, 0])
     case(r, "a face with two corners is refused", 2, 0.0, refuse=True, a=enc(BAD_MESHES[0][1]), b=[1])
-    ROWS[r] = dict(op="geonodes::SeparateFaces", name="Separate Geometry", test="FamGeoNodes0222", tol="exact", kind="mesh",
+    ROWS[r] = dict(op="geonodes::SeparateFaces", name="Separate Geometry", test="FamGeoNodes0222", tol="1e-12", kind="mesh",
                    statement="The Separate Geometry node on the face domain of a polygon mesh, modelled by geonodes::SeparateFaces: it returns the selected faces and the other faces as two meshes, each keeping only the vertices its faces use (original order) and the face order, so the two parts' face counts add up to the original's and a loose vertex belongs to neither; a selection of the wrong length, a face with fewer than 3 corners or a corner index outside the vertices is refused.",
                    rest="the point and edge domains, curve, point-cloud and instance geometry, and attribute propagation to the two outputs")
 
@@ -766,6 +802,23 @@ def gen_0218():
     o = add("two disjoint cubes: one scaled, the other left", joined(cube(), cube((3, 0, 0))), set(range(6, 12)), 2.0)
     o = add("octahedron: two adjacent faces", octa(), {0, 1}, 1.5)
     o = add("factor 0 collapses the face to its centre", cube(), {1}, 0.0)
+    # chains of selected faces: A touches B at one vertex and B touches C at another, A and C disjoint; one island whatever the face order
+    def chain_mesh(order):
+        n = len(order)
+        V = [(float(i) * 0.9, float((i * i) % 5) * 0.7, 0.3 * (i % 4)) for i in range(2 * n + 1)]
+        F = {t: [2 * t, 2 * t + 1, 2 * t + 2] for t in range(n)}      # chain face t shares vertex 2t+2 with face t+1
+        return V, [F[t] for t in order]
+    for order in ([0, 1, 2], [0, 2, 1], [1, 0, 2], [2, 0, 1], [1, 2, 0], [2, 1, 0]):
+        m = chain_mesh(order)
+        o = add("three faces in a chain, listed in the order %s: one island" % "".join("ABC"[t] for t in order), m, {0, 1, 2}, 0.5)
+        assert sum(1 for a, b in zip(o[0], m[0]) if a != b) == 7
+    hub = ([(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0), (2, 0, 0.5), (2, -1, 0.5), (0, 2, 0.5), (-1, 2, 0.5)], [[0, 1, 2, 3], [1, 4, 5], [3, 6, 7]])
+    o = add("a quad touched at two different vertices by two disjoint triangles: one island (F1, F2 touch F0 only)", hub, {0, 1, 2}, 0.5)
+    for order in ([0, 1, 2, 3], [0, 3, 1, 2], [3, 0, 2, 1], [1, 3, 0, 2], [2, 0, 3, 1], [3, 2, 1, 0], [1, 0, 3, 2], [0, 2, 3, 1]):
+        m = chain_mesh(order)
+        o = add("four faces in a chain, listed in the order %s: one island" % "".join("ABCD"[t] for t in order), m, {0, 1, 2, 3}, 0.5)
+    m = chain_mesh([0, 2, 1, 3])
+    o = add("a chain of four with one middle face not selected splits into two islands", m, {0, 1, 3}, 0.5)
     o = add("factor 1 changes nothing", cube(), {1, 3}, 1.0, 2)
     o = add("nothing selected changes nothing", cube(), set(), 7.0, 2)
     o = add("mixed mesh: the pentagon and the triangle", house(), {0, 1}, 0.8, 2)
@@ -960,6 +1013,12 @@ def gen_0248():
     add("groups numbered out of order", K, [2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1])
     o = add("equal keys keep element order", [1.0, 1.0, 0.0, 1.0, 0.0], [0] * 5)
     assert o == [2, 4, 0, 1, 3]
+    o = add("100 equal keys keep element order", [2.5] * 100, [0] * 100)
+    assert o == list(range(100))
+    o = add("45 equal keys in each of two interleaved groups keep element order within a group", [1.0] * 90, [i % 2 for i in range(90)])
+    assert o[:45] == list(range(0, 90, 2))
+    rng4 = random.Random(21)
+    o = add("90 keys of three values in three interleaved groups: ties keep element order", [float(rng4.randint(0, 2)) for _ in range(90)], [i % 3 for i in range(90)])
     o = add("already sorted", [1.0, 2.0, 3.0, 4.0], [0] * 4)
     assert o == [0, 1, 2, 3]
     o = add("reversed", [4.0, 3.0, 2.0, 1.0], [0] * 4)

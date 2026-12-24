@@ -22,7 +22,8 @@ V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x
 double Len(V3 a) { return std::sqrt(Dot(a, a)); }
 V3 Unit(V3 a) {
   const double l = Len(a);
-  return l > 0.0 ? a * (1.0 / l) : V3{};
+  // divided, not multiplied by a reciprocal, so a and -a give exactly opposite vectors even where the compiler fuses a multiply with the add that follows
+  return l > 0.0 ? V3{a.x / l, a.y / l, a.z / l} : V3{};
 }
 
 void CheckMesh(const Mesh& m) {
@@ -400,7 +401,7 @@ Mesh ScaleFaceIslands(const Mesh& m, const std::vector<char>& mask, double facto
       if (o == -1) {
         o = label;
       } else {
-        parent.at(static_cast<std::size_t>(find(o))) = find(label);
+        parent.at(static_cast<std::size_t>(find(o))) = label;  // the new label is a root until the face is done
       }
     }
   }
