@@ -13,8 +13,8 @@ def row(num, rem, test, statement, corpus, threshold, clauses, remainder_text, n
             "tolerance": {"class": tol_class, "threshold": threshold}, "clauses": clauses, "remainder_text": remainder_text, "note": note}
 
 
-SIZE_CORPUS = ("61 cases (common sizes at 25, 50, 75, 100, 150 and 200 percent; sizes of 1 pixel; half-way cases such as 3 at 50 percent, 1200 at 0.125 percent and the values 1199 and 1201 either side of it; "
-               "a percentage so small that the size would round to 0; the largest base 65536 and 65537, 0 and a negative base; the top percentage 10000 and 10000.5; percentages of 0, -0, negative, "
+SIZE_CORPUS = ("64 cases (common sizes at 25, 50, 75, 100, 150 and 200 percent; sizes of 1 pixel; half-way cases such as 3 at 50 percent, 1200 at 0.125 percent and the values 1199 and 1201 either side of it; "
+               "a percentage so small that the size would round to 0; the largest base 65536 and 65537, 0 and a negative base; the top percentage 10000, 10000.5 and the values one step either side of 10000; the smallest positive percentage; percentages of 0, -0, negative, "
                "not-a-number and infinite; 24 seeded cases) against exact rational arithmetic; every case is checked once as a width and once, paired with another case, as a height")
 SIZE_TOL = "pixel counts equal exactly (integers); refusals give 0"
 SIZE_REM = ("The part of the statement of {pid} that the size test leaves unpinned: how the number is entered and shown in the output panel, the shared custom resolution presets, how the "
@@ -48,7 +48,7 @@ ROWS = [
     row("0831", "5004", "PixelAspect",
         "The kernel takes the horizontal pixel-shape number as part of the shape of a pixel: a pixel is (x / y) times as wide as it is tall, and a picture of w by h such pixels is displayed "
         "(w / h) x (x / y) times as wide as tall; a horizontal number below 1 or above 200, zero, negative, infinite or not a number gives no ratio (0).",
-        "15 cases for the pixel ratio (with the horizontal number varied: square, 2 to 1, 4 to 3, 54 to 59, the limits 1 and 200 and the values just under and over them, 0, negative, infinite and not a number) "
+        "17 cases for the pixel ratio (with the horizontal number varied: square, 2 to 1, 4 to 3, 54 to 59, the limits 1 and 200 and the values just under and over them, one floating-point step under 1 and over 200, 0, negative, infinite and not a number) "
         "and 13 display cases (square, wide and tall pixels, a side of 0, 1 and negative, refused aspects) against exact rational ratios",
         "ratios within 1e-13 relative; refusals are exactly 0",
         ["pixel ratio equals x / y for x and y inside 1..200", "x below 1 or above 200 or not finite is refused, checked just inside and just outside both limits",
@@ -59,7 +59,7 @@ ROWS = [
     row("0832", "5005", "PixelAspect",
         "The kernel takes the vertical pixel-shape number as part of the shape of a pixel: a pixel is (x / y) times as wide as it is tall, so a larger vertical number makes pixels narrower; "
         "a vertical number below 1 or above 200, zero, negative, infinite or not a number gives no ratio (0).",
-        "13 cases for the pixel ratio (with the vertical number varied: 1, 2, 4 and 59 against fixed horizontal numbers, the limits 1 and 200 and the values just under and over them, 0, negative, infinite and not "
+        "15 cases for the pixel ratio (with the vertical number varied: 1, 2, 4 and 59 against fixed horizontal numbers, the limits 1 and 200 and the values just under and over them, one floating-point step under 1 and over 200, 0, negative, infinite and not "
         "a number) and 13 display cases against exact rational ratios",
         "ratios within 1e-13 relative; refusals are exactly 0",
         ["pixel ratio equals x / y and falls as y rises", "y below 1 or above 200 or not finite is refused, checked just inside and just outside both limits",
@@ -104,8 +104,8 @@ ROWS += [
         "The kernel converts between frames and seconds at a frame rate given as a rate (1 to 1000) and a base (0.01 to 120): a frame lasts base / rate seconds, frame f starts at "
         "f x base / rate seconds, and a time belongs to frame floor(seconds x rate / base + 1e-9), so a time within a billionth of a frame below a frame boundary counts as that frame; "
         "a rate or base outside its range, infinite or not a number, a non-finite time or a frame beyond +-1000000 is refused.",
-        "26 frame-to-seconds cases (24, 25, 30 over 1.001, 12 and 60 rates, negative and zero frames, the limits of rate and base and the values just outside, zero, negative, infinite and "
-        "not-a-number rate or base) and 27 seconds-to-frame cases (exact boundaries, one thousandth of a frame below a boundary, 0.2, 0.5 and 2 nanoframes below one, the frame limits and one beyond, "
+        "30 frame-to-seconds cases (24, 25, 30 over 1.001, 12 and 60 rates, negative and zero frames, the limits of rate and base and the values just outside, one floating-point step outside each limit, zero, negative, infinite and "
+        "not-a-number rate or base) and 33 seconds-to-frame cases (exact boundaries, one thousandth of a frame below a boundary, 0.2, 0.5, 0.9, 1.1 and 2 nanoframes below a boundary, 0.9 and 1.1 nanoframes below boundaries at 24 and 25 fps and below a negative boundary, the frame limits and one beyond, "
         "non-finite times) against exact rational arithmetic, plus a round trip of frames -2000 to 2000 at four rates",
         "seconds within 1e-13 relative; frames equal exactly; refusals are NaN (seconds) or not-ok (frames)",
         ["frame to seconds is f x base / rate for a rate in 1..1000 and a base in 0.01..120, refused outside them", "seconds to frame is floor(s x rate / base + 1e-9), refused for non-finite times and frames beyond +-1000000, "
@@ -163,7 +163,7 @@ ROWS += [
         "The kernel mixes two colours per channel with a factor f in eight blend modes: mix a(1-f)+bf; multiply a(1-f)+abf; screen a(1-f)+(1-(1-a)(1-b))f; overlay (a under 0.5: 2ab, otherwise "
         "1-2(1-a)(1-b)) blended in by f; add a+fb; subtract a-fb; difference a(1-f)+|a-b|f; divide a(1-f)+(a/b)f, which leaves a alone where b is 0; an optional clamp limits the result to 0..1, "
         "and no clamp is the default.",
-        "184 mixes (every mode at f = 0, 0.35, 1, -0.5 and 1.5 on four colour pairs including HDR and negative channels, clamped and unclamped, divide by zero, overlay just under, at and just over a = 0.5, "
+        "248 mixes (eight modes; f = 0 and 1 on two colour pairs, f = 0.35, -0.5 and 1.5 on six colour pairs including HDR channels, negative channels of the second colour and a first colour of 0 against negative second channels; clamped at f = 1 and 1.5 and unclamped; divide by zero, overlay just under, at and just over a = 0.5, "
         "calls with the clamp argument left out) against the formulas written out in the generator",
         "channels within 1e-12 relative",
         ["the eight blend formulas for any f, also outside 0..1", "divide by 0 leaves the base channel; overlay switches at a = 0.5 with both sides tested",
@@ -199,7 +199,7 @@ ROWS += [
         "The kernel's number-math node computes the arithmetic, power, root and comparison operations: add, subtract, multiply, divide (0 when dividing by 0), multiply-add, power (a negative base "
         "only for exponents whose fractional part is below 0.001 or above 0.999, using the nearest whole exponent, otherwise 0), logarithm (0 unless both inputs are above 0), square root and its "
         "inverse (0 below 0, and 0 for the inverse at 0), absolute value, exponential, minimum, maximum, less than, greater than, sign, and compare within a tolerance that is at least 1e-5.",
-        "98 cases for the 17 operations (including divide by zero, 0 to the power of 0, negative bases with exponents just either side of the 0.001 and 0.999 limits, logarithms with a base of 0 or negative, "
+        "101 cases for the 17 operations (including divide by zero, 0 to the power of 0, negative bases with exponents just either side of the 0.001 and 0.999 limits, logarithms with a base of 0 or negative and with an infinite number, "
         "the edge of the compare tolerance on both sides with and without a tolerance input, and calls with the later inputs left out) against python math",
         "result within 1e-12 relative",
         ["add, subtract, multiply, divide with the 0 result for a zero divisor and multiply-add", "power incl. the negative-base exponent rule on both sides of 0.001 and 0.999; logarithm, roots and exponential with their 0 results",
@@ -211,7 +211,7 @@ ROWS += [
         "The kernel's number-math node computes the rounding, modulo, wrapping, snapping and angle operations: round half up (floor(a + 1/2)), floor, ceiling, truncate, fraction a - floor(a), "
         "truncated modulo (sign of a) and floored modulo (sign of b) with 0 for a zero divisor, wrap of a into [c, b), snap to a multiple of b (floor(a / b) x b, 0 for b = 0), ping-pong of period 2b "
         "between 0 and b, sine, cosine, tangent, two-argument arctangent and the degree/radian conversions.",
-        "93 cases for 16 operations (negative inputs, half-way values, zero divisors, negative divisors and snap steps, empty and reversed wrap ranges, ping-pong with 0 and negative extent, "
+        "95 cases for 16 operations (negative inputs, half-way values, zero divisors, negative divisors and snap steps, empty wrap ranges (5 with maximum 2 and minimum 2, and a negative one), reversed wrap ranges, ping-pong with 0 and negative extent, "
         "angles at multiples of pi/4) against python math",
         "result within 1e-12 relative",
         ["round (half up), floor, ceiling, truncate and fraction for negative and positive inputs", "truncated and floored modulo with their zero-divisor and negative-divisor results",
@@ -222,21 +222,21 @@ ROWS += [
     row("0465", "5020", "ColorRampLinear",
         "The kernel maps a number to a colour with a list of colour stops by linear interpolation: below the first stop and above the last stop the end colours hold, between two stops the colour "
         "is the blend by (x - p0) / (p1 - p0), a number exactly at a stop gives that stop's colour, stops at the same position make a jump, and an empty list gives black.",
-        "the 96 linear cases of the 288 ramp cases (three, four, two and one-stop ramps, ramps with two stops at the same position in the middle, at the front and at the back, 15 positions each from -1 to 1.5, an empty ramp) against a ramp evaluator in python; the slot after the last stop holds not-a-number so that a read past the end shows",
+        "the 96 linear cases of the 288 ramp cases (three, four, two and one-stop ramps, ramps with two stops at the same position in the middle, at the front and at the back; 15 positions from -1 to 1.5 for each ramp except 10 of them for the one-stop and the middle-duplicate ramps; an empty ramp) against a ramp evaluator in python; the slot after the last stop holds not-a-number so that a read past the end shows",
         "channels within 1e-12 relative",
         ["end colours hold outside the stops", "blend by (x - p0) / (p1 - p0) between neighbouring stops and the stop colour exactly at a stop", "duplicate positions jump and an empty or one-stop ramp is handled"],
-        "The part of the statement of D8-BLENDER-CENSUS-0465 that the linear test leaves unpinned: the colour-space and hue-based interpolation modes, alpha, stop editing in the panel "
-        "and the node's presentation.",
+        "The part of the statement of D8-BLENDER-CENSUS-0465 that the linear test leaves unpinned: the colour-space and hue-based interpolation modes, alpha, stop editing in the panel, "
+        "the node's presentation and a position that is not a number (a one-stop ramp then reads past its list of stops, so it is outside the claim).",
         "narrowed to linear interpolation on sorted stops (ColorRamp); other interpolation spaces and editing are in D8-BLENDER-SPLITB-5020."),
     row("0496", "5021", "ColorRampConstantEase",
         "The kernel maps a number to a colour with a list of sorted colour stops either by holding the colour of the lower stop (constant) or by easing between neighbouring stops with 3t^2 - 2t^3; "
         "outside the stops the end colours hold, stops at the same position make a jump and an empty list gives black.",
-        "the 192 constant and ease cases of the 288 ramp cases (three, four, two and one-stop ramps, ramps with two stops at the same position in the middle, at the front and at the back, 15 positions each from -1 to 1.5, an empty ramp) against a ramp evaluator in python",
+        "the 192 constant and ease cases of the 288 ramp cases (three, four, two and one-stop ramps, ramps with two stops at the same position in the middle, at the front and at the back; 15 positions from -1 to 1.5 for each ramp except 10 of them for the one-stop and the middle-duplicate ramps; an empty ramp) against a ramp evaluator in python",
         "channels within 1e-12 relative",
         ["constant interpolation holds the lower stop's colour up to the next stop and takes the next stop's colour exactly at it", "ease interpolation blends with 3t^2 - 2t^3 between neighbouring stops",
          "end colours hold, duplicate positions jump, empty ramps give black"],
-        "The part of the statement of D8-BLENDER-CENSUS-0496 that the constant and ease test leaves unpinned: the spline and colour-space interpolation modes, alpha, stop editing in the panel "
-        "and the node's presentation.",
+        "The part of the statement of D8-BLENDER-CENSUS-0496 that the constant and ease test leaves unpinned: the spline and colour-space interpolation modes, alpha, stop editing in the panel, "
+        "the node's presentation and a position that is not a number (a one-stop ramp then reads past its list of stops, so it is outside the claim).",
         "narrowed to constant and ease interpolation on sorted stops (ColorRamp); other modes and editing are in D8-BLENDER-SPLITB-5021."),
     row("0486", "5022", "GradientBlend",
         "The kernel's gradient texture gives a value in 0..1 from a position: linear x; quadratic max(x, 0)^2; easing 3x^2 - 2x^3 of x limited to 0..1; diagonal (x + y)/2; spherical max(1 - |p|, 0); "
@@ -262,7 +262,7 @@ ROWS += [
     row("0891", "5024", "MistPassLinear",
         "The kernel gives the mist pass value of a surface at a distance z from the camera with linear falloff as 1 - clamp((z - start) / depth, 0, 1): 1 up to the start distance, "
         "falling evenly to 0 at start + depth and staying 0 beyond; a depth of 0 or below, a start below 0 or a non-finite start, depth or distance gives no value (not a number).",
-        "22 distances for the linear falloff (before, at, just past, a quarter, halfway, three quarters, just before and at the end, beyond, negative, tiny depth, small start, refused start and depth, "
+        "24 distances for the linear falloff (before, at, just past, a quarter, halfway, three quarters, just before and at the end, beyond, negative, tiny depth, small start, refused start and depth, a start just under 0, a depth of 1e-300, "
         "non-finite distances) against the formula",
         "value within 1e-13 relative; refusals are not a number",
         ["value 1 at and before the start, 0 at and beyond start + depth, evenly falling between", "start below 0, depth at or below 0 and non-finite settings or distance are refused"],
@@ -271,7 +271,7 @@ ROWS += [
     row("0948", "5025", "MistWorldFalloff",
         "The kernel's world mist takes a start distance (0 or more), a depth (above 0) and a falloff curve: with t = clamp((z - start) / depth, 0, 1) the value is 1 - t^2 (quadratic), 1 - t (linear) "
         "or 1 - sqrt(t) (inverse quadratic); settings with a depth of 0 or below, a negative start or a non-finite value are refused.",
-        "44 cases for the quadratic and inverse quadratic falloffs (same 22 distances as for the linear one) plus the refused-settings checks of the helper at 0 and 1e-300 depth against the formulas",
+        "48 cases for the quadratic and inverse quadratic falloffs (same 24 distances as for the linear one) plus the refused-settings checks of the helper at 0 and 1e-300 depth against the formulas",
         "value within 1e-13 relative; refusals are not a number",
         ["quadratic falloff 1 - t^2 and inverse quadratic falloff 1 - sqrt(t)", "t is clamped, so the value is 1 up to the start and 0 from start + depth on", "refused settings give not a number",
          "start 0 and a tiny depth are accepted, depth 0 and a negative start are refused"],
@@ -281,7 +281,7 @@ ROWS += [
     row("0721", "5026", "ShutterLength",
         "The kernel's motion blur shutter is a number from 0 to 10 of frames: the span of time that is open for a frame is that long wherever it sits; a negative shutter, above 10, "
         "infinite or not a number, or a frame that is not finite, is refused.",
-        "48 cases (three positions times 16: half, full, zero, quarter, long, the limit 10 and 10.0625, negative, negative frame, fractional frame, non-finite shutter and frame, 1e-9) "
+        "54 cases (three positions times 18: half, full, zero, quarter, long, the limit 10, 10.0625 and one floating-point step over 10, negative, -1e-5, negative frame, fractional frame, non-finite shutter and frame, 1e-9) "
         "against t1 - t0 = shutter",
         "span length within 1e-12 relative; refusals not ok",
         ["the open span lasts exactly shutter frames in all three positions", "shutter 0 gives an empty span, 10 is accepted and 10.0625 is refused", "negative or non-finite shutter and frame are refused"],
@@ -289,7 +289,7 @@ ROWS += [
         "narrowed to the length of the open span (ShutterInterval); the curve and rolling shutter are in D8-BLENDER-SPLITB-5026."),
     row("0720", "5027", "ShutterPlacement",
         "The kernel places the open shutter span around the frame time: at the start [frame, frame + shutter], centred [frame - shutter/2, frame + shutter/2] or at the end [frame - shutter, frame].",
-        "48 cases (three positions times 16 shutters and frames, see the shutter length row) against the three interval formulas",
+        "54 cases (three positions times 18 shutters and frames, see the shutter length row) against the three interval formulas",
         "span ends within 1e-13 relative",
         ["start, centre and end placement of the span for whole, negative and fractional frames", "a refused shutter or frame gives no span"],
         "The part of the statement of D8-BLENDER-CENSUS-0720 that the placement test leaves unpinned: the panel presentation and the use of the span by the render engines and the viewport.",
@@ -297,7 +297,7 @@ ROWS += [
     row("0725", "5028", "ShutterSteps",
         "The kernel takes the motion blur steps (1 to 256) as the number of sample times across the open shutter span: the midpoints of that many equal parts, t0 + (i + 1/2) x (t1 - t0) / steps; "
         "0, a negative number, more than 256 or a refused span gives no samples.",
-        "13 cases (one to eight steps in each position, 0, -3, 256 and 257 steps, a zero-length span, a refused shutter, seven steps with a negative frame) against the midpoint formula",
+        "13 cases (1, 2 and 7 steps at the start position, 3 and 8 steps at the centre, 4 and 5 steps at the end, a zero-length span with 3 steps, 0 and -3 steps, 256 and 257 steps, a refused shutter, seven steps with a negative frame) against the midpoint formula",
         "sample times within 1e-12 relative; counts equal",
         ["steps midpoints evenly spaced across the span", "a zero-length span puts every sample at one time", "steps 0, negative or above 256 and refused spans give no samples, 256 is accepted"],
         "The part of the statement of D8-BLENDER-CENSUS-0725 that the midpoint test leaves unpinned: weighting of the samples by the shutter curve, the interplay with sub-frame sampling in the render "

@@ -1,7 +1,7 @@
 // CENSUS4: census rows of the Blender render-anim factory rewritten into measurable clauses (D8-BLENDER-CENSUS-*).
 // Kernel code under test: render_census4.h (ScaledSize, ValidAspect, PixelAspectRatio, DisplayAspect, ValidFrameRange, FrameCount, FrameList, ValidFrameRate, FrameSeconds, FrameAtSeconds,
 // DisplayGamma, MapValue, ValidMist, MistValue, ShutterInterval, ShutterSamples, ClampSample, ClampedLight) and render_math.h (Clamp, Lerp, Exposure, RgbToBw, InvertColor, Gamma, RgbToHsv, HsvToRgb,
-// HueSaturationValue, MixChannel, MixColors, MapRange, MathNode, ColorRamp, GradientTexture).
+// HueSaturationValue, MixChannel, MixColors, MapRange, MathNode, Dot, Length, ColorRamp, GradientTexture).
 // Oracle: data/fam_blender_census4_data.h from tools/xo/family_harness/gen_blender_census4.py (exact rationals, python math and colorsys, closed forms written in the generator), computed outside the C++.
 #include <algorithm>
 #include <array>

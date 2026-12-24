@@ -82,7 +82,8 @@ for lab, b, p in [
         ("one pixel base", 1, 100.0), ("one pixel at half rounds up", 1, 50.0), ("one pixel at 49 percent clamps to one", 1, 49.0),
         ("three at half rounds half up", 3, 50.0), ("five at half rounds half up", 5, 50.0), ("three just under half", 3, 49.9375), ("three just over half", 3, 50.0625),
         ("1200 at 0.125 percent is 1.5", 1200, 0.125), ("1199 at 0.125 percent is just under 1.5", 1199, 0.125), ("1201 at 0.125 percent is just over 1.5", 1201, 0.125),
-        ("tiny percent clamps to one pixel", 1920, 0.01), ("tiny percent on 65536", 65536, 0.0001),
+        ("tiny percent clamps to one pixel", 1920, 0.01), ("tiny percent on 65536", 65536, 0.0001), ("smallest positive percent clamps to one pixel", 1920, 5e-324),
+        ("one step over the top percent", 1920, math.nextafter(10000.0, INF)), ("one step under the top percent", 1920, math.nextafter(10000.0, 0.0)),
         ("widest base", 65536, 100.0), ("one over the widest base", 65537, 100.0), ("base zero", 0, 100.0), ("negative base", -1920, 100.0),
         ("top percent", 1920, 10000.0), ("top percent on one pixel", 1, 10000.0), ("just over the top percent", 1920, 10000.5), ("over the top percent", 1920, 20000.0),
         ("zero percent", 1920, 0.0), ("negative percent", 1920, -50.0), ("negative zero percent", 1920, -0.0),
@@ -116,12 +117,14 @@ def pixel_ratio(ax, ay):
 ASPX = []
 for lab, ax, ay in [("square", 1.0, 1.0), ("wide pixel 2 to 1", 2.0, 1.0), ("anamorphic 4 to 3", 4.0, 3.0), ("x at the lower limit", 1.0, 5.0), ("x just under the lower limit", 0.9990234375, 5.0),
                     ("x at the upper limit", 200.0, 7.0), ("x just over the upper limit", 200.0625, 7.0), ("x zero", 0.0, 1.0), ("x negative", -2.0, 1.0),
+                    ("x one step over the upper limit", math.nextafter(200.0, INF), 7.0), ("x one step under the lower limit", math.nextafter(1.0, 0.0), 5.0),
                     ("x not a number", NAN, 1.0), ("x infinite", INF, 1.0), ("x half", 0.5, 1.0), ("x 54 to 59", 54.0, 59.0), ("x 10 to 11", 10.0, 11.0), ("x 8 to 9 with 3 on y", 8.0, 3.0)]:
     ASPX.append((lab, ax, ay, pixel_ratio(ax, ay)))
 table("AspectCase", "kAspectX", ASPX, "const char* label; double ax; double ay; double want;")
 ASPY = []
 for lab, ax, ay in [("y one", 3.0, 1.0), ("y two halves the ratio", 3.0, 2.0), ("y at the upper limit", 3.0, 200.0), ("y just over the upper limit", 3.0, 200.0625), ("y at the lower limit", 3.0, 1.0),
-                    ("y just under the lower limit", 3.0, 0.9990234375), ("y zero", 3.0, 0.0), ("y negative", 3.0, -1.0), ("y not a number", 3.0, NAN), ("y infinite", 3.0, INF),
+                    ("y just under the lower limit", 3.0, 0.9990234375), ("y zero", 3.0, 0.0), ("y negative", 3.0, -1.0), ("y one step over the upper limit", 3.0, math.nextafter(200.0, INF)), ("y one step under the lower limit", 3.0, math.nextafter(1.0, 0.0)),
+                    ("y not a number", 3.0, NAN), ("y infinite", 3.0, INF),
                     ("y 59 with x 54", 54.0, 59.0), ("y 11 with x 10", 10.0, 11.0), ("y 4 with x 5", 5.0, 4.0)]:
     ASPY.append((lab, ax, ay, pixel_ratio(ax, ay)))
 table("AspectCase", "kAspectY", ASPY, "const char* label; double ax; double ay; double want;")
@@ -182,6 +185,8 @@ for lab, fr, fps, base in [("24 fps frame 24", 24, 24.0, 1.0), ("24 fps frame 0"
                            ("ntsc frame 30", 30, 30.0, 1.001), ("ntsc frame 1001", 1001, 30.0, 1.001), ("24 over 1.001 frame 240", 240, 24.0, 1.001), ("slow base 2", 10, 24.0, 2.0),
                            ("fps at the lower limit", 3, 1.0, 1.0), ("fps just under the lower limit", 3, 0.9990234375, 1.0), ("fps at the upper limit", 500, 1000.0, 1.0), ("fps just over the upper limit", 500, 1000.0625, 1.0),
                            ("base at the lower limit", 100, 25.0, 0.01), ("base just under the lower limit", 100, 25.0, 0.0099), ("base at the upper limit", 100, 25.0, 120.0), ("base just over the upper limit", 100, 25.0, 120.0625),
+                           ("fps one step over the upper limit", 500, math.nextafter(1000.0, INF), 1.0), ("fps one step under the lower limit", 3, math.nextafter(1.0, 0.0), 1.0),
+                           ("base one step over the upper limit", 100, 25.0, math.nextafter(120.0, INF)), ("base one step under the lower limit", 100, 25.0, math.nextafter(0.01, 0.0)),
                            ("fps zero", 5, 0.0, 1.0), ("base zero", 5, 24.0, 0.0), ("fps negative", 5, -24.0, 1.0), ("base negative", 5, 24.0, -1.0), ("fps not a number", 5, NAN, 1.0),
                            ("base not a number", 5, 24.0, NAN), ("fps infinite", 5, INF, 1.0), ("base infinite", 5, 24.0, INF), ("60 fps frame 90", 90, 60.0, 1.0), ("12 fps frame 7", 7, 12.0, 1.0)]:
     if valid_rate(fps, base):
@@ -213,6 +218,12 @@ at_case("one hundredth into frame 24", 1.01, 24.0, 1.0)
 at_case("just under frame 24 by a microsecond fraction", 1.0 - 0.5e-9 / 24.0, 24.0, 1.0)
 at_case("just under frame 24 by a fifth of a nanoframe", 1.0 - 0.2e-9 / 24.0, 24.0, 1.0)
 at_case("under frame 24 by two nanoframes", 1.0 - 2.0e-9 / 24.0, 24.0, 1.0)
+at_case("under frame 24 by 0.9 nanoframe", 1.0 - 0.9e-9 / 24.0, 24.0, 1.0)
+at_case("under frame 24 by 1.1 nanoframes", 1.0 - 1.1e-9 / 24.0, 24.0, 1.0)
+at_case("under frame 100 at 25 fps by 0.9 nanoframe", 4.0 - 0.9e-9 / 25.0, 25.0, 1.0)
+at_case("under frame 100 at 25 fps by 1.1 nanoframes", 4.0 - 1.1e-9 / 25.0, 25.0, 1.0)
+at_case("under frame minus 24 by 0.9 nanoframe", -1.0 - 0.9e-9 / 24.0, 24.0, 1.0)
+at_case("under frame minus 24 by 1.1 nanoframes", -1.0 - 1.1e-9 / 24.0, 24.0, 1.0)
 at_case("under frame 24 by a thousandth of a frame", 1.0 - 0.001 / 24.0, 24.0, 1.0)
 at_case("zero seconds", 0.0, 24.0, 1.0)
 at_case("negative half frame", -0.5 / 24.0, 24.0, 1.0)
@@ -305,7 +316,8 @@ def mixch(mode, fac, a, b):
 
 MIX = []
 rng = random.Random(4002)
-base_pairs = [((0.2, 0.5, 0.9), (0.6, 0.3, 0.1)), ((0.0, 1.0, 0.5), (1.0, 0.0, 0.5)), ((0.25, 0.75, 0.5), (0.5, 0.5, 0.0)), ((1.5, -0.25, 0.4), (0.5, 2.0, 0.8))]
+base_pairs = [((0.2, 0.5, 0.9), (0.6, 0.3, 0.1)), ((0.0, 1.0, 0.5), (1.0, 0.0, 0.5)), ((0.25, 0.75, 0.5), (0.5, 0.5, 0.0)), ((1.5, -0.25, 0.4), (0.5, 2.0, 0.8)),
+              ((0.4, -0.3, 0.7), (-0.5, -2.0, -0.25)), ((0.0, 0.6, -0.8), (-1.0, -0.5, -0.4))]  # the last two pairs have negative b channels (and a = 0 against b < 0)
 for mode in ["Mix", "Multiply", "Screen", "Overlay", "Add", "Subtract", "Difference", "Divide"]:
     for fac in (0.0, 1.0, 0.35, -0.5, 1.5):
         for (a, b) in base_pairs[:2] if fac in (0.0, 1.0) else base_pairs:
@@ -486,7 +498,8 @@ MATH_A = {  # ops of the first group of rows (arithmetic, powers, roots, compari
     "Power": [(0.0, -2.5, 0.0), (0.5, 1.5, 0.0), (2.0, 10.0, 0.0), (9.0, 0.5, 0.0), (0.0, 0.0, 0.0), (0.0, 3.0, 0.0), (2.5, -2.0, 0.0), (-2.0, 3.0, 0.0), (-2.0, 2.0, 0.0), (-8.0, 1.0 / 3.0, 0.0), (-2.0, 0.5, 0.0),
               (-2.0, 3.0009, 0.0), (-2.0, 3.0011, 0.0), (-2.0, 2.9991, 0.0), (-2.0, 2.9989, 0.0), (-2.0, 0.001, 0.0), (-2.0, 0.999, 0.0), (-2.0, -3.0, 0.0), (-2.0, 3.0009765625, 0.0),
               (-2.0, 2.9990234375, 0.0), (-3.0, 0.0, 0.0), (-2.0, 1.0009, 0.0), (-2.0, 1.9991, 0.0), (-2.0, 1.4, 0.0), (-2.0, 4.0005, 0.0)],
-    "Logarithm": [(8.0, 2.0, 0.0), (100.0, 10.0, 0.0), (0.5, 2.0, 0.0), (0.0, 2.0, 0.0), (-4.0, 2.0, 0.0), (8.0, 0.0, 0.0), (8.0, -2.0, 0.0), (1e-9, 10.0, 0.0), (2.0, 8.0, 0.0)],
+    "Logarithm": [(8.0, 2.0, 0.0), (100.0, 10.0, 0.0), (0.5, 2.0, 0.0), (0.0, 2.0, 0.0), (-4.0, 2.0, 0.0), (8.0, 0.0, 0.0), (8.0, -2.0, 0.0), (1e-9, 10.0, 0.0), (2.0, 8.0, 0.0),
+                  (INF, 0.0, 0.0), (INF, -1.0, 0.0), (INF, 2.0, 0.0)],
     "SquareRoot": [(9.0, 0.0, 0.0), (0.0, 0.0, 0.0), (-4.0, 0.0, 0.0), (2.0, 0.0, 0.0), (1e-12, 0.0, 0.0)], "InverseSquareRoot": [(4.0, 0.0, 0.0), (0.25, 0.0, 0.0), (0.0, 0.0, 0.0), (-4.0, 0.0, 0.0), (1e-6, 0.0, 0.0)],
     "Absolute": [(-3.5, 0.0, 0.0), (3.5, 0.0, 0.0), (0.0, 0.0, 0.0)], "Exponent": [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (-2.0, 0.0, 0.0), (10.5, 0.0, 0.0)],
     "Minimum": [(2.0, 3.0, 0.0), (3.0, 2.0, 0.0), (-1.0, -1.0, 0.0)], "Maximum": [(2.0, 3.0, 0.0), (3.0, 2.0, 0.0), (-1.0, -1.0, 0.0)],
@@ -501,7 +514,7 @@ MATH_B = {
     "Truncate": [(2.7, 0.0, 0.0), (-2.7, 0.0, 0.0), (0.5, 0.0, 0.0), (-0.5, 0.0, 0.0)], "Fraction": [(2.75, 0.0, 0.0), (-2.75, 0.0, 0.0), (3.0, 0.0, 0.0), (-0.25, 0.0, 0.0)],
     "Modulo": [(7.0, 3.0, 0.0), (-7.0, 3.0, 0.0), (7.0, -3.0, 0.0), (7.5, 2.0, 0.0), (7.0, 0.0, 0.0), (-6.0, 3.0, 0.0)],
     "FlooredModulo": [(7.0, 3.0, 0.0), (-7.0, 3.0, 0.0), (7.0, -3.0, 0.0), (-7.0, -3.0, 0.0), (7.0, 0.0, 0.0), (-6.0, 3.0, 0.0), (7.5, 2.0, 0.0)],
-    "Wrap": [(5.5, 4.0, 1.0), (5.5, 4.0, 0.0), (0.5, 4.0, 1.0), (-1.0, 4.0, 1.0), (4.0, 4.0, 1.0), (1.0, 4.0, 1.0), (2.0, 2.0, 2.0), (7.0, 1.0, -1.0), (3.0, 10.0, 4.0), (-3.0, 3.0, -3.0), (-3.25, 3.0, -3.0), (3.0, -1.0, 2.0)],
+    "Wrap": [(5.5, 4.0, 1.0), (5.5, 4.0, 0.0), (0.5, 4.0, 1.0), (-1.0, 4.0, 1.0), (4.0, 4.0, 1.0), (1.0, 4.0, 1.0), (2.0, 2.0, 2.0), (7.0, 1.0, -1.0), (3.0, 10.0, 4.0), (-3.0, 3.0, -3.0), (-3.25, 3.0, -3.0), (3.0, -1.0, 2.0), (5.0, 2.0, 2.0), (-4.0, -3.0, -3.0)],
     "Snap": [(7.3, 2.0, 0.0), (-7.3, 2.0, 0.0), (8.0, 2.0, 0.0), (7.3, 0.0, 0.0), (0.9, 0.25, 0.0), (7.3, -2.0, 0.0)],
     "PingPong": [(0.0, 2.0, 0.0), (1.0, 2.0, 0.0), (2.0, 2.0, 0.0), (3.0, 2.0, 0.0), (4.0, 2.0, 0.0), (5.0, 2.0, 0.0), (-1.0, 2.0, 0.0), (0.5, 0.0, 0.0), (7.5, 3.0, 0.0), (-4.5, 3.0, 0.0), (2.5, -2.0, 0.0)],
     "Sine": [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (math.pi / 2, 0.0, 0.0), (-2.0, 0.0, 0.0)], "Cosine": [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (math.pi, 0.0, 0.0), (-2.0, 0.0, 0.0)],
@@ -623,7 +636,7 @@ MI = []
 for fall in FALL:
     for lab, z, st, dp in [("before the start", 2.0, 5.0, 10.0), ("at the start", 5.0, 5.0, 10.0), ("just past the start", 5.001, 5.0, 10.0), ("a quarter in", 7.5, 5.0, 10.0), ("halfway", 10.0, 5.0, 10.0),
                            ("three quarters", 12.5, 5.0, 10.0), ("just before the end", 14.999, 5.0, 10.0), ("at the end", 15.0, 5.0, 10.0), ("past the end", 40.0, 5.0, 10.0), ("negative depth distance", -3.0, 0.0, 4.0),
-                           ("start zero", 1.0, 0.0, 4.0), ("depth tiny", 0.5, 0.0, 1e-6), ("depth refused zero", 1.0, 0.0, 0.0), ("depth refused negative", 1.0, 0.0, -5.0), ("start refused negative", 1.0, -1.0, 5.0),
+                           ("start zero", 1.0, 0.0, 4.0), ("depth tiny", 0.5, 0.0, 1e-6), ("depth refused zero", 1.0, 0.0, 0.0), ("depth refused negative", 1.0, 0.0, -5.0), ("start refused negative", 1.0, -1.0, 5.0), ("start refused just under zero", 1.0, -1e-9, 5.0), ("depth tiny positive", 1.0, 0.0, 1e-300),
                            ("start refused not a number", 1.0, NAN, 5.0), ("depth refused infinite", 1.0, 1.0, INF), ("start refused infinite", 1.0, INF, 5.0), ("distance not a number", NAN, 1.0, 5.0),
                            ("distance infinite", INF, 1.0, 5.0), ("distance negative infinite", -INF, 1.0, 5.0), ("small start", 0.25, 0.1, 0.4)]:
         v = mist(z, st, dp, fall)
@@ -643,7 +656,7 @@ def shutter(frame, sh, pos):
 SH = []
 for pos in POS:
     for lab, fr, sh in [("half shutter", 10.0, 0.5), ("full shutter", 10.0, 1.0), ("zero shutter", 10.0, 0.0), ("quarter shutter", 3.0, 0.25), ("long shutter", 100.0, 4.0), ("shutter at the limit", 7.0, 10.0),
-                        ("shutter just over the limit", 7.0, 10.0625), ("negative shutter", 7.0, -0.25), ("negative frame", -5.0, 0.5), ("fractional frame", 12.25, 0.75), ("shutter not a number", 7.0, NAN),
+                        ("shutter just over the limit", 7.0, 10.0625), ("shutter one step over the limit", 7.0, math.nextafter(10.0, INF)), ("negative shutter", 7.0, -0.25), ("tiny negative shutter", 7.0, -1e-5), ("negative frame", -5.0, 0.5), ("fractional frame", 12.25, 0.75), ("shutter not a number", 7.0, NAN),
                         ("shutter infinite", 7.0, INF), ("frame not a number", NAN, 0.5), ("frame infinite", INF, 0.5), ("tiny shutter", 7.0, 1e-9), ("shutter 1.5", 0.0, 1.5)]:
         sp = shutter(fr, sh, pos)
         SH.append(("%s %s" % (pos, lab), POS.index(pos), fr, sh, sp is not None, 0.0 if sp is None else sp[0], 0.0 if sp is None else sp[1]))
