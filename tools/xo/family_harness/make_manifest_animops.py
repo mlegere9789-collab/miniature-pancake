@@ -58,7 +58,7 @@ shutil.copyfile(a.gate, os.path.join(ROOT, rel))
 valid = g["mutants_tried"] - g.get("compile_failed", 0)
 rate = g["killed"] / float(g["killed"] + g["survived"])
 first, last = min(int(v["lines"].split("-")[0]) for v in funcs.values()), max(int(v["lines"].split("-")[1]) for v in funcs.values())
-scope = "exhaustive: every mutant of %s lines %d-%d (all %d top-level functions: the operations and the helpers they rely on: validation, handle recomputation, Bezier and easing evaluation, extrapolation, pose matrices); %d valid mutants, seed %s" % (SRC, first, last, len(funcs), valid, g.get("seed", "?"))
+scope = "exhaustive: every mutant of %s lines %d-%d (all %d top-level functions: the operations and the helpers they rely on: validation, handle recomputation, Bezier and easing evaluation, extrapolation, pose matrices, and the one-line functions Pi, BisectSteps and MaxSampleSpan that hold the constants pi, 64 and 4096); %d valid mutants, seed %s" % (SRC, first, last, len(funcs), valid, g.get("seed", "?"))
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
             "scope_note": "These 30 credits cover closed-form animation data operations in the kernel's own animation operations model (F-curve evaluation and key editing, pose-bone clear and rest-pose operations, bone-name flipping, channel moves and deletes) pinned by Python-oracle tables; none claims equality with the reference application's result (that is in the open remainder rows D8-BLENDER-SPLITB-5501 to 5530).",
             "claim_map": {"source": SRC, "functions": claim_functions, "test_file": "dino8-kernel/tests/extra/fam_animops_tests.cpp", "gate": rel, "gate_range": "%d-%d" % (first, last)},
