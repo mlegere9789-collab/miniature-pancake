@@ -152,7 +152,7 @@ def add_chan(label, keys, extra_times=()):
     CHAN.append((label, [(k[0], k[1], k[2]) for k in fk], queries, tangents))
 
 
-add_chan("empty channel", [])
+add_chan("empty channel", [], [-2, 0, 1.5])
 add_chan("one key", [(2, 3.5, 2)], [0, 2, 5])
 add_chan("two keys, constant", [(0, 1, 0), (4, 5, 0)])
 add_chan("two keys, linear", [(0, 1, 1), (4, 5, 1)])

@@ -29,7 +29,7 @@ struct CenterCase { const char* label; std::vector<P3> pts; P3 median; P3 bounds
 struct AlignCase { const char* label; std::vector<std::array<double, 2>> items; int side; int target; int active; double cursor; bool ok; std::vector<double> want; };
 
 static const std::vector<ChanCase> kChan = {
-  {"empty channel", {}, {}, {}},
+  {"empty channel", {}, {{-2.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {1.5, 0.0, 0.0}}, {}},
   {"one key", {{2.0, 3.5, 2}}, {{0.0, 3.5, 0.0}, {1.0, 3.5, 0.0}, {1.875, 3.5, 0.0}, {2.0, 3.5, 0.0}, {2.125, 3.5, 0.0}, {3.0, 3.5, 0.0}, {5.0, 3.5, 0.0}}, {0.0}},
   {"two keys, constant", {{0.0, 1.0, 0}, {4.0, 5.0, 0}}, {{-1.0, 1.0, 0.0}, {-0.125, 1.0, 0.0}, {0.0, 1.0, 0.0}, {1.0, 1.0, 0.0}, {2.0, 1.0, 0.0}, {3.0, 1.0, 0.0}, {4.0, 5.0, 0.0}, {4.125, 5.0, 0.0}, {5.0, 5.0, 0.0}}, {1.0, 1.0}},
   {"two keys, linear", {{0.0, 1.0, 1}, {4.0, 5.0, 1}}, {{-1.0, 1.0, 0.0}, {-0.125, 1.0, 0.0}, {0.0, 1.0, 1.0}, {1.0, 2.0, 1.0}, {2.0, 3.0, 1.0}, {3.0, 4.0, 1.0}, {4.0, 5.0, 1.0}, {4.125, 5.0, 0.0}, {5.0, 5.0, 0.0}}, {1.0, 1.0}},

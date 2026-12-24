@@ -48,12 +48,11 @@ void Report(const char* group, const std::string& label, bool ok, const std::str
 }
 os::Channel MakeChannel(const ChanCase& c) {
   os::Channel ch;
-  for (const auto& k : c.keys) {
-    os::Keyframe key;
-    key.time = k[0];
-    key.value = k[1];
-    key.interp = static_cast<os::KeyInterp>(static_cast<int>(k[2]));
-    ch.keys.push_back(key);
+  ch.keys = std::vector<os::Keyframe>(c.keys.size());  // exact size, so that a read past the last key is visible to a sanitizer run
+  for (std::size_t i = 0; i < c.keys.size(); ++i) {
+    ch.keys[i].time = c.keys[i][0];
+    ch.keys[i].value = c.keys[i][1];
+    ch.keys[i].interp = static_cast<os::KeyInterp>(static_cast<int>(c.keys[i][2]));
   }
   return ch;
 }
