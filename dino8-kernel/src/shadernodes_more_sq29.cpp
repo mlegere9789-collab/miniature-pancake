@@ -23,8 +23,9 @@ V3 ToLocal(const Mat4& m, V3 p) {
   const double det = a * co0 + b * co1 + c * co2;
   if (det == 0.0) throw std::invalid_argument("the matrix is singular");
   const V3 q = {p.x - m[3], p.y - m[7], p.z - m[11]};
-  const double inv[9] = {co0, c * h - b * i, b * f - c * e, co1, a * i - c * g, c * d - a * f, co2, b * g - a * h, a * e - b * d};
-  return {(inv[0] * q.x + inv[1] * q.y + inv[2] * q.z) / det, (inv[3] * q.x + inv[4] * q.y + inv[5] * q.z) / det, (inv[6] * q.x + inv[7] * q.y + inv[8] * q.z) / det};
+  // the adjugate (cofactor transpose) of the 3x3 part, row by row, divided by the determinant
+  const double i01 = c * h - b * i, i02 = b * f - c * e, i11 = a * i - c * g, i12 = c * d - a * f, i21 = b * g - a * h, i22 = a * e - b * d;
+  return {(co0 * q.x + i01 * q.y + i02 * q.z) / det, (co1 * q.x + i11 * q.y + i12 * q.z) / det, (co2 * q.x + i21 * q.y + i22 * q.z) / det};
 }
 
 void CheckCurve(const CurveXY& c) {
