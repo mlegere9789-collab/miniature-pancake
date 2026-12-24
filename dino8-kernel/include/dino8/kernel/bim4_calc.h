@@ -313,8 +313,11 @@ struct NumberingRule {
   int start = 1, step = 1, digits = 1;
 };
 inline std::string FormatNumber(const NumberingRule& r, int n) {
-  char b[32];
-  std::snprintf(b, sizeof b, "%0*d", r.digits, n);
+  const char* fmt = "%0*d";
+  const int len = std::snprintf(nullptr, 0, fmt, r.digits, n);  // the width is not limited: measure first, then write
+  std::string b(static_cast<size_t>(len) + 1, '\0');
+  std::snprintf(&b[0], b.size(), fmt, r.digits, n);
+  b.resize(static_cast<size_t>(len));
   return r.prefix + b + r.suffix;
 }
 inline std::vector<std::string> NumberRooms(size_t count, const NumberingRule& r, const std::set<std::string>& in_use) {
@@ -322,7 +325,8 @@ inline std::vector<std::string> NumberRooms(size_t count, const NumberingRule& r
   int n = r.start;
   while (out.size() < count) {
     const std::string s = FormatNumber(r, n);
-    n += r.step > 0 ? r.step : 1;
+    const int advance = r.step > 0 ? r.step : 1;  // a step of zero or below advances by one
+    n += advance;
     if (in_use.count(s)) continue;
     out.push_back(s);
   }
