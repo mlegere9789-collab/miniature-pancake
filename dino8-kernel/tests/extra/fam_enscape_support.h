@@ -134,7 +134,8 @@ inline os::IesProfile ProfileOf(const Case& c) {
 }
 inline Vec Run0606(const Case& c) {
   const os::IesProfile p = ProfileOf(c);
-  Vec out{os::IesOpeningArea(p)};
+  const os::OpeningMetres m = os::IesOpeningMetres(p);
+  Vec out{m.width, m.length, m.height, os::IesOpeningArea(p)};
   for (std::size_t i = 0; i + 1 < c.d.size(); i += 2) out.push_back(os::IesOpeningLuminance(p, c.d[i], c.d[i + 1]));
   return out;
 }
@@ -270,10 +271,21 @@ inline Vec Run2601(const Case& c) {
 // ---- file tags (row 2603) ------------------------------------------------------------------------------------------------------------------
 inline Vec Run2603(const Case& c) {
   std::vector<std::uint8_t> bytes;
+  const std::size_t pad = c.p.size() > 3 ? static_cast<std::size_t>(c.p[3]) : 0;
+  bytes.reserve(c.a.size() + pad + c.b.size());
   for (double v : c.a) bytes.push_back(static_cast<std::uint8_t>(v));
+  bytes.resize(bytes.size() + pad, 0);
+  for (double v : c.b) bytes.push_back(static_cast<std::uint8_t>(v));
   const bool useDefault = c.p.at(1) == -12345.0;
   const bool ok = c.p.at(0) == 0.0 ? os::ExrTagSrgbChromaticities(bytes)
                                    : (useDefault ? os::TgaTagGamma(bytes) : os::TgaTagGamma(bytes, static_cast<int>(c.p.at(1)), static_cast<int>(c.p.at(2))));
+  if (c.group == 5) {
+    // large files: the flag, the size and the sum of (index + 1) x byte over all bytes
+    double weighted = 0.0;
+    for (std::size_t i = 0; i < bytes.size(); ++i)
+      if (bytes[i] != 0) weighted += static_cast<double>(i + 1) * bytes[i];
+    return {ok ? 1.0 : 0.0, static_cast<double>(bytes.size()), weighted};
+  }
   Vec out{ok ? 1.0 : 0.0};
   for (std::uint8_t b : bytes) out.push_back(b);
   return out;

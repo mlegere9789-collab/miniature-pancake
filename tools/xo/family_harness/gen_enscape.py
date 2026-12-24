@@ -147,7 +147,7 @@ def gen_decal():
     buf = [v for p_ in pts for v in px(*p_)]
     buf8 = list(buf)
     run_decal(row, "grid of 8 pixels on the wall, 2x2 image", 1, WALL, IMG2, surf(8), buf)
-    pts2 = [(1.0, 0.25, 0.5), (-1.0, -0.25, -0.5), (1.0000001, 0.0, 0.2), (-0.5, 0.0, 0.2), (0.0, 0.0, 0.5000001), (0.0, 0.2500001, 0.0), (0.5, 0.1, 0.2), (0.0, -0.2500001, 0.0), (-1.5, 0.1, 0.2), (0.5, 0.0, -0.2)]
+    pts2 = [(1.0, 0.25, 0.5), (-1.0, -0.25, -0.5), (1.0000001, 0.0, 0.2), (-0.5, 0.0, 0.2), (0.0, 0.0, 0.5000001), (-0.5, 0.2500001, 0.2), (0.5, 0.1, 0.2), (-0.5, -0.2500001, 0.2), (-1.5, 0.1, 0.2), (0.5, 0.0, -0.2)]
     buf = [v for p_ in pts2 for v in px(*p_)]
     run_decal(row, "box edges are inside, a hair beyond is outside", 1, WALL, IMG2, surf(10), buf)
     rot = [0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 1.0, 2.0, 1.0]  # a wall seen along +x: right = +y, up = +z, size 1 x 2
@@ -163,12 +163,21 @@ def gen_decal():
     buf = [v for p_ in pts[:4] for v in px(*p_)]
     run_decal(row, "buffer shorter than the image: input unchanged", 2, WALL, IMG2, surf(8), buf)
     run_decal(row, "empty buffer and image", 2, WALL, [0, 0], [], [])
-    bad = list(WALL)
-    bad[12] = 0.0
-    run_decal(row, "box of width 0 draws nothing", 2, bad, IMG2, surf(2), [v for p_ in pts[:2] for v in px(*p_)])
-    bad = list(WALL)
-    bad[14] = NAN
-    run_decal(row, "box of depth NaN draws nothing", 2, bad, IMG2, surf(2), [v for p_ in pts[:2] for v in px(*p_)])
+    OP = [2, 2, 1, 0, 0, 1.0, 0, 1, 0, 1.0, 0, 0, 1, 1.0, 1, 1, 0, 1.0]  # four opaque texels
+    on_axis = {12: (0.0, 0.1, 0.2), 13: (-0.5, 0.1, 0.0), 14: (-0.5, 0.0, 0.2)}
+    for idx, nm in ((12, "width"), (13, "height"), (14, "depth")):
+        for val, vn in ((0.0, "0"), (-1.0, "negative"), (NAN, "NaN"), (INF, "infinite")):
+            bad = list(WALL)
+            bad[idx] = val
+            run_decal(row, "box %s %s draws nothing" % (nm, vn), 2, bad, OP, surf(2), px(*on_axis[idx]) + px(-0.5, 0.1, 0.2))
+    inside_ok = px(-0.5, 0.1, 0.2)
+    run_decal(row, "the same pixel inside a sound box is drawn", 1, WALL, OP, surf(1), inside_ok)
+    for k, nm in ((0, "x"), (1, "y"), (2, "z")):
+        for val, vn in ((NAN, "NaN"), (INF, "infinite"), (-INF, "minus infinity")):
+            p3 = [-0.5, 0.1, 0.2]
+            p3[k] = val
+            run_decal(row, "position %s %s draws nothing (wall frame)" % (nm, vn), 2, WALL, OP, surf(1), px(*p3))
+            run_decal(row, "position %s %s draws nothing (turned frame)" % (nm, vn), 2, rot, OP, surf(1), px(*[(0.3 if i == 0 else 0.25) if i != k else val for i in range(3)]))
     two = [v for p_ in pts[:2] for v in px(*p_)]
     run_decal(row, "image with a wrong texel count draws nothing", 2, WALL, [2, 2, 1, 0, 0, 1.0], surf(2), two)
     run_decal(row, "an alpha plane one entry short draws nothing", 2, WALL, IMG2, surf(2), two, adrop=1)
@@ -252,6 +261,9 @@ def gen_size():
     case(row, "a tall image, width given in centimetres", 1, typed_size(100, 400, 25.0, 0.0, 1), p=[100, 400, 25.0, 0.0, 1])
     for lab, tw, th in (("width NaN", NAN, 2.0), ("width infinite", INF, 2.0), ("height negative", 2.0, -3.0), ("both zero", 0.0, 0.0), ("width negative, height NaN", -1.0, NAN)):
         case(row, "not given: " + lab, 2, typed_size(200, 100, tw, th, 5), p=[200, 100, tw, th, 5])
+    case(row, "a width of 0.5 is given (below 1)", 1, typed_size(200, 100, 0.5, 0.0, 2), p=[200, 100, 0.5, 0.0, 2])
+    case(row, "a height of 0.25 is given (below 1)", 1, typed_size(200, 100, 0.0, 0.25, 2), p=[200, 100, 0.0, 0.25, 2])
+    case(row, "a tiny width 1e-9 is given", 1, typed_size(200, 100, 1e-9, 0.0, 2), p=[200, 100, 1e-9, 0.0, 2])
     case(row, "image width 0 gives a 0 x 0 decal", 2, typed_size(0, 100, 1.0, 1.0, 5), p=[0, 100, 1.0, 1.0, 5])
     case(row, "image height 0 gives a 0 x 0 decal", 2, typed_size(100, 0, 1.0, 1.0, 5), p=[100, 0, 1.0, 1.0, 5])
     case(row, "image 1 x 1 pixel is square", 2, typed_size(1, 1, 2.0, 0.0, 2), p=[1, 1, 2.0, 0.0, 2])
@@ -350,7 +362,8 @@ def gen_opening():
     qs = [(0.0, 0.0), (30.0, 45.0), (45.0, 100.0), (60.0, 270.0), (75.0, 400.0), (89.9, 10.0), (90.0, 10.0), (100.0, 10.0), (15.0, -80.0), (59.9, 359.0), (0.0, 123.0)]
     def run(label, group, ok, units, w, l, hgt, qlist, t=tab):
         area = opening_area(ok, units, w, l, hgt)
-        want = [area]
+        om = opening_metres(ok, units, w, l, hgt) or (NAN, NAN, NAN)
+        want = [om[0], om[1], om[2], area]
         for v, h in qlist:
             if not (area > 0) or not math.isfinite(v) or not math.isfinite(h):
                 want.append(NAN)
@@ -503,13 +516,26 @@ def march(fog, wall, sun, E, o, d, length, steps, dens=1.0):
     return sS * hg(g, dot(sun, d)) * E * s
 
 
-WALLS = [0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0.5]  # point, normal (0,1,0), slit centre, slit axis (1,0,0), half width
+SUNA = unit((0.3, 0.8, 0.5))
+WALLA = [1.0, 0.5, 2.0, 0.0, 1.0, 0.0, 0.3, 0.5, 0.7, 1.0, 0.0, 0.0, 0.5]  # point, normal (0,1,0), slit centre, slit axis (1,0,0), half width
+WALLB = [0.0, 0.5, 0.0, 0.0, 1.0, 0.0, 0.25, 0.5, 0.0, 1.0, 0.0, 0.0, 0.5]  # for the vertical sun: exact binary numbers
+
+
+def lit_origin_x(t_mid, oy, d, wall=WALLA, sun=SUNA):
+    """ox such that the sample at ray parameter t_mid lies exactly on the edge-free centre of the lit strip behind the wall."""
+    y = oy + t_mid * d[1]
+    ts = (wall[4] * 0 + wall[7] - y) / sun[1]
+    hit_x_wanted = wall[6]
+    x = hit_x_wanted - sun[0] * ts
+    return round(x - t_mid * d[0], 3)
 
 
 def gen_shaft():
     row = "D8-ENSCAPE-SPLITB-0620"
-    sun = unit((0.3, 0.8, 0.5))
-    base = dict(fog=(0.02, 0.025, 0.6), wall=WALLS, sun=sun, E=80000.0, o=(-5.9, -3.0, 0.0), d=unit((1.0, 0.05, 0.0)), length=10.0)
+    d0 = unit((1.0, 0.05, 0.0))
+    ox = lit_origin_x(5.0, -3.0, d0)
+    ox_short = lit_origin_x(0.25, -3.0, d0)
+    base = dict(fog=(0.02, 0.025, 0.6), wall=WALLA, sun=SUNA, E=80000.0, o=(ox, -3.0, 0.0), d=d0, length=10.0)
     def run(label, group, steps, tol=None, **kw):
         a = dict(base)
         a.update(kw)
@@ -517,23 +543,41 @@ def gen_shaft():
         want = [march(a["fog"], a["wall"], a["sun"], a["E"], a["o"], a["d"], a["length"], steps, dens)]
         p = list(a["fog"]) + list(a["wall"]) + list(a["sun"]) + [a["E"]] + list(a["o"]) + list(a["d"]) + [a["length"], steps, dens]
         case(row, label, group, want, p=p, tol=tol)
+        return want[0]
     for st in (1, 2, 3, 7, 16, 50, 333):
         run("march with %d steps" % st, 1, st)
     run("dense fog", 1, 40, fog=(0.2, 0.25, 0.0))
     run("density 2", 1, 40, dens=2.0)
     run("density 0.4", 1, 40, dens=0.4)
+    run("density 3e-3 (below 1)", 1, 40, dens=3e-3)
     run("strongly forward scattering g = 0.9", 1, 40, fog=(0.02, 0.025, 0.9))
     run("backward scattering g = -0.7", 1, 40, fog=(0.02, 0.025, -0.7))
     run("sun brighter: radiance is proportional", 1, 40, E=160000.0)
+    run("a sun of 0.5 lux (below 1)", 1, 40, E=0.5)
+    run("a fog of scattering 0.3 and extinction 0.4", 1, 40, fog=(0.3, 0.4, 0.0))
+    run("a thin fog of scattering 5e-4", 1, 40, fog=(5e-4, 6e-4, 0.0))
     run("camera ray in the lit half space in front of the wall", 1, 40, o=(-2.0, 2.0, 0.0), d=unit((1.0, -0.1, 0.0)), length=6.0)
-    run("a narrower slit", 1, 60, wall=WALLS[:12] + [0.1])
-    run("a ray that misses the beam is dark", 1, 40, o=(6.0, -3.0, 0.0), d=unit((1.0, 0.0, 0.0)), length=5.0, wall=WALLS[:12] + [0.01])
+    run("a narrower slit", 1, 60, wall=WALLA[:12] + [0.1])
+    run("a ray that misses the beam is dark", 1, 40, o=(30.0, -3.0, 0.0), d=unit((1.0, 0.0, 0.0)), length=5.0, wall=WALLA[:12] + [0.01])
     run("a sun parallel to the wall is not blocked", 1, 20, sun=(1.0, 0.0, 0.0))
-    run("steps 0 gives 0", 2, 0)
-    run("one step is enough when its midpoint is lit", 1, 1)
+    run("a short ray of 0.5 m inside the beam", 1, 10, o=(ox_short, -3.0, 0.0), length=0.5)
+    run("a ray of 0.9 m inside the beam", 1, 10, o=(ox_short, -3.0, 0.0), length=0.9)
+    # a sample exactly on the wall plane (its distance to the sun side is 0) and one 0.25 m behind it, with the slit far away
+    for lab, oy in (("a sample exactly on the wall plane", -2.0), ("a sample 0.25 m behind the wall", -2.25)):
+        run(lab, 1, 5, o=(2.0, oy, 0.0), d=(0.0, 1.0, 0.0), length=5.0)
+    # a vertical sun and exact binary numbers: a sample exactly at the edge of the slit is lit
+    run("a sample exactly at the edge of the slit is lit", 1, 4, wall=WALLB, sun=(0.0, 1.0, 0.0), o=(0.5, -1.0, 0.0), d=(1.0, 0.0, 0.0), length=2.0, E=1000.0)
+    run("the same ray moved a hair outside the slit edge", 1, 4, wall=WALLB, sun=(0.0, 1.0, 0.0), o=(0.5000001, -1.0, 0.0), d=(1.0, 0.0, 0.0), length=2.0, E=1000.0)
+    run("the same ray moved a hair inside", 1, 4, wall=WALLB, sun=(0.0, 1.0, 0.0), o=(0.4999999, -1.0, 0.0), d=(1.0, 0.0, 0.0), length=2.0, E=1000.0)
+    # the guards: every refusal on a geometry whose result would not be 0
+    assert run("steps 0 gives 0", 2, 0) == 0.0
     run("steps negative gives 0", 2, -4)
-    run("length 0 gives 0", 2, 40, length=0.0)
-    run("negative length gives 0", 2, 40, length=-10.0)
+    short = dict(o=(ox_short, -3.0, 0.0))
+    nz = run("the same short-ray geometry with 20 steps is not 0", 1, 20, o=(ox_short, -3.0, 0.0), length=0.5)
+    assert nz > 0
+    for lab, kw in (("length 0", dict(length=0.0)), ("negative length", dict(length=-0.5)), ("negative length 5", dict(length=-5.0))):
+        kw = dict(kw, o=(ox_short, -3.0, 0.0))
+        run(lab + " gives 0", 2, 40, **kw)
     run("no scattering gives 0", 2, 40, fog=(0.0, 0.025, 0.0))
     run("negative scattering gives 0", 2, 40, fog=(-0.02, 0.025, 0.0))
     run("no extinction gives 0", 2, 40, fog=(0.02, 0.0, 0.0))
@@ -546,11 +590,10 @@ def gen_shaft():
     run("density infinite gives 0", 2, 40, dens=INF)
     lit1 = march(base["fog"], base["wall"], base["sun"], base["E"], base["o"], base["d"], base["length"], 1)
     assert lit1 > 0
-    # convergence to the closed form: the lit set is a union of intervals; a very fine march of the same model is the reference
-    for st, lab in ((4000, "4000"), (1500, "1500")):
+    for st in (4000, 1500):
         ref = march(base["fog"], base["wall"], base["sun"], base["E"], base["o"], base["d"], base["length"], 300000)
         p = list(base["fog"]) + list(base["wall"]) + list(base["sun"]) + [base["E"]] + list(base["o"]) + list(base["d"]) + [base["length"], st, 1.0]
-        case(row, "%s steps are within half a percent of a 300000-step reference" % lab, 3, [ref], p=p, tol=5e-3 * ref)
+        case(row, "%d steps are within half a percent of a 300000-step reference" % st, 3, [ref], p=p, tol=5e-3 * ref)
 
 
 # ================================================================================================================ 1804 frame metering
@@ -1041,6 +1084,17 @@ STD_ATTRS = [exr_attr("channels", "chlist", b"R\0" + struct.pack("<iBBBBii", 2, 
              exr_attr("screenWindowWidth", "float", struct.pack("<f", 1.0))]
 
 
+def big(row):
+    body_ = tga_file(footer=False)
+    P = 1 << 24
+    gen_tags_big(row, 1, body_, P, b"", label="a TGA of over 16 MiB without footer: the new footer points past 2^24")
+    gen_tags_big(row, 1, body_, P, struct.pack("<II", 0, 0) + b"TRUEVISION-XFILE.\0", label="a TGA of over 16 MiB with a footer and no area: the area goes in front of it")
+    gen_tags_big(row, 1, body_, P, ext_area() + struct.pack("<II", len(body_) + P, 0) + b"TRUEVISION-XFILE.\0", label="a TGA of over 16 MiB whose extension area lies past 2^24 is updated in place")
+    attrs_ = STD_ATTRS[:2]
+    head_ = b"v/1\x01\x02\0\0\0" + b"".join(attrs_) + b"big\0blob\0" + struct.pack("<I", P + 84)
+    gen_tags_big(row, 0, head_, P + 84, b"".join(STD_ATTRS[2:]) + b"\0" + b"\x01\x02\x03\x04", label="an EXR with an attribute of over 16 MiB is walked correctly")
+
+
 def exr_tag_expect(data):
     """From the file layout alone: returns (ok, bytes)."""
     if len(data) < 9 or data[0:4] != b"v/1\x01" or data[4] != 2 or (data[5] & 0x10):
@@ -1119,8 +1173,28 @@ def tga_expect(d, num, den):
     return True, d + bytes(area) + struct.pack("<II", len(d), 0) + sig
 
 
+def summary(ok, data):
+    import re as _re
+    w = 0
+    for m in _re.finditer(rb"[^\x00]+", data):
+        o = m.start()
+        for k, b_ in enumerate(m.group(0)):
+            w += (o + k + 1) * b_
+    return [1.0 if ok else 0.0, float(len(data)), float(w)]
+
+
+def gen_tags_big(row, kind, prefix, pad, suffix, num=22, den=10, label=""):
+    data = prefix + b"\0" * pad + suffix
+    if kind == 0:
+        ok, out = exr_tag_expect(data)
+    else:
+        ok, out = tga_expect(data, num, den)
+    case(row, label, 5, summary(ok, out), tol=0.0, p=[float(kind), num, den, float(pad)], a=list(prefix), b=list(suffix))
+
+
 def gen_tags():
     row = "D8-ENSCAPE-SPLITB-2603"
+    gen_tags_big.row = row
     def exr_case(label, group, data):
         ok, out = exr_tag_expect(data)
         case(row, label, group, [1.0 if ok else 0.0] + list(out), tol=0.0, p=[0.0, 22, 10], a=list(data))
@@ -1162,6 +1236,13 @@ def gen_tags():
     for fl in (0x10, 0x11, 0x1E, 0xFF):
         exr_case("flags %#04x (multi-part bit) are refused" % fl, 2, exr_file(STD_ATTRS, flags=fl))
     exr_case("byte 6 and 7 of the version field are not looked at", 1, exr_file(STD_ATTRS)[:6] + b"\xff\xff" + exr_file(STD_ATTRS)[8:])
+    good = exr_file(STD_ATTRS)
+    for i, nm in enumerate(("first", "second", "third", "fourth", "fifth (version)")):
+        bad = bytearray(good)
+        bad[i] ^= 0x40
+        exr_case("a wrong %s byte of the magic number and version is refused" % nm, 2, bytes(bad))
+    exr_case("an attribute with a one-character name and type is skipped correctly", 1, exr_file(STD_ATTRS[:2] + [exr_attr("a", "t", b"\1\2\3\4")] + STD_ATTRS[2:]))
+    exr_case("an attribute with an empty type name is skipped correctly", 1, exr_file(STD_ATTRS[:2] + [exr_attr("e", "", b"\1\2\3\4")] + STD_ATTRS[2:]))
     exr_case("a short buffer is refused", 2, b"v/1\x01\x02\0\0\0")
     exr_case("an empty buffer is refused", 2, b"")
     exr_case("the header ends exactly at the end of the buffer", 2, exr_file(STD_ATTRS, tail=b""))
@@ -1206,6 +1287,7 @@ def gen_tags():
     tga_case("image type 8 is refused", 4, tga_file(imgtype=8, footer=False))
     f2 = tga_file(extdata=ex)
     tga_case("an extension area that does not fit before the footer is refused", 4, f2[:-26 - 300] + f2[-26:])
+    big(row)
     tga_case("exactly 18 bytes and no footer gets one", 3, body[:18])
     tga_case("a header and an empty footer (44 bytes) gets an area", 3, body[:18] + struct.pack("<II", 0, 0) + b"TRUEVISION-XFILE.\0")
     tga_case("43 bytes ending like a footer have no footer", 3, body[:25] + b"TRUEVISION-XFILE.\0")
@@ -1387,7 +1469,7 @@ def describe_rows():
         "planes and depth values within 1e-12 relative of the oracle")
     row("D8-ENSCAPE-SPLITB-2603", "ExrAndTgaTags", "ExrTagSrgbChromaticities and TgaTagGamma (outscape_sq29.h)",
         "Exported EXR and TGA files carry a colour tag by their file layout: an OpenEXR (version 2, not multi-part) header gets the attribute named chromaticities of type chromaticities with the 32 bytes of eight little-endian floats 0.64, 0.33, 0.30, 0.60, 0.15, 0.06 (red, green, blue) and 0.3127, 0.3290 (white), replaced in place when the attribute exists (only with that type and size) and otherwise added after the last attribute just before the header's terminating zero; a TGA file (image type 1, 2, 3, 9, 10 or 11) gets the gamma field of the version 2 extension area (two 16-bit numbers at offset 478 of the 495-byte area, 22 and 10 by default), set in place when the footer points at an area, inserted as a new area in front of the footer when the footer has none, and with a new area and footer appended when there is no footer; everything else stays byte for byte and refused files (bad magic or version, multi-part, cut-off header, wrong attribute type or size, other image types, area of another size or beyond the footer, a denominator below 1 or numbers above 65535) are left unchanged.",
-        [("c1", "EXR: insertion, replacement in the middle and at the end, already tagged, tiled and long-name files"), ("c2", "EXR refusals: multi-part, magic, versions, unterminated header, attribute past the end, wrong type or size, short and empty buffers"), ("c3", "TGA: no footer, footer without area, footer with a developer offset, update in place, other gamma numbers and the allowed image types"), ("c4", "TGA refusals: image types 0, 4 and 12, bad numerators and denominators, short buffers, an area of another size or not fitting")],
+        [("c1", "EXR: insertion, replacement in the middle and at the end, already tagged, tiled and long-name files"), ("c2", "EXR refusals: multi-part, magic, versions, unterminated header, attribute past the end, wrong type or size, short and empty buffers"), ("c3", "TGA: no footer, footer without area, footer with a developer offset, update in place, other gamma numbers and the allowed image types"), ("c4", "TGA refusals: image types 0, 4 and 12, bad numerators and denominators, short buffers, an area of another size or not fitting"), ("c5", "files of more than 16 MiB: offsets and attribute sizes with the high byte set are read and written whole")],
         "the export commands writing these tags into the files they save, the EXR and TGA tags in the stereo and cube-face exports, and the rule of the reference application for what these tags mean for its readers",
         "Table k2603c: 22 EXR cases and 28 TGA cases of complete small files built byte by byte from the OpenEXR header layout and the TGA 2.0 extension area layout in gen_enscape.py.",
         "output bytes exact")

@@ -15,6 +15,7 @@
 #include <cstdint>
 #include <cstring>
 #include <limits>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -343,7 +344,7 @@ inline std::vector<double> HeightTextureDiffuse(const std::vector<int>& codes, i
 struct SceneTriangle {
   Pt3 a, b, c;
 };
-// The distance parameter t > 1e-9 where the ray o + t d meets the closed triangle, from either side (no back-face culling: the sign of the determinant does not matter), by the
+// The distance parameter t > 1e-9 where the ray o + t d meets the closed triangle (the test u > 1 is left to u + v > 1 below, since v is not negative then), from either side (no back-face culling: the sign of the determinant does not matter), by the
 // Moller-Trumbore construction; +infinity when it does not (also for a degenerate triangle or a ray parallel to it, where the division gives no number above 1e-9).
 inline double RayTriangleDistance(const Pt3& o, const Pt3& d, const SceneTriangle& tri) {
   const double miss = std::numeric_limits<double>::infinity();
@@ -352,7 +353,7 @@ inline double RayTriangleDistance(const Pt3& o, const Pt3& d, const SceneTriangl
   const double inv = 1.0 / Dot(e1, pv);
   const Pt3 tv = o - tri.a;
   const double u = Dot(tv, pv) * inv;
-  if (u < 0.0 || u > 1.0) return miss;
+  if (u < 0.0) return miss;
   const Pt3 qv = Cross(tv, e1);
   const double v = Dot(d, qv) * inv;
   if (v < 0.0 || u + v > 1.0) return miss;
@@ -405,11 +406,10 @@ struct SceneBox {
   std::array<double, 3> lo{{0.0, 0.0, 0.0}}, hi{{0.0, 0.0, 0.0}};
 };
 // The near and far clip distances for the whole scene: the bounding box of all boxes that are usable (finite, no corner below its opposite corner) goes to ClipPlanesForBox
-// (so a box added, moved or deleted in the model moves the planes with it). A scene with no usable box is refused (ok = false). `minNear` as in ClipPlanesForBox.
+// (so a box added, moved or deleted in the model moves the planes with it). A scene with no usable box leaves the corners at +infinity and -infinity, so ClipPlanesForBox refuses it (ok = false). `minNear` as in ClipPlanesForBox.
 inline ClipPlanes ClipPlanesForScene(const std::vector<SceneBox>& boxes, const double* p, const double* dir, double minNear = 0.01) {
   const double inf = std::numeric_limits<double>::infinity();
   std::array<double, 3> lo{{inf, inf, inf}}, hi{{-inf, -inf, -inf}};
-  bool any = false;
   for (const SceneBox& b : boxes) {
     bool usable = true;
     for (std::size_t i = 0; i < 3; ++i)
@@ -419,9 +419,8 @@ inline ClipPlanes ClipPlanesForScene(const std::vector<SceneBox>& boxes, const d
       lo.at(i) = std::min(lo.at(i), b.lo.at(i));
       hi.at(i) = std::max(hi.at(i), b.hi.at(i));
     }
-    any = true;
   }
-  return any ? ClipPlanesForBox(p, dir, lo.data(), hi.data(), minNear) : ClipPlanes{};
+  return ClipPlanesForBox(p, dir, lo.data(), hi.data(), minNear);
 }
 // The depth buffer value of a point at distance z along the viewing direction for the planes near and far: f (z - n) / (z (f - n)), which is 0 at the near plane and 1 at the far
 // plane and grows with z in between. NaN unless 0 < n < f < infinity and z > 0 (an infinite z gives NaN too; z outside the planes leaves 0..1, nothing is clamped here).
@@ -443,7 +442,7 @@ inline double DepthBufferDistance(double d, double nearDist, double farDist) {
 namespace detail29 {
 inline std::uint32_t ReadLe32(const std::vector<std::uint8_t>& v, std::size_t at) {
   if (v.size() < at + 4) throw std::out_of_range("four bytes past the end");
-  std::uint32_t x = 0;
+  std::uint32_t x;
   std::memcpy(&x, v.data() + at, 4);
   return x;
 }
@@ -458,14 +457,14 @@ inline void PutLe16(std::vector<std::uint8_t>& v, std::size_t at, std::uint16_t 
 inline bool ExrTagSrgbChromaticities(std::vector<std::uint8_t>& exr) {
   static const std::uint8_t head[5] = {0x76, 0x2F, 0x31, 0x01, 0x02};
   static const float values[8] = {0.64f, 0.33f, 0.30f, 0.60f, 0.15f, 0.06f, 0.3127f, 0.3290f};
-  std::vector<std::uint8_t> bytes(32, 0);
-  std::memcpy(bytes.data(), values, 32);
+  std::vector<std::uint8_t> bytes(sizeof values);
+  std::memcpy(bytes.data(), values, sizeof values);
   try {
-    for (std::size_t i = 0; i < 5; ++i)
+    for (std::size_t i = 0; i < sizeof head; ++i)
       if (exr.at(i) != head[i]) return false;
     if ((exr.at(5) & 0x10) != 0) return false;
-    std::size_t pos = 8, valueAt = 0;
-    bool found = false;
+    std::size_t pos = 8;
+    std::optional<std::size_t> valueAt;
     while (exr.at(pos) != 0) {
       const auto nameEnd = std::find(exr.begin() + static_cast<std::ptrdiff_t>(pos), exr.end(), 0);
       if (nameEnd == exr.end()) return false;
@@ -475,21 +474,20 @@ inline bool ExrTagSrgbChromaticities(std::vector<std::uint8_t>& exr) {
       const std::uint32_t size = detail29::ReadLe32(exr, sizeAt);
       const std::size_t value = sizeAt + 4;
       if (std::string(exr.begin() + static_cast<std::ptrdiff_t>(pos), nameEnd) == "chromaticities") {
-        if (std::string(nameEnd + 1, typeEnd) != "chromaticities" || size != 32) return false;
-        found = true;
+        if (std::string(nameEnd + 1, typeEnd) != "chromaticities" || size != bytes.size()) return false;
         valueAt = value;
       }
       pos = value + size;
     }
-    if (found) {
-      std::copy(bytes.begin(), bytes.end(), exr.begin() + static_cast<std::ptrdiff_t>(valueAt));
+    if (valueAt) {
+      std::copy(bytes.begin(), bytes.end(), exr.begin() + static_cast<std::ptrdiff_t>(*valueAt));
       return true;
     }
-    static const char name[] = "chromaticities";  // 14 characters, used for the name and for the type
-    std::vector<std::uint8_t> attr(name, name + 15);
-    attr.insert(attr.end(), name, name + 15);
+    static const char name[] = "chromaticities";  // the name and the type, each with its terminating zero
+    std::vector<std::uint8_t> attr(name, name + sizeof name);
+    attr.insert(attr.end(), name, name + sizeof name);
     attr.resize(attr.size() + 4);
-    detail29::PutLe32(attr, attr.size() - 4, 32);
+    detail29::PutLe32(attr, attr.size() - 4, static_cast<std::uint32_t>(bytes.size()));
     attr.insert(attr.end(), bytes.begin(), bytes.end());
     exr.insert(exr.begin() + static_cast<std::ptrdiff_t>(pos), attr.begin(), attr.end());
     return true;
@@ -503,35 +501,35 @@ inline bool ExrTagSrgbChromaticities(std::vector<std::uint8_t>& exr) {
 // set to it; a file without footer gets the area and a new footer appended. Refused (false, file unchanged): a buffer shorter than the 18-byte header or with an image type other
 // than 1, 2, 3, 9, 10 or 11, an extension area that is not 495 bytes or does not fit before the footer, and a denominator of 0 or a number above 65535 (or a negative one).
 inline bool TgaTagGamma(std::vector<std::uint8_t>& tga, int numerator = 22, int denominator = 10) {
-  static const char signature[] = "TRUEVISION-XFILE.";  // 17 characters, the terminating zero is the 18th byte
-  if (tga.size() < 18 || !(tga[2] == 1 || tga[2] == 2 || tga[2] == 3 || tga[2] == 9 || tga[2] == 10 || tga[2] == 11)) return false;
+  static const std::string signature("TRUEVISION-XFILE.\0", 18);
+  const std::size_t headerSize = 18, footerSize = 26, areaSize = 495, gammaAt = 478;
+  if (tga.size() < headerSize || !(tga[2] == 1 || tga[2] == 2 || tga[2] == 3 || tga[2] == 9 || tga[2] == 10 || tga[2] == 11)) return false;
   if (numerator < 0 || numerator > 65535 || denominator < 1 || denominator > 65535) return false;
-  const std::size_t footerSize = 26;
-  const bool footer = tga.size() >= 18 + footerSize && std::memcmp(tga.data() + tga.size() - 18, signature, 18) == 0;
-  std::vector<std::uint8_t> area(495, 0);
-  detail29::PutLe16(area, 0, 495);
-  detail29::PutLe16(area, 478, static_cast<std::uint16_t>(numerator));
-  detail29::PutLe16(area, 480, static_cast<std::uint16_t>(denominator));
+  const bool footer = tga.size() >= headerSize + footerSize && std::equal(signature.begin(), signature.end(), tga.end() - static_cast<std::ptrdiff_t>(signature.size()));
+  std::vector<std::uint8_t> area(areaSize, 0);
+  detail29::PutLe16(area, 0, static_cast<std::uint16_t>(areaSize));
+  detail29::PutLe16(area, gammaAt, static_cast<std::uint16_t>(numerator));
+  detail29::PutLe16(area, gammaAt + 2, static_cast<std::uint16_t>(denominator));
   if (!footer) {
     const std::size_t base = tga.size();
     tga.insert(tga.end(), area.begin(), area.end());
     tga.resize(tga.size() + footerSize, 0);
-    detail29::PutLe32(tga, base + 495, static_cast<std::uint32_t>(base));
-    std::memcpy(tga.data() + base + 495 + 8, signature, 18);
+    detail29::PutLe32(tga, base + areaSize, static_cast<std::uint32_t>(base));
+    std::copy(signature.begin(), signature.end(), tga.end() - static_cast<std::ptrdiff_t>(signature.size()));
     return true;
   }
   const std::size_t foot = tga.size() - footerSize;
   const std::size_t ext = detail29::ReadLe32(tga, foot);
   if (ext == 0) {
     tga.insert(tga.begin() + static_cast<std::ptrdiff_t>(foot), area.begin(), area.end());
-    detail29::PutLe32(tga, foot + 495, static_cast<std::uint32_t>(foot));
+    detail29::PutLe32(tga, foot + areaSize, static_cast<std::uint32_t>(foot));
     return true;
   }
-  std::uint16_t size = 0;
-  if (ext + 495 > foot) return false;
+  std::uint16_t size;
+  if (ext + areaSize > foot) return false;
   std::memcpy(&size, tga.data() + ext, 2);
-  if (size != 495) return false;
-  std::copy(area.begin() + 478, area.begin() + 482, tga.begin() + static_cast<std::ptrdiff_t>(ext + 478));
+  if (size != areaSize) return false;
+  std::copy(area.begin() + static_cast<std::ptrdiff_t>(gammaAt), area.begin() + static_cast<std::ptrdiff_t>(gammaAt + 4), tga.begin() + static_cast<std::ptrdiff_t>(ext + gammaAt));
   return true;
 }
 

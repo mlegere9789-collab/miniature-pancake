@@ -121,9 +121,9 @@
    }
   ],
   "rest": "the placement tool of the decal and the renderer drawing the decal on a graphics card for the real scene geometry (equality with the reference application's picture)",
-  "corpus": "Table k0610c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 17 cases (group 1: 6, group 2: 11) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: wall, edge, turned, shifted and uncovered-pixel decal cases with a 2x2 image, and unusable boxes, non-finite positions and mismatching buffers.",
+  "corpus": "Table k0610c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 46 cases (group 1: 7, group 2: 39) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: wall, edge, turned, shifted and uncovered-pixel decal cases with a 2x2 image, and unusable boxes, non-finite positions and mismatching buffers.",
   "threshold": "each channel within 1e-12 of the oracle",
-  "cases": 17
+  "cases": 46
  },
  {
   "id": "D8-ENSCAPE-SPLITB-0611",
@@ -142,9 +142,9 @@
    }
   ],
   "rest": "the size fields of the decal tool in the settings window and the host bridge handing the typed text and its unit over (equality with the reference application)",
-  "corpus": "Table k0611c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 21 cases (group 1: 13, group 2: 8) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: width 3 typed in each of the eight units on a 2:1 image, height-only, both, neither, tall and square images, and sizes that count as not given.",
+  "corpus": "Table k0611c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 24 cases (group 1: 16, group 2: 8) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: width 3 typed in each of the eight units on a 2:1 image, height-only, both, neither, tall and square images, and sizes that count as not given.",
   "threshold": "each size within 1e-12 relative of the oracle",
-  "cases": 21
+  "cases": 24
  },
  {
   "id": "D8-ENSCAPE-SPLITB-0617",
@@ -188,9 +188,9 @@
    }
   ],
   "rest": "the shadow maps and the volumetric pass of the renderer on a graphics card, and the fog density controls in the settings window (equality with the reference application)",
-  "corpus": "Table k0620c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 34 cases (group 1: 18, group 2: 14, group 3: 2) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: a slit wall in the plane y = 0 with the sun at (0.3, 0.8, 0.5) normalised and a camera ray from (-4, -3, 0), step counts 1 to 333, densities, phase asymmetries, slit widths, zero cases, and two convergence cases against a 300000-step reference.",
+  "corpus": "Table k0620c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 46 cases (group 1: 29, group 2: 15, group 3: 2) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: a slit wall in the plane y = 0 with the sun at (0.3, 0.8, 0.5) normalised and a camera ray from (-4, -3, 0), step counts 1 to 333, densities, phase asymmetries, slit widths, zero cases, and two convergence cases against a 300000-step reference.",
   "threshold": "exact-model cases within 1e-12 relative; the two convergence cases within 0.5 percent",
-  "cases": 34
+  "cases": 46
  },
  {
   "id": "D8-ENSCAPE-SPLITB-1803",
@@ -368,11 +368,15 @@
    {
     "id": "c4",
     "text": "TGA refusals: image types 0, 4 and 12, bad numerators and denominators, short buffers, an area of another size or not fitting"
+   },
+   {
+    "id": "c5",
+    "text": "files of more than 16 MiB: offsets and attribute sizes with the high byte set are read and written whole"
    }
   ],
   "rest": "the export commands writing these tags into the files they save, the EXR and TGA tags in the stereo and cube-face exports, and the rule of the reference application for what these tags mean for its readers",
-  "corpus": "Table k2603c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 88 cases (group 1: 20, group 2: 24, group 3: 27, group 4: 17) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: complete small EXR files built byte by byte from the OpenEXR header layout and TGA files built from the TGA 2.0 extension-area layout, with insertion, replacement, other gamma numbers and refusals.",
+  "corpus": "Table k2603c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 99 cases (group 1: 22, group 2: 29, group 3: 27, group 4: 17, group 5: 4) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: complete small EXR files built byte by byte from the OpenEXR header layout and TGA files built from the TGA 2.0 extension-area layout, with insertion, replacement, other gamma numbers and refusals.",
   "threshold": "output bytes exact",
-  "cases": 88
+  "cases": 99
  }
 ]

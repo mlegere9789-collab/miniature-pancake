@@ -150,4 +150,6 @@ D8_EXTRA_TEST(FamEnscapeExrAndTgaTags) {
   fam_enscape::CheckGroup("D8-ENSCAPE-SPLITB-2603", cases, fam_enscape::Run2603, 3);
   // clause: D8-ENSCAPE-SPLITB-2603 c4
   fam_enscape::CheckGroup("D8-ENSCAPE-SPLITB-2603", cases, fam_enscape::Run2603, 4);
+  // clause: D8-ENSCAPE-SPLITB-2603 c5
+  fam_enscape::CheckGroup("D8-ENSCAPE-SPLITB-2603", cases, fam_enscape::Run2603, 5);
 }
