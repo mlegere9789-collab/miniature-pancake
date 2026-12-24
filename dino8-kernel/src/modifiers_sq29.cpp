@@ -529,6 +529,7 @@ Soup RemeshBlocks(const Soup& solid, double h, V3 origin) {
     count *= cnt_d.at(a);
   }
   Need(count <= 100000.0, "more than 100000 cubes in the grid");
+  if (count == 0.0) return Soup{};  // a flat solid has no cube on one axis: nothing to scan, and the other two axes may be huge
   std::array<int, 3> lo{}, cnt{};
   for (std::size_t a = 0; a < 3; ++a) {
     lo.at(a) = static_cast<int>(lo_d.at(a));

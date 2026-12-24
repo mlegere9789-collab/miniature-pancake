@@ -21,7 +21,13 @@ for path in sorted(glob.glob(os.path.join(ROOT, "parity", "register", "**", "*.j
             p = rows.get(r.get("id"))
             if p:
                 r["statement"] = p["statement"]
-                r["acceptance"] = [{"test_id": p["test"], "corpus": p["corpus"], "tolerance": p["tolerance"]}]
+                keep, seen_ids = [], set()   # QC holds placed by the XO stay, each once (a re-run must not double them)
+                for x in r.get("acceptance", []):
+                    tid = str(x.get("test_id", ""))
+                    if tid.endswith("-FULLSCOPE") and tid not in seen_ids:
+                        seen_ids.add(tid)
+                        keep.append(x)
+                r["acceptance"] = [{"test_id": p["test"], "corpus": p["corpus"], "tolerance": p["tolerance"]}] + keep
                 old = (r.get("notes") or "").strip()
                 if "P2 lispimpl" in old:  # re-run: replace our own earlier line
                     old = old[:old.index("P2 lispimpl")].strip()

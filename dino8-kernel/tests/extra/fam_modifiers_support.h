@@ -16,7 +16,7 @@
 #include "fam_modifiers_types.h"
 #include "test_registry.h"
 
-namespace fammd {
+namespace fam_modifiers {
 
 namespace ms = dino8::kernel::modsq29;
 
@@ -251,4 +251,4 @@ inline void CheckRefusals(const char* row, int op, const std::vector<Case>& case
   }
 }
 
-}  // namespace fammd
+}  // namespace fam_modifiers

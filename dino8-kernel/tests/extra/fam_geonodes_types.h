@@ -4,7 +4,7 @@
 #include <limits>
 #include <vector>
 
-namespace famgn {
+namespace fam_geonodes {
 
 constexpr double kInf = std::numeric_limits<double>::infinity();
 constexpr double kNaN = std::numeric_limits<double>::quiet_NaN();
@@ -19,4 +19,4 @@ struct Case {
   bool refuse;
 };
 
-}  // namespace famgn
+}  // namespace fam_geonodes

@@ -4,7 +4,7 @@
  "scope_note": "These credits cover new kernel functions (src/modifiers_sq29.cpp) that model twenty stack modifiers (cast, displace, lattice, warp, wave, shrinkwrap, curve bend, armature, anchor, Laplacian smooth, UV project and warp, weight mix, Catmull-Clark and flat subdivision, wireframe, skin, block remesh, normal edit, weighted normals) by closed-form tables; none claims equality with Blender output data.",
  "claim_map": {
   "file": "dino8-kernel/src/modifiers_sq29.cpp",
-  "note": "Claimed code: every line of src/modifiers_sq29.cpp that holds code lies in one of the seven gated ranges (lines 11-619; lines 1-10 are includes). Each range was gated with every mutant the tool generates for it (--max-per-line 30, above the largest per-line count, --max 3000, above the candidate count, so nothing is sampled out; the tool's own pool drops duplicate mutants), seed 37, at the code and test commit df14dcbc that is also the branch's code tip (re-run after the reviewer fixes; the earlier seed-17 run and the seed-31 run at df018bce are superseded).",
+  "note": "Claimed code: every line of src/modifiers_sq29.cpp that holds code lies in one of the seven gated ranges (lines 11-620; lines 1-10 are includes). Each range was gated with every mutant the tool generates for it (--max-per-line 60, above the largest per-line count of 48 distinct candidates on line 496, and --max 3000, above the candidate count, so no generated candidate was sampled out and none dropped: the earlier run's cap of 30 had left out 18 of the 48 distinct candidates of line 496), seed 5527, at the code and test commit 2b8b6645 that is also the branch's code tip. mutgate2 takes its candidate lines from line coverage, and three groups of lines that hold only constant data have no executable line of their own, so it generated no mutant for them: line 15 (the value of pi), line 491 (the sign table of the skin box) and lines 562-565 (the corner and step tables of the block remesh). Those are covered by a separate exhaustive run, tools/xo/family_harness/modifiers_table_mutants.py (record: parity/qc/w0_p2_modifiers_table_mutants.json): every number of the three groups is replaced, one at a time, by each other value it can take (integers: the two others of -1, 0, 1; pi: each of its first 17 significant digits raised by one), the kernel tests are built once with a run-time selector and run once per mutant; 213 mutants, 211 killed, 2 survivors (digits 15 and 16 after the leading 3 of pi, a change of 1e-15 and 1e-16 in a constant whose effect on a sine argument stays below the 1e-12 tolerance: outside the claim, the claim is a coordinate agreement to 1e-12). The table run is not part of the gate files' rate.",
   "tests_run": "all twenty FamModifiers tests against every range",
   "groups": [
    {
@@ -60,7 +60,7 @@
    },
    {
     "gate": "parity/qc/w0_p2_modifiers_gate/remesh.json",
-    "lines": "503-579",
+    "lines": "503-580",
     "what": "RemeshBlocks",
     "rows": [
      "D8-BLENDER-MODIFIER-0060"
@@ -68,7 +68,7 @@
    },
    {
     "gate": "parity/qc/w0_p2_modifiers_gate/normals.json",
-    "lines": "580-619",
+    "lines": "581-620",
     "what": "NormalEdit, WeightedNormals",
     "rows": [
      "D8-BLENDER-MODIFIER-0056",
@@ -132,7 +132,7 @@
     },
     {
      "id": "c4",
-     "text": "an empty or reversed ramp range, a ramp end that is NaN or -infinity (lower) or +infinity (upper), a ramp axis of 3 or -1, NaN or infinite numbers, a face of two corners, a corner index equal to the vertex count or negative, a repeated corner and a non-finite vertex are refused with an invalid-argument error"
+     "text": "an empty or reversed ramp range, a ramp end that is NaN or -infinity (lower) or +infinity (upper), a ramp axis of 3 or -1, NaN or infinite numbers, a face of two corners, a corner index equal to the vertex count or negative, a repeated corner and a non-finite vertex are refused with an invalid-argument error; a NaN and an infinity in each of the x, y and z coordinates of a vertex are refused with an invalid-argument error as well"
     }
    ],
    "gate_files": [
@@ -170,7 +170,7 @@
     },
     {
      "id": "c4",
-     "text": "sizes under 2 on each axis, 7 or 9 control points for a 2x2x2 lattice, a box without extent on each axis or with a reversed extent, and NaN or infinite points, control points or box corners (the lower corner at -infinity on x and z, the upper one at +infinity) are refused with an invalid-argument error"
+     "text": "sizes under 2 on each axis, 7 or 9 control points for a 2x2x2 lattice, a box without extent on each axis or with a reversed extent, and NaN or infinite points, control points or box corners (the lower corner at -infinity on x and z, the upper one at +infinity) are refused with an invalid-argument error; a NaN and an infinity in each of the x, y and z coordinates of a point, a control point, the lower box corner, the upper box corner are refused with an invalid-argument error as well"
     }
    ],
    "gate_files": [
@@ -204,7 +204,7 @@
     },
     {
      "id": "c3",
-     "text": "radius zero, negative, NaN or +infinity, NaN strength, NaN from, infinite to and a NaN point are refused with an invalid-argument error"
+     "text": "radius zero, negative, NaN or +infinity, NaN strength, NaN from, infinite to and a NaN point are refused with an invalid-argument error; a NaN and an infinity in each of the x, y and z coordinates of a point, the from point, the to point are refused with an invalid-argument error as well"
     }
    ],
    "gate_files": [
@@ -238,7 +238,7 @@
     },
     {
      "id": "c3",
-     "text": "width zero, negative, NaN or +infinity, a negative, NaN or +infinity falloff, axis 3 or -1, NaN in height, speed, time, phase, an infinite start coordinate and a NaN point are refused with an invalid-argument error"
+     "text": "width zero, negative, NaN or +infinity, a negative, NaN or +infinity falloff, axis 3 or -1, NaN in height, speed, time, phase, an infinite start coordinate and a NaN point are refused with an invalid-argument error; a NaN and an infinity in each of the x, y and z coordinates of a point are refused with an invalid-argument error as well"
     }
    ],
    "gate_files": [
@@ -272,7 +272,7 @@
     },
     {
      "id": "c3",
-     "text": "a zero, NaN or infinite normal (on z and on x), an infinite plane point, NaN offsets, sphere radius zero, negative, NaN or +infinity, a NaN sphere centre and NaN points are refused with an invalid-argument error"
+     "text": "a zero, NaN or infinite normal (on z and on x), an infinite plane point, NaN offsets, sphere radius zero, negative, NaN or +infinity, a NaN sphere centre and NaN points are refused with an invalid-argument error; a NaN and an infinity in each of the x, y and z coordinates of a point, the plane point and the plane normal (plane target) and of a point and the sphere centre (sphere target) are refused with an invalid-argument error as well"
     }
    ],
    "gate_files": [
@@ -306,7 +306,7 @@
     },
     {
      "id": "c3",
-     "text": "radius zero, negative, NaN or infinite and a NaN point are refused with an invalid-argument error"
+     "text": "radius zero, negative, NaN or infinite and a NaN point are refused with an invalid-argument error; a NaN and an infinity in each of the x, y and z coordinates of a point are refused with an invalid-argument error as well"
     }
    ],
    "gate_files": [
@@ -336,11 +336,11 @@
     },
     {
      "id": "c2",
-     "text": "two-bone blends with weights 0.5/0.5, 0.3/0.1 (normalised), per-vertex differing weights, a repeated bone entry and vertices with no or zero weights give the weighted means and unchanged positions"
+     "text": "two-bone blends with weights 0.5/0.5, 0.3/0.1 (normalised), per-vertex differing weights, a repeated bone entry and vertices with no or zero weights give the weighted means and unchanged positions; a weight sum that is tiny but not zero (1e-12, 1e-30, with one bone or two) is normalised and moves the vertices fully"
     },
     {
      "id": "c3",
-     "text": "a bone index of -1 or equal to the bone count, a negative, NaN or infinite weight, a zero or infinite axis, NaN angle, NaN pivot, infinite translation, one weight list too few or too many and a NaN point are refused, and so is a bone with a zero or infinite axis, a NaN pivot or angle or an infinite translation that no weight list refers to (every bone is checked, also with all weight lists empty) with an invalid-argument error"
+     "text": "a bone index of -1 or equal to the bone count, a negative, NaN or infinite weight, a zero or infinite axis, NaN angle, NaN pivot, infinite translation, one weight list too few or too many and a NaN point are refused, a bad entry (bone index 9 or -1, negative, NaN or infinite weight) in the first or the second place of a two-entry list of one vertex is refused, and so is a bad bone 0 (zero or infinite axis, NaN pivot or angle, infinite translation) next to a used good bone 1, and so is a bone with a zero or infinite axis, a NaN pivot or angle or an infinite translation that no weight list refers to (every bone is checked, also with all weight lists empty) with an invalid-argument error; a NaN and an infinity in each of the x, y and z coordinates of a point, a bone pivot, a bone axis, a bone translation are refused with an invalid-argument error as well"
     }
    ],
    "gate_files": [
@@ -374,7 +374,7 @@
     },
     {
      "id": "c3",
-     "text": "radius zero, NaN or +infinity, a weight list one short or one long, weights 1.0000001 and -1e-9, NaN scale, NaN strength, NaN centre, infinite translation and a NaN point are refused with an invalid-argument error"
+     "text": "radius zero, NaN or +infinity, a weight list one short or one long, weights 1.0000001 and -1e-9, a first weight of 1.5 and one of -0.25 with the others fine, NaN scale, NaN strength, NaN centre, infinite translation and a NaN point are refused with an invalid-argument error; a NaN and an infinity in each of the x, y and z coordinates of a point, the centre, the translation are refused with an invalid-argument error as well"
     }
    ],
    "gate_files": [
@@ -408,7 +408,7 @@
     },
     {
      "id": "c3",
-     "text": "a negative iteration count, NaN and infinite lambda, a weight list one short or one long, weights 1.5 and -0.25, a face with a repeated corner, an out-of-range corner and a NaN vertex are refused with an invalid-argument error"
+     "text": "a negative iteration count, NaN and infinite lambda, a weight list one short or one long, weights 1.5 and -0.25 (also as the first weight with the rest fine), a face with a repeated corner (also a non-adjacent one, [0,1,2,1]), a face of two corners, an out-of-range corner and a corner index equal to the vertex count (8, in the first, last and a later face) and a NaN vertex are refused with an invalid-argument error; a NaN and an infinity in each of the x, y and z coordinates of a vertex are refused with an invalid-argument error as well"
     }
    ],
    "gate_files": [
@@ -442,7 +442,7 @@
     },
     {
      "id": "c3",
-     "text": "each zero axis, scale zero, negative, NaN and infinite in each slot, NaN offsets, an infinite origin, NaN and infinite axes (u and v) and a NaN point are refused with an invalid-argument error"
+     "text": "each zero axis, scale zero, negative, NaN and infinite in each slot, NaN offsets, an infinite origin, NaN and infinite axes (u and v) and a NaN point are refused with an invalid-argument error; a NaN and an infinity in each of the x, y and z coordinates of a point, the origin, the u axis, the v axis are refused with an invalid-argument error as well"
     }
    ],
    "gate_files": [
@@ -476,7 +476,7 @@
     },
     {
      "id": "c3",
-     "text": "each of the seven parameters non-finite, and a NaN coordinate, are refused with an invalid-argument error"
+     "text": "each of the seven parameters non-finite, and a NaN coordinate, are refused with an invalid-argument error; a NaN and an infinity in each of the x, y and z coordinates of a coordinate triple are refused with an invalid-argument error as well"
     }
    ],
    "gate_files": [
@@ -544,7 +544,7 @@
     },
     {
      "id": "c3",
-     "text": "levels 6 and -1, three faces on an edge, a face of two corners, a repeated corner, an out-of-range corner and a NaN vertex are refused with an invalid-argument error"
+     "text": "levels 6 and -1, three faces on an edge, a face of two corners, a repeated corner, an out-of-range corner and a NaN vertex are refused with an invalid-argument error; a NaN and an infinity in each of the x, y and z coordinates of a vertex are refused with an invalid-argument error as well"
     }
    ],
    "gate_files": [
@@ -578,7 +578,7 @@
     },
     {
      "id": "c3",
-     "text": "levels 6 and -1, three faces on an edge, a face of two corners, a repeated corner, an out-of-range corner and a NaN vertex are refused with an invalid-argument error"
+     "text": "levels 6 and -1, three faces on an edge, a face of two corners, a repeated corner, an out-of-range corner and a NaN vertex are refused with an invalid-argument error; a NaN and an infinity in each of the x, y and z coordinates of a vertex are refused with an invalid-argument error as well"
     }
    ],
    "gate_files": [
@@ -608,11 +608,11 @@
     },
     {
      "id": "c2",
-     "text": "vertex, edge and face counts and the area of the ring surface equal the oracle's, and thickness 0.999 on a side-2 square is accepted while 1.0001 and 1.2 are refused; a triangle of side 2 is accepted at 0.5773 and refused at 0.58 (its inradius is 0.57735; the exact collapse is not pinned, rounding decides there)"
+     "text": "vertex, edge and face counts and the area of the ring surface equal the oracle's, and thickness 0.999 on a side-2 square is accepted while 1.0001 and 1.2 are refused; a triangle of side 2 is accepted at 0.5773 and refused at 0.58 (its inradius is 0.57735; the exact collapse is not pinned, rounding decides there), and a trapezoid with bottom 10, top 1 and height 4 started at each of its four corners is accepted at thickness 1.2 and refused at 1.5, where only the short top edge is turned over"
     },
     {
      "id": "c3",
-     "text": "thickness zero, negative, NaN or infinite, a straight corner, a spike, coincident corners, a face of two corners and a NaN vertex are refused with an invalid-argument error"
+     "text": "thickness zero, negative, NaN or infinite, a straight corner, a spike, coincident corners, a face of two corners, a corner index equal to the vertex count (4 on the square, in the first and last place), a non-adjacent repeated corner ([0,1,2,1], and an eight-corner loop of two squares touching at vertex 0 that visits vertex 0 twice) and a NaN vertex are refused with an invalid-argument error; a NaN and an infinity in each of the x, y and z coordinates of a vertex are refused with an invalid-argument error as well"
     }
    ],
    "gate_files": [
@@ -642,11 +642,11 @@
     },
     {
      "id": "c2",
-     "text": "vertex, edge and face counts, area and volume equal the closed forms (cylinder-like box 16 for L = 4, r = 1; frustum 28 for L = 3, r from 1 to 2), and a chain deviating by 5e-10 of a segment length is accepted"
+     "text": "vertex, edge and face counts, area and volume equal the closed forms (cylinder-like box 16 for L = 4, r = 1; frustum 28 for L = 3, r from 1 to 2), and a chain deviating by exactly 1e-9 of a segment length (4e-9 over a segment of 4) is accepted; on chains of unequal segments (lengths 2, 16, 2, 16, 2 and 16, 2, 16, 2, 16), a deviation of exactly 1e-9 of the length of the segment that carries it is accepted for each of the four checked segments, so the bound follows the checked segment and not the first or last one"
     },
     {
      "id": "c3",
-     "text": "one point, fewer or more radii than points, radius zero, negative, NaN or infinite, coincident points, a bend, a reversal, a deviation of 2e-9 of a segment length and a NaN point are refused with an invalid-argument error"
+     "text": "one point, fewer or more radii than points, radius zero, negative, NaN or infinite, coincident points, a bend, a reversal, a deviation of 1.01e-9 and one of 4e-9 of a segment length, on the unequal chains a deviation of 1.0001e-9 of the carrying segment's own length (for each of the four checked segments) and a NaN point are refused with an invalid-argument error; a NaN and an infinity in each of the x, y and z coordinates of a point are refused with an invalid-argument error as well"
     }
    ],
    "gate_files": [
@@ -676,11 +676,11 @@
     },
     {
      "id": "c2",
-     "text": "cell centres lying exactly on faces are not solid (origin shifted so that centres land on the cube's faces), a voxel larger than the solid gives an empty result, a grid of 100001 cubes is refused, and so are a one-cube box with its upper index at 1e9+1, one with its lower index at -1e9-1, boxes near +-1e12 voxels, a cube of half-side 3e9 and a voxel of 1e-300"
+     "text": "cell centres lying exactly on faces are not solid (origin shifted so that centres land on the cube's faces), centres 3e-12 behind a face plane are inside and centres 3e-12 in front of one are outside (voxel 1 with the origin shifted by 3e-12), a voxel larger than the solid gives an empty result, a grid of 100001 cubes is refused (also when it comes from a thin box x in [0.7, 100000.2], y and z in [0.2, 0.3] that only the rounding out to whole cubes makes 100001 wide), a flat triangle with no cube on one axis (9e8 x 9e8 cubes on the other two) gives an empty result at once, and so are a one-cube box with its upper index at 1e9+1, one with its lower index at -1e9-1, boxes near +-1e12 voxels, a cube of half-side 3e9 and a voxel of 1e-300"
     },
     {
      "id": "c3",
-     "text": "voxel zero, negative, NaN or infinite, a NaN origin coordinate on each axis and an infinite one, an empty solid, a solid without faces, a face of no area and a NaN vertex are refused with an invalid-argument error"
+     "text": "voxel zero, negative, NaN or infinite, a NaN origin coordinate on each axis and an infinite one, an empty solid, a solid without faces, a face of no area and a NaN vertex are refused with an invalid-argument error; a NaN and an infinity in each of the x, y and z coordinates of a vertex are refused with an invalid-argument error as well"
     }
    ],
    "gate_files": [
@@ -706,15 +706,15 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "radial and directional modes, with and without invert, at mix 1, 0.5, 0 and 0.25 and a target not at the origin, equal the closed-form normalised mixes (mix 0 normalises a current normal of length 3)"
+     "text": "radial and directional modes, with and without invert, at mix 1, 0.5, 0 and 0.25 and a target not at the origin, equal the closed-form normalised mixes (mix 0 normalises a current normal of length 3; at mix 0.5 and 0.25 a current normal of length 3 or 2 enters the mix as it is, radial and directional, with and without invert)"
     },
     {
      "id": "c2",
-     "text": "a point on the target takes direction 0, opposite unit directions at mix 0.5 cancel, and in both cases the current normal stays; an empty list gives an empty list"
+     "text": "a point on the target takes direction 0, opposite unit directions at mix 0.5 cancel, and in both cases the current normal stays; a current normal of length 3 cancelled exactly by the direction at mix 0.75 (radial and directional, with and without invert) is returned as it is, not normalised; a sum of length 1e-12 or 1e-30 (or about 2.5e-13 from a mix) is not zero and is normalised to unit length; an empty list gives an empty list"
     },
     {
      "id": "c3",
-     "text": "mix 1.1, -0.1 and NaN, one normal short or too many, a NaN target, a NaN point and an infinite current normal are refused with an invalid-argument error"
+     "text": "mix 1.1, -0.1 and NaN, one normal short or too many, a NaN target, a NaN point and an infinite current normal are refused with an invalid-argument error; a NaN and an infinity in each of the x, y and z coordinates of a point, a current normal, the target are refused with an invalid-argument error as well"
     }
    ],
    "gate_files": [
@@ -748,7 +748,7 @@
     },
     {
      "id": "c3",
-     "text": "angle and area-times-angle weightings refuse a face with two coincident corner positions, and a face of two corners, a repeated corner, an out-of-range corner and a NaN vertex are refused with an invalid-argument error"
+     "text": "angle and area-times-angle weightings refuse a face with two coincident corner positions, and a face of two corners, a repeated corner, an out-of-range corner and a NaN vertex are refused with an invalid-argument error; a NaN and an infinity in each of the x, y and z coordinates of a vertex are refused with an invalid-argument error as well"
     }
    ],
    "gate_files": [
