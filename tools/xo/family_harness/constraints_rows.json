@@ -29,7 +29,7 @@
   "test": "extra::FamConstraintCopyLocation",
   "tolerance": {
    "class": "ABS",
-   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-13 or 1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
   }
  },
  {
@@ -62,7 +62,7 @@
   "test": "extra::FamConstraintCopyRotation",
   "tolerance": {
    "class": "ABS",
-   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-13 or 1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
   }
  },
  {
@@ -95,7 +95,7 @@
   "test": "extra::FamConstraintCopyScale",
   "tolerance": {
    "class": "ABS",
-   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-13 or 1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
   }
  },
  {
@@ -128,7 +128,7 @@
   "test": "extra::FamConstraintCopyTransforms",
   "tolerance": {
    "class": "ABS",
-   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-13 or 1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
   }
  },
  {
@@ -161,7 +161,7 @@
   "test": "extra::FamConstraintLimitLocation",
   "tolerance": {
    "class": "ABS",
-   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-13 or 1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
   }
  },
  {
@@ -194,7 +194,7 @@
   "test": "extra::FamConstraintLimitRotation",
   "tolerance": {
    "class": "ABS",
-   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-13 or 1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
   }
  },
  {
@@ -227,7 +227,7 @@
   "test": "extra::FamConstraintLimitScale",
   "tolerance": {
    "class": "ABS",
-   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-13 or 1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
   }
  },
  {
@@ -260,7 +260,7 @@
   "test": "extra::FamConstraintLimitDistance",
   "tolerance": {
    "class": "ABS",
-   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-13 or 1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
   }
  },
  {
@@ -293,7 +293,7 @@
   "test": "extra::FamConstraintTrackTo",
   "tolerance": {
    "class": "ABS",
-   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-13 or 1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
   }
  },
  {
@@ -326,7 +326,7 @@
   "test": "extra::FamConstraintDampedTrack",
   "tolerance": {
    "class": "ABS",
-   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-13 or 1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
   }
  },
  {
@@ -359,7 +359,7 @@
   "test": "extra::FamConstraintLockedTrack",
   "tolerance": {
    "class": "ABS",
-   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-13 or 1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
   }
  },
  {
@@ -392,7 +392,7 @@
   "test": "extra::FamConstraintFloor",
   "tolerance": {
    "class": "ABS",
-   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-13 or 1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
   }
  },
  {
@@ -425,7 +425,7 @@
   "test": "extra::FamConstraintStretchTo",
   "tolerance": {
    "class": "ABS",
-   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-13 or 1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
   }
  },
  {
@@ -458,7 +458,7 @@
   "test": "extra::FamConstraintMaintainVolume",
   "tolerance": {
    "class": "ABS",
-   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-13 or 1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
   }
  },
  {
@@ -485,7 +485,7 @@
    }
   ],
   "const": "Child Of",
-  "corpus": "43 table cases (11 at full influence, 2 at partial influence, 2 disabled or at zero influence, 19 refusals, 9 set-inverse) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
+  "corpus": "45 table cases (11 at full influence, 2 at partial influence, 2 disabled or at zero influence, 21 refusals, 9 set-inverse) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
   "id": "D8-BLENDER-CONSTRNT-0004",
   "notes": "P2 constraints 2026-12-24: table-driven family test (tests/extra/fam_constraints_tests.cpp, data from tools/xo/family_harness/gen_constraints.py) of the kernel function ChildOf in the world-pose constraint model; statement narrowed to that model; equality with the reference application's resulting transform is not claimed and lives in D8-BLENDER-SPLITB-4115.",
   "op": "ChildOf",
@@ -495,7 +495,7 @@
   "test": "extra::FamConstraintChildOf",
   "tolerance": {
    "class": "ABS",
-   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-13 or 1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
   }
  },
  {
@@ -528,7 +528,7 @@
   "test": "extra::FamConstraintTransformation",
   "tolerance": {
    "class": "ABS",
-   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-13 or 1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
   }
  },
  {
@@ -561,7 +561,7 @@
   "test": "extra::FamConstraintClampTo",
   "tolerance": {
    "class": "ABS",
-   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-13 or 1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
   }
  }
 ]

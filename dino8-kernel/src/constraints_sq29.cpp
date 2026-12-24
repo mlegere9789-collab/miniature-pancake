@@ -120,7 +120,8 @@ double AxisSign(int signed_axis) { return signed_axis < 3 ? 1.0 : -1.0; }
 // A right-handed frame whose columns kt and ku are ct and cu (orthonormal); the third column follows from the right-hand rule.
 Rot3 Frame(int kt, const Vec3& ct, int ku, const Vec3& cu) {
   const int kc = 3 - kt - ku;
-  const double parity = ((ku - kt + 3) % 3 == 1) ? 1.0 : -1.0;
+  const int step = ku - kt;  // +1 or -2: (kt, ku, kc) is an even permutation of (0, 1, 2)
+  const double parity = (step == 1 || step == -2) ? 1.0 : -1.0;
   std::array<Vec3, 3> col;
   col.at(kt) = ct;
   col.at(ku) = cu;
@@ -482,12 +483,11 @@ Solved ClampTo(const Pose& owner, const std::vector<Vec3>& polyline, const Clamp
     ++i;
   }
   const Vec3 from = polyline.at(i - 1);
-  const Vec3 edge = Sub(polyline.at(i), from);
-  const double seg = Len(edge);
+  const double seg = Len(Sub(polyline.at(i), from));
   double f = seg > 0.0 ? want / seg : 0.0;
   if (f > 1.0) f = 1.0;
   Pose p = owner;
-  p.loc = Add(from, Mul(edge, f));
+  p.loc = Add(Mul(from, 1.0 - f), Mul(polyline.at(i), f));
   return Blend(Raw(owner), Raw(p), g);
 }
 

@@ -621,6 +621,8 @@ def rows():
            (co("owner turned under a parent scaled along one axis", P((0, 0, 0), (0, 0, 0.7)), pm((0, 0, 0), (0, 0, 0), (3.0, 1.0, 1.0))), "turned owner under a one-axis scaled parent refused"),
            (co("parent mirrored along x", P(), pm((0, 0, 0), (0, 0, 0), (-1.0, 1.0, 1.0))), "mirrored result refused"),
            (co("parent column exactly 1e-12 long", P(), pm((0, 0, 0), (0, 0, 0), (1e-12, 1.0, 1.0))), "a column of length 1e-12 refused"),
+           (co("parent y column exactly 1e-12 long", P(), pm((0, 0, 0), (0, 0, 0), (1.0, 1e-12, 1.0))), "a y column of length 1e-12 refused"),
+           (co("parent z column exactly 1e-12 long", P(), pm((0, 0, 0), (0, 0, 0), (1.0, 1.0, 1e-12))), "a z column of length 1e-12 refused"),
            (co("parent collapsed on z", P(), pm((0, 0, 0), (0, 0, 0), (1.0, 1.0, 0.0))), "collapsed last axis refused"),
            (co("parent collapsed on x", P(), pm((0, 0, 0), (0, 0, 0), (0.0, 1.0, 1.0))), "collapsed first axis refused"),
            (dict(co("target bottom row not finite", P(), ID4), tmat=[1.0, 0, 0, 0, 0, 1.0, 0, 0, 0, 0, 1.0, 0, NAN, 0, 0, 1.0]), "a non-finite number outside the used rows refused"),
@@ -742,7 +744,7 @@ def row_json(r, k):
         len(r["cases"]), cnt[1], cnt[2], cnt[3], cnt[4], (", %d set-inverse" % cnt[5]) if cnt[5] else "")
     return {"id": r["id"], "split_id": sid, "rest": r["rest"], "op": r["op"], "const": r["const"], "test": "extra::FamConstraint" + r["name"], "statement": stmt,
             "clauses": [{"id": a, "text": b} for a, b, _ in clause_list(r)], "corpus": corpus,
-            "tolerance": {"class": "ABS", "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-13 or 1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"},
+            "tolerance": {"class": "ABS", "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"},
             "notes": "P2 constraints 2026-12-24: table-driven family test (tests/extra/fam_constraints_tests.cpp, data from tools/xo/family_harness/gen_constraints.py) of the kernel function %s in the world-pose constraint model; statement narrowed to that model; equality with the reference application's resulting transform is not claimed and lives in %s." % (r["op"], sid)}
 
 def build_outputs():
