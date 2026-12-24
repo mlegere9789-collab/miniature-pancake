@@ -21,7 +21,7 @@ struct FalloffCase {
   double distance, radius, expected;
   int zone;
 };
-// throws 1: refused as given, 2: the radius is made infinite, 3: the offset is made not a number
+// throws 1: refused as given, 2: the radius is made infinite, 4: not a number, 3, 5, 6: the offset x, y, z is made not a number
 struct PropCase {
   const char* label;
   fammo::MeshIn in;
@@ -92,10 +92,12 @@ struct TiltCase {
   int throws;
   Vec expected;
 };
+// counts, total area, vertex positions in result order and the corner list of every face (3 or 4 corners)
 struct MeshExp {
   int V, E, F;
   double area;
   std::vector<Vec> pts;
+  std::vector<std::vector<int>> faces;
 };
 // thick_kind 0: 0, 1: -0.25, 2: not a number, 3: infinite
 struct ExtractCase {

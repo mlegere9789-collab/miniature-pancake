@@ -52,11 +52,23 @@ def meshin(P, F):
     return "{%s, {%s}}" % (vecs(P), ", ".join(ints(f) for f in F))
 
 
-def meshexp(P, F):
-    """expected counts, area and used vertex positions of a face soup (every face a triangle or quad)"""
+def soup_result(P, F):
+    """the mesh a face soup becomes: only vertices that a face uses stay, numbered in ascending order of their old index; faces keep their corner order"""
     used = sorted({v for f in F for v in f})
-    edges = {tuple(sorted((f[k], f[(k + 1) % len(f)]))) for f in F for k in range(len(f))}
-    return "{%d, %d, %d, %s, %s}" % (len(used), len(edges), len(F), num(area_of(P, F)), vecs([P[v] for v in used]))
+    ren = {v: i for i, v in enumerate(used)}
+    return [P[v] for v in used], [[ren[v] for v in f] for f in F]
+
+
+def meshexp(P, F):
+    """expected counts, area, vertex positions in result order and face corner lists of a face soup (every face a triangle or quad)"""
+    RP, RF = soup_result(P, F)
+    edges = {tuple(sorted((f[k], f[(k + 1) % len(f)]))) for f in RF for k in range(len(f))}
+    return "{%d, %d, %d, %s, %s, {%s}}" % (len(RP), len(edges), len(RF), num(area_of(RP, RF)), vecs(RP), ", ".join(ints(f) for f in RF))
+
+
+def with_unused_first(P, F):
+    """the same mesh with one unused vertex put in front of all others (every index moves up by one)"""
+    return [(7.5, -2.5, 4.0)] + list(P), [[v + 1 for v in f] for f in F]
 
 
 def label(s):
@@ -174,42 +186,60 @@ def edge_distances(P, F, selected):
 
 
 def prop_mesh():
-    P, F = grid(4, 1)  # vertices j*5+i, 5 x 2, four quads
-    P = list(P) + [(1.5, 0.5, 0.75), (2.5, 0.5, 0.75), (2.0, 1.0, 0.75)]  # one separate triangle above the strip, 10 11 12
-    F = [list(f) for f in F] + [[10, 11, 12]]
+    """a separate triangle (vertices 0 1 2) in front of a 5 x 2 quad strip (vertices 3..12, strip vertex i is 3 + i), nothing at the origin"""
+    T = [(1.5, 0.5, 0.75), (2.5, 0.5, 0.75), (2.0, 1.0, 0.75)]
+    P, F = grid(4, 1)
+    P = T + list(P)
+    F = [[0, 1, 2]] + [[v + 3 for v in f] for f in F]
+    shift = (0.25, -0.5, 0.125)
+    return [add(p, shift) for p in P], F
+
+
+def detour_mesh():
+    """vertex 0 reaches vertex 3 along 0-1-... only by the long way round: quad 0 1 3 2 (edges 0-1 of length 1, 1-3 of length 2.2, 3-2, 2-0 of length 1.2) and a triangle 3 4 5 beyond it"""
+    P = [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.2, 0.0), (1.0, 2.2, 0.0), (1.0, 4.2, 0.0), (2.0, 4.2, 0.0)]
+    F = [[0, 1, 3, 2], [3, 4, 5]]
     return P, F
 
 
 def prop_cases(connected):
     P, F = prop_mesh()
+    S = lambda i: 3 + i
     out = []
     specs = [
-        ("select 0 linear r=2.5", [0], (0.0, 0.0, 1.0), 2.5, "linear"),
-        ("select 0 smooth r=2.5", [0], (0.0, 0.0, 1.0), 2.5, "smooth"),
-        ("select 0 and 9 sharp r=2", [0, 9], (0.5, -0.25, 1.0), 2.0, "sharp"),
-        ("select 7 constant r=1.2", [7], (0.0, 1.0, 0.0), 1.2, "constant"),
-        ("select 7 root r=3", [7], (0.25, 0.0, -0.5), 3.0, "root"),
-        ("select 2 sphere r=1.5", [2], (1.0, 1.0, 1.0), 1.5, "sphere"),
-        ("select 0 constant r=2 (vertex 2 lies exactly at the radius)", [0], (0.0, 1.0, 0.0), 2.0, "constant"),
+        ("select strip vertex 0 linear r=2.5", [S(0)], (0.0, 0.0, 1.0), 2.5, "linear"),
+        ("select strip vertex 0 smooth r=2.5", [S(0)], (0.0, 0.0, 1.0), 2.5, "smooth"),
+        ("select strip vertices 0 and 9 sharp r=2", [S(0), S(9)], (0.5, -0.25, 1.0), 2.0, "sharp"),
+        ("select strip vertex 7 constant r=1.2", [S(7)], (0.0, 1.0, 0.0), 1.2, "constant"),
+        ("select strip vertex 7 root r=3", [S(7)], (0.25, 0.0, -0.5), 3.0, "root"),
+        ("select strip vertex 2 sphere r=1.5", [S(2)], (1.0, 1.0, 1.0), 1.5, "sphere"),
+        ("select strip vertex 0 constant r=2 (strip vertex 2 lies exactly at the radius)", [S(0)], (0.0, 1.0, 0.0), 2.0, "constant"),
+        ("select triangle vertex 0 linear r=1.5", [0], (0.0, 0.5, 1.0), 1.5, "linear"),
+        ("select strip vertex 4 and triangle vertex 2 smooth r=1", [S(4), 2], (1.0, 0.0, 0.0), 1.0, "smooth"),
+        ("radius exactly 1", [S(5)], (0.0, 0.0, 1.0), 1.0, "linear"),
         ("nothing selected", [], (0.0, 0.0, 1.0), 2.0, "linear"),
     ]
-    for lab, sel, off, r, kind in specs:
+    cases = [(lab, P, F, sel, off, r, kind) for lab, sel, off, r, kind in specs]
+    DP, DF = detour_mesh()
+    cases.append(("detour: shortest edge path to a far vertex improves after its first discovery, selected vertex 0, r=6", DP, DF, [0], (0.0, 0.0, 1.0), 6.0, "linear"))
+    cases.append(("detour: select vertex 4 sharp r=3", DP, DF, [4], (0.5, 0.5, 0.0), 3.0, "sharp"))
+    for lab, PP, FF, sel, off, r, kind in cases:
         if connected:
-            dist = edge_distances(P, F, sel)
+            dist = edge_distances(PP, FF, sel)
         else:
-            dist = [min([norm(sub(p, P[s])) for s in sel] or [math.inf]) for p in P]
+            dist = [min([norm(sub(p, PP[s])) for s in sel] or [math.inf]) for p in PP]
         exp = []
-        for i, p in enumerate(P):
-            if dist[i] > r:  # beyond the radius, also infinity (not reachable)
-                w = 0.0
-            else:
-                w = falloff_weight(kind, dist[i], r)
+        for i, p in enumerate(PP):
+            w = 0.0 if dist[i] > r else falloff_weight(kind, dist[i], r)  # beyond the radius, also not reachable (infinity)
             exp.append(add(p, mul(off, w)))
-        out.append('{%s, %s, %s, %s, %s, %d, %d, 0, %s}' % (label(lab), meshin(P, F), ints(sel), vec(off), num(r), FALLOFF_KIND[kind], 1 if connected else 0, vecs(exp)))
-    for lab, sel, off, r in (("radius zero", [0], (0, 0, 1), 0.0), ("selected vertex out of range", [13], (0, 0, 1), 1.0), ("selected vertex negative", [-1], (0, 0, 1), 1.0), ("radius negative", [0], (0, 0, 1), -2.0)):
-        out.append('{%s, %s, %s, %s, %s, 1, %d, 1, {}}' % (label(lab), meshin(P, F), ints(sel), vec(off), num(r), 1 if connected else 0))
-    for lab, code in (("radius infinite", 2), ("offset not a number", 3)):
-        out.append('{%s, %s, {0}, {0.0, 0.0, 1.0}, 1.0, 1, %d, %d, {}}' % (label(lab), meshin(P, F), 1 if connected else 0, code))
+        out.append('{%s, %s, %s, %s, %s, %d, %d, 0, %s}' % (label(lab), meshin(PP, FF), ints(sel), vec(off), num(r), FALLOFF_KIND[kind], 1 if connected else 0, vecs(exp)))
+    c = 1 if connected else 0
+    for lab, sel, off, r in (("radius zero", [3], (0, 0, 1), 0.0), ("radius zero, nothing selected", [], (0, 0, 1), 0.0), ("selected vertex out of range", [13], (0, 0, 1), 1.0),
+                             ("selected vertex negative", [-1], (0, 0, 1), 1.0), ("radius negative", [3], (0, 0, 1), -2.0), ("radius negative, nothing selected", [], (0, 0, 1), -2.0)):
+        out.append('{%s, %s, %s, %s, %s, 1, %d, 1, {}}' % (label(lab), meshin(P, F), ints(sel), vec(off), num(r), c))
+    for lab, code, sel in (("radius infinite", 2, [3]), ("radius infinite, nothing selected", 2, []), ("radius not a number, nothing selected", 4, []), ("offset x not a number", 3, [3]),
+                           ("offset y not a number", 5, [3]), ("offset z not a number", 6, [3]), ("offset x not a number, nothing selected", 3, [])):
+        out.append('{%s, %s, %s, {0.0, 0.0, 1.0}, 1.0, 1, %d, %d, {}}' % (label(lab), meshin(P, F), ints(sel), c, code))
     return out
 
 
@@ -247,6 +277,24 @@ def trs_cases():
     for lab, m in near:
         for op, (l2, R2, s2) in enumerate(((((0.0, 0.0, 0.0), R, (2.0, 3.0, 4.0))), ((1.0, 2.0, 3.0), IDENT, (2.0, 3.0, 4.0)), ((1.0, 2.0, 3.0), R, (1.0, 1.0, 1.0)))):
             out.append('{%s, {%s}, %d, {%s}, 0}' % (label(lab), ", ".join(num(x) for x in m), op, ", ".join(num(x) for x in flat4(trs_matrix(l2, R2, s2)))))
+    # exactly at the tolerance (1e-9) the matrix is still accepted for a projective or shear entry and refused for a scale
+    for lab, idx in (("last row entry 0 exactly 1e-9", 12), ("last row entry 1 exactly 1e-9", 13), ("last row entry 2 exactly 1e-9", 14), ("shear entry (0,1) exactly 1e-9", 1),
+                     ("shear entry (0,2) exactly 1e-9", 2), ("shear entry (1,2) exactly 1e-9", 6)):
+        m = flat4(trs_matrix((1.0, 2.0, 3.0), IDENT, (1.0, 1.0, 1.0)))
+        m[idx] = 1e-9
+        if idx >= 12:
+            lin = flat4(trs_matrix((1.0, 2.0, 3.0), IDENT, (1.0, 1.0, 1.0)))  # the last row is dropped by the rebuild
+            exp = [lin, flat4(trs_matrix((1.0, 2.0, 3.0), IDENT, (1.0, 1.0, 1.0))), flat4(trs_matrix((1.0, 2.0, 3.0), IDENT, (1.0, 1.0, 1.0)))]
+            exp[0] = flat4(trs_matrix((0.0, 0.0, 0.0), IDENT, (1.0, 1.0, 1.0)))
+        else:
+            # unit-length columns that are not quite orthogonal: the rebuild keeps the columns, so the linear part is the input's own
+            exp0 = list(m)
+            exp0[3], exp0[7], exp0[11] = 0.0, 0.0, 0.0  # clear location
+            exp1 = flat4(trs_matrix((1.0, 2.0, 3.0), IDENT, (1.0, 1.0, 1.0)))  # clear rotation: unit scales
+            exp2 = list(m)  # clear scale: unit lengths, so the columns stay
+            exp = [exp0, exp1, exp2]
+        for op in range(3):
+            out.append('{%s, {%s}, %d, {%s}, 0}' % (label(lab), ", ".join(num(x) for x in m), op, ", ".join(num(x) for x in exp[op])))
     tiny = (1.0, 1.0, 1e-6)  # a very small but real scale is accepted
     full = flat4(trs_matrix((1.0, 2.0, 3.0), IDENT, tiny))
     for op, (l2, R2, s2) in enumerate(((((0.0, 0.0, 0.0), IDENT, tiny)), ((1.0, 2.0, 3.0), IDENT, tiny), ((1.0, 2.0, 3.0), IDENT, (1.0, 1.0, 1.0)))):
@@ -264,6 +312,8 @@ def trs_cases():
         sc = [1.0, 1.0, 1.0]
         sc[k] = 0.0
         refused.append(("zero scale on %s" % name, flat4(trs_matrix((1, 2, 3), IDENT, tuple(sc)))))
+        sc[k] = 1e-9
+        refused.append(("scale exactly 1e-9 on %s" % name, flat4(trs_matrix((1, 2, 3), IDENT, tuple(sc)))))
     sc = [1.0, 1.0, 1.0]
     sc[2] = 1e-12
     refused.append(("scale 1e-12 on z", flat4(trs_matrix((1, 2, 3), IDENT, tuple(sc)))))
@@ -378,19 +428,20 @@ def pushpull_cases():
     for lab, p, c, d in (("toward the centre", (4.0, 0.0, 0.0), (0.0, 0.0, 0.0), 1.5), ("away from the centre", (4.0, 0.0, 0.0), (0.0, 0.0, 0.0), -2.0),
                          ("diagonal 3-4-5", (3.0, 4.0, 0.0), (0.0, 0.0, 0.0), 2.0), ("past the centre", (1.0, 0.0, 0.0), (0.0, 0.0, 0.0), 3.0),
                          ("zero distance", (2.0, 3.0, 4.0), (0.0, 0.0, 0.0), 0.0), ("off-origin centre", (5.0, 5.0, 5.0), (1.0, 2.0, 3.0), 2.0),
-                         ("point at the centre stays", (2.0, 3.0, 4.0), (2.0, 3.0, 4.0), 5.0)):
+                         ("point at the centre stays", (2.0, 3.0, 4.0), (2.0, 3.0, 4.0), 5.0),
+                         ("gap of 1e-298 still has a direction", (1e-298, 0.0, 0.0), (0.0, 0.0, 0.0), 2.0), ("gap of exactly 1e-300 has none and the point stays", (1e-300, 0.0, 0.0), (0.0, 0.0, 0.0), 2.0)):
         dv = sub(c, p)
-        n = norm(dv)
-        e = p if n == 0.0 else add(p, mul(dv, d / n))
+        n = math.hypot(dv[0], dv[1], dv[2])  # scaled, so that a gap of 1e-298 does not underflow
+        e = p if n <= 1e-300 else add(p, mul(dv, d / n))
         out.append('{%s, %s, %s, %s, %s}' % (label(lab), vec(p), vec(c), num(d), vec(e)))
     return out
 
 
 def slide_cases():
     out = []
-    V = [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (2.0, 0.0, 0.0)]
-    POS = [(0.0, 1.0, 0.0), (1.0, 2.0, 0.0), (2.0, 4.0, 0.0)]  # rail lengths 1, 2, 4
-    NEG = [(0.0, -1.0, 0.0), (1.0, -3.0, 0.0), (2.0, -0.5, 0.0)]  # rail lengths 1, 3, 0.5
+    V = [(0.5, -1.0, 2.0), (1.5, 0.25, -0.5), (-2.0, 3.0, 1.0)]
+    POS = [(1.5, 1.0, 3.5), (2.0, 2.25, -1.5), (0.0, 5.0, 2.0)]  # rails of different length and direction in all three coordinates
+    NEG = [(-0.5, -2.0, 1.0), (1.0, -2.75, 0.5), (-2.5, 2.5, -1.0)]
 
     def run(factor, clamp):
         if clamp:
@@ -441,12 +492,13 @@ def extract_cases():
     P, F = grid(3, 2)  # 4 x 3 vertices, 6 quads
     Pt, Ft = [(0, 0, 0), (1, 0, 0), (0, 1, 0), (1, 1, 0), (2, 1, 0)], [[0, 1, 2], [1, 3, 2], [1, 4, 3]]  # three triangles in a strip
     Pc, Fc = cube()
-    for lab, (PP, FF), sel in (("three faces of a quad grid", (P, F), [0, 1, 4]), ("one corner face", (P, F), [5]), ("a face listed twice and out of order", (P, F), [4, 1, 4, 0]),
+    Pu, Fu = with_unused_first(P, F)
+    for lab, (PP, FF), sel in (("three faces of a quad grid", (P, F), [0, 1, 4]), ("three faces of a quad grid after an unused vertex", (Pu, Fu), [0, 1, 4]), ("one corner face", (P, F), [5]), ("a face listed twice and out of order", (P, F), [4, 1, 4, 0]),
                                ("every face of the grid", (P, F), [0, 1, 2, 3, 4, 5]), ("two triangles of a strip", (Pt, Ft), [0, 2]), ("one face of a cube", (Pc, Fc), [3]),
                                ("two opposite faces of a cube", (Pc, Fc), [0, 5])):
         kept = [FF[i] for i in sorted(set(sel))]
         out.append('{%s, %s, %s, 0, 0, %s}' % (label(lab), meshin(PP, FF), ints(sel), meshexp(PP, kept)))
-    nul = "{0, 0, 0, 0.0, {}}"
+    nul = "{0, 0, 0, 0.0, {}, {}}"
     out.append('{%s, %s, {}, 0, 1, %s}' % (label("no faces listed"), meshin(P, F), nul))
     out.append('{%s, %s, {6}, 0, 1, %s}' % (label("face index past the end"), meshin(P, F), nul))
     out.append('{%s, %s, {-1}, 0, 1, %s}' % (label("negative face index"), meshin(P, F), nul))
@@ -555,26 +607,38 @@ def split_cases(op):
         specs = [("the centre face of a 3 x 3 grid", P, F, [4]), ("two corner faces of the grid", P, F, [0, 1]), ("a whole row of three faces", P, F, [3, 4, 5]),
                  ("every face (nothing to separate)", P, F, list(range(9))), ("no face listed", P, F, []), ("one face of a cube", Pc, Fc, [0]),
                  ("a face listed twice", P, F, [4, 4]), ("two separate faces of the grid", P, F, [0, 8])]
+        Pu, Fu = with_unused_first(P, F)
+        specs.append(("two corner faces of the grid after an unused vertex", Pu, Fu, [0, 1]))
+        specs.append(("the centre face after an unused vertex", Pu, Fu, [4]))
         for lab, PP, FF, sel in specs:
             NP, NF = split_soup(PP, FF, rip_region_edges(FF, sel))
             out.append('{%s, %s, 0, %s, {}, 0, %s}' % (label(lab), meshin(PP, FF), ints(sel), meshexp(NP, NF)))
         for lab, sel in (("face index past the end", [9]), ("negative face index", [-1])):
-            out.append('{%s, %s, 0, %s, {}, 1, {0, 0, 0, 0.0, {}}}' % (label(lab), meshin(P, F), ints(sel)))
+            out.append('{%s, %s, 0, %s, {}, 1, {0, 0, 0, 0.0, {}, {}}}' % (label(lab), meshin(P, F), ints(sel)))
     else:
         specs = [("a line of edges across the grid splits it in two", [(1, 5), (5, 9), (9, 13)]), ("one inner edge does not disconnect anything", [(5, 6)]),
                  ("an edge from the border to the inside splits the border vertex only", [(1, 5)]), ("an edge that is not in the mesh is ignored", [(0, 15)]),
                  ("the edge key order does not matter", [(5, 1), (9, 5), (13, 9)]), ("no edge listed", []), ("a closed loop of edges cuts out a face", [(5, 6), (6, 10), (10, 9), (9, 5)]),
                  ("an edge listed twice", [(1, 5), (1, 5), (5, 9), (9, 13)])]
+        Pu, Fu = with_unused_first(P, F)
         for lab, ed in specs:
             NP, NF = split_soup(P, F, ed)
             out.append('{%s, %s, 1, {}, %s, 0, %s}' % (label(lab), meshin(P, F), pairs(ed), meshexp(NP, NF)))
+        for lab, ed in (("a line of edges across the grid after an unused vertex", [(1, 5), (5, 9), (9, 13)]), ("an edge from the border to the inside after an unused vertex", [(1, 5)])):
+            ed2 = [(a + 1, b + 1) for a, b in ed]
+            NP, NF = split_soup(Pu, Fu, ed2)
+            out.append('{%s, %s, 1, {}, %s, 0, %s}' % (label(lab), meshin(Pu, Fu), pairs(ed2), meshexp(NP, NF)))
         NP, NF = split_soup(Pc, Fc, [(0, 1), (1, 5), (5, 4), (4, 0)])
         out.append('{%s, %s, 1, {}, %s, 0, %s}' % (label("the four edges of one cube face"), meshin(Pc, Fc), pairs([(0, 1), (1, 5), (5, 4), (4, 0)]), meshexp(NP, NF)))
     return out
 
 
-def mirror_mesh(with_near):
-    P = [(1.0, 2.0, 3.0), (-1.0, 2.0, 3.0), (1.0, -2.0, 3.0), (1.0, 2.0, -3.0), (0.0, 2.0, 3.0), (1.0, 0.0, 3.0), (1.0, 2.0, 0.0), (0.5, 1.0, 1.5)]
+def mirror_mesh(with_near, axis):
+    """vertices 0..6 as listed, 7 has a partner at the end of the list (vertex 9) on this axis, 8 has none; with_near adds a near partner of vertex 0 on each axis (10 11 12)"""
+    P = [(1.0, 2.0, 3.0), (-1.0, 2.0, 3.0), (1.0, -2.0, 3.0), (1.0, 2.0, -3.0), (0.0, 2.0, 3.0), (1.0, 0.0, 3.0), (1.0, 2.0, 0.0), (0.5, 1.0, 1.5), (0.25, -3.0, 2.5)]
+    m = list(P[7])
+    m[axis] = -m[axis]
+    P.append(tuple(m))
     if with_near:
         P += [(-1.0, 2.0, 3.0625), (1.0, -2.0625, 3.0), (1.0, 2.0, -3.0625)]
     return P
@@ -601,21 +665,22 @@ def mirror_cases(axis):
         return sorted(res)
 
     for near in (False, True):
-        P = mirror_mesh(near)
-        n = len(P)
+        P = mirror_mesh(near, axis)
         tag = "with near partners" if near else "plain"
-        for lab, sel, thr, ext in (("one vertex", [0], 1e-4, 0), ("its partner", [1 if axis == 0 else 2 if axis == 1 else 3], 1e-4, 0), ("a vertex on the mirror plane", [4 + axis], 1e-4, 0),
-                                   ("a vertex without partner", [7], 1e-4, 0), ("several, replacing", [0, 4 + axis, 7], 1e-4, 0), ("several, extending", [0, 4 + axis, 7], 1e-4, 1),
+        for lab, sel, thr, ext in (("one vertex", [0], 1e-4, 0), ("its partner", [(1, 2, 3)[axis]], 1e-4, 0), ("a vertex on the mirror plane", [4 + axis], 1e-4, 0),
+                                   ("a vertex whose partner is the last vertex", [7], 1e-4, 0), ("a vertex without partner", [8], 1e-4, 0), ("the last vertex", [9], 1e-4, 0),
+                                   ("several, replacing", [0, 4 + axis, 7, 8], 1e-4, 0), ("several, extending", [0, 4 + axis, 7, 8], 1e-4, 1),
                                    ("no vertex selected", [], 1e-4, 0), ("no vertex selected, extending", [], 1e-4, 1)):
             out.append('{%s, %s, %s, %d, %s, %d, 0, %s}' % (label("%s: %s" % (tag, lab)), meshin(P, []), ints(sel), axis, num(thr), ext, ints(expect(P, sel, thr, ext))))
-    P = mirror_mesh(True)
-    near_idx = 8 + axis  # the near partner of vertex 0 on this axis
+    P = mirror_mesh(True, axis)
+    near_idx = 10 + axis  # the near partner of vertex 0 on this axis
     for lab, sel, thr in (("near partner found when the threshold equals its distance", [near_idx], 0.0625), ("near partner missed when the threshold is half its distance", [near_idx], 0.03125),
                           ("near partner found with a wide threshold", [near_idx], 0.5), ("exact partner beats the near one", [0], 0.5), ("every vertex, wide threshold", list(range(len(P))), 0.0625),
                           ("two selected vertices with the same counterpart give it once", [(1, 2, 3)[axis], near_idx], 0.0625)):
         out.append('{%s, %s, %s, %d, %s, 0, 0, %s}' % (label(lab), meshin(P, []), ints(sel), axis, num(thr), ints(expect(P, sel, thr, 0))))
-    out.append('{%s, %s, {99}, %d, 1e-4, 0, 1, {}}' % (label("vertex past the end"), meshin(P, []), axis))
-    out.append('{%s, %s, {-1}, %d, 1e-4, 0, 1, {}}' % (label("negative vertex"), meshin(P, []), axis))
+    PN = len(P)
+    for lab, sel in (("vertex past the end", [99]), ("vertex one past the last", [PN]), ("negative vertex", [-1])):
+        out.append('{%s, %s, %s, %d, 1e-4, 0, 1, {}}' % (label(lab), meshin(P, []), ints(sel), axis))
     out.append('{%s, %s, {0}, 3, 1e-4, 0, 1, {}}' % (label("axis 3 does not exist"), meshin(P, [])))
     out.append('{%s, %s, {0}, -1, 1e-4, 0, 1, {}}' % (label("axis -1 does not exist"), meshin(P, [])))
     return out
@@ -651,11 +716,11 @@ falloff_row(1833, "constant", "Constant", "1 up to and including the radius", "t
 for rid_n, conn, nice, txt in ((1823, 0, "straight distance", "the straight-line distance from the vertex to the nearest selected vertex"),
                                (1824, 1, "connected geometry only", "the length of the shortest path along mesh edges from the vertex to the nearest selected vertex, so a vertex that no chain of edges joins to the selection does not move")):
     row("D8-BLENDER-CENSUS-%04d" % rid_n, "FamCensusModelingProportional%s" % ("Straight" if not conn else "Connected"), "prop", "ProportionalMove",
-        "Proportional move (kernel ProportionalMove%s): the selected vertices move by the offset and every other vertex by the offset times the falloff weight of %s, within the influence radius; faces and vertex count are kept; a radius that is not positive, a selected vertex outside the mesh are refused with an invalid-argument error." % (", connected_only" if conn else ", straight distance", txt),
+        "Proportional move (kernel ProportionalMove%s): the selected vertices move by the offset and every other vertex by the offset times the falloff weight of %s, within the influence radius; faces and vertex count are kept and normals stored on the mesh are dropped from the result; a radius that is not finite and positive, an offset that is not finite and a selected vertex outside the mesh are refused with an invalid-argument error." % (", connected_only" if conn else ", straight distance", txt),
         "how the reference application shows and adjusts the influence circle, its screen-space and locked-geometry variants, and its random and inverse-square curves",
         [("c1", "every vertex position equals the selected offset times the weight of the nearest selected vertex (%s), for linear, smooth, sharp, constant, root and sphere curves" % ("path length along edges" if conn else "straight distance")),
-         ("c2", "the vertex count and the corner lists of every face are unchanged"), ("c3", "a radius of zero or below and a selected vertex out of range are refused with an invalid-argument error")],
-        "table of 8 cases on a 5 x 2 vertex quad strip plus one separate triangle, and 6 refusals; expected values by a Dijkstra search or direct distances in tools/xo/family_harness/gen_census_modeling.py",
+         ("c2", "the vertex count and the corner lists of every face are unchanged and cached vertex and face normals of the input are not kept"), ("c3", "a radius that is zero, negative, infinite or not a number, an offset with a non-finite component and a selected vertex out of range are refused with an invalid-argument error")],
+        "table of 13 cases on a 5 x 2 vertex quad strip with a separate triangle and on a small detour mesh, and 13 refusals; expected values by a Dijkstra search or direct distances in tools/xo/family_harness/gen_census_modeling.py",
         {"class": "ABS", "threshold": "1e-5 on vertex coordinates (positions are stored as 32-bit floats)"}, "prop_%s" % ("conn" if conn else "straight"), prop_cases(conn),
         [("c1", "CheckPropPositions"), ("c2", "CheckPropTopology"), ("c3", "CheckPropThrows")])
 
@@ -664,7 +729,7 @@ row("D8-BLENDER-CENSUS-1850", "FamCensusModelingClearTransform", "trs", "ClearLo
     "the reference application's treatment of mirrored (negative-scale) objects, parented objects and delta transforms, and applying the cleared values to object data",
     [("c1", "clearing the location gives the product of the rotation and the scale with no translation"), ("c2", "clearing the rotation gives the translation times the scale only"),
      ("c3", "clearing the scale gives the translation times the rotation only"), ("c4", "a sheared matrix, a matrix with a non-affine last row and a matrix with a zero scale are refused with an invalid-argument error")],
-    "table of 4 matrices (turns about z, (1,1,0), y and none; scales uniform, anisotropic and unit), 5 inputs within 1e-9 of exact and a scale of 1e-6, each cleared three ways, and 14 refused matrices (shears, projective entries, zero and 1e-12 scales) each tried three ways, expected matrices built in Python from Rodrigues rotations",
+    "table of 4 matrices (turns about z, (1,1,0), y and none; scales uniform, anisotropic and unit), 11 inputs at or within 1e-9 of exact and a scale of 1e-6, each cleared three ways, and 17 refused matrices (shears, projective entries, zero, 1e-9 and 1e-12 scales) each tried three ways, expected matrices built in Python from Rodrigues rotations",
     {"class": "ABS", "threshold": "1e-9 on every matrix entry"}, "trs", trs_cases(),
     [("c1", "CheckTrs, 0"), ("c2", "CheckTrs, 1"), ("c3", "CheckTrs, 2"), ("c4", "CheckTrsThrows")])
 
@@ -750,14 +815,14 @@ row("D8-BLENDER-CENSUS-0545", "FamCensusModelingPushPull", "pushpull", "PushPull
     "Push/pull toward or from a centre (kernel PushPull): a point moves along the line to the centre by the distance, toward it for a positive value, away for a negative one, past it when the distance exceeds the gap, and not at all for 0; a point on the centre stays.",
     "how the reference application drives the tool with the mouse, its handling of several selected elements at once, normal-based offsets and undo",
     [("c1", "the new position equals the point plus the unit direction to the centre times the distance, and a point on the centre is unchanged")],
-    "table of 7 cases (toward, away, 3-4-5 diagonal, past the centre, zero, off-origin centre, point on the centre), expected points by vector arithmetic in tools/xo/family_harness/gen_census_modeling.py",
+    "table of 9 cases (toward, away, 3-4-5 diagonal, past the centre, zero, off-origin centre, point on the centre, gaps of 1e-298 and 1e-300), expected points by vector arithmetic in tools/xo/family_harness/gen_census_modeling.py",
     {"class": "ABS", "threshold": "1e-12 on coordinates"}, "pushpull", pushpull_cases(), [("c1", "CheckPushPull")])
 
 row("D8-BLENDER-CENSUS-0543", "FamCensusModelingSlideEdges", "slide", "SlideEdgeLoop",
     "Slide a loop of edges along its rails (kernel SlideEdgeLoop): a factor f >= 0 moves each vertex the fraction f of its own rail toward its positive rail end, a negative factor the fraction |f| toward its negative end (rails of different length give different distances), clamped to [-1, 1] when asked, running past the rail end when not; lists of different sizes and a factor that is not finite are refused with an invalid-argument error.",
     "how the reference application finds the rails of a selected edge loop on real topology, its even and flipped options and correction of surrounding faces",
     [("c1", "the slid positions equal the vertices moved the factor fraction toward the chosen rail ends, with and without clamping"), ("c2", "rail lists of the wrong size and a non-finite factor are refused with an invalid-argument error")],
-    "table of 9 slides on a 3-vertex loop with rails of length 1, 2, 4 and 1, 3, 0.5, and 4 refusals, expected positions by linear interpolation in tools/xo/family_harness/gen_census_modeling.py",
+    "table of 9 slides on a 3-vertex loop with rails of different lengths and directions in all three coordinates, and 4 refusals, expected positions by linear interpolation in tools/xo/family_harness/gen_census_modeling.py",
     {"class": "ABS", "threshold": "1e-12 on coordinates"}, "slide", slide_cases(), [("c1", "CheckSlide"), ("c2", "CheckSlideThrows")])
 
 row("D8-BLENDER-CENSUS-0552", "FamCensusModelingCurveTilt", "tilt", "TiltNormal",
@@ -768,12 +833,12 @@ row("D8-BLENDER-CENSUS-0552", "FamCensusModelingCurveTilt", "tilt", "TiltNormal"
     {"class": "ABS", "threshold": "1e-12 on components"}, "tilt", tilt_cases(), [("c1", "CheckTilt"), ("c2", "CheckTiltThrows")])
 
 row("D8-BLENDER-CENSUS-0003", "FamCensusModelingFaceSetExtract", "extract", "FacesInSet and ExtractFaces",
-    "Extract a face set to a new mesh (kernel FacesInSet then ExtractFaces): the faces whose set id equals the chosen id are listed in ascending order, and extracting a list of faces gives a new mesh of exactly those faces (each once) and the vertices they use, so its face, vertex and edge counts, total area and vertex positions equal those of the chosen faces; an empty list, a face out of range and a negative or non-finite thickness are refused with an invalid-argument error.",
+    "Extract a face set to a new mesh (kernel FacesInSet then ExtractFaces): the faces whose set id equals the chosen id are listed in ascending order, and extracting a list of faces gives a new mesh of exactly those faces (each once, in ascending order, with its corners in the original order) and the vertices they use (kept in the order of the original vertices), so its face, vertex and edge counts, total area, vertex positions and face corner lists equal the closed-form construction, and vertices that no chosen face uses are not in it; an empty list, a face out of range and a negative or non-finite thickness are refused with an invalid-argument error.",
     "the reference application's face-set storage and display, the new object it creates with its name, transform and materials, deletion of the original faces and the thickened-solid option",
     [("c1", "the listed faces of each set id equal the faces carrying that id in ascending order, an unused id gives an empty list"),
-     ("c2", "the extracted mesh has the face, vertex and edge counts, total area and vertex positions of the chosen faces, each face once however often it is listed"),
+     ("c2", "the extracted mesh has the face, vertex and edge counts, total area, vertex positions in the original vertex order and face corner lists of the chosen faces, each face once however often it is listed and with no unused vertex"),
      ("c3", "an empty list, a face index out of range and a negative, infinite or not-a-number thickness are refused with an invalid-argument error")],
-    "10 set-id cases, 7 extractions from a quad grid, a triangle strip and a cube, and 6 refusals; expected values by counting in tools/xo/family_harness/gen_census_modeling.py",
+    "10 set-id cases, 8 extractions from a quad grid, a triangle strip and a cube, and 6 refusals; expected values by counting in tools/xo/family_harness/gen_census_modeling.py",
     {"class": "ABS", "threshold": "1e-5 on areas and positions; counts and lists exact"}, "extract", extract_cases(), [("c1", "CheckFaceSetFaces"), ("c2", "CheckExtract"), ("c3", "CheckExtractThrows")])
 ROWS[-1]["extra_cases"] = ("set_for_extract", face_set_cases())
 
@@ -792,17 +857,17 @@ row("D8-BLENDER-CENSUS-1876", "FamCensusModelingRestrictToConnected", "linked", 
     {"class": "EXACT", "threshold": "index lists exact"}, "linked", linked_cases(), [("c1", "CheckLinked"), ("c2", "CheckLinkedThrows")])
 
 row("D8-BLENDER-CENSUS-0548", "FamCensusModelingRipRegion", "split", "SplitOffFaces",
-    "Rip a region of faces (kernel SplitOffFaces): the edges between a listed face and an unlisted face are split, so every vertex is copied once per group of incident faces still joined through unsplit edges; nothing moves, so the face count and total area stay and the vertex and edge counts and positions equal the closed-form split; listing no face or all faces changes nothing; a face index out of range is refused with an invalid-argument error.",
+    "Rip a region of faces (kernel SplitOffFaces): the edges between a listed face and an unlisted face are split, so every vertex is copied once per group of incident faces still joined through unsplit edges; nothing moves, so the face count and total area stay and the vertex and edge counts, vertex positions in result order and face corner lists equal the closed-form split (the group of faces with the lowest face index keeps the vertex, further groups get new vertices numbered after the original ones, vertex by vertex, and vertices no face uses are dropped); listing no face or all faces changes nothing; a face index out of range is refused with an invalid-argument error.",
     "which side of the rip the cursor decides, the reference application's rip fill and merge options, selection after the rip and moving the ripped vertices",
-    [("c1", "the vertex, edge and face counts, the total area and the multiset of vertex positions equal the union-find split of the input"), ("c2", "a face index out of range is refused with an invalid-argument error")],
-    "table of 8 rips on a 3 x 3 quad grid and a cube and 2 refusals; expected values by flood fill around each vertex in tools/xo/family_harness/gen_census_modeling.py",
+    [("c1", "the vertex, edge and face counts, the total area, the vertex positions in result order and the face corner lists equal the union-find split of the input, also with an unused vertex in front"), ("c2", "a face index out of range is refused with an invalid-argument error")],
+    "table of 10 rips on a 3 x 3 quad grid and a cube and 2 refusals; expected values by flood fill around each vertex, with the numbering rule of the statement, in tools/xo/family_harness/gen_census_modeling.py",
     {"class": "ABS", "threshold": "1e-5 on area and positions; counts exact"}, "rip_region", split_cases(0), [("c1", "CheckSplit, 0"), ("c2", "CheckSplitThrows")])
 
 row("D8-BLENDER-CENSUS-0549", "FamCensusModelingRipEdge", "split", "SplitMeshEdges",
-    "Rip along edges (kernel SplitMeshEdges): each vertex is copied once per group of incident faces that stay joined through the edges not listed, so a single inner edge changes nothing, a chain of edges across the mesh separates it, an edge from the border into the inside copies the border vertex, an edge that is not in the mesh is ignored and the order of an edge's two vertices does not matter; positions are kept and the face count and total area stay.",
+    "Rip along edges (kernel SplitMeshEdges): each vertex is copied once per group of incident faces that stay joined through the edges not listed, so a single inner edge changes nothing, a chain of edges across the mesh separates it, an edge from the border into the inside copies the border vertex, an edge that is not in the mesh is ignored and the order of an edge's two vertices does not matter; positions are kept, the face count and total area stay, and the numbering of the copies is as for Rip a region.",
     "how the reference application picks the edges and the side at the cursor, its fill option, a rip that starts at a vertex and selection after the rip",
-    [("c1", "the vertex, edge and face counts, the total area and the multiset of vertex positions equal the union-find split of the input")],
-    "table of 9 edge lists on a 3 x 3 quad grid and a cube, expected values by flood fill around each vertex in tools/xo/family_harness/gen_census_modeling.py",
+    [("c1", "the vertex, edge and face counts, the total area, the vertex positions in result order and the face corner lists equal the union-find split of the input, also with an unused vertex in front")],
+    "table of 11 edge lists on a 3 x 3 quad grid and a cube, expected values by flood fill around each vertex, with the numbering rule of the statement, in tools/xo/family_harness/gen_census_modeling.py",
     {"class": "ABS", "threshold": "1e-5 on area and positions; counts exact"}, "rip_edge", split_cases(1), [("c1", "CheckSplit, 1")])
 
 for rid_n, axis, an in ((1839, 0, "X"), (1840, 1, "Y"), (1841, 2, "Z")):
@@ -811,7 +876,7 @@ for rid_n, axis, an in ((1839, 0, "X"), (1840, 1, "Y"), (1841, 2, "Z")):
         "how the reference application applies the mirror to edits and strokes as they happen, its topology-based pairing, bisect and clipping options and vertex-group name mirroring",
         [("c1", "the counterparts equal the nearest vertex to the mirror image within the threshold, replacing or extending the selection, for exact and near partners and at the threshold"),
          ("c2", "a vertex out of range and an axis outside 0 to 2 are refused with an invalid-argument error")],
-        "table of %d cases on a vertex set with exact and near partners, including both sides of the threshold and a doubled counterpart, and 4 refusals; expected values by direct search in tools/xo/family_harness/gen_census_modeling.py" % (16 + 6),
+        "table of %d cases on a vertex set with exact and near partners, including both sides of the threshold, a counterpart at the end of the list and a doubled counterpart, and 5 refusals; expected values by direct search in tools/xo/family_harness/gen_census_modeling.py" % (20 + 6),
         {"class": "EXACT", "threshold": "index lists exact"}, "mirror_%s" % an.lower(), mirror_cases(axis), [("c1", "CheckMirror"), ("c2", "CheckMirrorThrows")])
 
 

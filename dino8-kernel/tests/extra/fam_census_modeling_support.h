@@ -120,8 +120,13 @@ inline void CheckPropTopology(const char* row, const std::vector<PropCase>& case
   for (const PropCase& c : cases) {
     if (c.throws != 0) continue;
     try {
-      const Mesh out = dino8::kernel::ProportionalMove(fammo::Build(c.in), c.selected, V3(c.offset), c.radius, KindOf(c.falloff), c.connected != 0);
+      Mesh in = fammo::Build(c.in);
+      in.raw().ComputeFaceNormals();
+      in.raw().ComputeVertexNormals();
+      Ck(in.raw().HasFaceNormals() && in.raw().HasVertexNormals(), row, c.label, "the input carries cached face and vertex normals before the call");
+      const Mesh out = dino8::kernel::ProportionalMove(in, c.selected, V3(c.offset), c.radius, KindOf(c.falloff), c.connected != 0);
       const ON_Mesh& raw = out.raw();
+      Ck(!raw.HasFaceNormals() && !raw.HasVertexNormals(), row, c.label, "the result carries no cached face or vertex normals");
       bool same = raw.m_F.Count() == static_cast<int>(c.in.f.size()) && raw.m_V.Count() == static_cast<int>(c.in.v.size());
       for (int i = 0; same && i < raw.m_F.Count(); ++i) {
         const auto& f = c.in.f[static_cast<size_t>(i)];
@@ -138,9 +143,12 @@ inline void CheckPropTopology(const char* row, const std::vector<PropCase>& case
 inline void CheckPropThrows(const char* row, const std::vector<PropCase>& cases) {
   for (const PropCase& c : cases) {
     if (c.throws == 0) continue;
-    const double radius = c.throws == 2 ? std::numeric_limits<double>::infinity() : c.radius;  // throws 2: infinite radius, 3: offset not a number
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    const double radius = c.throws == 2 ? std::numeric_limits<double>::infinity() : (c.throws == 4 ? nan : c.radius);
     Vector3d offset = V3(c.offset);
-    if (c.throws == 3) offset.x = std::numeric_limits<double>::quiet_NaN();
+    if (c.throws == 3) offset.x = nan;
+    if (c.throws == 5) offset.y = nan;
+    if (c.throws == 6) offset.z = nan;
     Ck(RefusesWithInvalidArgument([&] { (void)dino8::kernel::ProportionalMove(fammo::Build(c.in), c.selected, offset, radius, KindOf(c.falloff), c.connected != 0); }), row, c.label,
        "the invalid input is refused with std::invalid_argument");
   }
@@ -306,10 +314,18 @@ inline void CheckMeshMatches(const char* row, const char* label, const Mesh& m, 
   Ck(r.E == x.E, row, label, "edge count " + std::to_string(r.E) + " expected " + std::to_string(x.E));
   Ck(r.F == x.F, row, label, "face count " + std::to_string(r.F) + " expected " + std::to_string(x.F));
   CkNum(row, label, "total area", r.area, x.area, 1e-5);
-  std::vector<fammo::Pt3> want;
-  for (const Vec& p : x.pts) want.push_back({p.x, p.y, p.z});
-  const int bad = fammo::FirstUnmatched(want, r.pts, [](const fammo::Pt3& a, const fammo::Pt3& b) { return Within(a.x, b.x, 1e-5) && Within(a.y, b.y, 1e-5) && Within(a.z, b.z, 1e-5); });
-  Ck(bad < 0 && want.size() == r.pts.size(), row, label, "vertex positions match (first unmatched expected index " + std::to_string(bad) + ")");
+  const ON_Mesh& raw = m.raw();
+  bool pts_ok = raw.m_V.Count() == static_cast<int>(x.pts.size());
+  for (int i = 0; pts_ok && i < raw.m_V.Count(); ++i)
+    pts_ok = Within(raw.m_V[i].x, x.pts[static_cast<size_t>(i)].x, 1e-5) && Within(raw.m_V[i].y, x.pts[static_cast<size_t>(i)].y, 1e-5) && Within(raw.m_V[i].z, x.pts[static_cast<size_t>(i)].z, 1e-5);
+  Ck(pts_ok, row, label, "vertex positions equal the expected ones in the expected order");
+  bool faces_ok = raw.m_F.Count() == static_cast<int>(x.faces.size());
+  for (int i = 0; faces_ok && i < raw.m_F.Count(); ++i) {
+    const ON_MeshFace& g = raw.m_F[i];
+    const std::vector<int>& f = x.faces[static_cast<size_t>(i)];
+    faces_ok = g.IsQuad() == (f.size() == 4) && g.vi[0] == f[0] && g.vi[1] == f[1] && g.vi[2] == f[2] && (f.size() == 4 ? g.vi[3] == f[3] : g.vi[3] == f[2]);
+  }
+  Ck(faces_ok, row, label, "every face lists the expected corners in the expected order");
 }
 
 inline void CheckFaceSetFaces(const char* row, const std::vector<FaceSetCase>& cases) {
