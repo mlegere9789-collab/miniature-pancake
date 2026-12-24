@@ -1,0 +1,543 @@
+{
+ "batch_id": "p2-enscape",
+ "branch": "w0-p2-enscape",
+ "scope_note": "These credits cover software reference models of Enscape/Outscape renderer stages (decal pass, unit names and lengths, photometric opening and lamp pose, per-pixel haze, ray-marched fog shafts, frame metering, texture sampling, height-texture normals, two-sided shading with shadow rays, clip planes and depth buffer, EXR and TGA colour tags, output path) pinned by an independent Python oracle; none claims what a graphics card or the reference application draws, which stays in the open remainder rows.",
+ "rows": [
+  {
+   "id": "D8-ENSCAPE-SPLITB-0601",
+   "tests": [
+    "extra::FamEnscapeDecalOpacityOnScreen"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "opacity values 0, 0.25, 0.5, 0.9 and 1 give surface + (decal - surface) x alpha x opacity at every pixel"
+    },
+    {
+     "id": "c2",
+     "text": "opacity NaN counts as 0, opacity above 1 or infinite as 1, negative as 0, and opacity 0 leaves the image bit for bit"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_enscape_gate/sq29.json",
+    "parity/qc/w0_p2_enscape_gate/sq21.json",
+    "parity/qc/w0_p2_enscape_gate/anim.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5701"
+   ],
+   "claim_map": {
+    "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
+    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction",
+    "dino8-kernel/include/dino8/kernel/outscape_anim.h": "Pt3 operators, Dot, Cross, Norm, Unit"
+   }
+  },
+  {
+   "id": "D8-ENSCAPE-SPLITB-0603",
+   "tests": [
+    "extra::FamEnscapeHostUnitNamesAndLengths"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every unit name in its accepted spellings reads into its unit and every other text (empty, misspelt, with extra characters) is refused"
+    },
+    {
+     "id": "c2",
+     "text": "material and sound lengths convert with the factor of each of the eight units and angles and levels do not change"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_enscape_gate/sq29.json",
+    "parity/qc/w0_p2_enscape_gate/sq21.json",
+    "parity/qc/w0_p2_enscape_gate/anim.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5702"
+   ],
+   "claim_map": {
+    "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
+    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction",
+    "dino8-kernel/include/dino8/kernel/outscape_anim.h": "Pt3 operators, Dot, Cross, Norm, Unit"
+   }
+  },
+  {
+   "id": "D8-ENSCAPE-SPLITB-0606",
+   "tests": [
+    "extra::FamEnscapeOpeningAreaLight"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "area in square metres for files in feet and in metres, and luminance = candela / (area cos v) at several directions"
+    },
+    {
+     "id": "c2",
+     "text": "point sources, negative sides, other unit types, unparsed profiles, non-finite directions and directions from 90 degrees up"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_enscape_gate/sq29.json",
+    "parity/qc/w0_p2_enscape_gate/sq21.json",
+    "parity/qc/w0_p2_enscape_gate/calc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5703"
+   ],
+   "claim_map": {
+    "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
+    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction",
+    "dino8-kernel/include/dino8/kernel/outscape_calc.h": "LogAverageLuminance, AutoExposureScale, LinearToSrgb8, ToneReinhard and the full-turn path of IesProfile::CandelaAt (Layout checks for photometric type 1, the guards, the fold of the horizontal angle, the bilinear read); the other horizontal layouts are outside the claim"
+   }
+  },
+  {
+   "id": "D8-ENSCAPE-SPLITB-0607",
+   "tests": [
+    "extra::FamEnscapeLampPoseTurnsPattern"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "candela toward 13 world directions for yaw, pitch, roll and combined poses equals the table read in the lamp's frame"
+    },
+    {
+     "id": "c2",
+     "text": "non-finite angles count as 0, zero and non-finite directions give 0, a full turn restores the pattern, a lamp pitched 180 degrees reads the table upside down"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_enscape_gate/sq29.json",
+    "parity/qc/w0_p2_enscape_gate/calc.json",
+    "parity/qc/w0_p2_enscape_gate/small.json",
+    "parity/qc/w0_p2_enscape_gate/anim.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5704"
+   ],
+   "claim_map": {
+    "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
+    "dino8-kernel/include/dino8/kernel/outscape_calc.h": "LogAverageLuminance, AutoExposureScale, LinearToSrgb8, ToneReinhard and the full-turn path of IesProfile::CandelaAt (Layout checks for photometric type 1, the guards, the fold of the horizontal angle, the bilinear read); the other horizontal layouts are outside the claim",
+    "dino8-kernel/include/dino8/kernel/outscape_sq24.h": "CosSinDeg, InverseTransformTexCoord, BumpNormalFromHeightMap, TwoSidedNormal",
+    "dino8-kernel/include/dino8/kernel/outscape_anim.h": "Pt3 operators, Dot, Cross, Norm, Unit"
+   }
+  },
+  {
+   "id": "D8-ENSCAPE-SPLITB-0608",
+   "tests": [
+    "extra::FamEnscapeDistanceHazePerPixel"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the haze values for depths between 0 and 150000 m at visibilities 200 m, 1 km and 50 km, densities 0.5, 1 and 2 and two air colours, and the 2 percent contrast at the visibility"
+    },
+    {
+     "id": "c2",
+     "text": "background and non-numeric depths, negative depth, switched off, visibility and density that are 0, negative, NaN or infinite, buffers of another length and an empty image"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_enscape_gate/sq29.json",
+    "parity/qc/w0_p2_enscape_gate/sq21.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5705"
+   ],
+   "claim_map": {
+    "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
+    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction"
+   }
+  },
+  {
+   "id": "D8-ENSCAPE-SPLITB-0610",
+   "tests": [
+    "extra::FamEnscapeDecalDrawnOnSurfaces"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "pixels inside the box take the image texel (image orientation, box edges closed, a turned and a shifted decal)"
+    },
+    {
+     "id": "c2",
+     "text": "background pixels, pixels outside the box, unusable boxes, non-finite positions and mismatching buffers keep the surface"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_enscape_gate/sq29.json",
+    "parity/qc/w0_p2_enscape_gate/sq21.json",
+    "parity/qc/w0_p2_enscape_gate/anim.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5706"
+   ],
+   "claim_map": {
+    "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
+    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction",
+    "dino8-kernel/include/dino8/kernel/outscape_anim.h": "Pt3 operators, Dot, Cross, Norm, Unit"
+   }
+  },
+  {
+   "id": "D8-ENSCAPE-SPLITB-0611",
+   "tests": [
+    "extra::FamEnscapeDecalTypedSize"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "width only, height only, both and neither, in every unit, on wide, tall and square images"
+    },
+    {
+     "id": "c2",
+     "text": "sizes that are NaN, infinite, zero or negative count as not given, and images with a side of 0 give 0 x 0"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_enscape_gate/sq29.json",
+    "parity/qc/w0_p2_enscape_gate/sq21.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5707"
+   ],
+   "claim_map": {
+    "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
+    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction"
+   }
+  },
+  {
+   "id": "D8-ENSCAPE-SPLITB-0617",
+   "tests": [
+    "extra::FamEnscapeDecalConformsToCurves"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "bilinear and nearest reading at texel centres, between texels and beyond the outermost centres of 4x2 and 3x2 images, and on the cylinder without fade"
+    },
+    {
+     "id": "c2",
+     "text": "the grazing fade for fade cosines 0.25, 0.5, 1 and 2, off for 0, negative and NaN, and the NaN normal"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_enscape_gate/sq29.json",
+    "parity/qc/w0_p2_enscape_gate/sq21.json",
+    "parity/qc/w0_p2_enscape_gate/anim.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5708"
+   ],
+   "claim_map": {
+    "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
+    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction",
+    "dino8-kernel/include/dino8/kernel/outscape_anim.h": "Pt3 operators, Dot, Cross, Norm, Unit"
+   }
+  },
+  {
+   "id": "D8-ENSCAPE-SPLITB-0620",
+   "tests": [
+    "extra::FamEnscapeFogShaftsRayMarched"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "march values for 1 to 333 steps, fog densities and phase asymmetries, slit widths, a ray in the open half space and a ray that misses the beam"
+    },
+    {
+     "id": "c2",
+     "text": "zero results for steps below 1, ray length 0, no scattering, no extinction, no sun, density 0, NaN or infinite"
+    },
+    {
+     "id": "c3",
+     "text": "1500 and 4000 steps against the 300000-step reference within half a percent"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_enscape_gate/sq29.json",
+    "parity/qc/w0_p2_enscape_gate/sq21.json",
+    "parity/qc/w0_p2_enscape_gate/anim.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5709"
+   ],
+   "claim_map": {
+    "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
+    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction",
+    "dino8-kernel/include/dino8/kernel/outscape_anim.h": "Pt3 operators, Dot, Cross, Norm, Unit"
+   }
+  },
+  {
+   "id": "D8-ENSCAPE-SPLITB-1803",
+   "tests": [
+    "extra::FamEnscapeOutputPathIsNeutral"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "neutral controls give x / (1 + x) in the live values and the 8-bit sRGB codes in the file"
+    },
+    {
+     "id": "c2",
+     "text": "exposure scale 0.25, 2 and 3 and saturation 0, 0.5 and 1.6 give the oracle's values"
+    },
+    {
+     "id": "c3",
+     "text": "vignette strengths 0.6 and 1 act before exposure, a negative strength is off, and frames of the wrong size are empty"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_enscape_gate/sq29.json",
+    "parity/qc/w0_p2_enscape_gate/sq21.json",
+    "parity/qc/w0_p2_enscape_gate/post.json",
+    "parity/qc/w0_p2_enscape_gate/calc.json",
+    "parity/qc/w0_p2_enscape_gate/grade.json",
+    "parity/qc/w0_p2_enscape_gate/rm.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5710"
+   ],
+   "claim_map": {
+    "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
+    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction",
+    "dino8-kernel/include/dino8/kernel/outscape_post.h": "WhiteBalanceGains, ApplyWhiteBalance, ArtisticVignetteGain, ApplyArtisticVignette, ApplyLensStage",
+    "dino8-kernel/include/dino8/kernel/outscape_calc.h": "LogAverageLuminance, AutoExposureScale, LinearToSrgb8, ToneReinhard and the full-turn path of IesProfile::CandelaAt (Layout checks for photometric type 1, the guards, the fold of the horizontal angle, the bilinear read); the other horizontal layouts are outside the claim",
+    "dino8-kernel/include/dino8/kernel/outscape_grade.h": "AdjustSaturation",
+    "dino8-kernel/include/dino8/kernel/render_math.h": "LinearToSrgb"
+   }
+  },
+  {
+   "id": "D8-ENSCAPE-SPLITB-1804",
+   "tests": [
+    "extra::FamEnscapeFrameMeteringAndScale"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the luminance of a rendered lamp-lit floor frame over several sizes"
+    },
+    {
+     "id": "c2",
+     "text": "floor frames with a size, pitch, lumens or height that is not usable are empty"
+    },
+    {
+     "id": "c3",
+     "text": "the log average, scale and scaled pixels of coloured, black, negative, single-pixel, custom-key and empty frames"
+    },
+    {
+     "id": "c4",
+     "text": "the night frame and the daylit frame reach the same mean display value"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_enscape_gate/sq29.json",
+    "parity/qc/w0_p2_enscape_gate/calc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5711"
+   ],
+   "claim_map": {
+    "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
+    "dino8-kernel/include/dino8/kernel/outscape_calc.h": "LogAverageLuminance, AutoExposureScale, LinearToSrgb8, ToneReinhard and the full-turn path of IesProfile::CandelaAt (Layout checks for photometric type 1, the guards, the fold of the horizontal angle, the bilinear read); the other horizontal layouts are outside the claim"
+   }
+  },
+  {
+   "id": "D8-ENSCAPE-SPLITB-1807",
+   "tests": [
+    "extra::FamEnscapeTextureSampledThroughTransform"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "identity, flips, quarter turns and their combinations on 4x4 and 3x2 textures, nearest and bilinear"
+    },
+    {
+     "id": "c2",
+     "text": "angles 30, -50.5 and 135 with each wrap mode, non-finite angles and empty results"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_enscape_gate/sq29.json",
+    "parity/qc/w0_p2_enscape_gate/small.json",
+    "parity/qc/w0_p2_enscape_gate/out.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5712"
+   ],
+   "claim_map": {
+    "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
+    "dino8-kernel/include/dino8/kernel/outscape_sq24.h": "CosSinDeg, InverseTransformTexCoord, BumpNormalFromHeightMap, TwoSidedNormal",
+    "dino8-kernel/include/dino8/kernel/outscape_sq26_out.h": "SampleTextureBilinear"
+   }
+  },
+  {
+   "id": "D8-ENSCAPE-SPLITB-1808",
+   "tests": [
+    "extra::FamEnscapeHeightTextureNormals"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "normals of ramps along x and y, random 5x4 maps, single rows, columns and pixels, scale 0 and negative scale"
+    },
+    {
+     "id": "c2",
+     "text": "diffuse factors for eight light directions including zero, non-finite and below the surface"
+    },
+    {
+     "id": "c3",
+     "text": "codes out of range, wrong size, pitch and scale that are unusable, and empty sizes"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_enscape_gate/sq29.json",
+    "parity/qc/w0_p2_enscape_gate/small.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5713"
+   ],
+   "claim_map": {
+    "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
+    "dino8-kernel/include/dino8/kernel/outscape_sq24.h": "CosSinDeg, InverseTransformTexCoord, BumpNormalFromHeightMap, TwoSidedNormal"
+   }
+  },
+  {
+   "id": "D8-ENSCAPE-SPLITB-1809",
+   "tests": [
+    "extra::FamEnscapeTwoSidedShadingWithShadows"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "planes seen from the front and behind with different sun directions, windings and image sizes"
+    },
+    {
+     "id": "c2",
+     "text": "shadow of an occluder with shadows on and off, nothing hit, a degenerate triangle, triangle behind the camera, nearer of two planes, and unusable sizes"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_enscape_gate/sq29.json",
+    "parity/qc/w0_p2_enscape_gate/small.json",
+    "parity/qc/w0_p2_enscape_gate/sq21.json",
+    "parity/qc/w0_p2_enscape_gate/anim.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5714"
+   ],
+   "claim_map": {
+    "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
+    "dino8-kernel/include/dino8/kernel/outscape_sq24.h": "CosSinDeg, InverseTransformTexCoord, BumpNormalFromHeightMap, TwoSidedNormal",
+    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction",
+    "dino8-kernel/include/dino8/kernel/outscape_anim.h": "Pt3 operators, Dot, Cross, Norm, Unit"
+   }
+  },
+  {
+   "id": "D8-ENSCAPE-SPLITB-2601",
+   "tests": [
+    "extra::FamEnscapeClipPlanesOfTheScene"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "planes for one box, two boxes, a deleted box, a moved box, camera inside the box, oblique views and unit and non-unit view directions"
+    },
+    {
+     "id": "c2",
+     "text": "unusable boxes ignored, empty and behind-the-camera scenes, zero direction and unusable minimum refused"
+    },
+    {
+     "id": "c3",
+     "text": "every corner of the scene between 0 and 1 in the depth buffer"
+    },
+    {
+     "id": "c4",
+     "text": "depth value at the planes and between, and its refusals"
+    },
+    {
+     "id": "c5",
+     "text": "depth distance as the inverse, infinite beyond the limit, and its refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_enscape_gate/sq29.json",
+    "parity/qc/w0_p2_enscape_gate/cam.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5715"
+   ],
+   "claim_map": {
+    "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
+    "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h": "ClipPlanesForBox"
+   }
+  },
+  {
+   "id": "D8-ENSCAPE-SPLITB-2603",
+   "tests": [
+    "extra::FamEnscapeExrAndTgaTags"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "EXR: insertion, replacement in the middle and at the end, already tagged, tiled and long-name files"
+    },
+    {
+     "id": "c2",
+     "text": "EXR refusals: multi-part, magic, versions, unterminated header, attribute past the end, wrong type or size, short and empty buffers"
+    },
+    {
+     "id": "c3",
+     "text": "TGA: no footer, footer without area, footer with a developer offset, update in place, other gamma numbers and the allowed image types"
+    },
+    {
+     "id": "c4",
+     "text": "TGA refusals: image types 0, 4 and 12, bad numerators and denominators, short buffers, an area of another size or not fitting"
+    },
+    {
+     "id": "c5",
+     "text": "files of more than 16 MiB: offsets and attribute sizes with the high byte set are read and written whole"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_enscape_gate/sq29.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ENSCAPE-SPLITB-5716"
+   ],
+   "claim_map": {
+    "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end"
+   }
+  }
+ ]
+}

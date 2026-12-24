@@ -310,24 +310,29 @@ def make_table(seed, scale=1000.0):
     return t
 
 
-def candela_at(table, v, h):
-    """Full 360 table, bilinear, h folded into [0, 360), nothing outside the vertical range."""
-    if v < IES_V[0] - 1e-9 or v > IES_V[-1] + 1e-9:
+def candela_at(table, v, h, V=None, H=None):
+    """A table over horizontal angles H (rows) and vertical angles V (columns) that the file does not declare symmetric: bilinear, h folded into [0, 360) and then limited
+    to the first and last horizontal angle, nothing outside the vertical range (a tolerance of 1e-9 degrees at both ends)."""
+    V = IES_V if V is None else V
+    H = IES_H if H is None else H
+    if len(V) == 0 or len(H) == 0:
+        return 0.0
+    if v < V[0] - 1e-9 or v > V[-1] + 1e-9:
         return 0.0
     hh = math.fmod(h, 360.0)
     if hh < 0:
         hh += 360.0
-    hh = min(max(hh, 0.0), 360.0)
+    hh = min(max(hh, H[0]), H[-1])
     h1 = 0
-    while h1 + 1 < len(IES_H) - 1 and IES_H[h1 + 1] < hh:
+    while h1 + 1 < len(H) - 1 and H[h1 + 1] < hh:
         h1 += 1
-    h2 = min(h1 + 1, len(IES_H) - 1)
-    th = 0.0 if IES_H[h2] == IES_H[h1] else (hh - IES_H[h1]) / (IES_H[h2] - IES_H[h1])
+    h2 = min(h1 + 1, len(H) - 1)
+    th = 0.0 if H[h2] == H[h1] else (hh - H[h1]) / (H[h2] - H[h1])
     v1 = 0
-    while v1 + 1 < len(IES_V) - 1 and IES_V[v1 + 1] < v:
+    while v1 + 1 < len(V) - 1 and V[v1 + 1] < v:
         v1 += 1
-    v2 = min(v1 + 1, len(IES_V) - 1)
-    tv = 0.0 if IES_V[v2] == IES_V[v1] else (v - IES_V[v1]) / (IES_V[v2] - IES_V[v1])
+    v2 = min(v1 + 1, len(V) - 1)
+    tv = 0.0 if V[v2] == V[v1] else (v - V[v1]) / (V[v2] - V[v1])
     a = table[h1][v1] * (1 - tv) + table[h1][v2] * tv
     b = table[h2][v1] * (1 - tv) + table[h2][v2] * tv
     return a * (1 - th) + b * th
@@ -360,7 +365,9 @@ def gen_opening():
     row = "D8-ENSCAPE-SPLITB-0606"
     tab = make_table(606)
     qs = [(0.0, 0.0), (30.0, 45.0), (45.0, 100.0), (60.0, 270.0), (75.0, 400.0), (89.9, 10.0), (90.0, 10.0), (100.0, 10.0), (15.0, -80.0), (59.9, 359.0), (0.0, 123.0)]
-    def run(label, group, ok, units, w, l, hgt, qlist, t=tab):
+    def run(label, group, ok, units, w, l, hgt, qlist, t=tab, V=None, H=None):
+        V = IES_V if V is None else V
+        H = IES_H if H is None else H
         area = opening_area(ok, units, w, l, hgt)
         om = opening_metres(ok, units, w, l, hgt) or (NAN, NAN, NAN)
         want = [om[0], om[1], om[2], area]
@@ -368,8 +375,8 @@ def gen_opening():
             if not (area > 0) or not math.isfinite(v) or not math.isfinite(h):
                 want.append(NAN)
                 continue
-            want.append(0.0 if v >= 90.0 else candela_at(t, v, h) / (area * math.cos(math.radians(v))))
-        case(row, label, group, want, tol=tolof([x for x in want if x == x and abs(x) != INF], 1e-12), p=ies_p(ok, units, w, l, hgt), a=IES_V, b=IES_H, c=ies_cd(t), d=[x for q in qlist for x in q])
+            want.append(0.0 if v >= 90.0 else candela_at(t, v, h, V, H) / (area * math.cos(math.radians(v))))
+        case(row, label, group, want, tol=tolof([x for x in want if x == x and abs(x) != INF], 1e-12), p=ies_p(ok, units, w, l, hgt), a=V, b=H, c=ies_cd(t), d=[x for q in qlist for x in q])
     run("opening in feet 2 x 3", 1, True, 1, 2.0, 3.0, 0.5, qs)
     run("opening in metres 0.6 x 0.6", 1, True, 2, 0.6, 0.6, 0.0, qs)
     run("one foot square is 0.09290304 square metres", 1, True, 1, 1.0, 1.0, 0.0, qs[:3])
@@ -386,6 +393,29 @@ def gen_opening():
     run("a side that is negative infinity counts as 0", 2, True, 2, -INF, 0.5, 0.0, qs[:3])
     run("directions at and around 90 degrees and below 0", 2, True, 2, 0.6, 0.6, 0.0, [(89.5, 20.0), (89.999, 20.0), (90.0, 20.0), (90.001, 20.0), (91.0, 20.0), (-10.0, 20.0), (-0.001, 20.0), (180.0, 0.0), (0.0, 0.0), (30.0, 0.0), (30.0, 360.0), (30.0, -360.0), (30.0, 720.0)])
     run("a very wide opening 4 x 0.01 feet", 1, True, 1, 4.0, 0.01, 0.0, qs[:4])
+    rng = random.Random(6060)
+    def rtab(nh, nv):
+        return [[round(rng.uniform(5, 900), 1) for _ in range(nv)] for _ in range(nh)]
+    # tables of other shapes: two angles each way, irregular spacing, a horizontal range that does not start at 0, and 80 degrees as the last vertical angle
+    T2V, T2H = [0, 80], [0, 360]
+    t2 = rtab(2, 2)
+    T3V, T3H = [0, 40, 80], [10, 100, 300]
+    t3 = rtab(3, 3)
+    T4V, T4H = [0, 20, 50, 80], [0, 45, 360]
+    t4 = rtab(3, 4)
+    T5V, T5H = [0, 25, 50, 75, 80], [0, 72, 144, 216, 288, 360]
+    t5 = rtab(6, 5)
+    def grid(V, H):
+        qs_ = [(v, h) for v in V for h in H]
+        qs_ += [((V[i] + V[i + 1]) / 2.0, (H[j] + H[j + 1]) / 2.0) for i in range(len(V) - 1) for j in range(len(H) - 1)]
+        qs_ += [(V[0], 0.0), (V[-1], 0.0), (V[0], -0.0), (V[-1] / 3.0, 0.5), (V[-1] / 3.0, 359.5), (V[-1] / 3.0, -0.5), (V[-1] / 3.0, 360.0), (V[-1] / 3.0, 720.0), (V[-1] / 3.0, 725.0),
+                (V[-1] / 2.0, 1.0), (V[-1] / 2.0, 5.0), (V[-1] / 2.0, 355.0), (V[-1] / 2.0, 100.0), (V[-1] / 2.0, 180.0), (V[-1] / 2.0, 270.0), (V[-1] * 0.9, 33.3)]
+        return qs_
+    for nm, V, H, tt in (("2 x 2 table", T2V, T2H, t2), ("3 x 3 table with h from 10 to 300", T3V, T3H, t3), ("3 x 4 table", T4V, T4H, t4), ("6 x 5 table", T5V, T5H, t5)):
+        run("table reads: " + nm, 3, True, 2, 0.6, 0.6, 0.0, grid(V, H), t=tt, V=V, H=H)
+    edges = [(-1e-9, 20.0), (-5e-10, 20.0), (-5e-8, 20.0), (-2e-9, 20.0), (80.0 + 1e-9, 20.0), (80.0 + 5e-10, 20.0), (80.0 + 5e-8, 20.0), (80.0 + 2e-9, 20.0), (-1e-3, 20.0), (80.001, 20.0), (0.0, 20.0), (80.0, 20.0)]
+    run("vertical range tolerance of 1e-9 degrees at both ends", 3, True, 2, 0.6, 0.6, 0.0, edges, t=t3, V=T3V, H=T3H)
+    run("horizontal angles below the first and above the last are held at them", 3, True, 2, 0.6, 0.6, 0.0, [(40.0, 5.0), (40.0, 9.999), (40.0, 10.0), (40.0, 300.0), (40.0, 305.0), (40.0, 359.0), (40.0, 0.0), (40.0, -50.0)], t=t3, V=T3V, H=T3H)
     run("a slender opening 0.1 x 2 feet", 1, True, 1, 0.1, 2.0, 0.0, qs[:5])
 
 
@@ -397,7 +427,7 @@ def rotmat(yaw, pitch, roll):
     return mm(rz(yaw), mm(ry(pitch), rx(roll)))
 
 
-def lamp_candela(t, ang, d):
+def lamp_candela(t, ang, d, V=None, H=None):
     if not all(math.isfinite(x) for x in d):
         return 0.0
     n = norm(d)
@@ -409,7 +439,7 @@ def lamp_candela(t, ang, d):
     loc = [sum(R[i][j] * d[i] for i in range(3)) for j in range(3)]  # R^T d
     v = math.degrees(math.atan2(math.hypot(loc[0], loc[1]), -loc[2]))
     h = math.degrees(math.atan2(loc[1], loc[0]))
-    return candela_at(t, v, h)
+    return candela_at(t, v, h, V, H)
 
 
 def gen_pose():
@@ -434,6 +464,14 @@ def gen_pose():
     run("angles that are not finite count as 0", 2, (NAN, INF, -INF), dirs)
     run("directions that are zero or not finite give 0", 2, (30.0, 0.0, 0.0), [(0, 0, 0), (NAN, 0, -1), (0, INF, 0), (0, 0, -INF), (0, 0, -1)])
     run("a full turn restores the pattern", 2, (360.0, 0.0, 0.0), dirs)
+    for lab, okf, vv, hh in (("a profile that did not parse gives 0 everywhere", 0.0, IES_V, IES_H), ("a profile without vertical angles gives 0", 1.0, [], IES_H), ("a profile without horizontal angles gives 0", 1.0, IES_V, [])):
+        want = [0.0 for d in dirs]
+        case(row, lab, 2, want, p=[okf, 2, 0.5, 0.5, 0.0, 0.0, 0.0, 0.0], a=vv, b=hh, c=ies_cd(tab) if (vv and hh) else ies_cd(tab), d=[x for d in dirs for x in d])
+    t2 = [[300.0, 700.0], [450.0, 100.0]]
+    for ang in ((0.0, 0.0, 0.0), (40.0, 0.0, 0.0), (0.0, 20.0, 0.0), (-130.0, 35.0, 80.0)):
+        ds = [(0, 0, -1), (1, 0, -1), (-1, 0, -1), (0, 1, -2), (0, -1, -2), (1, 1, -3), (-1, 2, -4), (0.2, -0.1, -1), (1, 0, 0), (0, 0, 1)]
+        want = [lamp_candela(t2, ang, d, [0, 180], [0, 360]) for d in ds]
+        case(row, "a 2 x 2 table whose last row differs from the first, pose %s" % (ang,), 1, want, p=[1.0, 2, 0.5, 0.5, 0.0] + list(ang), a=[0, 180], b=[0, 360], c=ies_cd(t2), d=[x for d in ds for x in d])
     run("a lamp pitched 180 degrees sees the table backwards", 2, (0.0, 180.0, 0.0), [(0, 0, 1), (0.3, 0, 1), (0, 0, -1)])
 
 
@@ -912,6 +950,11 @@ def gen_twosided():
     run("sun on the other side, viewer behind", 1, plane, back, sun_front)
     run("sun grazing the plane is dark", 1, plane, front, (1.0, 0.0, 0.0))
     run("a larger image 11 x 9", 1, plane, front, sun_front, w=11, h=9, hfov=0.9)
+    tilted = [((-2.0, -0.5, -2.0), (2.0, 0.5, -2.0), (2.0, 0.5, 2.0)), ((-2.0, -0.5, -2.0), (2.0, 0.5, 2.0), (-2.0, -0.5, 2.0))]
+    run("a plane turned about the vertical axis (its normal has a component along x)", 1, tilted, front, unit((0.5, -0.8, 0.3)), w=9, h=7)
+    run("the same plane seen from behind", 1, tilted, back, unit((0.5, 0.8, 0.3)), w=9, h=7)
+    inclined = [((-2.0, -0.5, -2.0), (2.0, -0.5, -2.0), (2.0, 0.5, 2.0)), ((-2.0, -0.5, -2.0), (2.0, 0.5, 2.0), (-2.0, 0.5, 2.0))]
+    run("a plane tilted about the x axis", 1, inclined, front, unit((0.2, -0.8, 0.5)), w=9, h=7)
     run("an image 1 pixel wide", 1, plane, front, sun_front, w=1, h=6)
     run("an image 1 pixel high", 1, plane, front, sun_front, w=6, h=1)
     run("a wide field of view 3.1 radians", 1, plane, front, sun_front, w=5, h=3, hfov=3.1)
@@ -944,6 +987,8 @@ def gen_twosided():
     edge("a camera 5e-8 in front of the triangle sees it", 0.25, 0.25, py_=-5e-8)
     edge("a camera 5e-10 in front of the triangle does not see it", 0.25, 0.25, py_=-5e-10)
     edge("a camera exactly on the triangle does not see it", 0.25, 0.25, py_=0.0)
+    edge("a camera exactly 1e-9 in front of the triangle does not see it", 0.25, 0.25, py_=-1e-9)
+    edge("a camera 2e-9 in front of the triangle sees it", 0.25, 0.25, py_=-2e-9)
     case(row, "width 0 gives empty buffers", 2, [], p=[1.0, 0, 5, 0, -1, 0, 3.0, 0.6, 0] + list(front[0]) + list(front[1]) + list(front[2]) + list(front[3]), a=[c for t in plane for p_ in t for c in p_])
     case(row, "height 0 gives empty buffers", 2, [], p=[1.0, 7, 0, 0, -1, 0, 3.0, 0.6, 0] + list(front[0]) + list(front[1]) + list(front[2]) + list(front[3]), a=[c for t in plane for p_ in t for c in p_])
     case(row, "field of view 0 gives empty buffers", 2, [], p=[0.0, 7, 5, 0, -1, 0, 3.0, 0.6, 0] + list(front[0]) + list(front[1]) + list(front[2]) + list(front[3]), a=[c for t in plane for p_ in t for c in p_])
@@ -1036,6 +1081,9 @@ def gen_clip():
     planes("only unusable boxes are refused", 2, [(5.0, 5.0, 5.0, 1.0, 1.0, 1.0)])
     planes("no box is refused", 2, [])
     planes("a box wholly behind the camera is refused", 2, [boxC])
+    planes("the far end of the box 0.5 m ahead still counts as ahead", 1, [(-1.0, -10.4, 0.0, 1.0, -9.5, 2.0)])
+    planes("a box ending 0.001 m ahead is accepted", 1, [(-1.0, -12.0, 0.0, 1.0, -9.999, 2.0)])
+    planes("a box ending exactly at the camera is refused", 2, [(-1.0, -12.0, 0.0, 1.0, -10.0, 2.0)])
     planes("a zero viewing direction is refused", 2, [boxA], dr=(0.0, 0.0, 0.0))
     planes("a minimum near of 0 is refused", 2, [boxA], mn=0.0)
     planes("a negative minimum near is refused", 2, [boxA], mn=-1.0)
@@ -1143,6 +1191,7 @@ def ext_area(author=b"Pat", gamma=(1, 1), size=495):
     a[0:2] = struct.pack("<H", size)
     a[2:2 + len(author)] = author
     a[478:482] = struct.pack("<HH", gamma[0], gamma[1])
+    a[482:486] = b"\x55\x66\x77\x88"
     a[490:494] = b"\x07\x08\x09\x0a"
     return bytes(a)
 
@@ -1390,13 +1439,13 @@ def describe_rows():
         "Table k0603c: 45 text cases (30 accepted spellings, 15 refused) and 9 conversion cases (one per unit and a zero case, and the angle and level case) from gen_enscape.py.",
         "unit index and ok flag exact; converted lengths within 1e-12 relative")
     row("D8-ENSCAPE-SPLITB-0606", "OpeningAreaLight", "IesOpeningArea and IesOpeningLuminance (outscape_sq29.h)",
-        "The luminous opening of a photometric file becomes an area light: its area in square metres is width x length after the unit conversion (a file in feet is converted with 1 ft = 0.3048 m, so a square foot is 0.09290304 square metres; a file in metres keeps its numbers); a side that is not above 0 (a point source) gives area 0 and no luminance (NaN), a profile that did not parse or has a unit type other than feet or metres gives NaN; the luminance seen from a direction at vertical angle v is the candela of the table (bilinear, as the file's table is read) divided by the area times cos v, and is 0 from 90 degrees up.",
+        "The luminous opening of a photometric file becomes an area light: its width, length and height in metres follow from the unit type (a file in feet is converted with 1 ft = 0.3048 m, so a square foot is 0.09290304 square metres; a file in metres keeps its numbers) and its area in square metres is width x length with a side that is not above 0 counted as 0 (a point source has area 0 and no luminance, NaN), while a profile that did not parse, has a unit type other than feet or metres or a side that is not a number gives NaN; the luminance seen from a direction at vertical angle v is the candela of the table divided by the area times cos v, and is 0 from 90 degrees up; the candela is read from a table over horizontal angles (rows) and vertical angles (columns) bilinearly, with the horizontal angle folded into one turn and then held between the first and the last horizontal angle of the table, and nothing (0) outside the vertical range of the table with a tolerance of 1e-9 degrees at both ends.",
         [("c1", "area in square metres for files in feet and in metres, and luminance = candela / (area cos v) at several directions"), ("c2", "point sources, negative sides, other unit types, unparsed profiles, non-finite directions and directions from 90 degrees up")],
         "the unit handling of photometric files inside the renderer's light loader and the area light being drawn from the opening (equality with the reference application's lights)",
         "Table k0606c: 12 cases with a 7 x 5 full-turn candela table (vertical 0 to 180, horizontal 0 to 360) of 11 query directions each, openings in feet and metres, point sources, negative sides, unit types 0 and 3 and an unparsed file, from gen_enscape.py.",
         "each area and luminance within 1e-12 relative of the oracle; NaN where the oracle has NaN")
     row("D8-ENSCAPE-SPLITB-0607", "LampPoseTurnsPattern", "LampPoseFromYawPitchRoll and IesCandelaTowardWorld (outscape_sq29.h)",
-        "A photometric lamp placed with a pose turns its pattern with it: the pose is the rotation Rz(yaw) Ry(pitch) Rx(roll) in degrees (angles that are not finite count as 0), the candela sent toward a world direction is the table value at the vertical angle from the lamp's own nadir and the horizontal angle atan2(local y, local x) of that direction in the lamp's frame (0 on its axis), so a yaw turns the pattern about the vertical axis, a pitch or roll tips the lamp, a full turn restores the pattern, and a zero or non-finite direction gives 0.",
+        "A photometric lamp placed with a pose turns its pattern with it: the pose is the rotation Rz(yaw) Ry(pitch) Rx(roll) in degrees (angles that are not finite count as 0), the candela sent toward a world direction is the table value (read as in the opening row) at the vertical angle from the lamp's own nadir and the horizontal angle atan2(local y, local x) of that direction in the lamp's frame (on the lamp's axis the horizontal angle does not matter when the table's first and last vertical columns are equal over all horizontal angles, as the planes of a lamp meet there), so a yaw turns the pattern about the vertical axis, a pitch or roll tips the lamp, a full turn restores the pattern, and a zero or non-finite direction, a profile that did not parse or a table without angles gives 0.",
         [("c1", "candela toward 13 world directions for yaw, pitch, roll and combined poses equals the table read in the lamp's frame"), ("c2", "non-finite angles count as 0, zero and non-finite directions give 0, a full turn restores the pattern, a lamp pitched 180 degrees reads the table upside down")],
         "the rotation control of the light in the settings window and the transform of the light following its lamp asset in the scene (equality with the reference application)",
         "Table k0607c: 20 cases with a 7 x 5 candela table whose first and last vertical columns are equal for all horizontal angles, 13 directions each, for poses with yaw 0, 30, 90, 180, 270, 450, -90, 45 and 359, pitch 90, -90, 35 and 180, roll 90 and -40, two combined poses, non-finite angles and degenerate directions, from gen_enscape.py (matrix product written out in Python).",
@@ -1426,7 +1475,7 @@ def describe_rows():
         "Table k0617c: 8 cylinder and flat-wall cases with 10, 10 and 24 pixels from gen_enscape.py (angles -90 to 180 degrees on the cylinder, 4x2 and 3x2 random images).",
         "each channel within 1e-12 of the oracle")
     row("D8-ENSCAPE-SPLITB-0620", "FogShaftsRayMarched", "MarchShaftRadiance (outscape_sq29.h)",
-        "The light shaft of a lit slit in fog is found by ray marching: a camera ray is cut into equal pieces, the midpoint of each is tested for sun light through the slit, and the lit pieces add exp(-sigma_t t) dt along the ray; the sum times sigma_s x Henyey-Greenstein phase x illuminance is the in-scattered radiance, a density multiplier scales both coefficients, a sun parallel to the wall is not blocked, and fewer than 1 step, a ray length, scattering, extinction, illuminance or density that is not above 0 (or not finite for the density) gives exactly 0; with 1500 or 4000 steps the value is within half a percent of a 300000-step march of the same model.",
+        "The light shaft of a lit slit in fog is found by ray marching: a camera ray is cut into equal pieces, the midpoint of each is tested for sun light through the slit, and the lit pieces add exp(-sigma_t t) dt along the ray; the sum times sigma_s x Henyey-Greenstein phase x illuminance is the in-scattered radiance, a density multiplier scales both coefficients, a sun parallel to the wall is not blocked, a sample exactly on the wall plane is lit only when it lies in the slit, a sample exactly at the slit edge is lit, and fewer than 1 step, a ray length, scattering, extinction, illuminance or density that is not above 0 (or not finite for the density) gives exactly 0; with 1500 or 4000 steps the value is within half a percent of a 300000-step march of the same model.",
         [("c1", "march values for 1 to 333 steps, fog densities and phase asymmetries, slit widths, a ray in the open half space and a ray that misses the beam"), ("c2", "zero results for steps below 1, ray length 0, no scattering, no extinction, no sun, density 0, NaN or infinite"), ("c3", "1500 and 4000 steps against the 300000-step reference within half a percent")],
         "the shadow maps and the volumetric pass of the renderer on a graphics card, and the fog density controls in the settings window (equality with the reference application)",
         "Table k0620c: 21 cases of the geometry of a slit wall in the plane y = 0 with the sun at (0.3, 0.8, 0.5) normalised and a camera ray from (-4, -3, 0), plus two convergence cases, from gen_enscape.py.",
@@ -1456,13 +1505,13 @@ def describe_rows():
         "Table k1808c: 10 normal cases, 8 light cases and a ramp case, and 10 refusal and limiting cases from gen_enscape.py.",
         "each normal component and factor within 1e-12 of the oracle")
     row("D8-ENSCAPE-SPLITB-1809", "TwoSidedShadingWithShadows", "RenderTwoSidedFrame (outscape_sq29.h)",
-        "Surfaces without a closed volume are shaded from both sides in a small ray-cast frame: for each pixel of a pinhole camera the nearest triangle hit is found without back-face culling (a triangle is hit from either side), the shading normal is its normal turned toward the viewer, the radiance is albedo / pi x illuminance x max(0, n . toSun), a plane seen from behind and lit from behind gives the same picture as the mirror configuration in front, light on the other side of the surface from the viewer gives 0, the winding of the triangles does not change the picture, and with shadows on a shadow ray toward the sun that meets any triangle takes the light away; pixels that hit nothing have depth +infinity and radiance 0.",
+        "Surfaces without a closed volume are shaded from both sides in a small ray-cast frame: for each pixel of a pinhole camera the nearest hit at a distance above 1e-9 in a closed triangle (edges and vertices count) is found without back-face culling (a triangle is hit from either side), the shading normal is its normal turned toward the viewer, the radiance is albedo / pi x illuminance x max(0, n . toSun), a plane seen from behind and lit from behind gives the same picture as the mirror configuration in front, light on the other side of the surface from the viewer gives 0, the winding of the triangles does not change the picture, and with shadows on a shadow ray toward the sun that meets any triangle takes the light away; pixels that hit nothing have depth +infinity and radiance 0.",
         [("c1", "planes seen from the front and behind with different sun directions, windings and image sizes"), ("c2", "shadow of an occluder with shadows on and off, nothing hit, a degenerate triangle, triangle behind the camera, nearer of two planes, and unusable sizes")],
         "the renderer shading every open surface this way in its path-traced and raster paths on a graphics card (equality with the reference application's picture)",
         "Table k1809c: 9 value cases and 10 shadow and edge cases of 7 x 5, 11 x 9 and 9 x 7 pixels from gen_enscape.py (Moller-Trumbore written again in Python); primary-ray barycentric margins are above 1e-5.",
         "depth and radiance within 1e-12 of the oracle")
     row("D8-ENSCAPE-SPLITB-2601", "ClipPlanesOfTheScene", "ClipPlanesForScene and DepthBufferValue (outscape_sq29.h)",
-        "The clip planes follow the whole scene: the boxes of the model that are usable (finite, no corner below its opposite corner) are united and the near and far distances are the least (not below the minimum near distance, 0.01 by default) and greatest depth of a corner of that union along the viewing direction, so adding, moving or deleting a box moves the planes, and a scene with no usable box, a box wholly behind the camera, a zero viewing direction or a minimum near that is not above 0 is refused; the depth buffer value of a point at distance z is f (z - n) / (z (f - n)) (0 at the near plane, 1 at the far plane, NaN unless 0 < n < f and z > 0), every corner of the scene gets a value between 0 and 1, and the inverse n f / (f - d (f - n)) gives back the distance (+infinity where the denominator is not above 0).",
+        "The clip planes follow the whole scene: the boxes of the model that are usable (finite, no corner below its opposite corner) are united and the near and far distances are the least (not below the minimum near distance, 0.01 by default) and greatest depth of a corner of that union along the viewing direction, so adding, moving or deleting a box moves the planes, and a scene with no usable box, a box wholly behind the camera, a zero viewing direction or a minimum near that is not above 0 is refused; the depth buffer value of a point at distance z is f (z - n) / (z (f - n)) (0 at the near plane, 1 at the far plane, NaN unless 0 < n < f and z > 0), a flat box (a point or a plane) is usable, every corner of the scene gets a value between 0 and 1, and the inverse n f / (f - d (f - n)) gives back the distance (+infinity where the denominator is not above 0).",
         [("c1", "planes for one box, two boxes, a deleted box, a moved box, camera inside the box, oblique views and unit and non-unit view directions"), ("c2", "unusable boxes ignored, empty and behind-the-camera scenes, zero direction and unusable minimum refused"), ("c3", "every corner of the scene between 0 and 1 in the depth buffer"), ("c4", "depth value at the planes and between, and its refusals"), ("c5", "depth distance as the inverse, infinite beyond the limit, and its refusals")],
         "the renderer taking these planes for its depth buffer on a graphics card, and the scene bounds being tracked as the model is edited in the host (equality with the reference application)",
         "Table k2601c: 19 plane cases, 4 corner cases, 17 depth value cases and 12 distance cases from gen_enscape.py (corner enumeration written out in Python).",

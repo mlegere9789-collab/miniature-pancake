@@ -18,7 +18,8 @@
   "rest": "the opacity control in the settings window and the renderer blending the decal on a graphics card (equality with the reference application's screen output)",
   "corpus": "Table k0601c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 10 cases (group 1: 5, group 2: 5) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: a 6-pixel wall image with a 2x2 decal image of alpha 1, 0.5, 1 and 0.25 at opacities 0, 0.25, 0.5, 0.9 and 1 and the edge opacities NaN, 2, -1 and infinity.",
   "threshold": "each blended value within 1e-12 of the oracle; opacity 0 bit for bit",
-  "cases": 10
+  "cases": 10,
+  "split_id": "D8-ENSCAPE-SPLITB-5701"
  },
  {
   "id": "D8-ENSCAPE-SPLITB-0603",
@@ -39,14 +40,15 @@
   "rest": "the host bridges actually reading the unit setting from the model document and passing materials, textures and sound through this conversion in every host (equality with the reference application's behaviour)",
   "corpus": "Table k0603c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 66 cases (group 1: 56, group 2: 10) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: 30 accepted and 15 refused unit texts, and the material and sound lengths in each of the eight units, a zero case and an angle and level case.",
   "threshold": "unit index and ok flag exact; converted lengths within 1e-12 relative",
-  "cases": 66
+  "cases": 66,
+  "split_id": "D8-ENSCAPE-SPLITB-5702"
  },
  {
   "id": "D8-ENSCAPE-SPLITB-0606",
   "test": "extra::FamEnscapeOpeningAreaLight",
   "short": "FamEnscapeOpeningAreaLight",
   "op": "IesOpeningArea and IesOpeningLuminance (outscape_sq29.h)",
-  "statement": "The luminous opening of a photometric file becomes an area light: its area in square metres is width x length after the unit conversion (a file in feet is converted with 1 ft = 0.3048 m, so a square foot is 0.09290304 square metres; a file in metres keeps its numbers); a side that is not above 0 (a point source) gives area 0 and no luminance (NaN), a profile that did not parse or has a unit type other than feet or metres gives NaN; the luminance seen from a direction at vertical angle v is the candela of the table (bilinear, as the file's table is read) divided by the area times cos v, and is 0 from 90 degrees up.",
+  "statement": "The luminous opening of a photometric file becomes an area light: its width, length and height in metres follow from the unit type (a file in feet is converted with 1 ft = 0.3048 m, so a square foot is 0.09290304 square metres; a file in metres keeps its numbers) and its area in square metres is width x length with a side that is not above 0 counted as 0 (a point source has area 0 and no luminance, NaN), while a profile that did not parse, has a unit type other than feet or metres or a side that is not a number gives NaN; the luminance seen from a direction at vertical angle v is the candela of the table divided by the area times cos v, and is 0 from 90 degrees up; the candela is read from a table over horizontal angles (rows) and vertical angles (columns) bilinearly, with the horizontal angle folded into one turn and then held between the first and the last horizontal angle of the table, and nothing (0) outside the vertical range of the table with a tolerance of 1e-9 degrees at both ends.",
   "clauses": [
    {
     "id": "c1",
@@ -58,16 +60,17 @@
    }
   ],
   "rest": "the unit handling of photometric files inside the renderer's light loader and the area light being drawn from the opening (equality with the reference application's lights)",
-  "corpus": "Table k0606c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 17 cases (group 1: 6, group 2: 11) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: a 7 x 5 full-turn candela table (vertical 0 to 180 degrees, horizontal 0 to 360) with up to 11 query directions, openings in feet and metres, point sources, negative sides, unit types 0 and 3, an unparsed file and non-finite directions.",
+  "corpus": "Table k0606c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 23 cases (group 1: 6, group 2: 11, group 3: 6) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: a 7 x 5 full-turn candela table (vertical 0 to 180 degrees, horizontal 0 to 360) with up to 11 query directions, openings in feet and metres, point sources, negative sides, unit types 0 and 3, an unparsed file and non-finite directions.",
   "threshold": "each area and luminance within 1e-12 relative of the oracle; NaN where the oracle has NaN",
-  "cases": 17
+  "cases": 23,
+  "split_id": "D8-ENSCAPE-SPLITB-5703"
  },
  {
   "id": "D8-ENSCAPE-SPLITB-0607",
   "test": "extra::FamEnscapeLampPoseTurnsPattern",
   "short": "FamEnscapeLampPoseTurnsPattern",
   "op": "LampPoseFromYawPitchRoll and IesCandelaTowardWorld (outscape_sq29.h)",
-  "statement": "A photometric lamp placed with a pose turns its pattern with it: the pose is the rotation Rz(yaw) Ry(pitch) Rx(roll) in degrees (angles that are not finite count as 0), the candela sent toward a world direction is the table value at the vertical angle from the lamp's own nadir and the horizontal angle atan2(local y, local x) of that direction in the lamp's frame (0 on its axis), so a yaw turns the pattern about the vertical axis, a pitch or roll tips the lamp, a full turn restores the pattern, and a zero or non-finite direction gives 0.",
+  "statement": "A photometric lamp placed with a pose turns its pattern with it: the pose is the rotation Rz(yaw) Ry(pitch) Rx(roll) in degrees (angles that are not finite count as 0), the candela sent toward a world direction is the table value (read as in the opening row) at the vertical angle from the lamp's own nadir and the horizontal angle atan2(local y, local x) of that direction in the lamp's frame (on the lamp's axis the horizontal angle does not matter when the table's first and last vertical columns are equal over all horizontal angles, as the planes of a lamp meet there), so a yaw turns the pattern about the vertical axis, a pitch or roll tips the lamp, a full turn restores the pattern, and a zero or non-finite direction, a profile that did not parse or a table without angles gives 0.",
   "clauses": [
    {
     "id": "c1",
@@ -79,9 +82,10 @@
    }
   ],
   "rest": "the rotation control of the light in the settings window and the transform of the light following its lamp asset in the scene (equality with the reference application)",
-  "corpus": "Table k0607c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 21 cases (group 1: 17, group 2: 4) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: a 7 x 5 candela table whose first and last vertical columns are equal for all horizontal angles, 13 world directions, poses with yaw 0, 30, 90, 180, 270, 450, -90, 45 and 359, pitch 90, -90, 35 and 180, roll 90, -40 and combined poses, non-finite angles and degenerate directions.",
+  "corpus": "Table k0607c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 28 cases (group 1: 21, group 2: 7) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: a 7 x 5 candela table whose first and last vertical columns are equal for all horizontal angles, 13 world directions, poses with yaw 0, 30, 90, 180, 270, 450, -90, 45 and 359, pitch 90, -90, 35 and 180, roll 90, -40 and combined poses, non-finite angles and degenerate directions.",
   "threshold": "each candela within 1e-12 relative of the oracle",
-  "cases": 21
+  "cases": 28,
+  "split_id": "D8-ENSCAPE-SPLITB-5704"
  },
  {
   "id": "D8-ENSCAPE-SPLITB-0608",
@@ -102,7 +106,8 @@
   "rest": "the clear-air haze controls in the settings window and the renderer applying the haze inside its image pipeline on a graphics card (equality with the reference application)",
   "corpus": "Table k0608c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 25 cases (group 1: 11, group 2: 14) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: a 6-pixel image (black, white and four colours) with depths from 0 to 150000 m at visibilities 200 m, 1 km and 50 km, densities 0.5, 1 and 2, two air colours, background and non-numeric depths, switched-off and unusable settings.",
   "threshold": "each channel within 1e-12 relative of the oracle",
-  "cases": 25
+  "cases": 25,
+  "split_id": "D8-ENSCAPE-SPLITB-5705"
  },
  {
   "id": "D8-ENSCAPE-SPLITB-0610",
@@ -123,7 +128,8 @@
   "rest": "the placement tool of the decal and the renderer drawing the decal on a graphics card for the real scene geometry (equality with the reference application's picture)",
   "corpus": "Table k0610c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 46 cases (group 1: 7, group 2: 39) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: wall, edge, turned, shifted and uncovered-pixel decal cases with a 2x2 image, and unusable boxes, non-finite positions and mismatching buffers.",
   "threshold": "each channel within 1e-12 of the oracle",
-  "cases": 46
+  "cases": 46,
+  "split_id": "D8-ENSCAPE-SPLITB-5706"
  },
  {
   "id": "D8-ENSCAPE-SPLITB-0611",
@@ -144,7 +150,8 @@
   "rest": "the size fields of the decal tool in the settings window and the host bridge handing the typed text and its unit over (equality with the reference application)",
   "corpus": "Table k0611c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 24 cases (group 1: 16, group 2: 8) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: width 3 typed in each of the eight units on a 2:1 image, height-only, both, neither, tall and square images, and sizes that count as not given.",
   "threshold": "each size within 1e-12 relative of the oracle",
-  "cases": 24
+  "cases": 24,
+  "split_id": "D8-ENSCAPE-SPLITB-5707"
  },
  {
   "id": "D8-ENSCAPE-SPLITB-0617",
@@ -165,14 +172,15 @@
   "rest": "the renderer wrapping the decal over real meshes with texture filtering on a graphics card, and the rule of the reference application for the grazing-angle fade (equality with its picture)",
   "corpus": "Table k0617c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 13 cases (group 1: 5, group 2: 8) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: a cylinder of radius 1 seen along -y at angles -90 to 180 degrees with a 3x2 random image, fade cosines 0.25 to 2, NaN normals, and a flat wall with a 4x2 random image read bilinear and nearest.",
   "threshold": "each channel within 1e-12 of the oracle",
-  "cases": 13
+  "cases": 13,
+  "split_id": "D8-ENSCAPE-SPLITB-5708"
  },
  {
   "id": "D8-ENSCAPE-SPLITB-0620",
   "test": "extra::FamEnscapeFogShaftsRayMarched",
   "short": "FamEnscapeFogShaftsRayMarched",
   "op": "MarchShaftRadiance (outscape_sq29.h)",
-  "statement": "The light shaft of a lit slit in fog is found by ray marching: a camera ray is cut into equal pieces, the midpoint of each is tested for sun light through the slit, and the lit pieces add exp(-sigma_t t) dt along the ray; the sum times sigma_s x Henyey-Greenstein phase x illuminance is the in-scattered radiance, a density multiplier scales both coefficients, a sun parallel to the wall is not blocked, and fewer than 1 step, a ray length, scattering, extinction, illuminance or density that is not above 0 (or not finite for the density) gives exactly 0; with 1500 or 4000 steps the value is within half a percent of a 300000-step march of the same model.",
+  "statement": "The light shaft of a lit slit in fog is found by ray marching: a camera ray is cut into equal pieces, the midpoint of each is tested for sun light through the slit, and the lit pieces add exp(-sigma_t t) dt along the ray; the sum times sigma_s x Henyey-Greenstein phase x illuminance is the in-scattered radiance, a density multiplier scales both coefficients, a sun parallel to the wall is not blocked, a sample exactly on the wall plane is lit only when it lies in the slit, a sample exactly at the slit edge is lit, and fewer than 1 step, a ray length, scattering, extinction, illuminance or density that is not above 0 (or not finite for the density) gives exactly 0; with 1500 or 4000 steps the value is within half a percent of a 300000-step march of the same model.",
   "clauses": [
    {
     "id": "c1",
@@ -190,7 +198,8 @@
   "rest": "the shadow maps and the volumetric pass of the renderer on a graphics card, and the fog density controls in the settings window (equality with the reference application)",
   "corpus": "Table k0620c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 46 cases (group 1: 29, group 2: 15, group 3: 2) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: a slit wall in the plane y = 0 with the sun at (0.3, 0.8, 0.5) normalised and a camera ray from (-4, -3, 0), step counts 1 to 333, densities, phase asymmetries, slit widths, zero cases, and two convergence cases against a 300000-step reference.",
   "threshold": "exact-model cases within 1e-12 relative; the two convergence cases within 0.5 percent",
-  "cases": 46
+  "cases": 46,
+  "split_id": "D8-ENSCAPE-SPLITB-5709"
  },
  {
   "id": "D8-ENSCAPE-SPLITB-1803",
@@ -215,7 +224,8 @@
   "rest": "the output path through the real render window and the export commands of the application with white balance away from the reference temperature and the other lens effects on (equality with the reference application's output)",
   "corpus": "Table k1803c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 18 cases (group 1: 5, group 2: 5, group 3: 8) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: frames of 4 x 3, 5 x 4, 5 x 3, 2 x 1 and 1 x 1 pixels of random scene values from 0 to 12 whose 8-bit codes are not near a rounding boundary, exposure and saturation settings, vignette strengths and unusable sizes.",
   "threshold": "linear values within 1e-14 (neutral) or 1e-12 of the oracle; codes exact",
-  "cases": 18
+  "cases": 18,
+  "split_id": "D8-ENSCAPE-SPLITB-5710"
  },
  {
   "id": "D8-ENSCAPE-SPLITB-1804",
@@ -244,7 +254,8 @@
   "rest": "metering a frame really rendered by the path tracer and applying the scale in the render window (equality with the reference application)",
   "corpus": "Table k1804c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 23 cases (group 1: 5, group 2: 7, group 3: 10, group 4: 1) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: lamp-lit floor frames of several sizes, refused frame sizes, metering of coloured, black, negative, single-pixel, custom-key and empty frames, and the night and daylit pair.",
   "threshold": "each value within 1e-12 relative (1e-9 for the night and day pair)",
-  "cases": 23
+  "cases": 23,
+  "split_id": "D8-ENSCAPE-SPLITB-5711"
  },
  {
   "id": "D8-ENSCAPE-SPLITB-1807",
@@ -265,7 +276,8 @@
   "rest": "the rotation and flip controls of the material editor and the renderer sampling images this way on a graphics card (equality with the reference application)",
   "corpus": "Table k1807c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 39 cases (group 1: 22, group 2: 17) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: a 4x4 and a 3x2 random texture on quads of several sizes with identity, flips, quarter turns, angles 30, -50.5 and 135, each wrap mode, both filters and unusable inputs.",
   "threshold": "each texel within 1e-12 of the oracle",
-  "cases": 39
+  "cases": 39,
+  "split_id": "D8-ENSCAPE-SPLITB-5712"
  },
  {
   "id": "D8-ENSCAPE-SPLITB-1808",
@@ -290,14 +302,15 @@
   "rest": "the height-scale control in the settings window and the renderer reading a height texture from the material on a graphics card (equality with the reference application)",
   "corpus": "Table k1808c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 28 cases (group 1: 9, group 2: 9, group 3: 10) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: ramps, random 5x4 maps, single rows, columns and pixels, scale 0 and negative, eight light directions, codes out of range, and unusable sizes, pitch and scale.",
   "threshold": "each normal component and factor within 1e-12 of the oracle",
-  "cases": 28
+  "cases": 28,
+  "split_id": "D8-ENSCAPE-SPLITB-5713"
  },
  {
   "id": "D8-ENSCAPE-SPLITB-1809",
   "test": "extra::FamEnscapeTwoSidedShadingWithShadows",
   "short": "FamEnscapeTwoSidedShadingWithShadows",
   "op": "RenderTwoSidedFrame (outscape_sq29.h)",
-  "statement": "Surfaces without a closed volume are shaded from both sides in a small ray-cast frame: for each pixel of a pinhole camera the nearest triangle hit is found without back-face culling (a triangle is hit from either side), the shading normal is its normal turned toward the viewer, the radiance is albedo / pi x illuminance x max(0, n . toSun), a plane seen from behind and lit from behind gives the same picture as the mirror configuration in front, light on the other side of the surface from the viewer gives 0, the winding of the triangles does not change the picture, and with shadows on a shadow ray toward the sun that meets any triangle takes the light away; pixels that hit nothing have depth +infinity and radiance 0.",
+  "statement": "Surfaces without a closed volume are shaded from both sides in a small ray-cast frame: for each pixel of a pinhole camera the nearest hit at a distance above 1e-9 in a closed triangle (edges and vertices count) is found without back-face culling (a triangle is hit from either side), the shading normal is its normal turned toward the viewer, the radiance is albedo / pi x illuminance x max(0, n . toSun), a plane seen from behind and lit from behind gives the same picture as the mirror configuration in front, light on the other side of the surface from the viewer gives 0, the winding of the triangles does not change the picture, and with shadows on a shadow ray toward the sun that meets any triangle takes the light away; pixels that hit nothing have depth +infinity and radiance 0.",
   "clauses": [
    {
     "id": "c1",
@@ -309,16 +322,17 @@
    }
   ],
   "rest": "the renderer shading every open surface this way in its path-traced and raster paths on a graphics card (equality with the reference application's picture)",
-  "corpus": "Table k1809c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 38 cases (group 1: 13, group 2: 25) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: planes seen from the front and behind with three sun directions and both windings, a shadowing triangle with shadows on and off, nothing hit, a degenerate triangle, a triangle behind the camera, two planes and unusable sizes; primary-ray barycentric margins are above 1e-5.",
+  "corpus": "Table k1809c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 43 cases (group 1: 16, group 2: 27) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: planes seen from the front and behind with three sun directions and both windings, a shadowing triangle with shadows on and off, nothing hit, a degenerate triangle, a triangle behind the camera, two planes and unusable sizes; primary-ray barycentric margins are above 1e-5.",
   "threshold": "depth and radiance within 1e-12 of the oracle",
-  "cases": 38
+  "cases": 43,
+  "split_id": "D8-ENSCAPE-SPLITB-5714"
  },
  {
   "id": "D8-ENSCAPE-SPLITB-2601",
   "test": "extra::FamEnscapeClipPlanesOfTheScene",
   "short": "FamEnscapeClipPlanesOfTheScene",
   "op": "ClipPlanesForScene and DepthBufferValue (outscape_sq29.h)",
-  "statement": "The clip planes follow the whole scene: the boxes of the model that are usable (finite, no corner below its opposite corner) are united and the near and far distances are the least (not below the minimum near distance, 0.01 by default) and greatest depth of a corner of that union along the viewing direction, so adding, moving or deleting a box moves the planes, and a scene with no usable box, a box wholly behind the camera, a zero viewing direction or a minimum near that is not above 0 is refused; the depth buffer value of a point at distance z is f (z - n) / (z (f - n)) (0 at the near plane, 1 at the far plane, NaN unless 0 < n < f and z > 0), every corner of the scene gets a value between 0 and 1, and the inverse n f / (f - d (f - n)) gives back the distance (+infinity where the denominator is not above 0).",
+  "statement": "The clip planes follow the whole scene: the boxes of the model that are usable (finite, no corner below its opposite corner) are united and the near and far distances are the least (not below the minimum near distance, 0.01 by default) and greatest depth of a corner of that union along the viewing direction, so adding, moving or deleting a box moves the planes, and a scene with no usable box, a box wholly behind the camera, a zero viewing direction or a minimum near that is not above 0 is refused; the depth buffer value of a point at distance z is f (z - n) / (z (f - n)) (0 at the near plane, 1 at the far plane, NaN unless 0 < n < f and z > 0), a flat box (a point or a plane) is usable, every corner of the scene gets a value between 0 and 1, and the inverse n f / (f - d (f - n)) gives back the distance (+infinity where the denominator is not above 0).",
   "clauses": [
    {
     "id": "c1",
@@ -342,9 +356,10 @@
    }
   ],
   "rest": "the renderer taking these planes for its depth buffer on a graphics card, and the scene bounds being tracked as the model is edited in the host (equality with the reference application)",
-  "corpus": "Table k2601c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 63 cases (group 1: 16, group 2: 14, group 3: 4, group 4: 17, group 5: 12) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: boxes added, deleted and moved, camera inside a box, oblique views, unusable boxes, corner depth values, depth values at and between the planes, and distances with their refusals.",
+  "corpus": "Table k2601c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 66 cases (group 1: 18, group 2: 15, group 3: 4, group 4: 17, group 5: 12) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: boxes added, deleted and moved, camera inside a box, oblique views, unusable boxes, corner depth values, depth values at and between the planes, and distances with their refusals.",
   "threshold": "planes and depth values within 1e-12 relative of the oracle",
-  "cases": 63
+  "cases": 66,
+  "split_id": "D8-ENSCAPE-SPLITB-5715"
  },
  {
   "id": "D8-ENSCAPE-SPLITB-2603",
@@ -377,6 +392,7 @@
   "rest": "the export commands writing these tags into the files they save, the EXR and TGA tags in the stereo and cube-face exports, and the rule of the reference application for what these tags mean for its readers",
   "corpus": "Table k2603c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 99 cases (group 1: 22, group 2: 29, group 3: 27, group 4: 17, group 5: 4) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: complete small EXR files built byte by byte from the OpenEXR header layout and TGA files built from the TGA 2.0 extension-area layout, with insertion, replacement, other gamma numbers and refusals.",
   "threshold": "output bytes exact",
-  "cases": 99
+  "cases": 99,
+  "split_id": "D8-ENSCAPE-SPLITB-5716"
  }
 ]
