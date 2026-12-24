@@ -22,6 +22,8 @@ D8_EXTRA_TEST(FamFormulaFunctionsAnd) {
   fam_formula_functions::CheckFormulas("D8-REVIT-CENSUS-1256", "c2", fam_formula_functions::k_and_c2);
   // clause: D8-REVIT-CENSUS-1256 c3
   fam_formula_functions::CheckFormulas("D8-REVIT-CENSUS-1256", "c3", fam_formula_functions::k_and_c3);
+  // clause: D8-REVIT-CENSUS-1256 c4
+  fam_formula_functions::CheckFormulas("D8-REVIT-CENSUS-1256", "c4", fam_formula_functions::k_and_c4);
 }
 
 D8_EXTRA_TEST(FamFormulaFunctionsNot) {

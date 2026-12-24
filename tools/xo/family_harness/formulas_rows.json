@@ -1,6 +1,6 @@
 [
  {
-  "cases": 135,
+  "cases": 138,
   "clauses": [
    {
     "id": "c1",
@@ -19,7 +19,7 @@
     "text": "exactly three arguments are accepted (none, one, two or four are refused), and a missing closing bracket, a missing separator or an extra separator is refused"
    }
   ],
-  "corpus": "table of 135 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
+  "corpus": "table of 138 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
   "id": "D8-REVIT-CENSUS-1255",
   "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the conditional function if; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5201; comparison with the reference application's own results is not claimed.",
   "op": "the conditional function if",
@@ -33,7 +33,7 @@
   }
  },
  {
-  "cases": 62,
+  "cases": 97,
   "clauses": [
    {
     "id": "c1",
@@ -46,15 +46,19 @@
    {
     "id": "c3",
     "text": "every argument is evaluated and must be a boolean: a false argument does not hide a later argument that is a number, a text, undefined or a failing expression, and no argument at all is refused"
+   },
+   {
+    "id": "c4",
+    "text": "its sibling or(a, b, ...) is true exactly when at least one argument is true, with the same argument rules: one or more booleans, all evaluated, comparisons and nested calls allowed, and numbers, texts, undefined values and failing expressions refused even after a true argument"
    }
   ],
-  "corpus": "table of 62 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
+  "corpus": "table of 97 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
   "id": "D8-REVIT-CENSUS-1256",
   "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the boolean function and; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5202; comparison with the reference application's own results is not claimed.",
   "op": "the boolean function and",
   "rest": "short-circuit behaviour of the reference application, mixing of booleans with Yes/No parameters, the formula dialog, and equality of results with the reference application for the same family file",
   "split_id": "D8-REVIT-SPLITB-5202",
-  "statement": "Formulas provide and(a, b, ...): it is true exactly when every argument is true, with one or more arguments; every argument is evaluated and must be a boolean, so a number, a text, a length, an undefined value or a failing expression is refused even after a false argument, and an empty argument list is refused; arguments can be comparisons, boolean variables or nested calls and the name is not case sensitive.",
+  "statement": "Formulas provide and(a, b, ...) and its sibling or(a, b, ...): and is true exactly when every argument is true and or when at least one is true, with one or more arguments; every argument is evaluated and must be a boolean, so a number, a text, a length, an undefined value or a failing expression is refused even after a deciding argument, and an empty argument list is refused; arguments can be comparisons, boolean variables or nested calls and the names are not case sensitive.",
   "test": "extra::FamFormulaFunctionsAnd",
   "tolerance": {
    "class": "EXACT",

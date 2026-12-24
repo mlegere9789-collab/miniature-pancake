@@ -40,7 +40,7 @@ IF = [
        "if(true = true, 1, 0)", "if(true = false, 1, 0)", "if(true <> false, 1, 0)", "if(false <> false, 1, 0)",
        "if(\"a\" < \"b\", 1, 0)", "if(\"a\" >= \"a\", 1, 0)", "if(true < false, 1, 0)", "if(true > false, 1, 0)",
        "if(1m < 2, 1, 0)", "if(1m = 1, 1, 0)", "if(1m2 = 1m, 1, 0)", "if(1 = \"1\", 1, 0)", "if(1 = true, 1, 0)", "if(\"a\" = true, 1, 0)", "if(90deg = 1, 1, 0)", "if(1 < 2 < 3, 1, 0)",
-       "if(1 + 1 = 2, 1, 0)", "if(2 * 3 > 5, 1, 0)", "if(2 + 3 * 4 = 14, 1, 0)", "if(-3 < -2, 1, 0)")
+       "if(\"abc, 1, 2)", "if(true, \"abc, 2)", "if(true, 1, \"x)", "if(1 + 1 = 2, 1, 0)", "if(2 * 3 > 5, 1, 0)", "if(2 + 3 * 4 = 14, 1, 0)", "if(-3 < -2, 1, 0)")
      + EV("u=u", "if(u, 1, 2)", "if(u = 1, 1, 2)", "if(1 = u, 1, 2)", "if(u = u, 1, 2)")
      + EV("t=t:abc", "if(t = \"abc\", 1, 0)", "if(t <> \"abc\", 1, 0)", "if(t, 1, 0)")),
     ("c4", "exactly three arguments are accepted (none, one, two or four are refused), and a missing closing bracket, a missing separator or an extra separator is refused",
@@ -63,6 +63,11 @@ AND = [
      E("and()", "and(1, 2)", "and(true, 1)", "and(1, true)", "and(0)", "and(\"a\")", "and(true, \"true\")", "and(false, 1)", "and(false, \"a\")", "and(false, 1 / 0)", "and(true, 1 / 0)",
        "and(false, nothere)", "and(false, 2m)", "and(true, true, 1)", "and(false, false, 1)", "and(1 < 2, 5)", "and(2m, true)")
      + EV("u=u", "and(false, u)", "and(true, u)", "and(u)", "and(u, false)")),
+    ("c4", "its sibling or(a, b, ...) is true exactly when at least one argument is true, with the same argument rules: one or more booleans, all evaluated, comparisons and nested calls allowed, and numbers, texts, undefined values and failing expressions refused even after a true argument",
+     E("or(true, true)", "or(true, false)", "or(false, true)", "or(false, false)", "or(true)", "or(false)", "or(false, false, false)", "or(true, false, false)", "or(false, true, false)", "or(false, false, true)", "or(false, false, false, false, false, true)", "or(false, false, false, false, false, false)",
+       "OR(false, true)", "Or(false, false)", "or(1 < 2, 3 < 2)", "or(1 > 2, 3 < 2)", "or(and(true, false), not(false))", "or(and(true, false), and(false, true))", "if(or(false, true), 1, 0)", "if(or(false, false), 1, 0)", "not(or(false, false))", "or(true, true) = true",
+       "or()", "or(1, 2)", "or(true, 1)", "or(1, true)", "or(\"a\")", "or(true, 1 / 0)", "or(false, 1 / 0)", "or(true, nothere)", "or(true, 2m)", "or(true, true, 1)")
+     + EV("u=u", "or(true, u)", "or(false, u)", "or(u)")),
 ]
 
 NOT = [
