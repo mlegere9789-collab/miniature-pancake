@@ -1,4 +1,4 @@
-# Gate of the geonodes family (seed 71, commit 586bc98d, dino8-kernel/src/geonodes_sq29.cpp)
+# Gate of the geonodes family (seed 83, commit 7cd9d80b, dino8-kernel/src/geonodes_sq29.cpp)
 
 Every candidate mutant of every executed line of the file was run: 881 candidates on 464 executed lines, run with a per-line cap of 500 (the largest line,
 the Apply line of the instance transform, has 42 candidates), so nothing was sampled and the tried count equals the candidate count. Result: 867 killed
@@ -19,3 +19,11 @@ volume and box summaries compared at 1e-12 instead of exactly, and a unit vector
 fused multiply-add (the table case of two opposite segments gave a unit vector of the rounding residue when built with -mfma -ffp-contract=fast).
 The union step in the island code was simplified to `parent[find(o)] = label` (find(label) is always label there, so the old form had an equivalent
 mutant); the whole test group also passes when built with -mfma -ffp-contract=fast.
+
+Second review round (seed 83, commit 7cd9d80b, the same 881 candidates, 867 killed, 0 survived, 14 did not compile). The reviewer's hand-made mutants, which the
+generated operator set does not contain (`!=` changed to `<` on a length check), were each applied by hand, built and run against the whole family; each one was
+killed by the new case with one element too many and by no other change: the mask check (`mask.size() != n`, killed in rows 0042, 0053, 0150, 0152, 0202, 0218, 0219, 0222, 0272),
+the group lists of Index of Nearest and Sort Elements (0112, 0248), the cyclic flags (0183), the weights (0185), and the rotation and scale lists of Instance on Points
+(0150, one case each). New refusal cases: a mask one element longer than the vertices or faces, a group list one longer than the points or keys, one cyclic flag
+more than the curves, one weight more than the points, one rotation and one scale more than the points. The fillet straightness limit (sine 1e-9) is now pinned by cases at
+0.9e-9 and 1.1e-9 as well as at 1e-9 and 2e-9, so a limit moved by 10% in either direction changes a result.
