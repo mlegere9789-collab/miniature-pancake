@@ -58,7 +58,7 @@ REMAINDERS = [
     ("0085", "the effect of the pop on the stack of error modes (the earlier handler being put back), a pop without a push, and the visibility of local variables to the *error* function"),
     ("0086", "the effect of the declaration on the variables an *error* function can read, the overriding of the declaration by a later *push-error-using-stack*, and a pop without a push"),
     ("0087", "the visibility of the local variables of the failing function to the *error* function, the overriding of an earlier *push-error-using-command*, and the default mode when neither push function is called"),
-    ("0227", "the search order of the file extensions (.vlx, .fas, .lsp), the library search path and the / and \\ separators, the secure-load restrictions, the value or function returned by the onfailure argument when evaluating the file fails, and files that are not plain text"),
+    ("0227", "the search order of the file extensions (.vlx, .fas, .lsp), the library search path and the / and \\ separators, the secure-load restrictions, the value or function returned by the onfailure argument when evaluating the file fails (the runtime's own choice is pinned by its test but is not claimed to match the vendor), and files that are not plain text"),
 ]
 
 
@@ -928,13 +928,14 @@ def build_small(R):
     # ------------------------------------------------------------ 0227 load
     b = row(R, "0227", "FamLispImplRow0227",
             "The AutoLISP runtime provides (load filename [onfailure]) for plain-text files: a name is looked up as written, and when the last component of the name has no dot the name with .lsp added is tried next (a name whose last component has a dot, a leading dot included, is never extended); it evaluates the expressions of the file in order in the running session (functions and variables defined there stay defined) and returns the value of the last one; for a file that cannot be found it returns the onfailure value when one is given (nil included) and raises an error when it is not; a file name that is not a string is refused.",
-            "Content: 16 files written into a table (among them names with a dot in a directory, with a backslash separator, with a leading dot, and the pairs pair and pair.lsp with different contents in two places), loaded by exact name and without the extension, with their definitions used afterwards, a missing file with and without onfailure, and refused arguments; expected values from the text of the files",
+            "Content: 17 files written into a table (among them names with a dot in a directory, with a backslash separator, with a leading dot, and the pairs pair and pair.lsp with different contents in two places), loaded by exact name and without the extension, with their definitions used afterwards, a missing file with and without onfailure, a file whose evaluation fails with and without onfailure (the runtime's own choice, outside the claim), and refused arguments; expected values from the text of the files",
             "EXACT", "integers, strings, nil and printed text exact",
             [("c1", "a file loaded by its exact name is evaluated in order and its last value is returned"),
              ("c1b", "a file named exactly is loaded as it is, also when its name has no extension, and it is preferred to the same name with .lsp added when both files exist (with different contents)"),
              ("c2", "a name whose last component has no dot is tried with .lsp added, also in a directory whose name has a dot (with / or \\ as separator), while a name whose last component has a dot, a leading dot included, is looked up as written and not extended"),
              ("c3", "functions and variables defined by the loaded file stay defined in the session"),
              ("c4", "a missing file gives the onfailure value when given (nil included) and an error otherwise"),
+             ("c4b", "runtime's own choice, pinned but outside the claim (open as the remainder row): a found file whose evaluation raises an error gives the onfailure value when one is given and the error otherwise"),
              ("c5", "a file name that is not a string and the wrong number of arguments are refused")],
             NOTE + ": table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to .lsp files named exactly or without the extension, with the host's file reader supplied by the test. The unpinned remainder is open as %s." % sid("0227"))
     b.at("c1")
@@ -995,6 +996,13 @@ def build_small(R):
     b.E("(load \"missing.lsp\")")
     b.E("(load \"missing\")")
     b.I("(load \"lib1.lsp\" \"gone\")", 42)
+    b.at("c4b")
+    b.F("bad.lsp", "(setq badran 1)\n(error \"boom\")\n77")
+    b.S("(load \"bad.lsp\" \"failed\")", "failed")
+    b.S("(load \"bad\" \"failed\")", "failed")
+    b.N("(load \"bad.lsp\" nil)")
+    b.E("(load \"bad.lsp\")")
+    b.E("(load \"bad\")")
     b.at("c5")
     for e in ["(load 5)", "(load 'lib1)", "(load nil)", "(load)", "(load \"lib1.lsp\" 1 2)"]:
         b.E(e)

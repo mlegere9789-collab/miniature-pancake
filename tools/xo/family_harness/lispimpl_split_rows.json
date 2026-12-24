@@ -57,6 +57,6 @@
  {
   "id": "D8-AUTOCAD-SPLITB-3812",
   "parent": "D8-AUTOCAD-LISP-0227",
-  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0227 that its test does not cover: the search order of the file extensions (.vlx, .fas, .lsp), the library search path and the / and \\ separators, the secure-load restrictions, the value or function returned by the onfailure argument when evaluating the file fails, and files that are not plain text."
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0227 that its test does not cover: the search order of the file extensions (.vlx, .fas, .lsp), the library search path and the / and \\ separators, the secure-load restrictions, the value or function returned by the onfailure argument when evaluating the file fails (the runtime's own choice is pinned by its test but is not claimed to match the vendor), and files that are not plain text."
  }
 ]

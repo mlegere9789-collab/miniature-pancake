@@ -402,7 +402,7 @@
   }
  },
  {
-  "cases": 58,
+  "cases": 64,
   "clauses": [
    {
     "id": "c1",
@@ -425,11 +425,15 @@
     "text": "a missing file gives the onfailure value when given (nil included) and an error otherwise"
    },
    {
+    "id": "c4b",
+    "text": "runtime's own choice, pinned but outside the claim (open as the remainder row): a found file whose evaluation raises an error gives the onfailure value when one is given and the error otherwise"
+   },
+   {
     "id": "c5",
     "text": "a file name that is not a string and the wrong number of arguments are refused"
    }
   ],
-  "corpus": "58 table cases in all (setup statements included). Content: 16 files written into a table (among them names with a dot in a directory, with a backslash separator, with a leading dot, and the pairs pair and pair.lsp with different contents in two places), loaded by exact name and without the extension, with their definitions used afterwards, a missing file with and without onfailure, and refused arguments; expected values from the text of the files",
+  "corpus": "64 table cases in all (setup statements included). Content: 17 files written into a table (among them names with a dot in a directory, with a backslash separator, with a leading dot, and the pairs pair and pair.lsp with different contents in two places), loaded by exact name and without the extension, with their definitions used afterwards, a missing file with and without onfailure, a file whose evaluation fails with and without onfailure (the runtime's own choice, outside the claim), and refused arguments; expected values from the text of the files",
   "id": "D8-AUTOCAD-LISP-0227",
   "notes": "P2 lispimpl 2026-12-23: table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to .lsp files named exactly or without the extension, with the host's file reader supplied by the test. The unpinned remainder is open as D8-AUTOCAD-SPLITB-3812. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime provides (load filename [onfailure]) for plain-text files: a name is looked up as written, and when the last component of the name has no dot the name with .lsp added is tried next (a name whose last component has a dot, a leading dot included, is never extended); it evaluates the expressions of the file in order in the running session (functions and variables defined there stay defined) and returns the value of the last one; for a file that cannot be found it returns the onfailure value when one is given (nil included) and raises an error when it is not; a file name that is not a string is refused.",
