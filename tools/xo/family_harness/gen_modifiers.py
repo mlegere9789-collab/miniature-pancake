@@ -1138,6 +1138,9 @@ def rows_wnormals():
     sc = [(0.0, -5.5, -1.0), (0.0, -1.5, -0.5), (0.0, 0.5, -0.25), (0.0, -1.0, 3.0)]
     for mode in (1, 2):
         cs.append(case("a face with a straight (180 degree) corner, weighting %d: its angle is pi" % mode, sc, [[0, 1, 2, 3]], prm=[mode], exp_pts=o_wnormals(sc, [[0, 1, 2, 3]], mode)))
+    sp = [(-2.75, -4.75, -0.75), (-2.0, 0.5, -1.5), (-3.25, -8.25, -0.25), (0.0, 0.0, 0.0)]
+    for mode in (1, 2):
+        cs.append(case("a face with a spike (0 degree) corner, weighting %d: its angle is 0" % mode, sp, [[0, 1, 2, 3]], prm=[mode], exp_pts=o_wnormals(sp, [[0, 1, 2, 3]], mode)))
     dup = [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0)]
     cs.append(case("area weighting does not look at angles, so a coincident corner pair is accepted", dup, [[0, 1, 2, 3]], prm=[0], exp_pts=[(0.0, 0.0, 1.0)] * 4))
     cs.append(case("angle weighting refuses a face with two coincident corner positions", dup, [[0, 1, 2, 3]], prm=[1], throws=True))
@@ -1337,7 +1340,7 @@ def build_rows():
     rowdef("D8-BLENDER-MODIFIER-0081", "k0081", "FamModifiersWeightedNormals", 19, "WeightedNormals", cs,
            "Weighted Normal modifier, closed-form model (kernel WeightedNormals): the normal at a vertex is the normalised sum, over the faces that use it, of weight * unit face normal, the weight being the face area, the face's corner angle at the vertex or their product (a face of zero area adds nothing, a vertex of no face or of cancelling faces gets the zero vector); the angle weightings refuse a face with two coincident corner positions; a face with fewer than 3 corners, a repeated or out-of-range corner and a non-finite vertex are refused with an invalid-argument error.",
            [("c1", "a cube gives (+-1,+-1,+-1)/sqrt3 for all three weightings, and a 3 x 2 x 1 box gives (2,3,6)/7 at the corner (+,+,+) by area, (1,1,1)/sqrt3 by angle and the area result by area times angle (all right angles), a tetrahedron, a quad with two triangles (areas 5, 1.5, 3 around vertex 0) and a pentagonal prism give the oracle's values for each weighting"),
-            ("c2", "a collinear triangle adds nothing, a vertex of no face gets the zero vector, opposite-wound faces cancel, and area weighting accepts a face with coincident corner positions"),
+            ("c2", "a collinear triangle adds nothing, a vertex of no face gets the zero vector, opposite-wound faces cancel, area weighting accepts a face with coincident corner positions, a zero-area face with coincident corners is skipped, and a face with a straight corner or a spike corner weights those corners by angle pi and 0"),
             ("c3", "angle and area-times-angle weightings refuse a face with two coincident corner positions, and a face of two corners, a repeated corner, an out-of-range corner and a NaN vertex are refused with an invalid-argument error")],
            "%d table cases (%d refusals) on a cube, a box, two tetrahedra, a mixed fan, a prism and degenerate faces, expected values from tools/xo/family_harness/gen_modifiers.py" % n(cs),
            "the reference modifier's weight (strength) parameter, its threshold and keep-sharp options, its face-influence and vertex-group scoping and the interplay with custom split normals",

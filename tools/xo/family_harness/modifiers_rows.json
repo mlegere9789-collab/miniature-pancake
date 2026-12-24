@@ -544,7 +544,7 @@
   "op": "WeightedNormals",
   "test": "extra::FamModifiersWeightedNormals",
   "statement": "Weighted Normal modifier, closed-form model (kernel WeightedNormals): the normal at a vertex is the normalised sum, over the faces that use it, of weight * unit face normal, the weight being the face area, the face's corner angle at the vertex or their product (a face of zero area adds nothing, a vertex of no face or of cancelling faces gets the zero vector); the angle weightings refuse a face with two coincident corner positions; a face with fewer than 3 corners, a repeated or out-of-range corner and a non-finite vertex are refused with an invalid-argument error.",
-  "corpus": "35 table cases (8 refusals) on a cube, a box, two tetrahedra, a mixed fan, a prism and degenerate faces, expected values from tools/xo/family_harness/gen_modifiers.py",
+  "corpus": "37 table cases (8 refusals) on a cube, a box, two tetrahedra, a mixed fan, a prism and degenerate faces, expected values from tools/xo/family_harness/gen_modifiers.py",
   "rest": "the reference modifier's weight (strength) parameter, its threshold and keep-sharp options, its face-influence and vertex-group scoping and the interplay with custom split normals",
   "tolerance": {
    "class": "ABS",
@@ -557,7 +557,7 @@
    },
    {
     "id": "c2",
-    "text": "a collinear triangle adds nothing, a vertex of no face gets the zero vector, opposite-wound faces cancel, and area weighting accepts a face with coincident corner positions"
+    "text": "a collinear triangle adds nothing, a vertex of no face gets the zero vector, opposite-wound faces cancel, area weighting accepts a face with coincident corner positions, a zero-area face with coincident corners is skipped, and a face with a straight corner or a spike corner weights those corners by angle pi and 0"
    },
    {
     "id": "c3",
