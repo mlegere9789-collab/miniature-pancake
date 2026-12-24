@@ -491,7 +491,7 @@ std::vector<Curve> InsertKeysAtFrame(const std::vector<Curve>& curves, double fr
     const double value = EvaluateCurve(c, frame);
     std::size_t at = 0;
     while (at < c.keys.size() && c.keys[at].x < frame) ++at;
-    if (at < c.keys.size() && c.keys[at].x == frame) continue;
+    if (at < c.keys.size() && c.keys.at(at).x == frame) continue;
     const Key& model = c.keys[at == 0 ? 0 : at - 1];
     Key k;
     k.x = frame;

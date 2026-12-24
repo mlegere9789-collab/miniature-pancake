@@ -794,7 +794,7 @@
    }
   ],
   "const": "Flip Names",
-  "corpus": "45 table cases (24 main, 21 edge) on hand-built names, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "48 table cases (24 main, 24 edge) on hand-built names, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-POSE-0011",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function FlipName in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5528.",
   "op": "FlipName",
