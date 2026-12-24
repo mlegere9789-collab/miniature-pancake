@@ -71,7 +71,7 @@ inline Vec3 ApplyVectorCurves(const VectorCurves& c, const Vec3& in, double fac)
 // ---- Texture coordinate changes --------------------------------------------------------------------------------------------------
 // The point a texture is read at after the coordinates were moved by `offset`, scaled component by component by `scale` about the origin, or turned by `angle` radians about the Z axis
 // (counter-clockwise seen from +Z, Z unchanged).
-inline Vec3 TranslateCoords(const Vec3& p, const Vec3& offset) { return p + offset; }
+inline Vec3 TranslateCoords(const Vec3& p, const Vec3& offset) { return {p.x + offset.x, p.y + offset.y, p.z + offset.z}; }
 inline Vec3 ScaleCoords(const Vec3& p, const Vec3& scale) { return {p.x * scale.x, p.y * scale.y, p.z * scale.z}; }
 inline Vec3 RotateCoordsZ(const Vec3& p, double angle) {
   const double c = std::cos(angle), s = std::sin(angle);
