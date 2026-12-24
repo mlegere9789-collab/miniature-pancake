@@ -199,7 +199,7 @@ ROWS += [
         "The kernel's number-math node computes the arithmetic, power, root and comparison operations: add, subtract, multiply, divide (0 when dividing by 0), multiply-add, power (a negative base "
         "only for exponents whose fractional part is below 0.001 or above 0.999, using the nearest whole exponent, otherwise 0), logarithm (0 unless both inputs are above 0), square root and its "
         "inverse (0 below 0, and 0 for the inverse at 0), absolute value, exponential, minimum, maximum, less than, greater than, sign, and compare within a tolerance that is at least 1e-5.",
-        "96 cases for the 17 operations (including divide by zero, 0 to the power of 0, negative bases with exponents just either side of the 0.001 and 0.999 limits, logarithms with a base of 0 or negative, "
+        "98 cases for the 17 operations (including divide by zero, 0 to the power of 0, negative bases with exponents just either side of the 0.001 and 0.999 limits, logarithms with a base of 0 or negative, "
         "the edge of the compare tolerance on both sides with and without a tolerance input, and calls with the later inputs left out) against python math",
         "result within 1e-12 relative",
         ["add, subtract, multiply, divide with the 0 result for a zero divisor and multiply-add", "power incl. the negative-base exponent rule on both sides of 0.001 and 0.999; logarithm, roots and exponential with their 0 results",
@@ -222,7 +222,7 @@ ROWS += [
     row("0465", "5020", "ColorRampLinear",
         "The kernel maps a number to a colour with a list of colour stops by linear interpolation: below the first stop and above the last stop the end colours hold, between two stops the colour "
         "is the blend by (x - p0) / (p1 - p0), a number exactly at a stop gives that stop's colour, stops at the same position make a jump, and an empty list gives black.",
-        "the 66 linear cases of the 198 ramp cases (three, four, two and one-stop ramps and a ramp with two stops at the same position, 15 positions each from -1 to 1.5, an empty ramp) against a ramp evaluator in python",
+        "the 96 linear cases of the 288 ramp cases (three, four, two and one-stop ramps, ramps with two stops at the same position in the middle, at the front and at the back, 15 positions each from -1 to 1.5, an empty ramp) against a ramp evaluator in python; the slot after the last stop holds not-a-number so that a read past the end shows",
         "channels within 1e-12 relative",
         ["end colours hold outside the stops", "blend by (x - p0) / (p1 - p0) between neighbouring stops and the stop colour exactly at a stop", "duplicate positions jump and an empty or one-stop ramp is handled"],
         "The part of the statement of D8-BLENDER-CENSUS-0465 that the linear test leaves unpinned: the colour-space and hue-based interpolation modes, alpha, stop editing in the panel "
@@ -231,7 +231,7 @@ ROWS += [
     row("0496", "5021", "ColorRampConstantEase",
         "The kernel maps a number to a colour with a list of sorted colour stops either by holding the colour of the lower stop (constant) or by easing between neighbouring stops with 3t^2 - 2t^3; "
         "outside the stops the end colours hold, stops at the same position make a jump and an empty list gives black.",
-        "the 132 constant and ease cases of the 198 ramp cases (three, four, two and one-stop ramps, a ramp with two stops at the same position, 15 positions each from -1 to 1.5, an empty ramp) against a ramp evaluator in python",
+        "the 192 constant and ease cases of the 288 ramp cases (three, four, two and one-stop ramps, ramps with two stops at the same position in the middle, at the front and at the back, 15 positions each from -1 to 1.5, an empty ramp) against a ramp evaluator in python",
         "channels within 1e-12 relative",
         ["constant interpolation holds the lower stop's colour up to the next stop and takes the next stop's colour exactly at it", "ease interpolation blends with 3t^2 - 2t^3 between neighbouring stops",
          "end colours hold, duplicate positions jump, empty ramps give black"],

@@ -21,7 +21,7 @@ namespace fam_blender_census4 {
 namespace rc = dino8::kernel::rendercensus4;
 namespace rm = dino8::kernel::rendermath;
 
-bool Near(double got, double want, double tol) { return std::fabs(got - want) <= tol * std::max(1.0, std::fabs(want)); }
+bool Near(double got, double want, double tol) { return got == want || std::fabs(got - want) <= tol * std::max(1.0, std::fabs(want)); }
 std::string Num(double v) {
   char b[64];
   std::snprintf(b, sizeof b, "%.17g", v);
@@ -278,7 +278,11 @@ void RampCases(bool linear, const char* group, const char* label_prefix, bool* a
   for (const RampCase& c : kRamp) {
     if ((c.interp == 0) != linear) continue;
     std::vector<rm::RampStop> stops;
+    stops.reserve(c.stops.size() + 1);
     for (const auto& s : c.stops) stops.push_back({s[0], {s[1], s[2], s[3]}});
+    // the slot just after the last stop holds not-a-number, so that a read past the end of the list shows in the result
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    *(stops.data() + c.stops.size()) = rm::RampStop{nan, {nan, nan, nan}};
     const rm::Rgb got = rm::ColorRamp(stops, static_cast<rm::RampInterp>(c.interp), c.fac);
     Report(group, c.label, SameRgb(got, c.want[0], c.want[1], c.want[2], 1e-12), "got " + RgbText(got));
     *any = true;
