@@ -62,7 +62,7 @@ scope = "exhaustive: every mutant of %s lines %d-%d (all %d top-level functions:
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
             "scope_note": "These 17 credits cover closed-form object constraints in the kernel's own world-pose model (Copy Location, Rotation, Scale and Transforms, Limit Location, Rotation, Size and Distance, Track To, Damped Track, Locked Track, Floor, Stretch To, Maintain Volume, Child Of, Transformation, Clamp To) pinned by Python-oracle tables; none claims equality with the reference application's resulting transform (that is in the open remainder rows D8-BLENDER-SPLITB-4101 to 4117).",
             "claim_map": {"source": SRC, "functions": claim_functions, "test_file": "dino8-kernel/tests/extra/fam_constraints_tests.cpp", "gate": rel, "gate_range": "%d-%d" % (first, last)},
-            "split_rows": [r["split_id"] for r in rows], "rows": []}
+            "rows": []}
 out = []
 for r in rows:
     manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": [rel], "own_mutants": 0, "own_killed": 0, "split_rows": [r["split_id"]]})
