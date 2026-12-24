@@ -1,0 +1,676 @@
+{
+ "batch_id": "p2-census7",
+ "branch": "w0-p2-census7",
+ "scope_note": "These credits cover 18 census rows of the Rhino, SketchUp and Archicad programs (kernel-geometry, direct-modeling and drafting-docs factories) whose feature the kernel has as a small closed-form function (line options, decimal dimension text, regular polygons, move arrays, slope and lens angles, print scale and paper size), each rewritten into a measurable clause set and pinned by closed-form tables from an independent Python oracle; none claims equality with the reference application's output data.",
+ "claim_map": {
+  "file": "six files, see the groups",
+  "note": "Claimed code: the kernel functions named in each group, each gated with every mutant the tool generates for the listed lines (--max-per-line 100, above the largest per-line count, --max 3000, above the candidate count; every group ends with 'candidate pool exhausted' and tried equal to the candidates, so nothing is sampled out), at the branch tip. Lines left out are named under 'excluded'; the rows' statements do not claim them. The tool generates no mutant for the kPi definition (bim3_calc.h:24): it is in the sheets ranges, and nine hand variants of its literal are in own_mutants_0165.json.",
+  "tests_run": "all tests of the group against its ranges",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census7_gate/lines.json",
+    "file": "dino8-kernel/src/geom_ops.cpp",
+    "lines": "24,27,939-944,1005-1011",
+    "what": "the throwing helper Bad (its throw line), Finite, LineFromAngle, LineVertical and LineFromMidpoint",
+    "excluded": "the other lines of Bad and the neighbouring line functions (LineBisector, LinePerpendicularToCurve, LinesTangentFromPoint, best-fit line, contour points): no row of this batch claims them",
+    "rows": [
+     "D8-RHINO-CENSUS-0428",
+     "D8-RHINO-CENSUS-0427",
+     "D8-RHINO-CENSUS-0431"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census7_gate/dim.json",
+    "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+    "lines": "50-52,57-59,64-66,103-117,130-131,136-138,143-145",
+    "what": "StyleValid, SetDimStyle, RoundToMultiple, the decimal branch of Number, LinearText, AlternateText and DimensionText",
+    "excluded": "lines 70-100 and 118-125 (feet-and-inches zero suppression, stacked fractions and the non-decimal unit branch of Number) and AngularText: the rows claim decimal units only",
+    "rows": [
+     "D8-RHINO-CENSUS-0059",
+     "D8-RHINO-CENSUS-0060",
+     "D8-ARCHICAD-CENSUS-0164",
+     "D8-RHINO-CENSUS-0062",
+     "D8-RHINO-CENSUS-0064"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census7_gate/modify.json",
+    "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+    "lines": "71-80,176-183,188-196",
+    "what": "LinearArray, PolygonInscribed and PolygonCircumscribed",
+    "excluded": "the other functions of the header (mirror, rotate, radial array, scale, offset, arcs, corner, snaps, curtain grid): no row of this batch claims them",
+    "rows": [
+     "D8-RHINO-CENSUS-0440",
+     "D8-RHINO-CENSUS-0441",
+     "D8-SKETCHUP-CENSUS-0110",
+     "D8-SKETCHUP-CENSUS-0118",
+     "D8-SKETCHUP-CENSUS-0119"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census7_gate/sheets.json",
+    "file": "five files: bim4_calc.h 495,497; outscape_camera_model.h 26-37,43-45; bim3_calc.h 24; cad2d_sq14_plot.h 88-94,97-103,114-119; cad2d_sysvars.h 68-75,87-93",
+    "lines": "see file",
+    "what": "SlopeFromRiseRun and SlopeToDegrees; SensorExtentForFit and FieldOfViewForFit; PaperSizeMm, ParsePlotScale and SheetOf; and the helpers Up, Trim and ParseReal that the scale and paper texts rely on; the early and final returns of SensorExtentForFit (lines 27 and 37) and the pi constant that SlopeToDegrees divides by (bim3_calc.h:24)",
+    "excluded": "the other slope conversions, the fisheye and projection functions of the camera header, the page-setup manager and plot-area functions of the plot header, ParseInt and ParsePoint: no row of this batch claims them",
+    "rows": [
+     "D8-SKETCHUP-CENSUS-0165",
+     "D8-SKETCHUP-CENSUS-0166",
+     "D8-RHINO-CENSUS-0580",
+     "D8-ARCHICAD-CENSUS-0641",
+     "D8-ARCHICAD-CENSUS-0645"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-RHINO-CENSUS-0428",
+   "tests": [
+    "extra::FamCensusSevenLineAngled"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "about the world z axis the end equals the start plus the length times the unit reference turned by the angle (closed form by quaternion rotation), for turns of 0, 30, 45, 90, 135, 180, 270, 360 and 450 degrees, negative turns and more than one turn"
+    },
+    {
+     "id": "c2",
+     "text": "about x, y, the space diagonal and a tilted axis the end equals the quaternion rotation of the unit reference"
+    },
+    {
+     "id": "c3",
+     "text": "a reference or normal of any length gives the line of its unit vector; the length scales the line, a negative length runs backwards and 0 gives no length"
+    },
+    {
+     "id": "c4",
+     "text": "a reference that is not square to the normal keeps its part along the normal, and a reference along the normal does not turn"
+    },
+    {
+     "id": "c5",
+     "text": "with no normal given the world z axis is used"
+    },
+    {
+     "id": "c6",
+     "text": "a zero reference, a zero normal, and an angle or length that is not a number or infinite are refused with an exception"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census7_gate/lines.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-5401"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0427",
+   "tests": [
+    "extra::FamCensusSevenLineVertical"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "with no up vector the line runs along the world z axis by the length, upwards for a positive length, downwards for a negative one and not at all for 0"
+    },
+    {
+     "id": "c2",
+     "text": "any non-zero up vector, of any length, is used as a direction only (x, negative y, (0,0,4), (1,2,2), (2,3,6))"
+    },
+    {
+     "id": "c3",
+     "text": "a zero up vector, and a length that is not a number or infinite, are refused with an exception"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census7_gate/lines.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-5402"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0431",
+   "tests": [
+    "extra::FamCensusSevenLineBothSides"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the first end equals twice the middle minus the end point, in each coordinate, for ordinary, negative and non-binary decimal values"
+    },
+    {
+     "id": "c2",
+     "text": "a middle point equal to the end point, or sharing coordinates with it, gives the first end the same value as the closed form"
+    },
+    {
+     "id": "c3",
+     "text": "large coordinates (a million) give the same mirror image to 1e-9"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census7_gate/lines.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-5403"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0059",
+   "tests": [
+    "extra::FamCensusSevenDimLengthFactor"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the text is the measured length times the factor with the chosen decimals, for factors of 1, 2, 0.5, 25.4, 0.001, -1, 0.3048, 2.54 and 1/3"
+    },
+    {
+     "id": "c2",
+     "text": "the factor is applied before the rounding step, and a half (of a step) goes away from zero in both signs"
+    },
+    {
+     "id": "c3",
+     "text": "the alternate text takes the raw measured length, whatever the factor"
+    },
+    {
+     "id": "c4",
+     "text": "a zero, not-a-number or infinite (either sign) factor is refused and every field of the earlier style stays, while 2, -2 and 0.001 are taken"
+    },
+    {
+     "id": "c5",
+     "text": "every other field of a style is range-checked the same way (decimals 0 to 8, rounding step not negative and finite, unit code 1 to 5, fraction mode 0 to 2, angle unit 0 to 3, angle decimals 0 to 8, alternate unit code 1 to 5): a value outside is refused and every field of the earlier style stays, and the limits themselves are taken"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census7_gate/dim.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-5404"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0060",
+   "tests": [
+    "extra::FamCensusSevenDimPrefixSuffix"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the text is prefix, number, suffix, for none, either or both, with spaces and longer text"
+    },
+    {
+     "id": "c2",
+     "text": "a negative value gives the prefix before the minus sign, and a value that rounds to zero has no sign"
+    },
+    {
+     "id": "c3",
+     "text": "digits and points in the prefix or suffix are not touched by trailing-zero or leading-zero suppression"
+    },
+    {
+     "id": "c4",
+     "text": "a percent sign and a backslash in the affixes are copied unchanged, and the rounding step does not change them"
+    },
+    {
+     "id": "c5",
+     "text": "the alternate text does not take the primary prefix and suffix, and has its own"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census7_gate/dim.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-5405"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0164",
+   "tests": [
+    "extra::FamCensusSevenDimTextAroundValue"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the text is the text before, the number, then the text after, for none, either or both, at several decimal counts"
+    },
+    {
+     "id": "c2",
+     "text": "the digits of the number are the same with and without the added text"
+    },
+    {
+     "id": "c3",
+     "text": "a negative value gives the text before ahead of the minus sign"
+    },
+    {
+     "id": "c4",
+     "text": "digits and points in the added text are not touched by trailing-zero or leading-zero suppression, and a rounding step acts on the number only"
+    },
+    {
+     "id": "c5",
+     "text": "a measured value of zero keeps the added text with and without suppression"
+    },
+    {
+     "id": "c6",
+     "text": "the alternate text carries its own text only"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census7_gate/dim.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-5418"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0062",
+   "tests": [
+    "extra::FamCensusSevenDimZeroSuppression"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "bit 4 gives .5, -.5, .05 and .00 for 0.5, -0.5, 0.05 and 0, and leaves 1.5 alone"
+    },
+    {
+     "id": "c2",
+     "text": "bit 8 drops the zeros at the end of the decimals (1.5, 2, 0, 10, 100, 0.125, -3.5 and 0.1 at 8 decimals) and never zeros of the whole part"
+    },
+    {
+     "id": "c3",
+     "text": "both bits together give .5, 0, .25 and 2"
+    },
+    {
+     "id": "c4",
+     "text": "the bits 1 and 2 change nothing, and 5, 14 and 15 act as their bit 4 and bit 8 parts"
+    },
+    {
+     "id": "c5",
+     "text": "a negative value that rounds to zero, and negative zero, are written without a sign"
+    },
+    {
+     "id": "c6",
+     "text": "settings -1 and 16 are refused with every field of the earlier style kept, and 0, 8 and 15 are taken"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census7_gate/dim.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-5406"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0064",
+   "tests": [
+    "extra::FamCensusSevenDimAlternateUnits"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the alternate text is the raw length times the alternate factor with the alternate decimals, after the primary text and one space"
+    },
+    {
+     "id": "c2",
+     "text": "with the alternate below, a line break separates it from the primary text"
+    },
+    {
+     "id": "c3",
+     "text": "with alternate units off the whole text is the primary text, whatever the alternate style says"
+    },
+    {
+     "id": "c4",
+     "text": "the alternate value does not use the primary length factor"
+    },
+    {
+     "id": "c5",
+     "text": "the alternate rounding step acts on the alternate value only"
+    },
+    {
+     "id": "c6",
+     "text": "alternate prefix, suffix and zero suppression act on the alternate text only, and the primary affixes stay out of it"
+    },
+    {
+     "id": "c7",
+     "text": "a zero, negative, infinite (either sign) or not-a-number alternate factor, decimals of -1 and 9, a suppression of -1 and 16, and a rounding step that is negative, infinite (either sign) or not a number are refused with every field of the earlier style kept, and the limits themselves (0, 8, 0, 15, 0) are taken"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census7_gate/dim.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-5407"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0440",
+   "tests": [
+    "extra::FamCensusSevenPolygonCentreRadius"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "corner positions for 3 to 8 sides about the origin and about other centres, with radius 1e-3 to 10"
+    },
+    {
+     "id": "c2",
+     "text": "the first corner follows the rotation (90, 37.5, -45, 180, 720 degrees), and 360 gives the same as 0"
+    },
+    {
+     "id": "c3",
+     "text": "a radius of 0, a negative radius, a radius or rotation that is not a number or infinite are refused and leave the list empty"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census7_gate/modify.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-5408"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0441",
+   "tests": [
+    "extra::FamCensusSevenPolygonSides"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the corner count equals the number of sides for 3, 4, 5, 7, 12, 100 and 9 sides, with the first corners and the last corner at their closed-form positions"
+    },
+    {
+     "id": "c2",
+     "text": "3 sides is accepted, and 2, 1, 0 and negative numbers are refused"
+    },
+    {
+     "id": "c3",
+     "text": "10000 sides is accepted (corners 0, 1, 2500, 5000 and 9999 checked), and 10001 and 100000 are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census7_gate/modify.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-5409"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0110",
+   "tests": [
+    "extra::FamCensusSevenPolygonInscribedOrCircumscribed"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "inscribed corners for 3, 4, 5, 6 and 8 sides lie on the circle"
+    },
+    {
+     "id": "c2",
+     "text": "circumscribed corners for 3, 4, 5, 6, 7 and 8 sides lie at radius / cos(180 / n), centred as asked"
+    },
+    {
+     "id": "c3",
+     "text": "the first side of a circumscribed polygon touches the circle in the direction of the rotation (30, -100 and 90 degrees)"
+    },
+    {
+     "id": "c4",
+     "text": "both forms refuse fewer than 3 sides, more than 10000, a radius of 0, negative or infinite and a rotation that is not a number, and the circumscribed one accepts exactly 10000"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census7_gate/modify.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5412"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0118",
+   "tests": [
+    "extra::FamCensusSevenMoveMultiplier"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the N + 1 positions equal from + k times the move, for N = 1, 2, 3, 5 and 10, negative components and a move along y"
+    },
+    {
+     "id": "c2",
+     "text": "N = 0 is refused, 1 and 9999 are accepted (positions 0, 1, 5000 and the last checked) and 10000 is refused"
+    },
+    {
+     "id": "c3",
+     "text": "a move of 2e-9 is accepted, of exactly 1e-9 or 0 is refused, and a not-a-number or infinite coordinate of the start or the end of the move is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census7_gate/modify.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5413"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0119",
+   "tests": [
+    "extra::FamCensusSevenMoveDivide"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the N + 1 positions equal from + (k / N) times the move for N = 1, 2, 3, 4, 5 and 7, and for a start away from the origin"
+    },
+    {
+     "id": "c2",
+     "text": "the last position equals the end of the move to 1e-12 (divisions of 0.3 and of 7)"
+    },
+    {
+     "id": "c3",
+     "text": "N = 0 is refused, 9999 is accepted (positions 0, 1, 5000 and 9999 checked) and 10000 is refused"
+    },
+    {
+     "id": "c4",
+     "text": "a move of 2e-9 is accepted, of exactly 1e-9 or 0 is refused, and a not-a-number or infinite coordinate of the start or the end of the move is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census7_gate/modify.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5414"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0165",
+   "tests": [
+    "extra::FamCensusSevenRotateBySlope"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "angles for 8:12, 12:12 (45), 3:4, 5:12, 1:2, 1:4, 4:3 and 7:1"
+    },
+    {
+     "id": "c2",
+     "text": "a rise of 0 gives 0, negative rises give the negative of the angle, and 2.5:10 gives the angle of 1:4"
+    },
+    {
+     "id": "c3",
+     "text": "a very flat ratio (1 : a million) and very steep ones (1000:1, 1 : 1e-3) give their angles to 1e-12 degrees"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census7_gate/sheets.json"
+   ],
+   "own_mutants": 9,
+   "own_killed": 7,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5415"
+   ]
+  },
+  {
+   "id": "D8-SKETCHUP-CENSUS-0166",
+   "tests": [
+    "extra::FamCensusSevenLensViewAngle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "horizontal fit for 18, 24, 35, 50, 85 and 200 mm lenses on a 36 mm sensor, and on a portrait picture"
+    },
+    {
+     "id": "c2",
+     "text": "vertical fit puts the sensor size along the height (landscape, portrait and square pictures)"
+    },
+    {
+     "id": "c3",
+     "text": "automatic fit takes the width for a wider, equal or one-pixel-wider picture and the height for a taller or one-pixel-taller one"
+    },
+    {
+     "id": "c4",
+     "text": "a square picture gives two equal angles"
+    },
+    {
+     "id": "c5",
+     "text": "a picture with a width or height of 0 or less has no sensor extent and view angles of 0"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census7_gate/sheets.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-SKETCHUP-SPLITB-5416"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0580",
+   "tests": [
+    "extra::FamCensusSevenPrintScaleText"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "factors for 1:50, 1:100, 1:20, 1:1, 2:1, 1:0.5, 5:1, 1:1000 and 3:4"
+    },
+    {
+     "id": "c2",
+     "text": "spaces around the text and the colon, a tab and a newline, 1:1e2 and 0.5:1 are read"
+    },
+    {
+     "id": "c3",
+     "text": "FIT in upper, lower and mixed case with spaces is read and gives the factor 0"
+    },
+    {
+     "id": "c4",
+     "text": "thirteen malformed texts (zero or negative sides, no colon, empty, empty sides, words, two colons, trailing letters, inf, nan) are refused and leave the result untouched"
+    },
+    {
+     "id": "c5",
+     "text": "a number is read from plain, signed, decimal and exponent text with spaces around it; empty or blank text, text with anything after the number, a word, inf, nan, an overflowing 1e999 and a lone sign are not numbers"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census7_gate/sheets.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-5411"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0641",
+   "tests": [
+    "extra::FamCensusSevenPrintScaleSheet"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "covered extents for A4, A3, A1, A0, letter and a landscape A2 at several scales"
+    },
+    {
+     "id": "c2",
+     "text": "1:1 covers the sheet, 1:25 covers 25 times its sides, 5:1 a fifth, 1:0.5 half and 3:4 four thirds"
+    },
+    {
+     "id": "c3",
+     "text": "an unknown or empty paper name, a drawing side of 0, a scale without a colon, with two colons, with a negative paper side, with a drawing side that is not a number, and an empty scale are refused"
+    },
+    {
+     "id": "c4",
+     "text": "the scale FIT, in upper or lower case and with spaces round it, gives the sheet (swapped when landscape) with a covered extent of 0 by 0, and an unknown paper name is still refused with it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census7_gate/sheets.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-5419"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0645",
+   "tests": [
+    "extra::FamCensusSevenPaperSizeOrientation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the six names give their portrait sizes in millimetres"
+    },
+    {
+     "id": "c2",
+     "text": "other letter case (a0, a3, Letter, letter, A2) and spaces, a tab and a newline around the name are read"
+    },
+    {
+     "id": "c3",
+     "text": "names A44, A, empty, PAPER, 'A 4' and 4A are refused"
+    },
+    {
+     "id": "c4",
+     "text": "a landscape sheet at 1:1 has the two sides swapped for each of the six sizes, and a portrait one does not"
+    },
+    {
+     "id": "c5",
+     "text": "the covered extent of a landscape sheet is swapped as well (A3 at 1:20, letter at 1:5)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census7_gate/sheets.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-5420"
+   ]
+  }
+ ]
+}
