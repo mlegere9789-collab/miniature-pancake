@@ -1,6 +1,6 @@
 {
  "file": "dino8-kernel/src/modifiers_sq29.cpp",
- "note": "Claimed code: every line of src/modifiers_sq29.cpp that holds code lies in one of the seven gated ranges (lines 11-619; lines 1-10 are includes). Each range was gated with every mutant the tool generates for it (--max-per-line 30, above the largest per-line count, --max 3000, above the candidate count, so nothing is sampled out; the tool's own pool drops duplicate mutants), seed 37, at the code and test commit df14dcbc that is also the branch's code tip (re-run after the reviewer fixes; the earlier seed-17 run and the seed-31 run at df018bce are superseded).",
+ "note": "Claimed code: every line of src/modifiers_sq29.cpp that holds code lies in one of the seven gated ranges (lines 11-620; lines 1-10 are includes). Each range was gated with every mutant the tool generates for it (--max-per-line 60, above the largest per-line count of 48 distinct candidates on line 496, and --max 3000, above the candidate count, so no generated candidate was sampled out and none dropped: the earlier run's cap of 30 had left out 18 of the 48 distinct candidates of line 496), seed 5527, at the code and test commit 2b8b6645 that is also the branch's code tip. mutgate2 takes its candidate lines from line coverage, and three groups of lines that hold only constant data have no executable line of their own, so it generated no mutant for them: line 15 (the value of pi), line 491 (the sign table of the skin box) and lines 562-565 (the corner and step tables of the block remesh). Those are covered by a separate exhaustive run, tools/xo/family_harness/modifiers_table_mutants.py (record: parity/qc/w0_p2_modifiers_table_mutants.json): every number of the three groups is replaced, one at a time, by each other value it can take (integers: the two others of -1, 0, 1; pi: each of its first 17 significant digits raised by one), the kernel tests are built once with a run-time selector and run once per mutant; 213 mutants, 211 killed, 2 survivors (digits 15 and 16 after the leading 3 of pi, a change of 1e-15 and 1e-16 in a constant whose effect on a sine argument stays below the 1e-12 tolerance: outside the claim, the claim is a coordinate agreement to 1e-12). The table run is not part of the gate files' rate.",
  "tests_run": "all twenty FamModifiers tests against every range",
  "groups": [
   {
@@ -56,7 +56,7 @@
   },
   {
    "gate": "parity/qc/w0_p2_modifiers_gate/remesh.json",
-   "lines": "503-579",
+   "lines": "503-580",
    "what": "RemeshBlocks",
    "rows": [
     "D8-BLENDER-MODIFIER-0060"
@@ -64,7 +64,7 @@
   },
   {
    "gate": "parity/qc/w0_p2_modifiers_gate/normals.json",
-   "lines": "580-619",
+   "lines": "581-620",
    "what": "NormalEdit, WeightedNormals",
    "rows": [
     "D8-BLENDER-MODIFIER-0056",

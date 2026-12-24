@@ -12,7 +12,7 @@ Outputs (byte-identical on re-run):
   dino8-kernel/tests/extra/fam_modifiers_tests.cpp     one D8_EXTRA_TEST per Register row
   tools/xo/family_harness/modifiers_rows.json          Register edits (statement, acceptance, notes, clauses, remainder text)
 `--check` fails if a committed output differs.  python3.9, standard library only."""
-import json, math, os, sys
+import copy, json, math, os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 OUT_DATA = os.path.join(ROOT, "dino8-kernel/tests/extra/data/fam_modifiers_data.h")
@@ -459,6 +459,36 @@ def case(label, pts=(), faces=(), prm=(), aux=(), w1=(), w2=(), bones=(), bw=(),
             "tol": tol, "exp_pts": None if exp_pts is None else [tuple(p) for p in exp_pts], "exp_faces": None if exp_faces is None else [list(f) for f in exp_faces],
             "num": num, "mask": mask, "exp_w": None if exp_w is None else list(exp_w)}
 
+PENDING = [None]
+
+def _setter(kind, i, j=0):
+    def f(c, k, v):
+        if kind == "pts":
+            q = list(c["pts"][i]); q[k] = v; c["pts"][i] = tuple(q)
+        elif kind == "aux":
+            q = list(c["aux"][i]); q[k] = v; c["aux"][i] = tuple(q)
+        elif kind == "prm":
+            c["prm"][i + k] = v
+        else:
+            c["bones"][i][j + k] = v
+    return f
+
+def fin(cs, specs, pick=lambda c: True):
+    """Appends refusal cases: a NaN or an infinity in each of x, y and z of each listed vector of the first valid case."""
+    base = next(c for c in cs if not c["throws"] and pick(c))
+    names = []
+    for what, st in specs:
+        names.append(what)
+        for k, ax in enumerate("xyz"):
+            for bad, bn in ((NAN, "NaN"), (INF, "+infinity")):
+                c = copy.deepcopy(base)
+                st(c, k, bad)
+                c["label"] = "%s %s coordinate %s refused" % (what, ax, bn)
+                c["throws"] = 1; c["exp_pts"] = None; c["exp_faces"] = None; c["num"] = None; c["mask"] = 0; c["exp_w"] = None
+                cs.append(c)
+    PENDING[0] = "a NaN and an infinity in each of the x, y and z coordinates of %s are refused with an invalid-argument error as well" % ", ".join(names)
+    return cs
+
 # ---------------------------------------------------------------- the rows (cases per row)
 ROWS = []
 
@@ -731,6 +761,9 @@ def rows_armature():
     run("a bone listed twice for a vertex adds its weights", two, [[(0, 0.25), (0, 0.25), (1, 0.5)]] * 4)
     run("angle 0 with no translation leaves the point", [bone((3, 3, 3), Z, (0, 0, 0), 0.0)], one)
     run("no bones and no weights", [], [[]] * 4)
+    for tiny in (1e-12, 1e-30):
+        run("a weight sum of %g (tiny, not zero) is normalised: one bone with weight %g carries every vertex fully" % (tiny, tiny), [bone((0, 0, 0), Z, (1, -2, 3), PI / 2)], [[(0, tiny)]] * 4)
+        run("a weight sum of %g (tiny, not zero) is normalised: two bones with weights %g and %g give the mean of their images" % (tiny, tiny / 2, tiny / 2), two, [[(0, tiny / 2), (1, tiny / 2)]] * 4)
     run("no vertices", two, [], ps=[])
     one0 = [bone((0, 0, 0), Z, (0, 0, 0), 1.0)]
     cs.append(case("bone index -1 refused", pts, bones=one0, bw=[[(-1, 1.0)]] * 4, throws=True))
@@ -754,6 +787,17 @@ def rows_armature():
     cs.append(case("unreferenced bone with a NaN pivot refused", pts, bones=[good, bone((0, NAN, 0), Z, (0, 0, 0), 1.0)], bw=only0, throws=True))
     cs.append(case("unreferenced bone with a NaN angle refused", pts, bones=[good, bone((0, 0, 0), Z, (0, 0, 0), NAN)], bw=only0, throws=True))
     cs.append(case("unreferenced bone with an infinite translation refused", pts, bones=[good, bone((0, 0, 0), Z, (INF, 0, 0), 1.0)], bw=only0, throws=True))
+    # a bad weight entry in a list of two entries (one vertex), in either position: every entry of every list is checked
+    p1 = pts[:1]
+    for lab, bwl in (("bone index 9 second", [(0, 0.5), (9, 0.5)]), ("bone index -1 second", [(0, 0.5), (-1, 0.5)]), ("negative weight second", [(0, 0.5), (0, -0.1)]),
+                     ("NaN weight second", [(0, 0.5), (0, NAN)]), ("infinite weight second", [(0, 0.5), (0, INF)]),
+                     ("bone index 9 first", [(9, 0.5), (0, 0.5)]), ("negative weight first", [(0, -0.1), (0, 0.5)]), ("NaN weight first", [(0, NAN), (0, 0.5)])):
+        cs.append(case("one vertex, a list of two entries with the %s refused" % lab, p1, bones=[good], bw=[bwl], throws=True))
+    # a bad bone 0 that no weight list refers to, next to a good bone 1 that is used: every bone is checked, the first one too
+    bad0 = [bone((0, 0, 0), (0, 0, 0), (0, 0, 0), 1.0), bone((0, 0, 0), Z, (0, 0, 0), NAN), bone((NAN, 0, 0), Z, (0, 0, 0), 1.0), bone((0, 0, 0), Z, (0, INF, 0), 1.0),
+            bone((0, 0, 0), (INF, 0, 1), (0, 0, 0), 1.0)]
+    for lab, b0 in zip(("a zero axis", "a NaN angle", "a NaN pivot", "an infinite translation", "an infinite axis"), bad0):
+        cs.append(case("unreferenced bone 0 with %s next to a good bone 1 that is used refused" % lab, pts, bones=[b0, good], bw=[[(1, 1.0)]] * 4, throws=True))
     cs.append(case("bad bone with every weight list empty refused", pts, bones=[bone((0, 0, 0), (0, 0, 0), (0, 0, 0), 1.0)], bw=[[]] * 4, throws=True))
     return cs
 
@@ -778,6 +822,8 @@ def rows_anchor():
     cs.append(case("weight list one long refused", pts, prm=[*c, *tr, 1.0, 2.0, 1, 1.0], w1=vw + [0.5], throws=True))
     cs.append(case("weight just above 1 refused", pts, prm=[*c, *tr, 1.0, 2.0, 1, 1.0], w1=[1.0, 1.0, 1.0, 1.0, 1.0, 1.0000001], throws=True))
     cs.append(case("weight just below 0 refused", pts, prm=[*c, *tr, 1.0, 2.0, 1, 1.0], w1=[0.0, 0.0, 0.0, 0.0, 0.0, -1e-9], throws=True))
+    cs.append(case("first weight above 1 refused, the others fine", pts, prm=[*c, *tr, 1.0, 2.0, 1, 1.0], w1=[1.5, 1.0, 1.0, 1.0, 1.0, 1.0], throws=True))
+    cs.append(case("first weight below 0 refused, the others fine", pts, prm=[*c, *tr, 1.0, 2.0, 1, 1.0], w1=[-0.25, 1.0, 1.0, 1.0, 1.0, 1.0], throws=True))
     cs.append(case("scale NaN refused", pts, prm=[*c, *tr, NAN, 2.0, 1, 1.0], throws=True))
     cs.append(case("strength NaN refused", pts, prm=[*c, *tr, 1.0, 2.0, 1, NAN], throws=True))
     cs.append(case("centre NaN refused", pts, prm=[NAN, 1.0, 0.0, *tr, 1.0, 2.0, 1, 1.0], throws=True))
@@ -814,10 +860,17 @@ def rows_lap():
     cs.append(case("weight list one long refused", P, F, prm=[0.5, 1], w1=[1.0] * 9, throws=True))
     cs.append(case("weight 1.5 refused", P, F, prm=[0.5, 1], w1=[1.0] * 7 + [1.5], throws=True))
     cs.append(case("weight -0.25 refused", P, F, prm=[0.5, 1], w1=[1.0] * 7 + [-0.25], throws=True))
+    cs.append(case("first weight 1.5 refused, the others fine", P, F, prm=[0.5, 1], w1=[1.5] + [1.0] * 7, throws=True))
+    cs.append(case("first weight -0.25 refused, the others fine", P, F, prm=[0.5, 1], w1=[-0.25] + [1.0] * 7, throws=True))
     cs.append(case("first corner out of range refused", P, [[9, 0, 1]], prm=[0.5, 1], throws=True))
     cs.append(case("first corner negative refused", P, [[-1, 0, 1]], prm=[0.5, 1], throws=True))
     cs.append(case("face with a repeated corner refused", P, [[0, 1, 0]], prm=[0.5, 1], throws=True))
     cs.append(case("corner index out of range refused", P, [[0, 1, 9]], prm=[0.5, 1], throws=True))
+    cs.append(case("face of two corners refused", P, [[0, 1]], prm=[0.5, 1], throws=True))
+    cs.append(case("a corner index equal to the vertex count (8) refused, in the last place", P, [[0, 1, 8]], prm=[0.5, 1], throws=True))
+    cs.append(case("a corner index equal to the vertex count (8) refused, in the first place", P, [[8, 0, 1]], prm=[0.5, 1], throws=True))
+    cs.append(case("a corner index equal to the vertex count (8) refused, in a later face", P, [[0, 1, 2], [4, 5, 8]], prm=[0.5, 1], throws=True))
+    cs.append(case("a face of four corners with a non-adjacent repeated corner [0,1,2,1] refused", P, [[0, 1, 2, 1]], prm=[0.5, 1], throws=True))
     cs.append(case("vertex NaN refused", [(0.0, 0.0, NAN), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0)], [[0, 1, 2]], prm=[0.5, 1], throws=True))
     return cs
 
@@ -988,6 +1041,29 @@ def rows_wire():
     trap = [(4.0, 0.0, 0.0), (6.0, 0.0, 0.0), (10.0, 10.0, 0.0), (0.0, 10.0, 0.0)]
     run("trapezoid whose short first edge nearly vanishes, thickness 1.4", trap, [[0, 1, 2, 3]], 1.4)
     cs.append(case("trapezoid whose short first edge is turned over at thickness 1.6 (only that edge) is refused", trap, [[0, 1, 2, 3]], prm=[1.6], throws=True))
+    # a trapezoid with bottom 10, top 1 and height 4: at thickness 1.5 only the short top edge's inner edge is turned over. The four start
+    # corners put that edge at position 2, 1, 0 and 3 of the face, so each position of the turn-over test is the only one that can refuse it.
+    def flip_edges(Pf, t):  # oracle for which inner edges turn over: offset lines of neighbouring edges meet at the inner corner
+        k = len(Pf)
+        lns = []
+        for i in range(k):
+            dd = unit(sub(Pf[(i + 1) % k], Pf[i]))
+            lns.append((add(Pf[i], mul(cross((0.0, 0.0, 1.0), dd), t)), dd))
+        qq = []
+        for i in range(k):
+            a1, d1 = lns[i - 1]
+            a2, d2 = lns[i]
+            cr = cross(d1, d2)
+            qq.append(add(a1, mul(d1, dot(cross(sub(a2, a1), d2), cr) / dot(cr, cr))))
+        return [dot(sub(qq[(i + 1) % k], qq[i]), sub(Pf[(i + 1) % k], Pf[i])) <= 0.0 for i in range(k)]
+    tz = [(0.0, 0.0, 0.0), (10.0, 0.0, 0.0), (5.5, 4.0, 0.0), (4.5, 4.0, 0.0)]
+    for rot in range(4):
+        tzr = tz[rot:] + tz[:rot]
+        short = (2 - rot) % 4
+        assert flip_edges(tzr, 1.2) == [False] * 4 and flip_edges(tzr, 1.5) == [i == short for i in range(4)]
+        run("trapezoid (bottom 10, top 1, height 4) started at corner %d, thickness 1.2: no inner edge turned over, accepted" % rot, tzr, [[0, 1, 2, 3]], 1.2)
+        cs.append(case("trapezoid (bottom 10, top 1, height 4) started at corner %d, thickness 1.5: only the short top edge (position %d of the face) is turned over, refused" % (rot, short),
+                       tzr, [[0, 1, 2, 3]], prm=[1.5], throws=True))
     acute = [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (-4.0, 1.0, 0.0)]
     run("thin acute triangle (corner of about 11 degrees), thickness 0.05", acute, [[0, 1, 2]], 0.05)
     cs.append(case("square of side 2 at thickness 1.0001: the inner square is turned over, refused", sq, sqF, prm=[1.0001], throws=True))
@@ -1006,6 +1082,13 @@ def rows_wire():
     cs.append(case("face of two corners refused", sq, [[0, 1]], prm=[0.1], throws=True))
     cs.append(case("first corner out of range refused", sq, [[9, 0, 1]], prm=[0.1], throws=True))
     cs.append(case("first corner negative refused", sq, [[-1, 0, 1]], prm=[0.1], throws=True))
+    cs.append(case("a corner index equal to the vertex count (4) refused, in the last place", sq, [[0, 1, 4]], prm=[0.1], throws=True))
+    cs.append(case("a corner index equal to the vertex count (4) refused, in the first place", sq, [[4, 0, 1]], prm=[0.1], throws=True))
+    cs.append(case("a face of four corners with a non-adjacent repeated corner [0,1,2,1] refused", sq, [[0, 1, 2, 1]], prm=[0.1], throws=True))
+    # two squares touching at vertex 0, walked as one loop of eight corners: every corner is a right angle and the inner edges all point the right way,
+    # so only the repeated corner (vertex 0 twice, not next to itself) makes this face malformed
+    touch = [(0.0, 0.0, 0.0), (2.0, 0.0, 0.0), (2.0, 2.0, 0.0), (0.0, 2.0, 0.0), (-2.0, 0.0, 0.0), (-2.0, -2.0, 0.0), (0.0, -2.0, 0.0)]
+    cs.append(case("a loop of eight corners that visits vertex 0 twice (two squares touching at a vertex) refused", touch, [[0, 1, 2, 3, 0, 4, 5, 6]], prm=[0.1], throws=True))
     thin = lambda h: [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, h, 0.0)]
     cs.append(case("a thin triangle whose sharp corner has sin(half angle) 5e-8 is accepted (thickness 1e-13)", thin(1e-7), [[0, 1, 2]], prm=[1e-13], num=measure(*o_wire(thin(1e-7), [[0, 1, 2]], 1e-13)), mask=7))
     cs.append(case("a thin triangle whose sharp corner has sin(half angle) 5e-11 is refused", thin(1e-10), [[0, 1, 2]], prm=[1e-13], throws=True))
@@ -1035,8 +1118,22 @@ def rows_skin():
     run("two points along (1,2,1)", [(0.0, 0.0, 0.0), (2.0, 4.0, 2.0)], [0.5, 0.5])
     run("two points along (1,1,2)", [(0.0, 0.0, 0.0), (2.0, 2.0, 4.0)], [0.5, 0.5])
     run("four points on a slanted line, radii 1, 2, 1, 3", [(0.0, 0.0, 0.0), (1.0, 1.0, 1.0), (3.0, 3.0, 3.0), (4.0, 4.0, 4.0)], [1.0, 2.0, 1.0, 3.0])
-    run("a chain whose last point deviates by 5e-10 relative to its length is straight enough", [(0.0, 0.0, 0.0), (4.0, 0.0, 0.0), (8.0, 4e-9, 0.0)], [1.0, 1.0, 1.0], exact=False)
+    run("a chain whose last point deviates by exactly 1e-9 of its segment length (4e-9 over a segment of 4) is straight enough", [(0.0, 0.0, 0.0), (4.0, 0.0, 0.0), (8.0, 4e-9, 0.0)], [1.0, 1.0, 1.0], exact=False)
     run("a short segment of length 0.5 with radius 0.1", [(0.0, 0.0, 0.0), (0.5, 0.0, 0.0)], [0.1, 0.1])
+    # unequal segments: the bound is 1e-9 of the length of the segment that is being checked, not of the first, the last or an average one.
+    # Lengths are powers of two so that 1e-9 * length is exact. A deviation sideways (y) of exactly 1e-9 of the checked segment is accepted, 1.0001e-9 of it refused.
+    for lens in ((2.0, 16.0, 2.0, 16.0, 2.0), (16.0, 2.0, 16.0, 2.0, 16.0)):
+        for k in range(1, len(lens)):
+            def chain(dev, k=k, lens=lens):
+                pts, x, y = [(0.0, 0.0, 0.0)], 0.0, 0.0
+                for i, L in enumerate(lens):
+                    x += L
+                    y += dev if i == k else 0.0
+                    pts.append((x, y, 0.0))
+                return pts
+            name = "chain of segments %s: segment %d (length %g)" % (", ".join("%g" % L for L in lens), k, lens[k])
+            run(name + " deviates by exactly 1e-9 of its own length, accepted", chain(1e-9 * lens[k]), [1.0] * (len(lens) + 1), exact=False)
+            cs.append(case(name + " deviates by 1.0001e-9 of its own length, refused", chain(1.0001e-9 * lens[k]), w1=[1.0] * (len(lens) + 1), throws=True))
     cs.append(case("an infinite later point on a slanted chain refused", [(0.0, 0.0, 0.0), (1.0, 1.0, 1.0), (2.0, INF, 2.0)], w1=[1.0, 1.0, 1.0], throws=True))
     cs.append(case("one point refused", [(0.0, 0.0, 0.0)], w1=[1.0], throws=True))
     cs.append(case("fewer radii than points refused", [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0)], w1=[1.0], throws=True))
@@ -1049,7 +1146,8 @@ def rows_skin():
     cs.append(case("a coincident later pair refused", [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 0.0, 0.0)], w1=[1.0, 1.0, 1.0], throws=True))
     cs.append(case("a bend refused", [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 1.0, 0.0)], w1=[1.0, 1.0, 1.0], throws=True))
     cs.append(case("a reversal along the line refused", [(0.0, 0.0, 0.0), (2.0, 0.0, 0.0), (1.0, 0.0, 0.0)], w1=[1.0, 1.0, 1.0], throws=True))
-    cs.append(case("a deviation of 2e-9 relative to the segment length refused", [(0.0, 0.0, 0.0), (4.0, 0.0, 0.0), (8.0, 1.6e-8, 0.0)], w1=[1.0, 1.0, 1.0], throws=True))
+    cs.append(case("a deviation of 4e-9 of the segment length (1.6e-8 over a segment of 4) refused", [(0.0, 0.0, 0.0), (4.0, 0.0, 0.0), (8.0, 1.6e-8, 0.0)], w1=[1.0, 1.0, 1.0], throws=True))
+    cs.append(case("a deviation of 1.01e-9 of the segment length (4.04e-9 over a segment of 4) refused", [(0.0, 0.0, 0.0), (4.0, 0.0, 0.0), (8.0, 4.04e-9, 0.0)], w1=[1.0, 1.0, 1.0], throws=True))
     cs.append(case("point NaN refused", [(0.0, 0.0, 0.0), (NAN, 0.0, 0.0)], w1=[1.0, 1.0], throws=True))
     return cs
 
@@ -1069,6 +1167,9 @@ def rows_remesh():
     run("cube of side 2, voxel 1, origin (0.5,0,0): centres at x=-1, 0, 1, the ones on the faces are not inside", C, CF, 1.0, (0.5, 0.0, 0.0), ineq_cube(1.0), ((-1, -1, -1), (1, 1, 1)))
     run("cube of side 2, voxel 0.5, origin (0.25,0.25,0.25): centres at multiples of 0.5, so some lie on the faces", C, CF, 0.5, (0.25, 0.25, 0.25), ineq_cube(1.0), ((-1, -1, -1), (1, 1, 1)))
     run("cube of side 2, voxel 0.7, origin (0.1,0.2,0.3)", C, CF, 0.7, (0.1, 0.2, 0.3), ineq_cube(1.0), ((-1, -1, -1), (1, 1, 1)))
+    run("cube of side 2, voxel 1, origin (0.5-3e-12,0,0): the cell centres at x=1-3e-12 lie 3e-12 behind the +x face plane and are inside", C, CF, 1.0, (0.5 - 3e-12, 0.0, 0.0), ineq_cube(1.0), ((-1, -1, -1), (1, 1, 1)))
+    run("cube of side 2, voxel 1, origin (0.5+3e-12,0,0): the cell centres at x=1+3e-12 lie 3e-12 in front of the +x face plane and are outside", C, CF, 1.0, (0.5 + 3e-12, 0.0, 0.0), ineq_cube(1.0), ((-1, -1, -1), (1, 1, 1)))
+    run("cube of side 2, voxel 1, origin (0,0.5-3e-12,0.5+3e-12): centres 3e-12 behind the +y plane and 3e-12 in front of the +z plane", C, CF, 1.0, (0.0, 0.5 - 3e-12, 0.5 + 3e-12), ineq_cube(1.0), ((-1, -1, -1), (1, 1, 1)))
     B, BF = box(1.5, 1.0, 0.5)
     run("box 3 x 2 x 1, voxel 0.5", B, BF, 0.5, (0.0, 0.0, 0.0), lambda c: abs(c[0]) < 1.5 and abs(c[1]) < 1.0 and abs(c[2]) < 0.5, ((-1.5, -1, -0.5), (1.5, 1, 0.5)))
     O, OF = octa(3.0)
@@ -1114,6 +1215,13 @@ def rows_remesh():
     Hp, Hf = box(3e9, 3e9, 3e9)
     cs.append(case("a cube of half-side 3e9 at voxel 1 (6e9 cubes along each axis) refused", Hp, Hf, prm=[1.0, 0.0, 0.0, 0.0], throws=True))
     cs.append(case("a unit-scale cube at voxel 1e-300 (grid indices beyond double range) refused", C, CF, prm=[1e-300, 0.0, 0.0, 0.0], throws=True))
+    # the grid is the bounding box rounded OUT to whole cubes: x in [0.7, 100000.2] is 100001 cubes (floor 0, ceil 100001), y and z in [0.2, 0.3] one each
+    Kp, Kf = slab(50000.45, 49999.75, 0.25, 0.25, 0.05, 0.05)
+    cs.append(case("a thin box x in [0.7, 100000.2], y and z in [0.2, 0.3] at voxel 1 covers 100001 cubes once rounded out to whole cubes, refused", Kp, Kf, prm=[1.0, 0.0, 0.0, 0.0], throws=True))
+    # a flat solid (one face, or a sheet of no thickness) has a grid axis of 0 cubes: count 0, nothing to scan, an empty result at once
+    # (the other two axes are 9e8 cubes wide each, so a scan of their product would never end)
+    cs.append(case("a flat triangle spanning 9e8 x 9e8 at voxel 1 has no cube on the z axis: an empty surface at once", [(0.0, 0.0, 0.0), (9e8, 0.0, 0.0), (0.0, 9e8, 0.0)], [[0, 1, 2]], prm=[1.0, 0.0, 0.0, 0.0],
+                   num=[0, 0, 0, 0.0, 0.0], mask=31))
     cs.append(case("first corner out of range refused", C, [[9, 0, 1]], prm=[1.0, 0.0, 0.0, 0.0], throws=True))
     cs.append(case("first corner negative refused", C, [[-1, 0, 1]], prm=[1.0, 0.0, 0.0, 0.0], throws=True))
     cs.append(case("a cube too small for the voxel produces no cell and an empty surface", C, CF, prm=[3.0, 0.0, 0.0, 0.0], num=[0, 0, 0, 0.0, 0.0], mask=31))
@@ -1149,7 +1257,24 @@ def rows_nedit():
     cs.append(case("a point on the target takes direction 0: with mix 1 the sum vanishes and the current normal stays", [(1.0, 2.0, 3.0), (0.0, 0.0, 0.0)], prm=[0, *t2, 1.0, 0],
                    aux=[(0.0, 1.0, 0.0), (1.0, 0.0, 0.0)], exp_pts=[(0.0, 1.0, 0.0), unit(sub((0.0, 0.0, 0.0), t2))]))
     cs.append(case("opposite directions at mix 0.5 cancel and the current normal stays", [(2.0, 0.0, 0.0)], prm=[0, *tgt, 0.5, 0], aux=[(-1.0, 0.0, 0.0)], exp_pts=[(-1.0, 0.0, 0.0)]))
+    # a sum of exactly length 0 keeps the current normal as it is, also when that normal is not of unit length
+    for mode, inv, cur_x, nm in ((0, 0, -3.0, "radial"), (0, 1, 3.0, "radial inverted"), (1, 0, 3.0, "directional"), (1, 1, -3.0, "directional inverted")):
+        cs.append(case("%s: a current normal of length 3 cancelled exactly by the direction at mix 0.75 stays as it is (not normalised)" % nm, [(2.0, 0.0, 0.0)],
+                       prm=[mode, *tgt, 0.75, inv], aux=[(cur_x, 0.0, 0.0)], exp_pts=[(cur_x, 0.0, 0.0)]))
+    # a sum that is tiny but not 0 is still normalised
+    for tiny in (1e-12, 1e-30):
+        cs.append(case("mix 0 with a current normal of length %g along x is normalised to unit length" % tiny, [(2.0, 0.0, 0.0)], prm=[0, *tgt, 0.0, 0], aux=[(tiny, 0.0, 0.0)], exp_pts=[(1.0, 0.0, 0.0)]))
+        cs.append(case("mix 0 with a current normal of length %g along -y is normalised to unit length" % tiny, [(2.0, 0.0, 0.0)], prm=[0, *tgt, 0.0, 0], aux=[(0.0, -tiny, 0.0)], exp_pts=[(0.0, -1.0, 0.0)]))
+    cs.append(case("mix 0.75 with a current normal (-2.999999999999, 0, 0): the sum is about +2.5e-13 along x and is normalised", [(2.0, 0.0, 0.0)], prm=[0, *tgt, 0.75, 0], aux=[(-2.999999999999, 0.0, 0.0)],
+                   exp_pts=o_nedit([(2.0, 0.0, 0.0)], [(-2.999999999999, 0.0, 0.0)], 0, tgt, 0.75, 0)))
     cs.append(case("a current normal of length 3 is normalised after mixing at mix 0", [(2.0, 0.0, 0.0)], prm=[0, *tgt, 0.0, 0], aux=[(0.0, 3.0, 0.0)], exp_pts=[(0.0, 1.0, 0.0)]))
+    # a current normal that is not unit length enters the mix as it is (not normalised first): length 3 at mix 0.5
+    for mode, nm, p0 in ((0, "radial", (2.0, 0.0, 0.0)), (1, "directional", (2.0, 0.0, 0.0))):
+        for inv in (0, 1):
+            cs.append(case("%s, invert %d, a current normal of length 3 at mix 0.5 is mixed as it is" % (nm, inv), [p0], prm=[mode, *tgt, 0.5, inv], aux=[(0.0, 3.0, 0.0)],
+                           exp_pts=o_nedit([p0], [(0.0, 3.0, 0.0)], mode, tgt, 0.5, inv)))
+    cs.append(case("a current normal of length 2 along (1,1,0) at mix 0.25, target (1,2,3)", [(0.0, 1.0, 2.0)], prm=[1, *t2, 0.25, 0], aux=[(2.0, 2.0, 0.0)],
+                   exp_pts=o_nedit([(0.0, 1.0, 2.0)], [(2.0, 2.0, 0.0)], 1, t2, 0.25, 0)))
     cs.append(case("no points", prm=[0, *tgt, 0.5, 0], exp_pts=[]))
     cs.append(case("mix 1.1 refused", pts, prm=[0, *tgt, 1.1, 0], aux=cur, throws=True))
     cs.append(case("mix -0.1 refused", pts, prm=[0, *tgt, -0.1, 0], aux=cur, throws=True))
@@ -1210,6 +1335,9 @@ def rows_wnormals():
 
 # ---------------------------------------------------------------- the row table
 def rowdef(id_, ident, test, op, name, cases, statement, clauses, corpus, rest, tol_text, struct=False):
+    if PENDING[0]:
+        clauses = list(clauses[:-1]) + [(clauses[-1][0], clauses[-1][1] + "; " + PENDING[0])]
+        PENDING[0] = None
     ROWS.append({"id": id_, "ident": ident, "test": test, "op": op, "name": name, "cases": cases, "statement": statement, "clauses": clauses,
                  "corpus": corpus, "rest": rest, "tol": tol_text})
 
@@ -1237,6 +1365,7 @@ def build_rows():
            "the reference modifier's default radius (taken from the mean distance), its Size option that scales a cuboid target, the per-axis switches, vertex-group and control-object scoping, and the cylinder along any axis",
            TOLP)
     cs = rows_displace()
+    fin(cs, [("a vertex", _setter("pts", 0))])
     rowdef("D8-BLENDER-MODIFIER-0013", "k0013", "FamModifiersDisplace", 1, "DisplaceVertices", cs,
            "Displace modifier, closed-form model (kernel DisplaceVertices with VertexNormals): every vertex moves by (texture - midlevel) * strength along the unit vertex normal (the normalised sum of the vector areas of its faces; a vertex of no face does not move) or along the x, y or z axis, where the texture is a constant or a ramp clamp((p[axis] - lo) / (hi - lo), 0, 1) of the vertex's own original coordinate; a ramp with hi not above lo or an axis outside 0..2, a non-finite number or vertex, and a malformed face (fewer than 3 corners, a repeated or out-of-range corner) are refused with an invalid-argument error.",
            [("c1", "the displacement along the normal, along x, y and z, for constant textures above, below and equal to the midlevel and for negative strength equals (texture - midlevel) * strength times the direction, with cube, tetrahedron and sheet normals"),
@@ -1247,6 +1376,7 @@ def build_rows():
            "the reference modifier's texture types, texture coordinates, direction options (including its RGB-to-XYZ and custom-space modes), vertex-group scoping and its handling of normals that change while displacing",
            TOLP)
     cs = rows_lattice()
+    fin(cs, [("a point", _setter("pts", 0)), ("a control point", _setter("aux", 0)), ("the lower box corner", _setter("prm", 0)), ("the upper box corner", _setter("prm", 3))])
     rowdef("D8-BLENDER-MODIFIER-0047", "k0047", "FamModifiersLattice", 2, "LatticeDeform", cs,
            "Lattice modifier, closed-form model (kernel LatticeDeform): a box with nx*ny*nz (each at least 2) control points, given where the lattice has been moved to, carries each point to the piecewise trilinear interpolation of the control points of the cell that holds it (a point outside the box acts as the nearest point of the box); a lattice at rest returns the points, a uniform scale or shift of the control points scales or shifts them, and a count that does not match, a size under 2, a box with no extent and non-finite numbers are refused with an invalid-argument error.",
            [("c1", "a lattice at rest, scaled, translated, sheared and bulged returns the closed-form images of the points for 2x2x2 and 3x3x3 lattices"),
@@ -1257,6 +1387,7 @@ def build_rows():
            "the reference modifier's higher-order (B-spline) lattice interpolation, its binding of a lattice object and its object space, the lattice resolution and shape-key interplay and vertex-group scoping",
            TOLP)
     cs = rows_warp()
+    fin(cs, [("a point", _setter("pts", 0)), ("the from point", _setter("prm", 0)), ("the to point", _setter("prm", 3))])
     rowdef("D8-BLENDER-MODIFIER-0079", "k0079", "FamModifiersWarp", 3, "WarpVertices", cs,
            "Warp modifier, closed-form translation model (kernel WarpVertices with FalloffWeight): every point moves by strength * w * (to - from), where w depends on the point's distance d to `from` and the radius R through t = d / R: no falloff 1 everywhere, otherwise 0 from t = 1 and, below it, Linear 1 - t, Smooth 1 - (3t^2 - 2t^3), Root sqrt(1 - t), Sphere sqrt(1 - t^2) or Sharp (1 - t)^2; a radius that is not positive and finite and non-finite numbers are refused with an invalid-argument error.",
            [("c1", "all six falloffs give the closed-form shift at distances 0, 0.5, 1, 2, 3 and 4 from the origin point for radius 2 and radius 4, for strengths 1, -0.5 and 0, and the shift is exactly zero from t = 1 on"),
@@ -1266,6 +1397,7 @@ def build_rows():
            "the reference modifier's rotation and scaling between the two centres (this model only translates), its texture-driven falloff, the object-centre options and vertex-group scoping",
            TOLP)
     cs = rows_wave()
+    fin(cs, [("a point", _setter("pts", 0))])
     rowdef("D8-BLENDER-MODIFIER-0080", "k0080", "FamModifiersWave", 4, "WaveVertices", cs,
            "Wave modifier, closed-form model (kernel WaveVertices): z changes by height * damp * sin(2 pi (d - speed * time) / width + phase), where d is x - x0 (axis 0), y - y0 (axis 1) or the distance to (x0, y0) (axis 2), and damp is max(0, 1 - |d| / falloff) when falloff is above 0 and 1 when it is 0; x and y never change; a width that is not positive and finite, a negative or non-finite falloff, an axis outside 0..2 and non-finite numbers or points are refused with an invalid-argument error.",
            [("c1", "the three axes give the closed-form z at points of known distance, with a start position, speed and time (travelling), phase and height 2 and 1.5, and height 0 changes nothing"),
@@ -1275,6 +1407,9 @@ def build_rows():
            "the reference modifier's lifetime and start-delay window, its normal-direction displacement option, cyclic and falloff options, texture and vertex-group scoping, and the per-axis Normals mode",
            TOLP)
     cs = rows_shrink()
+    fin(cs, [("a point (plane target)", _setter("pts", 0)), ("the plane point", _setter("prm", 1)), ("the plane normal", _setter("prm", 4))], pick=lambda c: c["prm"][0] == 5)
+    fin(cs, [("a point (sphere target)", _setter("pts", 0)), ("the sphere centre", _setter("prm", 1))], pick=lambda c: c["prm"][0] == 6)
+    PENDING[0] = "a NaN and an infinity in each of the x, y and z coordinates of a point, the plane point and the plane normal (plane target) and of a point and the sphere centre (sphere target) are refused with an invalid-argument error as well"
     rowdef("D8-BLENDER-MODIFIER-0034", "k0034", "FamModifiersShrinkwrap", 5, "ShrinkwrapToPlane / ShrinkwrapToSphere", cs,
            "Shrinkwrap modifier to a plane or a sphere, closed-form nearest-point model (kernel ShrinkwrapToPlane and ShrinkwrapToSphere): each point moves to its nearest point of the target and then by `offset` further to the side it came from (plane: along the unit normal, sign by the side, on the plane counts as the positive side; sphere: radially, the sphere's radius growing by the offset); a point at the sphere's centre stays; a zero or non-finite normal, a radius that is not positive and finite and non-finite numbers or points are refused with an invalid-argument error.",
            [("c1", "plane targets (axis-aligned and tilted, normal of length 2 and 1.7, point not at the origin) with offsets 0, +0.25, -0.5 on points above, below and on the plane"),
@@ -1284,6 +1419,7 @@ def build_rows():
            "the reference modifier's other target kinds (nearest surface point of an arbitrary mesh, projection along an axis, nearest vertex, target normal project), its wrap-on-surface mode choices, the limit and vertex-group scoping",
            TOLP)
     cs = rows_curve()
+    fin(cs, [("a point", _setter("pts", 0))])
     rowdef("D8-BLENDER-MODIFIER-0010", "k0010", "FamModifiersCurve", 7, "CurveBend", cs,
            "Curve modifier, closed-form circular-arc model (kernel CurveBend): the x axis is bent onto the circle of radius R in the xy plane with its centre at (0, R), so that a point (x, y, z) goes to ((R - y) sin(x / R), R - (R - y) cos(x / R), z): points on the axis keep their arc length (a quarter turn at x = R pi / 2 lands on (R, R), a half turn on (0, 2R)), a y offset moves a point toward (positive y) or away from the circle centre, and z is kept; a radius that is not positive and finite and a non-finite point are refused with an invalid-argument error.",
            [("c1", "points along the axis, with y offsets inside, on and outside the circle, negative x and several turns, map to the closed-form positions for radius 2 and 0.5"),
@@ -1293,33 +1429,37 @@ def build_rows():
            "the reference modifier's deformation along an arbitrary curve object (spline evaluation, tangent frames, twist and radius), its deformation axis choice and its bounds-clamp option",
            TOLP)
     cs = rows_armature()
+    fin(cs, [("a point", _setter("pts", 0)), ("a bone pivot", _setter("bone", 0, 0)), ("a bone axis", _setter("bone", 0, 3)), ("a bone translation", _setter("bone", 0, 6))])
     rowdef("D8-BLENDER-MODIFIER-0001", "k0001", "FamModifiersArmature", 8, "ArmatureDeform", cs,
            "Armature modifier, closed-form rigid-bone skinning model (kernel ArmatureDeform): each bone turns by an angle about its axis (any length, normalised) through a pivot and then shifts by a translation; a vertex goes to the mean of its images under the bones that carry weight for it, weighted by the weights divided by their sum (a bone listed twice adds its weights); a vertex with no weight entries or a zero weight sum stays; a bone index out of range, a negative or non-finite weight, a zero or non-finite axis, a non-finite pivot, angle or translation and a weight list count that differs from the vertex count are refused with an invalid-argument error.",
            [("c1", "one-bone cases (quarter turn through the origin and through another pivot, translation only, turn then translation, axis of length 2, half turn about x with a second bone about a diagonal axis, rotation about y) give the closed-form positions computed with quaternion rotation"),
-            ("c2", "two-bone blends with weights 0.5/0.5, 0.3/0.1 (normalised), per-vertex differing weights, a repeated bone entry and vertices with no or zero weights give the weighted means and unchanged positions"),
-            ("c3", "a bone index of -1 or equal to the bone count, a negative, NaN or infinite weight, a zero or infinite axis, NaN angle, NaN pivot, infinite translation, one weight list too few or too many and a NaN point are refused, and so is a bone with a zero or infinite axis, a NaN pivot or angle or an infinite translation that no weight list refers to (every bone is checked, also with all weight lists empty) with an invalid-argument error")],
+            ("c2", "two-bone blends with weights 0.5/0.5, 0.3/0.1 (normalised), per-vertex differing weights, a repeated bone entry and vertices with no or zero weights give the weighted means and unchanged positions; a weight sum that is tiny but not zero (1e-12, 1e-30, with one bone or two) is normalised and moves the vertices fully"),
+            ("c3", "a bone index of -1 or equal to the bone count, a negative, NaN or infinite weight, a zero or infinite axis, NaN angle, NaN pivot, infinite translation, one weight list too few or too many and a NaN point are refused, a bad entry (bone index 9 or -1, negative, NaN or infinite weight) in the first or the second place of a two-entry list of one vertex is refused, and so is a bad bone 0 (zero or infinite axis, NaN pivot or angle, infinite translation) next to a used good bone 1, and so is a bone with a zero or infinite axis, a NaN pivot or angle or an infinite translation that no weight list refers to (every bone is checked, also with all weight lists empty) with an invalid-argument error")],
            "%d table cases (%d refusals) on four vertices and two bones, expected values from tools/xo/family_harness/gen_modifiers.py (quaternion rotation, independent of the C++ axis-angle form)" % n(cs),
            "the reference modifier's bone envelopes, bone-to-vertex-group matching, dual-quaternion skinning, bone roll and scale handling and rest-pose matrices",
            TOLP)
     cs = rows_anchor()
+    fin(cs, [("a point", _setter("pts", 0)), ("the centre", _setter("prm", 0)), ("the translation", _setter("prm", 3))])
     rowdef("D8-BLENDER-MODIFIER-0024", "k0024", "FamModifiersAnchor", 9, "AnchorDeform", cs,
            "Anchor modifier (vertices following a moving anchor), closed-form model (kernel AnchorDeform with FalloffWeight): each point p moves to p + strength * w * (q - p), where q = centre + scale * (p - centre) + translation, and w is the point's own vertex weight (all 1 when the list is empty) times the falloff of its distance to the centre over the radius (none, linear, smooth, root, sphere, sharp as for Warp); a radius that is not positive and finite, a weight list of the wrong size, a weight outside [0, 1] and non-finite numbers or points are refused with an invalid-argument error.",
            [("c1", "all six falloff kinds with translation, pure scale 2, scale 0.5 with translation, strengths 1, -1, 0.5 and 0 give the closed-form positions"),
             ("c2", "vertex weights scale each point's own pull, and weights of exactly 0 and 1 are accepted"),
-            ("c3", "radius zero, NaN or +infinity, a weight list one short or one long, weights 1.0000001 and -1e-9, NaN scale, NaN strength, NaN centre, infinite translation and a NaN point are refused with an invalid-argument error")],
+            ("c3", "radius zero, NaN or +infinity, a weight list one short or one long, weights 1.0000001 and -1e-9, a first weight of 1.5 and one of -0.25 with the others fine, NaN scale, NaN strength, NaN centre, infinite translation and a NaN point are refused with an invalid-argument error")],
            "%d table cases (%d refusals) on six points at known distances from the centre, expected values from tools/xo/family_harness/gen_modifiers.py" % n(cs),
            "the reference modifier's binding to a moving object and bone through its matrices, the stored rest matrix, its falloff types and curve, uniform-falloff and vertex-group scoping and the interplay with other modifiers",
            TOLP)
     cs = rows_lap()
+    fin(cs, [("a vertex", _setter("pts", 0))])
     rowdef("D8-BLENDER-MODIFIER-0046", "k0046", "FamModifiersLaplacianSmooth", 10, "LaplacianSmooth", cs,
            "Laplacian smooth modifier, closed-form uniform-weight model (kernel LaplacianSmooth): `iterations` rounds in each of which every vertex that has edge neighbours moves to p + lambda * w * (mean of its neighbours' positions of the previous round - p), with w its vertex weight in [0, 1] (1 when no list is given); a vertex without neighbours stays; on a centred cube a corner scales by (1 - 2 lambda / 3) per round; a negative iteration count, a non-finite lambda or vertex, a weight list of the wrong size or a weight outside [0, 1] and a malformed face are refused with an invalid-argument error.",
            [("c1", "a cube for lambda 0.5, 1, -0.25, 0 and 0.3 and 0 to 7 rounds equals the closed form (1 - 2 lambda / 3)^rounds times each corner (checked at lambda 0.5 and 2 rounds directly), and a 3x3 bumped sheet and the unequal tetrahedron with a lone vertex give the Jacobi iteration of the mean"),
             ("c2", "vertex weights 1, 0, 0.5, 0.25 on a sheet and a cube scale each vertex's own step, and two disconnected triangles and a vertex of no face are smoothed or kept independently"),
-            ("c3", "a negative iteration count, NaN and infinite lambda, a weight list one short or one long, weights 1.5 and -0.25, a face with a repeated corner, an out-of-range corner and a NaN vertex are refused with an invalid-argument error")],
+            ("c3", "a negative iteration count, NaN and infinite lambda, a weight list one short or one long, weights 1.5 and -0.25 (also as the first weight with the rest fine), a face with a repeated corner (also a non-adjacent one, [0,1,2,1]), a face of two corners, an out-of-range corner and a corner index equal to the vertex count (8, in the first, last and a later face) and a NaN vertex are refused with an invalid-argument error")],
            "%d table cases (%d refusals) on a cube, a bumped 3x3 sheet, a tetrahedron with a lone vertex and two triangles, expected values from tools/xo/family_harness/gen_modifiers.py" % n(cs),
            "the reference modifier's cotangent-weighted Laplacian, its volume-preservation option, its per-axis switches, the boundary handling and its vertex-group scoping",
            TOLP)
     cs = rows_uvproject()
+    fin(cs, [("a point", _setter("pts", 0)), ("the origin", _setter("prm", 0)), ("the u axis", _setter("prm", 3)), ("the v axis", _setter("prm", 6))])
     rowdef("D8-BLENDER-MODIFIER-0072", "k0072", "FamModifiersUvProject", 11, "UvProject", cs,
            "UV Project modifier, closed-form planar projector model (kernel UvProject): a point p gets the coordinates u = (p - origin) . eu / scale_u + offset_u and v = (p - origin) . ev / scale_v + offset_v, with eu and ev the normalised projector axes (of any positive length, not necessarily perpendicular); a zero or non-finite axis, a scale that is not positive and finite, non-finite offsets, origin or points are refused with an invalid-argument error.",
            [("c1", "front projection, a shifted origin with swapped axes, scales 2 and 0.5, offsets, axes of length 4 and 0.1, oblique axes and axes along (1,2,2) and (2,1,-2) give the closed-form coordinates, with the third coordinate 0"),
@@ -1329,6 +1469,7 @@ def build_rows():
            "the reference modifier's perspective and orthographic camera projectors, its aspect and image-size handling, its projector objects, the UV map selection and polygon scoping",
            TOLP)
     cs = rows_uvwarp()
+    fin(cs, [("a coordinate triple", _setter("pts", 0))])
     rowdef("D8-BLENDER-MODIFIER-0073", "k0073", "FamModifiersUvWarp", 12, "UvWarp", cs,
            "UV Warp modifier, closed-form 2D transform model (kernel UvWarp): every (u, v) goes to centre + R(angle) * diag(scale_u, scale_v) * ((u, v) - centre) + offset, the scale applied first and the counter-clockwise rotation second (the third input coordinate is ignored and the output's is 0); a non-finite parameter or coordinate is refused with an invalid-argument error.",
            [("c1", "identity, uniform and non-uniform scale about the centre, a quarter turn, an angle of 0.3 about another centre, an offset, scale then quarter turn (1,0) -> (0,2), and all together give the closed-form coordinates, with the third coordinate 0 even for an input third coordinate of 5"),
@@ -1347,6 +1488,7 @@ def build_rows():
            "the reference modifier's vertex-group names and its missing-group handling, its global influence mask and falloff-curve options, its normalisation switches and its texture-driven mixing",
            "1e-12 on weights (a 0.1 percent error in a mix term is caught)")
     cs = rows_subdiv(True)
+    fin(cs, [("a vertex", _setter("pts", 0))], pick=lambda c: len(c["pts"]) > 0)
     rowdef("D8-BLENDER-MODIFIER-0037", "k0037", "FamModifiersSubdivision", 14, "Subdivide (smooth)", cs,
            "Subdivision modifier, closed-form Catmull-Clark model (kernel Subdivide with smooth = true): each level replaces every polygon corner by a quad (old vertex, edge point to the next corner, face point, edge point from the previous corner); new vertices are the old ones, then one face point per face (centroid), then one point per edge in order of first appearance; an edge with two faces gets (a + b + fa + fb) / 4, a boundary edge its midpoint, a vertex with n edges and no boundary edge (F + 2R + (n - 3) P) / n, a vertex on exactly two boundary edges (6P + e1 + e2) / 8, any other vertex stays; counts follow V' = V + E + F, E' = 2E + sum of face sizes, F' = sum of face sizes (a centred cube at level 1 has corner 5/9 of its old position, 26 vertices, 48 edges, 24 faces); levels outside 0..5, an edge with more than two faces, a malformed face and a non-finite vertex are refused with an invalid-argument error.",
            [("c1", "vertex lists and quad lists equal the oracle's exactly in order, for a cube (levels 0, 1, 2), an unequal tetrahedron (1, 2), an octahedron, pentagonal and hexagonal prisms, single quad and triangle, sheets, two quads meeting only at a vertex (a symmetric pair and an unequal pair, whose pinch vertex has four boundary edges and stays), a lone unused vertex, an open fan and an empty mesh"),
@@ -1356,6 +1498,7 @@ def build_rows():
            "the reference modifier's limit-surface evaluation (this model tabulates levels only), creases and edge-crease weights, UV smoothing options, quality and optimal-display settings, the viewport/render level split and its adaptive and GPU variants",
            TOLP)
     cs = rows_subdiv(False)
+    fin(cs, [("a vertex", _setter("pts", 0))], pick=lambda c: len(c["pts"]) > 0)
     rowdef("D8-BLENDER-MODIFIER-0054", "k0054", "FamModifiersMultires", 14, "Subdivide (flat)", cs,
            "Multiresolution modifier, closed-form flat-subdivision model (kernel Subdivide with smooth = false): each level replaces every polygon corner by a quad (old vertex, edge midpoint to the next corner, face centroid, edge midpoint from the previous corner) without moving any old vertex, so that the surface does not change (area and volume of a cube stay 24 and 8 at every level) while the counts follow V' = V + E + F, E' = 2E + sum of face sizes, F' = sum of face sizes; levels outside 0..5, an edge with more than two faces, a malformed face and a non-finite vertex are refused with an invalid-argument error.",
            [("c1", "vertex lists and quad lists equal the oracle's exactly in order, for a cube (levels 0, 1, 2), an unequal tetrahedron (1, 2), an octahedron, pentagonal and hexagonal prisms, single quad and triangle, sheets, two quads meeting only at a vertex (a symmetric pair and an unequal pair, whose pinch vertex has four boundary edges and stays), a lone unused vertex, an open fan and an empty mesh"),
@@ -1365,42 +1508,47 @@ def build_rows():
            "the reference modifier's stored displacement levels, its sculpt, reshape and apply operations, its Catmull-Clark and linear smoothing variants, UV and boundary smoothing options and the level-switching behaviour",
            TOLP)
     cs = rows_wire()
+    fin(cs, [("a vertex", _setter("pts", 0))])
     rowdef("D8-BLENDER-MODIFIER-0083", "k0083", "FamModifiersWireframe", 15, "Wireframe", cs,
            "Wireframe modifier, closed-form flat inset-ring model (kernel Wireframe): each convex face is turned into a ring of one quad per edge between the original corners and an inner polygon whose edges are `thickness` away from the original edges (the inner corner lies on the corner's bisector, thickness / sin(half the corner angle) away); vertices are the old ones then the inner corners of each face in face order, quads [p_i, p_i+1, q_i+1, q_i]; the ring area of a square of side 2 is 4 - (2 - 2 t)^2; a thickness that is not positive and finite, one that collapses or turns over a face (an inner edge no longer pointing the way of its outer edge; the exact collapse thickness itself is not pinned), a straight or spiked corner, a coincident corner and a malformed face are refused with an invalid-argument error.",
            [("c1", "inner corners and ring quads equal the oracle's exactly for a square, cube, rectangle, equilateral triangle, hexagonal prism, a tilted parallelogram wound both ways, a pentagon with unequal angles and a mixed square and triangle, with the inner corners computed by intersecting offset edge lines"),
-            ("c2", "vertex, edge and face counts and the area of the ring surface equal the oracle's, and thickness 0.999 on a side-2 square is accepted while 1.0001 and 1.2 are refused; a triangle of side 2 is accepted at 0.5773 and refused at 0.58 (its inradius is 0.57735; the exact collapse is not pinned, rounding decides there)"),
-            ("c3", "thickness zero, negative, NaN or infinite, a straight corner, a spike, coincident corners, a face of two corners and a NaN vertex are refused with an invalid-argument error")],
+            ("c2", "vertex, edge and face counts and the area of the ring surface equal the oracle's, and thickness 0.999 on a side-2 square is accepted while 1.0001 and 1.2 are refused; a triangle of side 2 is accepted at 0.5773 and refused at 0.58 (its inradius is 0.57735; the exact collapse is not pinned, rounding decides there), and a trapezoid with bottom 10, top 1 and height 4 started at each of its four corners is accepted at thickness 1.2 and refused at 1.5, where only the short top edge is turned over"),
+            ("c3", "thickness zero, negative, NaN or infinite, a straight corner, a spike, coincident corners, a face of two corners, a corner index equal to the vertex count (4 on the square, in the first and last place), a non-adjacent repeated corner ([0,1,2,1], and an eight-corner loop of two squares touching at vertex 0 that visits vertex 0 twice) and a NaN vertex are refused with an invalid-argument error")],
            "%d table cases (%d refusals), expected values from tools/xo/family_harness/gen_modifiers.py (offset-line intersection, independent of the bisector form in the C++)" % n(cs),
-           "the reference modifier's solid wire (extruded tube) with offset, boundary, crease, replace-original and material options, its thickness-by-vertex-group scoping and its even-thickness and relative-thickness modes",
+           "the reference modifier's solid wire (extruded tube) with offset, boundary, crease, replace-original and material options, its thickness-by-vertex-group scoping and its even-thickness and relative-thickness modes. The separate checks that refuse a non-finite vertex and a face of two corners before the corner work are not told apart by this function's table: its later length and direction tests refuse those inputs as well.",
            TOLP)
     cs = rows_skin()
+    fin(cs, [("a point", _setter("pts", 0))])
     rowdef("D8-BLENDER-MODIFIER-0064", "k0064", "FamModifiersSkin", 16, "SkinChain", cs,
            "Skin modifier, closed-form straight-chain model (kernel SkinChain): a chain of collinear points with a square section of half-side radii[i] at point i becomes a box tube: four corners per point at +-u +-v with u = unit(d x e) for the unit axis e of the smallest component of the chain direction d (ties x before y before z) and v = d x u, four side quads per segment and two end caps, outward oriented, so that equal radii r over length L give volume (2r)^2 L and a taper from half-side r1 to r2 gives the square frustum volume L / 3 (A1 + A2 + sqrt(A1 A2)), A = (2r)^2; fewer than two points, radii of another count or not positive and finite, a first pair of coincident points, a bend or reversal and a deviation above 1e-9 of the segment length are refused with an invalid-argument error.",
            [("c1", "corner positions and quads equal the oracle's exactly for chains along +-x, +-y, +-z, (1,1,0), (1,0,1), (0,1,1), (1,2,2), (2,1,1), (1,2,1), (1,1,2) and a four-point slanted chain with changing radii"),
-            ("c2", "vertex, edge and face counts, area and volume equal the closed forms (cylinder-like box 16 for L = 4, r = 1; frustum 28 for L = 3, r from 1 to 2), and a chain deviating by 5e-10 of a segment length is accepted"),
-            ("c3", "one point, fewer or more radii than points, radius zero, negative, NaN or infinite, coincident points, a bend, a reversal, a deviation of 2e-9 of a segment length and a NaN point are refused with an invalid-argument error")],
+            ("c2", "vertex, edge and face counts, area and volume equal the closed forms (cylinder-like box 16 for L = 4, r = 1; frustum 28 for L = 3, r from 1 to 2), and a chain deviating by exactly 1e-9 of a segment length (4e-9 over a segment of 4) is accepted; on chains of unequal segments (lengths 2, 16, 2, 16, 2 and 16, 2, 16, 2, 16), a deviation of exactly 1e-9 of the length of the segment that carries it is accepted for each of the four checked segments, so the bound follows the checked segment and not the first or last one"),
+            ("c3", "one point, fewer or more radii than points, radius zero, negative, NaN or infinite, coincident points, a bend, a reversal, a deviation of 1.01e-9 and one of 4e-9 of a segment length, on the unequal chains a deviation of 1.0001e-9 of the carrying segment's own length (for each of the four checked segments) and a NaN point are refused with an invalid-argument error")],
            "%d table cases (%d refusals), expected values from tools/xo/family_harness/gen_modifiers.py (frame by the stated rule; counts, area and volume are closed forms)" % n(cs),
-           "the reference modifier's branching skeletons and loose-ends handling, its per-axis radius, smoothing and symmetry options, bent chains (joint frames and mitres), its root marking and its vertex-group and armature creation",
+           "the reference modifier's branching skeletons and loose-ends handling, its per-axis radius, smoothing and symmetry options, bent chains (joint frames and mitres), its root marking and its vertex-group and armature creation. The separate checks that refuse a non-finite vertex before the corner work are not told apart by this function's table: its later length and direction tests refuse those inputs as well.",
            TOLP)
     cs = rows_remesh()
+    fin(cs, [("a vertex", _setter("pts", 0))])
     rowdef("D8-BLENDER-MODIFIER-0060", "k0060", "FamModifiersRemesh", 17, "RemeshBlocks", cs,
            "Remesh modifier in blocks mode on a closed outward-oriented convex polyhedron, closed-form voxel model (kernel RemeshBlocks): a grid of cubes of side `voxel` aligned to an origin covers the bounding box rounded out to whole cubes; a cube is solid when its centre lies strictly behind every face plane, and the output is the surface of the union of the solid cubes (one outward quad per solid-empty neighbour pair, lattice vertices shared), so that its volume is the solid count times voxel^3 and its area the quad count times voxel^2; a cube of side 2 at voxel 0.5 gives 64 cubes, 96 quads, 98 vertices, 192 edges, area 24, volume 8; a centre exactly on a face plane is not inside; a grid of more than 100000 cubes, a grid with an index beyond 1e9 voxels from the origin on either side (worked out in floating point before any conversion to an integer, so a huge box or a far one is refused and never overflows), a voxel that is not positive and finite, a face of no area, an empty solid and non-finite numbers are refused with an invalid-argument error.",
            [("c1", "vertex, edge, face counts, area and volume of the output equal the oracle's (solid cubes counted from the solid's inequalities) for a cube at voxel 0.5, 1, 0.7 and with shifted origins, a box, two octahedra, a regular tetrahedron and a 1 x 100 x 1000 box of exactly 100000 cubes (counts and area only; the volume of that case is left out because fan-volume rounding exceeds the tolerance); two boxes at grid index exactly +1e9 and -1e9 (counts, area and bounds) are accepted"),
-            ("c2", "cell centres lying exactly on faces are not solid (origin shifted so that centres land on the cube's faces), a voxel larger than the solid gives an empty result, a grid of 100001 cubes is refused, and so are a one-cube box with its upper index at 1e9+1, one with its lower index at -1e9-1, boxes near +-1e12 voxels, a cube of half-side 3e9 and a voxel of 1e-300"),
+            ("c2", "cell centres lying exactly on faces are not solid (origin shifted so that centres land on the cube's faces), centres 3e-12 behind a face plane are inside and centres 3e-12 in front of one are outside (voxel 1 with the origin shifted by 3e-12), a voxel larger than the solid gives an empty result, a grid of 100001 cubes is refused (also when it comes from a thin box x in [0.7, 100000.2], y and z in [0.2, 0.3] that only the rounding out to whole cubes makes 100001 wide), a flat triangle with no cube on one axis (9e8 x 9e8 cubes on the other two) gives an empty result at once, and so are a one-cube box with its upper index at 1e9+1, one with its lower index at -1e9-1, boxes near +-1e12 voxels, a cube of half-side 3e9 and a voxel of 1e-300"),
             ("c3", "voxel zero, negative, NaN or infinite, a NaN origin coordinate on each axis and an infinite one, an empty solid, a solid without faces, a face of no area and a NaN vertex are refused with an invalid-argument error")],
            "%d table cases (%d refusals) on cube, box, two octahedra, a tetrahedron and large boxes, expected counts from tools/xo/family_harness/gen_modifiers.py (inequalities of each solid, independent of the C++ face-plane test)" % n(cs),
-           "the reference modifier's octree-depth, scale, smooth and sharp modes, its voxel-mode hole filling, non-convex and open input, remeshed attribute transfer and its own grid placement",
+           "the reference modifier's octree-depth, scale, smooth and sharp modes, its voxel-mode hole filling, non-convex and open input, remeshed attribute transfer and its own grid placement. The separate checks that refuse a non-finite vertex before the corner work are not told apart by this function's table: its later length and direction tests refuse those inputs as well.",
            "counts exact; area and volume 1e-12 (a one-cube or one-face error is caught)")
     cs = rows_nedit()
+    fin(cs, [("a point", _setter("pts", 0)), ("a current normal", _setter("aux", 0)), ("the target", _setter("prm", 1))])
     rowdef("D8-BLENDER-MODIFIER-0056", "k0056", "FamModifiersNormalEdit", 18, "NormalEdit", cs,
            "Normal Edit modifier, closed-form model (kernel NormalEdit): the normal of each point becomes unit((1 - mix) * current + mix * dir), where dir is the unit direction from the target to the point (radial) or from the point to the target (directional), reversed on request and 0 for a point on the target; when the sum has length 0 the current normal stays; a mix outside [0, 1], a normal count that differs from the point count and non-finite numbers are refused with an invalid-argument error.",
-           [("c1", "radial and directional modes, with and without invert, at mix 1, 0.5, 0 and 0.25 and a target not at the origin, equal the closed-form normalised mixes (mix 0 normalises a current normal of length 3)"),
-            ("c2", "a point on the target takes direction 0, opposite unit directions at mix 0.5 cancel, and in both cases the current normal stays; an empty list gives an empty list"),
+           [("c1", "radial and directional modes, with and without invert, at mix 1, 0.5, 0 and 0.25 and a target not at the origin, equal the closed-form normalised mixes (mix 0 normalises a current normal of length 3; at mix 0.5 and 0.25 a current normal of length 3 or 2 enters the mix as it is, radial and directional, with and without invert)"),
+            ("c2", "a point on the target takes direction 0, opposite unit directions at mix 0.5 cancel, and in both cases the current normal stays; a current normal of length 3 cancelled exactly by the direction at mix 0.75 (radial and directional, with and without invert) is returned as it is, not normalised; a sum of length 1e-12 or 1e-30 (or about 2.5e-13 from a mix) is not zero and is normalised to unit length; an empty list gives an empty list"),
             ("c3", "mix 1.1, -0.1 and NaN, one normal short or too many, a NaN target, a NaN point and an infinite current normal are refused with an invalid-argument error")],
            "%d table cases (%d refusals) on five points and five current normals, expected values from tools/xo/family_harness/gen_modifiers.py" % n(cs),
            "the reference modifier's target object offset and object-space handling, its vertex-group and mix-mode options (multiply, add, subtract), custom split normals storage and auto-smooth interplay",
            TOLP)
     cs = rows_wnormals()
+    fin(cs, [("a vertex", _setter("pts", 0))])
     rowdef("D8-BLENDER-MODIFIER-0081", "k0081", "FamModifiersWeightedNormals", 19, "WeightedNormals", cs,
            "Weighted Normal modifier, closed-form model (kernel WeightedNormals): the normal at a vertex is the normalised sum, over the faces that use it, of weight * unit face normal, the weight being the face area, the face's corner angle at the vertex or their product (a face of zero area adds nothing, a vertex of no face or of cancelling faces gets the zero vector); the angle weightings refuse a face with two coincident corner positions; a face with fewer than 3 corners, a repeated or out-of-range corner and a non-finite vertex are refused with an invalid-argument error.",
            [("c1", "a cube gives (+-1,+-1,+-1)/sqrt3 for all three weightings, and a 3 x 2 x 1 box gives (2,3,6)/7 at the corner (+,+,+) by area, (1,1,1)/sqrt3 by angle and the area result by area times angle (all right angles), a tetrahedron, a quad with two triangles (areas 5, 1.5, 3 around vertex 0) and a pentagonal prism give the oracle's values for each weighting"),
@@ -1454,14 +1602,14 @@ def render_case(c):
 def render_data():
     out = ["// GENERATED by tools/xo/family_harness/gen_modifiers.py - do not edit; regenerate with the script.",
            "// Tables of the modifiers family: inputs and expected values (Python oracle) for each Register row, one vector of cases per row.",
-           "#pragma once", "", "#include <limits>", "#include <vector>", "", '#include "../fam_modifiers_types.h"', "", "namespace fammd {", ""]
+           "#pragma once", "", "#include <limits>", "#include <vector>", "", '#include "../fam_modifiers_types.h"', "", "namespace fam_modifiers {", ""]
     for r in ROWS:
         out.append("// %s: %s" % (r["id"], r["name"]))
         out.append("inline const std::vector<Case> %s = {" % r["ident"])
         out.append(",\n".join(render_case(c) for c in r["cases"]))
         out.append("};")
         out.append("")
-    out.append("}  // namespace fammd")
+    out.append("}  // namespace fam_modifiers")
     return "\n".join(out) + "\n"
 
 def render_tests():
@@ -1476,14 +1624,14 @@ def render_tests():
         cl = [c[0] for c in r["clauses"]]
         mid = cl[1:-1]
         out.append("D8_EXTRA_TEST(%s) {" % r["test"])
-        out.append("  const std::vector<fammd::Case>& cases = fammd::%s;" % r["ident"])
+        out.append("  const std::vector<fam_modifiers::Case>& cases = fam_modifiers::%s;" % r["ident"])
         calls = []
         if has_pts:
-            calls.append("fammd::CheckPoints")
+            calls.append("fam_modifiers::CheckPoints")
         if has_w:
-            calls.append("fammd::CheckWeights")
+            calls.append("fam_modifiers::CheckWeights")
         if has_struct:
-            calls.append("fammd::CheckStructure")
+            calls.append("fam_modifiers::CheckStructure")
         # c1 goes above the first check; middle clauses above the structure check when there is one (and a points check came first), else above the first check
         for k, call in enumerate(calls):
             tags = []
@@ -1495,7 +1643,7 @@ def render_tests():
                 out.append("  // clause: %s %s" % (r["id"], tg))
             out.append("  %s(\"%s\", %d, cases);" % (call, r["id"], r["op"]))
         out.append("  // clause: %s %s" % (r["id"], cl[-1]))
-        out.append("  fammd::CheckRefusals(\"%s\", %d, cases);" % (r["id"], r["op"]))
+        out.append("  fam_modifiers::CheckRefusals(\"%s\", %d, cases);" % (r["id"], r["op"]))
         out.append("}")
         out.append("")
     return "\n".join(out) + "\n"
