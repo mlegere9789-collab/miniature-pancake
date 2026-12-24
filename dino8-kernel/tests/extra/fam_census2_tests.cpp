@@ -1,6 +1,7 @@
 // CENSUS2: census rows of the cad-2d factory rewritten into measurable clauses (D8-AUTOCAD-CENSUS-*).
 // Kernel code under test: cad2d_census2.h (ArcThroughThreePoints, CircleCentresTwoObjectsRadius, CirclesTangentToThreeLines, TaperWidths, BreakBetweenVertices, MoveVertex, StraightenBetween,
-// SetSegmentTangent, ConvertSegmentToArc, ConvertSegmentToLine, SetRadiusFromGrip, MoveCentreFromGrip, FromPoint, MidBetween), cad2d_sq11_snap.h (GridLines, DisplayedGridSpacing, ParseOsnap3d).
+// SetSegmentTangent, ConvertSegmentToArc, ConvertSegmentToLine, SetRadiusFromGrip, MoveCentreFromGrip, FromPoint, MidBetween, IsNegligible, ContactPoints), cad2d_sq11_snap.h (GridLines,
+// DisplayedGridSpacing, ParseOsnap3d), cad2d_sq12_select.h (SelectionSession: Add, Pick, Last, SetRemoveMode, Undo).
 // Oracle: data/fam_census2_data.h from tools/xo/family_harness/gen_census2.py (exact rational circumcentres and offset-curve intersections, incentre and excentre formulas, arc length in closed form,
 // arcs built forward from centre, radius and sweep for the tangent clause, exact lattices and displayed spacings), computed outside the C++.
 #include <algorithm>
@@ -14,6 +15,7 @@
 #include "dino8/kernel/cad2d_census2.h"
 #include "dino8/kernel/cad2d_geom.h"
 #include "dino8/kernel/cad2d_sq11_snap.h"
+#include "dino8/kernel/cad2d_sq12_select.h"
 #include "test_registry.h"
 
 namespace fam_census2 {
@@ -113,7 +115,8 @@ D8_EXTRA_TEST(Census2ArcThroughThreePointsCentreSweepAndBulge) {
     // clause: D8-AUTOCAD-CENSUS-0004 1
     const bool centre = Near(g.centre.x, c.centre.x, 1e-9) && Near(g.centre.y, c.centre.y, 1e-9) && Near(g.radius, c.radius, 1e-9);
     // clause: D8-AUTOCAD-CENSUS-0004 2
-    const bool angles = SameAngle(g.start_deg, c.start, 1e-7) && SameAngle(g.end_deg, c.end, 1e-7) && std::fabs(g.sweep_deg - c.sweep) <= 1e-7 && g.ccw == c.ccw;
+    const bool in_range = g.start_deg >= 0 && g.start_deg < 360 && g.end_deg >= 0 && g.end_deg < 360 && g.sweep_deg > 0 && g.sweep_deg < 360;
+    const bool angles = in_range && SameAngle(g.start_deg, c.start, 1e-7) && SameAngle(g.end_deg, c.end, 1e-7) && std::fabs(g.sweep_deg - c.sweep) <= 1e-7 && g.ccw == c.ccw;
     const bool sizes = Near(g.length, c.length, 1e-9) && Near(g.bulge, c.bulge, 1e-9);
     Report("three-point arc", c.label, centre && angles && sizes,
            "centre " + Num(g.centre.x) + "," + Num(g.centre.y) + " r " + Num(g.radius) + " start " + Num(g.start_deg) + " end " + Num(g.end_deg) + " sweep " + Num(g.sweep_deg) + " bulge " + Num(g.bulge));
@@ -149,7 +152,7 @@ D8_EXTRA_TEST(Census2CirclesTangentToThreeLines) {
       lines[i].a = P(c.a[i]);
       lines[i].b = P(c.b[i]);
     }
-    const std::vector<cs::TangentCircle> got = cs::CirclesTangentToThreeLines(lines);
+    const std::vector<cs::TangentCircle> got = cs::CirclesTangentToThreeLines(lines[0], lines[1], lines[2]);
     // clause: D8-AUTOCAD-CENSUS-0003 1
     // clause: D8-AUTOCAD-CENSUS-0003 2
     // clause: D8-AUTOCAD-CENSUS-0003 3
@@ -401,5 +404,64 @@ D8_EXTRA_TEST(Census2Osnap3dModeWords) {
     // clause: D8-AUTOCAD-CENSUS-1347 1
     // clause: D8-AUTOCAD-CENSUS-1348 1
     Report("3D snap words", c.label, ok == c.ok && mask == c.want, "mask " + std::to_string(mask) + " instead of " + std::to_string(c.want));
+  }
+}
+
+// D8-AUTOCAD-CENSUS-0002 and -0003 (rewritten): the tolerance rules the circle clauses use, tested at their edges.
+D8_EXTRA_TEST(Census2ContactToleranceEdges) {
+  using namespace fam_census2;
+  // clause: D8-AUTOCAD-CENSUS-0002 4
+  // clause: D8-AUTOCAD-CENSUS-0003 4
+  for (const NegCase& c : kNeg) Report("negligible number", Num(c.v), cs::IsNegligible(c.v) == c.want, "wrong answer");
+  // clause: D8-AUTOCAD-CENSUS-0002 4
+  for (const ContactCase& c : kContact) {
+    const int got = cs::ContactPoints(c.h2, c.scale);
+    Report("contact points", "h2 " + Num(c.h2) + " scale " + Num(c.scale), got == c.want, "got " + std::to_string(got) + " instead of " + std::to_string(c.want));
+  }
+}
+
+// D8-AUTOCAD-CENSUS-1351, -1353, -1354 and -1356 (rewritten): the Last selection, the Add and Remove modes and Undo of a selection set built by picks.
+D8_EXTRA_TEST(Census2SelectionPickLastAddRemoveUndo) {
+  using namespace fam_census2;
+  using c2::sq12::SelectionSession;
+  using c2::sq12::SelObject;
+  for (const SelSeq& seq : kSelSeqs) {
+    SelectionSession s;
+    for (const SelObj& o : kSelScene) {
+      if (seq.empty_scene) break;
+      SelObject ob;
+      ob.kind = o.kind == 0 ? SelObject::Line : o.kind == 1 ? SelObject::Circle : SelObject::Point;
+      ob.a = {o.ax, o.ay};
+      ob.b = {o.bx, o.by};
+      ob.r = o.r;
+      s.Add(ob);
+    }
+    bool good = true;
+    std::string why;
+    for (std::size_t k = 0; good && k < seq.ops.size(); ++k) {
+      const SelOp& op = seq.ops[k];
+      bool r = true;
+      if (op.op == 0) r = s.Pick({op.x, op.y}, op.aperture, op.shift);
+      else if (op.op == 1) r = s.Last();
+      else if (op.op == 2) s.SetRemoveMode(op.x != 0);
+      else if (op.op == 4) s.SetSingle(op.x != 0);
+      else r = s.Undo();
+      if (r != op.ok) { good = false; why = "step " + std::to_string(k) + " returned " + (r ? "true" : "false"); }
+      else if (s.Selected() != op.set) {
+        good = false;
+        why = "step " + std::to_string(k) + " left";
+        for (int id : s.Selected()) why += " " + std::to_string(id);
+      }
+    }
+    // clause: D8-AUTOCAD-CENSUS-1351 1
+    // clause: D8-AUTOCAD-CENSUS-1351 2
+    // clause: D8-AUTOCAD-CENSUS-1353 1
+    // clause: D8-AUTOCAD-CENSUS-1353 2
+    // clause: D8-AUTOCAD-CENSUS-1354 1
+    // clause: D8-AUTOCAD-CENSUS-1354 2
+    // clause: D8-AUTOCAD-CENSUS-1356 1
+    // clause: D8-AUTOCAD-CENSUS-1356 2
+    // clause: D8-AUTOCAD-CENSUS-1356 3
+    Report("selection sequence", seq.label, good, why);
   }
 }

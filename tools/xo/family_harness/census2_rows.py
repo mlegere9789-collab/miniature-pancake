@@ -17,8 +17,9 @@ ROWS = [
         "The kernel computes the arc that starts at a first point, passes through a second point and ends at a third: the centre and radius of the circle through the three points, the directions of "
         "the first and last point seen from the centre (0 up to 360 degrees), the sweep over 0 and under 360 degrees and its sense (counter-clockwise when the three points turn left), the arc "
         "length and the bulge tan(sweep/4) carrying the sign of the sense; three points on one straight line, or a repeated point, give no arc.",
-        "45 point triples (half and quarter turns, major arcs in both senses, arcs across zero degrees, shifted circles, 30 seeded lattice triples, smallest lattice turn with a huge radius) and "
-        "6 refusals (collinear, collinear on an axis, three repeated-point forms) against exact rational circumcentres from the two perpendicular-bisector equations",
+        "53 point triples (45 arcs: half and quarter turns, major arcs in both senses, arcs starting or ending at, just above and just below zero degrees, shifted circles, 30 seeded lattice triples, "
+        "smallest lattice turn with a huge radius; 8 refusals: collinear, collinear on an axis, three repeated-point forms, an infinite and a not-a-number coordinate, an overflowing cross product) "
+        "against exact rational circumcentres from the two perpendicular-bisector equations",
         "centre, radius, angles, sweep, length and bulge within 1e-9 relative (angles within 1e-7 degrees); refusals have no arc",
         ["centre and radius of the circle through the three points", "start and end direction, sweep, sense, length and bulge of the arc through the middle point",
          "collinear or repeated points give no arc"],
@@ -29,9 +30,10 @@ ROWS = [
         "The kernel finds every circle of a given radius that touches two objects, each an unbounded line or a circle (touching a circle from outside or inside): the distinct centres, four for two "
         "lines that cross, up to eight for two circles or a line and a circle, none for two parallel or equal lines, concentric circles, a radius that is not a positive number or an object "
         "without extent; a contact that is a double root within 1e-9 (relative) gives one centre and a gap beyond it none.",
-        "62 cases (perpendicular and oblique line pairs, parallel and equal lines, line and circle with two, one and no contacts, near-contact offsets of 1e-10 and 1e-8, circle pairs apart, "
-        "overlapping, touching, nested, concentric and equal, radius equal to one of the circles, invalid radius and degenerate objects, 30 seeded cases) against exact rational offset-curve "
-        "intersections; every returned centre is also checked to lie at the stated distance from both objects",
+        "64 cases (perpendicular and oblique line pairs, parallel and equal lines, line and circle with two, one and no contacts, near-contact offsets of 1e-10 and 1e-8, circle pairs apart, "
+        "overlapping, touching, nested, concentric and equal, radius equal to one of the circles, invalid, infinite and not-a-number radius, degenerate objects, 30 seeded cases) against exact rational offset-curve "
+        "intersections; every returned centre is also checked to lie at the stated distance from both objects; the tolerance rule itself is tested on 14 numbers around 1e-9 and 66 "
+        "contact-count cases at exactly, one step either side of and well beyond the tolerance for six scales",
         "centres within 1e-8 (relative) of the exact intersections, counts equal; tangency distances within 1e-9",
         ["lines that cross give four centres, parallel or equal lines none", "line and circle or two circles: outside and inside contacts, double contact gives one centre, every centre touches both objects",
          "invalid radius, objects without extent and concentric circles give none", "contact tolerance 1e-9: near-contact offsets of 1e-10 and 1e-8 on both sides"],
@@ -45,7 +47,7 @@ ROWS = [
         "(sides weighted by length) and exact rational midline intersections; every circle is also checked at its radius from all three lines",
         "centres and radii within 1e-8 (relative) of the closed forms; counts equal",
         ["three lines in general position: incircle and three excircles", "two parallels and a crossing line: two circles of half the distance",
-         "three parallel lines, concurrent lines and degenerate lines: none"],
+         "three parallel lines, concurrent lines and degenerate lines: none", "a determinant or signed radius closer to zero than 1e-9 counts as zero (the tolerance helper at its edges)"],
         "Everything in the statement of D8-AUTOCAD-CENSUS-0003 that its test leaves unpinned: three arbitrary objects (circles and arcs, the Apollonius cases), choosing the solution by the "
         "picks, bounded segments, prompts and the drawn circle.",
         "narrowed to circles touching three unbounded lines (CirclesTangentToThreeLines); circles or arcs among the objects, picking and prompts are in D8-AUTOCAD-SPLITB-4803."),
@@ -53,8 +55,8 @@ ROWS = [
         "The kernel tapers a polyline: the width grows in a straight line along the polyline's length (arc segments counted by their arc length, a closed polyline including its closing "
         "segment) from a start width at the first vertex to an end width at the end, and every segment gets the widths at its own two ends; negative widths, fewer than two vertices and "
         "no length are refused and change nothing.",
-        "15 polylines (straight 3-4-5 pieces, semicircles, clockwise and three-quarter arcs, closed squares and closed with an arc side, equal and zero widths, 3 refusals plus one-vertex and "
-        "no-length) against the arc-length closed form chord x (1+b^2) atan(b) / b and exact interpolation",
+        "20 polylines (straight 3-4-5 pieces, semicircles, clockwise and three-quarter arcs, closed squares and closed with an arc side, equal and zero widths, a polyline of total length 0.5, "
+        "refusals: negative and non-finite widths, empty, one vertex open and closed, no length) against the arc-length closed form chord x (1+b^2) atan(b) / b and exact interpolation",
         "widths within 1e-9 relative; refusals leave the polyline exactly as it was",
         ["width follows the cumulative length along straight segments", "arc segments count by arc length", "a closed polyline includes the closing segment",
          "negative width, fewer than two vertices or no length are refused and change nothing"],
@@ -65,7 +67,7 @@ ROWS = [
         "The kernel breaks a polyline between two of its vertices: the segments and vertices between them go; an open polyline keeps the part from its start to the first vertex and the part "
         "from the second vertex to its end (each only when it keeps two vertices or more), a closed polyline opens into one polyline that runs from the second vertex round to the first; "
         "the end of every kept part has bulge and widths 0; a first index not below the second or a vertex that does not exist is refused.",
-        "21 breaks (open five-vertex polyline with eleven index pairs, closed four-vertex polyline with six pairs, single vertex, empty, two vertices) against list slicing of vertices "
+        "22 breaks (open five-vertex polyline with eleven index pairs, closed four-vertex polyline with six pairs, single vertex open and closed, empty, two vertices) against list slicing of vertices "
         "carrying distinct bulges and widths",
         "vertices equal the oracle lists exactly (within 1e-12)",
         ["open polyline: the parts before the first and after the second vertex", "closed polyline: one open polyline from the second vertex round to the first",
@@ -76,7 +78,7 @@ ROWS = [
     row("D8-AUTOCAD-CENSUS-0008", "D8-AUTOCAD-SPLITB-4806", "PolylineMoveVertex",
         "The kernel moves one vertex of a polyline to a new place: only that vertex's position changes (every bulge and width stays), so an arc segment keeps its sweep and follows its new "
         "chord with the arc length of the closed form; a vertex that does not exist or a place that is not finite is refused and changes nothing.",
-        "8 moves (middle, first and last vertex, closing segment of a closed polyline, onto the same place, a missing vertex, arcs whose chord doubles or becomes 3-4-5) against the "
+        "12 moves (middle, first and last vertex, closing segment of a closed polyline, onto the same place, a missing vertex, an empty polyline, three non-finite targets, arcs whose chord doubles or becomes 3-4-5) against the "
         "closed-form segment length chord x (1+b^2) atan(b) / b",
         "vertices exactly as expected, segment lengths within 1e-9 relative",
         ["only the moved vertex's position changes", "arc segments keep their bulge and their length follows the new chord", "missing vertex is refused and changes nothing"],
@@ -87,7 +89,7 @@ ROWS = [
         "The kernel straightens a polyline between two vertices: the vertices between them go and the segment that leaves the first becomes one straight segment (bulge 0) to the second, "
         "starting with the width that segment already had and ending with the width of the segment that reached the second vertex; a first index not below the second or a vertex that does "
         "not exist is refused and changes nothing.",
-        "10 operations (open five-vertex polyline with eight index pairs, closed four-vertex polyline with two pairs) against list slicing of vertices carrying distinct bulges and widths",
+        "11 operations (open five-vertex polyline with eight index pairs, closed four-vertex polyline with two pairs, an empty polyline) against list slicing of vertices carrying distinct bulges and widths",
         "vertices exactly as expected",
         ["vertices between the two are removed and the leaving segment becomes straight with the stated widths", "indices not in order or out of range are refused and change nothing"],
         "Everything in the statement of D8-AUTOCAD-CENSUS-0009 that its test leaves unpinned: choosing the two vertices on screen, ranges that wrap past the end of a closed polyline and the prompts.",
@@ -96,8 +98,8 @@ ROWS = [
         "The kernel sets the direction in which a polyline segment leaves its first vertex: the segment becomes the arc that starts in that direction and ends at the next vertex, that is the "
         "bulge tan(delta/2) where delta is the angle from the given direction to the chord, folded into -180 to 180 degrees; a direction along the chord gives a straight segment, a direction "
         "that points straight back (within 1e-9 degrees) or a segment without length is refused and changes nothing; only that segment's bulge changes.",
-        "38 cases (24 seeded arcs of both senses built forward from a centre, radius and sweep up to 340 degrees with the direction given modulo 360, along-the-chord and half-circle "
-        "directions, straight back in both spellings and 1e-10 and 1e-6 degrees off, zero length, last vertex of an open polyline, closing segment, a second segment, a non-finite angle)",
+        "47 cases (24 seeded arcs of both senses built forward from a centre, radius and sweep up to 340 degrees with the direction given modulo 360, along-the-chord and half-circle "
+        "directions, straight back in both spellings and 1e-10 and 1e-6 degrees off, zero length, last vertex of an open polyline, closing segment of three and of two vertices, a second segment, directions many turns off, 179 degrees either side, 1e-8 off, non-finite angles, empty and one-vertex polylines)",
         "bulges within 1e-9 relative (1e-6 relative for the two cases 1e-6 degrees off straight back, where tan is steep)",
         ["the bulge follows from the direction and the chord for arcs of both senses", "a direction along the chord gives bulge 0",
          "straight back (with the 1e-9 degree margin), zero length, a missing segment and a non-finite angle are refused", "closing segment and later segments are indexed like the others; other segments stay"],
@@ -108,8 +110,8 @@ ROWS = [
         "The kernel converts a straight polyline segment dragged to a point into the arc through the segment's two ends and that point: its bulge is tan(sweep/4) with the sign of the sense "
         "(positive when the arc runs counter-clockwise from the first to the second end), every other segment stays; a missing segment (also the last vertex of an open polyline) or a point "
         "in line with the ends is refused and changes nothing.",
-        "11 conversions (above and below the segment, a segment of an arc, semicircle through the middle, a far major arc, the closing segment of a closed polyline, collinear point, "
-        "the start point, missing segments, a single vertex) against the inscribed-angle theorem; the arc built from the resulting bulge is also checked to pass through the dragged point",
+        "14 conversions (above and below the segment, a segment of an arc, semicircle through the middle, a far major arc, the closing segment of a closed polyline, collinear point, "
+        "the start point, missing segments with a point not in line, an open polyline one past its segments, a single vertex open and closed, an empty polyline) against the inscribed-angle theorem; the arc built from the resulting bulge is also checked to pass through the dragged point",
         "bulge within 1e-9 relative; the resulting arc passes through the dragged point within 1e-9",
         ["the segment becomes the arc through its ends and the dragged point, other segments stay", "collinear or missing segment is refused and changes nothing"],
         "Everything in the statement of D8-AUTOCAD-CENSUS-1360 that its test leaves unpinned: hovering a segment grip, the menu that offers the conversion, the live preview while dragging and the "
@@ -118,7 +120,7 @@ ROWS = [
     row("D8-AUTOCAD-CENSUS-1361", "D8-AUTOCAD-SPLITB-4810", "GripConvertSegmentToLine",
         "The kernel converts a polyline segment to a straight segment: its bulge becomes 0 and no vertex position or other bulge changes; a missing segment (also the last vertex of an open "
         "polyline) is refused and changes nothing.",
-        "6 conversions (an arc segment, a straight one, the closing segment of a closed polyline, the last vertex of an open polyline, an index beyond a closed polyline, a single vertex) "
+        "9 conversions (an arc segment, a straight one, the closing segment of a closed polyline, the last vertex of an open polyline, one past it, an index beyond a closed polyline, a single vertex open and closed, an empty polyline) "
         "checked vertex by vertex",
         "bulges and positions exactly as expected",
         ["the chosen segment's bulge becomes 0 and nothing else changes", "a missing segment is refused and changes nothing"],
@@ -158,16 +160,16 @@ ROWS = [
     row("D8-AUTOCAD-CENSUS-0984", "D8-AUTOCAD-SPLITB-4815", "GridLinesFromBaseWithMajorFrequency",
         "The kernel places the grid lines of one direction at the base point plus whole multiples of the spacing, every line inside the window including those on its two edges (within 1e-9 of "
         "a spacing), in increasing order; a spacing of 0 or below or a window whose top is below its bottom gives no lines.",
-        "44 windows (base shifted by fractions and by whole numbers of spacings, negative bases, bases far outside the window, windows on lines, between lines, inside one cell, single-point "
-        "windows, empty and invalid windows, edge offsets of 1e-10 and 1e-8 of a spacing on both ends, 18 seeded lattices) against exact rational lattices",
+        "46 windows (base shifted by fractions and by whole numbers of spacings, negative bases, bases far outside the window, windows on lines, between lines, inside one cell, single-point "
+        "windows, empty and invalid windows, edge offsets of 1e-10 and 1e-8 of a spacing on both ends, two windows whose edge plus the tolerance lands exactly on a line, 18 seeded lattices) against exact rational lattices",
         "positions within 1e-12 relative of base + k x spacing; counts equal",
-        ["lines at base plus whole multiples of the spacing inside the window, edges included within 1e-9 of a spacing, increasing order", "invalid spacing or window gives no lines"],
+        ["lines at base plus whole multiples of the spacing inside the window, edges included within 1e-9 of a spacing (also exactly at that distance), increasing order", "invalid spacing or window gives no lines"],
         "Everything in the statement of D8-AUTOCAD-CENSUS-0984 that its test leaves unpinned: the dialog field, the second direction's separate base, rotated grids and the drawn display.",
         "narrowed to the lattice of grid lines from a base point (GridLines); the settings dialog, the other direction and rotation are in D8-AUTOCAD-SPLITB-4815."),
     row("D8-AUTOCAD-CENSUS-0986", "D8-AUTOCAD-SPLITB-4816", "GridLinesFromBaseWithMajorFrequency",
         "The kernel marks every n-th grid line as a major line, counting whole spacings from the base point (the line at the base itself, and every line a multiple of n spacings from it in "
         "either direction, are major; n = 1 makes every line major); n below 1 gives no lines.",
-        "the same 44 windows as the lattice row, with major frequencies 1, 2, 3, 4, 5, 7 and 50 and the invalid values 0 and -3, against k mod n == 0 on the exact lattice index",
+        "the same 46 windows as the lattice row, with major frequencies 1, 2, 3, 4, 5, 7 and 50 and the invalid values 0 and -3, against k mod n == 0 on the exact lattice index",
         "major flags exactly equal to the oracle",
         ["every n-th line counted from the base is major, in both directions", "n = 1 makes every line major, n below 1 gives no lines"],
         "Everything in the statement of D8-AUTOCAD-CENSUS-0986 that its test leaves unpinned: the dialog field, the colour or weight with which major lines are drawn and the relation to the "
@@ -218,4 +220,40 @@ ROWS = [
         ["ZNEAREST in any case or cut to three letters or more switches on the nearest-to-face mode only"],
         "Everything in the statement of D8-AUTOCAD-CENSUS-1348 that its test leaves unpinned: the snapping to the closest point on a 3D face itself and its marker.",
         "narrowed to the mode word (ParseOsnap3d); the snap computation on faces and its marker are in D8-AUTOCAD-SPLITB-4821.", "EXACT"),
+]
+
+SEL_CORPUS = ("45 pick sequences on a scene of two points at one place, a point, two lines (one without length), two circles: picks at exactly the aperture and just beyond, nearest over "
+              "farther, the newest of equals, picks on a circle's curve and not its inside, Last, add and remove modes, shift toggles, single-pick mode, undo through changes and refused operations, an empty scene, 24 seeded "
+              "sequences) against a set model written from the stated rules")
+ROWS += [
+    row("D8-AUTOCAD-CENSUS-1351", "D8-AUTOCAD-SPLITB-4822", "SelectionPickLastAddRemoveUndo",
+        "The kernel's Last selection picks the newest object created: it is added to the selection set (or taken out of it in remove mode); with no object, or when the set would not change "
+        "because the object is already in it (or, in remove mode, is not in it), nothing happens and there is no undo step.",
+        SEL_CORPUS, "selected sets and return values exactly equal the model after every step",
+        ["Last adds the newest object (removes it in remove mode)", "no object or no change: nothing happens and no undo step is left"],
+        "Everything in the statement of D8-AUTOCAD-CENSUS-1351 that its test leaves unpinned: the prompt flow of the selection command, the highlight and the count shown after the pick.",
+        "narrowed to the Last method of a selection set (SelectionSession::Last); prompts, highlight and counts are in D8-AUTOCAD-SPLITB-4822.", "EXACT"),
+    row("D8-AUTOCAD-CENSUS-1353", "D8-AUTOCAD-SPLITB-4823", "SelectionPickLastAddRemoveUndo",
+        "The kernel's Add mode (the default, and the mode returned to from Remove) adds the object a pick hits to the selection set: the nearest object whose distance from the pick is within "
+        "the aperture (aperture included; a circle is hit on its curve, a point at its place), the newest of equally near ones; an object already in the set stays and the pick changes "
+        "nothing; a pick that hits nothing changes nothing.",
+        SEL_CORPUS, "selected sets and return values exactly equal the model after every step",
+        ["a pick adds the nearest object within the aperture, aperture inclusive, the newest of equals", "a pick of an object already selected, or of nothing, changes nothing and leaves no undo step"],
+        "Everything in the statement of D8-AUTOCAD-CENSUS-1353 that its test leaves unpinned: the keyboard or modifier that switches to Add mode, the status text, and picking in 3D.",
+        "narrowed to picks in the default mode of a selection set (SelectionSession::Pick); switching by key or modifier and 3D picks are in D8-AUTOCAD-SPLITB-4823.", "EXACT"),
+    row("D8-AUTOCAD-CENSUS-1354", "D8-AUTOCAD-SPLITB-4824", "SelectionPickLastAddRemoveUndo",
+        "The kernel's Remove mode takes the object a pick (or Last) hits out of the selection set instead of adding it; an object that is not in the set, or an empty set, is left alone and "
+        "nothing happens; switching back to Add mode makes picks add again; Shift toggles the picked object whatever the mode.",
+        SEL_CORPUS, "selected sets and return values exactly equal the model after every step",
+        ["in Remove mode a pick or Last takes the hit object out; nothing to remove changes nothing", "Add mode again adds; Shift toggles in either mode"],
+        "Everything in the statement of D8-AUTOCAD-CENSUS-1354 that its test leaves unpinned: the keyboard or modifier that switches to Remove mode, the status text, and the other selection methods (window, fence) in this mode.",
+        "narrowed to Remove mode for picks and Last (SelectionSession::SetRemoveMode, Pick, Last); switching by key or modifier and area methods are in D8-AUTOCAD-SPLITB-4824.", "EXACT"),
+    row("D8-AUTOCAD-CENSUS-1356", "D8-AUTOCAD-SPLITB-4825", "SelectionPickLastAddRemoveUndo",
+        "The kernel's selection Undo takes the selection set back to what it was before the last operation that changed it, and again for the one before, until none is left (then it does "
+        "nothing and says so); an operation that changed nothing left no step to undo.",
+        SEL_CORPUS, "selected sets and return values exactly equal the model after every step",
+        ["Undo restores the set before the last changing operation, repeatedly, and reports false when none is left", "operations that changed nothing add no undo step",
+         "single-pick mode: the first changing operation finishes the selection, an operation that changes nothing does not, and Undo reopens it"],
+        "Everything in the statement of D8-AUTOCAD-CENSUS-1356 that its test leaves unpinned: the keyboard shortcut, redo, and undo across the finished command.",
+        "narrowed to the undo history of a selection set (SelectionSession::Undo); the shortcut, redo and undo across commands are in D8-AUTOCAD-SPLITB-4825.", "EXACT"),
 ]

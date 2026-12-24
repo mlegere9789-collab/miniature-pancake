@@ -27,8 +27,12 @@ def num(x):
     if isinstance(x, F):
         x = float(x)
     r = repr(float(x))
-    if r in ("inf", "-inf", "nan"):
-        raise ValueError(r)
+    if r == "inf":
+        return "std::numeric_limits<double>::infinity()"
+    if r == "-inf":
+        return "-std::numeric_limits<double>::infinity()"
+    if r == "nan":
+        return "std::numeric_limits<double>::quiet_NaN()"
     if "e" not in r and "." not in r:
         r += ".0"
     return r
@@ -99,6 +103,12 @@ arc_case("repeated middle and last point", (1, 2), (4, 6), (4, 6))
 arc_case("repeated first and last point", (1, 2), (4, 6), (1, 2))
 arc_case("smallest lattice turn, large radius", (0, 0), (1, 0), (2, 1))
 arc_case("shifted circle, counter-clockwise", (10, 10), (13, 14), (F(10), F(19)))
+C05 = (math.cos(math.radians(0.5)), math.sin(math.radians(0.5)))
+arc_case("start just above zero degrees (half a degree), counter-clockwise quarter", C05, (-0.6, 0.8), (0, -1))
+arc_case("start just below zero degrees (minus half a degree), counter-clockwise", (C05[0], -C05[1]), (0.0, 1.0), (-1, 0))
+arc_case("end exactly at zero degrees, clockwise from above", (0, 1), (F(3, 5), F(4, 5)), (1, 0))
+arc_case("start and end at zero and 90 degrees, counter-clockwise", (1, 0), (F(3, 5), F(4, 5)), (0, 1))
+arc_case("end exactly at zero degrees, counter-clockwise from below", (0, -1), (F(3, 5), -F(4, 5)), (1, 0))
 rnd = random.Random(20261224)
 cnt = 0
 while cnt < 30:
@@ -107,6 +117,12 @@ while cnt < 30:
         continue
     arc_case("random lattice points %d" % cnt, pts[0], pts[1], pts[2])
     cnt += 1
+
+INF = float("inf")
+NAN = float("nan")
+for lab, a, m, b in (("an infinite coordinate", (0, 0), (INF, 1), (2, 3)), ("a not-a-number coordinate", (0, NAN), (1, 1), (2, 3)),
+                     ("overflowing cross product", (0, 0), (1e200, 1e-200), (-1e200, 3e200))):
+    ARC.append((lab, a, m, b, False, (0, 0), 0, 0, 0, 0, True, 0, 0))
 
 # --------------------------------------------------------------------------------------------------------------- circles tangent to two objects
 TTR = []
@@ -263,6 +279,8 @@ ttr_case("two circles, concentric", circ_obj((1, 1), 2), circ_obj((1, 1), 5), 1)
 ttr_case("the same circle twice", circ_obj((1, 1), 2), circ_obj((1, 1), 2), 1)
 ttr_case("radius zero", X_AXIS, Y_AXIS, 0)
 ttr_case("radius negative", X_AXIS, Y_AXIS, -1)
+TTR.append(("radius infinite", X_AXIS, Y_AXIS, INF, []))
+TTR.append(("radius not a number", X_AXIS, Y_AXIS, NAN, []))
 TTR.append(("a line without length", line_obj((1, 1), (0, 0)), Y_AXIS, 1.0, []))
 TTR.append(("a circle without radius", circ_obj((0, 0), 0), Y_AXIS, 1.0, []))
 TTR.append(("a circle of negative radius", circ_obj((0, 0), -2), circ_obj((6, 0), 3), 1.0, []))
@@ -388,7 +406,7 @@ TAPER = []
 def taper_case(label, vs, closed, w0, w1):
     segs = nseg(vs, closed)
     total = sum(seg_len(vs, closed, i) for i in range(segs)) if segs else 0
-    ok = segs > 0 and total > 0 and w0 >= 0 and w1 >= 0
+    ok = segs > 0 and total > 0 and math.isfinite(w0) and math.isfinite(w1) and w0 >= 0 and w1 >= 0
     want = []
     if ok:
         run = 0.0
@@ -416,6 +434,11 @@ taper_case("negative start width refused", [VT(0, 0), VT(3, 4)], False, -1.0, 2.
 taper_case("negative end width refused", [VT(0, 0), VT(3, 4)], False, 1.0, -0.5)
 taper_case("one vertex refused", [VT(0, 0)], False, 1.0, 2.0)
 taper_case("no length refused", [VT(1, 1), VT(1, 1)], False, 1.0, 2.0)
+taper_case("a small polyline (length 0.5)", [VT(0, 0), VT(F(1, 4), 0), VT(F(1, 4), F(1, 4))], False, 1.0, 3.0)
+taper_case("empty polyline refused", [], False, 1.0, 2.0)
+taper_case("one vertex, closed, refused", [VT(1, 1)], True, 1.0, 2.0)
+taper_case("start width not finite refused", [VT(0, 0), VT(3, 4)], False, INF, 2.0)
+taper_case("end width not a number refused", [VT(0, 0), VT(3, 4)], False, 1.0, NAN)
 taper_case("two vertices closed (there and back)", [VT(0, 0), VT(5, 0)], True, 0.0, 10.0)
 
 BREAK = []
@@ -447,6 +470,7 @@ V4C = [VT(0, 0, 0.1, 1, 2), VT(4, 0, 0.2, 3, 4), VT(4, 4, 0.3, 5, 6), VT(0, 4, 0
 for (i, j) in ((0, 1), (1, 3), (0, 3), (1, 2), (2, 3), (2, 1)):
     break_case("closed four vertices, break %d to %d" % (i, j), V4C, True, i, j)
 break_case("one vertex", [VT(0, 0)], False, 0, 0)
+break_case("one vertex, closed", [VT(0, 0)], True, 0, 0)
 break_case("empty polyline", [], False, 0, 1)
 break_case("two vertices open, whole thing", [VT(0, 0, 0.5, 1, 2), VT(1, 0, 0.7, 3, 4)], False, 0, 1)
 
@@ -454,7 +478,7 @@ MOVE = []
 
 
 def move_case(label, vs, closed, i, to):
-    ok = 0 <= i < len(vs)
+    ok = 0 <= i < len(vs) and math.isfinite(to[0]) and math.isfinite(to[1])
     want = list(vs)
     if ok:
         want[i] = (to[0], to[1]) + tuple(vs[i][2:])
@@ -469,6 +493,10 @@ move_case("move the last vertex", MV, False, 3, (9, 18))
 move_case("move a vertex of a closed polyline (the closing segment follows)", MV, True, 3, (0, 10))
 move_case("move onto the same place", MV, False, 2, (3, 10))
 move_case("vertex beyond the end refused", MV, False, 4, (1, 1))
+move_case("empty polyline refused", [], False, 0, (1, 1))
+move_case("x not finite refused", MV, False, 1, (INF, 1))
+move_case("y not finite refused", MV, False, 1, (1, NAN))
+move_case("both coordinates not finite refused", MV, False, 1, (-INF, NAN))
 move_case("move an arc end so its chord doubles", [VT(0, 0, 1.0), VT(2, 0)], False, 1, (4, 0))
 move_case("move the start of an arc, chord 3-4-5", [VT(0, 0, 1.0), VT(2, 0)], False, 0, (-1, 4))
 
@@ -488,6 +516,7 @@ def straighten_case(label, vs, closed, i, j):
 
 for (i, j) in ((1, 3), (0, 2), (0, 4), (1, 2), (2, 4), (3, 3), (3, 1), (2, 5)):
     straighten_case("open five vertices, straighten %d to %d" % (i, j), V5, False, i, j)
+straighten_case("empty polyline", [], False, 0, 1)
 straighten_case("closed four vertices, straighten 0 to 2", V4C, True, 0, 2)
 straighten_case("closed four vertices, straighten 1 to 3", V4C, True, 1, 3)
 
@@ -522,7 +551,16 @@ tangent_case("segment without length is refused", [VT(1, 1), VT(1, 1)], False, 0
 tangent_case("last vertex of an open polyline has no segment", [VT(0, 0), VT(2, 0)], False, 1, 30.0, False, 0.0)
 tangent_case("closing segment of a closed polyline", [VT(0, 0), VT(2, 0), VT(2, 2)], True, 2, 0.0, True, math.tan(math.radians(225.0 - 0.0 - 360.0) / 2))
 tangent_case("second segment of an open polyline", [VT(0, 0), VT(2, 0), VT(2, 2)], False, 1, 0.0, True, math.tan(math.radians(45.0)))
+tangent_case("empty polyline", [], False, 0, 30.0, False, 0.0)
+tangent_case("one vertex, closed, no segment", [VT(0, 0)], True, 0, 30.0, False, 0.0)
+tangent_case("two vertices, closed: the segment back", [VT(0, 0), VT(2, 0)], True, 1, 90.0, True, math.tan(math.radians(180.0 - 90.0) / 2))
+tangent_case("direction one full turn and a quarter beyond the chord", [VT(0, 0), VT(0, 2)], False, 0, 450.0 + 90.0, True, math.tan(math.radians(-90.0 + 450.0 - 450.0 - 0.0) / 2) if False else math.tan(math.radians(90.0 - 540.0 + 360.0) / 2))
+tangent_case("direction far negative: chord 135 degrees, direction -300", [VT(0, 0), VT(-2, 2)], False, 0, -300.0, True, math.tan(math.radians(135.0 + 300.0 - 360.0) / 2))
+tangent_case("angle at plus 179 from the chord", [VT(0, 0), VT(2, 0)], False, 0, -179.0, True, math.tan(math.radians(179.0) / 2), 1e-9)
+tangent_case("angle at minus 179 from the chord", [VT(0, 0), VT(2, 0)], False, 0, 179.0, True, math.tan(math.radians(-179.0) / 2), 1e-9)
+tangent_case("angle at 179.9999999 degrees (inside the margin of 1e-9 it would be refused; outside it is not)", [VT(0, 0), VT(2, 0)], False, 0, 180.0 - 1e-8, True, -math.tan(math.radians(180.0 - 1e-8) / 2), 1e-4)
 tangent_case("tangent angle not a finite number", [VT(0, 0), VT(2, 0)], False, 0, float("nan"), False, 0.0)
+tangent_case("tangent angle infinite", [VT(0, 0), VT(2, 0)], False, 0, float("inf"), False, 0.0)
 
 # --------------------------------------------------------------------------------------------------------------- grips
 GARC = []
@@ -559,15 +597,19 @@ garc_case("through a far point (major arc)", [VT(0, 0), VT(4, 0)], False, 0, (2,
 garc_case("closed: the closing segment", GV, True, 2, (1, 3))
 garc_case("through a point in line with the ends is refused", GV, False, 0, (9, 0))
 garc_case("through the start point is refused", GV, False, 0, (0, 0))
-garc_case("missing segment (last vertex of an open polyline)", GV, False, 2, (1, 1))
-garc_case("segment beyond the vertices", GV, True, 3, (1, 1))
-garc_case("a single vertex has no segment", [VT(0, 0)], False, 0, (1, 1))
+garc_case("missing segment (last vertex of an open polyline)", GV, False, 2, (1, 3))
+garc_case("segment beyond the vertices", GV, True, 3, (1, 3))
+garc_case("one past the segments of an open polyline", GV, False, 3, (1, 3))
+garc_case("a single vertex has no segment", [VT(0, 0)], False, 0, (1, 3))
+garc_case("a single vertex, closed, has no segment", [VT(0, 0)], True, 0, (1, 3))
+garc_case("an empty polyline has no segment", [], False, 0, (1, 3))
 
 GLINE = []
 for label, vs, closed, i in (("open: middle arc becomes straight", GV, False, 1), ("open: straight stays straight", GV, False, 0),
                               ("closed: closing segment", [VT(0, 0, 0.1), VT(2, 0, 0.2), VT(2, 2, 0.3)], True, 2),
                               ("open: the last vertex has no segment", GV, False, 2), ("closed: segment beyond the vertices", GV, True, 3),
-                              ("a single vertex", [VT(0, 0, 0.4)], False, 0)):
+                              ("a single vertex", [VT(0, 0, 0.4)], False, 0), ("a single vertex, closed", [VT(0, 0, 0.4)], True, 0), ("an empty polyline", [], False, 0),
+                              ("open: one past the last segment", GV, False, 3)):
     n = len(vs)
     ok = n >= 2 and i < (n if closed else n - 1)
     want = [v[2] for v in vs]
@@ -658,6 +700,26 @@ for off, tag in ((F(1, 10**10), "1e-10"), (F(1, 10**8), "1e-8")):
     sp = F(4)
     grid_case("window ends %s of a spacing short of a line (above)" % tag, F(0), 12 - sp * F(float(off)), 0, sp, 2)
     grid_case("window starts %s of a spacing beyond a line" % tag, 4 + sp * F(float(off)), 16, 0, sp, 2)
+def eq_hi():
+    sp, eps = 1.0, 1.0 * 1e-9  # the kernel's edge tolerance is spacing x 1e-9
+    hi = 4.0 - 1e-9
+    while hi + eps != 4.0:
+        hi = math.nextafter(hi, 5.0)
+        assert hi < 4.0
+    return hi
+
+
+def eq_lo():
+    eps = 1.0 * 1e-9
+    lo = 4.0 + 1e-9
+    while lo - eps != 4.0:
+        lo = math.nextafter(lo, 3.0)
+        assert lo > 4.0
+    return lo
+
+
+GRID.append(("window top edge exactly one tolerance short of the line at 4 (the line stays)", 0.0, eq_hi(), 0.0, 1.0, 2, [(float(k), k % 2 == 0) for k in range(0, 5)]))
+GRID.append(("window bottom edge exactly one tolerance beyond the line at 4 (the line stays)", eq_lo(), 8.0, 0.0, 1.0, 2, [(float(k), k % 2 == 0) for k in range(4, 9)]))
 rnd = random.Random(555)
 for n in range(18):
     sp = F(rnd.choice([1, 2, 3, 5, 8]), rnd.choice([1, 2, 4]))
@@ -716,6 +778,16 @@ disp_case("fractional spacing, major 2, too close", F(1, 4), 2, True, False, 5)
 disp_case("major 2, exact boundary after halving", 1, 2, True, True, 16)
 disp_case("major 2, just under the boundary after halving", 1, 2, True, True, F(31, 2))
 
+# --------------------------------------------------------------------------------------------------------------- tolerance helpers
+NEG = [(v, abs(v) < 1e-9) for v in (0.0, 1e-10, -1e-10, 9.9e-10, -9.9e-10, 1e-9, -1e-9, 1.01e-9, -1.01e-9, 2e-9, 1.0, -5.0, INF, NAN)]
+CONTACT = []
+for scale in (0.0, 0.25, 1.0, 2.0, 16.0, 1e6):
+    tol = 1e-9 * max(1.0, scale)
+    for h2 in (-2 * tol, math.nextafter(-tol, -INF), -tol, -tol / 2, 0.0, tol / 2, tol, math.nextafter(tol, INF), 2 * tol, 1.0, 1e3):
+        CONTACT.append((h2, scale, 0 if h2 < -tol else (1 if h2 <= tol else 2)))
+CONTACT.append((NAN, 1.0, 2))  # a comparison with NaN is false both ways: counted as two by the rule; the callers never pass it (documented, not part of the claim)
+CONTACT.pop()
+
 # --------------------------------------------------------------------------------------------------------------- 3D object snap list
 OSNAP = []
 ZV, ZM, ZC, ZK, ZP, ZN = 1, 2, 4, 8, 16, 32
@@ -734,6 +806,133 @@ for text, start, ok, want in (
         ("NONE,ZVERTEX", 5, False, 5), ("ZVERTEX,NONE", 5, False, 5), ("NONE,NONE", 5, False, 5),
         ("ZVERTEXX", 5, False, 5), ("ZMIDPOINTS", 5, False, 5), ("ZNONE", 5, False, 5), ("VERTEX", 5, False, 5), ("ZVERTEX ZKNOT", 5, False, 5), ("ZVERTEX;ZKNOT", 5, False, 5)):
     OSNAP.append((text, start, ok, want))
+
+
+# --------------------------------------------------------------------------------------------------------------- selection sets (pick, last, add and remove modes, undo)
+SELSCENE = [("P", (0, 0)), ("L", (10, 0), (20, 0)), ("C", (0, 10), 3), ("P", (30, 40)), ("L", (-5, -5), (-5, 5)), ("C", (20, 20), 5), ("P", (30, 40)), ("L", (0, 20), (0, 20))]
+
+
+def sel_dist(o, p):
+    if o[0] == "P":
+        return math.hypot(p[0] - o[1][0], p[1] - o[1][1])
+    if o[0] == "C":
+        return abs(math.hypot(p[0] - o[1][0], p[1] - o[1][1]) - o[2])
+    a, b = o[1], o[2]
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    l2 = dx * dx + dy * dy
+    t = 0.0 if l2 == 0 else max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2))
+    return math.hypot(p[0] - (a[0] + t * dx), p[1] - (a[1] + t * dy))
+
+
+class SelModel:
+    """The behaviour in words: numbers 1..n in creation order; add mode (default) puts hits in the set, remove mode takes them out; a pick hits the nearest object within the
+    aperture (the newest of equally near ones); with shift it toggles that object; Last hits the newest; an operation that changes nothing returns false and leaves no undo step;
+    Undo returns to the set before the last changing operation."""
+
+    def __init__(self, scene):
+        self.scene, self.n, self.sel, self.hist, self.remove = scene, len(scene), set(), [], False
+        self.single = self.done = False
+
+    def _apply(self, hit, add):
+        if self.done or not hit:
+            return False
+        before = set(self.sel)
+        for h in hit:
+            (self.sel.add if add else self.sel.discard)(h)
+        if self.sel == before:
+            return False
+        self.hist.append(before)
+        if self.single:
+            self.done = True
+        return True
+
+    def pick(self, p, ap, shift):
+        best, bd = 0, 0.0
+        for i, o in enumerate(self.scene):
+            d = sel_dist(o, p)
+            if d <= ap and (best == 0 or d <= bd):
+                best, bd = i + 1, d
+        if best == 0:
+            return False
+        if shift:
+            return self._apply([best], best not in self.sel)
+        return self._apply([best], not self.remove)
+
+    def last(self):
+        return self._apply([self.n], not self.remove) if self.n else False
+
+    def undo(self):
+        if not self.hist:
+            return False
+        self.sel = self.hist.pop()
+        self.done = False
+        return True
+
+
+# ops: ("pick", x, y, aperture, shift) ("last",) ("mode", remove_flag) ("undo",)
+SELSEQ = []
+
+
+def sel_seq(label, ops, empty=False):
+    m = SelModel([] if empty else SELSCENE)
+    out = []
+    for op in ops:
+        if op[0] == "pick":
+            r = m.pick((op[1], op[2]), op[3], op[4])
+        elif op[0] == "last":
+            r = m.last()
+        elif op[0] == "mode":
+            m.remove = bool(op[1])
+            r = True
+        elif op[0] == "single":
+            m.single = bool(op[1])
+            r = True
+        else:
+            r = m.undo()
+        out.append((op, r, sorted(m.sel)))
+    SELSEQ.append((label, empty, out))
+
+
+sel_seq("last then undo", [("last",), ("undo",), ("undo",)])
+sel_seq("last twice: the second changes nothing and leaves no undo step", [("last",), ("last",), ("undo",), ("undo",)])
+sel_seq("picks add in add mode", [("pick", 0, 0, 1, 0), ("pick", 15, 0.5, 1, 0), ("pick", 0, 13, 0.5, 0), ("pick", -5, 2, 0.25, 0)])
+sel_seq("picking an object already in the set changes nothing", [("pick", 0, 0, 1, 0), ("pick", 0.5, 0, 1, 0), ("undo",), ("undo",)])
+sel_seq("pick at exactly the aperture, and just beyond", [("pick", 3, 4, 5, 0), ("pick", 33, 44, 5, 0), ("pick", 33, 44, 4.999, 0)])
+sel_seq("pick finds nothing", [("pick", 100, 100, 3, 0), ("last",), ("pick", 100, 100, 3, 0)])
+sel_seq("two objects at the same place: the newest wins", [("pick", 30, 40, 1, 0), ("undo",), ("pick", 31, 40, 1, 0)])
+sel_seq("nearest wins over a farther one in the aperture", [("pick", 2, 0, 20, 0), ("pick", 19, 2, 12, 0)])
+sel_seq("circle picked on its curve not its inside", [("pick", 0, 10, 2, 0), ("pick", 0, 7, 0.5, 0), ("pick", 3, 10, 0.5, 0)])
+sel_seq("remove mode takes objects out", [("last",), ("pick", 0, 0, 1, 0), ("mode", 1), ("pick", 0, 0, 1, 0), ("pick", 0, 0, 1, 0), ("last",), ("last",)])
+sel_seq("remove mode on an empty set changes nothing", [("mode", 1), ("pick", 0, 0, 1, 0), ("last",), ("undo",)])
+sel_seq("back to add mode after remove mode", [("pick", 0, 0, 1, 0), ("mode", 1), ("pick", 0, 0, 1, 0), ("mode", 0), ("pick", 0, 0, 1, 0), ("undo",), ("undo",), ("undo",)])
+sel_seq("shift toggles whatever the mode", [("pick", 0, 0, 1, 1), ("pick", 0, 0, 1, 1), ("mode", 1), ("pick", 15, 0, 1, 1), ("pick", 15, 0, 1, 1), ("pick", 15, 0, 1, 0), ("undo",)])
+sel_seq("undo steps back several operations in order", [("pick", 0, 0, 1, 0), ("pick", 15, 0, 1, 0), ("last",), ("undo",), ("undo",), ("undo",), ("undo",)])
+sel_seq("undo after a remove restores the objects", [("pick", 0, 0, 1, 0), ("pick", 15, 0, 1, 0), ("mode", 1), ("pick", 0, 0, 1, 0), ("undo",), ("mode", 0), ("undo",)])
+sel_seq("a line without length is picked at its point", [("pick", 0, 20, 0.1, 0), ("pick", 0, 21, 0.5, 0)])
+sel_seq("single mode: the first change finishes the selection until undo", [("single", 1), ("pick", 0, 0, 1, 0), ("pick", 15, 0, 1, 0), ("last",), ("undo",), ("pick", 15, 0, 1, 0), ("pick", 0, 0, 1, 0)])
+sel_seq("single mode: a pick that changes nothing does not finish it", [("pick", 0, 0, 1, 0), ("single", 1), ("pick", 0, 0, 1, 0), ("pick", 100, 100, 1, 0), ("pick", 15, 0, 1, 0), ("pick", 30, 40, 1, 0), ("undo",), ("pick", 30, 40, 1, 0)])
+sel_seq("single mode off again lets picks continue", [("single", 1), ("pick", 0, 0, 1, 0), ("single", 0), ("pick", 15, 0, 1, 0), ("undo",), ("undo",)])
+sel_seq("single mode with shift and remove", [("pick", 0, 0, 1, 0), ("single", 1), ("mode", 1), ("pick", 0, 0, 1, 0), ("pick", 15, 0, 1, 1), ("undo",), ("pick", 15, 0, 1, 1)])
+sel_seq("an empty scene: Last, pick and undo do nothing", [("last",), ("pick", 0, 0, 5, 0), ("mode", 1), ("last",), ("undo",)], True)
+sel_seq("a refused pick leaves the set and the undo steps alone", [("pick", 0, 0, 1, 0), ("pick", 100, 100, 1, 0), ("undo",), ("undo",)])
+rnd = random.Random(1356)
+for n in range(24):
+    ops = []
+    for _ in range(rnd.randint(6, 14)):
+        k = rnd.random()
+        if k < 0.5:
+            tgt = rnd.choice(SELSCENE)
+            base = tgt[1] if tgt[0] != "L" else tgt[1]
+            ops.append(("pick", base[0] + rnd.choice([-1, 0, 1]), base[1] + rnd.choice([-1, 0, 1, 2]), rnd.choice([0.5, 1, 2, 4]), 1 if rnd.random() < 0.2 else 0))
+        elif k < 0.62:
+            ops.append(("last",))
+        elif k < 0.70:
+            ops.append(("mode", rnd.choice([0, 1])))
+        elif k < 0.74:
+            ops.append(("single", rnd.choice([0, 0, 1])))
+        else:
+            ops.append(("undo",))
+    sel_seq("random sequence %d" % n, ops)
 
 
 # --------------------------------------------------------------------------------------------------------------- emit
@@ -763,7 +962,12 @@ def emit():
     w("struct GridLn { double pos; bool major; };\n")
     w("struct GridCase { const char* label; double lo, hi, origin, spacing; int major; std::vector<GridLn> want; };\n")
     w("struct DispCase { const char* label; double spacing; int major; bool adaptive, subdivision; double ppu, want; };\n")
-    w("struct OsnapCase { const char* label; const char* text; unsigned start; bool ok; unsigned want; };\n\n")
+    w("struct OsnapCase { const char* label; const char* text; unsigned start; bool ok; unsigned want; };\n")
+    w("struct NegCase { double v; bool want; };\n")
+    w("struct ContactCase { double h2, scale; int want; };\n")
+    w("struct SelObj { int kind; double ax, ay, bx, by, r; };\n")
+    w("struct SelOp { int op; double x, y, aperture; bool shift; bool ok; std::vector<int> set; };\n")
+    w("struct SelSeq { const char* label; bool empty_scene; std::vector<SelOp> ops; };\n\n")
 
     def obj(o):
         if o[0] == "L":
@@ -823,6 +1027,31 @@ def emit():
     w("};\n\ninline const std::vector<OsnapCase> kOsnap = {\n")
     for (text, start, ok, want) in OSNAP:
         w("    {%s, %s, %du, %s, %du},\n" % (esc(text), esc(text), start, num(ok), want))
+    w("};\n\ninline const std::vector<NegCase> kNeg = {\n")
+    for v, want in NEG:
+        w("    {%s, %s},\n" % (num(v), num(want)))
+    w("};\n\ninline const std::vector<ContactCase> kContact = {\n")
+    for h2, sc, want in CONTACT:
+        w("    {%s, %s, %d},\n" % (num(h2), num(sc), want))
+    w("};\n\ninline const std::vector<SelObj> kSelScene = {\n")
+    for so in SELSCENE:
+        if so[0] == "P":
+            w("    {2, %s, %s, 0.0, 0.0, 0.0},\n" % (num(so[1][0]), num(so[1][1])))
+        elif so[0] == "L":
+            w("    {0, %s, %s, %s, %s, 0.0},\n" % (num(so[1][0]), num(so[1][1]), num(so[2][0]), num(so[2][1])))
+        else:
+            w("    {1, %s, %s, 0.0, 0.0, %s},\n" % (num(so[1][0]), num(so[1][1]), num(so[2])))
+    w("};\n\ninline const std::vector<SelSeq> kSelSeqs = {\n")
+    for lab, empty, steps in SELSEQ:
+        ops = []
+        for op, ok, sset in steps:
+            k = {"pick": 0, "last": 1, "mode": 2, "undo": 3, "single": 4}[op[0]]
+            x = op[1] if op[0] in ("pick", "mode", "single") else 0.0
+            y = op[2] if op[0] == "pick" else 0.0
+            ap = op[3] if op[0] == "pick" else 0.0
+            sh = op[4] if op[0] == "pick" else 0
+            ops.append("{%d, %s, %s, %s, %s, %s, {%s}}" % (k, num(float(x)), num(float(y)), num(float(ap)), num(bool(sh)), num(ok), ", ".join(str(i) for i in sset)))
+        w("    {%s, %s, {%s}},\n" % (esc(lab), num(empty), ", ".join(ops)))
     w("};\n\n}  // namespace fam_census2\n")
     s = "".join(o)
     return s.replace("#include <vector>", "#include <limits>\n#include <vector>")
@@ -841,9 +1070,9 @@ def main():
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
         f.write(text)
-    print("wrote %s (%d bytes); arcs %d ttr %d ttt %d taper %d break %d move %d straighten %d tangent %d garc %d gline %d grad %d gcen %d pts %d grid %d disp %d osnap %d" % (
+    print("wrote %s (%d bytes); arcs %d ttr %d ttt %d taper %d break %d move %d straighten %d tangent %d garc %d gline %d grad %d gcen %d pts %d grid %d disp %d osnap %d neg %d contact %d selseq %d" % (
         path, len(text), len(ARC), len(TTR), len(TTT), len(TAPER), len(BREAK), len(MOVE), len(STRAIGHT), len(TANGENT), len(GARC), len(GLINE), len(GRAD), len(GCEN),
-        len(PTS), len(GRID), len(DISP), len(OSNAP)))
+        len(PTS), len(GRID), len(DISP), len(OSNAP), len(NEG), len(CONTACT), len(SELSEQ)))
 
 
 if __name__ == "__main__":
