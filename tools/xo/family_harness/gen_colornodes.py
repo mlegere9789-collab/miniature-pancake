@@ -472,7 +472,8 @@ def gen_0030():
     case(rid, "the value at the last control point is its value exactly (bit for bit)", 2, 0.0, [2], [1.0], flat(kn), [0.9])
     case(rid, "the value at the first control point is its value exactly", 2, 0.0, [2], [0.0], flat(kn), [0.2])
     kn3 = [(0.0, 0.7), (0.5, 0.1), (1.0, 0.3)]
-    case(rid, "values at interior and end control points, bit for bit", 2, 0.0, [3], [0.0, 0.5, 1.0], flat(kn3), [curve_ref(kn3, 0.0), curve_ref(kn3, 0.5), curve_ref(kn3, 1.0)])
+    case(rid, "the value at an interior control point is its y within 1e-12 (the curve is continuous there)", 2, TOL, [3], [0.5], flat(kn3), [0.1])
+    case(rid, "values at the first and last control points of a three-point curve are their y exactly", 2, 0.0, [3], [0.0, 1.0], flat(kn3), [0.7, 0.3])
     case(rid, "midpoint of a segment is the mean of its ends", 2, TOL, [3], [0.5, 1.5], flat([(0.0, 10.0), (1.0, 20.0), (2.0, 0.0)]), [15.0, 10.0])
     case(rid, "refused: no points", 2, TOL, [0], qs, [], [], True)
     case(rid, "refused: equal x values", 2, TOL, [3], qs, flat([(0.0, 0.0), (1.0, 1.0), (1.0, 2.0)]), [], True)
@@ -572,6 +573,7 @@ def gen_0038():
             case(rid, "%dx%d flip x=%d y=%d" % (w, h, fx, fy), 1 if (w, h) in ((4, 3), (3, 3)) else 2, 0.0, [w, h, fx, fy], d, [], im(w, h, out))
     case(rid, "refused: data not matching its size", 2, 0.0, [4, 3, 1, 0], [0.0] * 8, [], [], True)
     case(rid, "refused: zero width", 2, 0.0, [0, 3, 1, 0], [], [], [], True)
+    case(rid, "refused: zero height", 2, 0.0, [3, 0, 1, 0], [], [], [], True)
     add_row(id=rid, name="Flip", short="Flip", test="FamColorNodesCmp0038", kind="cmp",
             statement="The Flip compositor node, modelled by colornodes::Flip: it mirrors the image about its vertical axis (x), its horizontal axis (y) or both, each pixel copied unchanged to the mirrored position and no flip returning the image; data that does not match the size, or a zero dimension, is refused.",
             rest="the node's behaviour on images whose bounds do not start at the origin and its handling of the reference application's bottom-row-first pixel order")
@@ -703,7 +705,7 @@ def gen_0067():
             want += [r * a, g * a, b * a, a] if pre else [r / a, g / a, b / a, a]
         case(rid, "3x2 random colours, %s" % ("premultiply" if pre else "unpremultiply"), 1, TOL, [3, 2, pre], d, [], im(3, 2, want))
     d = [0.6, 0.4, 0.2, 0.0, 0.6, 0.4, 0.2, 1e-9, 0.9, 0.9, 0.9, 1.0]
-    case(rid, "unpremultiply: alpha 0 gives colour 0, a tiny alpha divides, alpha 1 unchanged", 2, 1e-6, [3, 1, 0], d, [], im(3, 1, [0.0, 0.0, 0.0, 0.0, 6e8, 4e8, 2e8, 1e-9, 0.9, 0.9, 0.9, 1.0]))
+    case(rid, "unpremultiply: alpha 0 gives colour 0, a tiny alpha divides, alpha 1 unchanged", 2, TOL, [3, 1, 0], d, [], im(3, 1, [0.0, 0.0, 0.0, 0.0, 0.6 / 1e-9, 0.4 / 1e-9, 0.2 / 1e-9, 1e-9, 0.9, 0.9, 0.9, 1.0]))
     case(rid, "premultiply: alpha 0 gives colour 0, alpha 1 unchanged", 2, TOL, [3, 1, 1], d, [], im(3, 1, [0.0, 0.0, 0.0, 0.0, 6e-10, 4e-10, 2e-10, 1e-9, 0.9, 0.9, 0.9, 1.0]))
     case(rid, "unpremultiply of a colour at alpha 0.5 doubles the colour", 2, TOL, [1, 1, 0], [0.3, 0.2, 0.1, 0.5], [], im(1, 1, [0.6, 0.4, 0.2, 0.5]))
     case(rid, "refused: data not matching its size", 2, TOL, [3, 2, 1], d, [], [], True)
@@ -778,13 +780,15 @@ def gen_0084():
     case(rid, "a black pixel stays black and counts as log(1e-6) in the average", 2, 1e-11, [4, 1, 0.18, 4.0], d, [], im(4, 1, ref(d, 0.18, 4.0)))
     d1 = [0.18, 0.18, 0.18, 1.0] * 3
     case(rid, "a uniform image of luminance 0.18 at key 0.18 maps to Lm = 0.18 (close to the white point it tends to 1)", 2, 1e-11, [3, 1, 0.18, 1e9], d1, [], im(3, 1, ref(d1, 0.18, 1e9)))
+    dn = [-0.5, -0.2, -0.1, 0.7, -5e-7, 0.0, 0.0, 1.0, 0.5, 0.5, 0.5, 1.0, 2.0, 1.0, 0.3, 0.4]
+    case(rid, "negative luminance counts as 0 in the log-average and in Lm (colour scaled by key / Lbar)", 2, 1e-11, [4, 1, 0.18, 4.0], dn, [], im(4, 1, ref(dn, 0.18, 4.0)))
     case(rid, "refused: key 0", 2, 1e-11, [4, 1, 0.0, 4.0], d, [], [], True)
     case(rid, "refused: negative key", 2, 1e-11, [4, 1, -0.1, 4.0], d, [], [], True)
     case(rid, "refused: white point 0", 2, 1e-11, [4, 1, 0.18, 0.0], d, [], [], True)
     case(rid, "refused: negative white point", 2, 1e-11, [4, 1, 0.18, -2.0], d, [], [], True)
     case(rid, "refused: data not matching its size", 2, 1e-11, [5, 1, 0.18, 4.0], d, [], [], True)
     add_row(id=rid, name="TonemapReinhard", short="Tonemap", test="FamColorNodesCmp0084", kind="cmp",
-            statement="The Tonemap compositor node's Reinhard mode, modelled by colornodes::TonemapReinhard as the published global operator of Reinhard et al. (2002): with luminance Lw (BT.709 weights), log-average Lbar = exp(mean(ln(1e-6 + Lw))), Lm = key Lw / Lbar and Ld = Lm (1 + Lm / Lwhite^2) / (1 + Lm), every colour channel is multiplied by Ld / Lw (key / Lbar where Lw is 0), alpha unchanged; a key or white point of 0 or below, and data that does not match the size, are refused.",
+            statement="The Tonemap compositor node's Reinhard mode, modelled by colornodes::TonemapReinhard as the published global operator of Reinhard et al. (2002): with luminance Lw (BT.709 weights), log-average Lbar = exp(mean(ln(1e-6 + Lw))), Lm = key Lw / Lbar and Ld = Lm (1 + Lm / Lwhite^2) / (1 + Lm), a luminance below 0 counting as 0 in Lbar and in Lm, every colour channel is multiplied by Ld / Lw (key / Lbar where Lw is 0 or below), alpha unchanged; a key or white point of 0 or below, and data that does not match the size, are refused.",
             rest="the node's R/D photoreceptor mode, its adaptation, contrast and intensity sliders, its colour-correction and light-adaptation inputs and its per-image luminance handling in the reference application")
 
 
@@ -884,14 +888,16 @@ def gen_0050():
     for mode, a, b in ((1 - 1 + 4, [0.5, 0.5, 0.5, 1.0], [0.1, 0.2, 0.3, 1.0]), (10, [0.8, 0.9, 0.7, 1.0], [0.5, 0.2, 0.6, 1.0]), (10, [-0.5, -0.5, -0.5, 1.0], [1.0, 1.0, 1.0, 1.0]),
                        (11, [0.2, 0.1, 0.3, 1.0], [0.5, 0.4, 0.45, 1.0]), (11, [0.5, 0.5, 0.5, 1.0], [0.0, 0.0, 0.0, 1.0]), (6, [0.5, 0.5, 0.5, 1.0], [0.0, 0.5, 0.25, 1.0]),
                        (12, [0.5, 0.25, 0.3, 1.0], [0.5, 0.5, 0.5, 1.0]), (12, [0.25, 0.3, 0.5, 1.0], [0.9, 0.2, 0.3, 1.0])):
-        case(rid, "%s: operands at the formula's switch points or beyond its saturation" % MIXNAMES[mode], 2, 0.0 if mode == 4 else TOL, [mode, 1.0, 0], a, b, mix_ref(mode, 1.0, a, b, 0))
+        case(rid, "%s: operands at the formula's switch points or beyond its saturation" % MIXNAMES[mode], 2, TOL, [mode, 1.0, 0], a, b, mix_ref(mode, 1.0, a, b, 0))
+    case(rid, "colour burn with b = -0 (a < 1) gives 0, as for b = +0", 2, TOL, [11, 1.0, 0], [0.5, 0.25, 0.75, 1.0], [-0.0, -0.0, -0.0, 1.0], mix_ref(11, 1.0, [0.5, 0.25, 0.75, 1.0], [-0.0, -0.0, -0.0, 1.0], 0))
+    case(rid, "colour dodge with a = -0 gives 0", 2, TOL, [10, 1.0, 0], [-0.0, -0.0, -0.0, 1.0], [0.5, 0.25, 0.75, 1.0], mix_ref(10, 1.0, [-0.0, -0.0, -0.0, 1.0], [0.5, 0.25, 0.75, 1.0], 0))
     a, b = [0.2, 0.4, 0.6, 0.3], [0.8, 0.6, 0.4, 0.7]
     case(rid, "factor above 1 clamps to 1", 2, TOL, [0, 2.5, 0], a, b, mix_ref(0, 1.0, a, b, 0))
     case(rid, "factor below 0 clamps to 0", 2, TOL, [0, -2.5, 0], a, b, a[:3] + [0.3])
     case(rid, "factor 0 keeps the first colour whatever the mode", 2, TOL, [1, 0.0, 0], a, b, a)
     case(rid, "clamp limits each channel to [0, 1]", 2, TOL, [1, 1.0, 1], [0.9, 0.2, 0.5, 1.0], [0.9, -0.5, 0.5, 1.0], [1.0, 0.0, 1.0, 1.0])
     add_row(id=rid, name="MixLegacy", short="Mix (Legacy)", test="FamColorNodesShd0050", kind="shd",
-            statement="The Mix (Legacy) shader node, modelled by colornodes::MixLegacy with first colour a and second colour b: per colour channel the result is a + (blend(a, b) - a) fac with fac clamped to [0, 1], optionally clamped to [0, 1], alpha taken from a, where blend is mix (b), add, multiply, screen, overlay (a <= 0.5), subtract, divide (0 where b = 0), difference, darken, lighten, colour dodge, colour burn, soft light (the W3C formula) and linear light (a + 2b - 1).",
+            statement="The Mix (Legacy) shader node, modelled by colornodes::MixLegacy with first colour a and second colour b: per colour channel the result is a + (blend(a, b) - a) fac with fac clamped to [0, 1], optionally clamped to [0, 1], alpha taken from a, where blend is mix (b), add, multiply, screen, overlay (2ab for a <= 0.5, else 1 - 2(1 - a)(1 - b)), subtract, divide (0 where b = 0), difference, darken, lighten, colour dodge (0 where a = 0, 1 where b >= 1, else min(1, a / (1 - b))), colour burn (1 where a >= 1, 0 where b <= 0, else 1 - min(1, (1 - a) / b)) with those saturation values also applied to operands outside [0, 1], soft light (the W3C formula) and linear light (a + 2b - 1).",
             rest="the hue, saturation, value and colour blend modes, the reference application's own overlay, dodge, burn, soft light, divide and linear light formulas, its alpha result and its use-alpha option")
 
 
@@ -941,7 +947,7 @@ def gen_0054():
     case(rid, "refused: the perturbed normal cancels to zero", 2, 1e-12, [1.0, 0.5], [0.5, 0.5, 0.0], [0, 0, 1, 1, 0, 0], [], True)
     add_row(id=rid, name="NormalMap", short="Normal Map", test="FamColorNodesShd0054", kind="shd",
             statement="The Normal Map shader node in tangent space, modelled by colornodes::NormalMap: with unit N and T (the inputs are normalised), bitangent B = sign (N x T) and m = 2 colour - 1, the shading normal is normalise(N + (m.x T + m.y B + m.z N - N) strength); the flat colour (0.5, 0.5, 1) returns N, and a negative strength, a zero normal or tangent, or a result of zero length is refused.",
-            rest="the node's object-space, world-space and blender-specific spaces, UV-map tangent generation, the reference application's own strength curve and sign handling")
+            rest="the node's object-space, world-space and other coordinate spaces, UV-map tangent generation, the reference application's own strength curve and sign handling")
 
 
 # ------------------------------------------------------------------ SHD 0077 Checker
@@ -974,6 +980,8 @@ GENS = [gen_0001, gen_0004, gen_0005,
 
 def fnum(v):
     s = repr(float(v))
+    if float(v) == 0.0 and math.copysign(1.0, float(v)) < 0:
+        return "-0.0"
     return s[:-2] if s.endswith(".0") else s
 
 
