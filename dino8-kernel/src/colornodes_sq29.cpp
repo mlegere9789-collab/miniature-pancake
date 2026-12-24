@@ -25,21 +25,22 @@ Image Like(const Image& img) {
   return out;
 }
 
-double Clamp01(double v) { return v < 0.0 ? 0.0 : (v > 1.0 ? 1.0 : v); }
+double Clamp01(double v) { return std::min(1.0, std::max(0.0, v)); }
 double Lerp(double a, double b, double t) { return a + (b - a) * t; }
 double Luma709(double r, double g, double b) { return 0.2126 * r + 0.7152 * g + 0.0722 * b; }
-int ClampIndex(int i, int n) { return i < 0 ? 0 : (i >= n ? n - 1 : i); }
+int ClampIndex(int i, int n) { return std::min(std::max(i, 0), n - 1); }
 
 struct Hsx {
   double h, s, x;
 };
 
 double HueOf(double mx, double d, double r, double g, double b) {
-  if (d == 0.0) return 0.0;
-  double h;
-  if (mx == r) h = (g - b) / d;
-  else if (mx == g) h = (b - r) / d + 2.0;
-  else h = (r - g) / d + 4.0;
+  double h = 0.0;
+  if (d != 0.0) {
+    if (mx == r) h = (g - b) / d;
+    else if (mx == g) h = (b - r) / d + 2.0;
+    else h = (r - g) / d + 4.0;
+  }
   h /= 6.0;
   return h < 0.0 ? h + 1.0 : h;
 }
@@ -57,9 +58,11 @@ Hsx RgbToHsl(double r, double g, double b) {
 // chroma c, hue in turns, offset m: the sector colour of the hexagon
 Rgba FromChroma(double h, double c, double m) {
   const double h6 = (h - std::floor(h)) * 6.0;
-  const double x = c * (1.0 - std::fabs(std::fmod(h6, 2.0) - 1.0));
+  const int sector = static_cast<int>(h6);  // 0..5 (6 only when rounding lifts a hue just below 0 to 1: the last case then)
+  const double f = h6 - sector;
+  const double x = (sector & 1) == 0 ? c * f : c * (1.0 - f);
   double r = 0, g = 0, b = 0;
-  switch (static_cast<int>(h6)) {
+  switch (sector) {
     case 0: r = c; g = x; break;
     case 1: r = x; g = c; break;
     case 2: g = c; b = x; break;
@@ -67,7 +70,7 @@ Rgba FromChroma(double h, double c, double m) {
     case 4: r = x; b = c; break;
     default: r = c; b = x; break;
   }
-  return {r + m, g + m, b + m, 0.0};
+  return Rgba{r + m, g + m, b + m};
 }
 
 Rgba HsvToRgb(double h, double s, double v) { return FromChroma(h, v * s, v - v * s); }
@@ -290,7 +293,7 @@ double CurveEval(const Curve& curve, double x) {
   if (x <= curve.x[0]) return curve.y[0];
   if (x >= curve.x[n - 1]) return curve.y[n - 1];
   const std::size_t i = static_cast<std::size_t>(std::lower_bound(curve.x.begin(), curve.x.end(), x) - curve.x.begin());
-  return Lerp(curve.y[i - 1], curve.y[i], (x - curve.x[i - 1]) / (curve.x[i] - curve.x[i - 1]));
+  return Lerp(curve.y.at(i - 1), curve.y.at(i), (x - curve.x.at(i - 1)) / (curve.x.at(i) - curve.x.at(i - 1)));
 }
 
 Image CurvesRgb(const Image& img, const Curve& all, const Curve& cr, const Curve& cg, const Curve& cb, double fac) {
@@ -493,12 +496,8 @@ double BlendChannel(BlendMode mode, double a, double b) {
     case BlendMode::Difference: return std::fabs(a - b);
     case BlendMode::Darken: return std::min(a, b);
     case BlendMode::Lighten: return std::max(a, b);
-    case BlendMode::Dodge:
-      if (a == 0.0) return 0.0;
-      return b >= 1.0 ? 1.0 : std::min(1.0, a / (1.0 - b));
-    case BlendMode::Burn:
-      if (a >= 1.0) return 1.0;
-      return b <= 0.0 ? 0.0 : 1.0 - std::min(1.0, (1.0 - a) / b);
+    case BlendMode::Dodge: return a == 0.0 ? 0.0 : (b >= 1.0 ? 1.0 : std::min(1.0, a / (1.0 - b)));
+    case BlendMode::Burn: return a >= 1.0 ? 1.0 : (b <= 0.0 ? 0.0 : 1.0 - std::min(1.0, (1.0 - a) / b));
     case BlendMode::SoftLight: {
       if (b <= 0.5) return a - (1.0 - 2.0 * b) * a * (1.0 - a);
       const double d = a <= 0.25 ? ((16.0 * a - 12.0) * a + 4.0) * a : std::sqrt(a);
