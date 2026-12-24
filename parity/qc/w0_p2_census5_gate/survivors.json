@@ -1,5 +1,5 @@
 {
- "note": "Survivors of the three mutgate2 runs at the branch tip (seed 7). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "note": "Survivors of the three mutgate2 runs at the branch tip (seed 11). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
  "gate_groups": {
   "filter": {
    "tried": 94,
@@ -7,7 +7,7 @@
    "survived": 7,
    "compile_failed": 0,
    "kill_rate": 0.9255,
-   "seed": "7"
+   "seed": "11"
   },
   "phase": {
    "tried": 67,
@@ -15,7 +15,7 @@
    "survived": 2,
    "compile_failed": 0,
    "kill_rate": 0.9701,
-   "seed": "7"
+   "seed": "11"
   },
   "dim": {
    "tried": 173,
@@ -23,7 +23,7 @@
    "survived": 3,
    "compile_failed": 6,
    "kill_rate": 0.982,
-   "seed": "7"
+   "seed": "11"
   }
  },
  "sanitizer_runs": [
