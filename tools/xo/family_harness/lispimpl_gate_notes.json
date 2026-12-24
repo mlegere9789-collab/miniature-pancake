@@ -35,8 +35,8 @@
   "ranges": "115-121,126-129,932,1203-1208,1210-1212,1214-1216,1218-1220,1222-1229,1231-1241,1261-1267,1269-1288,1291-1310,1467-1484",
   "justify": [
    "116, 119, 127, 131, 944, 1471: outside the claim, the wording of the refusal messages is not pinned (that the argument is refused is)",
-   "1271: equivalent, an empty unit text is refused later because no unit has an empty name; 1277: equivalent, s[size()] is NUL and the substring is clipped to the text; 1284 base 9 or 11: equivalent, valid exponents are 0 to 6 and every other digit string is refused in both bases; 1296: equivalent, the mutant negates every dimension vector, and only equality of two vectors and a zero test are read",
-   "1297 and 1302 logical: outside the claim, compound units that mix a temperature with another unit and temperatures with powers are in the remainder row D8-AUTOCAD-SPLITB-3804; 1302 off=1: numerically inert, the same offset is added and removed again (equal to rounding of the last bit); 1476 size < 0: equivalent, an unsigned size is never below 0 and the list case is covered by the second test"
+   "1277: equivalent, s[size()] is NUL and the substring is clipped to the text; 1284 base 9 or 11: equivalent, valid exponents are 0 to 6 and every other digit string is refused in both bases; 1296: equivalent, the mutant negates every dimension vector, and only equality of two vectors and a zero test are read",
+   "1297 and 1302 logical: outside the claim, compound units that mix a temperature with another unit and temperatures with powers (celsius^2 and the like) are named in the text of the remainder row D8-AUTOCAD-SPLITB-3804; 1476 size < 0: equivalent, an unsigned size is never below 0 and the list case is covered by the second test"
   ]
  },
  "str_a": {
@@ -44,7 +44,7 @@
   "justify": [
    "116, 119, 127, 131, 944, 1471: outside the claim, the wording of the refusal messages is not pinned (that the argument is refused is)",
    "90 and 95: outside the claim, code point values are not read by acet-str-find, acet-str-format or acet-str-replace (they count characters); non-ASCII case handling is left to remainder rows D8-AUTOCAD-SPLITB-3805 and 3807; 90 n=0 for ASCII: equivalent, the byte then takes the stray-byte path and is pushed unchanged",
-   "966: equivalent, zero gives units 0 and the sign is dropped when units is 0; 981: equivalent, the computation is invariant under negating the denominator and the units together",
+   "966: equivalent, zero gives units 0 and the sign is dropped when units is 0; 981: equivalent, the computation is invariant under negating the denominator and the units together; 992 whole % 12 to whole % -12: equivalent, whole is units/den with units from llround of a non-negative number, so it is not negative and the remainder takes the sign of the dividend, giving the same value for 12 and -12",
    "2459: outside the claim, which value of the third argument of acet-str-find ignores case is not pinned (the table pins only that the two values differ), left to D8-AUTOCAD-SPLITB-3805 and 3807",
    "2488 and 2491: outside the claim, a percent sign that is not a placeholder and a placeholder with no argument are left to D8-AUTOCAD-SPLITB-3806"
   ]
@@ -76,9 +76,11 @@
   "justify": []
  },
  "load": {
-  "ranges": "115-117,126-129,2512-2523,2526-2528",
+  "ranges": "115-117,126-129,2512-2528,4119-4133",
   "justify": [
-   "116, 119, 127, 131, 944, 1471: outside the claim, the wording of the refusal messages is not pinned (that the argument is refused is)"
+   "116, 119, 127, 131, 944, 1471: outside the claim, the wording of the refusal messages is not pinned (that the argument is refused is)",
+   "Lisp.cpp 2524-2525 (the run of the file when onfailure is given) is in the group; every mutant of it is killed by the c1b and c4b cases",
+   "4124 steps_ = 0 to steps_ = 1: outside the claim, an off-by-one of the step budget that stops endless loops (an implementation limit, 3000000 steps, not a language fact); that the budget restarts at each top-level evaluation is pinned by the c6 cases (the mutant that never restarts it is killed)"
   ]
  }
 }

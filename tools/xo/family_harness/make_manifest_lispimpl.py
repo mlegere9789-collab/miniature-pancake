@@ -24,6 +24,7 @@ ap.add_argument("--base", required=True)
 ap.add_argument("--gate", action="append", default=[])
 ap.add_argument("--notes", required=True)
 ap.add_argument("--own", required=True)
+ap.add_argument("--existing-split", action="store_true", help="the remainder rows were integrated with an earlier delivery: do not declare them again as new split_rows")
 a = ap.parse_args()
 gates = dict(x.split("=", 1) for x in a.gate)
 notes = json.load(open(os.path.join(ROOT, a.notes) if not os.path.isabs(a.notes) else a.notes, encoding="utf-8"))
@@ -42,6 +43,8 @@ for grp, path in gates.items():
 manifest = {"batch_id": "p2-lispimpl", "branch": "w0-p2-lispimpl", "base": a.base,
             "scope_note": "The credits cover the AutoLISP interpreter (dino8-app/src/script/Lisp.cpp) through one table-driven harness; each statement is narrowed to the functions and notations its table pins.",
             "rows": []}
+if a.existing_split:
+    manifest["allow_test_edits"] = ["dino8-kernel/tests/extra/data/sq28b_lispimpl_data.h:generated case table of this family; the tolerances of the cvunit cases are now 1e-9 relative (tighter), and cases are added"]
 lines = []
 for r in rows:
     key = r["id"][-4:]
@@ -51,7 +54,9 @@ for r in rows:
     rate = sum(info[g]["rate"] * info[g]["valid"] for g in grps) / float(valid)   # weighted by the valid mutants of each run
     files = sorted(set(f for g in grps for f in info[g]["files"]))
     o = own.get(r["id"], {"own_mutants": 0, "own_killed": 0})
-    manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": rels, "own_mutants": o["own_mutants"], "own_killed": o["own_killed"], "split_rows": [split[r["id"]]]})
+    manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": rels, "own_mutants": o["own_mutants"], "own_killed": o["own_killed"]})
+    if not a.existing_split:
+        manifest["rows"][-1]["split_rows"] = [split[r["id"]]]
     lines.append(json.dumps({"row": r["id"], "tests": [r["test"]], "files": files, "gate_files": rels, "gate_kill_rate": round(rate, 4), "gate_mutants": valid,
                              "gate_group": "lispimpl_" + "+".join(grps), "gate_scope": "; ".join("%s: %s lines %s" % (g, SRC, notes[g]["ranges"]) for g in grps),
                              "survivors_justified": [t for g in grps for t in notes[g].get("justify", [])], "own_mutants": o["own_mutants"], "own_killed": o["own_killed"]}))
