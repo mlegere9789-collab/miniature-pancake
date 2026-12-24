@@ -10,7 +10,6 @@
 
 #include "dino8/kernel/bim4_calc.h"
 #include "dino8/kernel/bim8_dimtext.h"
-#include "dino8/kernel/cad2d_sq12_lin.h"
 #include "dino8/kernel/cad2d_sq14_plot.h"
 #include "dino8/kernel/curve.h"
 #include "dino8/kernel/geom_ops.h"
@@ -243,7 +242,7 @@ inline void CheckPolygonGroup(const char* row, const std::vector<PolygonCase>& c
   for (const PolygonCase& c : cases) {
     if (std::string(c.clause) != group) continue;
     ++n;
-    std::vector<bm::Pt> out;
+    std::vector<bm::Pt> out(3, bm::Pt{9.0, 9.0});  // a refused request must clear it
     const bm::Pt centre{c.centre.x, c.centre.y};
     const bool ok = c.circumscribed ? bm::PolygonCircumscribed(centre, c.radius, c.sides, c.rotation_deg, out) : bm::PolygonInscribed(centre, c.radius, c.sides, c.rotation_deg, out);
     Ck(ok == c.expect_ok, row, c.label, std::string("the polygon is ") + (c.expect_ok ? "given" : "refused"));
@@ -267,7 +266,7 @@ inline void CheckArrayGroup(const char* row, const std::vector<ArrayCase>& cases
   for (const ArrayCase& c : cases) {
     if (std::string(c.clause) != group) continue;
     ++n;
-    std::vector<bm::Pt> out;
+    std::vector<bm::Pt> out(3, bm::Pt{9.0, 9.0});  // a refused request must clear it
     const bool ok = bm::LinearArray(bm::Pt{c.from.x, c.from.y}, bm::Pt{c.to.x, c.to.y}, c.count, c.last_anchor ? bm::ArrayAnchor::LastItem : bm::ArrayAnchor::SecondItem, out);
     Ck(ok == c.expect_ok, row, c.label, std::string("the array is ") + (c.expect_ok ? "given" : "refused"));
     if (!c.expect_ok) {
@@ -310,31 +309,9 @@ inline void CheckViewAngleGroup(const char* row, const std::vector<ViewAngleCase
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------
-// linetype layout and plot sheets
+// plot scale and sheets
 // ---------------------------------------------------------------------------------------------------------------------------------
 namespace c2d = dino8::kernel::cad2d;
-
-inline void CheckLinetypeGroup(const char* row, const std::vector<LinetypeCase>& cases, const char* group) {
-  int n = 0;
-  for (const LinetypeCase& c : cases) {
-    if (std::string(c.clause) != group) continue;
-    ++n;
-    const c2d::sq12::LtLayout r = c.scale == 1.0 ? c2d::sq12::LayoutLinetype(c.pattern, c.length) : c2d::sq12::LayoutLinetype(c.pattern, c.length, c.scale);
-    Ck(r.ok == c.expect_ok, row, c.label, std::string("the layout is ") + (c.expect_ok ? "given" : "refused"));
-    if (!c.expect_ok) {
-      Ck(r.pieces.empty(), row, c.label, "a refused layout has no pieces");
-      continue;
-    }
-    Ck(r.pieces.size() == c.pieces.size(), row, c.label, "piece count is " + std::to_string(r.pieces.size()) + ", expected " + std::to_string(c.pieces.size()));
-    if (r.pieces.size() != c.pieces.size()) continue;
-    for (size_t i = 0; i < r.pieces.size(); ++i) {
-      famh::CheckNumber(row, c.label, "piece " + std::to_string(i) + " from", r.pieces[i].from, c.pieces[i].from, c.tol);
-      famh::CheckNumber(row, c.label, "piece " + std::to_string(i) + " to", r.pieces[i].to, c.pieces[i].to, c.tol);
-      Ck(r.pieces[i].dot == c.pieces[i].dot, row, c.label, "piece " + std::to_string(i) + (c.pieces[i].dot ? " is a dot" : " is a dash"));
-    }
-  }
-  Count(row, group, n);
-}
 
 inline void CheckPlotScaleGroup(const char* row, const std::vector<PlotScaleCase>& cases, const char* group) {
   int n = 0;

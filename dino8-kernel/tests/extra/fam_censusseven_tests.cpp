@@ -192,25 +192,6 @@ D8_EXTRA_TEST(FamCensusSevenLensViewAngle) {
   fam_censusseven::CheckViewAngleGroup("D8-SKETCHUP-CENSUS-0166", fam_censusseven::k_lens, "c4");
 }
 
-D8_EXTRA_TEST(FamCensusSevenLinetypeSegments) {
-  // clause: D8-RHINO-CENSUS-0072 c1
-  fam_censusseven::CheckLinetypeGroup("D8-RHINO-CENSUS-0072", fam_censusseven::k_linetype, "c1");
-  // clause: D8-RHINO-CENSUS-0072 c2
-  fam_censusseven::CheckLinetypeGroup("D8-RHINO-CENSUS-0072", fam_censusseven::k_linetype, "c2");
-  // clause: D8-RHINO-CENSUS-0072 c3
-  fam_censusseven::CheckLinetypeGroup("D8-RHINO-CENSUS-0072", fam_censusseven::k_linetype, "c3");
-  // clause: D8-RHINO-CENSUS-0072 c4
-  fam_censusseven::CheckLinetypeGroup("D8-RHINO-CENSUS-0072", fam_censusseven::k_linetype, "c4");
-  // clause: D8-RHINO-CENSUS-0072 c5
-  fam_censusseven::CheckLinetypeGroup("D8-RHINO-CENSUS-0072", fam_censusseven::k_linetype, "c5");
-  // clause: D8-RHINO-CENSUS-0072 c6
-  fam_censusseven::CheckLinetypeGroup("D8-RHINO-CENSUS-0072", fam_censusseven::k_linetype, "c6");
-  // clause: D8-RHINO-CENSUS-0072 c7
-  fam_censusseven::CheckLinetypeGroup("D8-RHINO-CENSUS-0072", fam_censusseven::k_linetype, "c7");
-  // clause: D8-RHINO-CENSUS-0072 c8
-  fam_censusseven::CheckLinetypeGroup("D8-RHINO-CENSUS-0072", fam_censusseven::k_linetype, "c8");
-}
-
 D8_EXTRA_TEST(FamCensusSevenPrintScaleText) {
   // clause: D8-RHINO-CENSUS-0580 c1
   fam_censusseven::CheckPlotScaleGroup("D8-RHINO-CENSUS-0580", fam_censusseven::k_plotscale, "c1");

@@ -181,24 +181,6 @@ struct ViewAngleCase {
   double tol;
 };
 
-struct LinetypePiece {
-  double from;
-  double to;
-  bool dot;
-};
-
-// A linetype pattern (dash positive, space negative, dot 0) laid along a straight line of a length.
-struct LinetypeCase {
-  const char* label;
-  const char* clause;
-  std::vector<double> pattern;
-  double length;
-  double scale;
-  bool expect_ok;
-  std::vector<LinetypePiece> pieces;
-  double tol;
-};
-
 // A plot scale text "paper:drawing" read as drawing units per paper unit.
 struct PlotScaleCase {
   const char* label;

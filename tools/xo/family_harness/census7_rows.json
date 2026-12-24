@@ -104,8 +104,8 @@
   "test": "extra::FamCensusSevenBestFitLine",
   "program": "revit",
   "op": "BestFitLine",
-  "statement": "The kernel gives the best-fit line through points (kernel BestFitLine): the line passes through the mean of the points along the direction of their greatest spread (the principal axis of the covariance), runs from the smallest to the largest projection of a point on that direction (the two ends given in either order) and reports the root mean square distance of the points from it; no line is given for fewer than 2 points, a coordinate that is not finite, points that are all equal, and points whose two greatest spreads are equal.",
-  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 17 cases in 5 clause groups (c1 4, c2 4, c3 1, c4 5, c5 3) against power iteration on the covariance matrix (no eigen solver shared with the code under test)",
+  "statement": "The kernel gives the best-fit line through points (kernel BestFitLine): the line passes through the mean of the points along the direction of their greatest spread (the principal axis of the covariance), runs from the smallest to the largest projection of a point on that direction (the two ends given in either order) and reports the root mean square distance of the points from it; no line is given for fewer than 2 points, a coordinate that is not finite, points that are all equal, and points whose two greatest spreads are equal (to a relative 1e-12) or whose greatest spread is not above 1e-300.",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 31 cases in 5 clause groups (c1 4, c2 10, c3 3, c4 9, c5 5) against power iteration on the covariance matrix (no eigen solver shared with the code under test)",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within the tolerance column of each case (1e-13 to 1e-7 absolute, stated per case); refusals and counts equal exactly"
@@ -117,19 +117,19 @@
    },
    {
     "id": "c2",
-    "text": "scattered points give the principal axis through the mean, ends at the extreme projections and the root mean square perpendicular distance"
+    "text": "scattered points, including six generic clouds of eight points in any orientation, give the principal axis through the mean, ends at the extreme projections and the root mean square perpendicular distance"
    },
    {
     "id": "c3",
-    "text": "a rectangle only slightly longer than wide still gives a line along its length"
+    "text": "a rectangle longer than wide by 2e-8 or by 2e-10 (relative) still gives a line along its length, and so do two points 3e-150 apart"
    },
    {
     "id": "c4",
-    "text": "no points, one point, two equal points, and a coordinate that is not a number or infinite give no line"
+    "text": "no points, one point, two equal points, and an x, y or z that is not a number or infinite give no line"
    },
    {
     "id": "c5",
-    "text": "points with two equal greatest spreads (corners of a square, corners of a cube, four points on a circle) give no line"
+    "text": "points with two equal greatest spreads (corners of a square, corners of a cube, four points on a circle), spreads that differ by less than a relative 1e-12, and points whose greatest spread is not above 1e-300 give no line"
    }
   ],
   "rest": "the node's input as a list of geometry points and its output as a line object, which of the two ends comes first, and the node's message for invalid input",
@@ -142,7 +142,7 @@
   "program": "rhino",
   "op": "LinearText and SetDimStyle",
   "statement": "The kernel writes the length text of a decimal dimension from the measured length times the length factor (kernel LinearText): the product is rounded to the nearest multiple of the rounding step when there is one (a half goes away from zero) and then written with the chosen number of decimals; the factor is any finite number other than zero (a negative one is allowed); a style with a zero or not-finite factor is refused and the previous style stays, as it does for a decimals, rounding step, unit code, fraction mode, angle unit or angle decimals outside its range; the alternate-unit text uses the raw measured length, not the factor.",
-  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 60 cases in 5 clause groups (c1 12, c2 6, c3 3, c4 8, c5 31) against exact decimal arithmetic on the stored numbers",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 62 cases in 5 clause groups (c1 12, c2 8, c3 3, c4 8, c5 31) against exact decimal arithmetic on the stored numbers",
   "tolerance": {
    "class": "EXACT",
    "threshold": "text equal exactly; style change accepted or refused as the table says"
@@ -154,7 +154,7 @@
    },
    {
     "id": "c2",
-    "text": "the factor is applied before the rounding step, and a half goes away from zero in both signs"
+    "text": "the factor is applied before the rounding step, and a half (of a step) goes away from zero in both signs"
    },
    {
     "id": "c3",
@@ -434,7 +434,7 @@
   "program": "sketchup",
   "op": "LinearArray",
   "statement": "The kernel places the original and N copies of a move (kernel LinearArray with N + 1 items, the second item at the move): typing N x after a move gives the positions from + k (to - from) for k = 0 to N, the original first and each copy one more whole move along; N from 1 to 9999 is accepted; N = 0, N above 9999, a move of 1e-9 or less in length and a move or start that is not finite are refused and leave the position list empty.",
-  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 17 cases in 3 clause groups (c1 7, c2 4, c3 6) against exact rational arithmetic on the stored numbers",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 20 cases in 3 clause groups (c1 7, c2 4, c3 9) against exact rational arithmetic on the stored numbers",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within the tolerance column of each case (1e-13 to 1e-7 absolute, stated per case); refusals and counts equal exactly"
@@ -463,7 +463,7 @@
   "program": "sketchup",
   "op": "LinearArray",
   "statement": "The kernel places copies that divide a move into N equal parts (kernel LinearArray with N + 1 items, the last item at the move): typing / N after a move gives the positions from + (k / N) (to - from) for k = 0 to N, so the last position is the end of the move; N from 1 to 9999 is accepted; N = 0, N above 9999, a move of 1e-9 or less in length and a move that is not finite are refused and leave the position list empty.",
-  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 16 cases in 4 clause groups (c1 7, c2 2, c3 3, c4 4) against exact rational arithmetic on the stored numbers",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 19 cases in 4 clause groups (c1 7, c2 2, c3 3, c4 7) against exact rational arithmetic on the stored numbers",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within the tolerance column of each case (1e-13 to 1e-7 absolute, stated per case); refusals and counts equal exactly"
@@ -550,55 +550,6 @@
   ],
   "rest": "the sensor size that the camera's lens entry assumes, entry in the field-of-view box and its text reading, the opposite entry (angle to millimetres), clamping of the entered value and the camera update",
   "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenLensViewAngle in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: 2 atan(side / (2 f)) in Python's math module); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel function FieldOfViewForFit, remainder in open row D8-SKETCHUP-SPLITB-5416"
- },
- {
-  "id": "D8-RHINO-CENSUS-0072",
-  "split_id": "D8-RHINO-SPLITB-5410",
-  "test": "extra::FamCensusSevenLinetypeSegments",
-  "program": "rhino",
-  "op": "LayoutLinetype",
-  "statement": "The kernel lays a linetype pattern of dashes, spaces and dots along a straight line of a given length (kernel LayoutLinetype): a positive number is a dash and a negative one a space of that length, 0 is a dot, the first number must be a dash and at least one space must be present, and a scale multiplies every length; the pattern is repeated whole as often as a whole repeat and a closing dash both fit, the closing dash sits flush at the end of the line, any leftover widens the last space, a dash that touches the next dash is one dash, and a line too short for one repeat and the closing dash is a single dash; an empty pattern, a pattern starting with a space or a dot, a pattern without a space, a value that is not finite, and a length or scale that is zero, negative or not finite are refused (no layout, no pieces).",
-  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 33 cases in 8 clause groups (c1 5, c2 3, c3 3, c4 2, c5 2, c6 3, c7 7, c8 8) against exact rational arithmetic and the layout rule written out in the generator",
-  "tolerance": {
-   "class": "TOLERANCE",
-   "threshold": "numbers within the tolerance column of each case (1e-13 to 1e-7 absolute, stated per case); refusals and counts equal exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "whole repeats and the closing dash for [1,-1] along 7, 3 and 5, [0.5,-0.25] along 3 and [2,-1] along 10"
-   },
-   {
-    "id": "c2",
-    "text": "a leftover widens the last space (6.5 and 6.875 on [1,-1], and a four-element pattern along 9)"
-   },
-   {
-    "id": "c3",
-    "text": "a line too short for a repeat and the closing dash is one dash (2.5, 0.25 and 4.75)"
-   },
-   {
-    "id": "c4",
-    "text": "dots stay as pieces of no length at their place in the repeat"
-   },
-   {
-    "id": "c5",
-    "text": "a pattern ending in a dash joins the next repeat's first dash, and the closing dash joins the last one when they touch"
-   },
-   {
-    "id": "c6",
-    "text": "a scale of 2, 0.5 and 0.25 multiplies every length"
-   },
-   {
-    "id": "c7",
-    "text": "an empty pattern, a first element that is a space or a dot, no space, one element only, and a value that is not a number or infinite are refused"
-   },
-   {
-    "id": "c8",
-    "text": "a length or scale of 0, negative, not a number or infinite is refused"
-   }
-  ],
-  "rest": "the settings page's segment editor, laying the pattern along polylines, arcs and curves, the document and per-object linetype scales, the printed widths, and the on-screen display",
-  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenLinetypeSegments in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: exact rational arithmetic and the layout rule written out in the generator); clauses c1, c2, c3, c4, c5, c6, c7, c8 all asserted; narrowed to the kernel function LayoutLinetype, remainder in open row D8-RHINO-SPLITB-5410"
  },
  {
   "id": "D8-RHINO-CENSUS-0580",

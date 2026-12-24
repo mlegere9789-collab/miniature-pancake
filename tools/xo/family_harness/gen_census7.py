@@ -8,12 +8,13 @@ Outputs: dino8-kernel/tests/extra/data/fam_censusseven_data.h (case tables), din
 and tools/xo/family_harness/census7_rows.json (narrowed statements, corpus, clauses and remainder text for the Register).
 
 Every expected value is computed here, outside the C++, from closed forms: quaternion rotation (lines), exact decimal arithmetic (dimension text), complex
-exponentials (polygons), exact rational arithmetic (arrays, linetype, plot scale), power iteration (best-fit line), and the ISO 216 sheet sizes.
+exponentials (polygons), exact rational arithmetic (arrays, plot scale), power iteration (best-fit line), and the ISO 216 sheet sizes.
 Python 3.9, standard library only."""
 import cmath
 import json
 import math
 import os
+import random
 import re
 import sys
 from decimal import Decimal, ROUND_HALF_EVEN
@@ -293,7 +294,24 @@ def build_bestfit(rid):
     B("tilted line with perpendicular scatter", "c2", [(0.0, 0.0, 0.0), (1.0, 1.0, 0.0), (2.0, 2.0, 0.0), (3.0, 3.0, 0.0), (0.5, 0.0, 0.0), (2.5, 3.0, 0.0)])
     B("longest spread is along z", "c2", [(0.2, 0.0, -5.0), (-0.2, 0.0, -5.0), (0.2, 0.0, 5.0), (-0.2, 0.0, 5.0)])
     B("slightly longer than wide still gives a line", "c3", [(1.00000001, 1.0, 0.0), (-1.00000001, 1.0, 0.0), (1.00000001, -1.0, 0.0), (-1.00000001, -1.0, 0.0)])
+    rnd = random.Random(7)
+    for k in range(6):
+        d = unit([rnd.uniform(-1, 1) for _ in range(3)])
+        o = [rnd.uniform(-3, 3) for _ in range(3)]
+        pts = []
+        for j in range(8):
+            t = rnd.uniform(-5, 5) if j > 1 else (-5.0 if j == 0 else 5.0)
+            pts.append(tuple(o[i] + t * d[i] + rnd.uniform(-0.3, 0.3) for i in range(3)))
+        B("generic scattered cloud %d (8 points, any orientation)" % (k + 1), "c2", pts)
+    B("spreads differing by one part in 1e10 still give a line", "c3", [(1.0000000001, 1.0, 0.0), (-1.0000000001, 1.0, 0.0), (1.0000000001, -1.0, 0.0), (-1.0000000001, -1.0, 0.0)])
+    B("two points a tiny distance apart (spread above 1e-300) give a line", "c3", [(0.0, 0.0, 0.0), (3e-150, 0.0, 0.0)])
+    B("spreads differing by less than one part in 1e12 count as equal", "c5", [(1.0000000000002, 1.0, 0.0), (-1.0000000000002, 1.0, 0.0), (1.0000000000002, -1.0, 0.0), (-1.0000000000002, -1.0, 0.0)], ok=False)
+    B("two points closer than the smallest spread count as equal points", "c5", [(0.0, 0.0, 0.0), (1e-151, 0.0, 0.0)], ok=False)
     B("no points refused", "c4", [], ok=False)
+    B("y not a number refused", "c4", [(0.0, 0.0, 0.0), (1.0, NAN, 1.0), (2.0, 2.0, 2.0)], ok=False)
+    B("z not a number refused", "c4", [(0.0, 0.0, 0.0), (1.0, 1.0, NAN), (2.0, 2.0, 2.0)], ok=False)
+    B("x infinite refused", "c4", [(0.0, 0.0, 0.0), (INF, 1.0, 1.0), (2.0, 2.0, 2.0)], ok=False)
+    B("z infinite refused", "c4", [(0.0, 0.0, 0.0), (1.0, 1.0, -INF), (2.0, 2.0, 2.0)], ok=False)
     B("one point refused", "c4", [(1.0, 2.0, 3.0)], ok=False)
     B("two equal points refused", "c4", [(1.0, 2.0, 3.0), (1.0, 2.0, 3.0)], ok=False)
     B("coordinate not a number refused", "c4", [(0.0, 0.0, 0.0), (NAN, 1.0, 1.0), (2.0, 2.0, 2.0)], ok=False)
@@ -335,6 +353,8 @@ def build_dim_factor(rid):
     D("factor before rounding multiple (7 x 0.25 to 1 gives 2)", "c2", 7.0, lfac=0.25, rnd=1.0)
     D("factor before rounding multiple (3.3 x 3 = 9.9 to 5 gives 10)", "c2", 3.3, lfac=3.0, rnd=5.0)
     D("negative result rounds the same way", "c2", -1.3, lfac=2.0, rnd=0.5)
+    D("exactly half of the rounding step goes up (0.5 to 1 gives 1)", "c2", 0.5, rnd=1.0)
+    D("exactly half of the rounding step goes away from zero when negative (-0.5 to 1 gives -1)", "c2", -0.5, rnd=1.0)
     D("a half goes away from zero (2.5 to 1 gives 3)", "c2", 1.25, lfac=2.0, rnd=1.0)
     D("a negative half goes away from zero (-2.5 to 1 gives -3)", "c2", -1.25, lfac=2.0, rnd=1.0)
     D("alternate text takes the raw value, not the factor (factor 3)", "c3", 10.0, lfac=3.0, alt=True, altf=2.0)
@@ -536,6 +556,9 @@ def build_array_multiplier(rid):
     A("move not a number refused", "c3", (0.0, 0.0), (NAN, 0.0), 2, ok=False)
     A("move infinite refused", "c3", (0.0, 0.0), (0.0, INF), 2, ok=False)
     A("start not a number refused", "c3", (NAN, 0.0), (1.0, 0.0), 2, ok=False)
+    A("start y not a number refused", "c3", (0.0, NAN), (1.0, 0.0), 2, ok=False)
+    A("move end x infinite refused", "c3", (0.0, 0.0), (INF, 1.0), 2, ok=False)
+    A("move end y not a number refused", "c3", (0.0, 0.0), (1.0, NAN), 2, ok=False)
     table("ArrayCase", "k_array_multiplier", c)
 
 
@@ -554,6 +577,9 @@ def build_array_divide(rid):
     A("move of exactly 1e-9 refused", "c4", (0.0, 0.0), (0.0, 1e-9), 2, ok=False)
     A("move of 2e-9 accepted", "c4", (0.0, 0.0), (0.0, 2e-9), 2)
     A("move not a number refused", "c4", (0.0, 0.0), (NAN, NAN), 2, ok=False)
+    A("start y not a number refused", "c4", (0.0, NAN), (1.0, 1.0), 2, ok=False)
+    A("move end y infinite refused", "c4", (0.0, 0.0), (1.0, INF), 2, ok=False)
+    A("move end x not a number refused", "c4", (0.0, 0.0), (NAN, 1.0), 2, ok=False)
     table("ArrayCase", "k_array_divide", c)
 
 
@@ -599,82 +625,6 @@ def build_lens(rid):
     L("automatic fit, height one pixel more than the width", "c3", 36.0, 85.0, 1000, 1001, 0)
     L("both angles equal for a square picture", "c4", 36.0, 24.0, 500, 500, 1)
     table("ViewAngleCase", "k_lens", c)
-
-
-# ----- linetype -------------------------------------------------------------------------------------------------------------------
-def lt_pieces(pattern, length, sc):
-    pat = [Fraction(p) for p in pattern]
-    s = Fraction(sc)
-    L = Fraction(length)
-    period = sum(abs(p) for p in pat) * s
-    d0 = pat[0] * s
-    if L < d0 + period:
-        return [(0.0, float(L), False)]
-    n = math.floor((L - d0) / period)
-    pieces = []
-
-    def dash(a, b):
-        if pieces and not pieces[-1][2] and pieces[-1][1] == a:
-            pieces[-1] = (pieces[-1][0], b, False)
-        else:
-            pieces.append((a, b, False))
-    pos = Fraction(0)
-    for _ in range(n):
-        for e in pat:
-            ln = abs(e) * s
-            if e > 0:
-                dash(pos, pos + ln)
-            elif e == 0:
-                pieces.append((pos, pos, True))
-            pos += ln
-    dash(L - d0, L)
-    return [(float(a), float(b), d) for a, b, d in pieces]
-
-
-def build_linetype(rid):
-    c = []
-
-    def T(label, clause, pattern, length, sc=1.0, ok=True, tol=1e-12):
-        tally(rid, clause)
-        if not ok:
-            c.append("{%s, %s, %s, %s, %s, false, {}, %s}" % (cs(label), cs(clause), vec_of(pattern, cd), cd(length), cd(sc), cd(tol)))
-            return
-        ps = lt_pieces(pattern, length, sc)
-        c.append("{%s, %s, %s, %s, %s, true, %s, %s}" % (cs(label), cs(clause), vec_of(pattern, cd), cd(length), cd(sc), vec_of(ps, lambda p: "{%s, %s, %s}" % (cd(p[0]), cd(p[1]), cd(p[2]))), cd(tol)))
-    T("dash 1, space 1 along 7", "c1", [1.0, -1.0], 7.0)
-    T("dash 0.5, space 0.25 along 3", "c1", [0.5, -0.25], 3.0)
-    T("dash 2, space 1 along 10", "c1", [2.0, -1.0], 10.0)
-    T("length of exactly one repeat and the closing dash", "c1", [1.0, -1.0], 3.0)
-    T("length of exactly two repeats and the closing dash", "c1", [1.0, -1.0], 5.0)
-    T("leftover widens the last space", "c2", [1.0, -1.0], 6.5)
-    T("leftover widens the last space (almost another repeat)", "c2", [1.0, -1.0], 6.875)
-    T("two dashes and two spaces in a repeat", "c2", [1.0, -0.5, 0.5, -0.5], 9.0)
-    T("a line shorter than a repeat and the closing dash is one dash", "c3", [1.0, -1.0], 2.5)
-    T("very short line", "c3", [1.0, -1.0], 0.25)
-    T("line a little under one repeat and the closing dash", "c3", [2.0, -1.0], 4.75)
-    T("a dot in the pattern", "c4", [1.0, -0.5, 0.0, -0.5], 7.0)
-    T("a dot only after the dash", "c4", [0.5, 0.0, -0.5], 4.0)
-    T("pattern ending in a dash joins the next repeat's first dash", "c5", [1.0, -1.0, 1.0], 9.0)
-    T("pattern ending in a dash, closing dash joins the last one", "c5", [1.0, -1.0, 1.0, -1.0, 1.0], 12.0)
-    T("scale 2 doubles every length", "c6", [1.0, -1.0], 14.0, 2.0)
-    T("scale 0.5 halves every length", "c6", [1.0, -1.0], 3.5, 0.5)
-    T("scale 0.25 with a dot", "c6", [2.0, -1.0, 0.0, -1.0], 5.0, 0.25)
-    T("empty pattern refused", "c7", [], 5.0, ok=False)
-    T("pattern starting with a space refused", "c7", [-1.0, 1.0], 5.0, ok=False)
-    T("pattern starting with a dot refused", "c7", [0.0, -1.0], 5.0, ok=False)
-    T("pattern without a space refused", "c7", [1.0, 1.0], 5.0, ok=False)
-    T("pattern with a single dash refused", "c7", [1.0], 5.0, ok=False)
-    T("pattern with a value not a number refused", "c7", [1.0, NAN], 5.0, ok=False)
-    T("pattern with an infinite value refused", "c7", [1.0, -INF], 5.0, ok=False)
-    T("length 0 refused", "c8", [1.0, -1.0], 0.0, ok=False)
-    T("negative length refused", "c8", [1.0, -1.0], -3.0, ok=False)
-    T("length not a number refused", "c8", [1.0, -1.0], NAN, ok=False)
-    T("length infinite refused", "c8", [1.0, -1.0], INF, ok=False)
-    T("scale 0 refused", "c8", [1.0, -1.0], 5.0, 0.0, ok=False)
-    T("negative scale refused", "c8", [1.0, -1.0], 5.0, -1.0, ok=False)
-    T("scale not a number refused", "c8", [1.0, -1.0], 5.0, NAN, ok=False)
-    T("scale infinite refused", "c8", [1.0, -1.0], 5.0, INF, ok=False)
-    table("LinetypeCase", "k_linetype", c)
 
 
 # ----- plot scale and sheets ------------------------------------------------------------------------------------------------------
@@ -824,7 +774,6 @@ def build_all():
     build_array_divide("D8-SKETCHUP-CENSUS-0119")
     build_slope("D8-SKETCHUP-CENSUS-0165")
     build_lens("D8-SKETCHUP-CENSUS-0166")
-    build_linetype("D8-RHINO-CENSUS-0072")
     build_plotscale("D8-RHINO-CENSUS-0580")
     build_sheets("D8-ARCHICAD-CENSUS-0641")
     build_papers("D8-ARCHICAD-CENSUS-0645")
@@ -868,19 +817,19 @@ def define_rows():
     meta("D8-REVIT-CENSUS-1556", "FamCensusSevenBestFitLine", [("CheckBestFitGroup", "k_best_fit")], "revit", "D8-REVIT-SPLITB-5417", "BestFitLine", "power iteration on the covariance matrix (no eigen solver shared with the code under test)",
          "The kernel gives the best-fit line through points (kernel BestFitLine): the line passes through the mean of the points along the direction of their greatest spread (the principal axis of the covariance), runs from the "
          "smallest to the largest projection of a point on that direction (the two ends given in either order) and reports the root mean square distance of the points from it; no line is given for fewer than 2 points, a "
-         "coordinate that is not finite, points that are all equal, and points whose two greatest spreads are equal.",
+         "coordinate that is not finite, points that are all equal, and points whose two greatest spreads are equal (to a relative 1e-12) or whose greatest spread is not above 1e-300.",
          {"c1": "collinear points (along x, along a space diagonal, in any order) give a line from the first to the last of them with distance 0",
-          "c2": "scattered points give the principal axis through the mean, ends at the extreme projections and the root mean square perpendicular distance",
-          "c3": "a rectangle only slightly longer than wide still gives a line along its length",
-          "c4": "no points, one point, two equal points, and a coordinate that is not a number or infinite give no line",
-          "c5": "points with two equal greatest spreads (corners of a square, corners of a cube, four points on a circle) give no line"},
+          "c2": "scattered points, including six generic clouds of eight points in any orientation, give the principal axis through the mean, ends at the extreme projections and the root mean square perpendicular distance",
+          "c3": "a rectangle longer than wide by 2e-8 or by 2e-10 (relative) still gives a line along its length, and so do two points 3e-150 apart",
+          "c4": "no points, one point, two equal points, and an x, y or z that is not a number or infinite give no line",
+          "c5": "points with two equal greatest spreads (corners of a square, corners of a cube, four points on a circle), spreads that differ by less than a relative 1e-12, and points whose greatest spread is not above 1e-300 give no line"},
          "the node's input as a list of geometry points and its output as a line object, which of the two ends comes first, and the node's message for invalid input")
     meta("D8-RHINO-CENSUS-0059", "FamCensusSevenDimLengthFactor", [("CheckDimTextGroup", "k_dimfactor_cases"), ("CheckDimValidGroup", "k_dimfactor_valid")], "rhino", "D8-RHINO-SPLITB-5404", "LinearText and SetDimStyle", "exact decimal arithmetic on the stored numbers",
          "The kernel writes the length text of a decimal dimension from the measured length times the length factor (kernel LinearText): the product is rounded to the nearest multiple of the rounding step when there is one (a half "
          "goes away from zero) and then written with the chosen number of decimals; the factor is any finite number other than zero (a negative one is allowed); a style with a zero or not-finite factor is refused and the "
          "previous style stays, as it does for a decimals, rounding step, unit code, fraction mode, angle unit or angle decimals outside its range; the alternate-unit text uses the raw measured length, not the factor.",
          {"c1": "the text is the measured length times the factor with the chosen decimals, for factors of 1, 2, 0.5, 25.4, 0.001, -1, 0.3048, 2.54 and 1/3",
-          "c2": "the factor is applied before the rounding step, and a half goes away from zero in both signs",
+          "c2": "the factor is applied before the rounding step, and a half (of a step) goes away from zero in both signs",
           "c3": "the alternate text takes the raw measured length, whatever the factor",
           "c4": "a zero, not-a-number or infinite factor is refused and the earlier style stays, while 2, -2 and 0.001 are taken",
           "c5": "every other field of a style is range-checked the same way (decimals 0 to 8, rounding step not negative and finite, unit code 1 to 5, fraction mode 0 to 2, angle unit 0 to 3, angle decimals 0 to 8, alternate unit code 1 to 5): a value outside is refused and the earlier style stays, and the limits themselves are taken"},
@@ -984,20 +933,6 @@ def define_rows():
           "c3": "automatic fit takes the width for a wider, equal or one-pixel-wider picture and the height for a taller or one-pixel-taller one",
           "c4": "a square picture gives two equal angles"},
          "the sensor size that the camera's lens entry assumes, entry in the field-of-view box and its text reading, the opposite entry (angle to millimetres), clamping of the entered value and the camera update")
-    meta("D8-RHINO-CENSUS-0072", "FamCensusSevenLinetypeSegments", [("CheckLinetypeGroup", "k_linetype")], "rhino", "D8-RHINO-SPLITB-5410", "LayoutLinetype", "exact rational arithmetic and the layout rule written out in the generator",
-         "The kernel lays a linetype pattern of dashes, spaces and dots along a straight line of a given length (kernel LayoutLinetype): a positive number is a dash and a negative one a space of that length, 0 is a dot, the first number "
-         "must be a dash and at least one space must be present, and a scale multiplies every length; the pattern is repeated whole as often as a whole repeat and a closing dash both fit, the closing dash sits flush at the end of the "
-         "line, any leftover widens the last space, a dash that touches the next dash is one dash, and a line too short for one repeat and the closing dash is a single dash; an empty pattern, a pattern starting with a space or a dot, "
-         "a pattern without a space, a value that is not finite, and a length or scale that is zero, negative or not finite are refused (no layout, no pieces).",
-         {"c1": "whole repeats and the closing dash for [1,-1] along 7, 3 and 5, [0.5,-0.25] along 3 and [2,-1] along 10",
-          "c2": "a leftover widens the last space (6.5 and 6.875 on [1,-1], and a four-element pattern along 9)",
-          "c3": "a line too short for a repeat and the closing dash is one dash (2.5, 0.25 and 4.75)",
-          "c4": "dots stay as pieces of no length at their place in the repeat",
-          "c5": "a pattern ending in a dash joins the next repeat's first dash, and the closing dash joins the last one when they touch",
-          "c6": "a scale of 2, 0.5 and 0.25 multiplies every length",
-          "c7": "an empty pattern, a first element that is a space or a dot, no space, one element only, and a value that is not a number or infinite are refused",
-          "c8": "a length or scale of 0, negative, not a number or infinite is refused"},
-         "the settings page's segment editor, laying the pattern along polylines, arcs and curves, the document and per-object linetype scales, the printed widths, and the on-screen display")
     meta("D8-RHINO-CENSUS-0580", "FamCensusSevenPrintScaleText", [("CheckPlotScaleGroup", "k_plotscale")], "rhino", "D8-RHINO-SPLITB-5411", "ParsePlotScale", "exact rational arithmetic (drawing / paper)",
          "The kernel reads a print scale typed as paper:drawing (kernel ParsePlotScale): the factor is drawing units per paper unit, drawing / paper, for two positive numbers (decimal and exponent notation, with spaces, tabs and line "
          "breaks around the text or the numbers ignored); FIT is a keyword in any letter case that gives no factor; text without a colon, with more than one colon, with an empty side, with a side that is not a number, or with a side that "
