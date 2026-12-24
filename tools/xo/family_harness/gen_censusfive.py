@@ -524,7 +524,7 @@ def build():
         rows.append({"id": rid, "test": "extra::" + test, "statement": stmt, "clauses": cl,
                      "corpus": "dino8-kernel/tests/extra/data/fam_censusfive_data.h %s (%d cases from the generator's own Python oracle)" % (var, len(pool)),
                      "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
-                     "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the 'Does Not Begin With' and 'Does Not End With' operators were added to the kernel for this row.",
+                     "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the operators for 'Does Not Begin With' and 'Does Not End With' were added to the kernel in this batch.",
                      "remainder_kind": "filter"})
 
     # ---- phase
