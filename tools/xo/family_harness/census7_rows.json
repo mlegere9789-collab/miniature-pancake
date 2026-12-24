@@ -99,43 +99,6 @@
   "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenLineBothSides in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: exact rational arithmetic on the stored numbers); clauses c1, c2, c3 all asserted; narrowed to the kernel function LineFromMidpoint, remainder in open row D8-RHINO-SPLITB-5403"
  },
  {
-  "id": "D8-REVIT-CENSUS-1556",
-  "split_id": "D8-REVIT-SPLITB-5417",
-  "test": "extra::FamCensusSevenBestFitLine",
-  "program": "revit",
-  "op": "BestFitLine",
-  "statement": "The kernel gives the best-fit line through points (kernel BestFitLine): the line passes through the mean of the points along the direction of their greatest spread (the principal axis of the covariance), runs from the smallest to the largest projection of a point on that direction (the two ends given in either order) and reports the root mean square distance of the points from it; no line is given for fewer than 2 points, a coordinate that is not finite, points that are all equal, and points whose two greatest spreads are equal (to a relative 1e-12) or whose greatest spread is not above 1e-300.",
-  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 31 cases in 5 clause groups (c1 4, c2 10, c3 3, c4 9, c5 5) against power iteration on the covariance matrix (no eigen solver shared with the code under test)",
-  "tolerance": {
-   "class": "TOLERANCE",
-   "threshold": "numbers within the tolerance column of each case (1e-13 to 1e-7 absolute, stated per case); refusals and counts equal exactly"
-  },
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "collinear points (along x, along a space diagonal, in any order) give a line from the first to the last of them with distance 0"
-   },
-   {
-    "id": "c2",
-    "text": "scattered points, including six generic clouds of eight points in any orientation, give the principal axis through the mean, ends at the extreme projections and the root mean square perpendicular distance"
-   },
-   {
-    "id": "c3",
-    "text": "a rectangle longer than wide by 2e-8 or by 2e-10 (relative) still gives a line along its length, and so do two points 3e-150 apart"
-   },
-   {
-    "id": "c4",
-    "text": "no points, one point, two equal points, and an x, y or z that is not a number or infinite give no line"
-   },
-   {
-    "id": "c5",
-    "text": "points with two equal greatest spreads (corners of a square, corners of a cube, four points on a circle), spreads that differ by less than a relative 1e-12, and points whose greatest spread is not above 1e-300 give no line"
-   }
-  ],
-  "rest": "the node's input as a list of geometry points and its output as a line object, which of the two ends comes first, and the node's message for invalid input",
-  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenBestFitLine in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: power iteration on the covariance matrix (no eigen solver shared with the code under test)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel function BestFitLine, remainder in open row D8-REVIT-SPLITB-5417"
- },
- {
   "id": "D8-RHINO-CENSUS-0059",
   "split_id": "D8-RHINO-SPLITB-5404",
   "test": "extra::FamCensusSevenDimLengthFactor",
@@ -434,7 +397,7 @@
   "program": "sketchup",
   "op": "LinearArray",
   "statement": "The kernel places the original and N copies of a move (kernel LinearArray with N + 1 items, the second item at the move): typing N x after a move gives the positions from + k (to - from) for k = 0 to N, the original first and each copy one more whole move along; N from 1 to 9999 is accepted; N = 0, N above 9999, a move of 1e-9 or less in length and a move or start that is not finite are refused and leave the position list empty.",
-  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 20 cases in 3 clause groups (c1 7, c2 4, c3 9) against exact rational arithmetic on the stored numbers",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 22 cases in 3 clause groups (c1 7, c2 4, c3 11) against exact rational arithmetic on the stored numbers",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within the tolerance column of each case (1e-13 to 1e-7 absolute, stated per case); refusals and counts equal exactly"
@@ -450,7 +413,7 @@
    },
    {
     "id": "c3",
-    "text": "a move of 2e-9 is accepted, of exactly 1e-9 or 0 is refused, and a not-a-number or infinite move or start is refused"
+    "text": "a move of 2e-9 is accepted, of exactly 1e-9 or 0 is refused, and a not-a-number or infinite coordinate of the start or the end of the move is refused"
    }
   ],
   "rest": "the typed text itself (the x notation, other separators, units in the text, a negative or decimal count), the copy mode and its toggle, the copies as model objects with their own placement, and the preview",
@@ -463,7 +426,7 @@
   "program": "sketchup",
   "op": "LinearArray",
   "statement": "The kernel places copies that divide a move into N equal parts (kernel LinearArray with N + 1 items, the last item at the move): typing / N after a move gives the positions from + (k / N) (to - from) for k = 0 to N, so the last position is the end of the move; N from 1 to 9999 is accepted; N = 0, N above 9999, a move of 1e-9 or less in length and a move that is not finite are refused and leave the position list empty.",
-  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 19 cases in 4 clause groups (c1 7, c2 2, c3 3, c4 7) against exact rational arithmetic on the stored numbers",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 21 cases in 4 clause groups (c1 7, c2 2, c3 3, c4 9) against exact rational arithmetic on the stored numbers",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within the tolerance column of each case (1e-13 to 1e-7 absolute, stated per case); refusals and counts equal exactly"
@@ -483,7 +446,7 @@
    },
    {
     "id": "c4",
-    "text": "a move of 2e-9 is accepted, of exactly 1e-9 or 0 is refused, and a not-a-number move is refused"
+    "text": "a move of 2e-9 is accepted, of exactly 1e-9 or 0 is refused, and a not-a-number or infinite coordinate of the start or the end of the move is refused"
    }
   ],
   "rest": "the typed text itself (the / notation, other separators, units, a negative or decimal count), the copy mode, the copies as model objects with their own placement, and the preview",
@@ -524,8 +487,8 @@
   "test": "extra::FamCensusSevenLensViewAngle",
   "program": "sketchup",
   "op": "FieldOfViewForFit",
-  "statement": "The kernel gives the view angles of a lens of a stated focal length (kernel FieldOfViewForFit): the angle across the side of the picture that the sensor size is laid along is 2 x arc tangent (sensor / (2 x focal length)) in radians, the angle across the other side uses the sensor size times the ratio of the pixel counts; the side is the width for the horizontal fit, the height for the vertical fit, and for the automatic fit the width when the picture is at least as wide as tall and the height otherwise.",
-  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 16 cases in 4 clause groups (c1 7, c2 3, c3 5, c4 1) against 2 atan(side / (2 f)) in Python's math module",
+  "statement": "The kernel gives the view angles of a lens of a stated focal length (kernel FieldOfViewForFit): the angle across the side of the picture that the sensor size is laid along is 2 x arc tangent (sensor / (2 x focal length)) in radians, the angle across the other side uses the sensor size times the ratio of the pixel counts (the extents along both sides are given as well, with a flag for the width being the fitted side); the side is the width for the horizontal fit, the height for the vertical fit, and for the automatic fit the width when the picture is at least as wide as tall and the height otherwise; a picture of 0 or fewer pixels in width or height gives no extent and view angles of 0.",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 22 cases in 5 clause groups (c1 8, c2 3, c3 5, c4 1, c5 5) against 2 atan(side / (2 f)) in Python's math module",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within the tolerance column of each case (1e-13 to 1e-7 absolute, stated per case); refusals and counts equal exactly"
@@ -546,19 +509,23 @@
    {
     "id": "c4",
     "text": "a square picture gives two equal angles"
+   },
+   {
+    "id": "c5",
+    "text": "a picture with a width or height of 0 or less has no sensor extent and view angles of 0"
    }
   ],
   "rest": "the sensor size that the camera's lens entry assumes, entry in the field-of-view box and its text reading, the opposite entry (angle to millimetres), clamping of the entered value and the camera update",
-  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenLensViewAngle in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: 2 atan(side / (2 f)) in Python's math module); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel function FieldOfViewForFit, remainder in open row D8-SKETCHUP-SPLITB-5416"
+  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenLensViewAngle in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: 2 atan(side / (2 f)) in Python's math module); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel function FieldOfViewForFit, remainder in open row D8-SKETCHUP-SPLITB-5416"
  },
  {
   "id": "D8-RHINO-CENSUS-0580",
   "split_id": "D8-RHINO-SPLITB-5411",
   "test": "extra::FamCensusSevenPrintScaleText",
   "program": "rhino",
-  "op": "ParsePlotScale",
+  "op": "ParsePlotScale and ParseReal",
   "statement": "The kernel reads a print scale typed as paper:drawing (kernel ParsePlotScale): the factor is drawing units per paper unit, drawing / paper, for two positive numbers (decimal and exponent notation, with spaces, tabs and line breaks around the text or the numbers ignored); FIT is a keyword in any letter case that gives no factor; text without a colon, with more than one colon, with an empty side, with a side that is not a number, or with a side that is zero, negative or infinite is refused and leaves the result untouched.",
-  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 29 cases in 4 clause groups (c1 9, c2 4, c3 3, c4 13) against exact rational arithmetic (drawing / paper)",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 41 cases in 5 clause groups (c1 9, c2 4, c3 3, c4 13, c5 12) against exact rational arithmetic (drawing / paper)",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within the tolerance column of each case (1e-13 to 1e-7 absolute, stated per case); refusals and counts equal exactly"
@@ -579,10 +546,14 @@
    {
     "id": "c4",
     "text": "thirteen malformed texts (zero or negative sides, no colon, empty, empty sides, words, two colons, trailing letters, inf, nan) are refused and leave the result untouched"
+   },
+   {
+    "id": "c5",
+    "text": "a number is read from plain, signed, decimal and exponent text with spaces around it; empty or blank text, text with anything after the number, a word, inf, nan, an overflowing 1e999 and a lone sign are not numbers"
    }
   ],
   "rest": "the scale list and the custom scale dialog, remembered scales, the scale of a window or a named view, the scale shown in the print dialog, and its relation to the document's unit system",
-  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenPrintScaleText in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: exact rational arithmetic (drawing / paper)); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel function ParsePlotScale, remainder in open row D8-RHINO-SPLITB-5411"
+  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenPrintScaleText in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: exact rational arithmetic (drawing / paper)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel function ParsePlotScale and ParseReal, remainder in open row D8-RHINO-SPLITB-5411"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0641",

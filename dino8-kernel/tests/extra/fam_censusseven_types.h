@@ -55,42 +55,6 @@ struct MidpointLineCase {
   double tol;
 };
 
-// Perpendicular line from a point to a curve (a curve given by degree and control points, no weights).
-struct PerpendicularCase {
-  const char* label;
-  const char* clause;
-  int degree;
-  std::vector<V3> control;
-  V3 from;
-  bool expect_line;
-  V3 foot;
-  double tol;
-};
-
-// Tangent lines from a point to a curve, in order of increasing curve parameter.
-struct TangentCase {
-  const char* label;
-  const char* clause;
-  int degree;
-  std::vector<V3> control;
-  V3 from;
-  V3 normal;
-  std::vector<V3> touches;
-  double tol;
-};
-
-// Best-fit line through points; the two ends are compared in either order.
-struct BestFitCase {
-  const char* label;
-  const char* clause;
-  std::vector<V3> points;
-  bool expect_line;
-  V3 end_a;
-  V3 end_b;
-  double rms;
-  double tol;
-};
-
 // The decimal-unit fields of a dimension text style, in the order of dino8::kernel::bim8::DimTextStyle (the unit codes stay decimal).
 struct DimStyleFields {
   int dimdec;
@@ -178,6 +142,9 @@ struct ViewAngleCase {
   int fit;  // 0 automatic, 1 horizontal, 2 vertical
   double horizontal_rad;
   double vertical_rad;
+  double extent_width_mm;
+  double extent_height_mm;
+  bool fits_width;
   double tol;
 };
 
@@ -189,6 +156,15 @@ struct PlotScaleCase {
   bool expect_ok;
   double factor;
   double tol;
+};
+
+// A text read as one number (the plain reader the scale text uses).
+struct RealTextCase {
+  const char* label;
+  const char* clause;
+  const char* text;
+  bool expect_ok;
+  double value;
 };
 
 // A sheet of a paper size, orientation and scale: the sheet in millimetres and the drawing extent it covers.

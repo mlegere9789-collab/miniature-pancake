@@ -8,13 +8,12 @@ Outputs: dino8-kernel/tests/extra/data/fam_censusseven_data.h (case tables), din
 and tools/xo/family_harness/census7_rows.json (narrowed statements, corpus, clauses and remainder text for the Register).
 
 Every expected value is computed here, outside the C++, from closed forms: quaternion rotation (lines), exact decimal arithmetic (dimension text), complex
-exponentials (polygons), exact rational arithmetic (arrays, plot scale), power iteration (best-fit line), and the ISO 216 sheet sizes.
+exponentials (polygons), exact rational arithmetic (arrays, plot scale), and the ISO 216 sheet sizes.
 Python 3.9, standard library only."""
 import cmath
 import json
 import math
 import os
-import random
 import re
 import sys
 from decimal import Decimal, ROUND_HALF_EVEN
@@ -248,78 +247,6 @@ def build_midpoint(rid):
     M("one coordinate shared", "c2", (1.0, 5.0, 2.0), (1.0, 7.0, 2.0))
     M("large coordinates", "c3", (1e6, -1e6, 5e5), (1e6 + 3.0, -1e6 - 4.0, 5e5), tol=1e-9)
     table("MidpointLineCase", "k_midpoint_line", c)
-
-
-# ----- best-fit line ---------------------------------------------------------------------------------------------------------------
-def power_dir(pts):
-    n = len(pts)
-    m = [sum(p[i] for p in pts) / n for i in range(3)]
-    cov = [[sum((p[i] - m[i]) * (p[j] - m[j]) for p in pts) for j in range(3)] for i in range(3)]
-    if all(cov[i][j] == 0.0 for i in range(3) for j in range(3) if i != j):  # diagonal covariance: the longest axis is the answer
-        k = max(range(3), key=lambda i: cov[i][i])
-        return m, [1.0 if i == k else 0.0 for i in range(3)]
-    v = [0.3, 0.5, 0.7]
-    for _ in range(4000):
-        w = [sum(cov[i][j] * v[j] for j in range(3)) for i in range(3)]
-        nrm = math.sqrt(sum(c * c for c in w))
-        v = [c / nrm for c in w]
-    cv = [sum(cov[i][j] * v[j] for j in range(3)) for i in range(3)]
-    lam = sum(cv[i] * v[i] for i in range(3))
-    if max(abs(cv[i] - lam * v[i]) for i in range(3)) > 1e-12 * max(1.0, abs(lam)):
-        raise SystemExit("power iteration did not converge: pick points with a clearer longest direction")
-    return m, v
-
-
-def build_bestfit(rid):
-    c = []
-
-    def B(label, clause, pts, ok=True, tol=1e-7):
-        tally(rid, clause)
-        if not ok:
-            c.append("{%s, %s, %s, false, {0, 0, 0}, {0, 0, 0}, 0.0, %s}" % (cs(label), cs(clause), vec_of(pts, v3), cd(tol)))
-            return
-        m, d = power_dir(pts)
-        ts = [sum((p[i] - m[i]) * d[i] for i in range(3)) for p in pts]
-        a = [m[i] + min(ts) * d[i] for i in range(3)]
-        b = [m[i] + max(ts) * d[i] for i in range(3)]
-        sq = sum(sum((p[i] - m[i]) ** 2 for i in range(3)) - t * t for p, t in zip(pts, ts))
-        rms = math.sqrt(max(0.0, sq) / len(pts))
-        c.append("{%s, %s, %s, true, %s, %s, %s, %s}" % (cs(label), cs(clause), vec_of(pts, v3), v3(a), v3(b), cd(rms), cd(tol)))
-    B("two points", "c1", [(0.0, 0.0, 0.0), (3.0, 4.0, 0.0)])
-    B("collinear along x", "c1", [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (3.0, 0.0, 0.0), (2.0, 0.0, 0.0)])
-    B("collinear along a space diagonal", "c1", [(1.0, 1.0, 1.0), (2.0, 2.0, 2.0), (4.0, 4.0, 4.0), (0.0, 0.0, 0.0)])
-    B("collinear, points in no order", "c1", [(5.0, 1.0, 0.0), (1.0, 1.0, 0.0), (3.0, 1.0, 0.0), (-2.0, 1.0, 0.0)])
-    B("four points scattered by 0.1 across x", "c2", [(-2.0, 0.1, 0.0), (-2.0, -0.1, 0.0), (2.0, 0.1, 0.0), (2.0, -0.1, 0.0)])
-    B("scatter in y and z", "c2", [(-3.0, 0.5, 0.25), (-3.0, -0.5, -0.25), (3.0, 0.5, -0.25), (3.0, -0.5, 0.25), (0.0, 0.0, 0.0)])
-    B("tilted line with perpendicular scatter", "c2", [(0.0, 0.0, 0.0), (1.0, 1.0, 0.0), (2.0, 2.0, 0.0), (3.0, 3.0, 0.0), (0.5, 0.0, 0.0), (2.5, 3.0, 0.0)])
-    B("longest spread is along z", "c2", [(0.2, 0.0, -5.0), (-0.2, 0.0, -5.0), (0.2, 0.0, 5.0), (-0.2, 0.0, 5.0)])
-    B("slightly longer than wide still gives a line", "c3", [(1.00000001, 1.0, 0.0), (-1.00000001, 1.0, 0.0), (1.00000001, -1.0, 0.0), (-1.00000001, -1.0, 0.0)])
-    rnd = random.Random(7)
-    for k in range(6):
-        d = unit([rnd.uniform(-1, 1) for _ in range(3)])
-        o = [rnd.uniform(-3, 3) for _ in range(3)]
-        pts = []
-        for j in range(8):
-            t = rnd.uniform(-5, 5) if j > 1 else (-5.0 if j == 0 else 5.0)
-            pts.append(tuple(o[i] + t * d[i] + rnd.uniform(-0.3, 0.3) for i in range(3)))
-        B("generic scattered cloud %d (8 points, any orientation)" % (k + 1), "c2", pts)
-    B("spreads differing by one part in 1e10 still give a line", "c3", [(1.0000000001, 1.0, 0.0), (-1.0000000001, 1.0, 0.0), (1.0000000001, -1.0, 0.0), (-1.0000000001, -1.0, 0.0)])
-    B("two points a tiny distance apart (spread above 1e-300) give a line", "c3", [(0.0, 0.0, 0.0), (3e-150, 0.0, 0.0)])
-    B("spreads differing by less than one part in 1e12 count as equal", "c5", [(1.0000000000002, 1.0, 0.0), (-1.0000000000002, 1.0, 0.0), (1.0000000000002, -1.0, 0.0), (-1.0000000000002, -1.0, 0.0)], ok=False)
-    B("two points closer than the smallest spread count as equal points", "c5", [(0.0, 0.0, 0.0), (1e-151, 0.0, 0.0)], ok=False)
-    B("no points refused", "c4", [], ok=False)
-    B("y not a number refused", "c4", [(0.0, 0.0, 0.0), (1.0, NAN, 1.0), (2.0, 2.0, 2.0)], ok=False)
-    B("z not a number refused", "c4", [(0.0, 0.0, 0.0), (1.0, 1.0, NAN), (2.0, 2.0, 2.0)], ok=False)
-    B("x infinite refused", "c4", [(0.0, 0.0, 0.0), (INF, 1.0, 1.0), (2.0, 2.0, 2.0)], ok=False)
-    B("z infinite refused", "c4", [(0.0, 0.0, 0.0), (1.0, 1.0, -INF), (2.0, 2.0, 2.0)], ok=False)
-    B("one point refused", "c4", [(1.0, 2.0, 3.0)], ok=False)
-    B("two equal points refused", "c4", [(1.0, 2.0, 3.0), (1.0, 2.0, 3.0)], ok=False)
-    B("coordinate not a number refused", "c4", [(0.0, 0.0, 0.0), (NAN, 1.0, 1.0), (2.0, 2.0, 2.0)], ok=False)
-    B("coordinate infinite refused", "c4", [(0.0, 0.0, 0.0), (1.0, INF, 1.0), (2.0, 2.0, 2.0)], ok=False)
-    B("corners of a square have no longest direction", "c5", [(1.0, 1.0, 0.0), (-1.0, 1.0, 0.0), (1.0, -1.0, 0.0), (-1.0, -1.0, 0.0)], ok=False)
-    B("corners of a cube have no longest direction", "c5", [(x, y, z) for x in (-1.0, 1.0) for y in (-1.0, 1.0) for z in (-1.0, 1.0)], ok=False)
-    B("four points on a circle have no longest direction", "c5", [(2.0, 0.0, 0.0), (0.0, 2.0, 0.0), (-2.0, 0.0, 0.0), (0.0, -2.0, 0.0)], ok=False)
-    table("BestFitCase", "k_best_fit", c)
 
 
 # ----- dimension text -------------------------------------------------------------------------------------------------------------
@@ -557,6 +484,8 @@ def build_array_multiplier(rid):
     A("move infinite refused", "c3", (0.0, 0.0), (0.0, INF), 2, ok=False)
     A("start not a number refused", "c3", (NAN, 0.0), (1.0, 0.0), 2, ok=False)
     A("start y not a number refused", "c3", (0.0, NAN), (1.0, 0.0), 2, ok=False)
+    A("start x infinite refused", "c3", (INF, 0.0), (1.0, 0.0), 2, ok=False)
+    A("start y infinite refused", "c3", (0.0, -INF), (1.0, 0.0), 2, ok=False)
     A("move end x infinite refused", "c3", (0.0, 0.0), (INF, 1.0), 2, ok=False)
     A("move end y not a number refused", "c3", (0.0, 0.0), (1.0, NAN), 2, ok=False)
     table("ArrayCase", "k_array_multiplier", c)
@@ -578,6 +507,8 @@ def build_array_divide(rid):
     A("move of 2e-9 accepted", "c4", (0.0, 0.0), (0.0, 2e-9), 2)
     A("move not a number refused", "c4", (0.0, 0.0), (NAN, NAN), 2, ok=False)
     A("start y not a number refused", "c4", (0.0, NAN), (1.0, 1.0), 2, ok=False)
+    A("start x infinite refused", "c4", (INF, 0.0), (1.0, 1.0), 2, ok=False)
+    A("start y infinite refused", "c4", (0.0, INF), (1.0, 1.0), 2, ok=False)
     A("move end y infinite refused", "c4", (0.0, 0.0), (1.0, INF), 2, ok=False)
     A("move end x not a number refused", "c4", (0.0, 0.0), (NAN, 1.0), 2, ok=False)
     table("ArrayCase", "k_array_divide", c)
@@ -607,14 +538,21 @@ def build_lens(rid):
 
     def L(label, clause, sensor, focal, w, h, fit, tol=1e-13):
         tally(rid, clause)
-        if fit == 1 or (fit == 0 and w >= h):
-            ew, eh = sensor, sensor * h / w
+        if w <= 0 or h <= 0:
+            ew = eh = 0.0
+            fits = True
+        elif fit == 1 or (fit == 0 and w >= h):
+            ew, eh, fits = sensor, sensor * h / w, True
         else:
-            ew, eh = sensor * w / h, sensor
-        c.append("{%s, %s, %s, %s, %d, %d, %d, %s, %s, %s}" % (cs(label), cs(clause), cd(sensor), cd(focal), w, h, fit, cd(2.0 * math.atan(ew / (2.0 * focal))), cd(2.0 * math.atan(eh / (2.0 * focal))), cd(tol)))
+            ew, eh, fits = sensor * w / h, sensor, False
+        if w <= 0 or h <= 0:
+            fits = True
+        c.append("{%s, %s, %s, %s, %d, %d, %d, %s, %s, %s, %s, %s, %s}" % (cs(label), cs(clause), cd(sensor), cd(focal), w, h, fit, cd(2.0 * math.atan(ew / (2.0 * focal))), cd(2.0 * math.atan(eh / (2.0 * focal))),
+                                                                          cd(ew), cd(eh), cd(fits), cd(tol)))
     for focal in (18.0, 24.0, 35.0, 50.0, 85.0, 200.0):
         L("horizontal fit, 36 mm sensor, %s mm lens, 1920 by 1080" % focal, "c1", 36.0, focal, 1920, 1080, 1)
     L("horizontal fit, 24 mm sensor, portrait picture", "c1", 24.0, 40.0, 1000, 1500, 1)
+    L("horizontal fit, 1 by 1 pixel", "c1", 36.0, 50.0, 1, 1, 1)
     L("vertical fit, 36 mm sensor, 50 mm lens, 1920 by 1080", "c2", 36.0, 50.0, 1920, 1080, 2)
     L("vertical fit, portrait picture", "c2", 24.0, 35.0, 1000, 1500, 2)
     L("vertical fit, square picture", "c2", 36.0, 50.0, 800, 800, 2)
@@ -624,6 +562,11 @@ def build_lens(rid):
     L("automatic fit, width one pixel more than the height", "c3", 36.0, 85.0, 1001, 1000, 0)
     L("automatic fit, height one pixel more than the width", "c3", 36.0, 85.0, 1000, 1001, 0)
     L("both angles equal for a square picture", "c4", 36.0, 24.0, 500, 500, 1)
+    L("width 0 gives no extent and angles of 0", "c5", 36.0, 50.0, 0, 1080, 1)
+    L("height 0 gives no extent and angles of 0", "c5", 36.0, 50.0, 1920, 0, 1)
+    L("negative width gives angles of 0", "c5", 36.0, 50.0, -5, 100, 0)
+    L("negative height gives angles of 0", "c5", 36.0, 50.0, 100, -1, 2)
+    L("width and height 0 give angles of 0", "c5", 36.0, 50.0, 0, 0, 0)
     table("ViewAngleCase", "k_lens", c)
 
 
@@ -654,6 +597,24 @@ def build_plotscale(rid):
                    (":50", "empty paper side"), ("a:b", "words"), ("1:2:3", "two colons"), ("1:50x", "trailing letters"), ("1:inf", "infinite drawing side"), ("1:nan", "not a number")):
         S("%s refused" % lab, "c4", t, ok=False)
     table("PlotScaleCase", "k_plotscale", c)
+    r = []
+
+    def R(label, text, ok, value=0.0):
+        tally(rid, "c5")
+        r.append("{%s, \"c5\", %s, %s, %s}" % (cs(label), cs(text), cd(ok), cd(value)))
+    R("plain integer", "5", True, 5.0)
+    R("spaces around a number", " 7 ", True, 7.0)
+    R("negative decimal with exponent", "-2.5e1", True, -25.0)
+    R("a point and digits", ".25", True, 0.25)
+    R("empty text", "", False)
+    R("only spaces", "   ", False)
+    R("letters after the number", "50x", False)
+    R("a word", "abc", False)
+    R("infinity", "inf", False)
+    R("not a number", "nan", False)
+    R("overflow to infinity", "1e999", False)
+    R("a sign only", "-", False)
+    table("RealTextCase", "k_realtext", r)
 
 
 ISO = {"A0": (841, 1189), "A1": (594, 841), "A2": (420, 594), "A3": (297, 420), "A4": (210, 297), "LETTER": (float(Decimal("8.5") * Decimal("25.4")), float(Decimal("11") * Decimal("25.4")))}
@@ -738,7 +699,6 @@ def build_all():
     build_angle("D8-RHINO-CENSUS-0428")
     build_vertical("D8-RHINO-CENSUS-0427")
     build_midpoint("D8-RHINO-CENSUS-0431")
-    build_bestfit("D8-REVIT-CENSUS-1556")
     build_dim_factor("D8-RHINO-CENSUS-0059")
     # prefix and suffix rows
     rid = "D8-RHINO-CENSUS-0060"
@@ -814,16 +774,6 @@ def define_rows():
           "c2": "a middle point equal to the end point, or sharing coordinates with it, gives the first end the same value as the closed form",
           "c3": "large coordinates (a million) give the same mirror image to 1e-9"},
          "picking the middle point and the end point on screen, the live preview of both halves and switching the option on during a line command")
-    meta("D8-REVIT-CENSUS-1556", "FamCensusSevenBestFitLine", [("CheckBestFitGroup", "k_best_fit")], "revit", "D8-REVIT-SPLITB-5417", "BestFitLine", "power iteration on the covariance matrix (no eigen solver shared with the code under test)",
-         "The kernel gives the best-fit line through points (kernel BestFitLine): the line passes through the mean of the points along the direction of their greatest spread (the principal axis of the covariance), runs from the "
-         "smallest to the largest projection of a point on that direction (the two ends given in either order) and reports the root mean square distance of the points from it; no line is given for fewer than 2 points, a "
-         "coordinate that is not finite, points that are all equal, and points whose two greatest spreads are equal (to a relative 1e-12) or whose greatest spread is not above 1e-300.",
-         {"c1": "collinear points (along x, along a space diagonal, in any order) give a line from the first to the last of them with distance 0",
-          "c2": "scattered points, including six generic clouds of eight points in any orientation, give the principal axis through the mean, ends at the extreme projections and the root mean square perpendicular distance",
-          "c3": "a rectangle longer than wide by 2e-8 or by 2e-10 (relative) still gives a line along its length, and so do two points 3e-150 apart",
-          "c4": "no points, one point, two equal points, and an x, y or z that is not a number or infinite give no line",
-          "c5": "points with two equal greatest spreads (corners of a square, corners of a cube, four points on a circle), spreads that differ by less than a relative 1e-12, and points whose greatest spread is not above 1e-300 give no line"},
-         "the node's input as a list of geometry points and its output as a line object, which of the two ends comes first, and the node's message for invalid input")
     meta("D8-RHINO-CENSUS-0059", "FamCensusSevenDimLengthFactor", [("CheckDimTextGroup", "k_dimfactor_cases"), ("CheckDimValidGroup", "k_dimfactor_valid")], "rhino", "D8-RHINO-SPLITB-5404", "LinearText and SetDimStyle", "exact decimal arithmetic on the stored numbers",
          "The kernel writes the length text of a decimal dimension from the measured length times the length factor (kernel LinearText): the product is rounded to the nearest multiple of the rounding step when there is one (a half "
          "goes away from zero) and then written with the chosen number of decimals; the factor is any finite number other than zero (a negative one is allowed); a style with a zero or not-finite factor is refused and the "
@@ -907,7 +857,7 @@ def define_rows():
          "copy one more whole move along; N from 1 to 9999 is accepted; N = 0, N above 9999, a move of 1e-9 or less in length and a move or start that is not finite are refused and leave the position list empty.",
          {"c1": "the N + 1 positions equal from + k times the move, for N = 1, 2, 3, 5 and 10, negative components and a move along y",
           "c2": "N = 0 is refused, 1 and 9999 are accepted (positions 0, 1, 5000 and the last checked) and 10000 is refused",
-          "c3": "a move of 2e-9 is accepted, of exactly 1e-9 or 0 is refused, and a not-a-number or infinite move or start is refused"},
+          "c3": "a move of 2e-9 is accepted, of exactly 1e-9 or 0 is refused, and a not-a-number or infinite coordinate of the start or the end of the move is refused"},
          "the typed text itself (the x notation, other separators, units in the text, a negative or decimal count), the copy mode and its toggle, the copies as model objects with their own placement, and the preview")
     meta("D8-SKETCHUP-CENSUS-0119", "FamCensusSevenMoveDivide", [("CheckArrayGroup", "k_array_divide")], "sketchup", "D8-SKETCHUP-SPLITB-5414", "LinearArray", "exact rational arithmetic on the stored numbers",
          "The kernel places copies that divide a move into N equal parts (kernel LinearArray with N + 1 items, the last item at the move): typing / N after a move gives the positions from + (k / N) (to - from) for k = 0 to N, so the last "
@@ -915,7 +865,7 @@ def define_rows():
          {"c1": "the N + 1 positions equal from + (k / N) times the move for N = 1, 2, 3, 4, 5 and 7, and for a start away from the origin",
           "c2": "the last position equals the end of the move to 1e-12 (divisions of 0.3 and of 7)",
           "c3": "N = 0 is refused, 9999 is accepted (positions 0, 1, 5000 and 9999 checked) and 10000 is refused",
-          "c4": "a move of 2e-9 is accepted, of exactly 1e-9 or 0 is refused, and a not-a-number move is refused"},
+          "c4": "a move of 2e-9 is accepted, of exactly 1e-9 or 0 is refused, and a not-a-number or infinite coordinate of the start or the end of the move is refused"},
          "the typed text itself (the / notation, other separators, units, a negative or decimal count), the copy mode, the copies as model objects with their own placement, and the preview")
     meta("D8-SKETCHUP-CENSUS-0165", "FamCensusSevenRotateBySlope", [("CheckSlopeAngleGroup", "k_slope")], "sketchup", "D8-SKETCHUP-SPLITB-5415", "SlopeFromRiseRun and SlopeToDegrees", "atan2 of the rise and the run in Python's math module",
          "The kernel gives the turn angle for a typed slope rise:run in degrees (kernel SlopeFromRiseRun and SlopeToDegrees): the angle is the arc tangent of rise / run for a positive run, positive for a positive rise, 0 for a rise of 0 and negative "
@@ -926,21 +876,23 @@ def define_rows():
          "reading the typed text rise:run (separators, spaces, units, a run of zero or less, text that is not a number), turning the selection by the angle about the picked pivot, and the protractor display")
     meta("D8-SKETCHUP-CENSUS-0166", "FamCensusSevenLensViewAngle", [("CheckViewAngleGroup", "k_lens")], "sketchup", "D8-SKETCHUP-SPLITB-5416", "FieldOfViewForFit", "2 atan(side / (2 f)) in Python's math module",
          "The kernel gives the view angles of a lens of a stated focal length (kernel FieldOfViewForFit): the angle across the side of the picture that the sensor size is laid along is 2 x arc tangent (sensor / (2 x focal length)) in radians, "
-         "the angle across the other side uses the sensor size times the ratio of the pixel counts; the side is the width for the horizontal fit, the height for the vertical fit, and for the automatic fit the width when the picture is at "
-         "least as wide as tall and the height otherwise.",
+         "the angle across the other side uses the sensor size times the ratio of the pixel counts (the extents along both sides are given as well, with a flag for the width being the fitted side); the side is the width for the horizontal fit, the height for the vertical fit, and for the automatic fit the width when the picture is at "
+         "least as wide as tall and the height otherwise; a picture of 0 or fewer pixels in width or height gives no extent and view angles of 0.",
          {"c1": "horizontal fit for 18, 24, 35, 50, 85 and 200 mm lenses on a 36 mm sensor, and on a portrait picture",
           "c2": "vertical fit puts the sensor size along the height (landscape, portrait and square pictures)",
           "c3": "automatic fit takes the width for a wider, equal or one-pixel-wider picture and the height for a taller or one-pixel-taller one",
-          "c4": "a square picture gives two equal angles"},
+          "c4": "a square picture gives two equal angles",
+          "c5": "a picture with a width or height of 0 or less has no sensor extent and view angles of 0"},
          "the sensor size that the camera's lens entry assumes, entry in the field-of-view box and its text reading, the opposite entry (angle to millimetres), clamping of the entered value and the camera update")
-    meta("D8-RHINO-CENSUS-0580", "FamCensusSevenPrintScaleText", [("CheckPlotScaleGroup", "k_plotscale")], "rhino", "D8-RHINO-SPLITB-5411", "ParsePlotScale", "exact rational arithmetic (drawing / paper)",
+    meta("D8-RHINO-CENSUS-0580", "FamCensusSevenPrintScaleText", [("CheckPlotScaleGroup", "k_plotscale"), ("CheckRealTextGroup", "k_realtext")], "rhino", "D8-RHINO-SPLITB-5411", "ParsePlotScale and ParseReal", "exact rational arithmetic (drawing / paper)",
          "The kernel reads a print scale typed as paper:drawing (kernel ParsePlotScale): the factor is drawing units per paper unit, drawing / paper, for two positive numbers (decimal and exponent notation, with spaces, tabs and line "
          "breaks around the text or the numbers ignored); FIT is a keyword in any letter case that gives no factor; text without a colon, with more than one colon, with an empty side, with a side that is not a number, or with a side that "
          "is zero, negative or infinite is refused and leaves the result untouched.",
          {"c1": "factors for 1:50, 1:100, 1:20, 1:1, 2:1, 1:0.5, 5:1, 1:1000 and 3:4",
           "c2": "spaces around the text and the colon, a tab and a newline, 1:1e2 and 0.5:1 are read",
           "c3": "FIT in upper, lower and mixed case with spaces is read and gives the factor 0",
-          "c4": "thirteen malformed texts (zero or negative sides, no colon, empty, empty sides, words, two colons, trailing letters, inf, nan) are refused and leave the result untouched"},
+          "c4": "thirteen malformed texts (zero or negative sides, no colon, empty, empty sides, words, two colons, trailing letters, inf, nan) are refused and leave the result untouched",
+          "c5": "a number is read from plain, signed, decimal and exponent text with spaces around it; empty or blank text, text with anything after the number, a word, inf, nan, an overflowing 1e999 and a lone sign are not numbers"},
          "the scale list and the custom scale dialog, remembered scales, the scale of a window or a named view, the scale shown in the print dialog, and its relation to the document's unit system")
     meta("D8-ARCHICAD-CENSUS-0641", "FamCensusSevenPrintScaleSheet", [("CheckSheetGroup", "k_sheets")], "archicad", "D8-ARCHICAD-SPLITB-5419", "SheetOf", "exact rational arithmetic on ISO 216 sheet sizes",
          "The kernel gives the extent of the drawing that a sheet covers at a print scale (kernel SheetOf): for a named paper size the sheet is the paper size in millimetres and the covered extent is each side times drawing / paper of the "

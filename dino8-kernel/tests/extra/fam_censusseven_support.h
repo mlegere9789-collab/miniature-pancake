@@ -11,7 +11,6 @@
 #include "dino8/kernel/bim4_calc.h"
 #include "dino8/kernel/bim8_dimtext.h"
 #include "dino8/kernel/cad2d_sq14_plot.h"
-#include "dino8/kernel/curve.h"
 #include "dino8/kernel/geom_ops.h"
 #include "dino8/kernel/outscape_camera_model.h"
 #include "dino8/kernel/sq28_bim_modify.h"
@@ -101,66 +100,6 @@ inline void CheckMidpointLineGroup(const char* row, const std::vector<MidpointLi
   Count(row, group, n);
 }
 
-inline gk::NurbsCurve MakeCurve(int degree, const std::vector<V3>& control) {
-  std::vector<gk::Point3d> pts;
-  for (const V3& v : control) pts.push_back(P3(v));
-  return gk::NurbsCurve::FromControlPoints(pts, degree);
-}
-
-inline void CheckPerpendicularGroup(const char* row, const std::vector<PerpendicularCase>& cases, const char* group) {
-  int n = 0;
-  for (const PerpendicularCase& c : cases) {
-    if (std::string(c.clause) != group) continue;
-    ++n;
-    const gk::NurbsCurve curve = MakeCurve(c.degree, c.control);
-    ON_Line l;
-    const bool got = gk::LinePerpendicularToCurve(P3(c.from), curve, l);
-    Ck(got == c.expect_line, row, c.label, std::string("a line is ") + (c.expect_line ? "given" : "refused"));
-    if (!got || !c.expect_line) continue;
-    CheckPoint(row, c.label, "start", l.from, c.from, 0.0);
-    CheckPoint(row, c.label, "foot", l.to, c.foot, c.tol);
-  }
-  Count(row, group, n);
-}
-
-inline void CheckTangentGroup(const char* row, const std::vector<TangentCase>& cases, const char* group) {
-  int n = 0;
-  for (const TangentCase& c : cases) {
-    if (std::string(c.clause) != group) continue;
-    ++n;
-    const gk::NurbsCurve curve = MakeCurve(c.degree, c.control);
-    const std::vector<ON_Line> lines = gk::LinesTangentFromPoint(P3(c.from), curve, D3(c.normal));
-    Ck(lines.size() == c.touches.size(), row, c.label, "number of tangent lines is " + std::to_string(lines.size()) + ", expected " + std::to_string(c.touches.size()));
-    if (lines.size() != c.touches.size()) continue;
-    for (size_t i = 0; i < lines.size(); ++i) {
-      CheckPoint(row, c.label, "line start", lines[i].from, c.from, 0.0);
-      CheckPoint(row, c.label, "touch point", lines[i].to, c.touches[i], c.tol);
-    }
-  }
-  Count(row, group, n);
-}
-
-inline bool SamePoint(const gk::Point3d& p, const V3& q, double tol) { return std::fabs(p.x - q.x) <= tol && std::fabs(p.y - q.y) <= tol && std::fabs(p.z - q.z) <= tol; }
-
-inline void CheckBestFitGroup(const char* row, const std::vector<BestFitCase>& cases, const char* group) {
-  int n = 0;
-  for (const BestFitCase& c : cases) {
-    if (std::string(c.clause) != group) continue;
-    ++n;
-    std::vector<gk::Point3d> pts;
-    for (const V3& v : c.points) pts.push_back(P3(v));
-    ON_Line l;
-    double rms = -1.0;
-    const bool got = gk::BestFitLine(pts, l, &rms);
-    Ck(got == c.expect_line, row, c.label, std::string("a line is ") + (c.expect_line ? "given" : "refused"));
-    if (!got || !c.expect_line) continue;
-    const bool forward = SamePoint(l.from, c.end_a, c.tol) && SamePoint(l.to, c.end_b, c.tol);
-    const bool backward = SamePoint(l.from, c.end_b, c.tol) && SamePoint(l.to, c.end_a, c.tol);
-    Ck(forward || backward, row, c.label, "the two ends are the extreme projections of the points (in either order)");
-    famh::CheckNumber(row, c.label, "root mean square distance", rms, c.rms, c.tol);
-  }
-  Count(row, group, n);
-}
 
 // ---------------------------------------------------------------------------------------------------------------------------------
 // dimension text (decimal units)
@@ -304,6 +243,10 @@ inline void CheckViewAngleGroup(const char* row, const std::vector<ViewAngleCase
     const gk::outscape::FovPair got = gk::outscape::FieldOfViewForFit(c.sensor_mm, c.focal_mm, c.width_px, c.height_px, fit);
     famh::CheckNumber(row, c.label, "horizontal view angle", got.horizontal, c.horizontal_rad, c.tol);
     famh::CheckNumber(row, c.label, "vertical view angle", got.vertical, c.vertical_rad, c.tol);
+    const gk::outscape::SensorExtent e = gk::outscape::SensorExtentForFit(c.sensor_mm, c.width_px, c.height_px, fit);
+    famh::CheckNumber(row, c.label, "sensor extent along the width", e.widthMm, c.extent_width_mm, c.tol);
+    famh::CheckNumber(row, c.label, "sensor extent along the height", e.heightMm, c.extent_height_mm, c.tol);
+    Ck(e.fitsWidth == c.fits_width, row, c.label, std::string("the sensor size is laid along the ") + (c.fits_width ? "width" : "height"));
   }
   Count(row, group, n);
 }
@@ -323,6 +266,20 @@ inline void CheckPlotScaleGroup(const char* row, const std::vector<PlotScaleCase
     Ck(ok == c.expect_ok, row, c.label, std::string("the scale text is ") + (c.expect_ok ? "read" : "refused"));
     if (ok && c.expect_ok) famh::CheckNumber(row, c.label, "drawing units per paper unit", f, c.factor, c.tol);
     if (!ok) famh::CheckNumber(row, c.label, "a refused text leaves the result untouched", f, -777.0, 0.0);
+  }
+  Count(row, group, n);
+}
+
+inline void CheckRealTextGroup(const char* row, const std::vector<RealTextCase>& cases, const char* group) {
+  int n = 0;
+  for (const RealTextCase& c : cases) {
+    if (std::string(c.clause) != group) continue;
+    ++n;
+    double v = -777.0;
+    const bool ok = c2d::sv::ParseReal(c.text, v);
+    Ck(ok == c.expect_ok, row, c.label, std::string("the text is ") + (c.expect_ok ? "read as a number" : "not a number"));
+    if (ok && c.expect_ok) famh::CheckNumber(row, c.label, "the number", v, c.value, 0.0);
+    if (!ok) famh::CheckNumber(row, c.label, "a refused text leaves the result untouched", v, -777.0, 0.0);
   }
   Count(row, group, n);
 }

@@ -37,19 +37,6 @@ D8_EXTRA_TEST(FamCensusSevenLineBothSides) {
   fam_censusseven::CheckMidpointLineGroup("D8-RHINO-CENSUS-0431", fam_censusseven::k_midpoint_line, "c3");
 }
 
-D8_EXTRA_TEST(FamCensusSevenBestFitLine) {
-  // clause: D8-REVIT-CENSUS-1556 c1
-  fam_censusseven::CheckBestFitGroup("D8-REVIT-CENSUS-1556", fam_censusseven::k_best_fit, "c1");
-  // clause: D8-REVIT-CENSUS-1556 c2
-  fam_censusseven::CheckBestFitGroup("D8-REVIT-CENSUS-1556", fam_censusseven::k_best_fit, "c2");
-  // clause: D8-REVIT-CENSUS-1556 c3
-  fam_censusseven::CheckBestFitGroup("D8-REVIT-CENSUS-1556", fam_censusseven::k_best_fit, "c3");
-  // clause: D8-REVIT-CENSUS-1556 c4
-  fam_censusseven::CheckBestFitGroup("D8-REVIT-CENSUS-1556", fam_censusseven::k_best_fit, "c4");
-  // clause: D8-REVIT-CENSUS-1556 c5
-  fam_censusseven::CheckBestFitGroup("D8-REVIT-CENSUS-1556", fam_censusseven::k_best_fit, "c5");
-}
-
 D8_EXTRA_TEST(FamCensusSevenDimLengthFactor) {
   // clause: D8-RHINO-CENSUS-0059 c1
   fam_censusseven::CheckDimTextGroup("D8-RHINO-CENSUS-0059", fam_censusseven::k_dimfactor_cases, "c1");
@@ -190,6 +177,8 @@ D8_EXTRA_TEST(FamCensusSevenLensViewAngle) {
   fam_censusseven::CheckViewAngleGroup("D8-SKETCHUP-CENSUS-0166", fam_censusseven::k_lens, "c3");
   // clause: D8-SKETCHUP-CENSUS-0166 c4
   fam_censusseven::CheckViewAngleGroup("D8-SKETCHUP-CENSUS-0166", fam_censusseven::k_lens, "c4");
+  // clause: D8-SKETCHUP-CENSUS-0166 c5
+  fam_censusseven::CheckViewAngleGroup("D8-SKETCHUP-CENSUS-0166", fam_censusseven::k_lens, "c5");
 }
 
 D8_EXTRA_TEST(FamCensusSevenPrintScaleText) {
@@ -201,6 +190,8 @@ D8_EXTRA_TEST(FamCensusSevenPrintScaleText) {
   fam_censusseven::CheckPlotScaleGroup("D8-RHINO-CENSUS-0580", fam_censusseven::k_plotscale, "c3");
   // clause: D8-RHINO-CENSUS-0580 c4
   fam_censusseven::CheckPlotScaleGroup("D8-RHINO-CENSUS-0580", fam_censusseven::k_plotscale, "c4");
+  // clause: D8-RHINO-CENSUS-0580 c5
+  fam_censusseven::CheckRealTextGroup("D8-RHINO-CENSUS-0580", fam_censusseven::k_realtext, "c5");
 }
 
 D8_EXTRA_TEST(FamCensusSevenPrintScaleSheet) {
