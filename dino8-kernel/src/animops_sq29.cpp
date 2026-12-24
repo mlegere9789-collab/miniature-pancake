@@ -439,10 +439,11 @@ Curve ScaleKeysFromNeighbor(const Curve& c, double factor, int side) {
   if (side < 0 || side > 1) Refuse("neighbour side out of range");
   std::vector<Key> keys = c.keys;
   const long n = static_cast<long>(keys.size());
+  const long step = side == 0 ? -1 : 1;
   for (long i = 0; i < n; ++i) {
     if (!c.keys[static_cast<std::size_t>(i)].selected) continue;
     long r = i;
-    while (r >= 0 && r < n && c.keys[static_cast<std::size_t>(r)].selected) r += side == 0 ? -1 : 1;
+    while (r >= 0 && r < n && c.keys[static_cast<std::size_t>(r)].selected) r += step;
     if (r < 0 || r >= n) continue;
     const double ref = c.keys[static_cast<std::size_t>(r)].y;
     Key& k = keys[static_cast<std::size_t>(i)];
