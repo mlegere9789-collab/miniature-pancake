@@ -315,7 +315,7 @@
     },
     {
      "id": "c2",
-     "text": "pi works in arithmetic and as a value for other functions: 2 pi, pi over 2, pi squared, a circle's area and circumference from a radius of 2 m (pi r^2 is an area, 2 pi r is a length), sin and cos at multiples of pi, comparisons with 3 and 3.15, and rounding of pi"
+     "text": "pi works in arithmetic and as a value for other functions: 2 * pi, pi / 2, pi squared, a circle's area and circumference from a radius of 2 m (pi * r ^ 2 is an area, 2 * pi * r is a length), sin and cos at multiples of pi, comparisons with 3 and 3.15, and rounding of pi"
     },
     {
      "id": "c3",
@@ -681,8 +681,8 @@
    "gate_files": [
     "parity/qc/w0_p2_formulas_gate/units.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 50,
+   "own_killed": 41,
    "split_rows": [
     "D8-REVIT-SPLITB-5217"
    ]
@@ -717,8 +717,8 @@
    "gate_files": [
     "parity/qc/w0_p2_formulas_gate/units.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 35,
+   "own_killed": 35,
    "split_rows": [
     "D8-REVIT-SPLITB-5218"
    ]
@@ -753,8 +753,8 @@
    "gate_files": [
     "parity/qc/w0_p2_formulas_gate/units.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 35,
+   "own_killed": 35,
    "split_rows": [
     "D8-REVIT-SPLITB-5219"
    ]
@@ -789,8 +789,8 @@
    "gate_files": [
     "parity/qc/w0_p2_formulas_gate/units.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 15,
+   "own_killed": 15,
    "split_rows": [
     "D8-REVIT-SPLITB-5220"
    ]
@@ -825,8 +825,8 @@
    "gate_files": [
     "parity/qc/w0_p2_formulas_gate/units.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 16,
+   "own_killed": 10,
    "split_rows": [
     "D8-REVIT-SPLITB-5221"
    ]
@@ -861,8 +861,8 @@
    "gate_files": [
     "parity/qc/w0_p2_formulas_gate/units.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 12,
+   "own_killed": 9,
    "split_rows": [
     "D8-REVIT-SPLITB-5222"
    ]

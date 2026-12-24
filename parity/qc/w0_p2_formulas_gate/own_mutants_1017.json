@@ -1,0 +1,317 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 50,
+  "original": "{\"cm3\", Quantity::Volume, 1e-6, \"cm3\", false, true},",
+  "mutated": "{\"cm3\", Quantity::Volume, (1e-6) * 1.001, \"cm3\", false, true},",
+  "what": "factor times 1.001",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 50,
+  "original": "{\"cm3\", Quantity::Volume, 1e-6, \"cm3\", false, true},",
+  "mutated": "{\"cm3\", Quantity::Volume, 1e-6, \"cm3x\", false, true},",
+  "what": "symbol changed",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 50,
+  "original": "{\"cm3\", Quantity::Volume, 1e-6, \"cm3\", false, true},",
+  "mutated": "{\"cm3\", Quantity::Volume, 1e-6, \"cm3\", false, false},",
+  "what": "space flag flipped",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 50,
+  "original": "{\"cm3\", Quantity::Volume, 1e-6, \"cm3\", false, true},",
+  "mutated": "{\"cm3\", Quantity::Volume, 1e-6, \"cm3\", true, true},",
+  "what": "prefix flag flipped",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 50,
+  "original": "{\"cm3\", Quantity::Volume, 1e-6, \"cm3\", false, true},",
+  "mutated": "{\"cm3\", Quantity::Length, 1e-6, \"cm3\", false, true},",
+  "what": "quantity changed",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 51,
+  "original": "{\"L\", Quantity::Volume, 1e-3, \"L\", false, true},",
+  "mutated": "{\"L\", Quantity::Volume, (1e-3) * 1.001, \"L\", false, true},",
+  "what": "factor times 1.001",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 51,
+  "original": "{\"L\", Quantity::Volume, 1e-3, \"L\", false, true},",
+  "mutated": "{\"L\", Quantity::Volume, 1e-3, \"Lx\", false, true},",
+  "what": "symbol changed",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 51,
+  "original": "{\"L\", Quantity::Volume, 1e-3, \"L\", false, true},",
+  "mutated": "{\"L\", Quantity::Volume, 1e-3, \"L\", false, false},",
+  "what": "space flag flipped",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 51,
+  "original": "{\"L\", Quantity::Volume, 1e-3, \"L\", false, true},",
+  "mutated": "{\"L\", Quantity::Volume, 1e-3, \"L\", true, true},",
+  "what": "prefix flag flipped",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 51,
+  "original": "{\"L\", Quantity::Volume, 1e-3, \"L\", false, true},",
+  "mutated": "{\"L\", Quantity::Length, 1e-3, \"L\", false, true},",
+  "what": "quantity changed",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 52,
+  "original": "{\"m3\", Quantity::Volume, 1.0, \"m3\", false, true},",
+  "mutated": "{\"m3\", Quantity::Volume, (1.0) * 1.001, \"m3\", false, true},",
+  "what": "factor times 1.001",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 52,
+  "original": "{\"m3\", Quantity::Volume, 1.0, \"m3\", false, true},",
+  "mutated": "{\"m3\", Quantity::Volume, 1.0, \"m3x\", false, true},",
+  "what": "symbol changed",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 52,
+  "original": "{\"m3\", Quantity::Volume, 1.0, \"m3\", false, true},",
+  "mutated": "{\"m3\", Quantity::Volume, 1.0, \"m3\", false, false},",
+  "what": "space flag flipped",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 52,
+  "original": "{\"m3\", Quantity::Volume, 1.0, \"m3\", false, true},",
+  "mutated": "{\"m3\", Quantity::Volume, 1.0, \"m3\", true, true},",
+  "what": "prefix flag flipped",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 52,
+  "original": "{\"m3\", Quantity::Volume, 1.0, \"m3\", false, true},",
+  "mutated": "{\"m3\", Quantity::Length, 1.0, \"m3\", false, true},",
+  "what": "quantity changed",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 53,
+  "original": "{\"in3\", Quantity::Volume, 0.0254 * 0.0254 * 0.0254, \"in3\", false, true},",
+  "mutated": "{\"in3\", Quantity::Volume, (0.0254 * 0.0254 * 0.0254) * 1.001, \"in3\", false, true},",
+  "what": "factor times 1.001",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 53,
+  "original": "{\"in3\", Quantity::Volume, 0.0254 * 0.0254 * 0.0254, \"in3\", false, true},",
+  "mutated": "{\"in3\", Quantity::Volume, 0.0254 * 0.0254 * 0.0254, \"in3x\", false, true},",
+  "what": "symbol changed",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 53,
+  "original": "{\"in3\", Quantity::Volume, 0.0254 * 0.0254 * 0.0254, \"in3\", false, true},",
+  "mutated": "{\"in3\", Quantity::Volume, 0.0254 * 0.0254 * 0.0254, \"in3\", false, false},",
+  "what": "space flag flipped",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 53,
+  "original": "{\"in3\", Quantity::Volume, 0.0254 * 0.0254 * 0.0254, \"in3\", false, true},",
+  "mutated": "{\"in3\", Quantity::Volume, 0.0254 * 0.0254 * 0.0254, \"in3\", true, true},",
+  "what": "prefix flag flipped",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 53,
+  "original": "{\"in3\", Quantity::Volume, 0.0254 * 0.0254 * 0.0254, \"in3\", false, true},",
+  "mutated": "{\"in3\", Quantity::Length, 0.0254 * 0.0254 * 0.0254, \"in3\", false, true},",
+  "what": "quantity changed",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 54,
+  "original": "{\"ft3\", Quantity::Volume, 0.3048 * 0.3048 * 0.3048, \"ft3\", false, true},",
+  "mutated": "{\"ft3\", Quantity::Volume, (0.3048 * 0.3048 * 0.3048) * 1.001, \"ft3\", false, true},",
+  "what": "factor times 1.001",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 54,
+  "original": "{\"ft3\", Quantity::Volume, 0.3048 * 0.3048 * 0.3048, \"ft3\", false, true},",
+  "mutated": "{\"ft3\", Quantity::Volume, 0.3048 * 0.3048 * 0.3048, \"ft3x\", false, true},",
+  "what": "symbol changed",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 54,
+  "original": "{\"ft3\", Quantity::Volume, 0.3048 * 0.3048 * 0.3048, \"ft3\", false, true},",
+  "mutated": "{\"ft3\", Quantity::Volume, 0.3048 * 0.3048 * 0.3048, \"ft3\", false, false},",
+  "what": "space flag flipped",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 54,
+  "original": "{\"ft3\", Quantity::Volume, 0.3048 * 0.3048 * 0.3048, \"ft3\", false, true},",
+  "mutated": "{\"ft3\", Quantity::Volume, 0.3048 * 0.3048 * 0.3048, \"ft3\", true, true},",
+  "what": "prefix flag flipped",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 54,
+  "original": "{\"ft3\", Quantity::Volume, 0.3048 * 0.3048 * 0.3048, \"ft3\", false, true},",
+  "mutated": "{\"ft3\", Quantity::Length, 0.3048 * 0.3048 * 0.3048, \"ft3\", false, true},",
+  "what": "quantity changed",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 55,
+  "original": "{\"yd3\", Quantity::Volume, 0.9144 * 0.9144 * 0.9144, \"yd3\", false, true},",
+  "mutated": "{\"yd3\", Quantity::Volume, (0.9144 * 0.9144 * 0.9144) * 1.001, \"yd3\", false, true},",
+  "what": "factor times 1.001",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 55,
+  "original": "{\"yd3\", Quantity::Volume, 0.9144 * 0.9144 * 0.9144, \"yd3\", false, true},",
+  "mutated": "{\"yd3\", Quantity::Volume, 0.9144 * 0.9144 * 0.9144, \"yd3x\", false, true},",
+  "what": "symbol changed",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 55,
+  "original": "{\"yd3\", Quantity::Volume, 0.9144 * 0.9144 * 0.9144, \"yd3\", false, true},",
+  "mutated": "{\"yd3\", Quantity::Volume, 0.9144 * 0.9144 * 0.9144, \"yd3\", false, false},",
+  "what": "space flag flipped",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 55,
+  "original": "{\"yd3\", Quantity::Volume, 0.9144 * 0.9144 * 0.9144, \"yd3\", false, true},",
+  "mutated": "{\"yd3\", Quantity::Volume, 0.9144 * 0.9144 * 0.9144, \"yd3\", true, true},",
+  "what": "prefix flag flipped",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 55,
+  "original": "{\"yd3\", Quantity::Volume, 0.9144 * 0.9144 * 0.9144, \"yd3\", false, true},",
+  "mutated": "{\"yd3\", Quantity::Length, 0.9144 * 0.9144 * 0.9144, \"yd3\", false, true},",
+  "what": "quantity changed",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 56,
+  "original": "{\"gal\", Quantity::Volume, 231.0 * 0.0254 * 0.0254 * 0.0254, \"gal\", false, true},",
+  "mutated": "{\"gal\", Quantity::Volume, (231.0 * 0.0254 * 0.0254 * 0.0254) * 1.001, \"gal\", false, true},",
+  "what": "factor times 1.001",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 56,
+  "original": "{\"gal\", Quantity::Volume, 231.0 * 0.0254 * 0.0254 * 0.0254, \"gal\", false, true},",
+  "mutated": "{\"gal\", Quantity::Volume, 231.0 * 0.0254 * 0.0254 * 0.0254, \"galx\", false, true},",
+  "what": "symbol changed",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 56,
+  "original": "{\"gal\", Quantity::Volume, 231.0 * 0.0254 * 0.0254 * 0.0254, \"gal\", false, true},",
+  "mutated": "{\"gal\", Quantity::Volume, 231.0 * 0.0254 * 0.0254 * 0.0254, \"gal\", false, false},",
+  "what": "space flag flipped",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 56,
+  "original": "{\"gal\", Quantity::Volume, 231.0 * 0.0254 * 0.0254 * 0.0254, \"gal\", false, true},",
+  "mutated": "{\"gal\", Quantity::Volume, 231.0 * 0.0254 * 0.0254 * 0.0254, \"gal\", true, true},",
+  "what": "prefix flag flipped",
+  "quantity": "Volume",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 56,
+  "original": "{\"gal\", Quantity::Volume, 231.0 * 0.0254 * 0.0254 * 0.0254, \"gal\", false, true},",
+  "mutated": "{\"gal\", Quantity::Length, 231.0 * 0.0254 * 0.0254 * 0.0254, \"gal\", false, true},",
+  "what": "quantity changed",
+  "quantity": "Volume",
+  "status": "killed"
+ }
+]
