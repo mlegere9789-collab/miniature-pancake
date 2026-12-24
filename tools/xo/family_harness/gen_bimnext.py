@@ -396,7 +396,7 @@ for k in (3, 5):
     SEL.append((q1, WATER, 4.5e-5, DIAS, True, False, vk * 0.9999, 0.0, False, False))
 SEL.append((q1, WATER, 4.5e-5, DIAS, True, False, 1.5, 0.0, True, False))    # a single active criterion ignores the and/or choice
 SEL.append((q1, WATER, 4.5e-5, DIAS, False, True, 0.0, 300.0, True, False))
-SEL.append((q1, WATER, 4.5e-5, [0.040, 0.032, 0.032, 0.025], False, True, 0.0, 400.0, False, False))   # equal diameters: the earlier one
+SEL.append((q1, WATER, 4.5e-5, [0.040, 0.032, 0.032, 0.025], False, True, 0.0, 0.5 * (gs[2][0] + gs[3][0]), False, False))   # 0.032 qualifies twice, 0.025 does not: the earlier one
 SEL.append((q1, WATER, 4.5e-5, [0.0, 0.05, 0.032], False, False, 0.0, 0.0, False, False))              # no criterion: the smallest positive diameter
 SEL.append((q1, WATER, 4.5e-5, [0.05, 0.0, 0.032], False, False, 0.0, 0.0, False, False))
 for k in (3, 5):
