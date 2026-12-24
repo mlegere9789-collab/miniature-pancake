@@ -816,7 +816,7 @@ for text, start, ok, want in (
 
 
 # --------------------------------------------------------------------------------------------------------------- selection sets (pick, last, add and remove modes, undo)
-SELSCENE = [("P", (0, 0)), ("L", (10, 0), (20, 0)), ("C", (0, 10), 3), ("P", (30, 40)), ("L", (-5, -5), (-5, 5)), ("C", (20, 20), 5), ("P", (30, 40)), ("L", (0, 20), (0, 20))]
+SELSCENE = [("P", (0, 0)), ("L", (10, 0), (20, 0)), ("C", (0, 10), 3), ("P", (30, 40)), ("L", (-5, -5), (-5, 5)), ("C", (20, 20), 5), ("P", (30, 40)), ("L", (0, 20), (0, 20)), ("L", (40, 0), (41, 0))]
 
 
 def sel_dist(o, p):
@@ -922,6 +922,7 @@ sel_seq("single mode off again lets picks continue", [("single", 1), ("pick", 0,
 sel_seq("single mode with shift and remove", [("pick", 0, 0, 1, 0), ("single", 1), ("mode", 1), ("pick", 0, 0, 1, 0), ("pick", 15, 0, 1, 1), ("undo",), ("pick", 15, 0, 1, 1)])
 sel_seq("picks beyond the ends of a segment find nothing", [("pick", 25, 0, 1, 0), ("pick", 5, 0, 1, 0), ("pick", -5, 8, 1, 0), ("pick", -5, -8, 1, 0), ("pick", 21, 0, 1, 0), ("pick", 9, 0, 1, 0)])
 sel_seq("picks along a segment find it between its ends", [("pick", 12, 0.5, 1, 0), ("pick", 20, 1, 1, 0), ("pick", -5.5, 5, 1, 0)])
+sel_seq("a segment of length one is hit along its whole length", [("pick", 41, 0, 0.5, 0), ("pick", 40.5, 0.25, 0.5, 0), ("undo",), ("pick", 40, 0, 0.5, 0), ("pick", 41.75, 0, 0.5, 0), ("pick", 39.25, 0, 0.5, 0)])
 sel_seq("an empty scene: Last, pick and undo do nothing", [("last",), ("pick", 0, 0, 5, 0), ("mode", 1), ("last",), ("undo",)], True)
 sel_seq("a refused pick leaves the set and the undo steps alone", [("pick", 0, 0, 1, 0), ("pick", 100, 100, 1, 0), ("undo",), ("undo",)])
 rnd = random.Random(1356)
