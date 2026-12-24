@@ -200,7 +200,9 @@ D8_EXTRA_TEST(BlenderCensus4MixColours) {
     // clause: D8-BLENDER-CENSUS-0481 2
     // clause: D8-BLENDER-CENSUS-0481 3
     const rm::Rgb got = rm::MixColors(static_cast<rm::MixBlend>(c.mode), c.fac, {c.a[0], c.a[1], c.a[2]}, {c.b[0], c.b[1], c.b[2]}, c.clamp);
-    Report("mix colours", c.label, SameRgb(got, c.want[0], c.want[1], c.want[2], 1e-12), "got " + RgbText(got));
+    // the clamp is off when the argument is left out
+    const bool by_default = c.clamp || SameRgb(rm::MixColors(static_cast<rm::MixBlend>(c.mode), c.fac, {c.a[0], c.a[1], c.a[2]}, {c.b[0], c.b[1], c.b[2]}), c.want[0], c.want[1], c.want[2], 1e-12);
+    Report("mix colours", c.label, SameRgb(got, c.want[0], c.want[1], c.want[2], 1e-12) && by_default, "got " + RgbText(got));
   }
 }
 
@@ -246,8 +248,11 @@ D8_EXTRA_TEST(BlenderCensus4MathArithmetic) {
     // clause: D8-BLENDER-CENSUS-0469 2
     // clause: D8-BLENDER-CENSUS-0469 3
     // clause: D8-BLENDER-CENSUS-0469 4
-    const double got = rm::MathNode(static_cast<rm::MathOp>(c.op), c.a, c.b, c.c);
-    Report("math arithmetic", c.label, Near(got, c.want, 1e-12), "got " + Num(got) + " wanted " + Num(c.want));
+    const rm::MathOp op = static_cast<rm::MathOp>(c.op);
+    const double got = rm::MathNode(op, c.a, c.b, c.c);
+    // inputs left out are 0: the same answer with the last one or two arguments omitted
+    const bool left_out = (c.c != 0.0 || Near(rm::MathNode(op, c.a, c.b), c.want, 1e-12)) && (c.b != 0.0 || c.c != 0.0 || Near(rm::MathNode(op, c.a), c.want, 1e-12));
+    Report("math arithmetic", c.label, Near(got, c.want, 1e-12) && left_out, "got " + Num(got) + " wanted " + Num(c.want));
   }
 }
 
@@ -259,8 +264,11 @@ D8_EXTRA_TEST(BlenderCensus4MathRounding) {
     // clause: D8-BLENDER-CENSUS-0498 2
     // clause: D8-BLENDER-CENSUS-0498 3
     // clause: D8-BLENDER-CENSUS-0498 4
-    const double got = rm::MathNode(static_cast<rm::MathOp>(c.op), c.a, c.b, c.c);
-    Report("math rounding", c.label, Near(got, c.want, 1e-12), "got " + Num(got) + " wanted " + Num(c.want));
+    const rm::MathOp op = static_cast<rm::MathOp>(c.op);
+    const double got = rm::MathNode(op, c.a, c.b, c.c);
+    // inputs left out are 0: the same answer with the last one or two arguments omitted
+    const bool left_out = (c.c != 0.0 || Near(rm::MathNode(op, c.a, c.b), c.want, 1e-12)) && (c.b != 0.0 || c.c != 0.0 || Near(rm::MathNode(op, c.a), c.want, 1e-12));
+    Report("math rounding", c.label, Near(got, c.want, 1e-12) && left_out, "got " + Num(got) + " wanted " + Num(c.want));
   }
 }
 
@@ -325,7 +333,6 @@ D8_EXTRA_TEST(BlenderCensus4MapValue) {
     s.use_maximum = c.use_max;
     // clause: D8-BLENDER-CENSUS-0468 1
     // clause: D8-BLENDER-CENSUS-0468 2
-    // clause: D8-BLENDER-CENSUS-0468 3
     const double got = rc::MapValue(c.v, s);
     Report("map value", c.label, Near(got, c.want, 1e-13), "got " + Num(got) + " wanted " + Num(c.want));
   }
@@ -338,7 +345,6 @@ D8_EXTRA_TEST(BlenderCensus4MistPassLinear) {
     if (c.falloff != 1) continue;
     // clause: D8-BLENDER-CENSUS-0891 1
     // clause: D8-BLENDER-CENSUS-0891 2
-    // clause: D8-BLENDER-CENSUS-0891 3
     const double got = rc::MistValue(c.z, c.start, c.depth, rc::MistFalloff::Linear);
     Report("mist pass linear", c.label, c.ok ? Near(got, c.want, 1e-13) : std::isnan(got), "got " + Num(got) + " wanted " + Num(c.want));
   }
