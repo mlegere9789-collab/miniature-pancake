@@ -221,7 +221,7 @@ class Formula {
 // ------------------------------------------------------------------------------------------------------------------------------
 // Conditions and criteria
 // ------------------------------------------------------------------------------------------------------------------------------
-enum class Op { Eq, Ne, Gt, Ge, Lt, Le, Contains, NotContains, BeginsWith, EndsWith, HasValue, HasNoValue, ClassIs, ClassIsNot, ClassUnder, AssocGlobal, NotAssocGlobal };
+enum class Op { Eq, Ne, Gt, Ge, Lt, Le, Contains, NotContains, BeginsWith, EndsWith, HasValue, HasNoValue, ClassIs, ClassIsNot, ClassUnder, AssocGlobal, NotAssocGlobal, NotBeginsWith, NotEndsWith };
 
 struct Condition {
   std::string field;
@@ -230,7 +230,7 @@ struct Condition {
 };
 
 // All comparisons are case-sensitive. A comparison with an undefined field is false (except Ne / NotContains / ClassIsNot,
-// which are true when the field is undefined, and HasNoValue).
+// which are true when the field is undefined, and HasNoValue). NotBeginsWith and NotEndsWith are the negations of BeginsWith and EndsWith (true for an undefined field).
 inline bool Test(const Condition& c, const Record& r) {
   Value v = Get(r, c.field);
   if (c.op == Op::AssocGlobal || c.op == Op::NotAssocGlobal) {
@@ -241,7 +241,10 @@ inline bool Test(const Condition& c, const Record& r) {
   }
   if (c.op == Op::HasValue) return v.Defined();
   if (c.op == Op::HasNoValue) return !v.Defined();
-  if (!v.Defined()) return c.op == Op::Ne || c.op == Op::NotContains || c.op == Op::ClassIsNot;
+  if (!v.Defined()) {
+    if (c.op == Op::ClassIsNot) return true;
+    return c.op == Op::Ne || c.op == Op::NotContains || c.op == Op::NotBeginsWith || c.op == Op::NotEndsWith;
+  }
   auto text = [](const Value& x) { return x.kind == Value::Str ? x.s : FormatNumber(x.n, -1); };
   switch (c.op) {
     case Op::Eq: case Op::Ne: {
@@ -257,7 +260,9 @@ inline bool Test(const Condition& c, const Record& r) {
     case Op::Contains: return text(v).find(text(c.value)) != std::string::npos;
     case Op::NotContains: return text(v).find(text(c.value)) == std::string::npos;
     case Op::BeginsWith: return text(v).compare(0, text(c.value).size(), text(c.value)) == 0;
+    case Op::NotBeginsWith: return text(v).compare(0, text(c.value).size(), text(c.value)) != 0;
     case Op::EndsWith: { std::string a = text(v), b = text(c.value); return a.size() >= b.size() && a.compare(a.size() - b.size(), b.size(), b) == 0; }
+    case Op::NotEndsWith: { std::string a = text(v), b = text(c.value); return !(a.size() >= b.size() && a.compare(a.size() - b.size(), b.size(), b) == 0); }
     case Op::AssocGlobal: case Op::NotAssocGlobal: return false;  // handled before the undefined check
     case Op::ClassIs: return text(v) == text(c.value);
     case Op::ClassIsNot: return text(v) != text(c.value);
