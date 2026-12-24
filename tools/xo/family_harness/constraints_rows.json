@@ -1,0 +1,567 @@
+[
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "at influence 1 the result pose equals the closed form on every table case: takes the target's world location for the axes switched on (each negated when its invert flag is set) and leaves the other axes, the rotation and the scale of the owner alone; with the offset flag the owner's own location along each copied axis is added to the copied value"
+   },
+   {
+    "id": "c2",
+    "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+   },
+   {
+    "id": "c3",
+    "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+   },
+   {
+    "id": "c4",
+    "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+   }
+  ],
+  "const": "Copy Location",
+  "corpus": "21 table cases (6 at full influence, 3 at partial influence, 2 disabled or at zero influence, 10 refusals) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
+  "id": "D8-BLENDER-CONSTRNT-0006",
+  "notes": "P2 constraints 2026-12-24: table-driven family test (tests/extra/fam_constraints_tests.cpp, data from tools/xo/family_harness/gen_constraints.py) of the kernel function CopyLocation in the world-pose constraint model; statement narrowed to that model; equality with the reference application's resulting transform is not claimed and lives in D8-BLENDER-SPLITB-4101.",
+  "op": "CopyLocation",
+  "rest": "the target spaces and owner spaces (local, parent, custom), bones as owner or target, the head/tail and bbone options of a bone target, and the evaluation order among several constraints",
+  "split_id": "D8-BLENDER-SPLITB-4101",
+  "statement": "In the kernel's world-pose constraint model (functions of constraints_sq29.h: a pose is a location, XYZ Euler angles and a scale in world space; influence blends location and scale linearly and rotation along the shortest arc), the \"Copy Location\" constraint takes the target's world location for the axes switched on (each negated when its invert flag is set) and leaves the other axes, the rotation and the scale of the owner alone; with the offset flag the owner's own location along each copied axis is added to the copied value; with the constraint disabled or at influence 0 the unconstrained pose is returned, and an influence outside 0 to 1 or invalid options are refused with an invalid-argument error.",
+  "test": "extra::FamConstraintCopyLocation",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "at influence 1 the result pose equals the closed form on every table case: sets the owner's X, Y and Z rotation angles (the XYZ Euler convention of the model) to the target's for the axes switched on, each negated when its invert flag is set, or in add mode adds them to the owner's own angles; location and scale of the owner are untouched"
+   },
+   {
+    "id": "c2",
+    "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+   },
+   {
+    "id": "c3",
+    "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+   },
+   {
+    "id": "c4",
+    "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+   }
+  ],
+  "const": "Copy Rotation",
+  "corpus": "23 table cases (6 at full influence, 3 at partial influence, 2 disabled or at zero influence, 12 refusals) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
+  "id": "D8-BLENDER-CONSTRNT-0007",
+  "notes": "P2 constraints 2026-12-24: table-driven family test (tests/extra/fam_constraints_tests.cpp, data from tools/xo/family_harness/gen_constraints.py) of the kernel function CopyRotation in the world-pose constraint model; statement narrowed to that model; equality with the reference application's resulting transform is not claimed and lives in D8-BLENDER-SPLITB-4102.",
+  "op": "CopyRotation",
+  "rest": "other Euler orders, quaternion and axis-angle rotation modes, the mix modes of the reference operator, target and owner spaces, bones, and the evaluation order among several constraints",
+  "split_id": "D8-BLENDER-SPLITB-4102",
+  "statement": "In the kernel's world-pose constraint model (functions of constraints_sq29.h: a pose is a location, XYZ Euler angles and a scale in world space; influence blends location and scale linearly and rotation along the shortest arc), the \"Copy Rotation\" constraint sets the owner's X, Y and Z rotation angles (the XYZ Euler convention of the model) to the target's for the axes switched on, each negated when its invert flag is set, or in add mode adds them to the owner's own angles; location and scale of the owner are untouched; with the constraint disabled or at influence 0 the unconstrained pose is returned, and an influence outside 0 to 1 or invalid options are refused with an invalid-argument error.",
+  "test": "extra::FamConstraintCopyRotation",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "at influence 1 the result pose equals the closed form on every table case: sets the owner's scale on the axes switched on to the target's scale raised to the power (the used target scales must be positive, otherwise the call is refused), multiplied by the owner's own scale when the multiply flag is set; other axes, location and rotation are untouched"
+   },
+   {
+    "id": "c2",
+    "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+   },
+   {
+    "id": "c3",
+    "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+   },
+   {
+    "id": "c4",
+    "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+   }
+  ],
+  "const": "Copy Scale",
+  "corpus": "24 table cases (7 at full influence, 2 at partial influence, 2 disabled or at zero influence, 13 refusals) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
+  "id": "D8-BLENDER-CONSTRNT-0008",
+  "notes": "P2 constraints 2026-12-24: table-driven family test (tests/extra/fam_constraints_tests.cpp, data from tools/xo/family_harness/gen_constraints.py) of the kernel function CopyScale in the world-pose constraint model; statement narrowed to that model; equality with the reference application's resulting transform is not claimed and lives in D8-BLENDER-SPLITB-4103.",
+  "op": "CopyScale",
+  "rest": "the uniform-scale option, the additive mode, the offset mode of the reference operator, target and owner spaces, bones, and the evaluation order among several constraints",
+  "split_id": "D8-BLENDER-SPLITB-4103",
+  "statement": "In the kernel's world-pose constraint model (functions of constraints_sq29.h: a pose is a location, XYZ Euler angles and a scale in world space; influence blends location and scale linearly and rotation along the shortest arc), the \"Copy Scale\" constraint sets the owner's scale on the axes switched on to the target's scale raised to the power (the used target scales must be positive, otherwise the call is refused), multiplied by the owner's own scale when the multiply flag is set; other axes, location and rotation are untouched; with the constraint disabled or at influence 0 the unconstrained pose is returned, and an influence outside 0 to 1 or invalid options are refused with an invalid-argument error.",
+  "test": "extra::FamConstraintCopyScale",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "at influence 1 the result pose equals the closed form on every table case: gives the owner the target's world location, rotation and scale; the blend by influence moves location and scale linearly and rotation along the shortest arc between the two orientations (checked on ten pairs of orientations up to 2.9 rad apart); a blend with influence strictly between 0 and 1 of orientations more than 3.0 rad apart is refused, while influence 0 and influence 1 are never refused"
+   },
+   {
+    "id": "c2",
+    "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+   },
+   {
+    "id": "c3",
+    "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+   },
+   {
+    "id": "c4",
+    "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+   }
+  ],
+  "const": "Copy Transforms",
+  "corpus": "39 table cases (5 at full influence, 15 at partial influence, 3 disabled or at zero influence, 16 refusals) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
+  "id": "D8-BLENDER-CONSTRNT-0009",
+  "notes": "P2 constraints 2026-12-24: table-driven family test (tests/extra/fam_constraints_tests.cpp, data from tools/xo/family_harness/gen_constraints.py) of the kernel function CopyTransforms in the world-pose constraint model; statement narrowed to that model; equality with the reference application's resulting transform is not claimed and lives in D8-BLENDER-SPLITB-4104.",
+  "op": "CopyTransforms",
+  "rest": "the mix modes (before, after, split), the remove-target-shear option, target and owner spaces, bones, and the evaluation order among several constraints",
+  "split_id": "D8-BLENDER-SPLITB-4104",
+  "statement": "In the kernel's world-pose constraint model (functions of constraints_sq29.h: a pose is a location, XYZ Euler angles and a scale in world space; influence blends location and scale linearly and rotation along the shortest arc), the \"Copy Transforms\" constraint gives the owner the target's world location, rotation and scale; the blend by influence moves location and scale linearly and rotation along the shortest arc between the two orientations (checked on ten pairs of orientations up to 2.9 rad apart); a blend with influence strictly between 0 and 1 of orientations more than 3.0 rad apart is refused, while influence 0 and influence 1 are never refused; with the constraint disabled or at influence 0 the unconstrained pose is returned, and an influence outside 0 to 1 or invalid options are refused with an invalid-argument error.",
+  "test": "extra::FamConstraintCopyTransforms",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "at influence 1 the result pose equals the closed form on every table case: clamps the owner's world location on each axis between the lower and upper limits that are switched on (a limit that is off has no effect, equal limits pin the axis, a lower limit above an upper limit that are both on is refused) and leaves rotation and scale alone"
+   },
+   {
+    "id": "c2",
+    "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+   },
+   {
+    "id": "c3",
+    "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+   },
+   {
+    "id": "c4",
+    "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+   }
+  ],
+  "const": "Limit Location",
+  "corpus": "23 table cases (7 at full influence, 2 at partial influence, 2 disabled or at zero influence, 12 refusals) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
+  "id": "D8-BLENDER-CONSTRNT-0017",
+  "notes": "P2 constraints 2026-12-24: table-driven family test (tests/extra/fam_constraints_tests.cpp, data from tools/xo/family_harness/gen_constraints.py) of the kernel function LimitLocation in the world-pose constraint model; statement narrowed to that model; equality with the reference application's resulting transform is not claimed and lives in D8-BLENDER-SPLITB-4105.",
+  "op": "LimitLocation",
+  "rest": "the owner-space option, the affect-transform option, the per-axis behaviour for parented objects and bones, and the evaluation order among several constraints",
+  "split_id": "D8-BLENDER-SPLITB-4105",
+  "statement": "In the kernel's world-pose constraint model (functions of constraints_sq29.h: a pose is a location, XYZ Euler angles and a scale in world space; influence blends location and scale linearly and rotation along the shortest arc), the \"Limit Location\" constraint clamps the owner's world location on each axis between the lower and upper limits that are switched on (a limit that is off has no effect, equal limits pin the axis, a lower limit above an upper limit that are both on is refused) and leaves rotation and scale alone; with the constraint disabled or at influence 0 the unconstrained pose is returned, and an influence outside 0 to 1 or invalid options are refused with an invalid-argument error.",
+  "test": "extra::FamConstraintLimitLocation",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "at influence 1 the result pose equals the closed form on every table case: clamps the owner's X, Y and Z rotation angles (the XYZ Euler convention of the model) between the lower and upper limits that are switched on and leaves location and scale alone; a lower limit above an upper limit that are both on is refused"
+   },
+   {
+    "id": "c2",
+    "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+   },
+   {
+    "id": "c3",
+    "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+   },
+   {
+    "id": "c4",
+    "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+   }
+  ],
+  "const": "Limit Rotation",
+  "corpus": "23 table cases (7 at full influence, 2 at partial influence, 2 disabled or at zero influence, 12 refusals) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
+  "id": "D8-BLENDER-CONSTRNT-0018",
+  "notes": "P2 constraints 2026-12-24: table-driven family test (tests/extra/fam_constraints_tests.cpp, data from tools/xo/family_harness/gen_constraints.py) of the kernel function LimitRotation in the world-pose constraint model; statement narrowed to that model; equality with the reference application's resulting transform is not claimed and lives in D8-BLENDER-SPLITB-4106.",
+  "op": "LimitRotation",
+  "rest": "other Euler orders, the per-axis wrap of angles, the owner-space and affect-transform options, bones, and the evaluation order among several constraints",
+  "split_id": "D8-BLENDER-SPLITB-4106",
+  "statement": "In the kernel's world-pose constraint model (functions of constraints_sq29.h: a pose is a location, XYZ Euler angles and a scale in world space; influence blends location and scale linearly and rotation along the shortest arc), the \"Limit Rotation\" constraint clamps the owner's X, Y and Z rotation angles (the XYZ Euler convention of the model) between the lower and upper limits that are switched on and leaves location and scale alone; a lower limit above an upper limit that are both on is refused; with the constraint disabled or at influence 0 the unconstrained pose is returned, and an influence outside 0 to 1 or invalid options are refused with an invalid-argument error.",
+  "test": "extra::FamConstraintLimitRotation",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "at influence 1 the result pose equals the closed form on every table case: clamps the owner's scale on each axis between the lower and upper limits that are switched on and leaves location and rotation alone; a lower limit above an upper limit that are both on is refused"
+   },
+   {
+    "id": "c2",
+    "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+   },
+   {
+    "id": "c3",
+    "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+   },
+   {
+    "id": "c4",
+    "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+   }
+  ],
+  "const": "Limit Size",
+  "corpus": "23 table cases (7 at full influence, 2 at partial influence, 2 disabled or at zero influence, 12 refusals) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
+  "id": "D8-BLENDER-CONSTRNT-0019",
+  "notes": "P2 constraints 2026-12-24: table-driven family test (tests/extra/fam_constraints_tests.cpp, data from tools/xo/family_harness/gen_constraints.py) of the kernel function LimitScale in the world-pose constraint model; statement narrowed to that model; equality with the reference application's resulting transform is not claimed and lives in D8-BLENDER-SPLITB-4107.",
+  "op": "LimitScale",
+  "rest": "the owner-space and affect-transform options, negative scales, bones, and the evaluation order among several constraints",
+  "split_id": "D8-BLENDER-SPLITB-4107",
+  "statement": "In the kernel's world-pose constraint model (functions of constraints_sq29.h: a pose is a location, XYZ Euler angles and a scale in world space; influence blends location and scale linearly and rotation along the shortest arc), the \"Limit Size\" constraint clamps the owner's scale on each axis between the lower and upper limits that are switched on and leaves location and rotation alone; a lower limit above an upper limit that are both on is refused; with the constraint disabled or at influence 0 the unconstrained pose is returned, and an influence outside 0 to 1 or invalid options are refused with an invalid-argument error.",
+  "test": "extra::FamConstraintLimitScale",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "at influence 1 the result pose equals the closed form on every table case: keeps the owner's world location within (inside mode), at least at (outside mode) or exactly at (surface mode) the distance from the target's location by moving it along the line from the target; an owner on the target's location is left alone; rotation and scale are untouched"
+   },
+   {
+    "id": "c2",
+    "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+   },
+   {
+    "id": "c3",
+    "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+   },
+   {
+    "id": "c4",
+    "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+   }
+  ],
+  "const": "Limit Distance",
+  "corpus": "33 table cases (15 at full influence, 2 at partial influence, 2 disabled or at zero influence, 14 refusals) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
+  "id": "D8-BLENDER-CONSTRNT-0016",
+  "notes": "P2 constraints 2026-12-24: table-driven family test (tests/extra/fam_constraints_tests.cpp, data from tools/xo/family_harness/gen_constraints.py) of the kernel function LimitDistance in the world-pose constraint model; statement narrowed to that model; equality with the reference application's resulting transform is not claimed and lives in D8-BLENDER-SPLITB-4108.",
+  "op": "LimitDistance",
+  "rest": "the reset-distance and distance-from-current-position behaviour, the owner-space option, the target-space and bone-head/tail options, bones, and the evaluation order among several constraints",
+  "split_id": "D8-BLENDER-SPLITB-4108",
+  "statement": "In the kernel's world-pose constraint model (functions of constraints_sq29.h: a pose is a location, XYZ Euler angles and a scale in world space; influence blends location and scale linearly and rotation along the shortest arc), the \"Limit Distance\" constraint keeps the owner's world location within (inside mode), at least at (outside mode) or exactly at (surface mode) the distance from the target's location by moving it along the line from the target; an owner on the target's location is left alone; rotation and scale are untouched; with the constraint disabled or at influence 0 the unconstrained pose is returned, and an influence outside 0 to 1 or invalid options are refused with an invalid-argument error.",
+  "test": "extra::FamConstraintLimitDistance",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "at influence 1 the result pose equals the closed form on every table case: turns the owner so that its chosen signed axis points from its location at the target's location and its chosen up axis lies in the plane of that direction and world +Z on the +Z side (world +Y when the direction is parallel to Z), whatever its previous rotation; location and scale are untouched and a target at the owner's location leaves the owner alone"
+   },
+   {
+    "id": "c2",
+    "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+   },
+   {
+    "id": "c3",
+    "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+   },
+   {
+    "id": "c4",
+    "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+   }
+  ],
+  "const": "Track To",
+  "corpus": "38 table cases (18 at full influence, 2 at partial influence, 2 disabled or at zero influence, 16 refusals) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
+  "id": "D8-BLENDER-CONSTRNT-0027",
+  "notes": "P2 constraints 2026-12-24: table-driven family test (tests/extra/fam_constraints_tests.cpp, data from tools/xo/family_harness/gen_constraints.py) of the kernel function TrackTo in the world-pose constraint model; statement narrowed to that model; equality with the reference application's resulting transform is not claimed and lives in D8-BLENDER-SPLITB-4109.",
+  "op": "TrackTo",
+  "rest": "the up-axis flip with target-space and owner-space options, the use-target-Z option, the target space and bone-head/tail options of the reference operator, bones, and the evaluation order among several constraints",
+  "split_id": "D8-BLENDER-SPLITB-4109",
+  "statement": "In the kernel's world-pose constraint model (functions of constraints_sq29.h: a pose is a location, XYZ Euler angles and a scale in world space; influence blends location and scale linearly and rotation along the shortest arc), the \"Track To\" constraint turns the owner so that its chosen signed axis points from its location at the target's location and its chosen up axis lies in the plane of that direction and world +Z on the +Z side (world +Y when the direction is parallel to Z), whatever its previous rotation; location and scale are untouched and a target at the owner's location leaves the owner alone; with the constraint disabled or at influence 0 the unconstrained pose is returned, and an influence outside 0 to 1 or invalid options are refused with an invalid-argument error.",
+  "test": "extra::FamConstraintTrackTo",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "at influence 1 the result pose equals the closed form on every table case: turns the owner by the smallest rotation (about the axis perpendicular to both directions) that brings its chosen signed axis onto the direction from its location to the target's, so that the turn about that axis is the one the owner already had; a target on the axis, opposite to it, or at the owner's location leaves the owner alone; location and scale are untouched"
+   },
+   {
+    "id": "c2",
+    "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+   },
+   {
+    "id": "c3",
+    "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+   },
+   {
+    "id": "c4",
+    "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+   }
+  ],
+  "const": "Damped Track",
+  "corpus": "35 table cases (19 at full influence, 2 at partial influence, 2 disabled or at zero influence, 12 refusals) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
+  "id": "D8-BLENDER-CONSTRNT-0010",
+  "notes": "P2 constraints 2026-12-24: table-driven family test (tests/extra/fam_constraints_tests.cpp, data from tools/xo/family_harness/gen_constraints.py) of the kernel function DampedTrack in the world-pose constraint model; statement narrowed to that model; equality with the reference application's resulting transform is not claimed and lives in D8-BLENDER-SPLITB-4110.",
+  "op": "DampedTrack",
+  "rest": "the choice of turn when the target is exactly opposite to the axis, the target-space and bone-head/tail options, bones, and the evaluation order among several constraints",
+  "split_id": "D8-BLENDER-SPLITB-4110",
+  "statement": "In the kernel's world-pose constraint model (functions of constraints_sq29.h: a pose is a location, XYZ Euler angles and a scale in world space; influence blends location and scale linearly and rotation along the shortest arc), the \"Damped Track\" constraint turns the owner by the smallest rotation (about the axis perpendicular to both directions) that brings its chosen signed axis onto the direction from its location to the target's, so that the turn about that axis is the one the owner already had; a target on the axis, opposite to it, or at the owner's location leaves the owner alone; location and scale are untouched; with the constraint disabled or at influence 0 the unconstrained pose is returned, and an influence outside 0 to 1 or invalid options are refused with an invalid-argument error.",
+  "test": "extra::FamConstraintDampedTrack",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "at influence 1 the result pose equals the closed form on every table case: turns the owner about its own chosen lock axis only, which keeps its world direction, to the angle at which its chosen signed track axis points as closely at the target as that allows (the track axis ends up along the part of the direction perpendicular to the lock axis); a target on the lock axis or at the owner's location leaves the owner alone; location and scale are untouched"
+   },
+   {
+    "id": "c2",
+    "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+   },
+   {
+    "id": "c3",
+    "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+   },
+   {
+    "id": "c4",
+    "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+   }
+  ],
+  "const": "Locked Track",
+  "corpus": "37 table cases (19 at full influence, 2 at partial influence, 2 disabled or at zero influence, 14 refusals) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
+  "id": "D8-BLENDER-CONSTRNT-0020",
+  "notes": "P2 constraints 2026-12-24: table-driven family test (tests/extra/fam_constraints_tests.cpp, data from tools/xo/family_harness/gen_constraints.py) of the kernel function LockedTrack in the world-pose constraint model; statement narrowed to that model; equality with the reference application's resulting transform is not claimed and lives in D8-BLENDER-SPLITB-4111.",
+  "op": "LockedTrack",
+  "rest": "the turn direction when the target direction is exactly along the lock axis, the target-space and bone-head/tail options, bones, and the evaluation order among several constraints",
+  "split_id": "D8-BLENDER-SPLITB-4111",
+  "statement": "In the kernel's world-pose constraint model (functions of constraints_sq29.h: a pose is a location, XYZ Euler angles and a scale in world space; influence blends location and scale linearly and rotation along the shortest arc), the \"Locked Track\" constraint turns the owner about its own chosen lock axis only, which keeps its world direction, to the angle at which its chosen signed track axis points as closely at the target as that allows (the track axis ends up along the part of the direction perpendicular to the lock axis); a target on the lock axis or at the owner's location leaves the owner alone; location and scale are untouched; with the constraint disabled or at influence 0 the unconstrained pose is returned, and an influence outside 0 to 1 or invalid options are refused with an invalid-argument error.",
+  "test": "extra::FamConstraintLockedTrack",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "at influence 1 the result pose equals the closed form on every table case: keeps the owner's world location on the positive side of the plane through the target's location whose normal is the target's chosen signed axis, at least the offset above it (a negative offset allows that much below); an owner already further out is left alone; rotation and scale are untouched"
+   },
+   {
+    "id": "c2",
+    "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+   },
+   {
+    "id": "c3",
+    "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+   },
+   {
+    "id": "c4",
+    "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+   }
+  ],
+  "const": "Floor",
+  "corpus": "31 table cases (14 at full influence, 2 at partial influence, 2 disabled or at zero influence, 13 refusals) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
+  "id": "D8-BLENDER-CONSTRNT-0011",
+  "notes": "P2 constraints 2026-12-24: table-driven family test (tests/extra/fam_constraints_tests.cpp, data from tools/xo/family_harness/gen_constraints.py) of the kernel function Floor in the world-pose constraint model; statement narrowed to that model; equality with the reference application's resulting transform is not claimed and lives in D8-BLENDER-SPLITB-4112.",
+  "op": "Floor",
+  "rest": "the use-rotation option, the sticky option, the target-space and bone-head/tail options of the reference operator, bones, and the evaluation order among several constraints",
+  "split_id": "D8-BLENDER-SPLITB-4112",
+  "statement": "In the kernel's world-pose constraint model (functions of constraints_sq29.h: a pose is a location, XYZ Euler angles and a scale in world space; influence blends location and scale linearly and rotation along the shortest arc), the \"Floor\" constraint keeps the owner's world location on the positive side of the plane through the target's location whose normal is the target's chosen signed axis, at least the offset above it (a negative offset allows that much below); an owner already further out is left alone; rotation and scale are untouched; with the constraint disabled or at influence 0 the unconstrained pose is returned, and an influence outside 0 to 1 or invalid options are refused with an invalid-argument error.",
+  "test": "extra::FamConstraintFloor",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "at influence 1 the result pose equals the closed form on every table case: turns the owner's +Y axis at the target as Track To with up axis Z does and multiplies the owner's Y scale by f = distance / rest length; the volume mode then divides the X and Z scales by the square root of f (mode 1), only X by f (mode 2) or only Z by f (mode 3), or leaves them (mode 0); location is untouched and a target at the owner's location leaves the owner alone"
+   },
+   {
+    "id": "c2",
+    "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+   },
+   {
+    "id": "c3",
+    "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+   },
+   {
+    "id": "c4",
+    "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+   }
+  ],
+  "const": "Stretch To",
+  "corpus": "32 table cases (13 at full influence, 2 at partial influence, 2 disabled or at zero influence, 15 refusals) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
+  "id": "D8-BLENDER-CONSTRNT-0026",
+  "notes": "P2 constraints 2026-12-24: table-driven family test (tests/extra/fam_constraints_tests.cpp, data from tools/xo/family_harness/gen_constraints.py) of the kernel function StretchTo in the world-pose constraint model; statement narrowed to that model; equality with the reference application's resulting transform is not claimed and lives in D8-BLENDER-SPLITB-4113.",
+  "op": "StretchTo",
+  "rest": "the bulge, bulge-min and bulge-max controls, the volume-curve options, the plane-axis choice, the keep-axis option, the target-space and bone-head/tail options, bones, and the evaluation order among several constraints",
+  "split_id": "D8-BLENDER-SPLITB-4113",
+  "statement": "In the kernel's world-pose constraint model (functions of constraints_sq29.h: a pose is a location, XYZ Euler angles and a scale in world space; influence blends location and scale linearly and rotation along the shortest arc), the \"Stretch To\" constraint turns the owner's +Y axis at the target as Track To with up axis Z does and multiplies the owner's Y scale by f = distance / rest length; the volume mode then divides the X and Z scales by the square root of f (mode 1), only X by f (mode 2) or only Z by f (mode 3), or leaves them (mode 0); location is untouched and a target at the owner's location leaves the owner alone; with the constraint disabled or at influence 0 the unconstrained pose is returned, and an influence outside 0 to 1 or invalid options are refused with an invalid-argument error.",
+  "test": "extra::FamConstraintStretchTo",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "at influence 1 the result pose equals the closed form on every table case: multiplies the two scales other than the free axis's by the common factor sqrt(volume / (sx * sy * sz)) so that the product of the three scales equals the volume while the free axis's scale is kept; a scale product that is not positive leaves the owner alone; location and rotation are untouched"
+   },
+   {
+    "id": "c2",
+    "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+   },
+   {
+    "id": "c3",
+    "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+   },
+   {
+    "id": "c4",
+    "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+   }
+  ],
+  "const": "Maintain Volume",
+  "corpus": "23 table cases (7 at full influence, 2 at partial influence, 2 disabled or at zero influence, 12 refusals) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
+  "id": "D8-BLENDER-CONSTRNT-0021",
+  "notes": "P2 constraints 2026-12-24: table-driven family test (tests/extra/fam_constraints_tests.cpp, data from tools/xo/family_harness/gen_constraints.py) of the kernel function MaintainVolume in the world-pose constraint model; statement narrowed to that model; equality with the reference application's resulting transform is not claimed and lives in D8-BLENDER-SPLITB-4114.",
+  "op": "MaintainVolume",
+  "rest": "the uniform mode, the per-axis mode choices of the reference operator, the volume-preserving definition of the reference application's own formula, the owner-space option, bones, and the evaluation order among several constraints",
+  "split_id": "D8-BLENDER-SPLITB-4114",
+  "statement": "In the kernel's world-pose constraint model (functions of constraints_sq29.h: a pose is a location, XYZ Euler angles and a scale in world space; influence blends location and scale linearly and rotation along the shortest arc), the \"Maintain Volume\" constraint multiplies the two scales other than the free axis's by the common factor sqrt(volume / (sx * sy * sz)) so that the product of the three scales equals the volume while the free axis's scale is kept; a scale product that is not positive leaves the owner alone; location and rotation are untouched; with the constraint disabled or at influence 0 the unconstrained pose is returned, and an influence outside 0 to 1 or invalid options are refused with an invalid-argument error.",
+  "test": "extra::FamConstraintMaintainVolume",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "at influence 1 the result pose equals the closed form on every table case: makes the owner's world matrix target_world * stored_inverse * owner_world, then reads location, rotation and scale off it (a result with sheared columns, a collapsed axis or a negative determinant is refused); the stored inverse set by the set-inverse operation is the matrix inverse of the target's world matrix at that moment, so that the owner does not move until the target does (a singular or non-finite matrix is refused)"
+   },
+   {
+    "id": "c2",
+    "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+   },
+   {
+    "id": "c3",
+    "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+   },
+   {
+    "id": "c4",
+    "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+   },
+   {
+    "id": "c5",
+    "text": "the stored inverse equals the matrix inverse of the target's world matrix and a singular or non-finite matrix is refused"
+   }
+  ],
+  "const": "Child Of",
+  "corpus": "45 table cases (11 at full influence, 2 at partial influence, 2 disabled or at zero influence, 21 refusals, 9 set-inverse) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
+  "id": "D8-BLENDER-CONSTRNT-0004",
+  "notes": "P2 constraints 2026-12-24: table-driven family test (tests/extra/fam_constraints_tests.cpp, data from tools/xo/family_harness/gen_constraints.py) of the kernel function ChildOf in the world-pose constraint model; statement narrowed to that model; equality with the reference application's resulting transform is not claimed and lives in D8-BLENDER-SPLITB-4115.",
+  "op": "ChildOf",
+  "rest": "the per-channel inherit switches, the inverse-matrix reset and set operations as UI actions, the target and owner space options, parent-chain evaluation, shear handling by the reference application, bones, and the evaluation order among several constraints",
+  "split_id": "D8-BLENDER-SPLITB-4115",
+  "statement": "In the kernel's world-pose constraint model (functions of constraints_sq29.h: a pose is a location, XYZ Euler angles and a scale in world space; influence blends location and scale linearly and rotation along the shortest arc), the \"Child Of\" constraint makes the owner's world matrix target_world * stored_inverse * owner_world, then reads location, rotation and scale off it (a result with sheared columns, a collapsed axis or a negative determinant is refused); the stored inverse set by the set-inverse operation is the matrix inverse of the target's world matrix at that moment, so that the owner does not move until the target does (a singular or non-finite matrix is refused); with the constraint disabled or at influence 0 the unconstrained pose is returned, and an influence outside 0 to 1 or invalid options are refused with an invalid-argument error.",
+  "test": "extra::FamConstraintChildOf",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "at influence 1 the result pose equals the closed form on every table case: for each destination axis switched on, reads one chosen axis of the target's location, angles or scale, clamps it to the source range, maps it linearly onto the destination range (a source range of zero width gives the start of the destination range, a reversed destination range reverses the mapping) and writes it into the owner's location, angles or scale, or adds it to the owner's own value in add mode; a reversed source range or an invalid choice is refused"
+   },
+   {
+    "id": "c2",
+    "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+   },
+   {
+    "id": "c3",
+    "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+   },
+   {
+    "id": "c4",
+    "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+   }
+  ],
+  "const": "Transformation",
+  "corpus": "35 table cases (10 at full influence, 2 at partial influence, 2 disabled or at zero influence, 21 refusals) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
+  "id": "D8-BLENDER-CONSTRNT-0029",
+  "notes": "P2 constraints 2026-12-24: table-driven family test (tests/extra/fam_constraints_tests.cpp, data from tools/xo/family_harness/gen_constraints.py) of the kernel function Transformation in the world-pose constraint model; statement narrowed to that model; equality with the reference application's resulting transform is not claimed and lives in D8-BLENDER-SPLITB-4116.",
+  "op": "Transformation",
+  "rest": "the extrapolate option, the rotation modes other than the XYZ Euler convention, the per-channel map-from and map-to controls of the reference operator in their own value ranges, the target and owner space options, bones, and the evaluation order among several constraints",
+  "split_id": "D8-BLENDER-SPLITB-4116",
+  "statement": "In the kernel's world-pose constraint model (functions of constraints_sq29.h: a pose is a location, XYZ Euler angles and a scale in world space; influence blends location and scale linearly and rotation along the shortest arc), the \"Transformation\" constraint for each destination axis switched on, reads one chosen axis of the target's location, angles or scale, clamps it to the source range, maps it linearly onto the destination range (a source range of zero width gives the start of the destination range, a reversed destination range reverses the mapping) and writes it into the owner's location, angles or scale, or adds it to the owner's own value in add mode; a reversed source range or an invalid choice is refused; with the constraint disabled or at influence 0 the unconstrained pose is returned, and an influence outside 0 to 1 or invalid options are refused with an invalid-argument error.",
+  "test": "extra::FamConstraintTransformation",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "at influence 1 the result pose equals the closed form on every table case: moves the owner's world location onto a polyline (the target curve of the model: straight segments between its points): the owner's coordinate along the chosen axis, taken as a fraction of the polyline's own range along that axis and clamped to 0..1 (or wrapped when cyclic), selects the point at that fraction of the total length; a polyline with no extent along the axis gives its first point; rotation and scale are untouched"
+   },
+   {
+    "id": "c2",
+    "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+   },
+   {
+    "id": "c3",
+    "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+   },
+   {
+    "id": "c4",
+    "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+   }
+  ],
+  "const": "Clamp To",
+  "corpus": "39 table cases (24 at full influence, 2 at partial influence, 2 disabled or at zero influence, 11 refusals) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
+  "id": "D8-BLENDER-CONSTRNT-0005",
+  "notes": "P2 constraints 2026-12-24: table-driven family test (tests/extra/fam_constraints_tests.cpp, data from tools/xo/family_harness/gen_constraints.py) of the kernel function ClampTo in the world-pose constraint model; statement narrowed to that model; equality with the reference application's resulting transform is not claimed and lives in D8-BLENDER-SPLITB-4117.",
+  "op": "ClampTo",
+  "rest": "splines and Bezier curves as targets, curve resampling and bevel, the main-axis auto choice, the owner-space and target-space options, the curve-length scaling, bones, and the evaluation order among several constraints",
+  "split_id": "D8-BLENDER-SPLITB-4117",
+  "statement": "In the kernel's world-pose constraint model (functions of constraints_sq29.h: a pose is a location, XYZ Euler angles and a scale in world space; influence blends location and scale linearly and rotation along the shortest arc), the \"Clamp To\" constraint moves the owner's world location onto a polyline (the target curve of the model: straight segments between its points): the owner's coordinate along the chosen axis, taken as a fraction of the polyline's own range along that axis and clamped to 0..1 (or wrapped when cyclic), selects the point at that fraction of the total length; a polyline with no extent along the axis gives its first point; rotation and scale are untouched; with the constraint disabled or at influence 0 the unconstrained pose is returned, and an influence outside 0 to 1 or invalid options are refused with an invalid-argument error.",
+  "test": "extra::FamConstraintClampTo",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "1e-12 on locations, scales and rotation-matrix entries (1e-14 on the threshold-boundary cases that pin sub-1e-12 distinctions); refusals and flags exact"
+  }
+ }
+]
