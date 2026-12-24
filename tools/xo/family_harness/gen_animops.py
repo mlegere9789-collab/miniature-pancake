@@ -787,6 +787,21 @@ def free_handles(pts, offs, ip=2, sels_=None, types=(0, 0)):
     return C(ks, calc=False)
 
 
+# curves whose automatic, vector and auto-clamped handles are NOT at their formula positions (input of the stale-handle cases): an operation that
+# must leave handles alone returns them as they are, one that recomputes returns the formula positions
+STALE_P = [(0.0, 0.0), (10.0, 5.0), (20.0, 2.0), (30.0, 8.0), (40.0, 3.0)]
+STALE_OFFS = [((-1, 1), (2, 3)), ((-2, -1), (1, 4)), ((-3, 2), (3, -2)), ((-1, 0.5), (2, 1)), ((-2, 2), (1, 1))]
+STALE_T = [(3, 3), (4, 2), (3, 4), (2, 4), (4, 3)]
+
+
+def stale(sel_flags=None, ip=2, ex=0, csel=0):
+    ks = []
+    for i, (x, y) in enumerate(STALE_P):
+        (a, b), (c_, d) = STALE_OFFS[i]
+        ks.append(key(x, y, ip=ip, lt=STALE_T[i][0], rt=STALE_T[i][1], sel=(sel_flags[i] if sel_flags else 0), lh=(x + a, y + b), rh=(x + c_, y + d)))
+    return C(ks, ex=ex, sel=csel, calc=False)
+
+
 def rows_a():
     R = []
     mid5 = [2.5, 5.0, 7.5, 10.0, 15.0, 20.0, 25.0, 30.0, 35.0, 39.0]
@@ -820,6 +835,8 @@ def rows_a():
     cs.append(ec("vector handles make the frame-linear cubic", "set_interp_eval", sels(ov_vec, [1, 1]), 2, [3.5, 4, 5, 6, 7, 8, 9, 10], tol=TOLB, fn=o_set_interp))
     cs.append(ec("uneven spacing, all bezier", "set_interp_eval", sels(D, [1] * 6), 2, [0.5, 1, 2, 3, 3.5, 4, 5, 6.5, 8, 9], tol=TOLB, fn=o_set_interp))
     cs.append(ec("uneven spacing, all sine", "set_interp_eval", sels(D, [1] * 6), 3, [0.5, 1, 2, 3, 3.5, 4, 5, 6.5, 8, 9], fn=o_set_interp))
+    cs.append(cc("stale formula handles of the input stay where they were, selected or not", "set_interp", stale([1, 0, 1, 0, 0]), [1.0], o_set_interp))
+    cs.append(cc("stale formula handles stay when no key is selected", "set_interp", stale([0, 0, 0, 0, 0]), [0.0], o_set_interp))
     g2 = [ec("a single key holds its value everywhere", "set_interp_eval", sels(S1, [1]), 1, [0.0, 5.0, 12.0], group=2, fn=o_set_interp),
           ec("evaluation exactly on the keys gives the key values", "set_interp_eval", sels(A, ALL5), 2, [0.0, 10.0, 20.0, 30.0, 40.0], group=2, fn=o_set_interp),
           ec("two keys, linear, at the quarter points", "set_interp_eval", sels(B, [1, 1]), 1, [0.0, 2.0, 4.0, 6.0, 8.0], group=2, fn=o_set_interp),
@@ -840,6 +857,8 @@ def rows_a():
     cs = []
     for lbl, flags, e in [("keys 2 and 4 to out", ODD5, 1), ("all keys to in-out", ALL5, 2), ("no key selected", [0] * 5, 1), ("last key to in", [0, 0, 0, 0, 1], 0)]:
         cs.append(cc(lbl, "set_easing", with_ip(sels(A, flags), [4, 4, 4, 4, 4]), [float(e)], o_set_easing))
+    cs.append(cc("stale formula handles of the input stay where they were, selected or not", "set_easing", stale([0, 1, 1, 0, 1], ip=4), [2.0], o_set_easing))
+    cs.append(cc("stale formula handles stay when no key is selected", "set_easing", stale([0, 0, 0, 0, 0], ip=5), [1.0], o_set_easing))
     names = {3: "sine", 4: "quad", 5: "cubic", 6: "quart", 7: "quint", 8: "expo", 9: "circ"}
     tv = [0.0, 0.1, 0.25, 0.4, 0.5, 0.6, 0.75, 0.9, 1.0]
     for ip in range(3, 10):
@@ -876,6 +895,7 @@ def rows_a():
           ev_case("constant-interpolated keys use the line through the two end keys", withc(with_ip(vec5, [0, 0, 0, 0, 0]), ex=1), [-7.0, 47.0]),
           ev_case("two keys", withc(mk([(3, 1), (11, 4)], ip=1), ex=1), [-8.0, 16.0]),
           ev_case("two Bezier keys with vector handles", withc(mk([(3, 1), (11, 4)], lt=2, rt=2), ex=1), [-8.0, 16.0])]
+    cs.append(lc("stale formula handles of selected and unselected curves stay where they were", "set_extrap", [stale(csel=1), stale([1, 0, 1, 0, 0], csel=0), withc(stale(ip=1), sel=1)], [1.0], o_set_extrap))
     fe = free_handles([(4.0, 2.0), (14.0, 6.0)], [((2, 1), (3, 0)), ((-3, 0), (2, -4))])
     fe = withc(fe, ex=1)
     fv = withc(free_handles([(4.0, 2.0), (14.0, 6.0)], [((0, 3), (3, 0)), ((-3, 0), (0, -4))]), ex=1)
@@ -961,7 +981,7 @@ def rows_b():
           rc("type 5", "handle_type", sels(F5, ALL5), [5.0, 2.0], o_handle_type), rc("type -1", "handle_type", sels(F5, ALL5), [-1.0, 2.0], o_handle_type),
           rc("side 3", "handle_type", sels(F5, ALL5), [3.0, 3.0], o_handle_type), rc("side -1", "handle_type", sels(F5, ALL5), [3.0, -1.0], o_handle_type)] + refusals_curve_inputs("handle_type", [3.0, 2.0], o_handle_type)
     R.append(dict(id="D8-BLENDER-GRAPH-0033", name="SetHandleType", op="SetHandleType, RecalcHandles", const="Set Keyframe Handle Type", cases=cs + g2 + g4,
-        what='sets the handle type (free, aligned, vector, auto or auto-clamped) of the left, the right or both handles of the selected keys, then recomputes every handle whose type is a formula: vector puts the handle a third of the way to the neighbouring key (an end key mirrors the handle of its other side), auto puts both handles on the line with the slope between the neighbours at a third of the frame distance to each (slope 0 at an end key), auto-clamped uses slope 0 at a key that is not below and not above both neighbours, and aligned turns the handle to point away from the opposite one keeping its own length (the left follows the right when both are aligned); free handles keep their place',
+        what='sets the handle type (free, aligned, vector, auto or auto-clamped) of the left, the right or both handles of the selected keys, then recomputes every handle whose type is a formula: vector puts the handle a third of the way to the neighbouring key (an end key mirrors the handle of its other side), auto puts both handles on the line with the slope between the neighbours at a third of the frame distance to each (slope 0 at an end key), auto-clamped is auto with slope 0 at a key whose value is at least the value of both neighbours or at most the value of both neighbours (ties included), and aligned turns the handle to point away from the opposite one keeping its own length (the left follows the right when both are aligned); free handles keep their place',
         edge="single-key and two-key curves, flat stretches, extremes, an aligned handle next to a zero-length handle and a curve without keys",
         rest="the handle display and selection of the editor, the smoothing options of the reference application (such as the overshoot limit of auto handles), animation-driven auto handles at cyclic curves, and the exact auto-handle formula of the reference application"))
     # ------------------------------------------------ GRAPH-0008 Clean Keyframes
@@ -1072,14 +1092,16 @@ def rows_c():
           cc("only the selected key", "equalize", sels(EQ, [0, 1, 0]), [2.0, 3.0], o_equalize),
           cc("length 0 collapses the handle onto its key", "equalize", sels(EQ, ALL5[:3]), [2.0, 0.0], o_equalize)]
     vertical = free_handles([(0.0, 0.0), (10.0, 4.0)], [((0, 2), (0, -3)), ((-4, 2), (5, -3))])
+    cs += [cc("stale automatic and vector handles: the unselected keys and the side not asked for stay where they were", "equalize", stale([0, 1, 0, 1, 0]), [0.0, 2.0], o_equalize),
+           cc("stale handles of a selected key: only the handles of the asked side are changed", "equalize", stale([1, 1, 0, 0, 1]), [1.0, 1.5], o_equalize)]
     g2 = [cc("a vertical handle keeps its place", "equalize", sels(vertical, [1, 1]), [2.0, 2.0], o_equalize, group=2),
           cc("a handle lying on the wrong side of its key is made the right length on the same side", "equalize", sels(free_handles([(0.0, 0.0), (10.0, 4.0)], [((2, 1), (-3, 2)), ((4, 2), (-5, -3))]), [1, 1]), [2.0, 2.0], o_equalize, group=2),
-          cc("no key selected", "equalize", sels(EQ, [0, 0, 0]), [2.0, 2.0], o_equalize, group=2), cc("a curve without keys", "equalize", EMPTY, [2.0, 2.0], o_equalize, group=2),
+          cc("no key selected", "equalize", sels(EQ, [0, 0, 0]), [2.0, 2.0], o_equalize, group=2), cc("no key selected on a curve with stale handles", "equalize", stale([0, 0, 0, 0, 0]), [2.0, 2.0], o_equalize, group=2), cc("a curve without keys", "equalize", EMPTY, [2.0, 2.0], o_equalize, group=2),
           cc("handles already of that length", "equalize", sels(free_handles([(0.0, 0.0), (10.0, 4.0)], [((-2, -1), (2, 1)), ((-2, 0), (2, 0))]), [1, 1]), [2.0, 2.0], o_equalize, group=2)]
     g4 = [rc("side 3", "equalize", EQ, [3.0, 2.0], o_equalize), rc("side -1", "equalize", EQ, [-1.0, 2.0], o_equalize), rc("negative length", "equalize", EQ, [2.0, -1.0], o_equalize),
           rc("length not a number", "equalize", EQ, [2.0, NAN], o_equalize), rc("infinite length", "equalize", EQ, [2.0, INF], o_equalize)] + refusals_curve_inputs("equalize", [2.0, 2.0], o_equalize)
     R.append(dict(id="D8-BLENDER-GRAPH-0022", name="EqualizeHandles", op="EqualizeHandles", const="Equalize Handles", cases=cs + g2 + g4,
-        what='gives the left, the right or both handles of the selected keys the stated length along the frame axis, keeping each handle\'s direction (its value offset is scaled by the same factor), leaves a handle that has no frame extent and every unselected key alone, and changes no key, no handle type and no other handle',
+        what='gives the left, the right or both handles of the selected keys the stated length along the frame axis on its own side of the key, scaling its value offset from the key by the factor length divided by its old frame extent (a handle on the correct side of its key keeps its direction; one on the wrong side is moved to the correct side with its scaled value offset), leaves a handle that has no frame extent and every unselected key alone, and changes no key, no handle type and no other handle (handles of the input that are away from their formula position stay where they are)',
         edge="a vertical handle, a handle on the wrong side of its key, no selection, a curve without keys and handles that already have the length",
         rest="the reference application's length semantics (it may scale the handle by its own length rather than its frame extent), the handling of aligned and auto handle types after the change, and the editor's choice of the side"))
     # ------------------------------------------------ GRAPH-0041 Mirror Keys
@@ -1224,13 +1246,15 @@ def rows_d():
     cs = [dl("the selected keys of one curve", [DA]), dl("selected keys of several curves, others untouched", [sels(PP, [1, 0, 0, 0, 0]), sels(D, [0, 0, 1, 1, 0, 0]), sels(B, [0, 0])]),
           dl("a curve with every key selected is removed", [sels(PP, ALL5), sels(B, [0, 1])]), dl("auto handles of the remaining keys are recomputed", [sels(PP, [0, 0, 1, 0, 0])]),
           dl("the first and last keys can be deleted", [sels(PP, [1, 0, 0, 0, 1])]), dl("curve order is kept", [sels(B, [1, 1]), sels(PP, [0, 1, 0, 0, 0]), sels(S1, [1]), sels(D, [0] * 6)])]
+    cs += [dl("a curve with no selected key has its formula handles recomputed too", [stale([0, 0, 0, 0, 0])]),
+           dl("stale handles of every curve it returns are recomputed, changed or not", [stale([0, 1, 0, 0, 0]), stale([0, 0, 0, 0, 0], ip=1), stale([1, 1, 1, 1, 1])])]
     g2 = [dl("an empty list", [], group=2), dl("a curve without keys stays in the list", [EMPTY, sels(PP, [0, 1, 0, 0, 0])], group=2), dl("nothing selected anywhere", [PP, D], group=2),
           dl("a single selected key removes its curve", [sels(S1, [1])], group=2), dl("selected flags of the remaining keys and curve settings are kept", [withc(sels(PP, [1, 0, 1, 0, 1]), ex=1, sel=1)], group=2)]
     badsel = [key(0, 0), key(5, 1, sel=1, lt=7), key(10, 2)]
     g4 = [lrc("an invalid key that the delete would remove", "delete", [{"sel": 0, "ex": 0, "keys": badsel}], (), o_delete), lrc("an unsorted curve in the list", "delete", [PP, bad_unsorted()], (), o_delete), lrc("a curve with a non-finite handle", "delete", [bad_inf()], (), o_delete),
           lrc("a curve with an easing out of range", "delete", [bad_enum(EA, 3)], (), o_delete)]
     R.append(dict(id="D8-BLENDER-GRAPH-0014", name="DeleteKeys", op="DeleteSelectedKeys", const="Delete Keyframes", cases=cs + g2 + g4,
-        what='removes every selected key from every curve of the list, keeps the order of the curves and of the remaining keys and all other settings, recomputes the formula handles of the curves it changed, and drops a curve whose keys were all removed (a curve that had no keys stays)',
+        what='removes every selected key from every curve of the list, keeps the order of the curves and of the remaining keys and all other settings, recomputes the formula handles of every curve it returns (a curve with no selected key included), and drops a curve whose keys were all removed (a curve that had no keys stays)',
         edge="an empty list, a curve without keys, no selection anywhere, a single selected key and the curve-level settings of a changed curve",
         rest="the removal of the animation data and the empty action itself, the reference application's handling of driver curves and of curves with modifiers, the confirmation prompt and the undo step"))
     # ------------------------------------------------ GRAPH-0036 Insert Keyframes
@@ -1242,6 +1266,8 @@ def rows_d():
           ik("an easing curve takes the left key's mode and easing", [withc(setk(with_ip(PP, [4, 5, 6, 7, 8]), 1, ea=2), sel=1)], 12.5, tol=TOLB),
           ik("only the selected curves are changed", [sa, withc(D, sel=0), withc(B, sel=1)], 4.0, tol=TOLB), ik("a frame before the first key takes the first key's mode", [lin], -2.0),
           ik("a frame after the last key", [withc(mk(PD, ip=1), sel=1, ex=1)], 14.0), ik("an extrapolated linear value before the first key", [withc(mk(PD, ip=1), sel=1, ex=1)], -3.0)]
+    cs += [ik("an unselected curve with stale handles is returned as it was", [stale(csel=0), withc(stale(), sel=1)], 15.0, tol=TOLB),
+           ik("a selected curve that already holds a key at the frame keeps its stale handles", [withc(stale(), sel=1)], 20.0)]
     g2 = [ik("a frame that already holds a key leaves the curve as it was", [sa], 20.0), ik("an empty list", [], 4.0, group=2), ik("no curve selected", [PP, D], 4.0, group=2),
           ik("the new key is selected and the others keep their selection flags", [withc(sels(PP, [1, 0, 1, 0, 0]), sel=1)], 25.0, group=2, tol=TOLB),
           ik("a frame just next to a key", [lin], 1.0000001, group=2), ik("a curve with a single key", [withc(S1, sel=1)], 9.0, group=2)]
@@ -1253,7 +1279,7 @@ def rows_d():
           lrc("a selected curve without keys", "insert", [withc(EMPTY, sel=1)], [3.0], o_insert), lrc("frame not a number", "insert", [sa], [NAN], o_insert),
           lrc("infinite frame", "insert", [sa], [INF], o_insert), lrc("an unsorted selected curve", "insert", [withc(bad_unsorted(), sel=1)], [3.0], o_insert)]
     R.append(dict(id="D8-BLENDER-GRAPH-0036", name="InsertKeys", op="InsertKeysAtFrame", const="Insert Keyframes", cases=cs + g2 + g4,
-        what='inserts into every selected curve a selected key at the given frame whose value is the curve\'s own value there (extrapolation included) and whose interpolation and easing are those of the key to its left (of the first key before the curve starts), with auto-clamped handles, then recomputes the formula handles; a frame that already holds a key leaves the curve unchanged, and a selected curve without keys is refused',
+        what='inserts into every selected curve a selected key at the given frame whose value is the curve\'s own value there (extrapolation included) and whose interpolation and easing are those of the key to its left (of the first key before the curve starts), with auto-clamped handles, then recomputes the formula handles of that curve; a frame that already holds a key leaves the curve unchanged, every curve that is not selected is returned exactly as it was, and a selected curve without keys is refused',
         edge="a frame on an existing key, an empty list, no selected curve, a frame next to a key and a one-key curve",
         rest="the reference application's insertion modes (all channels, selected, active, only needed), its keyframe types and handle defaults for new keys, and the interaction with keying sets and the current-frame cursor"))
     # ------------------------------------------------ GRAPH-0011 Copy Keyframes
@@ -1469,7 +1495,7 @@ def rows_e():
     cs = [mc("up: a block of two selected channels passes one unselected channel above it", S6, 0), mc("down", S6, 1), mc("to top: the selected channels go first, in their order", S6, 2), mc("to bottom", S6, 3),
           mc("up with a run touching the top stays and the run below it moves", chs_([1, 0, 1, 1, 0, 1]), 0), mc("down with a run touching the bottom", chs_([1, 0, 1, 1, 0, 1]), 1),
           mc("up with alternating selection", chs_([0, 1, 0, 1, 0, 1]), 0), mc("down with alternating selection", chs_([1, 0, 1, 0, 1, 0]), 1),
-          mc("up with a group channel and members moves them like any other channel", chs_([0, 1, 0, 1], kinds=[1, 0, 0, 0], groups=[-1, 1, 1, 1]), 0), mc("to top with a mix", chs_([0, 0, 1, 0, 1, 1, 0]), 2), mc("to bottom with a mix", chs_([0, 0, 1, 0, 1, 1, 0]), 3),
+          mc("up with a group channel and members moves them like any other channel", chs_([0, 1, 0, 1], kinds=[1, 0, 0, 0], groups=[-1, 1, 1, 1]), 0), mc("down with a selected group channel moves it like any other channel", chs_([1, 0, 0, 1, 0], kinds=[1, 0, 0, 1, 0], groups=[-1, 1, 1, -1, 4]), 1), mc("up with a selected group channel moves it like any other channel", chs_([0, 1, 0, 0, 1], kinds=[0, 1, 0, 0, 0], groups=[-1, -1, 2, -1, 2]), 0), mc("to top with a mix", chs_([0, 0, 1, 0, 1, 1, 0]), 2), mc("to bottom with a mix", chs_([0, 0, 1, 0, 1, 1, 0]), 3),
           mc("down with three selected in a row", chs_([0, 1, 1, 1, 0, 0]), 1), mc("up with three selected in a row", chs_([0, 0, 1, 1, 1, 0]), 0)]
     g2 = [mc("every channel selected", chs_([1, 1, 1]), 0, group=2), mc("no channel selected", chs_([0, 0, 0]), 1, group=2), mc("a single channel", chs_([1]), 2, group=2), mc("an empty list", [], 3, group=2),
           mc("the first channel selected cannot go up", chs_([1, 0, 0]), 0, group=2), mc("the last channel selected cannot go down", chs_([0, 0, 1]), 1, group=2),

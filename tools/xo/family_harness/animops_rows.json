@@ -15,7 +15,7 @@
    }
   ],
   "const": "Set Keyframe Interpolation",
-  "corpus": "46 table cases (20 main, 6 edge, 20 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "48 table cases (22 main, 6 edge, 20 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-GRAPH-0035",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function SetInterpolation, EvaluateCurve in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5501.",
   "op": "SetInterpolation, EvaluateCurve",
@@ -44,7 +44,7 @@
    }
   ],
   "const": "Set Keyframe Easing Type",
-  "corpus": "80 table cases (37 main, 22 edge, 21 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "82 table cases (39 main, 22 edge, 21 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-GRAPH-0021",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function SetEasing, Ease in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5502.",
   "op": "SetEasing, Ease",
@@ -73,7 +73,7 @@
    }
   ],
   "const": "Set F-Curve Extrapolation",
-  "corpus": "21 table cases (11 main, 6 edge, 4 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "22 table cases (12 main, 6 edge, 4 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-GRAPH-0024",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function SetExtrapolation, EvaluateCurve in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5503.",
   "op": "SetExtrapolation, EvaluateCurve",
@@ -90,7 +90,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "the result equals the closed form on every main table case: sets the handle type (free, aligned, vector, auto or auto-clamped) of the left, the right or both handles of the selected keys, then recomputes every handle whose type is a formula: vector puts the handle a third of the way to the neighbouring key (an end key mirrors the handle of its other side), auto puts both handles on the line with the slope between the neighbours at a third of the frame distance to each (slope 0 at an end key), auto-clamped uses slope 0 at a key that is not below and not above both neighbours, and aligned turns the handle to point away from the opposite one keeping its own length (the left follows the right when both are aligned); free handles keep their place"
+    "text": "the result equals the closed form on every main table case: sets the handle type (free, aligned, vector, auto or auto-clamped) of the left, the right or both handles of the selected keys, then recomputes every handle whose type is a formula: vector puts the handle a third of the way to the neighbouring key (an end key mirrors the handle of its other side), auto puts both handles on the line with the slope between the neighbours at a third of the frame distance to each (slope 0 at an end key), auto-clamped is auto with slope 0 at a key whose value is at least the value of both neighbours or at most the value of both neighbours (ties included), and aligned turns the handle to point away from the opposite one keeping its own length (the left follows the right when both are aligned); free handles keep their place"
    },
    {
     "id": "c2",
@@ -108,7 +108,7 @@
   "op": "SetHandleType, RecalcHandles",
   "rest": "the handle display and selection of the editor, the smoothing options of the reference application (such as the overshoot limit of auto handles), animation-driven auto handles at cyclic curves, and the exact auto-handle formula of the reference application",
   "split_id": "D8-BLENDER-SPLITB-5504",
-  "statement": "In the kernel's animation operations model (functions of animops_sq29.h: a curve is a frame-sorted list of keys, each with a value, a left and a right handle, an interpolation mode, an easing, a handle type per side and a selected flag; every operation is a pure function that acts on the selected keys), the \"Set Keyframe Handle Type\" operation sets the handle type (free, aligned, vector, auto or auto-clamped) of the left, the right or both handles of the selected keys, then recomputes every handle whose type is a formula: vector puts the handle a third of the way to the neighbouring key (an end key mirrors the handle of its other side), auto puts both handles on the line with the slope between the neighbours at a third of the frame distance to each (slope 0 at an end key), auto-clamped uses slope 0 at a key that is not below and not above both neighbours, and aligned turns the handle to point away from the opposite one keeping its own length (the left follows the right when both are aligned); free handles keep their place; every invalid argument is refused with an invalid-argument error.",
+  "statement": "In the kernel's animation operations model (functions of animops_sq29.h: a curve is a frame-sorted list of keys, each with a value, a left and a right handle, an interpolation mode, an easing, a handle type per side and a selected flag; every operation is a pure function that acts on the selected keys), the \"Set Keyframe Handle Type\" operation sets the handle type (free, aligned, vector, auto or auto-clamped) of the left, the right or both handles of the selected keys, then recomputes every handle whose type is a formula: vector puts the handle a third of the way to the neighbouring key (an end key mirrors the handle of its other side), auto puts both handles on the line with the slope between the neighbours at a third of the frame distance to each (slope 0 at an end key), auto-clamped is auto with slope 0 at a key whose value is at least the value of both neighbours or at most the value of both neighbours (ties included), and aligned turns the handle to point away from the opposite one keeping its own length (the left follows the right when both are aligned); free handles keep their place; every invalid argument is refused with an invalid-argument error.",
   "test": "extra::FamAnimopsSetHandleType",
   "tolerance": {
    "class": "ABS",
@@ -264,7 +264,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "the result equals the closed form on every main table case: gives the left, the right or both handles of the selected keys the stated length along the frame axis, keeping each handle's direction (its value offset is scaled by the same factor), leaves a handle that has no frame extent and every unselected key alone, and changes no key, no handle type and no other handle"
+    "text": "the result equals the closed form on every main table case: gives the left, the right or both handles of the selected keys the stated length along the frame axis on its own side of the key, scaling its value offset from the key by the factor length divided by its old frame extent (a handle on the correct side of its key keeps its direction; one on the wrong side is moved to the correct side with its scaled value offset), leaves a handle that has no frame extent and every unselected key alone, and changes no key, no handle type and no other handle (handles of the input that are away from their formula position stay where they are)"
    },
    {
     "id": "c2",
@@ -276,13 +276,13 @@
    }
   ],
   "const": "Equalize Handles",
-  "corpus": "26 table cases (5 main, 5 edge, 16 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "29 table cases (7 main, 6 edge, 16 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-GRAPH-0022",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function EqualizeHandles in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5510.",
   "op": "EqualizeHandles",
   "rest": "the reference application's length semantics (it may scale the handle by its own length rather than its frame extent), the handling of aligned and auto handle types after the change, and the editor's choice of the side",
   "split_id": "D8-BLENDER-SPLITB-5510",
-  "statement": "In the kernel's animation operations model (functions of animops_sq29.h: a curve is a frame-sorted list of keys, each with a value, a left and a right handle, an interpolation mode, an easing, a handle type per side and a selected flag; every operation is a pure function that acts on the selected keys), the \"Equalize Handles\" operation gives the left, the right or both handles of the selected keys the stated length along the frame axis, keeping each handle's direction (its value offset is scaled by the same factor), leaves a handle that has no frame extent and every unselected key alone, and changes no key, no handle type and no other handle; every invalid argument is refused with an invalid-argument error.",
+  "statement": "In the kernel's animation operations model (functions of animops_sq29.h: a curve is a frame-sorted list of keys, each with a value, a left and a right handle, an interpolation mode, an easing, a handle type per side and a selected flag; every operation is a pure function that acts on the selected keys), the \"Equalize Handles\" operation gives the left, the right or both handles of the selected keys the stated length along the frame axis on its own side of the key, scaling its value offset from the key by the factor length divided by its old frame extent (a handle on the correct side of its key keeps its direction; one on the wrong side is moved to the correct side with its scaled value offset), leaves a handle that has no frame extent and every unselected key alone, and changes no key, no handle type and no other handle (handles of the input that are away from their formula position stay where they are); every invalid argument is refused with an invalid-argument error.",
   "test": "extra::FamAnimopsEqualizeHandles",
   "tolerance": {
    "class": "ABS",
@@ -496,7 +496,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "the result equals the closed form on every main table case: removes every selected key from every curve of the list, keeps the order of the curves and of the remaining keys and all other settings, recomputes the formula handles of the curves it changed, and drops a curve whose keys were all removed (a curve that had no keys stays)"
+    "text": "the result equals the closed form on every main table case: removes every selected key from every curve of the list, keeps the order of the curves and of the remaining keys and all other settings, recomputes the formula handles of every curve it returns (a curve with no selected key included), and drops a curve whose keys were all removed (a curve that had no keys stays)"
    },
    {
     "id": "c2",
@@ -508,13 +508,13 @@
    }
   ],
   "const": "Delete Keyframes",
-  "corpus": "15 table cases (6 main, 5 edge, 4 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "17 table cases (8 main, 5 edge, 4 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-GRAPH-0014",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function DeleteSelectedKeys in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5518.",
   "op": "DeleteSelectedKeys",
   "rest": "the removal of the animation data and the empty action itself, the reference application's handling of driver curves and of curves with modifiers, the confirmation prompt and the undo step",
   "split_id": "D8-BLENDER-SPLITB-5518",
-  "statement": "In the kernel's animation operations model (functions of animops_sq29.h: a curve is a frame-sorted list of keys, each with a value, a left and a right handle, an interpolation mode, an easing, a handle type per side and a selected flag; every operation is a pure function that acts on the selected keys), the \"Delete Keyframes\" operation removes every selected key from every curve of the list, keeps the order of the curves and of the remaining keys and all other settings, recomputes the formula handles of the curves it changed, and drops a curve whose keys were all removed (a curve that had no keys stays); every invalid argument is refused with an invalid-argument error.",
+  "statement": "In the kernel's animation operations model (functions of animops_sq29.h: a curve is a frame-sorted list of keys, each with a value, a left and a right handle, an interpolation mode, an easing, a handle type per side and a selected flag; every operation is a pure function that acts on the selected keys), the \"Delete Keyframes\" operation removes every selected key from every curve of the list, keeps the order of the curves and of the remaining keys and all other settings, recomputes the formula handles of every curve it returns (a curve with no selected key included), and drops a curve whose keys were all removed (a curve that had no keys stays); every invalid argument is refused with an invalid-argument error.",
   "test": "extra::FamAnimopsDeleteKeys",
   "tolerance": {
    "class": "ABS",
@@ -525,7 +525,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "the result equals the closed form on every main table case: inserts into every selected curve a selected key at the given frame whose value is the curve's own value there (extrapolation included) and whose interpolation and easing are those of the key to its left (of the first key before the curve starts), with auto-clamped handles, then recomputes the formula handles; a frame that already holds a key leaves the curve unchanged, and a selected curve without keys is refused"
+    "text": "the result equals the closed form on every main table case: inserts into every selected curve a selected key at the given frame whose value is the curve's own value there (extrapolation included) and whose interpolation and easing are those of the key to its left (of the first key before the curve starts), with auto-clamped handles, then recomputes the formula handles of that curve; a frame that already holds a key leaves the curve unchanged, every curve that is not selected is returned exactly as it was, and a selected curve without keys is refused"
    },
    {
     "id": "c2",
@@ -537,13 +537,13 @@
    }
   ],
   "const": "Insert Keyframes",
-  "corpus": "25 table cases (14 main, 5 edge, 6 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "27 table cases (16 main, 5 edge, 6 refusals) on hand-built curves, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-GRAPH-0036",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function InsertKeysAtFrame in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5519.",
   "op": "InsertKeysAtFrame",
   "rest": "the reference application's insertion modes (all channels, selected, active, only needed), its keyframe types and handle defaults for new keys, and the interaction with keying sets and the current-frame cursor",
   "split_id": "D8-BLENDER-SPLITB-5519",
-  "statement": "In the kernel's animation operations model (functions of animops_sq29.h: a curve is a frame-sorted list of keys, each with a value, a left and a right handle, an interpolation mode, an easing, a handle type per side and a selected flag; every operation is a pure function that acts on the selected keys), the \"Insert Keyframes\" operation inserts into every selected curve a selected key at the given frame whose value is the curve's own value there (extrapolation included) and whose interpolation and easing are those of the key to its left (of the first key before the curve starts), with auto-clamped handles, then recomputes the formula handles; a frame that already holds a key leaves the curve unchanged, and a selected curve without keys is refused; every invalid argument is refused with an invalid-argument error.",
+  "statement": "In the kernel's animation operations model (functions of animops_sq29.h: a curve is a frame-sorted list of keys, each with a value, a left and a right handle, an interpolation mode, an easing, a handle type per side and a selected flag; every operation is a pure function that acts on the selected keys), the \"Insert Keyframes\" operation inserts into every selected curve a selected key at the given frame whose value is the curve's own value there (extrapolation included) and whose interpolation and easing are those of the key to its left (of the first key before the curve starts), with auto-clamped handles, then recomputes the formula handles of that curve; a frame that already holds a key leaves the curve unchanged, every curve that is not selected is returned exactly as it was, and a selected curve without keys is refused; every invalid argument is refused with an invalid-argument error.",
   "test": "extra::FamAnimopsInsertKeys",
   "tolerance": {
    "class": "ABS",
@@ -823,7 +823,7 @@
    }
   ],
   "const": "Move Channels",
-  "corpus": "25 table cases (13 main, 10 edge, 2 refusals) on hand-built channel lists, expected values from tools/xo/family_harness/gen_animops.py",
+  "corpus": "27 table cases (15 main, 10 edge, 2 refusals) on hand-built channel lists, expected values from tools/xo/family_harness/gen_animops.py",
   "id": "D8-BLENDER-ANIM-0013",
   "notes": "P2 animops 2026-12-24: table-driven family test (tests/extra/fam_animops_tests.cpp, data from tools/xo/family_harness/gen_animops.py) of the kernel function MoveChannels in the animation operations model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-5529.",
   "op": "MoveChannels",

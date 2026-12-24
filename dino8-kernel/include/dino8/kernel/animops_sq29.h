@@ -19,8 +19,8 @@
 //    along the line through the two end keys (a curve with one key stays constant).
 //  * Handle types: 0 free, 1 aligned, 2 vector, 3 auto, 4 auto-clamped. Vector puts a handle a third of the way to the neighbouring key (an end key
 //    mirrors the handle of its other side). Auto puts both handles on the line through the key with the slope between its neighbours, a third of the
-//    frame distance to each neighbour; the slope of an end key is 0. Auto-clamped is auto with slope 0 at a key that is a local extreme (not lower or not
-//    higher than both neighbours). Aligned turns its handle to point away from the opposite handle (the left follows the right when both are aligned),
+//    frame distance to each neighbour; the slope of an end key is 0. Auto-clamped is auto with slope 0 at a key whose value is at least the value of both
+//    neighbours or at most the value of both neighbours (a local extreme, ties included). Aligned turns its handle to point away from the opposite handle (the left follows the right when both are aligned),
 //    keeping its own length.
 //  * Interpolation modes: 0 constant, 1 linear, 2 bezier, 3 sine, 4 quad, 5 cubic, 6 quart, 7 quint, 8 expo, 9 circ. Easing: 0 in, 1 out, 2 in-out.
 //    Extrapolation: 0 constant, 1 linear.
