@@ -630,6 +630,7 @@ def rows_wave():
         cs.append(case("axis %d with falloff distance 3 (damped linearly, zero beyond)" % ax, pts, prm=[ax, 0.5, 0.5, 2.0, 4.0, 0.0, 0.0, 0.0, 3.0],
                        exp_pts=o_wave(pts, ax, 0.5, 0.5, 2.0, 4.0, 0.0, 0.0, 0.0, 3.0)))
     cs.append(case("width 0.5 (below 1) is accepted", pts, prm=[0, 0.0, 0.0, 1.0, 0.5, 0.0, 0.0, 0.0, 0.0], exp_pts=o_wave(pts, 0, 0.0, 0.0, 1.0, 0.5, 0.0, 0.0, 0.0, 0.0)))
+    cs.append(case("falloff distance 0.5 (below 1) damps", pts, prm=[0, 0.0, 0.0, 2.0, 4.0, 0.0, 0.0, 0.0, 0.5], exp_pts=o_wave(pts, 0, 0.0, 0.0, 2.0, 4.0, 0.0, 0.0, 0.0, 0.5)))
     cs.append(case("height 0 changes nothing", pts, prm=[0, 0.0, 0.0, 0.0, 4.0, 0.0, 0.0, 0.0, 0.0], exp_pts=pts))
     cs.append(case("width 0 refused", pts, prm=[0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0], throws=True))
     cs.append(case("width negative refused", pts, prm=[0, 0.0, 0.0, 1.0, -2.0, 0.0, 0.0, 0.0, 0.0], throws=True))
@@ -958,6 +959,11 @@ def rows_wire():
     kite = [(0.0, 0.0, 0.0), (3.0, 0.0, 0.0), (4.0, 2.0, 0.0), (1.0, 3.0, 0.0), (-1.0, 1.0, 0.0)]
     run("a convex pentagon with unequal angles, thickness 0.2", kite, [[0, 1, 2, 3, 4]], 0.2)
     run("two faces: a square and a triangle sharing an edge", [(0.0, 0.0, 0.0), (2.0, 0.0, 0.0), (2.0, 2.0, 0.0), (0.0, 2.0, 0.0), (1.0, 3.5, 0.0)], [[0, 1, 2, 3], [3, 2, 4]], 0.3)
+    trap = [(4.0, 0.0, 0.0), (6.0, 0.0, 0.0), (10.0, 10.0, 0.0), (0.0, 10.0, 0.0)]
+    run("trapezoid whose short first edge nearly vanishes, thickness 1.4", trap, [[0, 1, 2, 3]], 1.4)
+    cs.append(case("trapezoid whose short first edge is turned over at thickness 1.6 (only that edge) is refused", trap, [[0, 1, 2, 3]], prm=[1.6], throws=True))
+    acute = [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (-4.0, 1.0, 0.0)]
+    run("thin acute triangle (corner of about 11 degrees), thickness 0.05", acute, [[0, 1, 2]], 0.05)
     cs.append(case("square of side 2 at thickness 1.0001: the inner square is turned over, refused", sq, sqF, prm=[1.0001], throws=True))
     cs.append(case("square of side 2 at thickness 1.2: the inner square is turned over, refused", sq, sqF, prm=[1.2], throws=True))
     cs.append(case("triangle just over its inradius (0.57735) refused", et, [[0, 1, 2]], prm=[0.58], throws=True))
@@ -1013,6 +1019,7 @@ def rows_skin():
     cs.append(case("radius NaN refused", [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0)], w1=[1.0, NAN], throws=True))
     cs.append(case("radius infinite refused", [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0)], w1=[INF, 1.0], throws=True))
     cs.append(case("coincident first pair refused", [(1.0, 1.0, 1.0), (1.0, 1.0, 1.0)], w1=[1.0, 1.0], throws=True))
+    cs.append(case("a coincident later pair refused", [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 0.0, 0.0)], w1=[1.0, 1.0, 1.0], throws=True))
     cs.append(case("a bend refused", [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 1.0, 0.0)], w1=[1.0, 1.0, 1.0], throws=True))
     cs.append(case("a reversal along the line refused", [(0.0, 0.0, 0.0), (2.0, 0.0, 0.0), (1.0, 0.0, 0.0)], w1=[1.0, 1.0, 1.0], throws=True))
     cs.append(case("a deviation of 2e-9 relative to the segment length refused", [(0.0, 0.0, 0.0), (4.0, 0.0, 0.0), (8.0, 1.6e-8, 0.0)], w1=[1.0, 1.0, 1.0], throws=True))
@@ -1124,6 +1131,13 @@ def rows_wnormals():
     G, GF = grid(2, 1)
     cs.append(case("a flat sheet with opposite-wound faces cancels at the shared vertices", [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 1.0, 0.0), (0.0, 1.0, 0.0)], [[0, 1, 2], [0, 3, 2]], prm=[0],
                    exp_pts=o_wnormals([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 1.0, 0.0), (0.0, 1.0, 0.0)], [[0, 1, 2], [0, 3, 2]], 0)))
+    zero_dup = [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (5.0, 5.0, 5.0), (5.0, 5.0, 5.0), (6.0, 5.0, 5.0)]
+    zf = [[0, 1, 2], [3, 4, 5]]
+    for mode in (1, 2):
+        cs.append(case("a zero-area face with coincident corners is skipped, weighting %d" % mode, zero_dup, zf, prm=[mode], exp_pts=o_wnormals(zero_dup, zf, mode)))
+    sc = [(0.0, -5.5, -1.0), (0.0, -1.5, -0.5), (0.0, 0.5, -0.25), (0.0, -1.0, 3.0)]
+    for mode in (1, 2):
+        cs.append(case("a face with a straight (180 degree) corner, weighting %d: its angle is pi" % mode, sc, [[0, 1, 2, 3]], prm=[mode], exp_pts=o_wnormals(sc, [[0, 1, 2, 3]], mode)))
     dup = [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0)]
     cs.append(case("area weighting does not look at angles, so a coincident corner pair is accepted", dup, [[0, 1, 2, 3]], prm=[0], exp_pts=[(0.0, 0.0, 1.0)] * 4))
     cs.append(case("angle weighting refuses a face with two coincident corner positions", dup, [[0, 1, 2, 3]], prm=[1], throws=True))

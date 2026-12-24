@@ -124,7 +124,7 @@
   "op": "WaveVertices",
   "test": "extra::FamModifiersWave",
   "statement": "Wave modifier, closed-form model (kernel WaveVertices): z changes by height * damp * sin(2 pi (d - speed * time) / width + phase), where d is x - x0 (axis 0), y - y0 (axis 1) or the distance to (x0, y0) (axis 2), and damp is max(0, 1 - |d| / falloff) when falloff is above 0 and 1 when it is 0; x and y never change; a width that is not positive and finite, a negative or non-finite falloff, an axis outside 0..2 and non-finite numbers or points are refused with an invalid-argument error.",
-  "corpus": "25 table cases (14 refusals) on points spread over four quadrants, expected values from tools/xo/family_harness/gen_modifiers.py",
+  "corpus": "26 table cases (14 refusals) on points spread over four quadrants, expected values from tools/xo/family_harness/gen_modifiers.py",
   "rest": "the reference modifier's lifetime and start-delay window, its normal-direction displacement option, cyclic and falloff options, texture and vertex-group scoping, and the per-axis Normals mode",
   "tolerance": {
    "class": "ABS",
@@ -432,7 +432,7 @@
   "op": "Wireframe",
   "test": "extra::FamModifiersWireframe",
   "statement": "Wireframe modifier, closed-form flat inset-ring model (kernel Wireframe): each convex face is turned into a ring of one quad per edge between the original corners and an inner polygon whose edges are `thickness` away from the original edges (the inner corner lies on the corner's bisector, thickness / sin(half the corner angle) away); vertices are the old ones then the inner corners of each face in face order, quads [p_i, p_i+1, q_i+1, q_i]; the ring area of a square of side 2 is 4 - (2 - 2 t)^2; a thickness that is not positive and finite, one that collapses or turns over a face (an inner edge no longer pointing the way of its outer edge; the exact collapse thickness itself is not pinned), a straight or spiked corner, a coincident corner and a malformed face are refused with an invalid-argument error.",
-  "corpus": "30 table cases (16 refusals), expected values from tools/xo/family_harness/gen_modifiers.py (offset-line intersection, independent of the bisector form in the C++)",
+  "corpus": "33 table cases (17 refusals), expected values from tools/xo/family_harness/gen_modifiers.py (offset-line intersection, independent of the bisector form in the C++)",
   "rest": "the reference modifier's solid wire (extruded tube) with offset, boundary, crease, replace-original and material options, its thickness-by-vertex-group scoping and its even-thickness and relative-thickness modes",
   "tolerance": {
    "class": "ABS",
@@ -460,7 +460,7 @@
   "op": "SkinChain",
   "test": "extra::FamModifiersSkin",
   "statement": "Skin modifier, closed-form straight-chain model (kernel SkinChain): a chain of collinear points with a square section of half-side radii[i] at point i becomes a box tube: four corners per point at +-u +-v with u = unit(d x e) for the unit axis e of the smallest component of the chain direction d (ties x before y before z) and v = d x u, four side quads per segment and two end caps, outward oriented, so that equal radii r over length L give volume (2r)^2 L and a taper from half-side r1 to r2 gives the square frustum volume L / 3 (A1 + A2 + sqrt(A1 A2)), A = (2r)^2; fewer than two points, radii of another count or not positive and finite, a first pair of coincident points, a bend or reversal and a deviation above 1e-9 of the segment length are refused with an invalid-argument error.",
-  "corpus": "29 table cases (12 refusals), expected values from tools/xo/family_harness/gen_modifiers.py (frame by the stated rule; counts, area and volume are closed forms)",
+  "corpus": "30 table cases (13 refusals), expected values from tools/xo/family_harness/gen_modifiers.py (frame by the stated rule; counts, area and volume are closed forms)",
   "rest": "the reference modifier's branching skeletons and loose-ends handling, its per-axis radius, smoothing and symmetry options, bent chains (joint frames and mitres), its root marking and its vertex-group and armature creation",
   "tolerance": {
    "class": "ABS",
@@ -544,7 +544,7 @@
   "op": "WeightedNormals",
   "test": "extra::FamModifiersWeightedNormals",
   "statement": "Weighted Normal modifier, closed-form model (kernel WeightedNormals): the normal at a vertex is the normalised sum, over the faces that use it, of weight * unit face normal, the weight being the face area, the face's corner angle at the vertex or their product (a face of zero area adds nothing, a vertex of no face or of cancelling faces gets the zero vector); the angle weightings refuse a face with two coincident corner positions; a face with fewer than 3 corners, a repeated or out-of-range corner and a non-finite vertex are refused with an invalid-argument error.",
-  "corpus": "31 table cases (8 refusals) on a cube, a box, two tetrahedra, a mixed fan, a prism and degenerate faces, expected values from tools/xo/family_harness/gen_modifiers.py",
+  "corpus": "35 table cases (8 refusals) on a cube, a box, two tetrahedra, a mixed fan, a prism and degenerate faces, expected values from tools/xo/family_harness/gen_modifiers.py",
   "rest": "the reference modifier's weight (strength) parameter, its threshold and keep-sharp options, its face-influence and vertex-group scoping and the interplay with custom split normals",
   "tolerance": {
    "class": "ABS",

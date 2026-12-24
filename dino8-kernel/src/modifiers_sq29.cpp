@@ -479,7 +479,7 @@ Soup SkinChain(const std::vector<V3>& pts, const std::vector<double>& radii) {
   NeedFinite(pts);
   Need(pts.size() >= 2 && radii.size() == pts.size(), "need two points and one radius per point");
   for (double r : radii) Need(std::isfinite(r) && r > 0.0, "radius must be positive");
-  const V3 d = Unit(Sub(pts[1], pts[0]));
+  const V3 d = Unit(Sub(pts.at(1), pts.at(0)));
   for (std::size_t i = 0; i + 1 < pts.size(); ++i) {
     const V3 seg = Sub(pts[i + 1], pts[i]);
     Need(Dot(seg, d) > 0.0 && Len(Cross(seg, d)) <= 1e-9 * Len(seg), "chain is not straight");
