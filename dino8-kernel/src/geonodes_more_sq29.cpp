@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <initializer_list>
+#include <iterator>
 #include <map>
 #include <numeric>
 #include <stdexcept>
@@ -90,7 +91,7 @@ V3 ClosestOnTriangle(V3 p, V3 a, V3 b, V3 c) {
   const double wc = Dot3(Cross3(Minus(b, a), Minus(q, a)), n);
   if (wa >= 0.0 && wb >= 0.0 && wc >= 0.0) return q;
   const V3 cand[3] = {ClosestOnSegment(p, a, b), ClosestOnSegment(p, b, c), ClosestOnSegment(p, c, a)};
-  return *std::min_element(cand, cand + 3, [&p](V3 x, V3 y) { return Dot3(Minus(p, x), Minus(p, x)) < Dot3(Minus(p, y), Minus(p, y)); });
+  return *std::min_element(std::begin(cand), std::end(cand), [&p](V3 x, V3 y) { return Dot3(Minus(p, x), Minus(p, x)) < Dot3(Minus(p, y), Minus(p, y)); });
 }
 
 }  // namespace
@@ -386,22 +387,21 @@ Merged MergePoints(const std::vector<V3>& pts, const std::vector<char>& mask, do
   CheckMask(mask, pts.size());
   if (!(distance >= 0.0)) throw std::invalid_argument("distance must not be negative");
   Merged out;
-  out.map.assign(pts.size(), 0);
-  std::vector<char> placed(pts.size(), 0);
+  out.map.resize(pts.size());
+  std::vector<bool> merged(pts.size(), false);
   const double limit = distance * distance;
   for (std::size_t i = 0; i < pts.size(); ++i) {
-    if (placed.at(i) != 0) continue;
+    if (merged.at(i)) continue;
     const int id = static_cast<int>(out.points.size());
     out.points.push_back(pts[i]);
     out.map[i] = id;
-    placed[i] = 1;
     if (!Picked(mask, i)) continue;
-    for (std::size_t j = i + 1; j < pts.size(); ++j) {
-      if (placed.at(j) != 0 || !Picked(mask, j)) continue;
+    for (std::size_t j = i; ++j < pts.size();) {
+      if (merged.at(j) || !Picked(mask, j)) continue;
       const V3 d = Minus(pts[j], pts[i]);
       if (Dot3(d, d) <= limit) {
         out.map[j] = id;
-        placed[j] = 1;
+        merged[j] = true;
       }
     }
   }

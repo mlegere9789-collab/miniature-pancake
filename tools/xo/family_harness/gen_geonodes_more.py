@@ -287,12 +287,12 @@ def gen_g0125():
     add_case("y = pi/2 - 2e-9 is not (cosine above 1e-9): z is reported", [trs((0, 0, 0), (0.9, PI / 2 - 2e-9, 0.4), (1, 1, 1))], group=2)
     add_case("y = -pi/2 + 5e-10 is gimbal-locked", [trs((0, 0, 0), (-0.8, -PI / 2 + 5e-10, 0.4), (1, 1, 1))], group=2)
     add_case("y = -pi/2 + 2e-9 is not", [trs((0, 0, 0), (-0.8, -PI / 2 + 2e-9, 0.4), (1, 1, 1))], group=2)
-    cos9 = mat([[1e-9, 0.0, 1.0], [0.0, 1.0, 0.0], [-1.0, 0.0, 1e-9]], (1, 2, 3))
+    cos9 = mat([[1e-9, 0.6, 1.0], [0.0, 0.8, 0.0], [-1.0, 0.5, 2e-9]], (1, 2, 3))
     add_case("a cosine of y of exactly 1e-9 is still gimbal-locked", [cos9], group=2)
     add_case("the identity", [IDENT], group=2)
     add_case("no instances", [], group=2)
     for k, s in enumerate([(0, 1, 1), (1, 0, 1), (1, 1, 0)]):
-        case(r, "a zero-length axis %d is refused" % k, 2, 0.0, refuse=True, c=trs((0, 0, 0), (0.1, 0.2, 0.3), s))
+        case(r, "a zero-length axis %d is refused" % k, 2, 0.0, refuse=True, c=trs((1, 2, 3), (0.1, 0.2, 0.3), s))
     case(r, "a zero matrix among good ones is refused", 2, 0.0, refuse=True, c=inst_flat([IDENT, [0.0] * 16]))
     ROWS[r] = dict(op="geonodes_more::InstanceRotations", name="Instance Rotation", test="FamGeoNodesMore0125", tol="1e-9", kind="inst", id="D8-BLENDER-GEONODE-0125",
                    statement="The Instance Rotation node, modelled by geonodes_more::InstanceRotations: for each instance's 4x4 matrix it returns Euler angles (x, y, z in radians, y in [-pi/2, pi/2]) such that Rz Ry Rx of them is the matrix's rotation with the lengths of its three axis columns divided out (the translation is ignored, a mirrored axis stays in the angles); when the cosine of y is not above 1e-9 the rotation is gimbal-locked and the angles are z = 0 with x carrying the turn; a matrix with a zero-length axis column is refused.",
