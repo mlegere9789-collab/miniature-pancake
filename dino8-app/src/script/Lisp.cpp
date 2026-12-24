@@ -945,11 +945,12 @@ long long NeedWhole(const char* fn, const Value& v) {
   return v.i;
 }
 
+// The text without the blanks (space, tab, newline, vertical tab, form feed, carriage return) at either end.
 std::string Trim(const std::string& s) {
-  size_t b = 0, e = s.size();
-  while (b < e && std::isspace(static_cast<unsigned char>(s[b]))) ++b;
-  while (e > b && std::isspace(static_cast<unsigned char>(s[e - 1]))) --e;
-  return s.substr(b, e - b);
+  static const char* const kBlank = " \t\n\v\f\r";
+  const size_t b = s.find_first_not_of(kBlank);
+  if (b == std::string::npos) return "";
+  return s.substr(b, s.find_last_not_of(kBlank) - b + 1);
 }
 
 long long Gcd64(long long a, long long b) { while (b) { const long long t = a % b; a = b; b = t; } return a; }
@@ -1006,10 +1007,11 @@ bool ParsePlain(const std::string& s, bool allow_exp, double& out) {
   out = std::strtod(s.c_str(), &end);
   return end && *end == 0;
 }
-bool ParseWholeDigits(const std::string& s, long long& out) {
-  if (s.empty() || s.size() > 15) return false;
+// A whole number written with digits only (any number of digits).
+bool ParseWholeDigits(const std::string& s, double& out) {
+  if (s.empty()) return false;
   for (char c : s) if (!std::isdigit(static_cast<unsigned char>(c))) return false;
-  out = std::atoll(s.c_str());
+  out = std::strtod(s.c_str(), nullptr);
   return true;
 }
 // "17", "17.5", "1/2", "17 1/2" (the inches or the units part, no sign).
@@ -1020,9 +1022,9 @@ bool ParseMixed(const std::string& in_s, bool allow_decimal, double& out) {
   auto frac = [](const std::string& t, double& v) {
     const size_t sl = t.find('/');
     if (sl == std::string::npos) return false;
-    long long n, d;
+    double n, d;
     if (!ParseWholeDigits(t.substr(0, sl), n) || !ParseWholeDigits(t.substr(sl + 1), d) || d == 0) return false;
-    v = static_cast<double>(n) / static_cast<double>(d);
+    v = n / d;
     return true;
   };
   if (sp == std::string::npos) {
@@ -1030,10 +1032,9 @@ bool ParseMixed(const std::string& in_s, bool allow_decimal, double& out) {
     if (s.find_first_of("+-") != std::string::npos) return false;
     return allow_decimal && ParsePlain(s, false, out);
   }
-  long long w;
-  double f;
+  double w, f;
   if (!ParseWholeDigits(s.substr(0, sp), w) || !frac(Trim(s.substr(sp + 1)), f)) return false;
-  out = static_cast<double>(w) + f;
+  out = w + f;
   return true;
 }
 // mode 1..5 as rtos writes them (3 and 4 are interchangeable); false: not in that format.
@@ -1072,6 +1073,7 @@ bool DistOf(const std::string& in_s, int mode, double& out) {
 double NormAngle(double a) {
   a = std::fmod(a, 2 * kRw2Pi);
   if (a < 0) a += 2 * kRw2Pi;
+  if (a == 0) a = 0;   // a negative zero (from a whole number of negative turns) is written as 0, not -0
   return a;
 }
 // Non-negative degrees as degrees, minutes and seconds: precision 0 whole degrees, 1-2 minutes, 3-4 seconds, 5 and
@@ -1123,7 +1125,7 @@ std::string AngTos(double rad, int mode, int prec, bool compact) {
   if (std::fabs(deg - 180.0) < eps) return cardinal("W");
   if (std::fabs(deg - 270.0) < eps) return cardinal("S");
   char ns, ew;
-  double th;
+  double th = 0;
   if (deg < 90) { ns = 'N'; ew = 'E'; th = 90 - deg; }
   else if (deg < 180) { ns = 'N'; ew = 'W'; th = deg - 90; }
   else if (deg < 270) { ns = 'S'; ew = 'W'; th = 270 - deg; }
@@ -1181,7 +1183,7 @@ bool AngToF(const std::string& in_s, int mode, double& rad) {
     else if (s == "S") rad = 3 * kRw2Pi / 2;
     else {
       if (s.size() < 3 || (s.front() != 'N' && s.front() != 'S') || (s.back() != 'E' && s.back() != 'W')) return false;
-      double th;
+      double th = 0;
       if (!ParseDms(Lower(s.substr(1, s.size() - 2)), th) || th < 0 || th > 90) return false;
       const bool north = s.front() == 'N', east = s.back() == 'E';
       const double deg = north ? (east ? 90 - th : 90 + th) : (east ? 270 + th : 270 - th);
@@ -1194,8 +1196,10 @@ bool AngToF(const std::string& in_s, int mode, double& rad) {
 
 // ---- cvunit ----------------------------------------------------------------------------------------------------
 // Dimensions: length, mass, time, temperature, angle. Factors to the SI unit (meter, kilogram, second, kelvin, radian).
-struct UnitDef { const char* names; double f; int d[5]; double off; };
-const UnitDef kUnits[] = {
+struct UnitDef { const char* names; double f; std::array<int, 5> d; double off; };
+// The table is a function-local static so that it is built on first use, after program start (the mutation gate switches code on at start-up).
+const std::vector<UnitDef>& UnitTable() {
+  static const std::vector<UnitDef> kUnits = {
   {"meter|meters|metre|metres|m", 1, {1, 0, 0, 0, 0}, 0},
   {"kilometer|kilometers|km", 1000, {1, 0, 0, 0, 0}, 0},
   {"centimeter|centimeters|cm", 0.01, {1, 0, 0, 0, 0}, 0},
@@ -1248,12 +1252,14 @@ const UnitDef kUnits[] = {
   {"watt|watts|w", 1, {2, 1, -3, 0, 0}, 0},
   {"kilowatt|kilowatts|kw", 1000, {2, 1, -3, 0, 0}, 0},
   {"horsepower|hp", 745.69987158227, {2, 1, -3, 0, 0}, 0},
-};
+  };
+  return kUnits;
+}
 
-struct UnitExpr { double f = 1; int d[5] = {0, 0, 0, 0, 0}; double off = 0; };
+struct UnitExpr { double f = 1; std::array<int, 5> d{{0, 0, 0, 0, 0}}; double off = 0; };
 
 bool UnitName(const std::string& name, const UnitDef*& out) {
-  for (const UnitDef& u : kUnits) {
+  for (const UnitDef& u : UnitTable()) {
     std::string all = std::string("|") + u.names + "|";
     if (all.find("|" + name + "|") != std::string::npos) { out = &u; return true; }
   }
@@ -1287,7 +1293,7 @@ bool ParseUnitExpr(const std::string& text, UnitExpr& out) {
     ++terms;
     const int p = sign * power;
     r.f *= std::pow(u->f, p);
-    for (int k = 0; k < 5; ++k) r.d[k] += u->d[k] * p;
+    std::transform(r.d.begin(), r.d.end(), u->d.begin(), r.d.begin(), [p](int sum, int each) { return sum + each * p; });
     if (terms == 1 && p == 1) r.off = u->off;
     if (j >= s.size()) break;
     sign = s[j] == '/' ? -1 : 1;
@@ -1298,7 +1304,7 @@ bool ParseUnitExpr(const std::string& text, UnitExpr& out) {
   return true;
 }
 bool CvUnit(double v, const UnitExpr& from, const UnitExpr& to, double& out) {
-  for (int k = 0; k < 5; ++k) if (from.d[k] != to.d[k]) return false;
+  if (from.d != to.d) return false;
   out = ((v * from.f + from.off) - to.off) / to.f;
   return true;
 }
@@ -1423,7 +1429,7 @@ void AddRw2(std::map<std::string, BuiltinFn>& t) {
   t["angtos"] = [](Interp& in, List& a) {
     NeedArgs("angtos", a, 1, 3);
     const double ang = NeedNum("angtos", a[0]);
-    const long long mode = a.size() >= 2 && !IsNil(a[1]) ? NeedWhole("angtos", a[1]) : static_cast<long long>(HostNum(in, "AUNITS", 0));
+    const long long mode = a.size() > 1 && !IsNil(a.at(1)) ? NeedWhole("angtos", a.at(1)) : static_cast<long long>(HostNum(in, "AUNITS", 0));
     const long long prec = a.size() == 3 && !IsNil(a[2]) ? NeedWhole("angtos", a[2]) : static_cast<long long>(HostNum(in, "AUPREC", 0));
     if (mode < 0 || mode > 4) Fail("bad argument value: angtos mode must be 0 to 4");
     if (prec < 0 || prec > 8) Fail("bad argument value: angtos precision must be 0 to 8");
@@ -1460,8 +1466,8 @@ void AddRw2(std::map<std::string, BuiltinFn>& t) {
   // (cvunit value from-unit to-unit): a number or a list of numbers; nil for an unknown or incompatible unit.
   t["cvunit"] = [](Interp&, List& a) {
     NeedArgs("cvunit", a, 3, 3);
-    const std::string& from = NeedStr("cvunit", a[1]);
-    const std::string& to = NeedStr("cvunit", a[2]);
+    const std::string& from = NeedStr("cvunit", a.at(1));
+    const std::string& to = NeedStr("cvunit", a.at(2));
     if (!IsNum(a[0]) && !IsList(a[0])) Fail("bad argument type: numberp or point list: " + Interp::Format(a[0], true) + " in cvunit");
     UnitExpr f, g;
     if (!ParseUnitExpr(from, f) || !ParseUnitExpr(to, g)) return Nil();
@@ -2391,14 +2397,14 @@ struct Builtins {
     // An empty pattern (or an empty regex match) replaces nothing.
     t["acet-str-replace"] = [](Interp&, List& a) {
       NeedArgs("acet-str-replace", a, 3, 6);
-      const std::string pat = NeedStr("acet-str-replace", a[0]);
-      const std::string rep = NeedStr("acet-str-replace", a[1]);
-      const std::string src = NeedStr("acet-str-replace", a[2]);
-      const bool icase = a.size() > 3 && Truthy(a[3]);
-      const bool rx = a.size() > 4 && Truthy(a[4]);
+      const std::string pat = NeedStr("acet-str-replace", a.at(0));
+      const std::string rep = NeedStr("acet-str-replace", a.at(1));
+      const std::string src = NeedStr("acet-str-replace", a.at(2));
+      const bool icase = a.size() > 3 && Truthy(a.at(3));
+      const bool rx = a.size() > 4 && Truthy(a.at(4));
       long long limit = 0;
-      if (a.size() > 5 && !IsNil(a[5])) {
-        limit = NeedWhole("acet-str-replace", a[5]);
+      if (a.size() > 5 && !IsNil(a.at(5))) {
+        limit = NeedWhole("acet-str-replace", a.at(5));
         if (limit < 0) Fail("bad argument value: the count of acet-str-replace must not be negative");
       }
       if (pat.empty()) return Str(src);
@@ -2442,6 +2448,56 @@ struct Builtins {
         ++done;
       }
       if (at < src.size()) out.append(src, at, std::string::npos);
+      return Str(out);
+    };
+    // (acet-str-find pattern string [matchcase [regex]]): the 1-based character position of the first place where the pattern occurs in the string, nil when it
+    // does not. The ASCII letters are compared without regard to case unless matchcase is non-nil. A non-nil regex reads the pattern as an ECMAScript regular
+    // expression (the first match, counted from the left, is the one reported). An empty pattern finds nothing. A non-string argument reports the usage.
+    t["acet-str-find"] = [](Interp&, List& a) {
+      static const char* kUsage = "usage: (acet-str-find pattern string [matchcase [regex]])";
+      if (a.size() < 2 || a.size() > 4 || a.at(0).t != Value::T::Str || a.at(1).t != Value::T::Str) Fail(kUsage);
+      const bool match_case = a.size() > 2 && !IsNil(a.at(2));
+      const bool rx = a.size() > 3 && !IsNil(a.at(3));
+      const std::string& pat = a.at(0).s;
+      const std::string& hay = a.at(1).s;
+      if (pat.empty()) return Nil();
+      size_t at = std::string::npos;
+      if (rx) {
+        std::regex re;
+        try {
+          re = std::regex(pat, match_case ? std::regex::ECMAScript : std::regex::ECMAScript | std::regex::icase);
+        } catch (const std::regex_error&) {
+          Fail("bad argument value: the pattern of acet-str-find is not a regular expression");
+        }
+        std::smatch m;
+        if (std::regex_search(hay, m, re)) at = static_cast<size_t>(m.position(0));
+      } else {
+        at = match_case ? hay.find(pat) : Lower(hay).find(Lower(pat));
+      }
+      if (at == std::string::npos) return Nil();
+      return Int(static_cast<long long>(Utf8Decode(hay.substr(0, at)).size()) + 1);
+    };
+    // (acet-str-format format arg ...): the format with each %1 to %9 replaced by the argument of that number (the first argument after the format is 1, a
+    // placeholder may repeat or come in any order). An integer is written in decimal, a real as rtos writes it under the current LUNITS and LUPREC, a string as
+    // it is. A % that is not followed by a digit 1 to 9 is an ordinary character. A placeholder without an argument, or an argument of another kind, is refused.
+    t["acet-str-format"] = [](Interp& in, List& a) {
+      if (a.empty() || a.at(0).t != Value::T::Str) Fail("usage: (acet-str-format format arg ...)");
+      const std::string& fmt = a.at(0).s;
+      std::string out;
+      for (size_t i = 0; i < fmt.size(); ++i) {
+        if (fmt[i] != '%' || i + 1 >= fmt.size() || fmt[i + 1] < '1' || fmt[i + 1] > '9') { out += fmt[i]; continue; }
+        const size_t n = static_cast<size_t>(fmt[i + 1] - '0');
+        ++i;
+        if (n >= a.size()) Fail("bad argument value: the format of acet-str-format uses an argument that was not given");
+        const Value& v = a.at(n);
+        if (v.t == Value::T::Int) out += std::to_string(v.i);
+        else if (v.t == Value::T::Real) {
+          const long long mode = static_cast<long long>(HostNum(in, "LUNITS", 2)), prec = static_cast<long long>(HostNum(in, "LUPREC", 4));
+          if (mode < 1 || mode > 5 || prec < 0 || prec > 16) Fail("bad argument value: LUNITS or LUPREC out of range in acet-str-format");
+          out += RtosFormat(v.r, static_cast<int>(mode), static_cast<int>(prec));
+        } else if (v.t == Value::T::Str) out += v.s;
+        else Fail("bad argument type: an integer, real or string in acet-str-format");
+      }
       return Str(out);
     };
     // evaluation
@@ -3746,9 +3802,9 @@ struct Builtins {
     // compared without regard to case unless matchCase is non-nil. A non-string argument reports the usage.
     t["acet-str-collate"] = [](Interp&, List& a) {
       static const char* kUsage = "usage: (acet-str-collate str1 str2 [matchCase])";
-      if (a.size() < 2 || a.size() > 3 || a[0].t != Value::T::Str || a[1].t != Value::T::Str) Fail(kUsage);
-      const bool match_case = a.size() == 3 && !IsNil(a[2]);
-      const std::string x = match_case ? a[0].s : Lower(a[0].s), y = match_case ? a[1].s : Lower(a[1].s);
+      if (a.size() < 2 || a.size() > 3 || a.at(0).t != Value::T::Str || a.at(1).t != Value::T::Str) Fail(kUsage);
+      const bool match_case = a.size() == 3 && !IsNil(a.at(2));
+      const std::string x = match_case ? a.at(0).s : Lower(a.at(0).s), y = match_case ? a.at(1).s : Lower(a.at(1).s);
       const int c = x.compare(y);   // std::string compares as unsigned char: the UTF-8 byte order
       return Int(c < 0 ? -1 : c > 0 ? 1 : 0);
     };
@@ -3756,9 +3812,9 @@ struct Builtins {
     // is non-nil. A non-string argument reports the usage.
     t["acet-str-equal"] = [](Interp&, List& a) {
       static const char* kUsage = "usage: (acet-str-equal str1 str2 [matchCase])";
-      if (a.size() < 2 || a.size() > 3 || a[0].t != Value::T::Str || a[1].t != Value::T::Str) Fail(kUsage);
-      const bool match_case = a.size() == 3 && !IsNil(a[2]);
-      return Bool(match_case ? a[0].s == a[1].s : Lower(a[0].s) == Lower(a[1].s));
+      if (a.size() < 2 || a.size() > 3 || a.at(0).t != Value::T::Str || a.at(1).t != Value::T::Str) Fail(kUsage);
+      const bool match_case = a.size() == 3 && !IsNil(a.at(2));
+      return Bool(match_case ? a.at(0).s == a.at(1).s : Lower(a.at(0).s) == Lower(a.at(1).s));
     };
     // (acet-str-wcmatch string pattern [matchCase]): the wildcard comparison of (wcmatch), but without regard to the case of the ASCII letters unless matchCase is
     // non-nil. A non-string argument reports the usage.
@@ -3768,6 +3824,11 @@ struct Builtins {
       const bool match_case = a.size() == 3 && !IsNil(a[2]);
       return Bool(match_case ? WcMatch(a[0].s, a[1].s) : WcMatch(Lower(a[0].s), Lower(a[1].s)));
     };
+    // (*push-error-using-command*), (*push-error-using-stack*), (*pop-error-mode*): no arguments, each returns T. The first two declare how a custom *error*
+    // function reads variables, the last one cancels the latest declaration; this interpreter runs *error* functions the same way in every mode.
+    t["*push-error-using-command*"] = [](Interp&, List& a) { NeedArgs("*push-error-using-command*", a, 0, 0); return True(); };
+    t["*push-error-using-stack*"] = [](Interp&, List& a) { NeedArgs("*push-error-using-stack*", a, 0, 0); return True(); };
+    t["*pop-error-mode*"] = [](Interp&, List& a) { NeedArgs("*pop-error-mode*", a, 0, 0); return True(); };
     // (acet-load-expresstools): the utility functions of this family are built in, so there is nothing to load: takes no arguments, may be called any number of
     // times, and returns nil.
     t["acet-load-expresstools"] = [](Interp&, List& a) {
@@ -4192,7 +4253,7 @@ Value Interp::EvalList(const Value& form) {
   const std::string& n = head.s;
   // special forms (these names cannot be redefined)
   if (n == "quote") { if (items.size() != 2) Fail("quote takes one argument"); return items[1]; }
-  if (n == "function") { if (items.size() != 2) Fail("function takes one argument"); return items[1].t == Value::T::List ? Eval(items[1]) : items[1]; }
+  if (n == "function") { if (items.size() != 2) Fail("function takes one argument"); return items.at(1).t == Value::T::List ? Eval(items.at(1)) : items.at(1); }
   if (n == "setq") {
     if (items.size() < 3 || items.size() % 2 == 0) Fail("setq needs symbol/value pairs");
     Value last = Nil();
