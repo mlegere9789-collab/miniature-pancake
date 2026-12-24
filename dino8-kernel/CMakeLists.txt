@@ -107,6 +107,7 @@ add_library(dino8_kernel STATIC
   src/mesh_sq26.cpp
   src/mesh_sq28.cpp
   src/modifiers_sq29.cpp
+  src/colornodes_sq29.cpp
   src/mesh_sq29.cpp
   src/constraints_sq29.cpp
   src/select_sq17.cpp
