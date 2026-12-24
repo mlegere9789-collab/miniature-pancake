@@ -432,8 +432,8 @@
   "op": "Wireframe",
   "test": "extra::FamModifiersWireframe",
   "statement": "Wireframe modifier, closed-form flat inset-ring model (kernel Wireframe): each convex face is turned into a ring of one quad per edge between the original corners and an inner polygon whose edges are `thickness` away from the original edges (the inner corner lies on the corner's bisector, thickness / sin(half the corner angle) away); vertices are the old ones then the inner corners of each face in face order, quads [p_i, p_i+1, q_i+1, q_i]; the ring area of a square of side 2 is 4 - (2 - 2 t)^2; a thickness that is not positive and finite, one that collapses or turns over a face (an inner edge no longer pointing the way of its outer edge; the exact collapse thickness itself is not pinned), a straight or spiked corner, a coincident corner and a malformed face are refused with an invalid-argument error.",
-  "corpus": "50 table cases (30 refusals), expected values from tools/xo/family_harness/gen_modifiers.py (offset-line intersection, independent of the bisector form in the C++)",
-  "rest": "the reference modifier's solid wire (extruded tube) with offset, boundary, crease, replace-original and material options, its thickness-by-vertex-group scoping and its even-thickness and relative-thickness modes",
+  "corpus": "51 table cases (31 refusals), expected values from tools/xo/family_harness/gen_modifiers.py (offset-line intersection, independent of the bisector form in the C++)",
+  "rest": "the reference modifier's solid wire (extruded tube) with offset, boundary, crease, replace-original and material options, its thickness-by-vertex-group scoping and its even-thickness and relative-thickness modes. The separate checks that refuse a non-finite vertex and a face of two corners before the corner work are not told apart by this function's table: its later length and direction tests refuse those inputs as well.",
   "tolerance": {
    "class": "ABS",
    "threshold": "1e-12 on coordinates (a 0.1 percent error in a formula term is caught); counts, indices and flags exact"
@@ -449,7 +449,7 @@
    },
    {
     "id": "c3",
-    "text": "thickness zero, negative, NaN or infinite, a straight corner, a spike, coincident corners, a face of two corners, a corner index equal to the vertex count (4 on the square, in the first and last place), a non-adjacent repeated corner ([0,1,2,1]) and a NaN vertex are refused with an invalid-argument error; a NaN and an infinity in each of the x, y and z coordinates of a vertex are refused with an invalid-argument error as well"
+    "text": "thickness zero, negative, NaN or infinite, a straight corner, a spike, coincident corners, a face of two corners, a corner index equal to the vertex count (4 on the square, in the first and last place), a non-adjacent repeated corner ([0,1,2,1], and an eight-corner loop of two squares touching at vertex 0 that visits vertex 0 twice) and a NaN vertex are refused with an invalid-argument error; a NaN and an infinity in each of the x, y and z coordinates of a vertex are refused with an invalid-argument error as well"
    }
   ],
   "split_id": "D8-BLENDER-SPLITB-4216",
@@ -461,7 +461,7 @@
   "test": "extra::FamModifiersSkin",
   "statement": "Skin modifier, closed-form straight-chain model (kernel SkinChain): a chain of collinear points with a square section of half-side radii[i] at point i becomes a box tube: four corners per point at +-u +-v with u = unit(d x e) for the unit axis e of the smallest component of the chain direction d (ties x before y before z) and v = d x u, four side quads per segment and two end caps, outward oriented, so that equal radii r over length L give volume (2r)^2 L and a taper from half-side r1 to r2 gives the square frustum volume L / 3 (A1 + A2 + sqrt(A1 A2)), A = (2r)^2; fewer than two points, radii of another count or not positive and finite, a first pair of coincident points, a bend or reversal and a deviation above 1e-9 of the segment length are refused with an invalid-argument error.",
   "corpus": "54 table cases (29 refusals), expected values from tools/xo/family_harness/gen_modifiers.py (frame by the stated rule; counts, area and volume are closed forms)",
-  "rest": "the reference modifier's branching skeletons and loose-ends handling, its per-axis radius, smoothing and symmetry options, bent chains (joint frames and mitres), its root marking and its vertex-group and armature creation",
+  "rest": "the reference modifier's branching skeletons and loose-ends handling, its per-axis radius, smoothing and symmetry options, bent chains (joint frames and mitres), its root marking and its vertex-group and armature creation. The separate checks that refuse a non-finite vertex before the corner work are not told apart by this function's table: its later length and direction tests refuse those inputs as well.",
   "tolerance": {
    "class": "ABS",
    "threshold": "1e-12 on coordinates (a 0.1 percent error in a formula term is caught); counts, indices and flags exact"
@@ -489,7 +489,7 @@
   "test": "extra::FamModifiersRemesh",
   "statement": "Remesh modifier in blocks mode on a closed outward-oriented convex polyhedron, closed-form voxel model (kernel RemeshBlocks): a grid of cubes of side `voxel` aligned to an origin covers the bounding box rounded out to whole cubes; a cube is solid when its centre lies strictly behind every face plane, and the output is the surface of the union of the solid cubes (one outward quad per solid-empty neighbour pair, lattice vertices shared), so that its volume is the solid count times voxel^3 and its area the quad count times voxel^2; a cube of side 2 at voxel 0.5 gives 64 cubes, 96 quads, 98 vertices, 192 edges, area 24, volume 8; a centre exactly on a face plane is not inside; a grid of more than 100000 cubes, a grid with an index beyond 1e9 voxels from the origin on either side (worked out in floating point before any conversion to an integer, so a huge box or a far one is refused and never overflows), a voxel that is not positive and finite, a face of no area, an empty solid and non-finite numbers are refused with an invalid-argument error.",
   "corpus": "50 table cases (30 refusals) on cube, box, two octahedra, a tetrahedron and large boxes, expected counts from tools/xo/family_harness/gen_modifiers.py (inequalities of each solid, independent of the C++ face-plane test)",
-  "rest": "the reference modifier's octree-depth, scale, smooth and sharp modes, its voxel-mode hole filling, non-convex and open input, remeshed attribute transfer and its own grid placement",
+  "rest": "the reference modifier's octree-depth, scale, smooth and sharp modes, its voxel-mode hole filling, non-convex and open input, remeshed attribute transfer and its own grid placement. The separate checks that refuse a non-finite vertex before the corner work are not told apart by this function's table: its later length and direction tests refuse those inputs as well.",
   "tolerance": {
    "class": "ABS",
    "threshold": "counts exact; area and volume 1e-12 (a one-cube or one-face error is caught)"
