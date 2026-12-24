@@ -523,7 +523,7 @@ def build_conversions(R):
     # ------------------------------------------------------------ 0141 cvunit
     b = row(R, "0141", "FamLispImplRow0141",
             "The AutoLISP runtime converts with cvunit a number, or a two- or three-number point list, from one unit to another for the lengths, masses, times, areas, volumes, temperatures and angles named in the table (by the exact definitions of the units: inch = 0.0254 m, pound = 0.45359237 kg, US gallon = 231 cubic inches, degree = pi/180 rad, and so on), including compound units written with ^ (powers from -6 to 6), * and /, and gives nil for a unit it does not know and for units of different kinds.",
-            "Content: conversions over lengths, masses, times, areas, volumes, temperatures, angles and compound units, point lists of two and three numbers, unknown and incompatible units and refused arguments; factors from the exact definitions, computed in Python",
+            "Content: conversions over lengths, masses, times, areas, volumes, temperatures, angles and compound units (with values down to 1e-9, tolerance 1e-9 relative), point lists of two and three numbers, unknown units (bar-joined names among them), units of different kinds (every pair of kinds and each kind against its own powers) and refused arguments; factors from the exact definitions, computed in Python",
             "TOLERANCE", "real results within 1e-9 relative",
             [("c1", "lengths convert by the exact definitions of the inch, foot, yard, mile and the metric units"),
              ("c2", "masses and times convert by the exact definitions of the pound, ounce, minute, hour, day and week"),
@@ -531,7 +531,7 @@ def build_conversions(R):
              ("c4", "temperatures convert between celsius, fahrenheit and kelvin with their offsets"),
              ("c5", "angles convert between radians, degrees, grads, circles, arcminutes and arcseconds"),
              ("c6", "compound units written with ^, * and / and point lists of two and three numbers convert member by member"),
-             ("c7", "unknown units and units of different kinds give nil, and non-numeric and wrong-count arguments are refused")],
+             ("c7", "unknown units (a name that holds a bar included) and units of different kinds (mass, time, temperature and angle against each other, and each kind against its own powers) give nil, and non-numeric and wrong-count arguments are refused")],
             NOTE + ": table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to the units listed, not to the unit-definition file of the vendor. The unpinned remainder is open as %s." % sid("0141"))
     inch = 0.0254
     foot = 12 * inch
@@ -547,14 +547,18 @@ def build_conversions(R):
     def conv(c, table, pairs):
         for v, u1, u2 in pairs:
             want = v * table[u1] / table[u2]
-            b.R("(cvunit %s %s %s)" % (repr(v), lisp_str(u1), lisp_str(u2)), want, 1e-9 * max(1.0, abs(want)))
+            b.R("(cvunit %s %s %s)" % (repr(v), lisp_str(u1), lisp_str(u2)), want, 1e-9 * abs(want) if want else 1e-12)   # 1e-9 relative
     b.at("c1")
     conv(b, length, [(1.0, "inch", "millimeter"), (12.0, "inch", "foot"), (1.0, "foot", "meter"), (3.0, "foot", "yard"), (1.0, "mile", "foot"), (1.0, "mile", "kilometer"), (2.5, "yard", "meter"),
                      (100.0, "centimeter", "inch"), (1.0, "kilometer", "mile"), (5.0, "micron", "millimeter"), (1.0, "meter", "inch"), (36.0, "inch", "yard"), (7.25, "millimeter", "inch"), (0.0, "foot", "inch")])
     b.R("(cvunit 3 \"foot\" \"inch\")", 36.0, 1e-9 * 36)
+    # small magnitudes: the tolerance is relative, so a stray offset of 1 in the conversion (lost to rounding at 1e-9) is seen
+    conv(b, length, [(1e-9, "meter", "meter"), (1e-9, "meter", "kilometer"), (1e-9, "inch", "foot"), (1e-9, "kilometer", "meter"), (2.5e-9, "foot", "millimeter")])
     b.at("c2")
     conv(b, mass, [(1.0, "pound", "kilogram"), (16.0, "ounce", "pound"), (1.0, "kilogram", "pound"), (500.0, "gram", "ounce"), (2.5, "pound", "gram"), (1000.0, "milligram", "gram"), (10.0, "ounce", "milligram")])
     conv(b, tim, [(1.0, "hour", "minute"), (2.0, "day", "hour"), (1.0, "week", "day"), (90.0, "second", "minute"), (1.5, "hour", "second"), (1.0, "day", "second")])
+    conv(b, mass, [(1e-9, "kilogram", "kilogram"), (1e-9, "pound", "gram")])
+    conv(b, tim, [(1e-9, "second", "second"), (1e-9, "hour", "minute")])
     b.at("c3")
     conv(b, area, [(1.0, "acre", "foot^2"), (1.0, "hectare", "acre"), (1.0, "foot^2", "inch^2"), (1.0, "meter^2", "foot^2"), (2.0, "acre", "meter^2")])
     conv(b, vol, [(1.0, "gallon", "inch^3"), (1.0, "gallon", "liter"), (1.0, "gallon", "quart"), (1.0, "gallon", "pint"), (3.0, "quart", "pint"), (1.0, "foot^3", "gallon"), (1.0, "meter^3", "liter"), (10.0, "liter", "gallon")])
@@ -570,8 +574,10 @@ def build_conversions(R):
         b.R("(cvunit %s \"kelvin\" \"celsius\")" % repr(v), k2c(v), 1e-9 * 400)
     b.R("(cvunit 212.0 \"fahrenheit\" \"kelvin\")", f2k(212.0), 1e-9 * 400)
     b.R("(cvunit 300.0 \"kelvin\" \"fahrenheit\")", k2f(300.0), 1e-9 * 400)
+    b.R("(cvunit 1e-9 \"kelvin\" \"kelvin\")", 1e-9, 1e-9 * 1e-9)
+    b.R("(cvunit 1e-9 \"kelvin\" \"rankin\")", 1e-9 * 9.0 / 5.0, 1e-9 * 1.8e-9)
     b.at("c5")
-    conv(b, ang, [(180.0, "degree", "radian"), (1.0, "radian", "degree"), (90.0, "degree", "grad"), (100.0, "grad", "degree"), (1.0, "circle", "degree"), (1.0, "degree", "arcminute"),
+    conv(b, ang, [(1e-9, "radian", "radian"), (1e-9, "degree", "radian"), (1e-9, "circle", "grad"), (180.0, "degree", "radian"), (1.0, "radian", "degree"), (90.0, "degree", "grad"), (100.0, "grad", "degree"), (1.0, "circle", "degree"), (1.0, "degree", "arcminute"),
                   (1.0, "arcminute", "arcsecond"), (45.0, "degree", "circle"), (3.0, "radian", "grad"), (3600.0, "arcsecond", "degree")])
     b.at("c6")
     b.R("(cvunit 2.0 \"inch^2\" \"millimeter^2\")", 2.0 * (inch / 0.001) ** 2, 1e-9 * 2.0 * (inch / 0.001) ** 2)
@@ -591,11 +597,25 @@ def build_conversions(R):
     b.V("(cvunit (list 1.0 2.0 3.0) \"inch\" \"millimeter\")", [25.4, 50.8, 76.2], 1e-9 * 80)
     b.V("(cvunit '(12 24 36) \"inch\" \"foot\")", [1.0, 2.0, 3.0], 1e-9 * 4)
     b.V("(cvunit (list 90.0 180.0) \"degree\" \"radian\")", [math.pi / 2, math.pi], 1e-9 * 4)
+    b.R("(cvunit 1e-9 \"meter^2\" \"kilometer^2\")", 1e-15, 1e-9 * 1e-15)
+    b.R("(cvunit 1e-9 \"meter/second\" \"kilometer/second\")", 1e-12, 1e-9 * 1e-12)
     b.at("c7")
     for e in ["(cvunit 1.0 \"meter^7\" \"meter^7\")", "(cvunit 1.0 \"meter^-7\" \"meter^-7\")", "(cvunit 1.0 \"meter^\" \"meter\")", "(cvunit 1.0 \"meter^\" \"foot^\")", "(cvunit 1.0 \"meter^x\" \"meter\")", "(cvunit 1.0 \"meter^2x\" \"meter\")",
               "(cvunit 1.0 \"foo\" \"bar\")", "(cvunit 5.0 \"meter/nosuch\" \"foot/nosuch2\")", "(cvunit 1.0 \"meter/nosuch\" \"meter\")", "(cvunit 1.0 \"nosuch*meter\" \"meter\")", "(cvunit 1.0 \"meter\" \"meter/nosuch\")",
               "(cvunit 1.0 \"inch\" \"kilogram\")", "(cvunit 1.0 \"kilogram\" \"inch\")", "(cvunit 1.0 \"inch\" \"second\")", "(cvunit 1.0 \"celsius\" \"inch\")", "(cvunit 1.0 \"inch\" \"inch^2\")",
-              "(cvunit 1.0 \"furlongish\" \"inch\")", "(cvunit 1.0 \"inch\" \"nosuchunit\")", "(cvunit 1.0 \"\" \"inch\")", "(cvunit 1.0 \"\" \"\")", "(cvunit 1.0 \" \" \" \")", "(cvunit 1.0 \"inch\" \"\")", "(cvunit 1.0 \"inch\" \" \")", "(cvunit (list 1.0 2.0) \"inch\" \"kilogram\")", "(cvunit 1.0 \"inch\" \"inch^x\")"]:
+              "(cvunit 1.0 \"furlongish\" \"inch\")", "(cvunit 1.0 \"inch\" \"nosuchunit\")", "(cvunit 1.0 \"\" \"inch\")", "(cvunit 1.0 \"\" \"\")", "(cvunit 1.0 \" \" \" \")", "(cvunit 1.0 \"inch\" \"\")", "(cvunit 1.0 \"inch\" \" \")", "(cvunit (list 1.0 2.0) \"inch\" \"kilogram\")", "(cvunit 1.0 \"inch\" \"inch^x\")",
+              # units of different kinds that share the length exponent (and so are not told apart by it): mass, time, temperature and angle against each other
+              "(cvunit 1.0 \"kilogram\" \"second\")", "(cvunit 1.0 \"second\" \"kilogram\")", "(cvunit 1.0 \"kilogram\" \"radian\")", "(cvunit 1.0 \"radian\" \"kilogram\")",
+              "(cvunit 1.0 \"second\" \"kelvin\")", "(cvunit 1.0 \"kelvin\" \"second\")", "(cvunit 1.0 \"radian\" \"kelvin\")", "(cvunit 1.0 \"kelvin\" \"radian\")",
+              "(cvunit 1.0 \"celsius\" \"radian\")", "(cvunit 1.0 \"radian\" \"celsius\")", "(cvunit 1.0 \"degree\" \"second\")", "(cvunit 1.0 \"second\" \"degree\")",
+              "(cvunit 1.0 \"pound\" \"hour\")", "(cvunit 1.0 \"fahrenheit\" \"pound\")", "(cvunit 1.0 \"grad\" \"fahrenheit\")", "(cvunit 1.0 \"day\" \"circle\")",
+              # the same kind against its own power: the exponent of each kind alone differs
+              "(cvunit 1.0 \"second\" \"second^2\")", "(cvunit 1.0 \"second^2\" \"second\")", "(cvunit 1.0 \"kilogram\" \"kilogram^2\")", "(cvunit 1.0 \"pound^2\" \"kilogram\")",
+              "(cvunit 1.0 \"degree\" \"degree^2\")", "(cvunit 1.0 \"radian^2\" \"radian\")", "(cvunit 1.0 \"kelvin\" \"kelvin^2\")", "(cvunit 1.0 \"celsius^2\" \"kelvin\")",
+              "(cvunit 1.0 \"meter\" \"meter^3\")", "(cvunit 1.0 \"second\" \"second^-1\")", "(cvunit 1.0 \"kilogram\" \"kilogram^-1\")", "(cvunit 1.0 \"degree\" \"degree^-1\")", "(cvunit 1.0 \"kelvin\" \"kelvin^-1\")",
+              # a name that holds a bar is not a unit, though the bar-joined list of names of a unit contains it
+              "(cvunit 1.0 \"meter|meters\" \"m\")", "(cvunit 1.0 \"inch|inches\" \"cm\")", "(cvunit 1.0 \"m\" \"meter|meters\")", "(cvunit 1.0 \"meter|meters\" \"meter|meters\")",
+              "(cvunit 1.0 \"|meter\" \"m\")", "(cvunit 1.0 \"meter|\" \"m\")", "(cvunit 1.0 \"|\" \"m\")", "(cvunit 1.0 \"m\" \"|\")", "(cvunit 1.0 \"meter|meters/second\" \"m/s\")", "(cvunit 1.0 \"foot*meter|meters\" \"m^2\")"]:
         b.N(e)
     for e in ["(cvunit \"1\" \"inch\" \"foot\")", "(cvunit 'a \"inch\" \"foot\")", "(cvunit 1.0 'inch \"foot\")", "(cvunit 1.0 \"inch\" 5)", "(cvunit 1.0 \"inch\")", "(cvunit 1.0 \"inch\" \"foot\" \"x\")",
               "(cvunit (list 1.0) \"inch\" \"foot\")", "(cvunit (list 1.0 2.0 3.0 4.0) \"inch\" \"foot\")", "(cvunit (list \"a\" 2.0) \"inch\" \"foot\")"]:
@@ -928,14 +948,14 @@ def build_small(R):
     # ------------------------------------------------------------ 0227 load
     b = row(R, "0227", "FamLispImplRow0227",
             "The AutoLISP runtime provides (load filename [onfailure]) for plain-text files: a name is looked up as written, and when the last component of the name has no dot the name with .lsp added is tried next (a name whose last component has a dot, a leading dot included, is never extended); it evaluates the expressions of the file in order in the running session (functions and variables defined there stay defined) and returns the value of the last one; for a file that cannot be found it returns the onfailure value when one is given (nil included) and raises an error when it is not; a file name that is not a string is refused.",
-            "Content: 17 files written into a table (among them names with a dot in a directory, with a backslash separator, with a leading dot, and the pairs pair and pair.lsp with different contents in two places), loaded by exact name and without the extension, with their definitions used afterwards, a missing file with and without onfailure, a file whose evaluation fails with and without onfailure (the runtime's own choice, outside the claim), and refused arguments; expected values from the text of the files",
+            "Content: 17 files written into a table (among them names with a dot in a directory, with a backslash separator, with a leading dot, and the pairs pair and pair.lsp with different contents in two places), loaded by exact name and without the extension, with their definitions used afterwards, a missing file with and without onfailure, a file whose evaluation fails with and without onfailure, also inside a function and with a user *error* function defined (the runtime's own choice, outside the claim), and refused arguments; expected values from the text of the files",
             "EXACT", "integers, strings, nil and printed text exact",
             [("c1", "a file loaded by its exact name is evaluated in order and its last value is returned"),
              ("c1b", "a file named exactly is loaded as it is, also when its name has no extension, and it is preferred to the same name with .lsp added when both files exist (with different contents)"),
              ("c2", "a name whose last component has no dot is tried with .lsp added, also in a directory whose name has a dot (with / or \\ as separator), while a name whose last component has a dot, a leading dot included, is looked up as written and not extended"),
              ("c3", "functions and variables defined by the loaded file stay defined in the session"),
              ("c4", "a missing file gives the onfailure value when given (nil included) and an error otherwise"),
-             ("c4b", "runtime's own choice, pinned but outside the claim (open as the remainder row): a found file whose evaluation raises an error gives the onfailure value when one is given and the error otherwise"),
+             ("c4b", "runtime's own choice, pinned but outside the claim (open as the remainder row): a found file whose evaluation raises an error gives the onfailure value when one is given and the error otherwise; with a user *error* function defined the same holds inside a function, and at the top level that function takes the error"),
              ("c5", "a file name that is not a string and the wrong number of arguments are refused")],
             NOTE + ": table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to .lsp files named exactly or without the extension, with the host's file reader supplied by the test. The unpinned remainder is open as %s." % sid("0227"))
     b.at("c1")
@@ -1003,6 +1023,15 @@ def build_small(R):
     b.N("(load \"bad.lsp\" nil)")
     b.E("(load \"bad.lsp\")")
     b.E("(load \"bad\")")
+    # with a user *error* function defined: inside a function the error still reaches the onfailure value, at the top level the function takes it (own choice of the runtime)
+    b.I("(progn (defun loadin (f) (load f \"failed\")) 5)", 5)
+    b.I("(progn (defun *error* (msg) 99) 6)", 6)
+    b.S("(loadin \"bad.lsp\")", "failed")
+    b.N("(load \"bad.lsp\" \"failed\")")
+    b.N("(load \"bad.lsp\")")
+    b.N("(setq *error* nil)")
+    b.S("(loadin \"bad.lsp\")", "failed")
+    b.E("(load \"bad.lsp\")")
     b.at("c5")
     for e in ["(load 5)", "(load 'lib1)", "(load nil)", "(load)", "(load \"lib1.lsp\" 1 2)"]:
         b.E(e)

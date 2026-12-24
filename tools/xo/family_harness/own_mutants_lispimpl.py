@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hand-written mutants of the AutoLISP implement-and-test family (rows D8-AUTOCAD-LISP-0085, -0086, -0087, -0560, -0112).
+"""Hand-written mutants of the AutoLISP implement-and-test family (rows D8-AUTOCAD-LISP-0085, -0086, -0087, -0560, -0112, -0141).
 
     python3 tools/xo/family_harness/own_mutants_lispimpl.py --worktree W --build B --out parity/qc/w0_p2_lispimpl_own_mutants.json [--list]
 
@@ -113,6 +113,18 @@ ANG_NEW = ("      { const int m = OwnMut() - 5000;\n"
            "        if (!ParseDms(Lower(s.substr(1, s.size() - 2)), th) || th < (m == 1 ? -100 : m == 3 ? 1e-300 : 0) || th > (m == 2 ? 100 : m == 4 ? 89.999999999 : 90)) return false; }\n")
 
 
+# cvunit: the test of equal dimension vectors with some of the five exponents left out, and the unit-name lookup without the bar check
+CV_ORIG = "  if (from.d != to.d) return false;\n"
+CV_BASE = 6000
+CV_VARIANTS = {1: "dimension vectors compared on length only", 2: "dimension vectors compared on length and mass only", 3: "dimension vectors compared on length, mass and time only",
+               4: "dimension vectors compared without the angle exponent", 5: "dimension vectors compared without the length exponent", 6: "dimension vectors compared without the mass exponent",
+               7: "dimension vectors compared without the time exponent", 8: "dimension vectors compared without the temperature exponent", 9: "unit lookup without the bar check"}
+CV_NEW = ("  { const int m = OwnMut() - 6000; const int mask = m == 1 ? 1 : m == 2 ? 3 : m == 3 ? 7 : m == 4 ? 15 : m == 5 ? 30 : m == 6 ? 29 : m == 7 ? 27 : m == 8 ? 23 : 31;\n"
+          "    for (int i = 0; i < 5; ++i) if (((mask >> i) & 1) && from.d[static_cast<size_t>(i)] != to.d[static_cast<size_t>(i)]) return false; }\n")
+UN_ORIG = "    if (name.find('|') == std::string::npos && all.find"
+UN_NEW = "    if ((OwnMut() == 6009 || name.find('|') == std::string::npos) && all.find"
+
+
 def mutants():
     out = []
     for rid, name, base in MODES:
@@ -122,6 +134,8 @@ def mutants():
         out.append({"id": FUNC_BASE + k, "row": "D8-AUTOCAD-LISP-0560", "test": "extra::FamLispImplRow0560", "function": "function", "mutant": text})
     for k, text in ANG_VARIANTS.items():
         out.append({"id": ANG_BASE + k, "row": "D8-AUTOCAD-LISP-0112", "test": "extra::FamLispImplRow0112", "function": "angtof", "mutant": text})
+    for k, text in CV_VARIANTS.items():
+        out.append({"id": CV_BASE + k, "row": "D8-AUTOCAD-LISP-0141", "test": "extra::FamLispImplRow0141", "function": "cvunit", "mutant": text})
     return out
 
 
@@ -140,6 +154,10 @@ def patched(text):
     text = text.replace(FUNC_ORIG, FUNC_NEW)
     assert text.count(ANG_ORIG) == 1
     text = text.replace(ANG_ORIG, ANG_NEW)
+    assert text.count(CV_ORIG) == 1
+    text = text.replace(CV_ORIG, CV_NEW)
+    assert text.count(UN_ORIG) == 1
+    text = text.replace(UN_ORIG, UN_NEW)
     return text
 
 

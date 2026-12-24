@@ -1261,7 +1261,7 @@ struct UnitExpr { double f = 1; std::array<int, 5> d{{0, 0, 0, 0, 0}}; double of
 bool UnitName(const std::string& name, const UnitDef*& out) {
   for (const UnitDef& u : UnitTable()) {
     std::string all = std::string("|") + u.names + "|";
-    if (all.find("|" + name + "|") != std::string::npos) { out = &u; return true; }
+    if (name.find('|') == std::string::npos && all.find("|" + name + "|") != std::string::npos) { out = &u; return true; }   // a name with a bar is not a unit
   }
   return false;
 }
