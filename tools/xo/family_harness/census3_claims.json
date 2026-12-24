@@ -1,0 +1,72 @@
+{
+ "file": "four files, see the groups",
+ "note": "Claimed code: the kernel functions named in each group, each gated with every mutant the tool generates for the listed lines (--max-per-line 30, above the largest per-line count, --max 3000, above the candidate count, so nothing is sampled out), at the branch tip. Lines left out are named under 'excluded'; the rows' statements do not claim them. Row D8-REVIT-CENSUS-0136 appears in two groups: its grid result is built by CurtainGridLines (group grid, FixedNumber rule) after CurtainGridMinSpacing (group modify) chose the number of panels.",
+ "tests_run": "all tests of the group against its ranges",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_census3_gate/grid.json",
+   "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+   "lines": "9-16,19-61",
+   "what": "the two constants kPi and kEps, Snap (noise margin of a quotient) and CurtainGridLines with all of its rules (None, FixedNumber, MaxSpacing, FixedDistance), its argument checks and the lean of the lines",
+   "rows": [
+    "D8-REVIT-CENSUS-0133",
+    "D8-REVIT-CENSUS-0134",
+    "D8-REVIT-CENSUS-0135",
+    "D8-REVIT-CENSUS-0136"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census3_gate/bars.json",
+   "file": "dino8-kernel/src/struct_calc.cpp",
+   "lines": "151-154,162-166,190-201",
+   "what": "ComputeBarLayout: the head, the MaximumSpacing and MinimumClearSpacing cases and the common tail (span, ok)",
+   "excluded": "lines 155-161 and 167-189 of ComputeBarLayout: the Single, FixedNumber, NumberWithSpacing and CustomSpacing rules; no row of this batch claims them",
+   "rows": [
+    "D8-REVIT-CENSUS-0171",
+    "D8-REVIT-CENSUS-0173"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census3_gate/loads.json",
+   "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+   "lines": "128-131,137-161,187-201",
+   "what": "OneOf, LoadManager::AddGroup, AddCase, AddCombination, Groups, Combinations and the helpers FindGroup, HasCase, HasCombination",
+   "excluded": "lines 162-186 and 202 on: ExportXml, ImportXml and the XML helpers; no row of this batch claims them",
+   "rows": [
+    "D8-REVIT-CENSUS-2164",
+    "D8-REVIT-CENSUS-2166",
+    "D8-REVIT-CENSUS-2165"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census3_gate/modify.json",
+   "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+   "lines": "1-254",
+   "what": "the whole new header: MirrorAcrossLine, RotateAbout, RotateSet, LinearArray, RadialArray, ScalePoints, OffsetSegments, ArcFromCentreAndEnds, ArcFromEndsAndRadius, PolygonInscribed, PolygonCircumscribed, CornerOfSegments, SnapLength, SnapAngle, CurtainGridMinSpacing",
+   "rows": [
+    "D8-REVIT-CENSUS-0870",
+    "D8-REVIT-CENSUS-0871",
+    "D8-REVIT-CENSUS-0877",
+    "D8-REVIT-CENSUS-0878",
+    "D8-REVIT-CENSUS-0879",
+    "D8-REVIT-CENSUS-0880",
+    "D8-REVIT-CENSUS-0885",
+    "D8-REVIT-CENSUS-0886",
+    "D8-REVIT-CENSUS-0887",
+    "D8-REVIT-CENSUS-0888",
+    "D8-REVIT-CENSUS-0890",
+    "D8-REVIT-CENSUS-0892",
+    "D8-REVIT-CENSUS-0868",
+    "D8-REVIT-CENSUS-0869",
+    "D8-REVIT-CENSUS-0929",
+    "D8-REVIT-CENSUS-0928",
+    "D8-REVIT-CENSUS-0925",
+    "D8-REVIT-CENSUS-0926",
+    "D8-REVIT-CENSUS-0881",
+    "D8-REVIT-CENSUS-0950",
+    "D8-REVIT-CENSUS-0951",
+    "D8-REVIT-CENSUS-0136"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,932 @@
+{
+ "batch_id": "p2-census3",
+ "branch": "w0-p2-census3",
+ "scope_note": "These credits cover 30 census rows of the bim-arch and bim-struct-mep factories whose feature the kernel has, or now has, as a small closed-form function (curtain-grid layout rules, rebar set layout rules, structural load case, nature and combination rules, and the plane geometry behind the model-editing commands: mirror, rotate, arrays, scale, offset, arcs, polygons, corner of two lines, length and angle snaps), each rewritten into a measurable clause set and pinned by closed-form tables from an independent Python oracle; none claims equality with the reference application's output data.",
+ "claim_map": {
+  "file": "four files, see the groups",
+  "note": "Claimed code: the kernel functions named in each group, each gated with every mutant the tool generates for the listed lines (--max-per-line 30, above the largest per-line count, --max 3000, above the candidate count, so nothing is sampled out), at the branch tip. Lines left out are named under 'excluded'; the rows' statements do not claim them. Row D8-REVIT-CENSUS-0136 appears in two groups: its grid result is built by CurtainGridLines (group grid, FixedNumber rule) after CurtainGridMinSpacing (group modify) chose the number of panels.",
+  "tests_run": "all tests of the group against its ranges",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census3_gate/grid.json",
+    "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+    "lines": "9-16,19-61",
+    "what": "the two constants kPi and kEps, Snap (noise margin of a quotient) and CurtainGridLines with all of its rules (None, FixedNumber, MaxSpacing, FixedDistance), its argument checks and the lean of the lines",
+    "rows": [
+     "D8-REVIT-CENSUS-0133",
+     "D8-REVIT-CENSUS-0134",
+     "D8-REVIT-CENSUS-0135",
+     "D8-REVIT-CENSUS-0136"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census3_gate/bars.json",
+    "file": "dino8-kernel/src/struct_calc.cpp",
+    "lines": "151-154,162-166,190-201",
+    "what": "ComputeBarLayout: the head, the MaximumSpacing and MinimumClearSpacing cases and the common tail (span, ok)",
+    "excluded": "lines 155-161 and 167-189 of ComputeBarLayout: the Single, FixedNumber, NumberWithSpacing and CustomSpacing rules; no row of this batch claims them",
+    "rows": [
+     "D8-REVIT-CENSUS-0171",
+     "D8-REVIT-CENSUS-0173"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census3_gate/loads.json",
+    "file": "dino8-kernel/include/dino8/kernel/bim8_model.h",
+    "lines": "128-131,137-161,187-201",
+    "what": "OneOf, LoadManager::AddGroup, AddCase, AddCombination, Groups, Combinations and the helpers FindGroup, HasCase, HasCombination",
+    "excluded": "lines 162-186 and 202 on: ExportXml, ImportXml and the XML helpers; no row of this batch claims them",
+    "rows": [
+     "D8-REVIT-CENSUS-2164",
+     "D8-REVIT-CENSUS-2166",
+     "D8-REVIT-CENSUS-2165"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census3_gate/modify.json",
+    "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+    "lines": "1-254",
+    "what": "the whole new header: MirrorAcrossLine, RotateAbout, RotateSet, LinearArray, RadialArray, ScalePoints, OffsetSegments, ArcFromCentreAndEnds, ArcFromEndsAndRadius, PolygonInscribed, PolygonCircumscribed, CornerOfSegments, SnapLength, SnapAngle, CurtainGridMinSpacing",
+    "rows": [
+     "D8-REVIT-CENSUS-0870",
+     "D8-REVIT-CENSUS-0871",
+     "D8-REVIT-CENSUS-0877",
+     "D8-REVIT-CENSUS-0878",
+     "D8-REVIT-CENSUS-0879",
+     "D8-REVIT-CENSUS-0880",
+     "D8-REVIT-CENSUS-0885",
+     "D8-REVIT-CENSUS-0886",
+     "D8-REVIT-CENSUS-0887",
+     "D8-REVIT-CENSUS-0888",
+     "D8-REVIT-CENSUS-0890",
+     "D8-REVIT-CENSUS-0892",
+     "D8-REVIT-CENSUS-0868",
+     "D8-REVIT-CENSUS-0869",
+     "D8-REVIT-CENSUS-0929",
+     "D8-REVIT-CENSUS-0928",
+     "D8-REVIT-CENSUS-0925",
+     "D8-REVIT-CENSUS-0926",
+     "D8-REVIT-CENSUS-0881",
+     "D8-REVIT-CENSUS-0950",
+     "D8-REVIT-CENSUS-0951",
+     "D8-REVIT-CENSUS-0136"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-REVIT-CENSUS-0870",
+   "tests": [
+    "extra::FamRevitCensusBimMirrorPickAxis"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "images of 4 points across each of 3 axes and 8 points across a 30-degree off-origin axis equal the reflection of the closed form (conjugate in the axis direction)"
+    },
+    {
+     "id": "c2",
+     "text": "the end points, middle and an extension point of every axis map to themselves"
+    },
+    {
+     "id": "c3",
+     "text": "coincident axis points, an axis of length exactly 1e-9 and not-a-number input are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/modify.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4901"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0871",
+   "tests": [
+    "extra::FamRevitCensusBimMirrorDrawAxis"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "for three axes the image is identical whichever axis end is given first"
+    },
+    {
+     "id": "c2",
+     "text": "axes of length 5e3, 3, 1e-3 and 2e-9 give the closed-form image"
+    },
+    {
+     "id": "c3",
+     "text": "axis lengths 1e-9, 5e-10 and 0 are refused, 2e-9 is accepted, and an infinite axis end or point is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/modify.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4902"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0877",
+   "tests": [
+    "extra::FamRevitCensusBimRotateAbout"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "points (2,0) and (1,3) turned by seven angles equal the closed-form rotation"
+    },
+    {
+     "id": "c2",
+     "text": "three more points turned by 37 degrees keep their distance to the pivot and equal the closed form"
+    },
+    {
+     "id": "c3",
+     "text": "an angle that is not a number or infinite is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/modify.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4903"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0878",
+   "tests": [
+    "extra::FamRevitCensusBimRotatePivot"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "two points turned 90 and 25 degrees about three pivots equal the closed form"
+    },
+    {
+     "id": "c2",
+     "text": "a point placed on the pivot stays on it"
+    },
+    {
+     "id": "c3",
+     "text": "one point turned 60 degrees about three different pivots gives three results that equal the closed form"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/modify.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4904"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0879",
+   "tests": [
+    "extra::FamRevitCensusBimRotateCopy"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "with copy on, sets of 2, 3 and 1 points give originals followed by the closed-form turned copies about (1,1)"
+    },
+    {
+     "id": "c2",
+     "text": "with copy off, the same sets give only the turned points"
+    },
+    {
+     "id": "c3",
+     "text": "an empty set and a not-a-number angle are refused with copy on and off; a 360 degree copy repeats the originals; every refusal leaves a pre-filled result list empty"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/modify.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4905"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0880",
+   "tests": [
+    "extra::FamRevitCensusBimRotateAngle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "typed angles 20, 380, -340, 740 and -700 degrees give the closed-form position of 20 degrees"
+    },
+    {
+     "id": "c2",
+     "text": "angles 30, -30, 90 and -90 turn in the direction of their sign"
+    },
+    {
+     "id": "c3",
+     "text": "a tenth and a thousandth of a degree, and 123456.789 degrees, agree with the closed form"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/modify.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4906"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0885",
+   "tests": [
+    "extra::FamRevitCensusBimArrayNumber"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "counts 2, 3, 5, 7 (second item named) and 4 (last item named) give the closed-form positions"
+    },
+    {
+     "id": "c2",
+     "text": "counts 2 and 10000 give that many items for both anchors; counts 10001, 1, 0 and -3 are refused for both"
+    },
+    {
+     "id": "c3",
+     "text": "a target on the start and non-finite starts or targets are refused; every refusal leaves a pre-filled result list empty"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/modify.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4907"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0886",
+   "tests": [
+    "extra::FamRevitCensusBimArrayMoveToSecond"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "counts 2, 3 and 6 with the second item at (-2,1.5) equal the closed form"
+    },
+    {
+     "id": "c2",
+     "text": "three more directions equal the closed form"
+    },
+    {
+     "id": "c3",
+     "text": "target distances 2e-9 (accepted), 1e-9, 5e-10 and 0 (refused); every refusal leaves a pre-filled result list empty"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/modify.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4908"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0887",
+   "tests": [
+    "extra::FamRevitCensusBimArrayMoveToLast"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "counts 2, 3, 4, 6 with the last item at (6,-3) equal the closed form"
+    },
+    {
+     "id": "c2",
+     "text": "two-item case and a start away from the origin equal the closed form"
+    },
+    {
+     "id": "c3",
+     "text": "count 1 and target distances 1e-9 and 0 are refused, 2e-9 is accepted; every refusal leaves a pre-filled result list empty"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/modify.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4909"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0888",
+   "tests": [
+    "extra::FamRevitCensusBimArrayAngle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "4 items over 90, 3 over 180 and 5 over -60 degrees equal the closed form with the last item at the full angle"
+    },
+    {
+     "id": "c2",
+     "text": "full-circle totals of 360 and -360 use step total/count, and 359.5 still uses the partial rule"
+    },
+    {
+     "id": "c3",
+     "text": "totals 360.001, -360.001, 0 and nan, count 1, an item at or 1e-9 from the centre are refused; 2e-9 from the centre is accepted"
+    },
+    {
+     "id": "c4",
+     "text": "counts 2 and 10000 are accepted and 10001 is refused, for a partial and a full turn; every refusal leaves a pre-filled result list empty"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/modify.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4910"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0890",
+   "tests": [
+    "extra::FamRevitCensusBimScalePoints"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "three points scaled by three factors about two origins equal the closed form"
+    },
+    {
+     "id": "c2",
+     "text": "points placed on the origin stay where they are"
+    },
+    {
+     "id": "c3",
+     "text": "factors 0, -1, nan, infinity and -1e-9 are refused; every refusal leaves a pre-filled result list empty"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/modify.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4911"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0892",
+   "tests": [
+    "extra::FamRevitCensusBimScaleNumeric"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "factor 1 returns the exact input points (zero tolerance) for two origins"
+    },
+    {
+     "id": "c2",
+     "text": "the rectangle scaled by 1/3, 1e-9, 1e6 and 0.001 equals the closed form"
+    },
+    {
+     "id": "c3",
+     "text": "factor 1e-12 is accepted and 0 and -1e-9 are refused; every refusal leaves a pre-filled result list empty"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/modify.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4912"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0868",
+   "tests": [
+    "extra::FamRevitCensusBimOffsetNumeric"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "four segments offset 2.5 to the left and to the right equal the closed form (the unit left normal times the distance)"
+    },
+    {
+     "id": "c2",
+     "text": "distances 1e-12, 1e-6 and 1000 are accepted and 0, -1, -1e-12, nan and infinity refused"
+    },
+    {
+     "id": "c3",
+     "text": "sides 0, 2, -2 and 3 are refused, a zero-length and a 1e-9 segment are refused, a 2e-9 segment is accepted; every refusal leaves a pre-filled result list empty"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/modify.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4913"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0869",
+   "tests": [
+    "extra::FamRevitCensusBimOffsetCopy"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "with copy on, three segments to the left and one to the right return original then offset, equal to the closed form"
+    },
+    {
+     "id": "c2",
+     "text": "with copy off the same left offsets return only the moved segment"
+    },
+    {
+     "id": "c3",
+     "text": "with copy on, a zero distance, a side of 0 and a zero-length segment are refused with no result; every refusal leaves a pre-filled result list empty"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/modify.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4914"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0929",
+   "tests": [
+    "extra::FamRevitCensusBimArcCentreEnds"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "radius, start angle, end angle, sweep, length and the end point of five arcs equal the closed form"
+    },
+    {
+     "id": "c2",
+     "text": "arcs crossing the angle cut and end points at 100 and 0.25 give the closed-form arc"
+    },
+    {
+     "id": "c3",
+     "text": "equal directions, a start or end at or 1e-9 from the centre and a 1e-10 degree sweep are refused; 2e-9 from the centre and a 1e-8 degree sweep are accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/modify.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4915"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0928",
+   "tests": [
+    "extra::FamRevitCensusBimArcEndsRadius"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "centre, sweep, length and middle point of five chords and radii equal the closed form (sagitta and the half-angle atan2)"
+    },
+    {
+     "id": "c2",
+     "text": "the half circle for radius = chord/2 on both sides and a 1e6 radius equal the closed form"
+    },
+    {
+     "id": "c3",
+     "text": "radius 2.9999 for chord 6, radius 0 or negative, bulge 0 or 2, coincident ends, a 1e-9 chord and non-finite radius are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/modify.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4916"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0925",
+   "tests": [
+    "extra::FamRevitCensusBimPolygonInscribed"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "corners of regular polygons with 3, 4, 5, 6 and 8 corners equal r (cos, sin) of the closed form"
+    },
+    {
+     "id": "c2",
+     "text": "a shifted centre and first-corner directions 17, -90 and 450 degrees equal the closed form"
+    },
+    {
+     "id": "c3",
+     "text": "radius 0, negative, nan, infinity and a nan or infinite direction are refused; every refusal leaves a pre-filled result list empty"
+    },
+    {
+     "id": "c4",
+     "text": "3 and 10000 corners are accepted (count, first and last corner) and 2, 10001, 0 and -4 refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/modify.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4917"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0926",
+   "tests": [
+    "extra::FamRevitCensusBimPolygonCircumscribed"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "corners for 3, 4, 6 and 8 sides equal the crossings of neighbouring tangent lines of the circle"
+    },
+    {
+     "id": "c2",
+     "text": "a shifted centre with touch directions 17 and -90 degrees equals the closed form"
+    },
+    {
+     "id": "c3",
+     "text": "radius 0, negative, nan, infinity and a nan or infinite direction are refused; every refusal leaves a pre-filled result list empty"
+    },
+    {
+     "id": "c4",
+     "text": "3 and 10000 sides are accepted (count, first and last corner) and 2, 10001, 0 and -4 refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/modify.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4918"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0881",
+   "tests": [
+    "extra::FamRevitCensusBimTrimExtendCorner"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "corner point and both parameters of five line pairs equal the exact rational solution"
+    },
+    {
+     "id": "c2",
+     "text": "a shared end gives parameters 1 and 0, swapped order and a reversed first segment give the matching results"
+    },
+    {
+     "id": "c3",
+     "text": "parallel and identical lines, a 1e-9 segment, a sine of 1e-13 and non-finite input are refused; a sine of 1e-11 is solved"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/modify.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4919"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0950",
+   "tests": [
+    "extra::FamRevitCensusBimSnapLengthIncrement"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "ten lengths snapped to increments 1, 2.5, 0.01, 5 and 20 equal the closed form"
+    },
+    {
+     "id": "c2",
+     "text": "ties go to the larger magnitude for positive and negative values and values just off a tie go to the nearer multiple"
+    },
+    {
+     "id": "c3",
+     "text": "an increment of 0, negative, nan or infinity and a nan or infinite value are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/modify.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4920"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0951",
+   "tests": [
+    "extra::FamRevitCensusBimSnapAngleIncrement"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "eight angles snapped to increments 15, 45, 5, 10, 90, 1 and 0.5 equal the closed form"
+    },
+    {
+     "id": "c2",
+     "text": "wrap-around and tie cases (359 and 355 to 10, -5, -4, -30, 725, 360, 190, 170, -190) equal the closed form in [0, 360)"
+    },
+    {
+     "id": "c3",
+     "text": "increments 0, negative, 360.0001 and nan and a nan or infinite angle are refused; increment 360 is accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/modify.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4921"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0133",
+   "tests": [
+    "extra::FamRevitCensusBimGridFixedDistance"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "eleven length, distance, justification and offset combinations give the closed-form lines, tops and panel widths"
+    },
+    {
+     "id": "c2",
+     "text": "leaning lines (20 and -35 degrees), lines 2e-9 and 5e-10 and exactly 1e-9 from the ends, and a 12-panel layout equal the exact rational result"
+    },
+    {
+     "id": "c3",
+     "text": "999999 lines for a million panels is accepted, a million and one refused, distances 0, negative and nan refused, offsets of one distance repeat the pattern; every refusal carries an error message"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/grid.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4922"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0134",
+   "tests": [
+    "extra::FamRevitCensusBimGridFixedNumber"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "1, 2, 3, 4, 7 and 8 equal panels give the closed-form lines and panel widths"
+    },
+    {
+     "id": "c2",
+     "text": "counts 0, -2, 2.5, 0.9999999, nan and infinity are refused, a million is accepted and a million and one refused; every refusal carries an error message"
+    },
+    {
+     "id": "c3",
+     "text": "lean angles 45, -60 and 89.9 give base + height tan(angle); angles 90, -90, 95 and nan, lengths 0, -3, nan and infinity and heights -1, nan and infinity are refused; every refusal carries an error message"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/grid.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4923"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0135",
+   "tests": [
+    "extra::FamRevitCensusBimGridMaxSpacing"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "ten length and spacing pairs, including 0.6 / 0.2 and 0.9 / 0.3, give the closed-form panels"
+    },
+    {
+     "id": "c2",
+     "text": "quotients just inside and just beyond the 1e-9 relative noise margin (near 1, 3 and 100) give the exact-rational panel counts"
+    },
+    {
+     "id": "c3",
+     "text": "a million panels are accepted and a million and one refused; spacings 0, -2 and nan are refused; a 30 degree lean gives the closed-form tops; every refusal carries an error message"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/grid.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4924"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0136",
+   "tests": [
+    "extra::FamRevitCensusBimGridMinSpacing"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "nine length and spacing pairs, including 0.9 / 0.3 and 0.6 / 0.2, give the closed-form panels"
+    },
+    {
+     "id": "c2",
+     "text": "quotients inside and beyond the 1e-9 noise margin near 1, 3 and 100 and a length below the spacing give the exact-rational panel counts"
+    },
+    {
+     "id": "c3",
+     "text": "spacings 0, -1 and nan, a million and one panels, length 0 and angle 90 are refused; a million panels are accepted; a 25 degree lean gives the closed-form tops; every refusal carries an error message"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/grid.json",
+    "parity/qc/w0_p2_census3_gate/modify.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4925"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0171",
+   "tests": [
+    "extra::FamRevitCensusBimRebarMaxSpacing"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "nine length and spacing pairs give the closed-form count, spacing and span"
+    },
+    {
+     "id": "c2",
+     "text": "array lengths 3 + 9e-10, 3 + 1.1e-9, 3 + 5e-9, 3 - 9e-10, 1 + 9e-10 and 1 + 1.1e-9 give the exact-rational bar counts"
+    },
+    {
+     "id": "c3",
+     "text": "spacing 0, negative and nan, negative lengths are refused and length 0 gives one bar"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/bars.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4926"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0173",
+   "tests": [
+    "extra::FamRevitCensusBimRebarMinClear"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "eight length, diameter and gap combinations give the closed-form count, spacing and span"
+    },
+    {
+     "id": "c2",
+     "text": "array lengths 3 - 9e-10, 3 - 1.1e-9, 3 - 5e-9, 3 + 9e-10, 1 - 9e-10 and 1 - 1.1e-9 give the exact-rational bar counts"
+    },
+    {
+     "id": "c3",
+     "text": "pitch 0, negative or nan, negative length are refused, and a negative gap leaving a positive pitch is accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/bars.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4927"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2164",
+   "tests": [
+    "extra::FamRevitCensusBimLoadCaseRules"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "all four action classes and all five duration classes are accepted"
+    },
+    {
+     "id": "c2",
+     "text": "wrong-case, trailing-space, unknown and empty action and duration names are refused, and the count of stored cases is only the accepted ones; empty and repeated case names (also across groups) and an unknown group are refused"
+    },
+    {
+     "id": "c3",
+     "text": "group types and relations outside the lists, empty and repeated group names are refused and leave the group count at the accepted ones"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/loads.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4928"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2166",
+   "tests": [
+    "extra::FamRevitCensusBimLoadNatureRules"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each of the six natures is accepted"
+    },
+    {
+     "id": "c2",
+     "text": "Wind, live, dead, empty, snow load, ' snow' and seismic are refused and only the valid case is stored"
+    },
+    {
+     "id": "c3",
+     "text": "natures are accepted in two groups of different type, and a bogus nature in the second group is refused with the stored count unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/loads.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4929"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2165",
+   "tests": [
+    "extra::FamRevitCensusBimLoadCombinationRules"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "valid combinations of one to three cases with factors 1.35, 1.5, 1, 0, -0.5, 1e300 and 1e-300 are accepted and stored in order"
+    },
+    {
+     "id": "c2",
+     "text": "an empty name, no factors, a repeated name, an unknown case, a repeated case, nan, infinite and minus-infinite factors are refused"
+    },
+    {
+     "id": "c3",
+     "text": "after refused requests the earlier combinations and factors are unchanged; combination names that differ in case or padding are different"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census3_gate/loads.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4930"
+   ]
+  }
+ ]
+}

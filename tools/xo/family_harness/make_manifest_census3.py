@@ -48,15 +48,32 @@ for spec in a.own_mutants:
     dest = "parity/qc/w0_p2_census3_gate/own_mutants_%s.json" % rid.split("-")[-1]
     shutil.copyfile(path, os.path.join(ROOT, dest))
     own[rid] = (len(recs), sum(1 for r in recs if r["status"].startswith("killed")))
+gate_data = {}
+for rel in gates:
+    gate_data[rel] = json.load(open(os.path.join(ROOT, rel), encoding="utf-8"))
+
+
+def row_gates(rid):
+    """the gate files of the claim groups that name this row (all gate files when no claim map names it)"""
+    mine = [g["gate"] for g in claims.get("groups", []) if rid in g.get("rows", [])]
+    return mine or gates
+
+
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
             "scope_note": "These credits cover 30 census rows of the bim-arch and bim-struct-mep factories whose feature the kernel has, or now has, as a small closed-form function (curtain-grid layout rules, rebar set layout rules, structural load case, nature and combination rules, and the plane geometry behind the model-editing commands: mirror, rotate, arrays, scale, offset, arcs, polygons, corner of two lines, length and angle snaps), each rewritten into a measurable clause set and pinned by closed-form tables from an independent Python oracle; none claims equality with the reference application's output data.",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:
-    manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": gates,
+    rg = row_gates(r["id"])
+    rv = sum(gate_data[x]["mutants_tried"] - gate_data[x].get("compile_failed", 0) for x in rg)
+    rk = sum(gate_data[x]["killed"] for x in rg)
+    rs = sum(gate_data[x]["survived"] for x in rg)
+    rr = rk / float(rk + rs)
+    rfiles = sorted({f for x in rg for f in gate_data[x].get("files", [])})
+    manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": rg,
                              "own_mutants": own.get(r["id"], (0, 0))[0], "own_killed": own.get(r["id"], (0, 0))[1], "split_rows": [r["split_id"]]})
-    lines.append(json.dumps({"row": r["id"], "tests": [r["test"]], "files": sorted(files), "gate_files": gates,
-                             "gate_kill_rate": round(rate, 4), "gate_mutants": valid, "gate_group": "census3_family", "gate_scope": a.scope,
+    lines.append(json.dumps({"row": r["id"], "tests": [r["test"]], "files": rfiles, "gate_files": rg,
+                             "gate_kill_rate": round(rr, 4), "gate_mutants": rv, "gate_group": "census3_family", "gate_scope": a.scope,
                              "survivors_justified": a.justify, "own_mutants": own.get(r["id"], (0, 0))[0], "own_killed": own.get(r["id"], (0, 0))[1]}, sort_keys=False))
 json.dump(manifest, open(os.path.join(ROOT, "tools", "xo", "batch_census3.json"), "w"), indent=1)
 open(os.path.join(ROOT, "parity", "qc", "w0_p2_census3_mutants.jsonl"), "w").write("\n".join(lines) + "\n")
