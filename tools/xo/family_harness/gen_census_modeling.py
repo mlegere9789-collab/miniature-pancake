@@ -202,6 +202,11 @@ def detour_mesh():
     return P, F
 
 
+def coincident_mesh():
+    """one quad 0 1 2 3 whose vertices 0 and 1 sit at the same point, so that the edge 0-1 has length zero"""
+    return [(0.0, 0.0, 0.0), (0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 1.0, 0.0)], [[0, 1, 2, 3]]
+
+
 def prop_cases(connected):
     P, F = prop_mesh()
     S = lambda i: 3 + i
@@ -223,6 +228,9 @@ def prop_cases(connected):
     DP, DF = detour_mesh()
     cases.append(("detour: shortest edge path to a far vertex improves after its first discovery, selected vertex 0, r=8", DP, DF, [0], (0.0, 0.0, 1.0), 8.0, "linear"))
     cases.append(("detour: select vertex 4 sharp r=3", DP, DF, [4], (0.5, 0.5, 0.0), 3.0, "sharp"))
+    ZP, ZF = coincident_mesh()
+    cases.append(("coincident vertices 0 and 1 joined by an edge of length zero, select vertex 0 linear r=2", ZP, ZF, [0], (0.0, 0.0, 1.0), 2.0, "linear"))
+    cases.append(("coincident vertices 0 and 1 joined by an edge of length zero, select vertex 2 smooth r=2", ZP, ZF, [2], (0.5, 0.25, 0.0), 2.0, "smooth"))
     for lab, PP, FF, sel, off, r, kind in cases:
         if connected:
             dist = edge_distances(PP, FF, sel)
@@ -251,6 +259,10 @@ def trs_matrix(loc, R, sc):
 
 def flat4(m):
     return [m[i][j] for i in range(4) for j in range(4)]
+
+
+JUST_ABOVE = (1.001e-9, 2e-9)  # values slightly (0.1 %) and clearly above the 1e-9 tolerance
+TRS_COUNT = {}
 
 
 def trs_cases():
@@ -299,6 +311,15 @@ def trs_cases():
     full = flat4(trs_matrix((1.0, 2.0, 3.0), IDENT, tiny))
     for op, (l2, R2, s2) in enumerate(((((0.0, 0.0, 0.0), IDENT, tiny)), ((1.0, 2.0, 3.0), IDENT, tiny), ((1.0, 2.0, 3.0), IDENT, (1.0, 1.0, 1.0)))):
         out.append('{%s, {%s}, %d, {%s}, 0}' % (label("scale 1e-6 on z"), ", ".join(num(x) for x in full), op, ", ".join(num(x) for x in flat4(trs_matrix(l2, R2, s2)))))
+    # scale lengths just above the 1e-9 tolerance are real scales: accepted and cleared like any other (the rotation is recovered from a column of length 1.001e-9 or 2e-9)
+    Rt = rot_matrix((1, 2, 2), math.radians(40))
+    for ax in range(3):
+        for sv in JUST_ABOVE:
+            sc = [1.0, 1.0, 1.0]
+            sc[ax] = sv
+            full = flat4(trs_matrix((1.0, 2.0, 3.0), Rt, tuple(sc)))
+            for op, (l2, R2, s2) in enumerate(((((0.0, 0.0, 0.0), Rt, tuple(sc))), ((1.0, 2.0, 3.0), IDENT, tuple(sc)), ((1.0, 2.0, 3.0), Rt, (1.0, 1.0, 1.0)))):
+                out.append('{%s, {%s}, %d, {%s}, 0}' % (label("scale %g on %s, rotated about (1,2,2) 40 degrees" % (sv, "xyz"[ax])), ", ".join(num(x) for x in full), op, ", ".join(num(x) for x in flat4(trs_matrix(l2, R2, s2)))))
     zero = "{" + ", ".join(num(0.0) for _ in range(16)) + "}"
     ident4 = flat4(trs_matrix((0, 0, 0), IDENT, (1, 1, 1)))
     refused = []
@@ -317,6 +338,16 @@ def trs_cases():
     sc = [1.0, 1.0, 1.0]
     sc[2] = 1e-12
     refused.append(("scale 1e-12 on z", flat4(trs_matrix((1, 2, 3), IDENT, tuple(sc)))))
+    # just above the tolerance a shear, a last-row entry or a last diagonal entry is refused (tolerance 1e-9, not a looser one)
+    for sv in JUST_ABOVE:
+        for lab, idx, val in (("shear entry (0,1) of %g" % sv, 1, sv), ("shear entry (0,2) of %g" % sv, 2, sv), ("shear entry (1,2) of %g" % sv, 6, sv),
+                              ("projective entry (3,0) of %g" % sv, 12, sv), ("projective entry (3,1) of %g" % sv, 13, sv), ("projective entry (3,2) of %g" % sv, 14, sv),
+                              ("last diagonal entry 1 + %g" % sv, 15, 1.0 + sv)):
+            m = list(ident4)
+            m[idx] = val
+            refused.append((lab, m))
+    TRS_COUNT["refused"] = len(refused)
+    TRS_COUNT["accepted_inputs"] = len(specs) + len(near) + 6 + 1 + 3 * len(JUST_ABOVE)
     for lab, m in refused:
         for op in range(3):
             out.append('{%s, {%s}, %d, %s, 1}' % (label(lab), ", ".join(num(x) for x in m), op, zero))
@@ -696,13 +727,14 @@ def row(rid, test, kind, op, statement, rest, clauses, corpus, tol, cases_name, 
 
 
 def falloff_row(num_, kind, nice, formula, inside_text):
+    FCASES = falloff_cases(kind)
     row("D8-BLENDER-CENSUS-%04d" % num_, "FamCensusModelingFalloff%s" % kind.capitalize(), "falloff", "FalloffWeight with the %s curve" % kind,
         "Proportional-editing falloff curve %s (kernel FalloffWeight with that curve): for an influence radius r > 0 and a distance d from the selection, %s; beyond the radius the weight is 0; a negative distance and a radius that is zero or negative are refused with an invalid-argument error." % (nice, inside_text),
         "how the reference application names, previews and selects the curve in its editing options, its extra shapes and the way the distance to the selection is measured on its geometry",
         [("c1", "the weight at distances from 0 to exactly the radius equals the closed form (%s) for radii 1 and 2.5" % formula), ("c2", "the weight is 0 for distances beyond the radius"),
          ("c3", "a negative distance and a radius of zero or below are refused with an invalid-argument error")],
-        "table of %d cases for radii 1 and 2.5 (7 distances up to the radius, 3 beyond) and 8 refusals, expected values from the closed form in tools/xo/family_harness/gen_census_modeling.py" % (2 * 10 + 8),
-        {"class": "ABS", "threshold": "1e-12 on the weight"}, "falloff_%s" % kind, falloff_cases(kind),
+        "table of %d cases for radii 1 and 2.5 (7 distances up to the radius, 3 beyond) and %d refusals, expected values from the closed form in tools/xo/family_harness/gen_census_modeling.py" % (len([c for c in FCASES if c.endswith(", 0}") or c.endswith(", 1}")]), len([c for c in FCASES if not (c.endswith(", 0}") or c.endswith(", 1}"))])),
+        {"class": "ABS", "threshold": "1e-12 on the weight"}, "falloff_%s" % kind, FCASES,
         [("c1", "CheckFalloffInside"), ("c2", "CheckFalloffBeyond"), ("c3", "CheckFalloffThrows")])
 
 
@@ -720,17 +752,19 @@ for rid_n, conn, nice, txt in ((1823, 0, "straight distance", "the straight-line
         "how the reference application shows and adjusts the influence circle, its screen-space and locked-geometry variants, and its random and inverse-square curves",
         [("c1", "every vertex position equals the selected offset times the weight of the nearest selected vertex (%s), for linear, smooth, sharp, constant, root and sphere curves" % ("path length along edges" if conn else "straight distance")),
          ("c2", "the vertex count and the corner lists of every face are unchanged and cached vertex and face normals of the input are not kept"), ("c3", "a radius that is zero, negative, infinite or not a number, an offset with a non-finite component and a selected vertex out of range are refused with an invalid-argument error")],
-        "table of 13 cases on a 5 x 2 vertex quad strip with a separate triangle and on a small detour mesh, and 13 refusals; expected values by a Dijkstra search or direct distances in tools/xo/family_harness/gen_census_modeling.py",
+        "table of 15 cases on a 5 x 2 vertex quad strip with a separate triangle, on a small detour mesh and on a quad with two coincident vertices joined by an edge of length zero, and 13 refusals; expected values by a Dijkstra search or direct distances in tools/xo/family_harness/gen_census_modeling.py",
         {"class": "ABS", "threshold": "1e-5 on vertex coordinates (positions are stored as 32-bit floats)"}, "prop_%s" % ("conn" if conn else "straight"), prop_cases(conn),
         [("c1", "CheckPropPositions"), ("c2", "CheckPropTopology"), ("c3", "CheckPropThrows")])
 
+TRS_CASES = trs_cases()
 row("D8-BLENDER-CENSUS-1850", "FamCensusModelingClearTransform", "trs", "ClearLocation, ClearRotation and ClearScale",
-    "Clear Transform on a local matrix that is a translation times a rotation times a scale (kernel ClearLocation, ClearRotation, ClearScale): clearing the location leaves rotation and scale, clearing the rotation leaves location and scale, clearing the scale leaves location and rotation; a matrix with a shear, a projective last row or a zero scale is refused with an invalid-argument error.",
-    "the reference application's treatment of mirrored (negative-scale) objects, parented objects and delta transforms, and applying the cleared values to object data",
-    [("c1", "clearing the location gives the product of the rotation and the scale with no translation"), ("c2", "clearing the rotation gives the translation times the scale only"),
-     ("c3", "clearing the scale gives the translation times the rotation only"), ("c4", "a sheared matrix, a matrix with a non-affine last row and a matrix with a zero scale are refused with an invalid-argument error")],
-    "table of 4 matrices (turns about z, (1,1,0), y and none; scales uniform, anisotropic and unit), 11 inputs at or within 1e-9 of exact and a scale of 1e-6, each cleared three ways, and 17 refused matrices (shears, projective entries, zero, 1e-9 and 1e-12 scales) each tried three ways, expected matrices built in Python from Rodrigues rotations",
-    {"class": "ABS", "threshold": "1e-9 on every matrix entry"}, "trs", trs_cases(),
+    "Clear Transform on a local matrix that is a translation times a rotation times a positive scale (kernel ClearLocation, ClearRotation, ClearScale): clearing the location leaves rotation and scale, clearing the rotation leaves location and scale, clearing the scale leaves location and rotation; the check uses an absolute tolerance of 1e-9 (the kernel's convention): a matrix with a shear (two normalised columns whose dot product exceeds 1e-9 in size), a last row that differs from (0, 0, 0, 1) by more than 1e-9 in any entry, or a column of length 1e-9 or less (a zero scale) is refused with an invalid-argument error, while a shear or last-row entry of exactly 1e-9 is accepted; matrices with a negative scale (mirrors) are not claimed.",
+    "matrices with a negative scale or negative determinant (mirrors), where the split into rotation and scale is a convention of the kernel that no case pins, the reference application's treatment of parented objects and delta transforms, and applying the cleared values to object data",
+    [("c1", "clearing the location gives the product of the rotation and the positive scale with no translation"), ("c2", "clearing the rotation gives the translation times the scale only"),
+     ("c3", "clearing the scale gives the translation times the rotation only"),
+     ("c4", "a sheared matrix, a matrix with a non-affine last row and a matrix with a zero scale are refused with an invalid-argument error, with a tolerance of 1e-9: just above it (1.001e-9 and 2e-9) they are refused and a scale of that length is accepted; exactly at it a shear or last-row entry is accepted and a scale is refused")],
+    "table of %d accepted matrices of positive scale, each cleared three ways (4 products of turns about z, (1,1,0), y and none with scales uniform, anisotropic and unit; 4 products off by 1e-12 in the last row; 6 with a shear or last-row entry of exactly 1e-9; 1 with a scale of 1e-6; 6 with a scale of 1.001e-9 or 2e-9 on one axis of a rotated product), and %d refused matrices each tried three ways (11 shears, projective entries and last diagonal entries between 1e-6 and 1 off the identity, 14 of 1.001e-9 or 2e-9 off it, 3 zero scales, 3 scales of exactly 1e-9 and 1 of 1e-12), expected matrices built in Python from Rodrigues rotations; no mirrored matrix is in the table" % (TRS_COUNT["accepted_inputs"], TRS_COUNT["refused"]),
+    {"class": "ABS", "threshold": "1e-9 on every matrix entry"}, "trs", TRS_CASES,
     [("c1", "CheckTrs, 0"), ("c2", "CheckTrs, 1"), ("c3", "CheckTrs, 2"), ("c4", "CheckTrsThrows")])
 
 row("D8-BLENDER-CENSUS-1809", "FamCensusModelingPivotBounds", "points", "BoundsCenter",
@@ -812,10 +846,10 @@ row("D8-BLENDER-CENSUS-1821", "FamCensusModelingParentAxes", "constrain", "Const
     {"class": "ABS", "threshold": "1e-12 on vector components"}, "parent", constrain_cases([("parent turned y90", ROT_Y90), ("parent turned odd", ROT_ODD)], AX_ALL, DELTAS), [("c1", "CheckConstrain")])
 
 row("D8-BLENDER-CENSUS-0545", "FamCensusModelingPushPull", "pushpull", "PushPull",
-    "Push/pull toward or from a centre (kernel PushPull): a point moves along the line to the centre by the distance, toward it for a positive value, away for a negative one, past it when the distance exceeds the gap, and not at all for 0; a point on the centre stays.",
+    "Push/pull toward or from a centre (kernel PushPull): a point moves along the line to the centre by the distance, toward it for a positive value, away for a negative one, past it when the distance exceeds the gap, and not at all for 0; a point whose gap to the centre is at most 1e-300 stays (the kernel convention: no direction is defined that close, and a gap of 1e-298 does move), so a point on the centre stays.",
     "how the reference application drives the tool with the mouse, its handling of several selected elements at once, normal-based offsets and undo",
     [("c1", "the new position equals the point plus the unit direction to the centre times the distance, and a point on the centre is unchanged")],
-    "table of 9 cases (toward, away, 3-4-5 diagonal, past the centre, zero, off-origin centre, point on the centre, gaps of 1e-298 and 1e-300), expected points by vector arithmetic in tools/xo/family_harness/gen_census_modeling.py",
+    "table of 9 cases (toward, away, 3-4-5 diagonal, past the centre, zero, off-origin centre, point on the centre, a gap of 1e-298 that moves and a gap of exactly 1e-300 that stays, the kernel convention), expected points by vector arithmetic in tools/xo/family_harness/gen_census_modeling.py",
     {"class": "ABS", "threshold": "1e-12 on coordinates"}, "pushpull", pushpull_cases(), [("c1", "CheckPushPull")])
 
 row("D8-BLENDER-CENSUS-0543", "FamCensusModelingSlideEdges", "slide", "SlideEdgeLoop",
@@ -833,12 +867,12 @@ row("D8-BLENDER-CENSUS-0552", "FamCensusModelingCurveTilt", "tilt", "TiltNormal"
     {"class": "ABS", "threshold": "1e-12 on components"}, "tilt", tilt_cases(), [("c1", "CheckTilt"), ("c2", "CheckTiltThrows")])
 
 row("D8-BLENDER-CENSUS-0003", "FamCensusModelingFaceSetExtract", "extract", "FacesInSet and ExtractFaces",
-    "Extract a face set to a new mesh (kernel FacesInSet then ExtractFaces): the faces whose set id equals the chosen id are listed in ascending order, and extracting a list of faces gives a new mesh of exactly those faces (each once, in ascending order, with its corners in the original order) and the vertices they use (kept in the order of the original vertices), so its face, vertex and edge counts, total area, vertex positions and face corner lists equal the closed-form construction, and vertices that no chosen face uses are not in it; an empty list, a face out of range and a negative or non-finite thickness are refused with an invalid-argument error.",
-    "the reference application's face-set storage and display, the new object it creates with its name, transform and materials, deletion of the original faces and the thickened-solid option",
+    "Extract a face set to a new mesh (kernel FacesInSet then ExtractFaces): the faces whose set id equals the chosen id are listed in ascending order, and extracting a list of faces with thickness 0 gives a new mesh of exactly those faces (each once, in ascending order, with its corners in the original order) and the vertices they use (kept in the order of the original vertices), so its face, vertex and edge counts, total area, vertex positions and face corner lists equal the closed-form construction, and vertices that no chosen face uses are not in it; an empty list, a face out of range and a negative or non-finite thickness are refused with an invalid-argument error.",
+    "the reference application's face-set storage and display, the new object it creates with its name, transform and materials, deletion of the original faces and the thickened-solid option (extraction with a thickness above 0, which the table does not run)",
     [("c1", "the listed faces of each set id equal the faces carrying that id in ascending order, an unused id gives an empty list"),
-     ("c2", "the extracted mesh has the face, vertex and edge counts, total area, vertex positions in the original vertex order and face corner lists of the chosen faces, each face once however often it is listed and with no unused vertex"),
+     ("c2", "with thickness 0 the extracted mesh has the face, vertex and edge counts, total area, vertex positions in the original vertex order and face corner lists of the chosen faces, each face once however often it is listed and with no unused vertex"),
      ("c3", "an empty list, a face index out of range and a negative, infinite or not-a-number thickness are refused with an invalid-argument error")],
-    "10 set-id cases, 8 extractions from a quad grid, a triangle strip and a cube, and 6 refusals; expected values by counting in tools/xo/family_harness/gen_census_modeling.py",
+    "10 set-id cases, 8 extractions with thickness 0 from a quad grid, a triangle strip and a cube, and 6 refusals; expected values by counting in tools/xo/family_harness/gen_census_modeling.py",
     {"class": "ABS", "threshold": "1e-5 on areas and positions; counts and lists exact"}, "extract", extract_cases(), [("c1", "CheckFaceSetFaces"), ("c2", "CheckExtract"), ("c3", "CheckExtractThrows")])
 ROWS[-1]["extra_cases"] = ("set_for_extract", face_set_cases())
 
