@@ -151,7 +151,7 @@
     },
     {
      "id": "c2",
-     "text": "a flag list of the wrong size, an edge endpoint outside the elements (below 0 or at the count, either endpoint), an edge from an element to itself and a negative count are refused with an invalid-argument error"
+     "text": "a flag list that is too short or too long, an edge endpoint outside the elements (below 0 or at the count, as the first or as the second endpoint), an edge from an element to itself and a negative count are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -178,7 +178,7 @@
     },
     {
      "id": "c2",
-     "text": "a flag list of the wrong size, an edge endpoint outside the elements (below 0 or at the count, either endpoint), an edge from an element to itself and a negative count are refused with an invalid-argument error"
+     "text": "a flag list that is too short or too long, an edge endpoint outside the elements (below 0 or at the count, as the first or as the second endpoint), an edge from an element to itself and a negative count are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -205,7 +205,7 @@
     },
     {
      "id": "c2",
-     "text": "a flag list of the wrong size, an edge endpoint outside the elements (below 0 or at the count, either endpoint), an edge from an element to itself and a negative count are refused with an invalid-argument error"
+     "text": "a flag list that is too short or too long, an edge endpoint outside the elements (below 0 or at the count, as the first or as the second endpoint), an edge from an element to itself and a negative count are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -232,7 +232,7 @@
     },
     {
      "id": "c2",
-     "text": "a flag list of the wrong size, an edge endpoint outside the elements (below 0 or at the count, either endpoint), an edge from an element to itself and a negative count are refused with an invalid-argument error"
+     "text": "a flag list that is too short or too long, an edge endpoint outside the elements (below 0 or at the count, as the first or as the second endpoint), an edge from an element to itself and a negative count are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -325,7 +325,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "Equal adds every element whose value is within the threshold of the value of some selected element, the old selection stays, and nothing is added when nothing is selected"
+     "text": "Equal adds every element whose value is within the threshold of the value of some selected element (also when the selected elements hold several distinct values and an unselected element is near only the first, the last, the smallest or the largest of them), the old selection stays, and nothing is added when nothing is selected"
     },
     {
      "id": "c2",
@@ -333,7 +333,7 @@
     },
     {
      "id": "c3",
-     "text": "a value list of the wrong size, a non-finite value and a negative or non-finite threshold are refused with an invalid-argument error"
+     "text": "a value list that is shorter or longer than the flag list, a non-finite value and a negative or non-finite threshold are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -356,7 +356,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "Equal adds every element whose value is within the threshold of the value of some selected element, the old selection stays, and nothing is added when nothing is selected"
+     "text": "Equal adds every element whose value is within the threshold of the value of some selected element (also when the selected elements hold several distinct values and an unselected element is near only the first, the last, the smallest or the largest of them), the old selection stays, and nothing is added when nothing is selected"
     },
     {
      "id": "c2",
@@ -364,11 +364,11 @@
     },
     {
      "id": "c3",
-     "text": "Greater adds the elements not below the smallest selected value and Less those not above the largest selected value"
+     "text": "Greater adds the elements not below the smallest selected value and Less those not above the largest selected value (selections of several distinct values, with unselected values equal to, inside and beyond the extremes)"
     },
     {
      "id": "c4",
-     "text": "a value list of the wrong size, a non-finite value and a negative or non-finite threshold are refused with an invalid-argument error"
+     "text": "a value list that is shorter or longer than the flag list, a non-finite value and a negative or non-finite threshold are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -391,7 +391,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "Equal adds every element whose value is within the threshold of the value of some selected element, the old selection stays, and nothing is added when nothing is selected"
+     "text": "Equal adds every element whose value is within the threshold of the value of some selected element (also when the selected elements hold several distinct values and an unselected element is near only the first, the last, the smallest or the largest of them), the old selection stays, and nothing is added when nothing is selected"
     },
     {
      "id": "c2",
@@ -399,7 +399,7 @@
     },
     {
      "id": "c3",
-     "text": "a value list of the wrong size, a non-finite value and a negative or non-finite threshold are refused with an invalid-argument error"
+     "text": "a value list that is shorter or longer than the flag list, a non-finite value and a negative or non-finite threshold are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -488,7 +488,7 @@
     },
     {
      "id": "c2",
-     "text": "an element that is both hidden and selected and lists of different sizes are refused with an invalid-argument error"
+     "text": "an element that is both hidden and selected and a hidden list that is shorter or longer than the selected list are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -515,7 +515,7 @@
     },
     {
      "id": "c2",
-     "text": "an element that is both hidden and selected and lists of different sizes are refused with an invalid-argument error"
+     "text": "an element that is both hidden and selected and a hidden list that is shorter or longer than the selected list are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -542,7 +542,7 @@
     },
     {
      "id": "c2",
-     "text": "an element that is both hidden and selected and lists of different sizes are refused with an invalid-argument error"
+     "text": "an element that is both hidden and selected and a hidden list that is shorter or longer than the selected list are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -569,7 +569,7 @@
     },
     {
      "id": "c2",
-     "text": "an element that is both hidden and selected and lists of different sizes are refused with an invalid-argument error"
+     "text": "an element that is both hidden and selected and a hidden list that is shorter or longer than the selected list are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -596,7 +596,7 @@
     },
     {
      "id": "c2",
-     "text": "a flag list of the wrong size, a chain of count below 1, a chain starting below 0 or ending beyond the points, two overlapping chains and a negative total are refused with an invalid-argument error"
+     "text": "a flag list that is too short or too long, a chain of count below 1, a chain starting below 0 or at the point count, ending beyond the points (also with a start or count of the largest int, which must not overflow), two overlapping chains and a negative total are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -623,7 +623,7 @@
     },
     {
      "id": "c2",
-     "text": "a flag list of the wrong size, a chain of count below 1, a chain starting below 0 or ending beyond the points, two overlapping chains and a negative total are refused with an invalid-argument error"
+     "text": "a flag list that is too short or too long, a chain of count below 1, a chain starting below 0 or at the point count, ending beyond the points (also with a start or count of the largest int, which must not overflow), two overlapping chains and a negative total are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -650,7 +650,7 @@
     },
     {
      "id": "c2",
-     "text": "a flag list of the wrong size, a chain of count below 1, a chain starting below 0 or ending beyond the points, two overlapping chains and a negative total are refused with an invalid-argument error"
+     "text": "a flag list that is too short or too long, a chain of count below 1, a chain starting below 0 or at the point count, ending beyond the points (also with a start or count of the largest int, which must not overflow), two overlapping chains and a negative total are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -677,7 +677,7 @@
     },
     {
      "id": "c2",
-     "text": "a flag list of the wrong size, a chain of count below 1, a chain starting below 0 or ending beyond the points, two overlapping chains and a negative total are refused with an invalid-argument error"
+     "text": "a flag list that is too short or too long, a chain of count below 1, a chain starting below 0 or at the point count, ending beyond the points (also with a start or count of the largest int, which must not overflow), two overlapping chains and a negative total are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -731,7 +731,7 @@
     },
     {
      "id": "c2",
-     "text": "a list of the wrong size, a parent at the count or below -1, a bone that is its own parent and a parent cycle (also one that does not contain bone 0) are refused with an invalid-argument error"
+     "text": "a flag list that is shorter or longer than the parent list, a parent at the count or below -1, a bone that is its own parent and a parent cycle (also one that does not contain bone 0) are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -758,7 +758,7 @@
     },
     {
      "id": "c2",
-     "text": "a non-finite corner or point coordinate and lists of different sizes are refused with an invalid-argument error"
+     "text": "a non-finite corner or point coordinate and lists of different sizes (x longer or shorter than y, the flags longer or shorter than the points) are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -785,7 +785,7 @@
     },
     {
      "id": "c2",
-     "text": "a negative or non-finite radius, a non-finite centre and lists of different sizes are refused with an invalid-argument error"
+     "text": "a negative or non-finite radius, a non-finite centre and lists of different sizes (x longer or shorter than y, the flags longer or shorter than the points) are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -812,7 +812,7 @@
     },
     {
      "id": "c2",
-     "text": "a polygon of two points, polygon or point lists of different sizes and a non-finite coordinate are refused with an invalid-argument error"
+     "text": "a polygon of two points, polygon or point lists of different sizes (x longer or shorter than y, the flags longer or shorter than the points, polygon x longer or shorter than polygon y) and a non-finite coordinate are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -835,11 +835,11 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "each face is selected exactly when its signed UV area is positive (counter-clockwise setting) or negative (clockwise setting), triangles, quads, a face with a notch and a ten-corner face included, and a zero-area face is selected in neither"
+     "text": "each face is selected exactly when its signed UV area is positive (counter-clockwise setting) or negative (clockwise setting), triangles, quads, a face with a notch and a ten-corner face included, a zero-area face is selected in neither, and slivers of twice-area 1e-12 are selected by their sign alone"
     },
     {
      "id": "c2",
-     "text": "a face of two corners, an index at the point count or below 0, lists of different sizes and a non-finite coordinate are refused with an invalid-argument error"
+     "text": "a face of two corners, an index at the point count or below 0, u longer or shorter than v and a non-finite coordinate are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -862,11 +862,11 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "a point is selected exactly when floor(u) and floor(v) equal the tile numbers, boundaries 0.999999 and 1.0, negative values just below 0 and exact negative integers, tiles up to 10 and the empty list included"
+     "text": "a point is selected exactly when floor(u) and floor(v) equal the tile numbers, boundaries 0.999999 and 1.0, points 1e-9 and 1e-12 below or above an integer edge, negative values just below 0 and exact negative integers, tiles up to 10 and the empty list included"
     },
     {
      "id": "c2",
-     "text": "a non-finite u or v and lists of different sizes are refused with an invalid-argument error"
+     "text": "a non-finite u or v and u longer or shorter than v are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -893,7 +893,7 @@
     },
     {
      "id": "c2",
-     "text": "lists of different sizes, a negative vertex id, a non-finite coordinate and a negative or non-finite eps are refused with an invalid-argument error"
+     "text": "vertex ids shorter or longer than u or than v, a negative vertex id, a non-finite coordinate and a negative or non-finite eps are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -916,7 +916,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the returned vertex list equals the unique cheapest path found by an all-pairs search (a wireframe cube with 12 distinct edge costs and an 8-vertex graph with a cheaper long way round), including equal ends"
+     "text": "the returned vertex list equals the unique cheapest path found by an all-pairs search (a wireframe cube with 12 distinct edge costs, an 8-vertex graph with a cheaper long way round and near ties whose routes differ by 0.05 percent of their cost), including equal ends"
     },
     {
      "id": "c2",
@@ -924,7 +924,7 @@
     },
     {
      "id": "c3",
-     "text": "a cost count that differs from the edge count, a negative or non-finite cost, an endpoint or edge vertex out of range, a self edge and a negative count are refused with an invalid-argument error"
+     "text": "a cost count that differs from the edge count (fewer or more), a negative or non-finite cost, an endpoint or edge vertex out of range (either end of an edge, below 0 or at or beyond the count), a self edge and a negative count are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
