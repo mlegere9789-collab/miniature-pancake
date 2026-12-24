@@ -56,6 +56,15 @@ inline bool RefusesWithInvalidArgument(F&& f) {
   return false;
 }
 
+// The mesh of a table, with the arrays shrunk to their exact size, so that a read past the end of a vertex or face list lands outside the allocation
+// (an address-sanitizer run then aborts on it).
+inline Mesh BuildExact(const fammo::MeshIn& in) {
+  Mesh m = fammo::Build(in);
+  m.raw().m_V.Shrink();
+  m.raw().m_F.Shrink();
+  return m;
+}
+
 inline Point3d P3(const Vec& v) { return Point3d(v.x, v.y, v.z); }
 inline Vector3d V3(const Vec& v) { return Vector3d(v.x, v.y, v.z); }
 inline std::vector<Point3d> Pts(const std::vector<Vec>& v) {
@@ -105,7 +114,7 @@ inline void CheckPropPositions(const char* row, const std::vector<PropCase>& cas
   for (const PropCase& c : cases) {
     if (c.throws != 0) continue;
     try {
-      const Mesh out = dino8::kernel::ProportionalMove(fammo::Build(c.in), c.selected, V3(c.offset), c.radius, KindOf(c.falloff), c.connected != 0);
+      const Mesh out = dino8::kernel::ProportionalMove(BuildExact(c.in), c.selected, V3(c.offset), c.radius, KindOf(c.falloff), c.connected != 0);
       const ON_Mesh& raw = out.raw();
       Ck(raw.m_V.Count() == static_cast<int>(c.expected.size()), row, c.label, "vertex count " + std::to_string(raw.m_V.Count()));
       for (int i = 0; i < raw.m_V.Count() && i < static_cast<int>(c.expected.size()); ++i)
@@ -120,7 +129,7 @@ inline void CheckPropTopology(const char* row, const std::vector<PropCase>& case
   for (const PropCase& c : cases) {
     if (c.throws != 0) continue;
     try {
-      Mesh in = fammo::Build(c.in);
+      Mesh in = BuildExact(c.in);
       in.raw().ComputeFaceNormals();
       in.raw().ComputeVertexNormals();
       Ck(in.raw().HasFaceNormals() && in.raw().HasVertexNormals(), row, c.label, "the input carries cached face and vertex normals before the call");
@@ -149,7 +158,7 @@ inline void CheckPropThrows(const char* row, const std::vector<PropCase>& cases)
     if (c.throws == 3) offset.x = nan;
     if (c.throws == 5) offset.y = nan;
     if (c.throws == 6) offset.z = nan;
-    Ck(RefusesWithInvalidArgument([&] { (void)dino8::kernel::ProportionalMove(fammo::Build(c.in), c.selected, offset, radius, KindOf(c.falloff), c.connected != 0); }), row, c.label,
+    Ck(RefusesWithInvalidArgument([&] { (void)dino8::kernel::ProportionalMove(BuildExact(c.in), c.selected, offset, radius, KindOf(c.falloff), c.connected != 0); }), row, c.label,
        "the invalid input is refused with std::invalid_argument");
   }
 }
@@ -343,7 +352,7 @@ inline void CheckExtract(const char* row, const std::vector<ExtractCase>& cases)
   for (const ExtractCase& c : cases) {
     if (c.throws != 0) continue;
     try {
-      CheckMeshMatches(row, c.label, dino8::kernel::ExtractFaces(fammo::Build(c.in), c.faces, Thickness(c.thick_kind)), c.exp);
+      CheckMeshMatches(row, c.label, dino8::kernel::ExtractFaces(BuildExact(c.in), c.faces, Thickness(c.thick_kind)), c.exp);
     } catch (const std::exception& e) {
       Ck(false, row, c.label, std::string("the call threw: ") + e.what());
     }
@@ -352,26 +361,26 @@ inline void CheckExtract(const char* row, const std::vector<ExtractCase>& cases)
 inline void CheckExtractThrows(const char* row, const std::vector<ExtractCase>& cases) {
   for (const ExtractCase& c : cases) {
     if (c.throws == 0) continue;
-    Ck(RefusesWithInvalidArgument([&] { (void)dino8::kernel::ExtractFaces(fammo::Build(c.in), c.faces, Thickness(c.thick_kind)); }), row, c.label, "the invalid input is refused with std::invalid_argument");
+    Ck(RefusesWithInvalidArgument([&] { (void)dino8::kernel::ExtractFaces(BuildExact(c.in), c.faces, Thickness(c.thick_kind)); }), row, c.label, "the invalid input is refused with std::invalid_argument");
   }
 }
 
 inline void CheckLinked(const char* row, const std::vector<LinkedCase>& cases) {
   for (const LinkedCase& c : cases) {
     if (c.throws != 0) continue;
-    const std::vector<int> got = dino8::kernel::LinkedFaces(fammo::Build(c.in), c.seed);
+    const std::vector<int> got = dino8::kernel::LinkedFaces(BuildExact(c.in), c.seed);
     Ck(got == c.expected, row, c.label, "the connected faces equal the expected sorted list (got " + std::to_string(got.size()) + " faces, expected " + std::to_string(c.expected.size()) + ")");
   }
 }
 inline void CheckLinkedThrows(const char* row, const std::vector<LinkedCase>& cases) {
   for (const LinkedCase& c : cases) {
     if (c.throws == 0) continue;
-    Ck(RefusesWithInvalidArgument([&] { (void)dino8::kernel::LinkedFaces(fammo::Build(c.in), c.seed); }), row, c.label, "the seed is refused with std::invalid_argument");
+    Ck(RefusesWithInvalidArgument([&] { (void)dino8::kernel::LinkedFaces(BuildExact(c.in), c.seed); }), row, c.label, "the seed is refused with std::invalid_argument");
   }
 }
 
 inline Mesh RunSplit(const SplitCase& c) {
-  const Mesh in = fammo::Build(c.in);
+  const Mesh in = BuildExact(c.in);
   if (c.op == 0) return dino8::kernel::SplitOffFaces(in, c.faces);
   return dino8::kernel::SplitMeshEdges(in, std::vector<dino8::kernel::MeshEdgeKey>(c.edges.begin(), c.edges.end()));
 }
@@ -396,14 +405,14 @@ inline void CheckSplitThrows(const char* row, const std::vector<SplitCase>& case
 inline void CheckMirror(const char* row, const std::vector<MirrorCase>& cases) {
   for (const MirrorCase& c : cases) {
     if (c.throws != 0) continue;
-    const std::vector<int> got = dino8::kernel::MirroredVertices(fammo::Build(c.in), c.selected, c.axis, c.threshold, c.extend != 0);
+    const std::vector<int> got = dino8::kernel::MirroredVertices(BuildExact(c.in), c.selected, c.axis, c.threshold, c.extend != 0);
     Ck(got == c.expected, row, c.label, "the counterpart list equals the expected sorted list (got " + std::to_string(got.size()) + " vertices, expected " + std::to_string(c.expected.size()) + ")");
   }
 }
 inline void CheckMirrorThrows(const char* row, const std::vector<MirrorCase>& cases) {
   for (const MirrorCase& c : cases) {
     if (c.throws == 0) continue;
-    Ck(RefusesWithInvalidArgument([&] { (void)dino8::kernel::MirroredVertices(fammo::Build(c.in), c.selected, c.axis, c.threshold, c.extend != 0); }), row, c.label,
+    Ck(RefusesWithInvalidArgument([&] { (void)dino8::kernel::MirroredVertices(BuildExact(c.in), c.selected, c.axis, c.threshold, c.extend != 0); }), row, c.label,
        "the invalid input is refused with std::invalid_argument");
   }
 }
