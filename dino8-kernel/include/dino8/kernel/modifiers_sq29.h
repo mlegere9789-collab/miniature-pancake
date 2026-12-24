@@ -31,7 +31,7 @@ double FalloffWeight(Falloff kind, double t);
 enum class CastShape { Sphere, Cylinder, Cuboid };
 std::vector<V3> CastVertices(const std::vector<V3>& pts, V3 center, CastShape shape, double factor, double radius);
 
-// The area-weighted vertex normal: the normalised sum of the vector areas (Newell, half the sum of cross products) of the faces
+// The area-weighted vertex normal: the normalised sum of the vector areas (Newell: the sum of cross products of consecutive corners, up to the factor 2) of the faces
 // that use the vertex; the zero vector for a vertex of no face or of faces that cancel. Refuses a face with fewer than 3 corners, a
 // repeated or out-of-range corner and a non-finite vertex.
 std::vector<V3> VertexNormals(const Soup& soup);

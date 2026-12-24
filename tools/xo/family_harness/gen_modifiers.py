@@ -414,7 +414,13 @@ def o_remesh(inside, bbox, h, o):
             for t in range(4):
                 x, y = cs[t], cs[(t + 1) % 4]
                 edges.add((min(x, y), max(x, y)))
-    return [len(nodes), len(edges), faces, faces * h * h, len(solid) * h ** 3], len(solid)
+    bb = []
+    if solid:
+        for a in range(3):
+            bb.append(o[a] + (lo[a] + min(c[a] for c in solid)) * h)
+        for a in range(3):
+            bb.append(o[a] + (lo[a] + max(c[a] for c in solid) + 1) * h)
+    return [len(nodes), len(edges), faces, faces * h * h, len(solid) * h ** 3] + bb, len(solid)
 
 # ---------------------------------------------------------------- oracle: normals
 def o_nedit(pts, cur, mode, tgt, mix, inv):
@@ -514,6 +520,16 @@ def rows_displace():
                    exp_pts=o_displace(G2, GF, 0, 3.0, 0.0, 0, 1.0, 0, 0.0, 1.0)))
     cs.append(case("plane sheet moves along its +z normal", G, GF, prm=[0, 2.0, 0.0, 0, 1.0, 0, 0.0, 1.0], exp_pts=o_displace(G, GF, 0, 2.0, 0.0, 0, 1.0, 0, 0.0, 1.0)))
     base = dict(P=P, F=F)
+    nrm = lambda label, P_, F_: cs.append(case(label, P_, F_, prm=[-1], exp_pts=vnormals(P_, F_)))
+    nrm("vertex normals of the cube are (+-1,+-1,+-1)/sqrt3", P, F)
+    nrm("vertex normals of the unequal tetrahedron are the area-weighted ones", T, TF)
+    nrm("vertex normals of a sheet are +z and a vertex of no face has the zero vector", G2, GF)
+    cs.append(case("vertex normals of two opposite faces on a shared edge cancel to the zero vector", [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0)], [[0, 1, 2], [0, 2, 1]], prm=[-1], exp_pts=[(0.0, 0.0, 0.0)] * 3))
+    cs.append(case("vertex normals with a face of two corners refused", P, [[0, 1]], prm=[-1], throws=True))
+    cs.append(case("vertex normals with a first corner out of range refused", P, [[8, 0, 1]], prm=[-1], throws=True))
+    cs.append(case("vertex normals with a non-finite vertex refused", [(0.0, NAN, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0)], [[0, 1, 2]], prm=[-1], throws=True))
+    cs.append(case("first corner out of range refused", P, [[8, 0, 1]], prm=[1, 1.0, 0.0, 0, 1.0, 0, 0.0, 1.0], throws=True))
+    cs.append(case("first corner negative refused", P, [[-1, 0, 1]], prm=[1, 1.0, 0.0, 0, 1.0, 0, 0.0, 1.0], throws=True))
     cs.append(case("ramp range empty (hi = lo) refused", P, F, prm=[1, 1.0, 0.0, 1, 0.0, 0, 1.0, 1.0], throws=True))
     cs.append(case("ramp range reversed refused", P, F, prm=[1, 1.0, 0.0, 1, 0.0, 0, 1.0, 0.0], throws=True))
     cs.append(case("ramp axis 3 refused", P, F, prm=[1, 1.0, 0.0, 1, 0.0, 3, 0.0, 1.0], throws=True))
@@ -585,6 +601,7 @@ def rows_warp():
         cs.append(case("falloff %s, radius 2, strength 1" % nm, pts, prm=[*fr, *to, 2.0, kind, 1.0], exp_pts=o_warp(pts, fr, to, 2.0, kind, 1.0)))
     for kind in (1, 2, 5):
         cs.append(case("falloff %d, radius 4, strength -0.5" % kind, pts, prm=[*fr, *to, 4.0, kind, -0.5], exp_pts=o_warp(pts, fr, to, 4.0, kind, -0.5)))
+    cs.append(case("radius 0.5 (below 1) is accepted", pts, prm=[*fr, *to, 0.5, 1, 1.0], exp_pts=o_warp(pts, fr, to, 0.5, 1, 1.0)))
     cs.append(case("strength 0 moves nothing", pts, prm=[*fr, *to, 2.0, 1, 0.0], exp_pts=pts))
     cs.append(case("from equal to moves nothing", pts, prm=[*fr, *fr, 2.0, 1, 1.0], exp_pts=pts))
     cs.append(case("no points", [], prm=[*fr, *to, 2.0, 1, 1.0], exp_pts=[]))
@@ -612,6 +629,7 @@ def rows_wave():
     for ax in range(3):
         cs.append(case("axis %d with falloff distance 3 (damped linearly, zero beyond)" % ax, pts, prm=[ax, 0.5, 0.5, 2.0, 4.0, 0.0, 0.0, 0.0, 3.0],
                        exp_pts=o_wave(pts, ax, 0.5, 0.5, 2.0, 4.0, 0.0, 0.0, 0.0, 3.0)))
+    cs.append(case("width 0.5 (below 1) is accepted", pts, prm=[0, 0.0, 0.0, 1.0, 0.5, 0.0, 0.0, 0.0, 0.0], exp_pts=o_wave(pts, 0, 0.0, 0.0, 1.0, 0.5, 0.0, 0.0, 0.0, 0.0)))
     cs.append(case("height 0 changes nothing", pts, prm=[0, 0.0, 0.0, 0.0, 4.0, 0.0, 0.0, 0.0, 0.0], exp_pts=pts))
     cs.append(case("width 0 refused", pts, prm=[0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0], throws=True))
     cs.append(case("width negative refused", pts, prm=[0, 0.0, 0.0, 1.0, -2.0, 0.0, 0.0, 0.0, 0.0], throws=True))
@@ -648,6 +666,7 @@ def rows_shrink():
     ps = [(1.0, 0.0, 0.0), (3.0, 0.0, 0.0), (1.0, 1.0, 1.0), (-1.0, -5.0, 2.0), (1.5, 0.0, 0.0), (1.0, 0.0, 12.0)]
     for off in (0.0, 0.5, -1.0):
         cs.append(case("sphere centre (1,0,0) radius 2, offset %g" % off, ps, prm=[6, *c, 2.0, off], exp_pts=o_sphere(ps, c, 2.0, off)))
+    cs.append(case("sphere radius 0.5 (below 1) is accepted", ps, prm=[6, *c, 0.5, 0.0], exp_pts=o_sphere(ps, c, 0.5, 0.0)))
     cs.append(case("no points", [], prm=[6, *c, 2.0, 0.0], exp_pts=[]))
     cs.append(case("plane normal zero refused", pts, prm=[5, *q, 0.0, 0.0, 0.0, 0.0], throws=True))
     cs.append(case("plane normal NaN refused", pts, prm=[5, *q, NAN, 0.0, 1.0, 0.0], throws=True))
@@ -729,6 +748,7 @@ def rows_anchor():
     vw = [1.0, 0.5, 0.0, 0.25, 1.0, 0.75]
     cs.append(case("vertex weights 1, 0.5, 0, 0.25, 1, 0.75 with smooth falloff", pts, prm=[*c, *tr, 1.0, 4.0, 2, 1.0], w1=vw, exp_pts=o_anchor(pts, c, tr, 1.0, 4.0, 2, 1.0, vw)))
     cs.append(case("strength -1 reverses the pull", pts, prm=[*c, *tr, 1.0, 4.0, 0, -1.0], exp_pts=o_anchor(pts, c, tr, 1.0, 4.0, 0, -1.0, [])))
+    cs.append(case("radius 0.5 (below 1), linear falloff", pts, prm=[*c, *tr, 1.0, 0.5, 1, 1.0], exp_pts=o_anchor(pts, c, tr, 1.0, 0.5, 1, 1.0, [])))
     cs.append(case("strength 0 changes nothing", pts, prm=[*c, *tr, 3.0, 4.0, 0, 0.0], exp_pts=pts))
     cs.append(case("no points", [], prm=[*c, *tr, 1.0, 2.0, 1, 1.0], exp_pts=[]))
     cs.append(case("radius 0 refused", pts, prm=[*c, *tr, 1.0, 0.0, 1, 1.0], throws=True))
@@ -760,8 +780,9 @@ def rows_lap():
     wc = [1.0, 0.0, 1.0, 0.0, 0.5, 1.0, 0.0, 1.0]
     cs.append(case("cube with vertex weights 1, 0, 1, 0, 0.5, 1, 0, 1", P, F, prm=[0.6, 2], w1=wc, exp_pts=o_lap(P, F, 0.6, 2, wc)))
     T, TF = tet3()
-    T2 = T + [(9.0, 9.0, 9.0)]
-    cs.append(case("a vertex without faces stays", T2, TF, prm=[0.5, 2], exp_pts=o_lap(T2, TF, 0.5, 2, [])))
+    T2 = [T[0], (9.0, 9.0, 9.0)] + T[1:]
+    TF2 = [[(i + 1 if i > 0 else 0) for i in f] for f in TF]
+    cs.append(case("a vertex without faces (not the last one) stays", T2, TF2, prm=[0.5, 2], exp_pts=o_lap(T2, TF2, 0.5, 2, [])))
     tri = [(0.0, 0.0, 0.0), (4.0, 0.0, 0.0), (0.0, 4.0, 0.0), (7.0, 7.0, 7.0), (8.0, 7.0, 7.0), (7.0, 8.0, 7.0)]
     tf = [[0, 1, 2], [3, 4, 5]]
     cs.append(case("two disconnected triangles", tri, tf, prm=[0.5, 1], exp_pts=o_lap(tri, tf, 0.5, 1, [])))
@@ -771,6 +792,8 @@ def rows_lap():
     cs.append(case("weight list one short refused", P, F, prm=[0.5, 1], w1=[1.0] * 7, throws=True))
     cs.append(case("weight 1.5 refused", P, F, prm=[0.5, 1], w1=[1.0] * 7 + [1.5], throws=True))
     cs.append(case("weight -0.25 refused", P, F, prm=[0.5, 1], w1=[1.0] * 7 + [-0.25], throws=True))
+    cs.append(case("first corner out of range refused", P, [[9, 0, 1]], prm=[0.5, 1], throws=True))
+    cs.append(case("first corner negative refused", P, [[-1, 0, 1]], prm=[0.5, 1], throws=True))
     cs.append(case("face with a repeated corner refused", P, [[0, 1, 0]], prm=[0.5, 1], throws=True))
     cs.append(case("corner index out of range refused", P, [[0, 1, 9]], prm=[0.5, 1], throws=True))
     cs.append(case("vertex NaN refused", [(0.0, 0.0, NAN), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0)], [[0, 1, 2]], prm=[0.5, 1], throws=True))
@@ -785,6 +808,7 @@ def rows_uvproject():
     run("front projection onto x and y", (0, 0, 0), X, Y, 1.0, 1.0, 0.0, 0.0)
     run("projector origin (1,1,1), axes z and x", (1, 1, 1), Z, X, 1.0, 1.0, 0.0, 0.0)
     run("scales 2 and 0.5", (0, 0, 0), X, Y, 2.0, 0.5, 0.0, 0.0)
+    run("scales 0.5 and 2", (0, 0, 0), X, Y, 0.5, 2.0, 0.0, 0.0)
     run("offsets 0.5 and -0.25", (0, 0, 0), X, Y, 1.0, 1.0, 0.5, -0.25)
     run("axes of length 4 and 0.1 are normalised", (0, 0, 0), (4.0, 0.0, 0.0), (0.0, 0.1, 0.0), 1.0, 1.0, 0.0, 0.0)
     run("oblique, non-orthogonal axes (1,0,0) and (1,1,0)", (0.5, 0.5, 0.5), X, (1.0, 1.0, 0.0), 1.5, 2.5, 0.125, 0.375)
@@ -900,6 +924,8 @@ def rows_subdiv(smooth):
     M = [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.5, 1.0, 0.0), (1.5, 1.0, 0.5), (0.5, -1.0, 0.5)]
     run("three faces around vertex 0 that is open (fan) plus a triangle", M, [[0, 1, 2], [0, 2, 3], [0, 4, 1]], 1)
     run("empty mesh, level 2", [], [], 2)
+    cs.append(case("first corner out of range refused", C, [[9, 0, 1]], prm=[1, s], throws=True))
+    cs.append(case("first corner negative refused", C, [[-1, 0, 1]], prm=[1, s], throws=True))
     cs.append(case("level 6 refused", C, CF, prm=[6, s], throws=True))
     cs.append(case("level -1 refused", C, CF, prm=[-1, s], throws=True))
     cs.append(case("three faces on one edge refused", [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, -1.0, 0.0), (0.0, 0.0, 1.0)], [[0, 1, 2], [0, 1, 3], [0, 1, 4]], prm=[1, s], throws=True))
@@ -946,6 +972,14 @@ def rows_wire():
     cs.append(case("a spike (0 degree) corner refused", spike, [[0, 1, 2]], prm=[0.1], throws=True))
     cs.append(case("coincident corner positions refused", [(0.0, 0.0, 0.0), (0.0, 0.0, 0.0), (1.0, 1.0, 0.0), (0.0, 1.0, 0.0)], [[0, 1, 2, 3]], prm=[0.1], throws=True))
     cs.append(case("face of two corners refused", sq, [[0, 1]], prm=[0.1], throws=True))
+    cs.append(case("first corner out of range refused", sq, [[9, 0, 1]], prm=[0.1], throws=True))
+    cs.append(case("first corner negative refused", sq, [[-1, 0, 1]], prm=[0.1], throws=True))
+    thin = lambda h: [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, h, 0.0)]
+    cs.append(case("a thin triangle whose sharp corner has sin(half angle) 5e-8 is accepted (thickness 1e-13)", thin(1e-7), [[0, 1, 2]], prm=[1e-13], num=measure(*o_wire(thin(1e-7), [[0, 1, 2]], 1e-13)), mask=7))
+    cs.append(case("a thin triangle whose sharp corner has sin(half angle) 5e-11 is refused", thin(1e-10), [[0, 1, 2]], prm=[1e-13], throws=True))
+    flatish = lambda d: [(-1.0, 0.0, 0.0), (0.0, 0.0, 0.0), (1.0, d, 0.0), (1.0, 1.0, 0.0), (-1.0, 1.0, 0.0)]
+    cs.append(case("a corner 1e-7 short of straight is accepted", flatish(1e-7), [[0, 1, 2, 3, 4]], prm=[0.1], num=measure(*o_wire(flatish(1e-7), [[0, 1, 2, 3, 4]], 0.1)), mask=7))
+    cs.append(case("a corner 1e-10 short of straight is refused", flatish(1e-10), [[0, 1, 2, 3, 4]], prm=[0.1], throws=True))
     cs.append(case("vertex NaN refused", [(NAN, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0)], [[0, 1, 2]], prm=[0.1], throws=True))
     return cs
 
@@ -970,6 +1004,8 @@ def rows_skin():
     run("two points along (1,1,2)", [(0.0, 0.0, 0.0), (2.0, 2.0, 4.0)], [0.5, 0.5])
     run("four points on a slanted line, radii 1, 2, 1, 3", [(0.0, 0.0, 0.0), (1.0, 1.0, 1.0), (3.0, 3.0, 3.0), (4.0, 4.0, 4.0)], [1.0, 2.0, 1.0, 3.0])
     run("a chain whose last point deviates by 5e-10 relative to its length is straight enough", [(0.0, 0.0, 0.0), (4.0, 0.0, 0.0), (8.0, 4e-9, 0.0)], [1.0, 1.0, 1.0], exact=False)
+    run("a short segment of length 0.5 with radius 0.1", [(0.0, 0.0, 0.0), (0.5, 0.0, 0.0)], [0.1, 0.1])
+    cs.append(case("an infinite later point on a slanted chain refused", [(0.0, 0.0, 0.0), (1.0, 1.0, 1.0), (2.0, INF, 2.0)], w1=[1.0, 1.0, 1.0], throws=True))
     cs.append(case("one point refused", [(0.0, 0.0, 0.0)], w1=[1.0], throws=True))
     cs.append(case("radii of another count refused", [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0)], w1=[1.0], throws=True))
     cs.append(case("radius 0 refused", [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0)], w1=[1.0, 0.0], throws=True))
@@ -990,7 +1026,7 @@ def rows_remesh():
     cs = []
     def run(label, P, F, h, o, inside, bbox, mask=31):
         num, ncell = o_remesh(inside, bbox, h, o)
-        cs.append(case(label, P, F, prm=[h, *o], num=num, mask=mask))
+        cs.append(case(label, P, F, prm=[h, *o], num=num, mask=mask | (2016 if len(num) == 11 else 0)))
         return num
     C, CF = cube(1.0)
     num = run("cube of side 2, voxel 0.5: a 4x4x4 block of cells", C, CF, 0.5, (0.0, 0.0, 0.0), ineq_cube(1.0), ((-1, -1, -1), (1, 1, 1)))
@@ -1019,6 +1055,12 @@ def rows_remesh():
     over = [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 9091.0, 0.0), (0.0, 9091.0, 0.0), (0.0, 0.0, 11.0), (1.0, 0.0, 11.0), (1.0, 9091.0, 11.0), (0.0, 9091.0, 11.0)]
     overF = orient_out(over, [[0, 3, 2, 1], [4, 5, 6, 7], [0, 1, 5, 4], [3, 7, 6, 2], [0, 4, 7, 3], [1, 2, 6, 5]])
     cs.append(case("a grid of 100001 cubes (1 x 9091 x 11) refused", over, overF, prm=[1.0, 0.0, 0.0, 0.0], throws=True))
+    run("cube of side 2, voxel 0.5, negative origin (-0.3,-0.2,-0.1)", C, CF, 0.5, (-0.3, -0.2, -0.1), ineq_cube(1.0), ((-1, -1, -1), (1, 1, 1)))
+    run("box 3 x 2 x 1, voxel 0.5, origin (0.7,-0.9,0.4): unequal lower grid indices on the three axes", B, BF, 0.5, (0.7, -0.9, 0.4), lambda c: abs(c[0]) < 1.5 and abs(c[1]) < 1.0 and abs(c[2]) < 0.5, ((-1.5, -1, -0.5), (1.5, 1, 0.5)))
+    SM, SMF = cube(0.25)
+    run("a small cube of side 0.5 (faces of area 0.25), voxel 0.1, origin (0.03,0.02,0.01)", SM, SMF, 0.1, (0.03, 0.02, 0.01), ineq_cube(0.25), ((-0.25, -0.25, -0.25), (0.25, 0.25, 0.25)))
+    cs.append(case("first corner out of range refused", C, [[9, 0, 1]], prm=[1.0, 0.0, 0.0, 0.0], throws=True))
+    cs.append(case("first corner negative refused", C, [[-1, 0, 1]], prm=[1.0, 0.0, 0.0, 0.0], throws=True))
     cs.append(case("a cube too small for the voxel produces no cell and an empty surface", C, CF, prm=[3.0, 0.0, 0.0, 0.0], num=[0, 0, 0, 0.0, 0.0], mask=31))
     cs.append(case("voxel 0 refused", C, CF, prm=[0.0, 0.0, 0.0, 0.0], throws=True))
     cs.append(case("voxel negative refused", C, CF, prm=[-1.0, 0.0, 0.0, 0.0], throws=True))
@@ -1087,6 +1129,8 @@ def rows_wnormals():
     cs.append(case("angle weighting refuses a face with two coincident corner positions", dup, [[0, 1, 2, 3]], prm=[1], throws=True))
     cs.append(case("area-times-angle weighting refuses a face with two coincident corner positions", dup, [[0, 1, 2, 3]], prm=[2], throws=True))
     cs.append(case("face of two corners refused", C, [[0, 1]], prm=[0], throws=True))
+    cs.append(case("first corner out of range refused", C, [[9, 0, 1]], prm=[0], throws=True))
+    cs.append(case("first corner negative refused", C, [[-1, 0, 1]], prm=[0], throws=True))
     cs.append(case("repeated corner refused", C, [[0, 1, 0]], prm=[0], throws=True))
     cs.append(case("corner index out of range refused", C, [[0, 1, 8]], prm=[0], throws=True))
     cs.append(case("vertex NaN refused", [(0.0, NAN, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0)], [[0, 1, 2]], prm=[0], throws=True))
@@ -1227,7 +1271,7 @@ def build_rows():
            [("c1", "vertex lists and quad lists equal the oracle's exactly in order, for a cube (levels 0, 1, 2), an unequal tetrahedron (1, 2), an octahedron, pentagonal and hexagonal prisms, single quad and triangle, sheets, a bow-tie vertex, a lone unused vertex, an open fan and an empty mesh"),
             ("c2", "vertex, edge and face counts, area and signed volume (V, E, F, area, volume of the measured output) equal the oracle's for every case, and for the cube at levels 3 and 5 as well, where positions are not tabulated"),
             ("c3", "levels 6 and -1, three faces on an edge, a face of two corners, a repeated corner, an out-of-range corner and a NaN vertex are refused with an invalid-argument error")],
-           "%d table cases (%d refusals), exact output lists for 21 meshes and counts, area and volume up to level 5, expected values from tools/xo/family_harness/gen_modifiers.py" % n(cs),
+           "%d table cases (%d refusals), exact output lists for %d meshes and counts, area and volume up to level 5, expected values from tools/xo/family_harness/gen_modifiers.py" % (n(cs) + (sum(1 for c in cs if c["exp_faces"] is not None),)),
            "the reference modifier's limit-surface evaluation (this model tabulates levels only), creases and edge-crease weights, UV smoothing options, quality and optimal-display settings, the viewport/render level split and its adaptive and GPU variants",
            TOLP)
     cs = rows_subdiv(False)
@@ -1236,7 +1280,7 @@ def build_rows():
            [("c1", "vertex lists and quad lists equal the oracle's exactly in order, for a cube (levels 0, 1, 2), an unequal tetrahedron (1, 2), an octahedron, pentagonal and hexagonal prisms, single quad and triangle, sheets, a bow-tie vertex, a lone unused vertex, an open fan and an empty mesh"),
             ("c2", "counts, area and signed volume of the output equal the oracle's for every case, and for the cube at levels 3 and 5 as well; area and volume equal the input's"),
             ("c3", "levels 6 and -1, three faces on an edge, a face of two corners, a repeated corner, an out-of-range corner and a NaN vertex are refused with an invalid-argument error")],
-           "%d table cases (%d refusals), exact output lists for 21 meshes and counts, area and volume up to level 5, expected values from tools/xo/family_harness/gen_modifiers.py" % n(cs),
+           "%d table cases (%d refusals), exact output lists for %d meshes and counts, area and volume up to level 5, expected values from tools/xo/family_harness/gen_modifiers.py" % (n(cs) + (sum(1 for c in cs if c["exp_faces"] is not None),)),
            "the reference modifier's stored displacement levels, its sculpt, reshape and apply operations, its Catmull-Clark and linear smoothing variants, UV and boundary smoothing options and the level-switching behaviour",
            TOLP)
     cs = rows_wire()

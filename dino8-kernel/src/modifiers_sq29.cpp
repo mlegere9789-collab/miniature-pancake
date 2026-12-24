@@ -53,10 +53,11 @@ void CheckSoup(const Soup& s) {
   }
 }
 
-V3 VectorArea(const Soup& s, const std::vector<int>& f) {
+// Twice the vector area of a polygon (the sum of the cross products of consecutive corners); only its direction and relative size are used.
+V3 TwiceVectorArea(const Soup& s, const std::vector<int>& f) {
   V3 sum;
-  for (std::size_t i = 0; i < f.size(); ++i) sum = Add(sum, Cross(s.v[f[i]], s.v[f[(i + 1) % f.size()]]));
-  return Mul(sum, 0.5);
+  for (std::size_t i = 0; i < f.size(); ++i) sum = Add(sum, Cross(s.v.at(f[i]), s.v.at(f[(i + 1) % f.size()])));
+  return sum;
 }
 
 }  // namespace
@@ -101,7 +102,7 @@ std::vector<V3> VertexNormals(const Soup& soup) {
   CheckSoup(soup);
   std::vector<V3> sum(soup.v.size());
   for (const std::vector<int>& f : soup.f) {
-    const V3 a = VectorArea(soup, f);
+    const V3 a = TwiceVectorArea(soup, f);
     for (int i : f) sum[i] = Add(sum[i], a);
   }
   for (V3& n : sum) n = UnitOrZero(n);
@@ -143,7 +144,7 @@ std::vector<V3> LatticeDeform(const std::vector<V3>& pts, const LatticeSpec& lat
     i = std::min(static_cast<int>(std::floor(s)), n - 2);
     t = s - i;
   };
-  const auto at = [&](int i, int j, int k) { return lat.ctrl[static_cast<std::size_t>(i + lat.nx * (j + lat.ny * k))]; };
+  const auto at = [&](int i, int j, int k) { return lat.ctrl.at(static_cast<std::size_t>(i + lat.nx * (j + lat.ny * k))); };
   std::vector<V3> out;
   for (const V3& p : pts) {
     int i, j, k;
@@ -294,8 +295,8 @@ std::vector<V3> LaplacianSmooth(const Soup& soup, double lambda, int iterations,
     }
   std::vector<std::vector<int>> nbr(soup.v.size());
   for (const auto& e : edges) {
-    nbr[e.first].push_back(e.second);
-    nbr[e.second].push_back(e.first);
+    nbr.at(e.first).push_back(e.second);
+    nbr.at(e.second).push_back(e.first);
   }
   std::vector<V3> cur = soup.v;
   for (int it = 0; it < iterations; ++it) {
@@ -386,7 +387,7 @@ Soup SubdivideOnce(const Soup& s, bool smooth) {
   }
   std::vector<V3> fp(nf);
   for (int fi = 0; fi < nf; ++fi) {
-    for (int c : s.f[fi]) fp[fi] = Add(fp[fi], s.v[c]);
+    for (int c : s.f[fi]) fp[fi] = Add(fp[fi], s.v.at(c));
     fp[fi] = Mul(fp[fi], 1.0 / static_cast<double>(s.f[fi].size()));
   }
   const int ne = static_cast<int>(ends.size());
@@ -457,8 +458,8 @@ Soup Wireframe(const Soup& soup, double thickness) {
     const int base = static_cast<int>(out.v.size());
     std::vector<V3> q(n);
     for (std::size_t i = 0; i < n; ++i) {
-      const V3 p = soup.v[f[i]];
-      const V3 a = Unit(Sub(soup.v[f[(i + n - 1) % n]], p)), b = Unit(Sub(soup.v[f[(i + 1) % n]], p));
+      const V3 p = soup.v.at(f[i]);
+      const V3 a = Unit(Sub(soup.v.at(f[(i + n - 1) % n]), p)), b = Unit(Sub(soup.v.at(f[(i + 1) % n]), p));
       const double sin_half = std::sqrt((1.0 - Dot(a, b)) / 2.0);
       Need(sin_half > 1e-9 && Len(Add(a, b)) > 1e-9, "collinear or spiked corner");
       q[i] = Add(p, Mul(Unit(Add(a, b)), thickness / sin_half));
@@ -506,15 +507,14 @@ Soup RemeshBlocks(const Soup& solid, double h, V3 origin) {
   Need(!solid.v.empty() && !solid.f.empty(), "empty solid");
   std::vector<V3> pn, pp;
   for (const std::vector<int>& f : solid.f) {
-    const V3 n = VectorArea(solid, f);
-    Need(Len(n) > 0.0, "face of no area");
-    pn.push_back(Unit(n));
-    pp.push_back(solid.v[f[0]]);
+    const V3 n = TwiceVectorArea(solid, f);
+    pn.push_back(Unit(n));  // refuses a face of no area
+    pp.push_back(solid.v.at(f[0]));
   }
   int lo[3], cnt[3];
   double count = 1.0;
   for (int a = 0; a < 3; ++a) {
-    double mn = Axis(solid.v[0], a), mx = mn;
+    double mn = Axis(solid.v.front(), a), mx = mn;
     for (const V3& p : solid.v) {
       mn = std::min(mn, Axis(p, a));
       mx = std::max(mx, Axis(p, a));
@@ -525,16 +525,16 @@ Soup RemeshBlocks(const Soup& solid, double h, V3 origin) {
     count *= cnt[a];
   }
   Need(count <= 100000.0, "more than 100000 cubes in the grid");
-  std::vector<char> solid_cell(static_cast<std::size_t>(count), 0);
+  std::vector<char> solid_cell(static_cast<std::size_t>(count));
   const auto idx = [&](int i, int j, int k) { return static_cast<std::size_t>((i * cnt[1] + j) * cnt[2] + k); };
-  const auto is_solid = [&](int i, int j, int k) { return i >= 0 && j >= 0 && k >= 0 && i < cnt[0] && j < cnt[1] && k < cnt[2] && solid_cell[idx(i, j, k)] != 0; };
+  const auto is_solid = [&](int i, int j, int k) { return i >= 0 && j >= 0 && k >= 0 && i < cnt[0] && j < cnt[1] && k < cnt[2] && solid_cell.at(idx(i, j, k)) != 0; };
   for (int i = 0; i < cnt[0]; ++i)
     for (int j = 0; j < cnt[1]; ++j)
       for (int k = 0; k < cnt[2]; ++k) {
         const V3 c = {origin.x + (lo[0] + i + 0.5) * h, origin.y + (lo[1] + j + 0.5) * h, origin.z + (lo[2] + k + 0.5) * h};
         bool in = true;
         for (std::size_t f = 0; in && f < pn.size(); ++f) in = Dot(Sub(c, pp[f]), pn[f]) < 0.0;
-        solid_cell[idx(i, j, k)] = in ? 1 : 0;
+        solid_cell.at(idx(i, j, k)) = in;
       }
   Soup out;
   std::map<std::array<int, 3>, int> vid;
@@ -548,18 +548,20 @@ Soup RemeshBlocks(const Soup& solid, double h, V3 origin) {
     return id;
   };
   // the four corners of the face of cell (i,j,k) toward direction dir (0 -x, 1 +x, 2 -y, 3 +y, 4 -z, 5 +z), counter-clockwise seen from outside
-  static const int corner[6][4][3] = {{{0, 0, 0}, {0, 0, 1}, {0, 1, 1}, {0, 1, 0}}, {{1, 0, 0}, {1, 1, 0}, {1, 1, 1}, {1, 0, 1}},
-                                      {{0, 0, 0}, {1, 0, 0}, {1, 0, 1}, {0, 0, 1}}, {{0, 1, 0}, {0, 1, 1}, {1, 1, 1}, {1, 1, 0}},
-                                      {{0, 0, 0}, {0, 1, 0}, {1, 1, 0}, {1, 0, 0}}, {{0, 0, 1}, {1, 0, 1}, {1, 1, 1}, {0, 1, 1}}};
-  static const int step[6][3] = {{-1, 0, 0}, {1, 0, 0}, {0, -1, 0}, {0, 1, 0}, {0, 0, -1}, {0, 0, 1}};
+  using Corner = std::array<std::array<int, 3>, 4>;
+  static const std::array<Corner, 6> corner = {{{{{0, 0, 0}, {0, 0, 1}, {0, 1, 1}, {0, 1, 0}}}, {{{1, 0, 0}, {1, 1, 0}, {1, 1, 1}, {1, 0, 1}}},
+                                                {{{0, 0, 0}, {1, 0, 0}, {1, 0, 1}, {0, 0, 1}}}, {{{0, 1, 0}, {0, 1, 1}, {1, 1, 1}, {1, 1, 0}}},
+                                                {{{0, 0, 0}, {0, 1, 0}, {1, 1, 0}, {1, 0, 0}}}, {{{0, 0, 1}, {1, 0, 1}, {1, 1, 1}, {0, 1, 1}}}}};
+  static const std::array<std::array<int, 3>, 6> step = {{{{-1, 0, 0}}, {{1, 0, 0}}, {{0, -1, 0}}, {{0, 1, 0}}, {{0, 0, -1}}, {{0, 0, 1}}}};
   for (int i = 0; i < cnt[0]; ++i)
     for (int j = 0; j < cnt[1]; ++j)
       for (int k = 0; k < cnt[2]; ++k) {
         if (!is_solid(i, j, k)) continue;
         for (int d = 0; d < 6; ++d) {
-          if (is_solid(i + step[d][0], j + step[d][1], k + step[d][2])) continue;
+          const auto& st = step.at(static_cast<std::size_t>(d));
+          if (is_solid(i + st[0], j + st[1], k + st[2])) continue;
           std::vector<int> quad;
-          for (int c = 0; c < 4; ++c) quad.push_back(vertex(i + corner[d][c][0], j + corner[d][c][1], k + corner[d][c][2]));
+          for (const auto& c : corner.at(static_cast<std::size_t>(d))) quad.push_back(vertex(i + c[0], j + c[1], k + c[2]));
           out.f.push_back(quad);
         }
       }
@@ -586,10 +588,10 @@ std::vector<V3> WeightedNormals(const Soup& soup, NormalWeighting weighting) {
   CheckSoup(soup);
   std::vector<V3> sum(soup.v.size());
   for (const std::vector<int>& f : soup.f) {
-    const V3 va = VectorArea(soup, f);
+    const V3 va = TwiceVectorArea(soup, f);
     const double area = Len(va);
     if (area <= 0.0) continue;
-    const V3 n = Mul(va, 1.0 / area);
+    const V3 n = UnitOrZero(va);
     const std::size_t m = f.size();
     for (std::size_t i = 0; i < m; ++i) {
       const V3 p = soup.v[f[i]];

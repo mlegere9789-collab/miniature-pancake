@@ -32,7 +32,7 @@
   "op": "DisplaceVertices",
   "test": "extra::FamModifiersDisplace",
   "statement": "Displace modifier, closed-form model (kernel DisplaceVertices with VertexNormals): every vertex moves by (texture - midlevel) * strength along the unit vertex normal (the normalised sum of the vector areas of its faces; a vertex of no face does not move) or along the x, y or z axis, where the texture is a constant or a ramp clamp((p[axis] - lo) / (hi - lo), 0, 1) of the vertex's own original coordinate; a ramp with hi not above lo or an axis outside 0..2, a non-finite number or vertex, and a malformed face (fewer than 3 corners, a repeated or out-of-range corner) are refused with an invalid-argument error.",
-  "corpus": "28 table cases (13 refusals) on a cube, a tetrahedron with unequal faces, a flat sheet and a vertex row, expected values from tools/xo/family_harness/gen_modifiers.py",
+  "corpus": "37 table cases (18 refusals) on a cube, a tetrahedron with unequal faces, a flat sheet and a vertex row, expected values from tools/xo/family_harness/gen_modifiers.py",
   "rest": "the reference modifier's texture types, texture coordinates, direction options (including its RGB-to-XYZ and custom-space modes), vertex-group scoping and its handling of normals that change while displacing",
   "tolerance": {
    "class": "ABS",
@@ -96,7 +96,7 @@
   "op": "WarpVertices",
   "test": "extra::FamModifiersWarp",
   "statement": "Warp modifier, closed-form translation model (kernel WarpVertices with FalloffWeight): every point moves by strength * w * (to - from), where w depends on the point's distance d to `from` and the radius R through t = d / R: no falloff 1 everywhere, otherwise 0 from t = 1 and, below it, Linear 1 - t, Smooth 1 - (3t^2 - 2t^3), Root sqrt(1 - t), Sphere sqrt(1 - t^2) or Sharp (1 - t)^2; a radius that is not positive and finite and non-finite numbers are refused with an invalid-argument error.",
-  "corpus": "19 table cases (7 refusals) for six falloffs on points at known distances, expected values from tools/xo/family_harness/gen_modifiers.py",
+  "corpus": "20 table cases (7 refusals) for six falloffs on points at known distances, expected values from tools/xo/family_harness/gen_modifiers.py",
   "rest": "the reference modifier's rotation and scaling between the two centres (this model only translates), its texture-driven falloff, the object-centre options and vertex-group scoping",
   "tolerance": {
    "class": "ABS",
@@ -124,7 +124,7 @@
   "op": "WaveVertices",
   "test": "extra::FamModifiersWave",
   "statement": "Wave modifier, closed-form model (kernel WaveVertices): z changes by height * damp * sin(2 pi (d - speed * time) / width + phase), where d is x - x0 (axis 0), y - y0 (axis 1) or the distance to (x0, y0) (axis 2), and damp is max(0, 1 - |d| / falloff) when falloff is above 0 and 1 when it is 0; x and y never change; a width that is not positive and finite, a negative or non-finite falloff, an axis outside 0..2 and non-finite numbers or points are refused with an invalid-argument error.",
-  "corpus": "24 table cases (14 refusals) on points spread over four quadrants, expected values from tools/xo/family_harness/gen_modifiers.py",
+  "corpus": "25 table cases (14 refusals) on points spread over four quadrants, expected values from tools/xo/family_harness/gen_modifiers.py",
   "rest": "the reference modifier's lifetime and start-delay window, its normal-direction displacement option, cyclic and falloff options, texture and vertex-group scoping, and the per-axis Normals mode",
   "tolerance": {
    "class": "ABS",
@@ -152,7 +152,7 @@
   "op": "ShrinkwrapToPlane / ShrinkwrapToSphere",
   "test": "extra::FamModifiersShrinkwrap",
   "statement": "Shrinkwrap modifier to a plane or a sphere, closed-form nearest-point model (kernel ShrinkwrapToPlane and ShrinkwrapToSphere): each point moves to its nearest point of the target and then by `offset` further to the side it came from (plane: along the unit normal, sign by the side, on the plane counts as the positive side; sphere: radially, the sphere's radius growing by the offset); a point at the sphere's centre stays; a zero or non-finite normal, a radius that is not positive and finite and non-finite numbers or points are refused with an invalid-argument error.",
-  "corpus": "21 table cases (11 refusals) on points on both sides of each target, expected values from tools/xo/family_harness/gen_modifiers.py",
+  "corpus": "22 table cases (11 refusals) on points on both sides of each target, expected values from tools/xo/family_harness/gen_modifiers.py",
   "rest": "the reference modifier's other target kinds (nearest surface point of an arbitrary mesh, projection along an axis, nearest vertex, target normal project), its wrap-on-surface mode choices, the limit and vertex-group scoping",
   "tolerance": {
    "class": "ABS",
@@ -236,7 +236,7 @@
   "op": "AnchorDeform",
   "test": "extra::FamModifiersAnchor",
   "statement": "Anchor modifier (vertices following a moving anchor), closed-form model (kernel AnchorDeform with FalloffWeight): each point p moves to p + strength * w * (q - p), where q = centre + scale * (p - centre) + translation, and w is the point's own vertex weight (all 1 when the list is empty) times the falloff of its distance to the centre over the radius (none, linear, smooth, root, sphere, sharp as for Warp); a radius that is not positive and finite, a weight list of the wrong size, a weight outside [0, 1] and non-finite numbers or points are refused with an invalid-argument error.",
-  "corpus": "23 table cases (11 refusals) on six points at known distances from the centre, expected values from tools/xo/family_harness/gen_modifiers.py",
+  "corpus": "24 table cases (11 refusals) on six points at known distances from the centre, expected values from tools/xo/family_harness/gen_modifiers.py",
   "rest": "the reference modifier's binding to a moving object and bone through its matrices, the stored rest matrix, its falloff types and curve, uniform-falloff and vertex-group scoping and the interplay with other modifiers",
   "tolerance": {
    "class": "ABS",
@@ -264,7 +264,7 @@
   "op": "LaplacianSmooth",
   "test": "extra::FamModifiersLaplacianSmooth",
   "statement": "Laplacian smooth modifier, closed-form uniform-weight model (kernel LaplacianSmooth): `iterations` rounds in each of which every vertex that has edge neighbours moves to p + lambda * w * (mean of its neighbours' positions of the previous round - p), with w its vertex weight in [0, 1] (1 when no list is given); a vertex without neighbours stays; on a centred cube a corner scales by (1 - 2 lambda / 3) per round; a negative iteration count, a non-finite lambda or vertex, a weight list of the wrong size or a weight outside [0, 1] and a malformed face are refused with an invalid-argument error.",
-  "corpus": "25 table cases (9 refusals) on a cube, a bumped 3x3 sheet, a tetrahedron with a lone vertex and two triangles, expected values from tools/xo/family_harness/gen_modifiers.py",
+  "corpus": "27 table cases (11 refusals) on a cube, a bumped 3x3 sheet, a tetrahedron with a lone vertex and two triangles, expected values from tools/xo/family_harness/gen_modifiers.py",
   "rest": "the reference modifier's cotangent-weighted Laplacian, its volume-preservation option, its per-axis switches, the boundary handling and its vertex-group scoping",
   "tolerance": {
    "class": "ABS",
@@ -292,7 +292,7 @@
   "op": "UvProject",
   "test": "extra::FamModifiersUvProject",
   "statement": "UV Project modifier, closed-form planar projector model (kernel UvProject): a point p gets the coordinates u = (p - origin) . eu / scale_u + offset_u and v = (p - origin) . ev / scale_v + offset_v, with eu and ev the normalised projector axes (of any positive length, not necessarily perpendicular); a zero or non-finite axis, a scale that is not positive and finite, non-finite offsets, origin or points are refused with an invalid-argument error.",
-  "corpus": "22 table cases (14 refusals) on four points and eight projector set-ups, expected values from tools/xo/family_harness/gen_modifiers.py",
+  "corpus": "23 table cases (14 refusals) on four points and eight projector set-ups, expected values from tools/xo/family_harness/gen_modifiers.py",
   "rest": "the reference modifier's perspective and orthographic camera projectors, its aspect and image-size handling, its projector objects, the UV map selection and polygon scoping",
   "tolerance": {
    "class": "ABS",
@@ -376,7 +376,7 @@
   "op": "Subdivide (smooth)",
   "test": "extra::FamModifiersSubdivision",
   "statement": "Subdivision modifier, closed-form Catmull-Clark model (kernel Subdivide with smooth = true): each level replaces every polygon corner by a quad (old vertex, edge point to the next corner, face point, edge point from the previous corner); new vertices are the old ones, then one face point per face (centroid), then one point per edge in order of first appearance; an edge with two faces gets (a + b + fa + fb) / 4, a boundary edge its midpoint, a vertex with n edges and no boundary edge (F + 2R + (n - 3) P) / n, a vertex on exactly two boundary edges (6P + e1 + e2) / 8, any other vertex stays; counts follow V' = V + E + F, E' = 2E + sum of face sizes, F' = sum of face sizes (a centred cube at level 1 has corner 5/9 of its old position, 26 vertices, 48 edges, 24 faces); levels outside 0..5, an edge with more than two faces, a malformed face and a non-finite vertex are refused with an invalid-argument error.",
-  "corpus": "28 table cases (7 refusals), exact output lists for 21 meshes and counts, area and volume up to level 5, expected values from tools/xo/family_harness/gen_modifiers.py",
+  "corpus": "30 table cases (9 refusals), exact output lists for 19 meshes and counts, area and volume up to level 5, expected values from tools/xo/family_harness/gen_modifiers.py",
   "rest": "the reference modifier's limit-surface evaluation (this model tabulates levels only), creases and edge-crease weights, UV smoothing options, quality and optimal-display settings, the viewport/render level split and its adaptive and GPU variants",
   "tolerance": {
    "class": "ABS",
@@ -404,7 +404,7 @@
   "op": "Subdivide (flat)",
   "test": "extra::FamModifiersMultires",
   "statement": "Multiresolution modifier, closed-form flat-subdivision model (kernel Subdivide with smooth = false): each level replaces every polygon corner by a quad (old vertex, edge midpoint to the next corner, face centroid, edge midpoint from the previous corner) without moving any old vertex, so that the surface does not change (area and volume of a cube stay 24 and 8 at every level) while the counts follow V' = V + E + F, E' = 2E + sum of face sizes, F' = sum of face sizes; levels outside 0..5, an edge with more than two faces, a malformed face and a non-finite vertex are refused with an invalid-argument error.",
-  "corpus": "28 table cases (7 refusals), exact output lists for 21 meshes and counts, area and volume up to level 5, expected values from tools/xo/family_harness/gen_modifiers.py",
+  "corpus": "30 table cases (9 refusals), exact output lists for 19 meshes and counts, area and volume up to level 5, expected values from tools/xo/family_harness/gen_modifiers.py",
   "rest": "the reference modifier's stored displacement levels, its sculpt, reshape and apply operations, its Catmull-Clark and linear smoothing variants, UV and boundary smoothing options and the level-switching behaviour",
   "tolerance": {
    "class": "ABS",
@@ -432,7 +432,7 @@
   "op": "Wireframe",
   "test": "extra::FamModifiersWireframe",
   "statement": "Wireframe modifier, closed-form flat inset-ring model (kernel Wireframe): each convex face is turned into a ring of one quad per edge between the original corners and an inner polygon whose edges are `thickness` away from the original edges (the inner corner lies on the corner's bisector, thickness / sin(half the corner angle) away); vertices are the old ones then the inner corners of each face in face order, quads [p_i, p_i+1, q_i+1, q_i]; the ring area of a square of side 2 is 4 - (2 - 2 t)^2; a thickness that is not positive and finite, one that collapses or turns over a face (an inner edge no longer pointing the way of its outer edge; the exact collapse thickness itself is not pinned), a straight or spiked corner, a coincident corner and a malformed face are refused with an invalid-argument error.",
-  "corpus": "24 table cases (12 refusals), expected values from tools/xo/family_harness/gen_modifiers.py (offset-line intersection, independent of the bisector form in the C++)",
+  "corpus": "30 table cases (16 refusals), expected values from tools/xo/family_harness/gen_modifiers.py (offset-line intersection, independent of the bisector form in the C++)",
   "rest": "the reference modifier's solid wire (extruded tube) with offset, boundary, crease, replace-original and material options, its thickness-by-vertex-group scoping and its even-thickness and relative-thickness modes",
   "tolerance": {
    "class": "ABS",
@@ -460,7 +460,7 @@
   "op": "SkinChain",
   "test": "extra::FamModifiersSkin",
   "statement": "Skin modifier, closed-form straight-chain model (kernel SkinChain): a chain of collinear points with a square section of half-side radii[i] at point i becomes a box tube: four corners per point at +-u +-v with u = unit(d x e) for the unit axis e of the smallest component of the chain direction d (ties x before y before z) and v = d x u, four side quads per segment and two end caps, outward oriented, so that equal radii r over length L give volume (2r)^2 L and a taper from half-side r1 to r2 gives the square frustum volume L / 3 (A1 + A2 + sqrt(A1 A2)), A = (2r)^2; fewer than two points, radii of another count or not positive and finite, a first pair of coincident points, a bend or reversal and a deviation above 1e-9 of the segment length are refused with an invalid-argument error.",
-  "corpus": "27 table cases (11 refusals), expected values from tools/xo/family_harness/gen_modifiers.py (frame by the stated rule; counts, area and volume are closed forms)",
+  "corpus": "29 table cases (12 refusals), expected values from tools/xo/family_harness/gen_modifiers.py (frame by the stated rule; counts, area and volume are closed forms)",
   "rest": "the reference modifier's branching skeletons and loose-ends handling, its per-axis radius, smoothing and symmetry options, bent chains (joint frames and mitres), its root marking and its vertex-group and armature creation",
   "tolerance": {
    "class": "ABS",
@@ -488,7 +488,7 @@
   "op": "RemeshBlocks",
   "test": "extra::FamModifiersRemesh",
   "statement": "Remesh modifier in blocks mode on a closed outward-oriented convex polyhedron, closed-form voxel model (kernel RemeshBlocks): a grid of cubes of side `voxel` aligned to an origin covers the bounding box rounded out to whole cubes; a cube is solid when its centre lies strictly behind every face plane, and the output is the surface of the union of the solid cubes (one outward quad per solid-empty neighbour pair, lattice vertices shared), so that its volume is the solid count times voxel^3 and its area the quad count times voxel^2; a cube of side 2 at voxel 0.5 gives 64 cubes, 96 quads, 98 vertices, 192 edges, area 24, volume 8; a centre exactly on a face plane is not inside; a grid of more than 100000 cubes, a voxel that is not positive and finite, a face of no area, an empty solid and non-finite numbers are refused with an invalid-argument error.",
-  "corpus": "21 table cases (10 refusals) on cube, box, two octahedra, a tetrahedron and large boxes, expected counts from tools/xo/family_harness/gen_modifiers.py (inequalities of each solid, independent of the C++ face-plane test)",
+  "corpus": "26 table cases (12 refusals) on cube, box, two octahedra, a tetrahedron and large boxes, expected counts from tools/xo/family_harness/gen_modifiers.py (inequalities of each solid, independent of the C++ face-plane test)",
   "rest": "the reference modifier's octree-depth, scale, smooth and sharp modes, its voxel-mode hole filling, non-convex and open input, remeshed attribute transfer and its own grid placement",
   "tolerance": {
    "class": "ABS",
@@ -544,7 +544,7 @@
   "op": "WeightedNormals",
   "test": "extra::FamModifiersWeightedNormals",
   "statement": "Weighted Normal modifier, closed-form model (kernel WeightedNormals): the normal at a vertex is the normalised sum, over the faces that use it, of weight * unit face normal, the weight being the face area, the face's corner angle at the vertex or their product (a face of zero area adds nothing, a vertex of no face or of cancelling faces gets the zero vector); the angle weightings refuse a face with two coincident corner positions; a face with fewer than 3 corners, a repeated or out-of-range corner and a non-finite vertex are refused with an invalid-argument error.",
-  "corpus": "29 table cases (6 refusals) on a cube, a box, two tetrahedra, a mixed fan, a prism and degenerate faces, expected values from tools/xo/family_harness/gen_modifiers.py",
+  "corpus": "31 table cases (8 refusals) on a cube, a box, two tetrahedra, a mixed fan, a prism and degenerate faces, expected values from tools/xo/family_harness/gen_modifiers.py",
   "rest": "the reference modifier's weight (strength) parameter, its threshold and keep-sharp options, its face-influence and vertex-group scoping and the interplay with custom split normals",
   "tolerance": {
    "class": "ABS",

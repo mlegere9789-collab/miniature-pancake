@@ -47,6 +47,10 @@ inline Out Run(int op, const Case& c) {
   switch (op) {
     case 0: o.pts = ms::CastVertices(Vs(c.pts), Prm3(p, 3), static_cast<ms::CastShape>(static_cast<int>(p[0])), p[1], p[2]); break;
     case 1: {
+      if (p[0] < 0.0) {  // dir -1: the vertex normals themselves
+        o.pts = ms::VertexNormals(SoupOf(c));
+        break;
+      }
       ms::DisplaceTexture t;
       t.ramp = p[3] != 0.0;
       t.value = p[4];
@@ -171,6 +175,7 @@ inline void CheckWeights(const char* row, int op, const std::vector<Case>& cases
 // What is measured on a result soup: vertices that a face uses, edges, faces, area and signed volume (fan triangles).
 struct Measured {
   double v = 0, e = 0, f = 0, area = 0, volume = 0;
+  double lo[3] = {0, 0, 0}, hi[3] = {0, 0, 0};  // bounding box of the vertices that a face uses
 };
 
 inline Measured Measure(const Out& o) {
@@ -191,6 +196,15 @@ inline Measured Measure(const Out& o) {
       m.volume += (a.x * (b.y * c.z - b.z * c.y) + a.y * (b.z * c.x - b.x * c.z) + a.z * (b.x * c.y - b.y * c.x)) / 6.0;
     }
   }
+  bool first = true;
+  for (int v : used) {
+    const double xyz[3] = {o.pts[static_cast<size_t>(v)].x, o.pts[static_cast<size_t>(v)].y, o.pts[static_cast<size_t>(v)].z};
+    for (int a = 0; a < 3; ++a) {
+      if (first || xyz[a] < m.lo[a]) m.lo[a] = xyz[a];
+      if (first || xyz[a] > m.hi[a]) m.hi[a] = xyz[a];
+    }
+    first = false;
+  }
   m.v = static_cast<double>(used.size());
   m.e = static_cast<double>(edges.size());
   m.f = static_cast<double>(o.faces.size());
@@ -206,9 +220,9 @@ inline void CheckStructure(const char* row, int op, const std::vector<Case>& cas
       if (c.chk & 2) Ck(o.faces == c.exp_faces, row, c.label, "the face list (" + std::to_string(o.faces.size()) + " faces) equals the expected list of " + std::to_string(c.exp_faces.size()));
       if (c.mask == 0) continue;
       const Measured m = Measure(o);
-      const double got[5] = {m.v, m.e, m.f, m.area, m.volume};
-      static const char* const names[5] = {"vertex count", "edge count", "face count", "area", "volume"};
-      for (int k = 0; k < 5; ++k) {
+      const double got[11] = {m.v, m.e, m.f, m.area, m.volume, m.lo[0], m.lo[1], m.lo[2], m.hi[0], m.hi[1], m.hi[2]};
+      static const char* const names[11] = {"vertex count", "edge count", "face count", "area", "volume", "lowest x", "lowest y", "lowest z", "highest x", "highest y", "highest z"};
+      for (int k = 0; k < 11; ++k) {
         if ((c.mask & (1 << k)) == 0) continue;
         const double want = c.num[static_cast<size_t>(k)];
         const double tol = c.tol * (std::fabs(want) > 1.0 ? std::fabs(want) : 1.0);

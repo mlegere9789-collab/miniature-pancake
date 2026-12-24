@@ -12,7 +12,8 @@ struct P3 {
   double x, y, z;
 };
 
-// chk bits: 1 = exp_pts is expected, 2 = exp_faces is expected, 4 = exp_w is expected. mask bits (against num): 1 V, 2 E, 4 F, 8 area, 16 volume.
+// chk bits: 1 = exp_pts is expected, 2 = exp_faces is expected, 4 = exp_w is expected. mask bits (against num): 1 V, 2 E, 4 F, 8 area, 16 volume,
+// 32, 64, 128 lowest x, y, z and 256, 512, 1024 highest x, y, z of the used vertices (num then has 11 entries).
 struct Case {
   const char* label;
   std::vector<P3> pts;
