@@ -38,7 +38,6 @@ for r in rows:
     manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": rels, "own_mutants": 0, "own_killed": 0, "split_rows": [r["split_id"]]})
     lines.append(json.dumps({"row": r["id"], "tests": [r["test"]], "files": ["dino8-kernel/src/colornodes_sq29.cpp"], "gate_files": rels, "gate_kill_rate": round(rate, 4), "gate_mutants": valid,
                              "gate_group": "colornodes_family", "gate_scope": a.scope, "survivors_justified": a.justify, "own_mutants": 0, "own_killed": 0}))
-manifest["split_rows"] = [r["split_id"] for r in rows]
 # claim map: for every claimed function the source file and line range, plus the helpers (the anonymous-namespace blocks) it relies on
 import re
 SRC = "dino8-kernel/src/colornodes_sq29.cpp"
