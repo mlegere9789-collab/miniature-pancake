@@ -754,6 +754,17 @@ def rows_armature():
     cs.append(case("unreferenced bone with a NaN pivot refused", pts, bones=[good, bone((0, NAN, 0), Z, (0, 0, 0), 1.0)], bw=only0, throws=True))
     cs.append(case("unreferenced bone with a NaN angle refused", pts, bones=[good, bone((0, 0, 0), Z, (0, 0, 0), NAN)], bw=only0, throws=True))
     cs.append(case("unreferenced bone with an infinite translation refused", pts, bones=[good, bone((0, 0, 0), Z, (INF, 0, 0), 1.0)], bw=only0, throws=True))
+    # a bad weight entry in a list of two entries (one vertex), in either position: every entry of every list is checked
+    p1 = pts[:1]
+    for lab, bwl in (("bone index 9 second", [(0, 0.5), (9, 0.5)]), ("bone index -1 second", [(0, 0.5), (-1, 0.5)]), ("negative weight second", [(0, 0.5), (0, -0.1)]),
+                     ("NaN weight second", [(0, 0.5), (0, NAN)]), ("infinite weight second", [(0, 0.5), (0, INF)]),
+                     ("bone index 9 first", [(9, 0.5), (0, 0.5)]), ("negative weight first", [(0, -0.1), (0, 0.5)]), ("NaN weight first", [(0, NAN), (0, 0.5)])):
+        cs.append(case("one vertex, a list of two entries with the %s refused" % lab, p1, bones=[good], bw=[bwl], throws=True))
+    # a bad bone 0 that no weight list refers to, next to a good bone 1 that is used: every bone is checked, the first one too
+    bad0 = [bone((0, 0, 0), (0, 0, 0), (0, 0, 0), 1.0), bone((0, 0, 0), Z, (0, 0, 0), NAN), bone((NAN, 0, 0), Z, (0, 0, 0), 1.0), bone((0, 0, 0), Z, (0, INF, 0), 1.0),
+            bone((0, 0, 0), (INF, 0, 1), (0, 0, 0), 1.0)]
+    for lab, b0 in zip(("a zero axis", "a NaN angle", "a NaN pivot", "an infinite translation", "an infinite axis"), bad0):
+        cs.append(case("unreferenced bone 0 with %s next to a good bone 1 that is used refused" % lab, pts, bones=[b0, good], bw=[[(1, 1.0)]] * 4, throws=True))
     cs.append(case("bad bone with every weight list empty refused", pts, bones=[bone((0, 0, 0), (0, 0, 0), (0, 0, 0), 1.0)], bw=[[]] * 4, throws=True))
     return cs
 
@@ -778,6 +789,8 @@ def rows_anchor():
     cs.append(case("weight list one long refused", pts, prm=[*c, *tr, 1.0, 2.0, 1, 1.0], w1=vw + [0.5], throws=True))
     cs.append(case("weight just above 1 refused", pts, prm=[*c, *tr, 1.0, 2.0, 1, 1.0], w1=[1.0, 1.0, 1.0, 1.0, 1.0, 1.0000001], throws=True))
     cs.append(case("weight just below 0 refused", pts, prm=[*c, *tr, 1.0, 2.0, 1, 1.0], w1=[0.0, 0.0, 0.0, 0.0, 0.0, -1e-9], throws=True))
+    cs.append(case("first weight above 1 refused, the others fine", pts, prm=[*c, *tr, 1.0, 2.0, 1, 1.0], w1=[1.5, 1.0, 1.0, 1.0, 1.0, 1.0], throws=True))
+    cs.append(case("first weight below 0 refused, the others fine", pts, prm=[*c, *tr, 1.0, 2.0, 1, 1.0], w1=[-0.25, 1.0, 1.0, 1.0, 1.0, 1.0], throws=True))
     cs.append(case("scale NaN refused", pts, prm=[*c, *tr, NAN, 2.0, 1, 1.0], throws=True))
     cs.append(case("strength NaN refused", pts, prm=[*c, *tr, 1.0, 2.0, 1, NAN], throws=True))
     cs.append(case("centre NaN refused", pts, prm=[NAN, 1.0, 0.0, *tr, 1.0, 2.0, 1, 1.0], throws=True))
@@ -814,6 +827,8 @@ def rows_lap():
     cs.append(case("weight list one long refused", P, F, prm=[0.5, 1], w1=[1.0] * 9, throws=True))
     cs.append(case("weight 1.5 refused", P, F, prm=[0.5, 1], w1=[1.0] * 7 + [1.5], throws=True))
     cs.append(case("weight -0.25 refused", P, F, prm=[0.5, 1], w1=[1.0] * 7 + [-0.25], throws=True))
+    cs.append(case("first weight 1.5 refused, the others fine", P, F, prm=[0.5, 1], w1=[1.5] + [1.0] * 7, throws=True))
+    cs.append(case("first weight -0.25 refused, the others fine", P, F, prm=[0.5, 1], w1=[-0.25] + [1.0] * 7, throws=True))
     cs.append(case("first corner out of range refused", P, [[9, 0, 1]], prm=[0.5, 1], throws=True))
     cs.append(case("first corner negative refused", P, [[-1, 0, 1]], prm=[0.5, 1], throws=True))
     cs.append(case("face with a repeated corner refused", P, [[0, 1, 0]], prm=[0.5, 1], throws=True))
@@ -988,6 +1003,29 @@ def rows_wire():
     trap = [(4.0, 0.0, 0.0), (6.0, 0.0, 0.0), (10.0, 10.0, 0.0), (0.0, 10.0, 0.0)]
     run("trapezoid whose short first edge nearly vanishes, thickness 1.4", trap, [[0, 1, 2, 3]], 1.4)
     cs.append(case("trapezoid whose short first edge is turned over at thickness 1.6 (only that edge) is refused", trap, [[0, 1, 2, 3]], prm=[1.6], throws=True))
+    # a trapezoid with bottom 10, top 1 and height 4: at thickness 1.5 only the short top edge's inner edge is turned over. The four start
+    # corners put that edge at position 2, 1, 0 and 3 of the face, so each position of the turn-over test is the only one that can refuse it.
+    def flip_edges(Pf, t):  # oracle for which inner edges turn over: offset lines of neighbouring edges meet at the inner corner
+        k = len(Pf)
+        lns = []
+        for i in range(k):
+            dd = unit(sub(Pf[(i + 1) % k], Pf[i]))
+            lns.append((add(Pf[i], mul(cross((0.0, 0.0, 1.0), dd), t)), dd))
+        qq = []
+        for i in range(k):
+            a1, d1 = lns[i - 1]
+            a2, d2 = lns[i]
+            cr = cross(d1, d2)
+            qq.append(add(a1, mul(d1, dot(cross(sub(a2, a1), d2), cr) / dot(cr, cr))))
+        return [dot(sub(qq[(i + 1) % k], qq[i]), sub(Pf[(i + 1) % k], Pf[i])) <= 0.0 for i in range(k)]
+    tz = [(0.0, 0.0, 0.0), (10.0, 0.0, 0.0), (5.5, 4.0, 0.0), (4.5, 4.0, 0.0)]
+    for rot in range(4):
+        tzr = tz[rot:] + tz[:rot]
+        short = (2 - rot) % 4
+        assert flip_edges(tzr, 1.2) == [False] * 4 and flip_edges(tzr, 1.5) == [i == short for i in range(4)]
+        run("trapezoid (bottom 10, top 1, height 4) started at corner %d, thickness 1.2: no inner edge turned over, accepted" % rot, tzr, [[0, 1, 2, 3]], 1.2)
+        cs.append(case("trapezoid (bottom 10, top 1, height 4) started at corner %d, thickness 1.5: only the short top edge (position %d of the face) is turned over, refused" % (rot, short),
+                       tzr, [[0, 1, 2, 3]], prm=[1.5], throws=True))
     acute = [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (-4.0, 1.0, 0.0)]
     run("thin acute triangle (corner of about 11 degrees), thickness 0.05", acute, [[0, 1, 2]], 0.05)
     cs.append(case("square of side 2 at thickness 1.0001: the inner square is turned over, refused", sq, sqF, prm=[1.0001], throws=True))
@@ -1035,7 +1073,7 @@ def rows_skin():
     run("two points along (1,2,1)", [(0.0, 0.0, 0.0), (2.0, 4.0, 2.0)], [0.5, 0.5])
     run("two points along (1,1,2)", [(0.0, 0.0, 0.0), (2.0, 2.0, 4.0)], [0.5, 0.5])
     run("four points on a slanted line, radii 1, 2, 1, 3", [(0.0, 0.0, 0.0), (1.0, 1.0, 1.0), (3.0, 3.0, 3.0), (4.0, 4.0, 4.0)], [1.0, 2.0, 1.0, 3.0])
-    run("a chain whose last point deviates by 5e-10 relative to its length is straight enough", [(0.0, 0.0, 0.0), (4.0, 0.0, 0.0), (8.0, 4e-9, 0.0)], [1.0, 1.0, 1.0], exact=False)
+    run("a chain whose last point deviates by exactly 1e-9 of its segment length (4e-9 over a segment of 4) is straight enough", [(0.0, 0.0, 0.0), (4.0, 0.0, 0.0), (8.0, 4e-9, 0.0)], [1.0, 1.0, 1.0], exact=False)
     run("a short segment of length 0.5 with radius 0.1", [(0.0, 0.0, 0.0), (0.5, 0.0, 0.0)], [0.1, 0.1])
     cs.append(case("an infinite later point on a slanted chain refused", [(0.0, 0.0, 0.0), (1.0, 1.0, 1.0), (2.0, INF, 2.0)], w1=[1.0, 1.0, 1.0], throws=True))
     cs.append(case("one point refused", [(0.0, 0.0, 0.0)], w1=[1.0], throws=True))
@@ -1049,7 +1087,8 @@ def rows_skin():
     cs.append(case("a coincident later pair refused", [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 0.0, 0.0)], w1=[1.0, 1.0, 1.0], throws=True))
     cs.append(case("a bend refused", [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 1.0, 0.0)], w1=[1.0, 1.0, 1.0], throws=True))
     cs.append(case("a reversal along the line refused", [(0.0, 0.0, 0.0), (2.0, 0.0, 0.0), (1.0, 0.0, 0.0)], w1=[1.0, 1.0, 1.0], throws=True))
-    cs.append(case("a deviation of 2e-9 relative to the segment length refused", [(0.0, 0.0, 0.0), (4.0, 0.0, 0.0), (8.0, 1.6e-8, 0.0)], w1=[1.0, 1.0, 1.0], throws=True))
+    cs.append(case("a deviation of 4e-9 of the segment length (1.6e-8 over a segment of 4) refused", [(0.0, 0.0, 0.0), (4.0, 0.0, 0.0), (8.0, 1.6e-8, 0.0)], w1=[1.0, 1.0, 1.0], throws=True))
+    cs.append(case("a deviation of 1.01e-9 of the segment length (4.04e-9 over a segment of 4) refused", [(0.0, 0.0, 0.0), (4.0, 0.0, 0.0), (8.0, 4.04e-9, 0.0)], w1=[1.0, 1.0, 1.0], throws=True))
     cs.append(case("point NaN refused", [(0.0, 0.0, 0.0), (NAN, 0.0, 0.0)], w1=[1.0, 1.0], throws=True))
     return cs
 
@@ -1114,6 +1153,13 @@ def rows_remesh():
     Hp, Hf = box(3e9, 3e9, 3e9)
     cs.append(case("a cube of half-side 3e9 at voxel 1 (6e9 cubes along each axis) refused", Hp, Hf, prm=[1.0, 0.0, 0.0, 0.0], throws=True))
     cs.append(case("a unit-scale cube at voxel 1e-300 (grid indices beyond double range) refused", C, CF, prm=[1e-300, 0.0, 0.0, 0.0], throws=True))
+    # the grid is the bounding box rounded OUT to whole cubes: x in [0.7, 100000.2] is 100001 cubes (floor 0, ceil 100001), y and z in [0.2, 0.3] one each
+    Kp, Kf = slab(50000.45, 49999.75, 0.25, 0.25, 0.05, 0.05)
+    cs.append(case("a thin box x in [0.7, 100000.2], y and z in [0.2, 0.3] at voxel 1 covers 100001 cubes once rounded out to whole cubes, refused", Kp, Kf, prm=[1.0, 0.0, 0.0, 0.0], throws=True))
+    # a flat solid (one face, or a sheet of no thickness) has a grid axis of 0 cubes: count 0, nothing to scan, an empty result at once
+    # (the other two axes are 9e8 cubes wide each, so a scan of their product would never end)
+    cs.append(case("a flat triangle spanning 9e8 x 9e8 at voxel 1 has no cube on the z axis: an empty surface at once", [(0.0, 0.0, 0.0), (9e8, 0.0, 0.0), (0.0, 9e8, 0.0)], [[0, 1, 2]], prm=[1.0, 0.0, 0.0, 0.0],
+                   num=[0, 0, 0, 0.0, 0.0], mask=31))
     cs.append(case("first corner out of range refused", C, [[9, 0, 1]], prm=[1.0, 0.0, 0.0, 0.0], throws=True))
     cs.append(case("first corner negative refused", C, [[-1, 0, 1]], prm=[1.0, 0.0, 0.0, 0.0], throws=True))
     cs.append(case("a cube too small for the voxel produces no cell and an empty surface", C, CF, prm=[3.0, 0.0, 0.0, 0.0], num=[0, 0, 0, 0.0, 0.0], mask=31))
@@ -1150,6 +1196,13 @@ def rows_nedit():
                    aux=[(0.0, 1.0, 0.0), (1.0, 0.0, 0.0)], exp_pts=[(0.0, 1.0, 0.0), unit(sub((0.0, 0.0, 0.0), t2))]))
     cs.append(case("opposite directions at mix 0.5 cancel and the current normal stays", [(2.0, 0.0, 0.0)], prm=[0, *tgt, 0.5, 0], aux=[(-1.0, 0.0, 0.0)], exp_pts=[(-1.0, 0.0, 0.0)]))
     cs.append(case("a current normal of length 3 is normalised after mixing at mix 0", [(2.0, 0.0, 0.0)], prm=[0, *tgt, 0.0, 0], aux=[(0.0, 3.0, 0.0)], exp_pts=[(0.0, 1.0, 0.0)]))
+    # a current normal that is not unit length enters the mix as it is (not normalised first): length 3 at mix 0.5
+    for mode, nm, p0 in ((0, "radial", (2.0, 0.0, 0.0)), (1, "directional", (2.0, 0.0, 0.0))):
+        for inv in (0, 1):
+            cs.append(case("%s, invert %d, a current normal of length 3 at mix 0.5 is mixed as it is" % (nm, inv), [p0], prm=[mode, *tgt, 0.5, inv], aux=[(0.0, 3.0, 0.0)],
+                           exp_pts=o_nedit([p0], [(0.0, 3.0, 0.0)], mode, tgt, 0.5, inv)))
+    cs.append(case("a current normal of length 2 along (1,1,0) at mix 0.25, target (1,2,3)", [(0.0, 1.0, 2.0)], prm=[1, *t2, 0.25, 0], aux=[(2.0, 2.0, 0.0)],
+                   exp_pts=o_nedit([(0.0, 1.0, 2.0)], [(2.0, 2.0, 0.0)], 1, t2, 0.25, 0)))
     cs.append(case("no points", prm=[0, *tgt, 0.5, 0], exp_pts=[]))
     cs.append(case("mix 1.1 refused", pts, prm=[0, *tgt, 1.1, 0], aux=cur, throws=True))
     cs.append(case("mix -0.1 refused", pts, prm=[0, *tgt, -0.1, 0], aux=cur, throws=True))
@@ -1297,7 +1350,7 @@ def build_rows():
            "Armature modifier, closed-form rigid-bone skinning model (kernel ArmatureDeform): each bone turns by an angle about its axis (any length, normalised) through a pivot and then shifts by a translation; a vertex goes to the mean of its images under the bones that carry weight for it, weighted by the weights divided by their sum (a bone listed twice adds its weights); a vertex with no weight entries or a zero weight sum stays; a bone index out of range, a negative or non-finite weight, a zero or non-finite axis, a non-finite pivot, angle or translation and a weight list count that differs from the vertex count are refused with an invalid-argument error.",
            [("c1", "one-bone cases (quarter turn through the origin and through another pivot, translation only, turn then translation, axis of length 2, half turn about x with a second bone about a diagonal axis, rotation about y) give the closed-form positions computed with quaternion rotation"),
             ("c2", "two-bone blends with weights 0.5/0.5, 0.3/0.1 (normalised), per-vertex differing weights, a repeated bone entry and vertices with no or zero weights give the weighted means and unchanged positions"),
-            ("c3", "a bone index of -1 or equal to the bone count, a negative, NaN or infinite weight, a zero or infinite axis, NaN angle, NaN pivot, infinite translation, one weight list too few or too many and a NaN point are refused, and so is a bone with a zero or infinite axis, a NaN pivot or angle or an infinite translation that no weight list refers to (every bone is checked, also with all weight lists empty) with an invalid-argument error")],
+            ("c3", "a bone index of -1 or equal to the bone count, a negative, NaN or infinite weight, a zero or infinite axis, NaN angle, NaN pivot, infinite translation, one weight list too few or too many and a NaN point are refused, a bad entry (bone index 9 or -1, negative, NaN or infinite weight) in the first or the second place of a two-entry list of one vertex is refused, and so is a bad bone 0 (zero or infinite axis, NaN pivot or angle, infinite translation) next to a used good bone 1, and so is a bone with a zero or infinite axis, a NaN pivot or angle or an infinite translation that no weight list refers to (every bone is checked, also with all weight lists empty) with an invalid-argument error")],
            "%d table cases (%d refusals) on four vertices and two bones, expected values from tools/xo/family_harness/gen_modifiers.py (quaternion rotation, independent of the C++ axis-angle form)" % n(cs),
            "the reference modifier's bone envelopes, bone-to-vertex-group matching, dual-quaternion skinning, bone roll and scale handling and rest-pose matrices",
            TOLP)
@@ -1306,7 +1359,7 @@ def build_rows():
            "Anchor modifier (vertices following a moving anchor), closed-form model (kernel AnchorDeform with FalloffWeight): each point p moves to p + strength * w * (q - p), where q = centre + scale * (p - centre) + translation, and w is the point's own vertex weight (all 1 when the list is empty) times the falloff of its distance to the centre over the radius (none, linear, smooth, root, sphere, sharp as for Warp); a radius that is not positive and finite, a weight list of the wrong size, a weight outside [0, 1] and non-finite numbers or points are refused with an invalid-argument error.",
            [("c1", "all six falloff kinds with translation, pure scale 2, scale 0.5 with translation, strengths 1, -1, 0.5 and 0 give the closed-form positions"),
             ("c2", "vertex weights scale each point's own pull, and weights of exactly 0 and 1 are accepted"),
-            ("c3", "radius zero, NaN or +infinity, a weight list one short or one long, weights 1.0000001 and -1e-9, NaN scale, NaN strength, NaN centre, infinite translation and a NaN point are refused with an invalid-argument error")],
+            ("c3", "radius zero, NaN or +infinity, a weight list one short or one long, weights 1.0000001 and -1e-9, a first weight of 1.5 and one of -0.25 with the others fine, NaN scale, NaN strength, NaN centre, infinite translation and a NaN point are refused with an invalid-argument error")],
            "%d table cases (%d refusals) on six points at known distances from the centre, expected values from tools/xo/family_harness/gen_modifiers.py" % n(cs),
            "the reference modifier's binding to a moving object and bone through its matrices, the stored rest matrix, its falloff types and curve, uniform-falloff and vertex-group scoping and the interplay with other modifiers",
            TOLP)
@@ -1315,7 +1368,7 @@ def build_rows():
            "Laplacian smooth modifier, closed-form uniform-weight model (kernel LaplacianSmooth): `iterations` rounds in each of which every vertex that has edge neighbours moves to p + lambda * w * (mean of its neighbours' positions of the previous round - p), with w its vertex weight in [0, 1] (1 when no list is given); a vertex without neighbours stays; on a centred cube a corner scales by (1 - 2 lambda / 3) per round; a negative iteration count, a non-finite lambda or vertex, a weight list of the wrong size or a weight outside [0, 1] and a malformed face are refused with an invalid-argument error.",
            [("c1", "a cube for lambda 0.5, 1, -0.25, 0 and 0.3 and 0 to 7 rounds equals the closed form (1 - 2 lambda / 3)^rounds times each corner (checked at lambda 0.5 and 2 rounds directly), and a 3x3 bumped sheet and the unequal tetrahedron with a lone vertex give the Jacobi iteration of the mean"),
             ("c2", "vertex weights 1, 0, 0.5, 0.25 on a sheet and a cube scale each vertex's own step, and two disconnected triangles and a vertex of no face are smoothed or kept independently"),
-            ("c3", "a negative iteration count, NaN and infinite lambda, a weight list one short or one long, weights 1.5 and -0.25, a face with a repeated corner, an out-of-range corner and a NaN vertex are refused with an invalid-argument error")],
+            ("c3", "a negative iteration count, NaN and infinite lambda, a weight list one short or one long, weights 1.5 and -0.25 (also as the first weight with the rest fine), a face with a repeated corner, an out-of-range corner and a NaN vertex are refused with an invalid-argument error")],
            "%d table cases (%d refusals) on a cube, a bumped 3x3 sheet, a tetrahedron with a lone vertex and two triangles, expected values from tools/xo/family_harness/gen_modifiers.py" % n(cs),
            "the reference modifier's cotangent-weighted Laplacian, its volume-preservation option, its per-axis switches, the boundary handling and its vertex-group scoping",
            TOLP)
@@ -1368,7 +1421,7 @@ def build_rows():
     rowdef("D8-BLENDER-MODIFIER-0083", "k0083", "FamModifiersWireframe", 15, "Wireframe", cs,
            "Wireframe modifier, closed-form flat inset-ring model (kernel Wireframe): each convex face is turned into a ring of one quad per edge between the original corners and an inner polygon whose edges are `thickness` away from the original edges (the inner corner lies on the corner's bisector, thickness / sin(half the corner angle) away); vertices are the old ones then the inner corners of each face in face order, quads [p_i, p_i+1, q_i+1, q_i]; the ring area of a square of side 2 is 4 - (2 - 2 t)^2; a thickness that is not positive and finite, one that collapses or turns over a face (an inner edge no longer pointing the way of its outer edge; the exact collapse thickness itself is not pinned), a straight or spiked corner, a coincident corner and a malformed face are refused with an invalid-argument error.",
            [("c1", "inner corners and ring quads equal the oracle's exactly for a square, cube, rectangle, equilateral triangle, hexagonal prism, a tilted parallelogram wound both ways, a pentagon with unequal angles and a mixed square and triangle, with the inner corners computed by intersecting offset edge lines"),
-            ("c2", "vertex, edge and face counts and the area of the ring surface equal the oracle's, and thickness 0.999 on a side-2 square is accepted while 1.0001 and 1.2 are refused; a triangle of side 2 is accepted at 0.5773 and refused at 0.58 (its inradius is 0.57735; the exact collapse is not pinned, rounding decides there)"),
+            ("c2", "vertex, edge and face counts and the area of the ring surface equal the oracle's, and thickness 0.999 on a side-2 square is accepted while 1.0001 and 1.2 are refused; a triangle of side 2 is accepted at 0.5773 and refused at 0.58 (its inradius is 0.57735; the exact collapse is not pinned, rounding decides there), and a trapezoid with bottom 10, top 1 and height 4 started at each of its four corners is accepted at thickness 1.2 and refused at 1.5, where only the short top edge is turned over"),
             ("c3", "thickness zero, negative, NaN or infinite, a straight corner, a spike, coincident corners, a face of two corners and a NaN vertex are refused with an invalid-argument error")],
            "%d table cases (%d refusals), expected values from tools/xo/family_harness/gen_modifiers.py (offset-line intersection, independent of the bisector form in the C++)" % n(cs),
            "the reference modifier's solid wire (extruded tube) with offset, boundary, crease, replace-original and material options, its thickness-by-vertex-group scoping and its even-thickness and relative-thickness modes",
@@ -1377,8 +1430,8 @@ def build_rows():
     rowdef("D8-BLENDER-MODIFIER-0064", "k0064", "FamModifiersSkin", 16, "SkinChain", cs,
            "Skin modifier, closed-form straight-chain model (kernel SkinChain): a chain of collinear points with a square section of half-side radii[i] at point i becomes a box tube: four corners per point at +-u +-v with u = unit(d x e) for the unit axis e of the smallest component of the chain direction d (ties x before y before z) and v = d x u, four side quads per segment and two end caps, outward oriented, so that equal radii r over length L give volume (2r)^2 L and a taper from half-side r1 to r2 gives the square frustum volume L / 3 (A1 + A2 + sqrt(A1 A2)), A = (2r)^2; fewer than two points, radii of another count or not positive and finite, a first pair of coincident points, a bend or reversal and a deviation above 1e-9 of the segment length are refused with an invalid-argument error.",
            [("c1", "corner positions and quads equal the oracle's exactly for chains along +-x, +-y, +-z, (1,1,0), (1,0,1), (0,1,1), (1,2,2), (2,1,1), (1,2,1), (1,1,2) and a four-point slanted chain with changing radii"),
-            ("c2", "vertex, edge and face counts, area and volume equal the closed forms (cylinder-like box 16 for L = 4, r = 1; frustum 28 for L = 3, r from 1 to 2), and a chain deviating by 5e-10 of a segment length is accepted"),
-            ("c3", "one point, fewer or more radii than points, radius zero, negative, NaN or infinite, coincident points, a bend, a reversal, a deviation of 2e-9 of a segment length and a NaN point are refused with an invalid-argument error")],
+            ("c2", "vertex, edge and face counts, area and volume equal the closed forms (cylinder-like box 16 for L = 4, r = 1; frustum 28 for L = 3, r from 1 to 2), and a chain deviating by exactly 1e-9 of a segment length (4e-9 over a segment of 4) is accepted"),
+            ("c3", "one point, fewer or more radii than points, radius zero, negative, NaN or infinite, coincident points, a bend, a reversal, a deviation of 1.01e-9 and one of 4e-9 of a segment length and a NaN point are refused with an invalid-argument error")],
            "%d table cases (%d refusals), expected values from tools/xo/family_harness/gen_modifiers.py (frame by the stated rule; counts, area and volume are closed forms)" % n(cs),
            "the reference modifier's branching skeletons and loose-ends handling, its per-axis radius, smoothing and symmetry options, bent chains (joint frames and mitres), its root marking and its vertex-group and armature creation",
            TOLP)
@@ -1386,7 +1439,7 @@ def build_rows():
     rowdef("D8-BLENDER-MODIFIER-0060", "k0060", "FamModifiersRemesh", 17, "RemeshBlocks", cs,
            "Remesh modifier in blocks mode on a closed outward-oriented convex polyhedron, closed-form voxel model (kernel RemeshBlocks): a grid of cubes of side `voxel` aligned to an origin covers the bounding box rounded out to whole cubes; a cube is solid when its centre lies strictly behind every face plane, and the output is the surface of the union of the solid cubes (one outward quad per solid-empty neighbour pair, lattice vertices shared), so that its volume is the solid count times voxel^3 and its area the quad count times voxel^2; a cube of side 2 at voxel 0.5 gives 64 cubes, 96 quads, 98 vertices, 192 edges, area 24, volume 8; a centre exactly on a face plane is not inside; a grid of more than 100000 cubes, a grid with an index beyond 1e9 voxels from the origin on either side (worked out in floating point before any conversion to an integer, so a huge box or a far one is refused and never overflows), a voxel that is not positive and finite, a face of no area, an empty solid and non-finite numbers are refused with an invalid-argument error.",
            [("c1", "vertex, edge, face counts, area and volume of the output equal the oracle's (solid cubes counted from the solid's inequalities) for a cube at voxel 0.5, 1, 0.7 and with shifted origins, a box, two octahedra, a regular tetrahedron and a 1 x 100 x 1000 box of exactly 100000 cubes (counts and area only; the volume of that case is left out because fan-volume rounding exceeds the tolerance); two boxes at grid index exactly +1e9 and -1e9 (counts, area and bounds) are accepted"),
-            ("c2", "cell centres lying exactly on faces are not solid (origin shifted so that centres land on the cube's faces), a voxel larger than the solid gives an empty result, a grid of 100001 cubes is refused, and so are a one-cube box with its upper index at 1e9+1, one with its lower index at -1e9-1, boxes near +-1e12 voxels, a cube of half-side 3e9 and a voxel of 1e-300"),
+            ("c2", "cell centres lying exactly on faces are not solid (origin shifted so that centres land on the cube's faces), a voxel larger than the solid gives an empty result, a grid of 100001 cubes is refused (also when it comes from a thin box x in [0.7, 100000.2], y and z in [0.2, 0.3] that only the rounding out to whole cubes makes 100001 wide), a flat triangle with no cube on one axis (9e8 x 9e8 cubes on the other two) gives an empty result at once, and so are a one-cube box with its upper index at 1e9+1, one with its lower index at -1e9-1, boxes near +-1e12 voxels, a cube of half-side 3e9 and a voxel of 1e-300"),
             ("c3", "voxel zero, negative, NaN or infinite, a NaN origin coordinate on each axis and an infinite one, an empty solid, a solid without faces, a face of no area and a NaN vertex are refused with an invalid-argument error")],
            "%d table cases (%d refusals) on cube, box, two octahedra, a tetrahedron and large boxes, expected counts from tools/xo/family_harness/gen_modifiers.py (inequalities of each solid, independent of the C++ face-plane test)" % n(cs),
            "the reference modifier's octree-depth, scale, smooth and sharp modes, its voxel-mode hole filling, non-convex and open input, remeshed attribute transfer and its own grid placement",
@@ -1394,7 +1447,7 @@ def build_rows():
     cs = rows_nedit()
     rowdef("D8-BLENDER-MODIFIER-0056", "k0056", "FamModifiersNormalEdit", 18, "NormalEdit", cs,
            "Normal Edit modifier, closed-form model (kernel NormalEdit): the normal of each point becomes unit((1 - mix) * current + mix * dir), where dir is the unit direction from the target to the point (radial) or from the point to the target (directional), reversed on request and 0 for a point on the target; when the sum has length 0 the current normal stays; a mix outside [0, 1], a normal count that differs from the point count and non-finite numbers are refused with an invalid-argument error.",
-           [("c1", "radial and directional modes, with and without invert, at mix 1, 0.5, 0 and 0.25 and a target not at the origin, equal the closed-form normalised mixes (mix 0 normalises a current normal of length 3)"),
+           [("c1", "radial and directional modes, with and without invert, at mix 1, 0.5, 0 and 0.25 and a target not at the origin, equal the closed-form normalised mixes (mix 0 normalises a current normal of length 3; at mix 0.5 and 0.25 a current normal of length 3 or 2 enters the mix as it is, radial and directional, with and without invert)"),
             ("c2", "a point on the target takes direction 0, opposite unit directions at mix 0.5 cancel, and in both cases the current normal stays; an empty list gives an empty list"),
             ("c3", "mix 1.1, -0.1 and NaN, one normal short or too many, a NaN target, a NaN point and an infinite current normal are refused with an invalid-argument error")],
            "%d table cases (%d refusals) on five points and five current normals, expected values from tools/xo/family_harness/gen_modifiers.py" % n(cs),
