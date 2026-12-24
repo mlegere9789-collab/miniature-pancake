@@ -1,0 +1,137 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 57,
+  "original": "{\"deg\", Quantity::Angle, 3.14159265358979323846 / 180.0, \"\\xC2\\xB0\", false, false},",
+  "mutated": "{\"deg\", Quantity::Angle, (3.14159265358979323846 / 180.0) * 1.001, \"\\xC2\\xB0\", false, false},",
+  "what": "factor times 1.001",
+  "quantity": "Angle",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 57,
+  "original": "{\"deg\", Quantity::Angle, 3.14159265358979323846 / 180.0, \"\\xC2\\xB0\", false, false},",
+  "mutated": "{\"deg\", Quantity::Angle, 3.14159265358979323846 / 180.0, \"\\xC2\\xB0x\", false, false},",
+  "what": "symbol changed",
+  "quantity": "Angle",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 57,
+  "original": "{\"deg\", Quantity::Angle, 3.14159265358979323846 / 180.0, \"\\xC2\\xB0\", false, false},",
+  "mutated": "{\"deg\", Quantity::Angle, 3.14159265358979323846 / 180.0, \"\\xC2\\xB0\", false, true},",
+  "what": "space flag flipped",
+  "quantity": "Angle",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 57,
+  "original": "{\"deg\", Quantity::Angle, 3.14159265358979323846 / 180.0, \"\\xC2\\xB0\", false, false},",
+  "mutated": "{\"deg\", Quantity::Angle, 3.14159265358979323846 / 180.0, \"\\xC2\\xB0\", true, false},",
+  "what": "prefix flag flipped",
+  "quantity": "Angle",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 57,
+  "original": "{\"deg\", Quantity::Angle, 3.14159265358979323846 / 180.0, \"\\xC2\\xB0\", false, false},",
+  "mutated": "{\"deg\", Quantity::Length, 3.14159265358979323846 / 180.0, \"\\xC2\\xB0\", false, false},",
+  "what": "quantity changed",
+  "quantity": "Angle",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 58,
+  "original": "{\"rad\", Quantity::Angle, 1.0, \"rad\", false, true},",
+  "mutated": "{\"rad\", Quantity::Angle, (1.0) * 1.001, \"rad\", false, true},",
+  "what": "factor times 1.001",
+  "quantity": "Angle",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 58,
+  "original": "{\"rad\", Quantity::Angle, 1.0, \"rad\", false, true},",
+  "mutated": "{\"rad\", Quantity::Angle, 1.0, \"radx\", false, true},",
+  "what": "symbol changed",
+  "quantity": "Angle",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 58,
+  "original": "{\"rad\", Quantity::Angle, 1.0, \"rad\", false, true},",
+  "mutated": "{\"rad\", Quantity::Angle, 1.0, \"rad\", false, false},",
+  "what": "space flag flipped",
+  "quantity": "Angle",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 58,
+  "original": "{\"rad\", Quantity::Angle, 1.0, \"rad\", false, true},",
+  "mutated": "{\"rad\", Quantity::Angle, 1.0, \"rad\", true, true},",
+  "what": "prefix flag flipped",
+  "quantity": "Angle",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 58,
+  "original": "{\"rad\", Quantity::Angle, 1.0, \"rad\", false, true},",
+  "mutated": "{\"rad\", Quantity::Length, 1.0, \"rad\", false, true},",
+  "what": "quantity changed",
+  "quantity": "Angle",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 59,
+  "original": "{\"grad\", Quantity::Angle, 3.14159265358979323846 / 200.0, \"gon\", false, true},",
+  "mutated": "{\"grad\", Quantity::Angle, (3.14159265358979323846 / 200.0) * 1.001, \"gon\", false, true},",
+  "what": "factor times 1.001",
+  "quantity": "Angle",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 59,
+  "original": "{\"grad\", Quantity::Angle, 3.14159265358979323846 / 200.0, \"gon\", false, true},",
+  "mutated": "{\"grad\", Quantity::Angle, 3.14159265358979323846 / 200.0, \"gonx\", false, true},",
+  "what": "symbol changed",
+  "quantity": "Angle",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 59,
+  "original": "{\"grad\", Quantity::Angle, 3.14159265358979323846 / 200.0, \"gon\", false, true},",
+  "mutated": "{\"grad\", Quantity::Angle, 3.14159265358979323846 / 200.0, \"gon\", false, false},",
+  "what": "space flag flipped",
+  "quantity": "Angle",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 59,
+  "original": "{\"grad\", Quantity::Angle, 3.14159265358979323846 / 200.0, \"gon\", false, true},",
+  "mutated": "{\"grad\", Quantity::Angle, 3.14159265358979323846 / 200.0, \"gon\", true, true},",
+  "what": "prefix flag flipped",
+  "quantity": "Angle",
+  "status": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+  "line": 59,
+  "original": "{\"grad\", Quantity::Angle, 3.14159265358979323846 / 200.0, \"gon\", false, true},",
+  "mutated": "{\"grad\", Quantity::Length, 3.14159265358979323846 / 200.0, \"gon\", false, true},",
+  "what": "quantity changed",
+  "quantity": "Angle",
+  "status": "killed"
+ }
+]
