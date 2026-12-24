@@ -99,17 +99,21 @@ ROWS = [
     row("0532", "5309", "InsetFace",
         "The kernel insets one triangle or quad face of a mesh: every edge moves the given distance toward the inside of the face parallel to itself, each new corner is where its two moved neighbours cross, the original face is replaced "
         "by one frame quad per edge plus one inner face, the original vertices keep their indices and positions while one new vertex per corner is appended, a depth moves the inner ring along the face's winding normal "
-        "(0 by default), and an index outside the face list, a distance that is not finite and above 0, a depth that is not finite, a distance that would turn an edge around "
-        "(half the rectangle's width, the inradius of a triangle) and a concave quad are refused.",
-        "20 inset results (rectangles in three planes, away from the origin and with either winding, 3-4-5 and scalene triangles, a parallelogram, a trapezoid, a quad with a straight corner, faces before and after, several depths) "
-        "and 13 refusals (indices at both ends, distance 0, negative, not a number, infinite, depth not a number and infinite, distances at and beyond the collapse of a rectangle and a triangle, a concave quad) against "
-        "60-digit decimal line intersection in the face plane",
-        ["the vertex count grows by the corner count, the old vertices are unchanged, the face list is the other faces in order followed by one frame quad per edge and the inner face", "the new corners are where the inward-moved neighbouring edges cross, for rectangles, triangles, a parallelogram, a trapezoid and a straight corner, in every plane tested",
+        "(0 by default), and the result carries no stored vertex or face normals; an index outside the face list, a distance that is not finite and above 0, a depth that is not finite, a distance that would turn an edge around "
+        "(half the rectangle's width, the inradius of a triangle, the first collapsing edge of a trapezoid), a concave quad (also one that is only slightly concave) and a corner that folds back on itself (a very thin triangle) are refused.",
+        "51 cases: 24 inset results (rectangles in three planes, away from the origin and with either winding, 3-4-5 and scalene triangles, a parallelogram, trapezoids, a quad with a straight corner, a quad whose reflex corner is far below the straightness limit, "
+        "a thin triangle that is just thick enough, faces before and after, several depths) and 27 refusals (indices at both ends, distance 0, negative, not a number, infinite, depth not a number and infinite, distances at and beyond the collapse of a rectangle "
+        "and a triangle, a trapezoid where only one edge turns around with that edge at each list position, concave quads with the reflex corner at each list position in both windings, a slightly reflex corner, a thin triangle whose sharp corner folds back), "
+        "against 60-digit decimal line intersection in the face plane; every input mesh holds stored normals",
+        ["the vertex count grows by the corner count, the old vertices are unchanged, the face list is the other faces in order followed by one frame quad per edge and the inner face",
+         "the new corners are where the inward-moved neighbouring edges cross, for rectangles, triangles, a parallelogram, trapezoids and a straight corner, in every plane tested",
          "a depth lifts the inner ring along the winding normal (reversed for the opposite winding) and the default depth is 0", "an index outside the face list and a distance that is not finite or not above 0 are refused, and a depth that is not finite is refused",
-         "a distance that makes an inset edge vanish is refused and one just below is accepted, for a rectangle and a triangle", "a concave quad is refused"],
+         "a distance that makes an inset edge vanish is refused and one just below is accepted, for a rectangle, a triangle and a trapezoid whose collapsing edge sits at each list position",
+         "a concave quad is refused whichever corner is reflex and whichever way it is listed, a slightly reflex corner (cross product 2.4e-7) is refused and one far below 1e-9 counts as straight",
+         "a corner that folds back (a very thin triangle) is refused and one that is just thick enough is accepted", "the result holds no stored vertex or face normals"],
         "The part of the statement of D8-BLENDER-CENSUS-0532 that the inset test leaves unpinned: the interactive gizmo, numeric entry, snapping and live preview, insetting several faces at once (region or individual), faces with more than "
-        "four corners, a face that is not planar or whose boundary crosses itself, a face with a zero-length edge or a corner folded back on itself, and the thickness and outset options.",
-        "narrowed to the geometry of insetting one planar convex triangle or quad (Mesh::InsetFace); the gizmo, multi-face modes and the refusal of non-planar, self-crossing and folded faces are in D8-BLENDER-SPLITB-5309.",
+        "four corners, a face that is not planar or whose boundary crosses itself, a face with a zero-length edge, and the thickness and outset options.",
+        "narrowed to the geometry of insetting one planar convex triangle or quad (Mesh::InsetFace); the gizmo, multi-face modes and the refusal of non-planar, self-crossing and zero-edge faces are in D8-BLENDER-SPLITB-5309.",
         threshold="vertices within 2e-6 of the exact value (float storage) and exact face indices; refusals are exceptions"),
     row("0462", "5310", "MixCompositor",
         "The kernel blends two colours channel by channel with a factor in the ten modes mix, darken, multiply, lighten, screen, overlay, add, subtract, difference and divide: with fac the factor and a, b the channels, "
@@ -117,7 +121,7 @@ ROWS = [
         "1 - (1 - fac + 2 fac (1 - b)) (1 - a) otherwise, add = a + fac b, subtract = a - fac b, difference = (1 - fac) a + fac |a - b|, divide = (1 - fac) a + fac a / b (a unchanged for b = 0); channels are not limited unless the clamp option is on, "
         "which limits each result channel to 0 .. 1.",
         "184 cases (every mode at the factors 0, 0.25, 0.5 and 1 with four colour pairs including values below 0 and above 1, the clamp option on and off, divide by 0, overlay at exactly 0.5 and just below it) against exact rational arithmetic",
-        ["each of the ten modes gives the formula of the statement at factors 0, 0.25, 0.5 and 1, with different values in the three channels", "overlay switches formula at a = 0.5 (the value 0.5 takes the upper branch)",
+        ["each of the ten modes gives the formula of the statement at factors 0, 0.25, 0.5 and 1, with different values in the three channels", "overlay changes its formula at a = 0.5 (the two formulas agree at 0.5), checked just below it",
          "divide by 0 leaves that channel of the first colour unchanged", "without the clamp option channels below 0 or above 1 are kept, with it they are limited to 0 .. 1 and values inside the range are unchanged"],
         "The part of the statement of D8-BLENDER-CENSUS-0462 that the blend test leaves unpinned: the other blend modes of the node (dodge, burn, soft light, linear light, hue, saturation, colour, value), the alpha channel, "
         "image inputs and the image size rule, and the node's panel.",

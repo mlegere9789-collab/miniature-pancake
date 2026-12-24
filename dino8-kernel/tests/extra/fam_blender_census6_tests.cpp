@@ -362,6 +362,10 @@ D8_EXTRA_TEST(BlenderCensus6InsetFace) {
       for (int k = 0; k < 4; ++k) face.vi[k] = f[static_cast<std::size_t>(k)];
       mesh.raw().m_F.Append(face);
     }
+    mesh.raw().m_V.SetCapacity(mesh.raw().m_V.Count());  // exact sizes, so that a read past the end is visible to a sanitizer run
+    mesh.raw().m_F.SetCapacity(mesh.raw().m_F.Count());
+    mesh.raw().ComputeFaceNormals();
+    mesh.raw().ComputeVertexNormals();
     const int before_v = mesh.raw().m_V.Count();
     if (!c.ok) {
       const bool threw = Throws([&] { (void)mesh.InsetFace(c.face, c.distance, c.depth); });
@@ -371,9 +375,12 @@ D8_EXTRA_TEST(BlenderCensus6InsetFace) {
       } else if (Has(c.label, "distance not") || Has(c.label, "distance 0") || Has(c.label, "negative distance") || Has(c.label, "infinite distance") || Has(c.label, "depth")) {
         // clause: D8-BLENDER-CENSUS-0532 4
         Report("refused number", c.label, threw, "no std::invalid_argument");
-      } else if (Has(c.label, "concave")) {
+      } else if (Has(c.label, "concave") || Has(c.label, "reflex corner")) {
         // clause: D8-BLENDER-CENSUS-0532 6
         Report("refused concave quad", c.label, threw, "no std::invalid_argument");
+      } else if (Has(c.label, "thin triangle")) {
+        // clause: D8-BLENDER-CENSUS-0532 7
+        Report("refused folded corner", c.label, threw, "no std::invalid_argument");
       } else {
         // clause: D8-BLENDER-CENSUS-0532 5
         Report("refused collapse", c.label, threw, "no std::invalid_argument");
@@ -389,6 +396,9 @@ D8_EXTRA_TEST(BlenderCensus6InsetFace) {
     }
     const std::size_t n = c.want_new.size();
     const ON_Mesh& r = got.raw();
+    bool faces_same = r.m_F.Count() == static_cast<int>(c.want_faces.size());
+    for (int i = 0; faces_same && i < r.m_F.Count(); ++i)
+      for (int k = 0; k < 4; ++k) faces_same = faces_same && r.m_F[i].vi[k] == c.want_faces[static_cast<std::size_t>(i)][static_cast<std::size_t>(k)];
     // clause: D8-BLENDER-CENSUS-0532 1
     Report("vertex count", c.label, r.m_V.Count() == before_v + static_cast<int>(n), "got " + std::to_string(r.m_V.Count()));
     bool old_same = r.m_V.Count() >= before_v;
@@ -403,11 +413,16 @@ D8_EXTRA_TEST(BlenderCensus6InsetFace) {
     // clause: D8-BLENDER-CENSUS-0532 2
     // clause: D8-BLENDER-CENSUS-0532 3
     Report("new corners", c.label, new_same, "a corner differs from the oracle");
-    bool faces_same = r.m_F.Count() == static_cast<int>(c.want_faces.size());
-    for (int i = 0; faces_same && i < r.m_F.Count(); ++i)
-      for (int k = 0; k < 4; ++k) faces_same = faces_same && r.m_F[i].vi[k] == c.want_faces[static_cast<std::size_t>(i)][static_cast<std::size_t>(k)];
+    if (Has(c.label, "just below") || Has(c.label, "just thick") || Has(c.label, "reflex corner far")) {
+      // clause: D8-BLENDER-CENSUS-0532 5
+      // clause: D8-BLENDER-CENSUS-0532 6
+      // clause: D8-BLENDER-CENSUS-0532 7
+      Report("accepted near a limit", c.label, new_same && faces_same, "limit case differs from the oracle");
+    }
     // clause: D8-BLENDER-CENSUS-0532 1
     Report("face list", c.label, faces_same, "the face list differs");
+    // clause: D8-BLENDER-CENSUS-0532 8
+    Report("stored normals dropped", c.label, mesh.raw().m_FN.Count() > 0 && mesh.raw().m_N.Count() > 0 && r.m_N.Count() == 0 && r.m_FN.Count() == 0, "the result still holds normals or the input had none");
     if (c.depth == 0.0) {
       const dk::Mesh again = mesh.InsetFace(c.face, c.distance);
       bool equal = again.raw().m_V.Count() == r.m_V.Count();
@@ -618,8 +633,8 @@ D8_EXTRA_TEST(BlenderCensus6CoordRotate) {
 
 namespace fam_blender_censussix {
 std::vector<dk::Point3d> ToPoints(const std::vector<P3>& p) {
-  std::vector<dk::Point3d> out;
-  for (const P3& e : p) out.push_back(dk::Point3d(e[0], e[1], e[2]));
+  std::vector<dk::Point3d> out(p.size());  // exact size, so that a read past the end is visible to a sanitizer run
+  for (std::size_t i = 0; i < p.size(); ++i) out[i] = dk::Point3d(p[i][0], p[i][1], p[i][2]);
   return out;
 }
 }  // namespace fam_blender_censussix
@@ -654,8 +669,8 @@ D8_EXTRA_TEST(BlenderCensus6SnapCenter) {
 D8_EXTRA_TEST(BlenderCensus6AlignObjects) {
   using namespace fam_blender_censussix;
   for (const AlignCase& c : kAlign) {
-    std::vector<bc::Interval> items;
-    for (const auto& e : c.items) items.push_back(bc::Interval{e[0], e[1]});
+    std::vector<bc::Interval> items(c.items.size());  // exact size, so that a read past the end is visible to a sanitizer run
+    for (std::size_t i = 0; i < c.items.size(); ++i) items[i] = bc::Interval{c.items[i][0], c.items[i][1]};
     const bc::AlignSide side = c.side == 0 ? bc::AlignSide::Negative : (c.side == 1 ? bc::AlignSide::Center : bc::AlignSide::Positive);
     const bc::AlignTarget target = c.target == 0 ? bc::AlignTarget::Selection : (c.target == 1 ? bc::AlignTarget::Active : bc::AlignTarget::Cursor);
     if (!c.ok) {

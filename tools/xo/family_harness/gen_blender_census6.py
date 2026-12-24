@@ -472,6 +472,53 @@ add_inset("refused: distance equal to the inradius of the 3-4-5 triangle", "z", 
 add_inset("refused: distance beyond the inradius of the triangle", "z", TRI, 1.5, ok=False)
 add_inset("refused: a concave quad (arrow head)", "z", [(0, 0), (4, 0), (1, 1), (0, 4)], 0.1, ok=False)
 
+
+def failing_edges(poly, dist):
+    ring = [(D(a), D(b)) for a, b in poly]
+    corners, _ = inset_corners(ring, D(dist))
+    n = len(ring)
+    bad = []
+    for i in range(n):
+        ex, ey = corners[(i + 1) % n][0] - corners[i][0], corners[(i + 1) % n][1] - corners[i][1]
+        dx, dy = ring[(i + 1) % n][0] - ring[i][0], ring[(i + 1) % n][1] - ring[i][1]
+        if ex * dx + ey * dy <= 0:
+            bad.append(i)
+    return bad
+
+
+# a concave quad (arrow head) with its reflex corner at every list position, in both windings
+ARROW = [(0, 0), (4, 0), (1, 1), (0, 4)]
+for r in range(4):
+    add_inset("refused: concave quad, reflex corner at list position %d" % ((2 - r) % 4), "z", ARROW[r:] + ARROW[:r], 0.1, ok=False)
+for r in range(4):
+    add_inset("refused: concave quad listed clockwise, reflex corner at list position %d" % r, "z", (ARROW[::-1])[r:] + (ARROW[::-1])[:r], 0.1, ok=False)
+# a corner that is only a little reflex: cross product 2.4e-7 (above the 1e-9 limit), and one of 4.7e-10 (below it)
+add_inset("refused: a slightly reflex corner (cross product 2.4e-7)", "z", [(0, 0), (4, 0), (4, 4), (2, 2 - 2.0 ** -21)], 0.1, ok=False)
+add_inset("a reflex corner far below the limit counts as straight (cross product 4.7e-10)", "z", [(-4, 0), (0, 0), (4, -2.0 ** -29), (0, 3)], 0.5)
+# a thin triangle: the sharp corner folds back (denominator 3e-10) or only almost (5e-9)
+add_inset("refused: a very thin triangle whose sharp corner folds back", "z", [(0, 0), (10, 0), (0, 2.0 ** -12)], 2.0 ** -13, ok=False)
+add_inset("a thin triangle that is just thick enough", "z", [(0, 0), (10, 0), (0, 2.0 ** -10)], 2.0 ** -13)
+# a right trapezoid where exactly one edge turns around first: every list position of that edge
+TRAP = [(0, 0), (10, 0), (2, 4), (0, 4)]
+first = None
+dd = 0.01
+while dd < 4.0:
+    bad = failing_edges(TRAP, dd)
+    if bad and first is None:
+        first = dd
+        assert len(bad) == 1, bad
+        bad_edge = bad[0]
+    if len(failing_edges(TRAP, dd)) > 1:
+        break
+    dd = round(dd + 0.01, 2)
+D_ONE = round(first + 0.02, 2)
+D_OK = round(first - 0.04, 2)
+assert len(failing_edges(TRAP, D_ONE)) == 1 and failing_edges(TRAP, D_OK) == [] and failing_edges(TRAP, first - 0.01) == []
+for r in range(4):
+    add_inset("refused: trapezoid, only the edge at list position %d turns around" % ((bad_edge - r) % 4), "z", TRAP[r:] + TRAP[:r], D_ONE, ok=False)
+add_inset("trapezoid just below the distance where an edge turns around", "z", TRAP, D_OK)
+add_inset("trapezoid, rotated list, just below the distance where an edge turns around", "z", TRAP[2:] + TRAP[:2], D_OK, 0.5)
+
 # ------------------------------------------------------------------------------------------------------------------------ colour and texture nodes
 # Mix blend modes (number = position in the kernel's enumeration): 0 mix, 1 darken, 2 multiply, 3 lighten, 4 screen, 5 overlay, 6 add, 7 subtract, 8 difference, 9 divide
 MODE_NAMES = ["mix", "darken", "multiply", "lighten", "screen", "overlay", "add", "subtract", "difference", "divide"]
@@ -553,9 +600,10 @@ add_check("negative v", 0.25, -0.25, 2, 2)
 add_check("both negative", -0.25, -0.25, 1, 1)
 add_check("negative edge value", -0.5, 0.25, 2, 2)
 add_check("far from the origin", 37.375, -12.625, 3, 2)
-add_check("repeat 0 counts as 1 (u)", 0.75, 0.25, 0, 1)
-add_check("repeat 0 counts as 1 (v)", 0.25, 0.75, 1, 0)
-add_check("negative repeat counts as 1", 0.75, 0.75, -3, -7)
+add_check("repeat 0 counts as 1 (u)", 1.25, 0.25, 0, 1)
+add_check("repeat 0 counts as 1 (v)", 0.25, 1.25, 1, 0)
+add_check("negative repeat counts as 1 (u)", 1.25, 0.25, -3, 1)
+add_check("negative repeat counts as 1 (v)", 0.25, 1.25, 1, -7)
 add_check("repeat -1 and 1 agree at a point of the second unit cell", 1.25, 0.25, -1, 1)
 
 # vectors for combine/separate XYZ and the distance from the origin
