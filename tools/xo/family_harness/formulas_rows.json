@@ -1,6 +1,6 @@
 [
  {
-  "cases": 145,
+  "cases": 179,
   "clauses": [
    {
     "id": "c1",
@@ -19,7 +19,7 @@
     "text": "exactly three arguments are accepted (none, one, two or four are refused), and a missing closing bracket, a missing separator or an extra separator is refused"
    }
   ],
-  "corpus": "table of 145 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
+  "corpus": "table of 179 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
   "id": "D8-REVIT-CENSUS-1255",
   "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the conditional function if; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5201; comparison with the reference application's own results is not claimed.",
   "op": "the conditional function if",
@@ -95,7 +95,7 @@
   }
  },
  {
-  "cases": 117,
+  "cases": 186,
   "clauses": [
    {
     "id": "c1",
@@ -114,7 +114,7 @@
     "text": "one or two arguments are accepted; the number of decimals must be a plain whole number from -15 to 15 (a fraction, a length, an angle, a text, a boolean and 16 or more in size are refused), the first argument must be a number, and a failing argument is refused"
    }
   ],
-  "corpus": "table of 117 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
+  "corpus": "table of 186 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
   "id": "D8-REVIT-CENSUS-1258",
   "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the function round; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5204; comparison with the reference application's own results is not claimed.",
   "op": "the function round",
@@ -128,7 +128,7 @@
   }
  },
  {
-  "cases": 116,
+  "cases": 199,
   "clauses": [
    {
     "id": "c1",
@@ -151,7 +151,7 @@
     "text": "one or two arguments are accepted; the number of decimals must be a plain whole number from -15 to 15; non-numbers and failing arguments are refused"
    }
   ],
-  "corpus": "table of 116 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
+  "corpus": "table of 199 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
   "id": "D8-REVIT-CENSUS-1259",
   "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the function roundup; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5205; comparison with the reference application's own results is not claimed.",
   "op": "the function roundup",
@@ -206,7 +206,7 @@
    },
    {
     "id": "c2",
-    "text": "pi works in arithmetic and as a value for other functions: 2 pi, pi over 2, pi squared, a circle's area and circumference from a radius of 2 m (pi r^2 is an area, 2 pi r is a length), sin and cos at multiples of pi, comparisons with 3 and 3.15, and rounding of pi"
+    "text": "pi works in arithmetic and as a value for other functions: 2 * pi, pi / 2, pi squared, a circle's area and circumference from a radius of 2 m (pi * r ^ 2 is an area, 2 * pi * r is a length), sin and cos at multiples of pi, comparisons with 3 and 3.15, and rounding of pi"
    },
    {
     "id": "c3",
@@ -219,7 +219,7 @@
   "op": "the constant pi",
   "rest": "more digits than a double holds, the reference application's own spelling of the constant, the formula dialog, and equality of results with the reference application for the same family file",
   "split_id": "D8-REVIT-SPLITB-5207",
-  "statement": "Formulas provide the constant pi, 3.14159265358979323846 as a plain number whose name is not case sensitive, usable in arithmetic and as an argument (2 pi, pi over 2, a circle's area pi r^2 is an area and 2 pi r a length for a length r, sin and cos at multiples of pi, rounding of pi); pi is a constant and not a function, a unit or a part of a longer name, so pi(), 3pi, 2 pi, pi 2 and pim are refused.",
+  "statement": "Formulas provide the constant pi, 3.14159265358979323846 as a plain number whose name is not case sensitive, usable in arithmetic and as an argument (2 * pi, pi / 2, a circle's area pi * r ^ 2 is an area and 2 * pi * r a length for a length r, sin and cos at multiples of pi, rounding of pi); pi is a constant and not a function, a unit or a part of a longer name, so pi(), 3pi, 2 pi, pi 2 and pim are refused.",
   "test": "extra::FamFormulaFunctionsPi",
   "tolerance": {
    "class": "TOLERANCE",
@@ -227,7 +227,7 @@
   }
  },
  {
-  "cases": 90,
+  "cases": 111,
   "clauses": [
    {
     "id": "c1",
@@ -246,13 +246,13 @@
     "text": "the argument must be a plain number: a length, an area, a volume, an angle, a text, a boolean, an undefined value, a missing or an extra argument are refused; the result is a plain number"
    }
   ],
-  "corpus": "table of 90 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
+  "corpus": "table of 111 formula cases (expression, variables, expected kind, dimension and value from the independent Python evaluator), including the refusals",
   "id": "D8-REVIT-CENSUS-1265",
   "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the function log (base ten); statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5208; comparison with the reference application's own results is not claimed.",
   "op": "the function log (base ten)",
   "rest": "a logarithm to a chosen base, the reference application's results for the same family file, and the formula dialog",
   "split_id": "D8-REVIT-SPLITB-5208",
-  "statement": "Formulas provide log(x), the base-ten logarithm of a positive plain number: powers of ten give whole numbers (also below 1), other values agree with the closed form to a relative 1e-12, and it composes with arithmetic and other functions (the logarithm of a product, power, root, exp and ln); zero, negative numbers and minus zero are refused, as are a length, area, volume, angle, text, boolean, undefined value, a failing argument, no argument and two arguments; the result is a plain number.",
+  "statement": "Formulas provide log(x), the base-ten logarithm of a positive plain number: powers of ten give whole numbers exactly (10^-3 to 10^6 and 1e15, also below 1), other values agree with the closed form to a relative 1e-12, and it composes with arithmetic and other functions (the logarithm of a product, power, root, exp and ln); zero, negative numbers and minus zero are refused, as are a length, area, volume, angle, text, boolean, undefined value, a failing argument, no argument and two arguments; the result is a plain number.",
   "test": "extra::FamFormulaFunctionsLog",
   "tolerance": {
    "class": "TOLERANCE",

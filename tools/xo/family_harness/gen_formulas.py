@@ -55,6 +55,8 @@ def dbl(x):
 
 
 def case_tol(expr):
+    if expr in fc.EXACT_EXPRESSIONS:
+        return 0.0
     low = expr.lower()
     if any(f in low for f in FUNCS):
         return TOL_TRANSCENDENTAL
@@ -138,10 +140,10 @@ FORMULA_ROWS = [
          stmt="Formulas provide abs(x), the distance of x from zero: positive stays, negative changes sign, zero (also minus zero) gives zero, a length, area, volume or angle keeps its dimension in base units, and it composes with arithmetic and other functions; exactly one numeric argument is accepted and a text, a boolean, an undefined value, a failing expression, no argument or two arguments is refused.",
          rest="the reference application's handling of abs for Yes/No and text parameters, the formula dialog, and equality of results with the reference application for the same family file"),
     dict(id="D8-REVIT-CENSUS-1263", key="Pi", src=fc.PI, op="the constant pi",
-         stmt="Formulas provide the constant pi, 3.14159265358979323846 as a plain number whose name is not case sensitive, usable in arithmetic and as an argument (2 pi, pi over 2, a circle's area pi r^2 is an area and 2 pi r a length for a length r, sin and cos at multiples of pi, rounding of pi); pi is a constant and not a function, a unit or a part of a longer name, so pi(), 3pi, 2 pi, pi 2 and pim are refused.",
+         stmt="Formulas provide the constant pi, 3.14159265358979323846 as a plain number whose name is not case sensitive, usable in arithmetic and as an argument (2 * pi, pi / 2, a circle's area pi * r ^ 2 is an area and 2 * pi * r a length for a length r, sin and cos at multiples of pi, rounding of pi); pi is a constant and not a function, a unit or a part of a longer name, so pi(), 3pi, 2 pi, pi 2 and pim are refused.",
          rest="more digits than a double holds, the reference application's own spelling of the constant, the formula dialog, and equality of results with the reference application for the same family file"),
     dict(id="D8-REVIT-CENSUS-1265", key="Log", src=fc.LOG, op="the function log (base ten)",
-         stmt="Formulas provide log(x), the base-ten logarithm of a positive plain number: powers of ten give whole numbers (also below 1), other values agree with the closed form to a relative 1e-12, and it composes with arithmetic and other functions (the logarithm of a product, power, root, exp and ln); zero, negative numbers and minus zero are refused, as are a length, area, volume, angle, text, boolean, undefined value, a failing argument, no argument and two arguments; the result is a plain number.",
+         stmt="Formulas provide log(x), the base-ten logarithm of a positive plain number: powers of ten give whole numbers exactly (10^-3 to 10^6 and 1e15, also below 1), other values agree with the closed form to a relative 1e-12, and it composes with arithmetic and other functions (the logarithm of a product, power, root, exp and ln); zero, negative numbers and minus zero are refused, as are a length, area, volume, angle, text, boolean, undefined value, a failing argument, no argument and two arguments; the result is a plain number.",
          rest="a logarithm to a chosen base, the reference application's results for the same family file, and the formula dialog"),
     dict(id="D8-REVIT-CENSUS-1266", key="Ln", src=fc.LN, op="the function ln (natural logarithm)",
          stmt="Formulas provide ln(x), the natural logarithm of a positive plain number: ln(1) is 0, e gives 1, other values agree with the closed form to a relative 1e-12, and it composes with exp, arithmetic and other functions (the logarithm of a product, power and ratio); zero, negative numbers and minus zero are refused, as are a length, area, volume, angle, text, boolean, undefined value, a failing argument, no argument and two arguments; the result is a plain number.",

@@ -38,6 +38,11 @@ IF = [
        "if(\"a\" = \"a\", 1, 0)", "if(\"a\" = \"b\", 1, 0)", "if(\"a\" <> \"b\", 1, 0)", "if(\"a\" <> \"a\", 1, 0)", "if(\"\" = \"\", 1, 0)", "if(\"A\" = \"a\", 1, 0)",
        "if(\"a\"\"b\" = \"a\"\"b\", 1, 0)", "if(\"a\"\"b\" = \"ab\", 1, 0)", "if(\"a\"\"b\" = \"a\"\"c\", 1, 0)", "if(\"a\"\"b\" <> \"a\"\"c\", 1, 0)", "\"a\"\"\"", "\"a\"\"", "\"\"\"", "\"\"\"\"", "\"x\"",
        "if(true = true, 1, 0)", "if(true = false, 1, 0)", "if(true <> false, 1, 0)", "if(false <> false, 1, 0)",
+       "if(false = true, 1, 0)", "if(false <> true, 1, 0)", "if(false = false, 1, 0)", "if(true <> true, 1, 0)",
+       "if(4 = 3, 1, 0)", "if(4 <> 3, 1, 0)", "if(3 = 2, 1, 0)", "if(3 <> 2, 1, 0)", "if(-3 <> -4, 1, 0)", "if(-3 = -4, 1, 0)", "if(-4 <> -3, 1, 0)", "if(0 <> 0, 1, 0)", "if(0 = 0, 1, 0)", "if(5 <> 5, 1, 0)",
+       "if(2m <> 1m, 1, 0)", "if(2m = 1m, 1, 0)", "if(1m <> 2m, 1, 0)", "if(1m = 2m, 1, 0)", "if(3m2 <> 2m2, 1, 0)", "if(2deg <> 1deg, 1, 0)",
+       "if(5 > 4, 1, 0)", "if(5 >= 4, 1, 0)", "if(5 <= 4, 1, 0)", "if(5 < 4, 1, 0)", "if(1m > 2m, 1, 0)", "if(2m < 1m, 1, 0)", "if(2m >= 1m, 1, 0)", "if(2m <= 1m, 1, 0)",
+       "if(\"b\" = \"a\", 1, 0)", "if(\"b\" <> \"a\", 1, 0)", "if(\"ab\" = \"a\", 1, 0)", "if(\"a\" = \"ab\", 1, 0)", "if(\"ab\" <> \"a\", 1, 0)", "if(\"a\" <> \"ab\", 1, 0)",
        "if(\"a\" < \"b\", 1, 0)", "if(\"a\" >= \"a\", 1, 0)", "if(true < false, 1, 0)", "if(true > false, 1, 0)",
        "if(1m < 2, 1, 0)", "if(1m = 1, 1, 0)", "if(1m2 = 1m, 1, 0)", "if(1 = \"1\", 1, 0)", "if(1 = true, 1, 0)", "if(\"a\" = true, 1, 0)", "if(90deg = 1, 1, 0)", "if(1 < 2 < 3, 1, 0)",
        "if(\"abc, 1, 2)", "if(true, \"abc, 2)", "if(true, 1, \"x)", "if(1 + 1 = 2, 1, 0)", "if(2 * 3 > 5, 1, 0)", "if(2 + 3 * 4 = 14, 1, 0)", "if(-3 < -2, 1, 0)")
@@ -88,6 +93,30 @@ NOT = [
 _BAD_ROUND = lambda f: E(f + "()", f + "(1, 2, 3)", f + "(\"a\")", f + "(true)", f + "(1 / 0)", f + "(nothere)", f + "(1, \"a\")", f + "(1, true)", f + "(1, 2m)",
                          f + "(1, 1.5)", f + "(1, 0.5)", f + "(1, -2.5)", f + "(1, 16)", f + "(1, -16)", f + "(1, 100)", f + "(1, 90deg)", f + "(1,)", f + "(,1)")
 
+# Expressions whose result is pinned exactly (tolerance 0) although the function is transcendental: whole powers of ten under log.
+EXACT_EXPRESSIONS = set()
+
+
+def _exact(*exprs):
+    EXACT_EXPRESSIONS.update(exprs)
+    return list(exprs)
+
+
+def _dec(mant, d):
+    """the decimal text of mant / 10^d (mant an integer-valued string such as '12345678.1'), plain notation"""
+    from decimal import Decimal
+    return format(Decimal(mant) / (Decimal(10) ** d), "f")
+
+
+def _digit_cases(f, frac):
+    """f(x, d) for d = 7..15 with x = 12345678.<frac> / 10^d (so the product is a real fraction below 1e8) and both signs"""
+    out = []
+    for d in range(7, 16):
+        x = _dec("12345678." + frac, d)
+        out += ["%s(%s, %d)" % (f, x, d), "%s(-%s, %d)" % (f, x, d)]
+    return out
+
+
 ROUND = [
     ("c1", "round(x) rounds to the nearest whole number and a tie goes away from zero, for positive and negative numbers, zero and values just below and above a tie",
      E("round(0.5)", "round(1.5)", "round(2.5)", "round(3.5)", "round(-0.5)", "round(-1.5)", "round(-2.5)", "round(-3.5)", "round(2.4)", "round(2.6)", "round(-2.4)", "round(-2.6)", "round(0)", "round(7)", "round(-7)",
@@ -98,7 +127,14 @@ ROUND = [
        "round(0.0625, 3)", "round(0.0625, 2)", "round(2.5, 0)", "round(-2.5, 0)", "round(1234.5678, 1)", "round(1234.5678, 2)", "round(1234.5678, 3)", "round(1234.5678, -1)", "round(1234.5678, -2)", "round(1234.5678, -3)", "round(1234.5678, -4)",
        "round(1250, -2)", "round(-1250, -2)", "round(1249.99, -2)", "round(1251, -2)", "round(15, -1)", "round(-15, -1)", "round(14.99, -1)", "round(5, -1)", "round(4, -1)", "round(0.1234, 15)", "round(123456, -15)", "round(600000000000000, -15)",
        "round(2.5, 1 + 1)", "round(7.777, 3 - 1)", "round(7.777, 0 * 5)", "round(99.5, -2)", "round(-99.5, -2)", "round(149.9, -2)", "round(150, -2)", "round(0.00049, 3)", "round(0.0005, 3)", "round(-0.0005, 3)")
-     + EV("x=n:2.718281828;d=n:3", "round(x, d)", "round(x, d - 1)", "round(x, -d)")),
+     + EV("x=n:2.718281828;d=n:3", "round(x, d)", "round(x, d - 1)", "round(x, -d)")
+     + E(*(_digit_cases("round", "1") + _digit_cases("round", "6")))
+     + E("round(1.23456789012345, 7)", "round(1.23456789012345, 8)", "round(1.23456789012345, 9)", "round(1.23456789012345, 10)", "round(1.23456789012345, 11)", "round(1.23456789012345, 12)",
+         "round(-1.23456789012345, 9)", "round(-1.23456789012345, 12)", "round(1.23456789876543, 7)", "round(1.23456789876543, 8)", "round(1.23456789876543, 9)", "round(1.23456789876543, 10)",
+         "round(1.23456789876543, 11)", "round(1.23456789876543, 12)", "round(1.23456789876543, 13)", "round(1.23456789876543, 14)", "round(1.23456789876543, 15)", "round(-1.23456789876543, 7)",
+         "round(-1.23456789876543, 8)", "round(-1.23456789876543, 14)", "round(-1.23456789876543, 15)", "round(0.1234567890123456, 15)", "round(-0.1234567890123456, 15)", "round(0.1234567890123456, 14)",
+         "round(0.1234567890123456, 12)", "round(0.1234567890123456, 7)", "round(0.1234567890123456, 8)", "round(0.00000012345678, 14)", "round(0.00000012345678, 15)", "round(0.00000012345678, 13)",
+         "round(2.5, 7)", "round(2.5, 15)", "round(-2.5, 15)")),
     ("c3", "the result keeps the dimension of the argument (a length, an area, a volume or an angle), converted to metres, square metres, cubic metres or radians before rounding",
      E("round(2.567m, 1)", "round(2.567m)", "round(2567mm)", "round(2567mm, 1)", "round(2567mm, 2)", "round(12.5m2)", "round(12.4m2)", "round(2.5m3)", "round(1.5rad)", "round(-1.5rad)", "round(0.45rad, 1)", "round(180cm)", "round(180cm, 1)", "round(-2.567m, 1)",
        "round(2.5m) * 2m", "round(2.4m) + 1m", "round(1.5km)", "round(-0.4m)")),
@@ -113,12 +149,18 @@ ROUNDUP = [
     ("c2", "roundup(x, d) rounds away from zero at d decimals, with negative d to tens, hundreds and thousands: 3.14159 at 2 decimals is 3.15, minus 3.14159 is minus 3.15, 1234.1 at -2 is 1300",
      E("roundup(3.14159, 2)", "roundup(-3.14159, 2)", "roundup(3.14159, 4)", "roundup(3.14159, 0)", "roundup(3.14159, 1)", "roundup(3.14159, 3)", "roundup(3.14159, 5)", "roundup(2.675, 2)", "roundup(-2.675, 2)", "roundup(0.001, 2)", "roundup(-0.001, 2)",
        "roundup(1234.1, -2)", "roundup(-1234.1, -2)", "roundup(1200, -2)", "roundup(1201, -2)", "roundup(1234.1, -1)", "roundup(1234.1, -3)", "roundup(1234.1, -4)", "roundup(0.5, -1)", "roundup(-0.5, -1)", "roundup(5.5, 0)", "roundup(14, -1)", "roundup(0.1234, 15)",
-       "roundup(2.5, 1 + 1)", "roundup(7.771, 3 - 1)", "roundup(0.12345, 4)")),
+       "roundup(2.5, 1 + 1)", "roundup(7.771, 3 - 1)", "roundup(0.12345, 4)")
+     + E(*(_digit_cases("roundup", "1") + _digit_cases("roundup", "9") + _digit_cases("roundup", "02")))
+     + E("roundup(1.23456789012345, 7)", "roundup(1.23456789012345, 8)", "roundup(1.23456789012345, 9)", "roundup(1.23456789012345, 12)", "roundup(-1.23456789012345, 12)",
+         "roundup(0.123456789012345, 15)", "roundup(0.1234567890123456, 15)", "roundup(0.1234567890123456, 14)", "roundup(0.1234567890123456, 13)", "roundup(0.00000012345678, 14)",
+         "roundup(0.00000012345678, 15)", "roundup(0.00000012345678, 13)", "roundup(-0.00000012345678, 15)", "roundup(0.0000000234567, 15)", "roundup(2.5, 7)", "roundup(2.5, 15)", "roundup(0.1, 15)", "roundup(-0.1, 15)")),
     ("c3", "a product that lies within 1e-9 (relative to its size, at least absolute 1e-9) of a whole number counts as that whole number, so floating-point noise never adds a step (0.1 + 0.2 at one decimal is 0.3, 3.14 at 2 decimals is 3.14), while a distance of 2e-9 or more is a real fraction",
      E("roundup(0.1 + 0.2, 1)", "roundup(0.7 + 0.1, 1)", "roundup(3.14, 2)", "roundup(1.1, 1)", "roundup(1.15, 2)", "roundup(0.3, 1)", "roundup(-0.1 - 0.2, 1)", "roundup(2.3 * 3, 1)",
        "roundup(1.0000000005)", "roundup(1.000000002)", "roundup(-1.0000000005)", "roundup(-1.000000002)", "roundup(0.9999999995)", "roundup(0.999999998)",
        "roundup(1000000.0005)", "roundup(1000000.002)", "roundup(-1000000.0005)", "roundup(-1000000.002)", "roundup(1000000000.5)", "roundup(100000000000.5)", "roundup(0.0000000005)", "roundup(0.000000001)", "roundup(-0.000000001)", "roundup(0.000000002)", "roundup(-0.0000000005)", "roundup(-0.000000002)",
-       "roundup(1.0000000005, 0)", "roundup(1.000000002, 0)", "roundup(1.000000002, 1)", "roundup(1.00000002, 1)", "roundup(1.00000000005, 1)", "roundup(1.0000000002, 1)", "roundup(1.00000000002, 2)", "roundup(1.00000000007, 2)")),
+       "roundup(1.0000000005, 0)", "roundup(1.000000002, 0)", "roundup(1.000000002, 1)", "roundup(1.00000002, 1)", "roundup(1.00000000005, 1)", "roundup(1.0000000002, 1)", "roundup(1.00000000002, 2)", "roundup(1.00000000007, 2)",
+       "roundup(1.0000000011)", "roundup(-1.0000000011)", "roundup(0.0000000011)", "roundup(-0.0000000011)", "roundup(1.0000000015)", "roundup(1.0000000019)", "roundup(1000000.0011)", "roundup(-1000000.0011)", "roundup(1000000.0015)",
+       "roundup(1.0000000011, 0)", "roundup(1.000000011, 1)")),
     ("c4", "the result keeps the dimension of the argument (length, area, volume, angle), rounded in the base unit",
      E("roundup(2.1m)", "roundup(-2.1m)", "roundup(2100mm)", "roundup(2100mm, 1)", "roundup(2.1234m, 2)", "roundup(0.1m2)", "roundup(-0.1m2)", "roundup(2.1m3)", "roundup(0.5rad)", "roundup(1.2rad, 1)", "roundup(1.2rad)", "roundup(2.1m) * 2m", "roundup(2.1m) + 1m", "roundup(2.1m) + 1")),
     ("c5", "one or two arguments are accepted; the number of decimals must be a plain whole number from -15 to 15; non-numbers and failing arguments are refused",
@@ -143,7 +185,7 @@ ABS = [
 PI = [
     ("c1", "pi is the constant 3.14159265358979323846 (the double nearest to it), a plain number, and its name is not case sensitive",
      E("pi", "PI", "Pi", "pI", "-pi", "+pi", "(pi)", "((pi))", "pi + 0", "pi * 1", "pi / 1", "pi - 0", "pi = pi", "pi <> pi", "pi < pi", "pi <= pi", "pi >= pi")),
-    ("c2", "pi works in arithmetic and as a value for other functions: 2 pi, pi over 2, pi squared, a circle's area and circumference from a radius of 2 m (pi r^2 is an area, 2 pi r is a length), sin and cos at multiples of pi, comparisons with 3 and 3.15, and rounding of pi",
+    ("c2", "pi works in arithmetic and as a value for other functions: 2 * pi, pi / 2, pi squared, a circle's area and circumference from a radius of 2 m (pi * r ^ 2 is an area, 2 * pi * r is a length), sin and cos at multiples of pi, comparisons with 3 and 3.15, and rounding of pi",
      E("2 * pi", "pi * 2", "pi / 2", "pi / 4", "pi * pi", "pi ^ 2", "pi + 1", "1 - pi", "pi * 3m", "3m * pi", "pi / pi", "2 * pi / 360 * 180", "sin(pi / 2)", "cos(pi)", "cos(2 * pi)", "sin(pi / 6)", "cos(pi / 3)", "tan(pi / 4)", "sin(pi)", "cos(pi / 2)",
        "round(pi, 2)", "round(pi, 4)", "round(pi)", "roundup(pi, 3)", "roundup(pi, 2)", "rounddown(pi, 3)", "abs(-pi)", "sqrt(pi)", "ln(pi)", "log(pi)", "exp(pi)", "atan(1) * 4", "acos(-1)", "asin(1) * 2", "pi > 3", "pi < 3.15", "pi = 3.14", "pi = 3.14159265358979",
        "if(pi > 3, 1, 0)", "if(pi < 3, 1, 0)", "pi * 180 / pi", "180 / pi", "pi / 180")
@@ -157,7 +199,8 @@ PI = [
 LOG = [
     ("c1", "log(x) is the base-ten logarithm of a positive plain number: whole powers of ten give whole numbers (also below 1), and 2, 3, 5, 0.5, 1234.5678 and 1e300 and 1e-300 give their closed-form logarithm",
      E("log(1)", "log(10)", "log(100)", "log(1000)", "log(10000)", "log(1000000)", "log(0.1)", "log(0.01)", "log(0.001)", "log(1e300)", "log(1e-300)", "log(2)", "log(3)", "log(5)", "log(0.5)", "log(7)", "log(1234.5678)", "log(99999)", "log(20)", "log(0.2)",
-       "LOG(100)", "Log(1000)", "log(1e15)", "log(1e-15)", "log(9)", "log(11)", "log(1.0001)", "log(0.9999)", "log(5e-324)")),
+       "LOG(100)", "Log(1000)", "log(1e15)", "log(1e-15)", "log(9)", "log(11)", "log(1.0001)", "log(0.9999)", "log(5e-324)")
+     + E(*_exact("log(0.001)", "log(0.01)", "log(0.1)", "log(1)", "log(10)", "log(100)", "log(1000)", "log(10000)", "log(100000)", "log(1000000)", "log(10000000)", "log(1e15)", "log(1e-15)", "log(1e3)", "log(1e6)", "log(1e-3)", "log(1e-2)", "log(1e-1)", "log(1e2)", "log(1e9)", "log(1e12)"))),
     ("c2", "log composes with arithmetic and other functions: logarithm of a product is the sum of logarithms, of a power is the multiple of a logarithm, of a root is half, log of exp and ln, and a logarithm inside a sum, a scaling or a rounding",
      E("log(2 * 8)", "log(2) + log(8)", "log(2 ^ 10)", "10 * log(2)", "log(sqrt(10))", "log(exp(1))", "log(exp(2))", "log(pi)", "log(100) + log(10)", "log(100) * log(1000)", "log(100) / 2", "2 * log(5)", "log(abs(-100))", "log(10 ^ 5)", "log(10 ^ -5)", "log(25) / log(5)",
        "log(100) * 3m", "round(log(2), 4)", "roundup(log(2), 2)", "log(1000) - 3", "log(8) / log(2)", "log(4 + 6)", "log(1 + 1)")),
