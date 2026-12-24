@@ -1,0 +1,702 @@
+[
+ {
+  "id": "D8-RHINO-CENSUS-0428",
+  "split_id": "D8-RHINO-SPLITB-5401",
+  "test": "extra::FamCensusSevenLineAngled",
+  "program": "rhino",
+  "op": "LineFromAngle",
+  "statement": "The kernel gives the end of a line that leaves a start point at an angle from a reference direction (kernel LineFromAngle): the reference vector, of any non-zero length, is turned about a plane normal, of any non-zero length, by the angle in radians, counter-clockwise looking against the normal (right-hand rule), keeping any part of the reference that lies along the normal, and the line runs from the start by the stated length along the turned direction (a negative length runs backwards and 0 gives a line of no length); with no normal given the world z axis is used; a zero reference or normal, and an angle or length that is not a finite number, are refused with an exception.",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 36 cases in 6 clause groups (c1 13, c2 7, c3 5, c4 3, c5 2, c6 6) against the Euler-Rodrigues quaternion rotation",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-13 to 1e-7 absolute, stated per case); refusals and counts equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "about the world z axis the end equals the start plus the length times the unit reference turned by the angle (closed form by quaternion rotation), for turns of 0, 30, 45, 90, 135, 180, 270, 360 and 450 degrees, negative turns and more than one turn"
+   },
+   {
+    "id": "c2",
+    "text": "about x, y, the space diagonal and a tilted axis the end equals the quaternion rotation of the unit reference"
+   },
+   {
+    "id": "c3",
+    "text": "a reference or normal of any length gives the line of its unit vector; the length scales the line, a negative length runs backwards and 0 gives no length"
+   },
+   {
+    "id": "c4",
+    "text": "a reference that is not square to the normal keeps its part along the normal, and a reference along the normal does not turn"
+   },
+   {
+    "id": "c5",
+    "text": "with no normal given the world z axis is used"
+   },
+   {
+    "id": "c6",
+    "text": "a zero reference, a zero normal, and an angle or length that is not a number or infinite are refused with an exception"
+   }
+  ],
+  "rest": "picking the reference line or its two points on screen, the live preview, typing the angle and the length at the prompt, the choice of construction plane and the angle sign convention of the reference application's plane",
+  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenLineAngled in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: the Euler-Rodrigues quaternion rotation); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the kernel function LineFromAngle, remainder in open row D8-RHINO-SPLITB-5401"
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0427",
+  "split_id": "D8-RHINO-SPLITB-5402",
+  "test": "extra::FamCensusSevenLineVertical",
+  "program": "rhino",
+  "op": "LineVertical",
+  "statement": "The kernel gives the end of a line that stands square to the construction plane (kernel LineVertical): it runs from the start by the stated length along the unit direction of the plane's up vector, which is the world z axis when none is given; a negative length goes the other way and 0 gives no length; a zero up vector and a length that is not a finite number are refused with an exception.",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 13 cases in 3 clause groups (c1 4, c2 5, c3 4) against the unit vector scaled by the length (exact rational and closed-form arithmetic)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-13 to 1e-7 absolute, stated per case); refusals and counts equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "with no up vector the line runs along the world z axis by the length, upwards for a positive length, downwards for a negative one and not at all for 0"
+   },
+   {
+    "id": "c2",
+    "text": "any non-zero up vector, of any length, is used as a direction only (x, negative y, (0,0,4), (1,2,2), (2,3,6))"
+   },
+   {
+    "id": "c3",
+    "text": "a zero up vector, and a length that is not a number or infinite, are refused with an exception"
+   }
+  ],
+  "rest": "choosing the construction plane or the view plane, picking the start point and the length on screen, and the live preview",
+  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenLineVertical in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: the unit vector scaled by the length (exact rational and closed-form arithmetic)); clauses c1, c2, c3 all asserted; narrowed to the kernel function LineVertical, remainder in open row D8-RHINO-SPLITB-5402"
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0431",
+  "split_id": "D8-RHINO-SPLITB-5403",
+  "test": "extra::FamCensusSevenLineBothSides",
+  "program": "rhino",
+  "op": "LineFromMidpoint",
+  "statement": "The kernel gives a line that extends equally on both sides of a middle point (kernel LineFromMidpoint): it ends at the stated end point and starts at that point's mirror image through the middle point, so the middle point is halfway along it and the line is twice as long as the distance from the middle point to the end point; a middle point equal to the end point gives a line of no length.",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 8 cases in 3 clause groups (c1 5, c2 2, c3 1) against exact rational arithmetic on the stored numbers",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-13 to 1e-7 absolute, stated per case); refusals and counts equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the first end equals twice the middle minus the end point, in each coordinate, for ordinary, negative and non-binary decimal values"
+   },
+   {
+    "id": "c2",
+    "text": "a middle point equal to the end point, or sharing coordinates with it, gives the first end the same value as the closed form"
+   },
+   {
+    "id": "c3",
+    "text": "large coordinates (a million) give the same mirror image to 1e-9"
+   }
+  ],
+  "rest": "picking the middle point and the end point on screen, the live preview of both halves and switching the option on during a line command",
+  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenLineBothSides in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: exact rational arithmetic on the stored numbers); clauses c1, c2, c3 all asserted; narrowed to the kernel function LineFromMidpoint, remainder in open row D8-RHINO-SPLITB-5403"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1556",
+  "split_id": "D8-REVIT-SPLITB-5417",
+  "test": "extra::FamCensusSevenBestFitLine",
+  "program": "revit",
+  "op": "BestFitLine",
+  "statement": "The kernel gives the best-fit line through points (kernel BestFitLine): the line passes through the mean of the points along the direction of their greatest spread (the principal axis of the covariance), runs from the smallest to the largest projection of a point on that direction (the two ends given in either order) and reports the root mean square distance of the points from it; no line is given for fewer than 2 points, a coordinate that is not finite, points that are all equal, and points whose two greatest spreads are equal.",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 17 cases in 5 clause groups (c1 4, c2 4, c3 1, c4 5, c5 3) against power iteration on the covariance matrix (no eigen solver shared with the code under test)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-13 to 1e-7 absolute, stated per case); refusals and counts equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "collinear points (along x, along a space diagonal, in any order) give a line from the first to the last of them with distance 0"
+   },
+   {
+    "id": "c2",
+    "text": "scattered points give the principal axis through the mean, ends at the extreme projections and the root mean square perpendicular distance"
+   },
+   {
+    "id": "c3",
+    "text": "a rectangle only slightly longer than wide still gives a line along its length"
+   },
+   {
+    "id": "c4",
+    "text": "no points, one point, two equal points, and a coordinate that is not a number or infinite give no line"
+   },
+   {
+    "id": "c5",
+    "text": "points with two equal greatest spreads (corners of a square, corners of a cube, four points on a circle) give no line"
+   }
+  ],
+  "rest": "the node's input as a list of geometry points and its output as a line object, which of the two ends comes first, and the node's message for invalid input",
+  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenBestFitLine in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: power iteration on the covariance matrix (no eigen solver shared with the code under test)); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel function BestFitLine, remainder in open row D8-REVIT-SPLITB-5417"
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0059",
+  "split_id": "D8-RHINO-SPLITB-5404",
+  "test": "extra::FamCensusSevenDimLengthFactor",
+  "program": "rhino",
+  "op": "LinearText and SetDimStyle",
+  "statement": "The kernel writes the length text of a decimal dimension from the measured length times the length factor (kernel LinearText): the product is rounded to the nearest multiple of the rounding step when there is one (a half goes away from zero) and then written with the chosen number of decimals; the factor is any finite number other than zero (a negative one is allowed); a style with a zero or not-finite factor is refused and the previous style stays, as it does for a decimals, rounding step, unit code, fraction mode, angle unit or angle decimals outside its range; the alternate-unit text uses the raw measured length, not the factor.",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 60 cases in 5 clause groups (c1 12, c2 6, c3 3, c4 8, c5 31) against exact decimal arithmetic on the stored numbers",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "text equal exactly; style change accepted or refused as the table says"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the text is the measured length times the factor with the chosen decimals, for factors of 1, 2, 0.5, 25.4, 0.001, -1, 0.3048, 2.54 and 1/3"
+   },
+   {
+    "id": "c2",
+    "text": "the factor is applied before the rounding step, and a half goes away from zero in both signs"
+   },
+   {
+    "id": "c3",
+    "text": "the alternate text takes the raw measured length, whatever the factor"
+   },
+   {
+    "id": "c4",
+    "text": "a zero, not-a-number or infinite factor is refused and the earlier style stays, while 2, -2 and 0.001 are taken"
+   },
+   {
+    "id": "c5",
+    "text": "every other field of a style is range-checked the same way (decimals 0 to 8, rounding step not negative and finite, unit code 1 to 5, fraction mode 0 to 2, angle unit 0 to 3, angle decimals 0 to 8, alternate unit code 1 to 5): a value outside is refused and the earlier style stays, and the limits themselves are taken"
+   }
+  ],
+  "rest": "the settings page entry, the factor for angular dimensions and for feet-and-inches or fraction units, a per-dimension override of the factor and the factor's use with the annotation scale",
+  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenDimLengthFactor in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: exact decimal arithmetic on the stored numbers); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel function LinearText and SetDimStyle, remainder in open row D8-RHINO-SPLITB-5404"
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0060",
+  "split_id": "D8-RHINO-SPLITB-5405",
+  "test": "extra::FamCensusSevenDimPrefixSuffix",
+  "program": "rhino",
+  "op": "LinearText",
+  "statement": "The kernel writes the text of a decimal dimension as the prefix, then the number, then the suffix (kernel LinearText): the prefix stands before the minus sign of a negative value, an empty one adds nothing, the characters of the prefix and suffix are copied unchanged (digits, points, percent signs, backslashes and spaces too) and never take part in the rounding or zero suppression of the number, and the alternate-unit text does not carry the prefix and suffix.",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 17 cases in 5 clause groups (c1 6, c2 3, c3 3, c4 2, c5 3) against exact decimal arithmetic on the stored numbers",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "text equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the text is prefix, number, suffix, for none, either or both, with spaces and longer text"
+   },
+   {
+    "id": "c2",
+    "text": "a negative value gives the prefix before the minus sign, and a value that rounds to zero has no sign"
+   },
+   {
+    "id": "c3",
+    "text": "digits and points in the prefix or suffix are not touched by trailing-zero or leading-zero suppression"
+   },
+   {
+    "id": "c4",
+    "text": "a percent sign and a backslash in the affixes are copied unchanged, and the rounding step does not change them"
+   },
+   {
+    "id": "c5",
+    "text": "the alternate text does not take the primary prefix and suffix, and has its own"
+   }
+  ],
+  "rest": "the settings page entry and its length limit, a code inside the text that stands for the measured value, the font and colour of the affixes, and affixes on angular, radial and diameter dimensions",
+  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenDimPrefixSuffix in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: exact decimal arithmetic on the stored numbers); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel function LinearText, remainder in open row D8-RHINO-SPLITB-5405"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0164",
+  "split_id": "D8-ARCHICAD-SPLITB-5418",
+  "test": "extra::FamCensusSevenDimTextAroundValue",
+  "program": "archicad",
+  "op": "LinearText",
+  "statement": "The kernel writes the text of a decimal dimension with text before and after the measured value (kernel LinearText): the text before stands before the minus sign of a negative value, the text after follows the last digit, an empty one adds nothing, both are copied unchanged and never take part in the rounding or zero suppression of the number, the number's digits are the same with and without them, and the alternate-unit text carries only its own text.",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 18 cases in 6 clause groups (c1 5, c2 4, c3 2, c4 4, c5 2, c6 1) against exact decimal arithmetic on the stored numbers",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "text equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the text is the text before, the number, then the text after, for none, either or both, at several decimal counts"
+   },
+   {
+    "id": "c2",
+    "text": "the digits of the number are the same with and without the added text"
+   },
+   {
+    "id": "c3",
+    "text": "a negative value gives the text before ahead of the minus sign"
+   },
+   {
+    "id": "c4",
+    "text": "digits and points in the added text are not touched by trailing-zero or leading-zero suppression, and a rounding step acts on the number only"
+   },
+   {
+    "id": "c5",
+    "text": "a measured value of zero keeps the added text with and without suppression"
+   },
+   {
+    "id": "c6",
+    "text": "the alternate text carries its own text only"
+   }
+  ],
+  "rest": "the dimension tool's text override that replaces the measured value altogether, symbols such as diameter or radius that the tool can add by itself, editing the text of one dimension, and added text on angular and elevation dimensions",
+  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenDimTextAroundValue in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: exact decimal arithmetic on the stored numbers); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the kernel function LinearText, remainder in open row D8-ARCHICAD-SPLITB-5418"
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0062",
+  "split_id": "D8-RHINO-SPLITB-5406",
+  "test": "extra::FamCensusSevenDimZeroSuppression",
+  "program": "rhino",
+  "op": "LinearText and SetDimStyle",
+  "statement": "The kernel suppresses zeros in the number of a decimal dimension from a four-bit setting (kernel LinearText): the bit of value 4 leaves out the zero before the decimal point of a number below 1 in size, the bit of value 8 leaves out the zeros at the end of the decimals (and the point when none are left), both together do both, the bits of value 1 and 2 have no effect on decimal text, a value that rounds to zero is written without a minus sign, and a setting outside 0 to 15 is refused and the previous style stays.",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 39 cases in 6 clause groups (c1 9, c2 10, c3 6, c4 6, c5 3, c6 5) against exact decimal arithmetic on the stored numbers",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "text equal exactly; style change accepted or refused as the table says"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "bit 4 gives .5, -.5, .05 and .00 for 0.5, -0.5, 0.05 and 0, and leaves 1.5 alone"
+   },
+   {
+    "id": "c2",
+    "text": "bit 8 gives 1.5, 2, 0, 10, 100 and .125-style texts without trailing zeros, never cutting zeros of the whole part"
+   },
+   {
+    "id": "c3",
+    "text": "both bits together give .5, 0, .25 and 2"
+   },
+   {
+    "id": "c4",
+    "text": "the bits 1 and 2 change nothing, and 5, 14 and 15 act as their bit 4 and bit 8 parts"
+   },
+   {
+    "id": "c5",
+    "text": "a negative value that rounds to zero, and negative zero, are written without a sign"
+   },
+   {
+    "id": "c6",
+    "text": "settings -1 and 16 are refused and 0, 8 and 15 are taken"
+   }
+  ],
+  "rest": "the settings page's separate switches, the suppression for feet-and-inches and fraction units, and for angular and tolerance text",
+  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenDimZeroSuppression in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: exact decimal arithmetic on the stored numbers); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the kernel function LinearText and SetDimStyle, remainder in open row D8-RHINO-SPLITB-5406"
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0064",
+  "split_id": "D8-RHINO-SPLITB-5407",
+  "test": "extra::FamCensusSevenDimAlternateUnits",
+  "program": "rhino",
+  "op": "AlternateText, DimensionText and SetDimStyle",
+  "statement": "The kernel writes the alternate text of a decimal dimension (kernel AlternateText and DimensionText): with alternate units on it is the raw measured length times the alternate factor, rounded to the alternate rounding step when there is one, written with the alternate decimals and zero suppression between the alternate prefix and suffix, and the whole text is the primary text followed by one space and the alternate text (or by a line break and the alternate text when the alternate goes below); with alternate units off the whole text is the primary text alone; an alternate factor that is zero, negative or not finite, alternate decimals outside 0 to 8, an alternate suppression outside 0 to 15 or a negative alternate rounding step is refused and the previous style stays.",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 33 cases in 7 clause groups (c1 7, c2 3, c3 2, c4 1, c5 3, c6 4, c7 13) against exact decimal arithmetic on the stored numbers",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "text equal exactly; style change accepted or refused as the table says"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the alternate text is the raw length times the alternate factor with the alternate decimals, after the primary text and one space"
+   },
+   {
+    "id": "c2",
+    "text": "with the alternate below, a line break separates it from the primary text"
+   },
+   {
+    "id": "c3",
+    "text": "with alternate units off the whole text is the primary text, whatever the alternate style says"
+   },
+   {
+    "id": "c4",
+    "text": "the alternate value does not use the primary length factor"
+   },
+   {
+    "id": "c5",
+    "text": "the alternate rounding step acts on the alternate value only"
+   },
+   {
+    "id": "c6",
+    "text": "alternate prefix, suffix and zero suppression act on the alternate text only, and the primary affixes stay out of it"
+   },
+   {
+    "id": "c7",
+    "text": "a zero, negative, infinite or not-a-number alternate factor, decimals outside 0 to 8, a suppression outside 0 to 15 and a negative rounding step are refused, and the limits themselves are taken"
+   }
+  ],
+  "rest": "the choice of the second unit system and its format (feet and inches, fractions), the settings page, decorations such as brackets round the alternate text, and the alternate text of angular and tolerance text",
+  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenDimAlternateUnits in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: exact decimal arithmetic on the stored numbers); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the kernel function AlternateText, DimensionText and SetDimStyle, remainder in open row D8-RHINO-SPLITB-5407"
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0440",
+  "split_id": "D8-RHINO-SPLITB-5408",
+  "test": "extra::FamCensusSevenPolygonCentreRadius",
+  "program": "rhino",
+  "op": "PolygonInscribed",
+  "statement": "The kernel gives the corners of a regular polygon by centre and radius (kernel PolygonInscribed): the corners lie on the circle of that radius about the centre, the first at the stated rotation in degrees from the x axis and the others following counter-clockwise at equal steps of 360 / n degrees; a radius that is zero, negative or not finite and a rotation that is not finite are refused and leave the corner list empty.",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 20 cases in 3 clause groups (c1 8, c2 6, c3 6) against complex exponentials (centre + r e^(i angle))",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-13 to 1e-7 absolute, stated per case); refusals and counts equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "corner positions for 3 to 8 sides about the origin and about other centres, with radius 1e-3 to 10"
+   },
+   {
+    "id": "c2",
+    "text": "the first corner follows the rotation (90, 37.5, -45, 180, 720 degrees), and 360 gives the same as 0"
+   },
+   {
+    "id": "c3",
+    "text": "a radius of 0, a negative radius, a radius or rotation that is not a number or infinite are refused and leave the list empty"
+   }
+  ],
+  "rest": "the polygon as a closed curve object, picking the centre and the radius or the first corner on screen, the inscribed or circumscribed choice, the edge option and the construction plane",
+  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenPolygonCentreRadius in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: complex exponentials (centre + r e^(i angle))); clauses c1, c2, c3 all asserted; narrowed to the kernel function PolygonInscribed, remainder in open row D8-RHINO-SPLITB-5408"
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0441",
+  "split_id": "D8-RHINO-SPLITB-5409",
+  "test": "extra::FamCensusSevenPolygonSides",
+  "program": "rhino",
+  "op": "PolygonInscribed",
+  "statement": "The kernel gives a regular polygon with the stated number of sides (kernel PolygonInscribed): from 3 to 10000 sides, one corner per side, at equal steps of 360 / sides degrees; fewer than 3 or more than 10000 sides are refused and leave the corner list empty.",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 15 cases in 3 clause groups (c1 7, c2 5, c3 3) against complex exponentials (centre + r e^(i angle))",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-13 to 1e-7 absolute, stated per case); refusals and counts equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the corner count equals the number of sides for 3, 4, 5, 7, 12, 100 and 9 sides, with the first corners and the last corner at their closed-form positions"
+   },
+   {
+    "id": "c2",
+    "text": "3 sides is accepted, and 2, 1, 0 and negative numbers are refused"
+   },
+   {
+    "id": "c3",
+    "text": "10000 sides is accepted (corners 0, 1, 2500, 5000 and 9999 checked), and 10001 and 100000 are refused"
+   }
+  ],
+  "rest": "entering the number of sides at the prompt and its default and memory between uses, changing the count during drawing, and the mesh and surface forms of a polygon",
+  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenPolygonSides in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: complex exponentials (centre + r e^(i angle))); clauses c1, c2, c3 all asserted; narrowed to the kernel function PolygonInscribed, remainder in open row D8-RHINO-SPLITB-5409"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0110",
+  "split_id": "D8-SKETCHUP-SPLITB-5412",
+  "test": "extra::FamCensusSevenPolygonInscribedOrCircumscribed",
+  "program": "sketchup",
+  "op": "PolygonInscribed and PolygonCircumscribed",
+  "statement": "The kernel gives the corners of a regular polygon either on or around a circle (kernel PolygonInscribed and PolygonCircumscribed): for the inscribed one the corners lie on the circle; for the circumscribed one every side touches it, so the corners lie at the radius divided by the cosine of 180 / n degrees, the first side touching the circle in the direction of the stated rotation and the first corner half a step (180 / n degrees) before it, counter-clockwise; both give no corners for fewer than 3 or more than 10000 sides, for a radius that is zero, negative or not finite, and for a rotation that is not finite.",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 24 cases in 4 clause groups (c1 6, c2 7, c3 3, c4 8) against complex exponentials (centre + R e^(i angle)), R = r / cos(180 / n)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-13 to 1e-7 absolute, stated per case); refusals and counts equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "inscribed corners for 3, 4, 5, 6 and 8 sides lie on the circle"
+   },
+   {
+    "id": "c2",
+    "text": "circumscribed corners for 3, 4, 5, 6, 7 and 8 sides lie at radius / cos(180 / n), centred as asked"
+   },
+   {
+    "id": "c3",
+    "text": "the first side of a circumscribed polygon touches the circle in the direction of the rotation (30, -100 and 90 degrees)"
+   },
+   {
+    "id": "c4",
+    "text": "both forms refuse fewer than 3 sides, more than 10000, a radius of 0, negative or infinite and a rotation that is not a number, and the circumscribed one accepts exactly 10000"
+   }
+  ],
+  "rest": "the key that toggles the form during drawing, the live preview and the typed radius, the polygon's face and inference points, and the tool's sides entry",
+  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenPolygonInscribedOrCircumscribed in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: complex exponentials (centre + R e^(i angle)), R = r / cos(180 / n)); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel function PolygonInscribed and PolygonCircumscribed, remainder in open row D8-SKETCHUP-SPLITB-5412"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0118",
+  "split_id": "D8-SKETCHUP-SPLITB-5413",
+  "test": "extra::FamCensusSevenMoveMultiplier",
+  "program": "sketchup",
+  "op": "LinearArray",
+  "statement": "The kernel places the original and N copies of a move (kernel LinearArray with N + 1 items, the second item at the move): typing N x after a move gives the positions from + k (to - from) for k = 0 to N, the original first and each copy one more whole move along; N from 1 to 9999 is accepted; N = 0, N above 9999, a move of 1e-9 or less in length and a move or start that is not finite are refused and leave the position list empty.",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 17 cases in 3 clause groups (c1 7, c2 4, c3 6) against exact rational arithmetic on the stored numbers",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-13 to 1e-7 absolute, stated per case); refusals and counts equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the N + 1 positions equal from + k times the move, for N = 1, 2, 3, 5 and 10, negative components and a move along y"
+   },
+   {
+    "id": "c2",
+    "text": "N = 0 is refused, 1 and 9999 are accepted (positions 0, 1, 5000 and the last checked) and 10000 is refused"
+   },
+   {
+    "id": "c3",
+    "text": "a move of 2e-9 is accepted, of exactly 1e-9 or 0 is refused, and a not-a-number or infinite move or start is refused"
+   }
+  ],
+  "rest": "the typed text itself (the x notation, other separators, units in the text, a negative or decimal count), the copy mode and its toggle, the copies as model objects with their own placement, and the preview",
+  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenMoveMultiplier in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: exact rational arithmetic on the stored numbers); clauses c1, c2, c3 all asserted; narrowed to the kernel function LinearArray, remainder in open row D8-SKETCHUP-SPLITB-5413"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0119",
+  "split_id": "D8-SKETCHUP-SPLITB-5414",
+  "test": "extra::FamCensusSevenMoveDivide",
+  "program": "sketchup",
+  "op": "LinearArray",
+  "statement": "The kernel places copies that divide a move into N equal parts (kernel LinearArray with N + 1 items, the last item at the move): typing / N after a move gives the positions from + (k / N) (to - from) for k = 0 to N, so the last position is the end of the move; N from 1 to 9999 is accepted; N = 0, N above 9999, a move of 1e-9 or less in length and a move that is not finite are refused and leave the position list empty.",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 16 cases in 4 clause groups (c1 7, c2 2, c3 3, c4 4) against exact rational arithmetic on the stored numbers",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-13 to 1e-7 absolute, stated per case); refusals and counts equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the N + 1 positions equal from + (k / N) times the move for N = 1, 2, 3, 4, 5 and 7, and for a start away from the origin"
+   },
+   {
+    "id": "c2",
+    "text": "the last position equals the end of the move to 1e-12 (divisions of 0.3 and of 7)"
+   },
+   {
+    "id": "c3",
+    "text": "N = 0 is refused, 9999 is accepted (positions 0, 1, 5000 and 9999 checked) and 10000 is refused"
+   },
+   {
+    "id": "c4",
+    "text": "a move of 2e-9 is accepted, of exactly 1e-9 or 0 is refused, and a not-a-number move is refused"
+   }
+  ],
+  "rest": "the typed text itself (the / notation, other separators, units, a negative or decimal count), the copy mode, the copies as model objects with their own placement, and the preview",
+  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenMoveDivide in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: exact rational arithmetic on the stored numbers); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel function LinearArray, remainder in open row D8-SKETCHUP-SPLITB-5414"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0165",
+  "split_id": "D8-SKETCHUP-SPLITB-5415",
+  "test": "extra::FamCensusSevenRotateBySlope",
+  "program": "sketchup",
+  "op": "SlopeFromRiseRun and SlopeToDegrees",
+  "statement": "The kernel gives the turn angle for a typed slope rise:run in degrees (kernel SlopeFromRiseRun and SlopeToDegrees): the angle is the arc tangent of rise / run for a positive run, positive for a positive rise, 0 for a rise of 0 and negative for a negative rise.",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 15 cases in 3 clause groups (c1 8, c2 4, c3 3) against atan2 of the rise and the run in Python's math module",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-13 to 1e-7 absolute, stated per case); refusals and counts equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "angles for 8:12, 12:12 (45), 3:4, 5:12, 1:2, 1:4, 4:3 and 7:1"
+   },
+   {
+    "id": "c2",
+    "text": "a rise of 0 gives 0, negative rises give the negative of the angle, and 2.5:10 gives the angle of 1:4"
+   },
+   {
+    "id": "c3",
+    "text": "a very flat ratio (1 : a million) and very steep ones (1000:1, 1 : 1e-3) give their angles to 1e-12 degrees"
+   }
+  ],
+  "rest": "reading the typed text rise:run (separators, spaces, units, a run of zero or less, text that is not a number), turning the selection by the angle about the picked pivot, and the protractor display",
+  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenRotateBySlope in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: atan2 of the rise and the run in Python's math module); clauses c1, c2, c3 all asserted; narrowed to the kernel function SlopeFromRiseRun and SlopeToDegrees, remainder in open row D8-SKETCHUP-SPLITB-5415"
+ },
+ {
+  "id": "D8-SKETCHUP-CENSUS-0166",
+  "split_id": "D8-SKETCHUP-SPLITB-5416",
+  "test": "extra::FamCensusSevenLensViewAngle",
+  "program": "sketchup",
+  "op": "FieldOfViewForFit",
+  "statement": "The kernel gives the view angles of a lens of a stated focal length (kernel FieldOfViewForFit): the angle across the side of the picture that the sensor size is laid along is 2 x arc tangent (sensor / (2 x focal length)) in radians, the angle across the other side uses the sensor size times the ratio of the pixel counts; the side is the width for the horizontal fit, the height for the vertical fit, and for the automatic fit the width when the picture is at least as wide as tall and the height otherwise.",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 16 cases in 4 clause groups (c1 7, c2 3, c3 5, c4 1) against 2 atan(side / (2 f)) in Python's math module",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-13 to 1e-7 absolute, stated per case); refusals and counts equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "horizontal fit for 18, 24, 35, 50, 85 and 200 mm lenses on a 36 mm sensor, and on a portrait picture"
+   },
+   {
+    "id": "c2",
+    "text": "vertical fit puts the sensor size along the height (landscape, portrait and square pictures)"
+   },
+   {
+    "id": "c3",
+    "text": "automatic fit takes the width for a wider, equal or one-pixel-wider picture and the height for a taller or one-pixel-taller one"
+   },
+   {
+    "id": "c4",
+    "text": "a square picture gives two equal angles"
+   }
+  ],
+  "rest": "the sensor size that the camera's lens entry assumes, entry in the field-of-view box and its text reading, the opposite entry (angle to millimetres), clamping of the entered value and the camera update",
+  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenLensViewAngle in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: 2 atan(side / (2 f)) in Python's math module); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel function FieldOfViewForFit, remainder in open row D8-SKETCHUP-SPLITB-5416"
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0072",
+  "split_id": "D8-RHINO-SPLITB-5410",
+  "test": "extra::FamCensusSevenLinetypeSegments",
+  "program": "rhino",
+  "op": "LayoutLinetype",
+  "statement": "The kernel lays a linetype pattern of dashes, spaces and dots along a straight line of a given length (kernel LayoutLinetype): a positive number is a dash and a negative one a space of that length, 0 is a dot, the first number must be a dash and at least one space must be present, and a scale multiplies every length; the pattern is repeated whole as often as a whole repeat and a closing dash both fit, the closing dash sits flush at the end of the line, any leftover widens the last space, a dash that touches the next dash is one dash, and a line too short for one repeat and the closing dash is a single dash; an empty pattern, a pattern starting with a space or a dot, a pattern without a space, a value that is not finite, and a length or scale that is zero, negative or not finite are refused (no layout, no pieces).",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 33 cases in 8 clause groups (c1 5, c2 3, c3 3, c4 2, c5 2, c6 3, c7 7, c8 8) against exact rational arithmetic and the layout rule written out in the generator",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-13 to 1e-7 absolute, stated per case); refusals and counts equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "whole repeats and the closing dash for [1,-1] along 7, 3 and 5, [0.5,-0.25] along 3 and [2,-1] along 10"
+   },
+   {
+    "id": "c2",
+    "text": "a leftover widens the last space (6.5 and 6.875 on [1,-1], and a four-element pattern along 9)"
+   },
+   {
+    "id": "c3",
+    "text": "a line too short for a repeat and the closing dash is one dash (2.5, 0.25 and 4.75)"
+   },
+   {
+    "id": "c4",
+    "text": "dots stay as pieces of no length at their place in the repeat"
+   },
+   {
+    "id": "c5",
+    "text": "a pattern ending in a dash joins the next repeat's first dash, and the closing dash joins the last one when they touch"
+   },
+   {
+    "id": "c6",
+    "text": "a scale of 2, 0.5 and 0.25 multiplies every length"
+   },
+   {
+    "id": "c7",
+    "text": "an empty pattern, a first element that is a space or a dot, no space, one element only, and a value that is not a number or infinite are refused"
+   },
+   {
+    "id": "c8",
+    "text": "a length or scale of 0, negative, not a number or infinite is refused"
+   }
+  ],
+  "rest": "the settings page's segment editor, laying the pattern along polylines, arcs and curves, the document and per-object linetype scales, the printed widths, and the on-screen display",
+  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenLinetypeSegments in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: exact rational arithmetic and the layout rule written out in the generator); clauses c1, c2, c3, c4, c5, c6, c7, c8 all asserted; narrowed to the kernel function LayoutLinetype, remainder in open row D8-RHINO-SPLITB-5410"
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0580",
+  "split_id": "D8-RHINO-SPLITB-5411",
+  "test": "extra::FamCensusSevenPrintScaleText",
+  "program": "rhino",
+  "op": "ParsePlotScale",
+  "statement": "The kernel reads a print scale typed as paper:drawing (kernel ParsePlotScale): the factor is drawing units per paper unit, drawing / paper, for two positive numbers (decimal and exponent notation, with spaces, tabs and line breaks around the text or the numbers ignored); FIT is a keyword in any letter case that gives no factor; text without a colon, with more than one colon, with an empty side, with a side that is not a number, or with a side that is zero, negative or infinite is refused and leaves the result untouched.",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 29 cases in 4 clause groups (c1 9, c2 4, c3 3, c4 13) against exact rational arithmetic (drawing / paper)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-13 to 1e-7 absolute, stated per case); refusals and counts equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "factors for 1:50, 1:100, 1:20, 1:1, 2:1, 1:0.5, 5:1, 1:1000 and 3:4"
+   },
+   {
+    "id": "c2",
+    "text": "spaces around the text and the colon, a tab and a newline, 1:1e2 and 0.5:1 are read"
+   },
+   {
+    "id": "c3",
+    "text": "FIT in upper, lower and mixed case with spaces is read and gives the factor 0"
+   },
+   {
+    "id": "c4",
+    "text": "thirteen malformed texts (zero or negative sides, no colon, empty, empty sides, words, two colons, trailing letters, inf, nan) are refused and leave the result untouched"
+   }
+  ],
+  "rest": "the scale list and the custom scale dialog, remembered scales, the scale of a window or a named view, the scale shown in the print dialog, and its relation to the document's unit system",
+  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenPrintScaleText in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: exact rational arithmetic (drawing / paper)); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel function ParsePlotScale, remainder in open row D8-RHINO-SPLITB-5411"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0641",
+  "split_id": "D8-ARCHICAD-SPLITB-5419",
+  "test": "extra::FamCensusSevenPrintScaleSheet",
+  "program": "archicad",
+  "op": "SheetOf",
+  "statement": "The kernel gives the extent of the drawing that a sheet covers at a print scale (kernel SheetOf): for a named paper size the sheet is the paper size in millimetres and the covered extent is each side times drawing / paper of the scale paper:drawing, so 1:50 covers 50 times the sides of the sheet and 5:1 a fifth of them; a landscape sheet has its two sides swapped first; an unknown paper name or a scale that is not a positive paper:drawing pair is refused.",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 15 cases in 3 clause groups (c1 6, c2 5, c3 4) against exact rational arithmetic on ISO 216 sheet sizes",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-13 to 1e-7 absolute, stated per case); refusals and counts equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "covered extents for A4, A3, A1, A0, letter and a landscape A2 at several scales"
+   },
+   {
+    "id": "c2",
+    "text": "1:1 covers the sheet, 1:25 covers 25 times its sides, 5:1 a fifth, 1:0.5 half and 3:4 four thirds"
+   },
+   {
+    "id": "c3",
+    "text": "an unknown or empty paper name, a drawing side of 0 and a scale without a colon are refused"
+   }
+  ],
+  "rest": "the scale list and where the scale is chosen, scale to fit the drawing, the print origin and margins, printing a selected area, and the pen and colour choices of the print",
+  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenPrintScaleSheet in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: exact rational arithmetic on ISO 216 sheet sizes); clauses c1, c2, c3 all asserted; narrowed to the kernel function SheetOf, remainder in open row D8-ARCHICAD-SPLITB-5419"
+ },
+ {
+  "id": "D8-ARCHICAD-CENSUS-0645",
+  "split_id": "D8-ARCHICAD-SPLITB-5420",
+  "test": "extra::FamCensusSevenPaperSizeOrientation",
+  "program": "archicad",
+  "op": "PaperSizeMm and SheetOf",
+  "statement": "The kernel gives the sheet size of a named paper size and orientation (kernel PaperSizeMm and SheetOf): A0, A1, A2, A3 and A4 are 841 x 1189, 594 x 841, 420 x 594, 297 x 420 and 210 x 297 millimetres and letter is 215.9 x 279.4 millimetres in portrait (width by height), the name being read in any letter case with spaces, tabs and line breaks around it; landscape swaps the two sides, and the covered extent follows; a name that the table does not hold (such as A44, A or PAPER) is refused.",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 34 cases in 5 clause groups (c1 6, c2 7, c3 6, c4 12, c5 3) against the ISO 216 sheet sizes (A0 to A4) and 8.5 x 11 inch letter at 25.4 mm per inch",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-13 to 1e-7 absolute, stated per case); refusals and counts equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the six names give their portrait sizes in millimetres"
+   },
+   {
+    "id": "c2",
+    "text": "other letter case (a0, a3, Letter, letter, A2) and spaces, a tab and a newline around the name are read"
+   },
+   {
+    "id": "c3",
+    "text": "names A44, A, empty, PAPER, 'A 4' and 4A are refused"
+   },
+   {
+    "id": "c4",
+    "text": "a landscape sheet at 1:1 has the two sides swapped for each of the six sizes, and a portrait one does not"
+   },
+   {
+    "id": "c5",
+    "text": "the covered extent of a landscape sheet is swapped as well (A3 at 1:20, letter at 1:5)"
+   }
+  ],
+  "rest": "other sizes (A5 and smaller, the B series, tabloid and user-defined sizes), the size and orientation options of each output in the publisher, the rotation of the content, and the margins",
+  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenPaperSizeOrientation in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: the ISO 216 sheet sizes (A0 to A4) and 8.5 x 11 inch letter at 25.4 mm per inch); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel function PaperSizeMm and SheetOf, remainder in open row D8-ARCHICAD-SPLITB-5420"
+ }
+]
