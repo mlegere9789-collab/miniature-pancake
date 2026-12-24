@@ -1,0 +1,1015 @@
+{
+ "tool": "mutgate2 2.0",
+ "tests": [
+  "extra::FamGeoNodesMore0052",
+  "extra::FamGeoNodesMore0116",
+  "extra::FamGeoNodesMore0122",
+  "extra::FamGeoNodesMore0123",
+  "extra::FamGeoNodesMore0125",
+  "extra::FamGeoNodesMore0126",
+  "extra::FamGeoNodesMore0162",
+  "extra::FamGeoNodesMore0169",
+  "extra::FamGeoNodesMore0213",
+  "extra::FamGeoNodesMore0215",
+  "extra::FamGeoNodesMore0217",
+  "extra::FamGeoNodesMore0223",
+  "extra::FamGeoNodesMore0235",
+  "extra::FamGeoNodesMore0239",
+  "extra::FamGeoNodesMore0241",
+  "extra::FamGeoNodesMore0245",
+  "extra::FamGeoNodesMore0253",
+  "extra::FamGeoNodesMoreShd0022",
+  "extra::FamGeoNodesMoreShd0038",
+  "extra::FamGeoNodesMoreShd0041",
+  "extra::FamGeoNodesMoreShd0078",
+  "extra::FamGeoNodesMoreShd0094"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/src/geonodes_sq29.cpp:29-37,154-164"
+ ],
+ "files": [
+  "dino8-kernel/src/geonodes_sq29.cpp"
+ ],
+ "commit": "9efe382479d4005f8994c8e1c33c79135208006d",
+ "seed": "31",
+ "executed_line_count": 17,
+ "candidate_mutants": 22,
+ "baseline": {
+  "extra::FamGeoNodesMore0052": {
+   "seconds": 0.01,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGeoNodesMore0052"
+   ],
+   "ok_hash": "5e9129d74228a88d"
+  },
+  "extra::FamGeoNodesMore0116": {
+   "seconds": 0.01,
+   "checks_ok": 9,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGeoNodesMore0116"
+   ],
+   "ok_hash": "fb990bca2142b923"
+  },
+  "extra::FamGeoNodesMore0122": {
+   "seconds": 0.01,
+   "checks_ok": 9,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGeoNodesMore0122"
+   ],
+   "ok_hash": "800ef6290d605274"
+  },
+  "extra::FamGeoNodesMore0123": {
+   "seconds": 0.01,
+   "checks_ok": 16,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGeoNodesMore0123"
+   ],
+   "ok_hash": "814accd9e946d914"
+  },
+  "extra::FamGeoNodesMore0125": {
+   "seconds": 0.01,
+   "checks_ok": 27,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGeoNodesMore0125"
+   ],
+   "ok_hash": "050967f4cbadb013"
+  },
+  "extra::FamGeoNodesMore0126": {
+   "seconds": 0.01,
+   "checks_ok": 10,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGeoNodesMore0126"
+   ],
+   "ok_hash": "640b4ef699fb9a17"
+  },
+  "extra::FamGeoNodesMore0162": {
+   "seconds": 0.01,
+   "checks_ok": 24,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGeoNodesMore0162"
+   ],
+   "ok_hash": "f9dcc4f67cf504a4"
+  },
+  "extra::FamGeoNodesMore0169": {
+   "seconds": 0.01,
+   "checks_ok": 28,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGeoNodesMore0169"
+   ],
+   "ok_hash": "5c79ae2896f388ad"
+  },
+  "extra::FamGeoNodesMore0213": {
+   "seconds": 0.01,
+   "checks_ok": 11,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGeoNodesMore0213"
+   ],
+   "ok_hash": "91d2a048417f32c0"
+  },
+  "extra::FamGeoNodesMore0215": {
+   "seconds": 0.01,
+   "checks_ok": 17,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGeoNodesMore0215"
+   ],
+   "ok_hash": "bf1ae6931eb1baa6"
+  },
+  "extra::FamGeoNodesMore0217": {
+   "seconds": 0.01,
+   "checks_ok": 19,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGeoNodesMore0217"
+   ],
+   "ok_hash": "73f5aac60e24646d"
+  },
+  "extra::FamGeoNodesMore0223": {
+   "seconds": 0.01,
+   "checks_ok": 13,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGeoNodesMore0223"
+   ],
+   "ok_hash": "117755eacff81f4f"
+  },
+  "extra::FamGeoNodesMore0235": {
+   "seconds": 0.01,
+   "checks_ok": 19,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGeoNodesMore0235"
+   ],
+   "ok_hash": "0a4047ea9634cc36"
+  },
+  "extra::FamGeoNodesMore0239": {
+   "seconds": 0.01,
+   "checks_ok": 13,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGeoNodesMore0239"
+   ],
+   "ok_hash": "9e609e0e14fae384"
+  },
+  "extra::FamGeoNodesMore0241": {
+   "seconds": 0.01,
+   "checks_ok": 15,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGeoNodesMore0241"
+   ],
+   "ok_hash": "32053d1b02b3d7b3"
+  },
+  "extra::FamGeoNodesMore0245": {
+   "seconds": 0.01,
+   "checks_ok": 13,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGeoNodesMore0245"
+   ],
+   "ok_hash": "5bcf008288e0425a"
+  },
+  "extra::FamGeoNodesMore0253": {
+   "seconds": 0.01,
+   "checks_ok": 16,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGeoNodesMore0253"
+   ],
+   "ok_hash": "07e24ef4efce67e6"
+  },
+  "extra::FamGeoNodesMoreShd0022": {
+   "seconds": 0.01,
+   "checks_ok": 20,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGeoNodesMoreShd0022"
+   ],
+   "ok_hash": "3436399fe4f6de0b"
+  },
+  "extra::FamGeoNodesMoreShd0038": {
+   "seconds": 0.01,
+   "checks_ok": 40,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGeoNodesMoreShd0038"
+   ],
+   "ok_hash": "9cfc85b4af69f12f"
+  },
+  "extra::FamGeoNodesMoreShd0041": {
+   "seconds": 0.01,
+   "checks_ok": 29,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGeoNodesMoreShd0041"
+   ],
+   "ok_hash": "9122e7015245704c"
+  },
+  "extra::FamGeoNodesMoreShd0078": {
+   "seconds": 0.01,
+   "checks_ok": 18,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGeoNodesMoreShd0078"
+   ],
+   "ok_hash": "0a0e5c403bfd69fa"
+  },
+  "extra::FamGeoNodesMoreShd0094": {
+   "seconds": 0.01,
+   "checks_ok": 37,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGeoNodesMoreShd0094"
+   ],
+   "ok_hash": "0757f8c51d0069b9"
+  }
+ },
+ "mutants_tried": 22,
+ "killed": 22,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 32,
+   "function": "dino8::kernel::geonodes::(anonymous namespace)::CheckMesh(dino8::kernel::geonodes::Mesh const&)",
+   "original": "    if (f.size() < 3) throw std::invalid_argument(\"a face needs at least 3 corners\");",
+   "mutated": "    if (f.size() <= 3) throw std::invalid_argument(\"a face needs at least 3 corners\");",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [a pentagon, a triangle and a quad: nothing selected] matches the oracle: threw a face needs at least 3 corners",
+   "killed_by": "extra::FamGeoNodesMore0052"
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 32,
+   "function": "dino8::kernel::geonodes::(anonymous namespace)::CheckMesh(dino8::kernel::geonodes::Mesh const&)",
+   "original": "    if (f.size() < 3) throw std::invalid_argument(\"a face needs at least 3 corners\");",
+   "mutated": "    if (!(f.size() < 3)) throw std::invalid_argument(\"a face needs at least 3 corners\");",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw a face needs at least 3 corners",
+   "killed_by": "extra::FamGeoNodesMore0052"
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 32,
+   "function": "dino8::kernel::geonodes::(anonymous namespace)::CheckMesh(dino8::kernel::geonodes::Mesh const&)",
+   "original": "    if (f.size() < 3) throw std::invalid_argument(\"a face needs at least 3 corners\");",
+   "mutated": "    if (f.size() < 2) throw std::invalid_argument(\"a face needs at least 3 corners\");",
+   "operator": "literal-int",
+   "desc": "3 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0169 [an invalid mesh is refused: a face with two corners] invalid input refused",
+   "killed_by": "extra::FamGeoNodesMore0169"
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 32,
+   "function": "dino8::kernel::geonodes::(anonymous namespace)::CheckMesh(dino8::kernel::geonodes::Mesh const&)",
+   "original": "    if (f.size() < 3) throw std::invalid_argument(\"a face needs at least 3 corners\");",
+   "mutated": "    if (f.size() < 4) throw std::invalid_argument(\"a face needs at least 3 corners\");",
+   "operator": "literal-int",
+   "desc": "3 -> 4",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [a pentagon, a triangle and a quad: nothing selected] matches the oracle: threw a face needs at least 3 corners",
+   "killed_by": "extra::FamGeoNodesMore0052"
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 32,
+   "function": "dino8::kernel::geonodes::(anonymous namespace)::CheckMesh(dino8::kernel::geonodes::Mesh const&)",
+   "original": "    if (f.size() < 3) throw std::invalid_argument(\"a face needs at least 3 corners\");",
+   "mutated": "    if (f.size() > 3) throw std::invalid_argument(\"a face needs at least 3 corners\");",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw a face needs at least 3 corners",
+   "killed_by": "extra::FamGeoNodesMore0052"
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 34,
+   "function": "dino8::kernel::geonodes::(anonymous namespace)::CheckMesh(dino8::kernel::geonodes::Mesh const&)",
+   "original": "      if (i < 0 || i >= nv) throw std::invalid_argument(\"face corner index out of range\");",
+   "mutated": "      if (i < 0 && i >= nv) throw std::invalid_argument(\"face corner index out of range\");",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [an invalid mesh is refused: a corner index past the vertices] invalid input refused",
+   "killed_by": "extra::FamGeoNodesMore0052"
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 34,
+   "function": "dino8::kernel::geonodes::(anonymous namespace)::CheckMesh(dino8::kernel::geonodes::Mesh const&)",
+   "original": "      if (i < 0 || i >= nv) throw std::invalid_argument(\"face corner index out of range\");",
+   "mutated": "      if (i < 0 || i <= nv) throw std::invalid_argument(\"face corner index out of range\");",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw face corner index out of range",
+   "killed_by": "extra::FamGeoNodesMore0052"
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 34,
+   "function": "dino8::kernel::geonodes::(anonymous namespace)::CheckMesh(dino8::kernel::geonodes::Mesh const&)",
+   "original": "      if (i < 0 || i >= nv) throw std::invalid_argument(\"face corner index out of range\");",
+   "mutated": "      if (!(i < 0 || i >= nv)) throw std::invalid_argument(\"face corner index out of range\");",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw face corner index out of range",
+   "killed_by": "extra::FamGeoNodesMore0052"
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 34,
+   "function": "dino8::kernel::geonodes::(anonymous namespace)::CheckMesh(dino8::kernel::geonodes::Mesh const&)",
+   "original": "      if (i < 0 || i >= nv) throw std::invalid_argument(\"face corner index out of range\");",
+   "mutated": "      if (i < 1 || i >= nv) throw std::invalid_argument(\"face corner index out of range\");",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw face corner index out of range",
+   "killed_by": "extra::FamGeoNodesMore0052"
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 34,
+   "function": "dino8::kernel::geonodes::(anonymous namespace)::CheckMesh(dino8::kernel::geonodes::Mesh const&)",
+   "original": "      if (i < 0 || i >= nv) throw std::invalid_argument(\"face corner index out of range\");",
+   "mutated": "      if (i <= 0 || i >= nv) throw std::invalid_argument(\"face corner index out of range\");",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw face corner index out of range",
+   "killed_by": "extra::FamGeoNodesMore0052"
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 34,
+   "function": "dino8::kernel::geonodes::(anonymous namespace)::CheckMesh(dino8::kernel::geonodes::Mesh const&)",
+   "original": "      if (i < 0 || i >= nv) throw std::invalid_argument(\"face corner index out of range\");",
+   "mutated": "      if (i > 0 || i >= nv) throw std::invalid_argument(\"face corner index out of range\");",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw face corner index out of range",
+   "killed_by": "extra::FamGeoNodesMore0052"
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 34,
+   "function": "dino8::kernel::geonodes::(anonymous namespace)::CheckMesh(dino8::kernel::geonodes::Mesh const&)",
+   "original": "      if (i < 0 || i >= nv) throw std::invalid_argument(\"face corner index out of range\");",
+   "mutated": "      if (i < 0 || i > nv) throw std::invalid_argument(\"face corner index out of range\");",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [an invalid mesh is refused: a corner index past the vertices] invalid input refused",
+   "killed_by": "extra::FamGeoNodesMore0052"
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 155,
+   "function": "dino8::kernel::geonodes::MeshEdges(dino8::kernel::geonodes::Mesh const&)",
+   "original": "  CheckMesh(m);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [an invalid mesh is refused: a corner index past the vertices] invalid input refused",
+   "killed_by": "extra::FamGeoNodesMore0052"
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 159,
+   "function": "dino8::kernel::geonodes::MeshEdges(dino8::kernel::geonodes::Mesh const&)",
+   "original": "    for (std::size_t k = 0; k < f.size(); ++k) {",
+   "mutated": "    for (std::size_t k = 0; k <= f.size(); ++k) {",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw one selection flag per edge",
+   "killed_by": "extra::FamGeoNodesMore0052"
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 159,
+   "function": "dino8::kernel::geonodes::MeshEdges(dino8::kernel::geonodes::Mesh const&)",
+   "original": "    for (std::size_t k = 0; k < f.size(); ++k) {",
+   "mutated": "    for (std::size_t k = 1; k < f.size(); ++k) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw one selection flag per edge",
+   "killed_by": "extra::FamGeoNodesMore0052"
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 159,
+   "function": "dino8::kernel::geonodes::MeshEdges(dino8::kernel::geonodes::Mesh const&)",
+   "original": "    for (std::size_t k = 0; k < f.size(); ++k) {",
+   "mutated": "    for (std::size_t k = 0; k > f.size(); ++k) {",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw one selection flag per edge",
+   "killed_by": "extra::FamGeoNodesMore0052"
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 160,
+   "function": "dino8::kernel::geonodes::MeshEdges(dino8::kernel::geonodes::Mesh const&)",
+   "original": "      const int a = f[k], b = f[(k + 1) % f.size()];",
+   "mutated": "      const int a = f[k], b = f[(k + -1) % f.size()];",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, the edges on the line x = 1 selected: a left column and the rest] matches the oracle: number 1 is 0, want 1, tolerance 0",
+   "killed_by": "extra::FamGeoNodesMore0052"
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 160,
+   "function": "dino8::kernel::geonodes::MeshEdges(dino8::kernel::geonodes::Mesh const&)",
+   "original": "      const int a = f[k], b = f[(k + 1) % f.size()];",
+   "mutated": "      const int a = f[k], b = f[(k + 2) % f.size()];",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw one selection flag per edge",
+   "killed_by": "extra::FamGeoNodesMore0052"
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 160,
+   "function": "dino8::kernel::geonodes::MeshEdges(dino8::kernel::geonodes::Mesh const&)",
+   "original": "      const int a = f[k], b = f[(k + 1) % f.size()];",
+   "mutated": "      const int a = f[k], b = f[(k - 1) % f.size()];",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, the edges on the line x = 1 selected: a left column and the rest] matches the oracle: number 1 is 0, want 1, tolerance 0",
+   "killed_by": "extra::FamGeoNodesMore0052"
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 160,
+   "function": "dino8::kernel::geonodes::MeshEdges(dino8::kernel::geonodes::Mesh const&)",
+   "original": "      const int a = f[k], b = f[(k + 1) % f.size()];",
+   "mutated": "      const int a = f[k], b = f[(k + 0) % f.size()];",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw one selection flag per edge",
+   "killed_by": "extra::FamGeoNodesMore0052"
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 161,
+   "function": "dino8::kernel::geonodes::MeshEdges(dino8::kernel::geonodes::Mesh const&)",
+   "original": "      if (seen.insert(Key(a, b)).second) out.push_back({a, b});",
+   "mutated": "      if (!(seen.insert(Key(a, b)).second)) out.push_back({a, b});",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw one selection flag per edge",
+   "killed_by": "extra::FamGeoNodesMore0052"
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 163,
+   "function": "dino8::kernel::geonodes::MeshEdges(dino8::kernel::geonodes::Mesh const&)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw one selection flag per edge",
+   "killed_by": "extra::FamGeoNodesMore0052"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/geonodes_sq29.cpp :: dino8::kernel::geonodes::(anonymous namespace)::CheckMesh(dino8::kernel::geonodes::Mesh const&)": {
+   "killed": 12,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/geonodes_sq29.cpp :: dino8::kernel::geonodes::MeshEdges(dino8::kernel::geonodes::Mesh const&)": {
+   "killed": 10,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 5.3,
+  "per_mutant_wall": 0.24,
+  "per_mutant_worker_mean": 0.02,
+  "build_mean": null,
+  "test_mean": 0.02,
+  "baseline_tests": 0.2,
+  "jobs": 2,
+  "schemata_build_total": 4.2,
+  "end_to_end": 10.9
+ },
+ "jobs": 2,
+ "max": 3000,
+ "paths": {
+  "schemata": 22,
+  "fallback_rebuild": 0,
+  "syntax_check_compile_failed": 0,
+  "fallback_compile_failed": 0,
+  "fallback_reasons": {}
+ },
+ "schemata": {
+  "enabled": true,
+  "generations": 1,
+  "builds": 1,
+  "planned_in_pool": 22,
+  "rejected_in_pool": 0
+ },
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 32,
+   "function": "dino8::kernel::geonodes::(anonymous namespace)::CheckMesh(dino8::kernel::geonodes::Mesh const&)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "    if (f.size() < 3) throw std::invalid_argument(\"a face needs at least 3 corners\");",
+   "mutated": "    if (f.size() <= 3) throw std::invalid_argument(\"a face needs at least 3 corners\");",
+   "mutant_id": 2,
+   "path": "schemata",
+   "killed_by": "extra::FamGeoNodesMore0052",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [a pentagon, a triangle and a quad: nothing selected] matches the oracle: threw a face needs at least 3 corners",
+   "test_seconds": 0.01,
+   "seconds": 0.01,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 32,
+   "function": "dino8::kernel::geonodes::(anonymous namespace)::CheckMesh(dino8::kernel::geonodes::Mesh const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (f.size() < 3) throw std::invalid_argument(\"a face needs at least 3 corners\");",
+   "mutated": "    if (!(f.size() < 3)) throw std::invalid_argument(\"a face needs at least 3 corners\");",
+   "mutant_id": 9,
+   "path": "schemata",
+   "killed_by": "extra::FamGeoNodesMore0052",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw a face needs at least 3 corners",
+   "test_seconds": 0.01,
+   "seconds": 0.01,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 32,
+   "function": "dino8::kernel::geonodes::(anonymous namespace)::CheckMesh(dino8::kernel::geonodes::Mesh const&)",
+   "operator": "literal-int",
+   "desc": "3 -> 2",
+   "original": "    if (f.size() < 3) throw std::invalid_argument(\"a face needs at least 3 corners\");",
+   "mutated": "    if (f.size() < 2) throw std::invalid_argument(\"a face needs at least 3 corners\");",
+   "mutant_id": 13,
+   "path": "schemata",
+   "killed_by": "extra::FamGeoNodesMore0169",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0169 [an invalid mesh is refused: a face with two corners] invalid input refused",
+   "test_seconds": 0.11,
+   "seconds": 0.11,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 32,
+   "function": "dino8::kernel::geonodes::(anonymous namespace)::CheckMesh(dino8::kernel::geonodes::Mesh const&)",
+   "operator": "literal-int",
+   "desc": "3 -> 4",
+   "original": "    if (f.size() < 3) throw std::invalid_argument(\"a face needs at least 3 corners\");",
+   "mutated": "    if (f.size() < 4) throw std::invalid_argument(\"a face needs at least 3 corners\");",
+   "mutant_id": 17,
+   "path": "schemata",
+   "killed_by": "extra::FamGeoNodesMore0052",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [a pentagon, a triangle and a quad: nothing selected] matches the oracle: threw a face needs at least 3 corners",
+   "test_seconds": 0.01,
+   "seconds": 0.01,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 32,
+   "function": "dino8::kernel::geonodes::(anonymous namespace)::CheckMesh(dino8::kernel::geonodes::Mesh const&)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "    if (f.size() < 3) throw std::invalid_argument(\"a face needs at least 3 corners\");",
+   "mutated": "    if (f.size() > 3) throw std::invalid_argument(\"a face needs at least 3 corners\");",
+   "mutant_id": 19,
+   "path": "schemata",
+   "killed_by": "extra::FamGeoNodesMore0052",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw a face needs at least 3 corners",
+   "test_seconds": 0.01,
+   "seconds": 0.01,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 34,
+   "function": "dino8::kernel::geonodes::(anonymous namespace)::CheckMesh(dino8::kernel::geonodes::Mesh const&)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "      if (i < 0 || i >= nv) throw std::invalid_argument(\"face corner index out of range\");",
+   "mutated": "      if (i < 0 && i >= nv) throw std::invalid_argument(\"face corner index out of range\");",
+   "mutant_id": 4,
+   "path": "schemata",
+   "killed_by": "extra::FamGeoNodesMore0052",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [an invalid mesh is refused: a corner index past the vertices] invalid input refused",
+   "test_seconds": 0.01,
+   "seconds": 0.01,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 34,
+   "function": "dino8::kernel::geonodes::(anonymous namespace)::CheckMesh(dino8::kernel::geonodes::Mesh const&)",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "original": "      if (i < 0 || i >= nv) throw std::invalid_argument(\"face corner index out of range\");",
+   "mutated": "      if (i < 0 || i <= nv) throw std::invalid_argument(\"face corner index out of range\");",
+   "mutant_id": 11,
+   "path": "schemata",
+   "killed_by": "extra::FamGeoNodesMore0052",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw face corner index out of range",
+   "test_seconds": 0.01,
+   "seconds": 0.01,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 34,
+   "function": "dino8::kernel::geonodes::(anonymous namespace)::CheckMesh(dino8::kernel::geonodes::Mesh const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (i < 0 || i >= nv) throw std::invalid_argument(\"face corner index out of range\");",
+   "mutated": "      if (!(i < 0 || i >= nv)) throw std::invalid_argument(\"face corner index out of range\");",
+   "mutant_id": 15,
+   "path": "schemata",
+   "killed_by": "extra::FamGeoNodesMore0052",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw face corner index out of range",
+   "test_seconds": 0.01,
+   "seconds": 0.01,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 34,
+   "function": "dino8::kernel::geonodes::(anonymous namespace)::CheckMesh(dino8::kernel::geonodes::Mesh const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (i < 0 || i >= nv) throw std::invalid_argument(\"face corner index out of range\");",
+   "mutated": "      if (i < 1 || i >= nv) throw std::invalid_argument(\"face corner index out of range\");",
+   "mutant_id": 18,
+   "path": "schemata",
+   "killed_by": "extra::FamGeoNodesMore0052",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw face corner index out of range",
+   "test_seconds": 0.01,
+   "seconds": 0.01,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 34,
+   "function": "dino8::kernel::geonodes::(anonymous namespace)::CheckMesh(dino8::kernel::geonodes::Mesh const&)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "      if (i < 0 || i >= nv) throw std::invalid_argument(\"face corner index out of range\");",
+   "mutated": "      if (i <= 0 || i >= nv) throw std::invalid_argument(\"face corner index out of range\");",
+   "mutant_id": 20,
+   "path": "schemata",
+   "killed_by": "extra::FamGeoNodesMore0052",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw face corner index out of range",
+   "test_seconds": 0.01,
+   "seconds": 0.01,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 34,
+   "function": "dino8::kernel::geonodes::(anonymous namespace)::CheckMesh(dino8::kernel::geonodes::Mesh const&)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "      if (i < 0 || i >= nv) throw std::invalid_argument(\"face corner index out of range\");",
+   "mutated": "      if (i > 0 || i >= nv) throw std::invalid_argument(\"face corner index out of range\");",
+   "mutant_id": 21,
+   "path": "schemata",
+   "killed_by": "extra::FamGeoNodesMore0052",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw face corner index out of range",
+   "test_seconds": 0.01,
+   "seconds": 0.01,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 34,
+   "function": "dino8::kernel::geonodes::(anonymous namespace)::CheckMesh(dino8::kernel::geonodes::Mesh const&)",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "original": "      if (i < 0 || i >= nv) throw std::invalid_argument(\"face corner index out of range\");",
+   "mutated": "      if (i < 0 || i > nv) throw std::invalid_argument(\"face corner index out of range\");",
+   "mutant_id": 22,
+   "path": "schemata",
+   "killed_by": "extra::FamGeoNodesMore0052",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [an invalid mesh is refused: a corner index past the vertices] invalid input refused",
+   "test_seconds": 0.01,
+   "seconds": 0.01,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 155,
+   "function": "dino8::kernel::geonodes::MeshEdges(dino8::kernel::geonodes::Mesh const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  CheckMesh(m);",
+   "mutated": "  ;",
+   "mutant_id": 7,
+   "path": "schemata",
+   "killed_by": "extra::FamGeoNodesMore0052",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [an invalid mesh is refused: a corner index past the vertices] invalid input refused",
+   "test_seconds": 0.01,
+   "seconds": 0.01,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 159,
+   "function": "dino8::kernel::geonodes::MeshEdges(dino8::kernel::geonodes::Mesh const&)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "    for (std::size_t k = 0; k < f.size(); ++k) {",
+   "mutated": "    for (std::size_t k = 0; k <= f.size(); ++k) {",
+   "mutant_id": 6,
+   "path": "schemata",
+   "killed_by": "extra::FamGeoNodesMore0052",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw one selection flag per edge",
+   "test_seconds": 0.01,
+   "seconds": 0.01,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 159,
+   "function": "dino8::kernel::geonodes::MeshEdges(dino8::kernel::geonodes::Mesh const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    for (std::size_t k = 0; k < f.size(); ++k) {",
+   "mutated": "    for (std::size_t k = 1; k < f.size(); ++k) {",
+   "mutant_id": 10,
+   "path": "schemata",
+   "killed_by": "extra::FamGeoNodesMore0052",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw one selection flag per edge",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 159,
+   "function": "dino8::kernel::geonodes::MeshEdges(dino8::kernel::geonodes::Mesh const&)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "    for (std::size_t k = 0; k < f.size(); ++k) {",
+   "mutated": "    for (std::size_t k = 0; k > f.size(); ++k) {",
+   "mutant_id": 14,
+   "path": "schemata",
+   "killed_by": "extra::FamGeoNodesMore0052",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw one selection flag per edge",
+   "test_seconds": 0.01,
+   "seconds": 0.01,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 160,
+   "function": "dino8::kernel::geonodes::MeshEdges(dino8::kernel::geonodes::Mesh const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      const int a = f[k], b = f[(k + 1) % f.size()];",
+   "mutated": "      const int a = f[k], b = f[(k + -1) % f.size()];",
+   "mutant_id": 5,
+   "path": "schemata",
+   "killed_by": "extra::FamGeoNodesMore0052",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, the edges on the line x = 1 selected: a left column and the rest] matches the oracle: number 1 is 0, want 1, tolerance 0",
+   "test_seconds": 0.01,
+   "seconds": 0.01,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 160,
+   "function": "dino8::kernel::geonodes::MeshEdges(dino8::kernel::geonodes::Mesh const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      const int a = f[k], b = f[(k + 1) % f.size()];",
+   "mutated": "      const int a = f[k], b = f[(k + 2) % f.size()];",
+   "mutant_id": 8,
+   "path": "schemata",
+   "killed_by": "extra::FamGeoNodesMore0052",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw one selection flag per edge",
+   "test_seconds": 0.01,
+   "seconds": 0.01,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 160,
+   "function": "dino8::kernel::geonodes::MeshEdges(dino8::kernel::geonodes::Mesh const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "      const int a = f[k], b = f[(k + 1) % f.size()];",
+   "mutated": "      const int a = f[k], b = f[(k - 1) % f.size()];",
+   "mutant_id": 12,
+   "path": "schemata",
+   "killed_by": "extra::FamGeoNodesMore0052",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, the edges on the line x = 1 selected: a left column and the rest] matches the oracle: number 1 is 0, want 1, tolerance 0",
+   "test_seconds": 0.01,
+   "seconds": 0.01,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 160,
+   "function": "dino8::kernel::geonodes::MeshEdges(dino8::kernel::geonodes::Mesh const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      const int a = f[k], b = f[(k + 1) % f.size()];",
+   "mutated": "      const int a = f[k], b = f[(k + 0) % f.size()];",
+   "mutant_id": 16,
+   "path": "schemata",
+   "killed_by": "extra::FamGeoNodesMore0052",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw one selection flag per edge",
+   "test_seconds": 0.01,
+   "seconds": 0.01,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 161,
+   "function": "dino8::kernel::geonodes::MeshEdges(dino8::kernel::geonodes::Mesh const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (seen.insert(Key(a, b)).second) out.push_back({a, b});",
+   "mutated": "      if (!(seen.insert(Key(a, b)).second)) out.push_back({a, b});",
+   "mutant_id": 3,
+   "path": "schemata",
+   "killed_by": "extra::FamGeoNodesMore0052",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw one selection flag per edge",
+   "test_seconds": 0.01,
+   "seconds": 0.01,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/src/geonodes_sq29.cpp",
+   "line": 163,
+   "function": "dino8::kernel::geonodes::MeshEdges(dino8::kernel::geonodes::Mesh const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "mutant_id": 1,
+   "path": "schemata",
+   "killed_by": "extra::FamGeoNodesMore0052",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-BLENDER-GEONODE-0052 [grid 3x2, nothing selected: one group] matches the oracle: threw one selection flag per edge",
+   "test_seconds": 0.01,
+   "seconds": 0.01,
+   "confirmed_alone": true
+  }
+ ]
+}

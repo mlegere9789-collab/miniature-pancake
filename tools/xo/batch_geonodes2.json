@@ -19,7 +19,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family.json"
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_1.json",
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_2.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -60,7 +61,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family.json"
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_1.json",
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_2.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -101,7 +103,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family.json"
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_1.json",
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_2.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -142,7 +145,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family.json"
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_1.json",
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_2.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -183,7 +187,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family.json"
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_1.json",
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_2.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -224,7 +229,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family.json"
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_1.json",
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_2.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -265,7 +271,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family.json"
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_1.json",
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_2.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -306,7 +313,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family.json"
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_1.json",
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_2.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -347,7 +355,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family.json"
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_1.json",
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_2.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -388,7 +397,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family.json"
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_1.json",
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_2.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -429,7 +439,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family.json"
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_1.json",
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_2.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -470,7 +481,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family.json"
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_1.json",
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_2.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -511,7 +523,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family.json"
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_1.json",
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_2.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -552,7 +565,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family.json"
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_1.json",
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_2.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -593,7 +607,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family.json"
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_1.json",
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_2.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -634,7 +649,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family.json"
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_1.json",
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_2.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -675,7 +691,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family.json"
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_1.json",
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_2.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -716,7 +733,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family.json"
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_1.json",
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_2.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -757,7 +775,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family.json"
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_1.json",
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_2.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -798,7 +817,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family.json"
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_1.json",
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_2.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -839,7 +859,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family.json"
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_1.json",
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_2.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
@@ -880,7 +901,8 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family.json"
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_1.json",
+    "parity/qc/w0_p2_geonodes2_gate/geonodes2_family_2.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,

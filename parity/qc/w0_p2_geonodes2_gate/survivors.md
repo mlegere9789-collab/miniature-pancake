@@ -29,3 +29,8 @@ division by a positive number that cannot change a sign; the reflectance uses th
 walk. Cases added to the table: translations in every rotation and scale case (so an axis length taken from a wrong matrix entry changes a result), a cosine of y of exactly 1e-9
 with a matrix whose two branches give different angles, a general UV triangle with no zero coordinate difference, a barycentric weight of exactly -1e-12, end control points
 beside infinite neighbours (an interpolation there gives not-a-number), points closer than one unit to a camera, and a face-group case on triangles (the side walk).
+
+## Relied-on code of another file
+
+The face-group rows and the triangle-mesh rows refuse an invalid mesh through geonodes::MeshEdges and its mesh check in dino8-kernel/src/geonodes_sq29.cpp (lines 29-37 and 154-164), and the
+face-group rows number their edges with MeshEdges. A second gate ran every mutant of those lines with the 22 tests of this batch as the filter (seed 31, commit 9efe3824): 22 candidates, 22 killed, 0 survived.
