@@ -89,7 +89,7 @@ inline void CheckRotateSet(const char* row, const char* clause, const std::vecto
   for (const Case& c : cases) {
     std::vector<bm::Pt> pts;
     for (std::size_t i = 4; i + 1 < c.in.size(); i += 2) pts.push_back(P(c.in, i));
-    std::vector<bm::Pt> out;
+    std::vector<bm::Pt> out{bm::Pt{9.0, 9.0}};  // a refusal must empty it
     const bool ok = bm::RotateSet(pts, P(c.in, 0), c.in[2], c.in[3] != 0.0, out);
     std::vector<double> flat;
     Flat(out, flat);
@@ -100,7 +100,7 @@ inline void CheckRotateSet(const char* row, const char* clause, const std::vecto
 // in = {fromx, fromy, tox, toy, count, anchor (0 second item, 1 last item)}
 inline void CheckLinearArray(const char* row, const char* clause, const std::vector<Case>& cases) {
   for (const Case& c : cases) {
-    std::vector<bm::Pt> out;
+    std::vector<bm::Pt> out{bm::Pt{9.0, 9.0}};  // a refusal must empty it
     const bool ok = bm::LinearArray(P(c.in, 0), P(c.in, 2), static_cast<int>(c.in[4]), c.in[5] != 0.0 ? bm::ArrayAnchor::LastItem : bm::ArrayAnchor::SecondItem, out);
     std::vector<double> flat;
     Flat(out, flat);
@@ -111,7 +111,7 @@ inline void CheckLinearArray(const char* row, const char* clause, const std::vec
 // same input, want = {number of items}
 inline void CheckLinearCount(const char* row, const char* clause, const std::vector<Case>& cases) {
   for (const Case& c : cases) {
-    std::vector<bm::Pt> out;
+    std::vector<bm::Pt> out{bm::Pt{9.0, 9.0}};  // a refusal must empty it
     const bool ok = bm::LinearArray(P(c.in, 0), P(c.in, 2), static_cast<int>(c.in[4]), c.in[5] != 0.0 ? bm::ArrayAnchor::LastItem : bm::ArrayAnchor::SecondItem, out);
     CompareVector(row, clause, c, ok, {static_cast<double>(out.size())});
   }
@@ -120,7 +120,7 @@ inline void CheckLinearCount(const char* row, const char* clause, const std::vec
 // in = {px, py, cx, cy, count, total_deg}
 inline void CheckRadialArray(const char* row, const char* clause, const std::vector<Case>& cases) {
   for (const Case& c : cases) {
-    std::vector<bm::Pt> out;
+    std::vector<bm::Pt> out{bm::Pt{9.0, 9.0}};  // a refusal must empty it
     const bool ok = bm::RadialArray(P(c.in, 0), P(c.in, 2), static_cast<int>(c.in[4]), c.in[5], out);
     std::vector<double> flat;
     Flat(out, flat);
@@ -131,7 +131,7 @@ inline void CheckRadialArray(const char* row, const char* clause, const std::vec
 // same input, want = {number of items}
 inline void CheckRadialCount(const char* row, const char* clause, const std::vector<Case>& cases) {
   for (const Case& c : cases) {
-    std::vector<bm::Pt> out;
+    std::vector<bm::Pt> out{bm::Pt{9.0, 9.0}};  // a refusal must empty it
     const bool ok = bm::RadialArray(P(c.in, 0), P(c.in, 2), static_cast<int>(c.in[4]), c.in[5], out);
     CompareVector(row, clause, c, ok, {static_cast<double>(out.size())});
   }
@@ -142,7 +142,7 @@ inline void CheckScale(const char* row, const char* clause, const std::vector<Ca
   for (const Case& c : cases) {
     std::vector<bm::Pt> pts;
     for (std::size_t i = 3; i + 1 < c.in.size(); i += 2) pts.push_back(P(c.in, i));
-    std::vector<bm::Pt> out;
+    std::vector<bm::Pt> out{bm::Pt{9.0, 9.0}};  // a refusal must empty it
     const bool ok = bm::ScalePoints(pts, P(c.in, 0), c.in[2], out);
     std::vector<double> flat;
     Flat(out, flat);
@@ -153,7 +153,7 @@ inline void CheckScale(const char* row, const char* clause, const std::vector<Ca
 // in = {ax, ay, bx, by, dist, side, copy}; want = the segments (4 numbers each)
 inline void CheckOffset(const char* row, const char* clause, const std::vector<Case>& cases) {
   for (const Case& c : cases) {
-    std::vector<bm::Seg> out;
+    std::vector<bm::Seg> out{bm::Seg{bm::Pt{9.0, 9.0}, bm::Pt{9.0, 9.0}}};  // a refusal must empty it
     const bool ok = bm::OffsetSegments(P(c.in, 0), P(c.in, 2), c.in[4], static_cast<int>(c.in[5]), c.in[6] != 0.0, out);
     std::vector<double> flat;
     for (const bm::Seg& s : out) {
@@ -187,7 +187,7 @@ inline void CheckArcChord(const char* row, const char* clause, const std::vector
 // in = {cx, cy, r, n, rot_deg}; want = the corners
 inline void CheckPolygon(const char* row, const char* clause, const std::vector<Case>& cases, bool around) {
   for (const Case& c : cases) {
-    std::vector<bm::Pt> out;
+    std::vector<bm::Pt> out{bm::Pt{9.0, 9.0}};  // a refusal must empty it
     const bool ok = around ? bm::PolygonCircumscribed(P(c.in, 0), c.in[2], static_cast<int>(c.in[3]), c.in[4], out)
                            : bm::PolygonInscribed(P(c.in, 0), c.in[2], static_cast<int>(c.in[3]), c.in[4], out);
     std::vector<double> flat;
@@ -199,7 +199,7 @@ inline void CheckPolygon(const char* row, const char* clause, const std::vector<
 // same input, want = {number of corners, x and y of the first corner, x and y of the last corner}
 inline void CheckPolygonCount(const char* row, const char* clause, const std::vector<Case>& cases, bool around) {
   for (const Case& c : cases) {
-    std::vector<bm::Pt> out;
+    std::vector<bm::Pt> out{bm::Pt{9.0, 9.0}};  // a refusal must empty it
     const bool ok = around ? bm::PolygonCircumscribed(P(c.in, 0), c.in[2], static_cast<int>(c.in[3]), c.in[4], out)
                            : bm::PolygonInscribed(P(c.in, 0), c.in[2], static_cast<int>(c.in[3]), c.in[4], out);
     std::vector<double> got;
@@ -251,6 +251,7 @@ inline void CheckGrid(const char* row, const char* clause, const std::vector<Cas
       for (double w : g.panels) got.push_back(w);
     }
     CompareVector(row, clause, c, g.ok, got);
+    if (!g.ok) d8test::Check(!g.error.empty(), famh::Where(row, c.label, Key(clause, "carries an error message").c_str()).c_str());
   }
 }
 
@@ -261,6 +262,7 @@ inline void CheckGridCount(const char* row, const char* clause, const std::vecto
     std::vector<double> got;
     if (g.ok) got = {static_cast<double>(g.lines.size()), static_cast<double>(g.panels.size())};
     CompareVector(row, clause, c, g.ok, got);
+    if (!g.ok) d8test::Check(!g.error.empty(), famh::Where(row, c.label, Key(clause, "carries an error message").c_str()).c_str());
   }
 }
 

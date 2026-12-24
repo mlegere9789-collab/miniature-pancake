@@ -165,8 +165,7 @@ inline bool ArcFromEndsAndRadius(Pt s, Pt e, double r, int bulge, ArcFromChord& 
   const double mx = (s.x + e.x) / 2.0, my = (s.y + e.y) / 2.0;
   out.centre = Pt{mx - bulge * h * lx, my - bulge * h * ly};
   out.middle = Pt{mx + bulge * (r - h) * lx, my + bulge * (r - h) * ly};
-  const double ratio = half / r;
-  out.sweep_deg = 2.0 * std::asin(ratio > 1.0 ? 1.0 : ratio) * 180.0 / 3.14159265358979323846;
+  out.sweep_deg = 2.0 * std::asin(half / r) * 180.0 / 3.14159265358979323846;  // half <= r here (2 r >= chord), so the quotient is at most 1
   out.length = r * out.sweep_deg * 3.14159265358979323846 / 180.0;
   return true;
 }

@@ -37,8 +37,7 @@ def num(x):
         return "std::numeric_limits<double>::infinity()"
     if x == -INF:
         return "-std::numeric_limits<double>::infinity()"
-    s = repr(float(x))
-    return "0.0" if s == "-0.0" else s
+    return repr(float(x))
 
 
 def fr(x):
@@ -470,7 +469,9 @@ for n, anc in ((10000, 0.0), (10000, 1.0), (2, 0.0), (2, 1.0)):
 for n, anc in ((10001, 0.0), (10001, 1.0), (1, 0.0), (1, 1.0), (0, 0.0), (-3, 0.0)):
     c2.append(case("count %d is refused, anchor %s" % (n, "last" if anc else "second"), (0.0, 0.0, 1.0, 0.0, float(n), anc), None))
 c3 += [case("second item on the original is refused", (2.0, 2.0, 2.0, 2.0, 3.0, 0.0), None), case("not-a-number target is refused", (0.0, 0.0, NAN, 1.0, 3.0, 0.0), None),
-       case("infinite start is refused", (INF, 0.0, 1.0, 1.0, 3.0, 0.0), None), case("infinite target is refused", (0.0, 0.0, 1.0, INF, 3.0, 0.0), None),
+       case("infinite start x is refused", (INF, 0.0, 1.0, 1.0, 3.0, 0.0), None), case("infinite target y is refused", (0.0, 0.0, 1.0, INF, 3.0, 0.0), None),
+       case("infinite start y is refused", (0.0, INF, 1.0, 1.0, 3.0, 0.0), None), case("infinite target x is refused", (0.0, 0.0, INF, 1.0, 3.0, 0.0), None),
+       case("minus infinite target x is refused", (0.0, 0.0, -INF, 1.0, 3.0, 1.0), None),
        case("not-a-number start is refused", (0.0, NAN, 1.0, 1.0, 3.0, 0.0), None)]
 add_row("D8-REVIT-CENSUS-0885", "ArrayNumber", "LinearArray item count",
         "Array with a number of items (kernel LinearArray): the count includes the original, so 2, 3, 5 and 7 items put the original first and then equal steps; counts from 2 to 10000 are accepted and 0, 1, negative counts and counts above 10000 are refused, whichever item the target position names; a coincident or non-finite start or target is refused.",
@@ -514,6 +515,9 @@ c1.append(case("5 items over -60 degrees", (0.0, 3.0, 0.0, 0.0, 5.0, -60.0), fla
 c2.append(case("6 items over a full 360 turn", (2.0, 0.0, 0.0, 0.0, 6.0, 360.0), flat(radial_array((2.0, 0.0), (0.0, 0.0), 6, 360.0))))
 c2.append(case("4 items over minus 360 turn clockwise", (1.0, 1.0, 0.0, 0.0, 4.0, -360.0), flat(radial_array((1.0, 1.0), (0.0, 0.0), 4, -360.0))))
 c2.append(case("4 items over 359.5 degrees use the partial rule", (2.0, 0.0, 0.0, 0.0, 4.0, 359.5), flat(radial_array((2.0, 0.0), (0.0, 0.0), 4, 359.5))))
+c2.append(case("total 0.5 degrees is accepted", (2.0, 0.0, 0.0, 0.0, 3.0, 0.5), flat(radial_array((2.0, 0.0), (0.0, 0.0), 3, 0.5)), 1e-11))
+c2.append(case("total 1 degree is accepted", (2.0, 0.0, 0.0, 0.0, 3.0, 1.0), flat(radial_array((2.0, 0.0), (0.0, 0.0), 3, 1.0)), 1e-11))
+c2.append(case("total -0.25 degrees is accepted", (2.0, 0.0, 0.0, 0.0, 3.0, -0.25), flat(radial_array((2.0, 0.0), (0.0, 0.0), 3, -0.25)), 1e-11))
 c2.append(case("2 items over 360 degrees land opposite", (2.0, 0.0, 0.0, 0.0, 2.0, 360.0), flat(radial_array((2.0, 0.0), (0.0, 0.0), 2, 360.0))))
 c3 += [case("total 360.001 is refused", (2.0, 0.0, 0.0, 0.0, 4.0, 360.001), None), case("total -360.001 is refused", (2.0, 0.0, 0.0, 0.0, 4.0, -360.001), None), case("total 0 is refused", (2.0, 0.0, 0.0, 0.0, 4.0, 0.0), None),
        case("count 1 is refused", (2.0, 0.0, 0.0, 0.0, 1.0, 90.0), None),
@@ -607,9 +611,12 @@ for c, s, e in (((0.0, 0.0), (2.0, 0.0), (0.0, 5.0)), ((1.0, 1.0), (4.0, 1.0), (
     c1.append(case("centre %s, start %s, end direction %s" % (c, s, e), c + s + e, arc_centre(c, s, e), 1e-10))
 for c, s, e in (((0.0, 0.0), (1.0, -0.1), (1.0, 0.1)), ((0.0, 0.0), (0.0, -1.0), (-1.0, -0.5)), ((0.0, 0.0), (-1.0, 0.01), (-1.0, -0.01))):
     c2.append(case("the arc crosses the cut of the angle range: start %s end %s" % (s, e), c + s + e, arc_centre(c, s, e), 1e-10))
+c2.append(case("end opposite the start about a centre away from the origin", (1.0, 1.0, 3.0, 1.0, -1.0, 1.0), arc_centre((1.0, 1.0), (3.0, 1.0), (-1.0, 1.0)), 1e-10))
+c2.append(case("end below a centre away from the origin", (1.0, 1.0, 3.0, 1.0, 1.0, -1.0), arc_centre((1.0, 1.0), (3.0, 1.0), (1.0, -1.0)), 1e-10))
 c2.append(case("the end point lies on the circle however far the end direction point is", (0.0, 0.0, 2.0, 0.0, 0.0, 100.0), arc_centre((0.0, 0.0), (2.0, 0.0), (0.0, 100.0)), 1e-10))
 c2.append(case("the same end direction with a near point gives the same arc", (0.0, 0.0, 2.0, 0.0, 0.0, 0.25), arc_centre((0.0, 0.0), (2.0, 0.0), (0.0, 0.25)), 1e-10))
-c3 += [case("end direction equal to the start direction is refused", (0.0, 0.0, 2.0, 0.0, 5.0, 0.0), None), case("start at the centre is refused", (1.0, 1.0, 1.0, 1.0, 3.0, 3.0), None),
+c3 += [case("start and end on the negative x axis, one with signed zero y, are the same direction and refused", (0.0, 0.0, -2.0, -0.0, -5.0, 0.0), None),
+       case("end direction equal to the start direction is refused", (0.0, 0.0, 2.0, 0.0, 5.0, 0.0), None), case("start at the centre is refused", (1.0, 1.0, 1.0, 1.0, 3.0, 3.0), None),
        case("end at the centre is refused", (1.0, 1.0, 3.0, 1.0, 1.0, 1.0), None), case("start 1e-9 from the centre is refused", (0.0, 0.0, 1e-9, 0.0, 0.0, 1.0), None),
        case("end 1e-9 from the centre is refused", (0.0, 0.0, 1.0, 0.0, 0.0, 1e-9), None), case("start 2e-9 from the centre is accepted", (0.0, 0.0, 2e-9, 0.0, 0.0, 1.0), arc_centre((0.0, 0.0), (2e-9, 0.0), (0.0, 1.0)), 1e-10),
        case("end 2e-9 from the centre is accepted", (0.0, 0.0, 1.0, 0.0, 0.0, 2e-9), arc_centre((0.0, 0.0), (1.0, 0.0), (0.0, 2e-9)), 1e-10),
@@ -627,6 +634,8 @@ for s, e, r, bl in (((0.0, 0.0), (6.0, 0.0), 5.0, 1), ((0.0, 0.0), (6.0, 0.0), 5
     c1.append(case("chord %s-%s, radius %g, bulge %d" % (s, e, r, bl), s + e + (r, float(bl)), arc_chord(s, e, r, bl), 1e-9))
 c2.append(case("radius equal to half the chord gives a half circle (bulge left)", (0.0, 0.0, 6.0, 0.0, 3.0, 1.0), arc_chord((0.0, 0.0), (6.0, 0.0), 3.0, 1), 1e-9))
 c2.append(case("radius equal to half the chord gives a half circle (bulge right)", (0.0, 0.0, 6.0, 0.0, 3.0, -1.0), arc_chord((0.0, 0.0), (6.0, 0.0), 3.0, -1), 1e-9))
+c2.append(case("a chord of 2e-9 with radius 1e-8 is accepted", (0.0, 0.0, 2e-9, 0.0, 1e-8, 1.0), arc_chord((0.0, 0.0), (2e-9, 0.0), 1e-8, 1), 1e-9))
+c2.append(case("radius 0.5 with chord 0.6 is accepted", (0.0, 0.0, 0.6, 0.0, 0.5, -1.0), arc_chord((0.0, 0.0), (0.6, 0.0), 0.5, -1), 1e-9))
 c2.append(case("a very large radius gives a shallow arc", (0.0, 0.0, 2.0, 0.0, 1e6, 1.0), arc_chord((0.0, 0.0), (2.0, 0.0), 1e6, 1), 1e-6))
 c3 += [case("radius just below half the chord is refused", (0.0, 0.0, 6.0, 0.0, 2.9999, 1.0), None), case("radius 0 is refused", (0.0, 0.0, 6.0, 0.0, 0.0, 1.0), None), case("negative radius is refused", (0.0, 0.0, 6.0, 0.0, -5.0, 1.0), None),
        case("bulge 0 is refused", (0.0, 0.0, 6.0, 0.0, 5.0, 0.0), None), case("bulge 2 is refused", (0.0, 0.0, 6.0, 0.0, 5.0, 2.0), None), case("coincident ends are refused", (1.0, 1.0, 1.0, 1.0, 5.0, 1.0), None),
@@ -694,10 +703,16 @@ for a0, a1, b0, b1, nm in cross_cases:
 c2.append(case("segments that meet at a shared end: ta = 1 and tb = 0", (0.0, 0.0, 3.0, 0.0, 3.0, 0.0, 3.0, 4.0), corner((0.0, 0.0), (3.0, 0.0), (3.0, 0.0), (3.0, 4.0)), 1e-10))
 c2.append(case("the order of the lines does not move the corner", (2.0, -3.0, 2.0, 5.0, 0.0, 0.0, 4.0, 0.0), corner((2.0, -3.0), (2.0, 5.0), (0.0, 0.0), (4.0, 0.0)), 1e-10))
 c2.append(case("a reversed first segment gives negative parameters", (4.0, 0.0, 0.0, 0.0, 2.0, -3.0, 2.0, 5.0), corner((4.0, 0.0), (0.0, 0.0), (2.0, -3.0), (2.0, 5.0)), 1e-10))
+c2.append(case("first segment of 2e-9 is accepted", (0.0, 0.0, 2e-9, 0.0, 1e-9, -1.0, 1e-9, 1.0), corner((0.0, 0.0), (2e-9, 0.0), (1e-9, -1.0), (1e-9, 1.0)), 1e-6))
+c2.append(case("second segment of 2e-9 is accepted", (-1.0, 0.0, 1.0, 0.0, 0.0, -1e-9, 0.0, 1e-9), corner((-1.0, 0.0), (1.0, 0.0), (0.0, -1e-9), (0.0, 1e-9)), 1e-6))
+c2.append(case("long first and unit second segment with sine 5e-12 are solved", (0.0, 0.0, 1000.0, 0.0, 0.0, 1.0, 1.0, 1.0 + 5e-12), corner((0.0, 0.0), (1000.0, 0.0), (0.0, 1.0), (1.0, 1.0 + 5e-12)), 1e-3))
 c3 += [case("parallel lines are refused", (0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0), None), case("the same line is refused", (0.0, 0.0, 1.0, 0.0, 2.0, 0.0, 3.0, 0.0), None),
        case("zero-length first segment is refused", (1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 5.0), None), case("zero-length second segment is refused", (0.0, 0.0, 1.0, 0.0, 3.0, 3.0, 3.0, 3.0), None),
-       case("first segment of exactly 1e-9 is refused", (0.0, 0.0, 1e-9, 0.0, 0.0, 1.0, 1.0, 1.0), None), case("second segment of exactly 1e-9 is refused", (0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1e-9), None),
+       case("first segment of exactly 1e-9 is refused", (0.0, 0.0, 1e-9, 0.0, 0.0, -1.0, 0.0, 1.0), None), case("second segment of exactly 1e-9 is refused", (0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1e-9), None),
        case("angle with sine 1e-11 gives a far corner", (0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0 + 1e-11), corner((0.0, 0.0), (1.0, 0.0), (0.0, 1.0), (1.0, 1.0 + 1e-11)), 1e-3),
+       case("sine exactly 1e-12 is refused", (0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1e-12), None),
+       case("long first and unit second segment with sine 5e-13 are refused", (0.0, 0.0, 1000.0, 0.0, 0.0, 1.0, 1.0, 1.0 + 5e-13), None),
+       case("unit first and long second segment with sine 5e-13 are refused", (0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1000.0, 1.0 + 5e-10), None),
        case("angle with sine 1e-13 is refused", (0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0 + 1e-13), None), case("not-a-number end is refused", (0.0, 0.0, NAN, 0.0, 0.0, 1.0, 1.0, 1.0), None)]
 add_row("D8-REVIT-CENSUS-0881", "TrimExtendCorner", "CornerOfSegments",
         "Trim/extend to a corner (kernel CornerOfSegments): the corner is the crossing of the two infinite lines through the segments, reported with where it lies along each segment (0 at the first end, 1 at the second; inside 0..1 means that segment is trimmed, outside it must be extended, negative before the first end); parallel or identical lines (sine of the angle 1e-12 or less), segments of 1e-9 or less and non-finite ends are refused, and a line pair with sine 1e-11 is still solved.",
@@ -754,7 +769,10 @@ for off, nm in ((2e-9, "2e-9 from the start is kept"), (5e-10, "5e-10 from the s
 for off, nm in ((2e-9, "2e-9 from the end is kept"), (5e-10, "5e-10 from the end is dropped")):
     c2.append(gcase("line " + nm, 6.0, 0.0, 1, 2.0, 2, off))
 c2.append(gcase("a very fine layout of 12 panels from a distance of 0.5", 6.0, 0.0, 1, 0.5, 0, 0.0))
-for L, d, nm in ((1e6, 1.0, "exactly a million panels"), (1000001.0, 1.0, "a million and one panels"), (1e6, 2.0, "half a million panels")):
+c2.append(gcase("line exactly 1e-9 from the end is dropped", 6.0, 0.0, 1, 2.0, 2, 1e-9))
+
+for L, d, nm in ((1e6, 1.0, "exactly a million panels"), (1000001.0, 1.0, "a million and one panels"), (1e6, 2.0, "half a million panels"), (2e6, 2.0, "a million panels of width 2"),
+                 (2000002.0, 2.0, "a million and one panels of width 2"), (1e5, 0.05, "two million panels of width 0.05")):
     c3.append(gcount("distance layout, " + nm, L, 1, d))
 c3 += [gcase("distance 0 is refused", 10.0, 0.0, 1, 0.0), gcase("negative distance is refused", 10.0, 0.0, 1, -1.0), gcase("nan distance is refused", 10.0, 0.0, 1, NAN),
        gcase("a beginning offset of exactly one distance repeats the pattern", 10.0, 0.0, 1, 3.0, 0, 3.0), gcase("a centre offset of one distance repeats the pattern", 10.0, 0.0, 1, 3.0, 1, 3.0)]
@@ -796,8 +814,9 @@ for L, s, nm in ((3.000000002, 1.0, "quotient 3 + 2e-9 counts as 3 (within 3e-9)
                  (1.0000000015, 1.0, "quotient 1 + 1.5e-9 is above 1"), (100.00000005, 1.0, "quotient 100 + 5e-8 counts as 100 (within 1e-7)"), (100.0000002, 1.0, "quotient 100 + 2e-7 is above 100"),
                  (0.9999999995, 1.0, "quotient just below 1 is 1 panel"), (3.0, 1.0, "quotient exactly 3")):
     c2.append(gcase(nm, L, 0.0, 3, s))
-for L, nm in ((1e6, "exactly a million panels"), (1000001.0, "a million and one panels")):
-    c3.append(gcount("maximum layout, " + nm, L, 3, 1.0))
+for L, s_, nm in ((1e6, 1.0, "exactly a million panels"), (1000001.0, 1.0, "a million and one panels"), (2e6, 2.0, "a million panels of width 2"),
+                  (2000002.0, 2.0, "a million and one panels of width 2"), (1e5, 0.05, "two million panels of width 0.05")):
+    c3.append(gcount("maximum layout, " + nm, L, 3, s_))
 c3 += [gcase("spacing 0 is refused", 10.0, 0.0, 3, 0.0), gcase("negative spacing is refused", 10.0, 0.0, 3, -2.0), gcase("nan spacing is refused", 10.0, 0.0, 3, NAN),
        gcase("lean 30 degrees, height 2, spacing 4", 10.0, 2.0, 3, 4.0, 0, 0.0, 30.0)]
 add_row("D8-REVIT-CENSUS-0135", "GridMaxSpacing", "CurtainGridLines with the maximum-spacing rule",
@@ -814,10 +833,15 @@ for L, m, nm in ((3.000000002, 1.0, "quotient 3 + 2e-9 counts as 3"), (3.0000000
                  (1.0000000005, 1.0, "quotient 1 + 5e-10 counts as 1"), (0.9999999995, 1.0, "quotient 1 - 5e-10 counts as 1"), (0.9999999985, 1.0, "quotient 1 - 1.5e-9 is below 1: still one panel"),
                  (100.00000005, 1.0, "quotient 100 + 5e-8 counts as 100"), (99.9999998, 1.0, "quotient 100 - 2e-7 is below 100 by more than the margin"), (0.5, 1.0, "length shorter than the minimum gives one panel")):
     c2.append(case(nm, (L, 0.0, 4.0, m, 0.0, 0.0, 0.0), grid_oracle(L, 0.0, 4, m, 0, 0.0, 0.0), 1e-9))
+c2.append(case("quotient 2 - 1.5e-9 counts as 2 (margin grows with the quotient)", (1.9999999985, 0.0, 4.0, 1.0, 0.0, 0.0, 0.0), grid_oracle(1.9999999985, 0.0, 4, 1.0, 0, 0.0, 0.0), 1e-9))
+c2.append(case("quotient 2 + 1.5e-9 counts as 2", (2.0000000015, 0.0, 4.0, 1.0, 0.0, 0.0, 0.0), grid_oracle(2.0000000015, 0.0, 4, 1.0, 0, 0.0, 0.0), 1e-9))
+c3.append(case("one and a half million panels are refused", (1.5e6, 0.0, 4.0, 1.0, 0.0, 0.0, 0.0), None))
 for m in (0.0, -1.0, NAN):
     c3.append(case("minimum spacing %s is refused" % m, (10.0, 0.0, 4.0, m, 0.0, 0.0, 0.0), None))
 c3.append(case("1e6 panels (length 1e6, minimum 1) are accepted", (1e6, 0.0, 4.0, 1.0, 0.0, 0.0, 0.0), grid_count_oracle(1e6, 0.0, 2, 1e6, 0, 0.0), 0.0))
-c3 += [case("a million and one panels are refused", (1000001.0, 0.0, 4.0, 1.0, 0.0, 0.0, 0.0), None), case("length 0 is refused", (0.0, 0.0, 4.0, 1.0, 0.0, 0.0, 0.0), None),
+c3 += [case("a million panels of width 2 are accepted", (2e6, 0.0, 4.0, 2.0, 0.0, 0.0, 0.0), grid_count_oracle(2e6, 0.0, 2, 1e6, 0, 0.0), 0.0),
+       case("a million and one panels of width 2 are refused", (2000002.0, 0.0, 4.0, 2.0, 0.0, 0.0, 0.0), None), case("two million panels of width 0.05 are refused", (1e5, 0.0, 4.0, 0.05, 0.0, 0.0, 0.0), None),
+       case("a million and one panels are refused", (1000001.0, 0.0, 4.0, 1.0, 0.0, 0.0, 0.0), None), case("length 0 is refused", (0.0, 0.0, 4.0, 1.0, 0.0, 0.0, 0.0), None),
        case("lean 25 degrees at height 3", (10.0, 3.0, 4.0, 4.0, 0.0, 0.0, 25.0), grid_oracle(10.0, 3.0, 4, 4.0, 0, 0.0, 25.0), 1e-9),
        case("angle 90 is refused", (10.0, 3.0, 4.0, 4.0, 0.0, 0.0, 90.0), None)]
 add_row("D8-REVIT-CENSUS-0136", "GridMinSpacing", "CurtainGridMinSpacing (over CurtainGridLines)",
@@ -924,6 +948,16 @@ ORDER = ["0870", "0871", "0877", "0878", "0879", "0880", "0885", "0886", "0887",
          "0133", "0134", "0135", "0136", "0171", "0173", "2164", "2166", "2165"]
 ROWS.sort(key=lambda r: ORDER.index(r["id"][-4:]))
 assert len(ROWS) == 30 and len({r["id"] for r in ROWS}) == 30, len(ROWS)
+# sentences that go with the checks of the support header: refusals empty a result list / carry an error message
+for r in ROWS:
+    k = r["key"]
+    if k in ("RotateCopy", "ArrayNumber", "ArrayMoveToSecond", "ArrayMoveToLast", "ArrayAngle", "ScalePoints", "ScaleNumeric", "OffsetNumeric", "OffsetCopy", "PolygonInscribed", "PolygonCircumscribed"):
+        r["statement"] = r["statement"] + " A refused request leaves the result list empty even when it held points before."
+        cid, text = r["clauses"][-1] if k not in ("PolygonInscribed", "PolygonCircumscribed") else r["clauses"][2]
+        r["clauses"] = [(c, (t + "; every refusal leaves a pre-filled result list empty") if c == cid else t) for c, t in r["clauses"]]
+    if k.startswith("Grid"):
+        r["statement"] = r["statement"] + " Every refusal carries a non-empty error message."
+        r["clauses"] = [(c, (t + "; every refusal carries an error message") if c == "c3" or (k == "GridFixedNumber" and c == "c2") else t) for c, t in r["clauses"]]
 for r in ROWS:
     assert [c[0] for c in r["clauses"]] == [g[0] for g in r["groups"]], r["id"]
     for cid, kind, cases in r["groups"]:
