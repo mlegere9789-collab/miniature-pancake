@@ -14,8 +14,8 @@ GROUPS = {
     "g1arc": "cad2d_census2.h Norm360, Degrees and ArcThroughThreePoints (lines 25-30, 59-78)",
     "g2tan": "cad2d_census2.h kTol, IsNegligible, ContactPoints and the tangent-circle code (lines 23, 34-42, 87-223)",
     "g34": "cad2d_census2.h Distance, Degrees, SegmentCount, the polyline edits, grips and point entry (lines 24-25, 43, 229-324, 328-363)",
-    "g5grid": "cad2d_sq11_snap.h DisplayedGridSpacing, GridLine, GridLines (lines 174-201)",
-    "g6osnap": "cad2d_sq11_snap.h ParseOsnap3d (61-89) and cad2d_sysvars.h Up and Trim (67-76)",
+    "g5grid": "cad2d_sq11_snap.h kMinGridPixels, DisplayedGridSpacing, GridLine, GridLines (lines 100, 174-201)",
+    "g6osnap": "cad2d_sq11_snap.h the kZ* mode constants and ParseOsnap3d (lines 56, 61-89) and cad2d_sysvars.h Up and Trim (67-76)",
     "g7sel": "cad2d_sq12_select.h DistSeg, PickDistance, Add, SetRemoveMode, SetSingle, Selected, Last, Pick, Undo, PickId, Apply, ApplyChange (lines 42-47, 114-118, 124-132, 162-170, 181-187, 196-217)",
 }
 ROWGROUPS = {

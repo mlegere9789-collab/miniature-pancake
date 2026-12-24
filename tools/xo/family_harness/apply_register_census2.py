@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Applies the CENSUS2 batch to the Register: rewrites 21 cad-2d census rows into the measurable statements their tests pin, sets their acceptance, adds one notes line each
+"""Applies the CENSUS2 batch to the Register: rewrites 25 cad-2d census rows into the measurable statements their tests pin, sets their acceptance, adds one notes line each
 and creates the open remainder rows (uncredited) in autocad/SPLIT.jsonl.  Idempotent: run it again and nothing changes.  Python 3.9, standard library only."""
 import json
 import os

@@ -24,6 +24,8 @@ namespace c2 = dino8::kernel::cad2d;
 namespace cs = dino8::kernel::cad2d::census2;
 
 bool Near(double got, double want, double tol) { return std::fabs(got - want) <= tol * std::max(1.0, std::fabs(want)); }
+// Relative to the expected value, but never finer than `floor` (the circles of a few 1e-9 in size need a floor far below 1).
+bool NearFloor(double got, double want, double tol, double floor) { return std::fabs(got - want) <= tol * std::max(floor, std::fabs(want)); }
 bool SameAngle(double got, double want, double tol) {
   double d = std::fmod(std::fabs(got - want), 360.0);
   if (d > 180.0) d = 360.0 - d;
@@ -164,12 +166,13 @@ D8_EXTRA_TEST(Census2CirclesTangentToThreeLines) {
     std::string why = "got " + std::to_string(got.size()) + " circles, wanted " + std::to_string(c.want.size());
     for (std::size_t i = 0; ok && i < c.want.size(); ++i) {
       bool found = false;
-      for (const cs::TangentCircle& g : got) found = found || (Near(g.centre.x, c.want[i].x, 1e-8) && Near(g.centre.y, c.want[i].y, 1e-8) && Near(g.radius, c.want[i].r, 1e-8));
+      for (const cs::TangentCircle& g : got)
+        found = found || (NearFloor(g.centre.x, c.want[i].x, c.tol, c.floor) && NearFloor(g.centre.y, c.want[i].y, c.tol, c.floor) && NearFloor(g.radius, c.want[i].r, c.tol, c.floor));
       if (!found) { ok = false; why = "circle " + Num(c.want[i].x) + "," + Num(c.want[i].y) + " r " + Num(c.want[i].r) + " missing"; }
     }
     for (const cs::TangentCircle& g : got)
       for (int i = 0; i < 3; ++i)
-        if (std::fabs(LineDistance(g.centre, lines[i].a, lines[i].b) - g.radius) > 1e-8 * std::max(1.0, g.radius)) { ok = false; why = "a circle does not touch line " + std::to_string(i); }
+        if (std::fabs(LineDistance(g.centre, lines[i].a, lines[i].b) - g.radius) > c.tol * std::max(c.floor, g.radius)) { ok = false; why = "a circle does not touch line " + std::to_string(i); }
     Report("tangent circles to three lines", c.label, ok, why);
   }
 }

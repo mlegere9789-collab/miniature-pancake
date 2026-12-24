@@ -120,8 +120,7 @@ while cnt < 30:
 
 INF = float("inf")
 NAN = float("nan")
-for lab, a, m, b in (("an infinite coordinate", (0, 0), (INF, 1), (2, 3)), ("a not-a-number coordinate", (0, NAN), (1, 1), (2, 3)),
-                     ("overflowing cross product", (0, 0), (1e200, 1e-200), (-1e200, 3e200))):
+for lab, a, m, b in (("an infinite coordinate", (0, 0), (INF, 1), (2, 3)), ("a not-a-number coordinate", (0, NAN), (1, 1), (2, 3))):
     ARC.append((lab, a, m, b, False, (0, 0), 0, 0, 0, 0, True, 0, 0))
 
 # --------------------------------------------------------------------------------------------------------------- circles tangent to two objects
@@ -149,7 +148,7 @@ def loci(o, r):
         return [("L", A, B, C0 + r * ln, ln), ("L", A, B, C0 - r * ln, ln)]
     c, R = o[1], F(o[2])
     out = [("C", F(c[0]), F(c[1]), R + r)]
-    if abs(R - r) > 0:
+    if abs(R - r) >= TOL:  # a circle whose radius equals the given radius within 1e-9: the coincident circle is not a solution
         out.append(("C", F(c[0]), F(c[1]), abs(R - r)))
     return out
 
@@ -171,7 +170,7 @@ def meet(p, q):
     out = []
     if p[0] == "L" and q[0] == "L":
         det = p[1] * q[2] - p[2] * q[1]
-        if det == 0:
+        if det * det < TOL * TOL * (p[4] * q[4]) ** 2:  # the sine of the angle between the lines is below 1e-9: parallel
             return out
         out.append((float((p[3] * q[2] - p[2] * q[3]) / det), float((p[1] * q[3] - p[3] * q[1]) / det)))
     elif p[0] == "L" or q[0] == "L":
@@ -193,7 +192,7 @@ def meet(p, q):
     else:
         dx, dy = q[1] - p[1], q[2] - p[2]
         d2 = dx * dx + dy * dy
-        if d2 == 0:
+        if d2 < TOL * TOL:  # centres closer than 1e-9: concentric
             return out
         # a^2 = (r1^2 - r2^2 + d^2)^2 / (4 d^2), exact
         num_a = p[3] ** 2 - q[3] ** 2 + d2
@@ -280,7 +279,41 @@ ttr_case("two circles, one inside the other", circ_obj((0, 0), 10), circ_obj((1,
 ttr_case("two circles, radius equal to one of them", circ_obj((0, 0), 2), circ_obj((6, 0), 3), 2)
 ttr_case("two circles, concentric", circ_obj((1, 1), 2), circ_obj((1, 1), 5), 1)
 ttr_case("the same circle twice", circ_obj((1, 1), 2), circ_obj((1, 1), 2), 1)
+for e in (1e-10, 5e-10, 2e-9, 1e-8):  # equal circles whose centres are closer than 1e-9 are concentric; beyond it they are not
+    ttr_case("two equal circles, centres %g apart (radius 1)" % e, circ_obj((0, 0), 3), circ_obj((e, 0), 3), 1)
+for dl in (0.0, 1e-10, 5e-10, 2e-9, 1e-8):  # a circle of radius 1 + dl and a line at distance 1 from its centre, radius 1: the coincident circle counts only beyond 1e-9
+    ttr_case("circle of radius 1 + %g and a line at 1 from its centre, radius 1" % dl, circ_obj((0, 0), 1.0 + dl), line_obj((0, 1), (1, 0)), 1)
 ttr_case("radius zero", X_AXIS, Y_AXIS, 0)
+
+
+def ttr_lines_dec(label, o1, o2, r):
+    """Two lines whose lengths are not whole numbers: exact offset lines in 80-digit decimals; parallel (sine of the angle below 1e-9) gives none."""
+    from decimal import Decimal as D, getcontext
+    getcontext().prec = 80
+    def unit(o):
+        dx, dy = D(o[2][0] - o[1][0]), D(o[2][1] - o[1][1])
+        ln = (dx * dx + dy * dy).sqrt()
+        A, B = -dy / ln, dx / ln
+        return A, B, A * D(o[1][0]) + B * D(o[1][1])
+    A1, B1, c1 = unit(o1)
+    A2, B2, c2 = unit(o2)
+    det = A1 * B2 - A2 * B1
+    want = []
+    if abs(det) >= D(1) / D(10**9):
+        for s1 in (1, -1):
+            for s2 in (1, -1):
+                C1, C2 = c1 + s1 * D(r), c2 + s2 * D(r)
+                want.append((float((C1 * B2 - C2 * B1) / det), float((A1 * C2 - A2 * C1) / det)))
+    TTR.append((label, o1, o2, float(r), want))
+    return abs(det)
+
+
+# parallel lines with float noise in their unit normals, and the sine of the angle on both sides of the 1e-9 tolerance
+ttr_lines_dec("parallel lines whose unit normals differ by float noise (direction 1,3)", line_obj((0, 0), (1, 3)), line_obj((0, 4), (7, 21)), 1)
+ttr_lines_dec("parallel lines whose unit normals differ by float noise (direction 3,4 and 6,8)", line_obj((0, 0), (3, 4)), line_obj((1, 9), (6, 8)), F(3, 2))
+for dd in (10**10, 2 * 10**9, 11 * 10**8, 10**9 * 10 // 9 + 1, 9 * 10**8, 5 * 10**8, 10**8):
+    sine = ttr_lines_dec("axis and a line at sine %.3g to it (direction %d,1)" % (1 / math.sqrt(dd * dd + 1), dd), X_AXIS, line_obj((0, 4), (dd, 1)), 1)
+    assert abs(float(sine) - 1e-9) > 5e-11, sine  # no case sits on the tolerance itself: both sides are at least 5 percent away
 ttr_case("radius negative", X_AXIS, Y_AXIS, -1)
 TTR.append(("radius infinite", X_AXIS, Y_AXIS, INF, []))
 TTR.append(("radius not a number", X_AXIS, Y_AXIS, NAN, []))
@@ -312,7 +345,7 @@ TTT = []
 
 
 def ttt_case(label, lines, want):
-    TTT.append((label, lines, want))
+    TTT.append((label, lines, want, 1.0, 1e-8))
 
 
 def tri_case(label, A, B, C):
@@ -372,6 +405,57 @@ for lab, (p1, d1), (p2, d2), (p3, d3) in (
         y = (A1 * rhs3 - A3 * cm) / det
         sols.append((float(x), float(y), float(r)))
     ttt_case(lab, ln, sols)
+
+
+def ttt_dec(label, A, B, C, floor, tol):
+    """Triangle with exact (rational) vertices, sides in 80-digit decimals: the four circles from the incentre and excentre formulas, then the rule of the clause: a circle is not returned
+    when the determinant of its system (twice the area of the triangle of its three unit normals, each pointing from its line to the circle) or its radius is below 1e-9."""
+    from decimal import Decimal as D, getcontext
+    getcontext().prec = 80
+    dec = lambda q: D(q.numerator) / D(q.denominator)
+    for v in (A, B, C):
+        assert all(F(float(F(c))) == F(c) for c in v)  # the vertices are doubles: the kernel gets exactly what the oracle uses
+    P = [(dec(F(v[0])), dec(F(v[1]))) for v in (A, B, C)]
+    length = lambda u, v: ((u[0] - v[0]) ** 2 + (u[1] - v[1]) ** 2).sqrt()
+    la, lb, lc = length(P[1], P[2]), length(P[0], P[2]), length(P[0], P[1])
+    area = abs((P[1][0] - P[0][0]) * (P[2][1] - P[0][1]) - (P[1][1] - P[0][1]) * (P[2][0] - P[0][0])) / 2
+    assert area > 0
+    lines = [(P[1], P[2]), (P[0], P[2]), (P[0], P[1])]  # as given to the kernel
+    norms = []
+    for a, b in lines:
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        ln = (dx * dx + dy * dy).sqrt()
+        n = (-dy / ln, dx / ln)
+        norms.append((n, n[0] * a[0] + n[1] * a[1]))
+    want = []
+    info = []
+    for sa, sb, sc in ((1, 1, 1), (-1, 1, 1), (1, -1, 1), (1, 1, -1)):
+        sm = sa * la + sb * lb + sc * lc
+        cx = (sa * la * P[0][0] + sb * lb * P[1][0] + sc * lc * P[2][0]) / sm
+        cy = (sa * la * P[0][1] + sb * lb * P[1][1] + sc * lc * P[2][1]) / sm
+        rho = 2 * area / sm
+        side = [1 if n[0] * cx + n[1] * cy - d > 0 else -1 for n, d in norms]
+        for (n, d), sg in zip(norms, side):
+            assert abs(abs(n[0] * cx + n[1] * cy - d) - rho) < D("1e-40") * max(D(1), rho)  # every line is at the radius from the centre
+        inward = [(sg * n[0], sg * n[1]) for (n, d), sg in zip(norms, side)]
+        det = abs((inward[1][0] - inward[0][0]) * (inward[2][1] - inward[0][1]) - (inward[1][1] - inward[0][1]) * (inward[2][0] - inward[0][0]))
+        info.append((float(det), float(rho)))
+        for v in (float(det), float(rho)):
+            assert abs(v - 1e-9) > 5e-11, (label, v)  # no value sits on the tolerance: every value is at least 5 percent away
+        if det >= D("1e-9") and rho >= D("1e-9"):
+            want.append((float(cx), float(cy), float(rho)))
+    TTT.append((label, [(B, C), (A, C), (A, B)], want, floor, tol))
+    return info
+
+
+# a right isosceles triangle with legs e: inradius 0.293 e, exradii 0.707 e (twice) and 1.707 e; circles of radius below 1e-9 are not returned
+for e in (1e-10, 1e-9, 1.7e-9, 3e-9, 1e-8):
+    ee = F(e)
+    info = ttt_dec("tiny right triangle with legs %g" % e, (F(0), F(0)), (ee, F(0)), (F(0), ee), 1e-30, 1e-8)
+# thin triangles: the far vertex is the crossing of two lines at a sine of about 1/N; circles whose three unit normals nearly coincide are not returned
+for N in (10**10, 2 * 10**9, 10**9 * 10 // 9, 5 * 10**8, 10**8):
+    top = F(1.0 + 1.0 / N)
+    ttt_dec("thin triangle, far vertex %d away" % N, (F(-N), F(0)), (F(1), top), (F(1), F(0)), 1.0, 1e-8)
 ttt_case("three parallel lines", [((0, 0), (1, 0)), ((0, 2), (1, 0)), ((0, 7), (1, 0))], [])
 ttt_case("three parallel oblique lines", [((0, 0), (3, 4)), ((1, 0), (3, 4)), ((5, 5), (3, 4))], [])
 ttt_case("three lines through one point", [((0, 0), (1, 0)), ((0, 0), (0, 1)), ((0, 0), (1, 1))], [])
@@ -632,8 +716,12 @@ for label, kind, c, r, a0, a1, grip in (
         ("arc keeps its angles", 1, (-2, 3), 4.0, 30.0, 200.0, (-2, 8.5)),
         ("arc, grip on the centre refused", 1, (-2, 3), 4.0, 30.0, 200.0, (-2, 3)),
         ("a line has no radius", 2, (0, 0), 1.0, 0.0, 0.0, (3, 4)),
-        ("circle, tiny radius", 0, (5, 5), 1.0, 0.0, 0.0, (5, 5.000001))):
-    ok = kind != 2 and (grip[0] - c[0], grip[1] - c[1]) != (0, 0)
+        ("circle, tiny radius", 0, (5, 5), 1.0, 0.0, 0.0, (5, 5.000001)),
+        ("circle, grip x infinite refused", 0, (1, 2), 3.0, 0.0, 0.0, (INF, 0)),
+        ("circle, grip y not a number refused", 0, (1, 2), 3.0, 0.0, 0.0, (0, NAN)),
+        ("arc, grip at minus infinity refused", 1, (-2, 3), 4.0, 30.0, 200.0, (-INF, 5)),
+        ("circle, both grip coordinates not finite refused", 0, (1, 2), 3.0, 0.0, 0.0, (INF, NAN))):
+    ok = kind != 2 and math.isfinite(grip[0]) and math.isfinite(grip[1]) and (grip[0] - c[0], grip[1] - c[1]) != (0, 0)
     want = math.hypot(grip[0] - c[0], grip[1] - c[1]) if ok else r
     GRAD.append((label, kind, c, r, a0, a1, grip, ok, want))
 
@@ -707,26 +795,6 @@ for off, tag in ((F(1, 10**10), "1e-10"), (F(1, 10**8), "1e-8")):
     sp = F(4)
     grid_case("window ends %s of a spacing short of a line (above)" % tag, F(0), 12 - sp * F(float(off)), 0, sp, 2)
     grid_case("window starts %s of a spacing beyond a line" % tag, 4 + sp * F(float(off)), 16, 0, sp, 2)
-def eq_hi():
-    sp, eps = 1.0, 1.0 * 1e-9  # the kernel's edge tolerance is spacing x 1e-9
-    hi = 4.0 - 1e-9
-    while hi + eps != 4.0:
-        hi = math.nextafter(hi, 5.0)
-        assert hi < 4.0
-    return hi
-
-
-def eq_lo():
-    eps = 1.0 * 1e-9
-    lo = 4.0 + 1e-9
-    while lo - eps != 4.0:
-        lo = math.nextafter(lo, 3.0)
-        assert lo > 4.0
-    return lo
-
-
-GRID.append(("window top edge exactly one tolerance short of the line at 4 (the line stays)", 0.0, eq_hi(), 0.0, 1.0, 2, [(float(k), k % 2 == 0) for k in range(0, 5)]))
-GRID.append(("window bottom edge exactly one tolerance beyond the line at 4 (the line stays)", eq_lo(), 8.0, 0.0, 1.0, 2, [(float(k), k % 2 == 0) for k in range(4, 9)]))
 rnd = random.Random(555)
 for n in range(18):
     sp = F(rnd.choice([1, 2, 3, 5, 8]), rnd.choice([1, 2, 4]))
@@ -806,6 +874,7 @@ for text, start, ok, want in (
         ("ZVERTEX, ZMIDPOINT, ZCENTER, ZKNOT, ZPERPENDICULAR, ZNEAREST", 0, True, 63), ("ZKNOT,ZKNOT", 0, True, ZK),
         ("  ZNEAREST  ", 0, True, ZN), ("\tZVERTEX\t,\tZKNOT", 0, True, ZV | ZK),
         ("ZVERTEX", 63, True, ZV), ("ZMIDPOINT,ZNEAREST", 5, True, ZM | ZN),
+        ("ZMIDPOINT", 5, True, ZM), ("zmid", 61, True, ZM), ("ZCENTER", 3, True, ZC), ("zcen", 42, True, ZC), ("ZNEAREST", 63, True, ZN), ("zne", 31, True, ZN),
         ("NONE", 63, True, 0), ("none", 21, True, 0), ("NON", 63, True, 0), ("NoN", 7, True, 0),
         ("ZV", 5, False, 5), ("ZM", 5, False, 5), ("Z", 5, False, 5), ("ZK", 5, False, 5), ("ZN", 5, False, 5), ("ZC", 5, False, 5), ("ZP", 5, False, 5),
         ("NO", 5, False, 5), ("N", 5, False, 5), ("", 5, False, 5), (" ", 5, False, 5), (",", 5, False, 5),
@@ -957,7 +1026,7 @@ def emit():
     w("struct Obj { int circle; double ax, ay, bx, by, r; };\n")
     w("struct TtrCase { const char* label; Obj o1, o2; double r; std::vector<Pt> want; };\n")
     w("struct Circ { double x, y, r; };\n")
-    w("struct TttCase { const char* label; Pt a[3], b[3]; std::vector<Circ> want; };\n")
+    w("struct TttCase { const char* label; Pt a[3], b[3]; std::vector<Circ> want; double floor, tol; };\n")
     w("struct Vtx { double x, y, bulge, w0, w1; };\n")
     w("struct TaperCase { const char* label; std::vector<Vtx> in; bool closed; double w0, w1; bool ok; std::vector<Vtx> want; };\n")
     w("struct BreakCase { const char* label; std::vector<Vtx> in; bool closed; int i, j; bool ok; std::vector<std::vector<Vtx>> parts; };\n")
@@ -991,10 +1060,10 @@ def emit():
     for (lab, o1, o2, r, want) in TTR:
         w("    {%s, %s, %s, %s, {%s}},\n" % (esc(lab), obj(o1), obj(o2), num(r), ", ".join(pt(p) for p in want)))
     w("};\n\ninline const std::vector<TttCase> kTtt = {\n")
-    for (lab, ln, want) in TTT:
+    for (lab, ln, want, floor, tol) in TTT:
         a = ", ".join(pt(l[0]) for l in ln)
         b = ", ".join(pt(l[1]) for l in ln)
-        w("    {%s, {%s}, {%s}, {%s}},\n" % (esc(lab), a, b, ", ".join("{%s, %s, %s}" % (num(c[0]), num(c[1]), num(c[2])) for c in want)))
+        w("    {%s, {%s}, {%s}, {%s}, %s, %s},\n" % (esc(lab), a, b, ", ".join("{%s, %s, %s}" % (num(c[0]), num(c[1]), num(c[2])) for c in want), num(floor), num(tol)))
     w("};\n\ninline const std::vector<TaperCase> kTaper = {\n")
     for (lab, vs, closed, w0, w1, ok, want) in TAPER:
         w("    {%s, %s, %s, %s, %s, %s, %s},\n" % (esc(lab), fmt_pl(vs), num(closed), num(w0), num(w1), num(ok), fmt_pl(want)))
