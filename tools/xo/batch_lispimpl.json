@@ -176,14 +176,14 @@
     },
     {
      "id": "c7",
-     "text": "unknown units and units of different kinds give nil, and non-numeric and wrong-count arguments are refused"
+     "text": "unknown units (a name that holds a bar included) and units of different kinds (mass, time, temperature and angle against each other, and each kind against its own powers) give nil, and non-numeric and wrong-count arguments are refused"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_lispimpl_gate/cv.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-3804"
    ]
@@ -459,11 +459,15 @@
     },
     {
      "id": "c4b",
-     "text": "runtime's own choice, pinned but outside the claim (open as the remainder row): a found file whose evaluation raises an error gives the onfailure value when one is given and the error otherwise"
+     "text": "runtime's own choice, pinned but outside the claim (open as the remainder row): a found file whose evaluation raises an error gives the onfailure value when one is given and the error otherwise; with a user *error* function defined the same holds inside a function, and at the top level that function takes the error"
     },
     {
      "id": "c5",
      "text": "a file name that is not a string and the wrong number of arguments are refused"
+    },
+    {
+     "id": "c6",
+     "text": "runtime's own choices, pinned but outside the claim (open as the remainder row): a byte order mark at the start of a file is skipped, and the step budget that stops endless loops restarts with every top-level evaluation (a load of a long loop, run again and again, does not run out of it)"
     }
    ],
    "gate_files": [
