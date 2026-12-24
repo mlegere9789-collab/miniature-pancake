@@ -191,7 +191,9 @@ add_ins("keys come out in time order", [(5, 1, -1), (1, 2, 0), (3, 3, 2), (-2, 4
 add_ins("a key at the same time replaces value and mode", [(1, 2, 0), (1, 9, 2)])
 add_ins("a replacing key without a mode becomes linear", [(1, 2, 0), (1, 9, -1)])
 add_ins("replacing the first and the last key", [(0, 1, 2), (4, 2, 2), (0, 5, 0), (4, 6, -1), (2, 3, 1)])
-add_ins("a key one step off an existing time is kept apart", [(1, 2, 0), (1.0000000000000002, 3, 2)])
+add_ins("a key one step above an existing time is kept apart", [(1, 2, 0), (1.0000000000000002, 3, 2)])
+add_ins("a key one step below an existing time, inserted second, is kept apart", [(1.0000000000000002, 3, 2), (1, 2, 0)])
+add_ins("a key one step below an existing time, inserted second, is kept apart (negative times)", [(-0.9999999999999999, 5, 0), (-1, 2, 1)])
 
 # ------------------------------------------------------------------------------------------------------------------------ shape keys
 
@@ -252,6 +254,9 @@ add_rel("refused: a key with another point count", B3, [K(UP[:2], 1.0)], ok=Fals
 add_rel("refused: a key with one point more", B3, [K(UP + [(0.0, 0.0, 0.0)], 1.0)], ok=False)
 add_rel("refused: weights of another length", B3, [K(UP, 1.0, weights=[1.0, 1.0])], ok=False)
 add_rel("refused: weights with one value more", B3, [K(UP, 1.0, weights=[1.0, 1.0, 1.0, 1.0])], ok=False)
+add_rel("refused: weights of another length on the second key", B3, [K(UP, 1.0, weights=[1.0, 0.5, 0.25]), K(SIDE, 1.0, weights=[1.0, 1.0])], ok=False)
+add_rel("refused: weights with one value more on the third key", B3, [K(UP, 1.0), K(SIDE, 0.5, weights=[]), K(UP, 1.0, weights=[1.0, 1.0, 1.0, 1.0])], ok=False)
+add_rel("accepted: weights of the right length on a later key", B3, [K(UP, 1.0), K(SIDE, 0.5, weights=[0.5, 1.0, 0.25])])
 add_rel("refused: reference index below -1", B3, [K(UP, 1.0, rel=-2)], ok=False)
 add_rel("refused: reference index equal to the key count", B3, [K(UP, 1.0), K(SIDE, 1.0, rel=2)], ok=False)
 add_rel("accepted: reference index of the last key", B3, [K(UP, 1.0, rel=1), K(SIDE, 1.0)])
@@ -366,6 +371,9 @@ add_lock("a locked group listed twice", 3, [[(0, 0.25), (1, 0.5)]], [0, 0])
 add_lock("a free weight that scales to exactly 1", 2, [[(0, 0.25), (1, 0.5)], [(1, 0.125)]], [0])
 add_lock("refused: locked group index below 0", 2, [[(0, 0.5)]], [-1], ok=False)
 add_lock("refused: locked group index equal to the group count", 2, [[(0, 0.5)]], [2], ok=False)
+add_lock("refused: a bad locked group index after a good one", 3, [[(0, 0.5), (1, 0.25)]], [0, 5], ok=False)
+add_lock("refused: a negative locked group index after two good ones", 3, [[(0, 0.5), (1, 0.25)]], [1, 2, -1], ok=False)
+add_lock("accepted: every locked index in range, the last one is the last group", 3, [[(0, 0.125), (1, 0.25), (2, 0.5)]], [0, 2])
 add_lock("accepted: locked group index of the last group", 2, [[(0, 0.5), (1, 0.25)]], [1])
 
 # ------------------------------------------------------------------------------------------------------------------------ inset of a face
@@ -569,6 +577,11 @@ add_mix("divide by 0 keeps the first colour", 9, 1.0, (0.5, 0.25, 0.75), (0.0, 0
 add_mix("divide, only the red divisor is 0", 9, 0.5, (0.5, 0.25, 0.75), (0.0, 0.5, 0.25))
 add_mix("overlay at exactly 0.5 takes the upper branch", 5, 1.0, (0.5, 0.5, 0.5), (0.25, 0.5, 0.75))
 add_mix("overlay just below 0.5 takes the lower branch", 5, 1.0, (0.4999999, 0.4999999, 0.4999999), (0.25, 0.5, 0.75))
+add_mix("overlay just above 0.5 takes the upper branch", 5, 1.0, (0.5000001, 0.5000001, 0.5000001), (0.25, 0.75, 0.125))
+add_mix("overlay just above 0.5, factor 0.5", 5, 0.5, (0.5000001, 0.5000001, 0.5000001), (0.25, 0.75, 0.125))
+add_mix("overlay at 0.55, 0.59 and 0.625 takes the upper branch", 5, 1.0, (0.55, 0.59, 0.625), (0.25, 0.75, 0.125))
+add_mix("overlay at 0.55, 0.59 and 0.625 takes the upper branch, factor 0.25", 5, 0.25, (0.55, 0.59, 0.625), (0.125, 0.25, 0.75))
+add_mix("overlay at 0.45, 0.49 and 0.4999 takes the lower branch", 5, 1.0, (0.45, 0.49, 0.4999), (0.25, 0.75, 0.125))
 
 # Checker: (u, v, repeat u, repeat v, first colour?)
 CHECK = []
@@ -621,6 +634,9 @@ CURVES = {
     "three points": [(0.0, 0.0), (0.25, 0.75), (1.0, 0.5)],
     "four points, uneven": [(-1.0, 2.0), (0.0, -1.0), (0.5, 3.0), (2.0, 3.0)],
     "steep step": [(0.5, 0.0), (0.5625, 1.0)],
+    "two points one step apart": [(0.5, 0.0), (0.5000000000000001, 1.0)],
+    "three points, the last two one step apart": [(0.0, 0.0), (1.0, 1.0), (1.0000000000000002, 3.0)],
+    "four points, the first two and the last two one step apart": [(-1.0000000000000002, 2.0), (-1.0, -1.0), (0.5, 3.0), (0.5000000000000001, 0.25)],
 }
 
 
@@ -639,7 +655,7 @@ def curve_value(pts, x):
     raise AssertionError
 
 
-CURVE_Q = [-2.0, -1.0, -0.5, 0.0, 0.125, 0.25, 0.375, 0.5, 0.53125, 0.5625, 0.75, 1.0, 1.5, 2.0, 3.0]
+CURVE_Q = [-2.0, -1.0000000000000002, -1.0, -0.5, 0.0, 0.125, 0.25, 0.375, 0.5, 0.5000000000000001, 0.53125, 0.5625, 0.75, 1.0, 1.0000000000000002, 1.5, 2.0, 3.0]
 CURVE_CASES = []
 for name, pts in CURVES.items():
     CURVE_CASES.append((name, pts, [(x, curve_value(pts, x)) for x in CURVE_Q]))
@@ -770,10 +786,19 @@ add_align("an object of zero length", [(2.0, 2.0), (0.0, 4.0)], 1, 0)
 add_align("active index 0 is the first object", ITEMS, 0, 1, active=0)
 add_align("the active index is not used for the selection target", ITEMS, 0, 0, active=99)
 add_align("the cursor is not used for the active target", ITEMS, 2, 1, active=1, cursor=float("nan"))
+add_align("the cursor is not used for the active target (infinite)", ITEMS, 1, 1, active=2, cursor=INF)
+add_align("the cursor is not used for the selection target (not a number)", ITEMS, 1, 0, cursor=NAN)
+add_align("the cursor is not used for the selection target (infinite)", ITEMS, 2, 0, cursor=-INF)
+add_align("the active index is not used for the cursor target (past the end)", ITEMS, 0, 2, active=99, cursor=2.5)
+add_align("the active index is not used for the cursor target (just past the end)", ITEMS, 2, 2, active=4, cursor=-1.0)
+add_align("the active index is not used for the cursor target (in range)", ITEMS, 1, 2, active=2, cursor=0.5)
 add_align("refused: no objects", [], 0, 0, ok=False)
 add_align("refused: interval with low above high", [(0.0, 1.0), (3.0, 2.0)], 0, 0, ok=False)
 add_align("refused: interval with a low end not a number", [(NAN, 1.0)], 0, 0, ok=False)
 add_align("refused: interval with an infinite high end", [(0.0, INF)], 1, 0, ok=False)
+add_align("refused: interval with an infinite low end", [(-INF, 1.0), (0.0, 2.0)], 0, 0, ok=False)
+add_align("refused: interval with an infinite low end, cursor target", [(0.0, 2.0), (-INF, 1.0)], 1, 2, cursor=1.0, ok=False)
+add_align("refused: interval with an infinite low end, active target", [(-INF, 1.0)], 2, 1, ok=False)
 add_align("refused: active index equal to the object count", ITEMS, 0, 1, active=4, ok=False)
 add_align("refused: cursor not a number", ITEMS, 0, 2, cursor=NAN, ok=False)
 add_align("refused: cursor infinite", ITEMS, 0, 2, cursor=INF, ok=False)

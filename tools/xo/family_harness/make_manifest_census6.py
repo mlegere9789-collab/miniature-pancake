@@ -13,12 +13,12 @@ from census6_rows import ROWS  # noqa: E402
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 GROUPS = {
     "gA": "outscape_anim.h InsertKey (lines 43-56), KeyTangent (79-85), EvaluateChannel (89-111) and EvaluateChannelSlope (116-136)",
-    "gB": "mesh_sq15.cpp EvaluateRelativeShapeKeys and EvaluateAbsoluteShapeKeys (lines 179-199 and 201-236)",
+    "gB": "mesh_sq15.cpp Bad, the refusal helper every refusal of the rows goes through (lines 13-15), EvaluateRelativeShapeKeys and EvaluateAbsoluteShapeKeys (lines 179-199 and 201-236)",
     "gC": "vertex_weights.cpp CheckGroup (lines 13-15) and NormalizeAllGroups (114-125)",
     "gD": "mesh.cpp NewellNormal (lines 5619-5630) and Mesh::InsetFace (8085-8224); the refusals of a non-planar face, a self-crossing face and a zero-length edge are not claimed (the helpers IsRingPlanar and IsPlanarRingSimple that decide the first two, "
           "and the zero-edge branch, are kept in the remainder row), every line of InsetFace is gated",
     "gE": "render_math.h Clamp (22), Lerp (23-24), MixChannel and MixColors (103-124), Dot and Length (214-215), render_nodes_sq17.h CombineXyz and SeparateXyz (25-30) and outscape_sq24_tex.h CheckerColour (19-22)",
-    "gF": "blender_census6.h (lines 17-120: Rgba, CombineRgba, SeparateRgba, CurveValue, ApplyRgbCurves, ApplyVectorCurves, TranslateCoords, ScaleCoords, RotateCoordsZ, SidePosition, AlignShifts) and render_math.h Lerp (23-24)",
+    "gF": "blender_census6.h (lines 17-120: Rgba, CombineRgba, SeparateRgba, CurveValue, ApplyRgbCurves, ApplyVectorCurves, TranslateCoords, ScaleCoords, RotateCoordsZ, SidePosition, AlignShifts) and render_math.h Lerp (23-24) and Vec3 operator+ (211, the whole of TranslateCoords)",
     "gG": "object_transform.h MedianCenter and BoundsCenter (lines 194-212)",
 }
 ROWGROUP = {}
