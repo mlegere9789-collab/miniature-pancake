@@ -61,7 +61,7 @@ def row_gates(rid):
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
             "scope_note": "These credits cover 18 census rows of the Rhino, SketchUp and Archicad programs (kernel-geometry, direct-modeling and drafting-docs factories) whose feature the kernel has as a small closed-form function (line options, decimal dimension text, regular polygons, move arrays, slope and lens angles, print scale and paper size), each rewritten into a measurable clause set and pinned by closed-form tables from an independent Python oracle; none claims equality with the reference application's output data.",
-            "claim_map": claims, "rows": []}
+            "split_rows": [r["split_id"] for r in rows], "claim_map": claims, "rows": []}
 lines = []
 for r in rows:
     rg = row_gates(r["id"])
