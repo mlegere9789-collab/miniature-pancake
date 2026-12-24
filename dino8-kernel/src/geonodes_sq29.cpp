@@ -249,7 +249,7 @@ std::vector<FaceNeighbor> FaceNeighbors(const Mesh& m) {
 // For an edge walked by exactly two faces: the angle between their unit normals (0 to pi), and the same angle signed, positive where the surface
 // is convex there (the first face walks the edge from a to b; positive when (n1 x n2) . (b - a) > 0, which holds for the outside of a cube whose
 // faces are wound counter-clockwise seen from outside; two faces folded flat onto each other, pi, count as not convex). Any other edge, and an
-// edge of a face without an area, gives 0 and 0.
+// edge of a face without an area (its unit normal is the zero vector, so the angle is atan2(0, 0) = 0), gives 0 and 0.
 std::vector<EdgeAngle> EdgeAngles(const Mesh& m) {
   const std::vector<Edge> edges = MeshEdges(m);
   const std::map<std::pair<int, int>, int> num = EdgeNumbers(edges);
@@ -262,7 +262,6 @@ std::vector<EdgeAngle> EdgeAngles(const Mesh& m) {
   for (std::size_t e = 0; e < edges.size(); ++e) {
     if (users[e].size() != 2) continue;
     const V3 n1 = Unit(FaceVector(m, m.f[static_cast<std::size_t>(users[e][0])])), n2 = Unit(FaceVector(m, m.f[static_cast<std::size_t>(users[e][1])]));
-    if (Len(n1) == 0.0 || Len(n2) == 0.0) continue;
     const double ang = std::atan2(Len(Cross(n1, n2)), Dot(n1, n2));
     const V3 along = m.v[static_cast<std::size_t>(edges[e].b)] - m.v[static_cast<std::size_t>(edges[e].a)];
     out[e] = {ang, Dot(Cross(n1, n2), along) > 0.0 ? ang : -ang};
@@ -420,8 +419,8 @@ Mesh ScaleFaceIslands(const Mesh& m, const std::vector<char>& mask, double facto
 
 // Every corner of the polyline (all points of a closed one, the inner points of an open one) is replaced by a circular arc of the given radius
 // tangent to both segments, as count chords (count + 1 points, the two tangent points included). The tangent length r / tan(theta / 2) is limited
-// to half the shorter adjacent segment (the radius shrinks to fit). A corner that is straight or doubles back, a zero radius and a zero-length
-// segment leave the point as it is. Fewer than 2 points, a negative radius or a count below 1 are refused.
+// to half the shorter adjacent segment (the radius shrinks to fit). A corner that is straight or doubles back (sine of its angle at most 1e-9,
+// which includes a zero-length segment) and a zero radius leave the point as it is. Fewer than 2 points, a negative radius or a count below 1 are refused.
 std::vector<V3> FilletPolyline(const std::vector<V3>& pts, bool closed, double radius, int count) {
   if (pts.size() < 2) throw std::invalid_argument("a polyline needs at least 2 points");
   if (radius < 0.0) throw std::invalid_argument("radius must not be negative");
@@ -438,7 +437,7 @@ std::vector<V3> FilletPolyline(const std::vector<V3>& pts, bool closed, double r
     const double lp = Len(prev - p), ln = Len(next - p);
     const V3 u = Unit(prev - p), w = Unit(next - p);
     const double sin_t = Len(Cross(u, w));
-    if (radius == 0.0 || lp == 0.0 || ln == 0.0 || sin_t <= 1e-9) {
+    if (radius == 0.0 || sin_t <= 1e-9) {
       out.push_back(p);
       continue;
     }
