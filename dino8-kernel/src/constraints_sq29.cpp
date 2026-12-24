@@ -50,9 +50,6 @@ Rot3 FromCols(const Vec3& c0, const Vec3& c1, const Vec3& c2) {
   }
   return r;
 }
-Vec3 Apply(const Rot3& r, const Vec3& v) {
-  return {r.m[0] * v.x + r.m[1] * v.y + r.m[2] * v.z, r.m[3] * v.x + r.m[4] * v.y + r.m[5] * v.z, r.m[6] * v.x + r.m[7] * v.y + r.m[8] * v.z};
-}
 Rot3 Mul3(const Rot3& a, const Rot3& b) {
   Rot3 r;
   for (int i = 0; i < 3; ++i)
