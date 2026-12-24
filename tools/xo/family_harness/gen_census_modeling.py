@@ -196,9 +196,9 @@ def prop_mesh():
 
 
 def detour_mesh():
-    """vertex 0 reaches vertex 3 along 0-1-... only by the long way round: quad 0 1 3 2 (edges 0-1 of length 1, 1-3 of length 2.2, 3-2, 2-0 of length 1.2) and a triangle 3 4 5 beyond it"""
-    P = [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.2, 0.0), (1.0, 2.2, 0.0), (1.0, 4.2, 0.0), (2.0, 4.2, 0.0)]
-    F = [[0, 1, 3, 2], [3, 4, 5]]
+    """vertex 0 reaches vertex 3 along 0-1-... only by the long way round: quad 0 1 3 2 (edges 0-1 of length 1, 1-3 of length 2.2, 3-2, 2-0 of length 1.2) a triangle 3 4 5 beyond it and a triangle 4 6 5 that only vertex 4 reaches"""
+    P = [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.2, 0.0), (1.0, 2.2, 0.0), (1.0, 4.2, 0.0), (2.0, 4.2, 0.0), (1.0, 6.2, 0.0)]
+    F = [[0, 1, 3, 2], [3, 4, 5], [4, 6, 5]]
     return P, F
 
 
@@ -221,7 +221,7 @@ def prop_cases(connected):
     ]
     cases = [(lab, P, F, sel, off, r, kind) for lab, sel, off, r, kind in specs]
     DP, DF = detour_mesh()
-    cases.append(("detour: shortest edge path to a far vertex improves after its first discovery, selected vertex 0, r=6", DP, DF, [0], (0.0, 0.0, 1.0), 6.0, "linear"))
+    cases.append(("detour: shortest edge path to a far vertex improves after its first discovery, selected vertex 0, r=8", DP, DF, [0], (0.0, 0.0, 1.0), 8.0, "linear"))
     cases.append(("detour: select vertex 4 sharp r=3", DP, DF, [4], (0.5, 0.5, 0.0), 3.0, "sharp"))
     for lab, PP, FF, sel, off, r, kind in cases:
         if connected:
