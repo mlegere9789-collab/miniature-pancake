@@ -1135,12 +1135,14 @@ def rows_wnormals():
     zf = [[0, 1, 2], [3, 4, 5]]
     for mode in (1, 2):
         cs.append(case("a zero-area face with coincident corners is skipped, weighting %d" % mode, zero_dup, zf, prm=[mode], exp_pts=o_wnormals(zero_dup, zf, mode)))
-    sc = [(0.0, -5.5, -1.0), (0.0, -1.5, -0.5), (0.0, 0.5, -0.25), (0.0, -1.0, 3.0)]
+    sc = [(0.0, -5.5, -1.0), (0.0, -1.5, -0.5), (0.0, 0.5, -0.25), (0.0, -1.0, 3.0), (2.0, -1.0, 1.0)]
+    scf = [[0, 1, 2, 3], [1, 3, 4]]
     for mode in (1, 2):
-        cs.append(case("a face with a straight (180 degree) corner, weighting %d: its angle is pi" % mode, sc, [[0, 1, 2, 3]], prm=[mode], exp_pts=o_wnormals(sc, [[0, 1, 2, 3]], mode)))
-    sp = [(-2.75, -4.75, -0.75), (-2.0, 0.5, -1.5), (-3.25, -8.25, -0.25), (0.0, 0.0, 0.0)]
+        cs.append(case("a face with a straight (180 degree) corner next to a second face at that vertex, weighting %d: its angle is pi" % mode, sc, scf, prm=[mode], exp_pts=o_wnormals(sc, scf, mode)))
+    sp = [(-2.75, -4.75, -0.75), (-2.0, 0.5, -1.5), (-3.25, -8.25, -0.25), (0.0, 0.0, 0.0), (-2.0, 3.0, 4.0)]
+    spf = [[0, 1, 2, 3], [1, 3, 4]]
     for mode in (1, 2):
-        cs.append(case("a face with a spike (0 degree) corner, weighting %d: its angle is 0" % mode, sp, [[0, 1, 2, 3]], prm=[mode], exp_pts=o_wnormals(sp, [[0, 1, 2, 3]], mode)))
+        cs.append(case("a face with a spike (0 degree) corner next to a second face at that vertex, weighting %d: its angle is 0" % mode, sp, spf, prm=[mode], exp_pts=o_wnormals(sp, spf, mode)))
     dup = [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0)]
     cs.append(case("area weighting does not look at angles, so a coincident corner pair is accepted", dup, [[0, 1, 2, 3]], prm=[0], exp_pts=[(0.0, 0.0, 1.0)] * 4))
     cs.append(case("angle weighting refuses a face with two coincident corner positions", dup, [[0, 1, 2, 3]], prm=[1], throws=True))
