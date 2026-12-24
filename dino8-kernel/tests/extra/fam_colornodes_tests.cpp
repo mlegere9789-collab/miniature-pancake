@@ -5,242 +5,242 @@
 #include "test_registry.h"
 
 D8_EXTRA_TEST(FamColorNodesCmp0001) {
-  const std::vector<famcn::Case>& cases = famcn::k0001c;
+  const std::vector<famcl::Case>& cases = famcl::k0001c;
   // clause: D8-BLENDER-CMPNODE-0001 c1
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0001", cases, famcn::RunCmp0001, 1);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0001", cases, famcl::RunCmp0001, 1);
   // clause: D8-BLENDER-CMPNODE-0001 c2
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0001", cases, famcn::RunCmp0001, 2);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0001", cases, famcl::RunCmp0001, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesCmp0004) {
-  const std::vector<famcn::Case>& cases = famcn::k0004c;
+  const std::vector<famcl::Case>& cases = famcl::k0004c;
   // clause: D8-BLENDER-CMPNODE-0004 c1
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0004", cases, famcn::RunCmp0004, 1);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0004", cases, famcl::RunCmp0004, 1);
   // clause: D8-BLENDER-CMPNODE-0004 c2
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0004", cases, famcn::RunCmp0004, 2);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0004", cases, famcl::RunCmp0004, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesCmp0005) {
-  const std::vector<famcn::Case>& cases = famcn::k0005c;
+  const std::vector<famcl::Case>& cases = famcl::k0005c;
   // clause: D8-BLENDER-CMPNODE-0005 c1
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0005", cases, famcn::RunCmp0005, 1);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0005", cases, famcl::RunCmp0005, 1);
   // clause: D8-BLENDER-CMPNODE-0005 c2
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0005", cases, famcn::RunCmp0005, 2);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0005", cases, famcl::RunCmp0005, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesCmp0008) {
-  const std::vector<famcn::Case>& cases = famcn::k0008c;
+  const std::vector<famcl::Case>& cases = famcl::k0008c;
   // clause: D8-BLENDER-CMPNODE-0008 c1
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0008", cases, famcn::RunCmp0008, 1);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0008", cases, famcl::RunCmp0008, 1);
   // clause: D8-BLENDER-CMPNODE-0008 c2
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0008", cases, famcn::RunCmp0008, 2);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0008", cases, famcl::RunCmp0008, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesCmp0009) {
-  const std::vector<famcn::Case>& cases = famcn::k0009c;
+  const std::vector<famcl::Case>& cases = famcl::k0009c;
   // clause: D8-BLENDER-CMPNODE-0009 c1
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0009", cases, famcn::RunCmp0009, 1);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0009", cases, famcl::RunCmp0009, 1);
   // clause: D8-BLENDER-CMPNODE-0009 c2
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0009", cases, famcn::RunCmp0009, 2);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0009", cases, famcl::RunCmp0009, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesCmp0012) {
-  const std::vector<famcn::Case>& cases = famcn::k0012c;
+  const std::vector<famcl::Case>& cases = famcl::k0012c;
   // clause: D8-BLENDER-CMPNODE-0012 c1
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0012", cases, famcn::RunCmp0012, 1);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0012", cases, famcl::RunCmp0012, 1);
   // clause: D8-BLENDER-CMPNODE-0012 c2
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0012", cases, famcn::RunCmp0012, 2);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0012", cases, famcl::RunCmp0012, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesCmp0016) {
-  const std::vector<famcn::Case>& cases = famcn::k0016c;
+  const std::vector<famcl::Case>& cases = famcl::k0016c;
   // clause: D8-BLENDER-CMPNODE-0016 c1
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0016", cases, famcn::RunCmp0016, 1);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0016", cases, famcl::RunCmp0016, 1);
   // clause: D8-BLENDER-CMPNODE-0016 c2
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0016", cases, famcn::RunCmp0016, 2);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0016", cases, famcl::RunCmp0016, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesCmp0021) {
-  const std::vector<famcn::Case>& cases = famcn::k0021c;
+  const std::vector<famcl::Case>& cases = famcl::k0021c;
   // clause: D8-BLENDER-CMPNODE-0021 c1
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0021", cases, famcn::RunCmp0021, 1);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0021", cases, famcl::RunCmp0021, 1);
   // clause: D8-BLENDER-CMPNODE-0021 c2
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0021", cases, famcn::RunCmp0021, 2);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0021", cases, famcl::RunCmp0021, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesCmp0024) {
-  const std::vector<famcn::Case>& cases = famcn::k0024c;
+  const std::vector<famcl::Case>& cases = famcl::k0024c;
   // clause: D8-BLENDER-CMPNODE-0024 c1
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0024", cases, famcn::RunCmp0024, 1);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0024", cases, famcl::RunCmp0024, 1);
   // clause: D8-BLENDER-CMPNODE-0024 c2
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0024", cases, famcn::RunCmp0024, 2);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0024", cases, famcl::RunCmp0024, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesCmp0031) {
-  const std::vector<famcn::Case>& cases = famcn::k0031c;
+  const std::vector<famcl::Case>& cases = famcl::k0031c;
   // clause: D8-BLENDER-CMPNODE-0031 c1
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0031", cases, famcn::RunCmp0031, 1);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0031", cases, famcl::RunCmp0031, 1);
   // clause: D8-BLENDER-CMPNODE-0031 c2
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0031", cases, famcn::RunCmp0031, 2);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0031", cases, famcl::RunCmp0031, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesCmp0035) {
-  const std::vector<famcn::Case>& cases = famcn::k0035c;
+  const std::vector<famcl::Case>& cases = famcl::k0035c;
   // clause: D8-BLENDER-CMPNODE-0035 c1
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0035", cases, famcn::RunCmp0035, 1);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0035", cases, famcl::RunCmp0035, 1);
   // clause: D8-BLENDER-CMPNODE-0035 c2
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0035", cases, famcn::RunCmp0035, 2);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0035", cases, famcl::RunCmp0035, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesCmp0037) {
-  const std::vector<famcn::Case>& cases = famcn::k0037c;
+  const std::vector<famcl::Case>& cases = famcl::k0037c;
   // clause: D8-BLENDER-CMPNODE-0037 c1
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0037", cases, famcn::RunCmp0037, 1);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0037", cases, famcl::RunCmp0037, 1);
   // clause: D8-BLENDER-CMPNODE-0037 c2
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0037", cases, famcn::RunCmp0037, 2);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0037", cases, famcl::RunCmp0037, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesCmp0038) {
-  const std::vector<famcn::Case>& cases = famcn::k0038c;
+  const std::vector<famcl::Case>& cases = famcl::k0038c;
   // clause: D8-BLENDER-CMPNODE-0038 c1
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0038", cases, famcn::RunCmp0038, 1);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0038", cases, famcl::RunCmp0038, 1);
   // clause: D8-BLENDER-CMPNODE-0038 c2
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0038", cases, famcn::RunCmp0038, 2);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0038", cases, famcl::RunCmp0038, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesCmp0039) {
-  const std::vector<famcn::Case>& cases = famcn::k0039c;
+  const std::vector<famcl::Case>& cases = famcl::k0039c;
   // clause: D8-BLENDER-CMPNODE-0039 c1
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0039", cases, famcn::RunCmp0039, 1);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0039", cases, famcl::RunCmp0039, 1);
   // clause: D8-BLENDER-CMPNODE-0039 c2
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0039", cases, famcn::RunCmp0039, 2);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0039", cases, famcl::RunCmp0039, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesCmp0043) {
-  const std::vector<famcn::Case>& cases = famcn::k0043c;
+  const std::vector<famcl::Case>& cases = famcl::k0043c;
   // clause: D8-BLENDER-CMPNODE-0043 c1
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0043", cases, famcn::RunCmp0043, 1);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0043", cases, famcl::RunCmp0043, 1);
   // clause: D8-BLENDER-CMPNODE-0043 c2
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0043", cases, famcn::RunCmp0043, 2);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0043", cases, famcl::RunCmp0043, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesCmp0049) {
-  const std::vector<famcn::Case>& cases = famcn::k0049c;
+  const std::vector<famcl::Case>& cases = famcl::k0049c;
   // clause: D8-BLENDER-CMPNODE-0049 c1
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0049", cases, famcn::RunCmp0049, 1);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0049", cases, famcl::RunCmp0049, 1);
   // clause: D8-BLENDER-CMPNODE-0049 c2
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0049", cases, famcn::RunCmp0049, 2);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0049", cases, famcl::RunCmp0049, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesCmp0062) {
-  const std::vector<famcn::Case>& cases = famcn::k0062c;
+  const std::vector<famcl::Case>& cases = famcl::k0062c;
   // clause: D8-BLENDER-CMPNODE-0062 c1
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0062", cases, famcn::RunCmp0062, 1);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0062", cases, famcl::RunCmp0062, 1);
   // clause: D8-BLENDER-CMPNODE-0062 c2
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0062", cases, famcn::RunCmp0062, 2);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0062", cases, famcl::RunCmp0062, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesCmp0066) {
-  const std::vector<famcn::Case>& cases = famcn::k0066c;
+  const std::vector<famcl::Case>& cases = famcl::k0066c;
   // clause: D8-BLENDER-CMPNODE-0066 c1
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0066", cases, famcn::RunCmp0066, 1);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0066", cases, famcl::RunCmp0066, 1);
   // clause: D8-BLENDER-CMPNODE-0066 c2
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0066", cases, famcn::RunCmp0066, 2);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0066", cases, famcl::RunCmp0066, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesCmp0067) {
-  const std::vector<famcn::Case>& cases = famcn::k0067c;
+  const std::vector<famcl::Case>& cases = famcl::k0067c;
   // clause: D8-BLENDER-CMPNODE-0067 c1
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0067", cases, famcn::RunCmp0067, 1);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0067", cases, famcl::RunCmp0067, 1);
   // clause: D8-BLENDER-CMPNODE-0067 c2
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0067", cases, famcn::RunCmp0067, 2);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0067", cases, famcl::RunCmp0067, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesCmp0069) {
-  const std::vector<famcn::Case>& cases = famcn::k0069c;
+  const std::vector<famcl::Case>& cases = famcl::k0069c;
   // clause: D8-BLENDER-CMPNODE-0069 c1
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0069", cases, famcn::RunCmp0069, 1);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0069", cases, famcl::RunCmp0069, 1);
   // clause: D8-BLENDER-CMPNODE-0069 c2
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0069", cases, famcn::RunCmp0069, 2);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0069", cases, famcl::RunCmp0069, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesCmp0075) {
-  const std::vector<famcn::Case>& cases = famcn::k0075c;
+  const std::vector<famcl::Case>& cases = famcl::k0075c;
   // clause: D8-BLENDER-CMPNODE-0075 c1
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0075", cases, famcn::RunCmp0075, 1);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0075", cases, famcl::RunCmp0075, 1);
   // clause: D8-BLENDER-CMPNODE-0075 c2
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0075", cases, famcn::RunCmp0075, 2);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0075", cases, famcl::RunCmp0075, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesCmp0077) {
-  const std::vector<famcn::Case>& cases = famcn::k0077c;
+  const std::vector<famcl::Case>& cases = famcl::k0077c;
   // clause: D8-BLENDER-CMPNODE-0077 c1
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0077", cases, famcn::RunCmp0077, 1);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0077", cases, famcl::RunCmp0077, 1);
   // clause: D8-BLENDER-CMPNODE-0077 c2
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0077", cases, famcn::RunCmp0077, 2);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0077", cases, famcl::RunCmp0077, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesCmp0084) {
-  const std::vector<famcn::Case>& cases = famcn::k0084c;
+  const std::vector<famcl::Case>& cases = famcl::k0084c;
   // clause: D8-BLENDER-CMPNODE-0084 c1
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0084", cases, famcn::RunCmp0084, 1);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0084", cases, famcl::RunCmp0084, 1);
   // clause: D8-BLENDER-CMPNODE-0084 c2
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0084", cases, famcn::RunCmp0084, 2);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0084", cases, famcl::RunCmp0084, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesCmp0087) {
-  const std::vector<famcn::Case>& cases = famcn::k0087c;
+  const std::vector<famcl::Case>& cases = famcl::k0087c;
   // clause: D8-BLENDER-CMPNODE-0087 c1
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0087", cases, famcn::RunCmp0087, 1);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0087", cases, famcl::RunCmp0087, 1);
   // clause: D8-BLENDER-CMPNODE-0087 c2
-  famcn::CheckGroup("D8-BLENDER-CMPNODE-0087", cases, famcn::RunCmp0087, 2);
+  famcl::CheckGroup("D8-BLENDER-CMPNODE-0087", cases, famcl::RunCmp0087, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesShd0030) {
-  const std::vector<famcn::Case>& cases = famcn::k0030s;
+  const std::vector<famcl::Case>& cases = famcl::k0030s;
   // clause: D8-BLENDER-SHDNODE-0030 c1
-  famcn::CheckGroup("D8-BLENDER-SHDNODE-0030", cases, famcn::RunShd0030, 1);
+  famcl::CheckGroup("D8-BLENDER-SHDNODE-0030", cases, famcl::RunShd0030, 1);
   // clause: D8-BLENDER-SHDNODE-0030 c2
-  famcn::CheckGroup("D8-BLENDER-SHDNODE-0030", cases, famcn::RunShd0030, 2);
+  famcl::CheckGroup("D8-BLENDER-SHDNODE-0030", cases, famcl::RunShd0030, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesShd0050) {
-  const std::vector<famcn::Case>& cases = famcn::k0050s;
+  const std::vector<famcl::Case>& cases = famcl::k0050s;
   // clause: D8-BLENDER-SHDNODE-0050 c1
-  famcn::CheckGroup("D8-BLENDER-SHDNODE-0050", cases, famcn::RunShd0050, 1);
+  famcl::CheckGroup("D8-BLENDER-SHDNODE-0050", cases, famcl::RunShd0050, 1);
   // clause: D8-BLENDER-SHDNODE-0050 c2
-  famcn::CheckGroup("D8-BLENDER-SHDNODE-0050", cases, famcn::RunShd0050, 2);
+  famcl::CheckGroup("D8-BLENDER-SHDNODE-0050", cases, famcl::RunShd0050, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesShd0064) {
-  const std::vector<famcn::Case>& cases = famcn::k0064s;
+  const std::vector<famcl::Case>& cases = famcl::k0064s;
   // clause: D8-BLENDER-SHDNODE-0064 c1
-  famcn::CheckGroup("D8-BLENDER-SHDNODE-0064", cases, famcn::RunShd0064, 1);
+  famcl::CheckGroup("D8-BLENDER-SHDNODE-0064", cases, famcl::RunShd0064, 1);
   // clause: D8-BLENDER-SHDNODE-0064 c2
-  famcn::CheckGroup("D8-BLENDER-SHDNODE-0064", cases, famcn::RunShd0064, 2);
+  famcl::CheckGroup("D8-BLENDER-SHDNODE-0064", cases, famcl::RunShd0064, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesShd0073) {
-  const std::vector<famcn::Case>& cases = famcn::k0073s;
+  const std::vector<famcl::Case>& cases = famcl::k0073s;
   // clause: D8-BLENDER-SHDNODE-0073 c1
-  famcn::CheckGroup("D8-BLENDER-SHDNODE-0073", cases, famcn::RunShd0073, 1);
+  famcl::CheckGroup("D8-BLENDER-SHDNODE-0073", cases, famcl::RunShd0073, 1);
   // clause: D8-BLENDER-SHDNODE-0073 c2
-  famcn::CheckGroup("D8-BLENDER-SHDNODE-0073", cases, famcn::RunShd0073, 2);
+  famcl::CheckGroup("D8-BLENDER-SHDNODE-0073", cases, famcl::RunShd0073, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesShd0054) {
-  const std::vector<famcn::Case>& cases = famcn::k0054s;
+  const std::vector<famcl::Case>& cases = famcl::k0054s;
   // clause: D8-BLENDER-SHDNODE-0054 c1
-  famcn::CheckGroup("D8-BLENDER-SHDNODE-0054", cases, famcn::RunShd0054, 1);
+  famcl::CheckGroup("D8-BLENDER-SHDNODE-0054", cases, famcl::RunShd0054, 1);
   // clause: D8-BLENDER-SHDNODE-0054 c2
-  famcn::CheckGroup("D8-BLENDER-SHDNODE-0054", cases, famcn::RunShd0054, 2);
+  famcl::CheckGroup("D8-BLENDER-SHDNODE-0054", cases, famcl::RunShd0054, 2);
 }
 
 D8_EXTRA_TEST(FamColorNodesShd0077) {
-  const std::vector<famcn::Case>& cases = famcn::k0077s;
+  const std::vector<famcl::Case>& cases = famcl::k0077s;
   // clause: D8-BLENDER-SHDNODE-0077 c1
-  famcn::CheckGroup("D8-BLENDER-SHDNODE-0077", cases, famcn::RunShd0077, 1);
+  famcl::CheckGroup("D8-BLENDER-SHDNODE-0077", cases, famcl::RunShd0077, 1);
   // clause: D8-BLENDER-SHDNODE-0077 c2
-  famcn::CheckGroup("D8-BLENDER-SHDNODE-0077", cases, famcn::RunShd0077, 2);
+  famcl::CheckGroup("D8-BLENDER-SHDNODE-0077", cases, famcl::RunShd0077, 2);
 }
 

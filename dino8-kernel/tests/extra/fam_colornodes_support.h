@@ -15,7 +15,7 @@
 #include "fam_harness.h"
 #include "test_registry.h"
 
-namespace famcn {
+namespace famcl {
 
 namespace cn = dino8::kernel::colornodes;
 using Runner = std::vector<double> (*)(const Case&);
@@ -162,4 +162,4 @@ inline void CheckGroup(const char* row, const std::vector<Case>& cases, Runner r
   d8test::Check(seen > 0, name.c_str());
 }
 
-}  // namespace famcn
+}  // namespace famcl
