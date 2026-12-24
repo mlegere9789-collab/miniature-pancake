@@ -290,10 +290,12 @@ def gen_g0125():
     add_case("y = -pi/2 + 2e-9 is not", [trs((0, 0, 0), (-0.8, -PI / 2 + 2e-9, 0.4), (1, 1, 1))], group=2)
     for sx_ in (0.5, -0.8):
         cx_ = math.sqrt(1.0 - sx_ * sx_)
-        # a proper rotation Rz(0) Ry Rx with cos y = 1e-9 exactly (sin y = 1 to double precision): rows (cy, sx, cx), (0, cx, -sx), (-1, cy sx, cy cx)
-        cos9 = mat([[1e-9, sx_, cx_], [0.0, cx_, -sx_], [-1.0, 1e-9 * sx_, 1e-9 * cx_]], (1, 2, 3))
-        assert euler_py(cos9)[2] == 0.0
-        add_case("a cosine of y of exactly 1e-9 (a proper rotation, sin x = %g) is still gimbal-locked" % sx_, [cos9], group=2)
+        # a proper rotation Rz(pi/2) Ry Rx with cos y = 1e-9 exactly (sin y = 1 to double precision), so that the two branches differ in z (0 or pi/2) and in x:
+        # rows (0, -cx, sx), (cy, sx, cx), (-1, cy sx, cy cx); the hypot of its first column's top two entries is exactly the double 1e-9
+        cos9 = mat([[0.0, -cx_, sx_], [1e-9, sx_, cx_], [-1.0, 1e-9 * sx_, 1e-9 * cx_]], (1, 2, 3))
+        assert math.hypot(cos9[0], cos9[4]) == 1e-9
+        assert abs(euler_py(cos9)[0] - math.atan2(-cx_, sx_)) < 1e-12 and abs(math.atan2(sx_, cx_) - math.atan2(-cx_, sx_)) > 0.5  # the two branches differ in x too
+        add_case("a cosine of y of exactly 1e-9 (a proper rotation turned by pi/2 about z, sin x = %g) is still gimbal-locked: z = 0" % sx_, [cos9], group=2)
     for e in [(0.9, PI / 2 - 1.001e-9, 0.4), (-0.8, -PI / 2 + 1.001e-9, -0.6)]:
         x = trs((0, 0, 0), e, (1, 1, 1))
         got = euler_py(x)
