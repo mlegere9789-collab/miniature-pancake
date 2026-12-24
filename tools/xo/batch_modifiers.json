@@ -4,7 +4,7 @@
  "scope_note": "These credits cover new kernel functions (src/modifiers_sq29.cpp) that model twenty stack modifiers (cast, displace, lattice, warp, wave, shrinkwrap, curve bend, armature, anchor, Laplacian smooth, UV project and warp, weight mix, Catmull-Clark and flat subdivision, wireframe, skin, block remesh, normal edit, weighted normals) by closed-form tables; none claims equality with Blender output data.",
  "claim_map": {
   "file": "dino8-kernel/src/modifiers_sq29.cpp",
-  "note": "Claimed code: every line of src/modifiers_sq29.cpp that holds code lies in one of the seven gated ranges (lines 11-612; lines 1-10 are includes). Each range was gated with every mutant the tool generates for it (--max-per-line 30, above the largest per-line count, --max 3000, above the candidate count, so nothing is sampled out; the tool's own pool drops duplicate mutants), seed 17, at the code and test commit a7904350 that is also the branch's code tip; earlier tuning runs (seeds 5, 7, 11, 13) are superseded.",
+  "note": "Claimed code: every line of src/modifiers_sq29.cpp that holds code lies in one of the seven gated ranges (lines 11-619; lines 1-10 are includes). Each range was gated with every mutant the tool generates for it (--max-per-line 30, above the largest per-line count, --max 3000, above the candidate count, so nothing is sampled out; the tool's own pool drops duplicate mutants), seed 37, at the code and test commit df14dcbc that is also the branch's code tip (re-run after the reviewer fixes; the earlier seed-17 run and the seed-31 run at df018bce are superseded).",
   "tests_run": "all twenty FamModifiers tests against every range",
   "groups": [
    {
@@ -60,7 +60,7 @@
    },
    {
     "gate": "parity/qc/w0_p2_modifiers_gate/remesh.json",
-    "lines": "503-570",
+    "lines": "503-579",
     "what": "RemeshBlocks",
     "rows": [
      "D8-BLENDER-MODIFIER-0060"
@@ -68,7 +68,7 @@
    },
    {
     "gate": "parity/qc/w0_p2_modifiers_gate/normals.json",
-    "lines": "571-612",
+    "lines": "580-619",
     "what": "NormalEdit, WeightedNormals",
     "rows": [
      "D8-BLENDER-MODIFIER-0056",
@@ -132,7 +132,7 @@
     },
     {
      "id": "c4",
-     "text": "an empty or reversed ramp range, a ramp axis of 3 or -1, NaN or infinite numbers, a face of two corners, a corner index equal to the vertex count or negative, a repeated corner and a non-finite vertex are refused with an invalid-argument error"
+     "text": "an empty or reversed ramp range, a ramp end that is NaN or -infinity (lower) or +infinity (upper), a ramp axis of 3 or -1, NaN or infinite numbers, a face of two corners, a corner index equal to the vertex count or negative, a repeated corner and a non-finite vertex are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -170,7 +170,7 @@
     },
     {
      "id": "c4",
-     "text": "sizes under 2 on each axis, 7 or 9 control points for a 2x2x2 lattice, a box without extent on each axis or with a reversed extent, and NaN or infinite points, control points or box corners are refused with an invalid-argument error"
+     "text": "sizes under 2 on each axis, 7 or 9 control points for a 2x2x2 lattice, a box without extent on each axis or with a reversed extent, and NaN or infinite points, control points or box corners (the lower corner at -infinity on x and z, the upper one at +infinity) are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -204,7 +204,7 @@
     },
     {
      "id": "c3",
-     "text": "radius zero, negative or NaN, NaN strength, NaN from, infinite to and a NaN point are refused with an invalid-argument error"
+     "text": "radius zero, negative, NaN or +infinity, NaN strength, NaN from, infinite to and a NaN point are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -238,7 +238,7 @@
     },
     {
      "id": "c3",
-     "text": "width zero, negative or NaN, a negative or NaN falloff, axis 3 or -1, NaN in height, speed, time, phase, an infinite start coordinate and a NaN point are refused with an invalid-argument error"
+     "text": "width zero, negative, NaN or +infinity, a negative, NaN or +infinity falloff, axis 3 or -1, NaN in height, speed, time, phase, an infinite start coordinate and a NaN point are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -272,7 +272,7 @@
     },
     {
      "id": "c3",
-     "text": "a zero or NaN normal, an infinite plane point, NaN offsets, sphere radius zero, negative or NaN, a NaN sphere centre and NaN points are refused with an invalid-argument error"
+     "text": "a zero, NaN or infinite normal (on z and on x), an infinite plane point, NaN offsets, sphere radius zero, negative, NaN or +infinity, a NaN sphere centre and NaN points are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -340,7 +340,7 @@
     },
     {
      "id": "c3",
-     "text": "a bone index of -1 or equal to the bone count, a negative, NaN or infinite weight, a zero or infinite axis, NaN angle, NaN pivot, infinite translation, one weight list too few or too many and a NaN point are refused with an invalid-argument error"
+     "text": "a bone index of -1 or equal to the bone count, a negative, NaN or infinite weight, a zero or infinite axis, NaN angle, NaN pivot, infinite translation, one weight list too few or too many and a NaN point are refused, and so is a bone with a zero or infinite axis, a NaN pivot or angle or an infinite translation that no weight list refers to (every bone is checked, also with all weight lists empty) with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -374,7 +374,7 @@
     },
     {
      "id": "c3",
-     "text": "radius zero or NaN, a weight list one short or one long, weights 1.0000001 and -1e-9, NaN scale, NaN strength, NaN centre, infinite translation and a NaN point are refused with an invalid-argument error"
+     "text": "radius zero, NaN or +infinity, a weight list one short or one long, weights 1.0000001 and -1e-9, NaN scale, NaN strength, NaN centre, infinite translation and a NaN point are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -408,7 +408,7 @@
     },
     {
      "id": "c3",
-     "text": "a negative iteration count, NaN and infinite lambda, a weight list one short, weights 1.5 and -0.25, a face with a repeated corner, an out-of-range corner and a NaN vertex are refused with an invalid-argument error"
+     "text": "a negative iteration count, NaN and infinite lambda, a weight list one short or one long, weights 1.5 and -0.25, a face with a repeated corner, an out-of-range corner and a NaN vertex are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -442,7 +442,7 @@
     },
     {
      "id": "c3",
-     "text": "each zero axis, scale zero, negative, NaN and infinite in each slot, NaN offsets, an infinite origin, NaN and infinite axes and a NaN point are refused with an invalid-argument error"
+     "text": "each zero axis, scale zero, negative, NaN and infinite in each slot, NaN offsets, an infinite origin, NaN and infinite axes (u and v) and a NaN point are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -510,7 +510,7 @@
     },
     {
      "id": "c3",
-     "text": "unequal sizes, weights of 1.1 and -0.1 in either list, NaN weights and factors 1.1, -0.1 and NaN are refused with an invalid-argument error"
+     "text": "a longer than b, a shorter than b, weights of 1.1 and -0.1 in either list, NaN weights and factors 1.1, -0.1 and NaN are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -536,7 +536,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "vertex lists and quad lists equal the oracle's exactly in order, for a cube (levels 0, 1, 2), an unequal tetrahedron (1, 2), an octahedron, pentagonal and hexagonal prisms, single quad and triangle, sheets, a bow-tie vertex, a lone unused vertex, an open fan and an empty mesh"
+     "text": "vertex lists and quad lists equal the oracle's exactly in order, for a cube (levels 0, 1, 2), an unequal tetrahedron (1, 2), an octahedron, pentagonal and hexagonal prisms, single quad and triangle, sheets, two quads meeting only at a vertex (a symmetric pair and an unequal pair, whose pinch vertex has four boundary edges and stays), a lone unused vertex, an open fan and an empty mesh"
     },
     {
      "id": "c2",
@@ -570,7 +570,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "vertex lists and quad lists equal the oracle's exactly in order, for a cube (levels 0, 1, 2), an unequal tetrahedron (1, 2), an octahedron, pentagonal and hexagonal prisms, single quad and triangle, sheets, a bow-tie vertex, a lone unused vertex, an open fan and an empty mesh"
+     "text": "vertex lists and quad lists equal the oracle's exactly in order, for a cube (levels 0, 1, 2), an unequal tetrahedron (1, 2), an octahedron, pentagonal and hexagonal prisms, single quad and triangle, sheets, two quads meeting only at a vertex (a symmetric pair and an unequal pair, whose pinch vertex has four boundary edges and stays), a lone unused vertex, an open fan and an empty mesh"
     },
     {
      "id": "c2",
@@ -646,7 +646,7 @@
     },
     {
      "id": "c3",
-     "text": "one point, radii of another count, radius zero, negative, NaN or infinite, coincident points, a bend, a reversal, a deviation of 2e-9 of a segment length and a NaN point are refused with an invalid-argument error"
+     "text": "one point, fewer or more radii than points, radius zero, negative, NaN or infinite, coincident points, a bend, a reversal, a deviation of 2e-9 of a segment length and a NaN point are refused with an invalid-argument error"
     }
    ],
    "gate_files": [
@@ -672,15 +672,15 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "vertex, edge, face counts, area and volume of the output equal the oracle's (solid cubes counted from the solid's inequalities) for a cube at voxel 0.5, 1, 0.7 and with shifted origins, a box, two octahedra, a regular tetrahedron and a 1 x 100 x 1000 box of exactly 100000 cubes (counts and area only; the volume of that case is left out because fan-volume rounding exceeds the tolerance)"
+     "text": "vertex, edge, face counts, area and volume of the output equal the oracle's (solid cubes counted from the solid's inequalities) for a cube at voxel 0.5, 1, 0.7 and with shifted origins, a box, two octahedra, a regular tetrahedron and a 1 x 100 x 1000 box of exactly 100000 cubes (counts and area only; the volume of that case is left out because fan-volume rounding exceeds the tolerance); two boxes at grid index exactly +1e9 and -1e9 (counts, area and bounds) are accepted"
     },
     {
      "id": "c2",
-     "text": "cell centres lying exactly on faces are not solid (origin shifted so that centres land on the cube's faces), a voxel larger than the solid gives an empty result, and a grid of 100001 cubes is refused"
+     "text": "cell centres lying exactly on faces are not solid (origin shifted so that centres land on the cube's faces), a voxel larger than the solid gives an empty result, a grid of 100001 cubes is refused, and so are a one-cube box with its upper index at 1e9+1, one with its lower index at -1e9-1, boxes near +-1e12 voxels, a cube of half-side 3e9 and a voxel of 1e-300"
     },
     {
      "id": "c3",
-     "text": "voxel zero, negative, NaN or infinite, a NaN origin, an empty solid, a solid without faces, a face of no area and a NaN vertex are refused with an invalid-argument error"
+     "text": "voxel zero, negative, NaN or infinite, a NaN origin coordinate on each axis and an infinite one, an empty solid, a solid without faces, a face of no area and a NaN vertex are refused with an invalid-argument error"
     }
    ],
    "gate_files": [

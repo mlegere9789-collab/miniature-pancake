@@ -1,6 +1,6 @@
 {
  "file": "dino8-kernel/src/modifiers_sq29.cpp",
- "note": "Claimed code: every line of src/modifiers_sq29.cpp that holds code lies in one of the seven gated ranges (lines 11-612; lines 1-10 are includes). Each range was gated with every mutant the tool generates for it (--max-per-line 30, above the largest per-line count, --max 3000, above the candidate count, so nothing is sampled out; the tool's own pool drops duplicate mutants), seed 17, at the code and test commit a7904350 that is also the branch's code tip; earlier tuning runs (seeds 5, 7, 11, 13) are superseded.",
+ "note": "Claimed code: every line of src/modifiers_sq29.cpp that holds code lies in one of the seven gated ranges (lines 11-619; lines 1-10 are includes). Each range was gated with every mutant the tool generates for it (--max-per-line 30, above the largest per-line count, --max 3000, above the candidate count, so nothing is sampled out; the tool's own pool drops duplicate mutants), seed 37, at the code and test commit df14dcbc that is also the branch's code tip (re-run after the reviewer fixes; the earlier seed-17 run and the seed-31 run at df018bce are superseded).",
  "tests_run": "all twenty FamModifiers tests against every range",
  "groups": [
   {
@@ -56,7 +56,7 @@
   },
   {
    "gate": "parity/qc/w0_p2_modifiers_gate/remesh.json",
-   "lines": "503-570",
+   "lines": "503-579",
    "what": "RemeshBlocks",
    "rows": [
     "D8-BLENDER-MODIFIER-0060"
@@ -64,7 +64,7 @@
   },
   {
    "gate": "parity/qc/w0_p2_modifiers_gate/normals.json",
-   "lines": "571-612",
+   "lines": "580-619",
    "what": "NormalEdit, WeightedNormals",
    "rows": [
     "D8-BLENDER-MODIFIER-0056",
