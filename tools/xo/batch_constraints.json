@@ -1,0 +1,759 @@
+{
+ "batch_id": "p2-constraints",
+ "branch": "w0-p2-constraints",
+ "scope_note": "These 17 credits cover closed-form object constraints in the kernel's own world-pose model (Copy Location, Rotation, Scale and Transforms, Limit Location, Rotation, Size and Distance, Track To, Damped Track, Locked Track, Floor, Stretch To, Maintain Volume, Child Of, Transformation, Clamp To) pinned by Python-oracle tables; none claims equality with the reference application's resulting transform (that is in the open remainder rows D8-BLENDER-SPLITB-4101 to 4117).",
+ "claim_map": {
+  "source": "dino8-kernel/src/constraints_sq29.cpp",
+  "functions": {
+   "Add": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "15-15"
+   },
+   "Sub": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "16-16"
+   },
+   "Mul": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "17-17"
+   },
+   "Dot": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "18-18"
+   },
+   "Cross": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "19-19"
+   },
+   "Len": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "20-20"
+   },
+   "Unit": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "21-21"
+   },
+   "Comp": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "23-30"
+   },
+   "SetComp": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "31-38"
+   },
+   "Finite": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "40-40"
+   },
+   "Finite#2": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "41-45"
+   },
+   "CheckPose": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "46-48"
+   },
+   "CheckGate": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "49-51"
+   },
+   "CheckAxis": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "52-54"
+   },
+   "Col": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "57-57"
+   },
+   "FromCols": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "58-67"
+   },
+   "Mul3": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "68-73"
+   },
+   "Transposed": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "74-74"
+   },
+   "AxisAngle": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "77-90"
+   },
+   "BlendRot": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "93-104"
+   },
+   "Blend": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "106-114"
+   },
+   "AxisIndex": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "117-117"
+   },
+   "AxisSign": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "118-118"
+   },
+   "Frame": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "121-130"
+   },
+   "Raw": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "132-138"
+   },
+   "WithRot": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "140-144"
+   },
+   "TrackFrame": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "147-152"
+   },
+   "LimitCommon": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "154-170"
+   },
+   "MatrixOf": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "173-182"
+   },
+   "Chain": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "185-195"
+   },
+   "EulerToMatrix": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "199-212"
+   },
+   "CopyLocation": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "214-227"
+   },
+   "CopyRotation": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "229-243"
+   },
+   "CopyScale": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "245-260"
+   },
+   "CopyTransforms": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "262-267"
+   },
+   "LimitLocation": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "269-269"
+   },
+   "LimitRotation": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "270-270"
+   },
+   "LimitScale": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "271-271"
+   },
+   "LimitDistance": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "273-287"
+   },
+   "TrackTo": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "289-299"
+   },
+   "DampedTrack": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "301-316"
+   },
+   "LockedTrack": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "318-332"
+   },
+   "Floor": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "334-345"
+   },
+   "StretchTo": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "347-369"
+   },
+   "MaintainVolume": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "371-384"
+   },
+   "SetInverse": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "386-409"
+   },
+   "ChildOf": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "411-430"
+   },
+   "Transformation": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "432-456"
+   },
+   "ClampTo": {
+    "file": "dino8-kernel/src/constraints_sq29.cpp",
+    "lines": "458-492"
+   }
+  },
+  "test_file": "dino8-kernel/tests/extra/fam_constraints_tests.cpp",
+  "gate": "parity/qc/w0_p2_constraints_gate/constraints_family.json",
+  "gate_range": "15-492"
+ },
+ "rows": [
+  {
+   "id": "D8-BLENDER-CONSTRNT-0006",
+   "tests": [
+    "extra::FamConstraintCopyLocation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "at influence 1 the result pose equals the closed form on every table case: takes the target's world location for the axes switched on (each negated when its invert flag is set) and leaves the other axes, the rotation and the scale of the owner alone; with the offset flag the owner's own location along each copied axis is added to the copied value"
+    },
+    {
+     "id": "c2",
+     "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+    },
+    {
+     "id": "c3",
+     "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+    },
+    {
+     "id": "c4",
+     "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_constraints_gate/constraints_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4101"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CONSTRNT-0007",
+   "tests": [
+    "extra::FamConstraintCopyRotation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "at influence 1 the result pose equals the closed form on every table case: sets the owner's X, Y and Z rotation angles (the XYZ Euler convention of the model) to the target's for the axes switched on, each negated when its invert flag is set, or in add mode adds them to the owner's own angles; location and scale of the owner are untouched"
+    },
+    {
+     "id": "c2",
+     "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+    },
+    {
+     "id": "c3",
+     "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+    },
+    {
+     "id": "c4",
+     "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_constraints_gate/constraints_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4102"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CONSTRNT-0008",
+   "tests": [
+    "extra::FamConstraintCopyScale"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "at influence 1 the result pose equals the closed form on every table case: sets the owner's scale on the axes switched on to the target's scale raised to the power (the used target scales must be positive, otherwise the call is refused), multiplied by the owner's own scale when the multiply flag is set; other axes, location and rotation are untouched"
+    },
+    {
+     "id": "c2",
+     "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+    },
+    {
+     "id": "c3",
+     "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+    },
+    {
+     "id": "c4",
+     "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_constraints_gate/constraints_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4103"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CONSTRNT-0009",
+   "tests": [
+    "extra::FamConstraintCopyTransforms"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "at influence 1 the result pose equals the closed form on every table case: gives the owner the target's world location, rotation and scale; the blend by influence moves location and scale linearly and rotation along the shortest arc between the two orientations (checked on ten pairs of orientations up to 2.9 rad apart); a blend with influence strictly between 0 and 1 of orientations more than 3.0 rad apart is refused, while influence 0 and influence 1 are never refused"
+    },
+    {
+     "id": "c2",
+     "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+    },
+    {
+     "id": "c3",
+     "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+    },
+    {
+     "id": "c4",
+     "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_constraints_gate/constraints_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4104"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CONSTRNT-0017",
+   "tests": [
+    "extra::FamConstraintLimitLocation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "at influence 1 the result pose equals the closed form on every table case: clamps the owner's world location on each axis between the lower and upper limits that are switched on (a limit that is off has no effect, equal limits pin the axis, a lower limit above an upper limit that are both on is refused) and leaves rotation and scale alone"
+    },
+    {
+     "id": "c2",
+     "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+    },
+    {
+     "id": "c3",
+     "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+    },
+    {
+     "id": "c4",
+     "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_constraints_gate/constraints_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4105"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CONSTRNT-0018",
+   "tests": [
+    "extra::FamConstraintLimitRotation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "at influence 1 the result pose equals the closed form on every table case: clamps the owner's X, Y and Z rotation angles (the XYZ Euler convention of the model) between the lower and upper limits that are switched on and leaves location and scale alone; a lower limit above an upper limit that are both on is refused"
+    },
+    {
+     "id": "c2",
+     "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+    },
+    {
+     "id": "c3",
+     "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+    },
+    {
+     "id": "c4",
+     "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_constraints_gate/constraints_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4106"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CONSTRNT-0019",
+   "tests": [
+    "extra::FamConstraintLimitScale"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "at influence 1 the result pose equals the closed form on every table case: clamps the owner's scale on each axis between the lower and upper limits that are switched on and leaves location and rotation alone; a lower limit above an upper limit that are both on is refused"
+    },
+    {
+     "id": "c2",
+     "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+    },
+    {
+     "id": "c3",
+     "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+    },
+    {
+     "id": "c4",
+     "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_constraints_gate/constraints_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4107"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CONSTRNT-0016",
+   "tests": [
+    "extra::FamConstraintLimitDistance"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "at influence 1 the result pose equals the closed form on every table case: keeps the owner's world location within (inside mode), at least at (outside mode) or exactly at (surface mode) the distance from the target's location by moving it along the line from the target; an owner on the target's location is left alone; rotation and scale are untouched"
+    },
+    {
+     "id": "c2",
+     "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+    },
+    {
+     "id": "c3",
+     "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+    },
+    {
+     "id": "c4",
+     "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_constraints_gate/constraints_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4108"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CONSTRNT-0027",
+   "tests": [
+    "extra::FamConstraintTrackTo"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "at influence 1 the result pose equals the closed form on every table case: turns the owner so that its chosen signed axis points from its location at the target's location and its chosen up axis lies in the plane of that direction and world +Z on the +Z side (world +Y when the direction is parallel to Z), whatever its previous rotation; location and scale are untouched and a target at the owner's location leaves the owner alone"
+    },
+    {
+     "id": "c2",
+     "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+    },
+    {
+     "id": "c3",
+     "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+    },
+    {
+     "id": "c4",
+     "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_constraints_gate/constraints_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4109"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CONSTRNT-0010",
+   "tests": [
+    "extra::FamConstraintDampedTrack"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "at influence 1 the result pose equals the closed form on every table case: turns the owner by the smallest rotation (about the axis perpendicular to both directions) that brings its chosen signed axis onto the direction from its location to the target's, so that the turn about that axis is the one the owner already had; a target on the axis, opposite to it, or at the owner's location leaves the owner alone; location and scale are untouched"
+    },
+    {
+     "id": "c2",
+     "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+    },
+    {
+     "id": "c3",
+     "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+    },
+    {
+     "id": "c4",
+     "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_constraints_gate/constraints_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4110"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CONSTRNT-0020",
+   "tests": [
+    "extra::FamConstraintLockedTrack"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "at influence 1 the result pose equals the closed form on every table case: turns the owner about its own chosen lock axis only, which keeps its world direction, to the angle at which its chosen signed track axis points as closely at the target as that allows (the track axis ends up along the part of the direction perpendicular to the lock axis); a target on the lock axis or at the owner's location leaves the owner alone; location and scale are untouched"
+    },
+    {
+     "id": "c2",
+     "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+    },
+    {
+     "id": "c3",
+     "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+    },
+    {
+     "id": "c4",
+     "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_constraints_gate/constraints_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4111"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CONSTRNT-0011",
+   "tests": [
+    "extra::FamConstraintFloor"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "at influence 1 the result pose equals the closed form on every table case: keeps the owner's world location on the positive side of the plane through the target's location whose normal is the target's chosen signed axis, at least the offset above it (a negative offset allows that much below); an owner already further out is left alone; rotation and scale are untouched"
+    },
+    {
+     "id": "c2",
+     "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+    },
+    {
+     "id": "c3",
+     "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+    },
+    {
+     "id": "c4",
+     "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_constraints_gate/constraints_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4112"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CONSTRNT-0026",
+   "tests": [
+    "extra::FamConstraintStretchTo"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "at influence 1 the result pose equals the closed form on every table case: turns the owner's +Y axis at the target as Track To with up axis Z does and multiplies the owner's Y scale by f = distance / rest length; the volume mode then divides the X and Z scales by the square root of f (mode 1), only X by f (mode 2) or only Z by f (mode 3), or leaves them (mode 0); location is untouched and a target at the owner's location leaves the owner alone"
+    },
+    {
+     "id": "c2",
+     "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+    },
+    {
+     "id": "c3",
+     "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+    },
+    {
+     "id": "c4",
+     "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_constraints_gate/constraints_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4113"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CONSTRNT-0021",
+   "tests": [
+    "extra::FamConstraintMaintainVolume"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "at influence 1 the result pose equals the closed form on every table case: multiplies the two scales other than the free axis's by the common factor sqrt(volume / (sx * sy * sz)) so that the product of the three scales equals the volume while the free axis's scale is kept; a scale product that is not positive leaves the owner alone; location and rotation are untouched"
+    },
+    {
+     "id": "c2",
+     "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+    },
+    {
+     "id": "c3",
+     "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+    },
+    {
+     "id": "c4",
+     "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_constraints_gate/constraints_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4114"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CONSTRNT-0004",
+   "tests": [
+    "extra::FamConstraintChildOf"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "at influence 1 the result pose equals the closed form on every table case: makes the owner's world matrix target_world * stored_inverse * owner_world, then reads location, rotation and scale off it (a result with sheared columns, a collapsed axis or a negative determinant is refused); the stored inverse set by the set-inverse operation is the matrix inverse of the target's world matrix at that moment, so that the owner does not move until the target does (a singular or non-finite matrix is refused)"
+    },
+    {
+     "id": "c2",
+     "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+    },
+    {
+     "id": "c3",
+     "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+    },
+    {
+     "id": "c4",
+     "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+    },
+    {
+     "id": "c5",
+     "text": "the stored inverse equals the matrix inverse of the target's world matrix and a singular or non-finite matrix is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_constraints_gate/constraints_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4115"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CONSTRNT-0029",
+   "tests": [
+    "extra::FamConstraintTransformation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "at influence 1 the result pose equals the closed form on every table case: for each destination axis switched on, reads one chosen axis of the target's location, angles or scale, clamps it to the source range, maps it linearly onto the destination range (a source range of zero width gives the start of the destination range, a reversed destination range reverses the mapping) and writes it into the owner's location, angles or scale, or adds it to the owner's own value in add mode; a reversed source range or an invalid choice is refused"
+    },
+    {
+     "id": "c2",
+     "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+    },
+    {
+     "id": "c3",
+     "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+    },
+    {
+     "id": "c4",
+     "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_constraints_gate/constraints_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4116"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CONSTRNT-0005",
+   "tests": [
+    "extra::FamConstraintClampTo"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "at influence 1 the result pose equals the closed form on every table case: moves the owner's world location onto a polyline (the target curve of the model: straight segments between its points): the owner's coordinate along the chosen axis, taken as a fraction of the polyline's own range along that axis and clamped to 0..1 (or wrapped when cyclic), selects the point at that fraction of the total length; a polyline with no extent along the axis gives its first point; rotation and scale are untouched"
+    },
+    {
+     "id": "c2",
+     "text": "at influence strictly between 0 and 1 the location and scale are the linear blend and the rotation the shortest-arc blend of the unconstrained and the fully constrained pose"
+    },
+    {
+     "id": "c3",
+     "text": "disabled, or at influence 0, the result is the unconstrained pose of the owner"
+    },
+    {
+     "id": "c4",
+     "text": "an influence outside [0, 1] or not a number (also when disabled), a pose with a non-finite number and every invalid option of the table are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_constraints_gate/constraints_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4117"
+   ]
+  }
+ ]
+}
