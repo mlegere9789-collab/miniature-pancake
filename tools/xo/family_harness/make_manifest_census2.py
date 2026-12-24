@@ -38,8 +38,8 @@ def main():
     rows = []
     for spec in ROWS:
         rid = spec["id"]
-        rows.append({"id": rid, "tests": [spec["test"]], "clauses": [{"id": str(i + 1), "text": c} for i, c in enumerate(spec["clauses"])],
-                     "gate_files": ["parity/qc/w0_p2_census2_gate/%s.json" % g for g in ROWGROUPS[rid]], "own_mutants": 0, "own_killed": 0, "split_rows": [spec["remainder"]]})
+        rows.append({"id": rid, "tests": spec["tests"], "clauses": [{"id": str(i + 1), "text": c} for i, c in enumerate(spec["clauses"])],
+                     "gate_files": ["parity/qc/w0_p2_census2_gate/%s.json" % g for g in ROWGROUPS[rid]], "own_mutants": 0, "own_killed": 0})
     man = {"batch_id": "p2-census2", "branch": "w0-p2-census2", "split_rows": sorted(s["remainder"] for s in ROWS), "legacy": False, "claim_map": GROUPS, "rows": rows}
     with open(os.path.join(ROOT, "tools", "xo", "batch_census2.json"), "w") as f:
         json.dump(man, f, indent=1)

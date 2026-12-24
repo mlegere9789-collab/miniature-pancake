@@ -34,7 +34,7 @@ def main():
     for spec in ROWS:
         r = cen[cby[spec["id"]]]
         r["statement"] = spec["statement"]
-        r["acceptance"] = [{"test_id": spec["test"], "corpus": spec["corpus"], "tolerance": spec["tolerance"]}]
+        r["acceptance"] = [{"test_id": t, "corpus": spec["corpus"], "tolerance": spec["tolerance"]} for t in spec["tests"]]
         note = r.get("notes", "")
         base_note = note.split(NOTE_DATE)[0].rstrip()
         r["notes"] = (base_note + " " if base_note else "") + NOTE_DATE + ": " + spec["note"]

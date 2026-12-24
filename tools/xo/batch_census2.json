@@ -61,15 +61,13 @@
     "parity/qc/w0_p2_census2_gate/g1arc.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-4801"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-CENSUS-0002",
    "tests": [
-    "extra::Census2CircleCentresTwoObjectsRadius"
+    "extra::Census2CircleCentresTwoObjectsRadius",
+    "extra::Census2ContactToleranceEdges"
    ],
    "clauses": [
     {
@@ -93,15 +91,13 @@
     "parity/qc/w0_p2_census2_gate/g2tan.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-4802"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-CENSUS-0003",
    "tests": [
-    "extra::Census2CirclesTangentToThreeLines"
+    "extra::Census2CirclesTangentToThreeLines",
+    "extra::Census2ContactToleranceEdges"
    ],
    "clauses": [
     {
@@ -125,10 +121,7 @@
     "parity/qc/w0_p2_census2_gate/g2tan.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-4803"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-CENSUS-0006",
@@ -157,10 +150,7 @@
     "parity/qc/w0_p2_census2_gate/g34.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-4804"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-CENSUS-0007",
@@ -185,10 +175,7 @@
     "parity/qc/w0_p2_census2_gate/g34.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-4805"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-CENSUS-0008",
@@ -213,10 +200,7 @@
     "parity/qc/w0_p2_census2_gate/g34.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-4806"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-CENSUS-0009",
@@ -237,10 +221,7 @@
     "parity/qc/w0_p2_census2_gate/g34.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-4807"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-CENSUS-0010",
@@ -269,10 +250,7 @@
     "parity/qc/w0_p2_census2_gate/g34.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-4808"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-CENSUS-1360",
@@ -294,10 +272,7 @@
     "parity/qc/w0_p2_census2_gate/g34.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-4809"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-CENSUS-1361",
@@ -318,10 +293,7 @@
     "parity/qc/w0_p2_census2_gate/g34.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-4810"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-CENSUS-1364",
@@ -342,10 +314,7 @@
     "parity/qc/w0_p2_census2_gate/g34.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-4811"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-CENSUS-1365",
@@ -366,10 +335,7 @@
     "parity/qc/w0_p2_census2_gate/g34.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-4812"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-CENSUS-1325",
@@ -386,10 +352,7 @@
     "parity/qc/w0_p2_census2_gate/g34.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-4813"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-CENSUS-1328",
@@ -406,10 +369,7 @@
     "parity/qc/w0_p2_census2_gate/g34.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-4814"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-CENSUS-0984",
@@ -430,10 +390,7 @@
     "parity/qc/w0_p2_census2_gate/g5grid.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-4815"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-CENSUS-0986",
@@ -454,10 +411,7 @@
     "parity/qc/w0_p2_census2_gate/g5grid.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-4816"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-CENSUS-0987",
@@ -482,10 +436,7 @@
     "parity/qc/w0_p2_census2_gate/g5grid.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-4817"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-CENSUS-0990",
@@ -510,10 +461,7 @@
     "parity/qc/w0_p2_census2_gate/g6osnap.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-4818"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-CENSUS-1346",
@@ -530,10 +478,7 @@
     "parity/qc/w0_p2_census2_gate/g6osnap.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-4819"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-CENSUS-1347",
@@ -550,10 +495,7 @@
     "parity/qc/w0_p2_census2_gate/g6osnap.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-4820"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-CENSUS-1348",
@@ -570,10 +512,7 @@
     "parity/qc/w0_p2_census2_gate/g6osnap.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-4821"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-CENSUS-1351",
@@ -594,10 +533,7 @@
     "parity/qc/w0_p2_census2_gate/g7sel.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-4822"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-CENSUS-1353",
@@ -618,10 +554,7 @@
     "parity/qc/w0_p2_census2_gate/g7sel.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-4823"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-CENSUS-1354",
@@ -642,10 +575,7 @@
     "parity/qc/w0_p2_census2_gate/g7sel.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-4824"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-CENSUS-1356",
@@ -670,10 +600,7 @@
     "parity/qc/w0_p2_census2_gate/g7sel.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-4825"
-   ]
+   "own_killed": 0
   }
  ]
 }

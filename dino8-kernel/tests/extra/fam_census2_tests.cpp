@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
+#include <cstdio>
 #include <limits>
 #include <string>
 #include <vector>
@@ -138,6 +139,7 @@ D8_EXTRA_TEST(Census2CircleCentresTwoObjectsRadius) {
     }
     // clause: D8-AUTOCAD-CENSUS-0002 2
     // clause: D8-AUTOCAD-CENSUS-0002 3
+    // clause: D8-AUTOCAD-CENSUS-0002 4
     for (const c2::P2& g : got)
       if (!TouchesObject(c.o1, g, c.r) || !TouchesObject(c.o2, g, c.r)) { ok = false; why = "centre " + Num(g.x) + "," + Num(g.y) + " does not touch both objects"; }
     Report("tangent circles by radius", c.label, ok, why);
@@ -157,6 +159,7 @@ D8_EXTRA_TEST(Census2CirclesTangentToThreeLines) {
     // clause: D8-AUTOCAD-CENSUS-0003 1
     // clause: D8-AUTOCAD-CENSUS-0003 2
     // clause: D8-AUTOCAD-CENSUS-0003 3
+    // clause: D8-AUTOCAD-CENSUS-0003 4
     bool ok = got.size() == c.want.size();
     std::string why = "got " + std::to_string(got.size()) + " circles, wanted " + std::to_string(c.want.size());
     for (std::size_t i = 0; ok && i < c.want.size(); ++i) {

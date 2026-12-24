@@ -7,8 +7,8 @@ T = "extra::Census2"
 PLN = "{n} cases"
 
 
-def row(rid, remainder, test, statement, corpus, threshold, clauses, remainder_text, note, tol_class="TOLERANCE"):
-    return {"id": rid, "remainder": remainder, "test": T + test, "statement": statement, "corpus": DATA + ": " + corpus,
+def row(rid, remainder, test, statement, corpus, threshold, clauses, remainder_text, note, tol_class="TOLERANCE", extra_tests=()):
+    return {"id": rid, "remainder": remainder, "test": T + test, "tests": [T + test] + [T + t for t in extra_tests], "statement": statement, "corpus": DATA + ": " + corpus,
             "tolerance": {"class": tol_class, "threshold": threshold}, "clauses": clauses, "remainder_text": remainder_text, "note": note}
 
 
@@ -39,7 +39,7 @@ ROWS = [
          "invalid radius, objects without extent and concentric circles give none", "contact tolerance 1e-9: near-contact offsets of 1e-10 and 1e-8 on both sides"],
         "Everything in the statement of D8-AUTOCAD-CENSUS-0002 that its test leaves unpinned: choosing the object by picking near the contact point, picking among the up to eight solutions the one "
         "nearest the picks, prompts for the radius, bounded segments and arcs as objects, and the drawn circle.",
-        "narrowed to the centre set of circles of a given radius touching two unbounded lines or circles (CircleCentresTwoObjectsRadius); picking, solution choice and prompts are in D8-AUTOCAD-SPLITB-4802."),
+        "narrowed to the centre set of circles of a given radius touching two unbounded lines or circles (CircleCentresTwoObjectsRadius); picking, solution choice and prompts are in D8-AUTOCAD-SPLITB-4802.", extra_tests=("ContactToleranceEdges",)),
     row("D8-AUTOCAD-CENSUS-0003", "D8-AUTOCAD-SPLITB-4803", "CirclesTangentToThreeLines",
         "The kernel finds the circles that touch three unbounded lines: four (the inscribed circle and the three outer circles of the triangle they form) for three lines in general position, "
         "two for two parallel lines and a crossing line (radius half the distance of the parallels), none for three parallel lines, three lines through one point or a line without length.",
@@ -50,7 +50,7 @@ ROWS = [
          "three parallel lines, concurrent lines and degenerate lines: none", "a determinant or signed radius closer to zero than 1e-9 counts as zero (the tolerance helper at its edges)"],
         "Everything in the statement of D8-AUTOCAD-CENSUS-0003 that its test leaves unpinned: three arbitrary objects (circles and arcs, the Apollonius cases), choosing the solution by the "
         "picks, bounded segments, prompts and the drawn circle.",
-        "narrowed to circles touching three unbounded lines (CirclesTangentToThreeLines); circles or arcs among the objects, picking and prompts are in D8-AUTOCAD-SPLITB-4803."),
+        "narrowed to circles touching three unbounded lines (CirclesTangentToThreeLines); circles or arcs among the objects, picking and prompts are in D8-AUTOCAD-SPLITB-4803.", extra_tests=("ContactToleranceEdges",)),
     row("D8-AUTOCAD-CENSUS-0006", "D8-AUTOCAD-SPLITB-4804", "PolylineTaperWidthsAlongLength",
         "The kernel tapers a polyline: the width grows in a straight line along the polyline's length (arc segments counted by their arc length, a closed polyline including its closing "
         "segment) from a start width at the first vertex to an end width at the end, and every segment gets the widths at its own two ends; negative widths, fewer than two vertices and "
