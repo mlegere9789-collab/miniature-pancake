@@ -78,6 +78,10 @@
     {
      "id": "c2",
      "text": "point sources, negative sides, other unit types, unparsed profiles, non-finite directions and directions from 90 degrees up"
+    },
+    {
+     "id": "c3",
+     "text": "the table read on 2 x 2, 3 x 3, 3 x 4 and 6 x 5 tables at and between the grid angles, with horizontal angles folded, held at the first and last angle, and the 1e-9 degree tolerance of the vertical range"
     }
    ],
    "gate_files": [
@@ -93,7 +97,7 @@
    "claim_map": {
     "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
     "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction",
-    "dino8-kernel/include/dino8/kernel/outscape_calc.h": "LogAverageLuminance, AutoExposureScale, LinearToSrgb8, ToneReinhard and the full-turn path of IesProfile::CandelaAt (Layout checks for photometric type 1, the guards, the fold of the horizontal angle, the bilinear read); the other horizontal layouts are outside the claim"
+    "dino8-kernel/include/dino8/kernel/outscape_calc.h": "LogAverageLuminance, AutoExposureScale, LinearToSrgb8, ToneReinhard and the table read of IesProfile::CandelaAt (the guards, the fold of the horizontal angle, the search over the angles and the bilinear read); the Layout() classification and the symmetric horizontal layouts are outside the claim, since a table that is none of them is read as it stands"
    }
   },
   {
@@ -124,7 +128,7 @@
    ],
    "claim_map": {
     "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
-    "dino8-kernel/include/dino8/kernel/outscape_calc.h": "LogAverageLuminance, AutoExposureScale, LinearToSrgb8, ToneReinhard and the full-turn path of IesProfile::CandelaAt (Layout checks for photometric type 1, the guards, the fold of the horizontal angle, the bilinear read); the other horizontal layouts are outside the claim",
+    "dino8-kernel/include/dino8/kernel/outscape_calc.h": "LogAverageLuminance, AutoExposureScale, LinearToSrgb8, ToneReinhard and the table read of IesProfile::CandelaAt (the guards, the fold of the horizontal angle, the search over the angles and the bilinear read); the Layout() classification and the symmetric horizontal layouts are outside the claim, since a table that is none of them is read as it stands",
     "dino8-kernel/include/dino8/kernel/outscape_sq24.h": "CosSinDeg, InverseTransformTexCoord, BumpNormalFromHeightMap, TwoSidedNormal",
     "dino8-kernel/include/dino8/kernel/outscape_anim.h": "Pt3 operators, Dot, Cross, Norm, Unit"
    }
@@ -320,7 +324,7 @@
     "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
     "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction",
     "dino8-kernel/include/dino8/kernel/outscape_post.h": "WhiteBalanceGains, ApplyWhiteBalance, ArtisticVignetteGain, ApplyArtisticVignette, ApplyLensStage",
-    "dino8-kernel/include/dino8/kernel/outscape_calc.h": "LogAverageLuminance, AutoExposureScale, LinearToSrgb8, ToneReinhard and the full-turn path of IesProfile::CandelaAt (Layout checks for photometric type 1, the guards, the fold of the horizontal angle, the bilinear read); the other horizontal layouts are outside the claim",
+    "dino8-kernel/include/dino8/kernel/outscape_calc.h": "LogAverageLuminance, AutoExposureScale, LinearToSrgb8, ToneReinhard and the table read of IesProfile::CandelaAt (the guards, the fold of the horizontal angle, the search over the angles and the bilinear read); the Layout() classification and the symmetric horizontal layouts are outside the claim, since a table that is none of them is read as it stands",
     "dino8-kernel/include/dino8/kernel/outscape_grade.h": "AdjustSaturation",
     "dino8-kernel/include/dino8/kernel/render_math.h": "LinearToSrgb"
    }
@@ -359,7 +363,7 @@
    ],
    "claim_map": {
     "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
-    "dino8-kernel/include/dino8/kernel/outscape_calc.h": "LogAverageLuminance, AutoExposureScale, LinearToSrgb8, ToneReinhard and the full-turn path of IesProfile::CandelaAt (Layout checks for photometric type 1, the guards, the fold of the horizontal angle, the bilinear read); the other horizontal layouts are outside the claim"
+    "dino8-kernel/include/dino8/kernel/outscape_calc.h": "LogAverageLuminance, AutoExposureScale, LinearToSrgb8, ToneReinhard and the table read of IesProfile::CandelaAt (the guards, the fold of the horizontal angle, the search over the angles and the bilinear read); the Layout() classification and the symmetric horizontal layouts are outside the claim, since a table that is none of them is read as it stands"
    }
   },
   {

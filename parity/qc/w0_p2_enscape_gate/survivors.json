@@ -1,0 +1,572 @@
+{
+ "groups": {
+  "sq29": {
+   "gate": "h_sq29_11.json",
+   "mutants": 889,
+   "killed": 870,
+   "survived": 19,
+   "rate": 0.9786,
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq29.h",
+     "line": 65,
+     "operator": "return-default",
+     "desc": "return <expr> -> return {}",
+     "mutated": "if (img.width < 1 || img.height < 1) return {};",
+     "label": "equivalent",
+     "reason": "the original returns a value-initialised value (0.0, an empty default struct) that is exactly what 'return {}' returns"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq29.h",
+     "line": 67,
+     "operator": "return-default",
+     "desc": "return <expr> -> return {}",
+     "mutated": "if (img.colour.size() != n || img.alpha.size() != n) return {};",
+     "label": "equivalent",
+     "reason": "the original returns a value-initialised value (0.0, an empty default struct) that is exactly what 'return {}' returns"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq29.h",
+     "line": 228,
+     "operator": "relational",
+     "desc": "> -> >=",
+     "mutated": "if (!(s.visibilityMetres > 0.0) || !std::isfinite(s.visibilityMetres) || !(s.density >= 0.0) || !std::isfinite(s.density)) return out;",
+     "label": "equivalent",
+     "reason": "density 0 gives sigma 0, t = exp(0) = 1 exactly and the pixel becomes c x 1 + air x 0 = c, the same as the refused case"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq29.h",
+     "line": 244,
+     "operator": "return-default",
+     "desc": "return <expr> -> return {}",
+     "mutated": "if (steps < 1 || !(length > 0.0) || !(fog.sigmaS > 0.0) || !(fog.sigmaT > 0.0) || !(sunIlluminance > 0.0) || !(density > 0.0) || !std::isfinite(density)) return {};",
+     "label": "equivalent",
+     "reason": "the original returns a value-initialised value (0.0, an empty default struct) that is exactly what 'return {}' returns"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq29.h",
+     "line": 244,
+     "operator": "literal-int",
+     "desc": "1 -> 0",
+     "mutated": "if (steps < 0 || !(length > 0.0) || !(fog.sigmaS > 0.0) || !(fog.sigmaT > 0.0) || !(sunIlluminance > 0.0) || !(density > 0.0) || !std::isfinite(density)) return 0.0;",
+     "label": "equivalent",
+     "reason": "steps 0 runs no iteration, the sum is 0 and 0 x anything finite is 0, the same as the refusal"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq29.h",
+     "line": 244,
+     "operator": "relational",
+     "desc": "> -> >=",
+     "mutated": "if (steps < 1 || !(length > 0.0) || !(fog.sigmaS > 0.0) || !(fog.sigmaT > 0.0) || !(sunIlluminance > 0.0) || !(density >= 0.0) || !std::isfinite(density)) return 0.0;",
+     "label": "equivalent",
+     "reason": "a coefficient, length, illuminance or density of exactly 0 makes every term 0 (dt = 0, or a factor 0), so the result is the 0 of the refusal"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq29.h",
+     "line": 244,
+     "operator": "relational",
+     "desc": "> -> >=",
+     "mutated": "if (steps < 1 || !(length > 0.0) || !(fog.sigmaS > 0.0) || !(fog.sigmaT > 0.0) || !(sunIlluminance >= 0.0) || !(density > 0.0) || !std::isfinite(density)) return 0.0;",
+     "label": "equivalent",
+     "reason": "a coefficient, length, illuminance or density of exactly 0 makes every term 0 (dt = 0, or a factor 0), so the result is the 0 of the refusal"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq29.h",
+     "line": 244,
+     "operator": "relational",
+     "desc": "> -> >=",
+     "mutated": "if (steps < 1 || !(length >= 0.0) || !(fog.sigmaS > 0.0) || !(fog.sigmaT > 0.0) || !(sunIlluminance > 0.0) || !(density > 0.0) || !std::isfinite(density)) return 0.0;",
+     "label": "equivalent",
+     "reason": "a coefficient, length, illuminance or density of exactly 0 makes every term 0 (dt = 0, or a factor 0), so the result is the 0 of the refusal"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq29.h",
+     "line": 244,
+     "operator": "relational",
+     "desc": "> -> >=",
+     "mutated": "if (steps < 1 || !(length > 0.0) || !(fog.sigmaS >= 0.0) || !(fog.sigmaT > 0.0) || !(sunIlluminance > 0.0) || !(density > 0.0) || !std::isfinite(density)) return 0.0;",
+     "label": "equivalent",
+     "reason": "a coefficient, length, illuminance or density of exactly 0 makes every term 0 (dt = 0, or a factor 0), so the result is the 0 of the refusal"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq29.h",
+     "line": 436,
+     "operator": "relational",
+     "desc": "> -> >=",
+     "mutated": "return den >= 0.0 ? nearDist * farDist / den : std::numeric_limits<double>::infinity();",
+     "label": "equivalent",
+     "reason": "den == 0 gives n f / 0 = +infinity (n f > 0), the value of the other branch"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq29.h",
+     "line": 444,
+     "operator": "literal-int",
+     "desc": "4 -> 3",
+     "mutated": "if (v.size() < at + 3) throw std::out_of_range(\"four bytes past the end\");",
+     "label": "ub-killed-by-asan",
+     "reason": "reads past the end of the buffer for a header cut off after three bytes; killed under AddressSanitizer by the case \"a size field cut off after three bytes\" (heap-buffer-overflow), see asan_result.json"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq29.h",
+     "line": 444,
+     "operator": "relational",
+     "desc": "< -> <=",
+     "mutated": "if (v.size() <= at + 4) throw std::out_of_range(\"four bytes past the end\");",
+     "label": "equivalent",
+     "reason": "the only input that differs has exactly four bytes left after the type name; the size is then read and pos = value + size runs past the end, so the next at() throws and the result is the same refusal"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq29.h",
+     "line": 444,
+     "operator": "unary-minus",
+     "desc": "insert unary minus before 4",
+     "mutated": "if (v.size() < at + -4) throw std::out_of_range(\"four bytes past the end\");",
+     "label": "ub-killed-by-asan",
+     "reason": "reads past the end of the buffer for a header cut off after three bytes; killed under AddressSanitizer by the case \"a size field cut off after three bytes\" (heap-buffer-overflow), see asan_result.json"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq29.h",
+     "line": 444,
+     "operator": "arith",
+     "desc": "+ -> -",
+     "mutated": "if (v.size() < at - 4) throw std::out_of_range(\"four bytes past the end\");",
+     "label": "ub-killed-by-asan",
+     "reason": "reads past the end of the buffer for a header cut off after three bytes; killed under AddressSanitizer by the case \"a size field cut off after three bytes\" (heap-buffer-overflow), see asan_result.json"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq29.h",
+     "line": 444,
+     "operator": "literal-int",
+     "desc": "4 -> 5",
+     "mutated": "if (v.size() < at + 5) throw std::out_of_range(\"four bytes past the end\");",
+     "label": "equivalent",
+     "reason": "the only input that differs has exactly four bytes left after the type name; the size is then read and pos = value + size runs past the end, so the next at() throws and the result is the same refusal"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq29.h",
+     "line": 550,
+     "operator": "literal-int",
+     "desc": "1 -> 0",
+     "mutated": "const bool usable = w >= 1 && h >= 0 && scene.size() == static_cast<std::size_t>(w) * static_cast<std::size_t>(h);",
+     "label": "equivalent",
+     "reason": "for w = 0 or h = 0 the pixel count is 0 and the frame is empty either way (ApplyLensStage returns its input and no pixel is graded); for -1 the size_t product is 2^64 - n and never equals a real buffer length"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq29.h",
+     "line": 550,
+     "operator": "unary-minus",
+     "desc": "insert unary minus before 1",
+     "mutated": "const bool usable = w >= 1 && h >= -1 && scene.size() == static_cast<std::size_t>(w) * static_cast<std::size_t>(h);",
+     "label": "equivalent",
+     "reason": "for w = 0 or h = 0 the pixel count is 0 and the frame is empty either way (ApplyLensStage returns its input and no pixel is graded); for -1 the size_t product is 2^64 - n and never equals a real buffer length"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq29.h",
+     "line": 550,
+     "operator": "literal-int",
+     "desc": "1 -> 0",
+     "mutated": "const bool usable = w >= 0 && h >= 1 && scene.size() == static_cast<std::size_t>(w) * static_cast<std::size_t>(h);",
+     "label": "equivalent",
+     "reason": "for w = 0 or h = 0 the pixel count is 0 and the frame is empty either way (ApplyLensStage returns its input and no pixel is graded); for -1 the size_t product is 2^64 - n and never equals a real buffer length"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq29.h",
+     "line": 550,
+     "operator": "unary-minus",
+     "desc": "insert unary minus before 1",
+     "mutated": "const bool usable = w >= -1 && h >= 1 && scene.size() == static_cast<std::size_t>(w) * static_cast<std::size_t>(h);",
+     "label": "equivalent",
+     "reason": "for w = 0 or h = 0 the pixel count is 0 and the frame is empty either way (ApplyLensStage returns its input and no pixel is graded); for -1 the size_t product is 2^64 - n and never equals a real buffer length"
+    }
+   ]
+  },
+  "sq21": {
+   "gate": "h_sq21_11.json",
+   "mutants": 212,
+   "killed": 210,
+   "survived": 2,
+   "rate": 0.9906,
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+     "line": 40,
+     "operator": "return-default",
+     "desc": "return <expr> -> return {}",
+     "mutated": "if (!sizeOk || !std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z)) return {};",
+     "label": "equivalent",
+     "reason": "the original returns a value-initialised value (0.0, an empty default struct) that is exactly what 'return {}' returns"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+     "line": 43,
+     "operator": "return-default",
+     "desc": "return <expr> -> return {}",
+     "mutated": "if (std::fabs(a) > f.width / 2.0 || std::fabs(b) > f.height / 2.0 || std::fabs(c) > f.depth / 2.0) return {};",
+     "label": "equivalent",
+     "reason": "the original returns a value-initialised value (0.0, an empty default struct) that is exactly what 'return {}' returns"
+    }
+   ]
+  },
+  "calc": {
+   "gate": "k_calc_13.json",
+   "mutants": 154,
+   "killed": 139,
+   "survived": 15,
+   "rate": 0.9026,
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+     "line": 49,
+     "operator": "return-default",
+     "desc": "return <expr> -> return {}",
+     "mutated": "if (luminance.empty()) return {};",
+     "label": "equivalent",
+     "reason": "the original returns a value-initialised value (0.0, an empty default struct) that is exactly what 'return {}' returns"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+     "line": 71,
+     "operator": "relational",
+     "desc": "<= -> <",
+     "mutated": "inline double ToneReinhard(double l) { return l < 0.0 ? 0.0 : l / (1.0 + l); }",
+     "label": "equivalent",
+     "reason": "ToneReinhard(0) = 0 / (1 + 0) = 0, the value of the other branch"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+     "line": 339,
+     "operator": "return-default",
+     "desc": "return <expr> -> return {}",
+     "mutated": "if (!ok || vAngles.empty() || hAngles.empty()) return {};",
+     "label": "equivalent",
+     "reason": "the original returns a value-initialised value (0.0, an empty default struct) that is exactly what 'return {}' returns"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+     "line": 340,
+     "operator": "return-default",
+     "desc": "return <expr> -> return {}",
+     "mutated": "if (vDeg < vAngles.front() - 1e-9 || vDeg > vAngles.back() + 1e-9) return {};",
+     "label": "equivalent",
+     "reason": "the original returns a value-initialised value (0.0, an empty default struct) that is exactly what 'return {}' returns"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+     "line": 350,
+     "operator": "unary-minus",
+     "desc": "insert unary minus before 360.0",
+     "mutated": "h = std::fmod(hDeg, -360.0);",
+     "label": "equivalent",
+     "reason": "fmod(x, -y) equals fmod(x, y)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+     "line": 365,
+     "operator": "relational",
+     "desc": "< -> <=",
+     "mutated": "while (h1 + 1 <= nh - 1 && hAngles[h1 + 1] < h) ++h1;",
+     "label": "equivalent",
+     "reason": "the horizontal angle is held at the last table angle before the search, so hAngles[h1 + 1] < h is false when h1 + 1 is the last index and the changed bound is never the deciding one"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+     "line": 365,
+     "operator": "literal-int",
+     "desc": "1 -> 0",
+     "mutated": "while (h1 + 0 < nh - 1 && hAngles[h1 + 1] < h) ++h1;",
+     "label": "equivalent",
+     "reason": "the horizontal angle is held at the last table angle before the search, so hAngles[h1 + 1] < h is false when h1 + 1 is the last index and the changed bound is never the deciding one"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+     "line": 365,
+     "operator": "arith",
+     "desc": "- -> +",
+     "mutated": "while (h1 + 1 < nh + 1 && hAngles[h1 + 1] < h) ++h1;",
+     "label": "equivalent",
+     "reason": "the horizontal angle is held at the last table angle before the search, so hAngles[h1 + 1] < h is false when h1 + 1 is the last index and the changed bound is never the deciding one"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+     "line": 365,
+     "operator": "literal-int",
+     "desc": "1 -> 0",
+     "mutated": "while (h1 + 1 < nh - 0 && hAngles[h1 + 1] < h) ++h1;",
+     "label": "equivalent",
+     "reason": "the horizontal angle is held at the last table angle before the search, so hAngles[h1 + 1] < h is false when h1 + 1 is the last index and the changed bound is never the deciding one"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+     "line": 366,
+     "operator": "arith",
+     "desc": "- -> +",
+     "mutated": "size_t h2 = std::min(h1 + 1, nh + 1);",
+     "label": "ub-killed-by-asan",
+     "reason": "differs only for a table with one angle in that direction, where it reads one element past the end; the case \"table reads: one horizontal angle / one vertical angle\" is killed under AddressSanitizer (asan_calc.json)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+     "line": 366,
+     "operator": "literal-int",
+     "desc": "1 -> 0",
+     "mutated": "size_t h2 = std::min(h1 + 1, nh - 0);",
+     "label": "ub-killed-by-asan",
+     "reason": "differs only for a table with one angle in that direction, where it reads one element past the end; the case \"table reads: one horizontal angle / one vertical angle\" is killed under AddressSanitizer (asan_calc.json)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+     "line": 367,
+     "operator": "literal-float",
+     "desc": "0.0 -> 1.0",
+     "mutated": "const double th = (h2 == h1 || hAngles[h2] == hAngles[h1]) ? 1.0 : (h - hAngles[h1]) / (hAngles[h2] - hAngles[h1]);",
+     "label": "equivalent",
+     "reason": "the segment search never stops on two equal horizontal angles (h is at most the last angle and the loop passes an equal pair), so the guarded branch is dead; with one horizontal angle both rows are the same row"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+     "line": 367,
+     "operator": "logical",
+     "desc": "|| -> &&",
+     "mutated": "const double th = (h2 == h1 && hAngles[h2] == hAngles[h1]) ? 0.0 : (h - hAngles[h1]) / (hAngles[h2] - hAngles[h1]);",
+     "label": "equivalent",
+     "reason": "the segment search never stops on two equal horizontal angles (h is at most the last angle and the loop passes an equal pair), so the guarded branch is dead; with one horizontal angle both rows are the same row"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+     "line": 371,
+     "operator": "literal-int",
+     "desc": "1 -> 0",
+     "mutated": "size_t v2 = std::min(v1 + 1, nv - 0);",
+     "label": "ub-killed-by-asan",
+     "reason": "differs only for a table with one angle in that direction, where it reads one element past the end; the case \"table reads: one horizontal angle / one vertical angle\" is killed under AddressSanitizer (asan_calc.json)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+     "line": 371,
+     "operator": "arith",
+     "desc": "- -> +",
+     "mutated": "size_t v2 = std::min(v1 + 1, nv + 1);",
+     "label": "ub-killed-by-asan",
+     "reason": "differs only for a table with one angle in that direction, where it reads one element past the end; the case \"table reads: one horizontal angle / one vertical angle\" is killed under AddressSanitizer (asan_calc.json)"
+    }
+   ]
+  },
+  "post": {
+   "gate": "f_post_7.json",
+   "mutants": 141,
+   "killed": 135,
+   "survived": 6,
+   "rate": 0.9574,
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+     "line": 111,
+     "operator": "unary-minus",
+     "desc": "insert unary minus before 0.5",
+     "mutated": "const double dx = (x + 0.5 - 0.5 * w) / (0.5 * w), dy = (y + 0.5 - 0.5 * h) / (-0.5 * h);",
+     "label": "equivalent",
+     "reason": "dx and dy are only used squared, so the sign of the divisor does not matter"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+     "line": 111,
+     "operator": "unary-minus",
+     "desc": "insert unary minus before 0.5",
+     "mutated": "const double dx = (x + 0.5 - 0.5 * w) / (-0.5 * w), dy = (y + 0.5 - 0.5 * h) / (0.5 * h);",
+     "label": "equivalent",
+     "reason": "dx and dy are only used squared, so the sign of the divisor does not matter"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+     "line": 161,
+     "operator": "logical",
+     "desc": "|| -> &&",
+     "mutated": "if (!image || w < 1 && h < 1 || image->size() != static_cast<size_t>(w) * static_cast<size_t>(h) || !(strength > 0.0)) return;",
+     "label": "equivalent",
+     "reason": "for w = 0 or h = 0 the buffer is empty (size 0 = w x h), so the loops visit no pixel as in the refused case"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+     "line": 161,
+     "operator": "relational",
+     "desc": "> -> >=",
+     "mutated": "if (!image || w < 1 || h < 1 || image->size() != static_cast<size_t>(w) * static_cast<size_t>(h) || !(strength >= 0.0)) return;",
+     "label": "equivalent",
+     "reason": "strength 0 gives gain 1 - 0 = 1, so the image is multiplied by 1 as in the refused case"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+     "line": 161,
+     "operator": "literal-int",
+     "desc": "1 -> 0",
+     "mutated": "if (!image || w < 1 || h < 0 || image->size() != static_cast<size_t>(w) * static_cast<size_t>(h) || !(strength > 0.0)) return;",
+     "label": "equivalent",
+     "reason": "for w = 0 or h = 0 the buffer is empty (size 0 = w x h), so the loops visit no pixel as in the refused case"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_post.h",
+     "line": 161,
+     "operator": "literal-int",
+     "desc": "1 -> 0",
+     "mutated": "if (!image || w < 0 || h < 1 || image->size() != static_cast<size_t>(w) * static_cast<size_t>(h) || !(strength > 0.0)) return;",
+     "label": "equivalent",
+     "reason": "for w = 0 or h = 0 the buffer is empty (size 0 = w x h), so the loops visit no pixel as in the refused case"
+    }
+   ]
+  },
+  "small": {
+   "gate": "f_small_7.json",
+   "mutants": 155,
+   "killed": 151,
+   "survived": 4,
+   "rate": 0.9742,
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq24.h",
+     "line": 35,
+     "operator": "unary-minus",
+     "desc": "insert unary minus before 90.0",
+     "mutated": "if (r == -90.0) { *c = 0.0; *s = 1.0; }",
+     "label": "equivalent",
+     "reason": "r is reduced to 0 <= r < 360, so it is never -90"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq24.h",
+     "line": 68,
+     "operator": "relational",
+     "desc": ">= -> >",
+     "mutated": "if (height.size() != static_cast<size_t>(w) * static_cast<size_t>(rows) || x < 0 || y < 0 || x >= w || y > rows) return {};  // (a pixel exists only when the size is positive)",
+     "label": "outside the claim",
+     "reason": "a pixel outside the map is never asked for by HeightTextureNormals (its loops stay inside the map); the guard belongs to the parent test of BumpNormalFromHeightMap (D8-ENSCAPE-MATERIAL-0011)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq24.h",
+     "line": 68,
+     "operator": "logical",
+     "desc": "|| -> &&",
+     "mutated": "if (height.size() != static_cast<size_t>(w) * static_cast<size_t>(rows) || x < 0 || y < 0 || x >= w && y >= rows) return {};  // (a pixel exists only when the size is positive)",
+     "label": "outside the claim",
+     "reason": "a pixel outside the map is never asked for by HeightTextureNormals (its loops stay inside the map); the guard belongs to the parent test of BumpNormalFromHeightMap (D8-ENSCAPE-MATERIAL-0011)"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq24.h",
+     "line": 68,
+     "operator": "relational",
+     "desc": ">= -> >",
+     "mutated": "if (height.size() != static_cast<size_t>(w) * static_cast<size_t>(rows) || x < 0 || y < 0 || x > w || y >= rows) return {};  // (a pixel exists only when the size is positive)",
+     "label": "outside the claim",
+     "reason": "a pixel outside the map is never asked for by HeightTextureNormals (its loops stay inside the map); the guard belongs to the parent test of BumpNormalFromHeightMap (D8-ENSCAPE-MATERIAL-0011)"
+    }
+   ]
+  },
+  "out": {
+   "gate": "f_out_7.json",
+   "mutants": 86,
+   "killed": 85,
+   "survived": 1,
+   "rate": 0.9884,
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_out.h",
+     "line": 138,
+     "operator": "return-default",
+     "desc": "return <expr> -> return {}",
+     "mutated": "if (width < 1 || height < 1 || texels.size() != static_cast<size_t>(width) * static_cast<size_t>(height)) return {};",
+     "label": "equivalent",
+     "reason": "the original returns a value-initialised value (0.0, an empty default struct) that is exactly what 'return {}' returns"
+    }
+   ]
+  },
+  "cam": {
+   "gate": "f_cam_7.json",
+   "mutants": 110,
+   "killed": 105,
+   "survived": 5,
+   "rate": 0.9545,
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+     "line": 69,
+     "operator": "logical",
+     "desc": "|| -> &&",
+     "mutated": "if (!(len > 0.0) || !(minNear > 0.0) || lo[0] > hi[0] || lo[1] > hi[1] && lo[2] > hi[2]) return out;",
+     "label": "equivalent",
+     "reason": "ClipPlanesForScene calls this only with all three axes in order, or with lo = +infinity and hi = -infinity in all three axes (no usable box), so one inverted axis alone does not occur in the claim"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+     "line": 69,
+     "operator": "return-default",
+     "desc": "return <expr> -> return {}",
+     "mutated": "if (!(len > 0.0) || !(minNear > 0.0) || lo[0] > hi[0] || lo[1] > hi[1] || lo[2] > hi[2]) return {};",
+     "label": "equivalent",
+     "reason": "the original returns a value-initialised value (0.0, an empty default struct) that is exactly what 'return {}' returns"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+     "line": 69,
+     "operator": "literal-int",
+     "desc": "2 -> 3",
+     "mutated": "if (!(len > 0.0) || !(minNear > 0.0) || lo[0] > hi[0] || lo[1] > hi[1] || lo[3] > hi[2]) return out;",
+     "label": "ub-killed-by-asan",
+     "reason": "reads the fourth element of a three element array; killed under AddressSanitizer (stack-buffer-overflow), see asan_cam.json"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+     "line": 69,
+     "operator": "logical",
+     "desc": "|| -> &&",
+     "mutated": "if (!(len > 0.0) || !(minNear > 0.0) || lo[0] > hi[0] && lo[1] > hi[1] || lo[2] > hi[2]) return out;",
+     "label": "equivalent",
+     "reason": "ClipPlanesForScene calls this only with all three axes in order, or with lo = +infinity and hi = -infinity in all three axes (no usable box), so one inverted axis alone does not occur in the claim"
+    },
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+     "line": 69,
+     "operator": "relational",
+     "desc": "> -> >=",
+     "mutated": "if (!(len >= 0.0) || !(minNear > 0.0) || lo[0] > hi[0] || lo[1] > hi[1] || lo[2] > hi[2]) return out;",
+     "label": "equivalent",
+     "reason": "a zero viewing direction gives len 0; then base = -0 / 0 = NaN, dmax is NaN and out.ok = (dmax > 0) is false, the same refusal"
+    }
+   ]
+  },
+  "grade": {
+   "gate": "f_grade_7.json",
+   "mutants": 21,
+   "killed": 21,
+   "survived": 0,
+   "rate": 1.0,
+   "survivors": []
+  },
+  "rm": {
+   "gate": "f_rm_7.json",
+   "mutants": 18,
+   "killed": 18,
+   "survived": 0,
+   "rate": 1.0,
+   "survivors": []
+  },
+  "anim": {
+   "gate": "f_anim_7.json",
+   "mutants": 22,
+   "killed": 21,
+   "survived": 1,
+   "rate": 0.9545,
+   "survivors": [
+    {
+     "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+     "line": 375,
+     "operator": "relational",
+     "desc": "> -> >=",
+     "mutated": "return n >= 0.0 ? a * (1.0 / n) : Pt3{};",
+     "label": "equivalent",
+     "reason": "a zero vector gives a * (1 / 0) = NaN components; every consumer in the claim (Norm(d) > 0, max(0, n . l)) treats NaN exactly as the zero vector"
+    }
+   ]
+  }
+ },
+ "justified": [
+  "53 survivors in all over the ten claim groups: 42 equivalent, 3 outside the claim, 8 ub-killed-by-asan; reasons per mutant in parity/qc/w0_p2_enscape_gate/survivors.json"
+ ]
+}

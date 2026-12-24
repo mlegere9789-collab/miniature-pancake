@@ -23,7 +23,7 @@ K = "dino8-kernel/include/dino8/kernel/"
 GROUPS = {
     "sq29": (K + "outscape_sq29.h", "all code of the header, lines 28 to the end"),
     "sq21": (K + "outscape_sq21.h", "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction"),
-    "calc": (K + "outscape_calc.h", "LogAverageLuminance, AutoExposureScale, LinearToSrgb8, ToneReinhard and the full-turn path of IesProfile::CandelaAt (Layout checks for photometric type 1, the guards, the fold of the horizontal angle, the bilinear read); the other horizontal layouts are outside the claim"),
+    "calc": (K + "outscape_calc.h", "LogAverageLuminance, AutoExposureScale, LinearToSrgb8, ToneReinhard and the table read of IesProfile::CandelaAt (the guards, the fold of the horizontal angle, the search over the angles and the bilinear read); the Layout() classification and the symmetric horizontal layouts are outside the claim, since a table that is none of them is read as it stands"),
     "post": (K + "outscape_post.h", "WhiteBalanceGains, ApplyWhiteBalance, ArtisticVignetteGain, ApplyArtisticVignette, ApplyLensStage"),
     "small": (K + "outscape_sq24.h", "CosSinDeg, InverseTransformTexCoord, BumpNormalFromHeightMap, TwoSidedNormal"),
     "out": (K + "outscape_sq26_out.h", "SampleTextureBilinear"),

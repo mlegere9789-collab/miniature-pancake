@@ -1,0 +1,34 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 366,
+  "original": "    size_t h2 = std::min(h1 + 1, nh - 1);",
+  "mutated": "    size_t h2 = std::min(h1 + 1, nh - 0);",
+  "status": "killed (asan)",
+  "asan": "==21431==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50200000adb8 at pc 0x557a2aae6f21 bp 0x7ffc3737d400 sp 0x7ffc3737d3f0"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 366,
+  "original": "    size_t h2 = std::min(h1 + 1, nh - 1);",
+  "mutated": "    size_t h2 = std::min(h1 + 1, nh + 1);",
+  "status": "killed (asan)",
+  "asan": "==21445==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50200000adb8 at pc 0x55ab71d4bf29 bp 0x7ffcf62bee60 sp 0x7ffcf62bee50"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 371,
+  "original": "    size_t v2 = std::min(v1 + 1, nv - 1);",
+  "mutated": "    size_t v2 = std::min(v1 + 1, nv - 0);",
+  "status": "killed (asan)",
+  "asan": "==21455==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50200000ad98 at pc 0x55dcac06e061 bp 0x7fff7dbb62b0 sp 0x7fff7dbb62a0"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 371,
+  "original": "    size_t v2 = std::min(v1 + 1, nv - 1);",
+  "mutated": "    size_t v2 = std::min(v1 + 1, nv + 1);",
+  "status": "killed (asan)",
+  "asan": "==21465==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50200000ad98 at pc 0x55db54d4d065 bp 0x7ffe4fd684d0 sp 0x7ffe4fd684c0"
+ }
+]
