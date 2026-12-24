@@ -178,15 +178,13 @@ struct TangentCircle {
   double radius = 0;
 };
 namespace detail {
-struct UnitLine {  // n.p = d with unit n
-  bool ok = false;
+struct UnitLine {  // n.p = d with unit n; a line without length keeps n = 0 and d = 0
   double nx = 0, ny = 0, d = 0;
 };
 inline UnitLine ToUnitLine(const TangentSource& l) {
   UnitLine u;
   const double dx = l.b.x - l.a.x, dy = l.b.y - l.a.y, len = std::hypot(dx, dy);
   if (len > 0) {
-    u.ok = true;
     u.nx = -dy / len;
     u.ny = dx / len;
     u.d = u.nx * l.a.x + u.ny * l.a.y;
@@ -203,24 +201,23 @@ inline double Det3(double a0, double b0, double c0, double a1, double b1, double
 // lines with a crossing line two, three parallel lines, three lines through one point or a line without length none.
 inline std::vector<TangentCircle> CirclesTangentToThreeLines(const TangentSource& l0, const TangentSource& l1, const TangentSource& l2) {
   std::vector<TangentCircle> out;
+  // A line without length has the row 0.p - r = 0, which forces r = 0: no circle is returned for it.
   const detail::UnitLine n0 = detail::ToUnitLine(l0), n1 = detail::ToUnitLine(l1), n2 = detail::ToUnitLine(l2);
-  if (n0.ok && n1.ok && n2.ok) {
-    for (double s1 : {1.0, -1.0})
-      for (double s2 : {1.0, -1.0}) {
-        // rows: s_i n_i.p - r = s_i d_i
-        const double a0 = n0.nx, b0 = n0.ny, e0 = n0.d;
-        const double a1 = s1 * n1.nx, b1 = s1 * n1.ny, e1 = s1 * n1.d;
-        const double a2 = s2 * n2.nx, b2 = s2 * n2.ny, e2 = s2 * n2.d;
-        const double det = detail::Det3(a0, b0, -1.0, a1, b1, -1.0, a2, b2, -1.0);
-        if (!IsNegligible(det)) {
-          TangentCircle c;
-          c.centre = {detail::Det3(e0, b0, -1.0, e1, b1, -1.0, e2, b2, -1.0) / det, detail::Det3(a0, e0, -1.0, a1, e1, -1.0, a2, e2, -1.0) / det};
-          const double r = detail::Det3(a0, b0, e0, a1, b1, e1, a2, b2, e2) / det;
-          c.radius = std::fabs(r);
-          if (!IsNegligible(r)) out.push_back(c);
-        }
+  for (double s1 : {1.0, -1.0})
+    for (double s2 : {1.0, -1.0}) {
+      // rows: s_i n_i.p - r = s_i d_i
+      const double a0 = n0.nx, b0 = n0.ny, e0 = n0.d;
+      const double a1 = s1 * n1.nx, b1 = s1 * n1.ny, e1 = s1 * n1.d;
+      const double a2 = s2 * n2.nx, b2 = s2 * n2.ny, e2 = s2 * n2.d;
+      const double det = detail::Det3(a0, b0, -1.0, a1, b1, -1.0, a2, b2, -1.0);
+      if (!IsNegligible(det)) {
+        TangentCircle c;
+        c.centre = {detail::Det3(e0, b0, -1.0, e1, b1, -1.0, e2, b2, -1.0) / det, detail::Det3(a0, e0, -1.0, a1, e1, -1.0, a2, e2, -1.0) / det};
+        const double r = detail::Det3(a0, b0, e0, a1, b1, e1, a2, b2, e2) / det;
+        c.radius = std::fabs(r);
+        if (!IsNegligible(r)) out.push_back(c);
       }
-  }
+    }
   return out;
 }
 

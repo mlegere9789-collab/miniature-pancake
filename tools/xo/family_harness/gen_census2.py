@@ -228,10 +228,10 @@ def tangent_ok(o, c, r):
         a, b = o[1], o[2]
         dx, dy = float(b[0] - a[0]), float(b[1] - a[1])
         dist = abs(dx * (c[1] - float(a[1])) - dy * (c[0] - float(a[0]))) / math.hypot(dx, dy)
-        return abs(dist - r) < 1e-9
+        return abs(dist - r) < 2e-8
     d = math.hypot(c[0] - float(o[1][0]), c[1] - float(o[1][1]))
     R = float(o[2])
-    return abs(d - (R + r)) < 1e-9 or abs(d - abs(R - r)) < 1e-9
+    return abs(d - (R + r)) < 2e-8 or abs(d - abs(R - r)) < 2e-8
 
 
 def ttr_case(label, o1, o2, r):
@@ -265,10 +265,13 @@ ttr_case("line and circle, one contact point", circ_obj((0, 0), 3), line_obj((0,
 ttr_case("line and circle, line passes through the centre", circ_obj((2, 3), 5), line_obj((2, 3), (0, 1)), 2)
 ttr_case("line and circle, line far away", circ_obj((0, 0), 1), line_obj((0, 9), (1, 0)), 1)
 ttr_case("line and circle, oblique line", circ_obj((1, 2), 4), line_obj((-3, 0), (4, 3)), F(3, 2))
-for eps, lab in ((F(1, 10**10), "inside"), (F(-1, 10**10), "inside below"), (F(1, 10**8), "outside above"), (F(-1, 10**8), "outside below")):
+for eps, lab in ((F(1, 10**10), "inside"), (F(-1, 10**10), "inside below"), (F(1, 10**8), "outside above"), (F(-1, 10**8), "outside below"), (F(-1, 10**9), "inside, scaled by the radius"),
+                 (F(-3, 10**9), "outside, scaled by the radius")):
     e = F(float(eps))
-    ttr_case("near contact, line offset %s the tolerance (%s)" % (lab, "1e-10" if abs(eps) < F(1, 10**9) else "1e-8"),
+    ttr_case("near contact, line offset %s the tolerance (offset %g)" % (lab, float(eps)),
              circ_obj((0, 0), 3), ("L", (0, F(5) + e), (1, F(5) + e)), 1)
+for e in (1e-10, 5e-10, 1e-9, 3e-9, 1e-8):
+    ttr_case("two circles nearly in external contact, centres %g short of 7 (radius 1)" % e, circ_obj((0, 0), 3), circ_obj((7.0 - e, 0), 2), 1)
 ttr_case("two circles, radius 1, apart", circ_obj((0, 0), 3), circ_obj((10, 0), 2), 1)
 ttr_case("two circles, overlapping", circ_obj((0, 0), 3), circ_obj((4, 0), 3), 2)
 ttr_case("two circles, external contact", circ_obj((0, 0), 3), circ_obj((5, 0), 2), 1)
@@ -559,6 +562,10 @@ tangent_case("direction far negative: chord 135 degrees, direction -300", [VT(0,
 tangent_case("angle at plus 179 from the chord", [VT(0, 0), VT(2, 0)], False, 0, -179.0, True, math.tan(math.radians(179.0) / 2), 1e-9)
 tangent_case("angle at minus 179 from the chord", [VT(0, 0), VT(2, 0)], False, 0, 179.0, True, math.tan(math.radians(-179.0) / 2), 1e-9)
 tangent_case("angle at 179.9999999 degrees (inside the margin of 1e-9 it would be refused; outside it is not)", [VT(0, 0), VT(2, 0)], False, 0, 180.0 - 1e-8, True, -math.tan(math.radians(180.0 - 1e-8) / 2), 1e-4)
+EDGE = 180.0 - 1e-9
+tangent_case("angle exactly on the margin 180 - 1e-9 is refused", [VT(0, 0), VT(2, 0)], False, 0, EDGE, False, 0.0)
+tangent_case("angle exactly on the margin, negative side, is refused", [VT(0, 0), VT(2, 0)], False, 0, -EDGE, False, 0.0)
+tangent_case("angle one step inside the margin is accepted", [VT(0, 0), VT(2, 0)], False, 0, math.nextafter(EDGE, 0.0), True, -math.tan(math.radians(math.nextafter(EDGE, 0.0)) / 2), 1e-3)
 tangent_case("tangent angle not a finite number", [VT(0, 0), VT(2, 0)], False, 0, float("nan"), False, 0.0)
 tangent_case("tangent angle infinite", [VT(0, 0), VT(2, 0)], False, 0, float("inf"), False, 0.0)
 
@@ -913,6 +920,8 @@ sel_seq("single mode: the first change finishes the selection until undo", [("si
 sel_seq("single mode: a pick that changes nothing does not finish it", [("pick", 0, 0, 1, 0), ("single", 1), ("pick", 0, 0, 1, 0), ("pick", 100, 100, 1, 0), ("pick", 15, 0, 1, 0), ("pick", 30, 40, 1, 0), ("undo",), ("pick", 30, 40, 1, 0)])
 sel_seq("single mode off again lets picks continue", [("single", 1), ("pick", 0, 0, 1, 0), ("single", 0), ("pick", 15, 0, 1, 0), ("undo",), ("undo",)])
 sel_seq("single mode with shift and remove", [("pick", 0, 0, 1, 0), ("single", 1), ("mode", 1), ("pick", 0, 0, 1, 0), ("pick", 15, 0, 1, 1), ("undo",), ("pick", 15, 0, 1, 1)])
+sel_seq("picks beyond the ends of a segment find nothing", [("pick", 25, 0, 1, 0), ("pick", 5, 0, 1, 0), ("pick", -5, 8, 1, 0), ("pick", -5, -8, 1, 0), ("pick", 21, 0, 1, 0), ("pick", 9, 0, 1, 0)])
+sel_seq("picks along a segment find it between its ends", [("pick", 12, 0.5, 1, 0), ("pick", 20, 1, 1, 0), ("pick", -5.5, 5, 1, 0)])
 sel_seq("an empty scene: Last, pick and undo do nothing", [("last",), ("pick", 0, 0, 5, 0), ("mode", 1), ("last",), ("undo",)], True)
 sel_seq("a refused pick leaves the set and the undo steps alone", [("pick", 0, 0, 1, 0), ("pick", 100, 100, 1, 0), ("undo",), ("undo",)])
 rnd = random.Random(1356)

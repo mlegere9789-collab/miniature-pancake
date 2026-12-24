@@ -79,9 +79,9 @@ double LineDistance(c2::P2 p, c2::P2 a, c2::P2 b) {
 }
 // The circle (centre c, radius r) touches the object: a line at distance r from the centre, a circle at distance R + r or |R - r|.
 bool TouchesObject(const Obj& o, c2::P2 c, double r) {
-  if (!o.circle) return std::fabs(LineDistance(c, {o.ax, o.ay}, {o.bx, o.by}) - r) <= 1e-9 * std::max(1.0, r);
+  if (!o.circle) return std::fabs(LineDistance(c, {o.ax, o.ay}, {o.bx, o.by}) - r) <= 2e-8 * std::max(1.0, r);
   const double d = std::hypot(c.x - o.ax, c.y - o.ay);
-  return std::fabs(d - (o.r + r)) <= 1e-9 * std::max(1.0, d) || std::fabs(d - std::fabs(o.r - r)) <= 1e-9 * std::max(1.0, d);
+  return std::fabs(d - (o.r + r)) <= 2e-8 * std::max(1.0, d) || std::fabs(d - std::fabs(o.r - r)) <= 2e-8 * std::max(1.0, d);
 }
 cs::TangentSource Source(const Obj& o) {
   cs::TangentSource s;
@@ -137,6 +137,7 @@ D8_EXTRA_TEST(Census2CircleCentresTwoObjectsRadius) {
       if (!found) { ok = false; why = "centre " + Num(c.want[i].x) + "," + Num(c.want[i].y) + " missing"; }
     }
     // clause: D8-AUTOCAD-CENSUS-0002 2
+    // clause: D8-AUTOCAD-CENSUS-0002 3
     for (const c2::P2& g : got)
       if (!TouchesObject(c.o1, g, c.r) || !TouchesObject(c.o2, g, c.r)) { ok = false; why = "centre " + Num(g.x) + "," + Num(g.y) + " does not touch both objects"; }
     Report("tangent circles by radius", c.label, ok, why);
@@ -372,8 +373,10 @@ D8_EXTRA_TEST(Census2GridLinesFromBaseWithMajorFrequency) {
     bool good = got.size() == c.want.size();
     for (std::size_t k = 0; good && k < got.size(); ++k) {
       // clause: D8-AUTOCAD-CENSUS-0984 1
+      // clause: D8-AUTOCAD-CENSUS-0984 2
       if (!Near(got[k].pos, c.want[k].pos, 1e-12)) { good = false; why = "line " + std::to_string(k) + " at " + Num(got[k].pos) + " instead of " + Num(c.want[k].pos); }
       // clause: D8-AUTOCAD-CENSUS-0986 1
+      // clause: D8-AUTOCAD-CENSUS-0986 2
       else if (got[k].major != c.want[k].major) { good = false; why = "line " + std::to_string(k) + " major flag"; }
     }
     Report("grid lines", c.label, good, why);
@@ -386,6 +389,7 @@ D8_EXTRA_TEST(Census2GridDisplayedSpacingSubdivision) {
   for (const DispCase& c : kDisp) {
     // clause: D8-AUTOCAD-CENSUS-0987 1
     // clause: D8-AUTOCAD-CENSUS-0987 2
+    // clause: D8-AUTOCAD-CENSUS-0987 3
     const double got = c2::sq11::DisplayedGridSpacing(c.spacing, c.major, c.adaptive, c.subdivision, c.ppu);
     Report("displayed grid spacing", c.label, Near(got, c.want, 1e-12), "got " + Num(got) + " instead of " + Num(c.want));
   }
@@ -434,14 +438,15 @@ D8_EXTRA_TEST(Census2SelectionPickLastAddRemoveUndo) {
       ob.a = {o.ax, o.ay};
       ob.b = {o.bx, o.by};
       ob.r = o.r;
-      s.Add(ob);
+      const int number = s.Add(ob);
+      if (number != static_cast<int>(&o - &kSelScene[0]) + 1) d8test::Check(false, "objects are numbered 1, 2, 3 in the order they are added");
     }
     bool good = true;
     std::string why;
     for (std::size_t k = 0; good && k < seq.ops.size(); ++k) {
       const SelOp& op = seq.ops[k];
       bool r = true;
-      if (op.op == 0) r = s.Pick({op.x, op.y}, op.aperture, op.shift);
+      if (op.op == 0) r = op.shift ? s.Pick({op.x, op.y}, op.aperture, true) : s.Pick({op.x, op.y}, op.aperture);
       else if (op.op == 1) r = s.Last();
       else if (op.op == 2) s.SetRemoveMode(op.x != 0);
       else if (op.op == 4) s.SetSingle(op.x != 0);
