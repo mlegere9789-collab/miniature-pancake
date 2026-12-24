@@ -1924,6 +1924,16 @@ static const sq28::Case kCases_0227[] = {
     {"c5", 'E', "(load nil)", "", 0},
     {"c5", 'E', "(load)", "", 0},
     {"c5", 'E', "(load \"lib1.lsp\" 1 2)", "", 0},
+    {"c6", 'F', "bom1.lsp", "\357\273\27742", 0},
+    {"c6", 'F', "bom2.lsp", "\357\273\277(setq bomv 7)\n(+ bomv 35)", 0},
+    {"c6", 'F', "spin.lsp", "(setq spin-i 0)\n(while (< spin-i 120000) (setq spin-i (1+ spin-i)))\nspin-i", 0},
+    {"c6", 'I', "(load \"bom1.lsp\")", "42", 0},
+    {"c6", 'I', "(load \"bom2\")", "42", 0},
+    {"c6", 'I', "bomv", "7", 0},
+    {"c6", 'I', "(load \"spin.lsp\")", "120000", 0},
+    {"c6", 'I', "(load \"spin.lsp\")", "120000", 0},
+    {"c6", 'I', "(load \"spin.lsp\")", "120000", 0},
+    {"c6", 'I', "(load \"spin.lsp\")", "120000", 0},
 };
 static const sq28::Row kRow_0227 = {"D8-AUTOCAD-LISP-0227", kCases_0227, sizeof(kCases_0227) / sizeof(kCases_0227[0])};
 

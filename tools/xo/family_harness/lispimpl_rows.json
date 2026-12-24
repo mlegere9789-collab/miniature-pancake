@@ -402,7 +402,7 @@
   }
  },
  {
-  "cases": 72,
+  "cases": 82,
   "clauses": [
    {
     "id": "c1",
@@ -431,9 +431,13 @@
    {
     "id": "c5",
     "text": "a file name that is not a string and the wrong number of arguments are refused"
+   },
+   {
+    "id": "c6",
+    "text": "runtime's own choices, pinned but outside the claim (open as the remainder row): a byte order mark at the start of a file is skipped, and the step budget that stops endless loops restarts with every top-level evaluation (a load of a long loop, run again and again, does not run out of it)"
    }
   ],
-  "corpus": "72 table cases in all (setup statements included). Content: 17 files written into a table (among them names with a dot in a directory, with a backslash separator, with a leading dot, and the pairs pair and pair.lsp with different contents in two places), loaded by exact name and without the extension, with their definitions used afterwards, a missing file with and without onfailure, a file whose evaluation fails with and without onfailure, also inside a function and with a user *error* function defined (the runtime's own choice, outside the claim), and refused arguments; expected values from the text of the files",
+  "corpus": "82 table cases in all (setup statements included). Content: 20 files written into a table (among them names with a dot in a directory, with a backslash separator, with a leading dot, and the pairs pair and pair.lsp with different contents in two places), loaded by exact name and without the extension, with their definitions used afterwards, a missing file with and without onfailure, a file whose evaluation fails with and without onfailure, also inside a function and with a user *error* function defined (the runtime's own choice, outside the claim), a file that starts with a byte order mark and a long loop loaded four times (own choices, outside the claim), and refused arguments; expected values from the text of the files",
   "id": "D8-AUTOCAD-LISP-0227",
   "notes": "P2 lispimpl 2026-12-23: table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to .lsp files named exactly or without the extension, with the host's file reader supplied by the test. The unpinned remainder is open as D8-AUTOCAD-SPLITB-3812. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime provides (load filename [onfailure]) for plain-text files: a name is looked up as written, and when the last component of the name has no dot the name with .lsp added is tried next (a name whose last component has a dot, a leading dot included, is never extended); it evaluates the expressions of the file in order in the running session (functions and variables defined there stay defined) and returns the value of the last one; for a file that cannot be found it returns the onfailure value when one is given (nil included) and raises an error when it is not; a file name that is not a string is refused.",

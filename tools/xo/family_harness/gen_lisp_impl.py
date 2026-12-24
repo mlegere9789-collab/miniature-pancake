@@ -58,7 +58,7 @@ REMAINDERS = [
     ("0085", "the effect of the pop on the stack of error modes (the earlier handler being put back), a pop without a push, and the visibility of local variables to the *error* function"),
     ("0086", "the effect of the declaration on the variables an *error* function can read, the overriding of the declaration by a later *push-error-using-stack*, and a pop without a push"),
     ("0087", "the visibility of the local variables of the failing function to the *error* function, the overriding of an earlier *push-error-using-command*, and the default mode when neither push function is called"),
-    ("0227", "the search order of the file extensions (.vlx, .fas, .lsp), the library search path and the / and \\ separators, the secure-load restrictions, the value or function returned by the onfailure argument when evaluating the file fails (the runtime's own choice is pinned by its test but is not claimed to match the vendor), and files that are not plain text"),
+    ("0227", "the search order of the file extensions (.vlx, .fas, .lsp), the library search path and the / and \\ separators, the secure-load restrictions, the value or function returned by the onfailure argument when evaluating the file fails (the runtime's own choice is pinned by its test but is not claimed to match the vendor), the skipping of a byte order mark and the step budget that stops endless loops (pinned by the test as the runtime's own choices, not claimed), and files that are not plain text"),
 ]
 
 
@@ -948,7 +948,7 @@ def build_small(R):
     # ------------------------------------------------------------ 0227 load
     b = row(R, "0227", "FamLispImplRow0227",
             "The AutoLISP runtime provides (load filename [onfailure]) for plain-text files: a name is looked up as written, and when the last component of the name has no dot the name with .lsp added is tried next (a name whose last component has a dot, a leading dot included, is never extended); it evaluates the expressions of the file in order in the running session (functions and variables defined there stay defined) and returns the value of the last one; for a file that cannot be found it returns the onfailure value when one is given (nil included) and raises an error when it is not; a file name that is not a string is refused.",
-            "Content: 17 files written into a table (among them names with a dot in a directory, with a backslash separator, with a leading dot, and the pairs pair and pair.lsp with different contents in two places), loaded by exact name and without the extension, with their definitions used afterwards, a missing file with and without onfailure, a file whose evaluation fails with and without onfailure, also inside a function and with a user *error* function defined (the runtime's own choice, outside the claim), and refused arguments; expected values from the text of the files",
+            "Content: 20 files written into a table (among them names with a dot in a directory, with a backslash separator, with a leading dot, and the pairs pair and pair.lsp with different contents in two places), loaded by exact name and without the extension, with their definitions used afterwards, a missing file with and without onfailure, a file whose evaluation fails with and without onfailure, also inside a function and with a user *error* function defined (the runtime's own choice, outside the claim), a file that starts with a byte order mark and a long loop loaded four times (own choices, outside the claim), and refused arguments; expected values from the text of the files",
             "EXACT", "integers, strings, nil and printed text exact",
             [("c1", "a file loaded by its exact name is evaluated in order and its last value is returned"),
              ("c1b", "a file named exactly is loaded as it is, also when its name has no extension, and it is preferred to the same name with .lsp added when both files exist (with different contents)"),
@@ -956,7 +956,8 @@ def build_small(R):
              ("c3", "functions and variables defined by the loaded file stay defined in the session"),
              ("c4", "a missing file gives the onfailure value when given (nil included) and an error otherwise"),
              ("c4b", "runtime's own choice, pinned but outside the claim (open as the remainder row): a found file whose evaluation raises an error gives the onfailure value when one is given and the error otherwise; with a user *error* function defined the same holds inside a function, and at the top level that function takes the error"),
-             ("c5", "a file name that is not a string and the wrong number of arguments are refused")],
+             ("c5", "a file name that is not a string and the wrong number of arguments are refused"),
+             ("c6", "runtime's own choices, pinned but outside the claim (open as the remainder row): a byte order mark at the start of a file is skipped, and the step budget that stops endless loops restarts with every top-level evaluation (a load of a long loop, run again and again, does not run out of it)")],
             NOTE + ": table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to .lsp files named exactly or without the extension, with the host's file reader supplied by the test. The unpinned remainder is open as %s." % sid("0227"))
     b.at("c1")
     b.F("lib1.lsp", "(defun sq (x) (* x x))\n(setq loaded-flag 7)\n42")
@@ -1035,6 +1036,15 @@ def build_small(R):
     b.at("c5")
     for e in ["(load 5)", "(load 'lib1)", "(load nil)", "(load)", "(load \"lib1.lsp\" 1 2)"]:
         b.E(e)
+    b.at("c6")
+    b.F("bom1.lsp", "\ufeff42")
+    b.F("bom2.lsp", "\ufeff(setq bomv 7)\n(+ bomv 35)")
+    b.F("spin.lsp", "(setq spin-i 0)\n(while (< spin-i 120000) (setq spin-i (1+ spin-i)))\nspin-i")
+    b.I("(load \"bom1.lsp\")", 42)
+    b.I("(load \"bom2\")", 42)
+    b.I("bomv", 7)
+    for _ in range(4):
+        b.I("(load \"spin.lsp\")", 120000)
 
 
 # ================================================================ output
