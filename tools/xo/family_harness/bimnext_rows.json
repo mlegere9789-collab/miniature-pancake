@@ -68,7 +68,7 @@
    },
    {
     "id": "c4",
-    "text": "refusals: lining at least half the short side, non-positive size, thickness or conductivity, negative density or length"
+    "text": "refusals: lining at least half the short side (the width of a tall duct as well as the height of a wide one), non-positive size, thickness or conductivity, negative density or length"
    },
    {
     "id": "c5",
@@ -168,7 +168,7 @@
    },
    {
     "id": "c4",
-    "text": "a material without a factor adds nothing and is reported once"
+    "text": "a material without a factor adds nothing and is reported once, however many items use it, in sorted order"
    },
    {
     "id": "c5",
