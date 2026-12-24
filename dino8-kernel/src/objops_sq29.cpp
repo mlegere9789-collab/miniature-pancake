@@ -37,7 +37,7 @@ void CheckChains(int total, const std::vector<PointChain>& chains, const Element
   CheckSize(selected.size(), static_cast<std::size_t>(total), "flag list size differs from the point count");
   ElementFlags used(selected.size(), false);
   for (const PointChain& c : chains) {
-    if (c.count < 1 || c.first < 0 || c.first + c.count > total) Refuse("chain outside the points");
+    if (c.count < 1 || c.first < 0 || c.count > total - c.first) Refuse("chain outside the points");
     for (int i = c.first; i < c.first + c.count; ++i) {
       if (used.at(i)) Refuse("two chains share a point");
       used.at(i) = true;

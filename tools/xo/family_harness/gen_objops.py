@@ -281,6 +281,8 @@ def graph_cases(rid, fnname, fn, kind, n, edges, extra_graphs=()):
     case(rid, "edge endpoint equal to the count", 1, 2, a=[0] * n0, b=flat(e0) + [0, n0], c=[n0], throws=1)
     case(rid, "negative edge endpoint", 1, 2, a=[0] * n0, b=flat(e0) + [-1, 0], c=[n0], throws=1)
     case(rid, "first endpoint equal to the count", 1, 2, a=[0] * n0, b=flat(e0) + [n0, 0], c=[n0], throws=1)
+    case(rid, "second endpoint negative", 1, 2, a=[0] * n0, b=flat(e0) + [0, -1], c=[n0], throws=1)
+    case(rid, "second endpoint negative on the last element", 1, 2, a=[0] * n0, b=flat(e0) + [n0 - 1, -1], c=[n0], throws=1)
     case(rid, "edge from an element to itself", 1, 2, a=[0] * n0, b=flat(e0) + [1, 1], c=[n0], throws=1)
     case(rid, "negative count", 1, 2, a=[], b=[], c=[-1], throws=1)
     case(rid, "no elements is accepted", 1, 1, a=[], b=[], c=[0], exp=[])
@@ -315,7 +317,7 @@ graph_cases("D8-BLENDER-CURVE-0029", "more", o_more, "open chain", *CHAIN5, extr
 graph_cases("D8-BLENDER-CURVE-0026", "less", o_less, "open chain", *CHAIN5, extra_graphs=[("cyclic chain", *CYCLE5), ("two splines", *SPLINES)]); fix_ops("D8-BLENDER-CURVE-0026", 2)
 
 MORE_CL = [{"id": "c1", "text": "an element is selected afterwards exactly when it was selected or shares an edge with a selected element (every subset of the small graphs)"},
-           {"id": "c2", "text": "a flag list of the wrong size, an edge endpoint outside the elements (below 0 or at the count, either endpoint), an edge from an element to itself and a negative count are refused with an invalid-argument error"}]
+           {"id": "c2", "text": "a flag list that is too short or too long, an edge endpoint outside the elements (below 0 or at the count, as the first or as the second endpoint), an edge from an element to itself and a negative count are refused with an invalid-argument error"}]
 LESS_CL = [{"id": "c1", "text": "an element stays selected exactly when it was selected and every element it shares an edge with is selected too, an element without an edge staying selected (every subset of the small graphs)"},
            MORE_CL[1]]
 def more_row(rid, kind, rest, split, graphs):
@@ -384,29 +386,41 @@ def add_similar(rid, kind, vals, with_cmp):
         for cmp in (1, 2):
             for sel in ([0, 1, 0] + [0] * (n - 3), [1, 0, 1] + [0] * (n - 3), [0] * n, [0] * (n - 1) + [1]):
                 case(rid, "%s %s sel %s" % (kind, ("greater", "less")[cmp - 1], fmt(sel)), 4, 3, a=sel, d=vals, b=[cmp], x=0.0, exp=o_similar(vals, sel, cmp, 0.0))
+    # a selection that holds several DISTINCT values: unselected elements near only the first, only the last, only the smallest or only the largest
+    # selected value (and in between them) tell "some selected value" from the front, the back, the minimum, the maximum or every selected value
+    DV = [3.0, 1.0, 5.0, 2.0, 3.25, 1.25, 5.25, 2.25, 10.0, 1.5, 1.0, 0.5, 4.5, 5.0, 5.5, 2.5, 0.75, 0.0, 6.0]
+    dn = len(DV)
+    for sname, chosen in (("0123", (0, 1, 2, 3)), ("23", (2, 3)), ("03", (0, 3)), ("12", (1, 2)), ("1", (1,)), ("123", (1, 2, 3))):
+        dsel = [1 if i in chosen else 0 for i in range(dn)]
+        for thr in (0.0, 0.5):
+            case(rid, "%s distinct selected values %s thr %s" % (kind, sname, thr), 4, 1, a=dsel, d=DV, b=[0], x=thr, exp=o_similar(DV, dsel, 0, thr))
+        if with_cmp:
+            for cmp in (1, 2):
+                case(rid, "%s distinct selected values %s %s" % (kind, sname, ("greater", "less")[cmp - 1]), 4, 3, a=dsel, d=DV, b=[cmp], x=0.0, exp=o_similar(DV, dsel, cmp, 0.0))
     case(rid, "value list one short", 4, 4, a=[0] * n, d=vals[:-1], b=[0], x=0.0, throws=1)
+    case(rid, "value list one long", 4, 4, a=[0] * n, d=vals + [1.0], b=[0], x=0.0, throws=1)
     case(rid, "value not a number", 4, 4, a=[0] * n, d=vals[:-1] + [float("nan")], b=[0], x=0.0, throws=1)
     case(rid, "value infinite", 4, 4, a=[0] * n, d=[float("inf")] + vals[1:], b=[0], x=0.0, throws=1)
     case(rid, "negative threshold", 4, 4, a=[0] * n, d=vals, b=[0], x=-0.25, throws=1)
     case(rid, "threshold not a number", 4, 4, a=[0] * n, d=vals, b=[0], x=float("nan"), throws=1)
     case(rid, "threshold infinite", 4, 4, a=[0] * n, d=vals, b=[0], x=float("inf"), throws=1)
-SIM_CL3 = [{"id": "c1", "text": "Equal adds every element whose value is within the threshold of the value of some selected element, the old selection stays, and nothing is added when nothing is selected"},
+SIM_CL3 = [{"id": "c1", "text": "Equal adds every element whose value is within the threshold of the value of some selected element (also when the selected elements hold several distinct values and an unselected element is near only the first, the last, the smallest or the largest of them), the old selection stays, and nothing is added when nothing is selected"},
            {"id": "c2", "text": "the threshold is inclusive (values 0.5 apart are similar at threshold 0.5, not at 0.25)"},
-           {"id": "c3", "text": "Greater adds the elements not below the smallest selected value and Less those not above the largest selected value"},
-           {"id": "c4", "text": "a value list of the wrong size, a non-finite value and a negative or non-finite threshold are refused with an invalid-argument error"}]
+           {"id": "c3", "text": "Greater adds the elements not below the smallest selected value and Less those not above the largest selected value (selections of several distinct values, with unselected values equal to, inside and beyond the extremes)"},
+           {"id": "c4", "text": "a value list that is shorter or longer than the flag list, a non-finite value and a negative or non-finite threshold are refused with an invalid-argument error"}]
 SIM_CL2 = [SIM_CL3[0], SIM_CL3[1], SIM_CL3[3]]
 add_similar("D8-BLENDER-OBJECT-0170", "objects (data id)", [1.0, 2.0, 1.0, 3.0, 2.0, 1.0], False)
 for k in CASES["D8-BLENDER-OBJECT-0170"]:
     if k["grp"] == 4: k["grp"] = 3
 row("D8-BLENDER-OBJECT-0170", "SelectSimilarElements", "extra::FamObjOpsObjectSelectLinked",
     "Select Linked by shared data on scene objects (kernel SelectSimilarElements with Equal and a numeric data id): every object whose id is within the threshold (inclusive) of the id of some selected object joins the selection, the old selection stays and nothing is added when nothing is selected; a list of the wrong size, a non-finite id and a negative or non-finite threshold are refused with an invalid-argument error.",
-    SIM_CL2[:2] + [{"id": "c3", "text": SIM_CL3[3]["text"]}], "%d table cases on lists of 6 data ids with selections of none, one, two, all and thresholds 0 and 0.5, the inclusive-threshold edge and {R} refusals",
+    SIM_CL2[:2] + [{"id": "c3", "text": SIM_CL3[3]["text"]}], "%d table cases on lists of 6 data ids with selections of none, one, two, all and thresholds 0 and 0.5, the inclusive-threshold edge, six selections of distinct values over a list of 19 and {R} refusals",
     "the reference operator's choice of what is shared (mesh data, material, collection, library), the active object and the viewport result", "flag lists exact", 4509, "SelectSimilarElements")
 CURV = [0.5, 1.0, 0.5, 2.0, 1.0, 0.25, 2.0]
 add_similar("D8-BLENDER-CURVE-0035", "points (radius)", CURV, True)
 row("D8-BLENDER-CURVE-0035", "SelectSimilarElements", "extra::FamObjOpsCurveSelectSimilar",
     "Select Similar on curve control points compared by one numeric value such as the radius (kernel SelectSimilarElements): with Equal a point joins the selection when its value is within the threshold (inclusive) of that of some selected point, with Greater when it is not below the smallest selected value, with Less when it is not above the largest; the old selection stays, nothing is added when nothing is selected, and a list of the wrong size, a non-finite value and a negative or non-finite threshold are refused with an invalid-argument error.",
-    SIM_CL3, "%d table cases on lists of 7 radii (equal with thresholds 0 and 0.5, greater, less, the threshold edge) and {R} refusals",
+    SIM_CL3, "%d table cases on lists of 7 radii (equal with thresholds 0 and 0.5, greater, less, the threshold edge), six selections of distinct values over a list of 19 in equal, greater and less, and {R} refusals",
     "the reference operator's choice among its criteria (type, radius, weight, direction) and its own threshold semantics, and the viewport result", "flag lists exact", 4510, "SelectSimilarElements")
 BONEL = [1.0, 2.0, 2.0, 0.5, 3.0, 1.0]
 add_similar("D8-BLENDER-ARMATURE-0043", "bones (length)", BONEL, False)
@@ -414,7 +428,7 @@ for k in CASES["D8-BLENDER-ARMATURE-0043"]:
     if k["grp"] == 4: k["grp"] = 3
 row("D8-BLENDER-ARMATURE-0043", "SelectSimilarElements", "extra::FamObjOpsArmatureSelectSimilar",
     "Select Similar on bones compared by length (kernel SelectSimilarElements with Equal): a bone joins the selection when its length is within the threshold (inclusive) of that of some selected bone, the old selection stays and nothing is added when nothing is selected; a list of the wrong size, a non-finite length and a negative or non-finite threshold are refused with an invalid-argument error.",
-    SIM_CL2[:2] + [{"id": "c3", "text": SIM_CL3[3]["text"]}], "%d table cases on lists of 6 bone lengths with selections of none, one, two, all and thresholds 0 and 0.5, the inclusive-threshold edge and {R} refusals",
+    SIM_CL2[:2] + [{"id": "c3", "text": SIM_CL3[3]["text"]}], "%d table cases on lists of 6 bone lengths with selections of none, one, two, all and thresholds 0 and 0.5, the inclusive-threshold edge, six selections of distinct values over a list of 19 and {R} refusals",
     "the reference operator's other criteria (children, layers, groups, shape, prefix, roll), its own threshold semantics and the viewport result", "flag lists exact", 4511, "SelectSimilarElements")
 
 # mirror: OBJECT-0171, ARMATURE-0041
@@ -457,6 +471,8 @@ def add_hide(rid, kind, n):
             case(rid, "%s hide %s hidden %s selected %s" % (kind, "unselected" if un else "selected", fmt(hid), fmt(sel)), 7, 1, a=hid, b=sel, c=[un], exp=o_hide(hid, sel, un))
     case(rid, "an element both hidden and selected", 7, 2, a=[0, 1], b=[0, 1], c=[0], throws=1)
     case(rid, "hidden list one short", 7, 2, a=[0], b=[0, 0], c=[0], throws=1)
+    case(rid, "hidden list one long", 7, 2, a=[0, 0], b=[0], c=[0], throws=1)
+    case(rid, "hidden list one long (unselected variant)", 7, 2, a=[0, 0, 0], b=[0, 0], c=[1], throws=1)
 def add_reveal(rid, kind, n):
     pats = [([0] * n, [0] * n), ([1] * n, [0] * n), ([1, 0] * (n // 2) + [1] * (n % 2), [0, 1] * (n // 2) + [0] * (n % 2)), ([0] * n, [1] * n), ([0, 1, 1] + [0] * (n - 3), [1, 0, 0] + [0] * (n - 3))]
     for hid, sel in pats:
@@ -464,8 +480,10 @@ def add_reveal(rid, kind, n):
             case(rid, "%s reveal %s hidden %s selected %s" % (kind, "and select" if s else "keep selection", fmt(hid), fmt(sel)), 8, 1, a=hid, b=sel, c=[s], exp=o_reveal(hid, sel, s))
     case(rid, "an element both hidden and selected", 8, 2, a=[1, 0], b=[1, 0], c=[1], throws=1)
     case(rid, "selected list one long", 8, 2, a=[0, 0], b=[0, 0, 0], c=[0], throws=1)
+    case(rid, "selected list one short", 8, 2, a=[0, 0, 0], b=[0, 0], c=[0], throws=1)
+    case(rid, "hidden list one long (select variant)", 8, 2, a=[0, 0], b=[0], c=[1], throws=1)
 HIDE_CL = [{"id": "c1", "text": "Hide Selected hides the selected elements and Hide Unselected the unselected ones, elements hidden before stay hidden, and every hidden element is deselected afterwards (both lists compared)"},
-           {"id": "c2", "text": "an element that is both hidden and selected and lists of different sizes are refused with an invalid-argument error"}]
+           {"id": "c2", "text": "an element that is both hidden and selected and a hidden list that is shorter or longer than the selected list are refused with an invalid-argument error"}]
 REV_CL = [{"id": "c1", "text": "Reveal clears every hidden flag; with select the elements that were hidden become selected, otherwise the selection is unchanged (both lists compared)"},
           HIDE_CL[1]]
 def hide_row(rid, kind, what, rest, split):
@@ -503,6 +521,12 @@ def add_chain_ends(rid, last):
 def add_chain_refusals(rid, op, tail, g):
     ok = [0, 3, 0, 4, 2, 0]
     case(rid, "flag list one short", op, g, a=[0] * 7, b=ok, c=[8] + tail, throws=1)
+    case(rid, "flag list one long", op, g, a=[0] * 9, b=ok, c=[8] + tail, throws=1)
+    case(rid, "chain start at the largest int", op, g, a=[0] * 8, b=[2147483647, 1, 0], c=[8] + tail, throws=1)
+    case(rid, "chain count the largest int", op, g, a=[0] * 8, b=[0, 2147483647, 0], c=[8] + tail, throws=1)
+    case(rid, "chain start 1 and count the largest int", op, g, a=[0] * 8, b=[1, 2147483647, 0], c=[8] + tail, throws=1)
+    case(rid, "chain start and count the largest int", op, g, a=[0] * 8, b=[2147483647, 2147483647, 0], c=[8] + tail, throws=1)
+    case(rid, "chain starting at the point count", op, g, a=[0] * 8, b=[8, 1, 0], c=[8] + tail, throws=1)
     case(rid, "chain of count 0", op, g, a=[0] * 8, b=[0, 0, 0], c=[8] + tail, throws=1)
     case(rid, "chain of negative count", op, g, a=[0] * 8, b=[0, -1, 0], c=[8] + tail, throws=1)
     case(rid, "chain starting below 0", op, g, a=[0] * 8, b=[-1, 2, 0], c=[8] + tail, throws=1)
@@ -512,7 +536,7 @@ def add_chain_refusals(rid, op, tail, g):
     case(rid, "negative total", op, g, a=[], b=[], c=[-1] + tail, throws=1)
     case(rid, "no points and no chains is accepted", op, 1, a=[], b=[], c=[0] + tail, exp=[])
 NB_CL = [{"id": "c1", "text": "the successor (Next) or predecessor (Previous) of every selected point joins the selection, wrapping from the last point to the first only in a cyclic chain, never beyond the ends of an open chain or into another chain, and the old selection stays (all single points, none, all, every third on two layouts including chains of one point)"},
-         {"id": "c2", "text": "a flag list of the wrong size, a chain of count below 1, a chain starting below 0 or ending beyond the points, two overlapping chains and a negative total are refused with an invalid-argument error"}]
+         {"id": "c2", "text": "a flag list that is too short or too long, a chain of count below 1, a chain starting below 0 or at the point count, ending beyond the points (also with a start or count of the largest int, which must not overflow), two overlapping chains and a negative total are refused with an invalid-argument error"}]
 END_CL = [{"id": "c1", "text": "the first (or last) point of every chain has its flag flipped and every other flag is unchanged, a chain of one point flipping once (all single points, none, all, every third on two layouts)"},
           NB_CL[1]]
 add_chain_nb("D8-BLENDER-CURVE-0030", 1)
@@ -562,6 +586,8 @@ for pn, par in (("rig", [-1, 0, 1, 1, 3, -1, 5]), ("chain", [-1, 0, 1, 2, 3]), (
             for ext in (0, 1):
                 case(rid, "%s %s %s of %s" % (pn, "children" if kids else "parents", "extend" if ext else "replace", fmt(sel)), 12, 1, a=sel, b=par, c=[kids, ext], exp=o_hier(par, sel, kids, ext))
 case(rid, "size mismatch", 12, 2, a=[0, 0], b=[-1], c=[0, 0], throws=1)
+case(rid, "flag list shorter than the parent list", 12, 2, a=[0], b=[-1, 0], c=[0, 0], throws=1)
+case(rid, "flag list shorter than the parent list, children", 12, 2, a=[0, 0], b=[-1, 0, 1], c=[1, 1], throws=1)
 case(rid, "parent equal to the count", 12, 2, a=[0, 0], b=[-1, 2], c=[0, 0], throws=1)
 case(rid, "parent below -1", 12, 2, a=[0, 0], b=[-2, 0], c=[0, 0], throws=1)
 case(rid, "element its own parent", 12, 2, a=[0, 0], b=[-1, 1], c=[0, 0], throws=1)
@@ -570,11 +596,19 @@ case(rid, "cycle of three on a rooted tail", 12, 2, a=[0, 0, 0, 0], b=[1, 2, 0, 
 row(rid, "SelectHierarchyElements", "extra::FamObjOpsArmatureSelectHierarchy",
     "Select Hierarchy on bones with a parent list (kernel SelectHierarchyElements): towards the parents the selection becomes the parents of the selected bones, towards the children the bones whose parent is selected, adding to the old selection only with extend, and the selection stays as it was when nothing is found; a list of the wrong size, a parent outside the bones, a bone that is its own parent and a cycle are refused with an invalid-argument error.",
     [{"id": "c1", "text": "towards the parents or the children the found bones replace the selection or, with extend, join it; when nothing is found the selection stays as it was (every single bone, none, all and one more pattern on a rig, a chain and a star, in both directions and both extend settings)"},
-     {"id": "c2", "text": "a list of the wrong size, a parent at the count or below -1, a bone that is its own parent and a parent cycle (also one that does not contain bone 0) are refused with an invalid-argument error"}],
+     {"id": "c2", "text": "a flag list that is shorter or longer than the parent list, a parent at the count or below -1, a bone that is its own parent and a parent cycle (also one that does not contain bone 0) are refused with an invalid-argument error"}],
     "%d table cases on four bone hierarchies (a rig with two roots, a chain of 5, a star of 6 and one whose first bone has a parent) in both directions and both extend settings, and {R} refusals", "the reference operator's active bone, its handling of connected bones and of hidden bones, and the viewport result", "flag lists exact", 4523, "SelectHierarchyElements")
 
 # UV point picks: box 0031, circle 0033, lasso 0035
 GRID = [(float(i) / 2.0, float(j) / 2.0) for i in range(-2, 5) for j in range(-1, 4)]
+def pt_size_refusals(rid, op, **kw):  # every size relation of x, y and the flag list, in both directions
+    case(rid, "x longer than y", op, 2, a=[0, 0], d=[0.0, 1.0], e=[0.0], throws=1, **kw)
+    case(rid, "x shorter than y", op, 2, a=[0], d=[0.0], e=[0.0, 1.0], throws=1, **kw)
+    case(rid, "x shorter than y, flags as long as y", op, 2, a=[0, 0], d=[0.0], e=[0.0, 1.0], throws=1, **kw)
+    case(rid, "flags shorter than the points", op, 2, a=[0], d=[0.0, 1.0], e=[0.0, 1.0], throws=1, **kw)
+    case(rid, "flags longer than the points", op, 2, a=[0, 0, 0], d=[0.0, 1.0], e=[0.0, 1.0], throws=1, **kw)
+    case(rid, "one point and two flags", op, 2, a=[0, 0], d=[0.0], e=[0.0], throws=1, **kw)
+
 def add_box(rid):
     xs, ys = [p[0] for p in GRID], [p[1] for p in GRID]
     n = len(xs)
@@ -591,6 +625,7 @@ def add_box(rid):
     case(rid, "point not a number", 13, 2, a=[0], d=[float("nan")], e=[0.0], b=[0], x=0.0, y=0.0, z=1.0, w=1.0, throws=1)
     case(rid, "point y not a number", 13, 2, a=[0], d=[0.0], e=[float("nan")], b=[0], x=0.0, y=0.0, z=1.0, w=1.0, throws=1)
     case(rid, "point x infinite", 13, 2, a=[0], d=[float("inf")], e=[0.0], b=[0], x=0.0, y=0.0, z=1.0, w=1.0, throws=1)
+    pt_size_refusals(rid, 13, b=[0], x=0.0, y=0.0, z=1.0, w=1.0)
 def add_circle(rid):
     pts = [(3.0, 4.0), (0.0, 0.0), (5.0, 0.0), (0.0, -5.0), (3.0, 4.000000001), (3.0, 3.999999999), (-3.0, -4.0), (5.0, 0.000001), (4.0, 3.0), (2.5, 2.5), (10.0, 10.0)]
     xs, ys = [p[0] for p in pts], [p[1] for p in pts]
@@ -608,6 +643,7 @@ def add_circle(rid):
     case(rid, "flag list differs in size", 14, 2, a=[0], d=[0.0, 1.0], e=[0.0, 1.0], b=[0], x=0.0, y=0.0, z=1.0, throws=1)
     case(rid, "point y infinite", 14, 2, a=[0], d=[0.0], e=[float("inf")], b=[0], x=0.0, y=0.0, z=1.0, throws=1)
     case(rid, "point x not a number", 14, 2, a=[0], d=[float("nan")], e=[0.0], b=[0], x=0.0, y=0.0, z=1.0, throws=1)
+    pt_size_refusals(rid, 14, b=[0], x=0.0, y=0.0, z=1.0)
 def add_lasso(rid):
     shapes = {"triangle": ([0.0, 4.0, 0.0], [0.0, 0.0, 4.0]),
               "L shape": ([0.0, 4.0, 4.0, 2.0, 2.0, 0.0], [0.0, 0.0, 2.0, 2.0, 4.0, 4.0]),
@@ -649,24 +685,27 @@ def add_lasso(rid):
     case(rid, "probe y not a number", 15, 2, a=[0], d=[0.0], e=[float("nan")], f=[0.0, 1.0, 2.0], g=[0.0, 1.0, 0.0], b=[0], throws=1)
     case(rid, "probe x and y differ in size", 15, 2, a=[0], d=[0.0], e=[0.0, 1.0], f=[0.0, 1.0, 2.0], g=[0.0, 1.0, 0.0], b=[0], throws=1)
     case(rid, "probe flag list differs", 15, 2, a=[0, 0], d=[0.0], e=[0.0], f=[0.0, 1.0, 2.0], g=[0.0, 1.0, 0.0], b=[0], throws=1)
+    pt_size_refusals(rid, 15, f=[0.0, 1.0, 2.0], g=[0.0, 1.0, 0.0], b=[0])
+    case(rid, "polygon x shorter than polygon y", 15, 2, a=[0], d=[0.0], e=[0.0], f=[0.0, 1.0, 2.0], g=[0.0, 1.0, 0.0, 1.0], b=[0], throws=1)
+    case(rid, "polygon x longer than polygon y, both of three or more", 15, 2, a=[0], d=[0.0], e=[0.0], f=[0.0, 1.0, 2.0, 3.0], g=[0.0, 1.0, 0.0], b=[0], throws=1)
 PICK_REST = "the reference operator's own handling of selection mode (vertex, edge, face), of sticky selection, of pixel versus UV units and of hidden faces, and the viewport result"
 add_box("D8-BLENDER-UV-0031")
 row("D8-BLENDER-UV-0031", "BoxSelectPoints", "extra::FamObjOpsUvBoxSelect",
     "Box Select on UV points (kernel BoxSelectPoints): a point is hit when it lies inside or on the boundary of the rectangle given by two opposite corners in any order, and the hits replace the selection (Set), join it (Add) or are removed from it (Subtract); a non-finite coordinate or a size mismatch is refused with an invalid-argument error.",
     [{"id": "c1", "text": "points inside or on the boundary of the rectangle are hit (corners given in either order, a zero-size box, a box missing every point) and combine with the old selection by Set, Add and Subtract"},
-     {"id": "c2", "text": "a non-finite corner or point coordinate and lists of different sizes are refused with an invalid-argument error"}],
+     {"id": "c2", "text": "a non-finite corner or point coordinate and lists of different sizes (x longer or shorter than y, the flags longer or shorter than the points) are refused with an invalid-argument error"}],
     "%d table cases: a 7 by 5 grid of points on half-unit steps against seven boxes in the three modes, and {R} refusals", PICK_REST, "flag lists exact", 4524, "BoxSelectPoints")
 add_circle("D8-BLENDER-UV-0033")
 row("D8-BLENDER-UV-0033", "CircleSelectPoints", "extra::FamObjOpsUvCircleSelect",
     "Circle Select on UV points (kernel CircleSelectPoints): a point is hit when its distance to the centre is at most the radius, the boundary included (a 3-4-5 point at radius 5, a point 1e-9 outside it not), and the hits replace the selection (Set), join it (Add) or are removed from it (Subtract); a negative or non-finite radius, a non-finite centre or a size mismatch is refused with an invalid-argument error.",
     [{"id": "c1", "text": "points at distance at most the radius are hit, including the boundary exactly and excluding a point 1e-9 beyond it, radius 0 hitting only the centre, and the hits combine with the old selection by Set, Add and Subtract"},
-     {"id": "c2", "text": "a negative or non-finite radius, a non-finite centre and lists of different sizes are refused with an invalid-argument error"}],
+     {"id": "c2", "text": "a negative or non-finite radius, a non-finite centre and lists of different sizes (x longer or shorter than y, the flags longer or shorter than the points) are refused with an invalid-argument error"}],
     "%d table cases: 11 points around the 3-4-5 triangle against seven circles in the three modes, and {R} refusals", PICK_REST, "flag lists exact", 4525, "CircleSelectPoints")
 add_lasso("D8-BLENDER-UV-0035")
 row("D8-BLENDER-UV-0035", "LassoSelectPoints", "extra::FamObjOpsUvLassoSelect",
     "Lasso Select on UV points (kernel LassoSelectPoints): a point not on the polygon's boundary is hit when it is inside the closed polygon by the even-odd rule (concave polygons and a self-crossing bow tie included, probes level with polygon vertices included), and the hits replace the selection (Set), join it (Add) or are removed from it (Subtract); a polygon of fewer than three points, a size mismatch or a non-finite coordinate is refused with an invalid-argument error.",
     [{"id": "c1", "text": "points off the boundary are hit exactly when a winding-number test finds them inside the polygon (triangle, L shape, bow tie, diamond, probes level with vertices and 1e-9 off an edge) and combine with the old selection by Set, Add and Subtract"},
-     {"id": "c2", "text": "a polygon of two points, polygon or point lists of different sizes and a non-finite coordinate are refused with an invalid-argument error"}],
+     {"id": "c2", "text": "a polygon of two points, polygon or point lists of different sizes (x longer or shorter than y, the flags longer or shorter than the points, polygon x longer or shorter than polygon y) and a non-finite coordinate are refused with an invalid-argument error"}],
     "%d table cases: for each of four polygons a grid of probes on half-unit steps plus probes 1e-9 either side of every edge midpoint (off-boundary only) in the three modes, eight probes level with the vertices of a diamond in the three modes, and {R} refusals", PICK_REST + "; points on the polygon boundary", "flag lists exact", 4526, "LassoSelectPoints")
 
 # UV winding 0032, tile 0046, split 0045
@@ -685,13 +724,21 @@ case(rid, "first corner out of range", 16, 2, d=[0.0, 1.0, 1.0], e=[0.0, 0.0, 1.
 case(rid, "first corner equal to the point count", 16, 2, d=[0.0, 1.0, 1.0], e=[0.0, 0.0, 1.0], faces=[[3, 1, 2]], c=[1], throws=1)
 case(rid, "last corner equal to the point count", 16, 2, d=[0.0, 1.0, 1.0], e=[0.0, 0.0, 1.0], faces=[[0, 1, 3]], c=[1], throws=1)
 case(rid, "u and v differ in size", 16, 2, d=[0.0, 1.0, 1.0], e=[0.0, 0.0], faces=[[0, 1, 2]], c=[1], throws=1)
+case(rid, "u shorter than v", 16, 2, d=[0.0, 1.0], e=[0.0, 0.0, 1.0], faces=[[0, 1, 1]], c=[1], throws=1)
+case(rid, "u shorter than v by one more", 16, 2, d=[0.0, 1.0, 1.0], e=[0.0, 0.0, 1.0, 1.0], faces=[[0, 1, 2]], c=[0], throws=1)
+# slivers of tiny area: the sign decides, not a threshold (twice the area is 1e-12)
+SLU = [0.0, 1e-6, 1e-6, 0.0, -1e-6]
+SLV = [0.0, 0.0, 1e-6, 1e-6, 1e-6]
+SLF = [[0, 1, 2], [0, 2, 1], [0, 2, 3], [0, 3, 2], [0, 1, 4], [0, 4, 1]]
+for ccw in (1, 0):
+    case(rid, "sliver faces of area about 1e-12 %s" % ("counter-clockwise" if ccw else "clockwise"), 16, 1, d=SLU, e=SLV, faces=SLF, c=[ccw], exp=o_winding(SLU, SLV, SLF, ccw))
 case(rid, "coordinate not a number", 16, 2, d=[0.0, 1.0, float("nan")], e=[0.0, 0.0, 1.0], faces=[[0, 1, 2]], c=[1], throws=1)
 case(rid, "v infinite", 16, 2, d=[0.0, 1.0, 1.0], e=[0.0, 0.0, float("inf")], faces=[[0, 1, 2]], c=[1], throws=1)
 row(rid, "SelectFacesByWinding", "extra::FamObjOpsUvSelectByWinding",
     "Select by Winding on UV faces (kernel SelectFacesByWinding): a face is selected when the signed area of its UV polygon is positive (counter-clockwise) or, in the other setting, negative (clockwise); a face of zero area is selected in neither setting; a face of fewer than three corners, an index out of range and non-finite or mismatched coordinates are refused with an invalid-argument error.",
-    [{"id": "c1", "text": "each face is selected exactly when its signed UV area is positive (counter-clockwise setting) or negative (clockwise setting), triangles, quads, a face with a notch and a ten-corner face included, and a zero-area face is selected in neither"},
-     {"id": "c2", "text": "a face of two corners, an index at the point count or below 0, lists of different sizes and a non-finite coordinate are refused with an invalid-argument error"}],
-    "%d table cases: eleven faces over twelve UV points in both settings, a notched face, an empty face list, and {R} refusals", "the reference operator's sync-selection and face-versus-island scoping, its treatment of pinned or hidden faces and the viewport result", "flag lists exact", 4527, "SelectFacesByWinding")
+    [{"id": "c1", "text": "each face is selected exactly when its signed UV area is positive (counter-clockwise setting) or negative (clockwise setting), triangles, quads, a face with a notch and a ten-corner face included, a zero-area face is selected in neither, and slivers of twice-area 1e-12 are selected by their sign alone"},
+     {"id": "c2", "text": "a face of two corners, an index at the point count or below 0, u longer or shorter than v and a non-finite coordinate are refused with an invalid-argument error"}],
+    "%d table cases: eleven faces over twelve UV points in both settings, a notched face, an empty face list, six slivers of twice-area 1e-12 in both settings, and {R} refusals", "the reference operator's sync-selection and face-versus-island scoping, its treatment of pinned or hidden faces and the viewport result", "flag lists exact", 4527, "SelectFacesByWinding")
 
 rid = "D8-BLENDER-UV-0046"
 TU = [0.0, 0.5, 0.999999, 1.0, 1.5, 2.0, -0.0000001, -0.5, -1.0, 9.999, 10.0, 0.25]
@@ -699,16 +746,23 @@ TV = [0.0, 0.5, 0.999999, 1.0, 1.5, 0.0, 0.5, -0.5, -1.0, 0.5, 0.0, 10.25]
 for tu, tv in ((0, 0), (1, 0), (-1, 0), (0, 1), (-1, -1), (1, 1), (9, 0), (10, 0), (2, 0), (0, 10), (5, 5)):
     case(rid, "tile %d,%d" % (tu, tv), 17, 1, d=TU, e=TV, b=[tu, tv], exp=o_tile(TU, TV, tu, tv))
 case(rid, "no points", 17, 1, d=[], e=[], b=[0, 0], exp=[])
+# points just either side of an integer edge, in u and (swapped) in v
+EU = [1 - 1e-9, 1 - 1e-12, -1e-12, 1 + 1e-12, 2 - 1e-12, -1 + 1e-12, -1 - 1e-12, 1 + 1e-9, -1e-9, 3 - 1e-9]
+EV = list(reversed(EU))
+for tu, tv in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1), (2, 0), (0, 2), (-2, 0), (0, -2), (2, 2), (-2, -2)):
+    case(rid, "edge tile %d,%d" % (tu, tv), 17, 1, d=EU, e=EV, b=[tu, tv], exp=o_tile(EU, EV, tu, tv))
+    case(rid, "edge tile %d,%d (u and v swapped)" % (tu, tv), 17, 1, d=EV, e=EU, b=[tu, tv], exp=o_tile(EV, EU, tu, tv))
 case(rid, "u not a number", 17, 2, d=[float("nan")], e=[0.0], b=[0, 0], throws=1)
 case(rid, "v infinite", 17, 2, d=[0.0], e=[float("-inf")], b=[0, 0], throws=1)
 case(rid, "u infinite", 17, 2, d=[float("inf")], e=[0.0], b=[0, 0], throws=1)
 case(rid, "v not a number", 17, 2, d=[0.0], e=[float("nan")], b=[0, 0], throws=1)
 case(rid, "u and v differ in size", 17, 2, d=[0.0, 0.5], e=[0.0], b=[0, 0], throws=1)
+case(rid, "u shorter than v", 17, 2, d=[0.0], e=[0.0, 0.5], b=[0, 0], throws=1)
 row(rid, "SelectTilePoints", "extra::FamObjOpsUvSelectTile",
     "Select Tile on UV points (kernel SelectTilePoints): a point is in tile (tile_u, tile_v) when floor(u) is tile_u and floor(v) is tile_v, so a point on a tile's lower or left edge belongs to that tile and negative coordinates fall in negative tiles; a non-finite coordinate or a size mismatch is refused with an invalid-argument error.",
-    [{"id": "c1", "text": "a point is selected exactly when floor(u) and floor(v) equal the tile numbers, boundaries 0.999999 and 1.0, negative values just below 0 and exact negative integers, tiles up to 10 and the empty list included"},
-     {"id": "c2", "text": "a non-finite u or v and lists of different sizes are refused with an invalid-argument error"}],
-    "%d table cases: twelve UV points against eleven tiles, an empty list and {R} refusals", "the reference application's numbering scheme of UDIM tiles, the active tile of the editor, sync-selection modes and the viewport result", "flag lists exact", 4528, "SelectTilePoints")
+    [{"id": "c1", "text": "a point is selected exactly when floor(u) and floor(v) equal the tile numbers, boundaries 0.999999 and 1.0, points 1e-9 and 1e-12 below or above an integer edge, negative values just below 0 and exact negative integers, tiles up to 10 and the empty list included"},
+     {"id": "c2", "text": "a non-finite u or v and u longer or shorter than v are refused with an invalid-argument error"}],
+    "%d table cases: twelve UV points against eleven tiles, ten points within 1e-9 of integer edges against 13 tiles in u and in v, an empty list and {R} refusals", "the reference application's numbering scheme of UDIM tiles, the active tile of the editor, sync-selection modes and the viewport result", "flag lists exact", 4528, "SelectTilePoints")
 
 rid = "D8-BLENDER-UV-0045"
 SV = [0, 0, 1, 1, 1, 2, 2, 3, 3, 3, 3]
@@ -723,6 +777,12 @@ for eps in (0.25, 0.2499999, 0.2500001):
 case(rid, "no corners", 18, 1, a=[], d=[], e=[], x=0.0, exp=[])
 case(rid, "u and ids differ in size", 18, 2, a=[0, 1], d=[0.0], e=[0.0, 0.0], x=0.0, throws=1)
 case(rid, "v and ids differ in size", 18, 2, a=[0, 1], d=[0.0, 0.0], e=[0.0], x=0.0, throws=1)
+case(rid, "ids shorter than u", 18, 2, a=[0], d=[0.0, 0.0], e=[0.0], x=0.0, throws=1)
+case(rid, "ids shorter than v", 18, 2, a=[0], d=[0.0], e=[0.0, 0.0], x=0.0, throws=1)
+case(rid, "ids shorter than u and v", 18, 2, a=[0], d=[0.0, 0.0], e=[0.0, 0.0], x=0.0, throws=1)
+case(rid, "ids longer than u and v", 18, 2, a=[0, 1], d=[0.0], e=[0.0], x=0.0, throws=1)
+case(rid, "ids as long as u, v one longer", 18, 2, a=[0, 1], d=[0.0, 0.0], e=[0.0, 0.0, 0.0], x=0.0, throws=1)
+case(rid, "ids as long as v, u one longer", 18, 2, a=[0, 1], d=[0.0, 0.0, 0.0], e=[0.0, 0.0], x=0.0, throws=1)
 case(rid, "negative vertex id", 18, 2, a=[0, -1], d=[0.0, 0.0], e=[0.0, 0.0], x=0.0, throws=1)
 case(rid, "negative eps", 18, 2, a=[0], d=[0.0], e=[0.0], x=-0.5, throws=1)
 case(rid, "eps not a number", 18, 2, a=[0], d=[0.0], e=[0.0], x=float("nan"), throws=1)
@@ -732,7 +792,7 @@ case(rid, "eps infinite", 18, 2, a=[0], d=[0.0], e=[0.0], x=float("inf"), throws
 row(rid, "SelectSplitCorners", "extra::FamObjOpsUvSelectSplit",
     "Select Split on UV face corners (kernel SelectSplitCorners): a corner is selected when another corner of the same mesh vertex differs from it by more than eps in u or in v (a difference of exactly eps is not a split); a vertex with one corner or with identical corners selects nothing; a size mismatch, a negative vertex id, a non-finite coordinate and a negative or non-finite eps are refused with an invalid-argument error.",
     [{"id": "c1", "text": "a corner is selected exactly when a corner of the same vertex differs by more than eps in u or in v (eps 0 to 1 on 11 corners of 4 vertices; differences of exactly eps are not splits, differences just beyond are)"},
-     {"id": "c2", "text": "lists of different sizes, a negative vertex id, a non-finite coordinate and a negative or non-finite eps are refused with an invalid-argument error"}],
+     {"id": "c2", "text": "vertex ids shorter or longer than u or than v, a negative vertex id, a non-finite coordinate and a negative or non-finite eps are refused with an invalid-argument error"}],
     "%d table cases: 11 corners of 4 vertices at five eps values, the eps edge in u and in v, an empty list and {R} refusals", "the reference operator's use of the mesh edges and seams rather than corner positions, its scoping to the selection, and the viewport result", "flag lists exact", 4529, "SelectSplitCorners")
 
 # shortest path: MESH-0146 on a wireframe cube and a weighted graph
@@ -752,7 +812,23 @@ for a_, b_ in ((0, 2), (0, 4), (0, 6), (6, 0), (2, 6), (1, 3), (5, 5), (4, 2)):
 ZE = [(0, 1), (1, 2), (0, 2)]
 for a_, b_, cost in ((0, 2, [0.0, 1.0, 5.0]), (2, 0, [0.0, 1.0, 5.0]), (0, 2, [1e-17, 1e-17, 3e-17]), (2, 0, [1e-17, 1e-17, 3e-17])):
     case(rid, "zero or tiny costs %s from %d to %d" % (cost, a_, b_), 19, 1, b=flat(ZE), d=cost, c=[3, a_, b_], exp=o_path(3, ZE, cost, a_, b_))
+# near ties: two routes whose totals differ by 0.05 percent, the cheaper one found second (and first), so a few tenths of a percent of error in a cost flips the answer
+NT = [(0, 1), (1, 3), (0, 2), (2, 3)]
+for nm, cst in (("cheaper route found second", [300.0, 700.5, 450.0, 550.0]), ("cheaper route found first", [300.0, 700.0, 450.0, 550.5])):
+    for a_, b_ in ((0, 3), (3, 0)):
+        case(rid, "near tie, %s, %d to %d" % (nm, a_, b_), 19, 1, b=flat(NT), d=cst, c=[4, a_, b_], exp=o_path(4, NT, cst, a_, b_))
+NT2 = [(0, 1), (1, 4), (0, 2), (2, 4), (0, 3), (3, 4)]
+for a_, b_ in ((0, 4), (4, 0)):
+    cst = [250.0, 750.5, 400.0, 600.25, 500.0, 500.0]  # 1000.5 / 1000.25 / 1000.0: three routes within 0.05 percent
+    case(rid, "near tie, three routes, %d to %d" % (a_, b_), 19, 1, b=flat(NT2), d=cst, c=[5, a_, b_], exp=o_path(5, NT2, cst, a_, b_))
 case(rid, "no elements", 19, 3, b=[], d=[], c=[0, 0, 0], throws=1)
+case(rid, "first endpoint of an edge negative", 19, 3, b=[-1, 1], d=[1.0], c=[2, 0, 1], throws=1)
+case(rid, "first endpoint of an edge equal to the count", 19, 3, b=[2, 0], d=[1.0], c=[2, 0, 1], throws=1)
+case(rid, "second endpoint of an edge negative", 19, 3, b=[0, -1], d=[1.0], c=[2, 0, 1], throws=1)
+case(rid, "first endpoint at the count and second negative", 19, 3, b=[2, -1], d=[1.0], c=[2, 0, 1], throws=1)
+case(rid, "first endpoint negative and second at the count", 19, 3, b=[-1, 2], d=[1.0], c=[2, 0, 1], throws=1)
+case(rid, "first endpoint far beyond the count", 19, 3, b=[7, 0], d=[1.0], c=[2, 0, 1], throws=1)
+case(rid, "second endpoint far beyond the count", 19, 3, b=[0, 7], d=[1.0], c=[2, 0, 1], throws=1)
 case(rid, "two islands, no path", 19, 2, b=[0, 1, 2, 3], d=[1.0, 1.0], c=[4, 0, 3], exp=[])
 case(rid, "isolated element to itself", 19, 2, b=[0, 1], d=[1.0], c=[3, 2, 2], exp=[2])
 case(rid, "no edges, two elements", 19, 2, b=[], d=[], c=[2, 0, 1], exp=[])
@@ -770,10 +846,10 @@ case(rid, "edge from an element to itself", 19, 3, b=[1, 1], d=[1.0], c=[2, 0, 1
 case(rid, "negative count", 19, 3, b=[], d=[], c=[-1, 0, 0], throws=1)
 row(rid, "ShortestPathElements", "extra::FamObjOpsMeshShortestPath",
     "Pick Shortest Path on a mesh edge graph (kernel ShortestPathElements): the vertices of a cheapest path between two vertices over edges with non-negative costs, in order from the first to the second, an empty list when there is no path and the single vertex when the ends coincide; a cost count that differs from the edge count, a negative or non-finite cost and a vertex or edge endpoint out of range are refused with an invalid-argument error. Only cases whose cheapest path is unique are claimed.",
-    [{"id": "c1", "text": "the returned vertex list equals the unique cheapest path found by an all-pairs search (a wireframe cube with 12 distinct edge costs and an 8-vertex graph with a cheaper long way round), including equal ends"},
+    [{"id": "c1", "text": "the returned vertex list equals the unique cheapest path found by an all-pairs search (a wireframe cube with 12 distinct edge costs, an 8-vertex graph with a cheaper long way round and near ties whose routes differ by 0.05 percent of their cost), including equal ends"},
      {"id": "c2", "text": "an unreachable end gives an empty list and a lone element is its own path"},
-     {"id": "c3", "text": "a cost count that differs from the edge count, a negative or non-finite cost, an endpoint or edge vertex out of range, a self edge and a negative count are refused with an invalid-argument error"}],
-    "%d table cases: unique shortest paths on a wireframe cube and on a weighted graph, three unreachable or trivial cases, four zero-cost and tiny-cost cases and {R} refusals", "the reference operator's tie-breaking between equal paths, its edge-length metric versus topological steps, face and seam options, and the viewport result", "vertex lists exact", 4530, "ShortestPathElements")
+     {"id": "c3", "text": "a cost count that differs from the edge count (fewer or more), a negative or non-finite cost, an endpoint or edge vertex out of range (either end of an edge, below 0 or at or beyond the count), a self edge and a negative count are refused with an invalid-argument error"}],
+    "%d table cases: unique shortest paths on a wireframe cube and on a weighted graph, three unreachable or trivial cases, four zero-cost and tiny-cost cases, six near-tie cases and {R} refusals", "the reference operator's tie-breaking between equal paths, its edge-length metric versus topological steps, face and seam options, and the viewport result", "vertex lists exact", 4530, "ShortestPathElements")
 
 # ------------------------------------------------------------------ emit
 def main():
