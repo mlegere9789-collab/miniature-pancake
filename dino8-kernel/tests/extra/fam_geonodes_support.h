@@ -134,9 +134,10 @@ inline gn::Instances ReadInst(const Vec& matrices, const Vec& refs) {
   for (double x : refs) r.ref.push_back(I(x));
   return r;
 }
-inline gn::Instances ReadInstZeroRefs(const Vec& matrices) {
+// References from `d` when the case gives some (to test a count that does not match the transforms), else one 0 per transform.
+inline gn::Instances ReadInstZeroRefs(const Vec& matrices, const Vec& given = Vec()) {
   Vec refs(matrices.size() / 16, 0.0);
-  return ReadInst(matrices, refs);
+  return ReadInst(matrices, given.empty() ? refs : given);
 }
 inline void PutInst(Vec* out, const gn::Instances& inst, bool with_refs) {
   out->push_back(static_cast<double>(inst.xf.size()));
@@ -239,7 +240,7 @@ inline Vec Run0129(const Case& c) {
 }
 inline Vec Run0133(const Case& c) {
   Vec out;
-  for (char v : gn::FacePlanar(MeshOf(c.a), c.p.at(0))) out.push_back(v ? 1.0 : 0.0);
+  for (char v : gn::FacePlanar(MeshOf(c.a), c.p.at(0))) out.push_back(static_cast<double>(v));
   return out;
 }
 inline Vec Run0042(const Case& c) {
@@ -310,7 +311,7 @@ inline Vec Run0194(const Case& c) {
   Summary(&out, m);
   return out;
 }
-inline Vec Run0152(const Case& c) { return Flat(gn::InstancesToPoints(ReadInstZeroRefs(c.c), Mask(c.b))); }
+inline Vec Run0152(const Case& c) { return Flat(gn::InstancesToPoints(ReadInstZeroRefs(c.c, c.d), Mask(c.b))); }
 inline Vec Run0069(const Case& c) {
   Vec out;
   const gn::Instances inst = gn::GeometryToInstance(static_cast<std::size_t>(I(c.p.at(0))));
@@ -321,13 +322,13 @@ inline Vec Run0069(const Case& c) {
   return out;
 }
 inline Vec Run0272(const Case& c) {
-  return OnlyMatrices(gn::TranslateInstances(ReadInstZeroRefs(c.c), Mask(c.b), P3(c.p, 0), c.p.at(3) != 0));
+  return OnlyMatrices(gn::TranslateInstances(ReadInstZeroRefs(c.c, c.d), Mask(c.b), P3(c.p, 0), c.p.at(3) != 0));
 }
 inline Vec Run0202(const Case& c) {
-  return OnlyMatrices(gn::RotateInstances(ReadInstZeroRefs(c.c), Mask(c.b), P3(c.p, 0), c.p.at(3) != 0, P3(c.p, 4), c.p.at(7) != 0));
+  return OnlyMatrices(gn::RotateInstances(ReadInstZeroRefs(c.c, c.d), Mask(c.b), P3(c.p, 0), c.p.at(3) != 0, P3(c.p, 4), c.p.at(7) != 0));
 }
 inline Vec Run0219(const Case& c) {
-  return OnlyMatrices(gn::ScaleInstances(ReadInstZeroRefs(c.c), Mask(c.b), P3(c.p, 0), c.p.at(3) != 0, P3(c.p, 4), c.p.at(7) != 0));
+  return OnlyMatrices(gn::ScaleInstances(ReadInstZeroRefs(c.c, c.d), Mask(c.b), P3(c.p, 0), c.p.at(3) != 0, P3(c.p, 4), c.p.at(7) != 0));
 }
 
 // Runs every case of one group: a value case must reproduce the oracle's numbers within its tolerance (size and every number compared), a

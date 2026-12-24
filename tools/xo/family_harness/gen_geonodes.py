@@ -499,6 +499,14 @@ def gen_0129():
         assert abs(w[2] - math.atan(h)) < 1e-12 and abs(w[3] + math.atan(h)) < 1e-12, w
         w = want(valley(-h), None)
         assert abs(w[3] - math.atan(h)) < 1e-12, w
+    deg = ([(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0), (-1, 0, 0), (2, 0, 0), (2, 0, 0.5), (2, 1, 0.5)], [[0, 1, 2, 3], [1, 0, 4, 5], [2, 1, 6, 7]])
+    dw = want(deg, None)
+    assert dw[0:2] == [0.0, 0.0] and abs(dw[2] - math.atan(0.5)) < 1e-12 and dw[3] < 0
+    case(r, "an edge shared with a face without area gives 0, 0 and the next edge is still measured", 2, 1e-11, dw, a=enc(deg))
+    fold = ([(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0), (0, 1, 0), (1, 1, 0)], [[0, 1, 2, 3], [1, 0, 4, 5]])
+    fw = want(fold, None)
+    assert abs(fw[0] - PI) < 1e-15 and fw[1] == -fw[0]
+    case(r, "two faces folded flat onto each other: pi, and not convex", 2, 1e-11, fw, a=enc(fold))
     for h in (0.25, 3.0):
         V, F = valley(h)
         case(r, "valley of height %g: angle atan(h), negative (concave)" % h, 1, 1e-11, want((V, F), None), a=enc((V, F)))
@@ -598,6 +606,8 @@ def gen_0042():
     add("every face selected leaves no vertex that a face used", cube(), 1, set(range(6)), 2)
     add("every vertex selected leaves nothing", cube(), 0, set(range(8)), 2)
     add("a mesh without faces and one loose vertex: delete it", ([(1, 2, 3)], []), 0, {0}, 2)
+    case(r, "an empty selection list is refused (face domain)", 2, 0.0, refuse=True, p=[1], a=enc(cube()), b=[])
+    case(r, "an empty selection list is refused (vertex domain)", 2, 0.0, refuse=True, p=[0], a=enc(cube()), b=[])
     case(r, "a mask of the wrong length is refused (face domain)", 2, 0.0, refuse=True, p=[1], a=enc(cube()), b=[1, 0])
     case(r, "a mask of the wrong length is refused (vertex domain)", 2, 0.0, refuse=True, p=[0], a=enc(cube()), b=[0] * 6)
     case(r, "a domain other than 0 and 1 is refused", 2, 0.0, refuse=True, p=[2], a=enc(cube()), b=[0] * 6)
@@ -662,6 +672,7 @@ def gen_0053():
     add("distance 0 keeps the shape but adds the vertices and sides", cube(), {1}, 0.0, 2)
     add("nothing selected leaves the mesh as it is", cube(), set(), 5.0, 2)
     add("a face without area extrudes by zero", ([(0, 0, 0), (1, 0, 0), (2, 0, 0), (3, 0, 0)], [[0, 1, 2, 3]]), {0}, 1.0, 2)
+    case(r, "an empty selection list is refused", 2, 0.0, refuse=True, p=[1.0], a=enc(cube()), b=[])
     case(r, "a mask of the wrong length is refused", 2, 0.0, refuse=True, p=[1.0], a=enc(cube()), b=[1, 0])
     case(r, "a corner index outside the vertices is refused", 2, 0.0, refuse=True, p=[1.0], a=enc(BAD_MESHES[1][1]), b=[1])
     ROWS[r] = dict(op="geonodes::ExtrudeFacesIndividual", name="Extrude Mesh", test="FamGeoNodes0053", tol="1e-12", kind="mesh",
@@ -702,6 +713,7 @@ def gen_0222():
     assert len(s[0]) == 0
     s, rst = add("a loose vertex belongs to neither part", (cube()[0] + [(5.0, 5.0, 5.0)], cube()[1]), {0}, 2)
     assert len(s[0]) + len(rst[0]) <= 12 and all(v != (5.0, 5.0, 5.0) for v in s[0] + rst[0])
+    case(r, "an empty selection list is refused", 2, 0.0, refuse=True, a=enc(cube()), b=[])
     case(r, "a mask of the wrong length is refused", 2, 0.0, refuse=True, a=enc(cube()), b=[1, 0, 0])
     case(r, "a face with two corners is refused", 2, 0.0, refuse=True, a=enc(BAD_MESHES[0][1]), b=[1])
     ROWS[r] = dict(op="geonodes::SeparateFaces", name="Separate Geometry", test="FamGeoNodes0222", tol="exact", kind="mesh",
@@ -757,6 +769,7 @@ def gen_0218():
     o = add("factor 1 changes nothing", cube(), {1, 3}, 1.0, 2)
     o = add("nothing selected changes nothing", cube(), set(), 7.0, 2)
     o = add("mixed mesh: the pentagon and the triangle", house(), {0, 1}, 0.8, 2)
+    case(r, "an empty selection list is refused", 2, 0.0, refuse=True, p=[2.0], a=enc(cube()), b=[])
     case(r, "a mask of the wrong length is refused", 2, 0.0, refuse=True, p=[2.0], a=enc(cube()), b=[1, 0])
     case(r, "a corner index outside the vertices is refused", 2, 0.0, refuse=True, p=[2.0], a=enc(BAD_MESHES[1][1]), b=[1])
     ROWS[r] = dict(op="geonodes::ScaleFaceIslands", name="Scale Elements", test="FamGeoNodes0218", tol="1e-12", kind="mesh",
@@ -828,6 +841,18 @@ def gen_0063():
     add("open 3-D polyline, two corners", [(0, 0, 0), (3, 0, 1), (3, 4, 2), (0, 6, 5)], False, 0.7, 3)
     add("an acute corner (60 degrees) with a small radius", [(0, 0, 0), (4, 0, 0), (2, 2 * math.sqrt(3), 0.0)], False, 0.4, 2)
     add("an obtuse corner (120 degrees)", [(0, 0, 0), (2, 0, 0), (3, math.sqrt(3), 0.0)], False, 0.9, 4)
+    rect = [(7, -3, 5), (9, -3, 5), (9, 7, 5), (7, 7, 5)]
+    o = add("closed 2 x 10 rectangle away from the origin, radius 3: shrinks to half the short side, 1", rect, True, 3.0, 3)
+    assert abs(length(o, True) - (2 * (10 - 2) + 4 * 3 * 2 * 1.0 * math.sin(PI / 12))) < 1e-10
+    add("the same rectangle listed from another corner", rect[1:] + rect[:1], True, 3.0, 3)
+    add("closed 2 x 10 rectangle, radius 0.5 (no shrinking)", rect, True, 0.5, 2)
+    for sn, lab in ((1e-9, "sin 1e-9 exactly: left alone (the straightness limit is inclusive)"), (2e-9, "sin 2e-9: just past the limit, filleted"), (1e-7, "sin 1e-7: filleted")):
+        Pn = [(1, 0, 0), (0, 0, 0), (-1, sn, 0)]
+        u, w = unit(sub(Pn[0], Pn[1])), unit(sub(Pn[2], Pn[1]))
+        if sn == 1e-9:
+            assert norm(cross(u, w)) == 1e-9, norm(cross(u, w))
+        o = add("open corner with " + lab, Pn, False, 1.0, 2, 2)
+        assert (len(o) == 3) == (sn == 1e-9)
     add("radius 0 leaves every point", sq, True, 0.0, 4, 2)
     add("a straight middle point is left alone", [(0, 0, 0), (1, 0, 0), (2, 0, 0), (2, 2, 0)], False, 0.3, 3, 2)
     add("a point where the line doubles back is left alone", [(0, 0, 0), (2, 0, 0), (1, 0, 0)], False, 0.3, 3, 2)
@@ -1036,6 +1061,8 @@ def gen_0194():
     add("a single instance with the identity transform", [tri], [IDENT], [0], 2)
     add("a reference with no vertices", [EMPTY, cube()], [IDENT, trs((1, 0, 0), (0, 0, 0), (1, 1, 1))], [0, 1], 2)
     case(r, "a reference index past the list is refused", 2, 0.0, refuse=True, a=encs([cube()]), b=[0, 1], c=inst_flat([IDENT, IDENT]))
+    case(r, "fewer references than transforms is refused", 2, 0.0, refuse=True, a=encs([cube()]), b=[0], c=inst_flat([IDENT, IDENT]))
+    case(r, "more references than transforms is refused", 2, 0.0, refuse=True, a=encs([cube()]), b=[0, 0, 0], c=inst_flat([IDENT, IDENT]))
     case(r, "a negative reference index is refused", 2, 0.0, refuse=True, a=encs([cube()]), b=[-1], c=inst_flat([IDENT]))
     case(r, "a reference with a bad face is refused", 2, 0.0, refuse=True, a=encs([BAD_MESHES[1][1]]), b=[0], c=inst_flat([IDENT]))
     ROWS[r] = dict(op="geonodes::RealizeInstances", name="Realize Instances", test="FamGeoNodes0194", tol="1e-11", kind="inst",
@@ -1057,6 +1084,7 @@ def gen_0152():
     add("no instances", [], (), 2)
     add("nothing selected", xs, [0] * 5, 2)
     case(r, "a selection of the wrong length is refused", 2, 0.0, refuse=True, b=[1, 0], c=inst_flat(xs))
+    case(r, "a reference list of another length than the transforms is refused", 2, 0.0, refuse=True, c=inst_flat(xs), d=[0, 0, 0])
     ROWS[r] = dict(op="geonodes::InstancesToPoints", name="Instances to Points", test="FamGeoNodes0152", tol="exact", kind="inst",
                    statement="The Instances to Points node, modelled by geonodes::InstancesToPoints: it returns one point for each selected instance, at the translation of the instance's matrix, in instance order, whatever its rotation and scale; a selection of another length than the instance list is refused.",
                    rest="the point radius input, attribute propagation, and the node's behaviour for non-instance geometry")
@@ -1089,6 +1117,7 @@ def inst_ops(r, name, fn, params_list, rest, statement, op):
             out += fn(x, par) if (not mask or mask[i]) else x
         case(r, label, group, 1e-11, out, p=par["p"], b=list(mask), c=inst_flat(xs))
     case(r, "a selection of the wrong length is refused", 2, 0.0, refuse=True, p=params_list(xs)[0][2]["p"], b=[1, 0], c=inst_flat(xs))
+    case(r, "a reference list of another length than the transforms is refused", 2, 0.0, refuse=True, p=params_list(xs)[0][2]["p"], c=inst_flat(xs), d=[0, 0, 0])
     ROWS[r] = dict(op=op, name=name, test="FamGeoNodes" + r[-4:], tol="1e-11", kind="inst", statement=statement, rest=rest)
 
 

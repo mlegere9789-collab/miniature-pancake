@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <map>
 #include <numeric>
 #include <set>
@@ -72,8 +73,8 @@ Mat4 Mul(const Mat4& a, const Mat4& b) {
   for (int i = 0; i < 4; ++i)
     for (int j = 0; j < 4; ++j) {
       double s = 0;
-      for (int k = 0; k < 4; ++k) s += a[static_cast<std::size_t>(i * 4 + k)] * b[static_cast<std::size_t>(k * 4 + j)];
-      r[static_cast<std::size_t>(i * 4 + j)] = s;
+      for (int k = 0; k < 4; ++k) s += a.at(static_cast<std::size_t>(i * 4 + k)) * b.at(static_cast<std::size_t>(k * 4 + j));
+      r.at(static_cast<std::size_t>(i * 4 + j)) = s;
     }
   return r;
 }
@@ -247,7 +248,8 @@ std::vector<FaceNeighbor> FaceNeighbors(const Mesh& m) {
 
 // For an edge walked by exactly two faces: the angle between their unit normals (0 to pi), and the same angle signed, positive where the surface
 // is convex there (the first face walks the edge from a to b; positive when (n1 x n2) . (b - a) > 0, which holds for the outside of a cube whose
-// faces are wound counter-clockwise seen from outside). Any other edge, and an edge of a face without an area, gives 0 and 0.
+// faces are wound counter-clockwise seen from outside; two faces folded flat onto each other, pi, count as not convex). Any other edge, and an
+// edge of a face without an area, gives 0 and 0.
 std::vector<EdgeAngle> EdgeAngles(const Mesh& m) {
   const std::vector<Edge> edges = MeshEdges(m);
   const std::map<std::pair<int, int>, int> num = EdgeNumbers(edges);
@@ -261,10 +263,9 @@ std::vector<EdgeAngle> EdgeAngles(const Mesh& m) {
     if (users[e].size() != 2) continue;
     const V3 n1 = Unit(FaceVector(m, m.f[static_cast<std::size_t>(users[e][0])])), n2 = Unit(FaceVector(m, m.f[static_cast<std::size_t>(users[e][1])]));
     if (Len(n1) == 0.0 || Len(n2) == 0.0) continue;
-    const double c = std::max(-1.0, std::min(1.0, Dot(n1, n2)));
-    const double ang = std::acos(c);
+    const double ang = std::atan2(Len(Cross(n1, n2)), Dot(n1, n2));
     const V3 along = m.v[static_cast<std::size_t>(edges[e].b)] - m.v[static_cast<std::size_t>(edges[e].a)];
-    out[e] = {ang, Dot(Cross(n1, n2), along) < 0.0 ? -ang : ang};
+    out[e] = {ang, Dot(Cross(n1, n2), along) > 0.0 ? ang : -ang};
   }
   return out;
 }
@@ -293,34 +294,34 @@ Mesh DeleteGeometry(const Mesh& m, int domain, const std::vector<char>& mask) {
   CheckMesh(m);
   if (domain != 0 && domain != 1) throw std::invalid_argument("domain must be 0 (vertices) or 1 (faces)");
   CheckMask(mask, domain == 0 ? m.v.size() : m.f.size(), false);
-  std::vector<char> keep_face(m.f.size(), 1), keep_vert(m.v.size(), 1);
+  std::vector<bool> keep_face(m.f.size(), true), keep_vert(m.v.size());
   if (domain == 0) {
-    for (std::size_t i = 0; i < m.v.size(); ++i) keep_vert[i] = mask[i] == 0;
+    for (std::size_t i = 0; i < m.v.size(); ++i) keep_vert.at(i) = mask.at(i) == 0;
     for (std::size_t i = 0; i < m.f.size(); ++i)
-      for (int c : m.f[i])
-        if (!keep_vert[static_cast<std::size_t>(c)]) keep_face[i] = 0;
+      for (int c : m.f.at(i))
+        if (!keep_vert.at(static_cast<std::size_t>(c))) keep_face.at(i) = false;
   } else {
-    std::vector<char> used(m.v.size(), 0), still(m.v.size(), 0);
+    std::vector<bool> used(m.v.size()), still(m.v.size());
     for (std::size_t i = 0; i < m.f.size(); ++i) {
-      keep_face[i] = mask[i] == 0;
-      for (int c : m.f[i]) {
-        used[static_cast<std::size_t>(c)] = 1;
-        if (keep_face[i]) still[static_cast<std::size_t>(c)] = 1;
+      keep_face.at(i) = mask.at(i) == 0;
+      for (int c : m.f.at(i)) {
+        used.at(static_cast<std::size_t>(c)) = true;
+        if (keep_face.at(i)) still.at(static_cast<std::size_t>(c)) = true;
       }
     }
-    for (std::size_t i = 0; i < m.v.size(); ++i) keep_vert[i] = !used[i] || still[i];
+    for (std::size_t i = 0; i < m.v.size(); ++i) keep_vert.at(i) = !used.at(i) || still.at(i);
   }
-  std::vector<int> remap(m.v.size(), -1);
+  std::vector<int> remap(m.v.size());
   Mesh out;
   for (std::size_t i = 0; i < m.v.size(); ++i)
-    if (keep_vert[i]) {
-      remap[i] = static_cast<int>(out.v.size());
-      out.v.push_back(m.v[i]);
+    if (keep_vert.at(i)) {
+      remap.at(i) = static_cast<int>(out.v.size());
+      out.v.push_back(m.v.at(i));
     }
   for (std::size_t i = 0; i < m.f.size(); ++i) {
-    if (!keep_face[i]) continue;
+    if (!keep_face.at(i)) continue;
     std::vector<int> f;
-    for (int c : m.f[i]) f.push_back(remap[static_cast<std::size_t>(c)]);
+    for (int c : m.f.at(i)) f.push_back(remap.at(static_cast<std::size_t>(c)));
     out.f.push_back(f);
   }
   return out;
@@ -360,20 +361,20 @@ MeshPair SeparateFaces(const Mesh& m, const std::vector<char>& mask) {
   MeshPair out;
   for (int part = 0; part < 2; ++part) {
     Mesh& dst = part == 0 ? out.selected : out.rest;
-    std::vector<int> remap(m.v.size(), -1);
-    std::vector<char> used(m.v.size(), 0);
+    std::vector<int> remap(m.v.size());
+    std::vector<bool> used(m.v.size());
     for (std::size_t i = 0; i < m.f.size(); ++i)
-      if ((mask[i] != 0) == (part == 0))
-        for (int c : m.f[i]) used[static_cast<std::size_t>(c)] = 1;
+      if ((mask.at(i) != 0) == (part == 0))
+        for (int c : m.f.at(i)) used.at(static_cast<std::size_t>(c)) = true;
     for (std::size_t i = 0; i < m.v.size(); ++i)
-      if (used[i]) {
-        remap[i] = static_cast<int>(dst.v.size());
-        dst.v.push_back(m.v[i]);
+      if (used.at(i)) {
+        remap.at(i) = static_cast<int>(dst.v.size());
+        dst.v.push_back(m.v.at(i));
       }
     for (std::size_t i = 0; i < m.f.size(); ++i) {
-      if ((mask[i] != 0) != (part == 0)) continue;
+      if ((mask.at(i) != 0) != (part == 0)) continue;
       std::vector<int> f;
-      for (int c : m.f[i]) f.push_back(remap[static_cast<std::size_t>(c)]);
+      for (int c : m.f.at(i)) f.push_back(remap.at(static_cast<std::size_t>(c)));
       dst.f.push_back(f);
     }
   }
@@ -386,28 +387,27 @@ Mesh ScaleFaceIslands(const Mesh& m, const std::vector<char>& mask, double facto
   CheckMesh(m);
   CheckMask(mask, m.f.size(), false);
   std::vector<int> owner(m.v.size(), -1);  // island label of each vertex, merged through the labels of the faces
-  std::vector<int> label(m.f.size(), -1);
   std::vector<int> parent;
   auto find = [&](int x) {
-    while (parent[static_cast<std::size_t>(x)] != x) x = parent[static_cast<std::size_t>(x)];
+    while (parent.at(static_cast<std::size_t>(x)) != x) x = parent.at(static_cast<std::size_t>(x));
     return x;
   };
   for (std::size_t i = 0; i < m.f.size(); ++i) {
-    if (!mask[i]) continue;
-    label[i] = static_cast<int>(parent.size());
-    parent.push_back(label[i]);
-    for (int c : m.f[i]) {
-      int& o = owner[static_cast<std::size_t>(c)];
-      if (o < 0) {
-        o = label[i];
+    if (!mask.at(i)) continue;
+    const int label = static_cast<int>(parent.size());
+    parent.push_back(label);
+    for (int c : m.f.at(i)) {
+      int& o = owner.at(static_cast<std::size_t>(c));
+      if (o == -1) {
+        o = label;
       } else {
-        parent[static_cast<std::size_t>(find(o))] = find(label[i]);
+        parent.at(static_cast<std::size_t>(find(o))) = find(label);
       }
     }
   }
   std::map<int, std::set<int>> islands;
   for (std::size_t v = 0; v < m.v.size(); ++v)
-    if (owner[v] >= 0) islands[find(owner[v])].insert(static_cast<int>(v));
+    if (owner.at(v) != -1) islands[find(owner.at(v))].insert(static_cast<int>(v));
   Mesh out = m;
   for (const auto& is : islands) {
     V3 c;
@@ -442,7 +442,7 @@ std::vector<V3> FilletPolyline(const std::vector<V3>& pts, bool closed, double r
       out.push_back(p);
       continue;
     }
-    const double theta = std::acos(std::max(-1.0, std::min(1.0, Dot(u, w))));
+    const double theta = std::atan2(sin_t, Dot(u, w));
     const double half = 0.5 * theta;
     const double t = std::min(radius / std::tan(half), 0.5 * std::min(lp, ln));
     const double r = t * std::tan(half);
@@ -460,11 +460,10 @@ std::vector<V3> FilletPolyline(const std::vector<V3>& pts, bool closed, double r
 
 // At an inner point (or any point of a closed polyline) the unit vector along the sum of the unit directions of the segment arriving and the
 // segment leaving (zero where they cancel); the first and last point of an open polyline take the direction of their only segment. A zero-length
-// segment has direction 0. One point gives the zero vector.
+// segment has direction 0. One point (or none) gives the zero vector.
 std::vector<V3> CurveTangents(const std::vector<V3>& pts, bool closed) {
   const std::size_t n = pts.size();
   std::vector<V3> out(n);
-  if (n < 2) return out;
   for (std::size_t i = 0; i < n; ++i) {
     const bool has_in = closed || i > 0, has_out = closed || i + 1 < n;
     V3 sum;
@@ -482,7 +481,7 @@ std::vector<Nearest> IndexOfNearest(const std::vector<V3>& pts, const std::vecto
   std::vector<Nearest> out;
   for (std::size_t i = 0; i < pts.size(); ++i) {
     Nearest best{static_cast<int>(i), false};
-    double best_d = 0.0;
+    double best_d = std::numeric_limits<double>::max();
     for (std::size_t j = 0; j < pts.size(); ++j) {
       if (j == i || groups[j] != groups[i]) continue;
       const V3 d = pts[j] - pts[i];
@@ -505,7 +504,9 @@ std::vector<int> SortOrder(const std::vector<double>& keys, const std::vector<in
   std::vector<int> order(keys.size());
   std::iota(order.begin(), order.end(), 0);
   std::stable_sort(order.begin(), order.end(), [&](int a, int b) {
-    if (groups[static_cast<std::size_t>(a)] != groups[static_cast<std::size_t>(b)]) return groups[static_cast<std::size_t>(a)] < groups[static_cast<std::size_t>(b)];
+    const int ga = groups[static_cast<std::size_t>(a)], gb = groups[static_cast<std::size_t>(b)];
+    if (ga < gb) return true;
+    if (ga > gb) return false;
     return keys[static_cast<std::size_t>(a)] < keys[static_cast<std::size_t>(b)];
   });
   return order;
@@ -594,7 +595,7 @@ Instances TranslateInstances(const Instances& inst, const std::vector<char>& mas
   CheckMask(mask, inst.xf.size(), true);
   Instances out = inst;
   for (std::size_t i = 0; i < out.xf.size(); ++i)
-    if (Picked(mask, i)) out.xf[i] = local ? Mul(inst.xf[i], Translation(offset)) : Mul(Translation(offset), inst.xf[i]);
+    if (Picked(mask, i)) out.xf.at(i) = local ? Mul(inst.xf.at(i), Translation(offset)) : Mul(Translation(offset), inst.xf.at(i));
   return out;
 }
 
@@ -608,10 +609,10 @@ Instances RotateInstances(const Instances& inst, const std::vector<char>& mask, 
   for (std::size_t i = 0; i < out.xf.size(); ++i) {
     if (!Picked(mask, i)) continue;
     if (local) {
-      out.xf[i] = Mul(inst.xf[i], r);
+      out.xf.at(i) = Mul(inst.xf.at(i), r);
     } else {
-      const V3 c = use_pivot ? pivot : Position(inst.xf[i]);
-      out.xf[i] = Mul(Translation(c), Mul(r, Mul(Translation(c * -1.0), inst.xf[i])));
+      const V3 c = use_pivot ? pivot : Position(inst.xf.at(i));
+      out.xf.at(i) = Mul(Translation(c), Mul(r, Mul(Translation(c * -1.0), inst.xf.at(i))));
     }
   }
   return out;
@@ -626,10 +627,10 @@ Instances ScaleInstances(const Instances& inst, const std::vector<char>& mask, V
   for (std::size_t i = 0; i < out.xf.size(); ++i) {
     if (!Picked(mask, i)) continue;
     if (local) {
-      out.xf[i] = Mul(inst.xf[i], s);
+      out.xf.at(i) = Mul(inst.xf.at(i), s);
     } else {
-      const V3 c = use_center ? center : Position(inst.xf[i]);
-      out.xf[i] = Mul(Translation(c), Mul(s, Mul(Translation(c * -1.0), inst.xf[i])));
+      const V3 c = use_center ? center : Position(inst.xf.at(i));
+      out.xf.at(i) = Mul(Translation(c), Mul(s, Mul(Translation(c * -1.0), inst.xf.at(i))));
     }
   }
   return out;
