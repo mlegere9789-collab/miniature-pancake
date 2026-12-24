@@ -1,0 +1,782 @@
+[
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "Toggle selects every element when none is selected and clears every element when any is selected, leaving an empty list empty"
+   },
+   {
+    "id": "c2",
+    "text": "Select sets every flag and leaves an empty list empty"
+   },
+   {
+    "id": "c3",
+    "text": "Deselect clears every flag and leaves an empty list empty"
+   },
+   {
+    "id": "c4",
+    "text": "Invert flips every flag and leaves an empty list empty"
+   }
+  ],
+  "corpus": "24 table cases on scene lists of 6 objects (none, all, alternating, only the last, only the first selected) and the empty list, in all four modes, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-OBJECT-0164",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function SelectAllElements (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4501; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "SelectAllElements",
+  "rest": "the reference operator's action names and defaults, its scoping to visible and selectable objects, the active object, the selection history and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4501",
+  "statement": "(De)select All on a list of scene objects (kernel SelectAllElements): Toggle selects everything when nothing is selected and clears everything when anything is selected, Select sets every flag, Deselect clears every flag and Invert flips every flag; an empty list stays empty in every mode.",
+  "test": "extra::FamObjOpsObjectSelectAll",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "Toggle selects every element when none is selected and clears every element when any is selected, leaving an empty list empty"
+   },
+   {
+    "id": "c2",
+    "text": "Select sets every flag and leaves an empty list empty"
+   },
+   {
+    "id": "c3",
+    "text": "Deselect clears every flag and leaves an empty list empty"
+   },
+   {
+    "id": "c4",
+    "text": "Invert flips every flag and leaves an empty list empty"
+   }
+  ],
+  "corpus": "24 table cases on lists of 7 control points (none, all, alternating, only the last, only the first selected) and the empty list, in all four modes, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-CURVE-0025",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function SelectAllElements (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4502; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "SelectAllElements",
+  "rest": "the reference operator's scoping to the selected splines, to visible and unhidden points and to bezier handles, and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4502",
+  "statement": "(De)select All on a list of curve control points (kernel SelectAllElements): Toggle selects everything when nothing is selected and clears everything when anything is selected, Select sets every flag, Deselect clears every flag and Invert flips every flag; an empty list stays empty in every mode.",
+  "test": "extra::FamObjOpsCurveSelectAll",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "an element is selected afterwards exactly when it was selected or shares an edge with a selected element (every subset of the small graphs)"
+   },
+   {
+    "id": "c2",
+    "text": "a flag list that is too short or too long, an edge endpoint outside the elements (below 0 or at the count, as the first or as the second endpoint), an edge from an element to itself and a negative count are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "202 table cases: every subset of the parent-child links of a scene hierarchy plus the empty graph and 9 refusals, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-OBJECT-0172",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function SelectMoreElements (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4503; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "SelectMoreElements",
+  "rest": "the reference operator's own notion of neighbour for objects (parent and child links, which objects take part), the active object and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4503",
+  "statement": "Select More on the parent-child links of a scene hierarchy (a tree of 7 objects and a forest of 6) (kernel SelectMoreElements): an element is selected afterwards exactly when it was selected or shares an edge with a selected element; a flag list of the wrong size, an edge endpoint outside the elements and an edge from an element to itself are refused with an invalid-argument error.",
+  "test": "extra::FamObjOpsObjectSelectMore",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "an element stays selected exactly when it was selected and every element it shares an edge with is selected too, an element without an edge staying selected (every subset of the small graphs)"
+   },
+   {
+    "id": "c2",
+    "text": "a flag list that is too short or too long, an edge endpoint outside the elements (below 0 or at the count, as the first or as the second endpoint), an edge from an element to itself and a negative count are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "202 table cases: every subset of the parent-child links of a scene hierarchy plus the empty graph and 9 refusals, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-OBJECT-0169",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function SelectLessElements (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4504; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "SelectLessElements",
+  "rest": "the reference operator's own notion of neighbour for objects (parent and child links, which objects take part), the active object and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4504",
+  "statement": "Select Less on the parent-child links of a scene hierarchy (a tree of 7 objects and a forest of 6) (kernel SelectLessElements): an element stays selected exactly when it was selected and every element it shares an edge with is selected too (an element with no edge stays selected); a flag list of the wrong size, an edge endpoint outside the elements and an edge from an element to itself are refused with an invalid-argument error.",
+  "test": "extra::FamObjOpsObjectSelectLess",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "an element is selected afterwards exactly when it was selected or shares an edge with a selected element (every subset of the small graphs)"
+   },
+   {
+    "id": "c2",
+    "text": "a flag list that is too short or too long, an edge endpoint outside the elements (below 0 or at the count, as the first or as the second endpoint), an edge from an element to itself and a negative count are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "138 table cases: every subset of the control points of splines plus the empty graph and 9 refusals, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-CURVE-0029",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function SelectMoreElements (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4505; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "SelectMoreElements",
+  "rest": "the reference operator's handling of bezier handles, of surfaces (control point grids) and of hidden points, and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4505",
+  "statement": "Select More on the control points of splines (an open chain of 5, a cyclic chain of 5 and an open plus a cyclic spline of 3 points each) (kernel SelectMoreElements): an element is selected afterwards exactly when it was selected or shares an edge with a selected element; a flag list of the wrong size, an edge endpoint outside the elements and an edge from an element to itself are refused with an invalid-argument error.",
+  "test": "extra::FamObjOpsCurveSelectMore",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "an element stays selected exactly when it was selected and every element it shares an edge with is selected too, an element without an edge staying selected (every subset of the small graphs)"
+   },
+   {
+    "id": "c2",
+    "text": "a flag list that is too short or too long, an edge endpoint outside the elements (below 0 or at the count, as the first or as the second endpoint), an edge from an element to itself and a negative count are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "138 table cases: every subset of the control points of splines plus the empty graph and 9 refusals, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-CURVE-0026",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function SelectLessElements (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4506; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "SelectLessElements",
+  "rest": "the reference operator's handling of bezier handles, of surfaces (control point grids) and of hidden points, and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4506",
+  "statement": "Select Less on the control points of splines (an open chain of 5, a cyclic chain of 5 and an open plus a cyclic spline of 3 points each) (kernel SelectLessElements): an element stays selected exactly when it was selected and every element it shares an edge with is selected too (an element with no edge stays selected); a flag list of the wrong size, an edge endpoint outside the elements and an edge from an element to itself are refused with an invalid-argument error.",
+  "test": "extra::FamObjOpsCurveSelectLess",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each element i is picked when the i-th splitmix64 number of the seed (top 53 bits over 2^53) is below the ratio; picked elements are added to the old selection, or removed from it with deselect (ratios 0, 0.25, 0.5, 0.75 and 1, two seeds)"
+   },
+   {
+    "id": "c2",
+    "text": "a ratio exactly equal to an element's number does not pick it and the next representable ratio does"
+   },
+   {
+    "id": "c3",
+    "text": "a larger ratio with the same seed picks a superset of what a smaller one picks"
+   },
+   {
+    "id": "c4",
+    "text": "a ratio below 0, above 1, not a number or infinite is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "44 table cases on lists of 12 flags with splitmix64 numbers from tools/xo/family_harness/gen_objops.py, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-OBJECT-0174",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function SelectRandomElements (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4507; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "SelectRandomElements",
+  "rest": "the reference operator's random generator and seed meaning (equality of the picked set with the reference application's), its percentage control, its per-seed repeatability across versions and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4507",
+  "statement": "Select Random with a fixed pattern on scene objects (lists of 12 flags) (kernel SelectRandomElements): element i is picked when the i-th number of the splitmix64 stream of the seed (top 53 bits divided by 2^53) is below the ratio, and the picked elements are added to the selection or, with deselect, removed from it; ratio 0 picks nothing, ratio 1 everything, a larger ratio picks a superset, and a ratio outside [0, 1] is refused with an invalid-argument error.",
+  "test": "extra::FamObjOpsObjectSelectRandom",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each element i is picked when the i-th splitmix64 number of the seed (top 53 bits over 2^53) is below the ratio; picked elements are added to the old selection, or removed from it with deselect (ratios 0, 0.25, 0.5, 0.75 and 1, two seeds)"
+   },
+   {
+    "id": "c2",
+    "text": "a ratio exactly equal to an element's number does not pick it and the next representable ratio does"
+   },
+   {
+    "id": "c3",
+    "text": "a larger ratio with the same seed picks a superset of what a smaller one picks"
+   },
+   {
+    "id": "c4",
+    "text": "a ratio below 0, above 1, not a number or infinite is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "44 table cases on lists of 9 flags with splitmix64 numbers from tools/xo/family_harness/gen_objops.py, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-CURVE-0033",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function SelectRandomElements (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4508; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "SelectRandomElements",
+  "rest": "the reference operator's random generator and seed meaning (equality of the picked set with the reference application's), its ratio and offset controls, and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4508",
+  "statement": "Select Random with a fixed pattern on curve control points (lists of 9 flags) (kernel SelectRandomElements): element i is picked when the i-th number of the splitmix64 stream of the seed (top 53 bits divided by 2^53) is below the ratio, and the picked elements are added to the selection or, with deselect, removed from it; ratio 0 picks nothing, ratio 1 everything, a larger ratio picks a superset, and a ratio outside [0, 1] is refused with an invalid-argument error.",
+  "test": "extra::FamObjOpsCurveSelectRandom",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "Equal adds every element whose value is within the threshold of the value of some selected element (also when the selected elements hold several distinct values and an unselected element is near only the first, the last, the smallest or the largest of them), the old selection stays, and nothing is added when nothing is selected"
+   },
+   {
+    "id": "c2",
+    "text": "the threshold is inclusive (values 0.5 apart are similar at threshold 0.5, not at 0.25)"
+   },
+   {
+    "id": "c3",
+    "text": "a value list that is shorter or longer than the flag list, a non-finite value and a negative or non-finite threshold are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "34 table cases on lists of 6 data ids with selections of none, one, two, all and thresholds 0 and 0.5, the inclusive-threshold edge, six selections of distinct values over a list of 19 and 7 refusals, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-OBJECT-0170",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function SelectSimilarElements (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4509; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "SelectSimilarElements",
+  "rest": "the reference operator's choice of what is shared (mesh data, material, collection, library), the active object and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4509",
+  "statement": "Select Linked by shared data on scene objects (kernel SelectSimilarElements with Equal and a numeric data id): every object whose id is within the threshold (inclusive) of the id of some selected object joins the selection, the old selection stays and nothing is added when nothing is selected; a list of the wrong size, a non-finite id and a negative or non-finite threshold are refused with an invalid-argument error.",
+  "test": "extra::FamObjOpsObjectSelectLinked",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "Equal adds every element whose value is within the threshold of the value of some selected element (also when the selected elements hold several distinct values and an unselected element is near only the first, the last, the smallest or the largest of them), the old selection stays, and nothing is added when nothing is selected"
+   },
+   {
+    "id": "c2",
+    "text": "the threshold is inclusive (values 0.5 apart are similar at threshold 0.5, not at 0.25)"
+   },
+   {
+    "id": "c3",
+    "text": "Greater adds the elements not below the smallest selected value and Less those not above the largest selected value (selections of several distinct values, with unselected values equal to, inside and beyond the extremes)"
+   },
+   {
+    "id": "c4",
+    "text": "a value list that is shorter or longer than the flag list, a non-finite value and a negative or non-finite threshold are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "54 table cases on lists of 7 radii (equal with thresholds 0 and 0.5, greater, less, the threshold edge), six selections of distinct values over a list of 19 in equal, greater and less, and 7 refusals, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-CURVE-0035",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function SelectSimilarElements (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4510; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "SelectSimilarElements",
+  "rest": "the reference operator's choice among its criteria (type, radius, weight, direction) and its own threshold semantics, and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4510",
+  "statement": "Select Similar on curve control points compared by one numeric value such as the radius (kernel SelectSimilarElements): with Equal a point joins the selection when its value is within the threshold (inclusive) of that of some selected point, with Greater when it is not below the smallest selected value, with Less when it is not above the largest; the old selection stays, nothing is added when nothing is selected, and a list of the wrong size, a non-finite value and a negative or non-finite threshold are refused with an invalid-argument error.",
+  "test": "extra::FamObjOpsCurveSelectSimilar",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "Equal adds every element whose value is within the threshold of the value of some selected element (also when the selected elements hold several distinct values and an unselected element is near only the first, the last, the smallest or the largest of them), the old selection stays, and nothing is added when nothing is selected"
+   },
+   {
+    "id": "c2",
+    "text": "the threshold is inclusive (values 0.5 apart are similar at threshold 0.5, not at 0.25)"
+   },
+   {
+    "id": "c3",
+    "text": "a value list that is shorter or longer than the flag list, a non-finite value and a negative or non-finite threshold are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "34 table cases on lists of 6 bone lengths with selections of none, one, two, all and thresholds 0 and 0.5, the inclusive-threshold edge, six selections of distinct values over a list of 19 and 7 refusals, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-ARMATURE-0043",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function SelectSimilarElements (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4511; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "SelectSimilarElements",
+  "rest": "the reference operator's other criteria (children, layers, groups, shape, prefix, roll), its own threshold semantics and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4511",
+  "statement": "Select Similar on bones compared by length (kernel SelectSimilarElements with Equal): a bone joins the selection when its length is within the threshold (inclusive) of that of some selected bone, the old selection stays and nothing is added when nothing is selected; a list of the wrong size, a non-finite length and a negative or non-finite threshold are refused with an invalid-argument error.",
+  "test": "extra::FamObjOpsArmatureSelectSimilar",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a name ending in .L .R .l .r _L _R _l or _r has the partner of the first element named with the opposite suffix; a name without a suffix, with no such element, or too short has partner -1 (duplicates give the first, a name that is only a suffix works, a capital against a small letter does not pair)"
+   },
+   {
+    "id": "c2",
+    "text": "Select Mirror selects the partners of the selected elements, ignoring partner -1, and keeps the old selection only with extend"
+   },
+   {
+    "id": "c3",
+    "text": "a partner list of the wrong size and a partner at the count or below -1 are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "116 table cases on five name lists of scene objects (partners, every single selection, none, all, every other, replace and extend) and 4 refusals with one accepted partner case, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-OBJECT-0171",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function MirrorPartners (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4512; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "MirrorPartners",
+  "rest": "the reference operator's pairing by position across the mirror plane and by its own naming flip rules, the active object and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4512",
+  "statement": "Select Mirror on scene objects paired by name (kernel MirrorPartners and SelectMirrorElements): a name ending in .L .R .l .r _L _R _l or _r pairs with the first element whose name has the opposite suffix and is otherwise equal; the selection becomes the partners of the selected elements (partner -1 ignored), keeping the old selection only with extend; a partner list of the wrong size or outside the elements is refused with an invalid-argument error.",
+  "test": "extra::FamObjOpsObjectSelectMirror",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "partner and flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a name ending in .L .R .l .r _L _R _l or _r has the partner of the first element named with the opposite suffix; a name without a suffix, with no such element, or too short has partner -1 (duplicates give the first, a name that is only a suffix works, a capital against a small letter does not pair)"
+   },
+   {
+    "id": "c2",
+    "text": "Select Mirror selects the partners of the selected elements, ignoring partner -1, and keeps the old selection only with extend"
+   },
+   {
+    "id": "c3",
+    "text": "a partner list of the wrong size and a partner at the count or below -1 are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "116 table cases on five name lists of bones (partners, every single selection, none, all, every other, replace and extend) and 4 refusals with one accepted partner case, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-ARMATURE-0041",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function MirrorPartners (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4513; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "MirrorPartners",
+  "rest": "the reference operator's pairing by position in the armature's local mirror axis and by its own naming flip rules, its handling of active bones and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4513",
+  "statement": "Select Mirror on bones paired by name (kernel MirrorPartners and SelectMirrorElements): a name ending in .L .R .l .r _L _R _l or _r pairs with the first element whose name has the opposite suffix and is otherwise equal; the selection becomes the partners of the selected elements (partner -1 ignored), keeping the old selection only with extend; a partner list of the wrong size or outside the elements is refused with an invalid-argument error.",
+  "test": "extra::FamObjOpsArmatureSelectMirror",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "partner and flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "Hide Selected hides the selected elements and Hide Unselected the unselected ones, elements hidden before stay hidden, and every hidden element is deselected afterwards (both lists compared)"
+   },
+   {
+    "id": "c2",
+    "text": "an element that is both hidden and selected and a hidden list that is shorter or longer than the selected list are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "14 table cases on lists of 6 flags (hidden and selected patterns in both variants) and 4 refusals, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-OBJECT-0065",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function HideElements (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4514; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "HideElements",
+  "rest": "the reference operator's viewport hide flag as opposed to the render and selectability flags, collections, and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4514",
+  "statement": "Hide on scene objects (lists of 6 flags) (kernel HideElements): Hide Selected hides the selected elements, Hide Unselected hides the others, elements hidden before stay hidden and every hidden element ends deselected; an element both hidden and selected, or lists of different sizes, are refused with an invalid-argument error.",
+  "test": "extra::FamObjOpsObjectHide",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "Reveal clears every hidden flag; with select the elements that were hidden become selected, otherwise the selection is unchanged (both lists compared)"
+   },
+   {
+    "id": "c2",
+    "text": "an element that is both hidden and selected and a hidden list that is shorter or longer than the selected list are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "14 table cases on lists of 6 flags (hidden and selected patterns with and without select) and 4 refusals, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-OBJECT-0064",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function RevealElements (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4515; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "RevealElements",
+  "rest": "the reference operator's handling of objects in hidden collections and of the select option, and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4515",
+  "statement": "Reveal Hidden on scene objects (lists of 6 flags) (kernel RevealElements): nothing is hidden afterwards, and with select the elements that were hidden are selected while without it the selection is unchanged; an element both hidden and selected, or lists of different sizes, are refused with an invalid-argument error.",
+  "test": "extra::FamObjOpsObjectReveal",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "Hide Selected hides the selected elements and Hide Unselected the unselected ones, elements hidden before stay hidden, and every hidden element is deselected afterwards (both lists compared)"
+   },
+   {
+    "id": "c2",
+    "text": "an element that is both hidden and selected and a hidden list that is shorter or longer than the selected list are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "14 table cases on lists of 7 flags (hidden and selected patterns in both variants) and 4 refusals, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-CURVE-0013",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function HideElements (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4516; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "HideElements",
+  "rest": "the reference operator's hiding of bezier handles together with their points and of whole splines, and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4516",
+  "statement": "Hide on curve control points (lists of 7 flags) (kernel HideElements): Hide Selected hides the selected elements, Hide Unselected hides the others, elements hidden before stay hidden and every hidden element ends deselected; an element both hidden and selected, or lists of different sizes, are refused with an invalid-argument error.",
+  "test": "extra::FamObjOpsCurveHide",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "Reveal clears every hidden flag; with select the elements that were hidden become selected, otherwise the selection is unchanged (both lists compared)"
+   },
+   {
+    "id": "c2",
+    "text": "an element that is both hidden and selected and a hidden list that is shorter or longer than the selected list are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "14 table cases on lists of 7 flags (hidden and selected patterns with and without select) and 4 refusals, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-CURVE-0024",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function RevealElements (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4517; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "RevealElements",
+  "rest": "the reference operator's handling of bezier handles and of whole splines, and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4517",
+  "statement": "Reveal Hidden on curve control points (lists of 7 flags) (kernel RevealElements): nothing is hidden afterwards, and with select the elements that were hidden are selected while without it the selection is unchanged; an element both hidden and selected, or lists of different sizes, are refused with an invalid-argument error.",
+  "test": "extra::FamObjOpsCurveReveal",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the successor (Next) or predecessor (Previous) of every selected point joins the selection, wrapping from the last point to the first only in a cyclic chain, never beyond the ends of an open chain or into another chain, and the old selection stays (all single points, none, all, every third on two layouts including chains of one point)"
+   },
+   {
+    "id": "c2",
+    "text": "a flag list that is too short or too long, a chain of count below 1, a chain starting below 0 or at the point count, ending beyond the points (also with a start or count of the largest int, which must not overflow), two overlapping chains and a negative total are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "36 table cases on two layouts (an open and a cyclic chain of 4; one cyclic and one open chain of one point, an open chain of 3 and a cyclic chain of 2) with every single point, none, all and every third selected, and 13 refusals and the accepted boundary cases, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-CURVE-0030",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function SelectChainNeighbours (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4518; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "SelectChainNeighbours",
+  "rest": "the reference operator's handling of bezier handles, of surfaces and of hidden points, and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4518",
+  "statement": "Select Next on curve control points grouped in chains (kernel SelectChainNeighbours): the successor of every selected point joins the selection, the last point of a cyclic chain wrapping to the first and an open chain stopping at its end, the old selection stays; a flag list of the wrong size and invalid chains are refused with an invalid-argument error.",
+  "test": "extra::FamObjOpsCurveSelectNext",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the successor (Next) or predecessor (Previous) of every selected point joins the selection, wrapping from the last point to the first only in a cyclic chain, never beyond the ends of an open chain or into another chain, and the old selection stays (all single points, none, all, every third on two layouts including chains of one point)"
+   },
+   {
+    "id": "c2",
+    "text": "a flag list that is too short or too long, a chain of count below 1, a chain starting below 0 or at the point count, ending beyond the points (also with a start or count of the largest int, which must not overflow), two overlapping chains and a negative total are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "36 table cases on two layouts (an open and a cyclic chain of 4; one cyclic and one open chain of one point, an open chain of 3 and a cyclic chain of 2) with every single point, none, all and every third selected, and 13 refusals and the accepted boundary cases, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-CURVE-0032",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function SelectChainNeighbours (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4519; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "SelectChainNeighbours",
+  "rest": "the reference operator's handling of bezier handles, of surfaces and of hidden points, and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4519",
+  "statement": "Select Previous on curve control points grouped in chains (kernel SelectChainNeighbours): the predecessor of every selected point joins the selection, the first point of a cyclic chain wrapping to the last and an open chain stopping at its start, the old selection stays; a flag list of the wrong size and invalid chains are refused with an invalid-argument error.",
+  "test": "extra::FamObjOpsCurveSelectPrevious",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the first (or last) point of every chain has its flag flipped and every other flag is unchanged, a chain of one point flipping once (all single points, none, all, every third on two layouts)"
+   },
+   {
+    "id": "c2",
+    "text": "a flag list that is too short or too long, a chain of count below 1, a chain starting below 0 or at the point count, ending beyond the points (also with a start or count of the largest int, which must not overflow), two overlapping chains and a negative total are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "36 table cases on two layouts (an open and a cyclic chain of 4; one cyclic and one open chain of one point, an open chain of 3 and a cyclic chain of 2) with every single point, none, all and every third selected, and 13 refusals and the accepted boundary cases, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-CURVE-0002",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function ToggleChainEnds (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4520; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "ToggleChainEnds",
+  "rest": "the reference operator's handling of bezier handles, of surfaces and of the active spline, and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4520",
+  "statement": "(De)select First on curve control points grouped in chains (kernel ToggleChainEnds): the first point of every chain has its selection flipped and nothing else changes; a flag list of the wrong size and invalid chains are refused with an invalid-argument error.",
+  "test": "extra::FamObjOpsCurveToggleFirst",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the first (or last) point of every chain has its flag flipped and every other flag is unchanged, a chain of one point flipping once (all single points, none, all, every third on two layouts)"
+   },
+   {
+    "id": "c2",
+    "text": "a flag list that is too short or too long, a chain of count below 1, a chain starting below 0 or at the point count, ending beyond the points (also with a start or count of the largest int, which must not overflow), two overlapping chains and a negative total are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "36 table cases on two layouts (an open and a cyclic chain of 4; one cyclic and one open chain of one point, an open chain of 3 and a cyclic chain of 2) with every single point, none, all and every third selected, and 13 refusals and the accepted boundary cases, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-CURVE-0003",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function ToggleChainEnds (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4521; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "ToggleChainEnds",
+  "rest": "the reference operator's handling of bezier handles, of surfaces and of the active spline, and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4521",
+  "statement": "(De)select Last on curve control points grouped in chains (kernel ToggleChainEnds): the last point of every chain has its selection flipped and nothing else changes; a flag list of the wrong size and invalid chains are refused with an invalid-argument error.",
+  "test": "extra::FamObjOpsCurveToggleLast",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the selected points of rank r keep their selection exactly when ((r + offset) mod (skip + nth)) < nth, for several skip, nth and offset values including negative and large offsets and selections with gaps; unselected points stay unselected"
+   },
+   {
+    "id": "c2",
+    "text": "skip or nth below 1 is refused with an invalid-argument error and 1 and 1 is accepted"
+   }
+  ],
+  "corpus": "53 table cases: four selections with twelve skip, nth and offset triples each, and 4 refusals and the accepted boundary cases, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-CURVE-0031",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function CheckerDeselectElements (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4522; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "CheckerDeselectElements",
+  "rest": "the reference operator's own meaning of its skip, selected and offset controls, the order in which it walks the points and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4522",
+  "statement": "Checker Deselect on curve control points (kernel CheckerDeselectElements): counting the selected points in index order from rank 0, the point of rank r stays selected when ((r + offset) mod (skip + nth)) is below nth and is deselected otherwise, with the remainder taken as non-negative (negative and large offsets included); unselected points stay unselected; skip or nth below 1 is refused with an invalid-argument error.",
+  "test": "extra::FamObjOpsCurveCheckerDeselect",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "towards the parents or the children the found bones replace the selection or, with extend, join it; when nothing is found the selection stays as it was (every single bone, none, all and one more pattern on a rig, a chain and a star, in both directions and both extend settings)"
+   },
+   {
+    "id": "c2",
+    "text": "a flag list that is shorter or longer than the parent list, a parent at the count or below -1, a bone that is its own parent and a parent cycle (also one that does not contain bone 0) are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "148 table cases on four bone hierarchies (a rig with two roots, a chain of 5, a star of 6 and one whose first bone has a parent) in both directions and both extend settings, and 8 refusals, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-ARMATURE-0037",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function SelectHierarchyElements (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4523; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "SelectHierarchyElements",
+  "rest": "the reference operator's active bone, its handling of connected bones and of hidden bones, and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4523",
+  "statement": "Select Hierarchy on bones with a parent list (kernel SelectHierarchyElements): towards the parents the selection becomes the parents of the selected bones, towards the children the bones whose parent is selected, adding to the old selection only with extend, and the selection stays as it was when nothing is found; a list of the wrong size, a parent outside the bones, a bone that is its own parent and a cycle are refused with an invalid-argument error.",
+  "test": "extra::FamObjOpsArmatureSelectHierarchy",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "points inside or on the boundary of the rectangle are hit (corners given in either order, a zero-size box, a box missing every point) and combine with the old selection by Set, Add and Subtract"
+   },
+   {
+    "id": "c2",
+    "text": "a non-finite corner or point coordinate and lists of different sizes (x longer or shorter than y, the flags longer or shorter than the points) are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "36 table cases: a 7 by 5 grid of points on half-unit steps against seven boxes in the three modes, and 15 refusals, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-UV-0031",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function BoxSelectPoints (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4524; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "BoxSelectPoints",
+  "rest": "the reference operator's own handling of selection mode (vertex, edge, face), of sticky selection, of pixel versus UV units and of hidden faces, and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4524",
+  "statement": "Box Select on UV points (kernel BoxSelectPoints): a point is hit when it lies inside or on the boundary of the rectangle given by two opposite corners in any order, and the hits replace the selection (Set), join it (Add) or are removed from it (Subtract); a non-finite coordinate or a size mismatch is refused with an invalid-argument error.",
+  "test": "extra::FamObjOpsUvBoxSelect",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "points at distance at most the radius are hit, including the boundary exactly and excluding a point 1e-9 beyond it, radius 0 hitting only the centre, and the hits combine with the old selection by Set, Add and Subtract"
+   },
+   {
+    "id": "c2",
+    "text": "a negative or non-finite radius, a non-finite centre and lists of different sizes (x longer or shorter than y, the flags longer or shorter than the points) are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "36 table cases: 11 points around the 3-4-5 triangle against seven circles in the three modes, and 15 refusals, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-UV-0033",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function CircleSelectPoints (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4525; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "CircleSelectPoints",
+  "rest": "the reference operator's own handling of selection mode (vertex, edge, face), of sticky selection, of pixel versus UV units and of hidden faces, and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4525",
+  "statement": "Circle Select on UV points (kernel CircleSelectPoints): a point is hit when its distance to the centre is at most the radius, the boundary included (a 3-4-5 point at radius 5, a point 1e-9 outside it not), and the hits replace the selection (Set), join it (Add) or are removed from it (Subtract); a negative or non-finite radius, a non-finite centre or a size mismatch is refused with an invalid-argument error.",
+  "test": "extra::FamObjOpsUvCircleSelect",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "points off the boundary are hit exactly when a winding-number test finds them inside the polygon (triangle, L shape, bow tie, diamond, probes level with vertices and 1e-9 off an edge) and combine with the old selection by Set, Add and Subtract"
+   },
+   {
+    "id": "c2",
+    "text": "a polygon of two points, polygon or point lists of different sizes (x longer or shorter than y, the flags longer or shorter than the points, polygon x longer or shorter than polygon y) and a non-finite coordinate are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "31 table cases: for each of four polygons a grid of probes on half-unit steps plus probes 1e-9 either side of every edge midpoint (off-boundary only) in the three modes, eight probes level with the vertices of a diamond in the three modes, and 16 refusals, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-UV-0035",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function LassoSelectPoints (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4526; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "LassoSelectPoints",
+  "rest": "the reference operator's own handling of selection mode (vertex, edge, face), of sticky selection, of pixel versus UV units and of hidden faces, and the viewport result; points on the polygon boundary",
+  "split_id": "D8-BLENDER-SPLITB-4526",
+  "statement": "Lasso Select on UV points (kernel LassoSelectPoints): a point not on the polygon's boundary is hit when it is inside the closed polygon by the even-odd rule (concave polygons and a self-crossing bow tie included, probes level with polygon vertices included), and the hits replace the selection (Set), join it (Add) or are removed from it (Subtract); a polygon of fewer than three points, a size mismatch or a non-finite coordinate is refused with an invalid-argument error.",
+  "test": "extra::FamObjOpsUvLassoSelect",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each face is selected exactly when its signed UV area is positive (counter-clockwise setting) or negative (clockwise setting), triangles, quads, a face with a notch and a ten-corner face included, a zero-area face is selected in neither, and slivers of twice-area 1e-12 are selected by their sign alone"
+   },
+   {
+    "id": "c2",
+    "text": "a face of two corners, an index at the point count or below 0, u longer or shorter than v and a non-finite coordinate are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "17 table cases: eleven faces over twelve UV points in both settings, a notched face, an empty face list, six slivers of twice-area 1e-12 in both settings, and 11 refusals, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-UV-0032",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function SelectFacesByWinding (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4527; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "SelectFacesByWinding",
+  "rest": "the reference operator's sync-selection and face-versus-island scoping, its treatment of pinned or hidden faces and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4527",
+  "statement": "Select by Winding on UV faces (kernel SelectFacesByWinding): a face is selected when the signed area of its UV polygon is positive (counter-clockwise) or, in the other setting, negative (clockwise); a face of zero area is selected in neither setting; a face of fewer than three corners, an index out of range and non-finite or mismatched coordinates are refused with an invalid-argument error.",
+  "test": "extra::FamObjOpsUvSelectByWinding",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a point is selected exactly when floor(u) and floor(v) equal the tile numbers, boundaries 0.999999 and 1.0, points 1e-9 and 1e-12 below or above an integer edge, negative values just below 0 and exact negative integers, tiles up to 10 and the empty list included"
+   },
+   {
+    "id": "c2",
+    "text": "a non-finite u or v and u longer or shorter than v are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "44 table cases: twelve UV points against eleven tiles, ten points within 1e-9 of integer edges against 13 tiles in u and in v, an empty list and 6 refusals, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-UV-0046",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function SelectTilePoints (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4528; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "SelectTilePoints",
+  "rest": "the reference application's numbering scheme of UDIM tiles, the active tile of the editor, sync-selection modes and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4528",
+  "statement": "Select Tile on UV points (kernel SelectTilePoints): a point is in tile (tile_u, tile_v) when floor(u) is tile_u and floor(v) is tile_v, so a point on a tile's lower or left edge belongs to that tile and negative coordinates fall in negative tiles; a non-finite coordinate or a size mismatch is refused with an invalid-argument error.",
+  "test": "extra::FamObjOpsUvSelectTile",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a corner is selected exactly when a corner of the same vertex differs by more than eps in u or in v (eps 0 to 1 on 11 corners of 4 vertices; differences of exactly eps are not splits, differences just beyond are)"
+   },
+   {
+    "id": "c2",
+    "text": "vertex ids shorter or longer than u or than v, a negative vertex id, a non-finite coordinate and a negative or non-finite eps are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "26 table cases: 11 corners of 4 vertices at five eps values, the eps edge in u and in v, an empty list and 14 refusals, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-UV-0045",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function SelectSplitCorners (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4529; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "SelectSplitCorners",
+  "rest": "the reference operator's use of the mesh edges and seams rather than corner positions, its scoping to the selection, and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4529",
+  "statement": "Select Split on UV face corners (kernel SelectSplitCorners): a corner is selected when another corner of the same mesh vertex differs from it by more than eps in u or in v (a difference of exactly eps is not a split); a vertex with one corner or with identical corners selects nothing; a size mismatch, a negative vertex id, a non-finite coordinate and a negative or non-finite eps are refused with an invalid-argument error.",
+  "test": "extra::FamObjOpsUvSelectSplit",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "flag lists exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the returned vertex list equals the unique cheapest path found by an all-pairs search (a wireframe cube with 12 distinct edge costs, an 8-vertex graph with a cheaper long way round and near ties whose routes differ by 0.05 percent of their cost), including equal ends"
+   },
+   {
+    "id": "c2",
+    "text": "an unreachable end gives an empty list and a lone element is its own path"
+   },
+   {
+    "id": "c3",
+    "text": "a cost count that differs from the edge count (fewer or more), a negative or non-finite cost, an endpoint or edge vertex out of range (either end of an edge, below 0 or at or beyond the count), a self edge and a negative count are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "47 table cases: unique shortest paths on a wireframe cube and on a weighted graph, three unreachable or trivial cases, four zero-cost and tiny-cost cases, six near-tie cases and 20 refusals, expected values from tools/xo/family_harness/gen_objops.py",
+  "id": "D8-BLENDER-MESH-0146",
+  "notes": "P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function ShortestPathElements (new code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference operator's own definition and the part not pinned live in D8-BLENDER-SPLITB-4530; the operations take their lists by const reference and return new ones, so that the input is unchanged is an API guarantee that this test does not check; comparison with Blender's own output data is not claimed.",
+  "op": "ShortestPathElements",
+  "rest": "the reference operator's tie-breaking between equal paths, its edge-length metric versus topological steps, face and seam options, and the viewport result",
+  "split_id": "D8-BLENDER-SPLITB-4530",
+  "statement": "Pick Shortest Path on a mesh edge graph (kernel ShortestPathElements): the vertices of a cheapest path between two vertices over edges with non-negative costs, in order from the first to the second, an empty list when there is no path and the single vertex when the ends coincide; a cost count that differs from the edge count, a negative or non-finite cost and a vertex or edge endpoint out of range are refused with an invalid-argument error. Only cases whose cheapest path is unique are claimed.",
+  "test": "extra::FamObjOpsMeshShortestPath",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "vertex lists exact"
+  }
+ }
+]
