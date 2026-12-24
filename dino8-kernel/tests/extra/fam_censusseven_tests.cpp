@@ -201,6 +201,8 @@ D8_EXTRA_TEST(FamCensusSevenPrintScaleSheet) {
   fam_censusseven::CheckSheetGroup("D8-ARCHICAD-CENSUS-0641", fam_censusseven::k_sheets, "c2");
   // clause: D8-ARCHICAD-CENSUS-0641 c3
   fam_censusseven::CheckSheetGroup("D8-ARCHICAD-CENSUS-0641", fam_censusseven::k_sheets, "c3");
+  // clause: D8-ARCHICAD-CENSUS-0641 c4
+  fam_censusseven::CheckSheetGroup("D8-ARCHICAD-CENSUS-0641", fam_censusseven::k_sheets, "c4");
 }
 
 D8_EXTRA_TEST(FamCensusSevenPaperSizeOrientation) {

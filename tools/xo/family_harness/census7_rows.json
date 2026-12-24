@@ -104,8 +104,8 @@
   "test": "extra::FamCensusSevenDimLengthFactor",
   "program": "rhino",
   "op": "LinearText and SetDimStyle",
-  "statement": "The kernel writes the length text of a decimal dimension from the measured length times the length factor (kernel LinearText): the product is rounded to the nearest multiple of the rounding step when there is one (a half goes away from zero) and then written with the chosen number of decimals; the factor is any finite number other than zero (a negative one is allowed); a style with a zero or not-finite factor is refused and the previous style stays, and so it does for decimals, a rounding step, a unit code, a fraction mode, an angle unit or angle decimals outside their range; the alternate-unit text uses the raw measured length, not the factor.",
-  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 62 cases in 5 clause groups (c1 12, c2 8, c3 3, c4 8, c5 31) against exact decimal arithmetic on the stored numbers",
+  "statement": "The kernel writes the length text of a decimal dimension from the measured length times the length factor (kernel LinearText): the product is rounded to the nearest multiple of the rounding step when there is one (a half goes away from zero) and then written with the chosen number of decimals; the factor is a finite number other than zero (a negative one is allowed; a product of 1e80 or more in size is not claimed, because its text would pass the 96-character number buffer); a style with a zero or not-finite factor is refused and the previous style stays as it was in every field, and so it does for decimals, a rounding step, a unit code, a fraction mode, an angle unit or angle decimals outside their range; the alternate-unit text uses the raw measured length, not the factor.",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 63 cases in 5 clause groups (c1 12, c2 8, c3 3, c4 8, c5 32) against exact decimal arithmetic on the stored numbers",
   "tolerance": {
    "class": "EXACT",
    "threshold": "text equal exactly; style change accepted or refused as the table says"
@@ -125,14 +125,14 @@
    },
    {
     "id": "c4",
-    "text": "a zero, not-a-number or infinite factor is refused and the earlier style stays, while 2, -2 and 0.001 are taken"
+    "text": "a zero, not-a-number or infinite (either sign) factor is refused and every field of the earlier style stays, while 2, -2 and 0.001 are taken"
    },
    {
     "id": "c5",
-    "text": "every other field of a style is range-checked the same way (decimals 0 to 8, rounding step not negative and finite, unit code 1 to 5, fraction mode 0 to 2, angle unit 0 to 3, angle decimals 0 to 8, alternate unit code 1 to 5): a value outside is refused and the earlier style stays, and the limits themselves are taken"
+    "text": "every other field of a style is range-checked the same way (decimals 0 to 8, rounding step not negative and finite, unit code 1 to 5, fraction mode 0 to 2, angle unit 0 to 3, angle decimals 0 to 8, alternate unit code 1 to 5): a value outside is refused and every field of the earlier style stays, and the limits themselves are taken"
    }
   ],
-  "rest": "the settings page entry, the factor for angular dimensions and for feet-and-inches or fraction units, a per-dimension override of the factor and the factor's use with the annotation scale",
+  "rest": "the settings page entry, the factor for angular dimensions and for feet-and-inches or fraction units, a per-dimension override of the factor, the factor's use with the annotation scale, and a product of 1e80 or more in size, whose text the kernel cuts at its 96-character buffer",
   "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenDimLengthFactor in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: exact decimal arithmetic on the stored numbers); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the kernel function LinearText and SetDimStyle, remainder in open row D8-RHINO-SPLITB-5404"
  },
  {
@@ -219,7 +219,7 @@
   "test": "extra::FamCensusSevenDimZeroSuppression",
   "program": "rhino",
   "op": "LinearText and SetDimStyle",
-  "statement": "The kernel suppresses zeros in the number of a decimal dimension from a four-bit setting (kernel LinearText): the bit of value 4 leaves out the zero before the decimal point of a number below 1 in size, the bit of value 8 leaves out the zeros at the end of the decimals (and the point when none are left), both together do both, the bits of value 1 and 2 have no effect on decimal text, a value that rounds to zero is written without a minus sign, and a setting outside 0 to 15 is refused and the previous style stays.",
+  "statement": "The kernel suppresses zeros in the number of a decimal dimension from a four-bit setting (kernel LinearText): the bit of value 4 leaves out the zero before the decimal point of a number below 1 in size, the bit of value 8 leaves out the zeros at the end of the decimals (and the point when none are left), both together do both, the bits of value 1 and 2 have no effect on decimal text, a value that rounds to zero is written without a minus sign, and a setting outside 0 to 15 is refused and the previous style stays as it was in every field.",
   "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 39 cases in 6 clause groups (c1 9, c2 10, c3 6, c4 6, c5 3, c6 5) against exact decimal arithmetic on the stored numbers",
   "tolerance": {
    "class": "EXACT",
@@ -248,7 +248,7 @@
    },
    {
     "id": "c6",
-    "text": "settings -1 and 16 are refused and 0, 8 and 15 are taken"
+    "text": "settings -1 and 16 are refused with every field of the earlier style kept, and 0, 8 and 15 are taken"
    }
   ],
   "rest": "the settings page's separate switches, the suppression for feet-and-inches and fraction units, and for angular and tolerance text",
@@ -260,8 +260,8 @@
   "test": "extra::FamCensusSevenDimAlternateUnits",
   "program": "rhino",
   "op": "AlternateText, DimensionText and SetDimStyle",
-  "statement": "The kernel writes the alternate text of a decimal dimension (kernel AlternateText and DimensionText): with alternate units on it is the raw measured length times the alternate factor, rounded to the alternate rounding step when there is one, written with the alternate decimals and zero suppression between the alternate prefix and suffix, and the whole text is the primary text followed by one space and the alternate text (or by a line break and the alternate text when the alternate goes below); with alternate units off the whole text is the primary text alone; an alternate factor that is zero, negative or not finite, alternate decimals outside 0 to 8, an alternate suppression outside 0 to 15 or a negative alternate rounding step is refused and the previous style stays.",
-  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 33 cases in 7 clause groups (c1 7, c2 3, c3 2, c4 1, c5 3, c6 4, c7 13) against exact decimal arithmetic on the stored numbers",
+  "statement": "The kernel writes the alternate text of a decimal dimension (kernel AlternateText and DimensionText): with alternate units on it is the raw measured length times the alternate factor, rounded to the alternate rounding step when there is one, written with the alternate decimals and zero suppression between the alternate prefix and suffix, and the whole text is the primary text followed by one space and the alternate text (or by a line break and the alternate text when the alternate goes below); with alternate units off the whole text is the primary text alone; an alternate factor that is zero, negative or not finite, alternate decimals outside 0 to 8, an alternate suppression outside 0 to 15 or an alternate rounding step that is negative or not finite is refused and the previous style stays as it was in every field.",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 40 cases in 7 clause groups (c1 7, c2 3, c3 2, c4 1, c5 3, c6 4, c7 20) against exact decimal arithmetic on the stored numbers",
   "tolerance": {
    "class": "EXACT",
    "threshold": "text equal exactly; style change accepted or refused as the table says"
@@ -293,7 +293,7 @@
    },
    {
     "id": "c7",
-    "text": "a zero, negative, infinite or not-a-number alternate factor, decimals outside 0 to 8, a suppression outside 0 to 15 and a negative rounding step are refused, and the limits themselves are taken"
+    "text": "a zero, negative, infinite (either sign) or not-a-number alternate factor, decimals of -1 and 9, a suppression of -1 and 16, and a rounding step that is negative, infinite (either sign) or not a number are refused with every field of the earlier style kept, and the limits themselves (0, 8, 0, 15, 0) are taken"
    }
   ],
   "rest": "the choice of the second unit system and its format (feet and inches, fractions), the settings page, decorations such as brackets round the alternate text, and the alternate text of angular and tolerance text",
@@ -561,8 +561,8 @@
   "test": "extra::FamCensusSevenPrintScaleSheet",
   "program": "archicad",
   "op": "SheetOf",
-  "statement": "The kernel gives the extent of the drawing that a sheet covers at a print scale (kernel SheetOf): for a named paper size the sheet is the paper size in millimetres and the covered extent is each side times drawing / paper of the scale paper:drawing, so 1:50 covers 50 times the sides of the sheet and 5:1 a fifth of them; a landscape sheet has its two sides swapped first; an unknown paper name or a scale that is not a positive paper:drawing pair is refused.",
-  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 15 cases in 3 clause groups (c1 6, c2 5, c3 4) against exact rational arithmetic on ISO 216 sheet sizes",
+  "statement": "The kernel gives the extent of the drawing that a sheet covers at a print scale (kernel SheetOf): for a named paper size the sheet is the paper size in millimetres and the covered extent is each side times drawing / paper of the scale paper:drawing, so 1:50 covers 50 times the sides of the sheet and 5:1 a fifth of them; a landscape sheet has its two sides swapped first; the scale FIT (any letter case, spaces around it) gives the sheet with a covered extent of 0 by 0; an unknown paper name, or a scale text that is neither FIT nor a positive paper:drawing pair, is refused.",
+  "corpus": "fam_censusseven_tests.cpp with data/fam_censusseven_data.h (gen_census7.py): 23 cases in 4 clause groups (c1 6, c2 5, c3 8, c4 4) against exact rational arithmetic on ISO 216 sheet sizes",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within the tolerance column of each case (1e-13 to 1e-7 absolute, stated per case); refusals and counts equal exactly"
@@ -578,11 +578,15 @@
    },
    {
     "id": "c3",
-    "text": "an unknown or empty paper name, a drawing side of 0 and a scale without a colon are refused"
+    "text": "an unknown or empty paper name, a drawing side of 0, a scale without a colon, with two colons, with a negative paper side, with a drawing side that is not a number, and an empty scale are refused"
+   },
+   {
+    "id": "c4",
+    "text": "the scale FIT, in upper or lower case and with spaces round it, gives the sheet (swapped when landscape) with a covered extent of 0 by 0, and an unknown paper name is still refused with it"
    }
   ],
-  "rest": "the scale list and where the scale is chosen, scale to fit the drawing, the print origin and margins, printing a selected area, and the pen and colour choices of the print",
-  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenPrintScaleSheet in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: exact rational arithmetic on ISO 216 sheet sizes); clauses c1, c2, c3 all asserted; narrowed to the kernel function SheetOf, remainder in open row D8-ARCHICAD-SPLITB-5419"
+  "rest": "the scale list and where the scale is chosen, scale to fit the drawing (the kernel gives a covered extent of 0 by 0 for it), the print origin and margins, printing a selected area, and the pen and colour choices of the print",
+  "notes": "P2 census7 2026-12-24: test extra::FamCensusSevenPrintScaleSheet in dino8-kernel/tests/extra/fam_censusseven_tests.cpp, tables from tools/xo/family_harness/gen_census7.py (oracle: exact rational arithmetic on ISO 216 sheet sizes); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel function SheetOf, remainder in open row D8-ARCHICAD-SPLITB-5419"
  },
  {
   "id": "D8-ARCHICAD-CENSUS-0645",

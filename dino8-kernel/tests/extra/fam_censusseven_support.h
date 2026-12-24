@@ -142,12 +142,32 @@ inline void CheckDimTextGroup(const char* row, const std::vector<DimTextCase>& c
   Count(row, group, n);
 }
 
+inline bool SameStyle(const b8::DimTextStyle& a, const b8::DimTextStyle& b) {
+  return a.dimlunit == b.dimlunit && a.dimdec == b.dimdec && a.dimrnd == b.dimrnd && a.dimlfac == b.dimlfac && a.dimzin == b.dimzin && a.dimfrac == b.dimfrac && a.prefix == b.prefix &&
+         a.suffix == b.suffix && a.dimaunit == b.dimaunit && a.dimadec == b.dimadec && a.dimalt == b.dimalt && a.dimaltu == b.dimaltu && a.dimaltd == b.dimaltd && a.dimaltf == b.dimaltf &&
+         a.dimaltrnd == b.dimaltrnd && a.dimaltz == b.dimaltz && a.altprefix == b.altprefix && a.altsuffix == b.altsuffix && a.alt_below == b.alt_below;
+}
+
 inline void CheckDimValidGroup(const char* row, const std::vector<DimValidCase>& cases, const char* group) {
   int n = 0;
   for (const DimValidCase& c : cases) {
     if (std::string(c.clause) != group) continue;
     ++n;
-    b8::DimTextStyle target;  // the harness base style: two decimals, no rounding, factor 1, alternate units off
+    // The harness base style: two decimals, no rounding, factor 1 for the text of 12.3456, and values that the text of a decimal length does not use (so the expected text is the same) in the
+    // other fields, so that a copy of a refused field into the target, or a reset of the target, shows.
+    b8::DimTextStyle target;
+    target.dimfrac = 1;
+    target.dimaunit = 1;
+    target.dimadec = 3;
+    target.dimalt = true;
+    target.dimaltd = 3;
+    target.dimaltf = 2.0;
+    target.dimaltrnd = 0.25;
+    target.dimaltz = 4;
+    target.altprefix = "a";
+    target.altsuffix = "b";
+    target.alt_below = true;
+    const b8::DimTextStyle before = target;
     b8::DimTextStyle proposed = target;
     const std::string f = c.field;
     if (f == "dimlfac") proposed.dimlfac = c.value;
@@ -166,6 +186,8 @@ inline void CheckDimValidGroup(const char* row, const std::vector<DimValidCase>&
     else Ck(false, row, c.label, "unknown field name in the table: " + f);
     const bool taken = b8::SetDimStyle(target, proposed);
     Ck(taken == c.valid, row, c.label, std::string("the proposed style is ") + (c.valid ? "taken" : "refused"));
+    if (c.valid) Ck(SameStyle(target, proposed), row, c.label, "a taken style is the proposed style in every field");
+    else Ck(SameStyle(target, before), row, c.label, "a refused style leaves every field of the previous style as it was");
     const std::string text = b8::LinearText(target, 12.3456);
     if (std::string(c.text_after) == "*") continue;  // a unit code that changes the format of the number: only the acceptance is pinned
     Ck(text == c.text_after, row, c.label, "text of 12.3456 afterwards is '" + text + "', expected '" + c.text_after + "'");
@@ -246,7 +268,7 @@ inline void CheckViewAngleGroup(const char* row, const std::vector<ViewAngleCase
     const gk::outscape::SensorExtent e = gk::outscape::SensorExtentForFit(c.sensor_mm, c.width_px, c.height_px, fit);
     famh::CheckNumber(row, c.label, "sensor extent along the width", e.widthMm, c.extent_width_mm, c.tol);
     famh::CheckNumber(row, c.label, "sensor extent along the height", e.heightMm, c.extent_height_mm, c.tol);
-    Ck(e.fitsWidth == c.fits_width, row, c.label, std::string("the sensor size is laid along the ") + (c.fits_width ? "width" : "height"));
+    if (c.width_px > 0 && c.height_px > 0) Ck(e.fitsWidth == c.fits_width, row, c.label, std::string("the sensor size is laid along the ") + (c.fits_width ? "width" : "height"));
   }
   Count(row, group, n);
 }

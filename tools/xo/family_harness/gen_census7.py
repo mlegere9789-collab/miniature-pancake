@@ -291,7 +291,7 @@ def build_dim_factor(rid):
                                        ("factor negative infinite refused", "dimlfac", -INF, False), ("factor 2 taken", "dimlfac", 2.0, True), ("factor -2 taken", "dimlfac", -2.0, True),
                                        ("factor 0.001 taken", "dimlfac", 0.001, True), ("factor negative zero refused (it is zero)", "dimlfac", -0.0, False)):
         cv.append(valid_case(rid, label, "c4", field, value, valid))
-    for field, vals_bad, vals_ok in (("dimdec", (-1.0, 9.0), (0.0, 8.0)), ("dimrnd", (-1.0, NAN, INF), (0.0, 0.5)), ("dimlunit", (0.0, 6.0), (1.0, 2.0, 5.0)), ("dimfrac", (-1.0, 3.0), (0.0, 1.0, 2.0)),
+    for field, vals_bad, vals_ok in (("dimdec", (-1.0, 9.0), (0.0, 8.0)), ("dimrnd", (-1.0, NAN, INF, -INF), (0.0, 0.5)), ("dimlunit", (0.0, 6.0), (1.0, 2.0, 5.0)), ("dimfrac", (-1.0, 3.0), (0.0, 1.0, 2.0)),
                                      ("dimaunit", (-1.0, 4.0), (0.0, 3.0)), ("dimadec", (-1.0, 9.0), (0.0, 8.0)), ("dimaltu", (0.0, 6.0), (1.0, 5.0))):
         for v in vals_bad:
             cv.append(valid_case(rid, "%s %s refused" % (field, v), "c5", field, v, False))
@@ -354,10 +354,14 @@ def build_dim_alt(rid):
     D("primary affixes stay out of the alternate", "c6", 2.0, alt=True, altf=1.0, prefix="P", suffix="!", altd=1)
     for label, field, value, valid in (("alternate factor 0 refused", "dimaltf", 0.0, False), ("alternate factor negative refused", "dimaltf", -1.0, False),
                                        ("alternate factor not a number refused", "dimaltf", NAN, False), ("alternate factor infinite refused", "dimaltf", INF, False),
+                                       ("alternate factor negative infinite refused", "dimaltf", -INF, False),
                                        ("alternate factor 25.4 taken", "dimaltf", 25.4, True), ("alternate decimals 9 refused", "dimaltd", 9.0, False),
                                        ("alternate decimals -1 refused", "dimaltd", -1.0, False), ("alternate decimals 8 taken", "dimaltd", 8.0, True),
                                        ("alternate decimals 0 taken", "dimaltd", 0.0, True), ("alternate suppression 16 refused", "dimaltz", 16.0, False),
+                                       ("alternate suppression -1 refused", "dimaltz", -1.0, False), ("alternate suppression 0 taken", "dimaltz", 0.0, True),
                                        ("alternate suppression 15 taken", "dimaltz", 15.0, True), ("alternate rounding negative refused", "dimaltrnd", -1.0, False),
+                                       ("alternate rounding negative infinite refused", "dimaltrnd", -INF, False), ("alternate rounding not a number refused", "dimaltrnd", NAN, False),
+                                       ("alternate rounding infinite refused", "dimaltrnd", INF, False), ("alternate rounding 0.5 taken", "dimaltrnd", 0.5, True),
                                        ("alternate rounding 0 taken", "dimaltrnd", 0.0, True)):
         cv.append(valid_case(rid, label, "c7", field, value, valid))
     table("DimTextCase", "k_dimalt_cases", c)
@@ -627,8 +631,11 @@ def sheet_case(rid, label, clause, paper, scale, landscape, ok=True, tol=1e-9):
     w, h = ISO[paper.strip().upper()]
     if landscape:
         w, h = h, w
-    p, d = scale.split(":")
-    f = Fraction(d) / Fraction(p)
+    if scale.strip().upper() == "FIT":
+        f = Fraction(0)  # the keyword gives a sheet with a covered extent of 0 x 0
+    else:
+        p, d = scale.split(":")
+        f = Fraction(d) / Fraction(p)
     return "{%s, %s, %s, %s, %s, true, %s, %s, %s, %s, %s}" % (cs(label), cs(clause), cs(paper), cs(scale), cd(landscape), cd(float(w)), cd(float(h)), cd(float(Fraction(w) * f)), cd(float(Fraction(h) * f)), cd(tol))
 
 
@@ -650,6 +657,14 @@ def build_sheets(rid):
     H("an empty paper name refused", "c3", "", "1:50", False, ok=False)
     H("a bad scale refused (drawing side 0)", "c3", "A4", "1:0", False, ok=False)
     H("a scale text without a colon refused", "c3", "A4", "50", True, ok=False)
+    H("a scale text with two colons refused", "c3", "A4", "1:2:3", False, ok=False)
+    H("a scale text with a negative paper side refused", "c3", "A4", "-1:50", False, ok=False)
+    H("a scale text with a drawing side that is not a number refused", "c3", "A3", "1:x", True, ok=False)
+    H("an empty scale text refused", "c3", "A4", "", False, ok=False)
+    H("scale FIT gives the sheet and a covered extent of 0 x 0 (A4 portrait)", "c4", "A4", "FIT", False)
+    H("scale FIT, landscape sheet (A3): sides swapped, covered extent still 0 x 0", "c4", "A3", "FIT", True)
+    H("scale fit in lower case with spaces around it (letter)", "c4", "Letter", "  fit ", False)
+    H("scale FIT with an unknown paper name is refused", "c4", "A44", "FIT", False, ok=False)
     table("SheetCase", "k_sheets", c)
 
 
@@ -776,14 +791,14 @@ def define_rows():
          "picking the middle point and the end point on screen, the live preview of both halves and switching the option on during a line command")
     meta("D8-RHINO-CENSUS-0059", "FamCensusSevenDimLengthFactor", [("CheckDimTextGroup", "k_dimfactor_cases"), ("CheckDimValidGroup", "k_dimfactor_valid")], "rhino", "D8-RHINO-SPLITB-5404", "LinearText and SetDimStyle", "exact decimal arithmetic on the stored numbers",
          "The kernel writes the length text of a decimal dimension from the measured length times the length factor (kernel LinearText): the product is rounded to the nearest multiple of the rounding step when there is one (a half "
-         "goes away from zero) and then written with the chosen number of decimals; the factor is any finite number other than zero (a negative one is allowed); a style with a zero or not-finite factor is refused and the "
-         "previous style stays, and so it does for decimals, a rounding step, a unit code, a fraction mode, an angle unit or angle decimals outside their range; the alternate-unit text uses the raw measured length, not the factor.",
+         "goes away from zero) and then written with the chosen number of decimals; the factor is a finite number other than zero (a negative one is allowed; a product of 1e80 or more in size is not claimed, because its text would pass the 96-character number buffer); a style with a zero "
+         "or not-finite factor is refused and the previous style stays as it was in every field, and so it does for decimals, a rounding step, a unit code, a fraction mode, an angle unit or angle decimals outside their range; the alternate-unit text uses the raw measured length, not the factor.",
          {"c1": "the text is the measured length times the factor with the chosen decimals, for factors of 1, 2, 0.5, 25.4, 0.001, -1, 0.3048, 2.54 and 1/3",
           "c2": "the factor is applied before the rounding step, and a half (of a step) goes away from zero in both signs",
           "c3": "the alternate text takes the raw measured length, whatever the factor",
-          "c4": "a zero, not-a-number or infinite factor is refused and the earlier style stays, while 2, -2 and 0.001 are taken",
-          "c5": "every other field of a style is range-checked the same way (decimals 0 to 8, rounding step not negative and finite, unit code 1 to 5, fraction mode 0 to 2, angle unit 0 to 3, angle decimals 0 to 8, alternate unit code 1 to 5): a value outside is refused and the earlier style stays, and the limits themselves are taken"},
-         "the settings page entry, the factor for angular dimensions and for feet-and-inches or fraction units, a per-dimension override of the factor and the factor's use with the annotation scale", tol_class="EXACT", tol_text="text equal exactly; style change accepted or refused as the table says")
+          "c4": "a zero, not-a-number or infinite (either sign) factor is refused and every field of the earlier style stays, while 2, -2 and 0.001 are taken",
+          "c5": "every other field of a style is range-checked the same way (decimals 0 to 8, rounding step not negative and finite, unit code 1 to 5, fraction mode 0 to 2, angle unit 0 to 3, angle decimals 0 to 8, alternate unit code 1 to 5): a value outside is refused and every field of the earlier style stays, and the limits themselves are taken"},
+         "the settings page entry, the factor for angular dimensions and for feet-and-inches or fraction units, a per-dimension override of the factor, the factor's use with the annotation scale, and a product of 1e80 or more in size, whose text the kernel cuts at its 96-character buffer", tol_class="EXACT", tol_text="text equal exactly; style change accepted or refused as the table says")
     meta("D8-RHINO-CENSUS-0060", "FamCensusSevenDimPrefixSuffix", [("CheckDimTextGroup", "k_dimaffix_rhino")], "rhino", "D8-RHINO-SPLITB-5405", "LinearText", "exact decimal arithmetic on the stored numbers",
          "The kernel writes the text of a decimal dimension as the prefix, then the number, then the suffix (kernel LinearText): the prefix stands before the minus sign of a negative value, an empty one adds nothing, the characters "
          "of the prefix and suffix are copied unchanged (digits, points, percent signs, backslashes and spaces too) and never take part in the rounding or zero suppression of the number, and the alternate-unit text does not carry "
@@ -808,26 +823,26 @@ def define_rows():
     meta("D8-RHINO-CENSUS-0062", "FamCensusSevenDimZeroSuppression", [("CheckDimTextGroup", "k_dimzero_cases"), ("CheckDimValidGroup", "k_dimzero_valid")], "rhino", "D8-RHINO-SPLITB-5406", "LinearText and SetDimStyle", "exact decimal arithmetic on the stored numbers",
          "The kernel suppresses zeros in the number of a decimal dimension from a four-bit setting (kernel LinearText): the bit of value 4 leaves out the zero before the decimal point of a number below 1 in size, the bit of value 8 leaves out "
          "the zeros at the end of the decimals (and the point when none are left), both together do both, the bits of value 1 and 2 have no effect on decimal text, a value that rounds to zero is written without a minus sign, and a setting "
-         "outside 0 to 15 is refused and the previous style stays.",
+         "outside 0 to 15 is refused and the previous style stays as it was in every field.",
          {"c1": "bit 4 gives .5, -.5, .05 and .00 for 0.5, -0.5, 0.05 and 0, and leaves 1.5 alone",
           "c2": "bit 8 drops the zeros at the end of the decimals (1.5, 2, 0, 10, 100, 0.125, -3.5 and 0.1 at 8 decimals) and never zeros of the whole part",
           "c3": "both bits together give .5, 0, .25 and 2",
           "c4": "the bits 1 and 2 change nothing, and 5, 14 and 15 act as their bit 4 and bit 8 parts",
           "c5": "a negative value that rounds to zero, and negative zero, are written without a sign",
-          "c6": "settings -1 and 16 are refused and 0, 8 and 15 are taken"},
+          "c6": "settings -1 and 16 are refused with every field of the earlier style kept, and 0, 8 and 15 are taken"},
          "the settings page's separate switches, the suppression for feet-and-inches and fraction units, and for angular and tolerance text", tol_class="EXACT", tol_text="text equal exactly; style change accepted or refused as the table says")
     meta("D8-RHINO-CENSUS-0064", "FamCensusSevenDimAlternateUnits", [("CheckDimTextGroup", "k_dimalt_cases"), ("CheckDimValidGroup", "k_dimalt_valid")], "rhino", "D8-RHINO-SPLITB-5407", "AlternateText, DimensionText and SetDimStyle", "exact decimal arithmetic on the stored numbers",
          "The kernel writes the alternate text of a decimal dimension (kernel AlternateText and DimensionText): with alternate units on it is the raw measured length times the alternate factor, rounded to the alternate rounding step when there "
          "is one, written with the alternate decimals and zero suppression between the alternate prefix and suffix, and the whole text is the primary text followed by one space and the alternate text (or by a line break and the alternate text "
          "when the alternate goes below); with alternate units off the whole text is the primary text alone; an alternate factor that is zero, negative or not finite, alternate decimals outside 0 to 8, an alternate suppression outside 0 to 15 "
-         "or a negative alternate rounding step is refused and the previous style stays.",
+         "or an alternate rounding step that is negative or not finite is refused and the previous style stays as it was in every field.",
          {"c1": "the alternate text is the raw length times the alternate factor with the alternate decimals, after the primary text and one space",
           "c2": "with the alternate below, a line break separates it from the primary text",
           "c3": "with alternate units off the whole text is the primary text, whatever the alternate style says",
           "c4": "the alternate value does not use the primary length factor",
           "c5": "the alternate rounding step acts on the alternate value only",
           "c6": "alternate prefix, suffix and zero suppression act on the alternate text only, and the primary affixes stay out of it",
-          "c7": "a zero, negative, infinite or not-a-number alternate factor, decimals outside 0 to 8, a suppression outside 0 to 15 and a negative rounding step are refused, and the limits themselves are taken"},
+          "c7": "a zero, negative, infinite (either sign) or not-a-number alternate factor, decimals of -1 and 9, a suppression of -1 and 16, and a rounding step that is negative, infinite (either sign) or not a number are refused with every field of the earlier style kept, and the limits themselves (0, 8, 0, 15, 0) are taken"},
          "the choice of the second unit system and its format (feet and inches, fractions), the settings page, decorations such as brackets round the alternate text, and the alternate text of angular and tolerance text", tol_class="EXACT", tol_text="text equal exactly; style change accepted or refused as the table says")
     meta("D8-RHINO-CENSUS-0440", "FamCensusSevenPolygonCentreRadius", [("CheckPolygonGroup", "k_poly_centre")], "rhino", "D8-RHINO-SPLITB-5408", "PolygonInscribed", "complex exponentials (centre + r e^(i angle))",
          "The kernel gives the corners of a regular polygon by centre and radius (kernel PolygonInscribed): the corners lie on the circle of that radius about the centre, the first at the stated rotation in degrees from the x axis and "
@@ -896,11 +911,13 @@ def define_rows():
          "the scale list and the custom scale dialog, remembered scales, the scale of a window or a named view, the scale shown in the print dialog, and its relation to the document's unit system")
     meta("D8-ARCHICAD-CENSUS-0641", "FamCensusSevenPrintScaleSheet", [("CheckSheetGroup", "k_sheets")], "archicad", "D8-ARCHICAD-SPLITB-5419", "SheetOf", "exact rational arithmetic on ISO 216 sheet sizes",
          "The kernel gives the extent of the drawing that a sheet covers at a print scale (kernel SheetOf): for a named paper size the sheet is the paper size in millimetres and the covered extent is each side times drawing / paper of the "
-         "scale paper:drawing, so 1:50 covers 50 times the sides of the sheet and 5:1 a fifth of them; a landscape sheet has its two sides swapped first; an unknown paper name or a scale that is not a positive paper:drawing pair is refused.",
+         "scale paper:drawing, so 1:50 covers 50 times the sides of the sheet and 5:1 a fifth of them; a landscape sheet has its two sides swapped first; the scale FIT (any letter case, spaces around it) gives the sheet "
+         "with a covered extent of 0 by 0; an unknown paper name, or a scale text that is neither FIT nor a positive paper:drawing pair, is refused.",
          {"c1": "covered extents for A4, A3, A1, A0, letter and a landscape A2 at several scales",
           "c2": "1:1 covers the sheet, 1:25 covers 25 times its sides, 5:1 a fifth, 1:0.5 half and 3:4 four thirds",
-          "c3": "an unknown or empty paper name, a drawing side of 0 and a scale without a colon are refused"},
-         "the scale list and where the scale is chosen, scale to fit the drawing, the print origin and margins, printing a selected area, and the pen and colour choices of the print")
+          "c3": "an unknown or empty paper name, a drawing side of 0, a scale without a colon, with two colons, with a negative paper side, with a drawing side that is not a number, and an empty scale are refused",
+          "c4": "the scale FIT, in upper or lower case and with spaces round it, gives the sheet (swapped when landscape) with a covered extent of 0 by 0, and an unknown paper name is still refused with it"},
+         "the scale list and where the scale is chosen, scale to fit the drawing (the kernel gives a covered extent of 0 by 0 for it), the print origin and margins, printing a selected area, and the pen and colour choices of the print")
     meta("D8-ARCHICAD-CENSUS-0645", "FamCensusSevenPaperSizeOrientation", [("CheckPaperSizeGroup", "k_papers"), ("CheckSheetGroup", "k_sheets_orient")], "archicad", "D8-ARCHICAD-SPLITB-5420", "PaperSizeMm and SheetOf", "the ISO 216 sheet sizes (A0 to A4) and 8.5 x 11 inch letter at 25.4 mm per inch",
          "The kernel gives the sheet size of a named paper size and orientation (kernel PaperSizeMm and SheetOf): A0, A1, A2, A3 and A4 are 841 x 1189, 594 x 841, 420 x 594, 297 x 420 and 210 x 297 millimetres and letter is 215.9 x 279.4 "
          "millimetres in portrait (width by height), the name being read in any letter case with spaces, tabs and line breaks around it; landscape swaps the two sides, and the covered extent follows; a name that the table does not hold "
