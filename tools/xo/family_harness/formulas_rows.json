@@ -536,7 +536,7 @@
   }
  },
  {
-  "cases": 213,
+  "cases": 218,
   "clauses": [
    {
     "id": "c1",
@@ -552,14 +552,14 @@
    },
    {
     "id": "c4",
-    "text": "a format is accepted when its unit is a length unit, its decimals are 0 to 8 and its rounding is a finite number that is not negative; a refused format changes nothing (the default metre, 2 decimals display stays)"
+    "text": "a format is accepted when its unit is a length unit, its decimals are 0 to 8 and its rounding is a finite number that is not negative; a refused format changes nothing (the default metre, 2 decimals display stays); showing a value in a unit that is not a length unit gives no text"
    },
    {
     "id": "c5",
     "text": "typed text is a number with an optional length unit id, or a sheet-length id (lmm, lcm, lin: millimetre, centimetre, inch) that reads as the same length (an unknown unit, a unit of another quantity, a hexadecimal number, text that is not a number and a number that is not finite are refused); without a unit id the number is in the unit of the current setting"
    }
   ],
-  "corpus": "table of 213 cases: display of base-unit values per unit, symbols and decimals, rounding increments, zero suppression and plus sign, accepted and refused formats, typed text",
+  "corpus": "table of 218 cases: display of base-unit values per unit, symbols and decimals, rounding increments, zero suppression and plus sign, accepted and refused formats, typed text",
   "id": "D8-REVIT-CENSUS-1015",
   "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the unit display and reading of length values (bim8_units.h); statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5217; comparison with the reference application's own results is not claimed.",
   "op": "the unit display and reading of length values (bim8_units.h)",
@@ -573,7 +573,7 @@
   }
  },
  {
-  "cases": 150,
+  "cases": 155,
   "clauses": [
    {
     "id": "c1",
@@ -596,7 +596,7 @@
     "text": "typed text is a number with an optional area unit id (length and volume ids, unknown ids, hexadecimal and non-finite numbers are refused); without a unit id the number is in the unit of the current setting"
    }
   ],
-  "corpus": "table of 150 cases: display of base-unit values per unit, symbols and decimals, rounding increments, zero suppression and plus sign, accepted and refused formats, typed text",
+  "corpus": "table of 155 cases: display of base-unit values per unit, symbols and decimals, rounding increments, zero suppression and plus sign, accepted and refused formats, typed text",
   "id": "D8-REVIT-CENSUS-1016",
   "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the unit display and reading of area values (bim8_units.h); statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5218; comparison with the reference application's own results is not claimed.",
   "op": "the unit display and reading of area values (bim8_units.h)",
@@ -610,7 +610,7 @@
   }
  },
  {
-  "cases": 147,
+  "cases": 152,
   "clauses": [
    {
     "id": "c1",
@@ -633,7 +633,7 @@
     "text": "typed text is a number with an optional volume unit id (other ids, unknown ids, hexadecimal and non-finite numbers are refused); without a unit id the number is in the unit of the current setting"
    }
   ],
-  "corpus": "table of 147 cases: display of base-unit values per unit, symbols and decimals, rounding increments, zero suppression and plus sign, accepted and refused formats, typed text",
+  "corpus": "table of 152 cases: display of base-unit values per unit, symbols and decimals, rounding increments, zero suppression and plus sign, accepted and refused formats, typed text",
   "id": "D8-REVIT-CENSUS-1017",
   "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the unit display and reading of volume values (bim8_units.h); statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5219; comparison with the reference application's own results is not claimed.",
   "op": "the unit display and reading of volume values (bim8_units.h)",
@@ -647,7 +647,7 @@
   }
  },
  {
-  "cases": 115,
+  "cases": 120,
   "clauses": [
    {
     "id": "c1",
@@ -670,7 +670,7 @@
     "text": "typed text is a number with an optional angle unit id (other ids, unknown ids, hexadecimal and non-finite numbers are refused); without a unit id the number is in the unit of the current setting"
    }
   ],
-  "corpus": "table of 115 cases: display of base-unit values per unit, symbols and decimals, rounding increments, zero suppression and plus sign, accepted and refused formats, typed text",
+  "corpus": "table of 120 cases: display of base-unit values per unit, symbols and decimals, rounding increments, zero suppression and plus sign, accepted and refused formats, typed text",
   "id": "D8-REVIT-CENSUS-1018",
   "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the unit display and reading of angle values (bim8_units.h); statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5220; comparison with the reference application's own results is not claimed.",
   "op": "the unit display and reading of angle values (bim8_units.h)",
@@ -684,7 +684,7 @@
   }
  },
  {
-  "cases": 132,
+  "cases": 137,
   "clauses": [
    {
     "id": "c1",
@@ -707,7 +707,7 @@
     "text": "typed slope text is not read: the reading function refuses every input, including a plain number and a number with a slope unit id"
    }
   ],
-  "corpus": "table of 132 cases: display of base-unit values per unit, symbols and decimals, rounding increments, zero suppression and plus sign, accepted and refused formats, typed text",
+  "corpus": "table of 137 cases: display of base-unit values per unit, symbols and decimals, rounding increments, zero suppression and plus sign, accepted and refused formats, typed text",
   "id": "D8-REVIT-CENSUS-1019",
   "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the unit display and reading of slope values (bim8_units.h); statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5221; comparison with the reference application's own results is not claimed.",
   "op": "the unit display and reading of slope values (bim8_units.h)",
@@ -721,7 +721,7 @@
   }
  },
  {
-  "cases": 104,
+  "cases": 107,
   "clauses": [
    {
     "id": "c1",
@@ -744,7 +744,7 @@
     "text": "typed currency text is not read: the reading function refuses every input, including a plain number and a number with a currency id"
    }
   ],
-  "corpus": "table of 104 cases: display of base-unit values per unit, symbols and decimals, rounding increments, zero suppression and plus sign, accepted and refused formats, typed text",
+  "corpus": "table of 107 cases: display of base-unit values per unit, symbols and decimals, rounding increments, zero suppression and plus sign, accepted and refused formats, typed text",
   "id": "D8-REVIT-CENSUS-1020",
   "notes": "P2 formulas 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_formula_functions_tests.cpp, data from tools/xo/family_harness/gen_formulas.py with the independent oracles formula_oracle.py and formulas_units.py) of the unit display and reading of currency values (bim8_units.h); statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-5222; comparison with the reference application's own results is not claimed.",
   "op": "the unit display and reading of currency values (bim8_units.h)",

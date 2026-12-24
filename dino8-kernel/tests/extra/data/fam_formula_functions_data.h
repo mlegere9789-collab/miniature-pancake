@@ -2158,6 +2158,8 @@ inline const std::vector<UCase> k_unitslength_c3 = {
     {"Length m si=12.5 dec=2 rnd=0.0 sym=1 sup=1 plus=1", 0, 0, "m", 2, 0.0, true, true, true, 12.5, "", true, "+12.5 m", 0.0, 0.0},
     {"Length m si=12.0 dec=2 rnd=0.0 sym=1 sup=1 plus=1", 0, 0, "m", 2, 0.0, true, true, true, 12.0, "", true, "+12 m", 0.0, 0.0},
     {"Length m si=0.001 dec=0 rnd=0.0 sym=1 sup=1 plus=1", 0, 0, "m", 0, 0.0, true, true, true, 0.001, "", true, "0 m", 0.0, 0.0},
+    {"Length m si=-2.4 dec=2 rnd=1.0 sym=1 sup=0 plus=0", 0, 0, "m", 2, 1.0, true, false, false, -2.4, "", true, "-2.00 m", 0.0, 0.0},
+    {"Length m si=-3.5999999999999996 dec=2 rnd=1.0 sym=1 sup=0 plus=0", 0, 0, "m", 2, 1.0, true, false, false, -3.5999999999999996, "", true, "-4.00 m", 0.0, 0.0},
 };
 
 inline const std::vector<UCase> k_unitslength_c4 = {
@@ -2194,6 +2196,9 @@ inline const std::vector<UCase> k_unitslength_c4 = {
     {"set Length Ft dec=2 rnd=0.0", 1, 0, "Ft", 2, 0.0, true, false, false, 12.5, "", false, "12.50 m", 0.0, 0.0},
     {"set Length feet dec=2 rnd=0.0", 1, 0, "feet", 2, 0.0, true, false, false, 12.5, "", false, "12.50 m", 0.0, 0.0},
     {"set Length metre dec=2 rnd=0.0", 1, 0, "metre", 2, 0.0, true, false, false, 12.5, "", false, "12.50 m", 0.0, 0.0},
+    {"Length furlong si=12.5 dec=2 rnd=0.0 sym=1 sup=0 plus=0", 0, 0, "furlong", 2, 0.0, true, false, false, 12.5, "", true, "", 0.0, 0.0},
+    {"Length  si=12.5 dec=2 rnd=0.0 sym=1 sup=0 plus=0", 0, 0, "", 2, 0.0, true, false, false, 12.5, "", true, "", 0.0, 0.0},
+    {"Length m2 si=12.5 dec=2 rnd=0.0 sym=1 sup=0 plus=0", 0, 0, "m2", 2, 0.0, true, false, false, 12.5, "", true, "", 0.0, 0.0},
 };
 
 inline const std::vector<UCase> k_unitslength_c5 = {
@@ -2357,6 +2362,8 @@ inline const std::vector<UCase> k_unitsarea_c3 = {
     {"Area m2 si=0.001 dec=2 rnd=0.0 sym=1 sup=0 plus=1", 0, 1, "m2", 2, 0.0, true, false, true, 0.001, "", true, "0.00 m2", 0.0, 0.0},
     {"Area m2 si=7.3 dec=4 rnd=0.25 sym=1 sup=0 plus=0", 0, 1, "m2", 4, 0.25, true, false, false, 7.3, "", true, "7.2500 m2", 0.0, 0.0},
     {"Area m2 si=7.4 dec=4 rnd=0.25 sym=1 sup=0 plus=0", 0, 1, "m2", 4, 0.25, true, false, false, 7.4, "", true, "7.5000 m2", 0.0, 0.0},
+    {"Area m2 si=-2.4 dec=2 rnd=1.0 sym=1 sup=0 plus=0", 0, 1, "m2", 2, 1.0, true, false, false, -2.4, "", true, "-2.00 m2", 0.0, 0.0},
+    {"Area m2 si=-3.5999999999999996 dec=2 rnd=1.0 sym=1 sup=0 plus=0", 0, 1, "m2", 2, 1.0, true, false, false, -3.5999999999999996, "", true, "-4.00 m2", 0.0, 0.0},
 };
 
 inline const std::vector<UCase> k_unitsarea_c4 = {
@@ -2385,6 +2392,9 @@ inline const std::vector<UCase> k_unitsarea_c4 = {
     {"set Area acre dec=2 rnd=0.0", 1, 1, "acre", 2, 0.0, true, false, false, 12.5, "", false, "12.50 m2", 0.0, 0.0},
     {"set Area  dec=2 rnd=0.0", 1, 1, "", 2, 0.0, true, false, false, 12.5, "", false, "12.50 m2", 0.0, 0.0},
     {"set Area M2 dec=2 rnd=0.0", 1, 1, "M2", 2, 0.0, true, false, false, 12.5, "", false, "12.50 m2", 0.0, 0.0},
+    {"Area furlong si=12.5 dec=2 rnd=0.0 sym=1 sup=0 plus=0", 0, 1, "furlong", 2, 0.0, true, false, false, 12.5, "", true, "", 0.0, 0.0},
+    {"Area  si=12.5 dec=2 rnd=0.0 sym=1 sup=0 plus=0", 0, 1, "", 2, 0.0, true, false, false, 12.5, "", true, "", 0.0, 0.0},
+    {"Area m si=12.5 dec=2 rnd=0.0 sym=1 sup=0 plus=0", 0, 1, "m", 2, 0.0, true, false, false, 12.5, "", true, "", 0.0, 0.0},
 };
 
 inline const std::vector<UCase> k_unitsarea_c5 = {
@@ -2523,6 +2533,8 @@ inline const std::vector<UCase> k_unitsvolume_c3 = {
     {"Volume m3 si=12.5 dec=2 rnd=0.0 sym=1 sup=0 plus=1", 0, 2, "m3", 2, 0.0, true, false, true, 12.5, "", true, "+12.50 m3", 0.0, 0.0},
     {"Volume m3 si=-12.5 dec=2 rnd=0.0 sym=1 sup=0 plus=1", 0, 2, "m3", 2, 0.0, true, false, true, -12.5, "", true, "-12.50 m3", 0.0, 0.0},
     {"Volume m3 si=0.001 dec=2 rnd=0.0 sym=1 sup=0 plus=1", 0, 2, "m3", 2, 0.0, true, false, true, 0.001, "", true, "0.00 m3", 0.0, 0.0},
+    {"Volume m3 si=-2.4 dec=2 rnd=1.0 sym=1 sup=0 plus=0", 0, 2, "m3", 2, 1.0, true, false, false, -2.4, "", true, "-2.00 m3", 0.0, 0.0},
+    {"Volume m3 si=-3.5999999999999996 dec=2 rnd=1.0 sym=1 sup=0 plus=0", 0, 2, "m3", 2, 1.0, true, false, false, -3.5999999999999996, "", true, "-4.00 m3", 0.0, 0.0},
 };
 
 inline const std::vector<UCase> k_unitsvolume_c4 = {
@@ -2550,6 +2562,9 @@ inline const std::vector<UCase> k_unitsvolume_c4 = {
     {"set Volume gallon dec=2 rnd=0.0", 1, 2, "gallon", 2, 0.0, true, false, false, 12.5, "", false, "12.50 m3", 0.0, 0.0},
     {"set Volume  dec=2 rnd=0.0", 1, 2, "", 2, 0.0, true, false, false, 12.5, "", false, "12.50 m3", 0.0, 0.0},
     {"set Volume M3 dec=2 rnd=0.0", 1, 2, "M3", 2, 0.0, true, false, false, 12.5, "", false, "12.50 m3", 0.0, 0.0},
+    {"Volume furlong si=12.5 dec=2 rnd=0.0 sym=1 sup=0 plus=0", 0, 2, "furlong", 2, 0.0, true, false, false, 12.5, "", true, "", 0.0, 0.0},
+    {"Volume  si=12.5 dec=2 rnd=0.0 sym=1 sup=0 plus=0", 0, 2, "", 2, 0.0, true, false, false, 12.5, "", true, "", 0.0, 0.0},
+    {"Volume m2 si=12.5 dec=2 rnd=0.0 sym=1 sup=0 plus=0", 0, 2, "m2", 2, 0.0, true, false, false, 12.5, "", true, "", 0.0, 0.0},
 };
 
 inline const std::vector<UCase> k_unitsvolume_c5 = {
@@ -2657,6 +2672,8 @@ inline const std::vector<UCase> k_unitsangle_c3 = {
     {"Angle deg si=-1.5707963267948966 dec=2 rnd=0.0 sym=1 sup=0 plus=1", 0, 3, "deg", 2, 0.0, true, false, true, -1.5707963267948966, "", true, "-90.00\302\260", 0.0, 0.0},
     {"Angle deg si=1e-06 dec=2 rnd=0.0 sym=1 sup=0 plus=1", 0, 3, "deg", 2, 0.0, true, false, true, 1e-06, "", true, "0.00\302\260", 0.0, 0.0},
     {"Angle rad si=1.5 dec=2 rnd=0.0 sym=1 sup=1 plus=1", 0, 3, "rad", 2, 0.0, true, true, true, 1.5, "", true, "+1.5 rad", 0.0, 0.0},
+    {"Angle rad si=-2.4 dec=2 rnd=1.0 sym=1 sup=0 plus=0", 0, 3, "rad", 2, 1.0, true, false, false, -2.4, "", true, "-2.00 rad", 0.0, 0.0},
+    {"Angle rad si=-3.5999999999999996 dec=2 rnd=1.0 sym=1 sup=0 plus=0", 0, 3, "rad", 2, 1.0, true, false, false, -3.5999999999999996, "", true, "-4.00 rad", 0.0, 0.0},
 };
 
 inline const std::vector<UCase> k_unitsangle_c4 = {
@@ -2680,6 +2697,9 @@ inline const std::vector<UCase> k_unitsangle_c4 = {
     {"set Angle gon dec=2 rnd=0.0", 1, 3, "gon", 2, 0.0, true, false, false, 1.0, "", false, "57.30\302\260", 0.0, 0.0},
     {"set Angle  dec=2 rnd=0.0", 1, 3, "", 2, 0.0, true, false, false, 1.0, "", false, "57.30\302\260", 0.0, 0.0},
     {"set Angle DEG dec=2 rnd=0.0", 1, 3, "DEG", 2, 0.0, true, false, false, 1.0, "", false, "57.30\302\260", 0.0, 0.0},
+    {"Angle furlong si=12.5 dec=2 rnd=0.0 sym=1 sup=0 plus=0", 0, 3, "furlong", 2, 0.0, true, false, false, 12.5, "", true, "", 0.0, 0.0},
+    {"Angle  si=12.5 dec=2 rnd=0.0 sym=1 sup=0 plus=0", 0, 3, "", 2, 0.0, true, false, false, 12.5, "", true, "", 0.0, 0.0},
+    {"Angle m si=12.5 dec=2 rnd=0.0 sym=1 sup=0 plus=0", 0, 3, "m", 2, 0.0, true, false, false, 12.5, "", true, "", 0.0, 0.0},
 };
 
 inline const std::vector<UCase> k_unitsangle_c5 = {
@@ -2821,6 +2841,8 @@ inline const std::vector<UCase> k_unitsslope_c3 = {
     {"Slope ratio si=0.02 dec=2 rnd=5.0 sym=1 sup=0 plus=0", 0, 4, "ratio", 2, 5.0, true, false, false, 0.02, "", true, "1:50.00", 0.0, 0.0},
     {"Slope degrees si=0.0875 dec=2 rnd=0.5 sym=1 sup=0 plus=0", 0, 4, "degrees", 2, 0.5, true, false, false, 0.0875, "", true, "5.00\302\260", 0.0, 0.0},
     {"Slope degrees si=0.0875 dec=2 rnd=0.0 sym=1 sup=1 plus=1", 0, 4, "degrees", 2, 0.0, true, true, true, 0.0875, "", true, "+5\302\260", 0.0, 0.0},
+    {"Slope percent si=-0.024 dec=2 rnd=1.0 sym=1 sup=0 plus=0", 0, 4, "percent", 2, 1.0, true, false, false, -0.024, "", true, "-2.00%", 0.0, 0.0},
+    {"Slope percent si=-0.036000000000000004 dec=2 rnd=1.0 sym=1 sup=0 plus=0", 0, 4, "percent", 2, 1.0, true, false, false, -0.036000000000000004, "", true, "-4.00%", 0.0, 0.0},
 };
 
 inline const std::vector<UCase> k_unitsslope_c4 = {
@@ -2844,6 +2866,9 @@ inline const std::vector<UCase> k_unitsslope_c4 = {
     {"set Slope percentage dec=2 rnd=0.0", 1, 4, "percentage", 2, 0.0, true, false, false, 0.05, "", false, "5.00%", 0.0, 0.0},
     {"set Slope  dec=2 rnd=0.0", 1, 4, "", 2, 0.0, true, false, false, 0.05, "", false, "5.00%", 0.0, 0.0},
     {"set Slope PERCENT dec=2 rnd=0.0", 1, 4, "PERCENT", 2, 0.0, true, false, false, 0.05, "", false, "5.00%", 0.0, 0.0},
+    {"Slope furlong si=12.5 dec=2 rnd=0.0 sym=1 sup=0 plus=0", 0, 4, "furlong", 2, 0.0, true, false, false, 12.5, "", true, "", 0.0, 0.0},
+    {"Slope  si=12.5 dec=2 rnd=0.0 sym=1 sup=0 plus=0", 0, 4, "", 2, 0.0, true, false, false, 12.5, "", true, "", 0.0, 0.0},
+    {"Slope m si=12.5 dec=2 rnd=0.0 sym=1 sup=0 plus=0", 0, 4, "m", 2, 0.0, true, false, false, 12.5, "", true, "", 0.0, 0.0},
 };
 
 inline const std::vector<UCase> k_unitsslope_c5 = {
@@ -2963,6 +2988,9 @@ inline const std::vector<UCase> k_unitscurrency_c4 = {
     {"default Currency si=12.5", 3, 5, "usd", 2, 0.0, true, false, false, 12.5, "", true, "$12.50", 0.0, 0.0},
     {"default Currency si=1234.567", 3, 5, "usd", 2, 0.0, true, false, false, 1234.567, "", true, "$1234.57", 0.0, 0.0},
     {"default Currency si=0.0", 3, 5, "usd", 2, 0.0, true, false, false, 0.0, "", true, "$0.00", 0.0, 0.0},
+    {"Currency furlong si=12.5 dec=2 rnd=0.0 sym=1 sup=0 plus=0", 0, 5, "furlong", 2, 0.0, true, false, false, 12.5, "", true, "", 0.0, 0.0},
+    {"Currency  si=12.5 dec=2 rnd=0.0 sym=1 sup=0 plus=0", 0, 5, "", 2, 0.0, true, false, false, 12.5, "", true, "", 0.0, 0.0},
+    {"Currency m si=12.5 dec=2 rnd=0.0 sym=1 sup=0 plus=0", 0, 5, "m", 2, 0.0, true, false, false, 12.5, "", true, "", 0.0, 0.0},
 };
 
 inline const std::vector<UCase> k_unitscurrency_c5 = {

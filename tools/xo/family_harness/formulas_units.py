@@ -209,7 +209,7 @@ def build_unit_rows():
     rows["Length"] = [("c1", "every length unit (mm, cm, m, km, in, ft, yd) shows base-unit lengths divided by its metre size: 1 in is 0.0254 m, 1 ft is 0.3048 m, 1 yd is 0.9144 m (so a yard is three feet and a foot twelve inches), 1 km is 1000 m", lc1),
                       ("c2", "the unit symbol follows the number after one space when shown, is left out when symbol display is off, the decimals setting 0 to 8 gives that many digits after the point, and a value that shows as zero has no minus sign", lc2),
                       ("c3", "a rounding increment (in the display unit) rounds the value to the nearest multiple of it with a tie going away from zero before the decimals are cut; zero suppression drops trailing zeros and a bare point; the plus option puts a + before a positive value that does not show as zero", lc3),
-                      ("c4", "a format is accepted when its unit is a length unit, its decimals are 0 to 8 and its rounding is a finite number that is not negative; a refused format changes nothing (the default metre, 2 decimals display stays)", lc4),
+                      ("c4", "a format is accepted when its unit is a length unit, its decimals are 0 to 8 and its rounding is a finite number that is not negative; a refused format changes nothing (the default metre, 2 decimals display stays); showing a value in a unit that is not a length unit gives no text", lc4),
                       ("c5", "typed text is a number with an optional length unit id, or a sheet-length id (lmm, lcm, lin: millimetre, centimetre, inch) that reads as the same length (an unknown unit, a unit of another quantity, a hexadecimal number, text that is not a number and a number that is not finite are refused); without a unit id the number is in the unit of the current setting", lc5)]
     # ---- area
     a_exact = [fcase("Area", "in2", IN * IN, 6), fcase("Area", "ft2", FT * FT, 6), fcase("Area", "yd2", YD * YD, 6), fcase("Area", "ft2", 9 * FT * FT, 6), fcase("Area", "yd2", 9 * FT * FT, 6), fcase("Area", "mm2", 1e-6, 6), fcase("Area", "cm2", 1e-4, 6),
@@ -299,6 +299,17 @@ def build_unit_rows():
                         ("c3", "a rounding increment rounds to the nearest multiple with a tie away from zero before the decimals are cut; zero suppression drops trailing zeros and a bare point after the symbol; the plus option puts a + before the symbol of a positive amount that does not show as zero", cc3),
                         ("c4", "a format is accepted when its unit is usd, eur or gbp, decimals are 0 to 8 and rounding is finite and not negative; a refused format changes nothing and an untouched setting shows usd with 2 decimals", cc4),
                         ("c5", "typed currency text is not read: the reading function refuses every input, including a plain number and a number with a currency id", cc5)]
+    # a unit that is not a unit of the quantity shows no text at all (unknown ids and ids of another quantity)
+    for k, cl in rows.items():
+        for cid, txt, cases in cl:
+            if cid == "c4":
+                cases.extend([fcase(k, "furlong", 12.5), fcase(k, "", 12.5), fcase(k, OTHER_UNIT[k], 12.5)])
+    # negative values below a half step with a rounding increment (the step goes towards zero)
+    neg = {"Length": ("m", -2.4), "Area": ("m2", -2.4), "Volume": ("m3", -2.4), "Angle": ("rad", -2.4), "Slope": ("percent", -0.024)}
+    for k, (u, v) in neg.items():
+        for cid, txt, cases in rows[k]:
+            if cid == "c3":
+                cases.extend([fcase(k, u, v, 2, 1.0), fcase(k, u, v * 1.5, 2, 1.0)])
     out = {}
     for k, cl in rows.items():
         out[k] = [(cid, txt, [expect(c) for c in cases]) for cid, txt, cases in cl]
