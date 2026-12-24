@@ -176,8 +176,11 @@ inline void CheckPhaseDropsOthers(const char* row, const std::vector<PhaseKeepCa
     std::set<std::string> allowed;
     for (const char* a : c.allowed) allowed.insert(a);
     for (const PhaseElementCase& e : k_phase_elements) {
-      PhaseStatusCase q{e.created, e.demolished, c.view, ""};
-      const std::string st = StatusOf(q);
+      // the expected status comes from the oracle's status table (k_phase_status), not from StatusInPhase
+      std::string st = "?";
+      for (const PhaseStatusCase& q : k_phase_status)
+        if (std::string(q.created) == e.created && std::string(q.demolished) == e.demolished && std::string(q.view) == c.view) st = q.status;
+      Ck(st != "?", row, c.view, std::string("element ") + e.id + " has an entry in the status table");
       const bool should = st != "-" && allowed.count(st) > 0;
       if (!should) ++dropped;
       Ck(kept.count(e.id) == (should ? 1u : 0u), row, c.view, std::string("element ") + e.id + (should ? " is kept" : " is dropped") + " (status " + st + ")");

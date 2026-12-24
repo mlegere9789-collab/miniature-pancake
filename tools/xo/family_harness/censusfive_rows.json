@@ -18,13 +18,13 @@
     "text": "A parameter the element does not have never equals anything"
    }
   ],
-  "corpus": "dino8-kernel/tests/extra/data/fam_censusfive_data.h k_filter_0636 (19 cases from the generator's own Python oracle)",
+  "corpus": "dino8-kernel/tests/extra/data/fam_censusfive_data.h k_filter_0636 (25 cases from the generator's own Python oracle)",
   "id": "D8-REVIT-CENSUS-0636",
   "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the operators for 'Does Not Begin With' and 'Does Not End With' were added to the kernel in this batch.",
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
   "split_id": "D8-REVIT-SPLITB-5101",
-  "statement": "Dino 8 evaluates the filter rule 'Equals' on one parameter of one element: the rule is true when the parameter equals the operand: two numbers are equal only when they are exactly the same double (no tolerance), anything else is compared as text. Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
+  "statement": "Dino 8 evaluates the filter rule 'Equals' on one parameter of one element: the rule is true when the parameter equals the operand: two numbers are equal only when they are exactly the same double (no tolerance), anything else is compared as text. Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits; exponent form such as 1e-05 when the exponent is below -4 or at least ten).",
   "test": "extra::FamCensusFiveFilterEquals"
  },
  {
@@ -46,13 +46,13 @@
     "text": "A parameter the element does not have is different from everything (true)"
    }
   ],
-  "corpus": "dino8-kernel/tests/extra/data/fam_censusfive_data.h k_filter_0637 (19 cases from the generator's own Python oracle)",
+  "corpus": "dino8-kernel/tests/extra/data/fam_censusfive_data.h k_filter_0637 (25 cases from the generator's own Python oracle)",
   "id": "D8-REVIT-CENSUS-0637",
   "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the operators for 'Does Not Begin With' and 'Does Not End With' were added to the kernel in this batch.",
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
   "split_id": "D8-REVIT-SPLITB-5102",
-  "statement": "Dino 8 evaluates the filter rule 'Does Not Equal' on one parameter of one element: the rule is the exact negation of 'equals', and is true for an element that has no such parameter. Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
+  "statement": "Dino 8 evaluates the filter rule 'Does Not Equal' on one parameter of one element: the rule is the exact negation of 'equals', and is true for an element that has no such parameter. Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits; exponent form such as 1e-05 when the exponent is below -4 or at least ten).",
   "test": "extra::FamCensusFiveFilterDoesNotEqual"
  },
  {
@@ -74,13 +74,13 @@
     "text": "A parameter the element does not have is never above anything"
    }
   ],
-  "corpus": "dino8-kernel/tests/extra/data/fam_censusfive_data.h k_filter_0638 (23 cases from the generator's own Python oracle)",
+  "corpus": "dino8-kernel/tests/extra/data/fam_censusfive_data.h k_filter_0638 (27 cases from the generator's own Python oracle)",
   "id": "D8-REVIT-CENSUS-0638",
   "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the operators for 'Does Not Begin With' and 'Does Not End With' were added to the kernel in this batch.",
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
   "split_id": "D8-REVIT-SPLITB-5103",
-  "statement": "Dino 8 evaluates the filter rule 'Is Greater Than' on one parameter of one element: the rule is true when the parameter is strictly above the operand: two numbers compare as numbers, anything else compares as text byte by byte. Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
+  "statement": "Dino 8 evaluates the filter rule 'Is Greater Than' on one parameter of one element: the rule is true when the parameter is strictly above the operand: two numbers compare as numbers, anything else compares as text byte by byte. Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits; exponent form such as 1e-05 when the exponent is below -4 or at least ten).",
   "test": "extra::FamCensusFiveFilterGreater"
  },
  {
@@ -102,13 +102,13 @@
     "text": "A parameter the element does not have is never at or above anything"
    }
   ],
-  "corpus": "dino8-kernel/tests/extra/data/fam_censusfive_data.h k_filter_0639 (23 cases from the generator's own Python oracle)",
+  "corpus": "dino8-kernel/tests/extra/data/fam_censusfive_data.h k_filter_0639 (27 cases from the generator's own Python oracle)",
   "id": "D8-REVIT-CENSUS-0639",
   "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the operators for 'Does Not Begin With' and 'Does Not End With' were added to the kernel in this batch.",
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
   "split_id": "D8-REVIT-SPLITB-5104",
-  "statement": "Dino 8 evaluates the filter rule 'Is Greater Than or Equal To' on one parameter of one element: the rule is true when the parameter is at or above the operand: two numbers compare as numbers, anything else compares as text byte by byte. Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
+  "statement": "Dino 8 evaluates the filter rule 'Is Greater Than or Equal To' on one parameter of one element: the rule is true when the parameter is at or above the operand: two numbers compare as numbers, anything else compares as text byte by byte. Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits; exponent form such as 1e-05 when the exponent is below -4 or at least ten).",
   "test": "extra::FamCensusFiveFilterGreaterOrEqual"
  },
  {
@@ -130,13 +130,13 @@
     "text": "A parameter the element does not have is never below anything"
    }
   ],
-  "corpus": "dino8-kernel/tests/extra/data/fam_censusfive_data.h k_filter_0640 (23 cases from the generator's own Python oracle)",
+  "corpus": "dino8-kernel/tests/extra/data/fam_censusfive_data.h k_filter_0640 (27 cases from the generator's own Python oracle)",
   "id": "D8-REVIT-CENSUS-0640",
   "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the operators for 'Does Not Begin With' and 'Does Not End With' were added to the kernel in this batch.",
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
   "split_id": "D8-REVIT-SPLITB-5105",
-  "statement": "Dino 8 evaluates the filter rule 'Is Less Than' on one parameter of one element: the rule is true when the parameter is strictly below the operand: two numbers compare as numbers, anything else compares as text byte by byte. Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
+  "statement": "Dino 8 evaluates the filter rule 'Is Less Than' on one parameter of one element: the rule is true when the parameter is strictly below the operand: two numbers compare as numbers, anything else compares as text byte by byte. Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits; exponent form such as 1e-05 when the exponent is below -4 or at least ten).",
   "test": "extra::FamCensusFiveFilterLess"
  },
  {
@@ -158,13 +158,13 @@
     "text": "A parameter the element does not have is never at or below anything"
    }
   ],
-  "corpus": "dino8-kernel/tests/extra/data/fam_censusfive_data.h k_filter_0641 (23 cases from the generator's own Python oracle)",
+  "corpus": "dino8-kernel/tests/extra/data/fam_censusfive_data.h k_filter_0641 (27 cases from the generator's own Python oracle)",
   "id": "D8-REVIT-CENSUS-0641",
   "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the operators for 'Does Not Begin With' and 'Does Not End With' were added to the kernel in this batch.",
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
   "split_id": "D8-REVIT-SPLITB-5106",
-  "statement": "Dino 8 evaluates the filter rule 'Is Less Than or Equal To' on one parameter of one element: the rule is true when the parameter is at or below the operand: two numbers compare as numbers, anything else compares as text byte by byte. Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
+  "statement": "Dino 8 evaluates the filter rule 'Is Less Than or Equal To' on one parameter of one element: the rule is true when the parameter is at or below the operand: two numbers compare as numbers, anything else compares as text byte by byte. Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits; exponent form such as 1e-05 when the exponent is below -4 or at least ten).",
   "test": "extra::FamCensusFiveFilterLessOrEqual"
  },
  {
@@ -182,13 +182,13 @@
     "text": "A parameter the element does not have never contains anything"
    }
   ],
-  "corpus": "dino8-kernel/tests/extra/data/fam_censusfive_data.h k_filter_0642 (16 cases from the generator's own Python oracle)",
+  "corpus": "dino8-kernel/tests/extra/data/fam_censusfive_data.h k_filter_0642 (22 cases from the generator's own Python oracle)",
   "id": "D8-REVIT-CENSUS-0642",
   "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the operators for 'Does Not Begin With' and 'Does Not End With' were added to the kernel in this batch.",
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
   "split_id": "D8-REVIT-SPLITB-5107",
-  "statement": "Dino 8 evaluates the filter rule 'Contains' on one parameter of one element: the rule is true when the text form of the parameter holds the operand as one run of bytes (case-sensitive; an empty operand is always held, an operand longer than the text never). Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
+  "statement": "Dino 8 evaluates the filter rule 'Contains' on one parameter of one element: the rule is true when the text form of the parameter holds the operand as one run of bytes (case-sensitive; an empty operand is always held, an operand longer than the text never). Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits; exponent form such as 1e-05 when the exponent is below -4 or at least ten).",
   "test": "extra::FamCensusFiveFilterContains"
  },
  {
@@ -206,13 +206,13 @@
     "text": "A parameter the element does not have contains nothing (true)"
    }
   ],
-  "corpus": "dino8-kernel/tests/extra/data/fam_censusfive_data.h k_filter_0643 (16 cases from the generator's own Python oracle)",
+  "corpus": "dino8-kernel/tests/extra/data/fam_censusfive_data.h k_filter_0643 (22 cases from the generator's own Python oracle)",
   "id": "D8-REVIT-CENSUS-0643",
   "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the operators for 'Does Not Begin With' and 'Does Not End With' were added to the kernel in this batch.",
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
   "split_id": "D8-REVIT-SPLITB-5108",
-  "statement": "Dino 8 evaluates the filter rule 'Does Not Contain' on one parameter of one element: the rule is the exact negation of 'contains', and is true for an element that has no such parameter. Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
+  "statement": "Dino 8 evaluates the filter rule 'Does Not Contain' on one parameter of one element: the rule is the exact negation of 'contains', and is true for an element that has no such parameter. Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits; exponent form such as 1e-05 when the exponent is below -4 or at least ten).",
   "test": "extra::FamCensusFiveFilterDoesNotContain"
  },
  {
@@ -230,13 +230,13 @@
     "text": "A parameter the element does not have never begins with anything"
    }
   ],
-  "corpus": "dino8-kernel/tests/extra/data/fam_censusfive_data.h k_filter_0644 (13 cases from the generator's own Python oracle)",
+  "corpus": "dino8-kernel/tests/extra/data/fam_censusfive_data.h k_filter_0644 (19 cases from the generator's own Python oracle)",
   "id": "D8-REVIT-CENSUS-0644",
   "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the operators for 'Does Not Begin With' and 'Does Not End With' were added to the kernel in this batch.",
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
   "split_id": "D8-REVIT-SPLITB-5109",
-  "statement": "Dino 8 evaluates the filter rule 'Begins With' on one parameter of one element: the rule is true when the text form of the parameter starts with the operand (case-sensitive; an empty operand always matches, an operand longer than the text never). Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
+  "statement": "Dino 8 evaluates the filter rule 'Begins With' on one parameter of one element: the rule is true when the text form of the parameter starts with the operand (case-sensitive; an empty operand always matches, an operand longer than the text never). Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits; exponent form such as 1e-05 when the exponent is below -4 or at least ten).",
   "test": "extra::FamCensusFiveFilterBeginsWith"
  },
  {
@@ -254,13 +254,13 @@
     "text": "A parameter the element does not have does not begin with anything (true)"
    }
   ],
-  "corpus": "dino8-kernel/tests/extra/data/fam_censusfive_data.h k_filter_0645 (13 cases from the generator's own Python oracle)",
+  "corpus": "dino8-kernel/tests/extra/data/fam_censusfive_data.h k_filter_0645 (19 cases from the generator's own Python oracle)",
   "id": "D8-REVIT-CENSUS-0645",
   "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the operators for 'Does Not Begin With' and 'Does Not End With' were added to the kernel in this batch.",
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
   "split_id": "D8-REVIT-SPLITB-5110",
-  "statement": "Dino 8 evaluates the filter rule 'Does Not Begin With' on one parameter of one element: the rule is the exact negation of 'begins with', and is true for an element that has no such parameter. Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
+  "statement": "Dino 8 evaluates the filter rule 'Does Not Begin With' on one parameter of one element: the rule is the exact negation of 'begins with', and is true for an element that has no such parameter. Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits; exponent form such as 1e-05 when the exponent is below -4 or at least ten).",
   "test": "extra::FamCensusFiveFilterDoesNotBeginWith"
  },
  {
@@ -278,13 +278,13 @@
     "text": "A parameter the element does not have never ends with anything"
    }
   ],
-  "corpus": "dino8-kernel/tests/extra/data/fam_censusfive_data.h k_filter_0646 (13 cases from the generator's own Python oracle)",
+  "corpus": "dino8-kernel/tests/extra/data/fam_censusfive_data.h k_filter_0646 (19 cases from the generator's own Python oracle)",
   "id": "D8-REVIT-CENSUS-0646",
   "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the operators for 'Does Not Begin With' and 'Does Not End With' were added to the kernel in this batch.",
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
   "split_id": "D8-REVIT-SPLITB-5111",
-  "statement": "Dino 8 evaluates the filter rule 'Ends With' on one parameter of one element: the rule is true when the text form of the parameter ends with the operand (case-sensitive; an empty operand always matches, an operand longer than the text never). Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
+  "statement": "Dino 8 evaluates the filter rule 'Ends With' on one parameter of one element: the rule is true when the text form of the parameter ends with the operand (case-sensitive; an empty operand always matches, an operand longer than the text never). Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits; exponent form such as 1e-05 when the exponent is below -4 or at least ten).",
   "test": "extra::FamCensusFiveFilterEndsWith"
  },
  {
@@ -302,13 +302,13 @@
     "text": "A parameter the element does not have does not end with anything (true)"
    }
   ],
-  "corpus": "dino8-kernel/tests/extra/data/fam_censusfive_data.h k_filter_0647 (13 cases from the generator's own Python oracle)",
+  "corpus": "dino8-kernel/tests/extra/data/fam_censusfive_data.h k_filter_0647 (19 cases from the generator's own Python oracle)",
   "id": "D8-REVIT-CENSUS-0647",
   "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the operators for 'Does Not Begin With' and 'Does Not End With' were added to the kernel in this batch.",
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
   "split_id": "D8-REVIT-SPLITB-5112",
-  "statement": "Dino 8 evaluates the filter rule 'Does Not End With' on one parameter of one element: the rule is the exact negation of 'ends with', and is true for an element that has no such parameter. Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
+  "statement": "Dino 8 evaluates the filter rule 'Does Not End With' on one parameter of one element: the rule is the exact negation of 'ends with', and is true for an element that has no such parameter. Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits; exponent form such as 1e-05 when the exponent is below -4 or at least ten).",
   "test": "extra::FamCensusFiveFilterDoesNotEndWith"
  },
  {
@@ -328,7 +328,7 @@
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
   "split_id": "D8-REVIT-SPLITB-5113",
-  "statement": "Dino 8 evaluates the filter rule 'Has Value' on one parameter of one element: the rule is true when the element has the parameter at all, whatever it holds: a number (zero too) or a text (the empty text too). Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
+  "statement": "Dino 8 evaluates the filter rule 'Has Value' on one parameter of one element: the rule is true when the element has the parameter at all, whatever it holds: a number (zero too) or a text (the empty text too).",
   "test": "extra::FamCensusFiveFilterHasValue"
  },
  {
@@ -348,7 +348,7 @@
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
   "split_id": "D8-REVIT-SPLITB-5114",
-  "statement": "Dino 8 evaluates the filter rule 'Has No Value' on one parameter of one element: the rule is true when the element does not have the parameter, and false when it has it as a number (zero too) or a text (the empty text too). Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
+  "statement": "Dino 8 evaluates the filter rule 'Has No Value' on one parameter of one element: the rule is true when the element does not have the parameter, and false when it has it as a number (zero too) or a text (the empty text too).",
   "test": "extra::FamCensusFiveFilterHasNoValue"
  },
  {

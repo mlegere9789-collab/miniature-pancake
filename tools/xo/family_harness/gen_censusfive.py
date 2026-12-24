@@ -125,10 +125,17 @@ ORDER_STR = [
     ("c2", "capital letters sort before small letters", S("Z"), S("a")), ("c2", "small letter above capital", S("a"), S("Z")),
     ("c2", "digits compare as text", S("10"), S("9")), ("c2", "digit text above", S("9"), S("10")),
 ]
+# ten-significant-digit text forms: a ten-digit integer, a long fraction cut at the tenth digit, and an exponent form
+TEN_DIGIT_ORDER = [
+    ("c3", "ten-digit integer number against its own text", N(1234567890), S("1234567890")),
+    ("c3", "long fraction number against its ten-digit text", N(0.12345678912), S("0.1234567891")),
+    ("c3", "long fraction number against its eleven-digit text", N(0.12345678912), S("0.12345678912")),
+    ("c3", "small number against its exponent text", N(1e-5), S("1e-05")),
+]
 ORDER_MIX = [
     ("c3", "number 9 against text 10 compares as text", N(9), S("10")), ("c3", "number 10 against text 9 compares as text", N(10), S("9")),
     ("c3", "number 12.5 against equal text", N(12.5), S("12.5")), ("c3", "text 10 against number 9 compares as text", S("10"), N(9)),
-]
+] + TEN_DIGIT_ORDER
 ABSENT = [("c4", "parameter absent, number operand", None, N(1)), ("c4", "parameter absent, text operand", None, S("a")), ("c4", "parameter absent, empty operand", None, S(""))]
 
 EQ_POOL = [
@@ -140,6 +147,12 @@ EQ_POOL = [
     ("c3", "number 12 against text 12", N(12), S("12")), ("c3", "number 12.5 against text 12.50", N(12.5), S("12.50")),
     ("c3", "text 12 against number 12", S("12"), N(12)), ("c3", "text 007 against number 7", S("007"), N(7)),
     ("c3", "negative zero as text is 0", N(-0.0), S("0")),
+    ("c3", "ten-digit integer number against its own text", N(1234567890), S("1234567890")),
+    ("c3", "ten-digit integer number against its nine-digit exponent text", N(1234567890), S("1.23456789e+09")),
+    ("c3", "long fraction number against its ten-digit text", N(0.12345678912), S("0.1234567891")),
+    ("c3", "long fraction number against its eleven-digit text", N(0.12345678912), S("0.12345678912")),
+    ("c3", "small number against its exponent text", N(1e-5), S("1e-05")),
+    ("c3", "small number against its plain text", N(1e-5), S("0.00001")),
 ] + ABSENT
 
 CONTAINS_POOL = [
@@ -150,6 +163,12 @@ CONTAINS_POOL = [
     ("c2", "number text contains digits", N(12345), S("234")), ("c2", "number text lacks digits", N(12345), S("24")),
     ("c2", "number as needle", S("a12b"), N(12)), ("c2", "ten-digit rendering of a large number", N(1e10), S("000")),
     ("c2", "ten-digit rendering switches to an exponent", N(10000000001.0), S("e+10")),
+    ("c2", "ten-digit integer keeps all ten digits", N(1234567890), S("567890")),
+    ("c2", "ten-digit integer has no exponent", N(1234567890), S("e+09")),
+    ("c2", "long fraction keeps ten digits", N(0.12345678912), S("345678")),
+    ("c2", "long fraction drops the eleventh digit", N(0.12345678912), S("5678912")),
+    ("c2", "small number has an exponent form", N(1e-5), S("e-05")),
+    ("c2", "small number has no plain form", N(1e-5), S("0.00001")),
 ] + [("c3",) + t[1:] for t in ABSENT]
 
 BEGINS_POOL = [
@@ -158,6 +177,12 @@ BEGINS_POOL = [
     ("c1", "prefix longer than text", S("ab"), S("abc")), ("c1", "prefix equals text", S("abc"), S("abc")),
     ("c1", "suffix is not a prefix", S("abc"), S("bc")), ("c1", "last letter is not a prefix", S("abc"), S("c")),
     ("c2", "number text starts with digits", N(12345), S("123")), ("c2", "number text does not start with inner digits", N(12345), S("234")),
+    ("c2", "ten-digit integer starts with its first digits", N(1234567890), S("1234567")),
+    ("c2", "ten-digit integer is not written with a point", N(1234567890), S("1.2")),
+    ("c2", "long fraction starts with ten digits", N(0.12345678912), S("0.1234567891")),
+    ("c2", "long fraction is cut before the eleventh digit", N(0.12345678912), S("0.12345678912")),
+    ("c2", "small number starts with its mantissa", N(1e-5), S("1e-")),
+    ("c2", "small number does not start with a plain zero point", N(1e-5), S("0.0")),
 ] + [("c3",) + t[1:] for t in ABSENT]
 
 ENDS_POOL = [
@@ -166,6 +191,12 @@ ENDS_POOL = [
     ("c1", "suffix longer than text", S("ab"), S("xab")), ("c1", "suffix equals text", S("abc"), S("abc")),
     ("c1", "prefix is not a suffix", S("abc"), S("ab")), ("c1", "tail", S("abc"), S("bc")),
     ("c2", "number text ends with digits", N(12345), S("45")), ("c2", "number text does not end with inner digits", N(12345), S("34")),
+    ("c2", "ten-digit integer ends with its last digits", N(1234567890), S("7890")),
+    ("c2", "ten-digit integer does not end with an exponent", N(1234567890), S("e+09")),
+    ("c2", "long fraction ends at the tenth digit", N(0.12345678912), S("67891")),
+    ("c2", "long fraction does not end with the eleventh digit", N(0.12345678912), S("78912")),
+    ("c2", "small number ends with its exponent", N(1e-5), S("e-05")),
+    ("c2", "small number does not end with a plain form", N(1e-5), S("00001")),
 ] + [("c3",) + t[1:] for t in ABSENT]
 
 HAS_POOL = [
@@ -519,8 +550,12 @@ def build():
         for g in groups:
             tests.append("  // clause: %s %s\n  fam_censusfive::CheckFilterGroup(\"%s\", cases, \"%s\");\n" % (rid, g, rid, g))
         tests.append("}\n")
-        stmt = ("Dino 8 evaluates the filter rule '%s' on one parameter of one element: the rule %s. Texts are compared case-sensitively, and a number "
-                "takes part in a text comparison as its text form (shortest form with up to ten significant digits)." % (name, sem))
+        if op in ("hasvalue", "hasnovalue"):
+            stmt = "Dino 8 evaluates the filter rule '%s' on one parameter of one element: the rule %s." % (name, sem)
+        else:
+            stmt = ("Dino 8 evaluates the filter rule '%s' on one parameter of one element: the rule %s. Texts are compared case-sensitively, and a number "
+                    "takes part in a text comparison as its text form (shortest form with up to ten significant digits; exponent form such as 1e-05 when the "
+                    "exponent is below -4 or at least ten)." % (name, sem))
         rows.append({"id": rid, "test": "extra::" + test, "statement": stmt, "clauses": cl,
                      "corpus": "dino8-kernel/tests/extra/data/fam_censusfive_data.h %s (%d cases from the generator's own Python oracle)" % (var, len(pool)),
                      "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
