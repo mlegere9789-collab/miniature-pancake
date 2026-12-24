@@ -280,6 +280,44 @@ inline const std::vector<CarbonStageCase>& CarbonStageCases() {
   };
   return v;
 }
+struct LookupCase { int mask; std::string region; bool found; double a1a3; };
+inline const std::vector<LookupCase>& LookupCases() {
+  static const std::vector<LookupCase> v = {
+    {0, "EU", false, 0.0},
+    {0, "US", false, 0.0},
+    {1, "EU", true, 300.0},
+    {1, "US", true, 300.0},
+    {2, "EU", true, 250.0},
+    {2, "US", false, 0.0},
+    {3, "EU", true, 250.0},
+    {3, "US", true, 300.0},
+    {4, "EU", true, 280.0},
+    {4, "US", true, 280.0},
+    {5, "EU", true, 280.0},
+    {5, "US", true, 280.0},
+    {6, "EU", true, 280.0},
+    {6, "US", true, 280.0},
+    {7, "EU", true, 280.0},
+    {7, "US", true, 280.0},
+    {8, "EU", true, 240.0},
+    {8, "US", false, 0.0},
+    {9, "EU", true, 240.0},
+    {9, "US", true, 300.0},
+    {10, "EU", true, 240.0},
+    {10, "US", false, 0.0},
+    {11, "EU", true, 240.0},
+    {11, "US", true, 300.0},
+    {12, "EU", true, 240.0},
+    {12, "US", true, 280.0},
+    {13, "EU", true, 240.0},
+    {13, "US", true, 280.0},
+    {14, "EU", true, 240.0},
+    {14, "US", true, 280.0},
+    {15, "EU", true, 240.0},
+    {15, "US", true, 280.0},
+  };
+  return v;
+}
 struct MemberCase { double intensity, length, angle; int direction, basis; bool ok; double total, axial, normal; };
 inline const std::vector<MemberCase>& MemberCases() {
   static const std::vector<MemberCase> v = {

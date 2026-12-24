@@ -266,6 +266,25 @@ D8_EXTRA_TEST(Sq29BimNextCarbonPerStage) {
     // clause: D8-FORMA-SPLIT-0017 c4
     Ok(r.missing.size() == 1 && r.missing[0] == "mycelium", row, k, "a material without a factor adds nothing and is reported once");
   }
+  // clause: D8-FORMA-SPLIT-0017 c5
+  const std::vector<fambn::LookupCase>& lk = fambn::LookupCases();
+  const bool user_of[4] = {false, false, true, true};
+  const char* region_of[4] = {"global", "EU", "global", "EU"};
+  const double value_of[4] = {300.0, 250.0, 280.0, 240.0};
+  for (std::size_t k = 0; k < lk.size(); ++k) {
+    fo::FactorDb d2;
+    for (int bit = 0; bit < 4; ++bit) {
+      if (!((lk[k].mask >> bit) & 1)) continue;
+      fo::EmissionFactor e;
+      e.material = "concrete";
+      e.region = region_of[bit];
+      e.user = user_of[bit];
+      e.perUnit["A1A3"] = value_of[bit];
+      d2.Add(e);
+    }
+    const fo::CarbonBreakdown r = fo::EmbodiedCarbon(d2, lk[k].region, {{"x", "s", "concrete", 1.0}});
+    Ok(lk[k].found ? (r.missing.empty() && Near(r.total, lk[k].a1a3, 1e-12)) : (r.missing.size() == 1 && r.total == 0.0), row, k, "factor lookup: user entry of the region, user entry for all regions, built-in of the region, built-in for all regions, in that order");
+  }
 }
 
 // ---- D8-REVIT-SPLIT-0061 ---------------------------------------------------------------------------------------------------

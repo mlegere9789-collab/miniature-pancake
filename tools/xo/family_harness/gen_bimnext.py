@@ -500,6 +500,28 @@ w("  };")
 w("  return v;")
 w("}")
 
+
+# factor lookup order: entries (region, user, A1A3 value); the rank is user+region, user+global, built-in+region, built-in+global
+ENT = [("global", False, 300.0), ("EU", False, 250.0), ("global", True, 280.0), ("EU", True, 240.0)]
+w("struct LookupCase { int mask; std::string region; bool found; double a1a3; };")
+w("inline const std::vector<LookupCase>& LookupCases() {")
+w("  static const std::vector<LookupCase> v = {")
+for mask in range(16):
+    for region in ("EU", "US"):
+        best = None
+        for bit, (rg, user, val) in enumerate(ENT):
+            if not (mask >> bit) & 1:
+                continue
+            if rg != region and rg != "global":
+                continue
+            rank = (0 if user else 2) + (0 if rg == region else 1)
+            if best is None or rank < best[0]:
+                best = (rank, val)
+        w("    {%d, %s, %s, %s}," % (mask, q(region), "true" if best else "false", f(best[1] if best else 0.0)))
+w("  };")
+w("  return v;")
+w("}")
+
 # ---------------------------------------------------------------------------------------------------------------------------------
 # member line load
 def member(intensity, length, ang, direction, basis):
