@@ -12,9 +12,9 @@ namespace dino8::kernel::animops29 {
 
 namespace {
 
-constexpr double kPi = 3.14159265358979323846;
-constexpr int kBisectSteps = 64;
-constexpr int kMaxSampleSpan = 4096;
+double Pi() { return 3.14159265358979323846; }
+int BisectSteps() { return 64; }
+int MaxSampleSpan() { return 4096; }
 
 void Refuse(const char* what) { throw std::invalid_argument(std::string("animation operation: ") + what); }
 
@@ -101,7 +101,7 @@ double BezierSegment(const Key& a, const Key& b, double frame) {
   const double x2 = b.x - d3;
   double lo = 0.0;
   double hi = 1.0;
-  for (int i = 0; i < kBisectSteps; ++i) {
+  for (int i = 0; i < BisectSteps(); ++i) {
     const double mid = 0.5 * (lo + hi);
     if (BezierPoint(a.x, x1, x2, b.x, mid) < frame) lo = mid;
     else hi = mid;
@@ -144,9 +144,9 @@ double Ease(int interp, int easing, double t) {
   if (interp < 3 || interp > 9 || easing < 0 || easing > 2) Refuse("easing mode out of range");
   if (!std::isfinite(t) || t < 0.0 || t > 1.0) Refuse("easing parameter outside 0 to 1");
   if (interp == 3) {
-    if (easing == 0) return 1.0 - std::cos(t * kPi / 2.0);
-    if (easing == 1) return std::sin(t * kPi / 2.0);
-    return -(std::cos(kPi * t) - 1.0) / 2.0;
+    if (easing == 0) return 1.0 - std::cos(t * Pi() / 2.0);
+    if (easing == 1) return std::sin(t * Pi() / 2.0);
+    return -(std::cos(Pi() * t) - 1.0) / 2.0;
   }
   if (interp == 8) {
     if (easing == 0) return t == 0.0 ? 0.0 : std::pow(2.0, 10.0 * t - 10.0);
@@ -316,7 +316,7 @@ Curve GaussianSmooth(const Curve& c, double sigma, int radius) {
 }
 
 std::vector<double> KeysToSamples(const Curve& c, int first_frame, int last_frame) {
-  if (last_frame < first_frame || last_frame - first_frame > kMaxSampleSpan) Refuse("sample range is empty or too long");
+  if (last_frame < first_frame || last_frame - first_frame > MaxSampleSpan()) Refuse("sample range is empty or too long");
   std::vector<double> out;
   for (int f = first_frame; f <= last_frame; ++f) out.push_back(EvaluateCurve(c, static_cast<double>(f)));
   return out;
@@ -546,8 +546,8 @@ Curve PasteKeys(const Curve& c, const std::vector<Key>& buffer, double frame, in
 Curve EulerDiscontinuityFilter(const Curve& c) {
   std::vector<Key> keys = c.keys;
   for (std::size_t i = 1; i < keys.size(); ++i) {
-    const double turns = std::floor((keys[i].y - keys.at(i - 1).y) / (2.0 * kPi) + 0.5);
-    Shift(keys[i], 0.0, -turns * 2.0 * kPi);
+    const double turns = std::floor((keys[i].y - keys.at(i - 1).y) / (2.0 * Pi()) + 0.5);
+    Shift(keys[i], 0.0, -turns * 2.0 * Pi());
   }
   return Replace(c, keys);
 }
