@@ -28,6 +28,20 @@ OTHER = {"Length": "Area", "Layout": "Area", "Area": "Volume", "Volume": "Length
 ENTRY = re.compile(r'^(\s*\{"[^"]+", Quantity::)(\w+)(, )([^,]+)(, ")((?:[^"\\]|\\.)*)(", )(true|false)(, )(true|false)(\},.*)$')
 
 
+def label(rec):
+    """the reason a survivor is not a gap of a claim, derived from the formatter in bim8_units.h (FormatValue); '' when there is none"""
+    q, what = rec["quantity"], rec["what"]
+    if q == "Slope" and what in ("symbol changed", "space flag flipped", "prefix flag flipped"):
+        return "equivalent: FormatValue returns for the ratio and rise12 units (1:N and N:12) before it reads the symbol, prefix or spaced fields of the entry"
+    if q == "Currency" and what == "space flag flipped":
+        return "equivalent: FormatValue returns on the prefix flag before it reads spaced, and every currency entry is a prefix entry"
+    if q == "Layout" and what in ("symbol changed", "space flag flipped", "prefix flag flipped"):
+        return "outside the claim: the display of the sheet-length quantity is not claimed (a Length format with a sheet-length unit is refused; the rows claim only the reading of lmm, lcm and lin as mm, cm and in, whose factors are killed)"
+    if q == "Number":
+        return "outside the claim: the plain-number quantity belongs to none of the six unit rows"
+    return ""
+
+
 def run(cmd, **kw):
     return subprocess.run(cmd, capture_output=True, text=True, **kw)
 
@@ -84,6 +98,8 @@ def main():
         else:
             r = run([exe], env=dict(os.environ, DINO8_TEST_FILTER="extra::FamFormulaFunctionsUnits"))
             rec["status"] = "killed" if r.returncode != 0 else "survived"
+        if rec["status"] == "survived":
+            rec["label"] = label(rec)
         results.setdefault(q, []).append(rec)
         print("%-9s %4d %-22s %s" % (q, i + 1, what, rec["status"]), flush=True)
     by_row = {}

@@ -1,5 +1,5 @@
 {
- "note": "Survivors of the mutgate2 runs at the branch tip (seed 7). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an undefined-behaviour mutant (a read past the end of a vector, a null dereference, a function ending without a return) that was killed in a sanitizer run (AddressSanitizer or UndefinedBehaviourSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 13). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an undefined-behaviour mutant (a read past the end of a vector, a null dereference, a function ending without a return) that was killed in a sanitizer run (AddressSanitizer or UndefinedBehaviourSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
  "gate_groups": {
   "lexparse": {
    "tried": 319,
@@ -7,7 +7,7 @@
    "survived": 36,
    "compile_failed": 7,
    "kill_rate": 0.8846,
-   "seed": "7"
+   "seed": "13"
   },
   "eval": {
    "tried": 151,
@@ -15,7 +15,7 @@
    "survived": 3,
    "compile_failed": 0,
    "kill_rate": 0.9801,
-   "seed": "7"
+   "seed": "13"
   },
   "calls": {
    "tried": 326,
@@ -23,7 +23,7 @@
    "survived": 12,
    "compile_failed": 3,
    "kill_rate": 0.9628,
-   "seed": "7"
+   "seed": "13"
   },
   "units": {
    "tried": 190,
@@ -31,7 +31,7 @@
    "survived": 5,
    "compile_failed": 16,
    "kill_rate": 0.9713,
-   "seed": "7"
+   "seed": "13"
   }
  },
  "sanitizer_runs": [
