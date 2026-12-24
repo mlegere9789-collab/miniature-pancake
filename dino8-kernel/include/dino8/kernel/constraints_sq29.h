@@ -12,10 +12,13 @@
 //  * Influence w in [0, 1] blends the unconstrained pose and the fully constrained one: locations and scales linearly, rotations by the shortest-arc
 //    interpolation of the relative rotation. A disabled constraint returns the unconstrained pose. Influence outside [0, 1] or not finite, a pose
 //    with a non-finite number, and every option outside its documented range throw std::invalid_argument (also when the constraint is disabled).
+//    A blend with 0 < influence < 1 between two orientations more than 3.0 radians apart is refused (the shortest arc is not stable enough there);
+//    influence 0 and influence 1 never are.
 //  * A signed axis is 0..5 for +X, +Y, +Z, -X, -Y, -Z.
 //  * Degenerate geometry (the target at the owner's location, a track direction parallel to the lock axis) leaves the owner unchanged.
 //  * Shear is outside the model: a matrix with non-orthogonal columns is refused.
 
+#include <array>
 #include <vector>
 
 namespace dino8::kernel::cons29 {
@@ -31,7 +34,7 @@ struct Pose {
 };
 
 struct Rot3 {
-  double m[9] = {1, 0, 0, 0, 1, 0, 0, 0, 1};
+  std::array<double, 9> m{{1, 0, 0, 0, 1, 0, 0, 0, 1}};
 };
 
 struct Solved {
@@ -42,7 +45,7 @@ struct Solved {
 
 // 4 x 4 row-major affine matrix (last row 0 0 0 1) acting on column points.
 struct Mat4 {
-  double m[16] = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1};
+  std::array<double, 16> m{{1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1}};
 };
 
 struct Gate {
@@ -51,27 +54,23 @@ struct Gate {
 };
 
 Rot3 EulerToMatrix(const Vec3& euler);
-// The pose as it stands without any constraint: its own location and scale and the matrix of its angles.
-Solved Unconstrained(const Pose& pose);
-// T * R * S of a pose.
-Mat4 PoseToMatrix(const Pose& pose);
 
 struct CopyLocationOptions {
-  bool use[3] = {true, true, true};
-  bool invert[3] = {false, false, false};
+  std::array<bool, 3> use{{true, true, true}};
+  std::array<bool, 3> invert{{false, false, false}};
   bool offset = false;  // add the owner's own location to the copied one
 };
 Solved CopyLocation(const Pose& owner, const Pose& target, const CopyLocationOptions& o, const Gate& g);
 
 struct CopyRotationOptions {
-  bool use[3] = {true, true, true};
-  bool invert[3] = {false, false, false};
+  std::array<bool, 3> use{{true, true, true}};
+  std::array<bool, 3> invert{{false, false, false}};
   int mode = 0;  // 0 replace the owner's angle, 1 add the target's angle to the owner's
 };
 Solved CopyRotation(const Pose& owner, const Pose& target, const CopyRotationOptions& o, const Gate& g);
 
 struct CopyScaleOptions {
-  bool use[3] = {true, true, true};
+  std::array<bool, 3> use{{true, true, true}};
   double power = 1.0;     // the copied scale is the target's scale raised to this power (used target scales must be positive)
   bool multiply = false;  // multiply the owner's own scale by the copied one
 };
@@ -80,8 +79,8 @@ Solved CopyScale(const Pose& owner, const Pose& target, const CopyScaleOptions& 
 Solved CopyTransforms(const Pose& owner, const Pose& target, const Gate& g);
 
 struct Limits {
-  bool use_min[3] = {false, false, false};
-  bool use_max[3] = {false, false, false};
+  std::array<bool, 3> use_min{{false, false, false}};
+  std::array<bool, 3> use_max{{false, false, false}};
   Vec3 lo;
   Vec3 hi;
 };
@@ -129,19 +128,20 @@ Solved MaintainVolume(const Pose& owner, const MaintainVolumeOptions& o, const G
 
 // The inverse an owner stores when "set inverse" is used: the inverse of the target's world matrix at that moment. Throws for a singular matrix.
 Mat4 SetInverse(const Mat4& target_world);
-// Child Of: the owner's world matrix becomes target_world * stored_inverse * owner_world, then is split into location, rotation and scale.
-// Throws when that product has sheared columns or a non-positive determinant.
+// Child Of: the owner's world matrix becomes target_world * stored_inverse * owner_world, then is split into location (last column), scale (column
+// lengths) and rotation (normalised columns). Throws when that product has a column no longer than 1e-12, columns whose normalised dot product exceeds
+// 1e-12 (shear), or a non-positive determinant.
 Solved ChildOf(const Pose& owner, const Mat4& target_world, const Mat4& stored_inverse, const Gate& g);
 
 struct TransformationOptions {
   int source = 0;  // channel of the target read: 0 location, 1 angles, 2 scale
   int dest = 0;    // channel of the owner written
-  bool map[3] = {true, true, true};   // destination axes that are written
-  int from_axis[3] = {0, 1, 2};       // for each destination axis the source axis read
-  double from_lo[3] = {0, 0, 0};
-  double from_hi[3] = {1, 1, 1};
-  double to_lo[3] = {0, 0, 0};
-  double to_hi[3] = {1, 1, 1};
+  std::array<bool, 3> map{{true, true, true}};  // destination axes that are written
+  std::array<int, 3> from_axis{{0, 1, 2}};      // for each destination axis the source axis read
+  std::array<double, 3> from_lo{{0, 0, 0}};
+  std::array<double, 3> from_hi{{1, 1, 1}};
+  std::array<double, 3> to_lo{{0, 0, 0}};
+  std::array<double, 3> to_hi{{1, 1, 1}};
   int mode = 0;  // 0 replace, 1 add to the owner's value
 };
 Solved Transformation(const Pose& owner, const Pose& target, const TransformationOptions& o, const Gate& g);

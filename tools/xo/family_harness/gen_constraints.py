@@ -44,25 +44,64 @@ def rodrigues(k, ang):
     return [[c * (1 if i == j else 0) + s * [[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]][i][j] + (1 - c) * k[i] * k[j] for j in range(3)] for i in range(3)]
 def flat(a): return [a[i][j] for i in range(3) for j in range(3)]
 
-def rot_blend(ra, rb, t):
-    if t == 1.0: return rb  # the fully constrained rotation itself
-    if t == 0.0: return ra
+def quat_of(r):  # unit quaternion (w, x, y, z) of a rotation matrix, branch on the largest of trace and diagonal
+    t = r[0][0] + r[1][1] + r[2][2]
+    if t > 0:
+        s = math.sqrt(t + 1.0) * 2
+        return (0.25 * s, (r[2][1] - r[1][2]) / s, (r[0][2] - r[2][0]) / s, (r[1][0] - r[0][1]) / s)
+    i = max(range(3), key=lambda k: r[k][k])
+    j, k = (i + 1) % 3, (i + 2) % 3
+    s = math.sqrt(1.0 + r[i][i] - r[j][j] - r[k][k]) * 2
+    q = [0.0] * 4
+    q[1 + i] = 0.25 * s
+    q[1 + j] = (r[j][i] + r[i][j]) / s
+    q[1 + k] = (r[k][i] + r[i][k]) / s
+    q[0] = (r[k][j] - r[j][k]) / s
+    return tuple(q)
+
+def mat_of_quat(q):
+    w, x, y, z = q
+    n = math.sqrt(w * w + x * x + y * y + z * z)
+    w, x, y, z = w / n, x / n, y / n, z / n
+    return [[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+            [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+            [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]]
+
+def rel_angle(ra, rb):
     rr = mm(tr(ra), rb)
     c = (rr[0][0] + rr[1][1] + rr[2][2] - 1.0) / 2.0
     v = ((rr[2][1] - rr[1][2]) / 2.0, (rr[0][2] - rr[2][0]) / 2.0, (rr[1][0] - rr[0][1]) / 2.0)
-    s = norm(v)
-    if s < 1e-15:
-        assert c > 0
-        return ra
-    th = math.atan2(s, c)
-    assert th < 3.0, "relative rotation too close to a half turn for an unambiguous oracle"
-    return mm(ra, rodrigues(mul(v, 1.0 / s), t * th))
+    return math.atan2(norm(v), c)
+
+def rot_blend(ra, rb, t):
+    """shortest-arc spherical interpolation of two orientations (quaternion slerp); the model refuses 0 < t < 1 beyond 3.0 rad"""
+    if t == 1.0: return rb  # the fully constrained rotation itself
+    if t == 0.0: return ra
+    assert rel_angle(ra, rb) <= 3.0, "blend beyond the model's limit: write it as a refusal case"
+    qa, qb = quat_of(ra), quat_of(rb)
+    d = sum(x * y for x, y in zip(qa, qb))
+    if d < 0:
+        qb = tuple(-x for x in qb)
+        d = -d
+    d = min(d, 1.0)
+    om = math.acos(d)
+    if math.sin(om) < 1e-15: return ra
+    k1, k2 = math.sin((1 - t) * om) / math.sin(om), math.sin(t * om) / math.sin(om)
+    return mat_of_quat(tuple(k1 * x + k2 * y for x, y in zip(qa, qb)))
 
 # a pose is (loc, euler, scale); a solved pose is (loc, R (3x3), scale)
 def solved(p): return (p[0], euler_mat(p[1]), p[2])
 def blend(own, full, w):
     return (add(own[0], mul(sub(full[0], own[0]), w)), rot_blend(own[1], full[1], w), add(own[2], mul(sub(full[2], own[2]), w)))
-def P(loc=(0, 0, 0), euler=(0, 0, 0), scale=(1, 1, 1)): return (tuple(loc), tuple(euler), tuple(scale))
+def P(loc=(0, 0, 0), euler=(0, 0, 0), scale=(1, 1, 1)): return (tuple(float(x) for x in loc), tuple(float(x) for x in euler), tuple(float(x) for x in scale))
+def axdir(owner, sa):  # world direction of a signed local axis of the owner
+    k, sg = axis_of(sa)
+    return mul(col(euler_mat(owner[1]), k), sg)
+def perp_of(v):  # a unit vector perpendicular to v
+    w = cross(v, (0.0, 0.0, 1.0))
+    if norm(w) < 0.5: w = cross(v, (0.0, 1.0, 0.0))
+    return unit(w)
+assert math.sqrt(1e-12 * 1e-12 + 0.0 + 0.0) == 1e-12, "the 1e-12 boundary cases need an exactly representable length" 
 
 # ---------------------------------------------------------------- oracles of the constraints (fully constrained result, influence 1)
 def axis_of(sa): return sa % 3, (1.0 if sa < 3 else -1.0)
@@ -314,9 +353,9 @@ def case_of(c, group, w, enabled, label=None, throws=False):
     return Case(label or c["label"], group, KIND[c["kind"]], pose9(c["owner"]), pose9(c["target"]), w, 1 if enabled else 0, c["prm"],
                 [x for q in c["poly"] for x in q], c["tmat"] or [], c["inv"] or [], 1 if throws else 0, c["tol"], exp)
 
-def row_cases(fulls, partial_extra=(), partial_idx=(0, -1), throw_extra=(), off_idx=(0, -1)):
+def row_cases(fulls, partial_extra=(), partial_idx=(0, -1), throw_extra=(), off_idx=(0, -1), full_extra=(), off_extra=()):
     """fulls: list of make() dicts.  Groups: 1 influence 1; 2 partial influence; 3 disabled / influence 0; 4 refusals."""
-    out = [case_of(c, 1, 1.0, True) for c in fulls]
+    out = [case_of(c, 1, 1.0, True) for c in list(fulls) + list(full_extra)]
     ws = [0.3, 0.8]
     for n, i in enumerate(partial_idx):
         out.append(case_of(fulls[i], 2, ws[n % 2], True, "%s, influence %g" % (fulls[i]["label"], ws[n % 2])))
@@ -324,6 +363,8 @@ def row_cases(fulls, partial_extra=(), partial_idx=(0, -1), throw_extra=(), off_
         out.append(case_of(c, 2, w, True, "%s, influence %g" % (c["label"], w)))
     out.append(case_of(fulls[off_idx[0]], 3, 1.0, False, fulls[off_idx[0]]["label"] + ", disabled"))
     out.append(case_of(fulls[off_idx[1]], 3, 0.0, True, fulls[off_idx[1]]["label"] + ", influence 0"))
+    for c in off_extra:
+        out.append(case_of(c, 3, 0.0, True, c["label"] + ", influence 0"))
     base = fulls[0]
     out.append(case_of(base, 4, -1e-9, True, "influence just below 0", True))
     out.append(case_of(base, 4, 1.0 + 1e-9, True, "influence just above 1", True))
@@ -348,8 +389,9 @@ def row_cases(fulls, partial_extra=(), partial_idx=(0, -1), throw_extra=(), off_
         o = dict(base)
         o["target"] = (base["target"][0], base["target"][1], (1.0, NAN, 1.0))
         out.append(case_of(o, 4, 1.0, True, "target scale not a number", True))
-    for c, label in throw_extra:
-        out.append(case_of(c, 4, 1.0, True, label, True))
+    for item in throw_extra:
+        c, label = item[0], item[1]
+        out.append(case_of(c, 4, item[2] if len(item) > 2 else 1.0, True, label, True))
     return out
 
 # ---------------------------------------------------------------- the rows
@@ -408,10 +450,14 @@ def rows():
     for i, (na, ea) in enumerate(spins):
         nb, eb = spins[(i + 1) % len(spins)]
         pairs.append((ct("owner %s toward target %s (second set)" % (na, nb), P((0, 1, 0), eb, (1, 1, 1)), P((3, 1, -2), ea, (1.4, 1.4, 0.6))), 0.9 - 0.1 * i))
+    BO = P((1, 2, 3), (0, 0, 0), (1.1, 0.9, 1.3))
+    def far(th): return ct("target orientation %g rad from the owner's" % th, BO, P((-2, 0.5, 4), (th, 0, 0), (0.7, 1.6, 2.2)))
     R.append(dict(id="D8-BLENDER-CONSTRNT-0009", name="CopyTransforms", op="CopyTransforms", const="Copy Transforms", cases=row_cases([
         ct("generic poses", O1, T1), ct("second pair of poses", O2, T2), ct("third pair of poses", O2, T3), ct("owner at rest", P(), T1)], partial_idx=(0, 1),
-        off_idx=(0, 2), partial_extra=pairs),
-        what="gives the owner the target's world location, rotation and scale; the blend by influence moves location and scale linearly and rotation along the shortest arc between the two orientations (checked on ten pairs of orientations that include half-turn-sized differences below 170 degrees)",
+        off_idx=(0, 2), partial_extra=pairs + [(far(2.999), 0.5), (far(2.9), 0.25)], full_extra=[far(3.1)], off_extra=[far(3.1)],
+        throw_extra=[(far(3.001), "orientations 3.001 rad apart at influence 0.5 refused", 0.5), (far(3.1), "orientations 3.1 rad apart at influence 0.9 refused", 0.9),
+                     (far(3.1), "orientations 3.1 rad apart at influence 0.1 refused", 0.1)]),
+        what="gives the owner the target's world location, rotation and scale; the blend by influence moves location and scale linearly and rotation along the shortest arc between the two orientations (checked on ten pairs of orientations up to 2.9 rad apart); a blend with influence strictly between 0 and 1 of orientations more than 3.0 rad apart is refused, while influence 0 and influence 1 are never refused",
         rest="the mix modes (before, after, split), the remove-target-shear option, target and owner spaces, bones, and the evaluation order among several constraints"))
     # ---- Limit Location / Rotation / Scale
     def lim(kind, label, umin, umax, lo, hi, owner): return make(kind, label, owner, None, tf(umin) + tf(umax) + list(lo) + list(hi))
@@ -451,7 +497,7 @@ def rows():
         ld("inside mode with distance 0", OL, TL, 0.0, 0), ld("owner exactly on the sphere, inside mode", P((3.0, 4.0, 0.0)), P(), 5.0, 0),
         ld("owner exactly on the sphere, outside mode", P((3.0, 4.0, 0.0)), P(), 5.0, 1), ld("owner exactly on the sphere, surface mode", P((3.0, 4.0, 0.0)), P(), 5.0, 2),
         ld("owner at the target's location, outside mode", P((1, 1, 1)), P((1, 1, 1)), 2.0, 1), ld("owner 2e-12 from the target, outside mode", P((2e-12, 0, 0)), P(), 1.0, 1),
-        ld("owner 5e-13 from the target, outside mode", P((5e-13, 0, 0)), P(), 1.0, 1), ld("owner 2e-12 from the target, surface mode", P((0, 2e-12, 0)), P(), 1.0, 2)],
+        ld("owner 5e-13 from the target, outside mode", P((5e-13, 0, 0)), P(), 1.0, 1), ld("owner 2e-12 from the target, surface mode", P((0, 2e-12, 0)), P(), 1.0, 2), ld("owner 1e-12 from the target, outside mode", P((1e-12, 0, 0)), P(), 1.0, 1)],
         partial_idx=(0, 4), off_idx=(0, 4), throw_extra=[(ld("negative distance", OL, TL, -0.5, 0), "negative distance refused"), (ld("distance not a number", OL, TL, NAN, 0), "distance not a number refused"),
                                                          (ld("mode 3", OL, TL, 2.0, 3), "mode 3 refused"), (ld("mode -1", OL, TL, 2.0, -1), "mode -1 refused")]),
         what="keeps the owner's world location within (inside mode), at least at (outside mode) or exactly at (surface mode) the distance from the target's location by moving it along the line from the target; an owner on the target's location is left alone; rotation and scale are untouched",
@@ -464,8 +510,9 @@ def rows():
            tt("track +Z, up Y", O2, T1, 2, 1), tt("track -X, up Z", O1, T2, 3, 2), tt("track +Y, up X", O2, T3, 1, 0), tt("track +X, up Y", O1, T1, 0, 1),
            tt("track -Z, up X", O2, T2, 5, 0),
            tt("target straight above, track +Y", P((1, 1, 1)), P((1, 1, 4)), 1, 2), tt("target straight below, track -X", P((1, 1, 1)), P((1, 1, -2)), 3, 2),
-           tt("target 2e-12 off the vertical", P((0, 0, 0)), P((2e-12, 0, 1)), 1, 2), tt("target 5e-13 off the vertical", P((0, 0, 0)), P((5e-13, 0, 1)), 1, 2),
-           tt("target at the owner's location", O1, P((1.5, -2.0, 0.75)), 1, 2), tt("target 2e-12 from the owner", P(), P((2e-12, 0, 0)), 0, 2), tt("target 5e-13 from the owner", P(), P((5e-13, 0, 0)), 0, 2)]
+           tt("target 2e-12 off the vertical", P((0, 0, 0)), P((2e-12, 0, 1)), 1, 2), tt("target 1e-12 off the vertical", P((0, 0, 0)), P((1e-12, 0, 1)), 1, 2),
+           tt("target 5e-13 off the vertical", P((0, 0, 0)), P((5e-13, 0, 1)), 1, 2, TIGHT),
+           tt("target at the owner's location", O1, P((1.5, -2.0, 0.75)), 1, 2), tt("target 1e-12 from the owner", P(), P((1e-12, 0, 0)), 0, 2), tt("target 2e-12 from the owner", P(), P((2e-12, 0, 0)), 0, 2), tt("target 5e-13 from the owner", P(), P((5e-13, 0, 0)), 0, 2)]
     R.append(dict(id="D8-BLENDER-CONSTRNT-0027", name="TrackTo", op="TrackTo", const="Track To", cases=row_cases(trk, partial_idx=(0, 6), off_idx=(0, 7),
         throw_extra=[(tt("track 6", OT, TT, 6, 2), "track axis 6 refused"), (tt("track -1", OT, TT, -1, 2), "track axis -1 refused"), (tt("up 3", OT, TT, 1, 3), "up axis 3 refused"),
                      (tt("up -1", OT, TT, 1, -1), "up axis -1 refused"), (tt("track -X with up X", OT, TT, 3, 0), "track and up on the same axis refused"),
@@ -474,11 +521,16 @@ def rows():
         rest="the up-axis flip with target-space and owner-space options, the use-target-Z option, the target space and bone-head/tail options of the reference operator, bones, and the evaluation order among several constraints"))
     # ---- Damped Track
     def dtk(label, owner, target, track, tol=TOL): return make("damped_track", label, owner, target, [float(track)], tol=tol)
+    ODT = P((1.0, 2.0, 3.0), (0.3, 0.2, -0.4), (1.2, 0.9, 1.6))
+    def off_axis(owner, track, eps, dist=1.0):  # a target whose direction is eps away from the owner's signed axis
+        a0 = axdir(owner, track)
+        return P(add(owner[0], add(mul(a0, dist), mul(perp_of(a0), eps * dist))))
     dts = [dtk("track +Y", O1, T1, 1), dtk("track -Y", O2, T2, 4), dtk("track +X", O1, T3, 0), dtk("track -X", O2, T1, 3), dtk("track +Z", O1, T2, 2), dtk("track -Z", O2, T3, 5),
-           dtk("target already on the axis", P((0, 0, 0), (0.3, 0.2, -0.4)), P((0, 0, 0)), 1),
-           dtk("target opposite to the axis", P(), P((0, -5, 0)), 1), dtk("target at the owner's location", O1, P((1.5, -2.0, 0.75)), 4), dtk("target 5e-13 from the owner", P(), P((5e-13, 0, 0)), 1),
-           dtk("target 2e-12 from the owner", P(), P((2e-12, 1e-12, 0)), 0, 1e-13),
-           dtk("axis off the target by 5e-13", P(), P((5e-13, 1, 0)), 1, TIGHT), dtk("axis off the target by 5e-12", P(), P((5e-12, 1, 0)), 1, TIGHT),
+           dtk("target on the axis", ODT, P(add(ODT[0], mul(axdir(ODT, 1), 5.0))), 1), dtk("target on the negative axis, tracking -X", ODT, P(add(ODT[0], mul(axdir(ODT, 3), 4.0))), 3),
+           dtk("target opposite to the axis", ODT, P(sub(ODT[0], mul(axdir(ODT, 1), 5.0))), 1), dtk("target opposite to the axis, tracking -Z", ODT, P(sub(ODT[0], mul(axdir(ODT, 5), 2.0))), 5),
+           dtk("target at the owner's location", O1, P((1.5, -2.0, 0.75)), 4), dtk("target 5e-13 from the owner", P(), P((5e-13, 0, 0)), 1),
+           dtk("target 1e-12 from the owner", P(), P((1e-12, 0, 0)), 1), dtk("target 2e-12 from the owner", P(), P((2e-12, 1e-12, 0)), 0),
+           dtk("axis off the target by 5e-13", ODT, off_axis(ODT, 1, 5e-13), 1, TIGHT), dtk("axis off the target by 5e-12", ODT, off_axis(ODT, 1, 5e-12), 1, TIGHT),
            dtk("quarter turn needed", P((0, 0, 0), (0, 0, 0.5)), P((3, 0, 0)), 1), dtk("obtuse turn needed", P((0, 0, 0), (0.2, 0.1, 0.3)), P((0, -2, 1)), 1)]
     R.append(dict(id="D8-BLENDER-CONSTRNT-0010", name="DampedTrack", op="DampedTrack", const="Damped Track", cases=row_cases(dts, partial_idx=(0, 5), off_idx=(0, 2),
         throw_extra=[(dtk("track 6", O1, T1, 6), "track axis 6 refused"), (dtk("track -1", O1, T1, -1), "track axis -1 refused")]),
@@ -487,13 +539,16 @@ def rows():
     # ---- Locked Track
     def lt(label, owner, target, track, lock, tol=TOL): return make("locked_track", label, owner, target, [float(track), float(lock)], tol=tol)
     OLK = P((1.0, 2.0, 0.5), (0.3, -0.2, 0.8), (1.3, 0.9, 1.6))
+    OS0 = P((0.0, 0.0, 0.0), (0.0, 0.0, 0.0), (1.2, 0.9, 1.6))
     lts = [lt("lock Z, track +Y", OLK, T1, 1, 2), lt("lock Z, track -X", O1, T2, 3, 2), lt("lock Y, track +Z", O2, T3, 2, 1), lt("lock X, track -Y", OLK, T2, 4, 0),
            lt("lock Y, track -X", O1, T1, 3, 1), lt("lock X, track +Z", O2, T1, 2, 0), lt("lock Z, track +X", O2, T2, 0, 2), lt("lock X, track +Y", O1, T3, 1, 0),
            lt("lock Y, track -Z", O2, T3, 5, 1),
-           lt("target along the lock axis", P((0, 0, 0)), P((0, 0, 4)), 1, 2), lt("target against the lock axis", P((0, 0, 0)), P((0, 0, -4)), 1, 2),
-           lt("target at the owner's location", OLK, P((1.0, 2.0, 0.5)), 1, 2), lt("target 5e-13 from the owner", P(), P((5e-13, 0, 0)), 1, 2),
-           lt("target 2e-12 from the owner", P(), P((0, 2e-12, 0)), 1, 2),
-           lt("target 2e-12 off the lock axis", P(), P((2e-12, 0, 1)), 1, 2), lt("target 5e-13 off the lock axis", P(), P((5e-13, 0, 1)), 1, 2)]
+           lt("target along the lock axis", OLK, P(add(OLK[0], mul(axdir(OLK, 2), 4.0))), 1, 2), lt("target against the lock axis", OLK, P(sub(OLK[0], mul(axdir(OLK, 2), 4.0))), 1, 2),
+           lt("target along the X lock axis", OLK, P(add(OLK[0], mul(axdir(OLK, 0), 3.0))), 1, 0),
+           lt("target at the owner's location", OLK, P((1.0, 2.0, 0.5)), 1, 2), lt("target 5e-13 from the owner", OS0, P((5e-13, 0, 0)), 1, 2),
+           lt("target 1e-12 from the owner", OS0, P((0, 1e-12, 0)), 0, 2), lt("target 2e-12 from the owner", OS0, P((0, 2e-12, 0)), 1, 2),
+           lt("target 2e-12 off the lock axis", OS0, P((2e-12, 0, 1)), 1, 2), lt("target 1e-12 off the lock axis", OS0, P((1e-12, 0, 1)), 1, 2),
+           lt("target 5e-13 off the lock axis", OS0, P((5e-13, 0, 1)), 1, 2)]
     R.append(dict(id="D8-BLENDER-CONSTRNT-0020", name="LockedTrack", op="LockedTrack", const="Locked Track", cases=row_cases(lts, partial_idx=(0, 4), off_idx=(0, 3),
         throw_extra=[(lt("track and lock on one axis", OLK, T1, 3, 0), "track and lock axis on one line refused"), (lt("track 6", OLK, T1, 6, 2), "track axis 6 refused"),
                      (lt("lock 3", OLK, T1, 1, 3), "lock axis 3 refused"), (lt("lock -1", OLK, T1, 1, -1), "lock axis -1 refused")]),
@@ -521,7 +576,7 @@ def rows():
            st("compressed, X and Z grow", O2, T2, 20.0, 1), st("stretched, X shrinks", OS, P((-3, 5, 2)), 4.0, 2), st("compressed, Z grows", O1, T3, 30.0, 3),
            st("stretched, Z shrinks", O2, T1, 3.0, 3), st("stretched, X shrinks again", O1, T2, 1.5, 2),
            st("target straight above", P((0, 0, 0), (0, 0, 0), (1, 1, 1)), P((0, 0, 3)), 1.5, 1),
-           st("target at the owner's location", OS, P((1, 1, 0)), 1.0, 1), st("target 5e-13 from the owner", P(), P((0, 5e-13, 0)), 1.0, 1), st("target 2e-12 from the owner", P(), P((0, 2e-12, 0)), 1e-12, 0)]
+           st("target at the owner's location", OS, P((1, 1, 0)), 1.0, 1), st("target 5e-13 from the owner", P(), P((0, 5e-13, 0)), 1.0, 1), st("target 2e-12 from the owner", P(), P((0, 2e-12, 0)), 1e-12, 0), st("target 1e-12 from the owner", P(), P((0, 1e-12, 0)), 1.0, 0)]
     R.append(dict(id="D8-BLENDER-CONSTRNT-0026", name="StretchTo", op="StretchTo", const="Stretch To", cases=row_cases(sts, partial_idx=(0, 3), off_idx=(2, 4),
         throw_extra=[(st("rest length 0", OS, P((4, 5, 2)), 0.0, 0), "rest length 0 refused"), (st("rest length negative", OS, P((4, 5, 2)), -1.0, 0), "negative rest length refused"),
                      (st("rest length not a number", OS, P((4, 5, 2)), NAN, 0), "rest length not a number refused"), (st("volume mode 4", OS, P((4, 5, 2)), 2.0, 4), "volume mode 4 refused"),
@@ -559,11 +614,12 @@ def rows():
             co("stored inverse is the identity", OCH, P1), co("parent with uniform scale 2, inverse stored earlier", OCH, P2, P0),
             co("uniform-scale parent, identity inverse", O2, P2), co("parent scaled along the axes, owner not turned", OAL, P3),
             co("parent scaled along the axes, inverse of the same matrix", OAL, P3, P3), co("pure translation parent", O1, pm((3, 4, 5), (0, 0, 0), (1, 1, 1)), pm((1, 0, 0), (0, 0, 0), (1, 1, 1))),
-            co("shear 5e-13 between the first two columns is within the limit", P(), shear(0, 1, 5e-13))]
+            co("shear 1e-12 between the first two columns is within the limit", P(), shear(0, 1, 1e-12))]
     thr = [(co("columns 0 and 1 sheared", P(), shear(0, 1, 2e-12)), "sheared result refused (columns 0 and 1)"), (co("columns 0 and 2 sheared", P(), shear(0, 2, 2e-12)), "sheared result refused (columns 0 and 2)"),
            (co("columns 1 and 2 sheared", P(), shear(1, 2, 2e-12)), "sheared result refused (columns 1 and 2)"),
            (co("owner turned under a parent scaled along one axis", P((0, 0, 0), (0, 0, 0.7)), pm((0, 0, 0), (0, 0, 0), (3.0, 1.0, 1.0))), "turned owner under a one-axis scaled parent refused"),
            (co("parent mirrored along x", P(), pm((0, 0, 0), (0, 0, 0), (-1.0, 1.0, 1.0))), "mirrored result refused"),
+           (co("parent column exactly 1e-12 long", P(), pm((0, 0, 0), (0, 0, 0), (1e-12, 1.0, 1.0))), "a column of length 1e-12 refused"),
            (co("parent collapsed on y", P(), pm((0, 0, 0), (0, 0, 0), (1.0, 0.0, 1.0))), "collapsed axis refused"),
            (co("parent matrix not finite", P(), [NAN] + ID4[1:]), "matrix with a non-finite number refused"),
            (dict(co("stored inverse not finite", P(), ID4), inv=ID4[:15] + [INF]), "stored inverse with a non-finite number refused")]
@@ -572,7 +628,7 @@ def rows():
     for label, m in [("rigid matrix", P0), ("matrix with uniform scale", P2), ("matrix scaled along the axes", P3), ("translation only", pm((3, 4, 5), (0, 0, 0), (1, 1, 1))), ("matrix with a shear term", shear(0, 1, 0.5))]:
         inv = mat4_flat(mat4_inv(mat4_unflat(m)))
         chof.append(Case("set inverse of a " + label, 5, KIND["set_inverse"], [0.0] * 9, [0.0] * 9, 1.0, 1, [], [], m, [], 0, TOL, inv))
-    for label, m in [("matrix with a collapsed axis", pm((0, 0, 0), (0, 0, 0), (1.0, 0.0, 1.0))), ("matrix with a non-finite number", [NAN] + ID4[1:])]:
+    for label, m in [("matrix with determinant exactly 1e-12", pm((0, 0, 0), (0, 0, 0), (1e-12, 1.0, 1.0))), ("matrix with a collapsed axis", pm((0, 0, 0), (0, 0, 0), (1.0, 0.0, 1.0))), ("matrix with a non-finite number", [NAN] + ID4[1:])]:
         chof.append(Case("set inverse of a " + label + " refused", 5, KIND["set_inverse"], [0.0] * 9, [0.0] * 9, 1.0, 1, [], [], m, [], 1, TOL, [0.0] * 16))
     R.append(dict(id="D8-BLENDER-CONSTRNT-0004", name="ChildOf", op="ChildOf", const="Child Of", cases=chof,
         what="makes the owner's world matrix target_world * stored_inverse * owner_world, then reads location, rotation and scale off it (a result with sheared columns, a collapsed axis or a negative determinant is refused); the stored inverse set by the set-inverse operation is the matrix inverse of the target's world matrix at that moment, so that the owner does not move until the target does (a singular or non-finite matrix is refused)",
@@ -597,6 +653,8 @@ def rows():
            (tr_("source range reversed on an unmapped axis", OX, TX, 0, 0, 0, (True, True, False), (0, 1, 2), (0, 0, 5), (1, 1, 1), (0, 0, 0), (1, 1, 1)), "reversed source range refused on the last axis, mapped or not"),
            (tr_("source axis 3", OX, TX, 0, 0, 0, B3, (0, 3, 2), (0, 0, 0), (1, 1, 1), (0, 0, 0), (1, 1, 1)), "source axis 3 refused"),
            (tr_("source axis -1", OX, TX, 0, 0, 0, B3, (-1, 1, 2), (0, 0, 0), (1, 1, 1), (0, 0, 0), (1, 1, 1)), "source axis -1 refused"),
+           (tr_("source channel -1", OX, TX, -1, 0, 0, B3, (0, 1, 2), (0, 0, 0), (1, 1, 1), (0, 0, 0), (1, 1, 1)), "source channel -1 refused"),
+           (tr_("destination channel 3", OX, TX, 0, 3, 0, B3, (0, 1, 2), (0, 0, 0), (1, 1, 1), (0, 0, 0), (1, 1, 1)), "destination channel 3 refused"),
            (tr_("source channel 3", OX, TX, 3, 0, 0, B3, (0, 1, 2), (0, 0, 0), (1, 1, 1), (0, 0, 0), (1, 1, 1)), "source channel 3 refused"),
            (tr_("destination channel -1", OX, TX, 0, -1, 0, B3, (0, 1, 2), (0, 0, 0), (1, 1, 1), (0, 0, 0), (1, 1, 1)), "destination channel -1 refused"),
            (tr_("mode 2", OX, TX, 0, 0, 2, B3, (0, 1, 2), (0, 0, 0), (1, 1, 1), (0, 0, 0), (1, 1, 1)), "mode 2 refused"),
@@ -609,6 +667,8 @@ def rows():
     def cp(label, owner, poly, axis, cyc, tol=TOL): return make("clamp_to", label, owner, None, [float(axis), 1.0 if cyc else 0.0], poly=poly, tol=tol)
     PL = [(0.0, 0.0, 0.0), (4.0, 3.0, 0.0), (4.0, 3.0, 5.0), (8.0, 0.0, 2.0)]
     OC = P((2.0, 7.0, -1.0), (0.2, 0.4, -0.3), (1.3, 0.7, 1.1))
+    PL2 = [(1.0, 0.0, 0.0), (3.0, 2.0, 0.0), (3.0, 2.0, 4.0), (9.0, -1.0, 1.0)]
+    SH = [(0.0, 0.0, 0.0), (0.5, 0.0, 0.0), (0.5, 0.5, 0.0), (1.0, 0.5, 0.0)]
     cps = [cp("inside the range along x", OC, PL, 0, False), cp("below the range along x", P((-3.0, 1.0, 1.0)), PL, 0, False), cp("beyond the range along x", P((11.0, 1.0, 1.0)), PL, 0, False),
            cp("inside the range along y", P((1.0, 1.0, 1.0)), PL, 1, False), cp("inside the range along z", P((1.0, 1.0, 3.5)), PL, 2, False),
            cp("cyclic, one and a quarter turns", P((10.0, 0.0, 0.0)), PL, 0, True), cp("cyclic, a quarter turn below", P((-2.0, 0.0, 0.0)), PL, 0, True), cp("cyclic, exactly one turn", P((8.0, 0.0, 0.0)), PL, 0, True),
@@ -616,7 +676,11 @@ def rows():
            cp("a third of the way along the x range", P((8.0 / 3.0, 0, 0)), PL, 0, False),
            cp("polyline with a repeated point", P((2.5, 0, 0)), [(0, 0, 0), (2, 0, 0), (2, 0, 0), (5, 0, 0)], 0, False),
            cp("zero extent along the chosen axis", P((5.0, 1.0, 1.0)), [(1, 0, 0), (1, 3, 0), (1, 3, 4)], 0, False),
-           cp("all points the same", P((5.0, 1.0, 1.0)), [(1, 2, 3), (1, 2, 3)], 0, False), cp("two points", P((1.0, 1.0, 1.0)), [(0, 0, 0), (3, 4, 0)], 0, False)]
+           cp("all points the same", P((5.0, 1.0, 1.0)), [(1, 2, 3), (1, 2, 3)], 0, False), cp("two points", P((1.0, 1.0, 1.0)), [(0, 0, 0), (3, 4, 0)], 0, False),
+           cp("polyline not starting at zero", P((4.0, 0, 0)), PL2, 0, False), cp("below a range that does not start at zero", P((-4.0, 0, 0)), PL2, 0, False),
+           cp("beyond a range that does not start at zero", P((15.0, 0, 0)), PL2, 0, False), cp("cyclic, range that does not start at zero", P((10.0, 0, 0)), PL2, 0, True),
+           cp("short segments, inside", P((0.7, 0, 0)), SH, 0, False), cp("short segments, beyond the end", P((5.0, 0, 0)), SH, 0, False),
+           cp("short segments, cyclic", P((2.3, 0, 0)), SH, 0, True), cp("short segments, along y", P((0, 0.2, 0)), SH, 1, False)]
     R.append(dict(id="D8-BLENDER-CONSTRNT-0005", name="ClampTo", op="ClampTo", const="Clamp To", cases=row_cases(cps, partial_idx=(0, 3), off_idx=(0, 4),
         throw_extra=[(cp("one point", OC, [(0, 0, 0)], 0, False), "polyline of one point refused"), (cp("polyline not finite", OC, [(0, 0, 0), (1, NAN, 0)], 0, False), "non-finite polyline refused"),
                      (cp("axis 3", OC, PL, 3, False), "axis 3 refused"), (cp("axis -1", OC, PL, -1, False), "axis -1 refused")]),
