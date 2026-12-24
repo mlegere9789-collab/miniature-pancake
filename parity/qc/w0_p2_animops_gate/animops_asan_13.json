@@ -1,0 +1,34 @@
+[
+ {
+  "file": "dino8-kernel/src/animops_sq29.cpp",
+  "line": 129,
+  "original": "  std::stable_sort(keys.begin(), keys.end(), [](const Key& a, const Key& b) { return a.x < b.x; });",
+  "mutated": "  std::stable_sort(keys.begin(), keys.end(), [](const Key& a, const Key& b) { return a.x <= b.x; });",
+  "status": "survived (clean under address and undefined-behaviour sanitizers)",
+  "detail": ""
+ },
+ {
+  "file": "dino8-kernel/src/animops_sq29.cpp",
+  "line": 104,
+  "original": "  for (int i = 0; i < kBisectSteps; ++i) {",
+  "mutated": "  for (int i = 0; i <= kBisectSteps; ++i) {",
+  "status": "survived (clean under address and undefined-behaviour sanitizers)",
+  "detail": ""
+ },
+ {
+  "file": "dino8-kernel/src/animops_sq29.cpp",
+  "line": 393,
+  "original": "    if (k.selected && (!any || k.x < first)) first = k.x;",
+  "mutated": "    if (k.selected && (!any || k.x <= first)) first = k.x;",
+  "status": "survived (clean under address and undefined-behaviour sanitizers)",
+  "detail": ""
+ },
+ {
+  "file": "dino8-kernel/src/animops_sq29.cpp",
+  "line": 720,
+  "original": "  while (digits > 0 && name.at(digits - 1) >= '0' && name.at(digits - 1) <= '9') --digits;",
+  "mutated": "  while (digits > 1 && name.at(digits - 1) >= '0' && name.at(digits - 1) <= '9') --digits;",
+  "status": "survived (clean under address and undefined-behaviour sanitizers)",
+  "detail": ""
+ }
+]
