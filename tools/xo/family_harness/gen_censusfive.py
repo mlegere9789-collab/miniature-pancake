@@ -707,6 +707,11 @@ def build():
 
 def main():
     data, tests, rows = build()
+    counter = {"AUTOCAD": 5100, "REVIT": 5100}
+    for r in rows:
+        prog = r["id"].split("-")[1]
+        counter[prog] += 1
+        r["split_id"] = "D8-%s-SPLITB-%d" % (prog, counter[prog])
     rows_json = json.dumps(rows, indent=1, ensure_ascii=False, sort_keys=True) + "\n"
     outs = [(OUT_DATA, data), (OUT_TESTS, tests), (OUT_ROWS, rows_json)]
     if "--check" in sys.argv:

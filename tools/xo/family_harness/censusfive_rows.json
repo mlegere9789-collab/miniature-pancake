@@ -23,6 +23,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the 'Does Not Begin With' and 'Does Not End With' operators were added to the kernel for this row.",
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
+  "split_id": "D8-REVIT-SPLITB-5101",
   "statement": "Dino 8 evaluates the filter rule 'Equals' on one parameter of one element: the rule is true when the parameter equals the operand: two numbers are equal only when they are exactly the same double (no tolerance), anything else is compared as text. Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
   "test": "extra::FamCensusFiveFilterEquals"
  },
@@ -50,6 +51,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the 'Does Not Begin With' and 'Does Not End With' operators were added to the kernel for this row.",
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
+  "split_id": "D8-REVIT-SPLITB-5102",
   "statement": "Dino 8 evaluates the filter rule 'Does Not Equal' on one parameter of one element: the rule is the exact negation of 'equals', and is true for an element that has no such parameter. Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
   "test": "extra::FamCensusFiveFilterDoesNotEqual"
  },
@@ -77,6 +79,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the 'Does Not Begin With' and 'Does Not End With' operators were added to the kernel for this row.",
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
+  "split_id": "D8-REVIT-SPLITB-5103",
   "statement": "Dino 8 evaluates the filter rule 'Is Greater Than' on one parameter of one element: the rule is true when the parameter is strictly above the operand: two numbers compare as numbers, anything else compares as text byte by byte. Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
   "test": "extra::FamCensusFiveFilterGreater"
  },
@@ -104,6 +107,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the 'Does Not Begin With' and 'Does Not End With' operators were added to the kernel for this row.",
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
+  "split_id": "D8-REVIT-SPLITB-5104",
   "statement": "Dino 8 evaluates the filter rule 'Is Greater Than or Equal To' on one parameter of one element: the rule is true when the parameter is at or above the operand: two numbers compare as numbers, anything else compares as text byte by byte. Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
   "test": "extra::FamCensusFiveFilterGreaterOrEqual"
  },
@@ -131,6 +135,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the 'Does Not Begin With' and 'Does Not End With' operators were added to the kernel for this row.",
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
+  "split_id": "D8-REVIT-SPLITB-5105",
   "statement": "Dino 8 evaluates the filter rule 'Is Less Than' on one parameter of one element: the rule is true when the parameter is strictly below the operand: two numbers compare as numbers, anything else compares as text byte by byte. Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
   "test": "extra::FamCensusFiveFilterLess"
  },
@@ -158,6 +163,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the 'Does Not Begin With' and 'Does Not End With' operators were added to the kernel for this row.",
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
+  "split_id": "D8-REVIT-SPLITB-5106",
   "statement": "Dino 8 evaluates the filter rule 'Is Less Than or Equal To' on one parameter of one element: the rule is true when the parameter is at or below the operand: two numbers compare as numbers, anything else compares as text byte by byte. Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
   "test": "extra::FamCensusFiveFilterLessOrEqual"
  },
@@ -181,6 +187,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the 'Does Not Begin With' and 'Does Not End With' operators were added to the kernel for this row.",
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
+  "split_id": "D8-REVIT-SPLITB-5107",
   "statement": "Dino 8 evaluates the filter rule 'Contains' on one parameter of one element: the rule is true when the text form of the parameter holds the operand as one run of bytes (case-sensitive; an empty operand is always held, an operand longer than the text never). Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
   "test": "extra::FamCensusFiveFilterContains"
  },
@@ -204,6 +211,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the 'Does Not Begin With' and 'Does Not End With' operators were added to the kernel for this row.",
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
+  "split_id": "D8-REVIT-SPLITB-5108",
   "statement": "Dino 8 evaluates the filter rule 'Does Not Contain' on one parameter of one element: the rule is the exact negation of 'contains', and is true for an element that has no such parameter. Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
   "test": "extra::FamCensusFiveFilterDoesNotContain"
  },
@@ -227,6 +235,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the 'Does Not Begin With' and 'Does Not End With' operators were added to the kernel for this row.",
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
+  "split_id": "D8-REVIT-SPLITB-5109",
   "statement": "Dino 8 evaluates the filter rule 'Begins With' on one parameter of one element: the rule is true when the text form of the parameter starts with the operand (case-sensitive; an empty operand always matches, an operand longer than the text never). Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
   "test": "extra::FamCensusFiveFilterBeginsWith"
  },
@@ -250,6 +259,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the 'Does Not Begin With' and 'Does Not End With' operators were added to the kernel for this row.",
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
+  "split_id": "D8-REVIT-SPLITB-5110",
   "statement": "Dino 8 evaluates the filter rule 'Does Not Begin With' on one parameter of one element: the rule is the exact negation of 'begins with', and is true for an element that has no such parameter. Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
   "test": "extra::FamCensusFiveFilterDoesNotBeginWith"
  },
@@ -273,6 +283,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the 'Does Not Begin With' and 'Does Not End With' operators were added to the kernel for this row.",
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
+  "split_id": "D8-REVIT-SPLITB-5111",
   "statement": "Dino 8 evaluates the filter rule 'Ends With' on one parameter of one element: the rule is true when the text form of the parameter ends with the operand (case-sensitive; an empty operand always matches, an operand longer than the text never). Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
   "test": "extra::FamCensusFiveFilterEndsWith"
  },
@@ -296,6 +307,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the 'Does Not Begin With' and 'Does Not End With' operators were added to the kernel for this row.",
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
+  "split_id": "D8-REVIT-SPLITB-5112",
   "statement": "Dino 8 evaluates the filter rule 'Does Not End With' on one parameter of one element: the rule is the exact negation of 'ends with', and is true for an element that has no such parameter. Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
   "test": "extra::FamCensusFiveFilterDoesNotEndWith"
  },
@@ -315,6 +327,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the 'Does Not Begin With' and 'Does Not End With' operators were added to the kernel for this row.",
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
+  "split_id": "D8-REVIT-SPLITB-5113",
   "statement": "Dino 8 evaluates the filter rule 'Has Value' on one parameter of one element: the rule is true when the element has the parameter at all, whatever it holds: a number (zero too) or a text (the empty text too). Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
   "test": "extra::FamCensusFiveFilterHasValue"
  },
@@ -334,6 +347,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed from a census recall to the operator of bimdoc::Test; table-driven, expected values from an independent Python oracle; the 'Does Not Begin With' and 'Does Not End With' operators were added to the kernel for this row.",
   "remainder_kind": "filter",
   "rest": "the reference application's matching rules for the same filter (case-insensitive matching of text, matching of numbers with units and tolerance, the data type of the parameter deciding which rules are offered), the filter dialog, and the effect of the rule on which elements a view shows",
+  "split_id": "D8-REVIT-SPLITB-5114",
   "statement": "Dino 8 evaluates the filter rule 'Has No Value' on one parameter of one element: the rule is true when the element does not have the parameter, and false when it has it as a number (zero too) or a text (the empty text too). Texts are compared case-sensitively, and a number takes part in a text comparison as its text form (shortest form with up to ten significant digits).",
   "test": "extra::FamCensusFiveFilterHasNoValue"
  },
@@ -357,6 +371,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed to bimdoc::StatusInPhase; table-driven with an independent Python oracle over all 4 x 5 x 4 combinations plus unknown phase names.",
   "remainder_kind": "phase",
   "rest": "the reference application's own phase model: phase names and the way the sequence is edited, a phase-created or phase-demolished value that a user changes, demolition of an element in a phase that is not the view phase, and the status shown in the interface",
+  "split_id": "D8-REVIT-SPLITB-5115",
   "statement": "Dino 8 gives every building element a status in a view phase, from the order of the project's phases and the element's phase of creation and optional phase of demolition: New when created in the view phase, Existing when created before it and still standing, Demolished when demolished in the view phase (created earlier), Temporary when created and demolished in the same view phase; an element created after the view phase, demolished before it, or naming a phase that is not in the order has no status there.",
   "test": "extra::FamCensusFivePhaseStatus"
  },
@@ -380,6 +395,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed to bimdoc::PhasePreset and FilterByPhase; the preset content is Dino 8's own definition stated in the row, expected kept lists from an independent Python oracle.",
   "remainder_kind": "phase",
   "rest": "equality of this preset's content with the reference application's preset of the same name (the table here is Dino 8's own definition), user-defined phase filters, and the display overrides each status gets in a view",
+  "split_id": "D8-REVIT-SPLITB-5116",
   "statement": "Dino 8 offers the phase filter 'Show All' for a view or schedule phase: from the elements that have a status in the phase (New, Existing, Demolished, Temporary) it keeps exactly those whose status is New or Existing or Demolished or Temporary, in the order of the input, and tags each kept element with its status; elements with no status in the phase, and with unknown phase names, are dropped.",
   "test": "extra::FamCensusFivePhaseFilterShowAll"
  },
@@ -403,6 +419,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed to bimdoc::PhasePreset and FilterByPhase; the preset content is Dino 8's own definition stated in the row, expected kept lists from an independent Python oracle.",
   "remainder_kind": "phase",
   "rest": "equality of this preset's content with the reference application's preset of the same name (the table here is Dino 8's own definition), user-defined phase filters, and the display overrides each status gets in a view",
+  "split_id": "D8-REVIT-SPLITB-5117",
   "statement": "Dino 8 offers the phase filter 'Show Previous + Demo' for a view or schedule phase: from the elements that have a status in the phase (New, Existing, Demolished, Temporary) it keeps exactly those whose status is Existing or Demolished, in the order of the input, and tags each kept element with its status; elements with no status in the phase, and with unknown phase names, are dropped.",
   "test": "extra::FamCensusFivePhaseFilterPreviousAndDemo"
  },
@@ -426,6 +443,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed to bimdoc::PhasePreset and FilterByPhase; the preset content is Dino 8's own definition stated in the row, expected kept lists from an independent Python oracle.",
   "remainder_kind": "phase",
   "rest": "equality of this preset's content with the reference application's preset of the same name (the table here is Dino 8's own definition), user-defined phase filters, and the display overrides each status gets in a view",
+  "split_id": "D8-REVIT-SPLITB-5118",
   "statement": "Dino 8 offers the phase filter 'Show Previous + New' for a view or schedule phase: from the elements that have a status in the phase (New, Existing, Demolished, Temporary) it keeps exactly those whose status is New or Existing, in the order of the input, and tags each kept element with its status; elements with no status in the phase, and with unknown phase names, are dropped.",
   "test": "extra::FamCensusFivePhaseFilterPreviousAndNew"
  },
@@ -449,6 +467,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed to bimdoc::PhasePreset and FilterByPhase; the preset content is Dino 8's own definition stated in the row, expected kept lists from an independent Python oracle.",
   "remainder_kind": "phase",
   "rest": "equality of this preset's content with the reference application's preset of the same name (the table here is Dino 8's own definition), user-defined phase filters, and the display overrides each status gets in a view",
+  "split_id": "D8-REVIT-SPLITB-5119",
   "statement": "Dino 8 offers the phase filter 'Show Complete' for a view or schedule phase: from the elements that have a status in the phase (New, Existing, Demolished, Temporary) it keeps exactly those whose status is New or Existing or Temporary, in the order of the input, and tags each kept element with its status; elements with no status in the phase, and with unknown phase names, are dropped.",
   "test": "extra::FamCensusFivePhaseFilterComplete"
  },
@@ -472,6 +491,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed to bimdoc::PhasePreset and FilterByPhase; the preset content is Dino 8's own definition stated in the row, expected kept lists from an independent Python oracle.",
   "remainder_kind": "phase",
   "rest": "equality of this preset's content with the reference application's preset of the same name (the table here is Dino 8's own definition), user-defined phase filters, and the display overrides each status gets in a view",
+  "split_id": "D8-REVIT-SPLITB-5120",
   "statement": "Dino 8 offers the phase filter 'Show New' for a view or schedule phase: from the elements that have a status in the phase (New, Existing, Demolished, Temporary) it keeps exactly those whose status is New, in the order of the input, and tags each kept element with its status; elements with no status in the phase, and with unknown phase names, are dropped.",
   "test": "extra::FamCensusFivePhaseFilterNew"
  },
@@ -495,6 +515,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed to decimal dimension text of bim8::DimTextStyle; expected texts from an independent Python oracle (closed-form rounding to a multiple and fixed-decimal text).",
   "remainder_kind": "dim",
   "rest": "alternate units in feet-and-inches, scientific or fractional formats, the alternate unit schedule and the metric/imperial defaults of the switch, tolerance values in alternate units, and the dialog",
+  "split_id": "D8-AUTOCAD-SPLITB-5101",
   "statement": "Dino 8 shows alternate units on a decimal dimension when the alternate switch is on: the dimension text is then the primary text, one space, and the alternate text, which is the measurement times the alternate factor in the alternate decimals; with the switch off only the primary text is shown and the alternate text is empty.",
   "test": "extra::FamCensusFiveDimAlt"
  },
@@ -518,6 +539,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed to decimal dimension text of bim8::DimTextStyle; expected texts from an independent Python oracle (closed-form rounding to a multiple and fixed-decimal text).",
   "remainder_kind": "dim",
   "rest": "alternate units in feet-and-inches or fractional formats, tolerance decimals (a separate variable), default values for new styles, and the setting through the dimension style manager",
+  "split_id": "D8-AUTOCAD-SPLITB-5102",
   "statement": "Dino 8 writes the alternate value of a decimal dimension with a chosen number of decimals from 0 to 8 and refuses a dimension style whose alternate decimals lie outside that range (the old style stays).",
   "test": "extra::FamCensusFiveDimAltDecimals"
  },
@@ -545,6 +567,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed to decimal dimension text of bim8::DimTextStyle; expected texts from an independent Python oracle (closed-form rounding to a multiple and fixed-decimal text).",
   "remainder_kind": "dim",
   "rest": "rounding in feet-and-inches or fractional alternate formats, alternate tolerance rounding, the default of a new style and the interaction with the primary rounding of angular dimensions",
+  "split_id": "D8-AUTOCAD-SPLITB-5103",
   "statement": "Dino 8 rounds the alternate value of a decimal dimension to the nearest multiple of an alternate rounding increment (the half rounds away from zero, 0 means no rounding) before writing its decimals, and refuses a dimension style whose alternate increment is negative or not a finite number.",
   "test": "extra::FamCensusFiveDimAltRounding"
  },
@@ -580,6 +603,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed to decimal dimension text of bim8::DimTextStyle; expected texts from an independent Python oracle (closed-form rounding to a multiple and fixed-decimal text).",
   "remainder_kind": "dim",
   "rest": "zero suppression of feet and inches in alternate text, the separate suppression of alternate tolerance values, and the default value of a new style",
+  "split_id": "D8-AUTOCAD-SPLITB-5104",
   "statement": "Dino 8 applies a zero-suppression value to the alternate text of a decimal dimension: bit 4 leaves out the zero before the decimal point, bit 8 leaves out the trailing zeros after the last non-zero decimal (and a bare decimal point), the low bits for feet and inches do nothing to decimal text; a style whose value is outside 0 to 15 is refused.",
   "test": "extra::FamCensusFiveDimAltZeroSuppression"
  },
@@ -607,6 +631,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed to decimal dimension text of bim8::DimTextStyle; expected texts from an independent Python oracle (closed-form rounding to a multiple and fixed-decimal text).",
   "remainder_kind": "dim",
   "rest": "the single combined text variable of the reference application (prefix and suffix in one string), stacked or multiline text codes in the affixes, and the alternate affixes of tolerance values",
+  "split_id": "D8-AUTOCAD-SPLITB-5105",
   "statement": "Dino 8 writes an alternate prefix before and an alternate suffix after the alternate value of a decimal dimension; they do not appear in the primary text, and are not used when the alternate units are off.",
   "test": "extra::FamCensusFiveDimAltAffixes"
  },
@@ -630,6 +655,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed to decimal dimension text of bim8::DimTextStyle; expected texts from an independent Python oracle (closed-form rounding to a multiple and fixed-decimal text).",
   "remainder_kind": "dim",
   "rest": "the combined prefix-and-suffix text field of the reference application, multiline text codes and the special symbols a prefix may carry, and prefix text of angular dimensions",
+  "split_id": "D8-AUTOCAD-SPLITB-5106",
   "statement": "Dino 8 writes a dimension style's prefix before the primary value of a decimal dimension (before the sign of a negative value); the prefix does not appear in the alternate text.",
   "test": "extra::FamCensusFiveDimPrefix"
  },
@@ -653,6 +679,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed to decimal dimension text of bim8::DimTextStyle; expected texts from an independent Python oracle (closed-form rounding to a multiple and fixed-decimal text).",
   "remainder_kind": "dim",
   "rest": "the combined prefix-and-suffix text field of the reference application, multiline text codes in the suffix, and the suffix of angular, radial and tolerance texts",
+  "split_id": "D8-AUTOCAD-SPLITB-5107",
   "statement": "Dino 8 writes a dimension style's suffix after the primary value of a decimal dimension; the suffix does not appear in the alternate text.",
   "test": "extra::FamCensusFiveDimSuffix"
  },
@@ -680,6 +707,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed to decimal dimension text of bim8::DimTextStyle; expected texts from an independent Python oracle (closed-form rounding to a multiple and fixed-decimal text).",
   "remainder_kind": "dim",
   "rest": "stacked placement of fractions, placement when the user types the dimension text by hand, and the drawn position of the second line relative to the dimension line",
+  "split_id": "D8-AUTOCAD-SPLITB-5108",
   "statement": "Dino 8 places the alternate text of a decimal dimension after the primary text (one space) or below it (a new line) as the style says, and shows nothing extra when the alternate units are off.",
   "test": "extra::FamCensusFiveDimAltPlacement"
  },
@@ -711,6 +739,7 @@
   "notes": "P2 census5 2026-12-24: statement narrowed to decimal dimension text of bim8::DimTextStyle; expected texts from an independent Python oracle (closed-form rounding to a multiple and fixed-decimal text).",
   "remainder_kind": "dim",
   "rest": "alternate units in feet-and-inches, scientific or fractional formats, the zero suppression of feet and inches, the interface dialog, and the reference application's unit format override",
+  "split_id": "D8-REVIT-SPLITB-5121",
   "statement": "Dino 8 can show a second set of units on a decimal dimension: the raw measurement times an alternate factor, formatted with its own decimals, rounding and zero suppression, independently of the primary text (which has its own factor, rounding, decimals and zero suppression), and it refuses a dimension style with any numeric field outside its range.",
   "test": "extra::FamCensusFiveDimAlternateUnits"
  }
