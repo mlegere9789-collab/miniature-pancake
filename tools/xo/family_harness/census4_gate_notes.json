@@ -18,16 +18,16 @@
    {
     "file": "render_census4.h",
     "line": 26,
-    "mutant": "< -> <= in ScaledSize(int, double)",
+    "mutant": "1.0 -> 2.0 in ScaledSize(int, double)",
     "label": "equivalent",
-    "proof": "scaled is a whole number from floor; at scaled == 1 the plain branch casts 1 and the mutant returns the constant 1"
+    "proof": "scaled is a whole number from floor, so scaled < 2.0 means scaled is 1 (or less, handled by the first test), and the cast of 1 is 1, the same as the constant returned"
    },
    {
     "file": "render_census4.h",
     "line": 26,
-    "mutant": "1.0 -> 2.0 in ScaledSize(int, double)",
+    "mutant": "< -> <= in ScaledSize(int, double)",
     "label": "equivalent",
-    "proof": "scaled is a whole number from floor, so scaled < 2.0 means scaled is 1 (or less, handled by the first test), and the cast of 1 is 1, the same as the constant returned"
+    "proof": "scaled is a whole number from floor; at scaled == 1 the plain branch casts 1 and the mutant returns the constant 1"
    },
    {
     "file": "render_census4.h",
@@ -110,7 +110,7 @@
   "valid": 261,
   "killed": 246,
   "rate": 0.9425,
-  "seed": "31"
+  "seed": "43"
  },
  "g2col": {
   "survivors": [
@@ -152,16 +152,16 @@
    {
     "file": "render_math.h",
     "line": 94,
-    "mutant": "-= -> += in Rgb const&, double, double, double, double)",
+    "mutant": "delete statement in Rgb const&, double, double, double, double)",
     "label": "equivalent",
-    "proof": "the wrapped hue only enters hsv-to-rgb, which takes its own fractional part, and adding or subtracting a whole number does not change that"
+    "proof": "hsv-to-rgb takes the fractional part of the hue itself (h = hsv.r - floor(hsv.r)), so wrapping it first changes nothing"
    },
    {
     "file": "render_math.h",
     "line": 94,
-    "mutant": "delete statement in Rgb const&, double, double, double, double)",
+    "mutant": "-= -> += in Rgb const&, double, double, double, double)",
     "label": "equivalent",
-    "proof": "hsv-to-rgb takes the fractional part of the hue itself (h = hsv.r - floor(hsv.r)), so wrapping it first changes nothing"
+    "proof": "the wrapped hue only enters hsv-to-rgb, which takes its own fractional part, and adding or subtracting a whole number does not change that"
    },
    {
     "file": "render_math.h",
@@ -174,7 +174,7 @@
   "valid": 200,
   "killed": 192,
   "rate": 0.96,
-  "seed": "31"
+  "seed": "43"
  },
  "g3math": {
   "survivors": [
@@ -215,13 +215,6 @@
    },
    {
     "file": "render_math.h",
-    "line": 172,
-    "mutant": "> -> >= in MathOp, double, double, double)",
-    "label": "equivalent",
-    "proof": "for a base of 0 the mutant computes log(a) / log(0) = x / -inf = -0.0, which equals the 0.0 the plain code returns under ==; only the sign of the zero differs"
-   },
-   {
-    "file": "render_math.h",
     "line": 173,
     "mutant": ">= -> > in MathOp, double, double, double)",
     "label": "equivalent",
@@ -250,9 +243,9 @@
    }
   ],
   "valid": 146,
-  "killed": 136,
-  "rate": 0.9315,
-  "seed": "31"
+  "killed": 137,
+  "rate": 0.9384,
+  "seed": "43"
  },
  "g4ramp": {
   "survivors": [
@@ -299,9 +292,9 @@
     "proof": "r is assigned in every case of the switch over all seven gradient types, so the initial value is never read"
    }
   ],
-  "valid": 76,
-  "killed": 70,
-  "rate": 0.9211,
-  "seed": "31"
+  "valid": 81,
+  "killed": 75,
+  "rate": 0.9259,
+  "seed": "43"
  }
 }

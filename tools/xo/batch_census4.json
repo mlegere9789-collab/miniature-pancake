@@ -35,10 +35,10 @@
  ],
  "legacy": false,
  "claim_map": {
-  "g1own": "render_census4.h ScaledSize, ValidAspect, PixelAspectRatio, DisplayAspect, ValidFrameRange, FrameCount, FrameList, ValidFrameRate, FrameSeconds, FrameAtSeconds, DisplayGamma, MapValue, ValidMist, MistValue, ShutterInterval, ShutterSamples, ClampSample, ClampedLight (lines 20-151)",
+  "g1own": "render_census4.h ScaledSize, ValidAspect, PixelAspectRatio, DisplayAspect, ValidFrameRange, FrameCount, FrameList, ValidFrameRate, FrameSeconds, FrameAtSeconds, DisplayGamma, MapValue, ValidMist, MistValue, ShutterInterval, ShutterSamples, ClampSample, ClampedLight and the constants kMaxAxisPixels, kMaxPercent, kMaxFrame, kFrameSnap (lines 19-151; the constants are also covered by own mutants, see own_mutants.json)",
   "g2col": "render_math.h Clamp, Lerp, Exposure, RgbToBw, InvertColor, Gamma, RgbToHsv, HsvToRgb, HueSaturationValue, MixChannel (without the darken and lighten lines 107 and 109 and the unreachable fall-through 118) and MixColors (lines 22-24, 34-37, 40, 43-45, 48-51, 61-99, 103-106, 108, 110-117, 120-124)",
   "g3math": "render_math.h Clamp, MapRange and MathNode (lines 22, 128-208)",
-  "g4ramp": "render_math.h Clamp, Lerp, ColorRamp and GradientTexture (lines 22-24, 327-360)"
+  "g4ramp": "render_math.h Clamp, Lerp, Dot, Length, ColorRamp and GradientTexture (lines 22-24, 214-215, 327-360)"
  },
  "rows": [
   {
@@ -63,8 +63,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census4_gate/g1own.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 4,
+   "own_killed": 4
   },
   {
    "id": "D8-BLENDER-CENSUS-0829",
@@ -88,8 +88,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census4_gate/g1own.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 4,
+   "own_killed": 4
   },
   {
    "id": "D8-BLENDER-CENSUS-0830",
@@ -113,8 +113,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census4_gate/g1own.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 4,
+   "own_killed": 4
   },
   {
    "id": "D8-BLENDER-CENSUS-0831",
@@ -138,8 +138,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census4_gate/g1own.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 2,
+   "own_killed": 2
   },
   {
    "id": "D8-BLENDER-CENSUS-0832",
@@ -163,8 +163,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census4_gate/g1own.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 2,
+   "own_killed": 2
   },
   {
    "id": "D8-BLENDER-CENSUS-0835",
@@ -188,8 +188,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census4_gate/g1own.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 2,
+   "own_killed": 2
   },
   {
    "id": "D8-BLENDER-CENSUS-0836",
@@ -213,8 +213,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census4_gate/g1own.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 2,
+   "own_killed": 2
   },
   {
    "id": "D8-BLENDER-CENSUS-0837",
@@ -263,8 +263,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census4_gate/g1own.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 10,
+   "own_killed": 10
   },
   {
    "id": "D8-BLENDER-CENSUS-0760",
@@ -402,8 +402,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census4_gate/g2col.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 1,
+   "own_killed": 1
   },
   {
    "id": "D8-BLENDER-CENSUS-0479",
@@ -489,8 +489,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census4_gate/g3math.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 3,
+   "own_killed": 3
   },
   {
    "id": "D8-BLENDER-CENSUS-0498",
@@ -518,8 +518,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census4_gate/g3math.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 1,
+   "own_killed": 1
   },
   {
    "id": "D8-BLENDER-CENSUS-0465",
@@ -636,8 +636,8 @@
     "parity/qc/w0_p2_census4_gate/g1own.json",
     "parity/qc/w0_p2_census4_gate/g2col.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 1,
+   "own_killed": 1
   },
   {
    "id": "D8-BLENDER-CENSUS-0948",
@@ -666,8 +666,8 @@
     "parity/qc/w0_p2_census4_gate/g1own.json",
     "parity/qc/w0_p2_census4_gate/g2col.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 1,
+   "own_killed": 1
   },
   {
    "id": "D8-BLENDER-CENSUS-0721",
@@ -691,8 +691,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census4_gate/g1own.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 2,
+   "own_killed": 2
   },
   {
    "id": "D8-BLENDER-CENSUS-0720",
@@ -712,8 +712,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census4_gate/g1own.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 2,
+   "own_killed": 2
   },
   {
    "id": "D8-BLENDER-CENSUS-0725",
@@ -737,8 +737,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census4_gate/g1own.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0
+   "own_mutants": 2,
+   "own_killed": 2
   },
   {
    "id": "D8-BLENDER-CENSUS-0696",
