@@ -28,7 +28,7 @@
     "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
     "lines": "28-39,48-55,59,70-77,81-99,188-220,225-248,256-287,309-320",
     "what": "ComposeTrs, DecomposeTrs (checks and the no-mirror path), ClearLocation, ClearRotation, ClearScale, SnapToGrid, MedianCenter, BoundsCenter, MoveSelectionTo, SlideAlongEdge, PushPull, TiltNormal, ConstrainMove, NumericMove, SlideEdgeLoop",
-    "excluded": "lines 56, 58 and 60-69 of DecomposeTrs: the determinant and the choice of sign pattern for a mirrored (negative-determinant) matrix, which the statements do not claim; lines 100-187 and 289-307 (parenting, delta transforms, ChooseSlideNeighbour) belong to no row",
+    "excluded": "lines 56, 58 and 60-69 of DecomposeTrs: the determinant and the choice of sign pattern for a negative-determinant (mirrored) matrix. The statement of D8-BLENDER-CENSUS-1850 says 'positive scale' and claims no mirrored matrix (the mirror case is carried by D8-BLENDER-SPLITB-4709); the four mutants of line 74 that differ only for a mirror are therefore labelled 'outside the claim', not 'equivalent'. Lines 100-187 and 289-307 (parenting, delta transforms, ChooseSlideNeighbour) belong to no row",
     "rows": [
      "D8-BLENDER-CENSUS-1850",
      "D8-BLENDER-CENSUS-1809",
@@ -51,7 +51,7 @@
     "file": "dino8-kernel/src/mesh_edit.cpp",
     "lines": "26-41,80-103,108-111,113-141,164-222,1178-1199,1668-1704,1706-1713",
     "what": "ToSoup, FromSoup (triangles and quads), Key, EdgeFaces, Dsu, CheckFaceIndex, SplitMeshEdges, SplitOffFaces, MirroredVertices, LinkedFaces, ExtractFaces, FacesInSet",
-    "excluded": "lines 38-79 and 104-107 (polygon triangulation for faces of 5 or more corners; the mesh type holds triangles and quads) and line 1705 (the thickened-solid branch of ExtractFaces, not claimed)",
+    "excluded": "lines 38-79 and 104-107 (polygon triangulation for faces of 5 or more corners; the mesh type holds triangles and quads) and line 1705 (the choice of the thickened solid in ExtractFaces: the statement of D8-BLENDER-CENSUS-0003 says thickness 0 and claims nothing for a positive thickness, which stays in D8-BLENDER-SPLITB-4723)",
     "rows": [
      "D8-BLENDER-CENSUS-0003",
      "D8-BLENDER-CENSUS-1877",
@@ -314,7 +314,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "clearing the location gives the product of the rotation and the scale with no translation"
+     "text": "clearing the location gives the product of the rotation and the positive scale with no translation"
     },
     {
      "id": "c2",
@@ -326,7 +326,7 @@
     },
     {
      "id": "c4",
-     "text": "a sheared matrix, a matrix with a non-affine last row and a matrix with a zero scale are refused with an invalid-argument error"
+     "text": "a sheared matrix, a matrix with a non-affine last row and a matrix with a zero scale are refused with an invalid-argument error, with a tolerance of 1e-9: just above it (1.001e-9 and 2e-9) they are refused and a scale of that length is accepted; exactly at it a shear or last-row entry is accepted and a scale is refused"
     }
    ],
    "gate_files": [
@@ -334,8 +334,8 @@
     "parity/qc/w0_p2_census1_gate/transform.json",
     "parity/qc/w0_p2_census1_gate/meshedit.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-BLENDER-SPLITB-4709"
    ]
@@ -666,7 +666,7 @@
     },
     {
      "id": "c2",
-     "text": "the extracted mesh has the face, vertex and edge counts, total area, vertex positions in the original vertex order and face corner lists of the chosen faces, each face once however often it is listed and with no unused vertex"
+     "text": "with thickness 0 the extracted mesh has the face, vertex and edge counts, total area, vertex positions in the original vertex order and face corner lists of the chosen faces, each face once however often it is listed and with no unused vertex"
     },
     {
      "id": "c3",

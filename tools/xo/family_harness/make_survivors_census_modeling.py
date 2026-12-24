@@ -62,12 +62,24 @@ if stale:
 
 out = {"note": "Survivors of the three mutgate2 runs at the branch tip%s. Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files." % ((" (seed %s)" % a.seed) if a.seed else ""),
        "gate_groups": groups,
-       "sanitizer_runs": [r for r in asan_runs if (os.path.basename(r["file"]), r["line"], r["mutated"].strip()) in {(os.path.basename(s["file"]), s["line"], s["mutated"].strip()) for _, s in asan_used}],
+       "sanitizer_runs": [],
        "equivalent": [], "outside_claim": []}
 for key in sorted(by_key, key=lambda k: (k[0], k[1])):
     lab = by_key[key]
     entry = {"file": lab["file"], "line": lab["line"], "mutants": counts[key], "reason": lab["reason"]}
     out["equivalent" if lab["kind"] == "equivalent" else "outside_claim"].append(entry)
+seen_runs = set()
+for grp, s in asan_used:
+    key = (os.path.basename(s["file"]), s["line"], s["mutated"].strip())
+    if key in seen_runs:
+        continue
+    seen_runs.add(key)
+    run = [r for r in asan_runs if (os.path.basename(r["file"]), r["line"], r["mutated"].strip()) == key and r.get("status", "").startswith("killed")][0]
+    run = dict(run)
+    run["group"] = grp
+    run["method"] = ("the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+                     if "assertion" in run["status"] else "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)")
+    out["sanitizer_runs"].append(run)
 os.makedirs(os.path.dirname(a.out), exist_ok=True)
 with open(a.out, "w", encoding="utf-8", newline="\n") as f:
     json.dump(out, f, indent=1)
