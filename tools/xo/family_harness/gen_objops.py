@@ -321,11 +321,11 @@ LESS_CL = [{"id": "c1", "text": "an element stays selected exactly when it was s
 def more_row(rid, kind, rest, split, graphs):
     row(rid, "SelectMoreElements", "extra::FamObjOps%sSelectMore" % kind,
         "Select More on %s (kernel SelectMoreElements): an element is selected afterwards exactly when it was selected or shares an edge with a selected element; a flag list of the wrong size, an edge endpoint outside the elements and an edge from an element to itself are refused with an invalid-argument error." % graphs,
-        MORE_CL, "%d table cases: every subset of " + graphs.split(" (")[0] + " plus seven refusals", rest, "flag lists exact", split, "SelectMoreElements")
+        MORE_CL, "%d table cases: every subset of " + graphs.split(" (")[0] + " plus the empty graph and {R} refusals", rest, "flag lists exact", split, "SelectMoreElements")
 def less_row(rid, kind, rest, split, graphs):
     row(rid, "SelectLessElements", "extra::FamObjOps%sSelectLess" % kind,
         "Select Less on %s (kernel SelectLessElements): an element stays selected exactly when it was selected and every element it shares an edge with is selected too (an element with no edge stays selected); a flag list of the wrong size, an edge endpoint outside the elements and an edge from an element to itself are refused with an invalid-argument error." % graphs,
-        LESS_CL, "%d table cases: every subset of " + graphs.split(" (")[0] + " plus seven refusals", rest, "flag lists exact", split, "SelectLessElements")
+        LESS_CL, "%d table cases: every subset of " + graphs.split(" (")[0] + " plus the empty graph and {R} refusals", rest, "flag lists exact", split, "SelectLessElements")
 more_row("D8-BLENDER-OBJECT-0172", "Object", "the reference operator's own notion of neighbour for objects (parent and child links, which objects take part), the active object and the viewport result", 4503, "the parent-child links of a scene hierarchy (a tree of 7 objects and a forest of 6)")
 less_row("D8-BLENDER-OBJECT-0169", "Object", "the reference operator's own notion of neighbour for objects (parent and child links, which objects take part), the active object and the viewport result", 4504, "the parent-child links of a scene hierarchy (a tree of 7 objects and a forest of 6)")
 more_row("D8-BLENDER-CURVE-0029", "Curve", "the reference operator's handling of bezier handles, of surfaces (control point grids) and of hidden points, and the viewport result", 4505, "the control points of splines (an open chain of 5, a cyclic chain of 5 and an open plus a cyclic spline of 3 points each)")
@@ -363,7 +363,7 @@ RAND_CL = [{"id": "c1", "text": "each element i is picked when the i-th splitmix
 def rand_row(rid, kind, rest, split, what):
     row(rid, "SelectRandomElements", "extra::FamObjOps%sSelectRandom" % kind,
         "Select Random with a fixed pattern on %s (kernel SelectRandomElements): element i is picked when the i-th number of the splitmix64 stream of the seed (top 53 bits divided by 2^53) is below the ratio, and the picked elements are added to the selection or, with deselect, removed from it; ratio 0 picks nothing, ratio 1 everything, a larger ratio picks a superset, and a ratio outside [0, 1] is refused with an invalid-argument error." % what,
-        RAND_CL, "%d table cases on lists of " + what.split(" (")[1][:-1] + " with splitmix64 numbers from tools/xo/family_harness/gen_objops.py", rest, "flag lists exact", split, "SelectRandomElements")
+        RAND_CL, "%d table cases on " + what.split(" (")[1][:-1] + " with splitmix64 numbers from tools/xo/family_harness/gen_objops.py", rest, "flag lists exact", split, "SelectRandomElements")
 add_random("D8-BLENDER-OBJECT-0174", "objects", 12, [0x1234ABCD, 0xDEADBEEFCAFEF00D, 7])
 rand_row("D8-BLENDER-OBJECT-0174", "Object", "the reference operator's random generator and seed meaning (equality of the picked set with the reference application's), its percentage control, its per-seed repeatability across versions and the viewport result", 4507, "scene objects (lists of 12 flags)")
 add_random("D8-BLENDER-CURVE-0033", "points", 9, [0, 0xFFFFFFFFFFFFFFFF, 42])
@@ -400,13 +400,13 @@ for k in CASES["D8-BLENDER-OBJECT-0170"]:
     if k["grp"] == 4: k["grp"] = 3
 row("D8-BLENDER-OBJECT-0170", "SelectSimilarElements", "extra::FamObjOpsObjectSelectLinked",
     "Select Linked by shared data on scene objects (kernel SelectSimilarElements with Equal and a numeric data id): every object whose id is within the threshold (inclusive) of the id of some selected object joins the selection, the old selection stays and nothing is added when nothing is selected; a list of the wrong size, a non-finite id and a negative or non-finite threshold are refused with an invalid-argument error.",
-    SIM_CL2[:2] + [{"id": "c3", "text": SIM_CL3[3]["text"]}], "%d table cases on lists of 6 data ids with selections of none, one, two, all and thresholds 0 and 0.5, the inclusive-threshold edge and six refusals",
+    SIM_CL2[:2] + [{"id": "c3", "text": SIM_CL3[3]["text"]}], "%d table cases on lists of 6 data ids with selections of none, one, two, all and thresholds 0 and 0.5, the inclusive-threshold edge and {R} refusals",
     "the reference operator's choice of what is shared (mesh data, material, collection, library), the active object and the viewport result", "flag lists exact", 4509, "SelectSimilarElements")
 CURV = [0.5, 1.0, 0.5, 2.0, 1.0, 0.25, 2.0]
 add_similar("D8-BLENDER-CURVE-0035", "points (radius)", CURV, True)
 row("D8-BLENDER-CURVE-0035", "SelectSimilarElements", "extra::FamObjOpsCurveSelectSimilar",
     "Select Similar on curve control points compared by one numeric value such as the radius (kernel SelectSimilarElements): with Equal a point joins the selection when its value is within the threshold (inclusive) of that of some selected point, with Greater when it is not below the smallest selected value, with Less when it is not above the largest; the old selection stays, nothing is added when nothing is selected, and a list of the wrong size, a non-finite value and a negative or non-finite threshold are refused with an invalid-argument error.",
-    SIM_CL3, "%d table cases on lists of 7 radii (equal with thresholds 0 and 0.5, greater, less, the threshold edge) and six refusals",
+    SIM_CL3, "%d table cases on lists of 7 radii (equal with thresholds 0 and 0.5, greater, less, the threshold edge) and {R} refusals",
     "the reference operator's choice among its criteria (type, radius, weight, direction) and its own threshold semantics, and the viewport result", "flag lists exact", 4510, "SelectSimilarElements")
 BONEL = [1.0, 2.0, 2.0, 0.5, 3.0, 1.0]
 add_similar("D8-BLENDER-ARMATURE-0043", "bones (length)", BONEL, False)
@@ -414,7 +414,7 @@ for k in CASES["D8-BLENDER-ARMATURE-0043"]:
     if k["grp"] == 4: k["grp"] = 3
 row("D8-BLENDER-ARMATURE-0043", "SelectSimilarElements", "extra::FamObjOpsArmatureSelectSimilar",
     "Select Similar on bones compared by length (kernel SelectSimilarElements with Equal): a bone joins the selection when its length is within the threshold (inclusive) of that of some selected bone, the old selection stays and nothing is added when nothing is selected; a list of the wrong size, a non-finite length and a negative or non-finite threshold are refused with an invalid-argument error.",
-    SIM_CL2[:2] + [{"id": "c3", "text": SIM_CL3[3]["text"]}], "%d table cases on lists of 6 bone lengths with selections of none, one, two, all and thresholds 0 and 0.5, the inclusive-threshold edge and six refusals",
+    SIM_CL2[:2] + [{"id": "c3", "text": SIM_CL3[3]["text"]}], "%d table cases on lists of 6 bone lengths with selections of none, one, two, all and thresholds 0 and 0.5, the inclusive-threshold edge and {R} refusals",
     "the reference operator's other criteria (children, layers, groups, shape, prefix, roll), its own threshold semantics and the viewport result", "flag lists exact", 4511, "SelectSimilarElements")
 
 # mirror: OBJECT-0171, ARMATURE-0041
@@ -440,12 +440,13 @@ MIR_CL = [{"id": "c1", "text": "a name ending in .L .R .l .r _L _R _l or _r has 
 def mirror_row(rid, kind, what, rest, split):
     row(rid, "MirrorPartners", "extra::FamObjOps%sSelectMirror" % kind,
         "Select Mirror on %s paired by name (kernel MirrorPartners and SelectMirrorElements): a name ending in .L .R .l .r _L _R _l or _r pairs with the first element whose name has the opposite suffix and is otherwise equal; the selection becomes the partners of the selected elements (partner -1 ignored), keeping the old selection only with extend; a partner list of the wrong size or outside the elements is refused with an invalid-argument error." % what,
-        MIR_CL, "%d table cases on four name lists of " + what + " (partners, every single selection, none, all, every other, replace and extend) and five checks of the refusals", rest, "partner and flag lists exact", split, "MirrorPartners")
+        MIR_CL, "%d table cases on five name lists of " + what + " (partners, every single selection, none, all, every other, replace and extend) and {R} refusals with one accepted partner case", rest, "partner and flag lists exact", split, "MirrorPartners")
 NAMES_C = ["a.L", "a.R", "a.R", "b_l", "b_r", "c"]
 NAMES_D = ["x.R", "x.L", "_l", "_r"]
-add_mirror("D8-BLENDER-OBJECT-0171", "objects", [("scene A", NAMES_A), ("scene B", NAMES_B), ("scene C", NAMES_C), ("scene D", NAMES_D)])
+NAMES_E = ["m.R", "m.R", "m.L", "n_l", "n_l", "n_r"]
+add_mirror("D8-BLENDER-OBJECT-0171", "objects", [("scene A", NAMES_A), ("scene B", NAMES_B), ("scene C", NAMES_C), ("scene D", NAMES_D), ("scene E", NAMES_E)])
 mirror_row("D8-BLENDER-OBJECT-0171", "Object", "scene objects", "the reference operator's pairing by position across the mirror plane and by its own naming flip rules, the active object and the viewport result", 4512)
-add_mirror("D8-BLENDER-ARMATURE-0041", "bones", [("rig A", NAMES_A), ("rig B", NAMES_B), ("rig C", NAMES_C), ("rig D", NAMES_D)])
+add_mirror("D8-BLENDER-ARMATURE-0041", "bones", [("rig A", NAMES_A), ("rig B", NAMES_B), ("rig C", NAMES_C), ("rig D", NAMES_D), ("rig E", NAMES_E)])
 mirror_row("D8-BLENDER-ARMATURE-0041", "Armature", "bones", "the reference operator's pairing by position in the armature's local mirror axis and by its own naming flip rules, its handling of active bones and the viewport result", 4513)
 
 # hide / reveal: OBJECT-0065 hide, OBJECT-0064 show hidden, CURVE-0013 hide, CURVE-0024 reveal
@@ -470,11 +471,11 @@ REV_CL = [{"id": "c1", "text": "Reveal clears every hidden flag; with select the
 def hide_row(rid, kind, what, rest, split):
     row(rid, "HideElements", "extra::FamObjOps%sHide" % kind,
         "Hide on %s (kernel HideElements): Hide Selected hides the selected elements, Hide Unselected hides the others, elements hidden before stay hidden and every hidden element ends deselected; an element both hidden and selected, or lists of different sizes, are refused with an invalid-argument error." % what,
-        HIDE_CL, "%d table cases on lists of " + what.split(" (")[1][:-1] + " (hidden and selected patterns in both variants) and two refusals", rest, "flag lists exact", split, "HideElements")
+        HIDE_CL, "%d table cases on " + what.split(" (")[1][:-1] + " (hidden and selected patterns in both variants) and {R} refusals", rest, "flag lists exact", split, "HideElements")
 def reveal_row(rid, kind, what, rest, split):
     row(rid, "RevealElements", "extra::FamObjOps%sReveal" % kind,
         "Reveal Hidden on %s (kernel RevealElements): nothing is hidden afterwards, and with select the elements that were hidden are selected while without it the selection is unchanged; an element both hidden and selected, or lists of different sizes, are refused with an invalid-argument error." % what,
-        REV_CL, "%d table cases on lists of " + what.split(" (")[1][:-1] + " (hidden and selected patterns with and without select) and two refusals", rest, "flag lists exact", split, "RevealElements")
+        REV_CL, "%d table cases on " + what.split(" (")[1][:-1] + " (hidden and selected patterns with and without select) and {R} refusals", rest, "flag lists exact", split, "RevealElements")
 add_hide("D8-BLENDER-OBJECT-0065", "objects", 6)
 hide_row("D8-BLENDER-OBJECT-0065", "Object", "scene objects (lists of 6 flags)", "the reference operator's viewport hide flag as opposed to the render and selectability flags, collections, and the viewport result", 4514)
 add_reveal("D8-BLENDER-OBJECT-0064", "objects", 6)
@@ -517,22 +518,22 @@ END_CL = [{"id": "c1", "text": "the first (or last) point of every chain has its
 add_chain_nb("D8-BLENDER-CURVE-0030", 1)
 row("D8-BLENDER-CURVE-0030", "SelectChainNeighbours", "extra::FamObjOpsCurveSelectNext",
     "Select Next on curve control points grouped in chains (kernel SelectChainNeighbours): the successor of every selected point joins the selection, the last point of a cyclic chain wrapping to the first and an open chain stopping at its end, the old selection stays; a flag list of the wrong size and invalid chains are refused with an invalid-argument error.",
-    NB_CL, "%d table cases on two layouts (an open and a cyclic chain of 4; chains of one point, an open chain of 3 and a cyclic chain of 2) with every single point, none, all and every third selected, and eight refusals and boundary checks",
+    NB_CL, "%d table cases on two layouts (an open and a cyclic chain of 4; one cyclic and one open chain of one point, an open chain of 3 and a cyclic chain of 2) with every single point, none, all and every third selected, and {R} refusals and the accepted boundary cases",
     "the reference operator's handling of bezier handles, of surfaces and of hidden points, and the viewport result", "flag lists exact", 4518, "SelectChainNeighbours")
 add_chain_nb("D8-BLENDER-CURVE-0032", 0)
 row("D8-BLENDER-CURVE-0032", "SelectChainNeighbours", "extra::FamObjOpsCurveSelectPrevious",
     "Select Previous on curve control points grouped in chains (kernel SelectChainNeighbours): the predecessor of every selected point joins the selection, the first point of a cyclic chain wrapping to the last and an open chain stopping at its start, the old selection stays; a flag list of the wrong size and invalid chains are refused with an invalid-argument error.",
-    NB_CL, "%d table cases on two layouts (an open and a cyclic chain of 4; chains of one point, an open chain of 3 and a cyclic chain of 2) with every single point, none, all and every third selected, and eight refusals and boundary checks",
+    NB_CL, "%d table cases on two layouts (an open and a cyclic chain of 4; one cyclic and one open chain of one point, an open chain of 3 and a cyclic chain of 2) with every single point, none, all and every third selected, and {R} refusals and the accepted boundary cases",
     "the reference operator's handling of bezier handles, of surfaces and of hidden points, and the viewport result", "flag lists exact", 4519, "SelectChainNeighbours")
 add_chain_ends("D8-BLENDER-CURVE-0002", 0)
 row("D8-BLENDER-CURVE-0002", "ToggleChainEnds", "extra::FamObjOpsCurveToggleFirst",
     "(De)select First on curve control points grouped in chains (kernel ToggleChainEnds): the first point of every chain has its selection flipped and nothing else changes; a flag list of the wrong size and invalid chains are refused with an invalid-argument error.",
-    END_CL, "%d table cases on two layouts (an open and a cyclic chain of 4; chains of one point, an open chain of 3 and a cyclic chain of 2) with every single point, none, all and every third selected, and eight refusals and boundary checks",
+    END_CL, "%d table cases on two layouts (an open and a cyclic chain of 4; one cyclic and one open chain of one point, an open chain of 3 and a cyclic chain of 2) with every single point, none, all and every third selected, and {R} refusals and the accepted boundary cases",
     "the reference operator's handling of bezier handles, of surfaces and of the active spline, and the viewport result", "flag lists exact", 4520, "ToggleChainEnds")
 add_chain_ends("D8-BLENDER-CURVE-0003", 1)
 row("D8-BLENDER-CURVE-0003", "ToggleChainEnds", "extra::FamObjOpsCurveToggleLast",
     "(De)select Last on curve control points grouped in chains (kernel ToggleChainEnds): the last point of every chain has its selection flipped and nothing else changes; a flag list of the wrong size and invalid chains are refused with an invalid-argument error.",
-    END_CL, "%d table cases on two layouts (an open and a cyclic chain of 4; chains of one point, an open chain of 3 and a cyclic chain of 2) with every single point, none, all and every third selected, and eight refusals and boundary checks",
+    END_CL, "%d table cases on two layouts (an open and a cyclic chain of 4; one cyclic and one open chain of one point, an open chain of 3 and a cyclic chain of 2) with every single point, none, all and every third selected, and {R} refusals and the accepted boundary cases",
     "the reference operator's handling of bezier handles, of surfaces and of the active spline, and the viewport result", "flag lists exact", 4521, "ToggleChainEnds")
 
 # checker deselect: CURVE-0031
@@ -549,7 +550,7 @@ row(rid, "CheckerDeselectElements", "extra::FamObjOpsCurveCheckerDeselect",
     "Checker Deselect on curve control points (kernel CheckerDeselectElements): counting the selected points in index order from rank 0, the point of rank r stays selected when ((r + offset) mod (skip + nth)) is below nth and is deselected otherwise, with the remainder taken as non-negative (negative and large offsets included); unselected points stay unselected; skip or nth below 1 is refused with an invalid-argument error.",
     [{"id": "c1", "text": "the selected points of rank r keep their selection exactly when ((r + offset) mod (skip + nth)) < nth, for several skip, nth and offset values including negative and large offsets and selections with gaps; unselected points stay unselected"},
      {"id": "c2", "text": "skip or nth below 1 is refused with an invalid-argument error and 1 and 1 is accepted"}],
-    "%d table cases: four selections with twelve skip, nth and offset triples each, and five refusal and boundary checks", "the reference operator's own meaning of its skip, selected and offset controls, the order in which it walks the points and the viewport result", "flag lists exact", 4522, "CheckerDeselectElements")
+    "%d table cases: four selections with twelve skip, nth and offset triples each, and {R} refusals and the accepted boundary cases", "the reference operator's own meaning of its skip, selected and offset controls, the order in which it walks the points and the viewport result", "flag lists exact", 4522, "CheckerDeselectElements")
 
 # hierarchy: ARMATURE-0037
 rid = "D8-BLENDER-ARMATURE-0037"
@@ -570,7 +571,7 @@ row(rid, "SelectHierarchyElements", "extra::FamObjOpsArmatureSelectHierarchy",
     "Select Hierarchy on bones with a parent list (kernel SelectHierarchyElements): towards the parents the selection becomes the parents of the selected bones, towards the children the bones whose parent is selected, adding to the old selection only with extend, and the selection stays as it was when nothing is found; a list of the wrong size, a parent outside the bones, a bone that is its own parent and a cycle are refused with an invalid-argument error.",
     [{"id": "c1", "text": "towards the parents or the children the found bones replace the selection or, with extend, join it; when nothing is found the selection stays as it was (every single bone, none, all and one more pattern on a rig, a chain and a star, in both directions and both extend settings)"},
      {"id": "c2", "text": "a list of the wrong size, a parent at the count or below -1, a bone that is its own parent and a parent cycle (also one that does not contain bone 0) are refused with an invalid-argument error"}],
-    "%d table cases on four bone hierarchies (a rig with two roots, a chain of 5, a star of 6 and one whose first bone has a parent) in both directions and both extend settings, and six refusals", "the reference operator's active bone, its handling of connected bones and of hidden bones, and the viewport result", "flag lists exact", 4523, "SelectHierarchyElements")
+    "%d table cases on four bone hierarchies (a rig with two roots, a chain of 5, a star of 6 and one whose first bone has a parent) in both directions and both extend settings, and {R} refusals", "the reference operator's active bone, its handling of connected bones and of hidden bones, and the viewport result", "flag lists exact", 4523, "SelectHierarchyElements")
 
 # UV point picks: box 0031, circle 0033, lasso 0035
 GRID = [(float(i) / 2.0, float(j) / 2.0) for i in range(-2, 5) for j in range(-1, 4)]
@@ -654,19 +655,19 @@ row("D8-BLENDER-UV-0031", "BoxSelectPoints", "extra::FamObjOpsUvBoxSelect",
     "Box Select on UV points (kernel BoxSelectPoints): a point is hit when it lies inside or on the boundary of the rectangle given by two opposite corners in any order, and the hits replace the selection (Set), join it (Add) or are removed from it (Subtract); a non-finite coordinate or a size mismatch is refused with an invalid-argument error.",
     [{"id": "c1", "text": "points inside or on the boundary of the rectangle are hit (corners given in either order, a zero-size box, a box missing every point) and combine with the old selection by Set, Add and Subtract"},
      {"id": "c2", "text": "a non-finite corner or point coordinate and lists of different sizes are refused with an invalid-argument error"}],
-    "%d table cases: a 7 by 5 grid of points on half-unit steps against seven boxes in the three modes, and seven refusals", PICK_REST, "flag lists exact", 4524, "BoxSelectPoints")
+    "%d table cases: a 7 by 5 grid of points on half-unit steps against seven boxes in the three modes, and {R} refusals", PICK_REST, "flag lists exact", 4524, "BoxSelectPoints")
 add_circle("D8-BLENDER-UV-0033")
 row("D8-BLENDER-UV-0033", "CircleSelectPoints", "extra::FamObjOpsUvCircleSelect",
     "Circle Select on UV points (kernel CircleSelectPoints): a point is hit when its distance to the centre is at most the radius, the boundary included (a 3-4-5 point at radius 5, a point 1e-9 outside it not), and the hits replace the selection (Set), join it (Add) or are removed from it (Subtract); a negative or non-finite radius, a non-finite centre or a size mismatch is refused with an invalid-argument error.",
     [{"id": "c1", "text": "points at distance at most the radius are hit, including the boundary exactly and excluding a point 1e-9 beyond it, radius 0 hitting only the centre, and the hits combine with the old selection by Set, Add and Subtract"},
      {"id": "c2", "text": "a negative or non-finite radius, a non-finite centre and lists of different sizes are refused with an invalid-argument error"}],
-    "%d table cases: 11 points around the 3-4-5 triangle against seven circles in the three modes, and seven refusals", PICK_REST, "flag lists exact", 4525, "CircleSelectPoints")
+    "%d table cases: 11 points around the 3-4-5 triangle against seven circles in the three modes, and {R} refusals", PICK_REST, "flag lists exact", 4525, "CircleSelectPoints")
 add_lasso("D8-BLENDER-UV-0035")
 row("D8-BLENDER-UV-0035", "LassoSelectPoints", "extra::FamObjOpsUvLassoSelect",
     "Lasso Select on UV points (kernel LassoSelectPoints): a point not on the polygon's boundary is hit when it is inside the closed polygon by the even-odd rule (concave polygons and a self-crossing bow tie included, probes level with polygon vertices included), and the hits replace the selection (Set), join it (Add) or are removed from it (Subtract); a polygon of fewer than three points, a size mismatch or a non-finite coordinate is refused with an invalid-argument error.",
     [{"id": "c1", "text": "points off the boundary are hit exactly when a winding-number test finds them inside the polygon (triangle, L shape, bow tie, diamond, probes level with vertices and 1e-9 off an edge) and combine with the old selection by Set, Add and Subtract"},
      {"id": "c2", "text": "a polygon of two points, polygon or point lists of different sizes and a non-finite coordinate are refused with an invalid-argument error"}],
-    "%d table cases: 14 probes against four polygons plus eight probes level with the vertices of a diamond, in the three modes, and six refusals", PICK_REST + "; points on the polygon boundary", "flag lists exact", 4526, "LassoSelectPoints")
+    "%d table cases: for each of four polygons a grid of probes on half-unit steps plus probes 1e-9 either side of every edge midpoint (off-boundary only) in the three modes, eight probes level with the vertices of a diamond in the three modes, and {R} refusals", PICK_REST + "; points on the polygon boundary", "flag lists exact", 4526, "LassoSelectPoints")
 
 # UV winding 0032, tile 0046, split 0045
 rid = "D8-BLENDER-UV-0032"
@@ -690,7 +691,7 @@ row(rid, "SelectFacesByWinding", "extra::FamObjOpsUvSelectByWinding",
     "Select by Winding on UV faces (kernel SelectFacesByWinding): a face is selected when the signed area of its UV polygon is positive (counter-clockwise) or, in the other setting, negative (clockwise); a face of zero area is selected in neither setting; a face of fewer than three corners, an index out of range and non-finite or mismatched coordinates are refused with an invalid-argument error.",
     [{"id": "c1", "text": "each face is selected exactly when its signed UV area is positive (counter-clockwise setting) or negative (clockwise setting), triangles, quads, a face with a notch and a ten-corner face included, and a zero-area face is selected in neither"},
      {"id": "c2", "text": "a face of two corners, an index at the point count or below 0, lists of different sizes and a non-finite coordinate are refused with an invalid-argument error"}],
-    "%d table cases: eleven faces over twelve UV points in both settings, a notched face, an empty face list, and eight refusals", "the reference operator's sync-selection and face-versus-island scoping, its treatment of pinned or hidden faces and the viewport result", "flag lists exact", 4527, "SelectFacesByWinding")
+    "%d table cases: eleven faces over twelve UV points in both settings, a notched face, an empty face list, and {R} refusals", "the reference operator's sync-selection and face-versus-island scoping, its treatment of pinned or hidden faces and the viewport result", "flag lists exact", 4527, "SelectFacesByWinding")
 
 rid = "D8-BLENDER-UV-0046"
 TU = [0.0, 0.5, 0.999999, 1.0, 1.5, 2.0, -0.0000001, -0.5, -1.0, 9.999, 10.0, 0.25]
@@ -707,7 +708,7 @@ row(rid, "SelectTilePoints", "extra::FamObjOpsUvSelectTile",
     "Select Tile on UV points (kernel SelectTilePoints): a point is in tile (tile_u, tile_v) when floor(u) is tile_u and floor(v) is tile_v, so a point on a tile's lower or left edge belongs to that tile and negative coordinates fall in negative tiles; a non-finite coordinate or a size mismatch is refused with an invalid-argument error.",
     [{"id": "c1", "text": "a point is selected exactly when floor(u) and floor(v) equal the tile numbers, boundaries 0.999999 and 1.0, negative values just below 0 and exact negative integers, tiles up to 10 and the empty list included"},
      {"id": "c2", "text": "a non-finite u or v and lists of different sizes are refused with an invalid-argument error"}],
-    "%d table cases: twelve UV points against eleven tiles, an empty list and five refusals", "the reference application's numbering scheme of UDIM tiles, the active tile of the editor, sync-selection modes and the viewport result", "flag lists exact", 4528, "SelectTilePoints")
+    "%d table cases: twelve UV points against eleven tiles, an empty list and {R} refusals", "the reference application's numbering scheme of UDIM tiles, the active tile of the editor, sync-selection modes and the viewport result", "flag lists exact", 4528, "SelectTilePoints")
 
 rid = "D8-BLENDER-UV-0045"
 SV = [0, 0, 1, 1, 1, 2, 2, 3, 3, 3, 3]
@@ -732,7 +733,7 @@ row(rid, "SelectSplitCorners", "extra::FamObjOpsUvSelectSplit",
     "Select Split on UV face corners (kernel SelectSplitCorners): a corner is selected when another corner of the same mesh vertex differs from it by more than eps in u or in v (a difference of exactly eps is not a split); a vertex with one corner or with identical corners selects nothing; a size mismatch, a negative vertex id, a non-finite coordinate and a negative or non-finite eps are refused with an invalid-argument error.",
     [{"id": "c1", "text": "a corner is selected exactly when a corner of the same vertex differs by more than eps in u or in v (eps 0 to 1 on 11 corners of 4 vertices; differences of exactly eps are not splits, differences just beyond are)"},
      {"id": "c2", "text": "lists of different sizes, a negative vertex id, a non-finite coordinate and a negative or non-finite eps are refused with an invalid-argument error"}],
-    "%d table cases: 11 corners of 4 vertices at five eps values, the eps edge in u and in v, an empty list and eight refusals", "the reference operator's use of the mesh edges and seams rather than corner positions, its scoping to the selection, and the viewport result", "flag lists exact", 4529, "SelectSplitCorners")
+    "%d table cases: 11 corners of 4 vertices at five eps values, the eps edge in u and in v, an empty list and {R} refusals", "the reference operator's use of the mesh edges and seams rather than corner positions, its scoping to the selection, and the viewport result", "flag lists exact", 4529, "SelectSplitCorners")
 
 # shortest path: MESH-0146 on a wireframe cube and a weighted graph
 rid = "D8-BLENDER-MESH-0146"
@@ -772,7 +773,7 @@ row(rid, "ShortestPathElements", "extra::FamObjOpsMeshShortestPath",
     [{"id": "c1", "text": "the returned vertex list equals the unique cheapest path found by an all-pairs search (a wireframe cube with 12 distinct edge costs and an 8-vertex graph with a cheaper long way round), including equal ends"},
      {"id": "c2", "text": "an unreachable end gives an empty list and a lone element is its own path"},
      {"id": "c3", "text": "a cost count that differs from the edge count, a negative or non-finite cost, an endpoint or edge vertex out of range, a self edge and a negative count are refused with an invalid-argument error"}],
-    "%d table cases: unique shortest paths on a wireframe cube and on a weighted graph, three unreachable or trivial cases, four zero-cost and tiny-cost cases and fourteen refusals", "the reference operator's tie-breaking between equal paths, its edge-length metric versus topological steps, face and seam options, and the viewport result", "vertex lists exact", 4530, "ShortestPathElements")
+    "%d table cases: unique shortest paths on a wireframe cube and on a weighted graph, three unreachable or trivial cases, four zero-cost and tiny-cost cases and {R} refusals", "the reference operator's tie-breaking between equal paths, its edge-length metric versus topological steps, face and seam options, and the viewport result", "vertex lists exact", 4530, "ShortestPathElements")
 
 # ------------------------------------------------------------------ emit
 def main():
@@ -816,7 +817,7 @@ def main():
         body.append("")
         tests += body
         n = len(cs)
-        corpus = (r["corpus"] % n if "%d" in r["corpus"] else r["corpus"]) + ", expected values from tools/xo/family_harness/gen_objops.py"
+        corpus = ((r["corpus"].replace("{R}", str(len(throws)))) % n if "%d" in r["corpus"] else r["corpus"].replace("{R}", str(len(throws)))) + ", expected values from tools/xo/family_harness/gen_objops.py"
         scope = r["id"].split("-")[2]
         statement = r["statement"]
         notes = ("P2 objops 2026-12-24: table-driven family test (tests/extra/fam_objops_tests.cpp, data from tools/xo/family_harness/gen_objops.py) of the kernel function %s "
