@@ -31,21 +31,21 @@
     "functions": {
      "CornersOfEdge": [
       [
-       181,
-       194
+       182,
+       195
       ]
      ],
      "MeshEdges": [
       [
-       153,
-       163
+       154,
+       164
       ]
      ]
     },
     "helpers_anonymous_namespace_lines": [
      [
       13,
-      104
+      105
      ]
     ]
    }
@@ -78,15 +78,15 @@
     "functions": {
      "CurveOfPoint": [
       [
-       107,
-       117
+       108,
+       118
       ]
      ]
     },
     "helpers_anonymous_namespace_lines": [
      [
       13,
-      104
+      105
      ]
     ]
    }
@@ -119,15 +119,15 @@
     "functions": {
      "DeleteGeometry": [
       [
-       292,
-       327
+       293,
+       328
       ]
      ]
     },
     "helpers_anonymous_namespace_lines": [
      [
       13,
-      104
+      105
      ]
     ]
    }
@@ -160,21 +160,21 @@
     "functions": {
      "EdgesOfCorner": [
       [
-       197,
-       210
+       198,
+       211
       ]
      ],
      "MeshEdges": [
       [
-       153,
-       163
+       154,
+       164
       ]
      ]
     },
     "helpers_anonymous_namespace_lines": [
      [
       13,
-      104
+      105
      ]
     ]
    }
@@ -207,15 +207,15 @@
     "functions": {
      "ExtrudeFacesIndividual": [
       [
-       332,
-       354
+       333,
+       355
       ]
      ]
     },
     "helpers_anonymous_namespace_lines": [
      [
       13,
-      104
+      105
      ]
     ]
    }
@@ -248,15 +248,15 @@
     "functions": {
      "FilletPolyline": [
       [
-       424,
-       458
+       425,
+       459
       ]
      ]
     },
     "helpers_anonymous_namespace_lines": [
      [
       13,
-      104
+      105
      ]
     ]
    }
@@ -289,15 +289,15 @@
     "functions": {
      "GeometryToInstance": [
       [
-       582,
-       589
+       583,
+       590
       ]
      ]
     },
     "helpers_anonymous_namespace_lines": [
      [
       13,
-      104
+      105
      ]
     ]
    }
@@ -330,15 +330,15 @@
     "functions": {
      "IndexOfNearest": [
       [
-       478,
-       496
+       479,
+       497
       ]
      ]
     },
     "helpers_anonymous_namespace_lines": [
      [
       13,
-      104
+      105
      ]
     ]
    }
@@ -371,21 +371,21 @@
     "functions": {
      "EdgeAngles": [
       [
-       253,
-       270
+       254,
+       271
       ]
      ],
      "MeshEdges": [
       [
-       153,
-       163
+       154,
+       164
       ]
      ]
     },
     "helpers_anonymous_namespace_lines": [
      [
       13,
-      104
+      105
      ]
     ]
    }
@@ -418,21 +418,21 @@
     "functions": {
      "EdgeNeighbors": [
       [
-       213,
-       220
+       214,
+       221
       ]
      ],
      "MeshEdges": [
       [
-       153,
-       163
+       154,
+       164
       ]
      ]
     },
     "helpers_anonymous_namespace_lines": [
      [
       13,
-      104
+      105
      ]
     ]
    }
@@ -465,21 +465,21 @@
     "functions": {
      "EdgeVertices": [
       [
-       222,
-       226
+       223,
+       227
       ]
      ],
      "MeshEdges": [
       [
-       153,
-       163
+       154,
+       164
       ]
      ]
     },
     "helpers_anonymous_namespace_lines": [
      [
       13,
-      104
+      105
      ]
     ]
    }
@@ -512,15 +512,15 @@
     "functions": {
      "FacePlanar": [
       [
-       274,
-       288
+       275,
+       289
       ]
      ]
     },
     "helpers_anonymous_namespace_lines": [
      [
       13,
-      104
+      105
      ]
     ]
    }
@@ -553,21 +553,21 @@
     "functions": {
      "FaceNeighbors": [
       [
-       229,
-       247
+       230,
+       248
       ]
      ],
      "MeshEdges": [
       [
-       153,
-       163
+       154,
+       164
       ]
      ]
     },
     "helpers_anonymous_namespace_lines": [
      [
       13,
-      104
+      105
      ]
     ]
    }
@@ -600,15 +600,15 @@
     "functions": {
      "CurveTangents": [
       [
-       463,
-       474
+       464,
+       475
       ]
      ]
     },
     "helpers_anonymous_namespace_lines": [
      [
       13,
-      104
+      105
      ]
     ]
    }
@@ -642,7 +642,7 @@
     "helpers_anonymous_namespace_lines": [
      [
       13,
-      104
+      105
      ]
     ]
    }
@@ -675,15 +675,15 @@
     "functions": {
      "InstancesToPoints": [
       [
-       572,
-       579
+       573,
+       580
       ]
      ]
     },
     "helpers_anonymous_namespace_lines": [
      [
       13,
-      104
+      105
      ]
     ]
    }
@@ -716,15 +716,15 @@
     "functions": {
      "OffsetCornerInFace": [
       [
-       167,
-       177
+       168,
+       178
       ]
      ]
     },
     "helpers_anonymous_namespace_lines": [
      [
       13,
-      104
+      105
      ]
     ]
    }
@@ -757,21 +757,21 @@
     "functions": {
      "CurveOfPoint": [
       [
-       107,
-       117
+       108,
+       118
       ]
      ],
      "OffsetPointInCurve": [
       [
-       139,
-       151
+       140,
+       152
       ]
      ]
     },
     "helpers_anonymous_namespace_lines": [
      [
       13,
-      104
+      105
      ]
     ]
    }
@@ -804,15 +804,15 @@
     "functions": {
      "PointsOfCurve": [
       [
-       121,
-       136
+       122,
+       137
       ]
      ]
     },
     "helpers_anonymous_namespace_lines": [
      [
       13,
-      104
+      105
      ]
     ]
    }
@@ -845,15 +845,15 @@
     "functions": {
      "RealizeInstances": [
       [
-       553,
-       569
+       554,
+       570
       ]
      ]
     },
     "helpers_anonymous_namespace_lines": [
      [
       13,
-      104
+      105
      ]
     ]
    }
@@ -886,21 +886,21 @@
     "functions": {
      "EulerMatrix": [
       [
-       515,
-       531
+       516,
+       532
       ]
      ],
      "RotateInstances": [
       [
-       603,
-       618
+       604,
+       619
       ]
      ]
     },
     "helpers_anonymous_namespace_lines": [
      [
       13,
-      104
+      105
      ]
     ]
    }
@@ -933,15 +933,15 @@
     "functions": {
      "ScaleFaceIslands": [
       [
-       385,
-       418
+       386,
+       419
       ]
      ]
     },
     "helpers_anonymous_namespace_lines": [
      [
       13,
-      104
+      105
      ]
     ]
    }
@@ -974,15 +974,15 @@
     "functions": {
      "ScaleInstances": [
       [
-       621,
-       636
+       622,
+       637
       ]
      ]
     },
     "helpers_anonymous_namespace_lines": [
      [
       13,
-      104
+      105
      ]
     ]
    }
@@ -1015,15 +1015,15 @@
     "functions": {
      "SeparateFaces": [
       [
-       357,
-       381
+       358,
+       382
       ]
      ]
     },
     "helpers_anonymous_namespace_lines": [
      [
       13,
-      104
+      105
      ]
     ]
    }
@@ -1056,15 +1056,15 @@
     "functions": {
      "SortOrder": [
       [
-       499,
-       512
+       500,
+       513
       ]
      ]
     },
     "helpers_anonymous_namespace_lines": [
      [
       13,
-      104
+      105
      ]
     ]
    }
@@ -1097,15 +1097,15 @@
     "functions": {
      "TranslateInstances": [
       [
-       592,
-       599
+       593,
+       600
       ]
      ]
     },
     "helpers_anonymous_namespace_lines": [
      [
       13,
-      104
+      105
      ]
     ]
    }

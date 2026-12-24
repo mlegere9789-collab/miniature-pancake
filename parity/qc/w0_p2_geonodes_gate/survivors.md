@@ -1,12 +1,21 @@
-# Gate of the geonodes family (seed 53, commit 87722962, dino8-kernel/src/geonodes_sq29.cpp)
+# Gate of the geonodes family (seed 71, commit 586bc98d, dino8-kernel/src/geonodes_sq29.cpp)
 
-Every candidate mutant of every executed line of the file was run (884 candidates on 282 lines, max-per-line 40, so no sampling): 882 in the pool,
-867 killed, 0 survived, 15 did not compile. Raw kill rate 100%. There are no survivors to label, so nothing is called equivalent.
+Every candidate mutant of every executed line of the file was run: 881 candidates on 464 executed lines, run with a per-line cap of 500 (the largest line,
+the Apply line of the instance transform, has 42 candidates), so nothing was sampled and the tried count equals the candidate count. Result: 867 killed
+(790 by a failing check, 76 by a crash signal such as a division by zero or an unchecked read, 1 by timeout), 0 survived, 14 did not compile (arithmetic or return-default forms the compiler rejects).
+Raw kill rate 100%; counting only kills by a failing check it is 790 of 867, 91.1%. There are no survivors to label, so nothing is called equivalent.
 
-Earlier tuning runs (seeds 11, 23, 47; the tool's per-line cap was 9 in those) found survivors that were closed by changing the code or the table, not
-by relabelling: unchecked vector reads under loop-bound mutants now go through at() so an out-of-range read throws (no undefined behaviour is left
-to run unchecked); dead initial values were removed (a vector that is fully overwritten has no literal default); a clamp before acos was replaced by
-atan2 (no clamp to mutate); redundant guards were deleted (the zero-normal and zero-length cases follow from atan2(0, 0) = 0 and from the sine test);
-and cases were added for the empty selection list, a reference count that differs from the transform count, a face without area next to a valid edge,
-two faces folded flat, the straightness limit on both sides (sine exactly 1e-9 left alone, 2e-9 filleted) and a rectangle away from the origin whose
-radius is limited by the shorter side.
+The record of the previous gate (seed 53) said 282 lines and a per-line cap of 40, while its JSON counted 464 executed lines; the 282 was a wrong figure
+in this text, and the cap of 40 had sampled the Apply line (it holds 42 candidates, so 2 of its mutants were not run). The present run replaces it.
+
+Earlier tuning runs (seeds 11, 23, 47, 53) found survivors that were closed by changing the code or the table, not by relabelling: unchecked vector reads
+under loop-bound mutants now go through at() so an out-of-range read throws; dead initial values were removed; a clamp before acos was replaced by atan2;
+redundant guards were deleted; and cases were added for the empty selection list, a reference count that differs from the transform count, a face
+without area next to a valid edge, two faces folded flat, the straightness limit on both sides and a rectangle away from the origin whose radius is
+limited by the shorter side. After the independent review this round added: a three-faces-on-one-edge case whose first two faces are not coplanar
+(guard `!= 2` against `< 2`), faces that share two or three edges (distinct faces versus shared edges), chains of selected faces in every listing order
+(union by root, not by vertex label), 100 equal weights and 100 equal keys plus interleaved groups (a stable sort versus an unstable one), float area,
+volume and box summaries compared at 1e-12 instead of exactly, and a unit vector made by division so that opposite vectors cancel exactly under
+fused multiply-add (the table case of two opposite segments gave a unit vector of the rounding residue when built with -mfma -ffp-contract=fast).
+The union step in the island code was simplified to `parent[find(o)] = label` (find(label) is always label there, so the old form had an equivalent
+mutant); the whole test group also passes when built with -mfma -ffp-contract=fast.
