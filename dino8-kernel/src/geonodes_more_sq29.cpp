@@ -180,7 +180,7 @@ std::vector<Bounds> InstanceBounds(const Instances& inst, const std::vector<Mesh
 }
 
 // The Euler angles (x, y, z in radians) of each instance's rotation, such that Rz Ry Rx of them is the rotation of the matrix with its column
-// lengths divided out (a mirrored matrix keeps its mirror in the angles). y is in [-pi/2, pi/2]. When the cosine of y is below 1e-9 the
+// lengths divided out. y is in [-pi/2, pi/2]. When the cosine of y is not above 1e-9 the
 // matrix is gimbal-locked: z is 0 and x carries the whole turn about the common axis. A matrix with a zero-length column is refused.
 std::vector<V3> InstanceRotations(const Instances& inst) {
   std::vector<V3> out;

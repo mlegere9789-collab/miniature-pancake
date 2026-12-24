@@ -273,7 +273,8 @@ def gen_g0125():
         add_case("rotation by the Euler angles %s" % (e,), [x])
     add_case("scales 2, 3 and 5 on the three axes with a generic rotation", [trs((0, 0, 0), (0.4, -0.9, 1.3), (2, 3, 5))])
     add_case("uniform scale 0.01 and 1000", [trs((4, 4, 4), (-0.7, 0.6, 2.9), (0.01, 0.01, 0.01)), trs((4, 4, 4), (-0.7, 0.6, 2.9), (1000, 1000, 1000))])
-    add_case("a mirrored axis keeps the mirror in the angles", [trs((0, 0, 0), (0.3, 0.2, 0.1), (-1, 1, 1)), trs((0, 0, 0), (0.3, 0.2, 0.1), (1, -2, 1)), trs((0, 0, 0), (0.3, 0.2, 0.1), (1, 1, -3))])
+    add_case("tiny but valid axis lengths (1e-12 on one axis at a time, 1e-100 on all three) are not refused", [trs((1, 2, 3), (0.4, -0.9, 1.3), (1e-12, 1, 1)), trs((1, 2, 3), (0.4, -0.9, 1.3), (1, 1e-12, 1)),
+             trs((1, 2, 3), (0.4, -0.9, 1.3), (1, 1, 1e-12)), trs((1, 2, 3), (0.4, -0.9, 1.3), (1e-100, 1e-100, 1e-100))])
     for sgn in (1.0, -1.0):
         for ez in (0.0, 0.7):
             e = (0.9, sgn * PI / 2, ez)
@@ -287,16 +288,25 @@ def gen_g0125():
     add_case("y = pi/2 - 2e-9 is not (cosine above 1e-9): z is reported", [trs((0, 0, 0), (0.9, PI / 2 - 2e-9, 0.4), (1, 1, 1))], group=2)
     add_case("y = -pi/2 + 5e-10 is gimbal-locked", [trs((0, 0, 0), (-0.8, -PI / 2 + 5e-10, 0.4), (1, 1, 1))], group=2)
     add_case("y = -pi/2 + 2e-9 is not", [trs((0, 0, 0), (-0.8, -PI / 2 + 2e-9, 0.4), (1, 1, 1))], group=2)
-    cos9 = mat([[1e-9, 0.6, 1.0], [0.0, 0.8, 0.0], [-1.0, 0.5, 2e-9]], (1, 2, 3))
-    add_case("a cosine of y of exactly 1e-9 is still gimbal-locked", [cos9], group=2)
+    for sx_ in (0.5, -0.8):
+        cx_ = math.sqrt(1.0 - sx_ * sx_)
+        # a proper rotation Rz(0) Ry Rx with cos y = 1e-9 exactly (sin y = 1 to double precision): rows (cy, sx, cx), (0, cx, -sx), (-1, cy sx, cy cx)
+        cos9 = mat([[1e-9, sx_, cx_], [0.0, cx_, -sx_], [-1.0, 1e-9 * sx_, 1e-9 * cx_]], (1, 2, 3))
+        assert euler_py(cos9)[2] == 0.0
+        add_case("a cosine of y of exactly 1e-9 (a proper rotation, sin x = %g) is still gimbal-locked" % sx_, [cos9], group=2)
+    for e in [(0.9, PI / 2 - 1.001e-9, 0.4), (-0.8, -PI / 2 + 1.001e-9, -0.6)]:
+        x = trs((0, 0, 0), e, (1, 1, 1))
+        got = euler_py(x)
+        assert abs(got[2] - e[2]) < 1e-5 and abs(got[2]) > 0.3, (e, got)  # the case tells the two branches apart: z is far from 0
+        add_case("y = %+g pi/2 %s 1.001e-9 (cosine 1.001e-9, just above the threshold): z is reported" % (1 if e[1] > 0 else -1, "-" if e[1] > 0 else "+"), [x], group=2)
     add_case("the identity", [IDENT], group=2)
     add_case("no instances", [], group=2)
     for k, s in enumerate([(0, 1, 1), (1, 0, 1), (1, 1, 0)]):
         case(r, "a zero-length axis %d is refused" % k, 2, 0.0, refuse=True, c=trs((1, 2, 3), (0.1, 0.2, 0.3), s))
     case(r, "a zero matrix among good ones is refused", 2, 0.0, refuse=True, c=inst_flat([IDENT, [0.0] * 16]))
     ROWS[r] = dict(op="geonodes_more::InstanceRotations", name="Instance Rotation", test="FamGeoNodesMore0125", tol="1e-9", kind="inst", id="D8-BLENDER-GEONODE-0125",
-                   statement="The Instance Rotation node, modelled by geonodes_more::InstanceRotations: for each instance's 4x4 matrix it returns Euler angles (x, y, z in radians, y in [-pi/2, pi/2]) such that Rz Ry Rx of them is the matrix's rotation with the lengths of its three axis columns divided out (the translation is ignored, a mirrored axis stays in the angles); when the cosine of y is not above 1e-9 the rotation is gimbal-locked and the angles are z = 0 with x carrying the turn; a matrix with a zero-length axis column is refused.",
-                   rest="the field form over instance domains, the rotation-mode and quaternion outputs of the reference application, the choice among equivalent angle triples there, and non-instance rotations")
+                   statement="The Instance Rotation node, modelled by geonodes_more::InstanceRotations: for each instance's 4x4 matrix it returns Euler angles (x, y, z in radians, y in [-pi/2, pi/2]) such that, for a matrix whose three axis columns are perpendicular and form a right-handed set (a rotation times positive scales, any translation), Rz Ry Rx of them is its rotation with the lengths of the columns divided out (the translation is ignored, and an axis of any positive length, however tiny, is accepted); when the cosine of y is not above 1e-9 the rotation is gimbal-locked and the angles are z = 0 with x carrying the turn; a matrix with a zero-length axis column is refused.",
+                   rest="matrices that are mirrored (negative determinant) or whose axis columns are not perpendicular (shear), where the angles the function gives are the closed-form angle formulas of the normalised columns but no public definition pins them, the field form over instance domains, the rotation-mode and quaternion outputs of the reference application, the choice among equivalent angle triples there, and non-instance rotations")
 
 
 def gen_g0126():
@@ -631,6 +641,8 @@ def gen_g0215():
     add_case("an octahedron's eight triangles and twelve pseudo-random queries", (oc[0], [list(f) for f in oc[1]]), qs)
     add_case("a tilted thin triangle", ([(0, 0, 0), (10, 1, 0), (5, 0.5, 2)], [[0, 1, 2]]), [(5, 5, 5), (-3, 0, 0), (12, 1, 1), (5, 0.4, 1)], group=2)
     add_case("no queries", t1, [], group=2)
+    add_case("tiny but valid triangles (edges of 1e-7, area 5e-15) are not refused", ([(0, 0, 0), (1e-7, 0, 0), (0, 1e-7, 0)], [[0, 1, 2]]), [(2e-8, 2e-8, 1e-7), (-1e-7, -1e-7, 0), (2e-7, 0, 0), (3e-8, 3e-8, 0)], group=2)
+    add_case("a tiny valid triangle behind a unit one", ([(0, 0, 0), (1, 0, 0), (0, 1, 0), (5, 5, 5), (5 + 1e-7, 5, 5), (5, 5 + 1e-7, 5)], [[0, 1, 2], [3, 4, 5]]), [(5.00000003, 5.00000003, 5.0000001), (0.2, 0.2, 1)], group=2)
     case(r, "a quad face is refused", 2, 0.0, refuse=True, a=enc(G.cube()), b=[0, 0, 0])
     case(r, "a mesh without faces is refused", 2, 0.0, refuse=True, a=enc(([(0, 0, 0)], [])), b=[0, 0, 0])
     case(r, "an empty mesh is refused", 2, 0.0, refuse=True, a=enc(([], [])), b=[0, 0, 0])
@@ -691,6 +703,12 @@ def gen_g0217():
     add_case("a general UV triangle with no zero difference: corners, inside and outside", m1, [1, 2, 4, 3, 2, 6], [(1, 2), (4, 3), (2, 6), (2.3, 3.7), (2.5, 3.5), (3, 4), (0, 0), (2.9, 3.9)])
     add_case("a weight of exactly -1e-12 is still inside", m1, uv1, [(-1e-12, 0.5), (0.5, -1e-12)], group=2)
     add_case("barycentric slack: -5e-13 is inside, -2e-12 is outside", m1, uv1, [(-5e-13, 0.5), (-2e-12, 0.5), (0.5, -5e-13), (0.5, -2e-12), (0.5 + 3e-13, 0.5 + 3e-13), (0.5 + 2e-12, 0.5 + 2e-12)], group=2)
+    from fractions import Fraction as Fr
+    for qq in [(-1.001e-12, 0.5), (0.5, -1.001e-12), (0.5 + 5.005e-13, 0.5 + 5.005e-13)]:
+        w = [1 - Fr(qq[0]) - Fr(qq[1]), Fr(qq[0]), Fr(qq[1])]  # exact weights in the UV triangle (0,0),(1,0),(0,1): one is below -1e-12 by 1e-15 at least
+        assert min(w) < Fr(-1, 10 ** 12) - Fr(1, 10 ** 16), qq
+    add_case("a weight of -1.001e-12 on b1, b2 and b0 in turn is outside (just beyond the slack)", m1, uv1, [(-1.001e-12, 0.5), (0.5, -1.001e-12), (0.5 + 5.005e-13, 0.5 + 5.005e-13)], group=2)
+    add_case("a tiny valid UV triangle (edges of 1e-7, UV area 5e-15) is not skipped", m1, [0, 0, 1e-7, 0, 0, 1e-7], [(2.5e-8, 2.5e-8), (0.0, 0.0), (1e-7, 0.0), (6e-8, 6e-8), (5e-8, 5e-8)], group=2)
     add_case("no faces and a query", ([(0, 0, 0)], []), [], [(0.5, 0.5)], group=2)
     add_case("no queries", m1, uv1, [], group=2)
     case(r, "a quad face is refused", 2, 0.0, refuse=True, a=enc(G.cube()), b=[0] * 36, c=[0.5, 0.5])
@@ -855,6 +873,8 @@ def gen_s0022():
     add_case("a mirrored camera frame", trs((0, 0, 0), (0, 0, 0), (-1, 1, 1)), (3, 4, -5))
     add_case("a point closer than one unit: the vector is still a unit vector", IDENT, (0.1, 0.2, -0.3), group=2)
     add_case("a point closer than one unit to a scaled camera", trs((0, 0, 0), (0, 0, 0), (4, 4, 4)), (0.5, 0.25, -0.125), group=2)
+    add_case("a tiny but valid camera frame (scale 1e-5, determinant 1e-15) is not singular", trs((1e-5, 2e-5, 3e-5), (0.4, -0.3, 1.1), (1e-5, 1e-5, 1e-5)), (3e-5, -1e-5, -2e-5), group=2)
+    add_case("a camera frame with scales 1e-3, 1e-4, 1e-6 (determinant 1e-13)", trs((0, 0, 0), (0.2, 0.1, 0.3), (1e-3, 1e-4, 1e-6)), (1e-3, 2e-4, -3e-6), group=2)
     add_case("a point at the camera: zero vector, zero depth, zero distance", trs((1, 2, 3), (0.3, 0.2, 0.1), (1, 1, 1)), (1, 2, 3), group=2)
     add_case("a point on the viewing plane has zero depth", IDENT, (3, 4, 0), group=2)
     for k, name in [(12, "x"), (13, "y"), (14, "z")]:
@@ -889,6 +909,8 @@ def gen_s0078():
     add_case("a box of zero size on y gives 0 for y only", IDENT, (0, 1, 0), (2, 1, 2), (1, 4, 1), group=2)
     add_case("a box of zero size on z gives 0 for z only", IDENT, (0, 0, 1), (2, 2, 1), (1, 1, 4), group=2)
     add_case("a box of zero size everywhere", IDENT, (1, 1, 1), (1, 1, 1), (3, 3, 3), group=2)
+    add_case("a tiny but valid object matrix (scale 1e-5, determinant 1e-15) is not singular", trs((1e-5, 2e-5, 3e-5), (0.4, -0.3, 1.1), (1e-5, 1e-5, 1e-5)), (-1, -1, -1), (1, 1, 1), (3e-5, -1e-5, -2e-5), group=2)
+    add_case("an object matrix with scales 1e-3, 1e-4, 1e-6 (determinant 1e-13)", trs((0, 0, 0), (0.2, 0.1, 0.3), (1e-3, 1e-4, 1e-6)), (-1, -1, -1), (1, 1, 1), (1e-3, 2e-4, -3e-6), group=2)
     add_case("a very thin box is not zero size", IDENT, (0, 0, 0), (1e-9, 1, 1), (5e-10, 0.5, 0.5), group=2)
     case(r, "a box with max below min on x is refused", 2, 0.0, refuse=True, a=IDENT, b=[1, 0, 0], c=[0.5, 1, 1], d=[0, 0, 0])
     case(r, "a box with max below min on y is refused", 2, 0.0, refuse=True, a=IDENT, b=[0, 1, 0], c=[1, 0.5, 1], d=[0, 0, 0])
