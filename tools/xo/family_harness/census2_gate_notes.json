@@ -26,7 +26,11 @@
     "label": "equivalent",
     "proof": "{} for an int return type is the value 0"
    }
-  ]
+  ],
+  "hand_mutants": {
+   "lines": "87-223",
+   "note": "call-site tolerance mutants of the tangent-circle code, each a build and run of extra::Census2: det == 0, fabs(det) < 1e-7 and fabs(det) < 1e-11 in LineLine; d == 0, fabs(d) < 1e-7 and 1e-11 in CircleCircle; c.r != 0, fabs(c.r) > 1e-7 and > 1e-11 for the inner circle of Loci; det != 0, > 1e-7 and > 1e-11 and r != 0, > 1e-7 and > 1e-11 in CirclesTangentToThreeLines: 15 mutants, all 15 killed"
+  }
  },
  "g34": {
   "survivors": [
@@ -37,7 +41,11 @@
     "label": "equivalent",
     "proof": "the IEEE remainder is x - n y with n the integer nearest x / y; replacing y by -y replaces n by -n and leaves the result unchanged"
    }
-  ]
+  ],
+  "hand_mutants": {
+   "lines": "229-363",
+   "note": "two more hand mutants, build and run of extra::Census2, both killed: the 1e-9 degree margin of the straight-back test of SetSegmentTangent removed, and the not-finite test removed from SetRadiusFromGrip (killed by the infinite and not-a-number grip cases)"
+  }
  },
  "g5grid": {
   "survivors": [
@@ -52,17 +60,28 @@
     "file": "cad2d_sq11_snap.h",
     "line": 193,
     "mutant": "k0 tolerance 1e-9 -> 1e-6",
-    "label": "outside the claim (equivalent except for rounding at the tolerance edge)",
-    "proof": "k0 only starts the scan; a candidate below the window by more than the edge tolerance is skipped by the p < lo - eps test that follows, so a larger fudge only adds such skipped candidates; the claim pins the edge tolerance itself with an exact-edge window and windows 100 times beyond it"
+    "label": "equivalent except for floating-point rounding at the tolerance edge, a zone the statement leaves unpinned",
+    "proof": "k0 only starts the scan: a candidate below the window by more than the edge tolerance is skipped by the p < lo - eps test that follows, so a larger fudge adds only candidates that test skips; the two differ only when a line lies within a few units of rounding of exactly 1e-9 of a spacing outside the window, and the statement says that such a line is not pinned (the kernel's own expression hi + spacing x 1e-9 and exact rational arithmetic on the same doubles disagree there, so no oracle can name the right answer). The claim pins the edge on both sides with offsets of 1e-10 and 1e-8 of a spacing"
    },
    {
     "file": "cad2d_sq11_snap.h",
     "line": 196,
     "mutant": "continue -> break when p < lo - eps",
-    "label": "outside the claim (equivalent except for rounding at the tolerance edge)",
-    "proof": "the first candidate k0 = ceil((lo - origin) / spacing - 1e-9) lies at or above lo - eps up to one unit of rounding, so the skipped case needs a candidate more than one rounding step below the edge, which the claim does not include"
+    "label": "equivalent except for floating-point rounding at the tolerance edge, a zone the statement leaves unpinned",
+    "proof": "the first candidate k0 = ceil((lo - origin) / spacing - 1e-9) lies at or above lo - eps up to rounding, and a candidate p == lo - eps exactly (the < versus <= mutant) or one rounding step below the edge (the continue versus break mutant) is the same unpinned zone of a few units of rounding around 1e-9 of a spacing"
+   },
+   {
+    "file": "cad2d_sq11_snap.h",
+    "line": 194,
+    "mutant": "<= -> < in the loop test origin + k x spacing <= hi + eps",
+    "label": "equivalent except for floating-point rounding at the tolerance edge, a zone the statement leaves unpinned",
+    "proof": "the two differ only for a line exactly at hi + eps in doubles, that is exactly at the tolerance edge to the rounding of the sum; the edge cases that used to pin it took their expected value from the kernel's own IEEE expression, which exact rational arithmetic on the same doubles contradicts (4 lines against 5), so they were removed and the statement no longer claims that point"
    }
-  ]
+  ],
+  "hand_mutants": {
+   "line": 100,
+   "note": "the gate tool makes no mutants on a namespace-scope constant (no executed line); hand mutants of kMinGridPixels = 8.0 (7.5, 8.5, 7.0, 9.0, 16.0, 4.0), build and run of extra::Census2, all 6 killed (by the 28 displayed-spacing cases and the 44 grid windows)"
+  }
  },
  "g6osnap": {
   "survivors": [
@@ -77,10 +96,14 @@
     "file": "cad2d_sysvars.h",
     "line": 74,
     "mutant": "b > a -> b >= a in Trim",
-    "label": "equivalent for the claim",
-    "proof": "when b == a the mutated loop either stops at once (the character before is not blank) or backs b below a, and substr(a, b - a) then returns the empty rest of the string; for an empty text it reads the byte before the string's first character, which lies inside the std::string object and is not blank; ASAN cannot observe it"
+    "label": "equivalent for the result of the claim; a real out-of-range read that only an assertions-hardened library observes",
+    "proof": "when b == a the mutated loop either stops at once or backs b below a, and substr(a, b - a) returns the empty rest, so ParseOsnap3d answers the same on all 65 texts (checked: the 65 texts give no difference with the mutant); for an empty or blank-only text the mutated test reads s[b - 1] with b == 0, one byte before the string. Checked with a test program over the 65 texts built four ways, original and mutant each: plain (no difference, passes), -fsanitize=address (passes, ASAN does not abort on it: the byte is inside the std::string object, not outside an allocation), -D_GLIBCXX_ASSERTIONS (the mutant aborts with 'Assertion __pos <= size() failed' in basic_string::operator[], the original passes) and both together (same abort). The assertions-hardened abort is the kill evidence; the plain-build gate cannot see it"
    }
-  ]
+  ],
+  "hand_mutants": {
+   "line": 56,
+   "note": "the gate tool makes no mutants on the namespace-scope constants kZVertex 1, kZMidpoint 2, kZCenter 4, kZKnot 8, kZPerpendicular 16, kZNearest 32; hand mutants set each to 0 and to 64 (12 mutants), build and run of extra::Census2, all 12 killed"
+  }
  },
  "g7sel": {
   "survivors": [
