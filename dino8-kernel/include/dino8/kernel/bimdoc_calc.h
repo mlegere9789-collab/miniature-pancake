@@ -241,7 +241,10 @@ inline bool Test(const Condition& c, const Record& r) {
   }
   if (c.op == Op::HasValue) return v.Defined();
   if (c.op == Op::HasNoValue) return !v.Defined();
-  if (!v.Defined()) return c.op == Op::Ne || c.op == Op::NotContains || c.op == Op::ClassIsNot || c.op == Op::NotBeginsWith || c.op == Op::NotEndsWith;
+  if (!v.Defined()) {
+    if (c.op == Op::ClassIsNot) return true;
+    return c.op == Op::Ne || c.op == Op::NotContains || c.op == Op::NotBeginsWith || c.op == Op::NotEndsWith;
+  }
   auto text = [](const Value& x) { return x.kind == Value::Str ? x.s : FormatNumber(x.n, -1); };
   switch (c.op) {
     case Op::Eq: case Op::Ne: {
