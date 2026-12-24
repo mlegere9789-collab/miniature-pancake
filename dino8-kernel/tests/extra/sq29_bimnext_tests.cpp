@@ -77,6 +77,16 @@ D8_EXTRA_TEST(Sq29BimNextAsdCombinations) {
     for (const std::string& s : {std::string(""), std::string("L W E S"), std::string("L Lr S R W E")}) none = none && bn::Asce7Asd(Words(s)).empty();
     Ok(none, row, 0, "without a dead load case nothing is generated");
   }
+  // clause: D8-REVIT-SPLIT-0065 c5
+  {
+    std::vector<b3::LoadCombo> out;
+    const std::set<std::string> have = {"D", "L"};
+    const std::vector<b3::ComboSlot> slots = {{true, {b3::LoadTerm{"D", 1.0}}}, {true, {b3::LoadTerm{"L", 1.0}}}};
+    b3::ExpandSlots(slots, have, out);
+    b3::ExpandSlots(slots, have, out);
+    b3::ExpandSlots({{true, {b3::LoadTerm{"D", 1.0}}}, {true, {b3::LoadTerm{"L", 0.5}}}}, have, out);
+    Ok(out.size() == 2 && out[0].name == "1D+1L" && out[1].name == "1D+0.5L", row, 0, "a combination whose name was already generated is not repeated, a different factor is a different combination");
+  }
 }
 
 // ---- D8-REVIT-SPLIT-0071 ---------------------------------------------------------------------------------------------------
@@ -179,6 +189,11 @@ D8_EXTRA_TEST(Sq29BimNextPipeSizeDarcy) {
     fl.mu = gc[k].mu;
     Ok(Near(b3::VelocityRound(gc[k].q, gc[k].d), gc[k].velocity, 1e-12) && Near(b3::FrictionGradient(gc[k].q, gc[k].d, fl, gc[k].rough), gc[k].gradient, 1e-9), row, k, "velocity and Darcy-Weisbach gradient in Pa per metre (laminar and Colebrook-White)");
   }
+  const std::vector<fambn::DarcyCase>& dc = fambn::DarcyCases();
+  for (std::size_t k = 0; k < dc.size(); ++k) {
+    // clause: D8-REVIT-SPLIT-0068 c1
+    Ok(Near(b3::DarcyFriction(dc[k].re, dc[k].rel), dc[k].f, 1e-11, 1e-300), row, k, "Darcy friction factor: zero for Re <= 0, 64/Re below Re 2300, Colebrook-White from 2300");
+  }
   const std::vector<fambn::SelCase>& sc = fambn::SelCases();
   for (std::size_t k = 0; k < sc.size(); ++k) {
     const fambn::SelCase& c = sc[k];
@@ -263,6 +278,16 @@ D8_EXTRA_TEST(Sq29BimNextCarbonPerStage) {
     if (!c.filter.empty()) Ok(same, row, k, "a list of stages limits the breakdown to those stages; a stage no factor carries gives nothing");
     // clause: D8-FORMA-SPLIT-0017 c3
     Ok(Near(r.total, c.total, 1e-12, 1e-9), row, k, "the total is the sum of the stages kept");
+    // clause: D8-FORMA-SPLIT-0017 c6
+    auto grouped = [](const std::map<std::string, double>& got, const std::vector<std::pair<std::string, double>>& want) {
+      bool same = got.size() == want.size();
+      for (const auto& w : want) {
+        auto it = got.find(w.first);
+        same = same && it != got.end() && Near(it->second, w.second, 1e-12, 1e-9);
+      }
+      return same;
+    };
+    Ok(grouped(r.byMaterial, c.by_material) && grouped(r.bySystem, c.by_system) && grouped(r.byElement, c.by_element), row, k, "the groupings by material, system and element hold the same kept-stage sums");
     // clause: D8-FORMA-SPLIT-0017 c4
     Ok(r.missing.size() == 1 && r.missing[0] == "mycelium", row, k, "a material without a factor adds nothing and is reported once");
   }
@@ -273,7 +298,8 @@ D8_EXTRA_TEST(Sq29BimNextCarbonPerStage) {
   const double value_of[4] = {300.0, 250.0, 280.0, 240.0};
   for (std::size_t k = 0; k < lk.size(); ++k) {
     fo::FactorDb d2;
-    for (int bit = 0; bit < 4; ++bit) {
+    for (int n = 0; n < 4; ++n) {
+      const int bit = lk[k].reversed ? 3 - n : n;
       if (!((lk[k].mask >> bit) & 1)) continue;
       fo::EmissionFactor e;
       e.material = "concrete";
@@ -283,7 +309,7 @@ D8_EXTRA_TEST(Sq29BimNextCarbonPerStage) {
       d2.Add(e);
     }
     const fo::CarbonBreakdown r = fo::EmbodiedCarbon(d2, lk[k].region, {{"x", "s", "concrete", 1.0}});
-    Ok(lk[k].found ? (r.missing.empty() && Near(r.total, lk[k].a1a3, 1e-12)) : (r.missing.size() == 1 && r.total == 0.0), row, k, "factor lookup: user entry of the region, user entry for all regions, built-in of the region, built-in for all regions, in that order");
+    Ok(lk[k].found ? (r.missing.empty() && Near(r.total, lk[k].a1a3, 1e-12)) : (r.missing.size() == 1 && r.total == 0.0), row, k, "factor lookup: user entry of the region, user entry for all regions, built-in of the region, built-in for all regions, whatever order the entries were added in");
   }
 }
 

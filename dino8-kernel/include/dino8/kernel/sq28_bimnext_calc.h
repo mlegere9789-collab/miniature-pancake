@@ -38,7 +38,8 @@ inline std::vector<bim3::LoadCombo> Asce7Asd(const std::set<std::string>& avail)
 // ---------------------------------------------------------------------------------------------------------------------------
 // Circuit wire size from the circuit rating. The load current is I = S / V on one phase and I = S / (sqrt(3) V) on three phases (S the
 // apparent power in volt-amperes, V the supply voltage: line to neutral on one phase, line to line on three); the size is then the first
-// of the ascending conductor areas whose voltage drop stays within `limit_percent` of V (bim3::SizeWireByDrop). The limit defaults to 3 %.
+// of the ascending conductor areas whose voltage drop stays within `limit_percent` of V, with a rounding slack of 1e-12 percent (bim3::SizeWireByDrop).
+// The limit defaults to 3 %.
 // A rating or voltage that is not positive, a negative run length, or a phase count other than 1 or 3 gives ok = false.
 inline constexpr double kDefaultCircuitDropPercent = 3.0;
 inline double CircuitCurrent(double rating_va, double volts, int phases) {
@@ -53,8 +54,9 @@ inline bim3::WireChoice SizeCircuitWire(double rating_va, double volts, int phas
 // ---------------------------------------------------------------------------------------------------------------------------
 // Pipe size by Darcy-Weisbach friction and velocity. The pressure gradient is f / D x rho V^2 / 2 in Pa per metre with f from
 // bim3::DarcyFriction (laminar 64/Re below Re 2300, Colebrook-White above) at relative roughness epsilon / D. The smallest listed inside
-// diameter that satisfies the active criteria is chosen (AND: all active criteria; OR: any one; with no active criterion the smallest
-// positive diameter). Sanitary (drainage) piping is excluded: the answer is -1, as it is for a flow that is not positive and when no
+// diameter that satisfies the active criteria is chosen (AND: all active criteria; OR: any one, used only when both criteria are active; with no
+// active criterion the smallest positive diameter; of equal diameters the earlier one). A velocity may exceed its limit by 1e-12 m/s and a gradient
+// its limit by 1e-9 Pa/m (rounding slack). Sanitary (drainage) piping is excluded: the answer is -1, as it is for a flow that is not positive and when no
 // listed diameter qualifies. Returns the index into `inside_diameters`.
 struct DarcyPipeCriteria {
   bool use_velocity = false, use_friction = false;
@@ -104,7 +106,6 @@ inline MemberLoadForce MemberLineLoad(double intensity, double length, double an
     r.axial = -r.total * std::sin(a);
     r.normal = -r.total * std::cos(a);
   } else {
-    r.axial = 0.0;
     r.normal = r.total;
   }
   r.ok = true;

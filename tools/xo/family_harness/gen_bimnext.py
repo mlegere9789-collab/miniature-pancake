@@ -115,7 +115,7 @@ def circuit(va, volts, ph, length, rho, limit, areas):
     for i, a in enumerate(areas):
         drop = k * cur * rho / a * length
         pct = drop / volts * 100.0
-        if pct <= limit:
+        if pct <= limit + 1e-12:   # documented rounding slack of 1e-12 percent
             return True, i, drop, pct
     return False, 0, 0.0, 0.0
 
@@ -137,6 +137,9 @@ BND_AREAS = [2.0, 4.0, 8.0]
 CIRC.append((1280, 128, 1, 20, 0.03125, 2.44140625, BND_AREAS))
 CIRC.append((1280, 128, 1, 20, 0.03125, 2.4414062, BND_AREAS))
 CIRC.append((1280, 128, 1, 20, 0.03125, 2.44140626, BND_AREAS))
+CIRC.append((1280, 128, 1, 20, 0.03125, 2.44140625 - 5e-13, BND_AREAS))   # inside the 1e-12 slack: still passes
+CIRC.append((1280, 128, 1, 20, 0.03125, 2.44140625 - 2e-12, BND_AREAS))   # outside the slack: next size
+CIRC.append((1.0, 0.5, 1, 1, COPPER, None, AREAS))                         # a supply voltage below 1 V
 # three phase: the limit just above and just below the drop of one size
 cur3 = 20000 / (math.sqrt(3) * 400)
 pct3 = math.sqrt(3) * cur3 * COPPER / 16e-6 * 60 / 400 * 100
@@ -320,6 +323,16 @@ GLYCOL = (1050.0, 4.0e-3)
 DIAS = [0.016, 0.020, 0.025, 0.032, 0.040, 0.050, 0.065, 0.080, 0.100]
 GRAD_CASES = [(0.0005, 0.032, WATER, 4.5e-5), (0.002, 0.050, WATER, 4.5e-5), (0.002, 0.050, WATER, 1.5e-6), (0.002, 0.050, WATER, 0.0), (0.0001, 0.020, GLYCOL, 4.5e-5),
               (0.00002, 0.025, GLYCOL, 4.5e-5), (0.01, 0.100, WATER, 4.5e-5), (0.0005, 0.016, GLYCOL, 2.6e-4), (0.004, 0.065, WATER, 1.5e-6)]
+DARCY = [(0.0, 1e-3), (-5.0, 1e-3), (0.5, 0.0), (1000.0, 1e-3), (2299.0, 0.01), (2299.999, 0.0), (2300.0, 1e-5), (2300.0, 0.05), (2301.0, 1e-3), (3000.0, 0.0), (5000.0, 1e-5), (1e4, 1e-3), (1e4, 0.05),
+          (1e5, 0.0), (1e5, 1e-3), (1e6, 1e-5), (1e6, 0.01), (1e7, 1e-6), (1e7, 0.05), (4.0e4, 2e-4)]
+w("struct DarcyCase { double re, rel, f; };")
+w("inline const std::vector<DarcyCase>& DarcyCases() {")
+w("  static const std::vector<DarcyCase> v = {")
+for (re, rel) in DARCY:
+    w("    {%s, %s, %s}," % (f(re), f(rel), f(colebrook_f(re, rel))))
+w("  };")
+w("  return v;")
+w("}")
 w("struct GradCase { double q, d, rho, mu, rough, gradient, velocity, reynolds; };")
 w("inline const std::vector<GradCase>& GradCases() {")
 w("  static const std::vector<GradCase> v = {")
@@ -339,8 +352,8 @@ def select(qv, fl, rg, dias, uv, uf, vmax, pmax, logic_or, sanitary):
         if not d > 0:
             continue
         gr, v, _ = grad(qv, d, fl[0], fl[1], rg)
-        vok = (not uv) or v <= vmax
-        fok = (not uf) or gr <= pmax
+        vok = (not uv) or v <= vmax + 1e-12     # documented slack
+        fok = (not uf) or gr <= pmax + 1e-9
         if uv and uf:
             ok = (vok or fok) if logic_or else (vok and fok)
         else:
@@ -381,6 +394,17 @@ for k in (3, 5):
     vk = gs[k][1]
     SEL.append((q1, WATER, 4.5e-5, DIAS, True, False, vk * 1.0001, 0.0, False, False))
     SEL.append((q1, WATER, 4.5e-5, DIAS, True, False, vk * 0.9999, 0.0, False, False))
+SEL.append((q1, WATER, 4.5e-5, DIAS, True, False, 1.5, 0.0, True, False))    # a single active criterion ignores the and/or choice
+SEL.append((q1, WATER, 4.5e-5, DIAS, False, True, 0.0, 300.0, True, False))
+SEL.append((q1, WATER, 4.5e-5, [0.040, 0.032, 0.032, 0.025], False, True, 0.0, 400.0, False, False))   # equal diameters: the earlier one
+SEL.append((q1, WATER, 4.5e-5, [0.0, 0.05, 0.032], False, False, 0.0, 0.0, False, False))              # no criterion: the smallest positive diameter
+SEL.append((q1, WATER, 4.5e-5, [0.05, 0.0, 0.032], False, False, 0.0, 0.0, False, False))
+for k in (3, 5):
+    gk, vk = gs[k][0], gs[k][1]
+    SEL.append((q1, WATER, 4.5e-5, DIAS, True, False, vk - 5e-13, 0.0, False, False))   # inside the 1e-12 slack
+    SEL.append((q1, WATER, 4.5e-5, DIAS, True, False, vk - 2e-12, 0.0, False, False))   # outside it
+    SEL.append((q1, WATER, 4.5e-5, DIAS, False, True, 0.0, gk - 5e-10, False, False))   # inside the 1e-9 Pa/m slack
+    SEL.append((q1, WATER, 4.5e-5, DIAS, False, True, 0.0, gk - 2e-9, False, False))    # outside it
 # a limit exactly at the size boundary: velocity limit equal to the velocity of the 0.040 size would be fp dependent, so it is not pinned here
 w("struct SelCase { double q, rho, mu, rough; std::vector<double> dias; bool use_v, use_f; double vmax, pmax; bool logic_or, sanitary; int expect; };")
 w("inline const std::vector<SelCase>& SelCases() {")
@@ -468,7 +492,7 @@ ITEMS = [("e1", "structure", "concrete", 420.0), ("e2", "structure", "rebar", 33
 FILTERS = [[], ["A1A3"], ["A1A3", "D"], ["C1C4", "D", "A4"], ["B4"], ["X9"], ["A1A3", "X9"]]
 w("struct CarbonFactorRow { std::string material, unit; std::vector<std::pair<std::string, double>> stages; };")
 w("struct CarbonItemRow { std::string element, system, material; double quantity; };")
-w("struct CarbonStageCase { std::vector<std::string> filter; std::vector<std::pair<std::string, double>> by_stage; double total; };")
+w("struct CarbonStageCase { std::vector<std::string> filter; std::vector<std::pair<std::string, double>> by_stage; double total; std::vector<std::pair<std::string, double>> by_material, by_system, by_element; };")
 w("inline const std::vector<CarbonFactorRow>& CarbonFactors() {")
 w("  static const std::vector<CarbonFactorRow> v = {")
 for mname, (unit, st) in FACT.items():
@@ -495,7 +519,15 @@ for flt in FILTERS:
                 continue
             bys[st] = bys.get(st, 0.0) + qty * val
     tot = sum(bys.values())
-    w("    {%s, {%s}, %s}," % (slist(flt), ", ".join("{%s, %s}" % (q(k), f(bys[k])) for k in sorted(bys)), f(tot)))
+    grp = {"m": {}, "s": {}, "e": {}}
+    for (el, sy, mat, qty) in ITEMS:
+        if mat not in FACT:
+            continue
+        sm = sum(qty * val for st, val in FACT[mat][1].items() if (not flt or st in flt))
+        for key, name in (("m", mat), ("s", sy), ("e", el)):
+            grp[key][name] = grp[key].get(name, 0.0) + sm
+    gtxt = lambda d: "{%s}" % ", ".join("{%s, %s}" % (q(k), f(d[k])) for k in sorted(d))
+    w("    {%s, {%s}, %s, %s, %s, %s}," % (slist(flt), ", ".join("{%s, %s}" % (q(k), f(bys[k])) for k in sorted(bys)), f(tot), gtxt(grp["m"]), gtxt(grp["s"]), gtxt(grp["e"])))
 w("  };")
 w("  return v;")
 w("}")
@@ -503,10 +535,11 @@ w("}")
 
 # factor lookup order: entries (region, user, A1A3 value); the rank is user+region, user+global, built-in+region, built-in+global
 ENT = [("global", False, 300.0), ("EU", False, 250.0), ("global", True, 280.0), ("EU", True, 240.0)]
-w("struct LookupCase { int mask; std::string region; bool found; double a1a3; };")
+w("struct LookupCase { int mask; bool reversed; std::string region; bool found; double a1a3; };")
 w("inline const std::vector<LookupCase>& LookupCases() {")
 w("  static const std::vector<LookupCase> v = {")
 for mask in range(16):
+  for reversed_ in (False, True):
     for region in ("EU", "US"):
         best = None
         for bit, (rg, user, val) in enumerate(ENT):
@@ -517,7 +550,7 @@ for mask in range(16):
             rank = (0 if user else 2) + (0 if rg == region else 1)
             if best is None or rank < best[0]:
                 best = (rank, val)
-        w("    {%d, %s, %s, %s}," % (mask, q(region), "true" if best else "false", f(best[1] if best else 0.0)))
+        w("    {%d, %s, %s, %s, %s}," % (mask, "true" if reversed_ else "false", q(region), "true" if best else "false", f(best[1] if best else 0.0)))
 w("  };")
 w("  return v;")
 w("}")
