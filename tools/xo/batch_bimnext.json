@@ -2,15 +2,6 @@
  "batch_id": "p2-bimnext",
  "branch": "w0-p2-bimnext",
  "scope_note": "exhaustive over all 536 mutants of the claimed ranges, seed 31 (tuning seeds 13, 17, 29), gate at commit 699b917c: sq28_bimnext_calc.h 1-115 (all new code); bim3_calc.h 526-527,529 (CircleArea, VelocityRound, DynamicPressure), 537-555 (DarcyFriction, FrictionGradient), 669-683 (SizeWireByDrop), 776-780 (FormatFactor), 795-822 (ExpandSlots); bim4_calc.h 438-445 (InsulationVolumeElbow, InsulationVolumeReducer), 505-528 (ApplySlopeFromReference); src/sq15_bim_mep.cpp 9-54 (ShapeArea, WrapDuct); forma_carbon.h 35-52 (FactorDb::Find), 74-98 (EmbodiedCarbon)",
- "split_rows": [
-  "D8-FORMA-SPLITB-4601",
-  "D8-REVIT-SPLITB-4601",
-  "D8-REVIT-SPLITB-4602",
-  "D8-REVIT-SPLITB-4603",
-  "D8-REVIT-SPLITB-4604",
-  "D8-REVIT-SPLITB-4605",
-  "D8-REVIT-SPLITB-4606"
- ],
  "legacy": false,
  "rows": [
   {

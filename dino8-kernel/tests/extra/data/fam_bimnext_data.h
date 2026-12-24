@@ -2,6 +2,7 @@
 // Tables of the bimnext batch: inputs and expected values computed outside the C++ (see the generator header).
 #pragma once
 #include <string>
+#include <utility>
 #include <vector>
 namespace fambn {
 struct AsdCombo { std::string name; std::vector<std::pair<std::string, double>> terms; };

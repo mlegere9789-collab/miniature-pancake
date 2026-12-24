@@ -22,7 +22,7 @@ for i, g in enumerate(a.gate):
     rel.append("parity/qc/w0_p2_bimnext_gate/" + name)
     stats.append(json.load(open(g, encoding="utf-8")))
 rows = json.load(open(os.path.join(ROOT, "tools", "xo", "family_harness", "bimnext_rows.json"), encoding="utf-8"))
-man = {"batch_id": "p2-bimnext", "branch": "w0-p2-bimnext", "scope_note": a.scope, "split_rows": sorted(r["remainder"] for r in rows), "legacy": False,
+man = {"batch_id": "p2-bimnext", "branch": "w0-p2-bimnext", "scope_note": a.scope, "legacy": False,
        "rows": [{"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": rel, "own_mutants": 0, "own_killed": 0, "split_rows": [r["remainder"]]} for r in rows]}
 json.dump(man, open(os.path.join(ROOT, "tools", "xo", "batch_bimnext.json"), "w"), indent=1)
 k = sum(s["killed"] for s in stats)
