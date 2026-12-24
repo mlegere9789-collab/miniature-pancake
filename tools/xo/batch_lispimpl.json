@@ -1,7 +1,7 @@
 {
  "batch_id": "p2-lispimpl",
  "branch": "w0-p2-lispimpl",
- "base": "b3576c9ddd99ae56c5b997d774f304e99b65df2e",
+ "base": "10fc4c6ce7f37dc1c03f77a1ee69d92e847f6e49",
  "scope_note": "The credits cover the AutoLISP interpreter (dino8-app/src/script/Lisp.cpp) through one table-driven harness; each statement is narrowed to the functions and notations its table pins.",
  "rows": [
   {
@@ -47,10 +47,7 @@
     "parity/qc/w0_p2_lispimpl_gate/ang_tos.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-3802"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-LISP-0112",
@@ -95,10 +92,7 @@
     "parity/qc/w0_p2_lispimpl_gate/ang_tof.json"
    ],
    "own_mutants": 4,
-   "own_killed": 4,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-3801"
-   ]
+   "own_killed": 4
   },
   {
    "id": "D8-AUTOCAD-LISP-0152",
@@ -139,10 +133,7 @@
     "parity/qc/w0_p2_lispimpl_gate/dist.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-3803"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-LISP-0141",
@@ -183,10 +174,7 @@
     "parity/qc/w0_p2_lispimpl_gate/cv.json"
    ],
    "own_mutants": 9,
-   "own_killed": 9,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-3804"
-   ]
+   "own_killed": 9
   },
   {
    "id": "D8-AUTOCAD-LISP-0539",
@@ -220,10 +208,7 @@
     "parity/qc/w0_p2_lispimpl_gate/str_b.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-3805"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-LISP-0540",
@@ -257,10 +242,7 @@
     "parity/qc/w0_p2_lispimpl_gate/str_b.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-3806"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-LISP-0510",
@@ -298,10 +280,7 @@
     "parity/qc/w0_p2_lispimpl_gate/str_b.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-3807"
-   ]
+   "own_killed": 0
   },
   {
    "id": "D8-AUTOCAD-LISP-0560",
@@ -330,10 +309,7 @@
     "parity/qc/w0_p2_lispimpl_gate/fn.json"
    ],
    "own_mutants": 9,
-   "own_killed": 9,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-3808"
-   ]
+   "own_killed": 9
   },
   {
    "id": "D8-AUTOCAD-LISP-0085",
@@ -362,10 +338,7 @@
     "parity/qc/w0_p2_lispimpl_gate/e85.json"
    ],
    "own_mutants": 19,
-   "own_killed": 19,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-3809"
-   ]
+   "own_killed": 19
   },
   {
    "id": "D8-AUTOCAD-LISP-0086",
@@ -394,10 +367,7 @@
     "parity/qc/w0_p2_lispimpl_gate/e86.json"
    ],
    "own_mutants": 19,
-   "own_killed": 19,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-3810"
-   ]
+   "own_killed": 19
   },
   {
    "id": "D8-AUTOCAD-LISP-0087",
@@ -426,10 +396,7 @@
     "parity/qc/w0_p2_lispimpl_gate/e87.json"
    ],
    "own_mutants": 19,
-   "own_killed": 19,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-3811"
-   ]
+   "own_killed": 19
   },
   {
    "id": "D8-AUTOCAD-LISP-0227",
@@ -474,10 +441,10 @@
     "parity/qc/w0_p2_lispimpl_gate/load.json"
    ],
    "own_mutants": 0,
-   "own_killed": 0,
-   "split_rows": [
-    "D8-AUTOCAD-SPLITB-3812"
-   ]
+   "own_killed": 0
   }
+ ],
+ "allow_test_edits": [
+  "dino8-kernel/tests/extra/data/sq28b_lispimpl_data.h:generated case table of this family; the tolerances of the cvunit cases are now 1e-9 relative (tighter), and cases are added"
  ]
 }
