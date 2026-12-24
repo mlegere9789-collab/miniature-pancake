@@ -1,0 +1,86 @@
+{
+ "ang_tos": {
+  "ranges": "115-121,932,935-946,1073-1078,1081-1134,1429-1437",
+  "justify": [
+   "116, 119, 127, 131, 944, 1471: outside the claim, the wording of the refusal messages is not pinned (that the argument is refused is)",
+   "936,938: equivalent for angtos, the defaults of AUNITS, AUPREC and UNITMODE are 0 and the mutant returns 0; the host variable reader's own defaults are pinned by the dist group",
+   "1074: equivalent, fmod's result takes the sign of the dividend and its magnitude does not depend on the sign of the divisor",
+   "1084-1091 literal and bound mutants: outside the claim, precisions 1 and 3 of degrees-minutes-seconds are left to the remainder row D8-AUTOCAD-SPLITB-3802; 1087 min(prec-4,6) is equivalent because precision is refused above 8 so prec-4 is at most 4; 1091 n % -60 is equivalent because n is not negative and the remainder takes the sign of the dividend",
+   "1108 full: equivalent, the value is compared only when the mode is not radians; 1116 rfind position 1 for 0: equivalent, the text starts with a digit so a match at position 1 cannot also be one at 0",
+   "1124-1126 < to <=: equivalent, fabs(deg-90) is a whole multiple of the spacing of doubles near 90 (2^-46; 2^-45 near 180; 2^-44 near 270) and the double 1e-9 has an odd mantissa so is never such a multiple; 1128 th init is a dead initialiser; 1129-1131 <= : equivalent, the exact values 90, 180 and 270 returned earlier"
+  ]
+ },
+ "ang_tof": {
+  "ranges": "62-69,115-117,126-129,932,935-946,949-954,996-1009,1073-1078,1137-1195,1439-1446",
+  "justify": [
+   "116, 119, 127, 131, 944, 1471: outside the claim, the wording of the refusal messages is not pinned (that the argument is refused is)",
+   "936,938: equivalent for angtof, the default of AUNITS is 0 and the mutant returns 0; 952: equivalent, the empty string literal and {} are the same string",
+   "998: equivalent, the later strtod end check refuses text without digits; 1074: equivalent, fmod's result does not depend on the sign of the divisor",
+   "1002, 1145, 1172: outside the claim, text with an exponent is left to the remainder row D8-AUTOCAD-SPLITB-3801 (the table no longer pins it as nil); 1170 literal: outside the claim, a d suffix on decimal degrees is not pinned (nor is any suffix of another notation)",
+   "1140,1143,1153,1156: equivalent, s[size()] of a std::string is the NUL character, neither a sign, a digit nor a mark, so a bound of <= acts as <",
+   "1147,1168,1186: dead initialisers (assigned before every read)",
+   "1185 size 3 to 2: equivalent, a two-letter text leaves an empty middle that the parser refuses"
+  ]
+ },
+ "dist": {
+  "ranges": "115-117,126-129,935-946,949-954,996-1009,1011-1016,1018-1039,1041-1070,1448-1455",
+  "justify": [
+   "116, 119, 127, 131, 944, 1471: outside the claim, the wording of the refusal messages is not pinned (that the argument is refused is)",
+   "952: equivalent (same empty string); 998: equivalent, the later strtod end check refuses the digit-less texts; 1002: equivalent, break and continue at an exponent letter lead to the same strtod end check",
+   "1020: unreachable, both callers pass non-empty text; 1036: equivalent, the part is trimmed by the callee so the separating blank is dropped either way; 1050: dead initialiser",
+   "1024: outside the claim, a space inside a number (1 2) is left to the remainder row D8-AUTOCAD-SPLITB-3803; 1033, 1045, 1058: outside the claim, text with an exponent other than in the scientific notation is left to D8-AUTOCAD-SPLITB-3803; 1451 literal: outside the claim, the mode taken when the host has no variable reader (decimal against scientific cannot be told apart without exponent text)"
+  ]
+ },
+ "cv": {
+  "ranges": "115-121,126-129,932,1203-1208,1210-1212,1214-1216,1218-1220,1222-1229,1231-1241,1261-1267,1269-1288,1291-1310,1467-1484",
+  "justify": [
+   "116, 119, 127, 131, 944, 1471: outside the claim, the wording of the refusal messages is not pinned (that the argument is refused is)",
+   "1277: equivalent, s[size()] is NUL and the substring is clipped to the text; 1284 base 9 or 11: equivalent, valid exponents are 0 to 6 and every other digit string is refused in both bases; 1296: equivalent, the mutant negates every dimension vector, and only equality of two vectors and a zero test are read",
+   "1297 and 1302 logical: outside the claim, compound units that mix a temperature with another unit and temperatures with powers (celsius^2 and the like) are named in the text of the remainder row D8-AUTOCAD-SPLITB-3804; 1476 size < 0: equivalent, an unsigned size is never below 0 and the list case is covered by the second test"
+  ]
+ },
+ "str_a": {
+  "ranges": "86-91,93-102,115-117,126-129,935-942,949-954,956-956,962-970,972-979,981-981,983-993,2456-2479,2483-2495,2497-2502",
+  "justify": [
+   "116, 119, 127, 131, 944, 1471: outside the claim, the wording of the refusal messages is not pinned (that the argument is refused is)",
+   "90 and 95: outside the claim, code point values are not read by acet-str-find, acet-str-format or acet-str-replace (they count characters); non-ASCII case handling is left to remainder rows D8-AUTOCAD-SPLITB-3805 and 3807; 90 n=0 for ASCII: equivalent, the byte then takes the stray-byte path and is pushed unchanged",
+   "966: equivalent, zero gives units 0 and the sign is dropped when units is 0; 981: equivalent, the computation is invariant under negating the denominator and the units together; 992 whole % 12 to whole % -12: equivalent, whole is units/den with units from llround of a non-negative number, so it is not negative and the remainder takes the sign of the dividend, giving the same value for 12 and -12",
+   "2459: outside the claim, which value of the third argument of acet-str-find ignores case is not pinned (the table pins only that the two values differ), left to D8-AUTOCAD-SPLITB-3805 and 3807",
+   "2488 and 2491: outside the claim, a percent sign that is not a placeholder and a placeholder with no argument are left to D8-AUTOCAD-SPLITB-3806"
+  ]
+ },
+ "str_b": {
+  "ranges": "62-69,115-117,126-129,949-954,2398-2452,3803-3810,3813-3818",
+  "justify": [
+   "116, 119, 127, 131, 944, 1471: outside the claim, the wording of the refusal messages is not pinned (that the argument is refused is)",
+   "2417 < to <=: equivalent, the plain search from the end of the text finds nothing; 2435 and 2450: equivalent, a search of an empty tail only matches empty text, which the loop skips, and appending from the end of the text appends nothing"
+  ]
+ },
+ "fn": {
+  "ranges": "130-133,2272-2273,2276-2285,3607-3611,3614-3618,3628-3644,4199-4219,4222-4224,4228,4231,4234-4235,4237,4256,4333-4340",
+  "justify": [
+   "131: outside the claim, the wording of the refusal message of a non-list argument",
+   "3630 and 3632 < to <=: equivalent, the extra pass or the extra run has mid and hi at the end of the list and copies the list unchanged"
+  ]
+ },
+ "e85": {
+  "ranges": "28,3831",
+  "justify": []
+ },
+ "e86": {
+  "ranges": "28,3829",
+  "justify": []
+ },
+ "e87": {
+  "ranges": "28,3830",
+  "justify": []
+ },
+ "load": {
+  "ranges": "115-117,126-129,2512-2528,4119-4133",
+  "justify": [
+   "116, 119, 127, 131, 944, 1471: outside the claim, the wording of the refusal messages is not pinned (that the argument is refused is)",
+   "Lisp.cpp 2524-2525 (the run of the file when onfailure is given) is in the group; every mutant of it is killed by the c1b and c4b cases",
+   "4124 steps_ = 0 to steps_ = 1: outside the claim, an off-by-one of the step budget that stops endless loops (an implementation limit, 3000000 steps, not a language fact); that the budget restarts at each top-level evaluation is pinned by the c6 cases (the mutant that never restarts it is killed)"
+  ]
+ }
+}

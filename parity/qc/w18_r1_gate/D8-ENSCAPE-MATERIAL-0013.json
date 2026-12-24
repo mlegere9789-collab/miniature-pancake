@@ -1,0 +1,164 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8OutscapeTextureScaleInModelUnits"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h"
+ ],
+ "commit": "226b0c067548482e6c2f9be31315ba9e1ae2badb",
+ "seed": "2",
+ "executed_line_count": 2,
+ "candidate_mutants": 5,
+ "baseline": {
+  "extra::Sq8OutscapeTextureScaleInModelUnits": {
+   "seconds": 0.01,
+   "checks_ok": 6,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8OutscapeTextureScaleInModelUnits"
+   ]
+  }
+ },
+ "mutants_tried": 3,
+ "killed": 3,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 215,
+   "function": "dino8::kernel::outscape::TextureCoordinate(double, double)",
+   "original": "inline double TextureCoordinate(double position, double tileSize) { return tileSize > 0.0 ? position / tileSize : std::numeric_limits<double>::quiet_NaN(); }",
+   "mutated": "inline double TextureCoordinate(double position, double tileSize) { return tileSize < 0.0 ? position / tileSize : std::numeric_limits<double>::quiet_NaN(); }",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: texture scale: a 0.5 m tile repeats twice over 1 m",
+   "killed_by": "extra::Sq8OutscapeTextureScaleInModelUnits"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 215,
+   "function": "dino8::kernel::outscape::TextureCoordinate(double, double)",
+   "original": "inline double TextureCoordinate(double position, double tileSize) { return tileSize > 0.0 ? position / tileSize : std::numeric_limits<double>::quiet_NaN(); }",
+   "mutated": "inline double TextureCoordinate(double position, double tileSize) { return tileSize > 1.0 ? position / tileSize : std::numeric_limits<double>::quiet_NaN(); }",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: texture scale: a 0.5 m tile repeats twice over 1 m",
+   "killed_by": "extra::Sq8OutscapeTextureScaleInModelUnits"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 216,
+   "function": "dino8::kernel::outscape::WrapRepeat(double)",
+   "original": "inline double WrapRepeat(double u) { return u - std::floor(u); }",
+   "mutated": "inline double WrapRepeat(double u) { return u + std::floor(u); }",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: texture scale: the coordinate wraps with its fractional part",
+   "killed_by": "extra::Sq8OutscapeTextureScaleInModelUnits"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h :: dino8::kernel::outscape::TextureCoordinate(double, double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h :: dino8::kernel::outscape::WrapRepeat(double)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 101.0,
+  "per_mutant_wall": 33.7,
+  "per_mutant_worker_mean": 33.7,
+  "build_mean": 33.7,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": false,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 215,
+   "function": "dino8::kernel::outscape::TextureCoordinate(double, double)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "inline double TextureCoordinate(double position, double tileSize) { return tileSize > 0.0 ? position / tileSize : std::numeric_limits<double>::quiet_NaN(); }",
+   "mutated": "inline double TextureCoordinate(double position, double tileSize) { return tileSize < 0.0 ? position / tileSize : std::numeric_limits<double>::quiet_NaN(); }",
+   "build_seconds": 34.48,
+   "killed_by": "extra::Sq8OutscapeTextureScaleInModelUnits",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: texture scale: a 0.5 m tile repeats twice over 1 m",
+   "test_seconds": 0.01,
+   "seconds": 34.5
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 215,
+   "function": "dino8::kernel::outscape::TextureCoordinate(double, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "inline double TextureCoordinate(double position, double tileSize) { return tileSize > 0.0 ? position / tileSize : std::numeric_limits<double>::quiet_NaN(); }",
+   "mutated": "inline double TextureCoordinate(double position, double tileSize) { return tileSize > 1.0 ? position / tileSize : std::numeric_limits<double>::quiet_NaN(); }",
+   "build_seconds": 32.17,
+   "killed_by": "extra::Sq8OutscapeTextureScaleInModelUnits",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: texture scale: a 0.5 m tile repeats twice over 1 m",
+   "test_seconds": 0.01,
+   "seconds": 32.18
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 216,
+   "function": "dino8::kernel::outscape::WrapRepeat(double)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "inline double WrapRepeat(double u) { return u - std::floor(u); }",
+   "mutated": "inline double WrapRepeat(double u) { return u + std::floor(u); }",
+   "build_seconds": 34.31,
+   "killed_by": "extra::Sq8OutscapeTextureScaleInModelUnits",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: texture scale: the coordinate wraps with its fractional part",
+   "test_seconds": 0.01,
+   "seconds": 34.34
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+[
+ {
+  "file": "dino8-kernel/src/ux_tools.cpp",
+  "line": 90,
+  "old": "rules.max_age_days < 0",
+  "new": "rules.max_age_days <= 0",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/ux_tools.cpp",
+  "line": 90,
+  "old": "rules.keep_newest < 0",
+  "new": "rules.keep_newest <= 0",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/ux_tools.cpp",
+  "line": 90,
+  "old": "rules.max_files < 0",
+  "new": "rules.max_files <= 0",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/ux_tools.cpp",
+  "line": 94,
+  "old": "std::greater<>()",
+  "new": "std::less<>()",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/ux_tools.cpp",
+  "line": 97,
+  "old": "rank[entry.second] = next_rank++",
+  "new": "rank[entry.second] = ++next_rank",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/ux_tools.cpp",
+  "line": 99,
+  "old": "* 86400LL",
+  "new": "* 3600LL",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/ux_tools.cpp",
+  "line": 101,
+  "old": "> limit",
+  "new": ">= limit",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/ux_tools.cpp",
+  "line": 101,
+  "old": "rank[i] >= static_cast<size_t>(rules.keep_newest)",
+  "new": "rank[i] > static_cast<size_t>(rules.keep_newest)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/ux_tools.cpp",
+  "line": 102,
+  "old": "rules.max_files > 0",
+  "new": "rules.max_files >= 0",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/ux_tools.cpp",
+  "line": 102,
+  "old": "rank[i] >= static_cast<size_t>(rules.max_files)",
+  "new": "rank[i] > static_cast<size_t>(rules.max_files)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/ux_tools.cpp",
+  "line": 103,
+  "old": "too_old || over_cap",
+  "new": "too_old && over_cap",
+  "result": "killed"
+ }
+]

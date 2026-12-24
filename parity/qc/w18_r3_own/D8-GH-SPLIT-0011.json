@@ -1,0 +1,65 @@
+[
+ {
+  "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+  "line": 59,
+  "old": "Vector3d(-v.x, -v.y, -v.z)",
+  "new": "Vector3d(v.x, -v.y, -v.z)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+  "line": 59,
+  "old": "Vector3d(-v.x, -v.y, -v.z)",
+  "new": "Vector3d(-v.x, v.y, -v.z)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+  "line": 59,
+  "old": "Vector3d(-v.x, -v.y, -v.z)",
+  "new": "Vector3d(-v.x, -v.y, v.z)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+  "line": 59,
+  "old": "Vector3d(-v.x, -v.y, -v.z)",
+  "new": "Vector3d(-v.y, -v.x, -v.z)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+  "line": 59,
+  "old": "Vector3d(-v.x, -v.y, -v.z)",
+  "new": "Vector3d(-v.x, -v.z, -v.y)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+  "line": 59,
+  "old": "Vector3d(-v.x, -v.y, -v.z)",
+  "new": "Vector3d(-v.x, -v.y, -v.y)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+  "line": 59,
+  "old": "Vector3d(-v.x, -v.y, -v.z)",
+  "new": "Vector3d(-v.x, -v.y, -v.z) * 0.5",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+  "line": 59,
+  "old": "c.Vec(0)",
+  "new": "c.Vec(1)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+  "line": 59,
+  "old": "c.Out(0,",
+  "new": "c.Out(1,",
+  "result": "killed"
+ }
+]

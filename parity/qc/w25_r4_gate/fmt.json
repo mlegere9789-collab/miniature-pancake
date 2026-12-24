@@ -1,0 +1,899 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8ScriptLisp0343Prin1ToString",
+  "extra::Sq8ScriptLisp0344PrincToString",
+  "extra::Sq25R4RealsAndIntegersPrintInTheSixDecimalForm",
+  "extra::Sq25R4EscapesAndNestedFormsOfThePrintedText",
+  "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany"
+ ],
+ "control": null,
+ "lines": [
+  "Lisp.cpp:71-77,3535-3536,4303-4345"
+ ],
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "1f8196e256a570e3e269a7725b9ca8ff57b85d6e",
+ "seed": "2",
+ "executed_line_count": 32,
+ "candidate_mutants": 68,
+ "baseline": {
+  "extra::Sq8ScriptLisp0343Prin1ToString": {
+   "seconds": 0.01,
+   "checks_ok": 17,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8ScriptLisp0343Prin1ToString"
+   ]
+  },
+  "extra::Sq8ScriptLisp0344PrincToString": {
+   "seconds": 0.01,
+   "checks_ok": 14,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8ScriptLisp0344PrincToString"
+   ]
+  },
+  "extra::Sq25R4RealsAndIntegersPrintInTheSixDecimalForm": {
+   "seconds": 0.01,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq25R4RealsAndIntegersPrintInTheSixDecimalForm"
+   ]
+  },
+  "extra::Sq25R4EscapesAndNestedFormsOfThePrintedText": {
+   "seconds": 0.01,
+   "checks_ok": 17,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq25R4EscapesAndNestedFormsOfThePrintedText"
+   ]
+  },
+  "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany": {
+   "seconds": 0.02,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany"
+   ]
+  }
+ },
+ "mutants_tried": 29,
+ "killed": 19,
+ "survived": 1,
+ "compile_failed": 9,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.95,
+ "survivors": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4322,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "original": "      if (v.pickset) return \"<Selection set: \" + std::to_string(v.l->size()) + \">\";",
+   "mutated": "      if (v.pickset) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 73,
+   "function": "dino8::lisp::(anonymous namespace)::FormatReal(double)",
+   "original": "  std::snprintf(buf, sizeof buf, \"%.6f\", r);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string 2.5) -> string \"2.5\"   [got \" }\ufffd\ufffd\ufffd\u007f\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 75,
+   "function": "dino8::lisp::(anonymous namespace)::FormatReal(double)",
+   "original": "  while (s.size() > 1 && s.back() == '0' && s[s.size() - 2] != '.') s.pop_back();",
+   "mutated": "  while (s.size() > 1 && s.back() == '0' && s[s.size() - 3] != '.') s.pop_back();",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string 2.5) -> string \"2.5\"   [got \"2.50\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 75,
+   "function": "dino8::lisp::(anonymous namespace)::FormatReal(double)",
+   "original": "  while (s.size() > 1 && s.back() == '0' && s[s.size() - 2] != '.') s.pop_back();",
+   "mutated": "  while (s.size() > 1 && s.back() != '0' && s[s.size() - 2] != '.') s.pop_back();",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string 2.5) -> string \"2.5\"   [got \"2.500000\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 76,
+   "function": "dino8::lisp::(anonymous namespace)::FormatReal(double)",
+   "original": "  if (s == \"-0.0\") s = \"0.0\";",
+   "mutated": "  if (s != \"-0.0\") s = \"0.0\";",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string 2.5) -> string \"2.5\"   [got \"0.0\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 76,
+   "function": "dino8::lisp::(anonymous namespace)::FormatReal(double)",
+   "original": "  if (s == \"-0.0\") s = \"0.0\";",
+   "mutated": "  if (!(s == \"-0.0\")) s = \"0.0\";",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string 2.5) -> string \"2.5\"   [got \"0.0\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 77,
+   "function": "dino8::lisp::(anonymous namespace)::FormatReal(double)",
+   "original": "  return s;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string 2.5) -> string \"2.5\"   [got \"\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3535,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#185}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\"vl-princ-to-string\"] = [](Interp&, List& a) { NeedArgs(\"vl-princ-to-string\", a, 1, 1); return Str(Interp::Format(a[0], false)); };",
+   "mutated": "    t[\"vl-princ-to-string\"] = [](Interp&, List& a) { NeedArgs(\"vl-princ-to-string\", a, 1, 2); return Str(Interp::Format(a[0], false)); };",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0344 vl-princ-to-string: (vl-princ-to-string 1 2) -> an error   [got \"1\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0344PrincToString"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3535,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#185}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\"vl-princ-to-string\"] = [](Interp&, List& a) { NeedArgs(\"vl-princ-to-string\", a, 1, 1); return Str(Interp::Format(a[0], false)); };",
+   "mutated": "    t[\"vl-princ-to-string\"] = [](Interp&, List& a) { NeedArgs(\"vl-princ-to-string\", a, 1, 1); return Str(Interp::Format(a[0], true)); };",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0344 vl-princ-to-string: (vl-princ-to-string \"abc\") -> string \"abc\"   [got \"\\\"abc\\\"\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0344PrincToString"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3536,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#186}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\"vl-prin1-to-string\"] = [](Interp&, List& a) { NeedArgs(\"vl-prin1-to-string\", a, 1, 1); return Str(Interp::Format(a[0], true)); };",
+   "mutated": "    t[\"vl-prin1-to-string\"] = [](Interp&, List& a) { NeedArgs(\"vl-prin1-to-string\", a, 1, 0); return Str(Interp::Format(a[0], true)); };",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string \"abc\") -> string \"\"abc\"\"   [got error: too many arguments to vl-prin1-to-string]",
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3536,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#186}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\"vl-prin1-to-string\"] = [](Interp&, List& a) { NeedArgs(\"vl-prin1-to-string\", a, 1, 1); return Str(Interp::Format(a[0], true)); };",
+   "mutated": "    t[\"vl-prin1-to-string\"] = [](Interp&, List& a) { NeedArgs(\"vl-prin1-to-string\", a, 1, 1); return Str(Interp::Format(a[0], false)); };",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string \"abc\") -> string \"\"abc\"\"   [got \"abc\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4310,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "original": "      if (!quote_strings) return v.s;",
+   "mutated": "      if (quote_strings) return v.s;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string \"abc\") -> string \"\"abc\"\"   [got abc (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4310,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "original": "      if (!quote_strings) return v.s;",
+   "mutated": "      if (!quote_strings) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0344 vl-princ-to-string: (vl-princ-to-string \"abc\") -> string \"abc\"   [got \"\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0344PrincToString"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4313,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "original": "        if (c == '\"') o += \"\\\\\\\"\";",
+   "mutated": "        if (!(c == '\"')) o += \"\\\\\\\"\";",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string \"abc\") -> string \"\"abc\"\"   [got \"\"\\\"\"\\\"\"\\\"\"\"\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4315,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "original": "        else if (c == '\\n') o += \"\\\\n\";",
+   "mutated": "        else if (!(c == '\\n')) o += \"\\\\n\";",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string \"abc\") -> string \"\"abc\"\"   [got \"\\\"\\\\\\n\\\\\\n\\\\\\n\\\"\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4318,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "original": "      return o + \"\\\"\";",
+   "mutated": "      return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string \"abc\") -> string \"\"abc\"\"   [got  (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4325,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "original": "      for (size_t k = 0; k < v.l->size(); ++k) { if (k) o += \" \"; o += Format((*v.l)[k], quote_strings); }",
+   "mutated": "      for (size_t k = 1; k < v.l->size(); ++k) { if (k) o += \" \"; o += Format((*v.l)[k], quote_strings); }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string '(1 \"a\" b)) -> string \"(1 \"a\" B)\"   [got \"( \\\"a\\\" B)\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4314,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "original": "        else if (c == '\\\\') o += \"\\\\\\\\\";",
+   "mutated": "        else if (c != '\\\\') o += \"\\\\\\\\\";",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string \"abc\") -> string \"\"abc\"\"   [got \"\\\"\\\\\\\\\\\\\\\"\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4323,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "original": "      if (v.dotted) return \"(\" + Format((*v.l)[0], quote_strings) + \" . \" + Format((*v.l)[1], quote_strings) + \")\";",
+   "mutated": "      if (v.dotted) return \"(\" + Format((*v.l)[0], quote_strings) + \" . \" + Format((*v.l)[2], quote_strings) + \")\";",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string '(1 . 2)) -> string \"(1 . 2)\"   [got \"(1 . nil)\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4326,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "original": "      return o + \")\";",
+   "mutated": "      return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string '(1 \"a\" b)) -> string \"(1 \"a\" B)\"   [got \"\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4313,
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "mutated": "        if (c == '\"') o -= \"\\\\\\\"\";",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:4313:25: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [3]\u2019)"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4314,
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "mutated": "        else if (c == '\\\\') o -= \"\\\\\\\\\";",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:4314:31: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [3]\u2019)"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4316,
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "mutated": "        else o -= c;",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:4316:16: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018char\u2019)"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4322,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "      if (v.pickset) return \"<Selection set: \" - std::to_string(v.l->size()) + \">\";",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:4322:48: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [17]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4323,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "      if (v.dotted) return \"(\" + Format((*v.l)[0], quote_strings) - \" . \" + Format((*v.l)[1], quote_strings) + \")\";",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:4323:67: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [4]\u2019)"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4325,
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "mutated": "      for (size_t k = 0; k < v.l->size(); ++k) { if (k) o -= \" \"; o += Format((*v.l)[k], quote_strings); }",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:4325:59: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [2]\u2019)"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4326,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "      return o - \")\";",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:4326:16: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [2]\u2019)"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4315,
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "mutated": "        else if (c == '\\n') o -= \"\\\\n\";",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:4315:31: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [3]\u2019)"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4318,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "      return o - \"\\\"\";",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:4318:16: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [2]\u2019)"
+  }
+ ],
+ "by_operator": {
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 4,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 9
+  }
+ },
+ "by_function": {
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::(anonymous namespace)::FormatReal(double)": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#185}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#186}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)": {
+   "killed": 9,
+   "survived": 1,
+   "compile_failed": 9
+  }
+ },
+ "seconds": {
+  "wall_total": 1331.4,
+  "per_mutant_wall": 45.9,
+  "per_mutant_worker_mean": 45.9,
+  "build_mean": 45.9,
+  "test_mean": 0.0,
+  "baseline_tests": 0.1,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 24,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 73,
+   "function": "dino8::lisp::(anonymous namespace)::FormatReal(double)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  std::snprintf(buf, sizeof buf, \"%.6f\", r);",
+   "mutated": "  ;",
+   "build_seconds": 59.9,
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string 2.5) -> string \"2.5\"   [got \" }\ufffd\ufffd\ufffd\u007f\" (type 4)]",
+   "test_seconds": 0.01,
+   "seconds": 59.99
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 75,
+   "function": "dino8::lisp::(anonymous namespace)::FormatReal(double)",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "  while (s.size() > 1 && s.back() == '0' && s[s.size() - 2] != '.') s.pop_back();",
+   "mutated": "  while (s.size() > 1 && s.back() == '0' && s[s.size() - 3] != '.') s.pop_back();",
+   "build_seconds": 69.57,
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string 2.5) -> string \"2.5\"   [got \"2.50\" (type 4)]",
+   "test_seconds": 0.02,
+   "seconds": 69.64
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 75,
+   "function": "dino8::lisp::(anonymous namespace)::FormatReal(double)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  while (s.size() > 1 && s.back() == '0' && s[s.size() - 2] != '.') s.pop_back();",
+   "mutated": "  while (s.size() > 1 && s.back() != '0' && s[s.size() - 2] != '.') s.pop_back();",
+   "build_seconds": 64.48,
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string 2.5) -> string \"2.5\"   [got \"2.500000\" (type 4)]",
+   "test_seconds": 0.01,
+   "seconds": 64.52
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 76,
+   "function": "dino8::lisp::(anonymous namespace)::FormatReal(double)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (s == \"-0.0\") s = \"0.0\";",
+   "mutated": "  if (s != \"-0.0\") s = \"0.0\";",
+   "build_seconds": 69.52,
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string 2.5) -> string \"2.5\"   [got \"0.0\" (type 4)]",
+   "test_seconds": 0.01,
+   "seconds": 69.56
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 76,
+   "function": "dino8::lisp::(anonymous namespace)::FormatReal(double)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (s == \"-0.0\") s = \"0.0\";",
+   "mutated": "  if (!(s == \"-0.0\")) s = \"0.0\";",
+   "build_seconds": 68.21,
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string 2.5) -> string \"2.5\"   [got \"0.0\" (type 4)]",
+   "test_seconds": 0.01,
+   "seconds": 68.25
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 77,
+   "function": "dino8::lisp::(anonymous namespace)::FormatReal(double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return s;",
+   "mutated": "  return {};",
+   "build_seconds": 60.89,
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string 2.5) -> string \"2.5\"   [got \"\" (type 4)]",
+   "test_seconds": 0.01,
+   "seconds": 60.95
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3535,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#185}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "    t[\"vl-princ-to-string\"] = [](Interp&, List& a) { NeedArgs(\"vl-princ-to-string\", a, 1, 1); return Str(Interp::Format(a[0], false)); };",
+   "mutated": "    t[\"vl-princ-to-string\"] = [](Interp&, List& a) { NeedArgs(\"vl-princ-to-string\", a, 1, 2); return Str(Interp::Format(a[0], false)); };",
+   "build_seconds": 1.87,
+   "killed_by": "extra::Sq8ScriptLisp0344PrincToString",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0344 vl-princ-to-string: (vl-princ-to-string 1 2) -> an error   [got \"1\" (type 4)]",
+   "test_seconds": 0.03,
+   "seconds": 1.93
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3535,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#185}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    t[\"vl-princ-to-string\"] = [](Interp&, List& a) { NeedArgs(\"vl-princ-to-string\", a, 1, 1); return Str(Interp::Format(a[0], false)); };",
+   "mutated": "    t[\"vl-princ-to-string\"] = [](Interp&, List& a) { NeedArgs(\"vl-princ-to-string\", a, 1, 1); return Str(Interp::Format(a[0], true)); };",
+   "build_seconds": 59.15,
+   "killed_by": "extra::Sq8ScriptLisp0344PrincToString",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0344 vl-princ-to-string: (vl-princ-to-string \"abc\") -> string \"abc\"   [got \"\\\"abc\\\"\" (type 4)]",
+   "test_seconds": 0.03,
+   "seconds": 59.23
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3536,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#186}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "    t[\"vl-prin1-to-string\"] = [](Interp&, List& a) { NeedArgs(\"vl-prin1-to-string\", a, 1, 1); return Str(Interp::Format(a[0], true)); };",
+   "mutated": "    t[\"vl-prin1-to-string\"] = [](Interp&, List& a) { NeedArgs(\"vl-prin1-to-string\", a, 1, 0); return Str(Interp::Format(a[0], true)); };",
+   "build_seconds": 1.65,
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string \"abc\") -> string \"\"abc\"\"   [got error: too many arguments to vl-prin1-to-string]",
+   "test_seconds": 0.01,
+   "seconds": 1.69
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3536,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#186}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    t[\"vl-prin1-to-string\"] = [](Interp&, List& a) { NeedArgs(\"vl-prin1-to-string\", a, 1, 1); return Str(Interp::Format(a[0], true)); };",
+   "mutated": "    t[\"vl-prin1-to-string\"] = [](Interp&, List& a) { NeedArgs(\"vl-prin1-to-string\", a, 1, 1); return Str(Interp::Format(a[0], false)); };",
+   "build_seconds": 61.65,
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string \"abc\") -> string \"\"abc\"\"   [got \"abc\" (type 4)]",
+   "test_seconds": 0.01,
+   "seconds": 61.69
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4310,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!quote_strings) return v.s;",
+   "mutated": "      if (quote_strings) return v.s;",
+   "build_seconds": 75.26,
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string \"abc\") -> string \"\"abc\"\"   [got abc (type 4)]",
+   "test_seconds": 0.01,
+   "seconds": 75.3
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4310,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      if (!quote_strings) return v.s;",
+   "mutated": "      if (!quote_strings) return {};",
+   "build_seconds": 74.55,
+   "killed_by": "extra::Sq8ScriptLisp0344PrincToString",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0344 vl-princ-to-string: (vl-princ-to-string \"abc\") -> string \"abc\"   [got \"\" (type 4)]",
+   "test_seconds": 0.02,
+   "seconds": 74.61
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4313,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "        if (c == '\"') o += \"\\\\\\\"\";",
+   "mutated": "        if (!(c == '\"')) o += \"\\\\\\\"\";",
+   "build_seconds": 74.74,
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string \"abc\") -> string \"\"abc\"\"   [got \"\"\\\"\"\\\"\"\\\"\"\"\" (type 4)]",
+   "test_seconds": 0.01,
+   "seconds": 74.78
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4313,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "        if (c == '\"') o += \"\\\\\\\"\";",
+   "mutated": "        if (c == '\"') o -= \"\\\\\\\"\";",
+   "build_seconds": 12.59,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:4313:25: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [3]\u2019)",
+   "seconds": 12.63
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4314,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "        else if (c == '\\\\') o += \"\\\\\\\\\";",
+   "mutated": "        else if (c == '\\\\') o -= \"\\\\\\\\\";",
+   "build_seconds": 13.36,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:4314:31: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [3]\u2019)",
+   "seconds": 13.4
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4315,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "        else if (c == '\\n') o += \"\\\\n\";",
+   "mutated": "        else if (!(c == '\\n')) o += \"\\\\n\";",
+   "build_seconds": 70.9,
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string \"abc\") -> string \"\"abc\"\"   [got \"\\\"\\\\\\n\\\\\\n\\\\\\n\\\"\" (type 4)]",
+   "test_seconds": 0.01,
+   "seconds": 70.94
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4316,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "        else o += c;",
+   "mutated": "        else o -= c;",
+   "build_seconds": 12.4,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:4316:16: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018char\u2019)",
+   "seconds": 12.47
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4318,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      return o + \"\\\"\";",
+   "mutated": "      return {};",
+   "build_seconds": 82.3,
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string \"abc\") -> string \"\"abc\"\"   [got  (type 4)]",
+   "test_seconds": 0.01,
+   "seconds": 82.33
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4322,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      if (v.pickset) return \"<Selection set: \" + std::to_string(v.l->size()) + \">\";",
+   "mutated": "      if (v.pickset) return {};",
+   "build_seconds": 79.54,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.08,
+   "seconds": 79.67
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4322,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "      if (v.pickset) return \"<Selection set: \" + std::to_string(v.l->size()) + \">\";",
+   "mutated": "      if (v.pickset) return \"<Selection set: \" - std::to_string(v.l->size()) + \">\";",
+   "build_seconds": 11.22,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:4322:48: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [17]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 11.28
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4323,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "      if (v.dotted) return \"(\" + Format((*v.l)[0], quote_strings) + \" . \" + Format((*v.l)[1], quote_strings) + \")\";",
+   "mutated": "      if (v.dotted) return \"(\" + Format((*v.l)[0], quote_strings) - \" . \" + Format((*v.l)[1], quote_strings) + \")\";",
+   "build_seconds": 11.73,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:4323:67: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [4]\u2019)",
+   "seconds": 11.77
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4325,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      for (size_t k = 0; k < v.l->size(); ++k) { if (k) o += \" \"; o += Format((*v.l)[k], quote_strings); }",
+   "mutated": "      for (size_t k = 1; k < v.l->size(); ++k) { if (k) o += \" \"; o += Format((*v.l)[k], quote_strings); }",
+   "build_seconds": 65.55,
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string '(1 \"a\" b)) -> string \"(1 \"a\" B)\"   [got \"( \\\"a\\\" B)\" (type 4)]",
+   "test_seconds": 0.01,
+   "seconds": 65.59
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4325,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "      for (size_t k = 0; k < v.l->size(); ++k) { if (k) o += \" \"; o += Format((*v.l)[k], quote_strings); }",
+   "mutated": "      for (size_t k = 0; k < v.l->size(); ++k) { if (k) o -= \" \"; o += Format((*v.l)[k], quote_strings); }",
+   "build_seconds": 10.96,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:4325:59: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [2]\u2019)",
+   "seconds": 10.99
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4326,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "      return o + \")\";",
+   "mutated": "      return o - \")\";",
+   "build_seconds": 11.64,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:4326:16: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [2]\u2019)",
+   "seconds": 11.69
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4314,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "        else if (c == '\\\\') o += \"\\\\\\\\\";",
+   "mutated": "        else if (c != '\\\\') o += \"\\\\\\\\\";",
+   "build_seconds": 58.11,
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string \"abc\") -> string \"\"abc\"\"   [got \"\\\"\\\\\\\\\\\\\\\"\" (type 4)]",
+   "test_seconds": 0.01,
+   "seconds": 58.17
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4315,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "        else if (c == '\\n') o += \"\\\\n\";",
+   "mutated": "        else if (c == '\\n') o -= \"\\\\n\";",
+   "build_seconds": 8.73,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:4315:31: error: no match for \u2018operator-=\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [3]\u2019)",
+   "seconds": 8.77
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4318,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "      return o + \"\\\"\";",
+   "mutated": "      return o - \"\\\"\";",
+   "build_seconds": 9.5,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:4318:16: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018const char [2]\u2019)",
+   "seconds": 9.55
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4323,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      if (v.dotted) return \"(\" + Format((*v.l)[0], quote_strings) + \" . \" + Format((*v.l)[1], quote_strings) + \")\";",
+   "mutated": "      if (v.dotted) return \"(\" + Format((*v.l)[0], quote_strings) + \" . \" + Format((*v.l)[2], quote_strings) + \")\";",
+   "build_seconds": 64.16,
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string '(1 . 2)) -> string \"(1 . 2)\"   [got \"(1 . nil)\" (type 4)]",
+   "test_seconds": 0.01,
+   "seconds": 64.25
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4326,
+   "function": "dino8::lisp::Interp::Format[abi:cxx11](dino8::lisp::Value const&, bool)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      return o + \")\";",
+   "mutated": "      return {};",
+   "build_seconds": 65.71,
+   "killed_by": "extra::Sq8ScriptLisp0343Prin1ToString",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0343 vl-prin1-to-string: (vl-prin1-to-string '(1 \"a\" b)) -> string \"(1 \"a\" B)\"   [got \"\" (type 4)]",
+   "test_seconds": 0.02,
+   "seconds": 65.78
+  }
+ ]
+}

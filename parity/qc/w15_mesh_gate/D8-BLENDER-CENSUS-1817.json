@@ -1,0 +1,463 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/src/mesh_sq15.cpp:303-318"
+ ],
+ "files": [
+  "dino8-kernel/src/mesh_sq15.cpp"
+ ],
+ "commit": "9af22c0e27daf16094e3897544c19b4fe6558c47",
+ "seed": "1",
+ "executed_line_count": 15,
+ "candidate_mutants": 26,
+ "baseline": {
+  "extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX": {
+   "seconds": 0.01,
+   "checks_ok": 12,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX"
+   ]
+  }
+ },
+ "mutants_tried": 13,
+ "killed": 12,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9231,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 310,
+   "function": "dino8::kernel::NormalOrientation(ON_3dVector const&, ON_3dPoint const&)",
+   "original": "  y.Unitize();",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 305,
+   "function": "dino8::kernel::NormalOrientation(ON_3dVector const&, ON_3dPoint const&)",
+   "original": "  if (!std::isfinite(z.x) || !std::isfinite(z.y) || !std::isfinite(z.z) || !z.Unitize()) Bad(\"NormalOrientation\", \"the normal must be finite and not zero\");",
+   "mutated": "  if (!(!std::isfinite(z.x) || !std::isfinite(z.y) || !std::isfinite(z.z) || !z.Unitize())) Bad(\"NormalOrientation\", \"the normal must be finite and not zero\");",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX threw an uncaught exception instead of completing (dino8::kernel::NormalOrientation: the normal must be finite and not zero)",
+   "killed_by": "extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 305,
+   "function": "dino8::kernel::NormalOrientation(ON_3dVector const&, ON_3dPoint const&)",
+   "original": "  if (!std::isfinite(z.x) || !std::isfinite(z.y) || !std::isfinite(z.z) || !z.Unitize()) Bad(\"NormalOrientation\", \"the normal must be finite and not zero\");",
+   "mutated": "  if (!std::isfinite(z.x) || !std::isfinite(z.y) || !std::isfinite(z.z) && !z.Unitize()) Bad(\"NormalOrientation\", \"the normal must be finite and not zero\");",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal (1,1,1): X (-1,1,0)/sqrt 2, Y (-1,-1,2)/sqrt 6",
+   "killed_by": "extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 306,
+   "function": "dino8::kernel::NormalOrientation(ON_3dVector const&, ON_3dPoint const&)",
+   "original": "  Vector3d x(-z.y, z.x, 0.0);",
+   "mutated": "  Vector3d x(-z.y, z.x, 1.0);",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal +z: X (1,0,0), Y (0,1,0)",
+   "killed_by": "extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 306,
+   "function": "dino8::kernel::NormalOrientation(ON_3dVector const&, ON_3dPoint const&)",
+   "original": "  Vector3d x(-z.y, z.x, 0.0);",
+   "mutated": "  Vector3d x(z.y, z.x, 0.0);",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal +y: X (-1,0,0), Y (0,0,1)",
+   "killed_by": "extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 307,
+   "function": "dino8::kernel::NormalOrientation(ON_3dVector const&, ON_3dPoint const&)",
+   "original": "  if (x.Length() < 1e-9) x = Vector3d(1, 0, 0);",
+   "mutated": "  if (x.Length() < 1e-9) x = Vector3d(0, 0, 0);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal +z: X (1,0,0), Y (0,1,0)",
+   "killed_by": "extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 307,
+   "function": "dino8::kernel::NormalOrientation(ON_3dVector const&, ON_3dPoint const&)",
+   "original": "  if (x.Length() < 1e-9) x = Vector3d(1, 0, 0);",
+   "mutated": "  if (x.Length() < 1e-6) x = Vector3d(1, 0, 0);",
+   "operator": "literal-tolerance",
+   "desc": "1e-9 -> 1e-6",
+   "tag": "check",
+   "first_failing_check": "FAILED: a normal 2e-7 off vertical: X = (0, 1, 0), orthogonal to Z and Y of unit length",
+   "killed_by": "extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 312,
+   "function": "dino8::kernel::NormalOrientation(ON_3dVector const&, ON_3dPoint const&)",
+   "original": "  plane.origin = origin;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal +z: X (1,0,0), Y (0,1,0)",
+   "killed_by": "extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 313,
+   "function": "dino8::kernel::NormalOrientation(ON_3dVector const&, ON_3dPoint const&)",
+   "original": "  plane.xaxis = x;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal +x: X (0,1,0), Y (0,0,1)",
+   "killed_by": "extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 314,
+   "function": "dino8::kernel::NormalOrientation(ON_3dVector const&, ON_3dPoint const&)",
+   "original": "  plane.yaxis = y;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal -z: X (1,0,0), Y (0,-1,0)",
+   "killed_by": "extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 315,
+   "function": "dino8::kernel::NormalOrientation(ON_3dVector const&, ON_3dPoint const&)",
+   "original": "  plane.zaxis = z;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal -z: X (1,0,0), Y (0,-1,0)",
+   "killed_by": "extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 316,
+   "function": "dino8::kernel::NormalOrientation(ON_3dVector const&, ON_3dPoint const&)",
+   "original": "  plane.UpdateEquation();",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: the plane is valid and its equation matches: the signed distance of origin + 2 Z is 2",
+   "killed_by": "extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 317,
+   "function": "dino8::kernel::NormalOrientation(ON_3dVector const&, ON_3dPoint const&)",
+   "original": "  return plane;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal +z: X (1,0,0), Y (0,1,0)",
+   "killed_by": "extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-tolerance": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 5,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/mesh_sq15.cpp :: dino8::kernel::NormalOrientation(ON_3dVector const&, ON_3dPoint const&)": {
+   "killed": 12,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 22.4,
+  "per_mutant_wall": 1.7,
+  "per_mutant_worker_mean": 1.7,
+  "build_mean": 1.7,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 305,
+   "function": "dino8::kernel::NormalOrientation(ON_3dVector const&, ON_3dPoint const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (!std::isfinite(z.x) || !std::isfinite(z.y) || !std::isfinite(z.z) || !z.Unitize()) Bad(\"NormalOrientation\", \"the normal must be finite and not zero\");",
+   "mutated": "  if (!(!std::isfinite(z.x) || !std::isfinite(z.y) || !std::isfinite(z.z) || !z.Unitize())) Bad(\"NormalOrientation\", \"the normal must be finite and not zero\");",
+   "build_seconds": 1.39,
+   "killed_by": "extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX threw an uncaught exception instead of completing (dino8::kernel::NormalOrientation: the normal must be finite and not zero)",
+   "test_seconds": 0.01,
+   "seconds": 1.42
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 305,
+   "function": "dino8::kernel::NormalOrientation(ON_3dVector const&, ON_3dPoint const&)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (!std::isfinite(z.x) || !std::isfinite(z.y) || !std::isfinite(z.z) || !z.Unitize()) Bad(\"NormalOrientation\", \"the normal must be finite and not zero\");",
+   "mutated": "  if (!std::isfinite(z.x) || !std::isfinite(z.y) || !std::isfinite(z.z) && !z.Unitize()) Bad(\"NormalOrientation\", \"the normal must be finite and not zero\");",
+   "build_seconds": 1.77,
+   "killed_by": "extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal (1,1,1): X (-1,1,0)/sqrt 2, Y (-1,-1,2)/sqrt 6",
+   "test_seconds": 0.02,
+   "seconds": 1.81
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 306,
+   "function": "dino8::kernel::NormalOrientation(ON_3dVector const&, ON_3dPoint const&)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  Vector3d x(-z.y, z.x, 0.0);",
+   "mutated": "  Vector3d x(-z.y, z.x, 1.0);",
+   "build_seconds": 1.46,
+   "killed_by": "extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal +z: X (1,0,0), Y (0,1,0)",
+   "test_seconds": 0.02,
+   "seconds": 1.49
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 306,
+   "function": "dino8::kernel::NormalOrientation(ON_3dVector const&, ON_3dPoint const&)",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "  Vector3d x(-z.y, z.x, 0.0);",
+   "mutated": "  Vector3d x(z.y, z.x, 0.0);",
+   "build_seconds": 1.54,
+   "killed_by": "extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal +y: X (-1,0,0), Y (0,0,1)",
+   "test_seconds": 0.02,
+   "seconds": 1.59
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 307,
+   "function": "dino8::kernel::NormalOrientation(ON_3dVector const&, ON_3dPoint const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "  if (x.Length() < 1e-9) x = Vector3d(1, 0, 0);",
+   "mutated": "  if (x.Length() < 1e-9) x = Vector3d(0, 0, 0);",
+   "build_seconds": 1.64,
+   "killed_by": "extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal +z: X (1,0,0), Y (0,1,0)",
+   "test_seconds": 0.01,
+   "seconds": 1.67
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 307,
+   "function": "dino8::kernel::NormalOrientation(ON_3dVector const&, ON_3dPoint const&)",
+   "operator": "literal-tolerance",
+   "desc": "1e-9 -> 1e-6",
+   "original": "  if (x.Length() < 1e-9) x = Vector3d(1, 0, 0);",
+   "mutated": "  if (x.Length() < 1e-6) x = Vector3d(1, 0, 0);",
+   "build_seconds": 1.93,
+   "killed_by": "extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a normal 2e-7 off vertical: X = (0, 1, 0), orthogonal to Z and Y of unit length",
+   "test_seconds": 0.02,
+   "seconds": 1.97
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 310,
+   "function": "dino8::kernel::NormalOrientation(ON_3dVector const&, ON_3dPoint const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  y.Unitize();",
+   "mutated": "  ;",
+   "build_seconds": 1.61,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 1.63
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 312,
+   "function": "dino8::kernel::NormalOrientation(ON_3dVector const&, ON_3dPoint const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  plane.origin = origin;",
+   "mutated": "  ;",
+   "build_seconds": 1.76,
+   "killed_by": "extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal +z: X (1,0,0), Y (0,1,0)",
+   "test_seconds": 0.01,
+   "seconds": 1.79
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 313,
+   "function": "dino8::kernel::NormalOrientation(ON_3dVector const&, ON_3dPoint const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  plane.xaxis = x;",
+   "mutated": "  ;",
+   "build_seconds": 1.67,
+   "killed_by": "extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal +x: X (0,1,0), Y (0,0,1)",
+   "test_seconds": 0.02,
+   "seconds": 1.71
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 314,
+   "function": "dino8::kernel::NormalOrientation(ON_3dVector const&, ON_3dPoint const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  plane.yaxis = y;",
+   "mutated": "  ;",
+   "build_seconds": 1.65,
+   "killed_by": "extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal -z: X (1,0,0), Y (0,-1,0)",
+   "test_seconds": 0.01,
+   "seconds": 1.68
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 315,
+   "function": "dino8::kernel::NormalOrientation(ON_3dVector const&, ON_3dPoint const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  plane.zaxis = z;",
+   "mutated": "  ;",
+   "build_seconds": 2.01,
+   "killed_by": "extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal -z: X (1,0,0), Y (0,-1,0)",
+   "test_seconds": 0.01,
+   "seconds": 2.04
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 316,
+   "function": "dino8::kernel::NormalOrientation(ON_3dVector const&, ON_3dPoint const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  plane.UpdateEquation();",
+   "mutated": "  ;",
+   "build_seconds": 1.93,
+   "killed_by": "extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the plane is valid and its equation matches: the signed distance of origin + 2 Z is 2",
+   "test_seconds": 0.01,
+   "seconds": 1.97
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq15.cpp",
+   "line": 317,
+   "function": "dino8::kernel::NormalOrientation(ON_3dVector const&, ON_3dPoint const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return plane;",
+   "mutated": "  return {};",
+   "build_seconds": 1.56,
+   "killed_by": "extra::Sq15NormalOrientationHasZAlongTheNormalAndAHorizontalX",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal +z: X (1,0,0), Y (0,1,0)",
+   "test_seconds": 0.01,
+   "seconds": 1.61
+  }
+ ]
+}

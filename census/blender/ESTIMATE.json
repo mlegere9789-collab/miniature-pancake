@@ -1,0 +1,67 @@
+{
+  "program": "blender",
+  "method": "Lincoln-Petersen N = n1*n2/m",
+  "n1": 2981,
+  "n2": 4976,
+  "m": 2401,
+  "N": 6178.0,
+  "union": 5556,
+  "unseen": 622,
+  "unseen_pct": 10.1,
+  "unseen_pct_range": [
+    10,
+    40
+  ],
+  "n1_register_distinct_refs_excluding_PAIN_REQ_UX": 2981,
+  "n2_recalled_distinct_names_excluding_uncertain": 4976,
+  "uncertain_items_excluded": 150,
+  "range_reasoning": "Lower end is the pooled estimate. The two lists are positively dependent (both lean on the public API surface; the object and mesh operator lists were seen in part before recall), which makes m too large and N too small. The Register holds no rows at all for data-API structs, settings, toolbar tools and brushes, so for those classes m is about zero, the estimator is undefined and the unseen part is the share of those classes this recall also missed; the recalled struct list (about 400 names) is well under the roughly 1,900 classes of the type system, which pushes the upper end up.",
+  "strata_with_register_coverage": [
+    {
+      "stratum": "operators",
+      "n1": 2369,
+      "n2": 2274,
+      "m": 1899,
+      "N_LP": 2836.8,
+      "unseen": 92.8
+    },
+    {
+      "stratum": "nodes",
+      "n1": 480,
+      "n2": 507,
+      "m": 377,
+      "N_LP": 645.5,
+      "unseen": 35.5
+    },
+    {
+      "stratum": "modifiers_constraints_editors",
+      "n1": 132,
+      "n2": 170,
+      "m": 118,
+      "N_LP": 190.2,
+      "unseen": 6.2
+    }
+  ],
+  "classes_without_register_rows": {
+    "component": {
+      "n2_recalled": 417,
+      "in_register": 0,
+      "matched": 7
+    },
+    "tool": {
+      "n2_recalled": 156,
+      "in_register": 0,
+      "matched": 0
+    },
+    "feature": {
+      "n2_recalled": 898,
+      "in_register": 9,
+      "matched": 0
+    },
+    "setting": {
+      "n2_recalled": 554,
+      "in_register": 0,
+      "matched": 0
+    }
+  }
+}

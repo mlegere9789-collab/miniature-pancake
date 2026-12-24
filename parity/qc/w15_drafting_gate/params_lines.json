@@ -1,0 +1,350 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq23FormulaOperatorsFunctionsAndPrecedence",
+  "extra::Sq23ParametersReferToEachOtherAndUpdate"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h:68-68,98-98,139-139,169-169,212-212,246-246"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h"
+ ],
+ "commit": "655e7c6db16f9cafcbd979f15f90d40f7a12f5d6",
+ "seed": "1",
+ "executed_line_count": 6,
+ "candidate_mutants": 17,
+ "baseline": {
+  "extra::Sq23FormulaOperatorsFunctionsAndPrecedence": {
+   "seconds": 0.01,
+   "checks_ok": 16,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq23FormulaOperatorsFunctionsAndPrecedence"
+   ]
+  },
+  "extra::Sq23ParametersReferToEachOtherAndUpdate": {
+   "seconds": 0.01,
+   "checks_ok": 27,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq23ParametersReferToEachOtherAndUpdate"
+   ]
+  }
+ },
+ "mutants_tried": 9,
+ "killed": 4,
+ "survived": 5,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 0.4444,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h",
+   "line": 98,
+   "function": "dino8::kernel::cad2d::sq23::params_detail::Eval::Atom(double&)",
+   "original": "    Ws();",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h",
+   "line": 139,
+   "function": "dino8::kernel::cad2d::sq23::params_detail::Eval::Atom(double&)",
+   "original": "          if (a == 0 && b < 0) { if (!dry) return Fail(\"zero to a negative power\"); v = 0; return true; }",
+   "mutated": "          if (a == 0 && b < 0) { if (!dry) return Fail(\"zero to a negative power\"); v = 0; return false; }",
+   "operator": "bool-literal",
+   "desc": "true -> false"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h",
+   "line": 139,
+   "function": "dino8::kernel::cad2d::sq23::params_detail::Eval::Atom(double&)",
+   "original": "          if (a == 0 && b < 0) { if (!dry) return Fail(\"zero to a negative power\"); v = 0; return true; }",
+   "mutated": "          if (a == 1 && b < 0) { if (!dry) return Fail(\"zero to a negative power\"); v = 0; return true; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h",
+   "line": 169,
+   "function": "dino8::kernel::cad2d::sq23::EvaluateFormula(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, double, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, double> > > const&, std::set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >*, bool)",
+   "original": "  e.Ws();",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h",
+   "line": 246,
+   "function": "dino8::kernel::cad2d::sq23::ParamTable::Find(std::vector<dino8::kernel::cad2d::sq23::ParamTable::Entry, std::allocator<dino8::kernel::cad2d::sq23::ParamTable::Entry> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    return nullptr;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h",
+   "line": 68,
+   "function": "dino8::kernel::cad2d::sq23::params_detail::Eval::Product(double&)",
+   "original": "        if (!Unary(r)) return false;",
+   "mutated": "        if (!Unary(r)) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: a missing divisor, factor, exponent or operand is refused",
+   "killed_by": "extra::Sq23FormulaOperatorsFunctionsAndPrecedence"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h",
+   "line": 68,
+   "function": "dino8::kernel::cad2d::sq23::params_detail::Eval::Product(double&)",
+   "original": "        if (!Unary(r)) return false;",
+   "mutated": "        if (Unary(r)) return false;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: precedence of + - * / and left to right",
+   "killed_by": "extra::Sq23FormulaOperatorsFunctionsAndPrecedence"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h",
+   "line": 212,
+   "function": "dino8::kernel::cad2d::sq23::ParamTable::Value(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&) const",
+   "original": "    if (!e) return false;",
+   "mutated": "    if (!e) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: a parameter that does not exist has no value",
+   "killed_by": "extra::Sq23ParametersReferToEachOtherAndUpdate"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h",
+   "line": 212,
+   "function": "dino8::kernel::cad2d::sq23::ParamTable::Value(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&) const",
+   "original": "    if (!e) return false;",
+   "mutated": "    if (e) return false;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Area = 40, Radius = sqrt(40 / PI) = 3.56825",
+   "killed_by": "extra::Sq23ParametersReferToEachOtherAndUpdate"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "bool-literal": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 0,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h :: dino8::kernel::cad2d::sq23::params_detail::Eval::Product(double&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h :: dino8::kernel::cad2d::sq23::params_detail::Eval::Atom(double&)": {
+   "killed": 0,
+   "survived": 3,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h :: dino8::kernel::cad2d::sq23::EvaluateFormula(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, double, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, double> > > const&, std::set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >*, bool)": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h :: dino8::kernel::cad2d::sq23::ParamTable::Value(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h :: dino8::kernel::cad2d::sq23::ParamTable::Find(std::vector<dino8::kernel::cad2d::sq23::ParamTable::Entry, std::allocator<dino8::kernel::cad2d::sq23::ParamTable::Entry> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 51.7,
+  "per_mutant_wall": 5.7,
+  "per_mutant_worker_mean": 5.7,
+  "build_mean": 5.7,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 30,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h",
+   "line": 68,
+   "function": "dino8::kernel::cad2d::sq23::params_detail::Eval::Product(double&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "        if (!Unary(r)) return false;",
+   "mutated": "        if (!Unary(r)) return true;",
+   "build_seconds": 4.46,
+   "killed_by": "extra::Sq23FormulaOperatorsFunctionsAndPrecedence",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a missing divisor, factor, exponent or operand is refused",
+   "test_seconds": 0.01,
+   "seconds": 4.49
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h",
+   "line": 68,
+   "function": "dino8::kernel::cad2d::sq23::params_detail::Eval::Product(double&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "        if (!Unary(r)) return false;",
+   "mutated": "        if (Unary(r)) return false;",
+   "build_seconds": 5.29,
+   "killed_by": "extra::Sq23FormulaOperatorsFunctionsAndPrecedence",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: precedence of + - * / and left to right",
+   "test_seconds": 0.01,
+   "seconds": 5.31
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h",
+   "line": 98,
+   "function": "dino8::kernel::cad2d::sq23::params_detail::Eval::Atom(double&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    Ws();",
+   "mutated": "    ;",
+   "build_seconds": 5.16,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 5.19
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h",
+   "line": 139,
+   "function": "dino8::kernel::cad2d::sq23::params_detail::Eval::Atom(double&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "          if (a == 0 && b < 0) { if (!dry) return Fail(\"zero to a negative power\"); v = 0; return true; }",
+   "mutated": "          if (a == 0 && b < 0) { if (!dry) return Fail(\"zero to a negative power\"); v = 0; return false; }",
+   "build_seconds": 5.99,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 6.03
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h",
+   "line": 139,
+   "function": "dino8::kernel::cad2d::sq23::params_detail::Eval::Atom(double&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "          if (a == 0 && b < 0) { if (!dry) return Fail(\"zero to a negative power\"); v = 0; return true; }",
+   "mutated": "          if (a == 1 && b < 0) { if (!dry) return Fail(\"zero to a negative power\"); v = 0; return true; }",
+   "build_seconds": 5.74,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 5.76
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h",
+   "line": 169,
+   "function": "dino8::kernel::cad2d::sq23::EvaluateFormula(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, double, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, double> > > const&, std::set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >*, bool)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  e.Ws();",
+   "mutated": "  ;",
+   "build_seconds": 6.24,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 6.28
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h",
+   "line": 212,
+   "function": "dino8::kernel::cad2d::sq23::ParamTable::Value(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&) const",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    if (!e) return false;",
+   "mutated": "    if (!e) return true;",
+   "build_seconds": 6.13,
+   "killed_by": "extra::Sq23ParametersReferToEachOtherAndUpdate",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a parameter that does not exist has no value",
+   "test_seconds": 0.02,
+   "seconds": 6.16
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h",
+   "line": 212,
+   "function": "dino8::kernel::cad2d::sq23::ParamTable::Value(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!e) return false;",
+   "mutated": "    if (e) return false;",
+   "build_seconds": 6.0,
+   "killed_by": "extra::Sq23ParametersReferToEachOtherAndUpdate",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Area = 40, Radius = sqrt(40 / PI) = 3.56825",
+   "test_seconds": 0.01,
+   "seconds": 6.03
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_params.h",
+   "line": 246,
+   "function": "dino8::kernel::cad2d::sq23::ParamTable::Find(std::vector<dino8::kernel::cad2d::sq23::ParamTable::Entry, std::allocator<dino8::kernel::cad2d::sq23::ParamTable::Entry> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return nullptr;",
+   "mutated": "    return {};",
+   "build_seconds": 6.39,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 6.43
+  }
+ ]
+}

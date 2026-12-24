@@ -1,0 +1,34 @@
+{
+ "label": "r0208",
+ "tests": [
+  "Sq9ScriptLisp0208Last"
+ ],
+ "ranges": "cov:108-126,1867-1867",
+ "seed": 1,
+ "killed": 4,
+ "survived": 0,
+ "compile_failed": 1,
+ "survivors": [],
+ "kills": [
+  {
+   "line": 124,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0208Last"
+  },
+  {
+   "line": 1867,
+   "operator": "unary-minus",
+   "killed_by": "Sq9ScriptLisp0208Last"
+  },
+  {
+   "line": 125,
+   "operator": "return-default",
+   "killed_by": "Sq9ScriptLisp0208Last"
+  },
+  {
+   "line": 1867,
+   "operator": "literal-int",
+   "killed_by": "Sq9ScriptLisp0208Last"
+  }
+ ]
+}

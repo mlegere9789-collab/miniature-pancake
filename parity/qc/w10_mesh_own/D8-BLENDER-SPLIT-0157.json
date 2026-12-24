@@ -1,0 +1,93 @@
+{
+ "row": "D8-BLENDER-SPLIT-0157",
+ "tests": [
+  "extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances"
+ ],
+ "files": [
+  "dino8-kernel/src/subd.cpp"
+ ],
+ "kind": "own mutants: clause-driven and mechanical single-line mutants of the code the test executes (tests/extra/sq10_*), run with a private build; see parity/qc/w10_mesh_mutants.jsonl",
+ "mutants": 11,
+ "killed": 9,
+ "equivalent": 2,
+ "unjustified_survivors": 0,
+ "mutants_list": [
+  {
+   "id": "y1",
+   "desc": "mirrored vertices never reflected",
+   "killed": true,
+   "first_failure": "FAILED: axis x, low half, +normal: symmetrized V 12, E 20, F 10",
+   "equivalent": null
+  },
+  {
+   "id": "y2",
+   "desc": "mirrored faces keep the original corner order",
+   "killed": true,
+   "first_failure": "FAILED: axis x, low half, +normal: volume 1000, area 600",
+   "equivalent": null
+  },
+  {
+   "id": "y4",
+   "desc": "weld tolerance roles swapped",
+   "killed": true,
+   "first_failure": "FAILED: drift 1e-4, weld tolerance 1e-3: the mirrored seam (2e-4 away) is welded",
+   "equivalent": null
+  },
+  {
+   "id": "y5",
+   "desc": "plane offset sign",
+   "killed": true,
+   "first_failure": "FAILED: axis x, low half, +normal: symmetrized V 12, E 20, F 10",
+   "equivalent": null
+  },
+  {
+   "id": "y6",
+   "desc": "point tolerance ignored for on-plane classification",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "the seam crease reset is driven by reuse of the existing vertex, which covers the on-plane case; the on-plane flags matter only for faces lying in the plane (not part of this row)"
+  },
+  {
+   "id": "y7",
+   "desc": "reflection halved",
+   "killed": true,
+   "first_failure": "FAILED: extra::Sq10SubDSymmetrizeAnyAxisSideNormalSignAndTolerances threw an uncaught exception instead of completing (dino8::kernel::SubD::",
+   "equivalent": null
+  },
+  {
+   "id": "y8",
+   "desc": "zero normal accepted",
+   "killed": true,
+   "first_failure": "FAILED: a zero plane normal is refused",
+   "equivalent": null
+  },
+  {
+   "id": "y3b",
+   "desc": "seam creases never reset",
+   "killed": true,
+   "first_failure": "FAILED: axis x, low half, +normal: no crease edge is left on the welded seam",
+   "equivalent": null
+  },
+  {
+   "id": "y10",
+   "desc": "reuse term removed (the code before the weld-tolerance fix)",
+   "killed": true,
+   "first_failure": "FAILED: the welded drifted seams carry no crease edge",
+   "equivalent": null
+  },
+  {
+   "id": "y11",
+   "desc": "reuse term inverted",
+   "killed": true,
+   "first_failure": "FAILED: the welded drifted seams carry no crease edge",
+   "equivalent": null
+  },
+  {
+   "id": "y12",
+   "desc": "every mirrored vertex treated as a seam vertex",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "new mirrored vertices and edges carry no crease tag, so resetting them changes nothing; reused ones are already treated as seam"
+  }
+ ]
+}

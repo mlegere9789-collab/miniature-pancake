@@ -1,0 +1,222 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6GeoExtractRenderMeshIsAClosedSeparateMeshWithinTheChordTolerance",
+  "extra::Sq18R3ExtractRenderMeshRefusesAChordToleranceThatIsNotPositive"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/geom_ops.cpp"
+ ],
+ "commit": "2eef86a8b4160bd099bd36847dabaf6dfe2ad222",
+ "seed": "2",
+ "executed_line_count": 6,
+ "candidate_mutants": 11,
+ "baseline": {
+  "extra::Sq6GeoExtractRenderMeshIsAClosedSeparateMeshWithinTheChordTolerance": {
+   "seconds": 0.05,
+   "checks_ok": 26,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6GeoExtractRenderMeshIsAClosedSeparateMeshWithinTheChordTolerance"
+   ]
+  },
+  "extra::Sq18R3ExtractRenderMeshRefusesAChordToleranceThatIsNotPositive": {
+   "seconds": 0.01,
+   "checks_ok": 2,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq18R3ExtractRenderMeshRefusesAChordToleranceThatIsNotPositive"
+   ]
+  }
+ },
+ "mutants_tried": 5,
+ "killed": 3,
+ "survived": 0,
+ "compile_failed": 2,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 1113,
+   "function": "dino8::kernel::ExtractRenderMesh(dino8::kernel::Brep const&, double)",
+   "original": "  if (!(chord_tolerance > 0.0) || !Finite(chord_tolerance)) Bad(\"ExtractRenderMesh\", \"chord_tolerance must be positive and finite\");",
+   "mutated": "  if (!(chord_tolerance > 0.0) && !Finite(chord_tolerance)) Bad(\"ExtractRenderMesh\", \"chord_tolerance must be positive and finite\");",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: H7: a negative, NaN or infinite chord tolerance is rejected",
+   "killed_by": "extra::Sq6GeoExtractRenderMeshIsAClosedSeparateMeshWithinTheChordTolerance"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 1113,
+   "function": "dino8::kernel::ExtractRenderMesh(dino8::kernel::Brep const&, double)",
+   "original": "  if (!(chord_tolerance > 0.0) || !Finite(chord_tolerance)) Bad(\"ExtractRenderMesh\", \"chord_tolerance must be positive and finite\");",
+   "mutated": "  if (!(chord_tolerance > 1.0) || !Finite(chord_tolerance)) Bad(\"ExtractRenderMesh\", \"chord_tolerance must be positive and finite\");",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoExtractRenderMeshIsAClosedSeparateMeshWithinTheChordTolerance threw an uncaught exception instead of completing (dino8::kernel::ExtractRenderMesh: chord_tolerance must be positive and finite)",
+   "killed_by": "extra::Sq6GeoExtractRenderMeshIsAClosedSeparateMeshWithinTheChordTolerance"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 1114,
+   "function": "dino8::kernel::ExtractRenderMesh(dino8::kernel::Brep const&, double)",
+   "original": "  return brep.TessellateToClosedMeshAdaptive(chord_tolerance);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: volume 16 and area 40 (-16.000000)",
+   "killed_by": "extra::Sq6GeoExtractRenderMeshIsAClosedSeparateMeshWithinTheChordTolerance"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 24,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  throw std::invalid_argument(\"dino8::kernel::\" - fn + \": \" + what);",
+   "message": "../src/dino8-kernel/src/geom_ops.cpp:24:49: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [16]\u2019 and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 24,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  throw std::invalid_argument(\"dino8::kernel::\" + fn + \": \" - what);",
+   "message": "../src/dino8-kernel/src/geom_ops.cpp:24:61: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})"
+  }
+ ],
+ "by_operator": {
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/geom_ops.cpp :: dino8::kernel::(anonymous namespace)::Bad(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "dino8-kernel/src/geom_ops.cpp :: dino8::kernel::ExtractRenderMesh(dino8::kernel::Brep const&, double)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 19.2,
+  "per_mutant_wall": 3.8,
+  "per_mutant_worker_mean": 3.8,
+  "build_mean": 3.8,
+  "test_mean": 0.0,
+  "baseline_tests": 0.1,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 21,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 24,
+   "function": "dino8::kernel::(anonymous namespace)::Bad(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  throw std::invalid_argument(\"dino8::kernel::\" + fn + \": \" + what);",
+   "mutated": "  throw std::invalid_argument(\"dino8::kernel::\" - fn + \": \" + what);",
+   "build_seconds": 1.26,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/geom_ops.cpp:24:49: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [16]\u2019 and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 1.29
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 24,
+   "function": "dino8::kernel::(anonymous namespace)::Bad(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  throw std::invalid_argument(\"dino8::kernel::\" + fn + \": \" + what);",
+   "mutated": "  throw std::invalid_argument(\"dino8::kernel::\" + fn + \": \" - what);",
+   "build_seconds": 1.39,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/geom_ops.cpp:24:61: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const std::string\u2019 {aka \u2018const std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 1.4
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 1113,
+   "function": "dino8::kernel::ExtractRenderMesh(dino8::kernel::Brep const&, double)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (!(chord_tolerance > 0.0) || !Finite(chord_tolerance)) Bad(\"ExtractRenderMesh\", \"chord_tolerance must be positive and finite\");",
+   "mutated": "  if (!(chord_tolerance > 0.0) && !Finite(chord_tolerance)) Bad(\"ExtractRenderMesh\", \"chord_tolerance must be positive and finite\");",
+   "build_seconds": 5.14,
+   "killed_by": "extra::Sq6GeoExtractRenderMeshIsAClosedSeparateMeshWithinTheChordTolerance",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: H7: a negative, NaN or infinite chord tolerance is rejected",
+   "test_seconds": 0.05,
+   "seconds": 5.19
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 1113,
+   "function": "dino8::kernel::ExtractRenderMesh(dino8::kernel::Brep const&, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  if (!(chord_tolerance > 0.0) || !Finite(chord_tolerance)) Bad(\"ExtractRenderMesh\", \"chord_tolerance must be positive and finite\");",
+   "mutated": "  if (!(chord_tolerance > 1.0) || !Finite(chord_tolerance)) Bad(\"ExtractRenderMesh\", \"chord_tolerance must be positive and finite\");",
+   "build_seconds": 5.48,
+   "killed_by": "extra::Sq6GeoExtractRenderMeshIsAClosedSeparateMeshWithinTheChordTolerance",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6GeoExtractRenderMeshIsAClosedSeparateMeshWithinTheChordTolerance threw an uncaught exception instead of completing (dino8::kernel::ExtractRenderMesh: chord_tolerance must be positive and finite)",
+   "test_seconds": 0.01,
+   "seconds": 5.51
+  },
+  {
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "line": 1114,
+   "function": "dino8::kernel::ExtractRenderMesh(dino8::kernel::Brep const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return brep.TessellateToClosedMeshAdaptive(chord_tolerance);",
+   "mutated": "  return {};",
+   "build_seconds": 5.82,
+   "killed_by": "extra::Sq6GeoExtractRenderMeshIsAClosedSeparateMeshWithinTheChordTolerance",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: volume 16 and area 40 (-16.000000)",
+   "test_seconds": 0.01,
+   "seconds": 5.85
+  }
+ ]
+}

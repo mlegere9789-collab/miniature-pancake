@@ -1,0 +1,92 @@
+[
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      const fs::path from = in.ResolvePath(NeedStr(\"vl-file-rename\", a[0])), to = in.ResolvePath(NeedStr(\"vl-file-rename\", a[1]));",
+  "new": "      const fs::path from = in.ResolvePath(a[0].s), to = in.ResolvePath(NeedStr(\"vl-file-rename\", a[1]));",
+  "why": "string type check dropped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0327 vl-file-rename: (vl-file-rename 1 \"b\") -> an error   [got nil (type 0)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      const fs::path from = in.ResolvePath(NeedStr(\"vl-file-rename\", a[0])), to = in.ResolvePath(NeedStr(\"vl-file-rename\", a[1]));",
+  "new": "      const fs::path from = std::filesystem::path(NeedStr(\"vl-file-rename\", a[0])), to = in.ResolvePath(NeedStr(\"vl-file-rename\", a[1]));",
+  "why": "drawing directory resolution dropped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0327 vl-file-rename: (vl-file-rename \"a.txt\" \"b.txt\") -> T   [got nil (type 0)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (!fs::exists(from, ec) || fs::exists(to, ec)) return Nil();   // no such file, or the new name is taken: nothing changes",
+  "new": "      if (!fs::exists(from, ec) || fs::exists(to, ec)) return True();   // no such file, or the new name is taken: nothing changes",
+  "why": "nil result becomes T",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0327 vl-file-rename: (vl-file-rename \"c.txt\" \"b.txt\") -> nil   [got T (type 1)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (!fs::exists(from, ec) || fs::exists(to, ec)) return Nil();   // no such file, or the new name is taken: nothing changes",
+  "new": "      if (!(!fs::exists(from, ec) || fs::exists(to, ec))) return Nil();   // no such file, or the new name is taken: nothing changes",
+  "why": "guard negated",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0327 vl-file-rename: (vl-file-rename \"a.txt\" \"b.txt\") -> T   [got nil (type 0)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (!fs::exists(from, ec) || fs::exists(to, ec)) return Nil();   // no such file, or the new name is taken: nothing changes\n      fs::rename(from, to, ec);",
+  "new": "      if (!fs::exists(from, ec) || fs::exists(to, ec)) return Nil();   // no such file, or the new name is taken: nothing changes\n      ;",
+  "why": "statement deleted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0327: the old name is gone and the new name holds the content"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      if (!fs::exists(from, ec) || fs::exists(to, ec)) return Nil();   // no such file, or the new name is taken: nothing changes\n      fs::rename(from, to, ec);\n      return Bool(!ec);",
+  "new": "      if (!fs::exists(from, ec) || fs::exists(to, ec)) return Nil();   // no such file, or the new name is taken: nothing changes\n      fs::rename(from, to, ec);\n      return Bool(!(!ec));",
+  "why": "result negated",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0327 vl-file-rename: (vl-file-rename \"a.txt\" \"b.txt\") -> T   [got nil (type 0)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      const fs::path from = in.ResolvePath(NeedStr(\"vl-file-rename\", a[0])), to = in.ResolvePath(NeedStr(\"vl-file-rename\", a[1]));",
+  "new": "      const fs::path from = in.ResolvePath(NeedStr(\"vl-file-rename\", a[0])), to = in.ResolvePath(a[1].s);",
+  "why": "string type check dropped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0327 vl-file-rename: (vl-file-rename \"a\" 2) -> an error   [got nil (type 0)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      const fs::path from = in.ResolvePath(NeedStr(\"vl-file-rename\", a[0])), to = in.ResolvePath(NeedStr(\"vl-file-rename\", a[1]));",
+  "new": "      const fs::path from = in.ResolvePath(NeedStr(\"vl-file-rename\", a[0])), to = std::filesystem::path(NeedStr(\"vl-file-rename\", a[1]));",
+  "why": "drawing directory resolution dropped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0327: the old name is gone and the new name holds the content"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      NeedArgs(\"vl-file-rename\", a, 2, 2);",
+  "new": "      NeedArgs(\"vl-file-rename\", a, 2, 3);",
+  "why": "one argument too many accepted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0327 vl-file-rename (arity): (vl-file-rename \"a.txt\" \"b.txt\" \"c.txt\") -> an error   [got T (type 1)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      NeedArgs(\"vl-file-rename\", a, 2, 2);",
+  "new": "      NeedArgs(\"vl-file-rename\", a, 1, 2);",
+  "why": "one argument too few accepted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP arity: (vl-file-rename \"x\") is the error 'too few arguments' [got error: bad argument type: stringp: nil in vl-file-rename]"
+ }
+]

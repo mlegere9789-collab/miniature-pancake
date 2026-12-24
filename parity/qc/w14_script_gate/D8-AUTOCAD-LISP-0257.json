@@ -1,0 +1,48 @@
+{
+ "row": "D8-AUTOCAD-LISP-0257",
+ "test": "extra::Sq16ScriptLisp0257Quote",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 5,
+ "killed": 5,
+ "survived": 0,
+ "survivors_justified": 0,
+ "kills": [
+  {
+   "line": 202,
+   "operator": "negation",
+   "original": "    if (c == '\\'') {",
+   "mutated": "    if (!(c == '\\'')) {",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 203,
+   "operator": "delete-statement",
+   "original": "      ++pos;",
+   "mutated": "      ;",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 204,
+   "operator": "return-default",
+   "original": "      return MakeList({Sym(\"quote\"), ParseOne()});",
+   "mutated": "      return {};",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 3598,
+   "operator": "relational",
+   "original": "  if (n == \"quote\") { if (items.size() != 2) Fail(\"quote takes one argument\"); return items[1]; }",
+   "mutated": "  if (n == \"quote\") { if (items.size() == 2) Fail(\"quote takes one argument\"); return items[1]; }",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 202,
+   "operator": "relational",
+   "original": "    if (c == '\\'') {",
+   "mutated": "    if (c != '\\'') {",
+   "gate": "sq16_g1b.json"
+  }
+ ],
+ "survivors": []
+}

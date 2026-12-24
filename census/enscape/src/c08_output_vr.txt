@@ -1,0 +1,13 @@
+Export Standalone|Output|command|Pack project into a walkable executable|Standalone viewer|
+Standalone Navigation Controls|Output|feature|Walk, fly and view switching inside the packed viewer|Standalone navigation|
+Standalone Texture Compression|Output|setting|Packed textures compressed to limit file size|Standalone size|U
+Standalone Includes Views|Output|feature|Saved views are carried into the packed viewer|Standalone contents|
+Standalone Includes Visual Settings|Output|feature|Atmosphere and image settings carried into the viewer|Standalone contents|
+Web Standalone|Output|feature|Browser-viewable walkthrough shared by a link|Web export|U
+Virtual Reality Mode|VR|feature|View the scene in a headset|Headset view|
+Supported VR Headsets|VR|feature|Compatibility with common PC-connected headsets|Headset view|
+VR Teleport Navigation|VR|feature|Point and jump to a floor position with a controller|Headset controllers|
+VR Controller Menu|VR|feature|Menu on the hand controller to change settings||U
+VR Time of Day Control|VR|feature|Change sun time while inside the headset||U
+VR Walk Navigation|VR|feature|Move with controller thumbstick|Headset controllers|U
+Video With Sound|Video Editor|feature|Sound emitters are audible in exported videos|Sound in exports|U

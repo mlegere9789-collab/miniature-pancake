@@ -1,0 +1,860 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6CadCalcExpressions",
+  "extra::Sq22R4CadCalcBlanksPointArgumentsAndNegativeZero",
+  "extra::Sq22R4CadCalcSignsAfterBlanksAndUnknownFunctionReport"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h"
+ ],
+ "commit": "8c77bc0962fc931036cb96ac93b3b2f696274962",
+ "seed": "2",
+ "executed_line_count": 265,
+ "candidate_mutants": 842,
+ "baseline": {
+  "extra::Sq6CadCalcExpressions": {
+   "seconds": 0.01,
+   "checks_ok": 20,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6CadCalcExpressions"
+   ]
+  },
+  "extra::Sq22R4CadCalcBlanksPointArgumentsAndNegativeZero": {
+   "seconds": 0.01,
+   "checks_ok": 6,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq22R4CadCalcBlanksPointArgumentsAndNegativeZero"
+   ]
+  },
+  "extra::Sq22R4CadCalcSignsAfterBlanksAndUnknownFunctionReport": {
+   "seconds": 0.01,
+   "checks_ok": 2,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq22R4CadCalcSignsAfterBlanksAndUnknownFunctionReport"
+   ]
+  }
+ },
+ "mutants_tried": 24,
+ "killed": 22,
+ "survived": 2,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9167,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 58,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Ws()",
+   "original": "  void Ws() { while (i < s.size() && std::isspace(static_cast<unsigned char>(s[i]))) ++i; }",
+   "mutated": "  void Ws() { while (i <= s.size() && std::isspace(static_cast<unsigned char>(s[i]))) ++i; }",
+   "operator": "relational",
+   "desc": "< -> <="
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 351,
+   "function": "dino8::kernel::cad2d::Calc(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::CalHost const*)",
+   "original": "  p.Ws();",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 28,
+   "function": "dino8::kernel::cad2d::Dot(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "original": "inline double Dot(V3 a, V3 b) { return a.x * b.x + a.y * b.y + a.z * b.z; }",
+   "mutated": "inline double Dot(V3 a, V3 b) { return a.x * b.x + a.y * b.y + a.z / b.z; }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: vector sum, scalar product, dot and cross products, polar and 2D vectors",
+   "killed_by": "extra::Sq6CadCalcExpressions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::Cross(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "original": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "mutated": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y / b.x}; }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: vector sum, scalar product, dot and cross products, polar and 2D vectors",
+   "killed_by": "extra::Sq6CadCalcExpressions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 59,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Fail(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  bool Fail(const std::string& m) { if (err.empty()) err = m; return false; }",
+   "mutated": "  bool Fail(const std::string& m) { if (err.empty()) err = m; return true; }",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: cur with no point left, and cur or rad without an application, are errors",
+   "killed_by": "extra::Sq6CadCalcExpressions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 60,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Eat(char)",
+   "original": "  bool Eat(char c) { Ws(); if (i < s.size() && s[i] == c) { ++i; return true; } return false; }",
+   "mutated": "  bool Eat(char c) { Ws(); if (i > s.size() && s[i] == c) { ++i; return true; } return false; }",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: arithmetic, precedence and right-associative powers",
+   "killed_by": "extra::Sq6CadCalcExpressions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 63,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Vec(dino8::kernel::cad2d::V3)",
+   "original": "  static CalValue Vec(V3 p) { CalValue v; v.is_vec = true; v.v = p; return v; }",
+   "mutated": "  static CalValue Vec(V3 p) { CalValue v; v.is_vec = false; v.v = p; return v; }",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: vector sum, scalar product, dot and cross products, polar and 2D vectors",
+   "killed_by": "extra::Sq6CadCalcExpressions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 69,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Expr(dino8::kernel::cad2d::CalValue&)",
+   "original": "      if (i < s.size() && (s[i] == '+' || s[i] == '-')) {",
+   "mutated": "      if (!(i < s.size() && (s[i] == '+' || s[i] == '-'))) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: arithmetic, precedence and right-associative powers",
+   "killed_by": "extra::Sq6CadCalcExpressions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 73,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Expr(dino8::kernel::cad2d::CalValue&)",
+   "original": "        if (out.is_vec != r.is_vec) return Fail(\"cannot add a number and a vector\");",
+   "mutated": "        if (!(out.is_vec != r.is_vec)) return Fail(\"cannot add a number and a vector\");",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: arithmetic, precedence and right-associative powers",
+   "killed_by": "extra::Sq6CadCalcExpressions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 87,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Term(dino8::kernel::cad2d::CalValue&)",
+   "original": "          if (!out.is_vec && !r.is_vec) out.n *= r.n;",
+   "mutated": "          if (!(!out.is_vec && !r.is_vec)) out.n *= r.n;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: arithmetic, precedence and right-associative powers",
+   "killed_by": "extra::Sq6CadCalcExpressions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 93,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Term(dino8::kernel::cad2d::CalValue&)",
+   "original": "          if (r.n == 0) return Fail(\"division by zero\");",
+   "mutated": "          if (!(r.n == 0)) return Fail(\"division by zero\");",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: arithmetic, precedence and right-associative powers",
+   "killed_by": "extra::Sq6CadCalcExpressions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 100,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Unary(dino8::kernel::cad2d::CalValue&)",
+   "original": "    Ws();",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: a sign after blanks, after an operator and after another sign is a sign",
+   "killed_by": "extra::Sq22R4CadCalcSignsAfterBlanksAndUnknownFunctionReport"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 107,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Unary(dino8::kernel::cad2d::CalValue&)",
+   "original": "    return Power(out);",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: arithmetic, precedence and right-associative powers",
+   "killed_by": "extra::Sq6CadCalcExpressions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 115,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Power(dino8::kernel::cad2d::CalValue&)",
+   "original": "      if (!Unary(r)) return false;  // right associative",
+   "mutated": "      if (Unary(r)) return false;  // right associative",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: arithmetic, precedence and right-associative powers",
+   "killed_by": "extra::Sq6CadCalcExpressions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 117,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Power(dino8::kernel::cad2d::CalValue&)",
+   "original": "      if (out.is_vec || r.is_vec) return Fail(\"a power needs two numbers\");",
+   "mutated": "      if (out.is_vec && r.is_vec) return Fail(\"a power needs two numbers\");",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: syntax errors, unknown functions, wrong argument counts and types, and domain errors are refused",
+   "killed_by": "extra::Sq6CadCalcExpressions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 140,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Primary(dino8::kernel::cad2d::CalValue&)",
+   "original": "      if (i < s.size() && s[i] == '<') {  // [distance<angle]: polar, angle in degrees",
+   "mutated": "      if (i < s.size() && s[i] != '<') {  // [distance<angle]: polar, angle in degrees",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: vector sum, scalar product, dot and cross products, polar and 2D vectors",
+   "killed_by": "extra::Sq6CadCalcExpressions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 196,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::NeedNums(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::cad2d::CalValue, std::allocator<dino8::kernel::cad2d::CalValue> > const&, unsigned long)",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: arithmetic, precedence and right-associative powers",
+   "killed_by": "extra::Sq6CadCalcExpressions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 198,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::NeedPts(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::cad2d::CalValue, std::allocator<dino8::kernel::cad2d::CalValue> > const&, unsigned long, unsigned long)",
+   "original": "  bool NeedPts(const std::string& f, const std::vector<CalValue>& a, size_t n, size_t extra_nums = 0) {",
+   "mutated": "  bool NeedPts(const std::string& f, const std::vector<CalValue>& a, size_t n, size_t extra_nums = 1) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: dist and ang (to the X axis, and at an apex)",
+   "killed_by": "extra::Sq6CadCalcExpressions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 201,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::NeedPts(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::cad2d::CalValue, std::allocator<dino8::kernel::cad2d::CalValue> > const&, unsigned long, unsigned long)",
+   "original": "    for (size_t k = n; k < a.size(); ++k) if (a[k].is_vec) return Fail(f + \" takes a number as its last argument\");",
+   "mutated": "    for (size_t k = n; k < a.size(); ++k) if (!(a[k].is_vec)) return Fail(f + \" takes a number as its last argument\");",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: pld, plt, vec and vec1",
+   "killed_by": "extra::Sq6CadCalcExpressions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 259,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Call(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::cad2d::CalValue, std::allocator<dino8::kernel::cad2d::CalValue> > const&, dino8::kernel::cad2d::CalValue&)",
+   "original": "      const double t = Dot(Cross(w, d2), n) / nn;",
+   "mutated": "      const double t = Dot(Cross(w, d2), n) * nn;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: ill meets two lines, ilp a line and a plane",
+   "killed_by": "extra::Sq6CadCalcExpressions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 341,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Call(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::cad2d::CalValue, std::allocator<dino8::kernel::cad2d::CalValue> > const&, dino8::kernel::cad2d::CalValue&)",
+   "original": "    return Fail(\"unknown function \" + f);",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: an unknown function is refused and the report names it",
+   "killed_by": "extra::Sq22R4CadCalcSignsAfterBlanksAndUnknownFunctionReport"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 352,
+   "function": "dino8::kernel::cad2d::Calc(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::CalHost const*)",
+   "original": "  if (p.i != expression.size()) { r.error = \"unexpected text after the expression\"; return r; }",
+   "mutated": "  if (!(p.i != expression.size())) { r.error = \"unexpected text after the expression\"; return r; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: arithmetic, precedence and right-associative powers",
+   "killed_by": "extra::Sq6CadCalcExpressions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 359,
+   "function": "dino8::kernel::cad2d::FormatCalValue[abi:cxx11](dino8::kernel::cad2d::CalValue const&)",
+   "original": "  if (v.is_vec) {",
+   "mutated": "  if (!(v.is_vec)) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: results differ with the inputs and print as numbers and [x,y,z]",
+   "killed_by": "extra::Sq6CadCalcExpressions"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 364,
+   "function": "dino8::kernel::cad2d::FormatCalValue[abi:cxx11](dino8::kernel::cad2d::CalValue const&)",
+   "original": "  return b;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: results differ with the inputs and print as numbers and [x,y,z]",
+   "killed_by": "extra::Sq6CadCalcExpressions"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "arith": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::Dot(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::Cross(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::calc_detail::Parser::Ws()": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::calc_detail::Parser::Fail(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::calc_detail::Parser::Eat(char)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::calc_detail::Parser::Vec(dino8::kernel::cad2d::V3)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::calc_detail::Parser::Expr(dino8::kernel::cad2d::CalValue&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::calc_detail::Parser::Term(dino8::kernel::cad2d::CalValue&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::calc_detail::Parser::Unary(dino8::kernel::cad2d::CalValue&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::calc_detail::Parser::Power(dino8::kernel::cad2d::CalValue&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::calc_detail::Parser::Primary(dino8::kernel::cad2d::CalValue&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::calc_detail::Parser::NeedNums(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::cad2d::CalValue, std::allocator<dino8::kernel::cad2d::CalValue> > const&, unsigned long)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::calc_detail::Parser::NeedPts(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::cad2d::CalValue, std::allocator<dino8::kernel::cad2d::CalValue> > const&, unsigned long, unsigned long)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::calc_detail::Parser::Call(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::cad2d::CalValue, std::allocator<dino8::kernel::cad2d::CalValue> > const&, dino8::kernel::cad2d::CalValue&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::Calc(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::CalHost const*)": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::FormatCalValue[abi:cxx11](dino8::kernel::cad2d::CalValue const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 197.5,
+  "per_mutant_wall": 8.2,
+  "per_mutant_worker_mean": 8.2,
+  "build_mean": 8.2,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 24,
+ "worktrees_clean": false,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 28,
+   "function": "dino8::kernel::cad2d::Dot(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline double Dot(V3 a, V3 b) { return a.x * b.x + a.y * b.y + a.z * b.z; }",
+   "mutated": "inline double Dot(V3 a, V3 b) { return a.x * b.x + a.y * b.y + a.z / b.z; }",
+   "build_seconds": 8.34,
+   "killed_by": "extra::Sq6CadCalcExpressions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: vector sum, scalar product, dot and cross products, polar and 2D vectors",
+   "test_seconds": 0.01,
+   "seconds": 8.37
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::Cross(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "mutated": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y / b.x}; }",
+   "build_seconds": 9.19,
+   "killed_by": "extra::Sq6CadCalcExpressions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: vector sum, scalar product, dot and cross products, polar and 2D vectors",
+   "test_seconds": 0.01,
+   "seconds": 9.23
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 58,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Ws()",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  void Ws() { while (i < s.size() && std::isspace(static_cast<unsigned char>(s[i]))) ++i; }",
+   "mutated": "  void Ws() { while (i <= s.size() && std::isspace(static_cast<unsigned char>(s[i]))) ++i; }",
+   "build_seconds": 10.22,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.04,
+   "seconds": 10.29
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 59,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Fail(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  bool Fail(const std::string& m) { if (err.empty()) err = m; return false; }",
+   "mutated": "  bool Fail(const std::string& m) { if (err.empty()) err = m; return true; }",
+   "build_seconds": 9.21,
+   "killed_by": "extra::Sq6CadCalcExpressions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: cur with no point left, and cur or rad without an application, are errors",
+   "test_seconds": 0.01,
+   "seconds": 9.25
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 60,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Eat(char)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  bool Eat(char c) { Ws(); if (i < s.size() && s[i] == c) { ++i; return true; } return false; }",
+   "mutated": "  bool Eat(char c) { Ws(); if (i > s.size() && s[i] == c) { ++i; return true; } return false; }",
+   "build_seconds": 7.0,
+   "killed_by": "extra::Sq6CadCalcExpressions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: arithmetic, precedence and right-associative powers",
+   "test_seconds": 0.01,
+   "seconds": 7.04
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 63,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Vec(dino8::kernel::cad2d::V3)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  static CalValue Vec(V3 p) { CalValue v; v.is_vec = true; v.v = p; return v; }",
+   "mutated": "  static CalValue Vec(V3 p) { CalValue v; v.is_vec = false; v.v = p; return v; }",
+   "build_seconds": 7.94,
+   "killed_by": "extra::Sq6CadCalcExpressions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: vector sum, scalar product, dot and cross products, polar and 2D vectors",
+   "test_seconds": 0.01,
+   "seconds": 8.0
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 69,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Expr(dino8::kernel::cad2d::CalValue&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (i < s.size() && (s[i] == '+' || s[i] == '-')) {",
+   "mutated": "      if (!(i < s.size() && (s[i] == '+' || s[i] == '-'))) {",
+   "build_seconds": 9.01,
+   "killed_by": "extra::Sq6CadCalcExpressions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: arithmetic, precedence and right-associative powers",
+   "test_seconds": 0.01,
+   "seconds": 9.03
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 73,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Expr(dino8::kernel::cad2d::CalValue&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "        if (out.is_vec != r.is_vec) return Fail(\"cannot add a number and a vector\");",
+   "mutated": "        if (!(out.is_vec != r.is_vec)) return Fail(\"cannot add a number and a vector\");",
+   "build_seconds": 8.42,
+   "killed_by": "extra::Sq6CadCalcExpressions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: arithmetic, precedence and right-associative powers",
+   "test_seconds": 0.01,
+   "seconds": 8.44
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 87,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Term(dino8::kernel::cad2d::CalValue&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "          if (!out.is_vec && !r.is_vec) out.n *= r.n;",
+   "mutated": "          if (!(!out.is_vec && !r.is_vec)) out.n *= r.n;",
+   "build_seconds": 7.32,
+   "killed_by": "extra::Sq6CadCalcExpressions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: arithmetic, precedence and right-associative powers",
+   "test_seconds": 0.01,
+   "seconds": 7.36
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 93,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Term(dino8::kernel::cad2d::CalValue&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "          if (r.n == 0) return Fail(\"division by zero\");",
+   "mutated": "          if (!(r.n == 0)) return Fail(\"division by zero\");",
+   "build_seconds": 8.98,
+   "killed_by": "extra::Sq6CadCalcExpressions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: arithmetic, precedence and right-associative powers",
+   "test_seconds": 0.01,
+   "seconds": 9.01
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 100,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Unary(dino8::kernel::cad2d::CalValue&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    Ws();",
+   "mutated": "    ;",
+   "build_seconds": 8.78,
+   "killed_by": "extra::Sq22R4CadCalcSignsAfterBlanksAndUnknownFunctionReport",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: a sign after blanks, after an operator and after another sign is a sign",
+   "test_seconds": 0.02,
+   "seconds": 8.84
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 107,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Unary(dino8::kernel::cad2d::CalValue&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return Power(out);",
+   "mutated": "    return {};",
+   "build_seconds": 6.65,
+   "killed_by": "extra::Sq6CadCalcExpressions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: arithmetic, precedence and right-associative powers",
+   "test_seconds": 0.01,
+   "seconds": 6.68
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 115,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Power(dino8::kernel::cad2d::CalValue&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!Unary(r)) return false;  // right associative",
+   "mutated": "      if (Unary(r)) return false;  // right associative",
+   "build_seconds": 10.05,
+   "killed_by": "extra::Sq6CadCalcExpressions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: arithmetic, precedence and right-associative powers",
+   "test_seconds": 0.01,
+   "seconds": 10.09
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 117,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Power(dino8::kernel::cad2d::CalValue&)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "      if (out.is_vec || r.is_vec) return Fail(\"a power needs two numbers\");",
+   "mutated": "      if (out.is_vec && r.is_vec) return Fail(\"a power needs two numbers\");",
+   "build_seconds": 11.12,
+   "killed_by": "extra::Sq6CadCalcExpressions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: syntax errors, unknown functions, wrong argument counts and types, and domain errors are refused",
+   "test_seconds": 0.01,
+   "seconds": 11.16
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 140,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Primary(dino8::kernel::cad2d::CalValue&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "      if (i < s.size() && s[i] == '<') {  // [distance<angle]: polar, angle in degrees",
+   "mutated": "      if (i < s.size() && s[i] != '<') {  // [distance<angle]: polar, angle in degrees",
+   "build_seconds": 8.45,
+   "killed_by": "extra::Sq6CadCalcExpressions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: vector sum, scalar product, dot and cross products, polar and 2D vectors",
+   "test_seconds": 0.01,
+   "seconds": 8.52
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 196,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::NeedNums(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::cad2d::CalValue, std::allocator<dino8::kernel::cad2d::CalValue> > const&, unsigned long)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "build_seconds": 7.7,
+   "killed_by": "extra::Sq6CadCalcExpressions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: arithmetic, precedence and right-associative powers",
+   "test_seconds": 0.01,
+   "seconds": 7.75
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 198,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::NeedPts(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::cad2d::CalValue, std::allocator<dino8::kernel::cad2d::CalValue> > const&, unsigned long, unsigned long)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  bool NeedPts(const std::string& f, const std::vector<CalValue>& a, size_t n, size_t extra_nums = 0) {",
+   "mutated": "  bool NeedPts(const std::string& f, const std::vector<CalValue>& a, size_t n, size_t extra_nums = 1) {",
+   "build_seconds": 6.87,
+   "killed_by": "extra::Sq6CadCalcExpressions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: dist and ang (to the X axis, and at an apex)",
+   "test_seconds": 0.01,
+   "seconds": 6.91
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 201,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::NeedPts(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::cad2d::CalValue, std::allocator<dino8::kernel::cad2d::CalValue> > const&, unsigned long, unsigned long)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    for (size_t k = n; k < a.size(); ++k) if (a[k].is_vec) return Fail(f + \" takes a number as its last argument\");",
+   "mutated": "    for (size_t k = n; k < a.size(); ++k) if (!(a[k].is_vec)) return Fail(f + \" takes a number as its last argument\");",
+   "build_seconds": 7.43,
+   "killed_by": "extra::Sq6CadCalcExpressions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: pld, plt, vec and vec1",
+   "test_seconds": 0.01,
+   "seconds": 7.47
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 259,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Call(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::cad2d::CalValue, std::allocator<dino8::kernel::cad2d::CalValue> > const&, dino8::kernel::cad2d::CalValue&)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "      const double t = Dot(Cross(w, d2), n) / nn;",
+   "mutated": "      const double t = Dot(Cross(w, d2), n) * nn;",
+   "build_seconds": 8.58,
+   "killed_by": "extra::Sq6CadCalcExpressions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: ill meets two lines, ilp a line and a plane",
+   "test_seconds": 0.01,
+   "seconds": 8.62
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 341,
+   "function": "dino8::kernel::cad2d::calc_detail::Parser::Call(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::cad2d::CalValue, std::allocator<dino8::kernel::cad2d::CalValue> > const&, dino8::kernel::cad2d::CalValue&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return Fail(\"unknown function \" + f);",
+   "mutated": "    return {};",
+   "build_seconds": 7.84,
+   "killed_by": "extra::Sq22R4CadCalcSignsAfterBlanksAndUnknownFunctionReport",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: an unknown function is refused and the report names it",
+   "test_seconds": 0.02,
+   "seconds": 7.88
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 351,
+   "function": "dino8::kernel::cad2d::Calc(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::CalHost const*)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  p.Ws();",
+   "mutated": "  ;",
+   "build_seconds": 6.83,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 6.88
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 352,
+   "function": "dino8::kernel::cad2d::Calc(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::cad2d::CalHost const*)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (p.i != expression.size()) { r.error = \"unexpected text after the expression\"; return r; }",
+   "mutated": "  if (!(p.i != expression.size())) { r.error = \"unexpected text after the expression\"; return r; }",
+   "build_seconds": 6.25,
+   "killed_by": "extra::Sq6CadCalcExpressions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: arithmetic, precedence and right-associative powers",
+   "test_seconds": 0.01,
+   "seconds": 6.26
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 359,
+   "function": "dino8::kernel::cad2d::FormatCalValue[abi:cxx11](dino8::kernel::cad2d::CalValue const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (v.is_vec) {",
+   "mutated": "  if (!(v.is_vec)) {",
+   "build_seconds": 8.0,
+   "killed_by": "extra::Sq6CadCalcExpressions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: results differ with the inputs and print as numbers and [x,y,z]",
+   "test_seconds": 0.02,
+   "seconds": 8.04
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 364,
+   "function": "dino8::kernel::cad2d::FormatCalValue[abi:cxx11](dino8::kernel::cad2d::CalValue const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return b;",
+   "mutated": "  return {};",
+   "build_seconds": 6.39,
+   "killed_by": "extra::Sq6CadCalcExpressions",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: CAL: results differ with the inputs and print as numbers and [x,y,z]",
+   "test_seconds": 0.01,
+   "seconds": 6.42
+  }
+ ]
+}

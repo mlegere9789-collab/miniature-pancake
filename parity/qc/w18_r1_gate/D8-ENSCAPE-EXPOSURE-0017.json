@@ -1,0 +1,192 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8OutscapeSaturationMixesWithRec709Luminance"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_grade.h"
+ ],
+ "commit": "23ea8fd4749073b96b0e24ba0467d37048ce32b0",
+ "seed": "2",
+ "executed_line_count": 3,
+ "candidate_mutants": 21,
+ "baseline": {
+  "extra::Sq8OutscapeSaturationMixesWithRec709Luminance": {
+   "seconds": 0.01,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8OutscapeSaturationMixesWithRec709Luminance"
+   ]
+  }
+ },
+ "mutants_tried": 4,
+ "killed": 4,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 79,
+   "function": "dino8::kernel::outscape::AdjustSaturation(dino8::kernel::outscape::Rgb3 const&, double)",
+   "original": "  const double y = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;",
+   "mutated": "  const double y = 0.2126 * c.r + -0.7152 * c.g + 0.0722 * c.b;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.7152",
+   "tag": "check",
+   "first_failing_check": "FAILED: saturation: 0 gives the grey of equal luminance (0.4706)",
+   "killed_by": "extra::Sq8OutscapeSaturationMixesWithRec709Luminance"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 79,
+   "function": "dino8::kernel::outscape::AdjustSaturation(dino8::kernel::outscape::Rgb3 const&, double)",
+   "original": "  const double y = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;",
+   "mutated": "  const double y = 0.2126 * c.r + 1.4304 * c.g + 0.0722 * c.b;",
+   "operator": "literal-float",
+   "desc": "0.7152 -> 1.4304",
+   "tag": "check",
+   "first_failing_check": "FAILED: saturation: 0 gives the grey of equal luminance (0.4706)",
+   "killed_by": "extra::Sq8OutscapeSaturationMixesWithRec709Luminance"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 80,
+   "function": "dino8::kernel::outscape::AdjustSaturation(dino8::kernel::outscape::Rgb3 const&, double)",
+   "original": "  return {y + (c.r - y) * saturation, y + (c.g - y) * saturation, y + (c.b - y) * saturation};",
+   "mutated": "  return {y + (c.r - y) * saturation, y + (c.g - y) * saturation, y + (c.b + y) * saturation};",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: saturation: 0.5 is halfway to the grey",
+   "killed_by": "extra::Sq8OutscapeSaturationMixesWithRec709Luminance"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 80,
+   "function": "dino8::kernel::outscape::AdjustSaturation(dino8::kernel::outscape::Rgb3 const&, double)",
+   "original": "  return {y + (c.r - y) * saturation, y + (c.g - y) * saturation, y + (c.b - y) * saturation};",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: saturation: 0 gives the grey of equal luminance (0.4706)",
+   "killed_by": "extra::Sq8OutscapeSaturationMixesWithRec709Luminance"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_grade.h :: dino8::kernel::outscape::AdjustSaturation(dino8::kernel::outscape::Rgb3 const&, double)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 45.3,
+  "per_mutant_wall": 11.3,
+  "per_mutant_worker_mean": 11.3,
+  "build_mean": 11.3,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 79,
+   "function": "dino8::kernel::outscape::AdjustSaturation(dino8::kernel::outscape::Rgb3 const&, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.7152",
+   "original": "  const double y = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;",
+   "mutated": "  const double y = 0.2126 * c.r + -0.7152 * c.g + 0.0722 * c.b;",
+   "build_seconds": 11.58,
+   "killed_by": "extra::Sq8OutscapeSaturationMixesWithRec709Luminance",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: saturation: 0 gives the grey of equal luminance (0.4706)",
+   "test_seconds": 0.01,
+   "seconds": 11.6
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 79,
+   "function": "dino8::kernel::outscape::AdjustSaturation(dino8::kernel::outscape::Rgb3 const&, double)",
+   "operator": "literal-float",
+   "desc": "0.7152 -> 1.4304",
+   "original": "  const double y = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;",
+   "mutated": "  const double y = 0.2126 * c.r + 1.4304 * c.g + 0.0722 * c.b;",
+   "build_seconds": 11.07,
+   "killed_by": "extra::Sq8OutscapeSaturationMixesWithRec709Luminance",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: saturation: 0 gives the grey of equal luminance (0.4706)",
+   "test_seconds": 0.01,
+   "seconds": 11.09
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 80,
+   "function": "dino8::kernel::outscape::AdjustSaturation(dino8::kernel::outscape::Rgb3 const&, double)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  return {y + (c.r - y) * saturation, y + (c.g - y) * saturation, y + (c.b - y) * saturation};",
+   "mutated": "  return {y + (c.r - y) * saturation, y + (c.g - y) * saturation, y + (c.b + y) * saturation};",
+   "build_seconds": 11.45,
+   "killed_by": "extra::Sq8OutscapeSaturationMixesWithRec709Luminance",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: saturation: 0.5 is halfway to the grey",
+   "test_seconds": 0.01,
+   "seconds": 11.48
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+   "line": 80,
+   "function": "dino8::kernel::outscape::AdjustSaturation(dino8::kernel::outscape::Rgb3 const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return {y + (c.r - y) * saturation, y + (c.g - y) * saturation, y + (c.b - y) * saturation};",
+   "mutated": "  return {};",
+   "build_seconds": 11.12,
+   "killed_by": "extra::Sq8OutscapeSaturationMixesWithRec709Luminance",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: saturation: 0 gives the grey of equal luminance (0.4706)",
+   "test_seconds": 0.01,
+   "seconds": 11.14
+  }
+ ]
+}

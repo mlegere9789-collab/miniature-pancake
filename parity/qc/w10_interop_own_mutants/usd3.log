@@ -1,0 +1,3 @@
+KILLED usd-require-equals |  | FAILED: refusals: points with a colon instead of an equals sign is refused (r5)
+KILLED usd-points-not-multiple-of-3 |  | FAILED: refusals: tuples of 2 and 4 numbers that add up to whole points is refused (r5)
+summary 2 killed of 2

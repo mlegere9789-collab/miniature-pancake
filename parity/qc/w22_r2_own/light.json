@@ -1,0 +1,74 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (theta > outerAngle) return 0.0;",
+  "new": "if (theta >= outerAngle) return 0.0;",
+  "why": "outer edge belongs to the cone only when inner >= outer: edge value lost",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: spot hard cone (inner = outer): 1 up to and including the edge, 0 just beyond it, never NaN"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (theta <= innerAngle) return 1.0;",
+  "new": "if (theta < innerAngle) return 1.0;",
+  "why": "inner edge: hard cone of equal angles divides 0 by 0",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: spot hard cone (inner = outer): 1 up to and including the edge, 0 just beyond it, never NaN"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (theta > outerAngle) return 0.0;",
+  "new": "if (theta > outerAngle) return 1.0;",
+  "why": "outside the outer cone lit",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: spot falloff: non-increasing and within [0, 1] over 0 to 60 degrees in 0.01 degree steps"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "const double t = (outerAngle - theta) / (outerAngle - innerAngle);",
+  "new": "const double t = (theta - innerAngle) / (outerAngle - innerAngle);",
+  "why": "ramp reversed",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: spot falloff: 0.5, 0.84375 and 0.15625 at 30, 25 and 35 degrees"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "return t * t * (3.0 - 2.0 * t);",
+  "new": "return t;",
+  "why": "linear ramp instead of the smoothstep (ring at the inner edge)",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: spot falloff: 0.5, 0.84375 and 0.15625 at 30, 25 and 35 degrees"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "return t * t * (3.0 - 2.0 * t);",
+  "new": "return t * t * (3.0 + 2.0 * t);",
+  "why": "smoothstep sign",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: spot falloff: 0.5, 0.84375 and 0.15625 at 30, 25 and 35 degrees"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "return t * t * (3.0 - 2.0 * t);",
+  "new": "return t * (3.0 - 2.0 * t);",
+  "why": "quadratic instead of cubic smoothstep",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: spot falloff: 0.5, 0.84375 and 0.15625 at 30, 25 and 35 degrees"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (theta <= innerAngle) return 1.0;",
+  "new": "if (theta <= innerAngle) return 0.9;",
+  "why": "plateau below 1",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: spot falloff: non-increasing and within [0, 1] over 0 to 60 degrees in 0.01 degree steps"
+ }
+]

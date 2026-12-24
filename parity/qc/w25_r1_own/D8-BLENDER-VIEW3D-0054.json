@@ -1,0 +1,107 @@
+[
+ {
+  "id": "0054-1",
+  "row": "D8-BLENDER-VIEW3D-0054",
+  "result": "killed",
+  "desc": "Clear keeps the lock",
+  "first": "FAILED: clearing a lock reports true and leaves no lock"
+ },
+ {
+  "id": "0054-2",
+  "row": "D8-BLENDER-VIEW3D-0054",
+  "result": "killed",
+  "desc": "Clear always reports true",
+  "first": "FAILED: clearing when there is no lock reports false"
+ },
+ {
+  "id": "0054-3",
+  "row": "D8-BLENDER-VIEW3D-0054",
+  "result": "killed",
+  "desc": "Clear reports the opposite",
+  "first": "FAILED: clearing when there is no lock reports false"
+ },
+ {
+  "id": "0054-4",
+  "row": "D8-BLENDER-VIEW3D-0054",
+  "result": "killed",
+  "desc": "Follow follows another object",
+  "first": "FAILED: while locked the view follows (setup: eye 12, 10, 5)"
+ },
+ {
+  "id": "0054-5",
+  "row": "D8-BLENDER-VIEW3D-0054",
+  "result": "killed",
+  "desc": "Follow follows with no lock",
+  "first": "FAILED: while locked the view follows (setup: eye 12, 10, 5)"
+ },
+ {
+  "id": "0054-6",
+  "row": "D8-BLENDER-VIEW3D-0054",
+  "result": "killed",
+  "desc": "eye moves the wrong way",
+  "first": "FAILED: while locked the view follows (setup: eye 12, 10, 5)"
+ },
+ {
+  "id": "0054-7",
+  "row": "D8-BLENDER-VIEW3D-0054",
+  "result": "killed",
+  "desc": "target moves the wrong way",
+  "first": "FAILED: a move from (1, 1, 1) to (3, 1, 1) is (2, 0, 0); a start or end point that is not finite moves nothing"
+ },
+ {
+  "id": "0054-8",
+  "row": "D8-BLENDER-VIEW3D-0054",
+  "result": "killed",
+  "desc": "move is from - to",
+  "first": "FAILED: while locked the view follows (setup: eye 12, 10, 5)"
+ },
+ {
+  "id": "0054-9",
+  "row": "D8-BLENDER-VIEW3D-0054",
+  "result": "killed",
+  "desc": "from not checked for finite",
+  "first": "FAILED: a move from (1, 1, 1) to (3, 1, 1) is (2, 0, 0); a start or end point that is not finite moves nothing"
+ },
+ {
+  "id": "0054-10",
+  "row": "D8-BLENDER-VIEW3D-0054",
+  "result": "killed",
+  "desc": "to not checked for finite",
+  "first": "FAILED: a move from (1, 1, 1) to (3, 1, 1) is (2, 0, 0); a start or end point that is not finite moves nothing"
+ },
+ {
+  "id": "0054-11",
+  "row": "D8-BLENDER-VIEW3D-0054",
+  "result": "killed",
+  "desc": "lock with no active reports true",
+  "first": "FAILED: a lock request with no active object makes no lock"
+ },
+ {
+  "id": "0054-12",
+  "row": "D8-BLENDER-VIEW3D-0054",
+  "result": "survived",
+  "desc": "a new lock does not replace the old",
+  "first": null
+ },
+ {
+  "id": "0054-13",
+  "row": "D8-BLENDER-VIEW3D-0054",
+  "result": "killed",
+  "desc": "lock never reports success",
+  "first": "FAILED: locking again after a clear works (object 3 moves the view up by 1)"
+ },
+ {
+  "id": "0054-14",
+  "row": "D8-BLENDER-VIEW3D-0054",
+  "result": "killed",
+  "desc": "target stays",
+  "first": "FAILED: a move from (1, 1, 1) to (3, 1, 1) is (2, 0, 0); a start or end point that is not finite moves nothing"
+ },
+ {
+  "id": "0054-15",
+  "row": "D8-BLENDER-VIEW3D-0054",
+  "result": "killed",
+  "desc": "eye stays",
+  "first": "FAILED: while locked the view follows (setup: eye 12, 10, 5)"
+ }
+]

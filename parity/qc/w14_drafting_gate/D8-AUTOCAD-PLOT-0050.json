@@ -1,0 +1,311 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq19PlotLineweightScaleOption"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq19_plot.h"
+ ],
+ "commit": "a3efe3079db7884ed35a0478047ba9ee6bef82fc",
+ "seed": "1",
+ "executed_line_count": 6,
+ "candidate_mutants": 19,
+ "baseline": {
+  "extra::Sq19PlotLineweightScaleOption": {
+   "seconds": 0.01,
+   "checks_ok": 15,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq19PlotLineweightScaleOption"
+   ]
+  }
+ },
+ "mutants_tried": 8,
+ "killed": 7,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.875,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_plot.h",
+   "line": 22,
+   "function": "dino8::kernel::cad2d::sq19::PlottedLineWidthMm(dino8::kernel::cad2d::sq19::LayoutPlotOptions const&, int, double&)",
+   "original": "  double drawing_per_paper = 0;",
+   "mutated": "  double drawing_per_paper = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_plot.h",
+   "line": 23,
+   "function": "dino8::kernel::cad2d::sq19::PlottedLineWidthMm(dino8::kernel::cad2d::sq19::LayoutPlotOptions const&, int, double&)",
+   "original": "  if (hundredths < 0 || !sq14::ParsePlotScale(o.plot_scale, drawing_per_paper)) return false;",
+   "mutated": "  if (hundredths < 1 || !sq14::ParsePlotScale(o.plot_scale, drawing_per_paper)) return false;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: a weight of 0 stays 0",
+   "killed_by": "extra::Sq19PlotLineweightScaleOption"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_plot.h",
+   "line": 23,
+   "function": "dino8::kernel::cad2d::sq19::PlottedLineWidthMm(dino8::kernel::cad2d::sq19::LayoutPlotOptions const&, int, double&)",
+   "original": "  if (hundredths < 0 || !sq14::ParsePlotScale(o.plot_scale, drawing_per_paper)) return false;",
+   "mutated": "  if (!(hundredths < 0 || !sq14::ParsePlotScale(o.plot_scale, drawing_per_paper))) return false;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: off at 1:2: 0.5 mm",
+   "killed_by": "extra::Sq19PlotLineweightScaleOption"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_plot.h",
+   "line": 24,
+   "function": "dino8::kernel::cad2d::sq19::PlottedLineWidthMm(dino8::kernel::cad2d::sq19::LayoutPlotOptions const&, int, double&)",
+   "original": "  mm = hundredths / 100.0;",
+   "mutated": "  mm = hundredths / -100.0;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 100.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: off at 1:2: 0.5 mm",
+   "killed_by": "extra::Sq19PlotLineweightScaleOption"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_plot.h",
+   "line": 24,
+   "function": "dino8::kernel::cad2d::sq19::PlottedLineWidthMm(dino8::kernel::cad2d::sq19::LayoutPlotOptions const&, int, double&)",
+   "original": "  mm = hundredths / 100.0;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: off at 1:2: 0.5 mm",
+   "killed_by": "extra::Sq19PlotLineweightScaleOption"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_plot.h",
+   "line": 25,
+   "function": "dino8::kernel::cad2d::sq19::PlottedLineWidthMm(dino8::kernel::cad2d::sq19::LayoutPlotOptions const&, int, double&)",
+   "original": "  if (o.scale_lineweights && drawing_per_paper > 0) mm /= drawing_per_paper;",
+   "mutated": "  if (!(o.scale_lineweights && drawing_per_paper > 0)) mm /= drawing_per_paper;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: off at 1:2: 0.5 mm",
+   "killed_by": "extra::Sq19PlotLineweightScaleOption"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_plot.h",
+   "line": 25,
+   "function": "dino8::kernel::cad2d::sq19::PlottedLineWidthMm(dino8::kernel::cad2d::sq19::LayoutPlotOptions const&, int, double&)",
+   "original": "  if (o.scale_lineweights && drawing_per_paper > 0) mm /= drawing_per_paper;",
+   "mutated": "  if (o.scale_lineweights && drawing_per_paper > 0) mm *= drawing_per_paper;",
+   "operator": "arith",
+   "desc": "/= -> *=",
+   "tag": "check",
+   "first_failing_check": "FAILED: on at 1:2: 0.25 mm",
+   "killed_by": "extra::Sq19PlotLineweightScaleOption"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_plot.h",
+   "line": 26,
+   "function": "dino8::kernel::cad2d::sq19::PlottedLineWidthMm(dino8::kernel::cad2d::sq19::LayoutPlotOptions const&, int, double&)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: off at 1:2: 0.5 mm",
+   "killed_by": "extra::Sq19PlotLineweightScaleOption"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/cad2d_sq19_plot.h :: dino8::kernel::cad2d::sq19::PlottedLineWidthMm(dino8::kernel::cad2d::sq19::LayoutPlotOptions const&, int, double&)": {
+   "killed": 7,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 59.7,
+  "per_mutant_wall": 7.5,
+  "per_mutant_worker_mean": 7.5,
+  "build_mean": 7.4,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_plot.h",
+   "line": 22,
+   "function": "dino8::kernel::cad2d::sq19::PlottedLineWidthMm(dino8::kernel::cad2d::sq19::LayoutPlotOptions const&, int, double&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  double drawing_per_paper = 0;",
+   "mutated": "  double drawing_per_paper = 1;",
+   "build_seconds": 7.78,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 7.81
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_plot.h",
+   "line": 23,
+   "function": "dino8::kernel::cad2d::sq19::PlottedLineWidthMm(dino8::kernel::cad2d::sq19::LayoutPlotOptions const&, int, double&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  if (hundredths < 0 || !sq14::ParsePlotScale(o.plot_scale, drawing_per_paper)) return false;",
+   "mutated": "  if (hundredths < 1 || !sq14::ParsePlotScale(o.plot_scale, drawing_per_paper)) return false;",
+   "build_seconds": 7.16,
+   "killed_by": "extra::Sq19PlotLineweightScaleOption",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a weight of 0 stays 0",
+   "test_seconds": 0.01,
+   "seconds": 7.21
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_plot.h",
+   "line": 23,
+   "function": "dino8::kernel::cad2d::sq19::PlottedLineWidthMm(dino8::kernel::cad2d::sq19::LayoutPlotOptions const&, int, double&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (hundredths < 0 || !sq14::ParsePlotScale(o.plot_scale, drawing_per_paper)) return false;",
+   "mutated": "  if (!(hundredths < 0 || !sq14::ParsePlotScale(o.plot_scale, drawing_per_paper))) return false;",
+   "build_seconds": 7.78,
+   "killed_by": "extra::Sq19PlotLineweightScaleOption",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: off at 1:2: 0.5 mm",
+   "test_seconds": 0.01,
+   "seconds": 7.81
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_plot.h",
+   "line": 24,
+   "function": "dino8::kernel::cad2d::sq19::PlottedLineWidthMm(dino8::kernel::cad2d::sq19::LayoutPlotOptions const&, int, double&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 100.0",
+   "original": "  mm = hundredths / 100.0;",
+   "mutated": "  mm = hundredths / -100.0;",
+   "build_seconds": 7.49,
+   "killed_by": "extra::Sq19PlotLineweightScaleOption",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: off at 1:2: 0.5 mm",
+   "test_seconds": 0.01,
+   "seconds": 7.52
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_plot.h",
+   "line": 24,
+   "function": "dino8::kernel::cad2d::sq19::PlottedLineWidthMm(dino8::kernel::cad2d::sq19::LayoutPlotOptions const&, int, double&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  mm = hundredths / 100.0;",
+   "mutated": "  ;",
+   "build_seconds": 7.63,
+   "killed_by": "extra::Sq19PlotLineweightScaleOption",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: off at 1:2: 0.5 mm",
+   "test_seconds": 0.01,
+   "seconds": 7.65
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_plot.h",
+   "line": 25,
+   "function": "dino8::kernel::cad2d::sq19::PlottedLineWidthMm(dino8::kernel::cad2d::sq19::LayoutPlotOptions const&, int, double&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (o.scale_lineweights && drawing_per_paper > 0) mm /= drawing_per_paper;",
+   "mutated": "  if (!(o.scale_lineweights && drawing_per_paper > 0)) mm /= drawing_per_paper;",
+   "build_seconds": 7.26,
+   "killed_by": "extra::Sq19PlotLineweightScaleOption",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: off at 1:2: 0.5 mm",
+   "test_seconds": 0.01,
+   "seconds": 7.3
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_plot.h",
+   "line": 25,
+   "function": "dino8::kernel::cad2d::sq19::PlottedLineWidthMm(dino8::kernel::cad2d::sq19::LayoutPlotOptions const&, int, double&)",
+   "operator": "arith",
+   "desc": "/= -> *=",
+   "original": "  if (o.scale_lineweights && drawing_per_paper > 0) mm /= drawing_per_paper;",
+   "mutated": "  if (o.scale_lineweights && drawing_per_paper > 0) mm *= drawing_per_paper;",
+   "build_seconds": 6.71,
+   "killed_by": "extra::Sq19PlotLineweightScaleOption",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: on at 1:2: 0.25 mm",
+   "test_seconds": 0.01,
+   "seconds": 6.74
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_plot.h",
+   "line": 26,
+   "function": "dino8::kernel::cad2d::sq19::PlottedLineWidthMm(dino8::kernel::cad2d::sq19::LayoutPlotOptions const&, int, double&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "build_seconds": 7.65,
+   "killed_by": "extra::Sq19PlotLineweightScaleOption",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: off at 1:2: 0.5 mm",
+   "test_seconds": 0.02,
+   "seconds": 7.68
+  }
+ ]
+}

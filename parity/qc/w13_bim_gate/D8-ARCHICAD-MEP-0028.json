@@ -1,0 +1,315 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq13ZoneVentilationCheck"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/sq13_bim.cpp"
+ ],
+ "commit": "f538f4c3dd07fc12ad2bfc999e606f0ab7af2df5",
+ "seed": "1",
+ "executed_line_count": 17,
+ "candidate_mutants": 57,
+ "baseline": {
+  "extra::Sq13ZoneVentilationCheck": {
+   "seconds": 0.0,
+   "checks_ok": 15,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq13ZoneVentilationCheck"
+   ]
+  }
+ },
+ "mutants_tried": 17,
+ "killed": 16,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9412,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 239,
+   "function": "dino8::kernel::sq13bim::CheckZone(dino8::kernel::sq13bim::ZoneVentilation const&)",
+   "original": "  c.extractOk = c.extracted >= z.extractRequired - 1e-9;",
+   "mutated": "  c.extractOk = c.extracted > z.extractRequired - 1e-9;",
+   "operator": "relational",
+   "desc": ">= -> >"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 229,
+   "function": "dino8::kernel::sq13bim::RequiredOutdoorAir(dino8::kernel::sq13bim::ZoneVentilation const&)",
+   "original": "  if (!(z.effectiveness > 0) || z.area < 0 || z.people < 0 || z.ratePerArea < 0 || z.ratePerPerson < 0) return -1.0;",
+   "mutated": "  if (!(z.effectiveness > 0) || z.area < 0 || z.people <= 0 || z.ratePerArea < 0 || z.ratePerPerson < 0) return -1.0;",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: zone ventilation: an empty zone needs nothing",
+   "killed_by": "extra::Sq13ZoneVentilationCheck"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 229,
+   "function": "dino8::kernel::sq13bim::RequiredOutdoorAir(dino8::kernel::sq13bim::ZoneVentilation const&)",
+   "original": "  if (!(z.effectiveness > 0) || z.area < 0 || z.people < 0 || z.ratePerArea < 0 || z.ratePerPerson < 0) return -1.0;",
+   "mutated": "  if (!(z.effectiveness > 0) || z.area < 0 || z.people < 0 || z.ratePerArea < 0 || z.ratePerPerson < 0) return -2.0;",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: zone ventilation: Ez 0 is invalid and fails",
+   "killed_by": "extra::Sq13ZoneVentilationCheck"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 230,
+   "function": "dino8::kernel::sq13bim::RequiredOutdoorAir(dino8::kernel::sq13bim::ZoneVentilation const&)",
+   "original": "  return (z.ratePerPerson * z.people + z.ratePerArea * z.area) / z.effectiveness;",
+   "mutated": "  return (z.ratePerPerson / z.people + z.ratePerArea * z.area) / z.effectiveness;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: zone ventilation: 10 people and 100 m2 need 55 L/s",
+   "killed_by": "extra::Sq13ZoneVentilationCheck"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 230,
+   "function": "dino8::kernel::sq13bim::RequiredOutdoorAir(dino8::kernel::sq13bim::ZoneVentilation const&)",
+   "original": "  return (z.ratePerPerson * z.people + z.ratePerArea * z.area) / z.effectiveness;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: zone ventilation: 10 people and 100 m2 need 55 L/s",
+   "killed_by": "extra::Sq13ZoneVentilationCheck"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 235,
+   "function": "dino8::kernel::sq13bim::CheckZone(dino8::kernel::sq13bim::ZoneVentilation const&)",
+   "original": "  c.required = RequiredOutdoorAir(z);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: zone ventilation: 70 L/s supplied and 20 L/s extracted pass",
+   "killed_by": "extra::Sq13ZoneVentilationCheck"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 236,
+   "function": "dino8::kernel::sq13bim::CheckZone(dino8::kernel::sq13bim::ZoneVentilation const&)",
+   "original": "  for (double s : z.supply) c.supplied += s;",
+   "mutated": "  for (double s : z.supply) c.supplied -= s;",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "tag": "check",
+   "first_failing_check": "FAILED: zone ventilation: 70 L/s supplied and 20 L/s extracted pass",
+   "killed_by": "extra::Sq13ZoneVentilationCheck"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 237,
+   "function": "dino8::kernel::sq13bim::CheckZone(dino8::kernel::sq13bim::ZoneVentilation const&)",
+   "original": "  for (double e : z.extract) c.extracted += e;",
+   "mutated": "  for (double e : z.extract) c.extracted -= e;",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "tag": "check",
+   "first_failing_check": "FAILED: zone ventilation: 70 L/s supplied and 20 L/s extracted pass",
+   "killed_by": "extra::Sq13ZoneVentilationCheck"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 238,
+   "function": "dino8::kernel::sq13bim::CheckZone(dino8::kernel::sq13bim::ZoneVentilation const&)",
+   "original": "  c.supplyOk = c.required >= 0 && c.supplied >= c.required - 1e-9;",
+   "mutated": "  c.supplyOk = c.required <= 0 && c.supplied >= c.required - 1e-9;",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: zone ventilation: 70 L/s supplied and 20 L/s extracted pass",
+   "killed_by": "extra::Sq13ZoneVentilationCheck"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 238,
+   "function": "dino8::kernel::sq13bim::CheckZone(dino8::kernel::sq13bim::ZoneVentilation const&)",
+   "original": "  c.supplyOk = c.required >= 0 && c.supplied >= c.required - 1e-9;",
+   "mutated": "  c.supplyOk = c.required >= 1 && c.supplied >= c.required - 1e-9;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: zone ventilation: an empty zone needs nothing",
+   "killed_by": "extra::Sq13ZoneVentilationCheck"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 239,
+   "function": "dino8::kernel::sq13bim::CheckZone(dino8::kernel::sq13bim::ZoneVentilation const&)",
+   "original": "  c.extractOk = c.extracted >= z.extractRequired - 1e-9;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: zone ventilation: 70 L/s supplied and 20 L/s extracted pass",
+   "killed_by": "extra::Sq13ZoneVentilationCheck"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 240,
+   "function": "dino8::kernel::sq13bim::CheckZone(dino8::kernel::sq13bim::ZoneVentilation const&)",
+   "original": "  return c;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: zone ventilation: 70 L/s supplied and 20 L/s extracted pass",
+   "killed_by": "extra::Sq13ZoneVentilationCheck"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 245,
+   "function": "dino8::kernel::sq13bim::FailingZones(std::vector<dino8::kernel::sq13bim::ZoneVentilation, std::allocator<dino8::kernel::sq13bim::ZoneVentilation> > const&)",
+   "original": "  for (size_t i = 0; i < zones.size(); ++i) {",
+   "mutated": "  for (size_t i = 0; i + 1 < zones.size(); ++i) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: zone ventilation: a failing last zone is listed",
+   "killed_by": "extra::Sq13ZoneVentilationCheck"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 245,
+   "function": "dino8::kernel::sq13bim::FailingZones(std::vector<dino8::kernel::sq13bim::ZoneVentilation, std::allocator<dino8::kernel::sq13bim::ZoneVentilation> > const&)",
+   "original": "  for (size_t i = 0; i < zones.size(); ++i) {",
+   "mutated": "  for (size_t i = 1; i < zones.size(); ++i) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: zone ventilation: the first zone is listed when it fails",
+   "killed_by": "extra::Sq13ZoneVentilationCheck"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 247,
+   "function": "dino8::kernel::sq13bim::FailingZones(std::vector<dino8::kernel::sq13bim::ZoneVentilation, std::allocator<dino8::kernel::sq13bim::ZoneVentilation> > const&)",
+   "original": "    if (!c.supplyOk || !c.extractOk) out.push_back(static_cast<int>(i));",
+   "mutated": "    if (c.supplyOk || !c.extractOk) out.push_back(static_cast<int>(i));",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: zone ventilation: the first zone is listed when it fails",
+   "killed_by": "extra::Sq13ZoneVentilationCheck"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 247,
+   "function": "dino8::kernel::sq13bim::FailingZones(std::vector<dino8::kernel::sq13bim::ZoneVentilation, std::allocator<dino8::kernel::sq13bim::ZoneVentilation> > const&)",
+   "original": "    if (!c.supplyOk || !c.extractOk) out.push_back(static_cast<int>(i));",
+   "mutated": "    if (!c.supplyOk && !c.extractOk) out.push_back(static_cast<int>(i));",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: zone ventilation: the first zone is listed when it fails",
+   "killed_by": "extra::Sq13ZoneVentilationCheck"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 249,
+   "function": "dino8::kernel::sq13bim::FailingZones(std::vector<dino8::kernel::sq13bim::ZoneVentilation, std::allocator<dino8::kernel::sq13bim::ZoneVentilation> > const&)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: zone ventilation: the first zone is listed when it fails",
+   "killed_by": "extra::Sq13ZoneVentilationCheck"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::RequiredOutdoorAir(dino8::kernel::sq13bim::ZoneVentilation const&)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::CheckZone(dino8::kernel::sq13bim::ZoneVentilation const&)": {
+   "killed": 7,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::FailingZones(std::vector<dino8::kernel::sq13bim::ZoneVentilation, std::allocator<dino8::kernel::sq13bim::ZoneVentilation> > const&)": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 55.8,
+  "per_mutant_wall": 3.3,
+  "per_mutant_worker_mean": 3.3,
+  "build_mean": 3.3,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true
+}

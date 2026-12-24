@@ -1,0 +1,344 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8OutscapeGlassSlabLateralShift",
+  "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h"
+ ],
+ "commit": "226b0c067548482e6c2f9be31315ba9e1ae2badb",
+ "seed": "2",
+ "executed_line_count": 7,
+ "candidate_mutants": 25,
+ "baseline": {
+  "extra::Sq8OutscapeGlassSlabLateralShift": {
+   "seconds": 0.01,
+   "checks_ok": 6,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8OutscapeGlassSlabLateralShift"
+   ]
+  },
+  "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness": {
+   "seconds": 0.01,
+   "checks_ok": 3,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness"
+   ]
+  }
+ },
+ "mutants_tried": 9,
+ "killed": 8,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.8889,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 114,
+   "function": "dino8::kernel::outscape::GlassLateralShift(double, double, double, bool)",
+   "original": "  if (!solid) return 0.0;",
+   "mutated": "  if (!solid) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 113,
+   "function": "dino8::kernel::outscape::GlassLateralShift(double, double, double, bool)",
+   "original": "  if (thickness < 0.0 || !(ior > 0.0)) return std::numeric_limits<double>::quiet_NaN();",
+   "mutated": "  if (thickness < 0.0 || (ior > 0.0)) return std::numeric_limits<double>::quiet_NaN();",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases",
+   "killed_by": "extra::Sq8OutscapeGlassSlabLateralShift"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 113,
+   "function": "dino8::kernel::outscape::GlassLateralShift(double, double, double, bool)",
+   "original": "  if (thickness < 0.0 || !(ior > 0.0)) return std::numeric_limits<double>::quiet_NaN();",
+   "mutated": "  if (thickness < 0.0 || !(ior > 1.0)) return std::numeric_limits<double>::quiet_NaN();",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass shift: no shift at normal incidence, for n = 1 or for a thin sheet",
+   "killed_by": "extra::Sq8OutscapeGlassSlabLateralShift"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 114,
+   "function": "dino8::kernel::outscape::GlassLateralShift(double, double, double, bool)",
+   "original": "  if (!solid) return 0.0;",
+   "mutated": "  if (solid) return 0.0;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases",
+   "killed_by": "extra::Sq8OutscapeGlassSlabLateralShift"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 115,
+   "function": "dino8::kernel::outscape::GlassLateralShift(double, double, double, bool)",
+   "original": "  const double sinR = std::sin(incidenceAngle) / ior;",
+   "mutated": "  const double sinR = std::sin(incidenceAngle) * ior;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases",
+   "killed_by": "extra::Sq8OutscapeGlassSlabLateralShift"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 116,
+   "function": "dino8::kernel::outscape::GlassLateralShift(double, double, double, bool)",
+   "original": "  if (std::fabs(sinR) > 1.0) return std::numeric_limits<double>::quiet_NaN();",
+   "mutated": "  if (!(std::fabs(sinR) > 1.0)) return std::numeric_limits<double>::quiet_NaN();",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases",
+   "killed_by": "extra::Sq8OutscapeGlassSlabLateralShift"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 116,
+   "function": "dino8::kernel::outscape::GlassLateralShift(double, double, double, bool)",
+   "original": "  if (std::fabs(sinR) > 1.0) return std::numeric_limits<double>::quiet_NaN();",
+   "mutated": "  if (std::fabs(sinR) >= 1.0) return std::numeric_limits<double>::quiet_NaN();",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass shift: an index of 1 gives no displacement even at grazing incidence (0, not NaN)",
+   "killed_by": "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 118,
+   "function": "dino8::kernel::outscape::GlassLateralShift(double, double, double, bool)",
+   "original": "  return thickness * std::sin(incidenceAngle - r) / std::cos(r);",
+   "mutated": "  return thickness * std::sin(incidenceAngle - r) * std::cos(r);",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases",
+   "killed_by": "extra::Sq8OutscapeGlassSlabLateralShift"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 118,
+   "function": "dino8::kernel::outscape::GlassLateralShift(double, double, double, bool)",
+   "original": "  return thickness * std::sin(incidenceAngle - r) / std::cos(r);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases",
+   "killed_by": "extra::Sq8OutscapeGlassSlabLateralShift"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "negation": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h :: dino8::kernel::outscape::GlassLateralShift(double, double, double, bool)": {
+   "killed": 8,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 44.7,
+  "per_mutant_wall": 5.0,
+  "per_mutant_worker_mean": 5.0,
+  "build_mean": 4.9,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 113,
+   "function": "dino8::kernel::outscape::GlassLateralShift(double, double, double, bool)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (thickness < 0.0 || !(ior > 0.0)) return std::numeric_limits<double>::quiet_NaN();",
+   "mutated": "  if (thickness < 0.0 || (ior > 0.0)) return std::numeric_limits<double>::quiet_NaN();",
+   "build_seconds": 4.58,
+   "killed_by": "extra::Sq8OutscapeGlassSlabLateralShift",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases",
+   "test_seconds": 0.01,
+   "seconds": 4.61
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 113,
+   "function": "dino8::kernel::outscape::GlassLateralShift(double, double, double, bool)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  if (thickness < 0.0 || !(ior > 0.0)) return std::numeric_limits<double>::quiet_NaN();",
+   "mutated": "  if (thickness < 0.0 || !(ior > 1.0)) return std::numeric_limits<double>::quiet_NaN();",
+   "build_seconds": 5.06,
+   "killed_by": "extra::Sq8OutscapeGlassSlabLateralShift",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass shift: no shift at normal incidence, for n = 1 or for a thin sheet",
+   "test_seconds": 0.01,
+   "seconds": 5.09
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 114,
+   "function": "dino8::kernel::outscape::GlassLateralShift(double, double, double, bool)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!solid) return 0.0;",
+   "mutated": "  if (solid) return 0.0;",
+   "build_seconds": 5.19,
+   "killed_by": "extra::Sq8OutscapeGlassSlabLateralShift",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases",
+   "test_seconds": 0.01,
+   "seconds": 5.22
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 114,
+   "function": "dino8::kernel::outscape::GlassLateralShift(double, double, double, bool)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (!solid) return 0.0;",
+   "mutated": "  if (!solid) return {};",
+   "build_seconds": 4.65,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 4.68
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 115,
+   "function": "dino8::kernel::outscape::GlassLateralShift(double, double, double, bool)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  const double sinR = std::sin(incidenceAngle) / ior;",
+   "mutated": "  const double sinR = std::sin(incidenceAngle) * ior;",
+   "build_seconds": 4.92,
+   "killed_by": "extra::Sq8OutscapeGlassSlabLateralShift",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases",
+   "test_seconds": 0.01,
+   "seconds": 4.94
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 116,
+   "function": "dino8::kernel::outscape::GlassLateralShift(double, double, double, bool)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (std::fabs(sinR) > 1.0) return std::numeric_limits<double>::quiet_NaN();",
+   "mutated": "  if (!(std::fabs(sinR) > 1.0)) return std::numeric_limits<double>::quiet_NaN();",
+   "build_seconds": 4.86,
+   "killed_by": "extra::Sq8OutscapeGlassSlabLateralShift",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases",
+   "test_seconds": 0.01,
+   "seconds": 4.88
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 116,
+   "function": "dino8::kernel::outscape::GlassLateralShift(double, double, double, bool)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  if (std::fabs(sinR) > 1.0) return std::numeric_limits<double>::quiet_NaN();",
+   "mutated": "  if (std::fabs(sinR) >= 1.0) return std::numeric_limits<double>::quiet_NaN();",
+   "build_seconds": 5.36,
+   "killed_by": "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass shift: an index of 1 gives no displacement even at grazing incidence (0, not NaN)",
+   "test_seconds": 0.02,
+   "seconds": 5.4
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 118,
+   "function": "dino8::kernel::outscape::GlassLateralShift(double, double, double, bool)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  return thickness * std::sin(incidenceAngle - r) / std::cos(r);",
+   "mutated": "  return thickness * std::sin(incidenceAngle - r) * std::cos(r);",
+   "build_seconds": 5.09,
+   "killed_by": "extra::Sq8OutscapeGlassSlabLateralShift",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases",
+   "test_seconds": 0.01,
+   "seconds": 5.11
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 118,
+   "function": "dino8::kernel::outscape::GlassLateralShift(double, double, double, bool)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return thickness * std::sin(incidenceAngle - r) / std::cos(r);",
+   "mutated": "  return {};",
+   "build_seconds": 4.7,
+   "killed_by": "extra::Sq8OutscapeGlassSlabLateralShift",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases",
+   "test_seconds": 0.01,
+   "seconds": 4.73
+  }
+ ]
+}

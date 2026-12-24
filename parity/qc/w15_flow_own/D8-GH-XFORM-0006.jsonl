@@ -1,0 +1,5 @@
+{"row": "D8-GH-XFORM-0006", "file": "dino8-app/src/flow/FlowNodesVector.cpp", "note": "factor 0 accepted", "result": "killed", "killed_by": "extra::Sq21FlowScaleScalesAboutTheCentre"}
+{"row": "D8-GH-XFORM-0006", "file": "dino8-app/src/flow/FlowNodesVector.cpp", "note": "infinite factor accepted", "result": "killed", "killed_by": "extra::Sq21FlowScaleScalesAboutTheCentre"}
+{"row": "D8-GH-XFORM-0006", "file": "dino8-app/src/flow/FlowNodesVector.cpp", "note": "always about the origin", "result": "killed", "killed_by": "extra::Sq21FlowScaleScalesAboutTheCentre"}
+{"row": "D8-GH-XFORM-0006", "file": "dino8-app/src/flow/FlowNodesVector.cpp", "note": "negative factor ignored", "result": "killed", "killed_by": "extra::Sq21FlowScaleScalesAboutTheCentre"}
+{"row": "D8-GH-XFORM-0006", "file": "dino8-app/src/flow/FlowNodesVector.cpp", "note": "factor off by a thousandth", "result": "killed", "killed_by": "extra::Sq21FlowScaleScalesAboutTheCentre"}

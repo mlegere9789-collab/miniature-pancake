@@ -1,0 +1,297 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8OutscapeSpotConeSmoothFalloff"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h"
+ ],
+ "commit": "226b0c067548482e6c2f9be31315ba9e1ae2badb",
+ "seed": "2",
+ "executed_line_count": 5,
+ "candidate_mutants": 23,
+ "baseline": {
+  "extra::Sq8OutscapeSpotConeSmoothFalloff": {
+   "seconds": 0.01,
+   "checks_ok": 5,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8OutscapeSpotConeSmoothFalloff"
+   ]
+  }
+ },
+ "mutants_tried": 8,
+ "killed": 6,
+ "survived": 2,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.75,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 43,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "original": "  if (theta > outerAngle) return 0.0;",
+   "mutated": "  if (theta >= outerAngle) return 0.0;",
+   "operator": "relational",
+   "desc": "> -> >="
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 44,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "original": "  if (theta <= innerAngle) return 1.0;",
+   "mutated": "  if (theta < innerAngle) return 1.0;",
+   "operator": "relational",
+   "desc": "<= -> <"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 43,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "original": "  if (theta > outerAngle) return 0.0;",
+   "mutated": "  if (!(theta > outerAngle)) return 0.0;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot falloff: 0.5, 0.84375 and 0.15625 at 30, 25 and 35 degrees",
+   "killed_by": "extra::Sq8OutscapeSpotConeSmoothFalloff"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 44,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "original": "  if (theta <= innerAngle) return 1.0;",
+   "mutated": "  if (theta <= innerAngle) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot falloff: non-increasing and within [0, 1] over 0 to 60 degrees in 0.01 degree steps",
+   "killed_by": "extra::Sq8OutscapeSpotConeSmoothFalloff"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "original": "  const double t = (outerAngle - theta) / (outerAngle - innerAngle);",
+   "mutated": "  const double t = (outerAngle - theta) / (outerAngle + innerAngle);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot falloff: 0.5, 0.84375 and 0.15625 at 30, 25 and 35 degrees",
+   "killed_by": "extra::Sq8OutscapeSpotConeSmoothFalloff"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "original": "  const double t = (outerAngle - theta) / (outerAngle - innerAngle);",
+   "mutated": "  const double t = (outerAngle - theta) * (outerAngle - innerAngle);",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot falloff: 0.5, 0.84375 and 0.15625 at 30, 25 and 35 degrees",
+   "killed_by": "extra::Sq8OutscapeSpotConeSmoothFalloff"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "original": "  return t * t * (3.0 - 2.0 * t);",
+   "mutated": "  return t * t / (3.0 - 2.0 * t);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot falloff: 0.5, 0.84375 and 0.15625 at 30, 25 and 35 degrees",
+   "killed_by": "extra::Sq8OutscapeSpotConeSmoothFalloff"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "original": "  return t * t * (3.0 - 2.0 * t);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot falloff: 0.5, 0.84375 and 0.15625 at 30, 25 and 35 degrees",
+   "killed_by": "extra::Sq8OutscapeSpotConeSmoothFalloff"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 0,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h :: dino8::kernel::outscape::SpotConeFalloff(double, double, double)": {
+   "killed": 6,
+   "survived": 2,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 15.5,
+  "per_mutant_wall": 1.9,
+  "per_mutant_worker_mean": 1.9,
+  "build_mean": 1.9,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 43,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (theta > outerAngle) return 0.0;",
+   "mutated": "  if (!(theta > outerAngle)) return 0.0;",
+   "build_seconds": 1.84,
+   "killed_by": "extra::Sq8OutscapeSpotConeSmoothFalloff",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot falloff: 0.5, 0.84375 and 0.15625 at 30, 25 and 35 degrees",
+   "test_seconds": 0.01,
+   "seconds": 1.87
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 43,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "operator": "relational",
+   "desc": "> -> >=",
+   "original": "  if (theta > outerAngle) return 0.0;",
+   "mutated": "  if (theta >= outerAngle) return 0.0;",
+   "build_seconds": 1.71,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 1.73
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 44,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "operator": "relational",
+   "desc": "<= -> <",
+   "original": "  if (theta <= innerAngle) return 1.0;",
+   "mutated": "  if (theta < innerAngle) return 1.0;",
+   "build_seconds": 1.62,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 1.64
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 44,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (theta <= innerAngle) return 1.0;",
+   "mutated": "  if (theta <= innerAngle) return {};",
+   "build_seconds": 1.81,
+   "killed_by": "extra::Sq8OutscapeSpotConeSmoothFalloff",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot falloff: non-increasing and within [0, 1] over 0 to 60 degrees in 0.01 degree steps",
+   "test_seconds": 0.01,
+   "seconds": 1.84
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  const double t = (outerAngle - theta) / (outerAngle - innerAngle);",
+   "mutated": "  const double t = (outerAngle - theta) / (outerAngle + innerAngle);",
+   "build_seconds": 2.21,
+   "killed_by": "extra::Sq8OutscapeSpotConeSmoothFalloff",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot falloff: 0.5, 0.84375 and 0.15625 at 30, 25 and 35 degrees",
+   "test_seconds": 0.01,
+   "seconds": 2.25
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 45,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  const double t = (outerAngle - theta) / (outerAngle - innerAngle);",
+   "mutated": "  const double t = (outerAngle - theta) * (outerAngle - innerAngle);",
+   "build_seconds": 2.08,
+   "killed_by": "extra::Sq8OutscapeSpotConeSmoothFalloff",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot falloff: 0.5, 0.84375 and 0.15625 at 30, 25 and 35 degrees",
+   "test_seconds": 0.01,
+   "seconds": 2.1
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return t * t * (3.0 - 2.0 * t);",
+   "mutated": "  return t * t / (3.0 - 2.0 * t);",
+   "build_seconds": 1.85,
+   "killed_by": "extra::Sq8OutscapeSpotConeSmoothFalloff",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot falloff: 0.5, 0.84375 and 0.15625 at 30, 25 and 35 degrees",
+   "test_seconds": 0.01,
+   "seconds": 1.87
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 46,
+   "function": "dino8::kernel::outscape::SpotConeFalloff(double, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return t * t * (3.0 - 2.0 * t);",
+   "mutated": "  return {};",
+   "build_seconds": 2.19,
+   "killed_by": "extra::Sq8OutscapeSpotConeSmoothFalloff",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: spot falloff: 0.5, 0.84375 and 0.15625 at 30, 25 and 35 degrees",
+   "test_seconds": 0.01,
+   "seconds": 2.23
+  }
+ ]
+}

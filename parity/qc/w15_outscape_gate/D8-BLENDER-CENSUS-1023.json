@@ -1,0 +1,319 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq17OutscapeApertureFStopSetsExposureAndBlur"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_sq17.h"
+ ],
+ "commit": "b755beb06aa5f03c44d164cb84db91ea4ce52f9e",
+ "seed": "1",
+ "executed_line_count": 3,
+ "candidate_mutants": 20,
+ "baseline": {
+  "extra::Sq17OutscapeApertureFStopSetsExposureAndBlur": {
+   "seconds": 0.01,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17OutscapeApertureFStopSetsExposureAndBlur"
+   ]
+  }
+ },
+ "mutants_tried": 8,
+ "killed": 8,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 87,
+   "function": "dino8::kernel::outscape::ApertureDiameter(double, double)",
+   "original": "  if (!std::isfinite(focal) || !std::isfinite(fNumber) || !(focal > 0.0) || !(fNumber > 0.0)) return -1.0;",
+   "mutated": "  if (!std::isfinite(focal) || !std::isfinite(fNumber) || !(focal < 0.0) || !(fNumber > 0.0)) return -1.0;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: 50 mm at f/2: aperture 25 mm",
+   "killed_by": "extra::Sq17OutscapeApertureFStopSetsExposureAndBlur"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 87,
+   "function": "dino8::kernel::outscape::ApertureDiameter(double, double)",
+   "original": "  if (!std::isfinite(focal) || !std::isfinite(fNumber) || !(focal > 0.0) || !(fNumber > 0.0)) return -1.0;",
+   "mutated": "  if (std::isfinite(focal) || !std::isfinite(fNumber) || !(focal > 0.0) || !(fNumber > 0.0)) return -1.0;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: 50 mm at f/2: aperture 25 mm",
+   "killed_by": "extra::Sq17OutscapeApertureFStopSetsExposureAndBlur"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 87,
+   "function": "dino8::kernel::outscape::ApertureDiameter(double, double)",
+   "original": "  if (!std::isfinite(focal) || !std::isfinite(fNumber) || !(focal > 0.0) || !(fNumber > 0.0)) return -1.0;",
+   "mutated": "  if (!std::isfinite(focal) || !std::isfinite(fNumber) || !(focal > 0.0) || !(fNumber > 0.0)) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: a zero, negative, NaN or infinite focal length or f-number is refused with -1",
+   "killed_by": "extra::Sq17OutscapeApertureFStopSetsExposureAndBlur"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 87,
+   "function": "dino8::kernel::outscape::ApertureDiameter(double, double)",
+   "original": "  if (!std::isfinite(focal) || !std::isfinite(fNumber) || !(focal > 0.0) || !(fNumber > 0.0)) return -1.0;",
+   "mutated": "  if (!std::isfinite(focal) && !std::isfinite(fNumber) || !(focal > 0.0) || !(fNumber > 0.0)) return -1.0;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: a zero, negative, NaN or infinite focal length or f-number is refused with -1",
+   "killed_by": "extra::Sq17OutscapeApertureFStopSetsExposureAndBlur"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 87,
+   "function": "dino8::kernel::outscape::ApertureDiameter(double, double)",
+   "original": "  if (!std::isfinite(focal) || !std::isfinite(fNumber) || !(focal > 0.0) || !(fNumber > 0.0)) return -1.0;",
+   "mutated": "  if (!std::isfinite(focal) || !std::isfinite(fNumber) || !(focal > 0.0) || !(fNumber > 0.0)) return -2.0;",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a zero, negative, NaN or infinite focal length or f-number is refused with -1",
+   "killed_by": "extra::Sq17OutscapeApertureFStopSetsExposureAndBlur"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 87,
+   "function": "dino8::kernel::outscape::ApertureDiameter(double, double)",
+   "original": "  if (!std::isfinite(focal) || !std::isfinite(fNumber) || !(focal > 0.0) || !(fNumber > 0.0)) return -1.0;",
+   "mutated": "  if (!std::isfinite(focal) || !std::isfinite(fNumber) || !(focal > 0.0) || !(fNumber > 0.0)) return 1.0;",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: a zero, negative, NaN or infinite focal length or f-number is refused with -1",
+   "killed_by": "extra::Sq17OutscapeApertureFStopSetsExposureAndBlur"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 88,
+   "function": "dino8::kernel::outscape::ApertureDiameter(double, double)",
+   "original": "  return focal / fNumber;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: 50 mm at f/2: aperture 25 mm",
+   "killed_by": "extra::Sq17OutscapeApertureFStopSetsExposureAndBlur"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 88,
+   "function": "dino8::kernel::outscape::ApertureDiameter(double, double)",
+   "original": "  return focal / fNumber;",
+   "mutated": "  return focal * fNumber;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: 50 mm at f/2: aperture 25 mm",
+   "killed_by": "extra::Sq17OutscapeApertureFStopSetsExposureAndBlur"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_sq17.h :: dino8::kernel::outscape::ApertureDiameter(double, double)": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 19.0,
+  "per_mutant_wall": 2.4,
+  "per_mutant_worker_mean": 2.4,
+  "build_mean": 2.3,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 87,
+   "function": "dino8::kernel::outscape::ApertureDiameter(double, double)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "  if (!std::isfinite(focal) || !std::isfinite(fNumber) || !(focal > 0.0) || !(fNumber > 0.0)) return -1.0;",
+   "mutated": "  if (!std::isfinite(focal) || !std::isfinite(fNumber) || !(focal < 0.0) || !(fNumber > 0.0)) return -1.0;",
+   "build_seconds": 1.94,
+   "killed_by": "extra::Sq17OutscapeApertureFStopSetsExposureAndBlur",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 50 mm at f/2: aperture 25 mm",
+   "test_seconds": 0.01,
+   "seconds": 1.96
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 87,
+   "function": "dino8::kernel::outscape::ApertureDiameter(double, double)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!std::isfinite(focal) || !std::isfinite(fNumber) || !(focal > 0.0) || !(fNumber > 0.0)) return -1.0;",
+   "mutated": "  if (std::isfinite(focal) || !std::isfinite(fNumber) || !(focal > 0.0) || !(fNumber > 0.0)) return -1.0;",
+   "build_seconds": 1.9,
+   "killed_by": "extra::Sq17OutscapeApertureFStopSetsExposureAndBlur",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 50 mm at f/2: aperture 25 mm",
+   "test_seconds": 0.01,
+   "seconds": 1.91
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 87,
+   "function": "dino8::kernel::outscape::ApertureDiameter(double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (!std::isfinite(focal) || !std::isfinite(fNumber) || !(focal > 0.0) || !(fNumber > 0.0)) return -1.0;",
+   "mutated": "  if (!std::isfinite(focal) || !std::isfinite(fNumber) || !(focal > 0.0) || !(fNumber > 0.0)) return {};",
+   "build_seconds": 2.63,
+   "killed_by": "extra::Sq17OutscapeApertureFStopSetsExposureAndBlur",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a zero, negative, NaN or infinite focal length or f-number is refused with -1",
+   "test_seconds": 0.01,
+   "seconds": 2.66
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 87,
+   "function": "dino8::kernel::outscape::ApertureDiameter(double, double)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (!std::isfinite(focal) || !std::isfinite(fNumber) || !(focal > 0.0) || !(fNumber > 0.0)) return -1.0;",
+   "mutated": "  if (!std::isfinite(focal) && !std::isfinite(fNumber) || !(focal > 0.0) || !(fNumber > 0.0)) return -1.0;",
+   "build_seconds": 2.42,
+   "killed_by": "extra::Sq17OutscapeApertureFStopSetsExposureAndBlur",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a zero, negative, NaN or infinite focal length or f-number is refused with -1",
+   "test_seconds": 0.01,
+   "seconds": 2.45
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 87,
+   "function": "dino8::kernel::outscape::ApertureDiameter(double, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "original": "  if (!std::isfinite(focal) || !std::isfinite(fNumber) || !(focal > 0.0) || !(fNumber > 0.0)) return -1.0;",
+   "mutated": "  if (!std::isfinite(focal) || !std::isfinite(fNumber) || !(focal > 0.0) || !(fNumber > 0.0)) return -2.0;",
+   "build_seconds": 2.4,
+   "killed_by": "extra::Sq17OutscapeApertureFStopSetsExposureAndBlur",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a zero, negative, NaN or infinite focal length or f-number is refused with -1",
+   "test_seconds": 0.01,
+   "seconds": 2.43
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 87,
+   "function": "dino8::kernel::outscape::ApertureDiameter(double, double)",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "  if (!std::isfinite(focal) || !std::isfinite(fNumber) || !(focal > 0.0) || !(fNumber > 0.0)) return -1.0;",
+   "mutated": "  if (!std::isfinite(focal) || !std::isfinite(fNumber) || !(focal > 0.0) || !(fNumber > 0.0)) return 1.0;",
+   "build_seconds": 2.42,
+   "killed_by": "extra::Sq17OutscapeApertureFStopSetsExposureAndBlur",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a zero, negative, NaN or infinite focal length or f-number is refused with -1",
+   "test_seconds": 0.01,
+   "seconds": 2.44
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 88,
+   "function": "dino8::kernel::outscape::ApertureDiameter(double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return focal / fNumber;",
+   "mutated": "  return {};",
+   "build_seconds": 2.6,
+   "killed_by": "extra::Sq17OutscapeApertureFStopSetsExposureAndBlur",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 50 mm at f/2: aperture 25 mm",
+   "test_seconds": 0.01,
+   "seconds": 2.62
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq17.h",
+   "line": 88,
+   "function": "dino8::kernel::outscape::ApertureDiameter(double, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  return focal / fNumber;",
+   "mutated": "  return focal * fNumber;",
+   "build_seconds": 2.46,
+   "killed_by": "extra::Sq17OutscapeApertureFStopSetsExposureAndBlur",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 50 mm at f/2: aperture 25 mm",
+   "test_seconds": 0.01,
+   "seconds": 2.49
+  }
+ ]
+}

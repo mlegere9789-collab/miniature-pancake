@@ -1,0 +1,29 @@
+Sun Light|Lighting|feature|Directional light from the sun position|Sun light direction|
+Sky Light|Lighting|feature|Ambient light from the sky dome|Skylight ambient|
+Point Light|Lighting|feature|Light from a single position in all directions|Point light illuminance|
+Spot Light|Lighting|feature|Cone shaped light|Spot light cone|
+Rectangle Light|Lighting|feature|Light from a flat rectangle|Area light|
+Disc Light|Lighting|feature|Light from a flat circle|Disc area light illuminance|
+Sphere Light|Lighting|feature|Light from a ball|Sphere light|
+Line Light|Lighting|feature|Light from a thin line|Line light|
+IES Profile|Lighting|setting|Photometric file shaping the light distribution|Photometric file parsing|
+Light Intensity|Lighting|setting|Brightness of a light source|Light power units|
+Light Colour|Lighting|setting|Colour of the emitted light|Light colour|
+Light Colour Temperature|Lighting|setting|Warmth of white light in kelvin|Blackbody chromaticity|
+Light Size|Lighting|setting|Physical size affecting shadow softness|Point light radius|
+Spot Angle|Lighting|setting|Width of the spot cone|Spot light cone|
+Spot Blend|Lighting|setting|Softness of the cone edge|Spot light falloff|
+Light Shadows Toggle|Lighting|setting|Whether a light casts shadows|Light shadows switch|
+Light Source Visibility|Lighting|setting|Show or hide the lamp body or glow|Lamp bulb visibility|U
+Light Falloff|Lighting|setting|Fade of intensity with distance|Physical light falloff|
+Lights From Host Families|Lighting|feature|Host light fixtures become Enscape lights|Host light mapping|
+Emissive Materials As Lights|Lighting|feature|Glowing surfaces illuminate the surroundings|Emissive as area light|
+Light Dimming|Lighting|setting|Reduces light output|Light dimming|U
+Light Linking To Asset|Lighting|feature|Lights belong to library lamps|Assets that carry lights|
+Light Proxy Assets|Asset Library|feature|Library lamps with built-in light sources|Assets that carry lights|
+Light Groups|Lighting|feature|Switch collections of lights together|Light switch states|U
+Day and Night Switch|Lighting|feature|Quick change between day and night lighting|Interior at night exposure|U
+Artificial Lights Only|Lighting|setting|Hide sun to see only lamp lighting|Sun-only and lamps-only modes|U
+Sun Only|Lighting|setting|Hide lamps to see sun lighting only|Sun-only and lamps-only modes|U
+IES Rotation|Lighting|setting|Turn the photometric pattern|Photometric rotation|U
+Lumen Override|Lighting|setting|Replace file lumen value with a chosen one|Photometric lumen override|U

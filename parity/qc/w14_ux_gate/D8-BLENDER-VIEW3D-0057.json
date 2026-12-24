@@ -1,0 +1,73 @@
+{
+ "row": "D8-BLENDER-VIEW3D-0057",
+ "tests": [
+  "extra::Sq19UxPanViewDirectionStepsTheView"
+ ],
+ "group_run": "gate_G8.json",
+ "files": [
+  "dino8-kernel/src/ux_sq19.cpp"
+ ],
+ "commit": "b6c733b7146b614504c0f81a9be6f2ace9282940",
+ "seed": "1",
+ "gate_mutants": 42,
+ "gate_killed": 36,
+ "gate_survived": 6,
+ "kill_rate": 0.8571,
+ "kill_rate_without_equivalent": 1.0,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 66,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ValidCamera(dino8::kernel::ux::ViewCamera const&)",
+   "original": "if (!Finite3(v.eye) || !Finite3(v.target) || !Finite3(v.up)) return false;",
+   "mutated": "if (!Finite3(v.eye) || !Finite3(v.target) && !Finite3(v.up)) return false;",
+   "operator": "logical",
+   "justification": "a non-finite coordinate makes the later length tests false whatever the guard says"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 67,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ValidCamera(dino8::kernel::ux::ViewCamera const&)",
+   "original": "const Vector3d f(v.target.x - v.eye.x, v.target.y - v.eye.y, v.target.z - v.eye.z);",
+   "mutated": "const Vector3d f(v.target.x + v.eye.x, v.target.y - v.eye.y, v.target.z - v.eye.z);",
+   "operator": "arith",
+   "justification": "the view vector is only used for its length and the sign-blind cross product"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 67,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ValidCamera(dino8::kernel::ux::ViewCamera const&)",
+   "original": "const Vector3d f(v.target.x - v.eye.x, v.target.y - v.eye.y, v.target.z - v.eye.z);",
+   "mutated": "const Vector3d f(v.target.x - v.eye.x, v.target.y - v.eye.y, v.target.z + v.eye.z);",
+   "operator": "arith",
+   "justification": "the view vector is only used for its length and the sign-blind cross product"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 69,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ValidCamera(dino8::kernel::ux::ViewCamera const&)",
+   "original": "if (!(fl > 0.0) || !(ul > 0.0)) return false;",
+   "mutated": "if (!(fl > 0.0) && !(ul > 0.0)) return false;",
+   "operator": "logical",
+   "justification": "a zero view or up vector makes the cross product test false whatever the guard says"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 70,
+   "function": "dino8::kernel::ux::(anonymous namespace)::ValidCamera(dino8::kernel::ux::ViewCamera const&)",
+   "original": "if (!(Cross(f, v.up).Length() > 1e-9 * fl * ul)) return false;",
+   "mutated": "if (!(Cross(f, v.up).Length() >= 1e-9 * fl * ul)) return false;",
+   "operator": "relational",
+   "justification": "the strict or non-strict form of the threshold only differs for an input whose cross product is exactly 1e-9 of the lengths"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 438,
+   "function": "dino8::kernel::ux::PanViewDirection(dino8::kernel::ux::ViewCamera const&, dino8::kernel::ux::PanDirection, double)",
+   "original": "if (!ValidCamera(v) || !std::isfinite(fraction) || fraction < 0.0) return std::nullopt;",
+   "mutated": "if (!ValidCamera(v) || !std::isfinite(fraction) || fraction < 0.0) return {};",
+   "operator": "return-default",
+   "justification": "`return {}` is `return std::nullopt` for an optional result"
+  }
+ ]
+}

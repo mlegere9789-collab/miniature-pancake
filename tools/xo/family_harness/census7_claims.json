@@ -1,0 +1,61 @@
+{
+ "file": "six files, see the groups",
+ "note": "Claimed code: the kernel functions named in each group, each gated with every mutant the tool generates for the listed lines (--max-per-line 100, above the largest per-line count, --max 3000, above the candidate count; every group ends with 'candidate pool exhausted' and tried equal to the candidates, so nothing is sampled out), at the branch tip. Lines left out are named under 'excluded'; the rows' statements do not claim them. The tool generates no mutant for the kPi definition (bim3_calc.h:24): it is in the sheets ranges, and nine hand variants of its literal are in own_mutants_0165.json.",
+ "tests_run": "all tests of the group against its ranges",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_census7_gate/lines.json",
+   "file": "dino8-kernel/src/geom_ops.cpp",
+   "lines": "24,27,939-944,1005-1011",
+   "what": "the throwing helper Bad (its throw line), Finite, LineFromAngle, LineVertical and LineFromMidpoint",
+   "excluded": "the other lines of Bad and the neighbouring line functions (LineBisector, LinePerpendicularToCurve, LinesTangentFromPoint, best-fit line, contour points): no row of this batch claims them",
+   "rows": [
+    "D8-RHINO-CENSUS-0428",
+    "D8-RHINO-CENSUS-0427",
+    "D8-RHINO-CENSUS-0431"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census7_gate/dim.json",
+   "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+   "lines": "50-52,57-59,64-66,103-117,130-131,136-138,143-145",
+   "what": "StyleValid, SetDimStyle, RoundToMultiple, the decimal branch of Number, LinearText, AlternateText and DimensionText",
+   "excluded": "lines 70-100 and 118-125 (feet-and-inches zero suppression, stacked fractions and the non-decimal unit branch of Number) and AngularText: the rows claim decimal units only",
+   "rows": [
+    "D8-RHINO-CENSUS-0059",
+    "D8-RHINO-CENSUS-0060",
+    "D8-ARCHICAD-CENSUS-0164",
+    "D8-RHINO-CENSUS-0062",
+    "D8-RHINO-CENSUS-0064"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census7_gate/modify.json",
+   "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+   "lines": "71-80,176-183,188-196",
+   "what": "LinearArray, PolygonInscribed and PolygonCircumscribed",
+   "excluded": "the other functions of the header (mirror, rotate, radial array, scale, offset, arcs, corner, snaps, curtain grid): no row of this batch claims them",
+   "rows": [
+    "D8-RHINO-CENSUS-0440",
+    "D8-RHINO-CENSUS-0441",
+    "D8-SKETCHUP-CENSUS-0110",
+    "D8-SKETCHUP-CENSUS-0118",
+    "D8-SKETCHUP-CENSUS-0119"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census7_gate/sheets.json",
+   "file": "five files: bim4_calc.h 495,497; outscape_camera_model.h 26-37,43-45; bim3_calc.h 24; cad2d_sq14_plot.h 88-94,97-103,114-119; cad2d_sysvars.h 68-75,87-93",
+   "lines": "see file",
+   "what": "SlopeFromRiseRun and SlopeToDegrees; SensorExtentForFit and FieldOfViewForFit; PaperSizeMm, ParsePlotScale and SheetOf; and the helpers Up, Trim and ParseReal that the scale and paper texts rely on; the early and final returns of SensorExtentForFit (lines 27 and 37) and the pi constant that SlopeToDegrees divides by (bim3_calc.h:24)",
+   "excluded": "the other slope conversions, the fisheye and projection functions of the camera header, the page-setup manager and plot-area functions of the plot header, ParseInt and ParsePoint: no row of this batch claims them",
+   "rows": [
+    "D8-SKETCHUP-CENSUS-0165",
+    "D8-SKETCHUP-CENSUS-0166",
+    "D8-RHINO-CENSUS-0580",
+    "D8-ARCHICAD-CENSUS-0641",
+    "D8-ARCHICAD-CENSUS-0645"
+   ]
+  }
+ ]
+}

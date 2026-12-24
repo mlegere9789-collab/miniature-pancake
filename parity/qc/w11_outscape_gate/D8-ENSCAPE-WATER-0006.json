@@ -1,0 +1,253 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq11OutscapeWaterBedAppearsAtDepthOverTheRefractiveIndex"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_world.h"
+ ],
+ "commit": "98b2d160e5748b603788ef6f314c805dd11d2ce0",
+ "seed": "1",
+ "executed_line_count": 3,
+ "candidate_mutants": 25,
+ "baseline": {
+  "extra::Sq11OutscapeWaterBedAppearsAtDepthOverTheRefractiveIndex": {
+   "seconds": 0.01,
+   "checks_ok": 20,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq11OutscapeWaterBedAppearsAtDepthOverTheRefractiveIndex"
+   ]
+  }
+ },
+ "mutants_tried": 6,
+ "killed": 6,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
+   "line": 67,
+   "function": "dino8::kernel::outscape::ApparentDepth(double, double, double)",
+   "original": "inline double ApparentDepth(double depth, double waterIndex, double viewerIndex = 1.0) {",
+   "mutated": "inline double ApparentDepth(double depth, double waterIndex, double viewerIndex = -1.0) {",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: water: 1.333 m of water looks 1 m deep",
+   "killed_by": "extra::Sq11OutscapeWaterBedAppearsAtDepthOverTheRefractiveIndex"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
+   "line": 67,
+   "function": "dino8::kernel::outscape::ApparentDepth(double, double, double)",
+   "original": "inline double ApparentDepth(double depth, double waterIndex, double viewerIndex = 1.0) {",
+   "mutated": "inline double ApparentDepth(double depth, double waterIndex, double viewerIndex = 0.0) {",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: water: 1.333 m of water looks 1 m deep",
+   "killed_by": "extra::Sq11OutscapeWaterBedAppearsAtDepthOverTheRefractiveIndex"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
+   "line": 68,
+   "function": "dino8::kernel::outscape::ApparentDepth(double, double, double)",
+   "original": "  if (!(depth >= 0.0) || !(waterIndex > 0.0) || !(viewerIndex > 0.0)) return -1.0;",
+   "mutated": "  if (!(!(depth >= 0.0) || !(waterIndex > 0.0) || !(viewerIndex > 0.0))) return -1.0;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: water: 1.333 m of water looks 1 m deep",
+   "killed_by": "extra::Sq11OutscapeWaterBedAppearsAtDepthOverTheRefractiveIndex"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
+   "line": 68,
+   "function": "dino8::kernel::outscape::ApparentDepth(double, double, double)",
+   "original": "  if (!(depth >= 0.0) || !(waterIndex > 0.0) || !(viewerIndex > 0.0)) return -1.0;",
+   "mutated": "  if (!(depth >= 0.0) || !(waterIndex > 1.0) || !(viewerIndex > 0.0)) return -1.0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: water: an index of 1 changes nothing",
+   "killed_by": "extra::Sq11OutscapeWaterBedAppearsAtDepthOverTheRefractiveIndex"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
+   "line": 69,
+   "function": "dino8::kernel::outscape::ApparentDepth(double, double, double)",
+   "original": "  return depth * viewerIndex / waterIndex;",
+   "mutated": "  return depth / viewerIndex / waterIndex;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: water: seen from glass of index 1.5 the bed looks d * 1.5 / 1.333 deep",
+   "killed_by": "extra::Sq11OutscapeWaterBedAppearsAtDepthOverTheRefractiveIndex"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
+   "line": 69,
+   "function": "dino8::kernel::outscape::ApparentDepth(double, double, double)",
+   "original": "  return depth * viewerIndex / waterIndex;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: water: 1.333 m of water looks 1 m deep",
+   "killed_by": "extra::Sq11OutscapeWaterBedAppearsAtDepthOverTheRefractiveIndex"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_world.h :: dino8::kernel::outscape::ApparentDepth(double, double, double)": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 13.4,
+  "per_mutant_wall": 2.2,
+  "per_mutant_worker_mean": 2.2,
+  "build_mean": 2.2,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
+   "line": 67,
+   "function": "dino8::kernel::outscape::ApparentDepth(double, double, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "inline double ApparentDepth(double depth, double waterIndex, double viewerIndex = 1.0) {",
+   "mutated": "inline double ApparentDepth(double depth, double waterIndex, double viewerIndex = -1.0) {",
+   "build_seconds": 1.82,
+   "killed_by": "extra::Sq11OutscapeWaterBedAppearsAtDepthOverTheRefractiveIndex",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: water: 1.333 m of water looks 1 m deep",
+   "test_seconds": 0.01,
+   "seconds": 1.84
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
+   "line": 67,
+   "function": "dino8::kernel::outscape::ApparentDepth(double, double, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "inline double ApparentDepth(double depth, double waterIndex, double viewerIndex = 1.0) {",
+   "mutated": "inline double ApparentDepth(double depth, double waterIndex, double viewerIndex = 0.0) {",
+   "build_seconds": 2.16,
+   "killed_by": "extra::Sq11OutscapeWaterBedAppearsAtDepthOverTheRefractiveIndex",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: water: 1.333 m of water looks 1 m deep",
+   "test_seconds": 0.02,
+   "seconds": 2.2
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
+   "line": 68,
+   "function": "dino8::kernel::outscape::ApparentDepth(double, double, double)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (!(depth >= 0.0) || !(waterIndex > 0.0) || !(viewerIndex > 0.0)) return -1.0;",
+   "mutated": "  if (!(!(depth >= 0.0) || !(waterIndex > 0.0) || !(viewerIndex > 0.0))) return -1.0;",
+   "build_seconds": 2.55,
+   "killed_by": "extra::Sq11OutscapeWaterBedAppearsAtDepthOverTheRefractiveIndex",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: water: 1.333 m of water looks 1 m deep",
+   "test_seconds": 0.01,
+   "seconds": 2.58
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
+   "line": 68,
+   "function": "dino8::kernel::outscape::ApparentDepth(double, double, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  if (!(depth >= 0.0) || !(waterIndex > 0.0) || !(viewerIndex > 0.0)) return -1.0;",
+   "mutated": "  if (!(depth >= 0.0) || !(waterIndex > 1.0) || !(viewerIndex > 0.0)) return -1.0;",
+   "build_seconds": 2.3,
+   "killed_by": "extra::Sq11OutscapeWaterBedAppearsAtDepthOverTheRefractiveIndex",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: water: an index of 1 changes nothing",
+   "test_seconds": 0.01,
+   "seconds": 2.32
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
+   "line": 69,
+   "function": "dino8::kernel::outscape::ApparentDepth(double, double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return depth * viewerIndex / waterIndex;",
+   "mutated": "  return depth / viewerIndex / waterIndex;",
+   "build_seconds": 2.18,
+   "killed_by": "extra::Sq11OutscapeWaterBedAppearsAtDepthOverTheRefractiveIndex",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: water: seen from glass of index 1.5 the bed looks d * 1.5 / 1.333 deep",
+   "test_seconds": 0.01,
+   "seconds": 2.2
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_world.h",
+   "line": 69,
+   "function": "dino8::kernel::outscape::ApparentDepth(double, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return depth * viewerIndex / waterIndex;",
+   "mutated": "  return {};",
+   "build_seconds": 2.21,
+   "killed_by": "extra::Sq11OutscapeWaterBedAppearsAtDepthOverTheRefractiveIndex",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: water: 1.333 m of water looks 1 m deep",
+   "test_seconds": 0.01,
+   "seconds": 2.23
+  }
+ ]
+}

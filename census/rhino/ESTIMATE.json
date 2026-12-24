@@ -1,0 +1,52 @@
+{
+ "program": "rhino",
+ "n1_register_distinct_names": 1388,
+ "n2_recalled_distinct": 1224,
+ "m_overlap": 634,
+ "m_breakdown": {
+  "strict": 527,
+  "semantic": 62,
+  "statement": 45
+ },
+ "lincoln_petersen_N": 2680,
+ "union": 1978,
+ "unseen_estimate": 702,
+ "unseen_pct_of_N": 26.2,
+ "strata": {
+  "commands": {
+   "n1": 1127,
+   "n2": 443,
+   "m": 438
+  },
+  "non_commands": {
+   "n1": 261,
+   "n2": 781,
+   "m": 196
+  }
+ },
+ "commands_only": {
+  "n1": 1127,
+  "n2": 443,
+  "m": 438,
+  "N": 1140,
+  "unseen_vs_union": 8
+ },
+ "gaps_after_dedupe": 586,
+ "register_rows_added": 586,
+ "stratified": {
+  "N_commands": 1140,
+  "N_non_commands": 1040,
+  "N_total": 2180,
+  "unseen_total": 202
+ },
+ "unseen_range": [
+  202,
+  1500
+ ],
+ "unseen_pct_range": "10-45% of N (point estimate 26%)",
+ "excluded_from_counts": {
+  "uncertain_items_kept_in_recall_file": 18,
+  "unsure_or_invented_items_dropped_before_counting": 527
+ },
+ "caveats": "Both lists draw on public-style knowledge, so they are positively correlated and Lincoln-Petersen understates the unseen. Commands: the Register already holds nearly every documented command (stratum N close to n1). Non-command items (individual Options and Document Properties settings, menu and toolbar items, RhinoCommon types, key and mouse gestures) are listed only at page or entry-point level in the Register, so the unseen share is concentrated there. RhinoCommon has well over a thousand public types of which about 160 were recalled; method-level API is out of scope. Hidden, test and undocumented commands cannot be seen by either list."
+}

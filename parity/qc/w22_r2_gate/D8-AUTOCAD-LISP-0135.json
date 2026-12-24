@@ -1,0 +1,292 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8ScriptLisp0135Close",
+  "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany"
+ ],
+ "control": null,
+ "lines": [
+  "Lisp.cpp:2927-2932"
+ ],
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "f331eac008a16a1a89146c9d4a448a9b9ea659b9",
+ "seed": "2",
+ "executed_line_count": 6,
+ "candidate_mutants": 20,
+ "baseline": {
+  "extra::Sq8ScriptLisp0135Close": {
+   "seconds": 0.02,
+   "checks_ok": 18,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8ScriptLisp0135Close"
+   ]
+  },
+  "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany": {
+   "seconds": 0.01,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany"
+   ]
+  }
+ },
+ "mutants_tried": 7,
+ "killed": 6,
+ "survived": 0,
+ "compile_failed": 1,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2928,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"close\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"close\", a, -1, 1);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0135 close: (close w) -> nil   [got error: too few arguments to close]",
+   "killed_by": "extra::Sq8ScriptLisp0135Close"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2928,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"close\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"close\", a, 1, 0);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0135 close: (close w) -> nil   [got error: too many arguments to close]",
+   "killed_by": "extra::Sq8ScriptLisp0135Close"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2929,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (a[0].t != Value::T::File || !in.files_.count(a[0].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[0], true) + \" in close\");",
+   "mutated": "      if (a[0].t != Value::T::File || in.files_.count(a[0].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[0], true) + \" in close\");",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0135 close: (close w) -> nil   [got error: bad argument type: file descriptor of an open file: #<file \"/tmp/d8_sq8_script_close_3989012692354/drawing/w.txt\"> in close]",
+   "killed_by": "extra::Sq8ScriptLisp0135Close"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2929,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (a[0].t != Value::T::File || !in.files_.count(a[0].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[0], true) + \" in close\");",
+   "mutated": "      if (a[0].t != Value::T::File && !in.files_.count(a[0].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[0], true) + \" in close\");",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0135 close: (close w) -> an error   [got nil (type 0)]",
+   "killed_by": "extra::Sq8ScriptLisp0135Close"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2930,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      in.files_.erase(a[0].i);   // closing the stdio stream flushes what was written",
+   "mutated": "      ;   // closing the stdio stream flushes what was written",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0135: after close the 100 written lines (10000 bytes) are on disk",
+   "killed_by": "extra::Sq8ScriptLisp0135Close"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2930,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      in.files_.erase(a[0].i);   // closing the stdio stream flushes what was written",
+   "mutated": "      in.files_.erase(a[1].i);   // closing the stdio stream flushes what was written",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0135: after close the 100 written lines (10000 bytes) are on disk",
+   "killed_by": "extra::Sq8ScriptLisp0135Close"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2931,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "      return {};",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:2931:15: error: returning initializer list"
+  }
+ ],
+ "by_operator": {
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "by_function": {
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "seconds": {
+  "wall_total": 284.8,
+  "per_mutant_wall": 40.7,
+  "per_mutant_worker_mean": 40.7,
+  "build_mean": 40.6,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 40,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2928,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      NeedArgs(\"close\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"close\", a, -1, 1);",
+   "build_seconds": 46.62,
+   "killed_by": "extra::Sq8ScriptLisp0135Close",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0135 close: (close w) -> nil   [got error: too few arguments to close]",
+   "test_seconds": 0.02,
+   "seconds": 46.68
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2928,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      NeedArgs(\"close\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"close\", a, 1, 0);",
+   "build_seconds": 41.56,
+   "killed_by": "extra::Sq8ScriptLisp0135Close",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0135 close: (close w) -> nil   [got error: too many arguments to close]",
+   "test_seconds": 0.03,
+   "seconds": 41.63
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2929,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (a[0].t != Value::T::File || !in.files_.count(a[0].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[0], true) + \" in close\");",
+   "mutated": "      if (a[0].t != Value::T::File || in.files_.count(a[0].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[0], true) + \" in close\");",
+   "build_seconds": 44.03,
+   "killed_by": "extra::Sq8ScriptLisp0135Close",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0135 close: (close w) -> nil   [got error: bad argument type: file descriptor of an open file: #<file \"/tmp/d8_sq8_script_close_3989012692354/drawing/w.txt\"> in close]",
+   "test_seconds": 0.02,
+   "seconds": 44.11
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2929,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "      if (a[0].t != Value::T::File || !in.files_.count(a[0].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[0], true) + \" in close\");",
+   "mutated": "      if (a[0].t != Value::T::File && !in.files_.count(a[0].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[0], true) + \" in close\");",
+   "build_seconds": 43.76,
+   "killed_by": "extra::Sq8ScriptLisp0135Close",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0135 close: (close w) -> an error   [got nil (type 0)]",
+   "test_seconds": 0.02,
+   "seconds": 43.8
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2930,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      in.files_.erase(a[0].i);   // closing the stdio stream flushes what was written",
+   "mutated": "      ;   // closing the stdio stream flushes what was written",
+   "build_seconds": 49.15,
+   "killed_by": "extra::Sq8ScriptLisp0135Close",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0135: after close the 100 written lines (10000 bytes) are on disk",
+   "test_seconds": 0.02,
+   "seconds": 49.2
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2930,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      in.files_.erase(a[0].i);   // closing the stdio stream flushes what was written",
+   "mutated": "      in.files_.erase(a[1].i);   // closing the stdio stream flushes what was written",
+   "build_seconds": 51.36,
+   "killed_by": "extra::Sq8ScriptLisp0135Close",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0135: after close the 100 written lines (10000 bytes) are on disk",
+   "test_seconds": 0.02,
+   "seconds": 51.39
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2931,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#139}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      return Nil();",
+   "mutated": "      return {};",
+   "build_seconds": 7.95,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:2931:15: error: returning initializer list",
+   "seconds": 8.0
+  }
+ ]
+}

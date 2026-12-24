@@ -1,0 +1,38 @@
+[
+ {
+  "id": "gate-img-393",
+  "result": "killed",
+  "by": "Sq12InteropPngWriteDecoded",
+  "desc": "gate survivor 393 (delete statement out.clear())",
+  "tests": [
+   "Sq12InteropPngWriteDecoded",
+   "Sq12InteropPngReadVariants",
+   "Sq12InteropPngRefusals",
+   "Sq12InteropBmpWriteDecoded",
+   "Sq12InteropTgaWriteDecoded",
+   "Sq12InteropTgaReadVariants",
+   "Sq12InteropTgaRefusals",
+   "Sq12InteropTiffWriteDecoded",
+   "Sq12InteropTiffReadVariants",
+   "Sq12InteropTiffRefusals"
+  ]
+ },
+ {
+  "id": "gate-img-954",
+  "result": "killed",
+  "by": "Sq12InteropTiffWriteDecoded",
+  "desc": "gate survivor 954 (delete statement out.clear())",
+  "tests": [
+   "Sq12InteropPngWriteDecoded",
+   "Sq12InteropPngReadVariants",
+   "Sq12InteropPngRefusals",
+   "Sq12InteropBmpWriteDecoded",
+   "Sq12InteropTgaWriteDecoded",
+   "Sq12InteropTgaReadVariants",
+   "Sq12InteropTgaRefusals",
+   "Sq12InteropTiffWriteDecoded",
+   "Sq12InteropTiffReadVariants",
+   "Sq12InteropTiffRefusals"
+  ]
+ }
+]

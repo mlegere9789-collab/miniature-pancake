@@ -1,0 +1,191 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq21OutscapeModelUnitsConvertToMetresForLightsSunCameraAndAssets"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h"
+ ],
+ "commit": "8e255e7de2580df52bd45fe1c36eda272ed6d8a2",
+ "seed": "1",
+ "executed_line_count": 18,
+ "candidate_mutants": 4,
+ "baseline": {
+  "extra::Sq21OutscapeModelUnitsConvertToMetresForLightsSunCameraAndAssets": {
+   "seconds": 0.01,
+   "checks_ok": 24,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21OutscapeModelUnitsConvertToMetresForLightsSunCameraAndAssets"
+   ]
+  }
+ },
+ "mutants_tried": 4,
+ "killed": 3,
+ "survived": 0,
+ "compile_failed": 1,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 131,
+   "function": "dino8::kernel::outscape::LengthToMetres(double, dino8::kernel::outscape::ModelUnit)",
+   "original": "inline double LengthToMetres(double v, ModelUnit u) { return v * MetresPerUnit(u); }",
+   "mutated": "inline double LengthToMetres(double v, ModelUnit u) { return v / MetresPerUnit(u); }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: 7.5 mm converts to metres and back",
+   "killed_by": "extra::Sq21OutscapeModelUnitsConvertToMetresForLightsSunCameraAndAssets"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 132,
+   "function": "dino8::kernel::outscape::LengthFromMetres(double, dino8::kernel::outscape::ModelUnit)",
+   "original": "inline double LengthFromMetres(double metres, ModelUnit u) { return metres / MetresPerUnit(u); }",
+   "mutated": "inline double LengthFromMetres(double metres, ModelUnit u) { return metres * MetresPerUnit(u); }",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: 7.5 mm converts to metres and back",
+   "killed_by": "extra::Sq21OutscapeModelUnitsConvertToMetresForLightsSunCameraAndAssets"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 156,
+   "function": "dino8::kernel::outscape::ToMetres(dino8::kernel::outscape::CameraPlacement const&, dino8::kernel::outscape::ModelUnit)",
+   "original": "  return {PointToMetres(c.position, u), PointToMetres(c.target, u), LengthToMetres(c.focusDistance, u), LengthToMetres(c.clipNear, u), LengthToMetres(c.clipFar, u), c.fovDeg};",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: a camera in feet: positions, focus distance and clip range in metres, the field of view untouched",
+   "killed_by": "extra::Sq21OutscapeModelUnitsConvertToMetresForLightsSunCameraAndAssets"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 133,
+   "operator": "arith",
+   "desc": "* -> /",
+   "mutated": "inline Pt3 PointToMetres(const Pt3& p, ModelUnit u) { return p / MetresPerUnit(u); }",
+   "message": "../src/dino8-kernel/include/dino8/kernel/outscape_sq21.h:133:64: error: no match for \u2018operator/\u2019 (operand types are \u2018const dino8::kernel::outscape::Pt3\u2019 and \u2018double\u2019)"
+  }
+ ],
+ "by_operator": {
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h :: dino8::kernel::outscape::LengthToMetres(double, dino8::kernel::outscape::ModelUnit)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h :: dino8::kernel::outscape::LengthFromMetres(double, dino8::kernel::outscape::ModelUnit)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h :: dino8::kernel::outscape::PointToMetres(dino8::kernel::outscape::Pt3 const&, dino8::kernel::outscape::ModelUnit)": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_sq21.h :: dino8::kernel::outscape::ToMetres(dino8::kernel::outscape::CameraPlacement const&, dino8::kernel::outscape::ModelUnit)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 52.3,
+  "per_mutant_wall": 13.1,
+  "per_mutant_worker_mean": 20.5,
+  "build_mean": 20.4,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 2
+ },
+ "jobs": 2,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 131,
+   "function": "dino8::kernel::outscape::LengthToMetres(double, dino8::kernel::outscape::ModelUnit)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline double LengthToMetres(double v, ModelUnit u) { return v * MetresPerUnit(u); }",
+   "mutated": "inline double LengthToMetres(double v, ModelUnit u) { return v / MetresPerUnit(u); }",
+   "build_seconds": 25.89,
+   "killed_by": "extra::Sq21OutscapeModelUnitsConvertToMetresForLightsSunCameraAndAssets",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 7.5 mm converts to metres and back",
+   "test_seconds": 0.01,
+   "seconds": 25.92
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 132,
+   "function": "dino8::kernel::outscape::LengthFromMetres(double, dino8::kernel::outscape::ModelUnit)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "inline double LengthFromMetres(double metres, ModelUnit u) { return metres / MetresPerUnit(u); }",
+   "mutated": "inline double LengthFromMetres(double metres, ModelUnit u) { return metres * MetresPerUnit(u); }",
+   "build_seconds": 27.21,
+   "killed_by": "extra::Sq21OutscapeModelUnitsConvertToMetresForLightsSunCameraAndAssets",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 7.5 mm converts to metres and back",
+   "test_seconds": 0.02,
+   "seconds": 27.27
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 133,
+   "function": "dino8::kernel::outscape::PointToMetres(dino8::kernel::outscape::Pt3 const&, dino8::kernel::outscape::ModelUnit)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline Pt3 PointToMetres(const Pt3& p, ModelUnit u) { return p * MetresPerUnit(u); }",
+   "mutated": "inline Pt3 PointToMetres(const Pt3& p, ModelUnit u) { return p / MetresPerUnit(u); }",
+   "build_seconds": 3.62,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/outscape_sq21.h:133:64: error: no match for \u2018operator/\u2019 (operand types are \u2018const dino8::kernel::outscape::Pt3\u2019 and \u2018double\u2019)",
+   "seconds": 3.65
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq21.h",
+   "line": 156,
+   "function": "dino8::kernel::outscape::ToMetres(dino8::kernel::outscape::CameraPlacement const&, dino8::kernel::outscape::ModelUnit)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return {PointToMetres(c.position, u), PointToMetres(c.target, u), LengthToMetres(c.focusDistance, u), LengthToMetres(c.clipNear, u), LengthToMetres(c.clipFar, u), c.fovDeg};",
+   "mutated": "  return {};",
+   "build_seconds": 24.99,
+   "killed_by": "extra::Sq21OutscapeModelUnitsConvertToMetresForLightsSunCameraAndAssets",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a camera in feet: positions, focus distance and clip range in metres, the field of view untouched",
+   "test_seconds": 0.01,
+   "seconds": 25.02
+  }
+ ]
+}

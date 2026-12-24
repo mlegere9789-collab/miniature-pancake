@@ -1,0 +1,367 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq26FormulaExpExponential"
+ ],
+ "control": null,
+ "lines": [
+  "sq15_bim_formula.cpp:403-406,408-408"
+ ],
+ "files": [
+  "dino8-kernel/src/sq15_bim_formula.cpp"
+ ],
+ "commit": "08f059eb5954350d8cd360581f9e4450506cc728",
+ "seed": "1",
+ "executed_line_count": 5,
+ "candidate_mutants": 24,
+ "baseline": {
+  "extra::Sq26FormulaExpExponential": {
+   "seconds": 0.02,
+   "checks_ok": 11,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq26FormulaExpExponential"
+   ]
+  }
+ },
+ "mutants_tried": 10,
+ "killed": 10,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 403,
+   "function": "dino8::kernel::sq15::(anonymous namespace)::CallFunction(dino8::kernel::sq15::(anonymous namespace)::Node const&, dino8::kernel::sq15::(anonymous namespace)::Ctx const&)",
+   "original": "  if (f == \"exp\" || f == \"ln\" || f == \"log\") {",
+   "mutated": "  if (f == \"exp\" || f != \"ln\" || f == \"log\") {",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: exp: exp(ln 5) = 5 and ln(exp 3) = 3",
+   "killed_by": "extra::Sq26FormulaExpExponential"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 403,
+   "function": "dino8::kernel::sq15::(anonymous namespace)::CallFunction(dino8::kernel::sq15::(anonymous namespace)::Node const&, dino8::kernel::sq15::(anonymous namespace)::Ctx const&)",
+   "original": "  if (f == \"exp\" || f == \"ln\" || f == \"log\") {",
+   "mutated": "  if (!(f == \"exp\" || f == \"ln\" || f == \"log\")) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: exp: e^0 = 1, e^1, e^-1, e^2 and e^0.5",
+   "killed_by": "extra::Sq26FormulaExpExponential"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 404,
+   "function": "dino8::kernel::sq15::(anonymous namespace)::CallFunction(dino8::kernel::sq15::(anonymous namespace)::Node const&, dino8::kernel::sq15::(anonymous namespace)::Ctx const&)",
+   "original": "    need(1, 1);",
+   "mutated": "    need(1, 2);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: exp refused: no argument, two arguments, a text, a boolean, an unknown name",
+   "killed_by": "extra::Sq26FormulaExpExponential"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 404,
+   "function": "dino8::kernel::sq15::(anonymous namespace)::CallFunction(dino8::kernel::sq15::(anonymous namespace)::Node const&, dino8::kernel::sq15::(anonymous namespace)::Ctx const&)",
+   "original": "    need(1, 1);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq26FormulaExpExponential"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 405,
+   "function": "dino8::kernel::sq15::(anonymous namespace)::CallFunction(dino8::kernel::sq15::(anonymous namespace)::Node const&, dino8::kernel::sq15::(anonymous namespace)::Ctx const&)",
+   "original": "    NeedNum(a[0]);",
+   "mutated": "    NeedNum(a[1]);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: exp: e^0 = 1, e^1, e^-1, e^2 and e^0.5",
+   "killed_by": "extra::Sq26FormulaExpExponential"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 405,
+   "function": "dino8::kernel::sq15::(anonymous namespace)::CallFunction(dino8::kernel::sq15::(anonymous namespace)::Node const&, dino8::kernel::sq15::(anonymous namespace)::Ctx const&)",
+   "original": "    NeedNum(a[0]);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: exp refused: no argument, two arguments, a text, a boolean, an unknown name",
+   "killed_by": "extra::Sq26FormulaExpExponential"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 406,
+   "function": "dino8::kernel::sq15::(anonymous namespace)::CallFunction(dino8::kernel::sq15::(anonymous namespace)::Node const&, dino8::kernel::sq15::(anonymous namespace)::Ctx const&)",
+   "original": "    if (a[0].dim != Dim::Number) Fail(\"a plain number is required\");",
+   "mutated": "    if (!(a[0].dim != Dim::Number)) Fail(\"a plain number is required\");",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: exp: e^0 = 1, e^1, e^-1, e^2 and e^0.5",
+   "killed_by": "extra::Sq26FormulaExpExponential"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 406,
+   "function": "dino8::kernel::sq15::(anonymous namespace)::CallFunction(dino8::kernel::sq15::(anonymous namespace)::Node const&, dino8::kernel::sq15::(anonymous namespace)::Ctx const&)",
+   "original": "    if (a[0].dim != Dim::Number) Fail(\"a plain number is required\");",
+   "mutated": "    if (a[1].dim != Dim::Number) Fail(\"a plain number is required\");",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: exp: it works inside an expression and an argument expression is evaluated first",
+   "killed_by": "extra::Sq26FormulaExpExponential"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 408,
+   "function": "dino8::kernel::sq15::(anonymous namespace)::CallFunction(dino8::kernel::sq15::(anonymous namespace)::Node const&, dino8::kernel::sq15::(anonymous namespace)::Ctx const&)",
+   "original": "    return MakeNum(f == \"exp\" ? std::exp(a[0].num) : f == \"ln\" ? std::log(a[0].num) : std::log10(a[0].num), Dim::Number);",
+   "mutated": "    return MakeNum(f == \"exp\" ? std::exp(a[1].num) : f == \"ln\" ? std::log(a[0].num) : std::log10(a[0].num), Dim::Number);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: exp: e^0 = 1, e^1, e^-1, e^2 and e^0.5",
+   "killed_by": "extra::Sq26FormulaExpExponential"
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 408,
+   "function": "dino8::kernel::sq15::(anonymous namespace)::CallFunction(dino8::kernel::sq15::(anonymous namespace)::Node const&, dino8::kernel::sq15::(anonymous namespace)::Ctx const&)",
+   "original": "    return MakeNum(f == \"exp\" ? std::exp(a[0].num) : f == \"ln\" ? std::log(a[0].num) : std::log10(a[0].num), Dim::Number);",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: exp: e^0 = 1, e^1, e^-1, e^2 and e^0.5",
+   "killed_by": "extra::Sq26FormulaExpExponential"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/sq15_bim_formula.cpp :: dino8::kernel::sq15::(anonymous namespace)::CallFunction(dino8::kernel::sq15::(anonymous namespace)::Node const&, dino8::kernel::sq15::(anonymous namespace)::Ctx const&)": {
+   "killed": 10,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 65.2,
+  "per_mutant_wall": 6.5,
+  "per_mutant_worker_mean": 6.5,
+  "build_mean": 6.5,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 26,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 403,
+   "function": "dino8::kernel::sq15::(anonymous namespace)::CallFunction(dino8::kernel::sq15::(anonymous namespace)::Node const&, dino8::kernel::sq15::(anonymous namespace)::Ctx const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (f == \"exp\" || f == \"ln\" || f == \"log\") {",
+   "mutated": "  if (f == \"exp\" || f != \"ln\" || f == \"log\") {",
+   "build_seconds": 6.18,
+   "killed_by": "extra::Sq26FormulaExpExponential",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exp: exp(ln 5) = 5 and ln(exp 3) = 3",
+   "test_seconds": 0.02,
+   "seconds": 6.21
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 403,
+   "function": "dino8::kernel::sq15::(anonymous namespace)::CallFunction(dino8::kernel::sq15::(anonymous namespace)::Node const&, dino8::kernel::sq15::(anonymous namespace)::Ctx const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (f == \"exp\" || f == \"ln\" || f == \"log\") {",
+   "mutated": "  if (!(f == \"exp\" || f == \"ln\" || f == \"log\")) {",
+   "build_seconds": 6.91,
+   "killed_by": "extra::Sq26FormulaExpExponential",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exp: e^0 = 1, e^1, e^-1, e^2 and e^0.5",
+   "test_seconds": 0.04,
+   "seconds": 6.96
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 404,
+   "function": "dino8::kernel::sq15::(anonymous namespace)::CallFunction(dino8::kernel::sq15::(anonymous namespace)::Node const&, dino8::kernel::sq15::(anonymous namespace)::Ctx const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "    need(1, 1);",
+   "mutated": "    need(1, 2);",
+   "build_seconds": 7.01,
+   "killed_by": "extra::Sq26FormulaExpExponential",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exp refused: no argument, two arguments, a text, a boolean, an unknown name",
+   "test_seconds": 0.02,
+   "seconds": 7.05
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 404,
+   "function": "dino8::kernel::sq15::(anonymous namespace)::CallFunction(dino8::kernel::sq15::(anonymous namespace)::Node const&, dino8::kernel::sq15::(anonymous namespace)::Ctx const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    need(1, 1);",
+   "mutated": "    ;",
+   "build_seconds": 6.04,
+   "killed_by": "extra::Sq26FormulaExpExponential",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.03,
+   "seconds": 6.08
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 405,
+   "function": "dino8::kernel::sq15::(anonymous namespace)::CallFunction(dino8::kernel::sq15::(anonymous namespace)::Node const&, dino8::kernel::sq15::(anonymous namespace)::Ctx const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    NeedNum(a[0]);",
+   "mutated": "    NeedNum(a[1]);",
+   "build_seconds": 6.65,
+   "killed_by": "extra::Sq26FormulaExpExponential",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exp: e^0 = 1, e^1, e^-1, e^2 and e^0.5",
+   "test_seconds": 0.03,
+   "seconds": 6.69
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 405,
+   "function": "dino8::kernel::sq15::(anonymous namespace)::CallFunction(dino8::kernel::sq15::(anonymous namespace)::Node const&, dino8::kernel::sq15::(anonymous namespace)::Ctx const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    NeedNum(a[0]);",
+   "mutated": "    ;",
+   "build_seconds": 6.62,
+   "killed_by": "extra::Sq26FormulaExpExponential",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exp refused: no argument, two arguments, a text, a boolean, an unknown name",
+   "test_seconds": 0.02,
+   "seconds": 6.65
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 406,
+   "function": "dino8::kernel::sq15::(anonymous namespace)::CallFunction(dino8::kernel::sq15::(anonymous namespace)::Node const&, dino8::kernel::sq15::(anonymous namespace)::Ctx const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (a[0].dim != Dim::Number) Fail(\"a plain number is required\");",
+   "mutated": "    if (!(a[0].dim != Dim::Number)) Fail(\"a plain number is required\");",
+   "build_seconds": 6.63,
+   "killed_by": "extra::Sq26FormulaExpExponential",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exp: e^0 = 1, e^1, e^-1, e^2 and e^0.5",
+   "test_seconds": 0.02,
+   "seconds": 6.66
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 406,
+   "function": "dino8::kernel::sq15::(anonymous namespace)::CallFunction(dino8::kernel::sq15::(anonymous namespace)::Node const&, dino8::kernel::sq15::(anonymous namespace)::Ctx const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    if (a[0].dim != Dim::Number) Fail(\"a plain number is required\");",
+   "mutated": "    if (a[1].dim != Dim::Number) Fail(\"a plain number is required\");",
+   "build_seconds": 6.43,
+   "killed_by": "extra::Sq26FormulaExpExponential",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exp: it works inside an expression and an argument expression is evaluated first",
+   "test_seconds": 0.03,
+   "seconds": 6.47
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 408,
+   "function": "dino8::kernel::sq15::(anonymous namespace)::CallFunction(dino8::kernel::sq15::(anonymous namespace)::Node const&, dino8::kernel::sq15::(anonymous namespace)::Ctx const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    return MakeNum(f == \"exp\" ? std::exp(a[0].num) : f == \"ln\" ? std::log(a[0].num) : std::log10(a[0].num), Dim::Number);",
+   "mutated": "    return MakeNum(f == \"exp\" ? std::exp(a[1].num) : f == \"ln\" ? std::log(a[0].num) : std::log10(a[0].num), Dim::Number);",
+   "build_seconds": 6.08,
+   "killed_by": "extra::Sq26FormulaExpExponential",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exp: e^0 = 1, e^1, e^-1, e^2 and e^0.5",
+   "test_seconds": 0.03,
+   "seconds": 6.11
+  },
+  {
+   "file": "dino8-kernel/src/sq15_bim_formula.cpp",
+   "line": 408,
+   "function": "dino8::kernel::sq15::(anonymous namespace)::CallFunction(dino8::kernel::sq15::(anonymous namespace)::Node const&, dino8::kernel::sq15::(anonymous namespace)::Ctx const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return MakeNum(f == \"exp\" ? std::exp(a[0].num) : f == \"ln\" ? std::log(a[0].num) : std::log10(a[0].num), Dim::Number);",
+   "mutated": "    return {};",
+   "build_seconds": 6.33,
+   "killed_by": "extra::Sq26FormulaExpExponential",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: exp: e^0 = 1, e^1, e^-1, e^2 and e^0.5",
+   "test_seconds": 0.02,
+   "seconds": 6.36
+  }
+ ]
+}

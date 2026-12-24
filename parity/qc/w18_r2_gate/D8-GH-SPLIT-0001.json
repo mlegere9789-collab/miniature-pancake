@@ -1,0 +1,405 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesCurve.cpp:456-474"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesCurve.cpp"
+ ],
+ "commit": "2eef86a8b4160bd099bd36847dabaf6dfe2ad222",
+ "seed": "2",
+ "executed_line_count": 11,
+ "candidate_mutants": 23,
+ "baseline": {
+  "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam": {
+   "seconds": 0.01,
+   "checks_ok": 67,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+   ]
+  }
+ },
+ "mutants_tried": 11,
+ "killed": 11,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 2,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 461,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#20}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).curve) return;",
+   "mutated": "      if (c.In(0).curve) return;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Closed circle: Closed true, Periodic true",
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 461,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#20}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).curve) return;",
+   "mutated": "      if (!c.In(1).curve) return;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Closed circle: Closed true, Periodic true",
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 462,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#20}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const kernel::NurbsCurve& k = *c.In(0).curve;",
+   "mutated": "      const kernel::NurbsCurve& k = *c.In(1).curve;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 464,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#20}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      bool smooth = false;",
+   "mutated": "      bool smooth = true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Closed a point (all control points equal): Closed false, Periodic false",
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 465,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#20}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (closed) {",
+   "mutated": "      if (!(closed)) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Closed circle: Closed true, Periodic true",
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 468,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#20}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        smooth = ta.Length() > 1e-12 && tb.Length() > 1e-12 && std::atan2(ON_CrossProduct(ta, tb).Length(), ON_DotProduct(ta, tb)) < 1e-6;",
+   "mutated": "        smooth = ta.Length() > 1e-12 && tb.Length() > 1e-12 || std::atan2(ON_CrossProduct(ta, tb).Length(), ON_DotProduct(ta, tb)) < 1e-6;",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Closed rectangle: Closed true, Periodic false",
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 468,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#20}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        smooth = ta.Length() > 1e-12 && tb.Length() > 1e-12 && std::atan2(ON_CrossProduct(ta, tb).Length(), ON_DotProduct(ta, tb)) < 1e-6;",
+   "mutated": "        smooth = ta.Length() > 1e-12 && tb.Length() > 1e-12 && std::atan2(ON_CrossProduct(ta, tb).Length(), ON_DotProduct(ta, tb)) > 1e-6;",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Closed circle: Closed true, Periodic true",
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 470,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#20}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Boolean(closed));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Closed circle: Closed true, Periodic true",
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 470,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#20}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Boolean(closed));",
+   "mutated": "      c.Out(1, Value::Boolean(closed));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Closed circle: Closed true, Periodic true",
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 471,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#20}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(1, Value::Boolean(smooth));",
+   "mutated": "      c.Out(-1, Value::Boolean(smooth));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 471,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#20}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(1, Value::Boolean(smooth));",
+   "mutated": "      c.Out(0, Value::Boolean(smooth));",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Closed circle: Closed true, Periodic true",
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesCurve.cpp :: dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#20}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 11,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 63.8,
+  "per_mutant_wall": 5.8,
+  "per_mutant_worker_mean": 5.8,
+  "build_mean": 5.8,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 461,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#20}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!c.In(0).curve) return;",
+   "mutated": "      if (c.In(0).curve) return;",
+   "build_seconds": 5.64,
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Closed circle: Closed true, Periodic true",
+   "test_seconds": 0.01,
+   "seconds": 5.67
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 461,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#20}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (!c.In(0).curve) return;",
+   "mutated": "      if (!c.In(1).curve) return;",
+   "build_seconds": 5.46,
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Closed circle: Closed true, Periodic true",
+   "test_seconds": 0.01,
+   "seconds": 5.49
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 462,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#20}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const kernel::NurbsCurve& k = *c.In(0).curve;",
+   "mutated": "      const kernel::NurbsCurve& k = *c.In(1).curve;",
+   "build_seconds": 6.63,
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 6.65
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 464,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#20}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "      bool smooth = false;",
+   "mutated": "      bool smooth = true;",
+   "build_seconds": 6.37,
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Closed a point (all control points equal): Closed false, Periodic false",
+   "test_seconds": 0.01,
+   "seconds": 6.4
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 465,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#20}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (closed) {",
+   "mutated": "      if (!(closed)) {",
+   "build_seconds": 5.91,
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Closed circle: Closed true, Periodic true",
+   "test_seconds": 0.01,
+   "seconds": 5.94
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 468,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#20}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "        smooth = ta.Length() > 1e-12 && tb.Length() > 1e-12 && std::atan2(ON_CrossProduct(ta, tb).Length(), ON_DotProduct(ta, tb)) < 1e-6;",
+   "mutated": "        smooth = ta.Length() > 1e-12 && tb.Length() > 1e-12 || std::atan2(ON_CrossProduct(ta, tb).Length(), ON_DotProduct(ta, tb)) < 1e-6;",
+   "build_seconds": 5.44,
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Closed rectangle: Closed true, Periodic false",
+   "test_seconds": 0.03,
+   "seconds": 5.49
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 468,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#20}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "        smooth = ta.Length() > 1e-12 && tb.Length() > 1e-12 && std::atan2(ON_CrossProduct(ta, tb).Length(), ON_DotProduct(ta, tb)) < 1e-6;",
+   "mutated": "        smooth = ta.Length() > 1e-12 && tb.Length() > 1e-12 && std::atan2(ON_CrossProduct(ta, tb).Length(), ON_DotProduct(ta, tb)) > 1e-6;",
+   "build_seconds": 5.6,
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Closed circle: Closed true, Periodic true",
+   "test_seconds": 0.01,
+   "seconds": 5.63
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 470,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#20}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::Boolean(closed));",
+   "mutated": "      ;",
+   "build_seconds": 5.52,
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Closed circle: Closed true, Periodic true",
+   "test_seconds": 0.01,
+   "seconds": 5.54
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 470,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#20}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::Boolean(closed));",
+   "mutated": "      c.Out(1, Value::Boolean(closed));",
+   "build_seconds": 5.47,
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Closed circle: Closed true, Periodic true",
+   "test_seconds": 0.01,
+   "seconds": 5.5
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 471,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#20}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      c.Out(1, Value::Boolean(smooth));",
+   "mutated": "      c.Out(-1, Value::Boolean(smooth));",
+   "build_seconds": 5.42,
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 5.45
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesCurve.cpp",
+   "line": 471,
+   "function": "dino8::flow::(anonymous namespace)::AddCurve()::{lambda(dino8::flow::EvalContext&)#20}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      c.Out(1, Value::Boolean(smooth));",
+   "mutated": "      c.Out(0, Value::Boolean(smooth));",
+   "build_seconds": 6.04,
+   "killed_by": "extra::Sq15FlowIsPeriodicNeedsAClosedSmoothSeam",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Is Closed circle: Closed true, Periodic true",
+   "test_seconds": 0.01,
+   "seconds": 6.06
+  }
+ ]
+}

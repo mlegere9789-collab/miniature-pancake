@@ -1,0 +1,55 @@
+{
+ "row": "D8-AUTOCAD-LISP-0404",
+ "test": "extra::Sq16ScriptLisp0404GetClosestPointTo",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 6,
+ "killed": 6,
+ "survived": 0,
+ "survivors_justified": 0,
+ "kills": [
+  {
+   "line": 2608,
+   "operator": "unary-minus",
+   "original": "      NeedArgs(\"vlax-curve-getClosestPointTo\", a, 2, 3);",
+   "mutated": "      NeedArgs(\"vlax-curve-getClosestPointTo\", a, -2, 3);",
+   "gate": "sq16_g5.json"
+  },
+  {
+   "line": 2609,
+   "operator": "literal-int",
+   "original": "      const P3 p = NeedP3(\"vlax-curve-getClosestPointTo\", a[1]);",
+   "mutated": "      const P3 p = NeedP3(\"vlax-curve-getClosestPointTo\", a[2]);",
+   "gate": "sq16_g5.json"
+  },
+  {
+   "line": 2610,
+   "operator": "literal-int",
+   "original": "      const std::vector<double> o = CurveOp(in, \"vlax-curve-getClosestPointTo\", a[0], \"closestpoint\", {p[0], p[1], p[2]});",
+   "mutated": "      const std::vector<double> o = CurveOp(in, \"vlax-curve-getClosestPointTo\", a[0], \"closestpoint\", {p[0], p[0], p[2]});",
+   "gate": "sq16_g5.json"
+  },
+  {
+   "line": 2611,
+   "operator": "literal-int",
+   "original": "      return Pt3Value({o[0], o[1], o[2]});",
+   "mutated": "      return Pt3Value({o[0], o[1], o[3]});",
+   "gate": "sq16_g5.json"
+  },
+  {
+   "line": 2608,
+   "operator": "literal-int",
+   "original": "      NeedArgs(\"vlax-curve-getClosestPointTo\", a, 2, 3);",
+   "mutated": "      NeedArgs(\"vlax-curve-getClosestPointTo\", a, 3, 3);",
+   "gate": "sq16_g5.json"
+  },
+  {
+   "line": 2610,
+   "operator": "literal-int",
+   "original": "      const std::vector<double> o = CurveOp(in, \"vlax-curve-getClosestPointTo\", a[0], \"closestpoint\", {p[0], p[1], p[2]});",
+   "mutated": "      const std::vector<double> o = CurveOp(in, \"vlax-curve-getClosestPointTo\", a[1], \"closestpoint\", {p[0], p[1], p[2]});",
+   "gate": "sq16_g5.json"
+  }
+ ],
+ "survivors": []
+}

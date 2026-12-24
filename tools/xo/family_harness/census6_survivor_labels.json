@@ -1,0 +1,158 @@
+[
+ {
+  "file": "outscape_anim.h",
+  "line": 82,
+  "kind": "equivalent",
+  "reason": "i + 1 >= n to i + 2 >= n in b = min(i + 1, n - 1): for i <= n - 3 both tests are false and b = i + 1; for i = n - 2 the mutant is true and gives n - 1 = i + 1; for i >= n - 1 both are true and give n - 1; so b is the same for every i"
+ },
+ {
+  "file": "outscape_anim.h",
+  "line": 83,
+  "kind": "equivalent",
+  "reason": "return 0.0 to return {}: a value-initialised double is 0.0"
+ },
+ {
+  "file": "outscape_anim.h",
+  "line": 91,
+  "kind": "equivalent",
+  "reason": "return 0.0 to return {}: a value-initialised double is 0.0"
+ },
+ {
+  "file": "outscape_anim.h",
+  "line": 92,
+  "kind": "equivalent",
+  "reason": "time <= first time to time < first time: at the first key time (two or more keys, the one-key case is caught by the next line) the interpolation of segment 0 has u = 0, and the three modes then give exactly the first value (constant: v0; linear: v0 (1 - 0) + v1 0; smooth: the Hermite basis at u = 0 is 1, 0, 0, 0)"
+ },
+ {
+  "file": "outscape_anim.h",
+  "line": 93,
+  "kind": "equivalent",
+  "reason": "time >= last time to time > last time: at the last key time the search stops at the last key and the equality test returns its value, the same value as the line above"
+ },
+ {
+  "file": "outscape_anim.h",
+  "line": 94,
+  "kind": "equivalent",
+  "reason": "hi = 1 to hi = 0: the two lines above leave only times after the first key, so k[0].time < time holds and the loop moves from 0 to 1 at once"
+ },
+ {
+  "file": "outscape_anim.h",
+  "line": 95,
+  "kind": "equivalent",
+  "reason": "k[hi].time < time to k[hi].time <= time: at an inner key time the search moves one key further and the segment that starts at that key has u = 0, which gives exactly that key's value in every mode, the value the original returns by the equality test; the search cannot run off the end because time is below the last key time"
+ },
+ {
+  "file": "outscape_anim.h",
+  "line": 118,
+  "kind": "equivalent",
+  "reason": "return 0.0 to return {}: a value-initialised double is 0.0 (the other mutant of this line, k.size() < 1, reads past the end of a one-key channel and was killed in the AddressSanitizer run)"
+ },
+ {
+  "file": "outscape_anim.h",
+  "line": 119,
+  "kind": "equivalent",
+  "reason": "hi = 1 to hi = 0: the line above leaves time at or after the first key, so k[0].time <= time holds and the loop moves from 0 to 1 at once (two or more keys)"
+ },
+ {
+  "file": "mesh_sq15.cpp",
+  "line": 210,
+  "kind": "equivalent",
+  "reason": "three mutants (i > last, max(last - 1, 1), max(last - 0, 0)) all evaluate the time of the last key through the segment that starts at the last key (i = last, f = 0) instead of the segment that ends there (i = last - 1, f = 1); the cubic pieces of the three modes are continuous across a key, and the clamped end repeats the last key, so both parametrisations use the same four control values with the same weights (0,0,1,0 against 0,1,0,0 on shifted keys, and the B-spline weights 0,1/6,4/6,1/6 against 1/6,4/6,1/6,0); results can differ only by floating-point rounding below the test tolerance of 1e-12 relative"
+ },
+ {
+  "file": "mesh_sq15.cpp",
+  "line": 211,
+  "kind": "equivalent",
+  "reason": "f = 0 to f = 1 for a single key: all four control keys are the one key and every weight set of the three modes adds up to 1, so the result is that key whatever f is (rounding only)"
+ },
+ {
+  "file": "vertex_weights.cpp",
+  "line": 123,
+  "kind": "equivalent",
+  "reason": "min(1.0, w * scale) to min(2.0, w * scale): w is one of the terms of free_sum and scale <= 1 / free_sum, so w * scale <= 1 up to one rounding; a product above 1 by rounding is cast to float 1.0f anyway, so the cap never changes a float result"
+ },
+ {
+  "file": "mesh.cpp",
+  "line": 8140,
+  "kind": "equivalent",
+  "reason": "double sign = 0.0 to 1.0: the turns are measured against the face's own Newell normal, so every non-straight corner of a simple convex face counts positive; with sign preset to 1 the first positive corner matches, and a mixed face still meets a negative corner and is refused, exactly as with the first-corner rule (a face reaching this code is simple, the check before it refuses crossing boundaries)"
+ },
+ {
+  "file": "mesh.cpp",
+  "line": 8145,
+  "kind": "outside_claim",
+  "reason": "two mutants: fabs(cross) < 1e-9 differs from <= 1e-9 only when the cross product is exactly 1e-9, a tie of a tolerance that no input can be built for with float vertices; and continue to break, which is equivalent for a triangle or quad (a straight corner leaves a triangle whose remaining corners all turn the same way); the claim covers corners above and below the 1e-9 limit by two orders of magnitude, not the tie"
+ },
+ {
+  "file": "mesh.cpp",
+  "line": 8146,
+  "kind": "equivalent",
+  "reason": "four mutants of the two values 1.0 and -1.0 (>= 0, 2.0, -2.0, < 0 swapping them): this_sign is only compared for equality with the earlier sign and with 0.0, so any pair of distinct non-zero values (and the swap) give the same decisions; cross is never 0 here because |cross| > 1e-9 was checked"
+ },
+ {
+  "file": "mesh.cpp",
+  "line": 8165,
+  "kind": "outside_claim",
+  "reason": "denom < 1e-9 differs from denom <= 1e-9 only when 1 + n0.n1 is exactly 1e-9, a tie of a tolerance; the claim covers a corner thinner than the limit (refused) and one thicker (accepted) by a factor 4"
+ },
+ {
+  "file": "mesh.cpp",
+  "line": 8201,
+  "kind": "equivalent",
+  "reason": "two mutants of Reserve(raw.m_F.Count() + n): Reserve only sets the capacity of the array the faces are appended to, it has no effect on its contents"
+ },
+ {
+  "file": "mesh.cpp",
+  "line": 8214,
+  "kind": "equivalent",
+  "reason": "base + 0 to base - 0: the same integer"
+ },
+ {
+  "file": "mesh.cpp",
+  "line": 8217,
+  "kind": "outside_claim",
+  "reason": "removing the assignment of inner.vi[3] leaves an indeterminate value (ON_MeshFace has no initialiser); on this build the stack slot still holds the last frame face whose fourth index is the right one, so no deterministic test can tell the mutant apart (undefined behaviour, only a memory sanitizer sees it); the other mutant of this line, vi[4], writes past the array and was killed in the AddressSanitizer run"
+ },
+ {
+  "file": "render_math.h",
+  "line": 22,
+  "kind": "equivalent",
+  "reason": "two mutants of Clamp (v <= lo and v >= hi): at v equal to a limit the result is that limit either way"
+ },
+ {
+  "file": "render_math.h",
+  "line": 112,
+  "kind": "equivalent",
+  "reason": "a < 0.5 to a <= 0.5 in the overlay: at a = 0.5 the two formulas agree, 0.5 (1 - fac + 2 fac b) = 1 - (1 - fac + 2 fac (1 - b)) 0.5 = 0.5 (1 - fac) + fac b"
+ },
+ {
+  "file": "blender_census6.h",
+  "line": 44,
+  "kind": "equivalent",
+  "reason": "x <= first x to x < first x: at the first point the line interpolation gives exactly its y (u = 0); for a one-point curve the next line returns the same y"
+ },
+ {
+  "file": "blender_census6.h",
+  "line": 45,
+  "kind": "equivalent",
+  "reason": "x >= last x to x > last x: at the last point the interpolation of the last segment gives p.y + (q.y - p.y) = q.y up to one rounding, below the 1e-12 relative test tolerance"
+ },
+ {
+  "file": "blender_census6.h",
+  "line": 46,
+  "kind": "equivalent",
+  "reason": "hi = 1 to hi = 0: the two lines above leave only x inside the curve, so pts[0].x < x holds and the loop moves from 0 to 1 at once"
+ },
+ {
+  "file": "blender_census6.h",
+  "line": 47,
+  "kind": "equivalent",
+  "reason": "pts[hi].x < x to <= x: at an inner point the search moves one further and the segment that starts there gives exactly that point's y (u = 0), the value the original gets as the end of the segment before it up to one rounding; it cannot run off the end because x is below the last x"
+ },
+ {
+  "file": "blender_census6.h",
+  "line": 104,
+  "kind": "equivalent",
+  "reason": "double place = 0.0 to 1.0: every branch of the three-way choice below assigns place before it is read"
+ }
+]

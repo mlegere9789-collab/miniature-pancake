@@ -1,0 +1,244 @@
+# Insert tab > Link @interop-migration
+Link Revit | c | links another Revit model into the host project
+Link IFC | c | links an IFC file as a reference
+Link CAD | c | links a DWG, DXF, DGN or similar drawing
+Link Topography | c | creates a topography from a linked file
+DWF Markup | c | links DWF markup to a view for review
+Decal | c | places an image decal onto a surface
+Point Cloud | c | inserts a point cloud scan file into the project
+Coordination Model | c | links a coordination model published from another application
+Link PDF | c | links a PDF page into a view as an underlay image
+Link Image | c | links a raster image in a view
+Manage Links | c | opens the dialog that lists and manages all links
+# Insert tab > Import @interop-migration
+Import CAD | c | imports a CAD drawing into a view as a one-time import
+Import gbXML | c | imports a gbXML analysis file
+Import PDF | c | imports a PDF page into a view
+Import Image | c | imports a raster image into a view
+Manage Images | c | opens the dialog listing images in a project
+Decal Types | c | defines image decals used on surfaces
+Place Decal | c | places a decal instance on a face
+# Insert tab > Load from Library @bim-arch
+Load Family | c | loads a family file into the project
+Load as Group | c | loads a project file as a model group
+Load Autodesk Family | c | loads a family from the online content catalog
+Insert Views from File | c | copies views, sheets or schedules from another project
+Insert 2D Elements from File | c | inserts drafting and annotation elements from another file
+Insert from File | c | brings views or 2D content from another file
+Import Family Types | c | imports a type list into a project from a text file
+# Link and import settings @interop-migration
+Overlay | s | link reference type that does not carry into nested hosts
+Attachment | s | link reference type that carries into hosts that link the project
+Path Type: Relative | s | stores link path relative to the host file
+Path Type: Absolute | s | stores the full path for the link
+Positioning: Origin to Origin | s | aligns link by internal origin
+Positioning: Center to Center | s | aligns link by geometric centre
+Positioning: By Shared Coordinates | s | aligns link by shared coordinates
+Positioning: Project Base Point to Project Base Point | s | aligns link by base point
+Positioning: By Shared Coordinates (Manual) | uncertain | s | uncertain
+Reload From | c | reloads a link from a different file
+Reload | c | refreshes the link from its saved location
+Unload | c | stops loading the link without removing it
+Remove | c | deletes the link from the project
+Bind Link | c | converts a Revit link into a group in the host
+Nested Links | s | links contained inside another linked model
+Linked View | s | link display setting that uses the linked model view
+By Host View | s | link display setting that follows the host view
+By Linked View | s | link display setting that follows a linked model view
+Custom (Link Display) | s | link display setting with per-category overrides
+Import Symbology | s | option to import layers or line styles from a file
+Explode Import: Partial | c | breaks a CAD import into elements but keeps layers
+Explode Import: Full | c | breaks a CAD import to Revit text and lines with styles
+Query (Import) | c | reports the CAD layer and element source of an import
+Delete Layers | c | removes chosen layers from an imported CAD file
+Colors: Preserve | s | import option that keeps original colours
+Colors: Invert | s | import option that inverts colours
+Colors: Black and White | s | import option that makes the import monochrome
+Import Units | s | units used to interpret an imported file
+Place at: Level | s | level on which an import or link is placed
+Orient to View | s | places import so it faces the current view
+Correct Lines Slightly Off Axis | s | import option that snaps nearly axis-aligned lines
+Link Visibility Settings | s | per-link visibility graphics settings
+Halftone Link | s | displays a linked model in halftone
+Linked Model Underlay | s | shows a link as underlay
+Reference Type | s | selects overlay or attachment for the link
+Coordinate Sharing: Acquire | c | acquires coordinates from a link
+Revit Server Link | uncertain | c | uncertain
+Reload Latest (Link) | uncertain | c | uncertain
+Display Link in Section | uncertain | s | uncertain
+# Annotate tab > Dimension @drafting-docs
+Aligned Dimension | c | dimensions parallel to picked references
+Linear Dimension | c | dimensions horizontally or vertically between references
+Angular Dimension | c | dimensions the angle between two references
+Radial Dimension | c | dimensions the radius of an arc or circle
+Diameter Dimension | c | dimensions the diameter of an arc or circle
+Arc Length Dimension | c | dimensions the length of an arc
+Spot Elevation | c | annotates the elevation of a point
+Spot Coordinate | c | annotates north-south and east-west coordinates of a point
+Spot Slope | c | annotates slope of a surface or edge
+Multi-Rebar Annotation | c | dimensions and tags spaced rebar sets
+Dimension Pick: Individual References | s | option picking each reference one by one
+Dimension Pick: Entire Walls | s | option dimensioning every opening of a picked wall
+Auto Dimension Options | s | sets which references get dimensioned when picking entire walls
+Wall Centerlines | s | dimension reference option using wall centre
+Wall Faces | s | dimension reference option using wall faces
+Center of Core | s | dimension reference option using core centre
+Faces of Core | s | dimension reference option using core faces
+Equality Constraint | c | makes dimensioned segments equal and keeps them equal
+EQ Display | s | switches dimension equality display between EQ and value
+Lock Dimension | c | locks a dimension value as a constraint
+Edit Witness Lines | c | moves or adds witness line references of a dimension
+Move Witness Line | m | grip that moves the witness line of a dimension
+Delete Witness Line | c | removes a reference from a multi-reference dimension
+Dimension Text Fields | s | dialog to add prefix, suffix, above and below text
+Replace With Text | s | overrides dimension value by custom text
+Dimension Leader | s | leader line displayed with a moved dimension text
+Reset Dimension Text Position | c | restores default text position of a dimension
+Dimension Style | s | type property set controlling dimension graphics
+Dimension Types: Linear | s | system types for linear dimensions
+Dimension Types: Angular | s | system types for angular dimensions
+Dimension Types: Radial | s | system types for radial dimensions
+Dimension Types: Diameter | s | system types for diameter dimensions
+Dimension Types: Arc Length | s | system types for arc length dimensions
+Dimension Types: Spot Elevation | s | system types for spot elevations
+Dimension Types: Spot Coordinate | s | system types for spot coordinates
+Dimension Types: Spot Slope | s | system types for spot slopes
+Dimension Types: Ordinate | uncertain | s | uncertain
+Ordinate Dimension | s | dimension measured from a datum origin
+Baseline Dimension | s | linear dimension style stacking from a common baseline
+Tick Mark | s | arrowhead style used for dimension ends
+Dimension Equality Text | s | text displayed for equal-spaced dimensions
+Dimension Tolerance | uncertain | s | uncertain
+Alternate Units | s | secondary units displayed on dimension
+Unit Format | s | units format override for dimension text
+Convert Temporary Dimension | c | turns a temporary dimension into a permanent one
+Temporary Dimension Settings | s | choice of reference for temporary dimensions
+Temporary Dimensions | m | transient dimensions shown when an element is selected
+Dimension Segment | m | one span of a multi-segment dimension
+# Annotate tab > Detail @drafting-docs
+Detail Line | c | draws 2D lines in a view with a line style
+Region: Filled Region | c | draws a 2D area filled with a pattern
+Region: Masking Region | c | draws a 2D area that hides what is behind
+Detail Component | c | places a 2D component family in a view
+Repeating Detail Component | c | places a detail repeated along a line
+Legend Component | c | places a family representation in a legend
+Revision Cloud | c | draws a cloud around changes in a view or sheet
+Detail Group | c | groups detail elements for reuse
+Place Detail Group | c | places an instance of a detail group
+Insulation | c | draws batting insulation in section details
+Symbol | c | places an annotation symbol family
+Line Style | s | sets line weight, colour and pattern of a style
+Linework | c | overrides the line style of a model edge in a view
+Detail Level | s | selects coarse, medium or fine display
+Masking Region (Model Family) | c | draws a 2D masking region inside a family
+Repeating Detail: Layout Rule | s | spacing method for repeating detail
+Repeating Detail: Spacing | s | space between repeated items
+Repeating Detail: Detail | s | the component repeated
+Repeating Detail: Inside | s | places repeated items inside the line
+Repeating Detail: Fixed Distance | s | repeats at a fixed spacing
+Repeating Detail: Fixed Number | s | repeats a fixed number of times
+Repeating Detail: Maximum Spacing | s | repeats with a maximum spacing
+Repeating Detail: Fill Available Space | s | repeats to fill the whole line
+Repeating Detail: Rotation | s | rotation applied to repeated items
+Repeating Detail: Detail Rotation | s | rotation applied to repeated detail
+Repeating Detail: Interior | uncertain | s | uncertain
+Invisible Lines | s | line style for lines not shown in prints
+Lines (Line Styles) | s | category of line styles
+Line Weights | s | sets pen widths per scale
+Line Patterns | s | defines dash and dot patterns
+Fill Patterns | s | defines drafting and model hatch patterns
+Fill Pattern: Drafting | s | pattern that scales with the view scale
+Fill Pattern: Model | s | pattern tied to model size
+Fill Pattern: Custom | s | custom pattern loaded from a PAT file
+Fill Pattern: Simple | s | pattern with parallel lines or crosshatch
+Foreground Pattern | s | surface pattern shown for a graphics override
+Background Pattern | s | pattern shown behind the foreground in a material
+Surface Pattern | s | pattern displayed on the face in views
+Cut Pattern | s | pattern displayed in cut faces
+Cut Pattern Override | s | per-view override of cut pattern
+Halftone | s | graphics override that lightens an element
+Transparency | s | graphics override that makes surfaces see-through
+Detail Level: Coarse | s | lowest detail display
+Detail Level: Medium | s | intermediate detail display
+Detail Level: Fine | s | highest detail display
+# Annotate tab > Tag @drafting-docs
+Tag by Category | c | tags an element using its category tag
+Tag All | c | tags all untagged elements in view for chosen categories
+Multi-Category Tag | c | tags elements of any category using a shared parameter
+Material Tag | c | tags the material of an element
+Tag Room | c | tags a room
+Tag Area | c | tags an area
+Tag Space | c | tags a space
+View Reference | c | places a reference that points to another view
+Beam Annotations | c | places tags, span directions and elevations on framing
+Element Keynote | c | tags an element with a keynote
+Material Keynote | c | tags a material with a keynote
+User Keynote | c | tags with a user-chosen keynote
+Keynoting Settings | s | sets keynote file, numbering and options
+Keynote Table | s | text file listing keynote entries
+Keynote Legend | c | schedule that lists keynotes used in a view
+Tag Leader | s | leader line on a tag with attached end or free end
+Leader Type | s | choice between straight and arc leader
+Tag Orientation | s | horizontal or vertical tag display
+Tag Prefix | uncertain | s | uncertain
+Tag Label | s | parameter shown by a tag family
+Label (Family Editor) | c | adds a parameter-driven label to a tag or annotation family
+Tag Family | s | annotation family that shows parameter values
+Tag All Not Tagged | c | tags all elements in a view that lack tags
+Tag on Placement | s | option automatically adding tags as elements are placed
+Revision | s | numbered change record shown on sheets
+Revisions | c | opens the dialog listing project revisions
+Issue Revision | s | marks a revision as issued and locks its clouds
+Revision Numbering | s | sets per-project or per-sheet numbering of revisions
+Revision Date | s | date shown for a revision
+Revision Description | s | text describing a revision
+Revision Show | s | shows revision as none, cloud or cloud and tag
+Merge Revisions Up | c | merges a revision into the one above it
+Merge Revisions Down | c | merges a revision into the one below it
+Revision Schedule | s | schedule listing revisions on a sheet
+Tag Revision Cloud | c | tags a cloud with revision number
+Detail Section Tag | uncertain | c | uncertain
+Duct Tag (Annotate) | uncertain | c | uncertain
+Space Tag (Annotate) | uncertain | c | uncertain
+# Annotate tab > Text and Symbol @drafting-docs
+Text | c | places a text note in a view
+Text Note | c | places a text note in a view
+Text Note Leader | s | adds an attached leader to a text note
+Text Note Format | c | applies bold, italic, underline, bullets and numbering to text
+Text Note Style | s | defines font, size, width factor and background of text
+Text Type | s | system type for text notes
+Text Background | s | text note setting for opaque or transparent background
+Text Width Factor | s | stretch factor of text
+Text Leader Arrowhead | s | arrowhead used on a text leader
+Leader Attachment | s | where a leader meets the text, top, middle or bottom
+Text Alignment | s | left, centre and right alignment
+Text Vertical Alignment | s | top, middle and bottom alignment
+Text Justification | s | alignment of text lines within the note
+Text Font | s | typeface of the text
+Text Size | s | height of text
+Text Tab Size | s | tab distance in text
+Show Border | s | draws a border around text
+Keep Readable | s | rotates text so it is readable from the bottom or right
+Check Spelling | c | runs a spell check on text in the view
+Find/Replace | c | searches and replaces text in views or the project
+Spelling Dictionary | s | selects dictionary and custom words
+Text Field | uncertain | s | uncertain
+Spell Check Settings | s | configures spell check language and custom dictionary
+Edit Text Format | uncertain | c | uncertain
+Duct Legend | c | adds a legend explaining duct colour fill
+Pipe Legend | c | adds a legend explaining pipe colour fill
+Color Fill Legend | c | adds a legend explaining a room or area colour scheme
+Span Direction Symbol | c | places a symbol showing the span of a floor deck
+Stair Path | c | shows direction of travel on a stair run
+Tread Number | c | annotates tread number on stair runs
+Riser Number | c | annotates riser number on stair runs
+Matchline | c | places a line marking where views split across sheets
+View Reference Type | s | selects what a view reference displays
+Detail Callout | uncertain | c | uncertain
+Grid Bubble | s | circle at the end of a grid line
+Level Head | s | marker at the end of a level line
+Level Tag | s | annotation family showing level name
+Section Head | s | marker at the end of a section line
+Callout Head | s | marker for a callout
+Elevation Mark | s | marker for elevation views
+Title Block | c | places a title block on a sheet

@@ -1,0 +1,36 @@
+{"name": "Hardware Ray Tracing", "category": "Enscape Settings > Rendering", "kind": "setting", "note": "uncertain: Use GPU ray-tracing cores for lighting and reflections when present", "uncertain": true}
+{"name": "Depth of Field Aperture", "category": "Visual Settings > Image", "kind": "setting", "note": "uncertain: Size of the lens opening controlling blur amount", "uncertain": true}
+{"name": "Visual Settings Presets", "category": "Visual Settings", "kind": "feature", "note": "Save, load and delete named groups of visual settings"}
+{"name": "Reset Visual Settings", "category": "Visual Settings", "kind": "command", "note": "Returns all visual settings to their defaults"}
+{"name": "Visual Settings Window", "category": "Enscape UI", "kind": "editor", "note": "Panel with grouped tabs holding all look and render controls"}
+{"name": "Artificial Light Brightness", "category": "Visual Settings > Atmosphere", "kind": "setting", "note": "uncertain: Global multiplier for all artificial light sources", "uncertain": true}
+{"name": "Ambient Brightness", "category": "Visual Settings > Atmosphere", "kind": "setting", "note": "uncertain: Raises or lowers the fill light in shaded areas", "uncertain": true}
+{"name": "Home View", "category": "Navigation", "kind": "command", "note": "Return the camera to the starting host view"}
+{"name": "Mouse Sensitivity", "category": "Enscape Settings > Navigation", "kind": "setting", "note": "How fast the view turns with mouse motion"}
+{"name": "Invert Mouse Y", "category": "Enscape Settings > Navigation", "kind": "setting", "note": "Reverse vertical look direction"}
+{"name": "Help Overlay", "category": "Enscape UI", "kind": "feature", "note": "On-screen list of keys and mouse controls"}
+{"name": "Hide UI", "category": "Enscape UI", "kind": "command", "note": "Remove on-screen controls from the render window"}
+{"name": "Interface Language", "category": "Enscape Settings > General", "kind": "setting", "note": "Language of the user interface"}
+{"name": "Automatic Updates", "category": "Enscape Settings > General", "kind": "setting", "note": "uncertain: Check for and install new versions", "uncertain": true}
+{"name": "Usage Data Sharing", "category": "Enscape Settings > General", "kind": "setting", "note": "uncertain: Opt in or out of sending anonymous usage statistics", "uncertain": true}
+{"name": "Chaos Account Sign-in", "category": "Enscape Settings > Licence", "kind": "feature", "note": "Sign in with a vendor user account to activate a seat"}
+{"name": "Floating Licence", "category": "Enscape Settings > Licence", "kind": "feature", "note": "uncertain: Share seats across a network by a licence server", "uncertain": true}
+{"name": "Escape to Exit", "category": "Navigation", "kind": "command", "note": "uncertain: Key that closes the render window", "uncertain": true}
+{"name": "Material Editor", "category": "Material Editor", "kind": "editor", "note": "Window for adjusting how each material looks in Enscape"}
+{"name": "Material Type", "category": "Material Editor", "kind": "setting", "note": "Selects the shading model such as standard, glass or water"}
+{"name": "Image Fade", "category": "Material Editor", "kind": "setting", "note": "uncertain: Blend between plain colour and image", "uncertain": true}
+{"name": "Transparency Amount", "category": "Material Editor", "kind": "setting", "note": "How see-through a surface is"}
+{"name": "Texture Offset", "category": "Material Editor", "kind": "setting", "note": "Shifts the image on the surface"}
+{"name": "Water Direction", "category": "Material Editor", "kind": "setting", "note": "uncertain: Direction waves travel", "uncertain": true}
+{"name": "Grass Height", "category": "Material Editor", "kind": "setting", "note": "uncertain: Length of the blades", "uncertain": true}
+{"name": "Material Picker", "category": "Material Editor", "kind": "tool", "note": "Pick a material by clicking in the 3D view"}
+{"name": "Material Search", "category": "Material Editor", "kind": "feature", "note": "Find materials by name"}
+{"name": "Used Materials Filter", "category": "Material Editor", "kind": "feature", "note": "uncertain: Show only materials in the project or view", "uncertain": true}
+{"name": "VR Controller Menu", "category": "VR", "kind": "feature", "note": "uncertain: Menu on the hand controller to change settings", "uncertain": true}
+{"name": "VR Time of Day Control", "category": "VR", "kind": "feature", "note": "uncertain: Change sun time while inside the headset", "uncertain": true}
+{"name": "General Settings Window", "category": "Plug-in toolbar", "kind": "editor", "note": "Dialog with general program options such as language, navigation and graphics"}
+{"name": "Help Button", "category": "Plug-in toolbar", "kind": "command", "note": "uncertain: Opens online help from the toolbar", "uncertain": true}
+{"name": "Feedback Button", "category": "Plug-in toolbar", "kind": "command", "note": "uncertain: Opens a form to report issues or ideas", "uncertain": true}
+{"name": "Pause Rendering When Idle", "category": "Enscape Settings > Rendering", "kind": "setting", "note": "uncertain: Save graphics resources when the window is unfocused", "uncertain": true}
+{"name": "Render Window On Second Monitor", "category": "Enscape UI", "kind": "feature", "note": "uncertain: Place the render window on another display", "uncertain": true}
+{"name": "Update Notification", "category": "Enscape UI", "kind": "feature", "note": "uncertain: Message when a newer version is available", "uncertain": true}

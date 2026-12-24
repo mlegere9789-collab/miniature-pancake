@@ -1,0 +1,62 @@
+[
+ {
+  "id": "D8-AUTOCAD-SPLITB-3801",
+  "parent": "D8-AUTOCAD-LISP-0112",
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0112 that its test does not cover: angle text with an exponent, with spaces inside a number or with a suffix of another notation, a bearing with the minutes or seconds marks left out, angtof under system-variable settings other than AUNITS, and the cases where the vendor accepts text that this table treats as malformed."
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3802",
+  "parent": "D8-AUTOCAD-LISP-0113",
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0113 that its test does not cover: angtos precisions of 1 and 3 and above 6 for degrees-minutes-seconds, radians written to more than 8 digits, surveyor's bearings that round to a full quadrant, non-finite angles, and the drawing-setting variables other than AUNITS, AUPREC and UNITMODE."
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3803",
+  "parent": "D8-AUTOCAD-LISP-0152",
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0152 that its test does not cover: text with a space or a sign inside a number, text with an exponent other than in the scientific notation, text with a fraction whose denominator is not a whole number, distof under LUNITS settings other than the five tested values, and non-ASCII text."
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3804",
+  "parent": "D8-AUTOCAD-LISP-0141",
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0141 that its test does not cover: the unit-definition file and every unit of it beyond the lengths, masses, times, areas, volumes, temperatures and angles tested, units named in upper case or with the prefixes sq and cu, compound units that mix a temperature with another unit, temperatures with powers (celsius^2 and the like), and point lists with a non-numeric member."
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3805",
+  "parent": "D8-AUTOCAD-LISP-0539",
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0539 that its test does not cover: which value of the third argument ignores case and which matches it, a regular-expression search of text whose result depends on the case treatment, an empty pattern, patterns of the regular-expression dialect beyond the tested subset, a search of non-ASCII text for letters of another case, and the position returned for a match that starts inside a combined character."
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3806",
+  "parent": "D8-AUTOCAD-LISP-0540",
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0540 that its test does not cover: placeholders above %9, %0, a percent sign that is not followed by a digit, a placeholder without an argument, arguments that are lists or symbols, and the formatting of reals when LUNITS or LUPREC are out of range."
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3807",
+  "parent": "D8-AUTOCAD-LISP-0510",
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0510 that its test does not cover: acet-str-wcmatch (pinned by D8-AUTOCAD-LISP-0542), the third argument of acet-str-find, the case switch of acet-str-collate and acet-str-equal for non-ASCII text, regular-expression dialects beyond the tested subset in acet-str-find and acet-str-replace, empty patterns and counts above the number of matches, and the summary table of the vendor library."
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3808",
+  "parent": "D8-AUTOCAD-LISP-0560",
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0560 that its test does not cover: the linking and optimisation of built-in functions in compiled code, the debugging information kept for compiled lambdas, function applied to a list that is not a lambda expression, a symbol that names a function the program defined, a lambda written with a parameter list that is not a list of symbols, the limit on the depth of calls and the type name of a function."
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3809",
+  "parent": "D8-AUTOCAD-LISP-0085",
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0085 that its test does not cover: the effect of the pop on the stack of error modes (the earlier handler being put back), a pop without a push, and the visibility of local variables to the *error* function."
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3810",
+  "parent": "D8-AUTOCAD-LISP-0086",
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0086 that its test does not cover: the effect of the declaration on the variables an *error* function can read, the overriding of the declaration by a later *push-error-using-stack*, and a pop without a push."
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3811",
+  "parent": "D8-AUTOCAD-LISP-0087",
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0087 that its test does not cover: the visibility of the local variables of the failing function to the *error* function, the overriding of an earlier *push-error-using-command*, and the default mode when neither push function is called."
+ },
+ {
+  "id": "D8-AUTOCAD-SPLITB-3812",
+  "parent": "D8-AUTOCAD-LISP-0227",
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0227 that its test does not cover: the search order of the file extensions (.vlx, .fas, .lsp), the library search path and the / and \\ separators, the secure-load restrictions, the value or function returned by the onfailure argument when evaluating the file fails (the runtime's own choice is pinned by its test but is not claimed to match the vendor), the skipping of a byte order mark and the step budget that stops endless loops (pinned by the test as the runtime's own choices, not claimed), and files that are not plain text."
+ }
+]

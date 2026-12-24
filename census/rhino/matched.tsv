@@ -1,0 +1,634 @@
+Line	strict:exact	Curve > Line
+Polyline	strict:exact	Curve > Line
+PolylineOnMesh	strict:exact	Curve > Line
+Curve	strict:exact	Curve > Free-form
+InterpCrv	strict:exact	Curve > Free-form
+InterpCrvOnSrf	strict:exact	Curve > Free-form
+Sketch	strict:exact	Curve > Free-form
+Spiral	strict:exact	Curve > Free-form
+Helix	strict:exact	Curve > Free-form
+Conic	strict:exact	Curve > Free-form
+Parabola	strict:exact	Curve > Free-form
+Hyperbola	strict:exact	Curve > Free-form
+CurveThroughPt	strict:exact	Curve > Free-form
+Circle	strict:exact	Curve > Circle, Arc, Ellipse, Rectangle, Polygon
+Arc	strict:exact	Curve > Circle, Arc, Ellipse, Rectangle, Polygon
+ArcBlend	strict:exact	Curve > Circle, Arc, Ellipse, Rectangle, Polygon
+Ellipse	strict:exact	Curve > Circle, Arc, Ellipse, Rectangle, Polygon
+Rectangle	strict:exact	Curve > Circle, Arc, Ellipse, Rectangle, Polygon
+Polygon	strict:exact	Curve > Circle, Arc, Ellipse, Rectangle, Polygon
+Text	strict:exact	Curve > Text and point
+TextObject	strict:exact	Curve > Text and point
+Point	strict:exact	Curve > Text and point
+Points	strict:exact	Curve > Text and point
+PointGrid	strict:exact	Curve > Text and point
+PointCloud	strict:exact	Curve > Text and point
+PointsOff	strict:exact	Curve > Text and point
+PointsOn	strict:exact	Curve > Text and point
+EditPtOn	strict:exact	Curve > Text and point
+HidePt	strict:exact	Curve > Text and point
+ShowPt	strict:exact	Curve > Text and point
+Trim	strict:exact	Curve > Edit
+Split	strict:exact	Curve > Edit
+Join	strict:exact	Curve > Edit
+Explode	strict:exact	Curve > Edit
+Extend	strict:exact	Curve > Edit
+ExtendCrvOnSrf	strict:exact	Curve > Edit
+Fillet	strict:exact	Curve > Edit
+FilletCorners	strict:exact	Curve > Edit
+Chamfer	strict:exact	Curve > Edit
+Offset	strict:exact	Curve > Edit
+OffsetCrvOnSrf	strict:exact	Curve > Edit
+OffsetMultiple	strict:exact	Curve > Edit
+BlendCrv	strict:exact	Curve > Edit
+Match	strict:exact	Curve > Edit
+Rebuild	strict:exact	Curve > Edit
+RebuildCrvNonUniform	strict:exact	Curve > Edit
+FitCrv	strict:exact	Curve > Edit
+SimplifyCrv	strict:exact	Curve > Edit
+ChangeDegree	strict:exact	Curve > Edit
+CloseCrv	strict:exact	Curve > Edit
+Dir	strict:exact	Curve > Edit
+CurveBoolean	strict:exact	Curve > Edit
+Smooth	strict:exact	Curve > Edit
+InsertKnot	strict:exact	Curve > Edit
+InsertEditPoint	strict:exact	Curve > Edit
+InsertControlPoint	strict:exact	Curve > Edit
+RemoveKnot	strict:exact	Curve > Edit
+RemoveMultiKnot	strict:exact	Curve > Edit
+InsertLineIntoCurve	semantic:InsertLineIntoCrv	Curve > Edit
+Pull	strict:exact	Curve > Edit
+Project	strict:exact	Curve > Edit
+ProjectToCPlane	strict:exact	Curve > Edit
+Intersect	strict:exact	Curve > Edit
+Contour	strict:exact	Curve > Edit
+Section	strict:exact	Curve > Edit
+MakeUniform	strict:exact	Curve > Edit
+MakePeriodic	strict:exact	Curve > Edit
+Silhouette	strict:exact	Curve > Edit
+ConvertToBeziers	strict:exact	Curve > Edit
+DupBorder	strict:exact	Curve > Edit
+DupEdge	strict:exact	Curve > Edit
+DupFaceBorder	strict:exact	Curve > Edit
+DupMeshEdges	strict:wordset	Curve > Edit
+ExtractIsocurve	strict:exact	Curve > Edit
+ExtractWireframe	strict:exact	Curve > Edit
+ExtractSubCrv	strict:exact	Curve > Edit
+ExtractPt	strict:exact	Curve > Edit
+TweenCurves	strict:exact	Curve > Edit
+Divide	strict:exact	Curve > Edit
+CurvatureGraph	strict:exact	Curve > Edit
+CurvatureGraphOff	strict:exact	Curve > Edit
+CurvatureAnalysis	strict:exact	Curve > Edit
+CurvatureAnalysisOff	strict:exact	Curve > Edit
+PlanarSrf	strict:exact	Surface > Create
+EdgeSrf	strict:exact	Surface > Create
+Loft	strict:exact	Surface > Create
+Sweep1	strict:exact	Surface > Create
+Sweep2	strict:exact	Surface > Create
+Revolve	strict:exact	Surface > Create
+RailRevolve	strict:exact	Surface > Create
+ExtrudeCrv	strict:exact	Surface > Create
+ExtrudeSrf	strict:exact	Surface > Create
+ExtrudeCrvTapered	strict:exact	Surface > Create
+ExtrudeCrvAlongCrv	strict:exact	Surface > Create
+ExtrudeCrvToPoint	strict:exact	Surface > Create
+ExtrudeSrfAlongCrv	strict:exact	Surface > Create
+ExtrudeSrfToPoint	strict:exact	Surface > Create
+ExtrudeSrfTapered	strict:exact	Surface > Create
+SrfPt	strict:exact	Surface > Create
+SrfPtGrid	strict:exact	Surface > Create
+Patch	strict:exact	Surface > Create
+NetworkSrf	strict:exact	Surface > Create
+BlendSrf	strict:exact	Surface > Create
+MatchSrf	strict:exact	Surface > Create
+MergeSrf	strict:exact	Surface > Create
+FilletSrf	strict:exact	Surface > Create
+ChamferSrf	strict:exact	Surface > Create
+OffsetSrf	strict:exact	Surface > Create
+Plane	strict:exact	Surface > Create
+CutPlane	strict:exact	Surface > Create
+Cap	strict:exact	Surface > Create
+CapPlanarHoles	semantic:Cap	Surface > Create
+Drape	strict:exact	Surface > Create
+Pipe	strict:exact	Surface > Create
+ExtractSrf	strict:exact	Surface > Create
+ExtractRenderMesh	strict:exact	Surface > Create
+SplitFace	strict:exact	Surface > Create
+Untrim	strict:exact	Surface > Create
+UntrimAll	strict:exact	Surface > Create
+ShrinkTrimmedSrf	strict:exact	Surface > Create
+ShrinkTrimmedSrfToEdge	strict:exact	Surface > Create
+ShowEdges	strict:exact	Surface > Create
+SrfSeam	strict:exact	Surface > Create
+FlowAlongSrf	strict:exact	Surface > Create
+Flow	strict:exact	Surface > Create
+UnrollSrf	strict:exact	Surface > Create
+Smash	strict:exact	Surface > Create
+Squish	strict:exact	Surface > Create
+VariableFilletSrf	strict:exact	Surface > Edit
+VariableChamferSrf	strict:exact	Surface > Edit
+FilletEdge	strict:exact	Surface > Edit
+ChamferEdge	strict:exact	Surface > Edit
+BlendEdge	strict:exact	Surface > Edit
+Shell	strict:exact	Surface > Edit
+MoveFace	strict:exact	Surface > Edit
+MoveEdge	strict:exact	Surface > Edit
+MergeFace	strict:wordset	Surface > Edit
+MergeAllEdges	strict:exact	Surface > Edit
+MergeEdge	strict:exact	Surface > Edit
+UnjoinEdge	strict:exact	Surface > Edit
+JoinEdge	strict:exact	Surface > Edit
+Boss	strict:exact	Surface > Edit
+Rib	strict:exact	Surface > Edit
+Slab	strict:exact	Surface > Edit
+PushPull	strict:exact	Surface > Edit
+Box	strict:exact	Solid > Primitives
+Sphere	strict:exact	Solid > Primitives
+Cylinder	strict:exact	Solid > Primitives
+Cone	strict:exact	Solid > Primitives
+TruncatedCone	strict:exact	Solid > Primitives
+Pyramid	strict:exact	Solid > Primitives
+TruncatedPyramid	strict:exact	Solid > Primitives
+Ellipsoid	strict:exact	Solid > Primitives
+Paraboloid	strict:exact	Solid > Primitives
+Torus	strict:exact	Solid > Primitives
+Tube	strict:exact	Solid > Primitives
+BooleanUnion	strict:exact	Solid > Boolean
+BooleanDifference	strict:exact	Solid > Boolean
+BooleanIntersection	strict:exact	Solid > Boolean
+BooleanSplit	strict:exact	Solid > Boolean
+CreateSolid	strict:exact	Solid > Boolean
+SolidPtOn	strict:exact	Solid > Boolean
+Mesh	strict:exact	Mesh
+MeshPlane	strict:exact	Mesh
+MeshBox	strict:exact	Mesh
+MeshSphere	strict:exact	Mesh
+MeshCylinder	strict:exact	Mesh
+MeshCone	strict:exact	Mesh
+MeshTorus	strict:exact	Mesh
+MeshPatch	strict:exact	Mesh
+MeshPolyline	strict:exact	Mesh
+MeshRepair	strict:exact	Mesh
+MeshOutline	strict:exact	Mesh
+MeshTrim	strict:exact	Mesh
+MeshSplit	strict:exact	Mesh
+MeshBooleanUnion	strict:exact	Mesh
+MeshBooleanDifference	strict:exact	Mesh
+MeshBooleanIntersection	strict:exact	Mesh
+MeshBooleanSplit	strict:exact	Mesh
+MeshIntersect	strict:exact	Mesh
+MeshToNURB	strict:exact	Mesh
+QuadRemesh	strict:exact	Mesh
+ShrinkWrap	strict:exact	Mesh
+ReduceMesh	strict:exact	Mesh
+OffsetMesh	strict:exact	Mesh
+Weld	strict:exact	Mesh
+Unweld	strict:exact	Mesh
+UnifyMeshNormals	strict:exact	Mesh
+SplitMeshEdge	strict:exact	Mesh
+CollapseMeshEdge	strict:exact	Mesh
+CollapseMeshFace	strict:exact	Mesh
+SwapMeshEdge	strict:exact	Mesh
+ExtractMeshFaces	strict:exact	Mesh
+ExtractMeshPart	strict:exact	Mesh
+FillMeshHole	strict:exact	Mesh
+FillMeshHoles	strict:exact	Mesh
+SplitDisjointMesh	strict:exact	Mesh
+TriangulateMesh	strict:exact	Mesh
+SelMesh	strict:exact	Mesh
+SubDBox	strict:exact	SubD
+SubDSphere	strict:exact	SubD
+SubDCylinder	strict:exact	SubD
+SubDCone	strict:exact	SubD
+SubDTorus	strict:exact	SubD
+SubDPlane	strict:exact	SubD
+ToSubD	strict:exact	SubD
+ToNURBS	strict:exact	SubD
+Crease	strict:exact	SubD
+MultiPipe	strict:exact	SubD
+Distance	strict:exact	Analyze
+Angle	strict:exact	Analyze
+Length	strict:exact	Analyze
+Area	strict:exact	Analyze
+AreaCentroid	strict:exact	Analyze
+AreaMoments	strict:exact	Analyze
+Volume	strict:exact	Analyze
+VolumeCentroid	strict:exact	Analyze
+VolumeMoments	strict:exact	Analyze
+Radius	strict:exact	Analyze
+Curvature	strict:exact	Analyze
+DraftAngleAnalysis	strict:exact	Analyze
+EMap	strict:exact	Analyze
+EMapOff	strict:exact	Analyze
+ThicknessAnalysis	strict:exact	Analyze
+GCon	strict:exact	Analyze
+Check	strict:exact	Analyze
+SelBadObjects	strict:exact	Analyze
+Audit3dmFile	strict:exact	Analyze
+Audit	strict:exact	Analyze
+List	strict:exact	Analyze
+What	strict:exact	Analyze
+SystemInfo	strict:exact	Analyze
+ShowZBuffer	strict:exact	Analyze
+BoundingBox	strict:exact	Analyze
+Properties	strict:exact	Analyze
+Move	strict:exact	Transform
+Copy	strict:exact	Transform
+Rotate	strict:exact	Transform
+Rotate3D	strict:exact	Transform
+Scale	strict:exact	Transform
+Scale1D	strict:exact	Transform
+Scale2D	strict:exact	Transform
+ScaleNU	strict:exact	Transform
+Mirror	strict:exact	Transform
+Array	strict:exact	Transform
+ArrayLinear	strict:exact	Transform
+ArrayPolar	strict:exact	Transform
+ArrayCrv	strict:exact	Transform
+ArrayCrvOnSrf	strict:exact	Transform
+ArraySrf	strict:exact	Transform
+Orient	strict:exact	Transform
+Orient3Pt	strict:exact	Transform
+OrientOnSrf	strict:exact	Transform
+OrientOnCrv	strict:exact	Transform
+OrientCrvToEdge	strict:exact	Transform
+OrientCameraToSrf	strict:exact	Transform
+SetPt	strict:exact	Transform
+Shear	strict:exact	Transform
+Twist	strict:exact	Transform
+Bend	strict:exact	Transform
+Taper	strict:exact	Transform
+Stretch	strict:exact	Transform
+Splop	strict:exact	Transform
+Maelstrom	strict:exact	Transform
+CageEdit	strict:exact	Transform
+Cage	strict:exact	Transform
+SoftMove	strict:exact	Transform
+SoftEditCrv	strict:exact	Transform
+SoftEditSrf	strict:exact	Transform
+Align	strict:exact	Transform
+Undo	strict:exact	Transform
+Redo	strict:exact	Transform
+Delete	strict:exact	Transform
+Cut	strict:exact	Transform
+Paste	strict:exact	Transform
+MoveUVN	strict:exact	Transform
+Gumball	strict:exact	Transform
+GumballAlignment	strict:exact	Transform
+GumballRelocate	strict:exact	Transform
+Select	strict:exact	Selection
+SelAll	strict:exact	Selection
+SelNone	strict:exact	Selection
+SelPrev	strict:exact	Selection
+SelLast	strict:exact	Selection
+SelLayer	strict:exact	Selection
+SelLayerNumber	strict:exact	Selection
+SelCrv	strict:exact	Selection
+SelOpenCrv	strict:exact	Selection
+SelClosedCrv	strict:exact	Selection
+SelSrf	strict:exact	Selection
+SelPolysrf	strict:exact	Selection
+SelSubD	strict:exact	Selection
+SelPt	strict:exact	Selection
+SelPtCloud	strict:exact	Selection
+SelLight	strict:exact	Selection
+SelDim	strict:exact	Selection
+SelText	strict:exact	Selection
+SelHatch	strict:exact	Selection
+SelDot	strict:exact	Selection
+SelGroup	strict:exact	Selection
+SelName	strict:exact	Selection
+SelColor	strict:exact	Selection
+SelDup	strict:exact	Selection
+SelDupAll	strict:exact	Selection
+SelID	strict:exact	Selection
+SelVisible	strict:exact	Selection
+SelClosedSrf	strict:exact	Selection
+SelClosedPolysrf	strict:exact	Selection
+SelOpenPolysrf	strict:exact	Selection
+SelOpenSrf	strict:exact	Selection
+SelNakedMeshEdgePts	strict:plural	Selection
+SelShortCrv	strict:exact	Selection
+SelBoundary	strict:exact	Selection
+SelBrush	strict:exact	Selection
+SelChain	strict:exact	Selection
+Invert	strict:exact	Selection
+SelUV	strict:exact	Selection
+SelLine	strict:exact	Selection
+SelClippingPlane	strict:exact	Selection
+SelSubDEdges	strict:exact	Selection
+SelEdgeLoop	strict:exact	Selection
+Group	strict:exact	Selection
+Ungroup	strict:exact	Selection
+AddToGroup	strict:exact	Selection
+RemoveFromGroup	strict:exact	Selection
+SetGroupName	strict:exact	Selection
+Lock	strict:exact	Selection
+Unlock	strict:exact	Selection
+UnlockSelected	strict:exact	Selection
+Hide	strict:exact	Selection
+Show	strict:exact	Selection
+ShowSelected	strict:exact	Selection
+HideSwap	strict:exact	Selection
+Isolate	strict:exact	Selection
+Zoom	strict:exact	View
+Pan	strict:exact	View
+RotateView	strict:exact	View
+SetView	strict:exact	View
+NamedView	strict:exact	View
+SetActiveViewport	strict:exact	View
+MaxViewport	strict:exact	View
+NewViewport	strict:exact	View
+NewFloatingViewport	strict:exact	View
+CloseViewport	strict:exact	View
+Camera	strict:exact	View
+ViewportProperties	strict:exact	View
+Grid	strict:exact	View
+Osnap	strict:exact	View
+Ortho	strict:exact	View
+Planar	strict:exact	View
+SmartTrack	strict:exact	View
+History	strict:exact	View
+CPlane	strict:exact	View
+NamedCPlane	strict:exact	View
+Appearance > Colors	semantic:Colors	Options > Appearance
+Grid line color	semantic:Grid display	Options > Appearance
+Appearance > Command list	semantic:CommandList	Options > Appearance
+Appearance > Display modes	semantic:Display modes	Options > Appearance
+Appearance > Mouse	semantic:Mouse	Options > Appearance
+Appearance > Toolbars	semantic:Toolbars	Options > Appearance
+General > Mouse	semantic:Mouse	Options > General
+Ortho angle	strict:exact	Options > Modeling Aids
+View > General	semantic:View options	Options > View
+View > OpenGL	semantic:OpenGL and GPU	Options > View
+View > Display modes	semantic:Display modes	Options > View
+Files > Autosave	strict:wordset	Options > Files
+Search path	strict:wordset	Options > Files
+Aliases	semantic:MacroAliasEngine	Options > Others
+Alias list	semantic:MacroAliasEngine	Options > Others
+Keyboard	strict:exact	Options > Others
+Keyboard shortcut list	semantic:Keyboard	Options > Others
+Libraries	strict:exact	Options > Others
+License	strict:plural	Options > Others
+Mouse	strict:exact	Options > Others
+Plug-ins	strict:exact	Options > Others
+Toolbars	strict:exact	Options > Others
+Update and Statistics	strict:wordset	Options > Others
+Update checks	semantic:Updates and statistics	Options > Others
+Statistics sharing	semantic:Updates and statistics	Options > Others
+Customer Involvement Program	semantic:Updates and statistics	Options > Others
+Import settings	semantic:OptionsImport	Options > Others
+Export settings	semantic:OptionsExport	Options > Others
+Advanced	semantic:Advanced settings	Options > Others
+3Dconnexion	semantic:3Dconnexion buttons	Options > Others
+Document Properties > Grid	semantic:Document grid	Document Properties pages
+Document Properties > Hatch	semantic:Document hatch patterns	Document Properties pages
+Document Properties > Linetypes	semantic:Document linetypes	Document Properties pages
+Document Properties > Mesh	semantic:Document mesh settings	Document Properties pages
+Document Properties > Notes	semantic:Document notes	Document Properties pages
+Document Properties > Properties	strict:wordset	Document Properties pages
+Document Properties > Units	semantic:Units and tolerances	Document Properties pages
+Document Properties > Web Browser	semantic:Document web browser	Document Properties pages
+Document Properties > Document User Text	semantic:Document user text	Document Properties pages
+Absolute tolerance	semantic:Units and tolerances	Document Properties pages
+Angle tolerance	semantic:Units and tolerances	Document Properties pages
+Model units	semantic:Units and tolerances	Document Properties pages
+Unit display precision	semantic:Units and tolerances	Document Properties pages
+Angle display precision	semantic:Units and tolerances	Document Properties pages
+Model base point	strict:exact	Document Properties pages
+Earth anchor point	strict:exact	Document Properties pages
+Grid extents	semantic:Document grid	Document Properties pages
+Grid spacing	semantic:Document grid	Document Properties pages
+Snap spacing	semantic:Document grid	Document Properties pages
+Mesh density	semantic:Mesh	Document Properties pages
+Refine mesh	semantic:Mesh	Document Properties pages
+Pack textures	strict:exact	Document Properties pages
+Hatch pattern	strict:exact	Document Properties pages
+Hatch scale	strict:exact	Document Properties pages
+Render Window	strict:exact	Document Properties pages
+Layer	strict:exact	Layers and organisation
+ChangeLayer	strict:exact	Layers and organisation
+ChangeToCurrentLayer	strict:exact	Layers and organisation
+MatchLayer	strict:exact	Layers and organisation
+LayerStateManager	strict:exact	Layers and organisation
+LayerStatesManager	strict:wordset	Layers and organisation
+Layer states	semantic:LayerStateManager	Layers and organisation
+Layer visible in layout detail	semantic:HideLayersInDetail	Layers and organisation
+Object name	semantic:SetObjectName	Layers and organisation
+SetObjectDisplayMode	strict:exact	Layers and organisation
+SetUserText	strict:exact	Layers and organisation
+BringToFront	strict:exact	Layers and organisation
+SendToBack	strict:exact	Layers and organisation
+Hyperlink	strict:exact	Layers and organisation
+Block	strict:exact	Blocks
+BlockManager	strict:exact	Blocks
+BlockEdit	strict:exact	Blocks
+Insert	strict:exact	Blocks
+ExplodeBlock	strict:exact	Blocks
+BlockReplace	strict:wordset	Blocks
+ReplaceBlock	strict:exact	Blocks
+SelBlockInstance	strict:exact	Blocks
+RescueBlockOrphans	strict:exact	Blocks
+Purge	strict:exact	Blocks
+Worksession	strict:exact	History and worksession
+Dim	strict:exact	Annotation
+DimAligned	strict:exact	Annotation
+DimRotated	strict:exact	Annotation
+DimAngle	strict:exact	Annotation
+DimRadius	strict:exact	Annotation
+DimDiameter	strict:exact	Annotation
+DimOrdinate	strict:exact	Annotation
+DimArea	strict:exact	Annotation
+Leader	strict:exact	Annotation
+FindText	strict:exact	Annotation
+Dot	strict:exact	Annotation
+Hatch	strict:exact	Annotation
+HatchBase	strict:exact	Annotation
+Linetype	strict:exact	Annotation
+Centermark	strict:exact	Annotation
+Layout	strict:exact	Layout and print
+Detail	strict:exact	Layout and print
+SetDetailScale	strict:exact	Layout and print
+Print	strict:exact	Layout and print
+Make2D	strict:exact	Layout and print
+ClippingPlane	strict:exact	Layout and print
+ClippingDrawing	strict:wordset	Layout and print
+Render	strict:exact	Render and material
+RenderPreview	strict:exact	Render and material
+RenderPreviewWindow	strict:exact	Render and material
+Material	strict:plural	Render and material
+Materials	strict:exact	Render and material
+Textures	strict:exact	Render and material
+Environments	strict:exact	Render and material
+Environment	strict:plural	Render and material
+Decal	strict:plural	Render and material
+Decals	strict:exact	Render and material
+Sun	strict:exact	Render and material
+GroundPlane	strict:exact	Render and material
+Lights	strict:exact	Render and material
+Light	strict:plural	Render and material
+SpotLight	strict:exact	Render and material
+PointLight	strict:exact	Render and material
+DirectionalLight	strict:exact	Render and material
+RectangularLight	strict:exact	Render and material
+LinearLight	strict:exact	Render and material
+MappingWidget	strict:exact	Render and material
+UVEditor	strict:exact	Render and material
+RunScript	strict:exact	Scripting
+RunPythonScript	strict:exact	Scripting
+EditPythonScript	strict:exact	Scripting
+EditScript	strict:exact	Scripting
+ScriptEditor	strict:exact	Scripting
+LoadScript	strict:exact	Scripting
+ReadCommandFile	strict:exact	Scripting
+Grasshopper	strict:exact	Scripting
+GrasshopperPlayer	strict:exact	Scripting
+Rhino.Compute	strict:exact	Scripting
+Hops component	semantic:Hops	Scripting
+Yak	strict:exact	Scripting
+PackageManager	strict:exact	Scripting
+Yak CLI	semantic:Yak	Scripting
+Rhino.Inside	strict:exact	Scripting
+CommandHistory	strict:exact	Scripting
+Echo	strict:exact	Scripting
+Curve menu	strict:panel-strip	Menus
+SubD menu	strict:panel-strip	Menus
+Mesh menu	strict:panel-strip	Menus
+Render menu	strict:panel-strip	Menus
+Panels menu	strict:panel-strip	Menus
+Help menu	strict:panel-strip	Menus
+Solid > Create Solid	strict:wordset	Menus
+Help > Command Help	strict:wordset	Menus
+Layers panel	strict:panel-strip	Panels
+Properties panel	strict:panel-strip	Panels
+Display panel	strict:panel-strip	Panels
+Named Views panel	strict:panel-strip	Panels
+Named CPlanes panel	strict:panel-strip	Panels
+CPlanes panel	strict:panel-strip	Panels
+Notes panel	strict:panel-strip	Panels
+Materials panel	strict:panel-strip	Panels
+Textures panel	strict:panel-strip	Panels
+Environments panel	strict:panel-strip	Panels
+Decals panel	strict:panel-strip	Panels
+Lights panel	strict:panel-strip	Panels
+Sun panel	strict:panel-strip	Panels
+Help panel	strict:panel-strip	Panels
+Block Manager panel	strict:panel-strip	Panels
+Containers panel	strict:panel-strip	Panels
+Rendering panel	strict:panel-strip	Panels
+Render panel	strict:panel-strip	Panels
+Command history panel	strict:panel-strip	Panels
+CPlane readout	strict:panel-strip	Status bar and interface
+Layer readout	strict:panel-strip	Status bar and interface
+Grid Snap toggle	semantic:SetSnap	Status bar and interface
+Ortho toggle	strict:panel-strip	Status bar and interface
+Planar toggle	strict:panel-strip	Status bar and interface
+Osnap toggle	strict:panel-strip	Status bar and interface
+SmartTrack toggle	strict:panel-strip	Status bar and interface
+Gumball toggle	strict:panel-strip	Status bar and interface
+Filter toggle	semantic:SelectionFilterToggle	Status bar and interface
+Command prompt	strict:exact	Status bar and interface
+Command line	semantic:CommandPrompt	Status bar and interface
+Popup menu	strict:exact	Status bar and interface
+Command alias	semantic:MacroAliasEngine	Status bar and interface
+Command macro	semantic:Macros	Status bar and interface
+Selection polyline	semantic:Select	Status bar and interface
+Selection fence	semantic:SelFence	Status bar and interface
+Selection filter	strict:exact	Status bar and interface
+Selection cycling	semantic:Selection menu	Status bar and interface
+Subobject selection	semantic:SelectionFilterToggle	Status bar and interface
+RhinoCommon	strict:exact	RhinoCommon namespaces
+SubD	strict:exact	RhinoCommon classes Rhino.Geometry
+Command	strict:plural	RhinoCommon classes DocObjects Display Input
+RenderContent	strict:exact	RhinoCommon classes DocObjects Display Input
+PlugIn	strict:plural	RhinoCommon classes DocObjects Display Input
+PlugInManager	strict:exact	RhinoCommon classes DocObjects Display Input
+AI	strict:exact	File formats
+Selection filter Edges	strict:exact	Selection filter
+Selection filter Faces	strict:exact	Selection filter
+Selection filter Vertices	strict:exact	Selection filter
+Osnap Project	strict:wordset	Object snaps
+Osnap Disable	strict:wordset	Object snaps
+Osnap Locked objects	semantic:SnapToLocked	Object snaps
+Osnap Disable All	semantic:DisableOsnap	Object snaps
+Wireframe display mode	strict:exact	Display modes
+Shaded display mode	strict:exact	Display modes
+Rendered display mode	strict:exact	Display modes
+Ghosted display mode	strict:exact	Display modes
+X-Ray display mode	strict:exact	Display modes
+Technical display mode	strict:exact	Display modes
+Pen display mode	strict:exact	Display modes
+Raytraced display mode	strict:exact	Display modes
+Display mode Custom	semantic:Display modes	Display modes
+Display mode Duplicate	semantic:Display modes	Display modes
+Display mode Import	semantic:Display modes	Display modes
+Display mode Export	semantic:Display modes	Display modes
+Display mode Restore defaults	semantic:Display modes	Display modes
+Display attribute Clipping planes	semantic:Clipping plane display	Display modes
+Osnap toolbar	strict:panel-strip	Toolbars
+CPlanes toolbar	strict:panel-strip	Toolbars
+Set View toolbar	strict:panel-strip	Toolbars
+Display toolbar	strict:panel-strip	Toolbars
+Select toolbar	strict:panel-strip	Toolbars
+Drafting toolbar	strict:panel-strip	Toolbars
+Layer toolbar	strict:panel-strip	Toolbars
+Block toolbar	strict:panel-strip	Toolbars
+Properties toolbar	strict:panel-strip	Toolbars
+Pop-up toolbars	strict:plural	Toolbars
+Line (from midpoint)	statement:D8-RHINO-CURVE-0075	Curve command options
+Line (bisector)	statement:D8-RHINO-CURVE-0075	Curve command options
+Line (segments)	statement:D8-RHINO-CURVE-0075	Curve command options
+Circle (center radius)	statement:D8-RHINO-CURVE-0009	Curve command options
+Circle (diameter)	statement:D8-RHINO-CURVE-0009	Curve command options
+Circle (three points)	statement:D8-RHINO-CURVE-0009	Curve command options
+Circle (tangent)	statement:D8-RHINO-CURVE-0009	Curve command options
+Circle (around curve)	statement:D8-RHINO-CURVE-0009	Curve command options
+Arc (center start angle)	statement:D8-RHINO-CURVE-0002	Curve command options
+Arc (start end point on arc)	statement:D8-RHINO-CURVE-0003	Curve command options
+Arc (tangent to curve)	statement:D8-RHINO-CURVE-0002	Curve command options
+Arc (start end direction)	statement:D8-RHINO-CURVE-0003	Curve command options
+Ellipse (from center)	statement:D8-RHINO-CURVE-0132	Curve command options
+Ellipse (corners)	statement:D8-RHINO-CURVE-0132	Curve command options
+Ellipse (around curve)	statement:D8-RHINO-CURVE-0132	Curve command options
+Rectangle (corner to corner)	statement:D8-RHINO-CURVE-0106	Curve command options
+Rectangle (three points)	statement:D8-RHINO-CURVE-0106	Curve command options
+Rectangle (from center)	statement:D8-RHINO-CURVE-0106	Curve command options
+Rectangle (rounded corners)	statement:D8-RHINO-CURVE-0106	Curve command options
+Polygon (edge)	statement:D8-RHINO-CURVE-0096	Curve command options
+Polygon (circumscribed)	statement:D8-RHINO-CURVE-0096	Curve command options
+Polygon (inscribed)	statement:D8-RHINO-CURVE-0096	Curve command options
+Curve (degree)	statement:D8-RHINO-CURVE-0023	Curve command options
+Curve (knot style)	statement:D8-RHINO-CURVE-0023	Curve command options
+InterpCrv (tangent ends)	statement:D8-RHINO-CURVE-0066	Curve command options
+InterpCrv (periodic)	statement:D8-RHINO-CURVE-0066	Curve command options
+InterpCrv (knot spacing)	statement:D8-RHINO-CURVE-0066	Curve command options
+Offset (both sides)	statement:D8-RHINO-CURVE-0088	Curve command options
+Offset (through point)	statement:D8-RHINO-CURVE-0088	Curve command options
+Offset (distance and side)	statement:D8-RHINO-CURVE-0088	Curve command options
+Fillet (radius)	statement:D8-RHINO-CURVE-0048	Curve command options
+Fillet (join)	statement:D8-RHINO-CURVE-0048	Curve command options
+Fillet (trim)	statement:D8-RHINO-CURVE-0048	Curve command options
+Chamfer (distance)	statement:D8-RHINO-CURVE-0008	Curve command options
+Loft (closed)	statement:D8-RHINO-SURF-0040	Surface command options
+Sweep1 (closed)	statement:D8-RHINO-SURF-0099	Surface command options
+Sweep2 (simplify)	statement:D8-RHINO-SURF-0100	Surface command options
+Revolve (axis)	statement:D8-RHINO-SURF-0078	Surface command options
+Join (tolerance)	statement:D8-RHINO-CURVE-0071	Surface command options
+Rebuild (point count)	statement:D8-RHINO-CURVE-0103	Surface command options
+Rebuild (degree)	statement:D8-RHINO-CURVE-0103	Surface command options
+Pull (to surface normal)	statement:D8-RHINO-CURVE-0101	Surface command options
+Contour (points)	strict:exact	Surface command options
+Match (join)	statement:D8-RHINO-CURVE-0078	Surface command options
+Match (average)	statement:D8-RHINO-CURVE-0078	Surface command options
+BlendCrv (bulge)	statement:D8-RHINO-CURVE-0006	Surface command options
+DeleteSubCrv	strict:exact	Obscure and legacy commands
+CheckNewObjects	strict:exact	Obscure and legacy commands
+ClearAllMeshes	strict:exact	Obscure and legacy commands
+Bridge	strict:exact	Obscure and legacy commands
+CreateUVCrv	strict:exact	Obscure and legacy commands
+ApplyCrv	strict:exact	Obscure and legacy commands
+Light Directional	strict:wordset	Render materials and textures
+Light Point	strict:wordset	Render materials and textures
+Light Rectangular	strict:wordset	Render materials and textures
+Light Linear	strict:wordset	Render materials and textures

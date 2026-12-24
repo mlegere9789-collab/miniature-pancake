@@ -1,0 +1,302 @@
+# Manage tab > Settings @bim-arch
+Materials | c | opens the material browser and editor
+Material Browser | c | browses and edits project and library materials
+Material Editor | s | edits identity, graphics and appearance of a material
+Asset Browser | c | browses appearance and physical assets for materials
+Material Library | s | collection of materials stored in files
+Material Identity Tab | s | tab with name, class, description and keynote of a material
+Material Graphics Tab | s | tab with shading, surface and cut patterns of a material
+Material Appearance Tab | s | tab with rendering appearance of a material
+Material Physical Tab | s | tab with structural properties of a material
+Material Thermal Tab | s | tab with thermal properties of a material
+Material Class | s | category of a material such as concrete, wood, metal
+Material Shading Colour | s | colour used for shaded display
+Use Render Appearance for Shading | s | option using appearance asset colour for shaded views
+Material Transparency | s | transparency of shaded display
+Material Surface Pattern | s | pattern shown on surfaces of the material
+Material Cut Pattern | s | pattern shown in cuts of the material
+Appearance Asset | s | rendering definition attached to a material
+Physical Asset | s | structural definition attached to a material
+Thermal Asset | s | thermal definition attached to a material
+Duplicate Asset | c | copies an asset for editing
+Replace Asset | c | swaps the asset assigned to a material
+Material Tags | uncertain | s | uncertain
+Object Styles | c | sets line weights, colours and patterns for categories
+Snaps (Manage) | c | sets snap options
+Project Information | c | edits project name, number, client and address
+Project Parameters | c | adds parameters to elements in the project
+Shared Parameters | c | creates parameters shared among projects and families
+Global Parameters | c | defines values driving dimensions across the project
+Transfer Project Standards | c | copies settings from one project to another
+Purge Unused | c | removes families, types and materials that are not used
+Project Units | c | sets units and formats for measurement
+Units Format | s | decimal places, symbol and rounding of a unit
+Units: Length | s | length unit settings
+Units: Area | s | area unit settings
+Units: Volume | s | volume unit settings
+Units: Angle | s | angle unit settings
+Units: Slope | s | slope unit settings
+Units: Currency | s | currency unit settings
+Units: Mass Density | s | density unit settings
+Decimal Symbol / Digit Grouping | s | symbols used for digits in numbers
+Additional Settings | c | collection of drop-down project settings
+Fill Patterns (Manage) | c | opens fill pattern dialog
+Line Styles (Manage) | c | opens line styles dialog
+Line Weights (Manage) | c | opens line weights dialog
+Line Patterns (Manage) | c | opens line patterns dialog
+Material Assets | c | opens material assets dialog
+Arrowhead Styles | s | defines shapes and sizes for arrowheads
+Arrowheads | s | defines arrow types used in annotations
+Annotation Tags | uncertain | s | uncertain
+Beam Annotations Settings | s | tag and elevation options for beams
+Callout Tags | s | selects the callout head family
+Level Tags | uncertain | s | uncertain
+Section Tags | s | selects the section head family
+Elevation Tags | uncertain | s | uncertain
+Sheet Issues/Revisions | c | opens the revisions dialog
+Keynoting | s | defines the keynote file and numbering
+Detail Level Settings | uncertain | s | uncertain
+Generic Annotations | s | category for generic annotation families
+Load Families Settings | uncertain | s | uncertain
+Temporary Dimension Settings (Manage) | uncertain | s | uncertain
+Lighting Settings | uncertain | s | uncertain
+Sun Settings (Manage) | uncertain | s | uncertain
+Structural Settings (Manage) | uncertain | s | uncertain
+MEP Settings | c | opens menu for mechanical, electrical and building settings
+Building/Space Type Settings (Manage) | uncertain | s | uncertain
+Panel Schedule Templates (Manage) | uncertain | s | uncertain
+Phasing | c | opens phases, phase filters and graphic overrides
+Project Location | c | opens location, coordinates and position tools
+Project Base Point (Manage) | uncertain | s | uncertain
+Design Options (Manage) | uncertain | s | uncertain
+Manage Project | c | opens panel with links, images and starting view
+Starting View | c | sets the view shown when the project opens
+Manage Images (Manage) | uncertain | c | uncertain
+Manage Links (Manage) | uncertain | c | uncertain
+Manage Cloud Models | c | opens project list of cloud models
+Inquiry | c | opens panel with ids and warnings
+Element ID | c | selects or lists element ids
+Select by ID (Manage) | uncertain | c | uncertain
+Model Performance | uncertain | c | uncertain
+Performance Adviser | c | reviews the project for performance pitfalls
+Performance Adviser Rules | s | list of rules checked by the performance adviser
+Check Performance | uncertain | c | uncertain
+Model Review | uncertain | c | uncertain
+Model Checker | uncertain | c | uncertain
+Revit Model Checker | uncertain | c | uncertain
+Macro Manager | c | opens the dialog to create and run macros
+Macro Security | c | sets macro security level
+Dynamo | c | launches the Dynamo visual programming environment
+Dynamo Player | c | runs saved Dynamo graphs without opening them
+Visual Programming | c | panel with Dynamo and Dynamo Player
+Macros | c | panel with macro commands
+Create Module | c | creates a macro module
+Add-In Manager | c | loads and unloads add-ins
+External Tools | c | menu for add-in commands in the Add-Ins tab
+External Tools Panel | uncertain | s | uncertain
+Add-Ins Tab | s | ribbon tab holding external commands
+Selection (Manage) | c | panel with save and load selection
+Selection | uncertain | c | uncertain
+# Application menu and file operations @interop-migration
+New Project | c | creates a new project from a template
+New Family | c | creates a new family from a template
+New Conceptual Mass | c | creates a new mass family
+New Title Block | c | creates a new title block family
+New Annotation Symbol | c | creates a new annotation family
+New Project Template | uncertain | c | uncertain
+Open Project | c | opens an existing project file
+Open Family | c | opens a family file
+Open Revit File | c | opens any Revit file
+Open Building Component | c | opens a building component file
+Open IFC | c | opens an IFC file as a project
+Open IFC Options | c | sets mapping options for IFC open
+Open Sample Files | c | opens installed sample projects
+Open Cloud Model | c | opens a model from Autodesk Docs
+Open with Audit | s | open option that checks the file for corruption
+Open Detach from Central | s | open option detaching from central
+Open Workset Specification | uncertain | s | uncertain
+Recover Backup | uncertain | c | uncertain
+Save | c | saves the current file
+Save As | c | saves the file under a new name
+Save As: Project | c | saves the project under a new name
+Save As: Family | c | saves the family under a new name
+Save As: Template | c | saves the project as a template
+Save As: Library | c | saves a family or view into a library
+Save As: Library: Family | c | saves a family to a library
+Save As: Library: View | c | saves a view as a project file
+Save As: Library: Group | c | saves a group as a file
+Save As: Library: Group | c | saves a group as a file
+Save Options | s | options for backups, compaction and thumbnail
+Save Options: Make this a Central Model | s | converts the project into a central model
+Save Options: Preview | s | selects the view used for thumbnail
+Save Options: Open Default Workset | s | default workset on open
+Save Options: Maximum Backups | s | number of backups
+Save Options: Compact File | s | reduces file size
+Compact File (Save) | uncertain | s | uncertain
+Export | c | opens the export menu
+Export: CAD Formats | c | exports to CAD formats
+Export: DWG | c | exports views and sheets to DWG
+Export: DXF | c | exports views and sheets to DXF
+Export: DGN | c | exports views and sheets to DGN
+Export: ACIS (SAT) | c | exports a 3D view as SAT
+Export: DWF | c | exports views as DWF
+Export: DWFx | c | exports views as DWFx
+Export: Building Site | c | exports the site to an exchange file
+Export: ADSK Exchange | c | exports to an ADSK exchange file
+Export: FBX | c | exports a 3D view to FBX
+Export: gbXML | c | exports energy model as gbXML
+Export: IFC | c | exports the model as IFC
+Export: ODBC Database | c | exports project data to a database
+Export: Images and Animations | c | exports views to image or video
+Export: Image | c | exports a view as an image
+Export: Walkthrough | c | exports walkthrough video or images
+Export: Solar Study | c | exports a solar study as a video
+Export: Reports | c | exports schedule or room reports
+Export: Schedule | c | exports a schedule to a text file
+Export: Room/Area Report | c | exports a room and area report in HTML
+Export: Export Options | c | opens the export setup dialogs
+Export: Layers | uncertain | c | uncertain
+Export: Navisworks (NWC) | c | exports a model for Navisworks
+Export: PDF | c | exports views and sheets to PDF
+Export: PDF Options | s | settings for PDF export
+Export: Family Types | c | exports family types to a text file
+Export: Material Libraries | uncertain | c | uncertain
+Export: Cut/Fill | uncertain | c | uncertain
+Export: Point Clouds | uncertain | c | uncertain
+Export: Autodesk Docs | uncertain | c | uncertain
+Export: Unreal | uncertain | c | uncertain
+Export: Twinmotion | c | sends the model to Twinmotion
+Export: Datasmith | uncertain | c | uncertain
+Export Setup DWG/DXF | s | layer mapping and units setup for DWG and DXF
+Export Setup DGN | s | level mapping setup for DGN export
+Export Setup DWF | s | settings for DWF export
+Export Setup IFC | s | settings for IFC export
+Export Setup gbXML | uncertain | s | uncertain
+Print | c | prints sheets and views
+Print Preview | c | previews how the print looks
+Print Setup | s | sets paper size, orientation and zoom
+Print Setup: Paper | s | paper size and source
+Print Setup: Orientation | s | portrait or landscape
+Print Setup: Paper Placement | s | centre or offset from corner
+Print Setup: Hidden Line Views | s | vector or raster processing
+Print Setup: Zoom | s | fit to page or percentage
+Print Setup: Appearance | s | raster quality and colour
+Print Setup: Options | s | options like view links and scope boxes
+Print Setup: Raster Quality | s | quality level of raster processing
+Print Setup: Colors | s | print colour, grayscale or black lines
+Print Range | s | selects current window, visible portion or selected views
+Print to File | s | prints to a file rather than a printer
+Combine Multiple Selected Views/Sheets Into a Single File | s | print option for combined files
+Print Order | uncertain | s | uncertain
+Batch Print | c | prints many views or sheets at once
+Publish | c | publishes sets of sheets
+Publish Sets | uncertain | c | uncertain
+Share (Application Menu) | uncertain | c | uncertain
+Close | c | closes the current file
+Close Project | uncertain | c | uncertain
+Exit Revit | c | closes the application
+Options | c | opens the application options dialog
+Purge | uncertain | c | uncertain
+Recent Documents (File) | uncertain | c | uncertain
+Revit Viewer Mode | s | read-only mode when the licence is not active
+Update to Viewer Mode | s | read-only mode after the licence expires
+Sign In | c | signs into Autodesk account
+Sign Out | c | signs out of Autodesk account
+Autodesk Account (Menu) | uncertain | s | uncertain
+Manage Licence | uncertain | c | uncertain
+Revit Language | uncertain | s | uncertain
+About Revit | c | shows version and licence info
+Product Information | s | shows product build and licence
+Learn | uncertain | c | uncertain
+# Options dialog @ux-access-i18n
+Options: General | s | tab with notifications, username and journal settings
+Options: User Interface | s | tab for ribbon, shortcuts and theme
+Options: Graphics | s | tab for graphics display options
+Options: Hardware | s | tab with hardware acceleration choices
+Options: File Locations | s | tab for default paths and libraries
+Options: Rendering | s | tab for rendering appearance library paths
+Options: Check Spelling | s | tab for dictionary settings
+Options: SteeringWheels | s | tab for wheel text and opacity
+Options: ViewCube | s | tab for ViewCube position, size and behaviour
+Options: Macros | s | tab for macro security
+Options: Notifications | s | notification area of the General tab
+Save Reminder | s | frequency of save reminders
+Synchronize with Central Reminder | s | frequency of sync reminders
+Username | s | user name stored in options for worksharing
+Journal File Cleanup | s | rules to delete old journals
+Worksharing Update Frequency | s | frequency of updates to worksharing display
+Worksharing Update Interval | uncertain | s | uncertain
+Default View Discipline | s | discipline given to new views
+Default Path for User Files | s | folder where user files save
+Default Path for Family Template Files | s | folder holding family templates
+Root Path for Family Libraries | s | folder structure for library places
+Places | s | list of library places shown in dialogs
+Project Templates | s | list of templates offered when starting new projects
+Default Project Template | s | template used for new projects
+Colors: Background | s | background colour of drawing area
+Colors: Selection | s | colour used to show selected elements
+Colors: Pre-selection | s | colour used to show hover
+Colors: Alert | s | colour used to show alerts
+Colors: Invert Background Color | s | option to invert drawing area background
+Colors: Selection Semi-transparent | s | option to make selection transparent
+Colors: Pre-selection Transparency | uncertain | s | uncertain
+Colors: Temporary Dimension Text Appearance | uncertain | s | uncertain
+Temporary Dimension Text Appearance | s | text size and background of temporary dimensions
+Graphics Mode: Use Hardware Acceleration | s | uses graphics card for display
+Use Hardware Acceleration | s | uses graphics card for display
+Smooth Lines with Anti-Aliasing | s | smooths line edges
+Graphics Card Report | uncertain | s | uncertain
+Double-Click Options | s | maps double-click on family, sketch or group to actions
+Double-Click: Family | s | action when double-clicking a family
+Double-Click: Sketch | s | action when double-clicking a sketch element
+Double-Click: Group | s | action when double-clicking a group
+Tab Display Behavior | s | how tabs appear with contextual tab
+Switch to Contextual Tab on Selection | uncertain | s | uncertain
+Display the Contextual Tab on Selection | s | switches to the contextual ribbon tab on selection
+Tooltip Assistance (Options) | uncertain | s | uncertain
+Enable Recent Files Page at Startup | s | shows recent files at start up
+Number of Recent Files | uncertain | s | uncertain
+Rendering Location | uncertain | s | uncertain
+Additional Render Appearance Paths | s | extra folders for rendering assets
+Render Appearance Library Location | s | folder holding rendering appearance library
+Spelling Settings | uncertain | s | uncertain
+Check Spelling: Dictionary | s | selects spelling dictionary
+Check Spelling: Settings | s | choices on what to check
+Check Spelling: Edit Custom Dictionary | s | edits custom words
+SteeringWheels: Text Visibility | s | shows or hides text on wheels
+SteeringWheels: Size | s | size of the wheel
+SteeringWheels: Opacity | s | opacity of wheel
+SteeringWheels: Display Pointer | uncertain | s | uncertain
+SteeringWheels: Rewind Thumbnail Display | uncertain | s | uncertain
+SteeringWheels: Orbit Tool Behaviour | uncertain | s | uncertain
+SteeringWheels: Walk Tool Speed | uncertain | s | uncertain
+SteeringWheels: Zoom | uncertain | s | uncertain
+ViewCube: Show the ViewCube | s | toggle for ViewCube
+ViewCube: Show Compass | s | toggle for ViewCube compass
+ViewCube: On Screen Position | s | where the ViewCube sits
+ViewCube: Size | s | size of the ViewCube
+ViewCube: Inactive Opacity | s | opacity when the ViewCube is not hovered
+ViewCube: Snap to Closest View | s | snap to nearest view when dragging
+ViewCube: Keep Scene Upright | s | keeps the scene upright when orbiting
+ViewCube: Orient to View | s | orients when switching views
+ViewCube: Compass | uncertain | s | uncertain
+Macro Security Settings | s | tab for macro permissions
+Application Macro Security | s | setting for application-level macros
+Document Macro Security | s | setting for document-level macros
+Disable Application Macros | s | blocks application macros
+Enable Application Macros | s | allows application macros
+Enable Document Macros | s | allows document macros
+Disable Document Macros | s | blocks document macros
+Ask Before Enabling Document Macros | s | prompts before running document macros
+Journal Recording | s | log of actions in a journal file
+Journal Playback | c | runs a journal file to replay actions
+Journal Files | uncertain | s | uncertain
+Journal: Run | uncertain | c | uncertain
+Revit.ini | s | configuration file that stores settings
+Revit.ini Settings | uncertain | s | uncertain
+Command Line: /language | uncertain | s | uncertain
+Command Line: /nosplash | uncertain | s | uncertain
+Command Line: Journal | uncertain | s | uncertain
+Run in Batch | uncertain | c | uncertain
+Revit Batch Processor | uncertain | c | uncertain
+Revit Language Switch | uncertain | s | uncertain

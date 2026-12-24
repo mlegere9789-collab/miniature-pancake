@@ -1,0 +1,786 @@
+# Dynamo > Core > Input @scripting-api-ai
+Number | n | input node that holds a single numeric value
+Number Slider | n | input slider that outputs a number within a range
+Integer Slider | n | input slider that outputs a whole number within a range
+Boolean | n | input toggle that outputs true or false
+String | n | input node that holds text
+Code Block | n | node that holds DesignScript code and defines variables and functions
+Directory Path | n | input node that chooses a folder
+File Path | n | input node that chooses a file
+Date Time | n | input node that outputs a date and time
+Select File | uncertain | n | uncertain
+Input Number Sequence | uncertain | n | uncertain
+# Dynamo > Core > Scripting @scripting-api-ai
+Python Script | n | node that runs an IronPython or CPython script with inputs and outputs
+Python Script From String | n | node that runs Python code given as a string
+Formula | n | node that evaluates a formula with named inputs
+Function | uncertain | n | uncertain
+Script.Formula | n | node that evaluates a formula with named inputs
+# Dynamo > Core > View @scripting-api-ai
+Watch | n | node that displays the result of a connected output
+Watch 3D | n | node that displays geometry in its own 3D preview
+Watch Image | n | node that displays an image
+Background 3D Preview | s | 3D view of geometry in the graph background
+Preview Bubble | s | popup showing the value of a node output
+Freeze | c | stops a node and its downstream nodes from running
+Isolate Selected Geometry | c | shows only the geometry of selected nodes
+Show Geometry Preview | c | toggles preview of geometry produced by a node
+# Dynamo > Core > List @scripting-api-ai
+List.Create | n | builds a list from several inputs
+List.AddItemToEnd | n | appends an item to a list
+List.AddItemToFront | n | prepends an item to a list
+List.AllIndicesOf | n | returns indices where an item occurs in a list
+List.AllTrue | n | tests whether all items in a list are true
+List.AnyTrue | n | tests whether any item in a list is true
+List.Chop | n | splits a list into lists of given lengths
+List.Clean | n | removes nulls and optional empty lists from a list
+List.Combine | n | applies a function to the items of lists in parallel
+List.Contains | n | tests whether a list holds an item
+List.Count | n | counts the items in a list
+List.Cycle | uncertain | n | uncertain
+List.DeconstructItem | uncertain | n | uncertain
+List.Deconstruct | n | splits a list into first item and rest
+List.Diagonals | n | returns the diagonals of a nested list
+List.DropItems | n | removes items from the start or end of a list
+List.Empty | n | gives an empty list
+List.Equals | n | tests whether two lists are equal
+List.FilterByBoolMask | n | separates items into in and out by a boolean mask
+List.FirstItem | n | returns the first item of a list
+List.Flatten | n | reduces the nesting of a list
+List.GetItemAtIndex | n | returns the item at a given index
+List.GroupByFunction | n | groups items by a function result
+List.GroupByKey | n | groups items by matching keys
+List.Insert | n | inserts an item at a given index
+List.IsEmpty | n | tests whether a list is empty
+List.IsUniformDepth | n | tests whether the list has uniform nesting
+List.Join | n | concatenates several lists into one
+List.LastItem | n | returns the last item of a list
+List.Map | n | applies a function to each item of a list
+List.MaximumItem | n | returns the largest item of a list
+List.MinimumItem | n | returns the smallest item of a list
+List.NormalizeDepth | n | makes a list a given depth
+List.OfRepeatedItem | n | creates a list of one repeated item
+List.RemoveIfNot | n | keeps items of a given type
+List.RemoveItemAtIndex | n | deletes items at given indices
+List.Repeat | n | repeats a list several times
+List.ReplaceItemAtIndex | n | replaces an item at an index
+List.RestOfItems | n | returns a list without its first item
+List.Reverse | n | reverses the order of a list
+List.Shuffle | n | randomises the order of a list
+List.SetDifference | n | items in one list not in another
+List.SetIntersection | n | items common to two lists
+List.SetUnion | n | merged unique items of two lists
+List.ShiftIndices | n | rotates a list by a number of positions
+List.Sort | n | sorts a list
+List.SortByKey | n | sorts a list by a key list
+List.SortByFunction | n | sorts a list using a comparison function
+List.Sublists | n | returns sublists by ranges
+List.TakeEveryNthItem | n | takes every nth item from a list
+List.TakeItems | n | takes items from the start or end of a list
+List.Transpose | n | swaps rows and columns of a nested list
+List.UniqueItems | n | removes duplicates from a list
+List.Reduce | n | folds a list into a single value with a function
+List.Zip | uncertain | n | uncertain
+List.Slice | n | extracts a range of items from a list with step
+List.Rank | uncertain | n | uncertain
+List.LastIndexOf | uncertain | n | uncertain
+List.IndexOf | n | gives the first index of an item in a list
+List.Flatten (Amount) | uncertain | n | uncertain
+List.Count (Rank) | uncertain | n | uncertain
+Lacing: Auto | s | node lacing mode that follows default replication
+Lacing: Shortest | s | node lacing mode that pairs items up to the shortest list
+Lacing: Longest | s | node lacing mode that repeats the last item of shorter lists
+Lacing: Cross Product | s | node lacing mode that combines every item with every item
+Replication Guide | s | marker in code block that sets the replication order
+Use Level | s | node setting that applies the node at a chosen list depth
+Keep List Structure | s | input option that preserves the input list structure
+# Dynamo > Core > Math @scripting-api-ai
+Math.Abs | n | gives the absolute value
+Math.Acos | n | gives the arc cosine
+Math.Asin | n | gives the arc sine
+Math.Atan | n | gives the arc tangent
+Math.Atan2 | n | gives the arc tangent of a quotient
+Math.Average | n | gives the mean of a list of numbers
+Math.Ceiling | n | rounds up to the nearest integer
+Math.Cos | n | gives the cosine
+Math.DegreesToRadians | n | converts degrees to radians
+Math.Exp | n | gives e raised to a power
+Math.Factorial | n | gives the factorial of a number
+Math.Floor | n | rounds down to the nearest integer
+Math.Log | n | gives the natural logarithm
+Math.Log10 | n | gives the base ten logarithm
+Math.Max | n | gives the larger of two numbers
+Math.Min | n | gives the smaller of two numbers
+Math.Mod | n | gives the remainder of a division
+Math.Pow | n | raises a number to a power
+Math.RadiansToDegrees | n | converts radians to degrees
+Math.Random | n | gives a random number between zero and one
+Math.RandomList | n | gives a list of random numbers
+Math.RemapRange | n | remaps a list of numbers to a new range
+Math.Round | n | rounds a number to a given number of digits
+Math.Sign | n | gives the sign of a number
+Math.Sin | n | gives the sine
+Math.Sqrt | n | gives the square root
+Math.Sum | n | gives the sum of a list
+Math.Tan | n | gives the tangent
+Math.Clamp | n | limits a number to a range
+Math.Pi | n | gives the constant pi
+Math.E | n | gives the constant e
+Math.GoldenRatio | n | gives the golden ratio
+Math.Cosh | n | gives the hyperbolic cosine
+Math.Sinh | n | gives the hyperbolic sine
+Math.Tanh | n | gives the hyperbolic tangent
+Math.Ln | uncertain | n | uncertain
+Math.MapTo | uncertain | n | uncertain
+Math.Median | uncertain | n | uncertain
+Math.StandardDeviation | uncertain | n | uncertain
+Math.Truncate | uncertain | n | uncertain
+Math.Divide | uncertain | n | uncertain
+Math.Multiply | uncertain | n | uncertain
+Math.Mean | uncertain | n | uncertain
+Math.Range | uncertain | n | uncertain
+Math.Sequence | uncertain | n | uncertain
+Range | n | creates a list of numbers from start to end by a step
+Sequence | n | creates a list of numbers from a start with step and count
+Number Range | uncertain | n | uncertain
+# Dynamo > Core > Logic @scripting-api-ai
+If | n | chooses between two values by a test
+And | n | logical and of booleans
+Or | n | logical or of booleans
+Not | n | logical negation of a boolean
+Xor | n | exclusive or of booleans
+Equal | n | tests whether two values are equal
+Not Equal | n | tests whether two values differ
+Greater Than | n | tests whether one value is above another
+Less Than | n | tests whether one value is below another
+Greater Than or Equal | n | tests whether one value is at least another
+Less Than or Equal | n | tests whether one value is at most another
+Object.IsNull | n | tests whether a value is null
+Object.Type | n | returns the type of a value
+Object.IsEmpty | uncertain | n | uncertain
+Conditional Statement (?:) | o | ternary operator inside a code block
+Range Operator (..) | o | operator in code block that creates sequences
+Addition (+) | o | operator that adds values
+Subtraction (-) | o | operator that subtracts values
+Multiplication (*) | o | operator that multiplies values
+Division (/) | o | operator that divides values
+Modulo (%) | o | operator that gives remainder
+Logical And (&&) | o | operator that tests both are true
+Logical Or (||) | o | operator that tests either is true
+Logical Not (!) | o | operator that negates a boolean
+Equality (==) | o | operator that tests equality
+Inequality (!=) | o | operator that tests inequality
+Imperative Block ([Imperative]) | o | code block section with loops and conditions
+Associative Block ([Associative]) | o | code block section with dataflow order
+Dictionary.ByKeysValues | n | builds a dictionary from keys and values
+Dictionary.Keys | n | returns the keys of a dictionary
+Dictionary.Values | n | returns the values of a dictionary
+Dictionary.ValueAtKey | n | returns the value stored under a key
+Dictionary.SetValueAtKeys | n | sets values of existing keys
+Dictionary.RemoveKeys | n | removes keys from a dictionary
+Dictionary.Components | n | gives keys and values of a dictionary
+Dictionary.Count | n | gives the number of entries in a dictionary
+Dictionary.ContainsKey | uncertain | n | uncertain
+# Dynamo > Core > String @scripting-api-ai
+String.Concat | n | joins strings together
+String.Contains | n | tests whether text contains a substring
+String.EndsWith | n | tests whether text ends with a substring
+String.Join | n | joins strings with a separator
+String.Length | n | gives the length of a string
+String.Replace | n | replaces text inside a string
+String.Split | n | splits a string at separators
+String.StartsWith | n | tests whether text starts with a substring
+String.Substring | n | extracts part of a string
+String.ToLower | n | lowercases a string
+String.ToUpper | n | uppercases a string
+String.ToNumber | n | parses a number from a string
+String.FromObject | n | converts any value to a string
+String.ToLowerCase | uncertain | n | uncertain
+String.Trim | uncertain | n | uncertain
+String.PadLeft | uncertain | n | uncertain
+String.CaseInsensitiveEquals | uncertain | n | uncertain
+String.Insert | uncertain | n | uncertain
+String.Remove | uncertain | n | uncertain
+String.IndexOf | uncertain | n | uncertain
+String.Format | uncertain | n | uncertain
+# Dynamo > Core > File, Data, Web, Time @scripting-api-ai
+File.FromPath | n | creates a file object from a path
+Directory.FromPath | n | creates a directory object from a path
+FileSystem.ReadText | n | reads a text file
+FileSystem.WriteText | n | writes text into a file
+FileSystem.FileExists | n | tests whether a file exists
+FileSystem.CopyFile | n | copies a file
+FileSystem.MoveFile | n | moves a file
+FileSystem.DeleteFile | n | deletes a file
+FileSystem.CopyDirectory | n | copies a directory
+FileSystem.MoveDirectory | n | moves a directory
+FileSystem.DeleteDirectory | n | deletes a directory
+FileSystem.ExportToCSV | n | writes a list of lists to a CSV file
+FileSystem.ReadCSV | uncertain | n | uncertain
+Data.ImportCSV | n | reads a CSV file into lists
+Data.ExportCSV | n | writes a list of lists to CSV
+Data.ImportExcel | n | reads an Excel sheet into lists
+Data.ExportExcel | n | writes lists to an Excel sheet
+Data.LoadImageFromPath | n | loads an image from disk
+Data.ExportImage | uncertain | n | uncertain
+Data.ImportImage | uncertain | n | uncertain
+Data.RemapRange | uncertain | n | uncertain
+Data.ReadJSON | uncertain | n | uncertain
+Data.JSONToValue | uncertain | n | uncertain
+JSON.Parse | n | parses JSON text into values
+JSON.Stringify | n | converts values into JSON text
+Excel.ReadFromFile | n | reads an Excel worksheet from a workbook
+Excel.WriteToFile | n | writes data to an Excel workbook
+Excel.WorkbookByFilePath | uncertain | n | uncertain
+Excel.OpenWorkbook | n | opens an Excel workbook
+Excel.GetExcelWorksheetByName | n | picks a worksheet by name
+Excel.ReadFromFile | n | reads from a worksheet
+Web.WebRequestByUrl | n | requests data from a web address
+DateTime.Now | n | gives the current date and time
+DateTime.Format | n | formats a date and time
+DateTime.Add | uncertain | n | uncertain
+DateTime.ByDateAndTime | uncertain | n | uncertain
+Time.Now | uncertain | n | uncertain
+TimeSpan.ByDifference | uncertain | n | uncertain
+Evaluate.Function | uncertain | n | uncertain
+Function.Compose | uncertain | n | uncertain
+Function.Apply | uncertain | n | uncertain
+# Dynamo > Geometry @kernel-geometry
+Point.ByCoordinates | n | creates a point from x, y and z
+Point.ByCartesianCoordinates | n | creates a point in a coordinate system
+Point.ByCylindricalCoordinates | n | creates a point from cylindrical coordinates
+Point.BySphericalCoordinates | n | creates a point from spherical coordinates
+Point.Origin | n | gives the origin point
+Point.X | n | gets the x value of a point
+Point.Y | n | gets the y value of a point
+Point.Z | n | gets the z value of a point
+Point.Add | n | adds a vector to a point
+Point.AsVector | n | converts a point to a vector
+Point.PruneDuplicates | n | removes duplicate points from a list
+Point.Project | n | projects a point onto geometry along a direction
+Point.DistanceTo | uncertain | n | uncertain
+Line.ByStartPointEndPoint | n | creates a line between two points
+Line.ByStartPointDirectionLength | n | creates a line from a start, direction and length
+Line.ByBestFitThroughPoints | n | creates a best fit line through points
+Line.ByTangency | n | creates a line tangent to a curve
+Line.Direction | n | gets the direction of a line
+Arc.ByThreePoints | n | creates an arc through three points
+Arc.ByCenterPointStartPointEndPoint | n | creates an arc from centre, start and end
+Arc.ByCenterPointRadiusAngle | n | creates an arc from centre, radius and angles
+Arc.ByStartPointEndPointStartTangent | n | creates an arc from start, end and start tangent
+Arc.ByFillet | uncertain | n | uncertain
+Arc.Radius | n | gets the radius of an arc
+Circle.ByCenterPointRadius | n | creates a circle from centre and radius
+Circle.ByPlaneRadius | n | creates a circle on a plane
+Circle.ByThreePoints | n | creates a circle through three points
+Circle.ByBestFitThroughPoints | n | creates a best fit circle through points
+Ellipse.ByPlaneRadii | n | creates an ellipse on a plane
+Ellipse.ByOriginRadii | n | creates an ellipse from origin and radii
+EllipseArc.ByPlaneRadiiStartAngleSweepAngle | n | creates an elliptical arc
+Helix.ByAxisPointRadiusPitchTurns | n | creates a helix around an axis
+NurbsCurve.ByControlPoints | n | creates a NURBS curve from control points
+NurbsCurve.ByPoints | n | creates a NURBS curve through points
+NurbsCurve.ByPointsTangents | n | creates a NURBS curve through points with tangents
+PolyCurve.ByPoints | n | creates a polycurve through points
+PolyCurve.ByJoinedCurves | n | joins curves into a polycurve
+PolyCurve.ByThickeningCurve | n | thickens a curve into a closed polycurve
+PolyCurve.Curves | n | gets the segment curves of a polycurve
+PolyCurve.Offset | uncertain | n | uncertain
+Polygon.ByPoints | n | creates a closed polygon through points
+Polygon.RegularPolygon | n | creates a regular polygon
+Polygon.Points | n | gets the points of a polygon
+Rectangle.ByWidthLength | n | creates a rectangle by width and length
+Rectangle.ByCornerPoints | n | creates a rectangle by corner points
+Curve.PointAtParameter | n | gets a point on a curve at a parameter
+Curve.PointAtSegmentLength | n | gets a point at an arc length along a curve
+Curve.PointAtChordLength | n | gets a point at a chord length along a curve
+Curve.Length | n | gets the length of a curve
+Curve.Offset | n | offsets a curve
+Curve.Extend | n | extends a curve
+Curve.ExtendStart | n | extends the start of a curve
+Curve.ExtendEnd | n | extends the end of a curve
+Curve.Trim | n | trims a curve
+Curve.TrimByParameter | n | trims a curve by parameters
+Curve.Split | n | splits a curve
+Curve.SplitByParameter | n | splits a curve at parameters
+Curve.Project | n | projects a curve onto geometry
+Curve.ApproximateWithArcAndLineSegments | n | approximates a curve with arcs and lines
+Curve.Reverse | n | reverses a curve direction
+Curve.StartPoint | n | gets the start point of a curve
+Curve.EndPoint | n | gets the end point of a curve
+Curve.TangentAtParameter | n | gets the tangent at a parameter
+Curve.NormalAtParameter | n | gets the normal at a parameter
+Curve.PlaneAtParameter | n | gets the plane at a parameter
+Curve.CoordinateSystemAtParameter | n | gets the coordinate system at a parameter
+Curve.ParameterAtPoint | n | gets the parameter at a point
+Curve.IsClosed | n | tests whether a curve is closed
+Curve.Explode | n | breaks a curve into segments
+Curve.Patch | n | fills a closed curve with a surface
+Curve.Extrude | n | extrudes a curve into a surface or solid
+Curve.SweepAsSurface | n | sweeps a curve along a path to a surface
+Curve.SweepAsSolid | n | sweeps a closed curve along a path to a solid
+Curve.DivideEqually | n | divides a curve into equal parts
+Curve.DivideBySegmentLength | uncertain | n | uncertain
+Curve.PullOntoPlane | n | pulls a curve onto a plane
+Curve.Join | uncertain | n | uncertain
+Curve.CloseWithLine | n | closes a curve with a line segment
+Curve.ParameterAtSegmentLength | n | gets the parameter at an arc length
+Curve.ParameterAtChordLength | uncertain | n | uncertain
+Curve.SelfIntersections | uncertain | n | uncertain
+Curve.Fillet | uncertain | n | uncertain
+Surface.ByLoft | n | creates a surface lofted between curves
+Surface.ByPatch | n | creates a surface patched across a closed curve
+Surface.ByRevolve | n | creates a surface by revolving a profile
+Surface.BySweep | n | creates a surface by sweeping a profile
+Surface.ByUnion | uncertain | n | uncertain
+Surface.Area | n | gets the surface area
+Surface.PointAtParameter | n | gets a point at uv parameters
+Surface.NormalAtPoint | n | gets the normal at a point
+Surface.NormalAtParameter | n | gets the normal at uv parameters
+Surface.Offset | n | offsets a surface
+Surface.Thicken | n | thickens a surface into a solid
+Surface.Trim | uncertain | n | uncertain
+Surface.PerimeterCurves | n | gets the boundary curves of a surface
+Surface.ByLoft (Curves) | uncertain | n | uncertain
+Surface.IsClosedInU | uncertain | n | uncertain
+Surface.Project | uncertain | n | uncertain
+Surface.SetPerimeter | uncertain | n | uncertain
+Surface.ByPerimeterPoints | n | creates a surface from perimeter points
+Surface.ByLoftGuides | n | creates a lofted surface with guides
+Surface.TangentAtParameter | uncertain | n | uncertain
+PolySurface.ByJoinedSurfaces | n | joins surfaces into a polysurface
+PolySurface.BySolid | uncertain | n | uncertain
+PolySurface.Surfaces | n | gets the surfaces of a polysurface
+Solid.ByUnion | n | unions solids
+Solid.ByLoft | n | creates a solid by lofting profiles
+Solid.ByRevolve | n | creates a solid by revolving a profile
+Solid.BySweep | n | creates a solid by sweeping a profile
+Solid.Difference | n | subtracts one solid from another
+Solid.DifferenceAll | n | subtracts several solids from one
+Solid.Volume | n | gets the volume of a solid
+Solid.Centroid | n | gets the centroid of a solid
+Solid.ThinShell | n | hollows a solid to a shell
+Solid.Union | n | unions two solids
+Solid.UnionAll | n | unions many solids
+Solid.Intersect | uncertain | n | uncertain
+Solid.ByJoinedSurfaces | uncertain | n | uncertain
+Solid.Faces | n | gets the faces of a solid
+Solid.Edges | n | gets the edges of a solid
+Solid.Vertices | n | gets the vertices of a solid
+Solid.SplitSolid | uncertain | n | uncertain
+Cuboid.ByLengths | n | creates a cuboid from lengths
+Cuboid.ByCorners | n | creates a cuboid from two corners
+Cylinder.ByRadiusHeight | n | creates a cylinder by radius and height
+Cylinder.ByPointsRadius | n | creates a cylinder between two points
+Cone.ByPointsRadius | n | creates a cone between two points
+Cone.ByPointsRadii | n | creates a cone with two radii
+Sphere.ByCenterPointRadius | n | creates a sphere
+Torus.ByCenterPointRadii | uncertain | n | uncertain
+Geometry.Translate | n | moves geometry
+Geometry.Rotate | n | rotates geometry
+Geometry.Scale | n | scales geometry
+Geometry.Mirror | n | mirrors geometry across a plane
+Geometry.Transform | n | transforms geometry between coordinate systems
+Geometry.DoesIntersect | n | tests whether two geometries intersect
+Geometry.Intersect | n | finds the intersection of geometries
+Geometry.BoundingBox | n | gets the bounding box of geometry
+Geometry.ClosestPointTo | n | finds the closest point on geometry
+Geometry.DistanceTo | n | measures distance to geometry
+Geometry.Explode | n | breaks geometry into parts
+Geometry.ImportFromSAT | n | imports geometry from an ACIS file
+Geometry.ExportToSAT | n | exports geometry to an ACIS file
+Geometry.Split | n | splits geometry with another
+Geometry.IsAlmostEqualTo | n | tests approximate equality of geometry
+Geometry.Project | n | projects geometry onto other geometry
+Geometry.Union | uncertain | n | uncertain
+Geometry.Difference | uncertain | n | uncertain
+Geometry.SelectTrim | n | trims geometry by selecting the parts to keep
+Geometry.Trim | uncertain | n | uncertain
+Geometry.Contains | uncertain | n | uncertain
+Geometry.NumberOfResults | uncertain | n | uncertain
+Geometry.ImportFromSTL | uncertain | n | uncertain
+Geometry.ExportToSTL | uncertain | n | uncertain
+Geometry.Context | uncertain | n | uncertain
+Vector.ByCoordinates | n | creates a vector from components
+Vector.ByTwoPoints | n | creates a vector between two points
+Vector.XAxis | n | gives the x axis vector
+Vector.YAxis | n | gives the y axis vector
+Vector.ZAxis | n | gives the z axis vector
+Vector.Add | n | adds two vectors
+Vector.Subtract | n | subtracts a vector
+Vector.Scale | uncertain | n | uncertain
+Vector.Normalize | n | normalises a vector
+Vector.Length | n | gets the length of a vector
+Vector.Cross | n | gives the cross product
+Vector.Dot | n | gives the dot product
+Vector.AngleWithVector | n | gives the angle between two vectors
+Vector.Reverse | n | reverses a vector
+Vector.Rotate | uncertain | n | uncertain
+Vector.Project | uncertain | n | uncertain
+Vector.AngleAboutAxis | n | gives the signed angle about an axis
+Vector.IsAlmostEqualTo | uncertain | n | uncertain
+Plane.ByOriginNormal | n | creates a plane from origin and normal
+Plane.ByOriginXAxisYAxis | n | creates a plane from origin and two axes
+Plane.ByBestFitThroughPoints | n | creates a best fit plane through points
+Plane.ByLineAndPoint | n | creates a plane through a line and point
+Plane.ByOriginNormalXAxis | n | creates a plane with origin, normal and x axis
+Plane.XY | n | gives the world xy plane
+Plane.XZ | n | gives the world xz plane
+Plane.YZ | n | gives the world yz plane
+Plane.Offset | n | offsets a plane along its normal
+Plane.Normal | n | gets the normal of a plane
+Plane.Origin | n | gets the origin of a plane
+CoordinateSystem.ByOrigin | n | creates a coordinate system at an origin
+CoordinateSystem.ByPlane | n | creates a coordinate system from a plane
+CoordinateSystem.ByOriginVectors | n | creates a coordinate system from origin and vectors
+CoordinateSystem.Identity | n | gives the world coordinate system
+CoordinateSystem.Origin | uncertain | n | uncertain
+CoordinateSystem.XAxis | uncertain | n | uncertain
+BoundingBox.ByCorners | n | creates a bounding box from two corners
+BoundingBox.ByGeometry | n | creates a bounding box around geometry
+BoundingBox.MinPoint | n | gets the lowest corner of a bounding box
+BoundingBox.MaxPoint | n | gets the highest corner of a bounding box
+BoundingBox.ToCuboid | n | converts a bounding box to a cuboid
+UV.ByCoordinates | n | creates a uv parameter pair
+UV.U | n | gets the u value
+UV.V | n | gets the v value
+Mesh.ByPointsFaceIndices | n | creates a mesh from points and face indices
+Mesh.VertexPositions | n | gets the vertex positions of a mesh
+Mesh.FaceIndices | n | gets the face indices of a mesh
+Mesh.Triangles | n | gets the triangles of a mesh
+Mesh.Edges | n | gets the edges of a mesh
+Mesh.Area | uncertain | n | uncertain
+Mesh.Volume | uncertain | n | uncertain
+Mesh.Intersect | uncertain | n | uncertain
+Mesh.Cleanup | uncertain | n | uncertain
+Mesh.Boolean | uncertain | n | uncertain
+Mesh.ExportToSTL | uncertain | n | uncertain
+Mesh.ImportFile | uncertain | n | uncertain
+Mesh.ToSolid | uncertain | n | uncertain
+Mesh.FromSolid | uncertain | n | uncertain
+Mesh.VertexNormals | n | gets the vertex normals of a mesh
+Mesh.Offset | uncertain | n | uncertain
+Mesh.Smooth | uncertain | n | uncertain
+Mesh.Reduce | uncertain | n | uncertain
+Mesh.Repair | uncertain | n | uncertain
+Mesh.ToPoints | uncertain | n | uncertain
+Mesh Toolkit | f | package of mesh nodes for importing, editing and exporting meshes
+Topology.Faces | n | gets the faces of a topology
+Topology.Edges | n | gets the edges of a topology
+Topology.Vertices | n | gets the vertices of a topology
+Face.SurfaceGeometry | n | gets the surface of a face
+Face.Edges | n | gets the edges of a face
+Edge.CurveGeometry | n | gets the curve of an edge
+Vertex.PointGeometry | n | gets the point of a vertex
+Vertex.AdjacentEdges | uncertain | n | uncertain
+Vertex.AdjacentFaces | uncertain | n | uncertain
+Face.NormalAtPoint | uncertain | n | uncertain
+Face.Area | uncertain | n | uncertain
+Edge.StartVertex | n | gets the start vertex of an edge
+Edge.EndVertex | n | gets the end vertex of an edge
+Edge.AdjacentFaces | n | gets the faces next to an edge
+TSplineSurface.ByBoxLengths | n | creates a T-Spline box
+TSplineSurface.ByCylinderRadius | uncertain | n | uncertain
+TSplineSurface.BySphereRadius | uncertain | n | uncertain
+TSplineSurface.ByPlaneOriginNormal | uncertain | n | uncertain
+TSplineSurface.ByTorus | uncertain | n | uncertain
+TSplineSurface.ByQuadballCenterRadius | n | creates a T-Spline quadball
+TSplineSurface.ByRevolve | n | creates a T-Spline by revolving
+TSplineSurface.ByLoft | n | creates a T-Spline by lofting
+TSplineSurface.Thicken | uncertain | n | uncertain
+TSplineSurface.SubdivideFaces | uncertain | n | uncertain
+TSplineSurface.MoveVertices | uncertain | n | uncertain
+TSplineSurface.ExtrudeFaces | uncertain | n | uncertain
+TSplineSurface.DeleteEdges | uncertain | n | uncertain
+TSplineSurface.ToNurbsSurface | uncertain | n | uncertain
+TSplineSurface.Weld | uncertain | n | uncertain
+TSplineSurface.CreaseEdges | uncertain | n | uncertain
+TSplineSurface.Join | uncertain | n | uncertain
+SubDivisionMesh | uncertain | n | uncertain
+ModifierSet | uncertain | n | uncertain
+# Dynamo > Display @render-anim
+Color.ByARGB | n | creates a colour from alpha, red, green and blue
+Color.Alpha | n | gets the alpha of a colour
+Color.Red | n | gets the red of a colour
+Color.Green | n | gets the green of a colour
+Color.Blue | n | gets the blue of a colour
+Color.Brightness | n | gets the brightness of a colour
+Color.Saturation | n | gets the saturation of a colour
+Color.Hue | n | gets the hue of a colour
+Color.Components | n | gets the components of a colour
+Color.ByHSB | uncertain | n | uncertain
+ColorRange.ByColorsAndParameters | n | creates a colour range from colours and parameters
+ColorRange.GetColorAtParameter | n | gets a colour from a range at a parameter
+ColorRange.ByColorsAndParameters (Gradient) | uncertain | n | uncertain
+ColorRange2D.ByColorsAndParameters | n | creates a two-dimensional colour range
+Color Range | n | node that builds a gradient colour range with slider
+Display.ByGeometryColor | n | displays geometry in a given colour
+GeometryColor.ByGeometryColor | n | assigns a colour to geometry
+Display.BySurfaceColors | n | displays a surface with a colour grid
+Watch (Display) | uncertain | n | uncertain
+Display.Display | uncertain | n | uncertain
+# Dynamo > Revit > Selection and Elements @bim-arch
+Select Model Element | n | picks a single element from the Revit model
+Select Model Elements | n | picks several elements from the Revit model
+Select Face | n | picks a face in Revit
+Select Faces | n | picks several faces in Revit
+Select Edge | n | picks an edge in Revit
+Select Edges | n | picks several edges in Revit
+Select Point on Face | n | picks a point on a face in Revit
+Select UV on Face | n | picks a uv location on a face in Revit
+Select Divided Surface Family Instances | n | picks instances on a divided surface
+All Elements of Category | n | gets all elements of a category in the active document
+All Elements of Family Type | n | gets all instances of a family type
+All Elements at Level | n | gets all elements on a level
+All Elements of Type | uncertain | n | uncertain
+Categories | n | dropdown node that selects a Revit category
+Family Types | n | dropdown node that selects a family type
+Floor Types | n | dropdown node that selects a floor type
+Wall Types | n | dropdown node that selects a wall type
+Levels | n | dropdown node that selects a level
+Element.Delete | n | deletes an element from the model
+Element.Geometry | n | gets the geometry of an element
+Element.GetParameterValueByName | n | reads a parameter value by name
+Element.SetParameterByName | n | writes a parameter value by name
+Element.Parameters | n | lists the parameters of an element
+Element.GetParameterByName | uncertain | n | uncertain
+Element.IsAlive | uncertain | n | uncertain
+Element.Id | n | gets the element id
+Element.UniqueId | n | gets the unique id
+Element.Name | n | gets the element name
+Element.OverrideColorInView | n | overrides the colour of an element in a view
+Element.OverrideInView | uncertain | n | uncertain
+Element.SetLocation | uncertain | n | uncertain
+Element.FaceReferences | n | gets the face references of an element
+Element.Faces | n | gets the faces of an element
+Element.Solids | n | gets the solids of an element
+Element.Location | n | gets the location of an element
+Element.BoundingBox | n | gets the bounding box of an element
+Element.Curves | n | gets the curves of an element
+Element.InternalElement | n | gets the underlying Revit API element
+ElementSelector.ByElementId | n | gets an element from its id
+ElementSelector.ByUniqueId | n | gets an element from its unique id
+Element.ElementType | n | gets the type of an element
+Element.GetLocation | uncertain | n | uncertain
+Element.SetParameterByName (Multiple) | uncertain | n | uncertain
+Parameter.Name | n | gets the name of a parameter
+Parameter.StorageType | n | gets the storage type of a parameter
+Parameter.IsReadOnly | n | tests whether a parameter is read-only
+Parameter.HasValue | uncertain | n | uncertain
+Parameter.Value | uncertain | n | uncertain
+Parameter.UnitType | uncertain | n | uncertain
+Category.ByName | n | gets a category by name
+Category.Name | n | gets the name of a category
+Category.Id | n | gets the id of a category
+Family.Types | n | gets the types of a family
+Family.Instances | n | gets the instances of a family
+Family.Name | n | gets the name of a family
+Family.Category | n | gets the category of a family
+FamilyType.ByName | n | gets a family type by name
+FamilyType.Name | n | gets the name of a family type
+FamilyType.Family | n | gets the family of a family type
+FamilyInstance.ByPoint | n | places a family instance at a point
+FamilyInstance.ByCoordinates | n | places a family instance at coordinates
+FamilyInstance.ByFace | n | places a family instance on a face
+FamilyInstance.ByPointAndLevel | uncertain | n | uncertain
+FamilyInstance.ByHostAndPoint | uncertain | n | uncertain
+FamilyInstance.ByUvsOnFace | n | places a family instance at uv coordinates on a face
+FamilyInstance.ByCurve | uncertain | n | uncertain
+FamilyInstance.Location | n | gets the location of a family instance
+FamilyInstance.Host | n | gets the host of a family instance
+FamilyInstance.Symbol | n | gets the symbol of a family instance
+FamilyInstance.FamilyType | n | gets the type of a family instance
+FamilyInstance.Rotation | uncertain | n | uncertain
+FamilyInstance.FlipFacing | uncertain | n | uncertain
+Wall.ByCurveAndHeight | n | creates a wall from a curve and height
+Wall.ByCurveAndLevels | n | creates a wall from a curve between levels
+Wall.ByFace | n | creates a wall on a face
+Wall.Curve | uncertain | n | uncertain
+Wall.Height | uncertain | n | uncertain
+Wall.WallType | uncertain | n | uncertain
+Floor.ByOutlineTypeAndLevel | n | creates a floor from an outline, type and level
+Floor.Thickness | uncertain | n | uncertain
+Floor.FloorType | uncertain | n | uncertain
+Level.ByElevation | n | creates a level at an elevation
+Level.ByElevationAndName | n | creates a named level at an elevation
+Level.Elevation | n | gets the elevation of a level
+Level.Name | uncertain | n | uncertain
+Grid.ByLine | n | creates a grid from a line
+Grid.ByStartPointEndPoint | n | creates a grid between two points
+Grid.Curve | uncertain | n | uncertain
+ModelCurve.ByCurve | n | creates a model curve from a curve
+ModelCurve.ByPlane | n | creates a model curve on a plane
+ModelCurve.Curve | n | gets the curve of a model curve
+DetailCurve.ByCurve | n | creates a detail curve in a view
+DividedPath.ByCurveAndDivisions | n | divides a curve into a divided path
+DividedPath.ByCurveAndSegmentLength | uncertain | n | uncertain
+DividedPath.Points | uncertain | n | uncertain
+DividedSurface.ByFaceAndUVDivisions | n | divides a face by uv divisions
+DividedSurface.ByFaceAndPattern | uncertain | n | uncertain
+ReferencePoint.ByPoint | n | creates a reference point from a point
+ReferencePoint.ByParametersOnFace | n | creates a reference point on a face by uv
+ReferencePoint.ByParameterOnCurveReference | n | creates a reference point along a curve
+ReferencePoint.Point | n | gets the point of a reference point
+ReferenceCurve.ByCurve | uncertain | n | uncertain
+Form.ByLoftCrossSections | n | creates a form by lofting profiles
+Form.ByFaceOffset | n | creates a form by offsetting a face
+Form.ByCylinder | uncertain | n | uncertain
+Form.ByExtrusion | uncertain | n | uncertain
+AdaptiveComponent.ByPoints | n | places an adaptive component at points
+AdaptiveComponent.Locations | n | gets the adaptive points of a component
+AdaptiveComponent.SetLocations | uncertain | n | uncertain
+StructuralFraming.BeamByCurve | n | creates a beam along a curve
+StructuralFraming.BraceByCurve | n | creates a brace along a curve
+StructuralFraming.ColumnByCurve | n | creates a column along a curve
+StructuralFraming.ColumnByPointAndLevel | uncertain | n | uncertain
+StructuralFraming.ColumnByPoint | uncertain | n | uncertain
+CurtainGrid.UGridLines | uncertain | n | uncertain
+CurtainPanel | uncertain | n | uncertain
+Mullion | uncertain | n | uncertain
+Room | uncertain | n | uncertain
+Space | uncertain | n | uncertain
+Document.Current | n | gets the active Revit document
+Document.Path | uncertain | n | uncertain
+Document.Title | uncertain | n | uncertain
+Document.IsFamilyDocument | uncertain | n | uncertain
+Document.ActiveView | n | gets the active view of the document
+Document.Levels | uncertain | n | uncertain
+Document.ProjectInfo | uncertain | n | uncertain
+Application.Name | uncertain | n | uncertain
+DocumentManager.Instance.CurrentDBDocument | f | python access to the current Revit database document
+Sheet.ByNameNumberTitleBlockAndViews | n | creates a sheet with views
+FloorPlanView.ByLevel | n | creates a floor plan view for a level
+CeilingPlanView.ByLevel | n | creates a ceiling plan view for a level
+View3D.ByEyePointAndTarget | n | creates a 3D view from eye point and target
+SectionView.ByBoundingBox | n | creates a section view from a bounding box
+SectionView.ByLevel | uncertain | n | uncertain
+View.Duplicate | uncertain | n | uncertain
+View.Name | uncertain | n | uncertain
+View.Scale | uncertain | n | uncertain
+View.ExportAsImage | n | exports a view as an image file
+View.OverrideColorInView | uncertain | n | uncertain
+View.GetPrintableViews | uncertain | n | uncertain
+View.Level | uncertain | n | uncertain
+Schedule.Data | n | gets the data of a schedule
+Schedule.ByCategory | uncertain | n | uncertain
+Schedule.Export | uncertain | n | uncertain
+Revit.Application | uncertain | n | uncertain
+Revit.Elements | uncertain | n | uncertain
+Revit.Geometry | uncertain | n | uncertain
+Revit.References | uncertain | n | uncertain
+Revit.Selection | uncertain | n | uncertain
+Revit.Schedules | uncertain | n | uncertain
+Revit.Analysis | uncertain | n | uncertain
+Revit.Elements.Views | uncertain | n | uncertain
+Revit.Elements.InternalUtilities | uncertain | n | uncertain
+Analysis.ColorBySurface | uncertain | n | uncertain
+SpatialFieldManager | uncertain | n | uncertain
+# Dynamo environment and features @scripting-api-ai
+Dynamo Run Mode: Automatic | s | graph reruns on every change
+Dynamo Run Mode: Manual | s | graph runs only when Run is pressed
+Dynamo Run Mode: Periodic | s | graph reruns at timed intervals
+Run | c | executes the graph
+Custom Node | f | user-defined node built from a graph of nodes
+Create Custom Node | c | turns a set of nodes into a reusable node
+Custom Node Editor | e | workspace for editing a custom node
+Custom Node Properties | s | name, category and description of a custom node
+Input (Custom Node) | n | defines an input of a custom node
+Output (Custom Node) | n | defines an output of a custom node
+Function Node | uncertain | n | uncertain
+Group (Dynamo) | c | wraps selected nodes in a labelled group
+Note (Dynamo) | c | adds a text note to the canvas
+Pin Node | uncertain | c | uncertain
+Library | s | panel of node categories and search
+Library Search | c | finds nodes by name
+Node Autocomplete | f | suggests nodes that fit the selected port
+Node Rename | c | renames a node on the canvas
+Node Preview | c | toggles the preview of a node
+Node Help | c | opens help for a node
+Node Library: Add Package | uncertain | c | uncertain
+Package Manager | f | online catalogue where Dynamo packages are searched and installed
+Package Search | c | finds packages by keyword
+Publish Package | c | uploads a package to the package manager
+Install Package | c | installs a package from the manager
+Package Path | s | folder where packages are loaded from
+Dynamo Packages: Clockwork | f | popular package with Revit helper nodes
+Dynamo Packages: Rhythm | f | popular package with Revit helper nodes
+Dynamo Packages: Springs | f | popular package with utility nodes
+Dynamo Packages: archi-lab | f | popular package of Revit nodes
+Dynamo Packages: LunchBox | f | popular package of geometry and Revit nodes
+Dynamo Packages: Data-Shapes | f | package for building user interface windows in graphs
+Dynamo Packages: Bimorph | f | package of Revit nodes
+Dynamo Packages: Mesh Toolkit | f | package for mesh nodes
+Geometry Scaling | s | display scale of geometry in Dynamo
+Geometry Scaling: Small | s | scale for geometry smaller than ten units
+Geometry Scaling: Medium | s | scale for geometry in the hundreds of units
+Geometry Scaling: Large | s | scale for geometry in the thousands of units
+Geometry Scaling: Extra Large | s | scale for geometry in the tens of thousands
+Graph Properties | c | shows graph name, version and description
+Graph Dependencies | f | records packages, libraries and references that a graph needs
+Graph Status | uncertain | s | uncertain
+Graph Properties: Run Settings | uncertain | s | uncertain
+Dynamo Sandbox | f | standalone Dynamo without Revit
+DynamoCLI | f | command line runner for Dynamo graphs
+Dynamo Player | f | tool to run a graph with its inputs from a simple interface
+Dynamo Player: Inputs | uncertain | s | uncertain
+Dynamo Player: Folder | uncertain | s | uncertain
+Dynamo Player Script Path | uncertain | s | uncertain
+Dynamo Manual Mode | uncertain | s | uncertain
+Dynamo Console | f | log window for graph messages and errors
+Dynamo Log | f | log of the session
+Dynamo Preferences | c | opens settings for features, visual settings and packages
+Dynamo Preferences: General | s | tab for language, notifications and run options
+Dynamo Preferences: Features | s | tab for experimental features
+Dynamo Preferences: Visual Settings | s | tab for geometry scaling, render precision and rendering
+Dynamo Preferences: Package Manager | s | tab for package paths and trusted locations
+Dynamo Preferences: Python | uncertain | s | uncertain
+Dynamo Preferences: Trusted Locations | s | folders whose graphs open without warnings
+Dynamo Preferences: Node Autocomplete | uncertain | s | uncertain
+Python Engine: IronPython2 | s | python engine for legacy scripts
+Python Engine: CPython3 | s | python 3 engine for scripts
+Python Engine Selection | s | per-node choice of python engine
+Dynamo Language: DesignScript | f | domain-specific language of Dynamo
+DesignScript Code Block Function | f | function defined inside a code block
+DesignScript Type Annotation | uncertain | f | uncertain
+DesignScript Class | uncertain | f | uncertain
+DesignScript Replication | f | built-in feature that applies functions across lists
+DesignScript Range Expression | f | expression that builds number sequences
+DesignScript Dictionary Literal | uncertain | f | uncertain
+DesignScript List Indexing | f | square bracket access to list elements
+Dynamo Zero-Touch Import | f | automatic import of .NET libraries as nodes
+Zero-Touch Library | f | .NET library whose public static methods become nodes
+Import Library | c | imports a DLL or DS file as nodes
+Dynamo Extensions | f | extensions that add features to Dynamo
+View Extensions | f | extensions that add panels to Dynamo
+Dynamo Workspace | f | canvas where a graph is built
+Home Workspace | f | main canvas of Dynamo
+Dynamo Graph Properties | uncertain | f | uncertain
+Dynamo Packages Folder | uncertain | s | uncertain
+Dynamo Settings: Show Run Preview | s | shows which nodes will run
+Dynamo Settings: Show Edges | s | shows geometry edges
+Dynamo Settings: Isolate Selected Geometry | s | shows only selected geometry
+Dynamo Settings: Render Precision | s | tessellation detail in the preview
+Dynamo Settings: Show Code Block Line Numbers | s | numbering of lines in code blocks
+Dynamo Settings: Enable Time Span Field | s | adds a time span to run
+Dynamo Settings: Show Whitespace | uncertain | s | uncertain
+Dynamo Settings: Enable Notification Center | uncertain | s | uncertain
+Dynamo Settings: Backup Interval | s | frequency of graph backups
+Dynamo Settings: Backup Count | uncertain | s | uncertain
+Dynamo Settings: Default Python Engine | s | python engine for new python nodes
+Dynamo Settings: Show Preview Bubbles | s | shows preview of node outputs
+Dynamo Settings: Group Style | s | colour and font of group labels
+Dynamo Settings: Connector Type | s | curved or polyline connector display
+Dynamo Settings: Language | s | language of the interface
+Dynamo Settings: Auto-Save | s | automatic saving of graphs
+Dynamo Debug: Profiling | uncertain | f | uncertain
+Graph Profiling | f | shows execution time of each node
+Execution Timing | f | reports time of the run
+Node Performance | uncertain | f | uncertain
+Dynamo Library: Core | uncertain | f | uncertain
+Dynamo Library: Analyze | uncertain | f | uncertain
+Dynamo Library: Display | uncertain | f | uncertain
+Dynamo Library: Geometry | uncertain | f | uncertain
+Dynamo Library: Office | uncertain | f | uncertain
+Dynamo Library: Revit | uncertain | f | uncertain
+Dynamo Library: Operators | uncertain | f | uncertain
+Dynamo Library: Add-ons | uncertain | f | uncertain

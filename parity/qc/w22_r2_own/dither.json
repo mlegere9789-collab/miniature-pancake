@@ -1,0 +1,74 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+  "old": "    h ^= h >> 16;\n    h *= 0x7feb352dU;",
+  "new": "    h *= 0x7feb352dU;",
+  "why": "first xorshift 16 removed",
+  "status": "survived",
+  "how": "crash/exit",
+  "first": ""
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+  "old": "    h *= 0x7feb352dU;\n    h ^= h >> 15;",
+  "new": "    h ^= h >> 15;",
+  "why": "first multiply removed",
+  "status": "survived",
+  "how": "crash/exit",
+  "first": ""
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+  "old": "    h ^= h >> 15;\n    h *= 0x846ca68bU;",
+  "new": "    h *= 0x846ca68bU;",
+  "why": "xorshift 15 removed",
+  "status": "survived",
+  "how": "crash/exit",
+  "first": ""
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+  "old": "    h *= 0x846ca68bU;\n    h ^= h >> 16;",
+  "new": "    h *= 0x846ca68bU;",
+  "why": "last xorshift removed",
+  "status": "survived",
+  "how": "crash/exit",
+  "first": ""
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+  "old": "    h *= 0x846ca68bU;\n    h ^= h >> 16;",
+  "new": "    h *= 0x846ca68bU;\n    h ^= h >> 17;",
+  "why": "last xorshift 17",
+  "status": "survived",
+  "how": "crash/exit",
+  "first": ""
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+  "old": "(static_cast<uint32_t>(y) + 0x7F4A7C15U)",
+  "new": "(static_cast<uint32_t>(y) - 0x7F4A7C15U)",
+  "why": "y offset sign",
+  "status": "survived",
+  "how": "crash/exit",
+  "first": ""
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+  "old": "std::min(255.0, std::max(0.0, code))",
+  "new": "std::min(510.0, std::max(0.0, code))",
+  "why": "upper clamp 510",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: dither range: just below white only the codes 254 and 255 occur (255 is the limit), both do"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_grade.h",
+  "old": "std::min(255.0, std::max(0.0, code))",
+  "new": "std::min(255.0, std::max(-5.0, code))",
+  "why": "lower clamp -5",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: dither range: just above black only the codes 0 and 1 occur (0 is the limit), both do"
+ }
+]

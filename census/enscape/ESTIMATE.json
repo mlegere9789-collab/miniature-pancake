@@ -1,0 +1,36 @@
+{
+ "program": "enscape",
+ "method": "Lincoln-Petersen capture-recapture, Register (documentation-derived rows, domains PAIN/REQ/UX excluded) vs recall from memory",
+ "n1_register_distinct_names": 401,
+ "n2_recalled_confident": 237,
+ "n2_recalled_uncertain_excluded": 99,
+ "m_overlap_semantic": 220,
+ "m_overlap_strict_names_only": 40,
+ "m_distinct_register_rows_hit": 162,
+ "N_lincoln_petersen": 432.0,
+ "union_A_or_B": 418,
+ "unseen_point": 14.0,
+ "unseen_pct_of_N": 3.2,
+ "alt_collapsed_granularity": {
+  "n2c": 179,
+  "m": 162,
+  "N": 443.1,
+  "unseen": 25.1,
+  "unseen_pct_of_N": 5.7
+ },
+ "range": {
+  "unseen_pct_naive": "3-6",
+  "unseen_pct_judgement": "10-35",
+  "reason": "lists are strongly dependent: recall was written after the Register's generic feature names were read, and both lists come from similar memory; the Register names are generic (e.g. Quality presets) so the match is semantic, not by name. True unseen is likely above the naive figure."
+ },
+ "confident_gaps": 17,
+ "uncertain_gaps_not_in_register": 19,
+ "biggest_gap_areas": [
+  "settings and help windows",
+  "visual settings presets and reset",
+  "material editor entry points (editor, type, picker, search, offset, transparency amount)",
+  "navigation input options (mouse sensitivity, invert, home view)",
+  "licensing and account sign-in",
+  "host plug-in toolbar commands per host (only partly recalled)"
+ ]
+}

@@ -1,0 +1,65 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim4_calc.h",
+  "line": 417,
+  "old": "? -width / 2 :",
+  "new": "? width / 2 :",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim4_calc.h",
+  "line": 417,
+  "old": "Right ? width / 2",
+  "new": "Right ? -width / 2",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim4_calc.h",
+  "line": 418,
+  "old": "Top ? depth / 2",
+  "new": "Top ? -depth / 2",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim4_calc.h",
+  "line": 418,
+  "old": "Bottom ? -depth / 2",
+  "new": "Bottom ? depth / 2",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim4_calc.h",
+  "line": 419,
+  "old": "kPi / 180.0",
+  "new": "kPi / 90.0",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim4_calc.h",
+  "line": 421,
+  "old": "oy = -yj",
+  "new": "oy = yj",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim4_calc.h",
+  "line": 421,
+  "old": "oz = -zj",
+  "new": "oz = zj",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim4_calc.h",
+  "line": 422,
+  "old": "oy * c - oz * s",
+  "new": "oy * c + oz * s",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim4_calc.h",
+  "line": 423,
+  "old": "oy * s + oz * c",
+  "new": "oy * s - oz * c",
+  "result": "killed"
+ }
+]

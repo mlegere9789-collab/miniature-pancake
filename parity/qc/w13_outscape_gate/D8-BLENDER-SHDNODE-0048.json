@@ -1,0 +1,21 @@
+{
+ "row": "D8-BLENDER-SHDNODE-0048",
+ "groups": [
+  "g2b_math_nodes"
+ ],
+ "attributed_killed": 28,
+ "attributed_survived": 2,
+ "survivors": [
+  [
+   "render_math.h:197:- -> +",
+   "(a + b) / (2b) differs from (a - b) / (2b) by exactly one, and only the fractional part is used"
+  ],
+  [
+   "render_math.h:173:>= -> >",
+   "square root of 0 is 0 and the out-of-domain value is 0, so both branches agree at 0"
+  ]
+ ],
+ "group_json": [
+  "g2b_math_nodes"
+ ]
+}

@@ -1,0 +1,252 @@
+{
+ "batch_id": "p2-bimnext",
+ "branch": "w0-p2-bimnext",
+ "scope_note": "exhaustive over all 611 valid mutants (614 candidates, 3 do not compile) of the claimed ranges, seed 41 (earlier runs: seeds 13, 17, 29, 31 before the review fixes), gate at commit 0164bfcc: sq28_bimnext_calc.h 1-115 (all new code); bim3_calc.h 526-527,529 (CircleArea, VelocityRound, DynamicPressure), 537-555 (DarcyFriction, FrictionGradient), 669-683 (SizeWireByDrop), 776-780 (FormatFactor), 795-822 (ExpandSlots); bim4_calc.h 438-445 (InsulationVolumeElbow, InsulationVolumeReducer), 505-528 (ApplySlopeFromReference); src/sq15_bim_mep.cpp 9-54 (ShapeArea, WrapDuct); forma_carbon.h 35-52 (FactorDb::Find), 74-98 (EmbodiedCarbon)",
+ "legacy": false,
+ "rows": [
+  {
+   "id": "D8-REVIT-SPLIT-0065",
+   "tests": [
+    "extra::Sq29BimNextAsdCombinations"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "all seven cases give sixteen combinations named and ordered as the nine lines of the standard"
+    },
+    {
+     "id": "c2",
+     "text": "the combinations present are exactly those whose every case is available, in order, for every subset in the table"
+    },
+    {
+     "id": "c3",
+     "text": "every term carries its case and the factor of the standard, and or-groups expand into one combination per alternative"
+    },
+    {
+     "id": "c4",
+     "text": "without a dead load case nothing is generated"
+    },
+    {
+     "id": "c5",
+     "text": "a combination whose name was already generated is not repeated, a different factor is a different combination"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimnext_gate/bimnext_group_1.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4601"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SPLIT-0071",
+   "tests": [
+    "extra::Sq29BimNextCircuitWireFromRating"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the load current is S/V on one phase and S/(sqrt(3) V) on three phases"
+    },
+    {
+     "id": "c2",
+     "text": "with no limit given the first size within 3 percent is chosen, with its drop in volts and percent"
+    },
+    {
+     "id": "c3",
+     "text": "a given limit replaces the default, a drop exactly at the limit passes, a drop within the 1e-12 percent rounding slack above the limit still passes, a limit lower by more than the slack takes the next size"
+    },
+    {
+     "id": "c4",
+     "text": "a rating or voltage that is not positive, a negative run length or a phase count other than 1 or 3 gives no choice"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimnext_gate/bimnext_group_1.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4602"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SPLIT-0072",
+   "tests": [
+    "extra::Sq29BimNextDuctWrapAndFittings"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "rectangular duct insulation and lining: sizes, areas, volume, mass, flat resistance"
+    },
+    {
+     "id": "c2",
+     "text": "round duct insulation and lining including the cylindrical resistance per metre"
+    },
+    {
+     "id": "c3",
+     "text": "flat oval duct insulation and lining (stadium areas, either orientation of the given sizes)"
+    },
+    {
+     "id": "c4",
+     "text": "refusals: lining at least half the short side (the width of a tall duct as well as the height of a wide one), non-positive size, thickness or conductivity, negative density or length"
+    },
+    {
+     "id": "c5",
+     "text": "elbow insulation volume and its refusals (bend overlapping itself, non-positive angle, thickness or diameter)"
+    },
+    {
+     "id": "c6",
+     "text": "reducer insulation volume and its refusals"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimnext_gate/bimnext_group_1.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4603"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SPLIT-0068",
+   "tests": [
+    "extra::Sq29BimNextPipeSizeDarcy"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "velocity and Darcy-Weisbach gradient in Pa per metre, laminar and Colebrook-White"
+    },
+    {
+     "id": "c2",
+     "text": "the smallest listed diameter meeting the active criteria is chosen: velocity only, friction only, and, or, either list order, limits just above and below a size, no criterion"
+    },
+    {
+     "id": "c3",
+     "text": "sanitary piping and a flow that is not positive give -1"
+    },
+    {
+     "id": "c4",
+     "text": "an empty list, a list without a qualifying size, and non-positive diameters give -1 or are skipped"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimnext_gate/bimnext_group_1.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4604"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SPLIT-0069",
+   "tests": [
+    "extra::Sq29BimNextPipeSlopeSelectedSegments"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "nodes joined to the reference through selected segments follow z_ref + slope x plan path length"
+    },
+    {
+     "id": "c2",
+     "text": "nodes not joined through selected segments keep their elevation exactly"
+    },
+    {
+     "id": "c3",
+     "text": "a reference outside the network leaves every elevation unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the reference keeps its own elevation"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimnext_gate/bimnext_group_1.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4605"
+   ]
+  },
+  {
+   "id": "D8-REVIT-SPLIT-0061",
+   "tests": [
+    "extra::Sq29BimNextMemberLineLoadAxes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the resultant is intensity x member length, or x its horizontal projection"
+    },
+    {
+     "id": "c2",
+     "text": "a downward load splits into -F sin(a) along the member and -F cos(a) along its left normal"
+    },
+    {
+     "id": "c3",
+     "text": "a load along the member normal has no axial part and all of it on the normal"
+    },
+    {
+     "id": "c4",
+     "text": "a negative intensity or length or an angle outside 0 to 90 degrees gives a zero result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimnext_gate/bimnext_group_1.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-4606"
+   ]
+  },
+  {
+   "id": "D8-FORMA-SPLIT-0017",
+   "tests": [
+    "extra::Sq29BimNextCarbonPerStage"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each stage holds the sum of quantity x that stage's factor over the items, credits included"
+    },
+    {
+     "id": "c2",
+     "text": "a list of stages limits the breakdown to those stages, a stage no factor carries gives nothing"
+    },
+    {
+     "id": "c3",
+     "text": "the total is the sum of the stages kept"
+    },
+    {
+     "id": "c4",
+     "text": "a material without a factor adds nothing and is reported once, however many items use it, in sorted order"
+    },
+    {
+     "id": "c5",
+     "text": "the factor lookup order is user entry of the region, user entry for all regions, built-in of the region, built-in for all regions, whatever order the entries were added in"
+    },
+    {
+     "id": "c6",
+     "text": "the groupings by material, system and element hold the same kept-stage sums"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimnext_gate/bimnext_group_1.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-FORMA-SPLITB-4601"
+   ]
+  }
+ ]
+}

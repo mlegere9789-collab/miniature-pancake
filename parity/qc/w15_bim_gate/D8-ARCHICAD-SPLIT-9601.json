@@ -1,0 +1,438 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq21ElbowArcLengthRefusesTurnsOutsideZeroTo180"
+ ],
+ "control": null,
+ "lines": [
+  "sq13_bim.cpp:830-834"
+ ],
+ "files": [
+  "dino8-kernel/src/sq13_bim.cpp"
+ ],
+ "commit": "e0caefc5c03d361bca1d4a112c67a90114fb837c",
+ "seed": "1",
+ "executed_line_count": 3,
+ "candidate_mutants": 18,
+ "baseline": {
+  "extra::Sq21ElbowArcLengthRefusesTurnsOutsideZeroTo180": {
+   "seconds": 0.01,
+   "checks_ok": 9,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq21ElbowArcLengthRefusesTurnsOutsideZeroTo180"
+   ]
+  }
+ },
+ "mutants_tried": 12,
+ "killed": 12,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 831,
+   "function": "dino8::kernel::sq13bim::ElbowArcLength(double, double, double)",
+   "original": "  if (!(turnDeg > 0 && turnDeg < 180.0)) return -1.0;",
+   "mutated": "  if (!(turnDeg > 1 && turnDeg < 180.0)) return -1.0;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0.001 degrees is given and positive",
+   "killed_by": "extra::Sq21ElbowArcLengthRefusesTurnsOutsideZeroTo180"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 831,
+   "function": "dino8::kernel::sq13bim::ElbowArcLength(double, double, double)",
+   "original": "  if (!(turnDeg > 0 && turnDeg < 180.0)) return -1.0;",
+   "mutated": "  if (!(turnDeg < 0 && turnDeg < 180.0)) return -1.0;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: arc of 90 and 45 degree turns: R x angle",
+   "killed_by": "extra::Sq21ElbowArcLengthRefusesTurnsOutsideZeroTo180"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 831,
+   "function": "dino8::kernel::sq13bim::ElbowArcLength(double, double, double)",
+   "original": "  if (!(turnDeg > 0 && turnDeg < 180.0)) return -1.0;",
+   "mutated": "  if (!(turnDeg > 0 && turnDeg < 180.0)) return -2.0;",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: turns of 0, negative, 180 or more, NaN and infinity all give -1",
+   "killed_by": "extra::Sq21ElbowArcLengthRefusesTurnsOutsideZeroTo180"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 831,
+   "function": "dino8::kernel::sq13bim::ElbowArcLength(double, double, double)",
+   "original": "  if (!(turnDeg > 0 && turnDeg < 180.0)) return -1.0;",
+   "mutated": "  if ((turnDeg > 0 && turnDeg < 180.0)) return -1.0;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: arc of 90 and 45 degree turns: R x angle",
+   "killed_by": "extra::Sq21ElbowArcLengthRefusesTurnsOutsideZeroTo180"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 831,
+   "function": "dino8::kernel::sq13bim::ElbowArcLength(double, double, double)",
+   "original": "  if (!(turnDeg > 0 && turnDeg < 180.0)) return -1.0;",
+   "mutated": "  if (!(turnDeg > 0 || turnDeg < 180.0)) return -1.0;",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: turns of 0, negative, 180 or more, NaN and infinity all give -1",
+   "killed_by": "extra::Sq21ElbowArcLengthRefusesTurnsOutsideZeroTo180"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 831,
+   "function": "dino8::kernel::sq13bim::ElbowArcLength(double, double, double)",
+   "original": "  if (!(turnDeg > 0 && turnDeg < 180.0)) return -1.0;",
+   "mutated": "  if (!(turnDeg > 0 && turnDeg < 180.0)) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: turns of 0, negative, 180 or more, NaN and infinity all give -1",
+   "killed_by": "extra::Sq21ElbowArcLengthRefusesTurnsOutsideZeroTo180"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 832,
+   "function": "dino8::kernel::sq13bim::ElbowArcLength(double, double, double)",
+   "original": "  return ElbowCentreRadius(diameter, bendFactor) * turnDeg * kPi / 180.0;",
+   "mutated": "  return ElbowCentreRadius(diameter, bendFactor) * turnDeg * kPi * 180.0;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: arc of 90 and 45 degree turns: R x angle",
+   "killed_by": "extra::Sq21ElbowArcLengthRefusesTurnsOutsideZeroTo180"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 832,
+   "function": "dino8::kernel::sq13bim::ElbowArcLength(double, double, double)",
+   "original": "  return ElbowCentreRadius(diameter, bendFactor) * turnDeg * kPi / 180.0;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: arc of 90 and 45 degree turns: R x angle",
+   "killed_by": "extra::Sq21ElbowArcLengthRefusesTurnsOutsideZeroTo180"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 832,
+   "function": "dino8::kernel::sq13bim::ElbowArcLength(double, double, double)",
+   "original": "  return ElbowCentreRadius(diameter, bendFactor) * turnDeg * kPi / 180.0;",
+   "mutated": "  return ElbowCentreRadius(diameter, bendFactor) * turnDeg * kPi / -180.0;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 180.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: arc of 90 and 45 degree turns: R x angle",
+   "killed_by": "extra::Sq21ElbowArcLengthRefusesTurnsOutsideZeroTo180"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 832,
+   "function": "dino8::kernel::sq13bim::ElbowArcLength(double, double, double)",
+   "original": "  return ElbowCentreRadius(diameter, bendFactor) * turnDeg * kPi / 180.0;",
+   "mutated": "  return ElbowCentreRadius(diameter, bendFactor) * turnDeg * kPi / 360.0;",
+   "operator": "literal-float",
+   "desc": "180.0 -> 360.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: arc of 90 and 45 degree turns: R x angle",
+   "killed_by": "extra::Sq21ElbowArcLengthRefusesTurnsOutsideZeroTo180"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 832,
+   "function": "dino8::kernel::sq13bim::ElbowArcLength(double, double, double)",
+   "original": "  return ElbowCentreRadius(diameter, bendFactor) * turnDeg * kPi / 180.0;",
+   "mutated": "  return ElbowCentreRadius(diameter, bendFactor) * turnDeg / kPi / 180.0;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: arc of 90 and 45 degree turns: R x angle",
+   "killed_by": "extra::Sq21ElbowArcLengthRefusesTurnsOutsideZeroTo180"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 832,
+   "function": "dino8::kernel::sq13bim::ElbowArcLength(double, double, double)",
+   "original": "  return ElbowCentreRadius(diameter, bendFactor) * turnDeg * kPi / 180.0;",
+   "mutated": "  return ElbowCentreRadius(diameter, bendFactor) / turnDeg * kPi / 180.0;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: arc of 90 and 45 degree turns: R x angle",
+   "killed_by": "extra::Sq21ElbowArcLengthRefusesTurnsOutsideZeroTo180"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::ElbowArcLength(double, double, double)": {
+   "killed": 12,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 89.6,
+  "per_mutant_wall": 7.5,
+  "per_mutant_worker_mean": 7.5,
+  "build_mean": 7.4,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 831,
+   "function": "dino8::kernel::sq13bim::ElbowArcLength(double, double, double)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  if (!(turnDeg > 0 && turnDeg < 180.0)) return -1.0;",
+   "mutated": "  if (!(turnDeg > 1 && turnDeg < 180.0)) return -1.0;",
+   "build_seconds": 2.55,
+   "killed_by": "extra::Sq21ElbowArcLengthRefusesTurnsOutsideZeroTo180",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: 0.001 degrees is given and positive",
+   "test_seconds": 0.01,
+   "seconds": 2.61
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 831,
+   "function": "dino8::kernel::sq13bim::ElbowArcLength(double, double, double)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "  if (!(turnDeg > 0 && turnDeg < 180.0)) return -1.0;",
+   "mutated": "  if (!(turnDeg < 0 && turnDeg < 180.0)) return -1.0;",
+   "build_seconds": 2.97,
+   "killed_by": "extra::Sq21ElbowArcLengthRefusesTurnsOutsideZeroTo180",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: arc of 90 and 45 degree turns: R x angle",
+   "test_seconds": 0.01,
+   "seconds": 3.02
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 831,
+   "function": "dino8::kernel::sq13bim::ElbowArcLength(double, double, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "original": "  if (!(turnDeg > 0 && turnDeg < 180.0)) return -1.0;",
+   "mutated": "  if (!(turnDeg > 0 && turnDeg < 180.0)) return -2.0;",
+   "build_seconds": 8.7,
+   "killed_by": "extra::Sq21ElbowArcLengthRefusesTurnsOutsideZeroTo180",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: turns of 0, negative, 180 or more, NaN and infinity all give -1",
+   "test_seconds": 0.01,
+   "seconds": 8.74
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 831,
+   "function": "dino8::kernel::sq13bim::ElbowArcLength(double, double, double)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!(turnDeg > 0 && turnDeg < 180.0)) return -1.0;",
+   "mutated": "  if ((turnDeg > 0 && turnDeg < 180.0)) return -1.0;",
+   "build_seconds": 8.76,
+   "killed_by": "extra::Sq21ElbowArcLengthRefusesTurnsOutsideZeroTo180",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: arc of 90 and 45 degree turns: R x angle",
+   "test_seconds": 0.01,
+   "seconds": 8.8
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 831,
+   "function": "dino8::kernel::sq13bim::ElbowArcLength(double, double, double)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  if (!(turnDeg > 0 && turnDeg < 180.0)) return -1.0;",
+   "mutated": "  if (!(turnDeg > 0 || turnDeg < 180.0)) return -1.0;",
+   "build_seconds": 9.71,
+   "killed_by": "extra::Sq21ElbowArcLengthRefusesTurnsOutsideZeroTo180",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: turns of 0, negative, 180 or more, NaN and infinity all give -1",
+   "test_seconds": 0.01,
+   "seconds": 9.76
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 831,
+   "function": "dino8::kernel::sq13bim::ElbowArcLength(double, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (!(turnDeg > 0 && turnDeg < 180.0)) return -1.0;",
+   "mutated": "  if (!(turnDeg > 0 && turnDeg < 180.0)) return {};",
+   "build_seconds": 9.32,
+   "killed_by": "extra::Sq21ElbowArcLengthRefusesTurnsOutsideZeroTo180",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: turns of 0, negative, 180 or more, NaN and infinity all give -1",
+   "test_seconds": 0.01,
+   "seconds": 9.38
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 832,
+   "function": "dino8::kernel::sq13bim::ElbowArcLength(double, double, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  return ElbowCentreRadius(diameter, bendFactor) * turnDeg * kPi / 180.0;",
+   "mutated": "  return ElbowCentreRadius(diameter, bendFactor) * turnDeg * kPi * 180.0;",
+   "build_seconds": 3.41,
+   "killed_by": "extra::Sq21ElbowArcLengthRefusesTurnsOutsideZeroTo180",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: arc of 90 and 45 degree turns: R x angle",
+   "test_seconds": 0.02,
+   "seconds": 3.46
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 832,
+   "function": "dino8::kernel::sq13bim::ElbowArcLength(double, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return ElbowCentreRadius(diameter, bendFactor) * turnDeg * kPi / 180.0;",
+   "mutated": "  return {};",
+   "build_seconds": 3.88,
+   "killed_by": "extra::Sq21ElbowArcLengthRefusesTurnsOutsideZeroTo180",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: arc of 90 and 45 degree turns: R x angle",
+   "test_seconds": 0.02,
+   "seconds": 3.93
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 832,
+   "function": "dino8::kernel::sq13bim::ElbowArcLength(double, double, double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 180.0",
+   "original": "  return ElbowCentreRadius(diameter, bendFactor) * turnDeg * kPi / 180.0;",
+   "mutated": "  return ElbowCentreRadius(diameter, bendFactor) * turnDeg * kPi / -180.0;",
+   "build_seconds": 10.4,
+   "killed_by": "extra::Sq21ElbowArcLengthRefusesTurnsOutsideZeroTo180",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: arc of 90 and 45 degree turns: R x angle",
+   "test_seconds": 0.02,
+   "seconds": 10.46
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 832,
+   "function": "dino8::kernel::sq13bim::ElbowArcLength(double, double, double)",
+   "operator": "literal-float",
+   "desc": "180.0 -> 360.0",
+   "original": "  return ElbowCentreRadius(diameter, bendFactor) * turnDeg * kPi / 180.0;",
+   "mutated": "  return ElbowCentreRadius(diameter, bendFactor) * turnDeg * kPi / 360.0;",
+   "build_seconds": 9.41,
+   "killed_by": "extra::Sq21ElbowArcLengthRefusesTurnsOutsideZeroTo180",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: arc of 90 and 45 degree turns: R x angle",
+   "test_seconds": 0.01,
+   "seconds": 9.44
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 832,
+   "function": "dino8::kernel::sq13bim::ElbowArcLength(double, double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return ElbowCentreRadius(diameter, bendFactor) * turnDeg * kPi / 180.0;",
+   "mutated": "  return ElbowCentreRadius(diameter, bendFactor) * turnDeg / kPi / 180.0;",
+   "build_seconds": 9.73,
+   "killed_by": "extra::Sq21ElbowArcLengthRefusesTurnsOutsideZeroTo180",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: arc of 90 and 45 degree turns: R x angle",
+   "test_seconds": 0.03,
+   "seconds": 9.79
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 832,
+   "function": "dino8::kernel::sq13bim::ElbowArcLength(double, double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return ElbowCentreRadius(diameter, bendFactor) * turnDeg * kPi / 180.0;",
+   "mutated": "  return ElbowCentreRadius(diameter, bendFactor) / turnDeg * kPi / 180.0;",
+   "build_seconds": 10.18,
+   "killed_by": "extra::Sq21ElbowArcLengthRefusesTurnsOutsideZeroTo180",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: arc of 90 and 45 degree turns: R x angle",
+   "test_seconds": 0.01,
+   "seconds": 10.22
+  }
+ ]
+}

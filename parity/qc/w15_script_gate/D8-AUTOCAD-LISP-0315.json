@@ -1,0 +1,44 @@
+{
+ "tool": "mutgate 1.1",
+ "row": "D8-AUTOCAD-LISP-0315",
+ "tests": [
+  "extra::Sq23ScriptLisp0315VlConsp"
+ ],
+ "group_run": "grp_list.json (tests extra::Sq23ScriptLisp0099AcadStrlsort,extra::Sq23ScriptLisp0315VlConsp,extra::Sq23ScriptLisp0336VlListLength,extra::Sq23ScriptLisp0340VlMemberIfNot,extra::Sq23ScriptLisp0355VlSortI, lines ['Lisp.cpp:3647-3669,3671-3694'])",
+ "control": "extra::Sq16ScriptLisp0305Ver",
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "9639bf86f008d1600d660f9be776f0d9877ae3f4",
+ "seed": "1",
+ "row_line_ranges": [
+  [
+   3657,
+   3657
+  ]
+ ],
+ "mutants_tried": 1,
+ "killed": 1,
+ "survived": 0,
+ "compile_failed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3657,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#200}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "    t[\"vl-consp\"] = [](Interp&, List& a) { NeedArgs(\"vl-consp\", a, 1, 1); return Bool(IsList(a[0])); };",
+   "mutated": "    t[\"vl-consp\"] = [](Interp&, List& a) { NeedArgs(\"vl-consp\", a, -1, 1); return Bool(IsList(a[0])); };",
+   "build_seconds": 83.37,
+   "killed_by": "extra::Sq23ScriptLisp0315VlConsp",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0315 vl-consp: (vl-consp nil) -> nil   [got error: too few arguments to vl-consp]",
+   "test_seconds": 0.04,
+   "seconds": 83.47
+  }
+ ]
+}

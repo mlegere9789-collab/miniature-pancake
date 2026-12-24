@@ -1,0 +1,158 @@
+[
+ {
+  "id": "D8-ENSCAPE-GLASS-0006#1",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "tests": [
+   "extra::Sq8OutscapeGlassSlabLateralShift",
+   "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (thickness < 0.0 || !(ior > 0.0)) return std::numeric_limits<double>::quiet_NaN();",
+  "new": "if (thickness <= 0.0 || !(ior > 0.0)) return std::numeric_limits<double>::quiet_NaN();",
+  "why": "zero thickness NaN"
+ },
+ {
+  "id": "D8-ENSCAPE-GLASS-0006#2",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "tests": [
+   "extra::Sq8OutscapeGlassSlabLateralShift",
+   "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (thickness < 0.0 || !(ior > 0.0)) return std::numeric_limits<double>::quiet_NaN();",
+  "new": "if (!(ior > 0.0)) return std::numeric_limits<double>::quiet_NaN();",
+  "why": "negative thickness accepted"
+ },
+ {
+  "id": "D8-ENSCAPE-GLASS-0006#3",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "tests": [
+   "extra::Sq8OutscapeGlassSlabLateralShift",
+   "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (!solid) return 0.0;",
+  "new": "if (solid) return 0.0;",
+  "why": "solid flag inverted"
+ },
+ {
+  "id": "D8-ENSCAPE-GLASS-0006#4",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "tests": [
+   "extra::Sq8OutscapeGlassSlabLateralShift",
+   "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "std::sin(incidenceAngle) / ior;",
+  "new": "std::sin(incidenceAngle) * ior;",
+  "why": "Snell inverted"
+ },
+ {
+  "id": "D8-ENSCAPE-GLASS-0006#5",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "tests": [
+   "extra::Sq8OutscapeGlassSlabLateralShift",
+   "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "return thickness * std::sin(incidenceAngle - r) / std::cos(r);",
+  "new": "return thickness * std::sin(incidenceAngle - r);",
+  "why": "no 1/cos r"
+ },
+ {
+  "id": "D8-ENSCAPE-GLASS-0006#6",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "tests": [
+   "extra::Sq8OutscapeGlassSlabLateralShift",
+   "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "return thickness * std::sin(incidenceAngle - r) / std::cos(r);",
+  "new": "return thickness * std::sin(incidenceAngle - r) / std::cos(incidenceAngle);",
+  "why": "cos i for cos r"
+ },
+ {
+  "id": "D8-ENSCAPE-GLASS-0006#7",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "tests": [
+   "extra::Sq8OutscapeGlassSlabLateralShift",
+   "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "return thickness * std::sin(incidenceAngle - r) / std::cos(r);",
+  "new": "return thickness * std::tan(incidenceAngle - r);",
+  "why": "tan instead of sin / cos r"
+ },
+ {
+  "id": "D8-ENSCAPE-GLASS-0006#8",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "tests": [
+   "extra::Sq8OutscapeGlassSlabLateralShift",
+   "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "return thickness * std::sin(incidenceAngle - r) / std::cos(r);",
+  "new": "return thickness * std::sin(incidenceAngle + r) / std::cos(r);",
+  "why": "i + r"
+ },
+ {
+  "id": "D8-ENSCAPE-GLASS-0006#9",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "tests": [
+   "extra::Sq8OutscapeGlassSlabLateralShift",
+   "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "const double r = std::asin(sinR);",
+  "new": "const double r = std::atan(sinR);",
+  "why": "refraction angle by atan"
+ },
+ {
+  "id": "D8-ENSCAPE-GLASS-0006#10",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "tests": [
+   "extra::Sq8OutscapeGlassSlabLateralShift",
+   "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (std::fabs(sinR) > 1.0) return std::numeric_limits<double>::quiet_NaN();",
+  "new": "",
+  "why": "no critical-angle guard (asin gives NaN anyway: expected equivalent)"
+ },
+ {
+  "id": "D8-ENSCAPE-GLASS-0006#11",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "tests": [
+   "extra::Sq8OutscapeGlassSlabLateralShift",
+   "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "const double sinR = std::sin(incidenceAngle) / ior;",
+  "new": "const double sinR = std::sin(incidenceAngle) / ior / 2.0;",
+  "why": "refraction halved"
+ },
+ {
+  "id": "D8-ENSCAPE-GLASS-0006#12",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "tests": [
+   "extra::Sq8OutscapeGlassSlabLateralShift",
+   "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (std::fabs(sinR) > 1.0) return",
+  "new": "if (std::fabs(sinR) >= 1.0) return",
+  "why": "critical-angle guard includes sinR = 1 (grazing, n = 1)"
+ },
+ {
+  "id": "D8-ENSCAPE-GLASS-0006#13",
+  "row": "D8-ENSCAPE-GLASS-0006",
+  "tests": [
+   "extra::Sq8OutscapeGlassSlabLateralShift",
+   "extra::Sq18R1GrazingIncidenceShiftsByTheWholeThickness"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (!solid) return 0.0;",
+  "new": "if (!solid) return 1.0;",
+  "why": "thin sheet displaced"
+ }
+]

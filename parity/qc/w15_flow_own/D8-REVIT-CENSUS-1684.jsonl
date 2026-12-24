@@ -1,0 +1,7 @@
+{"row": "D8-REVIT-CENSUS-1684", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "Y axis sign", "result": "killed", "killed_by": "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane"}
+{"row": "D8-REVIT-CENSUS-1684", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "X axis not made perpendicular", "result": "killed", "killed_by": "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane"}
+{"row": "D8-REVIT-CENSUS-1684", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "parallel limit lowered", "result": "killed", "killed_by": "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane"}
+{"row": "D8-REVIT-CENSUS-1684", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "parallel limit raised", "result": "killed", "killed_by": "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane"}
+{"row": "D8-REVIT-CENSUS-1684", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "normal limit raised", "result": "killed", "killed_by": "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane"}
+{"row": "D8-REVIT-CENSUS-1684", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "default normal", "result": "killed", "killed_by": "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane"}
+{"row": "D8-REVIT-CENSUS-1684", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "normal not unitized", "result": "killed", "killed_by": "extra::Sq21FlowPlaneOriginNormalXMakesTheRightHandedPlane"}

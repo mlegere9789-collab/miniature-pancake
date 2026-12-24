@@ -1,0 +1,7 @@
+{"row": "D8-BLENDER-CENSUS-0429", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "overlapping occurrences", "result": "killed", "killed_by": "extra::Sq21FlowReplaceStringReplacesNonOverlappingOccurrences"}
+{"row": "D8-BLENDER-CENSUS-0429", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "empty find prepends", "result": "killed", "killed_by": "extra::Sq21FlowReplaceStringReplacesNonOverlappingOccurrences"}
+{"row": "D8-BLENDER-CENSUS-0429", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "tail lost", "result": "killed", "killed_by": "extra::Sq21FlowReplaceStringReplacesNonOverlappingOccurrences"}
+{"row": "D8-BLENDER-CENSUS-0429", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "number as replacement accepted", "result": "killed", "killed_by": "extra::Sq21FlowReplaceStringReplacesNonOverlappingOccurrences"}
+{"row": "D8-BLENDER-CENSUS-0429", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "find written back", "result": "killed", "killed_by": "extra::Sq21FlowReplaceStringReplacesNonOverlappingOccurrences"}
+{"row": "D8-BLENDER-CENSUS-0429", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "text before the match restarts", "result": "killed", "killed_by": "extra::Sq21FlowReplaceStringReplacesNonOverlappingOccurrences"}
+{"row": "D8-BLENDER-CENSUS-0429", "file": "dino8-app/src/flow/FlowNodesSq21Flow.cpp", "note": "number as string accepted", "result": "killed", "killed_by": "extra::Sq21FlowReplaceStringReplacesNonOverlappingOccurrences"}

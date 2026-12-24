@@ -1,0 +1,339 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq19ScriptLisp0434LdataTest"
+ ],
+ "control": "extra::Sq16ScriptLisp0305Ver",
+ "lines": [
+  "Lisp.cpp:1984-1993,3697-3697"
+ ],
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "297f6af505ae9593001e7f608a7fd957e2495d90",
+ "seed": "1",
+ "executed_line_count": 9,
+ "candidate_mutants": 14,
+ "baseline": {
+  "extra::Sq19ScriptLisp0434LdataTest": {
+   "seconds": 0.01,
+   "checks_ok": 23,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq19ScriptLisp0434LdataTest"
+   ]
+  }
+ },
+ "mutants_tried": 9,
+ "killed": 9,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1986,
+   "function": "dino8::lisp::Builtins::LdataStorable(dino8::lisp::Value const&)",
+   "original": "      case Value::T::Nil: case Value::T::True: case Value::T::Int: case Value::T::Real: case Value::T::Str: case Value::T::Sym: return true;",
+   "mutated": "      case Value::T::Nil: case Value::T::True: case Value::T::Int: case Value::T::Real: case Value::T::Str: case Value::T::Sym: return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0434 vlax-ldata-test: (vlax-ldata-test \"text\") -> T   [got nil (type 0)]",
+   "killed_by": "extra::Sq19ScriptLisp0434LdataTest"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1988,
+   "function": "dino8::lisp::Builtins::LdataStorable(dino8::lisp::Value const&)",
+   "original": "        if (v.pickset) return false;",
+   "mutated": "        if (v.pickset) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0434 vlax-ldata-test: (vlax-ldata-test (ssadd)) -> nil   [got T (type 1)]",
+   "killed_by": "extra::Sq19ScriptLisp0434LdataTest"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1988,
+   "function": "dino8::lisp::Builtins::LdataStorable(dino8::lisp::Value const&)",
+   "original": "        if (v.pickset) return false;",
+   "mutated": "        if (!(v.pickset)) return false;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0434 vlax-ldata-test: (vlax-ldata-test '(1 2 \"a\")) -> T   [got nil (type 0)]",
+   "killed_by": "extra::Sq19ScriptLisp0434LdataTest"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1989,
+   "function": "dino8::lisp::Builtins::LdataStorable(dino8::lisp::Value const&)",
+   "original": "        for (const Value& e : *v.l) if (!LdataStorable(e)) return false;",
+   "mutated": "        for (const Value& e : *v.l) if (!LdataStorable(e)) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0434 vlax-ldata-test: (vlax-ldata-test (list 1 car)) -> nil   [got T (type 1)]",
+   "killed_by": "extra::Sq19ScriptLisp0434LdataTest"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1989,
+   "function": "dino8::lisp::Builtins::LdataStorable(dino8::lisp::Value const&)",
+   "original": "        for (const Value& e : *v.l) if (!LdataStorable(e)) return false;",
+   "mutated": "        for (const Value& e : *v.l) if (LdataStorable(e)) return false;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0434 vlax-ldata-test: (vlax-ldata-test '(1 2 \"a\")) -> T   [got nil (type 0)]",
+   "killed_by": "extra::Sq19ScriptLisp0434LdataTest"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1990,
+   "function": "dino8::lisp::Builtins::LdataStorable(dino8::lisp::Value const&)",
+   "original": "        return true;",
+   "mutated": "        return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0434 vlax-ldata-test: (vlax-ldata-test '(1 2 \"a\")) -> T   [got nil (type 0)]",
+   "killed_by": "extra::Sq19ScriptLisp0434LdataTest"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1991,
+   "function": "dino8::lisp::Builtins::LdataStorable(dino8::lisp::Value const&)",
+   "original": "      default: return false;",
+   "mutated": "      default: return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0434 vlax-ldata-test: (vlax-ldata-test car) -> nil   [got T (type 1)]",
+   "killed_by": "extra::Sq19ScriptLisp0434LdataTest"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3697,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#214}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\"vlax-ldata-test\"] = [](Interp&, List& a) { NeedArgs(\"vlax-ldata-test\", a, 1, 1); return Bool(LdataStorable(a[0])); };",
+   "mutated": "    t[\"vlax-ldata-test\"] = [](Interp&, List& a) { NeedArgs(\"vlax-ldata-test\", a, 1, 0); return Bool(LdataStorable(a[0])); };",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0434 vlax-ldata-test: (vlax-ldata-test \"text\") -> T   [got error: too many arguments to vlax-ldata-test]",
+   "killed_by": "extra::Sq19ScriptLisp0434LdataTest"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3697,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#214}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\"vlax-ldata-test\"] = [](Interp&, List& a) { NeedArgs(\"vlax-ldata-test\", a, 1, 1); return Bool(LdataStorable(a[0])); };",
+   "mutated": "    t[\"vlax-ldata-test\"] = [](Interp&, List& a) { NeedArgs(\"vlax-ldata-test\", a, 1, -1); return Bool(LdataStorable(a[0])); };",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0434 vlax-ldata-test: (vlax-ldata-test 1 2) -> an error   [got T (type 1)]",
+   "killed_by": "extra::Sq19ScriptLisp0434LdataTest"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "bool-literal": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::LdataStorable(dino8::lisp::Value const&)": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#214}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 308.0,
+  "per_mutant_wall": 34.2,
+  "per_mutant_worker_mean": 34.2,
+  "build_mean": 34.2,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1986,
+   "function": "dino8::lisp::Builtins::LdataStorable(dino8::lisp::Value const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "      case Value::T::Nil: case Value::T::True: case Value::T::Int: case Value::T::Real: case Value::T::Str: case Value::T::Sym: return true;",
+   "mutated": "      case Value::T::Nil: case Value::T::True: case Value::T::Int: case Value::T::Real: case Value::T::Str: case Value::T::Sym: return false;",
+   "build_seconds": 32.68,
+   "killed_by": "extra::Sq19ScriptLisp0434LdataTest",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0434 vlax-ldata-test: (vlax-ldata-test \"text\") -> T   [got nil (type 0)]",
+   "test_seconds": 0.01,
+   "seconds": 32.72
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1988,
+   "function": "dino8::lisp::Builtins::LdataStorable(dino8::lisp::Value const&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "        if (v.pickset) return false;",
+   "mutated": "        if (v.pickset) return true;",
+   "build_seconds": 31.61,
+   "killed_by": "extra::Sq19ScriptLisp0434LdataTest",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0434 vlax-ldata-test: (vlax-ldata-test (ssadd)) -> nil   [got T (type 1)]",
+   "test_seconds": 0.01,
+   "seconds": 31.64
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1988,
+   "function": "dino8::lisp::Builtins::LdataStorable(dino8::lisp::Value const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "        if (v.pickset) return false;",
+   "mutated": "        if (!(v.pickset)) return false;",
+   "build_seconds": 32.61,
+   "killed_by": "extra::Sq19ScriptLisp0434LdataTest",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0434 vlax-ldata-test: (vlax-ldata-test '(1 2 \"a\")) -> T   [got nil (type 0)]",
+   "test_seconds": 0.02,
+   "seconds": 32.67
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1989,
+   "function": "dino8::lisp::Builtins::LdataStorable(dino8::lisp::Value const&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "        for (const Value& e : *v.l) if (!LdataStorable(e)) return false;",
+   "mutated": "        for (const Value& e : *v.l) if (!LdataStorable(e)) return true;",
+   "build_seconds": 33.16,
+   "killed_by": "extra::Sq19ScriptLisp0434LdataTest",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0434 vlax-ldata-test: (vlax-ldata-test (list 1 car)) -> nil   [got T (type 1)]",
+   "test_seconds": 0.01,
+   "seconds": 33.19
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1989,
+   "function": "dino8::lisp::Builtins::LdataStorable(dino8::lisp::Value const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "        for (const Value& e : *v.l) if (!LdataStorable(e)) return false;",
+   "mutated": "        for (const Value& e : *v.l) if (LdataStorable(e)) return false;",
+   "build_seconds": 31.12,
+   "killed_by": "extra::Sq19ScriptLisp0434LdataTest",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0434 vlax-ldata-test: (vlax-ldata-test '(1 2 \"a\")) -> T   [got nil (type 0)]",
+   "test_seconds": 0.01,
+   "seconds": 31.16
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1990,
+   "function": "dino8::lisp::Builtins::LdataStorable(dino8::lisp::Value const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "        return true;",
+   "mutated": "        return false;",
+   "build_seconds": 36.87,
+   "killed_by": "extra::Sq19ScriptLisp0434LdataTest",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0434 vlax-ldata-test: (vlax-ldata-test '(1 2 \"a\")) -> T   [got nil (type 0)]",
+   "test_seconds": 0.01,
+   "seconds": 36.89
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1991,
+   "function": "dino8::lisp::Builtins::LdataStorable(dino8::lisp::Value const&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "      default: return false;",
+   "mutated": "      default: return true;",
+   "build_seconds": 33.78,
+   "killed_by": "extra::Sq19ScriptLisp0434LdataTest",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0434 vlax-ldata-test: (vlax-ldata-test car) -> nil   [got T (type 1)]",
+   "test_seconds": 0.01,
+   "seconds": 33.81
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3697,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#214}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "    t[\"vlax-ldata-test\"] = [](Interp&, List& a) { NeedArgs(\"vlax-ldata-test\", a, 1, 1); return Bool(LdataStorable(a[0])); };",
+   "mutated": "    t[\"vlax-ldata-test\"] = [](Interp&, List& a) { NeedArgs(\"vlax-ldata-test\", a, 1, 0); return Bool(LdataStorable(a[0])); };",
+   "build_seconds": 41.19,
+   "killed_by": "extra::Sq19ScriptLisp0434LdataTest",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0434 vlax-ldata-test: (vlax-ldata-test \"text\") -> T   [got error: too many arguments to vlax-ldata-test]",
+   "test_seconds": 0.01,
+   "seconds": 41.24
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3697,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#214}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "    t[\"vlax-ldata-test\"] = [](Interp&, List& a) { NeedArgs(\"vlax-ldata-test\", a, 1, 1); return Bool(LdataStorable(a[0])); };",
+   "mutated": "    t[\"vlax-ldata-test\"] = [](Interp&, List& a) { NeedArgs(\"vlax-ldata-test\", a, 1, -1); return Bool(LdataStorable(a[0])); };",
+   "build_seconds": 34.66,
+   "killed_by": "extra::Sq19ScriptLisp0434LdataTest",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0434 vlax-ldata-test: (vlax-ldata-test 1 2) -> an error   [got T (type 1)]",
+   "test_seconds": 0.01,
+   "seconds": 34.69
+  }
+ ]
+}

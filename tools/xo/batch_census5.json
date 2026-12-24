@@ -1,0 +1,930 @@
+{
+ "batch_id": "p2-census5",
+ "branch": "w0-p2-census5",
+ "scope_note": "These credits cover 29 census rows of the drafting-docs factory whose feature the kernel has as a small function or gets one for this batch: the filter-rule operators of the Revit filter list (equals to has no value), the phase status of an element and five phase-filter presets (Dino 8's own preset definition), and the decimal text of dimensions with alternate units (decimals, rounding, zero suppression, affixes, placement), each rewritten into a measurable clause set and pinned by closed-form tables from an independent Python oracle; none claims equality with the reference application's output.",
+ "claim_map": {
+  "file": "three files, see the groups",
+  "note": "Claimed code: the kernel functions named in each group, each gated with every mutant the tool generates for the listed lines, at the branch tip. The tool was run with --max-per-line 100 and --max 3000; the largest per-line candidate count is 16 in the filter group (line 258), 14 in the phase group (line 1159) and 56 in the dim group (line 51), and the candidate counts are 95, 67 and 200, so in every group mutants_tried equals candidate_mutants and no mutant is sampled out. Lines left out are named under 'excluded'; the rows' statements do not claim them.",
+  "tests_run": "all tests of the group against its ranges",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census5_gate/filter.json",
+    "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+    "lines": "39,44-45,56,58-60,235,242-244,246,248-265",
+    "what": "Value::Defined, Get, the negative-decimals path of FormatNumber, and Test for the operators Eq, Ne, Gt, Ge, Lt, Le, Contains, NotContains, BeginsWith, NotBeginsWith, EndsWith, NotEndsWith, HasValue, HasNoValue (absent-parameter rule included)",
+    "excluded": "lines 236-241 (the global-parameter operators), 245 (the absent-parameter rule of ClassIsNot), 266-270 (AssocGlobal, ClassIs, ClassIsNot, ClassUnder and the default arm): operators that no row of this batch claims; line 57 (FormatNumber with a non-negative decimals argument), which Test never calls",
+    "rows": [
+     "D8-REVIT-CENSUS-0636",
+     "D8-REVIT-CENSUS-0637",
+     "D8-REVIT-CENSUS-0638",
+     "D8-REVIT-CENSUS-0639",
+     "D8-REVIT-CENSUS-0640",
+     "D8-REVIT-CENSUS-0641",
+     "D8-REVIT-CENSUS-0642",
+     "D8-REVIT-CENSUS-0643",
+     "D8-REVIT-CENSUS-0644",
+     "D8-REVIT-CENSUS-0645",
+     "D8-REVIT-CENSUS-0646",
+     "D8-REVIT-CENSUS-0647",
+     "D8-REVIT-CENSUS-0648",
+     "D8-REVIT-CENSUS-0649"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census5_gate/phase.json",
+    "file": "dino8-kernel/include/dino8/kernel/bimdoc_calc.h",
+    "lines": "1157-1164,1170-1172,1174-1176,1181-1191",
+    "what": "StatusInPhase, PhasePreset (Show All, Show Complete, Show New, Show Previous + New, Show Previous + Demo and the unknown-name result) and FilterByPhase",
+    "excluded": "line 1173 (the preset named Show Demo), which no row of this batch claims",
+    "rows": [
+     "D8-REVIT-CENSUS-0816",
+     "D8-REVIT-CENSUS-0817",
+     "D8-REVIT-CENSUS-0818",
+     "D8-REVIT-CENSUS-0819",
+     "D8-REVIT-CENSUS-0820",
+     "D8-REVIT-CENSUS-0821"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census5_gate/dim.json",
+    "file": "dino8-kernel/include/dino8/kernel/bim8_dimtext.h",
+    "lines": "50-52,57-59,64-66,103-117,130-131,136-138,143-145",
+    "what": "StyleValid, SetDimStyle, RoundToMultiple, the decimal branch of Number, LinearText, AlternateText and DimensionText",
+    "excluded": "lines 118-125 of Number (feet-and-inches, scientific and fractional formats), SuppressFeetInchesZeros, StackFraction and AngularText: formats that no row of this batch claims",
+    "rows": [
+     "D8-AUTOCAD-CENSUS-0271",
+     "D8-AUTOCAD-CENSUS-0272",
+     "D8-AUTOCAD-CENSUS-0274",
+     "D8-AUTOCAD-CENSUS-0278",
+     "D8-AUTOCAD-CENSUS-0280",
+     "D8-AUTOCAD-CENSUS-1018",
+     "D8-AUTOCAD-CENSUS-1019",
+     "D8-AUTOCAD-CENSUS-1023",
+     "D8-REVIT-CENSUS-0390"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-REVIT-CENSUS-0636",
+   "tests": [
+    "extra::FamCensusFiveFilterEquals"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "Two numbers are equal only when exactly the same double; ten-digit text forms that coincide do not make numbers equal"
+    },
+    {
+     "id": "c2",
+     "text": "Two texts are equal only when byte for byte the same (case-sensitive; empty equals empty only)"
+    },
+    {
+     "id": "c3",
+     "text": "A number against a text compares the number's text form (shortest form with up to ten significant digits, negative zero as 0) with the text"
+    },
+    {
+     "id": "c4",
+     "text": "A parameter the element does not have never equals anything"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/filter.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-5101"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0637",
+   "tests": [
+    "extra::FamCensusFiveFilterDoesNotEqual"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "Two numbers differ unless exactly the same double"
+    },
+    {
+     "id": "c2",
+     "text": "Two texts differ unless byte for byte the same (case-sensitive)"
+    },
+    {
+     "id": "c3",
+     "text": "A number against a text compares the number's text form with the text"
+    },
+    {
+     "id": "c4",
+     "text": "A parameter the element does not have is different from everything (true)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/filter.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-5102"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0638",
+   "tests": [
+    "extra::FamCensusFiveFilterGreater"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "Two numbers compare as numbers (equal is not above); ten-digit text forms that coincide still compare by value"
+    },
+    {
+     "id": "c2",
+     "text": "Two texts compare byte by byte (a prefix is below the longer text, capitals below small letters, digits as text)"
+    },
+    {
+     "id": "c3",
+     "text": "A number against a text compares the number's text form with the text, so 9 is above \"10\""
+    },
+    {
+     "id": "c4",
+     "text": "A parameter the element does not have is never above anything"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/filter.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-5103"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0639",
+   "tests": [
+    "extra::FamCensusFiveFilterGreaterOrEqual"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "Two numbers compare as numbers (equal counts); ten-digit text forms that coincide still compare by value"
+    },
+    {
+     "id": "c2",
+     "text": "Two texts compare byte by byte (equal text counts, a prefix is below the longer text, capitals below small letters)"
+    },
+    {
+     "id": "c3",
+     "text": "A number against a text compares the number's text form with the text"
+    },
+    {
+     "id": "c4",
+     "text": "A parameter the element does not have is never at or above anything"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/filter.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-5104"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0640",
+   "tests": [
+    "extra::FamCensusFiveFilterLess"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "Two numbers compare as numbers (equal is not below); ten-digit text forms that coincide still compare by value"
+    },
+    {
+     "id": "c2",
+     "text": "Two texts compare byte by byte (a prefix is below the longer text, capitals below small letters, digits as text)"
+    },
+    {
+     "id": "c3",
+     "text": "A number against a text compares the number's text form with the text, so 10 is below \"9\""
+    },
+    {
+     "id": "c4",
+     "text": "A parameter the element does not have is never below anything"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/filter.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-5105"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0641",
+   "tests": [
+    "extra::FamCensusFiveFilterLessOrEqual"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "Two numbers compare as numbers (equal counts); ten-digit text forms that coincide still compare by value"
+    },
+    {
+     "id": "c2",
+     "text": "Two texts compare byte by byte (equal text counts, a prefix is below the longer text, capitals below small letters)"
+    },
+    {
+     "id": "c3",
+     "text": "A number against a text compares the number's text form with the text"
+    },
+    {
+     "id": "c4",
+     "text": "A parameter the element does not have is never at or below anything"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/filter.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-5106"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0642",
+   "tests": [
+    "extra::FamCensusFiveFilterContains"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "The operand found anywhere in the text (start, middle, end), absent, or different only in case; empty and over-long operands"
+    },
+    {
+     "id": "c2",
+     "text": "A number takes part with its text form (shortest form with up to ten significant digits), as parameter and as operand"
+    },
+    {
+     "id": "c3",
+     "text": "A parameter the element does not have never contains anything"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/filter.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-5107"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0643",
+   "tests": [
+    "extra::FamCensusFiveFilterDoesNotContain"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "The operand found anywhere in the text (start, middle, end), absent, or different only in case; empty and over-long operands give the opposite of contains"
+    },
+    {
+     "id": "c2",
+     "text": "A number takes part with its text form (shortest form with up to ten significant digits), as parameter and as operand"
+    },
+    {
+     "id": "c3",
+     "text": "A parameter the element does not have contains nothing (true)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/filter.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-5108"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0644",
+   "tests": [
+    "extra::FamCensusFiveFilterBeginsWith"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "Prefix, prefix differing in case, text elsewhere in the value, empty, over-long, equal and tail operands"
+    },
+    {
+     "id": "c2",
+     "text": "A number takes part with its text form (shortest form with up to ten significant digits)"
+    },
+    {
+     "id": "c3",
+     "text": "A parameter the element does not have never begins with anything"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/filter.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-5109"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0645",
+   "tests": [
+    "extra::FamCensusFiveFilterDoesNotBeginWith"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "Prefix, prefix differing in case, text elsewhere in the value, empty, over-long, equal and tail operands give the opposite of begins with"
+    },
+    {
+     "id": "c2",
+     "text": "A number takes part with its text form (shortest form with up to ten significant digits)"
+    },
+    {
+     "id": "c3",
+     "text": "A parameter the element does not have does not begin with anything (true)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/filter.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-5110"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0646",
+   "tests": [
+    "extra::FamCensusFiveFilterEndsWith"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "Suffix, suffix differing in case, text elsewhere in the value, empty, over-long, equal and head operands"
+    },
+    {
+     "id": "c2",
+     "text": "A number takes part with its text form (shortest form with up to ten significant digits)"
+    },
+    {
+     "id": "c3",
+     "text": "A parameter the element does not have never ends with anything"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/filter.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-5111"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0647",
+   "tests": [
+    "extra::FamCensusFiveFilterDoesNotEndWith"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "Suffix, suffix differing in case, text elsewhere in the value, empty, over-long, equal and head operands give the opposite of ends with"
+    },
+    {
+     "id": "c2",
+     "text": "A number takes part with its text form (shortest form with up to ten significant digits)"
+    },
+    {
+     "id": "c3",
+     "text": "A parameter the element does not have does not end with anything (true)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/filter.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-5112"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0648",
+   "tests": [
+    "extra::FamCensusFiveFilterHasValue"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "An element that has the parameter as a number, as zero, as text or as empty text has a value"
+    },
+    {
+     "id": "c2",
+     "text": "An element without the parameter (other parameters present) has no value"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/filter.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-5113"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0649",
+   "tests": [
+    "extra::FamCensusFiveFilterHasNoValue"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "An element that has the parameter as a number, as zero, as text or as empty text has a value, so the rule is false"
+    },
+    {
+     "id": "c2",
+     "text": "An element without the parameter (other parameters present) has no value, so the rule is true"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/filter.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-5114"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0816",
+   "tests": [
+    "extra::FamCensusFivePhaseStatus"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "Status New, Existing, Demolished and Temporary for every combination of creation phase, demolition phase and view phase of a four-phase order"
+    },
+    {
+     "id": "c2",
+     "text": "No status for an element created after the view phase or demolished before it"
+    },
+    {
+     "id": "c3",
+     "text": "No status when the creation phase, the demolition phase or the view phase is not in the phase order"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/phase.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-5115"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0817",
+   "tests": [
+    "extra::FamCensusFivePhaseFilterShowAll"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "The kept elements, in input order, for each of the four phases and for an unknown view phase (nothing kept)"
+    },
+    {
+     "id": "c2",
+     "text": "Every kept element carries its status in the field PhaseStatus"
+    },
+    {
+     "id": "c3",
+     "text": "Elements whose status is outside the filter, and elements with no status, are not kept (checked per element against the status table)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/phase.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-5116"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0818",
+   "tests": [
+    "extra::FamCensusFivePhaseFilterPreviousAndDemo"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "The kept elements, in input order, for each of the four phases and for an unknown view phase (nothing kept)"
+    },
+    {
+     "id": "c2",
+     "text": "Every kept element carries its status in the field PhaseStatus"
+    },
+    {
+     "id": "c3",
+     "text": "Elements whose status is outside the filter, and elements with no status, are not kept (checked per element against the status table)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/phase.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-5117"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0819",
+   "tests": [
+    "extra::FamCensusFivePhaseFilterPreviousAndNew"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "The kept elements, in input order, for each of the four phases and for an unknown view phase (nothing kept)"
+    },
+    {
+     "id": "c2",
+     "text": "Every kept element carries its status in the field PhaseStatus"
+    },
+    {
+     "id": "c3",
+     "text": "Elements whose status is outside the filter, and elements with no status, are not kept (checked per element against the status table)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/phase.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-5118"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0820",
+   "tests": [
+    "extra::FamCensusFivePhaseFilterComplete"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "The kept elements, in input order, for each of the four phases and for an unknown view phase (nothing kept)"
+    },
+    {
+     "id": "c2",
+     "text": "Every kept element carries its status in the field PhaseStatus"
+    },
+    {
+     "id": "c3",
+     "text": "Elements whose status is outside the filter, and elements with no status, are not kept (checked per element against the status table)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/phase.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-5119"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0821",
+   "tests": [
+    "extra::FamCensusFivePhaseFilterNew"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "The kept elements, in input order, for each of the four phases and for an unknown view phase (nothing kept)"
+    },
+    {
+     "id": "c2",
+     "text": "Every kept element carries its status in the field PhaseStatus"
+    },
+    {
+     "id": "c3",
+     "text": "Elements whose status is outside the filter, and elements with no status, are not kept (checked per element against the status table)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/phase.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-5120"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0271",
+   "tests": [
+    "extra::FamCensusFiveDimAlt"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "With the alternate units off the dimension text is the primary text alone and the alternate text is empty, whatever the alternate settings"
+    },
+    {
+     "id": "c2",
+     "text": "With the alternate units on the dimension text is the primary text, one space, the alternate text (positive, zero and negative measurements)"
+    },
+    {
+     "id": "c3",
+     "text": "The alternate text is the measurement times the alternate factor"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/dim.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-5101"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0272",
+   "tests": [
+    "extra::FamCensusFiveDimAltDecimals"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "The alternate value is written with 0 to 8 decimals (nearest, ties as the binary value falls)"
+    },
+    {
+     "id": "c2",
+     "text": "A style with the alternate decimals outside 0 to 8 is refused whole and the existing style stays"
+    },
+    {
+     "id": "c3",
+     "text": "The alternate decimals do not change the primary text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/dim.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-5102"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0274",
+   "tests": [
+    "extra::FamCensusFiveDimAltRounding"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "The alternate value is rounded to the nearest multiple of the increment (the half rounds away from zero) before the decimals; an increment of 0 means no rounding"
+    },
+    {
+     "id": "c2",
+     "text": "Negative values round the same way mirrored about zero, and a value that rounds to zero has no sign"
+    },
+    {
+     "id": "c3",
+     "text": "The factor applies before the rounding, and the alternate rounding and the primary rounding do not affect each other"
+    },
+    {
+     "id": "c4",
+     "text": "A style with a negative, infinite or non-numeric alternate increment is refused whole; 0 and positive increments are accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/dim.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-5103"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0278",
+   "tests": [
+    "extra::FamCensusFiveDimAltZeroSuppression"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "Zero suppression values 0 to 3 (the bits for feet and inches) do not change decimal alternate text"
+    },
+    {
+     "id": "c2",
+     "text": "Bit 4 drops the zero before the decimal point"
+    },
+    {
+     "id": "c3",
+     "text": "Bit 8 drops the trailing zeros after the last non-zero decimal and then a bare decimal point; whole numbers without a point keep their zeros"
+    },
+    {
+     "id": "c4",
+     "text": "Bits 4 and 8 together (12 and 15) drop both"
+    },
+    {
+     "id": "c5",
+     "text": "The primary zero suppression and the alternate zero suppression act on their own texts only"
+    },
+    {
+     "id": "c6",
+     "text": "A style with the alternate zero suppression outside 0 to 15 is refused whole"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/dim.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-5104"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0280",
+   "tests": [
+    "extra::FamCensusFiveDimAltAffixes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "An alternate prefix is written before the alternate value"
+    },
+    {
+     "id": "c2",
+     "text": "An alternate suffix is written after the alternate value"
+    },
+    {
+     "id": "c3",
+     "text": "Prefix and suffix together, with non-ASCII characters and around a negative value"
+    },
+    {
+     "id": "c4",
+     "text": "The alternate affixes do not appear in the primary text, the primary affixes do not appear in the alternate text, and the alternate affixes are ignored with the alternate units off"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/dim.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-5105"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1018",
+   "tests": [
+    "extra::FamCensusFiveDimPrefix"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "A prefix is written before the primary value"
+    },
+    {
+     "id": "c2",
+     "text": "The prefix comes before the sign of a negative value and before a zero"
+    },
+    {
+     "id": "c3",
+     "text": "An empty prefix adds nothing; the prefix does not appear in the alternate text; prefix and suffix may be used together"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/dim.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-5106"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1019",
+   "tests": [
+    "extra::FamCensusFiveDimSuffix"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "A suffix is written after the primary value"
+    },
+    {
+     "id": "c2",
+     "text": "The suffix comes after a negative value and after a zero"
+    },
+    {
+     "id": "c3",
+     "text": "An empty suffix adds nothing; the suffix does not appear in the alternate text unless the alternate suffix is set"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/dim.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-5107"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1023",
+   "tests": [
+    "extra::FamCensusFiveDimAltPlacement"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "The alternate text follows the primary text after one space"
+    },
+    {
+     "id": "c2",
+     "text": "The alternate text goes on a new line after the primary text"
+    },
+    {
+     "id": "c3",
+     "text": "With the alternate units off there is no alternate text and no separator, whatever the placement"
+    },
+    {
+     "id": "c4",
+     "text": "Prefixes and suffixes stay with their own texts when the alternate is below"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/dim.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-5108"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0390",
+   "tests": [
+    "extra::FamCensusFiveDimAlternateUnits"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "The alternate value is the raw measurement times the alternate factor"
+    },
+    {
+     "id": "c2",
+     "text": "The primary factor and the primary rounding do not change the alternate text"
+    },
+    {
+     "id": "c3",
+     "text": "The alternate factor does not change the primary text; the primary text uses its own factor, rounding (the half rounds away from zero), decimals and zero suppression"
+    },
+    {
+     "id": "c4",
+     "text": "A style with an alternate factor that is zero, negative, infinite or non-numeric, or an alternate unit code outside 1 to 5, is refused whole"
+    },
+    {
+     "id": "c5",
+     "text": "A style with any other numeric field outside its range (unit code, decimals, rounding, factor, zero suppression, fraction format, angular unit and decimals) is refused whole and the existing style stays"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census5_gate/dim.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-5121"
+   ]
+  }
+ ]
+}

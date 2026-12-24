@@ -1,0 +1,74 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 24,
+  "original": "constexpr double kPi = 3.14159265358979323846;",
+  "mutated": "constexpr double kPi = 3.0;",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-SKETCHUP-CENSUS-0165 [rise 8.0 over run 12.0] angle in degrees: got 35.280156212854052, want 33.690067525979785, tolerance 1e-12"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 24,
+  "original": "constexpr double kPi = 3.14159265358979323846;",
+  "mutated": "constexpr double kPi = 3.14;",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-SKETCHUP-CENSUS-0165 [rise 8.0 over run 12.0] angle in degrees: got 33.707155617376479, want 33.690067525979785, tolerance 1e-12"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 24,
+  "original": "constexpr double kPi = 3.14159265358979323846;",
+  "mutated": "constexpr double kPi = 3.1416;",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-SKETCHUP-CENSUS-0165 [rise 8.0 over run 12.0] angle in degrees: got 33.689988744131064, want 33.690067525979785, tolerance 1e-12"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 24,
+  "original": "constexpr double kPi = 3.14159265358979323846;",
+  "mutated": "constexpr double kPi = 3.14159265;",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-SKETCHUP-CENSUS-0165 [rise 8.0 over run 12.0] angle in degrees: got 33.690067564476301, want 33.690067525979785, tolerance 1e-12"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 24,
+  "original": "constexpr double kPi = 3.14159265358979323846;",
+  "mutated": "constexpr double kPi = 3.1415926535;",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-SKETCHUP-CENSUS-0165 [rise 8.0 over run 12.0] angle in degrees: got 33.69006752694272, want 33.690067525979785, tolerance 1e-12"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 24,
+  "original": "constexpr double kPi = 3.14159265358979323846;",
+  "mutated": "constexpr double kPi = 3.14159265358;",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-SKETCHUP-CENSUS-0165 [rise 8.0 over run 12.0] angle in degrees: got 33.69006752608481, want 33.690067525979785, tolerance 1e-12"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 24,
+  "original": "constexpr double kPi = 3.14159265358979323846;",
+  "mutated": "constexpr double kPi = 3.141592653590;",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-SKETCHUP-CENSUS-0165 [rise 8.0 over run 12.0] angle in degrees: got 33.690067525977568, want 33.690067525979785, tolerance 1e-12"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 24,
+  "original": "constexpr double kPi = 3.14159265358979323846;",
+  "mutated": "constexpr double kPi = 3.14159265358979;",
+  "status": "survived",
+  "first_failing_check": ""
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+  "line": 24,
+  "original": "constexpr double kPi = 3.14159265358979323846;",
+  "mutated": "constexpr double kPi = 3.1415926535898;",
+  "status": "survived",
+  "first_failing_check": ""
+ }
+]

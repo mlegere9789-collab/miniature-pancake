@@ -1,0 +1,336 @@
+{"name": "Rendering Quality", "category": "Visual Settings > Render", "kind": "setting", "note": "Profile choice from Draft to Ultra trading speed against fidelity"}
+{"name": "Custom Rendering Quality", "category": "Visual Settings > Render", "kind": "setting", "note": "Unlocks hand-set individual quality controls instead of a profile"}
+{"name": "Render Resolution", "category": "Visual Settings > Render", "kind": "setting", "note": "Internal render size as a share of the window size"}
+{"name": "Auto Resolution", "category": "Visual Settings > Render", "kind": "setting", "note": "Drops internal resolution while moving, restores it when still"}
+{"name": "Reflection Quality", "category": "Visual Settings > Render", "kind": "setting", "note": "How reflections are computed on glossy and mirror surfaces"}
+{"name": "Global Illumination Quality", "category": "Visual Settings > Render", "kind": "setting", "note": "How much indirect light bouncing is computed"}
+{"name": "Ambient Occlusion Quality", "category": "Visual Settings > Render", "kind": "setting", "note": "Strength and cost of crease and contact darkening"}
+{"name": "Shadow Quality", "category": "Visual Settings > Render", "kind": "setting", "note": "Smoothness and accuracy of cast shadows"}
+{"name": "Hardware Ray Tracing", "category": "Enscape Settings > Rendering", "kind": "setting", "note": "uncertain: Use GPU ray-tracing cores for lighting and reflections when present"}
+{"name": "GPU Selection", "category": "Enscape Settings > Rendering", "kind": "setting", "note": "Choose which graphics adapter does the rendering"}
+{"name": "Rendering Quality Per View", "category": "Visual Settings > Render", "kind": "feature", "note": "A view can keep its own quality profile"}
+{"name": "Exposure", "category": "Visual Settings > Image", "kind": "setting", "note": "Overall brightness of the final picture"}
+{"name": "Auto Exposure", "category": "Visual Settings > Image", "kind": "setting", "note": "Automatic brightness adaptation to what is in view"}
+{"name": "Brightness", "category": "Visual Settings > Image", "kind": "setting", "note": "Adds or removes overall image brightness after exposure"}
+{"name": "Contrast", "category": "Visual Settings > Image", "kind": "setting", "note": "Spreads or compresses light and dark tones"}
+{"name": "Saturation", "category": "Visual Settings > Image", "kind": "setting", "note": "Strength of colour in the picture"}
+{"name": "White Balance Temperature", "category": "Visual Settings > Image", "kind": "setting", "note": "Shifts the picture warmer or cooler"}
+{"name": "White Balance Tint", "category": "Visual Settings > Image", "kind": "setting", "note": "uncertain: Shifts the picture towards green or magenta"}
+{"name": "Tone Mapping", "category": "Visual Settings > Image", "kind": "setting", "note": "uncertain: Curve that maps scene brightness to display brightness"}
+{"name": "Depth of Field", "category": "Visual Settings > Image", "kind": "setting", "note": "Blur of things away from the focus distance"}
+{"name": "Depth of Field Auto Focus", "category": "Visual Settings > Image", "kind": "setting", "note": "Focus distance follows the point under the view centre"}
+{"name": "Depth of Field Focus Distance", "category": "Visual Settings > Image", "kind": "setting", "note": "Manual distance at which the image is sharp"}
+{"name": "Depth of Field Aperture", "category": "Visual Settings > Image", "kind": "setting", "note": "uncertain: Size of the lens opening controlling blur amount"}
+{"name": "Vignette", "category": "Visual Settings > Image", "kind": "setting", "note": "Darkens the corners of the frame"}
+{"name": "Chromatic Aberration", "category": "Visual Settings > Image", "kind": "setting", "note": "Colour fringes at the edges of the frame"}
+{"name": "Lens Flare", "category": "Visual Settings > Image", "kind": "setting", "note": "uncertain: Bright light sources create lens flare artefacts"}
+{"name": "Motion Blur", "category": "Visual Settings > Image", "kind": "setting", "note": "uncertain: Blurs the picture while the camera moves"}
+{"name": "Field of View", "category": "Visual Settings > Render", "kind": "setting", "note": "Width of the camera view angle in degrees"}
+{"name": "Perspective Correction", "category": "Visual Settings > Render", "kind": "setting", "note": "Keeps vertical lines vertical for a two-point look"}
+{"name": "Orthographic Projection", "category": "Visual Settings > Render", "kind": "setting", "note": "Parallel projection without perspective foreshortening"}
+{"name": "Lens Shift", "category": "Visual Settings > Render", "kind": "setting", "note": "uncertain: Shifts the frame vertically or horizontally without tilting"}
+{"name": "Camera Height", "category": "Navigation", "kind": "setting", "note": "Eye level used when walking"}
+{"name": "Resolution Presets", "category": "Capture", "kind": "setting", "note": "Common image sizes to pick for output"}
+{"name": "Visual Settings Presets", "category": "Visual Settings", "kind": "feature", "note": "Save, load and delete named groups of visual settings"}
+{"name": "Reset Visual Settings", "category": "Visual Settings", "kind": "command", "note": "Returns all visual settings to their defaults"}
+{"name": "Visual Settings Window", "category": "Enscape UI", "kind": "editor", "note": "Panel with grouped tabs holding all look and render controls"}
+{"name": "Time of Day", "category": "Visual Settings > Atmosphere", "kind": "setting", "note": "Hour of the day driving sun and sky"}
+{"name": "Date", "category": "Visual Settings > Atmosphere", "kind": "setting", "note": "Calendar day used to place the sun"}
+{"name": "Project Location", "category": "Visual Settings > Atmosphere", "kind": "setting", "note": "Latitude and longitude taken from the host project"}
+{"name": "Sun Azimuth Offset", "category": "Visual Settings > Atmosphere", "kind": "setting", "note": "uncertain: Rotates the sun direction relative to the model north"}
+{"name": "Sun Brightness", "category": "Visual Settings > Atmosphere", "kind": "setting", "note": "Strength of direct sunlight"}
+{"name": "Sun Size", "category": "Visual Settings > Atmosphere", "kind": "setting", "note": "uncertain: Apparent size of the sun disc and softness of shadows"}
+{"name": "Sky Brightness", "category": "Visual Settings > Atmosphere", "kind": "setting", "note": "Strength of skylight"}
+{"name": "Haze", "category": "Visual Settings > Atmosphere", "kind": "setting", "note": "uncertain: Amount of atmospheric turbidity softening distance"}
+{"name": "Horizon Blending", "category": "Visual Settings > Atmosphere", "kind": "setting", "note": "uncertain: Blur between sky and ground at the horizon"}
+{"name": "Ground Colour", "category": "Visual Settings > Atmosphere", "kind": "setting", "note": "uncertain: Colour of the infinite ground plane beyond the model"}
+{"name": "Show Ground", "category": "Visual Settings > Atmosphere", "kind": "setting", "note": "uncertain: Toggle the endless ground below the model"}
+{"name": "Custom Skybox", "category": "Visual Settings > Atmosphere", "kind": "feature", "note": "Use a user image as the sky and light source"}
+{"name": "Skybox Rotation", "category": "Visual Settings > Atmosphere", "kind": "setting", "note": "Turns the custom sky image around the vertical axis"}
+{"name": "Skybox Brightness", "category": "Visual Settings > Atmosphere", "kind": "setting", "note": "uncertain: Scales the light coming from the custom sky image"}
+{"name": "Cloud Density", "category": "Visual Settings > Atmosphere", "kind": "setting", "note": "How thick the clouds are"}
+{"name": "Cloud Variety", "category": "Visual Settings > Atmosphere", "kind": "setting", "note": "Mix of cloud shapes from uniform to varied"}
+{"name": "Cloud Altitude", "category": "Visual Settings > Atmosphere", "kind": "setting", "note": "uncertain: Height of the cloud layer"}
+{"name": "Cloud Shadows", "category": "Visual Settings > Atmosphere", "kind": "feature", "note": "uncertain: Clouds darken the ground where they pass"}
+{"name": "Fog Density", "category": "Visual Settings > Atmosphere", "kind": "setting", "note": "How strongly mist hides distant objects"}
+{"name": "Fog Height", "category": "Visual Settings > Atmosphere", "kind": "setting", "note": "Vertical extent of the mist layer"}
+{"name": "Fog Colour", "category": "Visual Settings > Atmosphere", "kind": "setting", "note": "uncertain: Tint of the mist"}
+{"name": "Night Sky", "category": "Visual Settings > Atmosphere", "kind": "feature", "note": "uncertain: Stars and moon appear when the sun is below the horizon"}
+{"name": "Artificial Light Brightness", "category": "Visual Settings > Atmosphere", "kind": "setting", "note": "uncertain: Global multiplier for all artificial light sources"}
+{"name": "Ambient Brightness", "category": "Visual Settings > Atmosphere", "kind": "setting", "note": "uncertain: Raises or lowers the fill light in shaded areas"}
+{"name": "Sun Shadows", "category": "Visual Settings > Atmosphere", "kind": "feature", "note": "The sun casts shadows into the scene"}
+{"name": "Use Host Sun Settings", "category": "Visual Settings > Atmosphere", "kind": "setting", "note": "Take date and time from the host sun settings"}
+{"name": "Walk Mode", "category": "Navigation", "kind": "feature", "note": "Move on the ground at eye height with gravity"}
+{"name": "Fly Mode", "category": "Navigation", "kind": "feature", "note": "Move freely in any direction without gravity"}
+{"name": "Orbit Mode", "category": "Navigation", "kind": "feature", "note": "Rotate the camera around a pivot point"}
+{"name": "Look Around", "category": "Navigation", "kind": "feature", "note": "Turn the view in place using the mouse"}
+{"name": "Pan", "category": "Navigation", "kind": "feature", "note": "Slide the camera sideways or vertically"}
+{"name": "Zoom", "category": "Navigation", "kind": "feature", "note": "Change view closeness with the wheel"}
+{"name": "Teleport to Point", "category": "Navigation", "kind": "tool", "note": "Jump the camera to a clicked location"}
+{"name": "Home View", "category": "Navigation", "kind": "command", "note": "Return the camera to the starting host view"}
+{"name": "Top View", "category": "Navigation", "kind": "command", "note": "Switch to a straight-down overhead view"}
+{"name": "Standard Views", "category": "Navigation", "kind": "command", "note": "Quick choices such as top, front and side views"}
+{"name": "Movement Speed", "category": "Enscape Settings > Navigation", "kind": "setting", "note": "Speed of walking and flying"}
+{"name": "Sprint Key", "category": "Navigation", "kind": "setting", "note": "Hold a key to move faster"}
+{"name": "Slow Movement Key", "category": "Navigation", "kind": "setting", "note": "Hold a key to move slower for precision"}
+{"name": "Mouse Sensitivity", "category": "Enscape Settings > Navigation", "kind": "setting", "note": "How fast the view turns with mouse motion"}
+{"name": "Invert Mouse Y", "category": "Enscape Settings > Navigation", "kind": "setting", "note": "Reverse vertical look direction"}
+{"name": "Collision Detection", "category": "Enscape Settings > Navigation", "kind": "setting", "note": "Stops the camera from passing through geometry"}
+{"name": "Gravity Toggle", "category": "Navigation", "kind": "setting", "note": "Switch between falling to the floor and free height"}
+{"name": "Eye Height Setting", "category": "Enscape Settings > Navigation", "kind": "setting", "note": "Height of the camera above the floor when walking"}
+{"name": "Smooth Camera Movement", "category": "Enscape Settings > Navigation", "kind": "setting", "note": "Eases acceleration of camera motion"}
+{"name": "Gamepad Navigation", "category": "Navigation", "kind": "feature", "note": "Control movement with a gamepad"}
+{"name": "3D Mouse Support", "category": "Navigation", "kind": "feature", "note": "uncertain: Navigate with a six-axis space mouse"}
+{"name": "Measure Tool", "category": "Enscape UI", "kind": "tool", "note": "uncertain: Read distances between picked points"}
+{"name": "Help Overlay", "category": "Enscape UI", "kind": "feature", "note": "On-screen list of keys and mouse controls"}
+{"name": "Hide UI", "category": "Enscape UI", "kind": "command", "note": "Remove on-screen controls from the render window"}
+{"name": "Fullscreen Toggle", "category": "Enscape UI", "kind": "command", "note": "Switch the render window to full screen"}
+{"name": "Statistics Display", "category": "Enscape UI", "kind": "feature", "note": "Show frame rate and resource use"}
+{"name": "Interface Language", "category": "Enscape Settings > General", "kind": "setting", "note": "Language of the user interface"}
+{"name": "Automatic Updates", "category": "Enscape Settings > General", "kind": "setting", "note": "uncertain: Check for and install new versions"}
+{"name": "Usage Data Sharing", "category": "Enscape Settings > General", "kind": "setting", "note": "uncertain: Opt in or out of sending anonymous usage statistics"}
+{"name": "Chaos Account Sign-in", "category": "Enscape Settings > Licence", "kind": "feature", "note": "Sign in with a vendor user account to activate a seat"}
+{"name": "Floating Licence", "category": "Enscape Settings > Licence", "kind": "feature", "note": "uncertain: Share seats across a network by a licence server"}
+{"name": "Screenshot Key", "category": "Navigation", "kind": "command", "note": "Hotkey that captures the current frame"}
+{"name": "Escape to Exit", "category": "Navigation", "kind": "command", "note": "uncertain: Key that closes the render window"}
+{"name": "Move Keys WASD", "category": "Navigation", "kind": "setting", "note": "Keyboard directions for moving the camera"}
+{"name": "Vertical Movement Keys", "category": "Navigation", "kind": "setting", "note": "Keys to rise and descend in fly mode"}
+{"name": "Saved View Hotkeys", "category": "Navigation", "kind": "setting", "note": "uncertain: Number keys to jump to numbered views"}
+{"name": "Walk and Fly Toggle Key", "category": "Navigation", "kind": "setting", "note": "Key that switches between walking and flying"}
+{"name": "Views Panel", "category": "Views", "kind": "editor", "note": "Window listing saved views to switch between"}
+{"name": "Add View", "category": "Views", "kind": "command", "note": "Store the current camera as a new view"}
+{"name": "Update View", "category": "Views", "kind": "command", "note": "Overwrite a stored view with the current camera"}
+{"name": "Rename View", "category": "Views", "kind": "command", "note": "Change the name of a saved view"}
+{"name": "Delete View", "category": "Views", "kind": "command", "note": "Remove a saved view"}
+{"name": "Reorder Views", "category": "Views", "kind": "command", "note": "Change the order of the view list"}
+{"name": "View Thumbnails", "category": "Views", "kind": "feature", "note": "Small preview picture for every stored view"}
+{"name": "Views Synchronised With Host", "category": "Views", "kind": "feature", "note": "Host views and scenes appear as Enscape views"}
+{"name": "Per-View Visual Settings", "category": "Views", "kind": "feature", "note": "A view remembers its own visual settings"}
+{"name": "Per-View Visibility", "category": "Views", "kind": "feature", "note": "A view remembers which layers and objects show"}
+{"name": "Section Box", "category": "Views", "kind": "feature", "note": "Cuts the model with a box from the host"}
+{"name": "Section Planes", "category": "Views", "kind": "feature", "note": "Cuts the model with planes from the host"}
+{"name": "Sync Views", "category": "Plug-in toolbar", "kind": "command", "note": "Keep host camera and Enscape camera linked"}
+{"name": "Aspect Ratio Frame", "category": "Capture", "kind": "setting", "note": "Crops the preview to an output aspect ratio"}
+{"name": "Export Image", "category": "Capture", "kind": "command", "note": "Save the current view as a picture"}
+{"name": "Export Image Format", "category": "Capture", "kind": "setting", "note": "Choose PNG or JPEG file type"}
+{"name": "Export Image Quality", "category": "Capture", "kind": "setting", "note": "uncertain: Compression level for lossy formats"}
+{"name": "Export Folder", "category": "Capture", "kind": "setting", "note": "Directory where captures are stored"}
+{"name": "Export File Name Pattern", "category": "Capture", "kind": "setting", "note": "Naming of exports from project and view"}
+{"name": "Batch Export", "category": "Capture", "kind": "command", "note": "Render several views to files in one run"}
+{"name": "Export Depth Map", "category": "Capture", "kind": "feature", "note": "Saves a distance image next to the picture"}
+{"name": "Export Material ID", "category": "Capture", "kind": "feature", "note": "Saves flat colour image with a colour per material"}
+{"name": "Export Transparent Background", "category": "Capture", "kind": "feature", "note": "Sky area is transparent in the saved image"}
+{"name": "Export Alpha Channel", "category": "Capture", "kind": "feature", "note": "uncertain: Adds an alpha layer to the saved picture"}
+{"name": "Export Panorama", "category": "Capture", "kind": "command", "note": "Render a 360 degree image"}
+{"name": "Panorama Resolution", "category": "Capture", "kind": "setting", "note": "Pixel size of the 360 degree image"}
+{"name": "Stereo Panorama", "category": "Capture", "kind": "feature", "note": "uncertain: Two-eye 360 degree image for headsets"}
+{"name": "Export Video", "category": "Video Editor", "kind": "command", "note": "Render the camera path to a movie file"}
+{"name": "Video Editor", "category": "Video Editor", "kind": "editor", "note": "Window for building camera path clips"}
+{"name": "Add Keyframe", "category": "Video Editor", "kind": "command", "note": "Place a camera key at the current view"}
+{"name": "Delete Keyframe", "category": "Video Editor", "kind": "command", "note": "Remove a camera key"}
+{"name": "Keyframe Time", "category": "Video Editor", "kind": "setting", "note": "When a key occurs along the clip"}
+{"name": "Keyframe Visual Settings", "category": "Video Editor", "kind": "feature", "note": "Keys can carry values such as time of day"}
+{"name": "Camera Path Smoothing", "category": "Video Editor", "kind": "setting", "note": "Rounds the path between keys"}
+{"name": "Video Duration", "category": "Video Editor", "kind": "setting", "note": "Length of the clip in seconds"}
+{"name": "Video Frame Rate", "category": "Video Editor", "kind": "setting", "note": "Frames per second of the movie"}
+{"name": "Video Resolution", "category": "Video Editor", "kind": "setting", "note": "Pixel size of the movie"}
+{"name": "Video Quality", "category": "Video Editor", "kind": "setting", "note": "Compression level of the movie file"}
+{"name": "Video Preview Playback", "category": "Video Editor", "kind": "feature", "note": "Play the path in the window before rendering"}
+{"name": "Multiple Videos", "category": "Video Editor", "kind": "feature", "note": "Several named clips per project"}
+{"name": "Video Time of Day Animation", "category": "Video Editor", "kind": "feature", "note": "Sun moves during the clip"}
+{"name": "Export Image Sequence", "category": "Video Editor", "kind": "feature", "note": "uncertain: Numbered pictures instead of a movie"}
+{"name": "Video Field of View Key", "category": "Video Editor", "kind": "feature", "note": "Field of view changes between keys"}
+{"name": "Video Export 360", "category": "Video Editor", "kind": "feature", "note": "uncertain: Render a 360 degree movie"}
+{"name": "Material Editor", "category": "Material Editor", "kind": "editor", "note": "Window for adjusting how each material looks in Enscape"}
+{"name": "Material List", "category": "Material Editor", "kind": "editor", "note": "uncertain: List of project materials with search and filter"}
+{"name": "Material Type", "category": "Material Editor", "kind": "setting", "note": "Selects the shading model such as standard, glass or water"}
+{"name": "Standard Material", "category": "Material Editor", "kind": "feature", "note": "General purpose opaque and semi-opaque surface"}
+{"name": "Glass Material", "category": "Material Editor", "kind": "feature", "note": "Transparent refractive surface"}
+{"name": "Water Material", "category": "Material Editor", "kind": "feature", "note": "Animated reflective liquid surface"}
+{"name": "Foliage Material", "category": "Material Editor", "kind": "feature", "note": "Leaf surface with translucency and wind"}
+{"name": "Grass Material", "category": "Material Editor", "kind": "feature", "note": "Surface that grows blades of grass"}
+{"name": "Self-Illuminated Material", "category": "Material Editor", "kind": "feature", "note": "Surface that gives off light"}
+{"name": "Decal Material", "category": "Material Editor", "kind": "feature", "note": "uncertain: Image projected over other surfaces"}
+{"name": "Albedo Colour", "category": "Material Editor", "kind": "setting", "note": "Base colour of a surface"}
+{"name": "Albedo Texture", "category": "Material Editor", "kind": "setting", "note": "Image giving the base colour"}
+{"name": "Texture Tint", "category": "Material Editor", "kind": "setting", "note": "Colour multiplied with the image"}
+{"name": "Image Fade", "category": "Material Editor", "kind": "setting", "note": "uncertain: Blend between plain colour and image"}
+{"name": "Roughness", "category": "Material Editor", "kind": "setting", "note": "How blurred the reflections on the surface are"}
+{"name": "Roughness Map", "category": "Material Editor", "kind": "setting", "note": "Image driving roughness across a surface"}
+{"name": "Metallic", "category": "Material Editor", "kind": "setting", "note": "Whether the surface behaves like metal"}
+{"name": "Metallic Map", "category": "Material Editor", "kind": "setting", "note": "Image driving metalness across a surface"}
+{"name": "Specular", "category": "Material Editor", "kind": "setting", "note": "Strength of non-metal reflection"}
+{"name": "Normal Map", "category": "Material Editor", "kind": "setting", "note": "Image faking small surface relief"}
+{"name": "Normal Map Strength", "category": "Material Editor", "kind": "setting", "note": "How strong the faked relief appears"}
+{"name": "Bump Map", "category": "Material Editor", "kind": "setting", "note": "Greyscale image faking small surface relief"}
+{"name": "Height Map", "category": "Material Editor", "kind": "setting", "note": "uncertain: Image giving apparent depth to a surface"}
+{"name": "Transparency Amount", "category": "Material Editor", "kind": "setting", "note": "How see-through a surface is"}
+{"name": "Cutout", "category": "Material Editor", "kind": "setting", "note": "Transparent areas from an image cut-out"}
+{"name": "Opacity Map", "category": "Material Editor", "kind": "setting", "note": "Image controlling where a surface is see-through"}
+{"name": "Translucency", "category": "Material Editor", "kind": "setting", "note": "uncertain: Light shining through thin material"}
+{"name": "Emission Colour", "category": "Material Editor", "kind": "setting", "note": "Colour of light given off"}
+{"name": "Emission Luminance", "category": "Material Editor", "kind": "setting", "note": "Brightness of emissive surface in luminance units"}
+{"name": "Emission Texture", "category": "Material Editor", "kind": "setting", "note": "Image controlling where a surface glows"}
+{"name": "Emissive Light Casting", "category": "Material Editor", "kind": "setting", "note": "Whether the glow lights the scene"}
+{"name": "Texture Scale", "category": "Material Editor", "kind": "setting", "note": "Real-world size of the image tile"}
+{"name": "Texture Rotation", "category": "Material Editor", "kind": "setting", "note": "Turns the image on the surface"}
+{"name": "Texture Offset", "category": "Material Editor", "kind": "setting", "note": "Shifts the image on the surface"}
+{"name": "Texture Flip", "category": "Material Editor", "kind": "setting", "note": "uncertain: Mirrors the image on the surface"}
+{"name": "Texture Mapping Projection", "category": "Material Editor", "kind": "setting", "note": "uncertain: How the image wraps on surfaces such as box or UV"}
+{"name": "Two-Sided Material", "category": "Material Editor", "kind": "setting", "note": "Renders the back of a face too"}
+{"name": "Glass Colour", "category": "Material Editor", "kind": "setting", "note": "Tint of the glass"}
+{"name": "Glass Roughness", "category": "Material Editor", "kind": "setting", "note": "Frosting amount of the glass"}
+{"name": "Glass Thickness", "category": "Material Editor", "kind": "setting", "note": "uncertain: Depth of glass affecting tint"}
+{"name": "Glass Index of Refraction", "category": "Material Editor", "kind": "setting", "note": "uncertain: How strongly glass bends light"}
+{"name": "Water Colour", "category": "Material Editor", "kind": "setting", "note": "Tint of the water"}
+{"name": "Water Wave Height", "category": "Material Editor", "kind": "setting", "note": "Size of the waves"}
+{"name": "Water Ripples", "category": "Material Editor", "kind": "setting", "note": "uncertain: Amount of small surface ripples"}
+{"name": "Water Direction", "category": "Material Editor", "kind": "setting", "note": "uncertain: Direction waves travel"}
+{"name": "Water Transparency", "category": "Material Editor", "kind": "setting", "note": "uncertain: How clear the water is"}
+{"name": "Grass Height", "category": "Material Editor", "kind": "setting", "note": "uncertain: Length of the blades"}
+{"name": "Grass Density", "category": "Material Editor", "kind": "setting", "note": "How many blades grow on the surface"}
+{"name": "Grass Colour", "category": "Material Editor", "kind": "setting", "note": "uncertain: Tint and variation of the blades"}
+{"name": "Foliage Translucency", "category": "Material Editor", "kind": "setting", "note": "Light passing through leaves"}
+{"name": "Mirror Material", "category": "Material Editor", "kind": "feature", "note": "uncertain: Perfect reflective surface"}
+{"name": "Material Library", "category": "Material Editor", "kind": "feature", "note": "Ready-made materials to apply"}
+{"name": "Material Reset", "category": "Material Editor", "kind": "command", "note": "Restore host material values"}
+{"name": "Material Picker", "category": "Material Editor", "kind": "tool", "note": "Pick a material by clicking in the 3D view"}
+{"name": "Material Preview Sphere", "category": "Material Editor", "kind": "feature", "note": "Preview shape showing the current material"}
+{"name": "Material Search", "category": "Material Editor", "kind": "feature", "note": "Find materials by name"}
+{"name": "Used Materials Filter", "category": "Material Editor", "kind": "feature", "note": "uncertain: Show only materials in the project or view"}
+{"name": "Material Sync to Host", "category": "Material Editor", "kind": "feature", "note": "Enscape edits stored back into the host document"}
+{"name": "Sun Light", "category": "Lighting", "kind": "feature", "note": "Directional light from the sun position"}
+{"name": "Sky Light", "category": "Lighting", "kind": "feature", "note": "Ambient light from the sky dome"}
+{"name": "Point Light", "category": "Lighting", "kind": "feature", "note": "Light from a single position in all directions"}
+{"name": "Spot Light", "category": "Lighting", "kind": "feature", "note": "Cone shaped light"}
+{"name": "Rectangle Light", "category": "Lighting", "kind": "feature", "note": "Light from a flat rectangle"}
+{"name": "Disc Light", "category": "Lighting", "kind": "feature", "note": "Light from a flat circle"}
+{"name": "Sphere Light", "category": "Lighting", "kind": "feature", "note": "Light from a ball"}
+{"name": "Line Light", "category": "Lighting", "kind": "feature", "note": "Light from a thin line"}
+{"name": "IES Profile", "category": "Lighting", "kind": "setting", "note": "Photometric file shaping the light distribution"}
+{"name": "Light Intensity", "category": "Lighting", "kind": "setting", "note": "Brightness of a light source"}
+{"name": "Light Colour", "category": "Lighting", "kind": "setting", "note": "Colour of the emitted light"}
+{"name": "Light Colour Temperature", "category": "Lighting", "kind": "setting", "note": "Warmth of white light in kelvin"}
+{"name": "Light Size", "category": "Lighting", "kind": "setting", "note": "Physical size affecting shadow softness"}
+{"name": "Spot Angle", "category": "Lighting", "kind": "setting", "note": "Width of the spot cone"}
+{"name": "Spot Blend", "category": "Lighting", "kind": "setting", "note": "Softness of the cone edge"}
+{"name": "Light Shadows Toggle", "category": "Lighting", "kind": "setting", "note": "Whether a light casts shadows"}
+{"name": "Light Source Visibility", "category": "Lighting", "kind": "setting", "note": "uncertain: Show or hide the lamp body or glow"}
+{"name": "Light Falloff", "category": "Lighting", "kind": "setting", "note": "Fade of intensity with distance"}
+{"name": "Lights From Host Families", "category": "Lighting", "kind": "feature", "note": "Host light fixtures become Enscape lights"}
+{"name": "Emissive Materials As Lights", "category": "Lighting", "kind": "feature", "note": "Glowing surfaces illuminate the surroundings"}
+{"name": "Light Dimming", "category": "Lighting", "kind": "setting", "note": "uncertain: Reduces light output"}
+{"name": "Light Linking To Asset", "category": "Lighting", "kind": "feature", "note": "Lights belong to library lamps"}
+{"name": "Light Proxy Assets", "category": "Asset Library", "kind": "feature", "note": "Library lamps with built-in light sources"}
+{"name": "Light Groups", "category": "Lighting", "kind": "feature", "note": "uncertain: Switch collections of lights together"}
+{"name": "Day and Night Switch", "category": "Lighting", "kind": "feature", "note": "uncertain: Quick change between day and night lighting"}
+{"name": "Artificial Lights Only", "category": "Lighting", "kind": "setting", "note": "uncertain: Hide sun to see only lamp lighting"}
+{"name": "Sun Only", "category": "Lighting", "kind": "setting", "note": "uncertain: Hide lamps to see sun lighting only"}
+{"name": "IES Rotation", "category": "Lighting", "kind": "setting", "note": "uncertain: Turn the photometric pattern"}
+{"name": "Lumen Override", "category": "Lighting", "kind": "setting", "note": "uncertain: Replace file lumen value with a chosen one"}
+{"name": "Asset Library Window", "category": "Asset Library", "kind": "editor", "note": "Browser of ready-made objects"}
+{"name": "Asset Categories", "category": "Asset Library", "kind": "feature", "note": "Grouping of assets by type"}
+{"name": "People Assets", "category": "Asset Library", "kind": "feature", "note": "Standing, sitting and walking human figures"}
+{"name": "Animated People", "category": "Asset Library", "kind": "feature", "note": "Human figures with looped movement"}
+{"name": "Vegetation Assets", "category": "Asset Library", "kind": "feature", "note": "Trees, shrubs, flowers and plants"}
+{"name": "Trees", "category": "Asset Library", "kind": "feature", "note": "Large plants in several species and sizes"}
+{"name": "Vehicle Assets", "category": "Asset Library", "kind": "feature", "note": "Cars and other vehicles"}
+{"name": "Furniture Assets", "category": "Asset Library", "kind": "feature", "note": "Chairs, tables, sofas, beds and storage"}
+{"name": "Lamp Assets", "category": "Asset Library", "kind": "feature", "note": "Ceiling, wall, floor and street lamps"}
+{"name": "Sound Assets", "category": "Asset Library", "kind": "feature", "note": "Placed audio emitters such as birds or traffic"}
+{"name": "Chaos Cosmos Assets", "category": "Asset Library", "kind": "feature", "note": "uncertain: Models from the Chaos Cosmos library"}
+{"name": "Asset Search Box", "category": "Asset Library", "kind": "feature", "note": "Type to find assets by name"}
+{"name": "Place Asset", "category": "Asset Library", "kind": "command", "note": "Click in the view to set an asset"}
+{"name": "Asset Proxy Placeholder", "category": "Asset Library", "kind": "feature", "note": "Light stand-in in the host for a full asset"}
+{"name": "Asset Variation", "category": "Asset Library", "kind": "setting", "note": "Choose a different look of the same asset"}
+{"name": "Asset Walk Path", "category": "Asset Library", "kind": "tool", "note": "uncertain: Draw a path for a figure to follow"}
+{"name": "Custom Assets", "category": "Asset Library", "kind": "feature", "note": "Own models saved as reusable assets"}
+{"name": "Custom Asset Export", "category": "Asset Library", "kind": "command", "note": "Save selected host objects as a custom asset"}
+{"name": "Custom Asset Import", "category": "Asset Library", "kind": "command", "note": "Add a custom asset file to the library"}
+{"name": "Custom Asset Lights", "category": "Asset Library", "kind": "feature", "note": "uncertain: Custom assets can include light sources"}
+{"name": "Sound Source", "category": "Sound", "kind": "feature", "note": "Positional audio emitter placed in the scene"}
+{"name": "Sound Volume", "category": "Sound", "kind": "setting", "note": "uncertain: Loudness of an emitter"}
+{"name": "Sound Radius", "category": "Sound", "kind": "setting", "note": "uncertain: Distance range over which the sound is heard"}
+{"name": "Custom Sound File", "category": "Sound", "kind": "feature", "note": "Use own audio file for an emitter"}
+{"name": "Sound Loop", "category": "Sound", "kind": "setting", "note": "uncertain: Repeat the sound continuously"}
+{"name": "Export Standalone", "category": "Output", "kind": "command", "note": "Pack project into a walkable executable"}
+{"name": "Standalone Navigation Controls", "category": "Output", "kind": "feature", "note": "Walk, fly and view switching inside the packed viewer"}
+{"name": "Standalone Texture Compression", "category": "Output", "kind": "setting", "note": "uncertain: Packed textures compressed to limit file size"}
+{"name": "Standalone Includes Views", "category": "Output", "kind": "feature", "note": "Saved views are carried into the packed viewer"}
+{"name": "Standalone Includes Visual Settings", "category": "Output", "kind": "feature", "note": "Atmosphere and image settings carried into the viewer"}
+{"name": "Web Standalone", "category": "Output", "kind": "feature", "note": "uncertain: Browser-viewable walkthrough shared by a link"}
+{"name": "Virtual Reality Mode", "category": "VR", "kind": "feature", "note": "View the scene in a headset"}
+{"name": "Supported VR Headsets", "category": "VR", "kind": "feature", "note": "Compatibility with common PC-connected headsets"}
+{"name": "VR Teleport Navigation", "category": "VR", "kind": "feature", "note": "Point and jump to a floor position with a controller"}
+{"name": "VR Controller Menu", "category": "VR", "kind": "feature", "note": "uncertain: Menu on the hand controller to change settings"}
+{"name": "VR Time of Day Control", "category": "VR", "kind": "feature", "note": "uncertain: Change sun time while inside the headset"}
+{"name": "VR Walk Navigation", "category": "VR", "kind": "feature", "note": "uncertain: Move with controller thumbstick"}
+{"name": "Video With Sound", "category": "Video Editor", "kind": "feature", "note": "uncertain: Sound emitters are audible in exported videos"}
+{"name": "Revit Enscape Ribbon Tab", "category": "Host: Revit", "kind": "editor", "note": "Ribbon group holding Enscape commands in Revit"}
+{"name": "Revit Light Families", "category": "Host: Revit", "kind": "feature", "note": "Revit light fixture families drive Enscape lights"}
+{"name": "Revit Material Appearance Import", "category": "Host: Revit", "kind": "feature", "note": "Revit render appearance assets become Enscape materials"}
+{"name": "Revit Design Options", "category": "Host: Revit", "kind": "feature", "note": "uncertain: Only the active design option appears"}
+{"name": "Revit Phase Filters", "category": "Host: Revit", "kind": "feature", "note": "uncertain: Phase filters of the 3D view decide what shows"}
+{"name": "Revit Worksets Visibility", "category": "Host: Revit", "kind": "feature", "note": "uncertain: Closed or hidden worksets are not rendered"}
+{"name": "Revit Linked Models", "category": "Host: Revit", "kind": "feature", "note": "Linked Revit files are rendered with the host"}
+{"name": "Revit 3D View Camera", "category": "Host: Revit", "kind": "feature", "note": "Enscape follows the active 3D view camera"}
+{"name": "Revit Section Box Cut", "category": "Host: Revit", "kind": "feature", "note": "The 3D view section box cuts the render"}
+{"name": "Revit Sun Settings Link", "category": "Host: Revit", "kind": "feature", "note": "Revit sun and location feed Enscape"}
+{"name": "Revit Asset Family Proxies", "category": "Host: Revit", "kind": "feature", "note": "uncertain: Placed assets appear as families in Revit"}
+{"name": "Revit Decals", "category": "Host: Revit", "kind": "feature", "note": "uncertain: Revit decal types appear in Enscape"}
+{"name": "Revit Selection Highlight", "category": "Host: Revit", "kind": "feature", "note": "uncertain: Selected Revit elements are marked in Enscape"}
+{"name": "SketchUp Enscape Toolbar", "category": "Host: SketchUp", "kind": "editor", "note": "Toolbar of Enscape commands in SketchUp"}
+{"name": "SketchUp Scenes As Views", "category": "Host: SketchUp", "kind": "feature", "note": "SketchUp scenes become Enscape views"}
+{"name": "SketchUp Shadow Settings Link", "category": "Host: SketchUp", "kind": "feature", "note": "Date and time of SketchUp shadows drive the sun"}
+{"name": "SketchUp Geolocation Link", "category": "Host: SketchUp", "kind": "feature", "note": "Model location sets sun position"}
+{"name": "SketchUp Tags Visibility", "category": "Host: SketchUp", "kind": "feature", "note": "Hidden tags are not rendered"}
+{"name": "SketchUp Section Planes", "category": "Host: SketchUp", "kind": "feature", "note": "Section cuts apply in Enscape"}
+{"name": "SketchUp Components Instancing", "category": "Host: SketchUp", "kind": "feature", "note": "Repeated components render as instances"}
+{"name": "SketchUp Enscape Object Attributes", "category": "Host: SketchUp", "kind": "feature", "note": "uncertain: Per-object flags such as proxy or hidden in Enscape"}
+{"name": "SketchUp Light Objects", "category": "Host: SketchUp", "kind": "tool", "note": "uncertain: Place Enscape lights inside the model"}
+{"name": "Rhino Enscape Toolbar", "category": "Host: Rhino", "kind": "editor", "note": "Toolbar of Enscape commands in Rhino"}
+{"name": "Rhino Named Views Link", "category": "Host: Rhino", "kind": "feature", "note": "Named views become Enscape views"}
+{"name": "Rhino Layer Visibility", "category": "Host: Rhino", "kind": "feature", "note": "Hidden layers are not rendered"}
+{"name": "Rhino Block Instances", "category": "Host: Rhino", "kind": "feature", "note": "Block instances render as instances"}
+{"name": "Rhino Clipping Planes", "category": "Host: Rhino", "kind": "feature", "note": "Clipping planes cut the render"}
+{"name": "Rhino Lights", "category": "Host: Rhino", "kind": "feature", "note": "Rhino lights become Enscape lights"}
+{"name": "Rhino Render Materials", "category": "Host: Rhino", "kind": "feature", "note": "Rhino render materials carry into Enscape"}
+{"name": "Rhino Object Properties Page", "category": "Host: Rhino", "kind": "feature", "note": "uncertain: Per-object Enscape options in object properties"}
+{"name": "Archicad Enscape Toolbar", "category": "Host: Archicad", "kind": "editor", "note": "uncertain: Toolbar of Enscape commands in Archicad"}
+{"name": "Archicad Surfaces Import", "category": "Host: Archicad", "kind": "feature", "note": "Archicad surface settings become Enscape materials"}
+{"name": "Archicad Lamp Objects", "category": "Host: Archicad", "kind": "feature", "note": "uncertain: Archicad lamp objects become Enscape lights"}
+{"name": "Archicad Camera Sync", "category": "Host: Archicad", "kind": "feature", "note": "Archicad perspective camera is followed"}
+{"name": "Archicad Layer Visibility", "category": "Host: Archicad", "kind": "feature", "note": "uncertain: Layer combinations decide what is rendered"}
+{"name": "Archicad Sun Location Link", "category": "Host: Archicad", "kind": "feature", "note": "Project location and sun settings feed Enscape"}
+{"name": "Vectorworks Enscape Menu", "category": "Host: Vectorworks", "kind": "editor", "note": "uncertain: Menu of Enscape commands in Vectorworks"}
+{"name": "Vectorworks Saved Views Link", "category": "Host: Vectorworks", "kind": "feature", "note": "uncertain: Saved views become Enscape views"}
+{"name": "Vectorworks Textures Import", "category": "Host: Vectorworks", "kind": "feature", "note": "uncertain: Vectorworks textures carry into Enscape"}
+{"name": "Vectorworks Class Visibility", "category": "Host: Vectorworks", "kind": "feature", "note": "uncertain: Hidden classes and layers are not rendered"}
+{"name": "Vectorworks Light Objects", "category": "Host: Vectorworks", "kind": "feature", "note": "uncertain: Vectorworks lights become Enscape lights"}
+{"name": "Vectorworks Heliodon", "category": "Host: Vectorworks", "kind": "feature", "note": "uncertain: Heliodon sun settings feed Enscape"}
+{"name": "Live Update Of Model", "category": "Plug-in", "kind": "feature", "note": "Changes in host appear in Enscape without restart"}
+{"name": "General Settings Window", "category": "Plug-in toolbar", "kind": "editor", "note": "Dialog with general program options such as language, navigation and graphics"}
+{"name": "Help Button", "category": "Plug-in toolbar", "kind": "command", "note": "uncertain: Opens online help from the toolbar"}
+{"name": "Feedback Button", "category": "Plug-in toolbar", "kind": "command", "note": "uncertain: Opens a form to report issues or ideas"}
+{"name": "Export Standalone Button", "category": "Plug-in toolbar", "kind": "command", "note": "Starts a standalone export"}
+{"name": "Start Enscape Button", "category": "Plug-in toolbar", "kind": "command", "note": "Launches the Enscape render window"}
+{"name": "Wind Animation For Vegetation", "category": "Rendering", "kind": "feature", "note": "Trees and grass sway in the wind"}
+{"name": "Animated Water", "category": "Rendering", "kind": "feature", "note": "Water surface moves over time"}
+{"name": "Window Reflections", "category": "Rendering", "kind": "feature", "note": "Glass reflects the surroundings"}
+{"name": "Soft Shadows", "category": "Rendering", "kind": "feature", "note": "Penumbra from large light sources"}
+{"name": "Volumetric Light", "category": "Rendering", "kind": "feature", "note": "uncertain: Visible light beams in fog or haze"}
+{"name": "Sky Reflection On Glass", "category": "Rendering", "kind": "feature", "note": "Sky visible in reflections of windows"}
+{"name": "Illumination Of Emissive Panels", "category": "Rendering", "kind": "feature", "note": "Light panels in ceilings brighten rooms"}
+{"name": "Two Point Perspective Mode", "category": "Camera", "kind": "feature", "note": "Vertical lines stay parallel in the view"}
+{"name": "Lens Distortion Control", "category": "Camera", "kind": "setting", "note": "uncertain: Barrel or pincushion warping of the image"}
+{"name": "Render Style White", "category": "Render Style", "kind": "setting", "note": "All surfaces in plain white with lighting"}
+{"name": "Render Style Clay", "category": "Render Style", "kind": "setting", "note": "uncertain: Uniform clay colour with shading"}
+{"name": "Render Style Outline", "category": "Render Style", "kind": "setting", "note": "uncertain: Line drawing look over simple shading"}
+{"name": "Render Style Depth", "category": "Render Style", "kind": "setting", "note": "uncertain: Greyscale by distance"}
+{"name": "Render Style Material ID", "category": "Render Style", "kind": "setting", "note": "uncertain: Flat colour per material"}
+{"name": "Background Colour", "category": "Render Style", "kind": "setting", "note": "uncertain: Plain colour behind the model"}
+{"name": "Background Image", "category": "Render Style", "kind": "setting", "note": "uncertain: Picture behind the model"}
+{"name": "Pause Rendering When Idle", "category": "Enscape Settings > Rendering", "kind": "setting", "note": "uncertain: Save graphics resources when the window is unfocused"}
+{"name": "Render Window On Second Monitor", "category": "Enscape UI", "kind": "feature", "note": "uncertain: Place the render window on another display"}
+{"name": "Update Notification", "category": "Enscape UI", "kind": "feature", "note": "uncertain: Message when a newer version is available"}
+{"name": "Rhino Render Mesh Settings", "category": "Host: Rhino", "kind": "feature", "note": "Rhino mesh density options feed Enscape meshing"}

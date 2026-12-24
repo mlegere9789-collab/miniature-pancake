@@ -1,0 +1,44 @@
+Views Panel|Views|editor|Window listing saved views to switch between|View list management|
+Add View|Views|command|Store the current camera as a new view|Saved view|
+Update View|Views|command|Overwrite a stored view with the current camera|View list management|
+Rename View|Views|command|Change the name of a saved view|View list management|
+Delete View|Views|command|Remove a saved view|View list management|
+Reorder Views|Views|command|Change the order of the view list|View list management|
+View Thumbnails|Views|feature|Small preview picture for every stored view|View thumbnails|
+Views Synchronised With Host|Views|feature|Host views and scenes appear as Enscape views|Named views from host|
+Per-View Visual Settings|Views|feature|A view remembers its own visual settings|Per-view atmosphere|
+Per-View Visibility|Views|feature|A view remembers which layers and objects show|Per-view visibility|
+Section Box|Views|feature|Cuts the model with a box from the host|Clipping planes from host|
+Section Planes|Views|feature|Cuts the model with planes from the host|Clipping planes from host|
+Sync Views|Plug-in toolbar|command|Keep host camera and Enscape camera linked|Camera sync both ways|
+Aspect Ratio Frame|Capture|setting|Crops the preview to an output aspect ratio|Image aspect ratio|
+Export Image|Capture|command|Save the current view as a picture|Image export|
+Export Image Format|Capture|setting|Choose PNG or JPEG file type|Image formats|
+Export Image Quality|Capture|setting|Compression level for lossy formats|Image formats|U
+Export Folder|Capture|setting|Directory where captures are stored|File naming|
+Export File Name Pattern|Capture|setting|Naming of exports from project and view|File naming|
+Batch Export|Capture|command|Render several views to files in one run|Batch export of views|
+Export Depth Map|Capture|feature|Saves a distance image next to the picture|Depth pass|
+Export Material ID|Capture|feature|Saves flat colour image with a colour per material|Object and material identifier passes|
+Export Transparent Background|Capture|feature|Sky area is transparent in the saved image|Transparent background|
+Export Alpha Channel|Capture|feature|Adds an alpha layer to the saved picture|Alpha channel|U
+Export Panorama|Capture|command|Render a 360 degree image|Equirectangular panorama|
+Panorama Resolution|Capture|setting|Pixel size of the 360 degree image|Panorama size|
+Stereo Panorama|Capture|feature|Two-eye 360 degree image for headsets|Stereo panorama|U
+Export Video|Video Editor|command|Render the camera path to a movie file|Video file output|
+Video Editor|Video Editor|editor|Window for building camera path clips|Camera path|
+Add Keyframe|Video Editor|command|Place a camera key at the current view|Keyframe editing|
+Delete Keyframe|Video Editor|command|Remove a camera key|Keyframe editing|
+Keyframe Time|Video Editor|setting|When a key occurs along the clip|Keyframe editing|
+Keyframe Visual Settings|Video Editor|feature|Keys can carry values such as time of day|Per-key field of view|
+Camera Path Smoothing|Video Editor|setting|Rounds the path between keys|Smooth path|
+Video Duration|Video Editor|setting|Length of the clip in seconds|Frame count|
+Video Frame Rate|Video Editor|setting|Frames per second of the movie|Frame rate presets|
+Video Resolution|Video Editor|setting|Pixel size of the movie|Video resolution presets|
+Video Quality|Video Editor|setting|Compression level of the movie file|Video file output|
+Video Preview Playback|Video Editor|feature|Play the path in the window before rendering|Clip preview|
+Multiple Videos|Video Editor|feature|Several named clips per project|Batch clips|
+Video Time of Day Animation|Video Editor|feature|Sun moves during the clip|Sun animation|
+Export Image Sequence|Video Editor|feature|Numbered pictures instead of a movie|Image sequence output|U
+Video Field of View Key|Video Editor|feature|Field of view changes between keys|Per-key field of view|
+Video Export 360|Video Editor|feature|Render a 360 degree movie|Panorama clip|U

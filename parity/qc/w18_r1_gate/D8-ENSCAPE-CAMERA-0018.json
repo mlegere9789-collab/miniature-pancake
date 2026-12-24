@@ -1,0 +1,192 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8OutscapeDefaultSensorWidth36mm"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_view.h"
+ ],
+ "commit": "80c0fb915765fe29e96a34c22acb33b658cf4879",
+ "seed": "2",
+ "executed_line_count": 3,
+ "candidate_mutants": 14,
+ "baseline": {
+  "extra::Sq8OutscapeDefaultSensorWidth36mm": {
+   "seconds": 0.02,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8OutscapeDefaultSensorWidth36mm"
+   ]
+  }
+ },
+ "mutants_tried": 4,
+ "killed": 4,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 53,
+   "function": "dino8::kernel::outscape::HorizontalFov(dino8::kernel::outscape::PinholeCamera const&)",
+   "original": "inline double HorizontalFov(const PinholeCamera& c) { return 2.0 * std::atan(c.sensorWidthMm / (2.0 * c.focalMm)); }",
+   "mutated": "inline double HorizontalFov(const PinholeCamera& c) { return 2.0 * std::atan(c.sensorWidthMm / (2.0 / c.focalMm)); }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: sensor: 18 mm on the default sensor is 90 deg",
+   "killed_by": "extra::Sq8OutscapeDefaultSensorWidth36mm"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 53,
+   "function": "dino8::kernel::outscape::HorizontalFov(dino8::kernel::outscape::PinholeCamera const&)",
+   "original": "inline double HorizontalFov(const PinholeCamera& c) { return 2.0 * std::atan(c.sensorWidthMm / (2.0 * c.focalMm)); }",
+   "mutated": "inline double HorizontalFov(const PinholeCamera& c) { return -2.0 * std::atan(c.sensorWidthMm / (2.0 * c.focalMm)); }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: sensor: 18 mm on the default sensor is 90 deg",
+   "killed_by": "extra::Sq8OutscapeDefaultSensorWidth36mm"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 55,
+   "function": "dino8::kernel::outscape::VerticalFovFromHorizontal(double, double)",
+   "original": "inline double VerticalFovFromHorizontal(double horizontalFov, double aspect) { return 2.0 * std::atan(std::tan(horizontalFov / 2.0) / aspect); }",
+   "mutated": "inline double VerticalFovFromHorizontal(double horizontalFov, double aspect) { return 2.0 * std::atan(std::tan(horizontalFov / 4.0) / aspect); }",
+   "operator": "literal-float",
+   "desc": "2.0 -> 4.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: sensor: a 3:2 frame has a 24 mm sensor height, 36.8699 deg vertical at 36 mm",
+   "killed_by": "extra::Sq8OutscapeDefaultSensorWidth36mm"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 55,
+   "function": "dino8::kernel::outscape::VerticalFovFromHorizontal(double, double)",
+   "original": "inline double VerticalFovFromHorizontal(double horizontalFov, double aspect) { return 2.0 * std::atan(std::tan(horizontalFov / 2.0) / aspect); }",
+   "mutated": "inline double VerticalFovFromHorizontal(double horizontalFov, double aspect) { return 2.0 / std::atan(std::tan(horizontalFov / 2.0) / aspect); }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: sensor: a 3:2 frame has a 24 mm sensor height, 36.8699 deg vertical at 36 mm",
+   "killed_by": "extra::Sq8OutscapeDefaultSensorWidth36mm"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_view.h :: dino8::kernel::outscape::HorizontalFov(dino8::kernel::outscape::PinholeCamera const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_view.h :: dino8::kernel::outscape::VerticalFovFromHorizontal(double, double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 34.6,
+  "per_mutant_wall": 8.6,
+  "per_mutant_worker_mean": 8.6,
+  "build_mean": 8.6,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 53,
+   "function": "dino8::kernel::outscape::HorizontalFov(dino8::kernel::outscape::PinholeCamera const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline double HorizontalFov(const PinholeCamera& c) { return 2.0 * std::atan(c.sensorWidthMm / (2.0 * c.focalMm)); }",
+   "mutated": "inline double HorizontalFov(const PinholeCamera& c) { return 2.0 * std::atan(c.sensorWidthMm / (2.0 / c.focalMm)); }",
+   "build_seconds": 8.94,
+   "killed_by": "extra::Sq8OutscapeDefaultSensorWidth36mm",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sensor: 18 mm on the default sensor is 90 deg",
+   "test_seconds": 0.01,
+   "seconds": 9.18
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 53,
+   "function": "dino8::kernel::outscape::HorizontalFov(dino8::kernel::outscape::PinholeCamera const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2.0",
+   "original": "inline double HorizontalFov(const PinholeCamera& c) { return 2.0 * std::atan(c.sensorWidthMm / (2.0 * c.focalMm)); }",
+   "mutated": "inline double HorizontalFov(const PinholeCamera& c) { return -2.0 * std::atan(c.sensorWidthMm / (2.0 * c.focalMm)); }",
+   "build_seconds": 7.51,
+   "killed_by": "extra::Sq8OutscapeDefaultSensorWidth36mm",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sensor: 18 mm on the default sensor is 90 deg",
+   "test_seconds": 0.01,
+   "seconds": 7.54
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 55,
+   "function": "dino8::kernel::outscape::VerticalFovFromHorizontal(double, double)",
+   "operator": "literal-float",
+   "desc": "2.0 -> 4.0",
+   "original": "inline double VerticalFovFromHorizontal(double horizontalFov, double aspect) { return 2.0 * std::atan(std::tan(horizontalFov / 2.0) / aspect); }",
+   "mutated": "inline double VerticalFovFromHorizontal(double horizontalFov, double aspect) { return 2.0 * std::atan(std::tan(horizontalFov / 4.0) / aspect); }",
+   "build_seconds": 8.95,
+   "killed_by": "extra::Sq8OutscapeDefaultSensorWidth36mm",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sensor: a 3:2 frame has a 24 mm sensor height, 36.8699 deg vertical at 36 mm",
+   "test_seconds": 0.01,
+   "seconds": 8.97
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 55,
+   "function": "dino8::kernel::outscape::VerticalFovFromHorizontal(double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline double VerticalFovFromHorizontal(double horizontalFov, double aspect) { return 2.0 * std::atan(std::tan(horizontalFov / 2.0) / aspect); }",
+   "mutated": "inline double VerticalFovFromHorizontal(double horizontalFov, double aspect) { return 2.0 / std::atan(std::tan(horizontalFov / 2.0) / aspect); }",
+   "build_seconds": 8.86,
+   "killed_by": "extra::Sq8OutscapeDefaultSensorWidth36mm",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sensor: a 3:2 frame has a 24 mm sensor height, 36.8699 deg vertical at 36 mm",
+   "test_seconds": 0.01,
+   "seconds": 8.88
+  }
+ ]
+}

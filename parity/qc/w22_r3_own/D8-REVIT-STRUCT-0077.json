@@ -1,0 +1,79 @@
+[
+ {
+  "id": "a1",
+  "row": "D8-REVIT-STRUCT-0077",
+  "result": "killed",
+  "desc": "a single bar is refused",
+  "first": "FAILED: a single bar sits at the setting"
+ },
+ {
+  "id": "a2",
+  "row": "D8-REVIT-STRUCT-0077",
+  "result": "killed",
+  "desc": "a lap of 0 is accepted",
+  "first": "FAILED: no bars, no bar length, no lap, a negative multiplier: each refused"
+ },
+ {
+  "id": "a3",
+  "row": "D8-REVIT-STRUCT-0077",
+  "result": "killed",
+  "desc": "multiplier 0 refused",
+  "first": "FAILED: multiplier 0: the splices are aligned at the setting"
+ },
+ {
+  "id": "a4",
+  "row": "D8-REVIT-STRUCT-0077",
+  "result": "killed",
+  "desc": "override for bar index = bars accepted",
+  "first": "FAILED: an override for bar 3 of 3 bars or for bar -1: refused"
+ },
+ {
+  "id": "a5",
+  "row": "D8-REVIT-STRUCT-0077",
+  "result": "killed",
+  "desc": "override on bar 0 refused",
+  "first": "FAILED: a second override on bar 0 (position 0 allowed)"
+ },
+ {
+  "id": "a6",
+  "row": "D8-REVIT-STRUCT-0077",
+  "result": "killed",
+  "desc": "stagger = lap + multiplier",
+  "first": "FAILED: lap 0.640 x multiplier 0.5 = stagger 0.32"
+ },
+ {
+  "id": "a7",
+  "row": "D8-REVIT-STRUCT-0077",
+  "result": "killed",
+  "desc": "alternation period 3",
+  "first": "FAILED: default pattern alternates: 1.00 1.32 1.00 1.32"
+ },
+ {
+  "id": "a8",
+  "row": "D8-REVIT-STRUCT-0077",
+  "result": "killed",
+  "desc": "a lap that ends exactly at the bar end refused",
+  "first": "FAILED: the lap ends exactly at the end of the bar: allowed"
+ },
+ {
+  "id": "a9",
+  "row": "D8-REVIT-STRUCT-0077",
+  "result": "killed",
+  "desc": "position 0 refused",
+  "first": "FAILED: a second override on bar 0 (position 0 allowed)"
+ },
+ {
+  "id": "a10",
+  "row": "D8-REVIT-STRUCT-0077",
+  "result": "killed",
+  "desc": "patterns swapped",
+  "first": "FAILED: default pattern alternates: 1.00 1.32 1.00 1.32"
+ },
+ {
+  "id": "a11",
+  "row": "D8-REVIT-STRUCT-0077",
+  "result": "killed",
+  "desc": "override added to the computed position",
+  "first": "FAILED: a per-splice position of 3.5 on bar 2 replaces only that bar"
+ }
+]

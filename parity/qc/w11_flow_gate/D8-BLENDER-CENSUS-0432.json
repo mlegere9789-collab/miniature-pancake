@@ -1,0 +1,256 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq11FlowStringLengthCountsCharacters"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "dino8-app/src/flow/FlowNodesSq11Flow.cpp:25-30",
+  "dino8-app/src/flow/FlowNodesSq11Flow.cpp:121-128"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq11Flow.cpp"
+ ],
+ "commit": "503fc0ed978dea9724ecc23c67fbbf3fae34d71a",
+ "seed": "1",
+ "executed_line_count": 5,
+ "candidate_mutants": 6,
+ "baseline": {
+  "extra::Sq11FlowStringLengthCountsCharacters": {
+   "seconds": 0.01,
+   "checks_ok": 29,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq11FlowStringLengthCountsCharacters"
+   ]
+  }
+ },
+ "mutants_tried": 6,
+ "killed": 6,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 26,
+   "function": "dino8::flow::(anonymous namespace)::Utf8Length(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  long long n = 0;",
+   "mutated": "  long long n = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: String Length list [solved]: string #0 has 5 characters (got 6)",
+   "killed_by": "extra::Sq11FlowStringLengthCountsCharacters"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 27,
+   "function": "dino8::flow::(anonymous namespace)::Utf8Length(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  for (unsigned char ch : s) if ((ch & 0xC0) != 0x80) ++n;",
+   "mutated": "  for (unsigned char ch : s) if (!((ch & 0xC0) != 0x80)) ++n;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: String Length list [solved]: string #0 has 5 characters (got 0)",
+   "killed_by": "extra::Sq11FlowStringLengthCountsCharacters"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 27,
+   "function": "dino8::flow::(anonymous namespace)::Utf8Length(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  for (unsigned char ch : s) if ((ch & 0xC0) != 0x80) ++n;",
+   "mutated": "  for (unsigned char ch : s) if ((ch & 0xC0) == 0x80) ++n;",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: String Length list [solved]: string #0 has 5 characters (got 0)",
+   "killed_by": "extra::Sq11FlowStringLengthCountsCharacters"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 28,
+   "function": "dino8::flow::(anonymous namespace)::Utf8Length(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return n;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: String Length list [solved]: string #0 has 5 characters (got 0)",
+   "killed_by": "extra::Sq11FlowStringLengthCountsCharacters"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 126,
+   "function": "dino8::flow::(anonymous namespace)::AddText()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Integer(Utf8Length(c.Text(0)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(1, Value::Integer(Utf8Length(c.Text(0)))); };",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: String Length list [solved]: one length per string (got 0)",
+   "killed_by": "extra::Sq11FlowStringLengthCountsCharacters"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 126,
+   "function": "dino8::flow::(anonymous namespace)::AddText()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Integer(Utf8Length(c.Text(0)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Integer(Utf8Length(c.Text(1)))); };",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: String Length list [solved]: string #0 has 5 characters (got 6)",
+   "killed_by": "extra::Sq11FlowStringLengthCountsCharacters"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq11Flow.cpp :: dino8::flow::(anonymous namespace)::Utf8Length(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesSq11Flow.cpp :: dino8::flow::(anonymous namespace)::AddText()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 25.2,
+  "per_mutant_wall": 4.2,
+  "per_mutant_worker_mean": 4.2,
+  "build_mean": 4.2,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 26,
+   "function": "dino8::flow::(anonymous namespace)::Utf8Length(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  long long n = 0;",
+   "mutated": "  long long n = 1;",
+   "build_seconds": 4.03,
+   "killed_by": "extra::Sq11FlowStringLengthCountsCharacters",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: String Length list [solved]: string #0 has 5 characters (got 6)",
+   "test_seconds": 0.02,
+   "seconds": 4.06
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 27,
+   "function": "dino8::flow::(anonymous namespace)::Utf8Length(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  for (unsigned char ch : s) if ((ch & 0xC0) != 0x80) ++n;",
+   "mutated": "  for (unsigned char ch : s) if (!((ch & 0xC0) != 0x80)) ++n;",
+   "build_seconds": 3.98,
+   "killed_by": "extra::Sq11FlowStringLengthCountsCharacters",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: String Length list [solved]: string #0 has 5 characters (got 0)",
+   "test_seconds": 0.01,
+   "seconds": 4.0
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 27,
+   "function": "dino8::flow::(anonymous namespace)::Utf8Length(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "  for (unsigned char ch : s) if ((ch & 0xC0) != 0x80) ++n;",
+   "mutated": "  for (unsigned char ch : s) if ((ch & 0xC0) == 0x80) ++n;",
+   "build_seconds": 4.32,
+   "killed_by": "extra::Sq11FlowStringLengthCountsCharacters",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: String Length list [solved]: string #0 has 5 characters (got 0)",
+   "test_seconds": 0.01,
+   "seconds": 4.35
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 28,
+   "function": "dino8::flow::(anonymous namespace)::Utf8Length(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return n;",
+   "mutated": "  return {};",
+   "build_seconds": 4.18,
+   "killed_by": "extra::Sq11FlowStringLengthCountsCharacters",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: String Length list [solved]: string #0 has 5 characters (got 0)",
+   "test_seconds": 0.01,
+   "seconds": 4.2
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 126,
+   "function": "dino8::flow::(anonymous namespace)::AddText()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Integer(Utf8Length(c.Text(0)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(1, Value::Integer(Utf8Length(c.Text(0)))); };",
+   "build_seconds": 4.43,
+   "killed_by": "extra::Sq11FlowStringLengthCountsCharacters",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: String Length list [solved]: one length per string (got 0)",
+   "test_seconds": 0.01,
+   "seconds": 4.45
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+   "line": 126,
+   "function": "dino8::flow::(anonymous namespace)::AddText()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Integer(Utf8Length(c.Text(0)))); };",
+   "mutated": "    d.eval = [](EvalContext& c) { c.Out(0, Value::Integer(Utf8Length(c.Text(1)))); };",
+   "build_seconds": 4.08,
+   "killed_by": "extra::Sq11FlowStringLengthCountsCharacters",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: String Length list [solved]: string #0 has 5 characters (got 6)",
+   "test_seconds": 0.01,
+   "seconds": 4.09
+  }
+ ]
+}

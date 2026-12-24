@@ -1,0 +1,415 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6NodesFlipMatrixTransposes",
+  "extra::Sq18R2FlipMatrixOfNothingIsNothing"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSq6.cpp:358-372"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq6.cpp"
+ ],
+ "commit": "62aaa22049dedad5a62e0f20ac03d0b1878984bf",
+ "seed": "2",
+ "executed_line_count": 14,
+ "candidate_mutants": 14,
+ "baseline": {
+  "extra::Sq6NodesFlipMatrixTransposes": {
+   "seconds": 0.01,
+   "checks_ok": 10,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6NodesFlipMatrixTransposes"
+   ]
+  },
+  "extra::Sq18R2FlipMatrixOfNothingIsNothing": {
+   "seconds": 0.01,
+   "checks_ok": 2,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq18R2FlipMatrixOfNothingIsNothing"
+   ]
+  }
+ },
+ "mutants_tried": 11,
+ "killed": 11,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 3,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 361,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()",
+   "original": "    d.inputs = {In(\"Tree\", Kind::Any, Access::Tree)};",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Flip Matrix 3x4 [solved]: transposed tree",
+   "killed_by": "extra::Sq6NodesFlipMatrixTransposes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 362,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()",
+   "original": "    d.outputs = {Out(\"Tree\", Kind::Any)};",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq6NodesFlipMatrixTransposes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 364,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const Tree* t = c.TreeIn(0);",
+   "mutated": "      const Tree* t = c.TreeIn(1);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Flip Matrix 3x4 [solved]: transposed tree",
+   "killed_by": "extra::Sq6NodesFlipMatrixTransposes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 365,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!t || t->branches.empty()) return;",
+   "mutated": "      if (t || t->branches.empty()) return;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Flip Matrix 3x4 [solved]: transposed tree",
+   "killed_by": "extra::Sq6NodesFlipMatrixTransposes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 365,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!t || t->branches.empty()) return;",
+   "mutated": "      if (!t && t->branches.empty()) return;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq18R2FlipMatrixOfNothingIsNothing"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 367,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (const Branch& b : t->branches) if (b.items.size() != n) { c.Fail(\"Flip Matrix needs branches of equal length\"); return; }",
+   "mutated": "      for (const Branch& b : t->branches) if (!(b.items.size() != n)) { c.Fail(\"Flip Matrix needs branches of equal length\"); return; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Flip Matrix 3x4 [solved]: transposed tree",
+   "killed_by": "extra::Sq6NodesFlipMatrixTransposes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 367,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (const Branch& b : t->branches) if (b.items.size() != n) { c.Fail(\"Flip Matrix needs branches of equal length\"); return; }",
+   "mutated": "      for (const Branch& b : t->branches) if (b.items.size() == n) { c.Fail(\"Flip Matrix needs branches of equal length\"); return; }",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: Flip Matrix 3x4 [solved]: transposed tree",
+   "killed_by": "extra::Sq6NodesFlipMatrixTransposes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 368,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (size_t j = 0; j < n; ++j)",
+   "mutated": "      for (size_t j = 0; j + 1 < n; ++j)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: Flip Matrix 3x4 [solved]: transposed tree {0}[1,5,9];{1}[2,6,10];{2}[3,7,11]",
+   "killed_by": "extra::Sq6NodesFlipMatrixTransposes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 368,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (size_t j = 0; j < n; ++j)",
+   "mutated": "      for (size_t j = 0; j <= n; ++j)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6NodesFlipMatrixTransposes threw an uncaught exception instead of completing (basic_string::_M_create)",
+   "killed_by": "extra::Sq6NodesFlipMatrixTransposes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 369,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "original": "        for (const Branch& b : t->branches) EmitAt(c, 0, {static_cast<int>(j)}, b.items[j]);",
+   "mutated": "        for (const Branch& b : t->branches) EmitAt(c, 1, {static_cast<int>(j)}, b.items[j]);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Flip Matrix 3x4 [solved]: transposed tree",
+   "killed_by": "extra::Sq6NodesFlipMatrixTransposes"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 371,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()",
+   "original": "    r.Add(d);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Flip Matrix is in the palette under Sets > Tree",
+   "killed_by": "extra::Sq6NodesFlipMatrixTransposes"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "delete-statement": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq6.cpp :: dino8::flow::(anonymous namespace)::AddSets()": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesSq6.cpp :: dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 151.5,
+  "per_mutant_wall": 13.8,
+  "per_mutant_worker_mean": 13.8,
+  "build_mean": 13.7,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 361,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    d.inputs = {In(\"Tree\", Kind::Any, Access::Tree)};",
+   "mutated": "    ;",
+   "build_seconds": 14.55,
+   "killed_by": "extra::Sq6NodesFlipMatrixTransposes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Flip Matrix 3x4 [solved]: transposed tree",
+   "test_seconds": 0.01,
+   "seconds": 14.58
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 362,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    d.outputs = {Out(\"Tree\", Kind::Any)};",
+   "mutated": "    ;",
+   "build_seconds": 13.92,
+   "killed_by": "extra::Sq6NodesFlipMatrixTransposes",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 13.96
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 364,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const Tree* t = c.TreeIn(0);",
+   "mutated": "      const Tree* t = c.TreeIn(1);",
+   "build_seconds": 12.9,
+   "killed_by": "extra::Sq6NodesFlipMatrixTransposes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Flip Matrix 3x4 [solved]: transposed tree",
+   "test_seconds": 0.01,
+   "seconds": 12.92
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 365,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!t || t->branches.empty()) return;",
+   "mutated": "      if (t || t->branches.empty()) return;",
+   "build_seconds": 13.28,
+   "killed_by": "extra::Sq6NodesFlipMatrixTransposes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Flip Matrix 3x4 [solved]: transposed tree",
+   "test_seconds": 0.01,
+   "seconds": 13.3
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 365,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "      if (!t || t->branches.empty()) return;",
+   "mutated": "      if (!t && t->branches.empty()) return;",
+   "build_seconds": 13.79,
+   "killed_by": "extra::Sq18R2FlipMatrixOfNothingIsNothing",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.02,
+   "seconds": 13.86
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 367,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      for (const Branch& b : t->branches) if (b.items.size() != n) { c.Fail(\"Flip Matrix needs branches of equal length\"); return; }",
+   "mutated": "      for (const Branch& b : t->branches) if (!(b.items.size() != n)) { c.Fail(\"Flip Matrix needs branches of equal length\"); return; }",
+   "build_seconds": 12.45,
+   "killed_by": "extra::Sq6NodesFlipMatrixTransposes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Flip Matrix 3x4 [solved]: transposed tree",
+   "test_seconds": 0.01,
+   "seconds": 12.47
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 367,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "      for (const Branch& b : t->branches) if (b.items.size() != n) { c.Fail(\"Flip Matrix needs branches of equal length\"); return; }",
+   "mutated": "      for (const Branch& b : t->branches) if (b.items.size() == n) { c.Fail(\"Flip Matrix needs branches of equal length\"); return; }",
+   "build_seconds": 13.48,
+   "killed_by": "extra::Sq6NodesFlipMatrixTransposes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Flip Matrix 3x4 [solved]: transposed tree",
+   "test_seconds": 0.01,
+   "seconds": 13.52
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 368,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "original": "      for (size_t j = 0; j < n; ++j)",
+   "mutated": "      for (size_t j = 0; j + 1 < n; ++j)",
+   "build_seconds": 14.24,
+   "killed_by": "extra::Sq6NodesFlipMatrixTransposes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Flip Matrix 3x4 [solved]: transposed tree {0}[1,5,9];{1}[2,6,10];{2}[3,7,11]",
+   "test_seconds": 0.01,
+   "seconds": 14.28
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 368,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "      for (size_t j = 0; j < n; ++j)",
+   "mutated": "      for (size_t j = 0; j <= n; ++j)",
+   "build_seconds": 13.78,
+   "killed_by": "extra::Sq6NodesFlipMatrixTransposes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq6NodesFlipMatrixTransposes threw an uncaught exception instead of completing (basic_string::_M_create)",
+   "test_seconds": 0.01,
+   "seconds": 13.81
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 369,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()::{lambda(dino8::flow::EvalContext&)#8}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "        for (const Branch& b : t->branches) EmitAt(c, 0, {static_cast<int>(j)}, b.items[j]);",
+   "mutated": "        for (const Branch& b : t->branches) EmitAt(c, 1, {static_cast<int>(j)}, b.items[j]);",
+   "build_seconds": 15.3,
+   "killed_by": "extra::Sq6NodesFlipMatrixTransposes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Flip Matrix 3x4 [solved]: transposed tree",
+   "test_seconds": 0.02,
+   "seconds": 15.34
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq6.cpp",
+   "line": 371,
+   "function": "dino8::flow::(anonymous namespace)::AddSets()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    r.Add(d);",
+   "mutated": "    ;",
+   "build_seconds": 13.43,
+   "killed_by": "extra::Sq6NodesFlipMatrixTransposes",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Flip Matrix is in the palette under Sets > Tree",
+   "test_seconds": 0.01,
+   "seconds": 13.46
+  }
+ ]
+}

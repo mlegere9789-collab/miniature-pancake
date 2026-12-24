@@ -1,0 +1,89 @@
+{
+ "tool": "mutgate 1.1",
+ "row": "D8-AUTOCAD-LISP-0340",
+ "tests": [
+  "extra::Sq23ScriptLisp0340VlMemberIfNot"
+ ],
+ "group_run": "grp_list.json (tests extra::Sq23ScriptLisp0099AcadStrlsort,extra::Sq23ScriptLisp0315VlConsp,extra::Sq23ScriptLisp0336VlListLength,extra::Sq23ScriptLisp0340VlMemberIfNot,extra::Sq23ScriptLisp0355VlSortI, lines ['Lisp.cpp:3647-3669,3671-3694'])",
+ "control": "extra::Sq16ScriptLisp0305Ver",
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "9639bf86f008d1600d660f9be776f0d9877ae3f4",
+ "seed": "1",
+ "row_line_ranges": [
+  [
+   3664,
+   3669
+  ]
+ ],
+ "mutants_tried": 3,
+ "killed": 3,
+ "survived": 0,
+ "compile_failed": 1,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3665,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#202}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      NeedArgs(\"vl-member-if-not\", a, 2, 2);",
+   "mutated": "      ;",
+   "build_seconds": 70.84,
+   "killed_by": "extra::Sq23ScriptLisp0340VlMemberIfNot",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.07,
+   "seconds": 70.98
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3666,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#202}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      const List src = NeedList(\"vl-member-if-not\", a[1]);",
+   "mutated": "      const List src = NeedList(\"vl-member-if-not\", a[2]);",
+   "build_seconds": 68.06,
+   "killed_by": "extra::Sq23ScriptLisp0340VlMemberIfNot",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0340 vl-member-if-not: (vl-member-if-not 'numberp '(1 2 \"a\" 4)) -> (\"a\" 4)   [got nil (type 0)]",
+   "test_seconds": 0.07,
+   "seconds": 68.22
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3667,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#202}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      for (size_t k = 0; k < src.size(); ++k) if (!Truthy(in.Apply(a[0], {src[k]}))) return MakeList(List(src.begin() + static_cast<long>(k), src.end()));",
+   "mutated": "      for (size_t k = 1; k < src.size(); ++k) if (!Truthy(in.Apply(a[0], {src[k]}))) return MakeList(List(src.begin() + static_cast<long>(k), src.end()));",
+   "build_seconds": 65.93,
+   "killed_by": "extra::Sq23ScriptLisp0340VlMemberIfNot",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0340 vl-member-if-not: (vl-member-if-not 'numberp '(\"x\" 1 2)) -> (\"x\" 1 2)   [got nil (type 0)]",
+   "test_seconds": 0.06,
+   "seconds": 66.05
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3668,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#202}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      return Nil();",
+   "mutated": "      return {};",
+   "build_seconds": 10.44,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3668:15: error: returning initializer list",
+   "seconds": 10.49
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "label": "r0084",
+ "tests": [
+  "Sq9ScriptLisp0084ErrorHandler"
+ ],
+ "ranges": "cov:2986-2996,1897-1900",
+ "seed": 1,
+ "killed": 3,
+ "survived": 5,
+ "compile_failed": 0,
+ "survivors": [
+  {
+   "line": 2990,
+   "new_line": "  in_error_handler_ = false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "in_error_handler_ = true;"
+  },
+  {
+   "line": 2994,
+   "new_line": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "return Nil();"
+  },
+  {
+   "line": 2991,
+   "new_line": "  steps_ = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "steps_ = 0;"
+  },
+  {
+   "line": 2990,
+   "new_line": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "in_error_handler_ = true;"
+  },
+  {
+   "line": 2991,
+   "new_line": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "steps_ = 0;"
+  }
+ ],
+ "kills": [
+  {
+   "line": 2988,
+   "operator": "negation",
+   "killed_by": "Sq9ScriptLisp0084ErrorHandler"
+  },
+  {
+   "line": 2993,
+   "operator": "delete-statement",
+   "killed_by": "Sq9ScriptLisp0084ErrorHandler"
+  },
+  {
+   "line": 2988,
+   "operator": "relational",
+   "killed_by": "Sq9ScriptLisp0084ErrorHandler"
+  }
+ ]
+}

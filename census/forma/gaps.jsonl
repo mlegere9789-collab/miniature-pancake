@@ -1,0 +1,54 @@
+{"name": "Create project", "category": "Home and projects", "kind": "command", "note": "make a new project inside a hub"}
+{"name": "Sites list", "category": "Home and projects", "kind": "feature", "note": "list of the sites in a project with thumbnails and dates"}
+{"name": "Rename site", "category": "Home and projects", "kind": "command", "note": "change the displayed name of a site"}
+{"name": "Delete site", "category": "Home and projects", "kind": "command", "note": "remove a site together with its proposals"}
+{"name": "Project roles", "category": "Home and projects", "kind": "setting", "note": "permission roles that decide who may view or edit"}
+{"name": "Zoom to selection", "category": "Navigation and view", "kind": "command", "note": "frame the selected element in the view"}
+{"name": "2D and 3D view toggle", "category": "Navigation and view", "kind": "feature", "note": "switch between a plan style view and the perspective scene"}
+{"name": "Layer visibility", "category": "Scene and display", "kind": "feature", "note": "eye toggles for the layers of a proposal"}
+{"name": "Colour by building function", "category": "Scene and display", "kind": "setting", "note": "tint buildings with the colour of their function"}
+{"name": "Select tool", "category": "Selection and editing", "kind": "tool", "note": "click to pick elements in the scene"}
+{"name": "Multi-select", "category": "Selection and editing", "kind": "feature", "note": "add elements to the selection with a modifier key"}
+{"name": "Properties panel", "category": "Selection and editing", "kind": "feature", "note": "view and edit the attributes of the selected element"}
+{"name": "Rename element", "category": "Selection and editing", "kind": "command", "note": "give a drawn element a custom name"}
+{"name": "Move", "category": "Selection and editing", "kind": "tool", "note": "translate selected elements by handle or typed distance"}
+{"name": "Rotate", "category": "Selection and editing", "kind": "tool", "note": "turn selected elements about a vertical axis"}
+{"name": "Copy and paste", "category": "Selection and editing", "kind": "command", "note": "duplicate selected elements within or across proposals"}
+{"name": "Undo", "category": "Selection and editing", "kind": "command", "note": "reverse the last edit"}
+{"name": "Redo", "category": "Selection and editing", "kind": "command", "note": "reapply an undone edit"}
+{"name": "Delete element", "category": "Selection and editing", "kind": "command", "note": "remove the selected element from the proposal"}
+{"name": "Edit footprint corners", "category": "Selection and editing", "kind": "feature", "note": "drag the vertices of a footprint polygon"}
+{"name": "Typed dimension input", "category": "Drawing aids", "kind": "feature", "note": "type an exact length while drawing"}
+{"name": "Snapping", "category": "Drawing aids", "kind": "setting", "note": "snap the cursor to corners, edges and other elements"}
+{"name": "Rename proposal", "category": "Proposals", "kind": "command", "note": "change the name of a proposal"}
+{"name": "Base scene", "category": "Proposals", "kind": "feature", "note": "existing situation layer that all proposals sit on"}
+{"name": "Building height", "category": "Buildings", "kind": "setting", "note": "total height derived from floors and floor height"}
+{"name": "Context railways", "category": "Context data", "kind": "feature", "note": "rail lines near the site, usable as noise sources"}
+{"name": "Download files", "category": "Data Management", "kind": "command", "note": "download selected files, also as a bundle"}
+{"name": "Move and copy files", "category": "Data Management", "kind": "command", "note": "relocate or duplicate files between folders"}
+{"name": "Copy file link", "category": "Data Management", "kind": "command", "note": "get a link that opens a file in the app"}
+{"name": "Issues", "category": "Data Management", "kind": "tool", "note": "track problems with type, assignee, due date and status"}
+{"name": "Issue pushpins", "category": "Data Management", "kind": "feature", "note": "issue marker placed on a sheet or model location"}
+{"name": "Issue types", "category": "Data Management", "kind": "setting", "note": "categories and subcategories for issues"}
+{"name": "Issue attachments", "category": "Data Management", "kind": "feature", "note": "photos and files added to an issue"}
+{"name": "Reviews", "category": "Data Management", "kind": "tool", "note": "send documents through approval steps"}
+{"name": "Review workflows", "category": "Data Management", "kind": "setting", "note": "define the steps and reviewers of an approval"}
+{"name": "Sheets", "category": "Data Management", "kind": "tool", "note": "manage drawing sheets published from models"}
+{"name": "Sheet versions", "category": "Data Management", "kind": "feature", "note": "keep sheet revisions in sets"}
+{"name": "Markup tools", "category": "Data Management", "kind": "tool", "note": "draw notes and shapes on drawings and PDFs"}
+{"name": "Measure tool", "category": "Data Management", "kind": "tool", "note": "distance, area and angle measurement in the viewer"}
+{"name": "Model browser", "category": "Data Management", "kind": "feature", "note": "tree of model elements in the 3D viewer"}
+{"name": "Section plane", "category": "Data Management", "kind": "tool", "note": "cut through a 3D model in the viewer"}
+{"name": "Explode model", "category": "Data Management", "kind": "tool", "note": "spread out parts of a model in the viewer"}
+{"name": "Viewer properties panel", "category": "Data Management", "kind": "feature", "note": "element data shown in the file viewer"}
+{"name": "Project admin members", "category": "Data Management", "kind": "tool", "note": "add people, companies and roles to a project"}
+{"name": "Companies", "category": "Data Management", "kind": "setting", "note": "group members by firm for permissions"}
+{"name": "Notifications", "category": "Data Management", "kind": "feature", "note": "alerts and email for uploads, issues and reviews"}
+{"name": "SDK auto entry point", "category": "Extensions", "kind": "component", "note": "import path that wires the SDK automatically"}
+{"name": "Proposal root urn", "category": "SDK", "kind": "command", "note": "get the identifier of the root element of the proposal"}
+{"name": "Data Exchange GraphQL API", "category": "Integrations", "kind": "component", "note": "query and edit exchanges through a GraphQL service"}
+{"name": "Data Exchange SDK", "category": "Integrations", "kind": "component", "note": "dotnet library for reading and writing exchanges"}
+{"name": "Exchange container", "category": "Integrations", "kind": "component", "note": "holder of exchanges inside a project"}
+{"name": "Remove context building", "category": "Selection and editing", "kind": "command", "note": "take an existing building out of the proposal scene"}
+{"name": "Home page", "category": "Home and projects", "kind": "feature", "note": "landing view with recent projects and quick site creation"}
+{"name": "Project members", "category": "Home and projects", "kind": "feature", "note": "invite people to a project and give each a role"}

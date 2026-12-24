@@ -1,0 +1,377 @@
+{
+ "row": "D8-AUTOCAD-LAYER-0024",
+ "tests": [
+  "extra::Sq9DraftingTransparency"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h"
+ ],
+ "summary": {
+  "tried": 20,
+  "killed_first_pass": 18,
+  "fixed_by_new_assertions": 0,
+  "equivalent": 2,
+  "unresolved": 0,
+  "first_pass_rate": 0.9,
+  "final_rate": 1.0,
+  "official": [
+   0,
+   0
+  ],
+  "mini": [
+   20,
+   18
+  ],
+  "own": [
+   7,
+   7
+  ]
+ },
+ "survivors_justified_equivalent": [
+  [
+   "cad2d_sysvars.h",
+   633,
+   ">= -> >",
+   "a layer or insert value of exactly 0 gives 0 whether it counts as a value or as none"
+  ],
+  [
+   "cad2d_sysvars.h",
+   633,
+   "0 -> 1",
+   "with the threshold 1 instead of 0 a value of exactly 0 falls back to 0, the same result"
+  ]
+ ],
+ "survivors_killed_by_new_assertions": [],
+ "survivors_unresolved": [],
+ "official_gate_log": "parity/qc/w9_drafting_gate/official_gate_run1.log",
+ "mini_gate_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 636,
+   "function": "dino8::kernel::cad2d::sv::ResolveTransparency(int, int, int)",
+   "row": "D8-AUTOCAD-LAYER-0024",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return object;",
+   "mutated": "  return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 633,
+   "function": "dino8::kernel::cad2d::sv::ResolveTransparency(int, int, int)::{lambda(int)#1}::operator()(int) const",
+   "row": "D8-AUTOCAD-LAYER-0024",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "original": "  auto concrete = [](int v) { return v >= 0 ? v : 0; };",
+   "mutated": "  auto concrete = [](int v) { return v > 0 ? v : 0; };",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 139,
+   "function": "dino8::kernel::cad2d::sv::ValidTransparency(double)",
+   "row": "D8-AUTOCAD-LAYER-0024",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 90",
+   "original": "inline bool ValidTransparency(double v) { return v == -1 || v == -2 || (v >= 0 && v <= 90); }",
+   "mutated": "inline bool ValidTransparency(double v) { return v == -1 || v == -2 || (v >= 0 && v <= -90); }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 634,
+   "function": "dino8::kernel::cad2d::sv::ResolveTransparency(int, int, int)",
+   "row": "D8-AUTOCAD-LAYER-0024",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "  if (object == -1) return concrete(layer);",
+   "mutated": "  if (object == -0) return concrete(layer);",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 635,
+   "function": "dino8::kernel::cad2d::sv::ResolveTransparency(int, int, int)",
+   "row": "D8-AUTOCAD-LAYER-0024",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "  if (object == -2) return concrete(insert);",
+   "mutated": "  if (object == 2) return concrete(insert);",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 198,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-LAYER-0024",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      MkInt(\"CETRANSPARENCY\", -1).Rule(ValidTransparency).Saved(),",
+   "mutated": "      MkInt(\"CETRANSPARENCY\", -0).Rule(ValidTransparency).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 634,
+   "function": "dino8::kernel::cad2d::sv::ResolveTransparency(int, int, int)",
+   "row": "D8-AUTOCAD-LAYER-0024",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "  if (object == -1) return concrete(layer);",
+   "mutated": "  if (object == 1) return concrete(layer);",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 139,
+   "function": "dino8::kernel::cad2d::sv::ValidTransparency(double)",
+   "row": "D8-AUTOCAD-LAYER-0024",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "inline bool ValidTransparency(double v) { return v == -1 || v == -2 || (v >= 0 && v <= 90); }",
+   "mutated": "inline bool ValidTransparency(double v) { return v == -1 || v == -3 || (v >= 0 && v <= 90); }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 633,
+   "function": "dino8::kernel::cad2d::sv::ResolveTransparency(int, int, int)::{lambda(int)#1}::operator()(int) const",
+   "row": "D8-AUTOCAD-LAYER-0024",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  auto concrete = [](int v) { return v >= 0 ? v : 0; };",
+   "mutated": "  auto concrete = [](int v) { return v >= 0 ? v : 1; };",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 635,
+   "function": "dino8::kernel::cad2d::sv::ResolveTransparency(int, int, int)",
+   "row": "D8-AUTOCAD-LAYER-0024",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (object == -2) return concrete(insert);",
+   "mutated": "  if (!(object == -2)) return concrete(insert);",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 198,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-LAYER-0024",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "      MkInt(\"CETRANSPARENCY\", -1).Rule(ValidTransparency).Saved(),",
+   "mutated": "      MkInt(\"CETRANSPARENCY\", 1).Rule(ValidTransparency).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 634,
+   "function": "dino8::kernel::cad2d::sv::ResolveTransparency(int, int, int)",
+   "row": "D8-AUTOCAD-LAYER-0024",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (object == -1) return concrete(layer);",
+   "mutated": "  if (object == -1) return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 139,
+   "function": "dino8::kernel::cad2d::sv::ValidTransparency(double)",
+   "row": "D8-AUTOCAD-LAYER-0024",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "inline bool ValidTransparency(double v) { return v == -1 || v == -2 || (v >= 0 && v <= 90); }",
+   "mutated": "inline bool ValidTransparency(double v) { return v == -1 || v == -2 && (v >= 0 && v <= 90); }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 633,
+   "function": "dino8::kernel::cad2d::sv::ResolveTransparency(int, int, int)::{lambda(int)#1}::operator()(int) const",
+   "row": "D8-AUTOCAD-LAYER-0024",
+   "operator": "relational",
+   "desc": ">= -> <=",
+   "original": "  auto concrete = [](int v) { return v >= 0 ? v : 0; };",
+   "mutated": "  auto concrete = [](int v) { return v <= 0 ? v : 0; };",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 635,
+   "function": "dino8::kernel::cad2d::sv::ResolveTransparency(int, int, int)",
+   "row": "D8-AUTOCAD-LAYER-0024",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (object == -2) return concrete(insert);",
+   "mutated": "  if (object != -2) return concrete(insert);",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 198,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-LAYER-0024",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      MkInt(\"CETRANSPARENCY\", -1).Rule(ValidTransparency).Saved(),",
+   "mutated": "      MkInt(\"CETRANSPARENCY\", -2).Rule(ValidTransparency).Saved(),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 634,
+   "function": "dino8::kernel::cad2d::sv::ResolveTransparency(int, int, int)",
+   "row": "D8-AUTOCAD-LAYER-0024",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (object == -1) return concrete(layer);",
+   "mutated": "  if (object != -1) return concrete(layer);",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 139,
+   "function": "dino8::kernel::cad2d::sv::ValidTransparency(double)",
+   "row": "D8-AUTOCAD-LAYER-0024",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "inline bool ValidTransparency(double v) { return v == -1 || v == -2 || (v >= 0 && v <= 90); }",
+   "mutated": "inline bool ValidTransparency(double v) { return v == -1 || v != -2 || (v >= 0 && v <= 90); }",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 633,
+   "function": "dino8::kernel::cad2d::sv::ResolveTransparency(int, int, int)::{lambda(int)#1}::operator()(int) const",
+   "row": "D8-AUTOCAD-LAYER-0024",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  auto concrete = [](int v) { return v >= 0 ? v : 0; };",
+   "mutated": "  auto concrete = [](int v) { return v >= 1 ? v : 0; };",
+   "status": "SURVIVED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 635,
+   "function": "dino8::kernel::cad2d::sv::ResolveTransparency(int, int, int)",
+   "row": "D8-AUTOCAD-LAYER-0024",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "  if (object == -2) return concrete(insert);",
+   "mutated": "  if (object == -3) return concrete(insert);",
+   "status": "KILLED"
+  }
+ ],
+ "own_mutants": [
+  {
+   "row": "D8-AUTOCAD-LAYER-0024",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingTransparency",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "if (object == -1) return concrete(layer);",
+   "new": "if (object == -1) return concrete(insert);",
+   "desc": "ByLayer takes the insert",
+   "status": "KILLED",
+   "first": [
+    "FAILED: transparency object -1 layer 25 insert 60 shows 25"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-LAYER-0024",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingTransparency",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "auto concrete = [](int v) { return v >= 0 ? v : 0; };",
+   "new": "auto concrete = [](int v) { return v >= 0 ? v : 100; };",
+   "desc": "unset value is 100",
+   "status": "KILLED",
+   "first": [
+    "FAILED: transparency object -1 layer -2 insert 60 shows 0"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-LAYER-0024",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingTransparency",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "if (object == -2) return concrete(insert);",
+   "new": "if (object == -2) return concrete(layer);",
+   "desc": "ByBlock takes the layer",
+   "status": "KILLED",
+   "first": [
+    "FAILED: transparency object -2 layer 25 insert 60 shows 60"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-LAYER-0024",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingTransparency",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "return v == -1 || v == -2 || (v >= 0 && v <= 90); }",
+   "new": "return v == -1 || (v >= 0 && v <= 90); }",
+   "desc": "ByBlock transparency refused",
+   "status": "KILLED",
+   "first": [
+    "FAILED: ByBlock (-2) is accepted for new objects"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-LAYER-0024",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingTransparency",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkInt(\"CETRANSPARENCY\", -1)",
+   "new": "MkInt(\"CETRANSPARENCY\", 0)",
+   "desc": "default opaque instead of ByLayer",
+   "status": "KILLED",
+   "first": [
+    "FAILED: new objects are ByLayer when CETRANSPARENCY has not been set"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-LAYER-0024",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingTransparency",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "return v == -1 || v == -2 || (v >= 0 && v <= 90); }",
+   "new": "return v == -1 || v == -2 || (v >= 0 && v <= 100); }",
+   "desc": "100 percent accepted",
+   "status": "KILLED",
+   "first": [
+    "FAILED: 91 and -3 are refused; the new object still takes 90"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-LAYER-0024",
+   "tests_files": [
+    "sq9_drafting_sysvars_b.cpp"
+   ],
+   "filter": "Sq9DraftingTransparency",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "n.transparency = static_cast<int>(s.Num(\"CETRANSPARENCY\"));",
+   "new": "n.transparency = static_cast<int>(s.Num(\"CELWEIGHT\"));",
+   "desc": "new object takes the lineweight",
+   "status": "KILLED",
+   "first": [
+    "FAILED: CETRANSPARENCY 0 and 90 are accepted and the new object takes 90"
+   ]
+  }
+ ],
+ "note": "mutants generated by the gate operators (mutgate.file_candidates / sample_mutants); the mini harness builds one translation unit at -O0 and runs only the row test; the official gate run covered only the first 130 mutants (draft_extra.h rows) before the per-mutant cost of rebuilding every including unit (about 70 s) made it unusable on the loaded machine"
+}

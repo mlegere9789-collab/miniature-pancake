@@ -1,0 +1,37 @@
+Walk Mode|Navigation|feature|Move on the ground at eye height with gravity|Walk mode|
+Fly Mode|Navigation|feature|Move freely in any direction without gravity|Fly mode|
+Orbit Mode|Navigation|feature|Rotate the camera around a pivot point|Orbit, pan and zoom|
+Look Around|Navigation|feature|Turn the view in place using the mouse|Walk mode|
+Pan|Navigation|feature|Slide the camera sideways or vertically|Orbit, pan and zoom|
+Zoom|Navigation|feature|Change view closeness with the wheel|Orbit, pan and zoom|
+Teleport to Point|Navigation|tool|Jump the camera to a clicked location|Jump to point|
+Home View|Navigation|command|Return the camera to the starting host view||
+Top View|Navigation|command|Switch to a straight-down overhead view|Orthographic standard views|
+Standard Views|Navigation|command|Quick choices such as top, front and side views|Orthographic standard views|
+Movement Speed|Enscape Settings > Navigation|setting|Speed of walking and flying|Movement speed|
+Sprint Key|Navigation|setting|Hold a key to move faster|Movement speed|
+Slow Movement Key|Navigation|setting|Hold a key to move slower for precision|Movement speed|
+Mouse Sensitivity|Enscape Settings > Navigation|setting|How fast the view turns with mouse motion||
+Invert Mouse Y|Enscape Settings > Navigation|setting|Reverse vertical look direction||
+Collision Detection|Enscape Settings > Navigation|setting|Stops the camera from passing through geometry|Collision|
+Gravity Toggle|Navigation|setting|Switch between falling to the floor and free height|Walk mode|
+Eye Height Setting|Enscape Settings > Navigation|setting|Height of the camera above the floor when walking|Eye height|
+Smooth Camera Movement|Enscape Settings > Navigation|setting|Eases acceleration of camera motion|Movement smoothing|
+Gamepad Navigation|Navigation|feature|Control movement with a gamepad|Game controller|
+3D Mouse Support|Navigation|feature|Navigate with a six-axis space mouse|Game controller|U
+Measure Tool|Enscape UI|tool|Read distances between picked points|Distance measuring|U
+Help Overlay|Enscape UI|feature|On-screen list of keys and mouse controls||
+Hide UI|Enscape UI|command|Remove on-screen controls from the render window||
+Fullscreen Toggle|Enscape UI|command|Switch the render window to full screen|Full screen|
+Statistics Display|Enscape UI|feature|Show frame rate and resource use|Statistics overlay|
+Interface Language|Enscape Settings > General|setting|Language of the user interface||
+Automatic Updates|Enscape Settings > General|setting|Check for and install new versions||U
+Usage Data Sharing|Enscape Settings > General|setting|Opt in or out of sending anonymous usage statistics||U
+Chaos Account Sign-in|Enscape Settings > Licence|feature|Sign in with a vendor user account to activate a seat||
+Floating Licence|Enscape Settings > Licence|feature|Share seats across a network by a licence server||U
+Screenshot Key|Navigation|command|Hotkey that captures the current frame|Screenshot shortcut|
+Escape to Exit|Navigation|command|Key that closes the render window||U
+Move Keys WASD|Navigation|setting|Keyboard directions for moving the camera|Key bindings|
+Vertical Movement Keys|Navigation|setting|Keys to rise and descend in fly mode|Key bindings|
+Saved View Hotkeys|Navigation|setting|Number keys to jump to numbered views|Saved view|U
+Walk and Fly Toggle Key|Navigation|setting|Key that switches between walking and flying|Key bindings|

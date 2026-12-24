@@ -1,0 +1,360 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq26FlowPointByCylindricalCoordinates"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSq26Flow.cpp:28-29,416-436"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp"
+ ],
+ "commit": "29cad38ba85e09313e69d1a68bf3b27d18e9422a",
+ "seed": "1",
+ "executed_line_count": 8,
+ "candidate_mutants": 36,
+ "baseline": {
+  "extra::Sq26FlowPointByCylindricalCoordinates": {
+   "seconds": 0.01,
+   "checks_ok": 48,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq26FlowPointByCylindricalCoordinates"
+   ]
+  }
+ },
+ "mutants_tried": 10,
+ "killed": 8,
+ "survived": 2,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.8,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 428,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      double rad = 0, ang = 0, el = 0;",
+   "mutated": "      double rad = 0, ang = 0, el = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 428,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      double rad = 0, ang = 0, el = 0;",
+   "mutated": "      double rad = 0, ang = 1, el = 0;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 427,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).AsPlane(pl)) { c.Fail(\"Plane must be a plane\"); return; }",
+   "mutated": "      if (c.In(0).AsPlane(pl)) { c.Fail(\"Plane must be a plane\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Point.ByCylindricalCoordinates quarter turn [solved]: (0, 2, 3) (got 0, 0, 0)",
+   "killed_by": "extra::Sq26FlowPointByCylindricalCoordinates"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 427,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).AsPlane(pl)) { c.Fail(\"Plane must be a plane\"); return; }",
+   "mutated": "      if (!c.In(1).AsPlane(pl)) { c.Fail(\"Plane must be a plane\"); return; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Point.ByCylindricalCoordinates quarter turn [solved]: (0, 2, 3) (got 0, 0, 0)",
+   "killed_by": "extra::Sq26FlowPointByCylindricalCoordinates"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 429,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!NumIn(c, 1, rad) || !NumIn(c, 2, ang) || !NumIn(c, 3, el) || !std::isfinite(rad) || !std::isfinite(ang) || !std::isfinite(el) || !FinitePt(pl.origin)) { c.Fail(\"Every input must be a finite number\"); return; }",
+   "mutated": "      if (!NumIn(c, 1, rad) || !NumIn(c, 2, ang) || !NumIn(c, 2, el) || !std::isfinite(rad) || !std::isfinite(ang) || !std::isfinite(el) || !FinitePt(pl.origin)) { c.Fail(\"Every input must be a finite number\"); return; }",
+   "operator": "literal-int",
+   "desc": "3 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Point.ByCylindricalCoordinates quarter turn [solved]: (0, 2, 3) (got 1.224646799e-16, 2, 90)",
+   "killed_by": "extra::Sq26FlowPointByCylindricalCoordinates"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 429,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!NumIn(c, 1, rad) || !NumIn(c, 2, ang) || !NumIn(c, 3, el) || !std::isfinite(rad) || !std::isfinite(ang) || !std::isfinite(el) || !FinitePt(pl.origin)) { c.Fail(\"Every input must be a finite number\"); return; }",
+   "mutated": "      if (!NumIn(c, 1, rad) || !NumIn(c, -2, ang) || !NumIn(c, 3, el) || !std::isfinite(rad) || !std::isfinite(ang) || !std::isfinite(el) || !FinitePt(pl.origin)) { c.Fail(\"Every input must be a finite number\"); return; }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Point.ByCylindricalCoordinates quarter turn [solved]: (0, 2, 3) (got 0, 0, 0)",
+   "killed_by": "extra::Sq26FlowPointByCylindricalCoordinates"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 430,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double t = ang * kPi / 180.0;",
+   "mutated": "      const double t = ang * kPi * 180.0;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: Point.ByCylindricalCoordinates quarter turn [solved]: (0, 2, 3) (got 2, 5.411308483e-12, 3)",
+   "killed_by": "extra::Sq26FlowPointByCylindricalCoordinates"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 430,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double t = ang * kPi / 180.0;",
+   "mutated": "      const double t = ang * kPi / 360.0;",
+   "operator": "literal-float",
+   "desc": "180.0 -> 360.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Point.ByCylindricalCoordinates quarter turn [solved]: (0, 2, 3) (got 1.414213562, 1.414213562, 3)",
+   "killed_by": "extra::Sq26FlowPointByCylindricalCoordinates"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 431,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Point(pl.At(rad * std::cos(t), rad * std::sin(t), el)));",
+   "mutated": "      c.Out(0, Value::Point(pl.At(rad * std::cos(t), rad / std::sin(t), el)));",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: Point.ByCylindricalCoordinates zero angle [solved]: (2, 0, 3) (got -nan, inf, -nan)",
+   "killed_by": "extra::Sq26FlowPointByCylindricalCoordinates"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 431,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Point(pl.At(rad * std::cos(t), rad * std::sin(t), el)));",
+   "mutated": "      c.Out(1, Value::Point(pl.At(rad * std::cos(t), rad * std::sin(t), el)));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Point.ByCylindricalCoordinates quarter turn [solved]: (0, 2, 3) (got 0, 0, 0)",
+   "killed_by": "extra::Sq26FlowPointByCylindricalCoordinates"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 3,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp :: dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 8,
+   "survived": 2,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 181.3,
+  "per_mutant_wall": 18.1,
+  "per_mutant_worker_mean": 18.1,
+  "build_mean": 18.1,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 427,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!c.In(0).AsPlane(pl)) { c.Fail(\"Plane must be a plane\"); return; }",
+   "mutated": "      if (c.In(0).AsPlane(pl)) { c.Fail(\"Plane must be a plane\"); return; }",
+   "build_seconds": 27.04,
+   "killed_by": "extra::Sq26FlowPointByCylindricalCoordinates",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Point.ByCylindricalCoordinates quarter turn [solved]: (0, 2, 3) (got 0, 0, 0)",
+   "test_seconds": 0.05,
+   "seconds": 27.13
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 427,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (!c.In(0).AsPlane(pl)) { c.Fail(\"Plane must be a plane\"); return; }",
+   "mutated": "      if (!c.In(1).AsPlane(pl)) { c.Fail(\"Plane must be a plane\"); return; }",
+   "build_seconds": 20.94,
+   "killed_by": "extra::Sq26FlowPointByCylindricalCoordinates",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Point.ByCylindricalCoordinates quarter turn [solved]: (0, 2, 3) (got 0, 0, 0)",
+   "test_seconds": 0.03,
+   "seconds": 21.0
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 428,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      double rad = 0, ang = 0, el = 0;",
+   "mutated": "      double rad = 0, ang = 0, el = 1;",
+   "build_seconds": 14.41,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 14.46
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 428,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      double rad = 0, ang = 0, el = 0;",
+   "mutated": "      double rad = 0, ang = 1, el = 0;",
+   "build_seconds": 15.87,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 15.93
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 429,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "3 -> 2",
+   "original": "      if (!NumIn(c, 1, rad) || !NumIn(c, 2, ang) || !NumIn(c, 3, el) || !std::isfinite(rad) || !std::isfinite(ang) || !std::isfinite(el) || !FinitePt(pl.origin)) { c.Fail(\"Every input must be a finite number\"); return; }",
+   "mutated": "      if (!NumIn(c, 1, rad) || !NumIn(c, 2, ang) || !NumIn(c, 2, el) || !std::isfinite(rad) || !std::isfinite(ang) || !std::isfinite(el) || !FinitePt(pl.origin)) { c.Fail(\"Every input must be a finite number\"); return; }",
+   "build_seconds": 14.4,
+   "killed_by": "extra::Sq26FlowPointByCylindricalCoordinates",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Point.ByCylindricalCoordinates quarter turn [solved]: (0, 2, 3) (got 1.224646799e-16, 2, 90)",
+   "test_seconds": 0.02,
+   "seconds": 14.45
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 429,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "      if (!NumIn(c, 1, rad) || !NumIn(c, 2, ang) || !NumIn(c, 3, el) || !std::isfinite(rad) || !std::isfinite(ang) || !std::isfinite(el) || !FinitePt(pl.origin)) { c.Fail(\"Every input must be a finite number\"); return; }",
+   "mutated": "      if (!NumIn(c, 1, rad) || !NumIn(c, -2, ang) || !NumIn(c, 3, el) || !std::isfinite(rad) || !std::isfinite(ang) || !std::isfinite(el) || !FinitePt(pl.origin)) { c.Fail(\"Every input must be a finite number\"); return; }",
+   "build_seconds": 17.4,
+   "killed_by": "extra::Sq26FlowPointByCylindricalCoordinates",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Point.ByCylindricalCoordinates quarter turn [solved]: (0, 2, 3) (got 0, 0, 0)",
+   "test_seconds": 0.03,
+   "seconds": 17.49
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 430,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "      const double t = ang * kPi / 180.0;",
+   "mutated": "      const double t = ang * kPi * 180.0;",
+   "build_seconds": 20.95,
+   "killed_by": "extra::Sq26FlowPointByCylindricalCoordinates",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Point.ByCylindricalCoordinates quarter turn [solved]: (0, 2, 3) (got 2, 5.411308483e-12, 3)",
+   "test_seconds": 0.03,
+   "seconds": 21.0
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 430,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-float",
+   "desc": "180.0 -> 360.0",
+   "original": "      const double t = ang * kPi / 180.0;",
+   "mutated": "      const double t = ang * kPi / 360.0;",
+   "build_seconds": 16.27,
+   "killed_by": "extra::Sq26FlowPointByCylindricalCoordinates",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Point.ByCylindricalCoordinates quarter turn [solved]: (0, 2, 3) (got 1.414213562, 1.414213562, 3)",
+   "test_seconds": 0.02,
+   "seconds": 16.3
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 431,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "      c.Out(0, Value::Point(pl.At(rad * std::cos(t), rad * std::sin(t), el)));",
+   "mutated": "      c.Out(0, Value::Point(pl.At(rad * std::cos(t), rad / std::sin(t), el)));",
+   "build_seconds": 18.78,
+   "killed_by": "extra::Sq26FlowPointByCylindricalCoordinates",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Point.ByCylindricalCoordinates zero angle [solved]: (2, 0, 3) (got -nan, inf, -nan)",
+   "test_seconds": 0.03,
+   "seconds": 18.85
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 431,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#11}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::Point(pl.At(rad * std::cos(t), rad * std::sin(t), el)));",
+   "mutated": "      c.Out(1, Value::Point(pl.At(rad * std::cos(t), rad * std::sin(t), el)));",
+   "build_seconds": 14.65,
+   "killed_by": "extra::Sq26FlowPointByCylindricalCoordinates",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Point.ByCylindricalCoordinates quarter turn [solved]: (0, 2, 3) (got 0, 0, 0)",
+   "test_seconds": 0.02,
+   "seconds": 14.73
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq17StairMinimumRunWidth"
+ ],
+ "control": null,
+ "lines": [
+  "sq17_bim_stair.cpp:18-23"
+ ],
+ "files": [
+  "dino8-kernel/src/sq17_bim_stair.cpp"
+ ],
+ "commit": "2eef86a8b4160bd099bd36847dabaf6dfe2ad222",
+ "seed": "2",
+ "executed_line_count": 5,
+ "candidate_mutants": 10,
+ "baseline": {
+  "extra::Sq17StairMinimumRunWidth": {
+   "seconds": 0.01,
+   "checks_ok": 5,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17StairMinimumRunWidth"
+   ]
+  }
+ },
+ "mutants_tried": 5,
+ "killed": 4,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.8,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/sq17_bim_stair.cpp",
+   "line": 21,
+   "function": "dino8::kernel::sq17::RunsBelowMinimumWidth(dino8::kernel::sq17::StairType const&, std::vector<double, std::allocator<double> > const&)",
+   "original": "    if (!(run_widths[i] >= type.min_run_width - 1e-9)) out.push_back(static_cast<int>(i));",
+   "mutated": "    if (!(run_widths[i] > type.min_run_width - 1e-9)) out.push_back(static_cast<int>(i));",
+   "operator": "relational",
+   "desc": ">= -> >"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/sq17_bim_stair.cpp",
+   "line": 20,
+   "function": "dino8::kernel::sq17::RunsBelowMinimumWidth(dino8::kernel::sq17::StairType const&, std::vector<double, std::allocator<double> > const&)",
+   "original": "  for (size_t i = 0; i < run_widths.size(); ++i)",
+   "mutated": "  for (size_t i = 1; i < run_widths.size(); ++i)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: stair run width: every narrow run is listed, in order",
+   "killed_by": "extra::Sq17StairMinimumRunWidth"
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_stair.cpp",
+   "line": 20,
+   "function": "dino8::kernel::sq17::RunsBelowMinimumWidth(dino8::kernel::sq17::StairType const&, std::vector<double, std::allocator<double> > const&)",
+   "original": "  for (size_t i = 0; i < run_widths.size(); ++i)",
+   "mutated": "  for (size_t i = 0; i > run_widths.size(); ++i)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: stair run width: runs of 1.0, 1.0999, 0 and -1 are below a minimum of 1.1, a run of exactly 1.1 is not",
+   "killed_by": "extra::Sq17StairMinimumRunWidth"
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_stair.cpp",
+   "line": 21,
+   "function": "dino8::kernel::sq17::RunsBelowMinimumWidth(dino8::kernel::sq17::StairType const&, std::vector<double, std::allocator<double> > const&)",
+   "original": "    if (!(run_widths[i] >= type.min_run_width - 1e-9)) out.push_back(static_cast<int>(i));",
+   "mutated": "    if (!(run_widths[i] >= type.min_run_width - 1e-6)) out.push_back(static_cast<int>(i));",
+   "operator": "literal-tolerance",
+   "desc": "1e-9 -> 1e-6",
+   "tag": "check",
+   "first_failing_check": "FAILED: stair run width: 1e-12 under the minimum is rounding noise, 1e-7 under it is too narrow",
+   "killed_by": "extra::Sq17StairMinimumRunWidth"
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_stair.cpp",
+   "line": 22,
+   "function": "dino8::kernel::sq17::RunsBelowMinimumWidth(dino8::kernel::sq17::StairType const&, std::vector<double, std::allocator<double> > const&)",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: stair run width: runs of 1.0, 1.0999, 0 and -1 are below a minimum of 1.1, a run of exactly 1.1 is not",
+   "killed_by": "extra::Sq17StairMinimumRunWidth"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "literal-tolerance": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/sq17_bim_stair.cpp :: dino8::kernel::sq17::RunsBelowMinimumWidth(dino8::kernel::sq17::StairType const&, std::vector<double, std::allocator<double> > const&)": {
+   "killed": 4,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 7.1,
+  "per_mutant_wall": 1.4,
+  "per_mutant_worker_mean": 1.4,
+  "build_mean": 1.4,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 30,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/sq17_bim_stair.cpp",
+   "line": 20,
+   "function": "dino8::kernel::sq17::RunsBelowMinimumWidth(dino8::kernel::sq17::StairType const&, std::vector<double, std::allocator<double> > const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  for (size_t i = 0; i < run_widths.size(); ++i)",
+   "mutated": "  for (size_t i = 1; i < run_widths.size(); ++i)",
+   "build_seconds": 1.71,
+   "killed_by": "extra::Sq17StairMinimumRunWidth",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: stair run width: every narrow run is listed, in order",
+   "test_seconds": 0.01,
+   "seconds": 1.73
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_stair.cpp",
+   "line": 20,
+   "function": "dino8::kernel::sq17::RunsBelowMinimumWidth(dino8::kernel::sq17::StairType const&, std::vector<double, std::allocator<double> > const&)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  for (size_t i = 0; i < run_widths.size(); ++i)",
+   "mutated": "  for (size_t i = 0; i > run_widths.size(); ++i)",
+   "build_seconds": 1.08,
+   "killed_by": "extra::Sq17StairMinimumRunWidth",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: stair run width: runs of 1.0, 1.0999, 0 and -1 are below a minimum of 1.1, a run of exactly 1.1 is not",
+   "test_seconds": 0.01,
+   "seconds": 1.09
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_stair.cpp",
+   "line": 21,
+   "function": "dino8::kernel::sq17::RunsBelowMinimumWidth(dino8::kernel::sq17::StairType const&, std::vector<double, std::allocator<double> > const&)",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "original": "    if (!(run_widths[i] >= type.min_run_width - 1e-9)) out.push_back(static_cast<int>(i));",
+   "mutated": "    if (!(run_widths[i] > type.min_run_width - 1e-9)) out.push_back(static_cast<int>(i));",
+   "build_seconds": 1.15,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 1.18
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_stair.cpp",
+   "line": 21,
+   "function": "dino8::kernel::sq17::RunsBelowMinimumWidth(dino8::kernel::sq17::StairType const&, std::vector<double, std::allocator<double> > const&)",
+   "operator": "literal-tolerance",
+   "desc": "1e-9 -> 1e-6",
+   "original": "    if (!(run_widths[i] >= type.min_run_width - 1e-9)) out.push_back(static_cast<int>(i));",
+   "mutated": "    if (!(run_widths[i] >= type.min_run_width - 1e-6)) out.push_back(static_cast<int>(i));",
+   "build_seconds": 1.68,
+   "killed_by": "extra::Sq17StairMinimumRunWidth",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: stair run width: 1e-12 under the minimum is rounding noise, 1e-7 under it is too narrow",
+   "test_seconds": 0.01,
+   "seconds": 1.7
+  },
+  {
+   "file": "dino8-kernel/src/sq17_bim_stair.cpp",
+   "line": 22,
+   "function": "dino8::kernel::sq17::RunsBelowMinimumWidth(dino8::kernel::sq17::StairType const&, std::vector<double, std::allocator<double> > const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return out;",
+   "mutated": "  return {};",
+   "build_seconds": 1.35,
+   "killed_by": "extra::Sq17StairMinimumRunWidth",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: stair run width: runs of 1.0, 1.0999, 0 and -1 are below a minimum of 1.1, a run of exactly 1.1 is not",
+   "test_seconds": 0.01,
+   "seconds": 1.37
+  }
+ ]
+}

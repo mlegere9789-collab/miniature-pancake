@@ -1,0 +1,29 @@
+{
+ "row": "D8-RHINO-CENSUS-0547",
+ "group": "units",
+ "group_file": "parity/qc/w10_ux_gate/units_group.json",
+ "tests": [
+  "extra::Sq10UxUnitMicrons",
+  "extra::Sq10UxUnitMillimeters",
+  "extra::Sq10UxUnitDecimeters",
+  "extra::Sq10UxUnitMeters",
+  "extra::Sq10UxUnitHectometers",
+  "extra::Sq10UxUnitKilometers",
+  "extra::Sq10UxUnitGigameters",
+  "extra::Sq10UxUnitMils",
+  "extra::Sq10UxUnitMiles",
+  "extra::Sq10UxUnitNauticalMiles",
+  "extra::Sq10UxUnitAstronomicalUnits",
+  "extra::Sq10UxUnitLightYears"
+ ],
+ "files": [
+  "dino8-kernel/src/units.cpp"
+ ],
+ "mutants_tried": 42,
+ "killed": 39,
+ "survived": 2,
+ "compile_failed": 1,
+ "kill_rate": 0.9512,
+ "seed": "1",
+ "survivors_note": "equivalent: `return {}` equals 0.0 for a double; the all-blank loop bound (b + 1 < e) leaves empty text either way"
+}

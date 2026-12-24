@@ -1,0 +1,527 @@
+{
+ "batch_id": "p1-lisp",
+ "branch": "w0-p1-lisp",
+ "scope_note": "The credits cover the AutoLISP interpreter (dino8-app/src/script/Lisp.cpp) through one table-driven harness; each statement is narrowed to the functions its table pins.",
+ "rows": [
+  {
+   "id": "D8-AUTOCAD-LISP-0016",
+   "tests": [
+    "extra::FamLispRow0016"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "sin, cos, one- and two-argument atan, exp, log, sqrt and expt equal the real-number values within 1e-12 relative"
+    },
+    {
+     "id": "c2",
+     "text": "integer and real arithmetic, remainder, fix, float, abs, min, max, 1+, 1-, gcd give the value and the integer-or-real type of the definitions"
+    },
+    {
+     "id": "c3",
+     "text": "lsh (positive counts and positive right shifts), logand, logior and ~ equal the bit operations of 32-bit integers"
+    },
+    {
+     "id": "c4",
+     "text": "boole with the symmetric function codes 0, 1, 6, 7, 8, 9, 14 and 15 (truth table unchanged when the two arguments are swapped) equals the 4-entry truth table of the code; the other codes are not claimed"
+    },
+    {
+     "id": "c5",
+     "text": "a division by zero, a remainder by zero and a non-number argument are errors"
+    },
+    {
+     "id": "c6",
+     "text": "too few and too many arguments are refused for the one-, two- and optional-argument functions of the row"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_lisp_gate/lisp_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3203"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-LISP-0017",
+   "tests": [
+    "extra::FamLispRow0017"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "rtos writes a real in scientific, decimal, engineering, architectural and fractional notation with the stated precision"
+    },
+    {
+     "id": "c2",
+     "text": "distof reads the text of each notation back to the real and gives nil for text that is not a number"
+    },
+    {
+     "id": "c3",
+     "text": "angtos writes an angle in degrees, degrees-minutes-seconds, grads, radians and surveyor's bearings with the stated precision"
+    },
+    {
+     "id": "c4",
+     "text": "angtof reads the angle text of each notation back to radians"
+    },
+    {
+     "id": "c5",
+     "text": "cvunit converts lengths, angles and masses by the exact definitions of the units"
+    },
+    {
+     "id": "c6",
+     "text": "trans of a point from the world to a tilted user coordinate system, back, and as a displacement equals the rotation-matrix values"
+    },
+    {
+     "id": "c7",
+     "text": "too few and too many arguments are refused for each function of the row"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_lisp_gate/lisp_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3204"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-LISP-0059",
+   "tests": [
+    "extra::FamLispRow0059"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "atoi reads the leading whole number of a text (0 when there is none) and atof the leading decimal number"
+    },
+    {
+     "id": "c2",
+     "text": "itoa writes an integer in decimal, chr gives the one-character text of a code and ascii the code of the first character"
+    },
+    {
+     "id": "c3",
+     "text": "distof of rtos in the decimal, scientific and fractional notations returns the number within the printed precision, and angtof of angtos in degrees returns the angle"
+    },
+    {
+     "id": "c4",
+     "text": "cvunit there and back returns the value and trans to a user coordinate system and back returns the point"
+    },
+    {
+     "id": "c5",
+     "text": "too few and too many arguments are refused for each function of the row"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_lisp_gate/lisp_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3208"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-LISP-0062",
+   "tests": [
+    "extra::FamLispRow0062"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the six comparison functions on integers and reals (mixed), and = and the order tests on chains of three or more, give T or nil as the real-number order says"
+    },
+    {
+     "id": "c2",
+     "text": "the comparison functions on strings follow the order of the character codes, and = distinguishes case"
+    },
+    {
+     "id": "c3",
+     "text": "and and or return T or nil and stop at the first deciding argument, cond returns the test value when it has no body, and if without an else returns nil"
+    },
+    {
+     "id": "c4",
+     "text": "eq is true for the same symbol or integer and false for two separately built lists, equal compares list contents, and equal with a fuzz accepts reals that differ by less than the fuzz"
+    },
+    {
+     "id": "c5",
+     "text": "repeat runs its body the stated number of times, while runs until its test is nil, and both return the last body value or nil"
+    },
+    {
+     "id": "c6",
+     "text": "boole with the symmetric function codes 0, 1, 6, 7, 8, 9, 14 and 15 and two integers equals the truth-table model of the code; the other codes are not claimed"
+    },
+    {
+     "id": "c7",
+     "text": "eq and equal refuse too few and too many arguments"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_lisp_gate/lisp_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3209"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-LISP-0019",
+   "tests": [
+    "extra::FamLispRow0019"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "list and cons build the lists and dotted pairs of the definitions (cons onto a list extends it, cons onto an atom is a dotted pair)"
+    },
+    {
+     "id": "c2",
+     "text": "assoc returns the first pair with the given key and nil when there is none"
+    },
+    {
+     "id": "c3",
+     "text": "subst replaces every equal element, leaves other elements and the original list unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "acad_strlsort returns the strings in ascending character-code order, keeping duplicates and leaving the argument unchanged"
+    },
+    {
+     "id": "c5",
+     "text": "assoc, subst, cons and acad_strlsort refuse too few and too many arguments"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_lisp_gate/lisp_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3206"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-LISP-0023",
+   "tests": [
+    "extra::FamLispRow0023"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "vl-sort with < or > orders a list of distinct numbers or strings, and vl-sort-i returns the zero-based indexes of that order"
+    },
+    {
+     "id": "c2",
+     "text": "vl-remove-if removes the elements the test accepts and keeps the order of the rest"
+    },
+    {
+     "id": "c3",
+     "text": "vl-position gives the zero-based index of the first element equal to the key (nil when absent) and vl-member-if the tail from the first accepted element"
+    },
+    {
+     "id": "c4",
+     "text": "vl-some and vl-every apply their test over one or several lists and stop at the shortest"
+    },
+    {
+     "id": "c5",
+     "text": "vl-list-length gives the length of a proper list and nil for a dotted pair"
+    },
+    {
+     "id": "c6",
+     "text": "the list utilities refuse too few and too many arguments"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_lisp_gate/lisp_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3207"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-LISP-0018",
+   "tests": [
+    "extra::FamLispRow0018"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "after a generated program of calls the global variables a b c d hold the values of a dynamic-scope model (locals and parameters leave no trace, assignments to non-local names persist), and a fifth name that every function lists as local and assigns never becomes a global"
+    },
+    {
+     "id": "c2",
+     "text": "a parameter or local hides the global during the call and the global is back afterwards, a local starts as nil, a callee sees and changes the caller's local, and recursion gives each call its own local"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_lisp_gate/lisp_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3205"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-LISP-0066",
+   "tests": [
+    "extra::FamLispRow0066"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "defun returns the function name and a defined function applied with apply or called directly gives its body value, including recursion (factorial and Fibonacci tables)"
+    },
+    {
+     "id": "c2",
+     "text": "apply with a built-in function and a generated argument list gives the value of calling it, and a lambda can be applied, passed to mapcar, and called in a head position"
+    },
+    {
+     "id": "c3",
+     "text": "eval evaluates a built form and a quoted symbol, and progn gives the value of its last form after running the others in order"
+    },
+    {
+     "id": "c4",
+     "text": "defun-q-list-ref returns the list (parameters body...) of a defun-q function, defun-q-list-set installs a function from such a list, and trace and untrace return the function name"
+    },
+    {
+     "id": "c5",
+     "text": "apply, eval, defun-q-list-ref and defun-q-list-set refuse too few and too many arguments"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_lisp_gate/lisp_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3211"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-LISP-0072",
+   "tests": [
+    "extra::FamLispRow0072"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "strcase, strcat, strlen and substr (one-based start, optional length) give the Python upper/lower, concatenation, length and slice values"
+    },
+    {
+     "id": "c2",
+     "text": "wcmatch matches a whole string against a pattern with # @ . * ? [set] [~set] a leading ~ , alternatives and the escape character exactly as the regular-expression translation of the grammar says, and distinguishes case"
+    },
+    {
+     "id": "c3",
+     "text": "read turns text into the number, symbol, string or list it names, and vl-prin1-to-string and vl-princ-to-string print values with and without string quotes"
+    },
+    {
+     "id": "c4",
+     "text": "vl-string->list gives the character codes, and vl-string-elt, vl-string-search, vl-string-position, vl-string-mismatch and vl-string-translate (sets of equal length) give the positions, codes and mapped text of the definitions"
+    },
+    {
+     "id": "c5",
+     "text": "vl-string-subst replaces the first occurrence from a start position, and the left, right and two-sided trims remove the listed characters from the ends only"
+    },
+    {
+     "id": "c6",
+     "text": "the string functions refuse too few and too many arguments"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_lisp_gate/lisp_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3212"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-LISP-0073",
+   "tests": [
+    "extra::FamLispRow0073"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "type returns the type name of integers, reals, strings, symbols, lists, built-in and user functions and nil for nil"
+    },
+    {
+     "id": "c2",
+     "text": "atom, null, not and numberp give the truth values of their definitions on every kind of value"
+    },
+    {
+     "id": "c3",
+     "text": "set and setq bind a symbol (set through a computed symbol name) and give the value, quote does not evaluate, and boundp is nil before binding and T after"
+    },
+    {
+     "id": "c4",
+     "text": "vl-symbol-name gives the upper-case name, vl-symbol-value the bound value, and vl-symbolp is true for symbols only"
+    },
+    {
+     "id": "c5",
+     "text": "the symbol functions refuse too few and too many arguments"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_lisp_gate/lisp_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3213"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-LISP-0001",
+   "tests": [
+    "extra::FamLispRow0001"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "generated integer expressions over + - * / (truncating), length, strlen, atoi, nth, car, apply and abs give the integer of the Python evaluator"
+    },
+    {
+     "id": "c2",
+     "text": "generated list expressions over list, cons, append, reverse, cdr and mapcar print as the list of the Python evaluator"
+    },
+    {
+     "id": "c3",
+     "text": "generated string expressions over strcat, substr, itoa and strcase give the string of the Python evaluator"
+    },
+    {
+     "id": "c4",
+     "text": "setq, if, cond, progn, while, repeat, foreach and lambda give the values of the language definition on hand cases"
+    },
+    {
+     "id": "c5",
+     "text": "the list and conversion functions of the row refuse too few and too many arguments"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_lisp_gate/lisp_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3201"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-LISP-0063",
+   "tests": [
+    "extra::FamLispRow0063"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "vl-catch-all-apply returns the function's value when no error happens and an error object otherwise, and vl-catch-all-error-p is true only for the error object"
+    },
+    {
+     "id": "c2",
+     "text": "vl-catch-all-error-message gives 'divide by zero' for a division by zero, the text given to error, and 'quit / exit abort' for exit and quit"
+    },
+    {
+     "id": "c3",
+     "text": "an error that reaches the top level calls a user *error* function once with the message text, no *error* call happens for an error that is trapped, and evaluation continues after a trapped error"
+    },
+    {
+     "id": "c4",
+     "text": "the error functions refuse too few and too many arguments (an argument given to exit or quit is not swallowed by the quit text)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_lisp_gate/lisp_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3210"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-LISP-0011",
+   "tests": [
+    "extra::FamLispRow0011"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the user *error* function is called with the text of an error raised at any call depth, and state set before the error is restored by the handler"
+    },
+    {
+     "id": "c2",
+     "text": "statements after the failing one do not run, and the same failure trapped with vl-catch-all-apply leaves the handler uncalled and the program running"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_lisp_gate/lisp_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3202"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-LISP-0542",
+   "tests": [
+    "extra::FamLispRow0542"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "without the third argument or with nil the comparison ignores the case of letters and equals the wildcard model on case-folded text"
+    },
+    {
+     "id": "c2",
+     "text": "with a non-nil third argument the comparison distinguishes case and equals the wildcard model on the text as given"
+    },
+    {
+     "id": "c3",
+     "text": "a non-string string or pattern and too few or too many arguments are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_lisp_gate/lisp_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3215"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-LISP-0527",
+   "tests": [
+    "extra::FamLispRow0527"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "acet-load-expresstools returns nil on every call and refuses arguments"
+    },
+    {
+     "id": "c2",
+     "text": "the acet-str-equal and acet-str-collate results are the same before and after the calls"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p1_lisp_gate/lisp_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-3214"
+   ]
+  }
+ ]
+}

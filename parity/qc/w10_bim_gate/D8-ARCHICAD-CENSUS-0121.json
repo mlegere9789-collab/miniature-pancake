@@ -1,0 +1,55 @@
+{
+ "row": "D8-ARCHICAD-CENSUS-0121",
+ "tests": [
+  "extra::Sq10ArchZoneCalculatedArea"
+ ],
+ "group_tests": [
+  "extra::Sq10ArchRoofPitchNotationsAndPlane",
+  "extra::Sq10ArchZoneCalculatedArea"
+ ],
+ "files": [
+  "dino8-kernel/src/arch_calc.cpp"
+ ],
+ "group": "arch_group",
+ "evidence": "final run",
+ "commit": "2e4ad47b01fdd9ae3b95ba3a31d06c6f399b3bea",
+ "seed": "1",
+ "max": 60,
+ "executed_line_count": 86,
+ "mutants_tried": 60,
+ "killed": 58,
+ "survived": 2,
+ "compile_failed": 0,
+ "kill_rate": 0.9667,
+ "first_run": {
+  "tried": 60,
+  "killed": 58,
+  "kill_rate": 0.9667
+ },
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/arch_calc.cpp",
+   "line": 171,
+   "function": "dino8::kernel::RoofPlaneNormal(dino8::kernel::RoofPlane const&, double*)",
+   "original": "void RoofPlaneNormal(const RoofPlane& plane, double out[3]) {",
+   "mutated": "void RoofPlaneNormal(const RoofPlane& plane, double out[4]) {",
+   "operator": "literal-int",
+   "reason": "equivalent: the size in an array parameter declaration has no effect on the call"
+  },
+  {
+   "file": "dino8-kernel/src/arch_calc.cpp",
+   "line": 213,
+   "function": "dino8::kernel::RecessAddedArea(std::vector<dino8::kernel::WallRecess, std::allocator<dino8::kernel::WallRecess> > const&, double, double, dino8::kernel::RecessRule)",
+   "original": "    const bool deep = r.depth >= min_depth - kEps, big = r.area >= min_area - kEps;",
+   "mutated": "    const bool deep = r.depth >= min_depth - kEps, big = r.area > min_area - kEps;",
+   "operator": "relational",
+   "reason": "equivalent: the epsilon slack makes >= and > the same for the tested values at the minimum"
+  }
+ ],
+ "reapplied": [],
+ "own_mutants": {
+  "n": 5,
+  "killed": 5,
+  "survivors": []
+ }
+}

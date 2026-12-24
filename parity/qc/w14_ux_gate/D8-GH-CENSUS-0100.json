@@ -1,0 +1,46 @@
+{
+ "row": "D8-GH-CENSUS-0100",
+ "tests": [
+  "extra::Sq19UxSliderDigitsFixTheDisplayedPrecision"
+ ],
+ "group_run": "gate_G2b.json",
+ "files": [
+  "dino8-kernel/src/ux_settings.cpp"
+ ],
+ "commit": "bd5d420e1af66932f0ddfc2a94584558adf846ab",
+ "seed": "1",
+ "gate_mutants": 60,
+ "gate_killed": 57,
+ "gate_survived": 3,
+ "kill_rate": 0.95,
+ "kill_rate_without_equivalent": 1.0,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 244,
+   "function": "dino8::kernel::ux::NumberSlider::SetFromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "for (; i < text.size() && std::isdigit(static_cast<unsigned char>(text[i])); ++i) {",
+   "mutated": "for (; i <= text.size() && std::isdigit(static_cast<unsigned char>(text[i])); ++i) {",
+   "operator": "relational",
+   "justification": "text[size()] is the terminating NUL, never a digit, so the loop ends the same way"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 254,
+   "function": "dino8::kernel::ux::NumberSlider::SetFromText(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "while (static_cast<int>(frac.size()) > decimals_ && !frac.empty() && frac.back() == '0') frac.pop_back();  // trailing zeros are no extra precision",
+   "mutated": "while (static_cast<int>(frac.size()) >= decimals_ && !frac.empty() && frac.back() == '0') frac.pop_back();  // trailing zeros are no extra precision",
+   "operator": "relational",
+   "justification": "a trailing zero taken off when the fraction has exactly the digits of the slider is put back by the padding that follows: same units"
+  },
+  {
+   "file": "dino8-kernel/src/ux_settings.cpp",
+   "line": 270,
+   "function": "dino8::kernel::ux::NumberSlider::Step(int)",
+   "original": "if (v < min_) v = min_;",
+   "mutated": "if (v <= min_) v = min_;",
+   "operator": "relational",
+   "justification": "setting a value that equals the minimum to the minimum changes nothing"
+  }
+ ]
+}

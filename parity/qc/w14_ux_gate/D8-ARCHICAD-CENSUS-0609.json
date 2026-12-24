@@ -1,0 +1,28 @@
+{
+ "row": "D8-ARCHICAD-CENSUS-0609",
+ "tests": [
+  "extra::Sq19UxParallelGuideThroughTheCursor"
+ ],
+ "group_run": "gate_G13b.json",
+ "files": [
+  "dino8-kernel/src/ux_sq19.cpp"
+ ],
+ "commit": "bd5d420e1af66932f0ddfc2a94584558adf846ab",
+ "seed": "1",
+ "gate_mutants": 26,
+ "gate_killed": 25,
+ "gate_survived": 1,
+ "kill_rate": 0.9615,
+ "kill_rate_without_equivalent": 1.0,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/ux_sq19.cpp",
+   "line": 202,
+   "function": "dino8::kernel::ux::ParallelGuide(double, double, double, double, double, double)",
+   "original": "if (!(len > 0.0)) return std::nullopt;",
+   "mutated": "if (!(len > 0.0)) return {};",
+   "operator": "return-default",
+   "justification": "`return {}` is `return std::nullopt` for an optional result"
+  }
+ ]
+}

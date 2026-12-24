@@ -1,0 +1,128 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq17FlowUnitAxesTakeAListOfFactors"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesRows3.cpp:33-43"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesRows3.cpp"
+ ],
+ "commit": "ee23b8a398ab720160d4483c09a66acb270e5140",
+ "seed": "1",
+ "executed_line_count": 1,
+ "candidate_mutants": 3,
+ "baseline": {
+  "extra::Sq17FlowUnitAxesTakeAListOfFactors": {
+   "seconds": 0.01,
+   "checks_ok": 54,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17FlowUnitAxesTakeAListOfFactors"
+   ]
+  }
+ },
+ "mutants_tried": 2,
+ "killed": 2,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 40,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [dir](EvalContext& c) { c.Out(0, Value::Vector(dir * c.Num(0))); };",
+   "mutated": "    d.eval = [dir](EvalContext& c) { c.Out(0, Value::Vector(dir / c.Num(0))); };",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: Unit X of six factors [solved]: vector 1 is the axis times [-2]",
+   "killed_by": "extra::Sq17FlowUnitAxesTakeAListOfFactors"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 40,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [dir](EvalContext& c) { c.Out(0, Value::Vector(dir * c.Num(0))); };",
+   "mutated": "    d.eval = [dir](EvalContext& c) { c.Out(1, Value::Vector(dir * c.Num(0))); };",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Unit X of six factors [solved]: six vectors",
+   "killed_by": "extra::Sq17FlowUnitAxesTakeAListOfFactors"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesRows3.cpp :: dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 11.7,
+  "per_mutant_wall": 5.9,
+  "per_mutant_worker_mean": 5.8,
+  "build_mean": 5.8,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 40,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "    d.eval = [dir](EvalContext& c) { c.Out(0, Value::Vector(dir * c.Num(0))); };",
+   "mutated": "    d.eval = [dir](EvalContext& c) { c.Out(0, Value::Vector(dir / c.Num(0))); };",
+   "build_seconds": 5.9,
+   "killed_by": "extra::Sq17FlowUnitAxesTakeAListOfFactors",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Unit X of six factors [solved]: vector 1 is the axis times [-2]",
+   "test_seconds": 0.01,
+   "seconds": 5.93
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 40,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    d.eval = [dir](EvalContext& c) { c.Out(0, Value::Vector(dir * c.Num(0))); };",
+   "mutated": "    d.eval = [dir](EvalContext& c) { c.Out(1, Value::Vector(dir * c.Num(0))); };",
+   "build_seconds": 5.74,
+   "killed_by": "extra::Sq17FlowUnitAxesTakeAListOfFactors",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Unit X of six factors [solved]: six vectors",
+   "test_seconds": 0.01,
+   "seconds": 5.77
+  }
+ ]
+}

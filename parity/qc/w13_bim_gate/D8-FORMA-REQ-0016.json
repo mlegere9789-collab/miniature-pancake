@@ -1,0 +1,475 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq13FloorAreaReport"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/sq13_bim.cpp"
+ ],
+ "commit": "e2de388e4f734d3925d1ca936b5850bb7a6107d3",
+ "seed": "1",
+ "executed_line_count": 31,
+ "candidate_mutants": 72,
+ "baseline": {
+  "extra::Sq13FloorAreaReport": {
+   "seconds": 0.0,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq13FloorAreaReport"
+   ]
+  }
+ },
+ "mutants_tried": 31,
+ "killed": 29,
+ "survived": 2,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 2,
+ "kill_rate": 0.9355,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 372,
+   "function": "dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "    const Pt& v = p[(i + 1) % n];",
+   "mutated": "    const Pt& v = p[(i - 1) % n];",
+   "operator": "arith",
+   "desc": "+ -> -"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 373,
+   "function": "dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "    a += u.x * v.y - v.x * u.y;",
+   "mutated": "    a -= u.x * v.y - v.x * u.y;",
+   "operator": "arith",
+   "desc": "+= -> -="
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 368,
+   "function": "dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "  double a = 0;",
+   "mutated": "  double a = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: floor areas: gross 600, core 12, corridor 40, net 390, efficiency 65 %, 7 units",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 370,
+   "function": "dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "  for (size_t i = 0; i < n; ++i) {",
+   "mutated": "  for (size_t i = 0; i > n; ++i) {",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: floor areas: gross 600, core 12, corridor 40, net 390, efficiency 65 %, 7 units",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 370,
+   "function": "dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "  for (size_t i = 0; i < n; ++i) {",
+   "mutated": "  for (size_t i = 0; i + 1 < n; ++i) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 < n)",
+   "tag": "check",
+   "first_failing_check": "FAILED: floor areas: gross 600, core 12, corridor 40, net 390, efficiency 65 %, 7 units",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 372,
+   "function": "dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "    const Pt& v = p[(i + 1) % n];",
+   "mutated": "    const Pt& v = p[(i + 2) % n];",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: floor areas: gross 600, core 12, corridor 40, net 390, efficiency 65 %, 7 units",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 373,
+   "function": "dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "    a += u.x * v.y - v.x * u.y;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: floor areas: gross 600, core 12, corridor 40, net 390, efficiency 65 %, 7 units",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 375,
+   "function": "dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "  return std::fabs(a) / 2.0;",
+   "mutated": "  return std::fabs(a) * 2.0;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: floor areas: gross 600, core 12, corridor 40, net 390, efficiency 65 %, 7 units",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 375,
+   "function": "dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)",
+   "original": "  return std::fabs(a) / 2.0;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: floor areas: gross 600, core 12, corridor 40, net 390, efficiency 65 %, 7 units",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 458,
+   "function": "dino8::kernel::sq13bim::ReportFloor(dino8::kernel::sq13bim::FloorPlan const&, std::vector<double, std::allocator<double> > const&)",
+   "original": "  a.gross = PolygonAreaAbs(f.outline);",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: floor areas: gross 600, core 12, corridor 40, net 390, efficiency 65 %, 7 units",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 459,
+   "function": "dino8::kernel::sq13bim::ReportFloor(dino8::kernel::sq13bim::FloorPlan const&, std::vector<double, std::allocator<double> > const&)",
+   "original": "  for (const auto& c : f.cores) a.core += PolygonAreaAbs(c);",
+   "mutated": "  for (const auto& c : f.cores) a.core -= PolygonAreaAbs(c);",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "tag": "check",
+   "first_failing_check": "FAILED: floor areas: gross 600, core 12, corridor 40, net 390, efficiency 65 %, 7 units",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 460,
+   "function": "dino8::kernel::sq13bim::ReportFloor(dino8::kernel::sq13bim::FloorPlan const&, std::vector<double, std::allocator<double> > const&)",
+   "original": "  for (const auto& c : f.corridors) a.corridor += PolygonAreaAbs(c);",
+   "mutated": "  for (const auto& c : f.corridors) a.corridor -= PolygonAreaAbs(c);",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "tag": "check",
+   "first_failing_check": "FAILED: floor areas: gross 600, core 12, corridor 40, net 390, efficiency 65 %, 7 units",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 464,
+   "function": "dino8::kernel::sq13bim::ReportFloor(dino8::kernel::sq13bim::FloorPlan const&, std::vector<double, std::allocator<double> > const&)",
+   "original": "    unitAreas.push_back(ar);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: floor areas: gross 600, core 12, corridor 40, net 390, efficiency 65 %, 7 units",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 465,
+   "function": "dino8::kernel::sq13bim::ReportFloor(dino8::kernel::sq13bim::FloorPlan const&, std::vector<double, std::allocator<double> > const&)",
+   "original": "    a.net += ar;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: floor areas: gross 600, core 12, corridor 40, net 390, efficiency 65 %, 7 units",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 465,
+   "function": "dino8::kernel::sq13bim::ReportFloor(dino8::kernel::sq13bim::FloorPlan const&, std::vector<double, std::allocator<double> > const&)",
+   "original": "    a.net += ar;",
+   "mutated": "    a.net -= ar;",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "tag": "check",
+   "first_failing_check": "FAILED: floor areas: gross 600, core 12, corridor 40, net 390, efficiency 65 %, 7 units",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 467,
+   "function": "dino8::kernel::sq13bim::ReportFloor(dino8::kernel::sq13bim::FloorPlan const&, std::vector<double, std::allocator<double> > const&)",
+   "original": "  a.unitCount = static_cast<int>(unitAreas.size());",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: floor areas: gross 600, core 12, corridor 40, net 390, efficiency 65 %, 7 units",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 468,
+   "function": "dino8::kernel::sq13bim::ReportFloor(dino8::kernel::sq13bim::FloorPlan const&, std::vector<double, std::allocator<double> > const&)",
+   "original": "  a.efficiency = a.gross > 0 ? 100.0 * a.net / a.gross : 0.0;",
+   "mutated": "  a.efficiency = a.gross > 1 ? 100.0 * a.net / a.gross : 0.0;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: floor areas: a plate under 1 m2 still has its efficiency (50 %) and a single unit is 100 % of its class",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 468,
+   "function": "dino8::kernel::sq13bim::ReportFloor(dino8::kernel::sq13bim::FloorPlan const&, std::vector<double, std::allocator<double> > const&)",
+   "original": "  a.efficiency = a.gross > 0 ? 100.0 * a.net / a.gross : 0.0;",
+   "mutated": "  a.efficiency = a.gross > 0 ? 100.0 * a.net / a.gross : 1.0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: floor areas: an empty plate has efficiency 0 and fewer than two edges give no classes",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 469,
+   "function": "dino8::kernel::sq13bim::ReportFloor(dino8::kernel::sq13bim::FloorPlan const&, std::vector<double, std::allocator<double> > const&)",
+   "original": "  for (size_t i = 0; i + 1 < binEdges.size(); ++i) {",
+   "mutated": "  for (size_t i = 0; i + 1 <= binEdges.size(); ++i) {",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: floor areas: size classes hold 1, 3 and 2 units",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 469,
+   "function": "dino8::kernel::sq13bim::ReportFloor(dino8::kernel::sq13bim::FloorPlan const&, std::vector<double, std::allocator<double> > const&)",
+   "original": "  for (size_t i = 0; i + 1 < binEdges.size(); ++i) {",
+   "mutated": "  for (size_t i = 0; i + 0 < binEdges.size(); ++i) {",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: floor areas: size classes hold 1, 3 and 2 units",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 471,
+   "function": "dino8::kernel::sq13bim::ReportFloor(dino8::kernel::sq13bim::FloorPlan const&, std::vector<double, std::allocator<double> > const&)",
+   "original": "    b.lo = binEdges[i];",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: floor areas: size classes hold 1, 3 and 2 units",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 472,
+   "function": "dino8::kernel::sq13bim::ReportFloor(dino8::kernel::sq13bim::FloorPlan const&, std::vector<double, std::allocator<double> > const&)",
+   "original": "    b.hi = binEdges[i + 1];",
+   "mutated": "    b.hi = binEdges[i + 2];",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: floor areas: size classes hold 1, 3 and 2 units",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 472,
+   "function": "dino8::kernel::sq13bim::ReportFloor(dino8::kernel::sq13bim::FloorPlan const&, std::vector<double, std::allocator<double> > const&)",
+   "original": "    b.hi = binEdges[i + 1];",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: floor areas: size classes hold 1, 3 and 2 units",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 473,
+   "function": "dino8::kernel::sq13bim::ReportFloor(dino8::kernel::sq13bim::FloorPlan const&, std::vector<double, std::allocator<double> > const&)",
+   "original": "    const bool last = (i + 2 == binEdges.size());",
+   "mutated": "    const bool last = (i + -2 == binEdges.size());",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: floor areas: size classes hold 1, 3 and 2 units",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 473,
+   "function": "dino8::kernel::sq13bim::ReportFloor(dino8::kernel::sq13bim::FloorPlan const&, std::vector<double, std::allocator<double> > const&)",
+   "original": "    const bool last = (i + 2 == binEdges.size());",
+   "mutated": "    const bool last = (i - 2 == binEdges.size());",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: floor areas: size classes hold 1, 3 and 2 units",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 475,
+   "function": "dino8::kernel::sq13bim::ReportFloor(dino8::kernel::sq13bim::FloorPlan const&, std::vector<double, std::allocator<double> > const&)",
+   "original": "      if (ar >= b.lo && (ar < b.hi || (last && ar == b.hi))) ++b.count;",
+   "mutated": "      if (ar >= b.lo || (ar < b.hi || (last && ar == b.hi))) ++b.count;",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: floor areas: size classes hold 1, 3 and 2 units",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 475,
+   "function": "dino8::kernel::sq13bim::ReportFloor(dino8::kernel::sq13bim::FloorPlan const&, std::vector<double, std::allocator<double> > const&)",
+   "original": "      if (ar >= b.lo && (ar < b.hi || (last && ar == b.hi))) ++b.count;",
+   "mutated": "      if (ar > b.lo && (ar < b.hi || (last && ar == b.hi))) ++b.count;",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: floor areas: size classes hold 1, 3 and 2 units",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 476,
+   "function": "dino8::kernel::sq13bim::ReportFloor(dino8::kernel::sq13bim::FloorPlan const&, std::vector<double, std::allocator<double> > const&)",
+   "original": "    b.share = a.unitCount > 0 ? 100.0 * b.count / a.unitCount : 0.0;",
+   "mutated": "    b.share = a.unitCount > 0 ? 100.0 * b.count / a.unitCount : 1.0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: floor areas: a floor without units has net 0 and empty classes",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 476,
+   "function": "dino8::kernel::sq13bim::ReportFloor(dino8::kernel::sq13bim::FloorPlan const&, std::vector<double, std::allocator<double> > const&)",
+   "original": "    b.share = a.unitCount > 0 ? 100.0 * b.count / a.unitCount : 0.0;",
+   "mutated": "    b.share = a.unitCount < 0 ? 100.0 * b.count / a.unitCount : 0.0;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: floor areas: the shares are 14.29, 42.86 and 28.57 % of the units, the classes keep their edges",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 477,
+   "function": "dino8::kernel::sq13bim::ReportFloor(dino8::kernel::sq13bim::FloorPlan const&, std::vector<double, std::allocator<double> > const&)",
+   "original": "    a.distribution.push_back(b);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: floor areas: size classes hold 1, 3 and 2 units",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  },
+  {
+   "file": "dino8-kernel/src/sq13_bim.cpp",
+   "line": 479,
+   "function": "dino8::kernel::sq13bim::ReportFloor(dino8::kernel::sq13bim::FloorPlan const&, std::vector<double, std::allocator<double> > const&)",
+   "original": "  return a;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: floor areas: gross 600, core 12, corridor 40, net 390, efficiency 65 %, 7 units",
+   "killed_by": "extra::Sq13FloorAreaReport"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 5,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::PolygonAreaAbs(std::vector<dino8::kernel::sq13bim::Pt, std::allocator<dino8::kernel::sq13bim::Pt> > const&)": {
+   "killed": 7,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/sq13_bim.cpp :: dino8::kernel::sq13bim::ReportFloor(dino8::kernel::sq13bim::FloorPlan const&, std::vector<double, std::allocator<double> > const&)": {
+   "killed": 22,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 75.8,
+  "per_mutant_wall": 2.4,
+  "per_mutant_worker_mean": 2.4,
+  "build_mean": 2.4,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true
+}

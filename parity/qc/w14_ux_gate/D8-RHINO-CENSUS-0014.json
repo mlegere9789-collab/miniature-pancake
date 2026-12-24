@@ -1,0 +1,591 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq16UxOrthoConstrainsToViewAxes"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/ux_sq16.cpp"
+ ],
+ "commit": "9a940147eded3a93848f6f3f6a862bb513870be0",
+ "seed": "1",
+ "executed_line_count": 14,
+ "candidate_mutants": 30,
+ "baseline": {
+  "extra::Sq16UxOrthoConstrainsToViewAxes": {
+   "seconds": 0.01,
+   "checks_ok": 13,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq16UxOrthoConstrainsToViewAxes"
+   ]
+  }
+ },
+ "mutants_tried": 18,
+ "killed": 14,
+ "survived": 1,
+ "compile_failed": 3,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9333,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 73,
+   "function": "dino8::kernel::ux::(anonymous namespace)::UnitVectors(ON_3dVector const&, ON_3dVector const&, ON_3dVector&, ON_3dVector&)",
+   "original": "  return std::fabs(xu * yu) <= 1e-9;",
+   "mutated": "  return std::fabs(xu * yu) <= 1e-6;",
+   "operator": "literal-tolerance",
+   "desc": "1e-9 -> 1e-6"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 71,
+   "function": "dino8::kernel::ux::(anonymous namespace)::UnitVectors(ON_3dVector const&, ON_3dVector const&, ON_3dVector&, ON_3dVector&)",
+   "original": "  xu = x_dir / x_dir.Length();",
+   "mutated": "  xu = x_dir * x_dir.Length();",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: view axes of other lengths count as directions only",
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 71,
+   "function": "dino8::kernel::ux::(anonymous namespace)::UnitVectors(ON_3dVector const&, ON_3dVector const&, ON_3dVector&, ON_3dVector&)",
+   "original": "  xu = x_dir / x_dir.Length();",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: (5, 2) from (1, 1): the horizontal offset 4 beats the vertical 1, so the point goes to (5, 1)",
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 72,
+   "function": "dino8::kernel::ux::(anonymous namespace)::UnitVectors(ON_3dVector const&, ON_3dVector const&, ON_3dVector&, ON_3dVector&)",
+   "original": "  yu = y_dir / y_dir.Length();",
+   "mutated": "  yu = y_dir * y_dir.Length();",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: view axes of other lengths count as directions only",
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 72,
+   "function": "dino8::kernel::ux::(anonymous namespace)::UnitVectors(ON_3dVector const&, ON_3dVector const&, ON_3dVector&, ON_3dVector&)",
+   "original": "  yu = y_dir / y_dir.Length();",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: (5, 2) from (1, 1): the horizontal offset 4 beats the vertical 1, so the point goes to (5, 1)",
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 77,
+   "function": "dino8::kernel::ux::(anonymous namespace)::AllFinite(std::initializer_list<double>)",
+   "original": "  for (double x : values) if (!std::isfinite(x)) return false;",
+   "mutated": "  for (double x : values) if (std::isfinite(x)) return false;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: (5, 2) from (1, 1): the horizontal offset 4 beats the vertical 1, so the point goes to (5, 1)",
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 78,
+   "function": "dino8::kernel::ux::(anonymous namespace)::AllFinite(std::initializer_list<double>)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: (5, 2) from (1, 1): the horizontal offset 4 beats the vertical 1, so the point goes to (5, 1)",
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 77,
+   "function": "dino8::kernel::ux::(anonymous namespace)::AllFinite(std::initializer_list<double>)",
+   "original": "  for (double x : values) if (!std::isfinite(x)) return false;",
+   "mutated": "  for (double x : values) if (!std::isfinite(x)) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: axes not at right angles or zero, and points that are not finite, give nothing",
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 354,
+   "function": "dino8::kernel::ux::OrthoConstrain(ON_3dPoint const&, ON_3dPoint const&, ON_3dVector const&, ON_3dVector const&)",
+   "original": "  if (!FinitePoint(base) || !FinitePoint(cursor) || !UnitVectors(right, up, ru, uu)) return {};",
+   "mutated": "  if (!FinitePoint(base) || !FinitePoint(cursor) && !UnitVectors(right, up, ru, uu)) return {};",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: (5, 2) from (1, 1): the horizontal offset 4 beats the vertical 1, so the point goes to (5, 1)",
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 354,
+   "function": "dino8::kernel::ux::OrthoConstrain(ON_3dPoint const&, ON_3dPoint const&, ON_3dVector const&, ON_3dVector const&)",
+   "original": "  if (!FinitePoint(base) || !FinitePoint(cursor) || !UnitVectors(right, up, ru, uu)) return {};",
+   "mutated": "  if (!(!FinitePoint(base) || !FinitePoint(cursor) || !UnitVectors(right, up, ru, uu))) return {};",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: (5, 2) from (1, 1): the horizontal offset 4 beats the vertical 1, so the point goes to (5, 1)",
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 355,
+   "function": "dino8::kernel::ux::OrthoConstrain(ON_3dPoint const&, ON_3dPoint const&, ON_3dVector const&, ON_3dVector const&)",
+   "original": "  const Vector3d d = cursor - base;",
+   "mutated": "  const Vector3d d = cursor + base;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: (5, 2) from (1, 1): the horizontal offset 4 beats the vertical 1, so the point goes to (5, 1)",
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 357,
+   "function": "dino8::kernel::ux::OrthoConstrain(ON_3dPoint const&, ON_3dPoint const&, ON_3dVector const&, ON_3dVector const&)",
+   "original": "  if (std::fabs(a) >= std::fabs(b)) return base + ru * a;",
+   "mutated": "  if (!(std::fabs(a) >= std::fabs(b))) return base + ru * a;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: (5, 2) from (1, 1): the horizontal offset 4 beats the vertical 1, so the point goes to (5, 1)",
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 357,
+   "function": "dino8::kernel::ux::OrthoConstrain(ON_3dPoint const&, ON_3dPoint const&, ON_3dVector const&, ON_3dVector const&)",
+   "original": "  if (std::fabs(a) >= std::fabs(b)) return base + ru * a;",
+   "mutated": "  if (std::fabs(a) > std::fabs(b)) return base + ru * a;",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: a tie (offsets 2 and 2) goes to the horizontal direction",
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 358,
+   "function": "dino8::kernel::ux::OrthoConstrain(ON_3dPoint const&, ON_3dPoint const&, ON_3dVector const&, ON_3dVector const&)",
+   "original": "  return base + uu * b;",
+   "mutated": "  return base - uu * b;",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: (2, 5): the vertical offset 4 beats the horizontal 1, so the point goes to (1, 5)",
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 358,
+   "function": "dino8::kernel::ux::OrthoConstrain(ON_3dPoint const&, ON_3dPoint const&, ON_3dVector const&, ON_3dVector const&)",
+   "original": "  return base + uu * b;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: (2, 5): the vertical offset 4 beats the horizontal 1, so the point goes to (1, 5)",
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 73,
+   "operator": "arith",
+   "desc": "* -> /",
+   "mutated": "  return std::fabs(xu / yu) <= 1e-9;",
+   "message": "../src/dino8-kernel/src/ux_sq16.cpp:73:25: error: invalid user-defined conversion from \u2018dino8::kernel::Vector3d\u2019 {aka \u2018ON_3dVector\u2019} to \u2018int\u2019 [-fpermissive]"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 356,
+   "operator": "arith",
+   "desc": "* -> /",
+   "mutated": "  const double a = d / ru, b = d * uu;",
+   "message": "../src/dino8-kernel/src/ux_sq16.cpp:356:24: error: invalid user-defined conversion from \u2018dino8::kernel::Vector3d\u2019 {aka \u2018ON_3dVector\u2019} to \u2018int\u2019 [-fpermissive]"
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 356,
+   "operator": "arith",
+   "desc": "* -> /",
+   "mutated": "  const double a = d * ru, b = d / uu;",
+   "message": "../src/dino8-kernel/src/ux_sq16.cpp:356:36: error: invalid user-defined conversion from \u2018dino8::kernel::Vector3d\u2019 {aka \u2018ON_3dVector\u2019} to \u2018int\u2019 [-fpermissive]"
+  }
+ ],
+ "by_operator": {
+  "arith": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 3
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-tolerance": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/ux_sq16.cpp :: dino8::kernel::ux::(anonymous namespace)::UnitVectors(ON_3dVector const&, ON_3dVector const&, ON_3dVector&, ON_3dVector&)": {
+   "killed": 4,
+   "survived": 1,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/ux_sq16.cpp :: dino8::kernel::ux::(anonymous namespace)::AllFinite(std::initializer_list<double>)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/ux_sq16.cpp :: dino8::kernel::ux::OrthoConstrain(ON_3dPoint const&, ON_3dPoint const&, ON_3dVector const&, ON_3dVector const&)": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 2
+  }
+ },
+ "seconds": {
+  "wall_total": 50.3,
+  "per_mutant_wall": 2.8,
+  "per_mutant_worker_mean": 5.4,
+  "build_mean": 5.3,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 2
+ },
+ "jobs": 2,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 71,
+   "function": "dino8::kernel::ux::(anonymous namespace)::UnitVectors(ON_3dVector const&, ON_3dVector const&, ON_3dVector&, ON_3dVector&)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  xu = x_dir / x_dir.Length();",
+   "mutated": "  xu = x_dir * x_dir.Length();",
+   "build_seconds": 2.74,
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: view axes of other lengths count as directions only",
+   "test_seconds": 0.01,
+   "seconds": 2.76
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 71,
+   "function": "dino8::kernel::ux::(anonymous namespace)::UnitVectors(ON_3dVector const&, ON_3dVector const&, ON_3dVector&, ON_3dVector&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  xu = x_dir / x_dir.Length();",
+   "mutated": "  ;",
+   "build_seconds": 3.44,
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: (5, 2) from (1, 1): the horizontal offset 4 beats the vertical 1, so the point goes to (5, 1)",
+   "test_seconds": 0.02,
+   "seconds": 3.49
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 72,
+   "function": "dino8::kernel::ux::(anonymous namespace)::UnitVectors(ON_3dVector const&, ON_3dVector const&, ON_3dVector&, ON_3dVector&)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  yu = y_dir / y_dir.Length();",
+   "mutated": "  yu = y_dir * y_dir.Length();",
+   "build_seconds": 2.04,
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: view axes of other lengths count as directions only",
+   "test_seconds": 0.01,
+   "seconds": 2.06
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 72,
+   "function": "dino8::kernel::ux::(anonymous namespace)::UnitVectors(ON_3dVector const&, ON_3dVector const&, ON_3dVector&, ON_3dVector&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  yu = y_dir / y_dir.Length();",
+   "mutated": "  ;",
+   "build_seconds": 2.98,
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: (5, 2) from (1, 1): the horizontal offset 4 beats the vertical 1, so the point goes to (5, 1)",
+   "test_seconds": 0.02,
+   "seconds": 3.09
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 73,
+   "function": "dino8::kernel::ux::(anonymous namespace)::UnitVectors(ON_3dVector const&, ON_3dVector const&, ON_3dVector&, ON_3dVector&)",
+   "operator": "literal-tolerance",
+   "desc": "1e-9 -> 1e-6",
+   "original": "  return std::fabs(xu * yu) <= 1e-9;",
+   "mutated": "  return std::fabs(xu * yu) <= 1e-6;",
+   "build_seconds": 2.66,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.01,
+   "seconds": 2.69
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 77,
+   "function": "dino8::kernel::ux::(anonymous namespace)::AllFinite(std::initializer_list<double>)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  for (double x : values) if (!std::isfinite(x)) return false;",
+   "mutated": "  for (double x : values) if (std::isfinite(x)) return false;",
+   "build_seconds": 2.58,
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: (5, 2) from (1, 1): the horizontal offset 4 beats the vertical 1, so the point goes to (5, 1)",
+   "test_seconds": 0.01,
+   "seconds": 2.62
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 73,
+   "function": "dino8::kernel::ux::(anonymous namespace)::UnitVectors(ON_3dVector const&, ON_3dVector const&, ON_3dVector&, ON_3dVector&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return std::fabs(xu * yu) <= 1e-9;",
+   "mutated": "  return std::fabs(xu / yu) <= 1e-9;",
+   "build_seconds": 4.07,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/ux_sq16.cpp:73:25: error: invalid user-defined conversion from \u2018dino8::kernel::Vector3d\u2019 {aka \u2018ON_3dVector\u2019} to \u2018int\u2019 [-fpermissive]",
+   "seconds": 4.1
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 78,
+   "function": "dino8::kernel::ux::(anonymous namespace)::AllFinite(std::initializer_list<double>)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "build_seconds": 2.65,
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: (5, 2) from (1, 1): the horizontal offset 4 beats the vertical 1, so the point goes to (5, 1)",
+   "test_seconds": 0.01,
+   "seconds": 2.69
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 77,
+   "function": "dino8::kernel::ux::(anonymous namespace)::AllFinite(std::initializer_list<double>)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  for (double x : values) if (!std::isfinite(x)) return false;",
+   "mutated": "  for (double x : values) if (!std::isfinite(x)) return true;",
+   "build_seconds": 3.32,
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: axes not at right angles or zero, and points that are not finite, give nothing",
+   "test_seconds": 0.02,
+   "seconds": 3.37
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 354,
+   "function": "dino8::kernel::ux::OrthoConstrain(ON_3dPoint const&, ON_3dPoint const&, ON_3dVector const&, ON_3dVector const&)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (!FinitePoint(base) || !FinitePoint(cursor) || !UnitVectors(right, up, ru, uu)) return {};",
+   "mutated": "  if (!FinitePoint(base) || !FinitePoint(cursor) && !UnitVectors(right, up, ru, uu)) return {};",
+   "build_seconds": 8.56,
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: (5, 2) from (1, 1): the horizontal offset 4 beats the vertical 1, so the point goes to (5, 1)",
+   "test_seconds": 0.01,
+   "seconds": 8.59
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 354,
+   "function": "dino8::kernel::ux::OrthoConstrain(ON_3dPoint const&, ON_3dPoint const&, ON_3dVector const&, ON_3dVector const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (!FinitePoint(base) || !FinitePoint(cursor) || !UnitVectors(right, up, ru, uu)) return {};",
+   "mutated": "  if (!(!FinitePoint(base) || !FinitePoint(cursor) || !UnitVectors(right, up, ru, uu))) return {};",
+   "build_seconds": 8.57,
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: (5, 2) from (1, 1): the horizontal offset 4 beats the vertical 1, so the point goes to (5, 1)",
+   "test_seconds": 0.01,
+   "seconds": 8.6
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 356,
+   "function": "dino8::kernel::ux::OrthoConstrain(ON_3dPoint const&, ON_3dPoint const&, ON_3dVector const&, ON_3dVector const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double a = d * ru, b = d * uu;",
+   "mutated": "  const double a = d / ru, b = d * uu;",
+   "build_seconds": 3.43,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/ux_sq16.cpp:356:24: error: invalid user-defined conversion from \u2018dino8::kernel::Vector3d\u2019 {aka \u2018ON_3dVector\u2019} to \u2018int\u2019 [-fpermissive]",
+   "seconds": 3.46
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 356,
+   "function": "dino8::kernel::ux::OrthoConstrain(ON_3dPoint const&, ON_3dPoint const&, ON_3dVector const&, ON_3dVector const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double a = d * ru, b = d * uu;",
+   "mutated": "  const double a = d * ru, b = d / uu;",
+   "build_seconds": 3.8,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/ux_sq16.cpp:356:36: error: invalid user-defined conversion from \u2018dino8::kernel::Vector3d\u2019 {aka \u2018ON_3dVector\u2019} to \u2018int\u2019 [-fpermissive]",
+   "seconds": 3.82
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 355,
+   "function": "dino8::kernel::ux::OrthoConstrain(ON_3dPoint const&, ON_3dPoint const&, ON_3dVector const&, ON_3dVector const&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  const Vector3d d = cursor - base;",
+   "mutated": "  const Vector3d d = cursor + base;",
+   "build_seconds": 8.76,
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: (5, 2) from (1, 1): the horizontal offset 4 beats the vertical 1, so the point goes to (5, 1)",
+   "test_seconds": 0.02,
+   "seconds": 8.84
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 357,
+   "function": "dino8::kernel::ux::OrthoConstrain(ON_3dPoint const&, ON_3dPoint const&, ON_3dVector const&, ON_3dVector const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (std::fabs(a) >= std::fabs(b)) return base + ru * a;",
+   "mutated": "  if (!(std::fabs(a) >= std::fabs(b))) return base + ru * a;",
+   "build_seconds": 9.3,
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: (5, 2) from (1, 1): the horizontal offset 4 beats the vertical 1, so the point goes to (5, 1)",
+   "test_seconds": 0.02,
+   "seconds": 9.35
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 357,
+   "function": "dino8::kernel::ux::OrthoConstrain(ON_3dPoint const&, ON_3dPoint const&, ON_3dVector const&, ON_3dVector const&)",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "original": "  if (std::fabs(a) >= std::fabs(b)) return base + ru * a;",
+   "mutated": "  if (std::fabs(a) > std::fabs(b)) return base + ru * a;",
+   "build_seconds": 9.81,
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a tie (offsets 2 and 2) goes to the horizontal direction",
+   "test_seconds": 0.01,
+   "seconds": 9.85
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 358,
+   "function": "dino8::kernel::ux::OrthoConstrain(ON_3dPoint const&, ON_3dPoint const&, ON_3dVector const&, ON_3dVector const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  return base + uu * b;",
+   "mutated": "  return base - uu * b;",
+   "build_seconds": 7.98,
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: (2, 5): the vertical offset 4 beats the horizontal 1, so the point goes to (1, 5)",
+   "test_seconds": 0.01,
+   "seconds": 8.02
+  },
+  {
+   "file": "dino8-kernel/src/ux_sq16.cpp",
+   "line": 358,
+   "function": "dino8::kernel::ux::OrthoConstrain(ON_3dPoint const&, ON_3dPoint const&, ON_3dVector const&, ON_3dVector const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return base + uu * b;",
+   "mutated": "  return {};",
+   "build_seconds": 9.59,
+   "killed_by": "extra::Sq16UxOrthoConstrainsToViewAxes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: (2, 5): the vertical offset 4 beats the horizontal 1, so the point goes to (1, 5)",
+   "test_seconds": 0.02,
+   "seconds": 9.64
+  }
+ ]
+}

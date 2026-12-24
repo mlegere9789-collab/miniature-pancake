@@ -1,0 +1,963 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8ScriptLisp0358LeftTrim",
+  "extra::Sq8ScriptLisp0360StringPosition",
+  "extra::Sq8ScriptLisp0361RightTrim",
+  "extra::Sq8ScriptLisp0362StringSearch",
+  "extra::Sq8ScriptLisp0363StringSubst",
+  "extra::Sq8ScriptLisp0365Trim",
+  "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany",
+  "extra::Sq25R4StartPositionsAreNonNegativeWholeNumbers",
+  "extra::Sq25R4OneSidedTrimsComposeToTheTwoSidedTrim",
+  "extra::Sq25R4StringPositionSearchesFromTheFirstCharacterByDefault"
+ ],
+ "control": null,
+ "lines": [
+  "Lisp.cpp:1908-1917,3495-3534"
+ ],
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "2bfc0547edbdcf1934675295b8be0ccd34aa4064",
+ "seed": "2",
+ "executed_line_count": 49,
+ "candidate_mutants": 173,
+ "baseline": {
+  "extra::Sq8ScriptLisp0358LeftTrim": {
+   "seconds": 0.01,
+   "checks_ok": 16,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8ScriptLisp0358LeftTrim"
+   ]
+  },
+  "extra::Sq8ScriptLisp0360StringPosition": {
+   "seconds": 0.02,
+   "checks_ok": 27,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8ScriptLisp0360StringPosition"
+   ]
+  },
+  "extra::Sq8ScriptLisp0361RightTrim": {
+   "seconds": 0.02,
+   "checks_ok": 16,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8ScriptLisp0361RightTrim"
+   ]
+  },
+  "extra::Sq8ScriptLisp0362StringSearch": {
+   "seconds": 0.02,
+   "checks_ok": 21,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8ScriptLisp0362StringSearch"
+   ]
+  },
+  "extra::Sq8ScriptLisp0363StringSubst": {
+   "seconds": 0.01,
+   "checks_ok": 23,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8ScriptLisp0363StringSubst"
+   ]
+  },
+  "extra::Sq8ScriptLisp0365Trim": {
+   "seconds": 0.02,
+   "checks_ok": 18,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8ScriptLisp0365Trim"
+   ]
+  },
+  "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany": {
+   "seconds": 0.03,
+   "checks_ok": 41,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany"
+   ]
+  },
+  "extra::Sq25R4StartPositionsAreNonNegativeWholeNumbers": {
+   "seconds": 0.02,
+   "checks_ok": 18,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq25R4StartPositionsAreNonNegativeWholeNumbers"
+   ]
+  },
+  "extra::Sq25R4OneSidedTrimsComposeToTheTwoSidedTrim": {
+   "seconds": 0.02,
+   "checks_ok": 17,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq25R4OneSidedTrimsComposeToTheTwoSidedTrim"
+   ]
+  },
+  "extra::Sq25R4StringPositionSearchesFromTheFirstCharacterByDefault": {
+   "seconds": 0.01,
+   "checks_ok": 12,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq25R4StringPositionSearchesFromTheFirstCharacterByDefault"
+   ]
+  }
+ },
+ "mutants_tried": 27,
+ "killed": 24,
+ "survived": 0,
+ "compile_failed": 3,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1910,
+   "function": "dino8::lisp::Builtins::TrimBoth(char const*, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&, bool, bool)",
+   "original": "    const std::vector<uint32_t> chars = Utf8Decode(NeedStr(name, a[0]));",
+   "mutated": "    const std::vector<uint32_t> chars = Utf8Decode(NeedStr(name, a[1]));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0358 vl-string-left-trim: (vl-string-left-trim \"12456789\" \"12463CPO is not R2D2\") -> string \"3CPO is not R2D2\"   [got \"\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0358LeftTrim"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1911,
+   "function": "dino8::lisp::Builtins::TrimBoth(char const*, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&, bool, bool)",
+   "original": "    const std::vector<uint32_t> s = Utf8Decode(NeedStr(name, a[1]));",
+   "mutated": "    const std::vector<uint32_t> s = Utf8Decode(NeedStr(name, a[2]));",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0358 vl-string-left-trim: (vl-string-left-trim \"12456789\" \"12463CPO is not R2D2\") -> string \"3CPO is not R2D2\"   [got error: bad argument type: stringp: nil in vl-string-left-trim]",
+   "killed_by": "extra::Sq8ScriptLisp0358LeftTrim"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1912,
+   "function": "dino8::lisp::Builtins::TrimBoth(char const*, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&, bool, bool)::{lambda(unsigned int)#1}::operator()(unsigned int) const",
+   "original": "    auto in_set = [&](uint32_t c) { return std::find(chars.begin(), chars.end(), c) != chars.end(); };",
+   "mutated": "    auto in_set = [&](uint32_t c) { return std::find(chars.begin(), chars.end(), c) == chars.end(); };",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0358 vl-string-left-trim: (vl-string-left-trim \"12456789\" \"12463CPO is not R2D2\") -> string \"3CPO is not R2D2\"   [got \"12463CPO is not R2D2\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0358LeftTrim"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1913,
+   "function": "dino8::lisp::Builtins::TrimBoth(char const*, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&, bool, bool)",
+   "original": "    size_t b = 0, e = s.size();",
+   "mutated": "    size_t b = 1, e = s.size();",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0358 vl-string-left-trim: (vl-string-left-trim \"xyz\" \"abc\") -> string \"abc\"   [got \"bc\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0358LeftTrim"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1915,
+   "function": "dino8::lisp::Builtins::TrimBoth(char const*, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&, bool, bool)",
+   "original": "    if (right) while (e > b && in_set(s[e - 1])) --e;",
+   "mutated": "    if (right) while (e < b && in_set(s[e - 1])) --e;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0361 vl-string-right-trim: (vl-string-right-trim \"1356789\" \"3CPO is not R2D267891\") -> string \"3CPO is not R2D2\"   [got \"3CPO is not R2D267891\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0361RightTrim"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1916,
+   "function": "dino8::lisp::Builtins::TrimBoth(char const*, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&, bool, bool)",
+   "original": "    return Str(Utf8Encode(s, b, e));",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0358 vl-string-left-trim: (vl-string-left-trim \"12456789\" \"12463CPO is not R2D2\") -> string \"3CPO is not R2D2\"   [got nil (type 0)]",
+   "killed_by": "extra::Sq8ScriptLisp0358LeftTrim"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3497,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#179}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      const std::vector<uint32_t> pat = Utf8Decode(NeedStr(\"vl-string-search\", a[0]));",
+   "mutated": "      const std::vector<uint32_t> pat = Utf8Decode(NeedStr(\"vl-string-search\", a[1]));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0362 vl-string-search: (vl-string-search \"cd\" \"abcdcd\") -> integer 2   [got 0 (type 2)]",
+   "killed_by": "extra::Sq8ScriptLisp0362StringSearch"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3498,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#179}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      const std::vector<uint32_t> s = Utf8Decode(NeedStr(\"vl-string-search\", a[1]));",
+   "mutated": "      const std::vector<uint32_t> s = Utf8Decode(NeedStr(\"vl-string-search\", a[0]));",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0362 vl-string-search: (vl-string-search \"cd\" \"abcdcd\") -> integer 2   [got 0 (type 2)]",
+   "killed_by": "extra::Sq8ScriptLisp0362StringSearch"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3500,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#179}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (a.size() == 3) { if (a[2].t != Value::T::Int || a[2].i < 0) Fail(\"bad argument type: start in vl-string-search\"); from = a[2].i; }",
+   "mutated": "      if (a.size() == 3) { if (a[2].t != Value::T::Int && a[2].i < 0) Fail(\"bad argument type: start in vl-string-search\"); from = a[2].i; }",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0362 vl-string-search: (vl-string-search \"a\" \"abc\" \"x\") -> an error   [got 0 (type 2)]",
+   "killed_by": "extra::Sq8ScriptLisp0362StringSearch"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3502,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#179}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      const auto it = std::search(s.begin() + from, s.end(), pat.begin(), pat.end());",
+   "mutated": "      const auto it = std::search(s.begin() - from, s.end(), pat.begin(), pat.end());",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0362 vl-string-search: (vl-string-search \"cd\" \"abcdcd\" 3) -> integer 4   [got 2 (type 2)]",
+   "killed_by": "extra::Sq8ScriptLisp0362StringSearch"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3507,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#180}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      const std::string& rep = NeedStr(\"vl-string-subst\", a[0]);",
+   "mutated": "      const std::string& rep = NeedStr(\"vl-string-subst\", a[1]);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0363 vl-string-subst: (vl-string-subst \"X\" \"a\" \"banana\") -> string \"bXnana\"   [got \"banana\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0363StringSubst"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3509,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#180}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      std::string s = NeedStr(\"vl-string-subst\", a[2]);",
+   "mutated": "      std::string s = NeedStr(\"vl-string-subst\", a[3]);",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0363 vl-string-subst: (vl-string-subst \"X\" \"a\" \"banana\") -> string \"bXnana\"   [got error: bad argument type: stringp: nil in vl-string-subst]",
+   "killed_by": "extra::Sq8ScriptLisp0363StringSubst"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3510,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#180}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      long long from = 0;",
+   "mutated": "      long long from = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0363 vl-string-subst: (vl-string-subst \"b\" \"a\" \"aaa\") -> string \"baa\"   [got \"aba\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0363StringSubst"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3514,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#180}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (at != std::string::npos) s.replace(at, pat.size(), rep);",
+   "mutated": "      if (at == std::string::npos) s.replace(at, pat.size(), rep);",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0363 vl-string-subst: (vl-string-subst \"X\" \"a\" \"banana\") -> string \"bXnana\"   [got \"banana\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0363StringSubst"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3518,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#181}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"vl-string-position\", a, 2, 4);",
+   "mutated": "      NeedArgs(\"vl-string-position\", a, 2, -4);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 4",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP arity: (vl-string-position \"x\" \"x\" \"x\" \"x\" \"x\") is the error 'too many arguments' [got error: bad argument type: character code in vl-string-position]",
+   "killed_by": "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3519,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#181}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (a[0].t != Value::T::Int || a[0].i < 0 || a[0].i > 0x10FFFF) Fail(\"bad argument type: character code in vl-string-position\");",
+   "mutated": "      if (a[0].t != Value::T::Int || a[0].i <= 0 || a[0].i > 0x10FFFF) Fail(\"bad argument type: character code in vl-string-position\");",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0360 vl-string-position defaults: (vl-string-position 0 \"a/b/c\") -> nil   [got error: bad argument type: character code in vl-string-position]",
+   "killed_by": "extra::Sq25R4StringPositionSearchesFromTheFirstCharacterByDefault"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3523,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#181}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      const bool last = a.size() == 4 && Truthy(a[3]);",
+   "mutated": "      const bool last = a.size() == 4 && Truthy(a[4]);",
+   "operator": "literal-int",
+   "desc": "3 -> 4",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0360 vl-string-position: (vl-string-position 47 \"a/b/c\" 0 T) -> integer 3   [got 1 (type 2)]",
+   "killed_by": "extra::Sq8ScriptLisp0360StringPosition"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3529,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#181}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      for (size_t k = static_cast<size_t>(from); k < s.size(); ++k) if (s[k] == ch) return Int(static_cast<long long>(k));",
+   "mutated": "      for (size_t k = static_cast<size_t>(from); k <= s.size(); ++k) if (s[k] == ch) return Int(static_cast<long long>(k));",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq8ScriptLisp0360StringPosition"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3532,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#182}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\"vl-string-trim\"] = [](Interp&, List& a) { return TrimBoth(\"vl-string-trim\", a, true, true); };",
+   "mutated": "    t[\"vl-string-trim\"] = [](Interp&, List& a) { return TrimBoth(\"vl-string-trim\", a, false, true); };",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0365 vl-string-trim: (vl-string-trim \" \\t\\n\" \" \\t\\n STR \\n\\t \") -> string \"STR\"   [got \" \t\\n STR\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0365Trim"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3533,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#183}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\"vl-string-left-trim\"] = [](Interp&, List& a) { return TrimBoth(\"vl-string-left-trim\", a, true, false); };",
+   "mutated": "    t[\"vl-string-left-trim\"] = [](Interp&, List& a) { return TrimBoth(\"vl-string-left-trim\", a, false, false); };",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0358 vl-string-left-trim: (vl-string-left-trim \"12456789\" \"12463CPO is not R2D2\") -> string \"3CPO is not R2D2\"   [got \"12463CPO is not R2D2\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0358LeftTrim"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3534,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#184}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\"vl-string-right-trim\"] = [](Interp&, List& a) { return TrimBoth(\"vl-string-right-trim\", a, false, true); };",
+   "mutated": "    t[\"vl-string-right-trim\"] = [](Interp&, List& a) { return TrimBoth(\"vl-string-right-trim\", a, true, true); };",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0361 vl-string-right-trim: (vl-string-right-trim \"1356789\" \"3CPO is not R2D267891\") -> string \"3CPO is not R2D2\"   [got \"CPO is not R2D2\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0361RightTrim"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3501,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#179}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (static_cast<size_t>(from) > s.size()) return Nil();",
+   "mutated": "      if (!(static_cast<size_t>(from) > s.size())) return Nil();",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0362 vl-string-search: (vl-string-search \"cd\" \"abcdcd\") -> integer 2   [got nil (type 0)]",
+   "killed_by": "extra::Sq8ScriptLisp0362StringSearch"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3508,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#180}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      const std::string& pat = NeedStr(\"vl-string-subst\", a[1]);",
+   "mutated": "      const std::string& pat = NeedStr(\"vl-string-subst\", a[0]);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0363 vl-string-subst: (vl-string-subst \"X\" \"a\" \"banana\") -> string \"bXnana\"   [got \"banana\" (type 4)]",
+   "killed_by": "extra::Sq8ScriptLisp0363StringSubst"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3526,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#181}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "        for (long long k = static_cast<long long>(s.size()) - 1; k >= from; --k) if (s[static_cast<size_t>(k)] == ch) return Int(k);",
+   "mutated": "        for (long long k = static_cast<long long>(s.size()) - 2; k >= from; --k) if (s[static_cast<size_t>(k)] == ch) return Int(k);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0360 vl-string-position: (vl-string-position 99 \"a/b/c\" 0 T) -> integer 4   [got nil (type 0)]",
+   "killed_by": "extra::Sq8ScriptLisp0360StringPosition"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3503,
+   "operator": "arith",
+   "desc": "- -> +",
+   "mutated": "      return it == s.end() && !pat.empty() ? Nil() : Int(static_cast<long long>(it + s.begin()));",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3503:84: error: no match for \u2018operator+\u2019 (operand types are \u2018const __gnu_cxx::__normal_iterator<const unsigned int*, std::vector<unsigned int> >\u2019 and \u2018std::vector<unsigned int>::const_iterator\u2019)"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3515,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "      return {};",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3515:15: error: returning initializer list"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3530,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "      return {};",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3530:15: error: returning initializer list"
+  }
+ ],
+ "by_operator": {
+  "literal-int": {
+   "killed": 11,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::TrimBoth(char const*, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&, bool, bool)": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::TrimBoth(char const*, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&, bool, bool)::{lambda(unsigned int)#1}::operator()(unsigned int) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#179}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#180}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#181}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#182}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#183}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#184}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 735.2,
+  "per_mutant_wall": 27.2,
+  "per_mutant_worker_mean": 27.2,
+  "build_mean": 27.1,
+  "test_mean": 0.0,
+  "baseline_tests": 0.2,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 24,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1910,
+   "function": "dino8::lisp::Builtins::TrimBoth(char const*, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&, bool, bool)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    const std::vector<uint32_t> chars = Utf8Decode(NeedStr(name, a[0]));",
+   "mutated": "    const std::vector<uint32_t> chars = Utf8Decode(NeedStr(name, a[1]));",
+   "build_seconds": 61.04,
+   "killed_by": "extra::Sq8ScriptLisp0358LeftTrim",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0358 vl-string-left-trim: (vl-string-left-trim \"12456789\" \"12463CPO is not R2D2\") -> string \"3CPO is not R2D2\"   [got \"\" (type 4)]",
+   "test_seconds": 0.02,
+   "seconds": 61.11
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1911,
+   "function": "dino8::lisp::Builtins::TrimBoth(char const*, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&, bool, bool)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "    const std::vector<uint32_t> s = Utf8Decode(NeedStr(name, a[1]));",
+   "mutated": "    const std::vector<uint32_t> s = Utf8Decode(NeedStr(name, a[2]));",
+   "build_seconds": 66.77,
+   "killed_by": "extra::Sq8ScriptLisp0358LeftTrim",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0358 vl-string-left-trim: (vl-string-left-trim \"12456789\" \"12463CPO is not R2D2\") -> string \"3CPO is not R2D2\"   [got error: bad argument type: stringp: nil in vl-string-left-trim]",
+   "test_seconds": 0.01,
+   "seconds": 66.81
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1912,
+   "function": "dino8::lisp::Builtins::TrimBoth(char const*, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&, bool, bool)::{lambda(unsigned int)#1}::operator()(unsigned int) const",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "    auto in_set = [&](uint32_t c) { return std::find(chars.begin(), chars.end(), c) != chars.end(); };",
+   "mutated": "    auto in_set = [&](uint32_t c) { return std::find(chars.begin(), chars.end(), c) == chars.end(); };",
+   "build_seconds": 1.33,
+   "killed_by": "extra::Sq8ScriptLisp0358LeftTrim",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0358 vl-string-left-trim: (vl-string-left-trim \"12456789\" \"12463CPO is not R2D2\") -> string \"3CPO is not R2D2\"   [got \"12463CPO is not R2D2\" (type 4)]",
+   "test_seconds": 0.01,
+   "seconds": 1.37
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1913,
+   "function": "dino8::lisp::Builtins::TrimBoth(char const*, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&, bool, bool)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    size_t b = 0, e = s.size();",
+   "mutated": "    size_t b = 1, e = s.size();",
+   "build_seconds": 1.57,
+   "killed_by": "extra::Sq8ScriptLisp0358LeftTrim",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0358 vl-string-left-trim: (vl-string-left-trim \"xyz\" \"abc\") -> string \"abc\"   [got \"bc\" (type 4)]",
+   "test_seconds": 0.02,
+   "seconds": 1.62
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1915,
+   "function": "dino8::lisp::Builtins::TrimBoth(char const*, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&, bool, bool)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "    if (right) while (e > b && in_set(s[e - 1])) --e;",
+   "mutated": "    if (right) while (e < b && in_set(s[e - 1])) --e;",
+   "build_seconds": 1.58,
+   "killed_by": "extra::Sq8ScriptLisp0361RightTrim",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0361 vl-string-right-trim: (vl-string-right-trim \"1356789\" \"3CPO is not R2D267891\") -> string \"3CPO is not R2D2\"   [got \"3CPO is not R2D267891\" (type 4)]",
+   "test_seconds": 0.03,
+   "seconds": 1.64
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1916,
+   "function": "dino8::lisp::Builtins::TrimBoth(char const*, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&, bool, bool)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return Str(Utf8Encode(s, b, e));",
+   "mutated": "    return {};",
+   "build_seconds": 1.6,
+   "killed_by": "extra::Sq8ScriptLisp0358LeftTrim",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0358 vl-string-left-trim: (vl-string-left-trim \"12456789\" \"12463CPO is not R2D2\") -> string \"3CPO is not R2D2\"   [got nil (type 0)]",
+   "test_seconds": 0.01,
+   "seconds": 1.67
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3497,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#179}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const std::vector<uint32_t> pat = Utf8Decode(NeedStr(\"vl-string-search\", a[0]));",
+   "mutated": "      const std::vector<uint32_t> pat = Utf8Decode(NeedStr(\"vl-string-search\", a[1]));",
+   "build_seconds": 56.73,
+   "killed_by": "extra::Sq8ScriptLisp0362StringSearch",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0362 vl-string-search: (vl-string-search \"cd\" \"abcdcd\") -> integer 2   [got 0 (type 2)]",
+   "test_seconds": 0.03,
+   "seconds": 56.8
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3498,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#179}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      const std::vector<uint32_t> s = Utf8Decode(NeedStr(\"vl-string-search\", a[1]));",
+   "mutated": "      const std::vector<uint32_t> s = Utf8Decode(NeedStr(\"vl-string-search\", a[0]));",
+   "build_seconds": 1.57,
+   "killed_by": "extra::Sq8ScriptLisp0362StringSearch",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0362 vl-string-search: (vl-string-search \"cd\" \"abcdcd\") -> integer 2   [got 0 (type 2)]",
+   "test_seconds": 0.04,
+   "seconds": 1.63
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3500,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#179}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "      if (a.size() == 3) { if (a[2].t != Value::T::Int || a[2].i < 0) Fail(\"bad argument type: start in vl-string-search\"); from = a[2].i; }",
+   "mutated": "      if (a.size() == 3) { if (a[2].t != Value::T::Int && a[2].i < 0) Fail(\"bad argument type: start in vl-string-search\"); from = a[2].i; }",
+   "build_seconds": 1.84,
+   "killed_by": "extra::Sq8ScriptLisp0362StringSearch",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0362 vl-string-search: (vl-string-search \"a\" \"abc\" \"x\") -> an error   [got 0 (type 2)]",
+   "test_seconds": 0.04,
+   "seconds": 1.91
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3502,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#179}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "      const auto it = std::search(s.begin() + from, s.end(), pat.begin(), pat.end());",
+   "mutated": "      const auto it = std::search(s.begin() - from, s.end(), pat.begin(), pat.end());",
+   "build_seconds": 57.53,
+   "killed_by": "extra::Sq8ScriptLisp0362StringSearch",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0362 vl-string-search: (vl-string-search \"cd\" \"abcdcd\" 3) -> integer 4   [got 2 (type 2)]",
+   "test_seconds": 0.04,
+   "seconds": 57.81
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3503,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#179}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "      return it == s.end() && !pat.empty() ? Nil() : Int(static_cast<long long>(it - s.begin()));",
+   "mutated": "      return it == s.end() && !pat.empty() ? Nil() : Int(static_cast<long long>(it + s.begin()));",
+   "build_seconds": 11.5,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3503:84: error: no match for \u2018operator+\u2019 (operand types are \u2018const __gnu_cxx::__normal_iterator<const unsigned int*, std::vector<unsigned int> >\u2019 and \u2018std::vector<unsigned int>::const_iterator\u2019)",
+   "seconds": 11.54
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3507,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#180}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const std::string& rep = NeedStr(\"vl-string-subst\", a[0]);",
+   "mutated": "      const std::string& rep = NeedStr(\"vl-string-subst\", a[1]);",
+   "build_seconds": 61.67,
+   "killed_by": "extra::Sq8ScriptLisp0363StringSubst",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0363 vl-string-subst: (vl-string-subst \"X\" \"a\" \"banana\") -> string \"bXnana\"   [got \"banana\" (type 4)]",
+   "test_seconds": 0.08,
+   "seconds": 61.79
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3509,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#180}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "      std::string s = NeedStr(\"vl-string-subst\", a[2]);",
+   "mutated": "      std::string s = NeedStr(\"vl-string-subst\", a[3]);",
+   "build_seconds": 54.67,
+   "killed_by": "extra::Sq8ScriptLisp0363StringSubst",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0363 vl-string-subst: (vl-string-subst \"X\" \"a\" \"banana\") -> string \"bXnana\"   [got error: bad argument type: stringp: nil in vl-string-subst]",
+   "test_seconds": 0.09,
+   "seconds": 54.8
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3510,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#180}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      long long from = 0;",
+   "mutated": "      long long from = 1;",
+   "build_seconds": 1.46,
+   "killed_by": "extra::Sq8ScriptLisp0363StringSubst",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0363 vl-string-subst: (vl-string-subst \"b\" \"a\" \"aaa\") -> string \"baa\"   [got \"aba\" (type 4)]",
+   "test_seconds": 0.05,
+   "seconds": 1.54
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3514,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#180}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "      if (at != std::string::npos) s.replace(at, pat.size(), rep);",
+   "mutated": "      if (at == std::string::npos) s.replace(at, pat.size(), rep);",
+   "build_seconds": 42.52,
+   "killed_by": "extra::Sq8ScriptLisp0363StringSubst",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0363 vl-string-subst: (vl-string-subst \"X\" \"a\" \"banana\") -> string \"bXnana\"   [got \"banana\" (type 4)]",
+   "test_seconds": 0.04,
+   "seconds": 42.6
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3515,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#180}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      return Str(s);",
+   "mutated": "      return {};",
+   "build_seconds": 8.87,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3515:15: error: returning initializer list",
+   "seconds": 8.93
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3518,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#181}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 4",
+   "original": "      NeedArgs(\"vl-string-position\", a, 2, 4);",
+   "mutated": "      NeedArgs(\"vl-string-position\", a, 2, -4);",
+   "build_seconds": 54.26,
+   "killed_by": "extra::Sq22R2FileAndStringFunctionsRefuseOneArgumentTooFewAndOneTooMany",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP arity: (vl-string-position \"x\" \"x\" \"x\" \"x\" \"x\") is the error 'too many arguments' [got error: bad argument type: character code in vl-string-position]",
+   "test_seconds": 0.11,
+   "seconds": 54.5
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3519,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#181}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "      if (a[0].t != Value::T::Int || a[0].i < 0 || a[0].i > 0x10FFFF) Fail(\"bad argument type: character code in vl-string-position\");",
+   "mutated": "      if (a[0].t != Value::T::Int || a[0].i <= 0 || a[0].i > 0x10FFFF) Fail(\"bad argument type: character code in vl-string-position\");",
+   "build_seconds": 1.58,
+   "killed_by": "extra::Sq25R4StringPositionSearchesFromTheFirstCharacterByDefault",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0360 vl-string-position defaults: (vl-string-position 0 \"a/b/c\") -> nil   [got error: bad argument type: character code in vl-string-position]",
+   "test_seconds": 0.13,
+   "seconds": 1.74
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3523,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#181}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "3 -> 4",
+   "original": "      const bool last = a.size() == 4 && Truthy(a[3]);",
+   "mutated": "      const bool last = a.size() == 4 && Truthy(a[4]);",
+   "build_seconds": 1.8,
+   "killed_by": "extra::Sq8ScriptLisp0360StringPosition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0360 vl-string-position: (vl-string-position 47 \"a/b/c\" 0 T) -> integer 3   [got 1 (type 2)]",
+   "test_seconds": 0.02,
+   "seconds": 1.88
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3529,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#181}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "      for (size_t k = static_cast<size_t>(from); k < s.size(); ++k) if (s[k] == ch) return Int(static_cast<long long>(k));",
+   "mutated": "      for (size_t k = static_cast<size_t>(from); k <= s.size(); ++k) if (s[k] == ch) return Int(static_cast<long long>(k));",
+   "build_seconds": 56.41,
+   "killed_by": "extra::Sq8ScriptLisp0360StringPosition",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.03,
+   "seconds": 56.48
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3530,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#181}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      return Nil();",
+   "mutated": "      return {};",
+   "build_seconds": 10.9,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3530:15: error: returning initializer list",
+   "seconds": 10.94
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3532,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#182}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    t[\"vl-string-trim\"] = [](Interp&, List& a) { return TrimBoth(\"vl-string-trim\", a, true, true); };",
+   "mutated": "    t[\"vl-string-trim\"] = [](Interp&, List& a) { return TrimBoth(\"vl-string-trim\", a, false, true); };",
+   "build_seconds": 1.77,
+   "killed_by": "extra::Sq8ScriptLisp0365Trim",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0365 vl-string-trim: (vl-string-trim \" \\t\\n\" \" \\t\\n STR \\n\\t \") -> string \"STR\"   [got \" \t\\n STR\" (type 4)]",
+   "test_seconds": 0.06,
+   "seconds": 1.86
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3533,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#183}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    t[\"vl-string-left-trim\"] = [](Interp&, List& a) { return TrimBoth(\"vl-string-left-trim\", a, true, false); };",
+   "mutated": "    t[\"vl-string-left-trim\"] = [](Interp&, List& a) { return TrimBoth(\"vl-string-left-trim\", a, false, false); };",
+   "build_seconds": 1.54,
+   "killed_by": "extra::Sq8ScriptLisp0358LeftTrim",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0358 vl-string-left-trim: (vl-string-left-trim \"12456789\" \"12463CPO is not R2D2\") -> string \"3CPO is not R2D2\"   [got \"12463CPO is not R2D2\" (type 4)]",
+   "test_seconds": 0.01,
+   "seconds": 1.58
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3534,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#184}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "    t[\"vl-string-right-trim\"] = [](Interp&, List& a) { return TrimBoth(\"vl-string-right-trim\", a, false, true); };",
+   "mutated": "    t[\"vl-string-right-trim\"] = [](Interp&, List& a) { return TrimBoth(\"vl-string-right-trim\", a, true, true); };",
+   "build_seconds": 1.4,
+   "killed_by": "extra::Sq8ScriptLisp0361RightTrim",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0361 vl-string-right-trim: (vl-string-right-trim \"1356789\" \"3CPO is not R2D267891\") -> string \"3CPO is not R2D2\"   [got \"CPO is not R2D2\" (type 4)]",
+   "test_seconds": 0.05,
+   "seconds": 1.5
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3501,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#179}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (static_cast<size_t>(from) > s.size()) return Nil();",
+   "mutated": "      if (!(static_cast<size_t>(from) > s.size())) return Nil();",
+   "build_seconds": 53.49,
+   "killed_by": "extra::Sq8ScriptLisp0362StringSearch",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0362 vl-string-search: (vl-string-search \"cd\" \"abcdcd\") -> integer 2   [got nil (type 0)]",
+   "test_seconds": 0.05,
+   "seconds": 53.57
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3508,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#180}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "      const std::string& pat = NeedStr(\"vl-string-subst\", a[1]);",
+   "mutated": "      const std::string& pat = NeedStr(\"vl-string-subst\", a[0]);",
+   "build_seconds": 56.79,
+   "killed_by": "extra::Sq8ScriptLisp0363StringSubst",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0363 vl-string-subst: (vl-string-subst \"X\" \"a\" \"banana\") -> string \"bXnana\"   [got \"banana\" (type 4)]",
+   "test_seconds": 0.06,
+   "seconds": 56.87
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3526,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#181}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "        for (long long k = static_cast<long long>(s.size()) - 1; k >= from; --k) if (s[static_cast<size_t>(k)] == ch) return Int(k);",
+   "mutated": "        for (long long k = static_cast<long long>(s.size()) - 2; k >= from; --k) if (s[static_cast<size_t>(k)] == ch) return Int(k);",
+   "build_seconds": 60.66,
+   "killed_by": "extra::Sq8ScriptLisp0360StringPosition",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0360 vl-string-position: (vl-string-position 99 \"a/b/c\" 0 T) -> integer 4   [got nil (type 0)]",
+   "test_seconds": 0.02,
+   "seconds": 60.71
+  }
+ ]
+}

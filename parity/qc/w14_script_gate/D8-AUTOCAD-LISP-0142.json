@@ -1,0 +1,41 @@
+{
+ "row": "D8-AUTOCAD-LISP-0142",
+ "test": "extra::Sq16ScriptLisp0142DefunQListRef",
+ "file": "dino8-app/src/script/Lisp.cpp",
+ "note": "per-row slice (by line range) of the group gate run(s) named in each mutant record; seed 1",
+ "mutants_tried": 4,
+ "killed": 4,
+ "survived": 0,
+ "survivors_justified": 0,
+ "kills": [
+  {
+   "line": 3034,
+   "operator": "delete-statement",
+   "original": "      NeedArgs(\"defun-q-list-ref\", a, 1, 1);",
+   "mutated": "      ;",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 3035,
+   "operator": "literal-int",
+   "original": "      const std::string& n = NeedSymName(\"defun-q-list-ref\", a[0]);",
+   "mutated": "      const std::string& n = NeedSymName(\"defun-q-list-ref\", a[1]);",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 3037,
+   "operator": "relational",
+   "original": "      if (it == in.Globals().end() || it->second.t != Value::T::Lambda) return Nil();",
+   "mutated": "      if (it == in.Globals().end() || it->second.t == Value::T::Lambda) return Nil();",
+   "gate": "sq16_g1b.json"
+  },
+  {
+   "line": 3041,
+   "operator": "negation",
+   "original": "      if (!f.locals.empty()) { head.push_back(Sym(\"/\")); for (const std::string& l : f.locals) head.push_back(Sym(l)); }",
+   "mutated": "      if (f.locals.empty()) { head.push_back(Sym(\"/\")); for (const std::string& l : f.locals) head.push_back(Sym(l)); }",
+   "gate": "sq16_g1b.json"
+  }
+ ],
+ "survivors": []
+}

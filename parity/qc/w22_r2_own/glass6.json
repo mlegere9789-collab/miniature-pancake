@@ -1,0 +1,110 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (thickness < 0.0 || !(ior > 0.0)) return std::numeric_limits<double>::quiet_NaN();",
+  "new": "if (thickness <= 0.0 || !(ior > 0.0)) return std::numeric_limits<double>::quiet_NaN();",
+  "why": "zero thickness NaN",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: glass shift: a slab of zero thickness shifts nothing and a 0.5 thick one by 0.16457 (thin slabs are valid)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (thickness < 0.0 || !(ior > 0.0)) return std::numeric_limits<double>::quiet_NaN();",
+  "new": "if (!(ior > 0.0)) return std::numeric_limits<double>::quiet_NaN();",
+  "why": "negative thickness accepted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: glass shift: no refracted path past the critical angle, negative thickness or n <= 0 give NaN"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (!solid) return 0.0;",
+  "new": "if (solid) return 0.0;",
+  "why": "solid flag inverted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "std::sin(incidenceAngle) / ior;",
+  "new": "std::sin(incidenceAngle) * ior;",
+  "why": "Snell inverted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "return thickness * std::sin(incidenceAngle - r) / std::cos(r);",
+  "new": "return thickness * std::sin(incidenceAngle - r);",
+  "why": "no 1/cos r",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "return thickness * std::sin(incidenceAngle - r) / std::cos(r);",
+  "new": "return thickness * std::sin(incidenceAngle - r) / std::cos(incidenceAngle);",
+  "why": "cos i for cos r",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "return thickness * std::sin(incidenceAngle - r) / std::cos(r);",
+  "new": "return thickness * std::tan(incidenceAngle - r);",
+  "why": "tan instead of sin / cos r",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "return thickness * std::sin(incidenceAngle - r) / std::cos(r);",
+  "new": "return thickness * std::sin(incidenceAngle + r) / std::cos(r);",
+  "why": "i + r",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "const double r = std::asin(sinR);",
+  "new": "const double r = std::atan(sinR);",
+  "why": "refraction angle by atan",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "const double sinR = std::sin(incidenceAngle) / ior;",
+  "new": "const double sinR = std::sin(incidenceAngle) / ior / 2.0;",
+  "why": "refraction halved",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: glass shift: sin(i-r)/cos r agrees with vector Snell refraction and plane geometry for seven cases"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (std::fabs(sinR) > 1.0) return",
+  "new": "if (std::fabs(sinR) >= 1.0) return",
+  "why": "critical-angle guard includes sinR = 1 (grazing, n = 1)",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: glass shift: an index of 1 gives no displacement even at grazing incidence (0, not NaN)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "old": "if (!solid) return 0.0;",
+  "new": "if (!solid) return 1.0;",
+  "why": "thin sheet displaced",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: glass shift: no shift at normal incidence, for n = 1 or for a thin sheet"
+ }
+]

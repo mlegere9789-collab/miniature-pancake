@@ -1,0 +1,778 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq14ScriptLisp0294Tblnext",
+  "extra::Sq14ScriptLisp0296Tblsearch",
+  "extra::Sq14ScriptLisp0295Tblobjname"
+ ],
+ "control": "extra::Sq12ScriptLisp0124Atom",
+ "lines": [
+  "dino8-app/src/script/Lisp.cpp:2387-2434"
+ ],
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "2c53c364c83ebbe2a386b277e20aebd9ece6c996",
+ "seed": "1",
+ "executed_line_count": 48,
+ "candidate_mutants": 107,
+ "baseline": {
+  "extra::Sq14ScriptLisp0294Tblnext": {
+   "seconds": 0.02,
+   "checks_ok": 25,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14ScriptLisp0294Tblnext"
+   ]
+  },
+  "extra::Sq14ScriptLisp0296Tblsearch": {
+   "seconds": 0.01,
+   "checks_ok": 30,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14ScriptLisp0296Tblsearch"
+   ]
+  },
+  "extra::Sq14ScriptLisp0295Tblobjname": {
+   "seconds": 0.01,
+   "checks_ok": 24,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq14ScriptLisp0295Tblobjname"
+   ]
+  }
+ },
+ "mutants_tried": 25,
+ "killed": 16,
+ "survived": 4,
+ "compile_failed": 5,
+ "timeout_killed": 2,
+ "crash_killed": 0,
+ "kill_rate": 0.8,
+ "survivors": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2388,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#104}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"tblsearch\", a, 2, 3);",
+   "mutated": "      NeedArgs(\"tblsearch\", a, 1, 3);",
+   "operator": "literal-int",
+   "desc": "2 -> 1"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2393,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#104}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "        long long id = 0;",
+   "mutated": "        long long id = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2413,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#105}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      long long id = 0;",
+   "mutated": "      long long id = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2428,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#106}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "        long long id = 0;",
+   "mutated": "        long long id = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2389,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#104}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      const std::string table = Upper(NeedStr(\"tblsearch\", a[0])), want = Lower(NeedStr(\"tblsearch\", a[1]));",
+   "mutated": "      const std::string table = Upper(NeedStr(\"tblsearch\", a[1])), want = Lower(NeedStr(\"tblsearch\", a[1]));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0296 tblsearch: (tblsearch \"LAYER\" \"Walls\") -> ((0 . \"LAYER\") (2 . \"Walls\") (70 . 4))   [got error: symbol table WALLS is not supported (LAYER, BLOCK)]",
+   "killed_by": "extra::Sq14ScriptLisp0296Tblsearch"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2397,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#104}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "        const DxfItem* nm = GroupOf(items, 2);",
+   "mutated": "        const DxfItem* nm = GroupOf(items, 1);",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0296 tblsearch: (tblsearch \"LAYER\" \"Walls\") -> ((0 . \"LAYER\") (2 . \"Walls\") (70 . 4))   [got nil (type 0)]",
+   "killed_by": "extra::Sq14ScriptLisp0296Tblsearch"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2398,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#104}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "        if (nm && Lower(nm->s) == want) {",
+   "mutated": "        if (nm && Lower(nm->s) != want) {",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0296 tblsearch: (tblsearch \"LAYER\" \"Walls\") -> ((0 . \"LAYER\") (2 . \"Walls\") (70 . 4))   [got ((0 . \"LAYER\") (2 . \"0\") (70 . 0)) (type 6)]",
+   "killed_by": "extra::Sq14ScriptLisp0296Tblsearch"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2408,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#105}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      const std::string table = Upper(NeedStr(\"tblnext\", a[0]));",
+   "mutated": "      const std::string table = Upper(NeedStr(\"tblnext\", a[1]));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0294 tblnext: (tblnext \"LAYER\" T) -> ((0 . \"LAYER\") (2 . \"0\") (70 . 0))   [got error: bad argument type: stringp: T in tblnext]",
+   "killed_by": "extra::Sq14ScriptLisp0294Tblnext"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2409,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#105}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (!in.host.tbl_at) Fail(\"symbol tables are not available here\");",
+   "mutated": "      if (in.host.tbl_at) Fail(\"symbol tables are not available here\");",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0294 tblnext: (tblnext \"LAYER\" T) -> ((0 . \"LAYER\") (2 . \"0\") (70 . 0))   [got error: symbol tables are not available here]",
+   "killed_by": "extra::Sq14ScriptLisp0294Tblnext"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2415,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#105}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (st < 0) Fail(\"symbol table \" + table + \" is not supported (LAYER, BLOCK)\");",
+   "mutated": "      if (st < 1) Fail(\"symbol table \" + table + \" is not supported (LAYER, BLOCK)\");",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0294 tblnext: (tblnext \"LAYER\") -> nil   [got error: symbol table LAYER is not supported (LAYER, BLOCK)]",
+   "killed_by": "extra::Sq14ScriptLisp0294Tblnext"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2416,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#105}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (st == 0) return Nil();",
+   "mutated": "      if (st != 0) return Nil();",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0294 tblnext: (tblnext \"LAYER\" T) -> ((0 . \"LAYER\") (2 . \"0\") (70 . 0))   [got nil (type 0)]",
+   "killed_by": "extra::Sq14ScriptLisp0294Tblnext"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2417,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#105}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      in.tbl_next_[table] = k + 1;",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::Sq14ScriptLisp0294Tblnext"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2423,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#106}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"tblobjname\", a, 2, 2);",
+   "mutated": "      NeedArgs(\"tblobjname\", a, -2, 2);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0295 tblobjname: (tblobjname \"LAYER\" \"0\") -> integer -101   [got error: too few arguments to tblobjname]",
+   "killed_by": "extra::Sq14ScriptLisp0295Tblobjname"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2425,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#106}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (!in.host.tbl_at) Fail(\"symbol tables are not available here\");",
+   "mutated": "      if (in.host.tbl_at) Fail(\"symbol tables are not available here\");",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0295 tblobjname: (tblobjname \"LAYER\" \"0\") -> integer -101   [got error: symbol tables are not available here]",
+   "killed_by": "extra::Sq14ScriptLisp0295Tblobjname"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2426,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#106}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      for (int k = 0;; ++k) {",
+   "mutated": "      for (int k = 1;; ++k) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0295 tblobjname: (tblobjname \"LAYER\" \"0\") -> integer -101   [got nil (type 0)]",
+   "killed_by": "extra::Sq14ScriptLisp0295Tblobjname"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2430,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#106}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "        if (st < 0) Fail(\"symbol table \" + table + \" is not supported (LAYER, BLOCK)\");",
+   "mutated": "        if (st > 0) Fail(\"symbol table \" + table + \" is not supported (LAYER, BLOCK)\");",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::Sq14ScriptLisp0295Tblobjname"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2432,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#106}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "        const DxfItem* nm = GroupOf(items, 2);",
+   "mutated": "        const DxfItem* nm = GroupOf(items, 3);",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0295 tblobjname: (tblobjname \"LAYER\" \"0\") -> integer -101   [got nil (type 0)]",
+   "killed_by": "extra::Sq14ScriptLisp0295Tblobjname"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2391,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#104}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      for (int k = 0;; ++k) {",
+   "mutated": "      for (int k = 1;; ++k) {",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0296 tblsearch: (tblsearch \"LAYER\" \"0\") -> ((0 . \"LAYER\") (2 . \"0\") (70 . 0))   [got nil (type 0)]",
+   "killed_by": "extra::Sq14ScriptLisp0296Tblsearch"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2410,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#105}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (a.size() == 2 && Truthy(a[1])) in.tbl_next_[table] = 0;",
+   "mutated": "      if (a.size() == 2 || Truthy(a[1])) in.tbl_next_[table] = 0;",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0294 tblnext: (tblnext \"LAYER\") -> ((0 . \"LAYER\") (2 . \"Walls\") (70 . 4))   [got ((0 . \"LAYER\") (2 . \"0\") (70 . 0)) (type 6)]",
+   "killed_by": "extra::Sq14ScriptLisp0294Tblnext"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2390,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#104}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (!in.host.tbl_at) Fail(\"symbol tables are not available here\");",
+   "mutated": "      if (in.host.tbl_at) Fail(\"symbol tables are not available here\");",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0296 tblsearch: (tblsearch \"LAYER\" \"Walls\") -> ((0 . \"LAYER\") (2 . \"Walls\") (70 . 4))   [got error: symbol tables are not available here]",
+   "killed_by": "extra::Sq14ScriptLisp0296Tblsearch"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2396,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "        if (st == 0) return {};",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:2396:30: error: returning initializer list"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2402,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "          return {};",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:2402:19: error: returning initializer list"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2420,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "      return {};",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:2420:15: error: returning initializer list"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2431,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "        if (st == 0) return {};",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:2431:30: error: returning initializer list"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2433,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "        if (nm && Lower(nm->s) == want) return {};",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:2433:49: error: returning initializer list"
+  }
+ ],
+ "by_operator": {
+  "literal-int": {
+   "killed": 7,
+   "survived": 4,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 5
+  },
+  "relational": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#104}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 5,
+   "survived": 2,
+   "compile_failed": 2
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#105}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 6,
+   "survived": 1,
+   "compile_failed": 1
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#106}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 5,
+   "survived": 1,
+   "compile_failed": 2
+  }
+ },
+ "seconds": {
+  "wall_total": 578.5,
+  "per_mutant_wall": 23.1,
+  "per_mutant_worker_mean": 23.1,
+  "build_mean": 21.5,
+  "test_mean": 2.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 20,
+ "worktrees_clean": false,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2388,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#104}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "      NeedArgs(\"tblsearch\", a, 2, 3);",
+   "mutated": "      NeedArgs(\"tblsearch\", a, 1, 3);",
+   "build_seconds": 31.21,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.05,
+   "seconds": 31.3
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2389,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#104}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const std::string table = Upper(NeedStr(\"tblsearch\", a[0])), want = Lower(NeedStr(\"tblsearch\", a[1]));",
+   "mutated": "      const std::string table = Upper(NeedStr(\"tblsearch\", a[1])), want = Lower(NeedStr(\"tblsearch\", a[1]));",
+   "build_seconds": 32.13,
+   "killed_by": "extra::Sq14ScriptLisp0296Tblsearch",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0296 tblsearch: (tblsearch \"LAYER\" \"Walls\") -> ((0 . \"LAYER\") (2 . \"Walls\") (70 . 4))   [got error: symbol table WALLS is not supported (LAYER, BLOCK)]",
+   "test_seconds": 0.02,
+   "seconds": 32.17
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2393,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#104}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "        long long id = 0;",
+   "mutated": "        long long id = 1;",
+   "build_seconds": 26.88,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.04,
+   "seconds": 26.94
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2396,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#104}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "        if (st == 0) return Nil();",
+   "mutated": "        if (st == 0) return {};",
+   "build_seconds": 5.99,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:2396:30: error: returning initializer list",
+   "seconds": 6.02
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2397,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#104}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "        const DxfItem* nm = GroupOf(items, 2);",
+   "mutated": "        const DxfItem* nm = GroupOf(items, 1);",
+   "build_seconds": 30.2,
+   "killed_by": "extra::Sq14ScriptLisp0296Tblsearch",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0296 tblsearch: (tblsearch \"LAYER\" \"Walls\") -> ((0 . \"LAYER\") (2 . \"Walls\") (70 . 4))   [got nil (type 0)]",
+   "test_seconds": 0.03,
+   "seconds": 30.27
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2398,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#104}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "        if (nm && Lower(nm->s) == want) {",
+   "mutated": "        if (nm && Lower(nm->s) != want) {",
+   "build_seconds": 16.86,
+   "killed_by": "extra::Sq14ScriptLisp0296Tblsearch",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0296 tblsearch: (tblsearch \"LAYER\" \"Walls\") -> ((0 . \"LAYER\") (2 . \"Walls\") (70 . 4))   [got ((0 . \"LAYER\") (2 . \"0\") (70 . 0)) (type 6)]",
+   "test_seconds": 0.03,
+   "seconds": 16.92
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2402,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#104}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "          return MakeList(out);",
+   "mutated": "          return {};",
+   "build_seconds": 4.13,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:2402:19: error: returning initializer list",
+   "seconds": 4.15
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2408,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#105}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const std::string table = Upper(NeedStr(\"tblnext\", a[0]));",
+   "mutated": "      const std::string table = Upper(NeedStr(\"tblnext\", a[1]));",
+   "build_seconds": 30.28,
+   "killed_by": "extra::Sq14ScriptLisp0294Tblnext",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0294 tblnext: (tblnext \"LAYER\" T) -> ((0 . \"LAYER\") (2 . \"0\") (70 . 0))   [got error: bad argument type: stringp: T in tblnext]",
+   "test_seconds": 0.01,
+   "seconds": 30.31
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2409,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#105}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!in.host.tbl_at) Fail(\"symbol tables are not available here\");",
+   "mutated": "      if (in.host.tbl_at) Fail(\"symbol tables are not available here\");",
+   "build_seconds": 33.06,
+   "killed_by": "extra::Sq14ScriptLisp0294Tblnext",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0294 tblnext: (tblnext \"LAYER\" T) -> ((0 . \"LAYER\") (2 . \"0\") (70 . 0))   [got error: symbol tables are not available here]",
+   "test_seconds": 0.01,
+   "seconds": 33.09
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2413,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#105}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      long long id = 0;",
+   "mutated": "      long long id = 1;",
+   "build_seconds": 30.87,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.03,
+   "seconds": 30.92
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2415,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#105}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (st < 0) Fail(\"symbol table \" + table + \" is not supported (LAYER, BLOCK)\");",
+   "mutated": "      if (st < 1) Fail(\"symbol table \" + table + \" is not supported (LAYER, BLOCK)\");",
+   "build_seconds": 27.45,
+   "killed_by": "extra::Sq14ScriptLisp0294Tblnext",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0294 tblnext: (tblnext \"LAYER\") -> nil   [got error: symbol table LAYER is not supported (LAYER, BLOCK)]",
+   "test_seconds": 0.01,
+   "seconds": 27.5
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2416,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#105}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "      if (st == 0) return Nil();",
+   "mutated": "      if (st != 0) return Nil();",
+   "build_seconds": 29.62,
+   "killed_by": "extra::Sq14ScriptLisp0294Tblnext",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0294 tblnext: (tblnext \"LAYER\" T) -> ((0 . \"LAYER\") (2 . \"0\") (70 . 0))   [got nil (type 0)]",
+   "test_seconds": 0.02,
+   "seconds": 29.7
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2417,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#105}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      in.tbl_next_[table] = k + 1;",
+   "mutated": "      ;",
+   "build_seconds": 32.62,
+   "killed_by": "extra::Sq14ScriptLisp0294Tblnext",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.1,
+   "seconds": 52.74
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2420,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#105}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      return MakeList(out);",
+   "mutated": "      return {};",
+   "build_seconds": 4.69,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:2420:15: error: returning initializer list",
+   "seconds": 4.72
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2423,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#106}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "      NeedArgs(\"tblobjname\", a, 2, 2);",
+   "mutated": "      NeedArgs(\"tblobjname\", a, -2, 2);",
+   "build_seconds": 19.32,
+   "killed_by": "extra::Sq14ScriptLisp0295Tblobjname",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0295 tblobjname: (tblobjname \"LAYER\" \"0\") -> integer -101   [got error: too few arguments to tblobjname]",
+   "test_seconds": 0.03,
+   "seconds": 19.36
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2425,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#106}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!in.host.tbl_at) Fail(\"symbol tables are not available here\");",
+   "mutated": "      if (in.host.tbl_at) Fail(\"symbol tables are not available here\");",
+   "build_seconds": 24.78,
+   "killed_by": "extra::Sq14ScriptLisp0295Tblobjname",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0295 tblobjname: (tblobjname \"LAYER\" \"0\") -> integer -101   [got error: symbol tables are not available here]",
+   "test_seconds": 0.04,
+   "seconds": 24.84
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2426,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#106}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      for (int k = 0;; ++k) {",
+   "mutated": "      for (int k = 1;; ++k) {",
+   "build_seconds": 24.93,
+   "killed_by": "extra::Sq14ScriptLisp0295Tblobjname",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0295 tblobjname: (tblobjname \"LAYER\" \"0\") -> integer -101   [got nil (type 0)]",
+   "test_seconds": 0.04,
+   "seconds": 24.98
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2430,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#106}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "        if (st < 0) Fail(\"symbol table \" + table + \" is not supported (LAYER, BLOCK)\");",
+   "mutated": "        if (st > 0) Fail(\"symbol table \" + table + \" is not supported (LAYER, BLOCK)\");",
+   "build_seconds": 22.12,
+   "killed_by": "extra::Sq14ScriptLisp0295Tblobjname",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.14,
+   "seconds": 42.27
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2431,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#106}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "        if (st == 0) return Nil();",
+   "mutated": "        if (st == 0) return {};",
+   "build_seconds": 2.6,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:2431:30: error: returning initializer list",
+   "seconds": 2.62
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2432,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#106}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "        const DxfItem* nm = GroupOf(items, 2);",
+   "mutated": "        const DxfItem* nm = GroupOf(items, 3);",
+   "build_seconds": 20.16,
+   "killed_by": "extra::Sq14ScriptLisp0295Tblobjname",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0295 tblobjname: (tblobjname \"LAYER\" \"0\") -> integer -101   [got nil (type 0)]",
+   "test_seconds": 0.03,
+   "seconds": 20.2
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2391,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#104}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      for (int k = 0;; ++k) {",
+   "mutated": "      for (int k = 1;; ++k) {",
+   "build_seconds": 21.14,
+   "killed_by": "extra::Sq14ScriptLisp0296Tblsearch",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0296 tblsearch: (tblsearch \"LAYER\" \"0\") -> ((0 . \"LAYER\") (2 . \"0\") (70 . 0))   [got nil (type 0)]",
+   "test_seconds": 0.04,
+   "seconds": 21.2
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2410,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#105}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "      if (a.size() == 2 && Truthy(a[1])) in.tbl_next_[table] = 0;",
+   "mutated": "      if (a.size() == 2 || Truthy(a[1])) in.tbl_next_[table] = 0;",
+   "build_seconds": 21.0,
+   "killed_by": "extra::Sq14ScriptLisp0294Tblnext",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0294 tblnext: (tblnext \"LAYER\") -> ((0 . \"LAYER\") (2 . \"Walls\") (70 . 4))   [got ((0 . \"LAYER\") (2 . \"0\") (70 . 0)) (type 6)]",
+   "test_seconds": 0.02,
+   "seconds": 21.05
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2428,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#106}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "        long long id = 0;",
+   "mutated": "        long long id = 1;",
+   "build_seconds": 20.42,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.04,
+   "seconds": 20.48
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2433,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#106}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "        if (nm && Lower(nm->s) == want) return Int(id);",
+   "mutated": "        if (nm && Lower(nm->s) == want) return {};",
+   "build_seconds": 3.16,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:2433:49: error: returning initializer list",
+   "seconds": 3.19
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2390,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#104}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!in.host.tbl_at) Fail(\"symbol tables are not available here\");",
+   "mutated": "      if (in.host.tbl_at) Fail(\"symbol tables are not available here\");",
+   "build_seconds": 21.48,
+   "killed_by": "extra::Sq14ScriptLisp0296Tblsearch",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0296 tblsearch: (tblsearch \"LAYER\" \"Walls\") -> ((0 . \"LAYER\") (2 . \"Walls\") (70 . 4))   [got error: symbol tables are not available here]",
+   "test_seconds": 0.02,
+   "seconds": 21.52
+  }
+ ]
+}

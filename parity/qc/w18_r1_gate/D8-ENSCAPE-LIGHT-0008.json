@@ -1,0 +1,187 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8OutscapeDiscLightIlluminanceOnAxis"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h"
+ ],
+ "commit": "226b0c067548482e6c2f9be31315ba9e1ae2badb",
+ "seed": "2",
+ "executed_line_count": 3,
+ "candidate_mutants": 25,
+ "baseline": {
+  "extra::Sq8OutscapeDiscLightIlluminanceOnAxis": {
+   "seconds": 0.01,
+   "checks_ok": 6,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8OutscapeDiscLightIlluminanceOnAxis"
+   ]
+  }
+ },
+ "mutants_tried": 4,
+ "killed": 4,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 25,
+   "function": "dino8::kernel::outscape::DiscLightIlluminance(double, double, double)",
+   "original": "  if (luminance < 0.0 || !(radius > 0.0) || distance < 0.0) return -1.0;",
+   "mutated": "  if (luminance <= 0.0 || !(radius > 0.0) || distance < 0.0) return -1.0;",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: disc light: a dark disc gives 0 lux and a dim disc (L 0.5) gives 0.15708 lux (small luminances are not refused)",
+   "killed_by": "extra::Sq8OutscapeDiscLightIlluminanceOnAxis"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 25,
+   "function": "dino8::kernel::outscape::DiscLightIlluminance(double, double, double)",
+   "original": "  if (luminance < 0.0 || !(radius > 0.0) || distance < 0.0) return -1.0;",
+   "mutated": "  if (luminance < 0.0 || !(radius > 0.0) || distance < 0.0) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: disc light: negative luminance, zero radius and negative distance are refused",
+   "killed_by": "extra::Sq8OutscapeDiscLightIlluminanceOnAxis"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 26,
+   "function": "dino8::kernel::outscape::DiscLightIlluminance(double, double, double)",
+   "original": "  return kShadePi * luminance * radius * radius / (radius * radius + distance * distance);",
+   "mutated": "  return kShadePi / luminance * radius * radius / (radius * radius + distance * distance);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: disc light: L 1000, r 0.5, d 1.5 gives 100 pi lux",
+   "killed_by": "extra::Sq8OutscapeDiscLightIlluminanceOnAxis"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 26,
+   "function": "dino8::kernel::outscape::DiscLightIlluminance(double, double, double)",
+   "original": "  return kShadePi * luminance * radius * radius / (radius * radius + distance * distance);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: disc light: L 1000, r 0.5, d 1.5 gives 100 pi lux",
+   "killed_by": "extra::Sq8OutscapeDiscLightIlluminanceOnAxis"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h :: dino8::kernel::outscape::DiscLightIlluminance(double, double, double)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 147.5,
+  "per_mutant_wall": 36.9,
+  "per_mutant_worker_mean": 36.9,
+  "build_mean": 36.9,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": false,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 25,
+   "function": "dino8::kernel::outscape::DiscLightIlluminance(double, double, double)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  if (luminance < 0.0 || !(radius > 0.0) || distance < 0.0) return -1.0;",
+   "mutated": "  if (luminance <= 0.0 || !(radius > 0.0) || distance < 0.0) return -1.0;",
+   "build_seconds": 36.46,
+   "killed_by": "extra::Sq8OutscapeDiscLightIlluminanceOnAxis",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: disc light: a dark disc gives 0 lux and a dim disc (L 0.5) gives 0.15708 lux (small luminances are not refused)",
+   "test_seconds": 0.01,
+   "seconds": 36.49
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 25,
+   "function": "dino8::kernel::outscape::DiscLightIlluminance(double, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (luminance < 0.0 || !(radius > 0.0) || distance < 0.0) return -1.0;",
+   "mutated": "  if (luminance < 0.0 || !(radius > 0.0) || distance < 0.0) return {};",
+   "build_seconds": 38.08,
+   "killed_by": "extra::Sq8OutscapeDiscLightIlluminanceOnAxis",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: disc light: negative luminance, zero radius and negative distance are refused",
+   "test_seconds": 0.01,
+   "seconds": 38.11
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 26,
+   "function": "dino8::kernel::outscape::DiscLightIlluminance(double, double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return kShadePi * luminance * radius * radius / (radius * radius + distance * distance);",
+   "mutated": "  return kShadePi / luminance * radius * radius / (radius * radius + distance * distance);",
+   "build_seconds": 36.58,
+   "killed_by": "extra::Sq8OutscapeDiscLightIlluminanceOnAxis",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: disc light: L 1000, r 0.5, d 1.5 gives 100 pi lux",
+   "test_seconds": 0.01,
+   "seconds": 36.61
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 26,
+   "function": "dino8::kernel::outscape::DiscLightIlluminance(double, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return kShadePi * luminance * radius * radius / (radius * radius + distance * distance);",
+   "mutated": "  return {};",
+   "build_seconds": 36.3,
+   "killed_by": "extra::Sq8OutscapeDiscLightIlluminanceOnAxis",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: disc light: L 1000, r 0.5, d 1.5 gives 100 pi lux",
+   "test_seconds": 0.01,
+   "seconds": 36.32
+  }
+ ]
+}

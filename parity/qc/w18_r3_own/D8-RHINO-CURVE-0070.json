@@ -1,0 +1,72 @@
+[
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 881,
+  "old": "!(tolerance > 0.0)",
+  "new": "(tolerance > 0.0)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 883,
+  "old": "opt.tolerance = tolerance;",
+  "new": "opt.tolerance = 1e-6;",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 885,
+  "old": "i < a.size()",
+  "new": "i + 1 < a.size()",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 886,
+  "old": "j < b.size()",
+  "new": "j + 1 < b.size()",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 889,
+  "old": "static_cast<int>(i)",
+  "new": "static_cast<int>(j)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 890,
+  "old": "static_cast<int>(j)",
+  "new": "static_cast<int>(i)",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 892,
+  "old": "s.ta = h.ta;",
+  "new": "s.ta = h.tb;",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 893,
+  "old": "s.tb = h.tb;",
+  "new": "s.tb = h.ta;",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 897,
+  "old": "return x.a_index < y.a_index;",
+  "new": "return x.a_index > y.a_index;",
+  "result": "killed"
+ },
+ {
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 898,
+  "old": "return x.b_index < y.b_index;",
+  "new": "return x.b_index > y.b_index;",
+  "result": "killed"
+ }
+]

@@ -1,0 +1,28 @@
+{
+ "row": "D8-FORMA-UX-0006",
+ "tests": [
+  "extra::Sq19UxRestoreAnyStateFromTheHistoryList"
+ ],
+ "group_run": "gate_G5c.json",
+ "files": [
+  "dino8-kernel/src/ux_history.cpp"
+ ],
+ "commit": "6e75ab5bd06932500213aefb114071acf968f9d9",
+ "seed": "1",
+ "gate_mutants": 52,
+ "gate_killed": 51,
+ "gate_survived": 1,
+ "kill_rate": 0.9808,
+ "kill_rate_without_equivalent": 1.0,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/ux_history.cpp",
+   "line": 112,
+   "function": "dino8::kernel::ux::DeltaDocument::Apply(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<dino8::kernel::ux::DeltaDocument::Change, std::allocator<dino8::kernel::ux::DeltaDocument::Change> > const&)",
+   "original": "if (kept.empty()) return cost;",
+   "mutated": "if (kept.empty()) return {};",
+   "operator": "return-default",
+   "justification": "cost is still all zero when nothing was kept, so `{}` is the same value"
+  }
+ ]
+}

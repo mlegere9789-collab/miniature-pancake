@@ -1,0 +1,651 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq24FlowColourHsvSectorsAndRanges"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSq24Flow.cpp:78-93,370-385"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq24Flow.cpp"
+ ],
+ "commit": "6714b74b3100b6b0e67481cc066a3b0f622c7ee1",
+ "seed": "1",
+ "executed_line_count": 18,
+ "candidate_mutants": 78,
+ "baseline": {
+  "extra::Sq24FlowColourHsvSectorsAndRanges": {
+   "seconds": 0.03,
+   "checks_ok": 80,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq24FlowColourHsvSectorsAndRanges"
+   ]
+  }
+ },
+ "mutants_tried": 21,
+ "killed": 14,
+ "survived": 1,
+ "compile_failed": 6,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9333,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 84,
+   "function": "dino8::flow::(anonymous namespace)::HsvToRgb(double, double, double, double&, double&, double&)",
+   "original": "  switch (sector % 6) {",
+   "mutated": "  switch (sector % -6) {",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 6"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 80,
+   "function": "dino8::flow::(anonymous namespace)::HsvToRgb(double, double, double, double&, double&, double&)",
+   "original": "  const double h = (hue - std::floor(hue)) * 6.0;  // hue is a fraction of the turn and wraps",
+   "mutated": "  const double h = (hue - std::floor(hue)) * 12.0;  // hue is a fraction of the turn and wraps",
+   "operator": "literal-float",
+   "desc": "6.0 -> 12.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV yellow [solved]: (1, 1, 0) (got (0, 1, 0, 1))",
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 80,
+   "function": "dino8::flow::(anonymous namespace)::HsvToRgb(double, double, double, double&, double&, double&)",
+   "original": "  const double h = (hue - std::floor(hue)) * 6.0;  // hue is a fraction of the turn and wraps",
+   "mutated": "  const double h = (hue - std::floor(hue)) * -6.0;  // hue is a fraction of the turn and wraps",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 6.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV yellow [solved]: (1, 1, 0) (got (1, 0, 1, 1))",
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 82,
+   "function": "dino8::flow::(anonymous namespace)::HsvToRgb(double, double, double, double&, double&, double&)",
+   "original": "  const double f = h - sector;",
+   "mutated": "  const double f = h + sector;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV yellow [solved]: (1, 1, 0) (got (-1, 1, 0, 1))",
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 83,
+   "function": "dino8::flow::(anonymous namespace)::HsvToRgb(double, double, double, double&, double&, double&)",
+   "original": "  const double p = val * (1.0 - sat), q = val * (1.0 - sat * f), t = val * (1.0 - sat * (1.0 - f));",
+   "mutated": "  const double p = val * (1.0 - sat), q = val * (1.0 - sat * f), t = val * (-1.0 - sat * (1.0 - f));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV red [solved]: (1, 0, 0) (got (1, -2, 0, 1))",
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 83,
+   "function": "dino8::flow::(anonymous namespace)::HsvToRgb(double, double, double, double&, double&, double&)",
+   "original": "  const double p = val * (1.0 - sat), q = val * (1.0 - sat * f), t = val * (1.0 - sat * (1.0 - f));",
+   "mutated": "  const double p = val * (1.0 - sat), q = val * (2.0 - sat * f), t = val * (1.0 - sat * (1.0 - f));",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV yellow [solved]: (1, 1, 0) (got (2, 1, 0, 1))",
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 84,
+   "function": "dino8::flow::(anonymous namespace)::HsvToRgb(double, double, double, double&, double&, double&)",
+   "original": "  switch (sector % 6) {",
+   "mutated": "  switch (sector % 5) {",
+   "operator": "literal-int",
+   "desc": "6 -> 5",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV magenta [solved]: (1, 0, 1) (got (1, 0, 0, 1))",
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 378,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double h = c.Num(0, 0), s = c.Num(1, 1), v = c.Num(2, 1), a = c.Num(3, 1);",
+   "mutated": "      const double h = c.Num(0, 0), s = c.Num(1, 1), v = c.Num(2, 1), a = c.Num(2, 1);",
+   "operator": "literal-int",
+   "desc": "3 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV: alpha 0.25 gives 0.25",
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 378,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const double h = c.Num(0, 0), s = c.Num(1, 1), v = c.Num(2, 1), a = c.Num(3, 1);",
+   "mutated": "      const double h = c.Num(0, 0), s = c.Num(-1, 1), v = c.Num(2, 1), a = c.Num(3, 1);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV grey at any hue [solved]: (0.6, 0.6, 0.6) (got (0, 0.600000023842, 0.131999999285, 1))",
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 379,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!std::isfinite(h) || !std::isfinite(s) || !std::isfinite(v) || !std::isfinite(a)) { c.Fail(\"Hue, saturation, value and alpha must be finite numbers\"); return; }",
+   "mutated": "      if (std::isfinite(h) || !std::isfinite(s) || !std::isfinite(v) || !std::isfinite(a)) { c.Fail(\"Hue, saturation, value and alpha must be finite numbers\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV red [solved]: (1, 0, 0) (got (-9, -9, -9, -9))",
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 379,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!std::isfinite(h) || !std::isfinite(s) || !std::isfinite(v) || !std::isfinite(a)) { c.Fail(\"Hue, saturation, value and alpha must be finite numbers\"); return; }",
+   "mutated": "      if (!std::isfinite(h) || !std::isfinite(s) || !std::isfinite(v) && !std::isfinite(a)) { c.Fail(\"Hue, saturation, value and alpha must be finite numbers\"); return; }",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV: a channel that is not finite is flagged, no colour",
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 381,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      HsvToRgb(h, std::clamp(s, 0.0, 1.0), std::clamp(v, 0.0, 1.0), rr, gg, bb);",
+   "mutated": "      HsvToRgb(h, std::clamp(s, 0.0, 0.0), std::clamp(v, 0.0, 1.0), rr, gg, bb);",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV red [solved]: (1, 0, 0) (got (1, 1, 1, 1))",
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 381,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      HsvToRgb(h, std::clamp(s, 0.0, 1.0), std::clamp(v, 0.0, 1.0), rr, gg, bb);",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV red [solved]: (1, 0, 0) (got (0, 0, 0, 1))",
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 382,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::ColourV(Colour{static_cast<float>(rr), static_cast<float>(gg), static_cast<float>(bb), static_cast<float>(std::clamp(a, 0.0, 1.0))}));",
+   "mutated": "      c.Out(0, Value::ColourV(Colour{static_cast<float>(rr), static_cast<float>(gg), static_cast<float>(bb), static_cast<float>(std::clamp(a, 0.0, -1.0))}));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV: alpha 0.25 gives 0.25",
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 382,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::ColourV(Colour{static_cast<float>(rr), static_cast<float>(gg), static_cast<float>(bb), static_cast<float>(std::clamp(a, 0.0, 1.0))}));",
+   "mutated": "      c.Out(0, Value::ColourV(Colour{static_cast<float>(rr), static_cast<float>(gg), static_cast<float>(bb), static_cast<float>(std::clamp(a, 1.0, 1.0))}));",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV: alpha 0.25 gives 0.25",
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 85,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    case 0: r = val; g = t; b = p; continue;",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq24Flow.cpp:85:36: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 86,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    case 1: r = q; g = val; b = p; continue;",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq24Flow.cpp:86:36: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 87,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    case 2: r = p; g = val; b = t; continue;",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq24Flow.cpp:87:36: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 88,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    case 3: r = p; g = q; b = val; continue;",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq24Flow.cpp:88:36: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 89,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    case 4: r = t; g = p; b = val; continue;",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq24Flow.cpp:89:36: error: continue statement not within a loop"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 90,
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "mutated": "    default: r = val; g = p; b = q; continue;",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq24Flow.cpp:90:37: error: continue statement not within a loop"
+  }
+ ],
+ "by_operator": {
+  "literal-float": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 4,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 6
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq24Flow.cpp :: dino8::flow::(anonymous namespace)::HsvToRgb(double, double, double, double&, double&, double&)": {
+   "killed": 6,
+   "survived": 1,
+   "compile_failed": 6
+  },
+  "dino8-app/src/flow/FlowNodesSq24Flow.cpp :: dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 162.5,
+  "per_mutant_wall": 7.7,
+  "per_mutant_worker_mean": 15.2,
+  "build_mean": 15.2,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 2
+ },
+ "jobs": 2,
+ "max": 30,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 80,
+   "function": "dino8::flow::(anonymous namespace)::HsvToRgb(double, double, double, double&, double&, double&)",
+   "operator": "literal-float",
+   "desc": "6.0 -> 12.0",
+   "original": "  const double h = (hue - std::floor(hue)) * 6.0;  // hue is a fraction of the turn and wraps",
+   "mutated": "  const double h = (hue - std::floor(hue)) * 12.0;  // hue is a fraction of the turn and wraps",
+   "build_seconds": 18.21,
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV yellow [solved]: (1, 1, 0) (got (0, 1, 0, 1))",
+   "test_seconds": 0.03,
+   "seconds": 18.24
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 80,
+   "function": "dino8::flow::(anonymous namespace)::HsvToRgb(double, double, double, double&, double&, double&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 6.0",
+   "original": "  const double h = (hue - std::floor(hue)) * 6.0;  // hue is a fraction of the turn and wraps",
+   "mutated": "  const double h = (hue - std::floor(hue)) * -6.0;  // hue is a fraction of the turn and wraps",
+   "build_seconds": 19.98,
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV yellow [solved]: (1, 1, 0) (got (1, 0, 1, 1))",
+   "test_seconds": 0.03,
+   "seconds": 20.02
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 82,
+   "function": "dino8::flow::(anonymous namespace)::HsvToRgb(double, double, double, double&, double&, double&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  const double f = h - sector;",
+   "mutated": "  const double f = h + sector;",
+   "build_seconds": 19.27,
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV yellow [solved]: (1, 1, 0) (got (-1, 1, 0, 1))",
+   "test_seconds": 0.04,
+   "seconds": 19.31
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 83,
+   "function": "dino8::flow::(anonymous namespace)::HsvToRgb(double, double, double, double&, double&, double&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "  const double p = val * (1.0 - sat), q = val * (1.0 - sat * f), t = val * (1.0 - sat * (1.0 - f));",
+   "mutated": "  const double p = val * (1.0 - sat), q = val * (1.0 - sat * f), t = val * (-1.0 - sat * (1.0 - f));",
+   "build_seconds": 19.0,
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV red [solved]: (1, 0, 0) (got (1, -2, 0, 1))",
+   "test_seconds": 0.05,
+   "seconds": 19.06
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 83,
+   "function": "dino8::flow::(anonymous namespace)::HsvToRgb(double, double, double, double&, double&, double&)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "original": "  const double p = val * (1.0 - sat), q = val * (1.0 - sat * f), t = val * (1.0 - sat * (1.0 - f));",
+   "mutated": "  const double p = val * (1.0 - sat), q = val * (2.0 - sat * f), t = val * (1.0 - sat * (1.0 - f));",
+   "build_seconds": 18.98,
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV yellow [solved]: (1, 1, 0) (got (2, 1, 0, 1))",
+   "test_seconds": 0.02,
+   "seconds": 19.0
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 84,
+   "function": "dino8::flow::(anonymous namespace)::HsvToRgb(double, double, double, double&, double&, double&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 6",
+   "original": "  switch (sector % 6) {",
+   "mutated": "  switch (sector % -6) {",
+   "build_seconds": 20.07,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.06,
+   "seconds": 20.14
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 85,
+   "function": "dino8::flow::(anonymous namespace)::HsvToRgb(double, double, double, double&, double&, double&)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case 0: r = val; g = t; b = p; break;",
+   "mutated": "    case 0: r = val; g = t; b = p; continue;",
+   "build_seconds": 5.84,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq24Flow.cpp:85:36: error: continue statement not within a loop",
+   "seconds": 5.84
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 86,
+   "function": "dino8::flow::(anonymous namespace)::HsvToRgb(double, double, double, double&, double&, double&)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case 1: r = q; g = val; b = p; break;",
+   "mutated": "    case 1: r = q; g = val; b = p; continue;",
+   "build_seconds": 5.46,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq24Flow.cpp:86:36: error: continue statement not within a loop",
+   "seconds": 5.47
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 84,
+   "function": "dino8::flow::(anonymous namespace)::HsvToRgb(double, double, double, double&, double&, double&)",
+   "operator": "literal-int",
+   "desc": "6 -> 5",
+   "original": "  switch (sector % 6) {",
+   "mutated": "  switch (sector % 5) {",
+   "build_seconds": 17.59,
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV magenta [solved]: (1, 0, 1) (got (1, 0, 0, 1))",
+   "test_seconds": 0.03,
+   "seconds": 17.63
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 87,
+   "function": "dino8::flow::(anonymous namespace)::HsvToRgb(double, double, double, double&, double&, double&)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case 2: r = p; g = val; b = t; break;",
+   "mutated": "    case 2: r = p; g = val; b = t; continue;",
+   "build_seconds": 7.83,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq24Flow.cpp:87:36: error: continue statement not within a loop",
+   "seconds": 7.84
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 88,
+   "function": "dino8::flow::(anonymous namespace)::HsvToRgb(double, double, double, double&, double&, double&)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case 3: r = p; g = q; b = val; break;",
+   "mutated": "    case 3: r = p; g = q; b = val; continue;",
+   "build_seconds": 5.91,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq24Flow.cpp:88:36: error: continue statement not within a loop",
+   "seconds": 5.93
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 89,
+   "function": "dino8::flow::(anonymous namespace)::HsvToRgb(double, double, double, double&, double&, double&)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    case 4: r = t; g = p; b = val; break;",
+   "mutated": "    case 4: r = t; g = p; b = val; continue;",
+   "build_seconds": 8.22,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq24Flow.cpp:89:36: error: continue statement not within a loop",
+   "seconds": 8.22
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 90,
+   "function": "dino8::flow::(anonymous namespace)::HsvToRgb(double, double, double, double&, double&, double&)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "    default: r = val; g = p; b = q; break;",
+   "mutated": "    default: r = val; g = p; b = q; continue;",
+   "build_seconds": 7.47,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/flow/FlowNodesSq24Flow.cpp:90:37: error: continue statement not within a loop",
+   "seconds": 7.48
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 378,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "3 -> 2",
+   "original": "      const double h = c.Num(0, 0), s = c.Num(1, 1), v = c.Num(2, 1), a = c.Num(3, 1);",
+   "mutated": "      const double h = c.Num(0, 0), s = c.Num(1, 1), v = c.Num(2, 1), a = c.Num(2, 1);",
+   "build_seconds": 18.67,
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV: alpha 0.25 gives 0.25",
+   "test_seconds": 0.04,
+   "seconds": 18.72
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 378,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      const double h = c.Num(0, 0), s = c.Num(1, 1), v = c.Num(2, 1), a = c.Num(3, 1);",
+   "mutated": "      const double h = c.Num(0, 0), s = c.Num(-1, 1), v = c.Num(2, 1), a = c.Num(3, 1);",
+   "build_seconds": 21.94,
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV grey at any hue [solved]: (0.6, 0.6, 0.6) (got (0, 0.600000023842, 0.131999999285, 1))",
+   "test_seconds": 0.03,
+   "seconds": 21.98
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 379,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!std::isfinite(h) || !std::isfinite(s) || !std::isfinite(v) || !std::isfinite(a)) { c.Fail(\"Hue, saturation, value and alpha must be finite numbers\"); return; }",
+   "mutated": "      if (std::isfinite(h) || !std::isfinite(s) || !std::isfinite(v) || !std::isfinite(a)) { c.Fail(\"Hue, saturation, value and alpha must be finite numbers\"); return; }",
+   "build_seconds": 17.61,
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV red [solved]: (1, 0, 0) (got (-9, -9, -9, -9))",
+   "test_seconds": 0.04,
+   "seconds": 17.66
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 379,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "      if (!std::isfinite(h) || !std::isfinite(s) || !std::isfinite(v) || !std::isfinite(a)) { c.Fail(\"Hue, saturation, value and alpha must be finite numbers\"); return; }",
+   "mutated": "      if (!std::isfinite(h) || !std::isfinite(s) || !std::isfinite(v) && !std::isfinite(a)) { c.Fail(\"Hue, saturation, value and alpha must be finite numbers\"); return; }",
+   "build_seconds": 17.11,
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV: a channel that is not finite is flagged, no colour",
+   "test_seconds": 0.02,
+   "seconds": 17.13
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 381,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "      HsvToRgb(h, std::clamp(s, 0.0, 1.0), std::clamp(v, 0.0, 1.0), rr, gg, bb);",
+   "mutated": "      HsvToRgb(h, std::clamp(s, 0.0, 0.0), std::clamp(v, 0.0, 1.0), rr, gg, bb);",
+   "build_seconds": 15.22,
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV red [solved]: (1, 0, 0) (got (1, 1, 1, 1))",
+   "test_seconds": 0.04,
+   "seconds": 15.26
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 381,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      HsvToRgb(h, std::clamp(s, 0.0, 1.0), std::clamp(v, 0.0, 1.0), rr, gg, bb);",
+   "mutated": "      ;",
+   "build_seconds": 16.13,
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV red [solved]: (1, 0, 0) (got (0, 0, 0, 1))",
+   "test_seconds": 0.04,
+   "seconds": 16.18
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 382,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "      c.Out(0, Value::ColourV(Colour{static_cast<float>(rr), static_cast<float>(gg), static_cast<float>(bb), static_cast<float>(std::clamp(a, 0.0, 1.0))}));",
+   "mutated": "      c.Out(0, Value::ColourV(Colour{static_cast<float>(rr), static_cast<float>(gg), static_cast<float>(bb), static_cast<float>(std::clamp(a, 0.0, -1.0))}));",
+   "build_seconds": 18.85,
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV: alpha 0.25 gives 0.25",
+   "test_seconds": 0.03,
+   "seconds": 18.9
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq24Flow.cpp",
+   "line": 382,
+   "function": "dino8::flow::RegisterSq24FlowNodes()::{lambda(dino8::flow::EvalContext&)#5}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "      c.Out(0, Value::ColourV(Colour{static_cast<float>(rr), static_cast<float>(gg), static_cast<float>(bb), static_cast<float>(std::clamp(a, 0.0, 1.0))}));",
+   "mutated": "      c.Out(0, Value::ColourV(Colour{static_cast<float>(rr), static_cast<float>(gg), static_cast<float>(bb), static_cast<float>(std::clamp(a, 1.0, 1.0))}));",
+   "build_seconds": 19.61,
+   "killed_by": "extra::Sq24FlowColourHsvSectorsAndRanges",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Colour HSV: alpha 0.25 gives 0.25",
+   "test_seconds": 0.03,
+   "seconds": 19.64
+  }
+ ]
+}

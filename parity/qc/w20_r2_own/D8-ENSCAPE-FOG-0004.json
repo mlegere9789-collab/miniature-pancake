@@ -1,0 +1,178 @@
+[
+ {
+  "id": "D8-ENSCAPE-FOG-0004#o1",
+  "row": "D8-ENSCAPE-FOG-0004",
+  "tests": [
+   "extra::Sq8OutscapeFogDensityOpacityMonotone",
+   "extra::Sq20R2FogColourIsTheTransmittanceBlendInEveryChannel"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "find": "inline double FogOpacity",
+  "old": "1.0 - std::exp(-sigma * std::max(distance, 0.0))",
+  "new": "std::exp(-sigma * std::max(distance, 0.0))",
+  "why": "opacity inverted (transmittance returned)",
+  "line": 157,
+  "result": "killed",
+  "first": "extra::Sq8OutscapeFogDensityOpacityMonotone: FAILED: fog opacity: 1 - exp(-1) = 0.632121 and 1 - exp(-0.5) = 0.393469"
+ },
+ {
+  "id": "D8-ENSCAPE-FOG-0004#o2",
+  "row": "D8-ENSCAPE-FOG-0004",
+  "tests": [
+   "extra::Sq8OutscapeFogDensityOpacityMonotone",
+   "extra::Sq20R2FogColourIsTheTransmittanceBlendInEveryChannel"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "find": "inline double FogOpacity",
+  "old": "std::max(distance, 0.0)",
+  "new": "distance",
+  "why": "negative distance gives negative opacity",
+  "line": 157,
+  "result": "killed",
+  "first": "extra::Sq20R2FogColourIsTheTransmittanceBlendInEveryChannel: FAILED: fog: a negative distance is no distance (surface colour exactly)"
+ },
+ {
+  "id": "D8-ENSCAPE-FOG-0004#o3",
+  "row": "D8-ENSCAPE-FOG-0004",
+  "tests": [
+   "extra::Sq8OutscapeFogDensityOpacityMonotone",
+   "extra::Sq20R2FogColourIsTheTransmittanceBlendInEveryChannel"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "find": "inline double FogOpacity",
+  "old": "std::max(distance, 0.0)",
+  "new": "std::max(distance, 1.0)",
+  "why": "distance floored at 1",
+  "line": 157,
+  "result": "killed",
+  "first": "extra::Sq8OutscapeFogDensityOpacityMonotone: FAILED: fog opacity: no distance, no fog"
+ },
+ {
+  "id": "D8-ENSCAPE-FOG-0004#o4",
+  "row": "D8-ENSCAPE-FOG-0004",
+  "tests": [
+   "extra::Sq8OutscapeFogDensityOpacityMonotone",
+   "extra::Sq20R2FogColourIsTheTransmittanceBlendInEveryChannel"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "find": "inline double FogOpacity",
+  "old": "sigma <= 0.0 ? 0.0",
+  "new": "sigma <= 1.0 ? 0.0",
+  "why": "light fog ignored",
+  "line": 157,
+  "result": "killed",
+  "first": "extra::Sq8OutscapeFogDensityOpacityMonotone: FAILED: fog opacity: 1 - exp(-1) = 0.632121 and 1 - exp(-0.5) = 0.393469"
+ },
+ {
+  "id": "D8-ENSCAPE-FOG-0004#o5",
+  "row": "D8-ENSCAPE-FOG-0004",
+  "tests": [
+   "extra::Sq8OutscapeFogDensityOpacityMonotone",
+   "extra::Sq20R2FogColourIsTheTransmittanceBlendInEveryChannel"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "find": "inline double FogOpacity",
+  "old": "std::exp(-sigma *",
+  "new": "std::exp(sigma *",
+  "why": "growing exponent",
+  "line": 157,
+  "result": "killed",
+  "first": "extra::Sq8OutscapeFogDensityOpacityMonotone: FAILED: fog opacity: 1 - exp(-1) = 0.632121 and 1 - exp(-0.5) = 0.393469"
+ },
+ {
+  "id": "D8-ENSCAPE-FOG-0004#o6",
+  "row": "D8-ENSCAPE-FOG-0004",
+  "tests": [
+   "extra::Sq8OutscapeFogDensityOpacityMonotone",
+   "extra::Sq20R2FogColourIsTheTransmittanceBlendInEveryChannel"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "find": "const double o = FogOpacity(sigma, distance)",
+  "old": "t = 1.0 - o",
+  "new": "t = 1.0 + o",
+  "why": "transmittance 1 + o",
+  "line": 160,
+  "result": "killed",
+  "first": "extra::Sq20R2FogColourIsTheTransmittanceBlendInEveryChannel: FAILED: fog: every channel is surface * T + fog * (1 - T) with T = exp(-sigma d)"
+ },
+ {
+  "id": "D8-ENSCAPE-FOG-0004#o7",
+  "row": "D8-ENSCAPE-FOG-0004",
+  "tests": [
+   "extra::Sq8OutscapeFogDensityOpacityMonotone",
+   "extra::Sq20R2FogColourIsTheTransmittanceBlendInEveryChannel"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "find": "return {surface.r * t + fogColour.r * o",
+  "old": "surface.r * t",
+  "new": "surface.r * o",
+  "why": "surface weighted by opacity (red)",
+  "line": 161,
+  "result": "killed",
+  "first": "extra::Sq8OutscapeFogDensityOpacityMonotone: FAILED: fog opacity: zero (or negative) density returns the colour unchanged at every distance"
+ },
+ {
+  "id": "D8-ENSCAPE-FOG-0004#o8",
+  "row": "D8-ENSCAPE-FOG-0004",
+  "tests": [
+   "extra::Sq8OutscapeFogDensityOpacityMonotone",
+   "extra::Sq20R2FogColourIsTheTransmittanceBlendInEveryChannel"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "find": "return {surface.r * t + fogColour.r * o",
+  "old": "surface.g * t + fogColour.g * o",
+  "new": "surface.g * t - fogColour.g * o",
+  "why": "green fog subtracted",
+  "line": 161,
+  "result": "killed",
+  "first": "extra::Sq20R2FogColourIsTheTransmittanceBlendInEveryChannel: FAILED: fog: every channel is surface * T + fog * (1 - T) with T = exp(-sigma d)"
+ },
+ {
+  "id": "D8-ENSCAPE-FOG-0004#o9",
+  "row": "D8-ENSCAPE-FOG-0004",
+  "tests": [
+   "extra::Sq8OutscapeFogDensityOpacityMonotone",
+   "extra::Sq20R2FogColourIsTheTransmittanceBlendInEveryChannel"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "find": "return {surface.r * t + fogColour.r * o",
+  "old": "fogColour.b * o",
+  "new": "fogColour.r * o",
+  "why": "blue takes the red fog colour",
+  "line": 161,
+  "result": "killed",
+  "first": "extra::Sq20R2FogColourIsTheTransmittanceBlendInEveryChannel: FAILED: fog: every channel is surface * T + fog * (1 - T) with T = exp(-sigma d)"
+ },
+ {
+  "id": "D8-ENSCAPE-FOG-0004#o10",
+  "row": "D8-ENSCAPE-FOG-0004",
+  "tests": [
+   "extra::Sq8OutscapeFogDensityOpacityMonotone",
+   "extra::Sq20R2FogColourIsTheTransmittanceBlendInEveryChannel"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "find": "return {surface.r * t + fogColour.r * o",
+  "old": "fogColour.r * o",
+  "new": "fogColour.r * t",
+  "why": "fog colour weighted by transmittance (red)",
+  "line": 161,
+  "result": "killed",
+  "first": "extra::Sq8OutscapeFogDensityOpacityMonotone: FAILED: fog opacity: zero (or negative) density returns the colour unchanged at every distance"
+ },
+ {
+  "id": "D8-ENSCAPE-FOG-0004#o11",
+  "row": "D8-ENSCAPE-FOG-0004",
+  "tests": [
+   "extra::Sq8OutscapeFogDensityOpacityMonotone",
+   "extra::Sq20R2FogColourIsTheTransmittanceBlendInEveryChannel"
+  ],
+  "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+  "find": "inline double FogOpacity",
+  "old": "sigma <= 0.0 ? 0.0 : 1.0",
+  "new": "sigma <= 0.0 ? 1.0 : 1.0",
+  "why": "zero density gives full opacity",
+  "line": 157,
+  "result": "killed",
+  "first": "extra::Sq8OutscapeFogDensityOpacityMonotone: FAILED: fog opacity: zero (or negative) density returns the colour unchanged at every distance"
+ }
+]

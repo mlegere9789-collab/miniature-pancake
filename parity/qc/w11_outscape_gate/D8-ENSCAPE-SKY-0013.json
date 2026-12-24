@@ -1,0 +1,375 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq11OutscapeSunIlluminanceFallsWithAirMassToAboutOneHundredKilolux"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_sky.h"
+ ],
+ "commit": "98b2d160e5748b603788ef6f314c805dd11d2ce0",
+ "seed": "1",
+ "executed_line_count": 7,
+ "candidate_mutants": 32,
+ "baseline": {
+  "extra::Sq11OutscapeSunIlluminanceFallsWithAirMassToAboutOneHundredKilolux": {
+   "seconds": 0.03,
+   "checks_ok": 225,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq11OutscapeSunIlluminanceFallsWithAirMassToAboutOneHundredKilolux"
+   ]
+  }
+ },
+ "mutants_tried": 10,
+ "killed": 10,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 25,
+   "function": "dino8::kernel::outscape::AirMassKastenYoung(double)",
+   "original": "  if (!(elevationDeg >= 0.0)) return std::numeric_limits<double>::infinity();",
+   "mutated": "  if (!(elevationDeg >= 1.0)) return std::numeric_limits<double>::infinity();",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: air mass at the horizon is about 38",
+   "killed_by": "extra::Sq11OutscapeSunIlluminanceFallsWithAirMassToAboutOneHundredKilolux"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 25,
+   "function": "dino8::kernel::outscape::AirMassKastenYoung(double)",
+   "original": "  if (!(elevationDeg >= 0.0)) return std::numeric_limits<double>::infinity();",
+   "mutated": "  if ((elevationDeg >= 0.0)) return std::numeric_limits<double>::infinity();",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: air mass at the zenith is 1",
+   "killed_by": "extra::Sq11OutscapeSunIlluminanceFallsWithAirMassToAboutOneHundredKilolux"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 26,
+   "function": "dino8::kernel::outscape::AirMassKastenYoung(double)",
+   "original": "  const double h = std::min(elevationDeg, 90.0);",
+   "mutated": "  const double h = std::min(elevationDeg, 180.0);",
+   "operator": "literal-float",
+   "desc": "90.0 -> 180.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a sun beyond the zenith counts as at the zenith",
+   "killed_by": "extra::Sq11OutscapeSunIlluminanceFallsWithAirMassToAboutOneHundredKilolux"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 26,
+   "function": "dino8::kernel::outscape::AirMassKastenYoung(double)",
+   "original": "  const double h = std::min(elevationDeg, 90.0);",
+   "mutated": "  const double h = std::min(elevationDeg, -90.0);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 90.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: air mass at 90.000000 degrees matches the Chapman integral of a spherical atmosphere",
+   "killed_by": "extra::Sq11OutscapeSunIlluminanceFallsWithAirMassToAboutOneHundredKilolux"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 27,
+   "function": "dino8::kernel::outscape::AirMassKastenYoung(double)",
+   "original": "  return 1.0 / (std::sin(h * kDegToRad) + 0.50572 * std::pow(h + 6.07995, -1.6364));",
+   "mutated": "  return 1.0 / (std::sin(h * kDegToRad) + 0.50572 * std::pow(h + 12.1599, -1.6364));",
+   "operator": "literal-float",
+   "desc": "6.07995 -> 12.1599",
+   "tag": "check",
+   "first_failing_check": "FAILED: air mass at 20.000000 degrees matches the Chapman integral of a spherical atmosphere",
+   "killed_by": "extra::Sq11OutscapeSunIlluminanceFallsWithAirMassToAboutOneHundredKilolux"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 27,
+   "function": "dino8::kernel::outscape::AirMassKastenYoung(double)",
+   "original": "  return 1.0 / (std::sin(h * kDegToRad) + 0.50572 * std::pow(h + 6.07995, -1.6364));",
+   "mutated": "  return 1.0 / (std::sin(h * kDegToRad) + 0.50572 * std::pow(h + -6.07995, -1.6364));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 6.07995",
+   "tag": "check",
+   "first_failing_check": "FAILED: air mass at 20.000000 degrees matches the Chapman integral of a spherical atmosphere",
+   "killed_by": "extra::Sq11OutscapeSunIlluminanceFallsWithAirMassToAboutOneHundredKilolux"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 33,
+   "function": "dino8::kernel::outscape::SunNormalIlluminance(double, double)",
+   "original": "  if (!(elevationDeg >= 0.0)) return 0.0;",
+   "mutated": "  if (!(elevationDeg >= 0.0)) return 1.0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: no direct sun below the horizon",
+   "killed_by": "extra::Sq11OutscapeSunIlluminanceFallsWithAirMassToAboutOneHundredKilolux"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 33,
+   "function": "dino8::kernel::outscape::SunNormalIlluminance(double, double)",
+   "original": "  if (!(elevationDeg >= 0.0)) return 0.0;",
+   "mutated": "  if (!(elevationDeg > 0.0)) return 0.0;",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: sun illuminance at the horizon is about 2.2 lx",
+   "killed_by": "extra::Sq11OutscapeSunIlluminanceFallsWithAirMassToAboutOneHundredKilolux"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 34,
+   "function": "dino8::kernel::outscape::SunNormalIlluminance(double, double)",
+   "original": "  return kSolarIlluminanceConstantLux * std::exp(-opticalDepth * AirMassKastenYoung(elevationDeg));",
+   "mutated": "  return kSolarIlluminanceConstantLux / std::exp(-opticalDepth * AirMassKastenYoung(elevationDeg));",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: sun illuminance at 90.000000 degrees is 100126.000000 lx",
+   "killed_by": "extra::Sq11OutscapeSunIlluminanceFallsWithAirMassToAboutOneHundredKilolux"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 34,
+   "function": "dino8::kernel::outscape::SunNormalIlluminance(double, double)",
+   "original": "  return kSolarIlluminanceConstantLux * std::exp(-opticalDepth * AirMassKastenYoung(elevationDeg));",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: sun illuminance at 90.000000 degrees is 100126.000000 lx",
+   "killed_by": "extra::Sq11OutscapeSunIlluminanceFallsWithAirMassToAboutOneHundredKilolux"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-float": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_sky.h :: dino8::kernel::outscape::AirMassKastenYoung(double)": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_sky.h :: dino8::kernel::outscape::SunNormalIlluminance(double, double)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 18.4,
+  "per_mutant_wall": 1.8,
+  "per_mutant_worker_mean": 1.8,
+  "build_mean": 1.8,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 25,
+   "function": "dino8::kernel::outscape::AirMassKastenYoung(double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  if (!(elevationDeg >= 0.0)) return std::numeric_limits<double>::infinity();",
+   "mutated": "  if (!(elevationDeg >= 1.0)) return std::numeric_limits<double>::infinity();",
+   "build_seconds": 1.79,
+   "killed_by": "extra::Sq11OutscapeSunIlluminanceFallsWithAirMassToAboutOneHundredKilolux",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: air mass at the horizon is about 38",
+   "test_seconds": 0.01,
+   "seconds": 1.81
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 25,
+   "function": "dino8::kernel::outscape::AirMassKastenYoung(double)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!(elevationDeg >= 0.0)) return std::numeric_limits<double>::infinity();",
+   "mutated": "  if ((elevationDeg >= 0.0)) return std::numeric_limits<double>::infinity();",
+   "build_seconds": 1.75,
+   "killed_by": "extra::Sq11OutscapeSunIlluminanceFallsWithAirMassToAboutOneHundredKilolux",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: air mass at the zenith is 1",
+   "test_seconds": 0.01,
+   "seconds": 1.77
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 26,
+   "function": "dino8::kernel::outscape::AirMassKastenYoung(double)",
+   "operator": "literal-float",
+   "desc": "90.0 -> 180.0",
+   "original": "  const double h = std::min(elevationDeg, 90.0);",
+   "mutated": "  const double h = std::min(elevationDeg, 180.0);",
+   "build_seconds": 1.49,
+   "killed_by": "extra::Sq11OutscapeSunIlluminanceFallsWithAirMassToAboutOneHundredKilolux",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a sun beyond the zenith counts as at the zenith",
+   "test_seconds": 0.02,
+   "seconds": 1.53
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 26,
+   "function": "dino8::kernel::outscape::AirMassKastenYoung(double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 90.0",
+   "original": "  const double h = std::min(elevationDeg, 90.0);",
+   "mutated": "  const double h = std::min(elevationDeg, -90.0);",
+   "build_seconds": 1.86,
+   "killed_by": "extra::Sq11OutscapeSunIlluminanceFallsWithAirMassToAboutOneHundredKilolux",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: air mass at 90.000000 degrees matches the Chapman integral of a spherical atmosphere",
+   "test_seconds": 0.01,
+   "seconds": 1.89
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 27,
+   "function": "dino8::kernel::outscape::AirMassKastenYoung(double)",
+   "operator": "literal-float",
+   "desc": "6.07995 -> 12.1599",
+   "original": "  return 1.0 / (std::sin(h * kDegToRad) + 0.50572 * std::pow(h + 6.07995, -1.6364));",
+   "mutated": "  return 1.0 / (std::sin(h * kDegToRad) + 0.50572 * std::pow(h + 12.1599, -1.6364));",
+   "build_seconds": 1.69,
+   "killed_by": "extra::Sq11OutscapeSunIlluminanceFallsWithAirMassToAboutOneHundredKilolux",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: air mass at 20.000000 degrees matches the Chapman integral of a spherical atmosphere",
+   "test_seconds": 0.01,
+   "seconds": 1.72
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 27,
+   "function": "dino8::kernel::outscape::AirMassKastenYoung(double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 6.07995",
+   "original": "  return 1.0 / (std::sin(h * kDegToRad) + 0.50572 * std::pow(h + 6.07995, -1.6364));",
+   "mutated": "  return 1.0 / (std::sin(h * kDegToRad) + 0.50572 * std::pow(h + -6.07995, -1.6364));",
+   "build_seconds": 1.84,
+   "killed_by": "extra::Sq11OutscapeSunIlluminanceFallsWithAirMassToAboutOneHundredKilolux",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: air mass at 20.000000 degrees matches the Chapman integral of a spherical atmosphere",
+   "test_seconds": 0.02,
+   "seconds": 1.88
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 33,
+   "function": "dino8::kernel::outscape::SunNormalIlluminance(double, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  if (!(elevationDeg >= 0.0)) return 0.0;",
+   "mutated": "  if (!(elevationDeg >= 0.0)) return 1.0;",
+   "build_seconds": 2.0,
+   "killed_by": "extra::Sq11OutscapeSunIlluminanceFallsWithAirMassToAboutOneHundredKilolux",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: no direct sun below the horizon",
+   "test_seconds": 0.01,
+   "seconds": 2.03
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 33,
+   "function": "dino8::kernel::outscape::SunNormalIlluminance(double, double)",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "original": "  if (!(elevationDeg >= 0.0)) return 0.0;",
+   "mutated": "  if (!(elevationDeg > 0.0)) return 0.0;",
+   "build_seconds": 1.88,
+   "killed_by": "extra::Sq11OutscapeSunIlluminanceFallsWithAirMassToAboutOneHundredKilolux",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sun illuminance at the horizon is about 2.2 lx",
+   "test_seconds": 0.01,
+   "seconds": 1.9
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 34,
+   "function": "dino8::kernel::outscape::SunNormalIlluminance(double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return kSolarIlluminanceConstantLux * std::exp(-opticalDepth * AirMassKastenYoung(elevationDeg));",
+   "mutated": "  return kSolarIlluminanceConstantLux / std::exp(-opticalDepth * AirMassKastenYoung(elevationDeg));",
+   "build_seconds": 1.97,
+   "killed_by": "extra::Sq11OutscapeSunIlluminanceFallsWithAirMassToAboutOneHundredKilolux",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sun illuminance at 90.000000 degrees is 100126.000000 lx",
+   "test_seconds": 0.02,
+   "seconds": 2.0
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sky.h",
+   "line": 34,
+   "function": "dino8::kernel::outscape::SunNormalIlluminance(double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return kSolarIlluminanceConstantLux * std::exp(-opticalDepth * AirMassKastenYoung(elevationDeg));",
+   "mutated": "  return {};",
+   "build_seconds": 1.78,
+   "killed_by": "extra::Sq11OutscapeSunIlluminanceFallsWithAirMassToAboutOneHundredKilolux",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: sun illuminance at 90.000000 degrees is 100126.000000 lx",
+   "test_seconds": 0.01,
+   "seconds": 1.82
+  }
+ ]
+}

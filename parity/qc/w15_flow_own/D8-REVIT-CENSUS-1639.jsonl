@@ -1,0 +1,9 @@
+{"row": "D8-REVIT-CENSUS-1639", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "faces in reverse order", "result": "killed", "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder"}
+{"row": "D8-REVIT-CENSUS-1639", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "a brep without faces accepted", "result": "killed", "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder"}
+{"row": "D8-REVIT-CENSUS-1639", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "Count one short", "result": "killed", "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder"}
+{"row": "D8-REVIT-CENSUS-1639", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "a non-brep accepted", "result": "killed", "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder"}
+{"row": "D8-REVIT-CENSUS-1639", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "last face dropped", "result": "killed", "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder"}
+{"row": "D8-REVIT-CENSUS-1639", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "Count doubled", "result": "killed", "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder"}
+{"row": "D8-REVIT-CENSUS-1639", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "every face is face 0", "result": "killed", "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder"}
+{"row": "D8-REVIT-CENSUS-1639", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "the first face is skipped", "result": "killed", "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder"}
+{"row": "D8-REVIT-CENSUS-1639", "file": "dino8-app/src/flow/FlowNodesSq26Flow2.cpp", "note": "Count one too many above 3 faces", "result": "killed", "killed_by": "extra::Sq26FlowSolidFacesOfBoxAndCylinder"}

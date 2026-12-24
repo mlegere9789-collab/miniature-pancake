@@ -1,0 +1,18 @@
+{
+ "row": "D8-RHINO-CENSUS-0392",
+ "group": "int",
+ "group_file": "parity/qc/w10_ux_gate/int_group.json",
+ "tests": [
+  "extra::Sq10UxSnapIntersection"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_snap.cpp"
+ ],
+ "mutants_tried": 67,
+ "killed": 51,
+ "survived": 9,
+ "compile_failed": 7,
+ "kill_rate": 0.85,
+ "seed": "1",
+ "survivors_note": "equivalent: return {} equals std::nullopt; start angle always 0; comparisons at exactly 1e-7, 1e-9, 0 or a zero discriminant (the same point results); a zero-length segment gives NaN, which never hits; the order of the two roots only matters for exact ties; the floor of the discriminant tolerance (1.0 or 2.0) is below any practical scale"
+}

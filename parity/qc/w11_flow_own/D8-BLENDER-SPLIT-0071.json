@@ -1,0 +1,51 @@
+[
+ {
+  "row": "D8-BLENDER-SPLIT-0071",
+  "test": "extra::Sq11FlowMergeByDistanceWeldedGroupIsAtTheMean",
+  "file": "dino8-app/src/flow/FlowNodesBlender2.cpp",
+  "why": "z not averaged",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-SPLIT-0071",
+  "test": "extra::Sq11FlowMergeByDistanceWeldedGroupIsAtTheMean",
+  "file": "dino8-app/src/flow/FlowNodesBlender2.cpp",
+  "why": "y not averaged",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-SPLIT-0071",
+  "test": "extra::Sq11FlowMergeByDistanceWeldedGroupIsAtTheMean",
+  "file": "dino8-app/src/flow/FlowNodesBlender2.cpp",
+  "why": "neighbour cells along x not searched",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-SPLIT-0071",
+  "test": "extra::Sq11FlowMergeByDistanceWeldedGroupIsAtTheMean",
+  "file": "dino8-app/src/flow/FlowNodesBlender2.cpp",
+  "why": "neighbour cells along z not searched",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-SPLIT-0071",
+  "test": "extra::Sq11FlowMergeByDistanceWeldedGroupIsAtTheMean",
+  "file": "dino8-app/src/flow/FlowNodesBlender2.cpp",
+  "why": "triangles lost when a corner welds",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-SPLIT-0071",
+  "test": "extra::Sq11FlowMergeByDistanceWeldedGroupIsAtTheMean",
+  "file": "dino8-app/src/flow/FlowNodesBlender2.cpp",
+  "why": "Distance shrunk by one percent",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-SPLIT-0071",
+  "test": "extra::Sq11FlowMergeByDistanceWeldedGroupIsAtTheMean",
+  "file": "dino8-app/src/flow/FlowNodesBlender2.cpp",
+  "why": "Distance doubled",
+  "result": "killed"
+ }
+]

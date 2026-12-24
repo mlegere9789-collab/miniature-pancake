@@ -1,0 +1,895 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq10InteropGltfWriteTexcoordAndColours",
+  "extra::Sq10InteropGltfReadTexcoordAndColourForms",
+  "extra::Sq10InteropGltfTexcoordColourRoundTripAndRefusals"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/src/gltf.cpp"
+ ],
+ "commit": "d709d4419ebfabdfd0d3bbd1634e4f4406128e2d",
+ "seed": "1",
+ "executed_line_count": 624,
+ "candidate_mutants": 2221,
+ "baseline": {
+  "extra::Sq10InteropGltfWriteTexcoordAndColours": {
+   "seconds": 0.02,
+   "checks_ok": 35,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq10InteropGltfWriteTexcoordAndColours"
+   ]
+  },
+  "extra::Sq10InteropGltfReadTexcoordAndColourForms": {
+   "seconds": 0.02,
+   "checks_ok": 18,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq10InteropGltfReadTexcoordAndColourForms"
+   ]
+  },
+  "extra::Sq10InteropGltfTexcoordColourRoundTripAndRefusals": {
+   "seconds": 0.02,
+   "checks_ok": 20,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq10InteropGltfTexcoordColourRoundTripAndRefusals"
+   ]
+  }
+ },
+ "mutants_tried": 24,
+ "killed": 17,
+ "survived": 7,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 10,
+ "kill_rate": 0.7083,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 231,
+   "function": "dino8::kernel::(anonymous namespace)::Base64Encode(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "    const unsigned v = static_cast<unsigned char>(in[i]) << 16;",
+   "mutated": "    const unsigned v = static_cast<unsigned char>(in[i]) << 15;",
+   "operator": "literal-int",
+   "desc": "16 -> 15"
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 259,
+   "function": "dino8::kernel::(anonymous namespace)::Base64Decode(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "original": "  return pad <= 2;",
+   "mutated": "  return pad <= 1;",
+   "operator": "literal-int",
+   "desc": "2 -> 1"
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 293,
+   "function": "dino8::kernel::(anonymous namespace)::NormalMatrixOf(dino8::kernel::(anonymous namespace)::Affine const&)::{lambda(double const*, double const*, double*)#1}::operator()(double const*, double const*, double*) const",
+   "original": "    out[1] = u[2] * v[0] - u[0] * v[2];",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement"
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 296,
+   "function": "dino8::kernel::(anonymous namespace)::NormalMatrixOf(dino8::kernel::(anonymous namespace)::Affine const&)",
+   "original": "  cross(b, c, n.r[0]);",
+   "mutated": "  cross(b, c, n.r[1]);",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 304,
+   "function": "dino8::kernel::(anonymous namespace)::NumArray(dino8::kernel::(anonymous namespace)::Json const*, unsigned long, double*)",
+   "original": "  if (!j || !j->IsArr() || j->a.size() != n) return false;",
+   "mutated": "  if (!j && !j->IsArr() || j->a.size() != n) return false;",
+   "operator": "logical",
+   "desc": "|| -> &&"
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 545,
+   "function": "dino8::kernel::(anonymous namespace)::Reader::BuildMeshes(std::vector<dino8::kernel::(anonymous namespace)::Geometry, std::allocator<dino8::kernel::(anonymous namespace)::Geometry> >&)",
+   "original": "          int64_t ca = 0;",
+   "mutated": "          int64_t ca = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 677,
+   "function": "dino8::kernel::(anonymous namespace)::AppendFloat(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, float)",
+   "original": "  for (int prec = 1; prec <= 9; ++prec) {",
+   "mutated": "  for (int prec = 1; prec + 1 <= 9; ++prec) {",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 <= n)"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 42,
+   "function": "dino8::kernel::(anonymous namespace)::Json::IsNum() const",
+   "original": "  bool IsNum() const { return type == Type::Number; }",
+   "mutated": "  bool IsNum() const { return type != Type::Number; }",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: read A: FLOAT uv and FLOAT colours load with 3 vertices and 1 triangle",
+   "killed_by": "extra::Sq10InteropGltfReadTexcoordAndColourForms"
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 43,
+   "function": "dino8::kernel::(anonymous namespace)::Json::IsStr() const",
+   "original": "  bool IsStr() const { return type == Type::String; }",
+   "mutated": "  bool IsStr() const { return type != Type::String; }",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: read A: FLOAT uv and FLOAT colours load with 3 vertices and 1 triangle",
+   "killed_by": "extra::Sq10InteropGltfReadTexcoordAndColourForms"
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 44,
+   "function": "dino8::kernel::(anonymous namespace)::Json::IsArr() const",
+   "original": "  bool IsArr() const { return type == Type::Array; }",
+   "mutated": "  bool IsArr() const { return type != Type::Array; }",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: read A: FLOAT uv and FLOAT colours load with 3 vertices and 1 triangle",
+   "killed_by": "extra::Sq10InteropGltfReadTexcoordAndColourForms"
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 45,
+   "function": "dino8::kernel::(anonymous namespace)::Json::IsObj() const",
+   "original": "  bool IsObj() const { return type == Type::Object; }",
+   "mutated": "  bool IsObj() const { return type != Type::Object; }",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: read A: FLOAT uv and FLOAT colours load with 3 vertices and 1 triangle",
+   "killed_by": "extra::Sq10InteropGltfReadTexcoordAndColourForms"
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 54,
+   "function": "dino8::kernel::(anonymous namespace)::JsonParser::Parse(dino8::kernel::(anonymous namespace)::Json&)",
+   "original": "    Ws();",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: round trip: the glb is written and read back",
+   "killed_by": "extra::Sq10InteropGltfTexcoordColourRoundTripAndRefusals"
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 63,
+   "function": "dino8::kernel::(anonymous namespace)::JsonParser::Ws()",
+   "original": "    while (pos_ < t_.size() && (t_[pos_] == ' ' || t_[pos_] == '\\t' || t_[pos_] == '\\r' || t_[pos_] == '\\n')) ++pos_;",
+   "mutated": "    while (pos_ < t_.size() && (t_[pos_] == ' ' || t_[pos_] == '\\t' || t_[pos_] == '\\r' || t_[pos_] != '\\n')) ++pos_;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: read A: FLOAT uv and FLOAT colours load with 3 vertices and 1 triangle",
+   "killed_by": "extra::Sq10InteropGltfReadTexcoordAndColourForms"
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 70,
+   "function": "dino8::kernel::(anonymous namespace)::JsonParser::Literal(char const*)",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: read B: UNSIGNED_BYTE normalized uv and colours (stride 4) load",
+   "killed_by": "extra::Sq10InteropGltfReadTexcoordAndColourForms"
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 141,
+   "function": "dino8::kernel::(anonymous namespace)::JsonParser::Number(double&)::{lambda()#1}::operator()() const",
+   "original": "    const auto digit = [&]() { return pos_ < t_.size() && t_[pos_] >= '0' && t_[pos_] <= '9'; };",
+   "mutated": "    const auto digit = [&]() { return pos_ < t_.size() && t_[pos_] >= '0' || t_[pos_] <= '9'; };",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: read A: FLOAT uv and FLOAT colours load with 3 vertices and 1 triangle",
+   "killed_by": "extra::Sq10InteropGltfReadTexcoordAndColourForms"
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 204,
+   "function": "dino8::kernel::(anonymous namespace)::JsonParser::Value(dino8::kernel::(anonymous namespace)::Json&, int)",
+   "original": "        if (t_[pos_] == ',') { ++pos_; continue; }",
+   "mutated": "        if (!(t_[pos_] == ',')) { ++pos_; continue; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: read A: FLOAT uv and FLOAT colours load with 3 vertices and 1 triangle",
+   "killed_by": "extra::Sq10InteropGltfReadTexcoordAndColourForms"
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 274,
+   "function": "dino8::kernel::(anonymous namespace)::Mul(dino8::kernel::(anonymous namespace)::Affine const&, dino8::kernel::(anonymous namespace)::Affine const&)",
+   "original": "      c.m[col * 4 + row] = s;",
+   "mutated": "      c.m[col / 4 + row] = s;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: read E: p1 (1,0,0) is at (10,1,0) and p2 (0,1,0) at (9,0,0) after the node transform (g6)",
+   "killed_by": "extra::Sq10InteropGltfReadTexcoordAndColourForms"
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 322,
+   "function": "dino8::kernel::(anonymous namespace)::Srgb8ToLinear(unsigned char)",
+   "original": "  const double v = c / 255.0;",
+   "mutated": "  const double v = c / 510.0;",
+   "operator": "literal-float",
+   "desc": "255.0 -> 510.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: gltf embedded: the colours are the linear values of the sRGB bytes (128 -> 0.2159, 64 -> 0.0513, 255 -> 1) (g1)",
+   "killed_by": "extra::Sq10InteropGltfWriteTexcoordAndColours"
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 376,
+   "function": "dino8::kernel::(anonymous namespace)::Reader::Arr(char const*) const",
+   "original": "    return a && a->IsArr() ? a : nullptr;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: read A: FLOAT uv and FLOAT colours load with 3 vertices and 1 triangle",
+   "killed_by": "extra::Sq10InteropGltfReadTexcoordAndColourForms"
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 690,
+   "function": "dino8::kernel::(anonymous namespace)::PercentEncode(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "      o.push_back(static_cast<char>(c));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: gltf external bin: the file decodes",
+   "killed_by": "extra::Sq10InteropGltfWriteTexcoordAndColours"
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 700,
+   "function": "dino8::kernel::(anonymous namespace)::PutU32(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)",
+   "original": "void PutU32(std::string& s, uint32_t v) { for (int i = 0; i < 4; ++i) s.push_back(static_cast<char>((v >> (8 * i)) & 0xFF)); }",
+   "mutated": "void PutU32(std::string& s, uint32_t v) { for (int i = 0; i < 4; ++i) s.push_back(static_cast<char>((v >> (-8 * i)) & 0xFF)); }",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 8",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: gltf embedded: the texture coordinates are (u, 1 - v) of the mesh's (g1)",
+   "killed_by": "extra::Sq10InteropGltfWriteTexcoordAndColours"
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 818,
+   "function": "dino8::kernel::SaveGltfModel(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::GltfModel const&, dino8::kernel::GltfWriteOptions const&)",
+   "original": "    int tri_count = 0;",
+   "mutated": "    int tri_count = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: gltf embedded: the triangle indices are (0,1,2) (0,2,3) (0,3,4) (g3)",
+   "killed_by": "extra::Sq10InteropGltfWriteTexcoordAndColours"
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 933,
+   "function": "dino8::kernel::LoadGltfModel(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::GltfModel&, dino8::kernel::GltfReadOptions const&)::{lambda(unsigned long)#1}::operator()(unsigned long) const",
+   "original": "    auto u32 = [&](size_t at) { uint32_t v; std::memcpy(&v, data.data() + at, 4); return v; };",
+   "mutated": "    auto u32 = [&](size_t at) { uint32_t v; std::memcpy(&v, data.data() - at, 4); return v; };",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: round trip: the glb is written and read back",
+   "killed_by": "extra::Sq10InteropGltfTexcoordColourRoundTripAndRefusals"
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 1012,
+   "function": "dino8::kernel::LoadGltfModel(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::GltfModel&, dino8::kernel::GltfReadOptions const&)::{lambda(long, dino8::kernel::(anonymous namespace)::Affine const&, int)#1}::operator()(long, dino8::kernel::(anonymous namespace)::Affine const&, int) const",
+   "original": "      if (!LocalTransform(nd, local)) { bad = true; return; }",
+   "mutated": "      if (LocalTransform(nd, local)) { bad = true; return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: read E: a rotated and translated node loads",
+   "killed_by": "extra::Sq10InteropGltfReadTexcoordAndColourForms"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 4,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "loop-bound": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/gltf.cpp :: dino8::kernel::(anonymous namespace)::Json::IsNum() const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/gltf.cpp :: dino8::kernel::(anonymous namespace)::Json::IsStr() const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/gltf.cpp :: dino8::kernel::(anonymous namespace)::Json::IsArr() const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/gltf.cpp :: dino8::kernel::(anonymous namespace)::Json::IsObj() const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/gltf.cpp :: dino8::kernel::(anonymous namespace)::JsonParser::Parse(dino8::kernel::(anonymous namespace)::Json&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/gltf.cpp :: dino8::kernel::(anonymous namespace)::JsonParser::Ws()": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/gltf.cpp :: dino8::kernel::(anonymous namespace)::JsonParser::Literal(char const*)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/gltf.cpp :: dino8::kernel::(anonymous namespace)::JsonParser::Number(double&)::{lambda()#1}::operator()() const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/gltf.cpp :: dino8::kernel::(anonymous namespace)::JsonParser::Value(dino8::kernel::(anonymous namespace)::Json&, int)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/gltf.cpp :: dino8::kernel::(anonymous namespace)::Base64Encode(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/gltf.cpp :: dino8::kernel::(anonymous namespace)::Base64Decode(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/gltf.cpp :: dino8::kernel::(anonymous namespace)::Mul(dino8::kernel::(anonymous namespace)::Affine const&, dino8::kernel::(anonymous namespace)::Affine const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/gltf.cpp :: dino8::kernel::(anonymous namespace)::NormalMatrixOf(dino8::kernel::(anonymous namespace)::Affine const&)::{lambda(double const*, double const*, double*)#1}::operator()(double const*, double const*, double*) const": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/gltf.cpp :: dino8::kernel::(anonymous namespace)::NormalMatrixOf(dino8::kernel::(anonymous namespace)::Affine const&)": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/gltf.cpp :: dino8::kernel::(anonymous namespace)::NumArray(dino8::kernel::(anonymous namespace)::Json const*, unsigned long, double*)": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/gltf.cpp :: dino8::kernel::(anonymous namespace)::Srgb8ToLinear(unsigned char)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/gltf.cpp :: dino8::kernel::(anonymous namespace)::Reader::Arr(char const*) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/gltf.cpp :: dino8::kernel::(anonymous namespace)::Reader::BuildMeshes(std::vector<dino8::kernel::(anonymous namespace)::Geometry, std::allocator<dino8::kernel::(anonymous namespace)::Geometry> >&)": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/gltf.cpp :: dino8::kernel::(anonymous namespace)::AppendFloat(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, float)": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/gltf.cpp :: dino8::kernel::(anonymous namespace)::PercentEncode(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/gltf.cpp :: dino8::kernel::(anonymous namespace)::PutU32(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/gltf.cpp :: dino8::kernel::SaveGltfModel(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::GltfModel const&, dino8::kernel::GltfWriteOptions const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/gltf.cpp :: dino8::kernel::LoadGltfModel(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::GltfModel&, dino8::kernel::GltfReadOptions const&)::{lambda(unsigned long)#1}::operator()(unsigned long) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/gltf.cpp :: dino8::kernel::LoadGltfModel(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::GltfModel&, dino8::kernel::GltfReadOptions const&)::{lambda(long, dino8::kernel::(anonymous namespace)::Affine const&, int)#1}::operator()(long, dino8::kernel::(anonymous namespace)::Affine const&, int) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 513.5,
+  "per_mutant_wall": 21.4,
+  "per_mutant_worker_mean": 21.4,
+  "build_mean": 21.3,
+  "test_mean": 0.0,
+  "baseline_tests": 0.1,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 24,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 42,
+   "function": "dino8::kernel::(anonymous namespace)::Json::IsNum() const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  bool IsNum() const { return type == Type::Number; }",
+   "mutated": "  bool IsNum() const { return type != Type::Number; }",
+   "build_seconds": 23.21,
+   "killed_by": "extra::Sq10InteropGltfReadTexcoordAndColourForms",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: read A: FLOAT uv and FLOAT colours load with 3 vertices and 1 triangle",
+   "test_seconds": 0.04,
+   "seconds": 23.34
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 43,
+   "function": "dino8::kernel::(anonymous namespace)::Json::IsStr() const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  bool IsStr() const { return type == Type::String; }",
+   "mutated": "  bool IsStr() const { return type != Type::String; }",
+   "build_seconds": 19.65,
+   "killed_by": "extra::Sq10InteropGltfReadTexcoordAndColourForms",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: read A: FLOAT uv and FLOAT colours load with 3 vertices and 1 triangle",
+   "test_seconds": 0.05,
+   "seconds": 19.72
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 44,
+   "function": "dino8::kernel::(anonymous namespace)::Json::IsArr() const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  bool IsArr() const { return type == Type::Array; }",
+   "mutated": "  bool IsArr() const { return type != Type::Array; }",
+   "build_seconds": 21.6,
+   "killed_by": "extra::Sq10InteropGltfReadTexcoordAndColourForms",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: read A: FLOAT uv and FLOAT colours load with 3 vertices and 1 triangle",
+   "test_seconds": 0.04,
+   "seconds": 21.69
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 45,
+   "function": "dino8::kernel::(anonymous namespace)::Json::IsObj() const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  bool IsObj() const { return type == Type::Object; }",
+   "mutated": "  bool IsObj() const { return type != Type::Object; }",
+   "build_seconds": 21.08,
+   "killed_by": "extra::Sq10InteropGltfReadTexcoordAndColourForms",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: read A: FLOAT uv and FLOAT colours load with 3 vertices and 1 triangle",
+   "test_seconds": 0.05,
+   "seconds": 21.16
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 54,
+   "function": "dino8::kernel::(anonymous namespace)::JsonParser::Parse(dino8::kernel::(anonymous namespace)::Json&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    Ws();",
+   "mutated": "    ;",
+   "build_seconds": 21.96,
+   "killed_by": "extra::Sq10InteropGltfTexcoordColourRoundTripAndRefusals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: round trip: the glb is written and read back",
+   "test_seconds": 0.07,
+   "seconds": 22.11
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 63,
+   "function": "dino8::kernel::(anonymous namespace)::JsonParser::Ws()",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "    while (pos_ < t_.size() && (t_[pos_] == ' ' || t_[pos_] == '\\t' || t_[pos_] == '\\r' || t_[pos_] == '\\n')) ++pos_;",
+   "mutated": "    while (pos_ < t_.size() && (t_[pos_] == ' ' || t_[pos_] == '\\t' || t_[pos_] == '\\r' || t_[pos_] != '\\n')) ++pos_;",
+   "build_seconds": 25.97,
+   "killed_by": "extra::Sq10InteropGltfReadTexcoordAndColourForms",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: read A: FLOAT uv and FLOAT colours load with 3 vertices and 1 triangle",
+   "test_seconds": 0.04,
+   "seconds": 26.05
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 70,
+   "function": "dino8::kernel::(anonymous namespace)::JsonParser::Literal(char const*)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    return true;",
+   "mutated": "    return false;",
+   "build_seconds": 21.62,
+   "killed_by": "extra::Sq10InteropGltfReadTexcoordAndColourForms",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: read B: UNSIGNED_BYTE normalized uv and colours (stride 4) load",
+   "test_seconds": 0.04,
+   "seconds": 21.69
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 141,
+   "function": "dino8::kernel::(anonymous namespace)::JsonParser::Number(double&)::{lambda()#1}::operator()() const",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "    const auto digit = [&]() { return pos_ < t_.size() && t_[pos_] >= '0' && t_[pos_] <= '9'; };",
+   "mutated": "    const auto digit = [&]() { return pos_ < t_.size() && t_[pos_] >= '0' || t_[pos_] <= '9'; };",
+   "build_seconds": 21.43,
+   "killed_by": "extra::Sq10InteropGltfReadTexcoordAndColourForms",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: read A: FLOAT uv and FLOAT colours load with 3 vertices and 1 triangle",
+   "test_seconds": 0.05,
+   "seconds": 21.53
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 204,
+   "function": "dino8::kernel::(anonymous namespace)::JsonParser::Value(dino8::kernel::(anonymous namespace)::Json&, int)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "        if (t_[pos_] == ',') { ++pos_; continue; }",
+   "mutated": "        if (!(t_[pos_] == ',')) { ++pos_; continue; }",
+   "build_seconds": 22.14,
+   "killed_by": "extra::Sq10InteropGltfReadTexcoordAndColourForms",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: read A: FLOAT uv and FLOAT colours load with 3 vertices and 1 triangle",
+   "test_seconds": 0.04,
+   "seconds": 22.21
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 231,
+   "function": "dino8::kernel::(anonymous namespace)::Base64Encode(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "literal-int",
+   "desc": "16 -> 15",
+   "original": "    const unsigned v = static_cast<unsigned char>(in[i]) << 16;",
+   "mutated": "    const unsigned v = static_cast<unsigned char>(in[i]) << 15;",
+   "build_seconds": 20.93,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.05,
+   "seconds": 21.0
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 259,
+   "function": "dino8::kernel::(anonymous namespace)::Base64Decode(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+   "operator": "literal-int",
+   "desc": "2 -> 1",
+   "original": "  return pad <= 2;",
+   "mutated": "  return pad <= 1;",
+   "build_seconds": 21.22,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.05,
+   "seconds": 21.3
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 274,
+   "function": "dino8::kernel::(anonymous namespace)::Mul(dino8::kernel::(anonymous namespace)::Affine const&, dino8::kernel::(anonymous namespace)::Affine const&)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "      c.m[col * 4 + row] = s;",
+   "mutated": "      c.m[col / 4 + row] = s;",
+   "build_seconds": 22.33,
+   "killed_by": "extra::Sq10InteropGltfReadTexcoordAndColourForms",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: read E: p1 (1,0,0) is at (10,1,0) and p2 (0,1,0) at (9,0,0) after the node transform (g6)",
+   "test_seconds": 0.02,
+   "seconds": 22.4
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 293,
+   "function": "dino8::kernel::(anonymous namespace)::NormalMatrixOf(dino8::kernel::(anonymous namespace)::Affine const&)::{lambda(double const*, double const*, double*)#1}::operator()(double const*, double const*, double*) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    out[1] = u[2] * v[0] - u[0] * v[2];",
+   "mutated": "    ;",
+   "build_seconds": 22.19,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.07,
+   "seconds": 22.29
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 296,
+   "function": "dino8::kernel::(anonymous namespace)::NormalMatrixOf(dino8::kernel::(anonymous namespace)::Affine const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  cross(b, c, n.r[0]);",
+   "mutated": "  cross(b, c, n.r[1]);",
+   "build_seconds": 23.5,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.05,
+   "seconds": 23.58
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 304,
+   "function": "dino8::kernel::(anonymous namespace)::NumArray(dino8::kernel::(anonymous namespace)::Json const*, unsigned long, double*)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (!j || !j->IsArr() || j->a.size() != n) return false;",
+   "mutated": "  if (!j && !j->IsArr() || j->a.size() != n) return false;",
+   "build_seconds": 19.56,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.07,
+   "seconds": 19.65
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 322,
+   "function": "dino8::kernel::(anonymous namespace)::Srgb8ToLinear(unsigned char)",
+   "operator": "literal-float",
+   "desc": "255.0 -> 510.0",
+   "original": "  const double v = c / 255.0;",
+   "mutated": "  const double v = c / 510.0;",
+   "build_seconds": 19.01,
+   "killed_by": "extra::Sq10InteropGltfWriteTexcoordAndColours",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: gltf embedded: the colours are the linear values of the sRGB bytes (128 -> 0.2159, 64 -> 0.0513, 255 -> 1) (g1)",
+   "test_seconds": 0.02,
+   "seconds": 19.06
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 376,
+   "function": "dino8::kernel::(anonymous namespace)::Reader::Arr(char const*) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return a && a->IsArr() ? a : nullptr;",
+   "mutated": "    return {};",
+   "build_seconds": 18.11,
+   "killed_by": "extra::Sq10InteropGltfReadTexcoordAndColourForms",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: read A: FLOAT uv and FLOAT colours load with 3 vertices and 1 triangle",
+   "test_seconds": 0.02,
+   "seconds": 18.14
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 545,
+   "function": "dino8::kernel::(anonymous namespace)::Reader::BuildMeshes(std::vector<dino8::kernel::(anonymous namespace)::Geometry, std::allocator<dino8::kernel::(anonymous namespace)::Geometry> >&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "          int64_t ca = 0;",
+   "mutated": "          int64_t ca = 1;",
+   "build_seconds": 19.44,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.06,
+   "seconds": 19.55
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 677,
+   "function": "dino8::kernel::(anonymous namespace)::AppendFloat(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, float)",
+   "operator": "loop-bound",
+   "desc": "loop bound: last iteration dropped (i + 1 <= n)",
+   "original": "  for (int prec = 1; prec <= 9; ++prec) {",
+   "mutated": "  for (int prec = 1; prec + 1 <= 9; ++prec) {",
+   "build_seconds": 17.07,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.06,
+   "seconds": 17.16
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 690,
+   "function": "dino8::kernel::(anonymous namespace)::PercentEncode(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      o.push_back(static_cast<char>(c));",
+   "mutated": "      ;",
+   "build_seconds": 23.31,
+   "killed_by": "extra::Sq10InteropGltfWriteTexcoordAndColours",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: gltf external bin: the file decodes",
+   "test_seconds": 0.03,
+   "seconds": 23.37
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 700,
+   "function": "dino8::kernel::(anonymous namespace)::PutU32(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned int)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 8",
+   "original": "void PutU32(std::string& s, uint32_t v) { for (int i = 0; i < 4; ++i) s.push_back(static_cast<char>((v >> (8 * i)) & 0xFF)); }",
+   "mutated": "void PutU32(std::string& s, uint32_t v) { for (int i = 0; i < 4; ++i) s.push_back(static_cast<char>((v >> (-8 * i)) & 0xFF)); }",
+   "build_seconds": 23.02,
+   "killed_by": "extra::Sq10InteropGltfWriteTexcoordAndColours",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: gltf embedded: the texture coordinates are (u, 1 - v) of the mesh's (g1)",
+   "test_seconds": 0.02,
+   "seconds": 23.1
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 818,
+   "function": "dino8::kernel::SaveGltfModel(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::GltfModel const&, dino8::kernel::GltfWriteOptions const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    int tri_count = 0;",
+   "mutated": "    int tri_count = 1;",
+   "build_seconds": 20.0,
+   "killed_by": "extra::Sq10InteropGltfWriteTexcoordAndColours",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: gltf embedded: the triangle indices are (0,1,2) (0,2,3) (0,3,4) (g3)",
+   "test_seconds": 0.03,
+   "seconds": 20.05
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 933,
+   "function": "dino8::kernel::LoadGltfModel(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::GltfModel&, dino8::kernel::GltfReadOptions const&)::{lambda(unsigned long)#1}::operator()(unsigned long) const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    auto u32 = [&](size_t at) { uint32_t v; std::memcpy(&v, data.data() + at, 4); return v; };",
+   "mutated": "    auto u32 = [&](size_t at) { uint32_t v; std::memcpy(&v, data.data() - at, 4); return v; };",
+   "build_seconds": 20.98,
+   "killed_by": "extra::Sq10InteropGltfTexcoordColourRoundTripAndRefusals",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: round trip: the glb is written and read back",
+   "test_seconds": 0.09,
+   "seconds": 21.13
+  },
+  {
+   "file": "dino8-kernel/src/gltf.cpp",
+   "line": 1012,
+   "function": "dino8::kernel::LoadGltfModel(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, dino8::kernel::GltfModel&, dino8::kernel::GltfReadOptions const&)::{lambda(long, dino8::kernel::(anonymous namespace)::Affine const&, int)#1}::operator()(long, dino8::kernel::(anonymous namespace)::Affine const&, int) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!LocalTransform(nd, local)) { bad = true; return; }",
+   "mutated": "      if (LocalTransform(nd, local)) { bad = true; return; }",
+   "build_seconds": 22.1,
+   "killed_by": "extra::Sq10InteropGltfReadTexcoordAndColourForms",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: read E: a rotated and translated node loads",
+   "test_seconds": 0.04,
+   "seconds": 22.17
+  }
+ ]
+}

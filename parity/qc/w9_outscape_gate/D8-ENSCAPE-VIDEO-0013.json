@@ -1,0 +1,193 @@
+{
+ "tool": "mini_gate (mutgate operators and sampling, light executor)",
+ "tests": [
+  "extra::Sq9OutscapeFlyPathEasesInAndOutWithSmoothstep"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_anim.h"
+ ],
+ "executed_line_count": 8,
+ "mutants_tried": 13,
+ "killed": 12,
+ "survived": 1,
+ "compile_failed": 0,
+ "kill_rate": 0.9230769230769231,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 544,
+   "function": "dino8::kernel::outscape::FlyPathPoint(dino8::kernel::outscape::FlyPath const&, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "slot": 0,
+   "original": "progress = progress < 0.0 ? 0.0 : (progress > 1.0 ? 1.0 : progress);",
+   "mutated": "progress = progress < 0.0 ? 0.0 : (progress > 2.0 ? 1.0 : progress);"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 483,
+   "function": "dino8::kernel::outscape::Smoothstep01(double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "slot": 0,
+   "original": "return u * u * (3.0 - 2.0 * u);",
+   "mutated": "return u * u * (3.0 - 2.0 / u);",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeFlyPathEasesInAndOutWithSmoothstep",
+   "first_failing_check": "FAILED: eased: x(1)=1.5625, x(2)=5, x(3)=8.4375 (keyed time)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 543,
+   "function": "dino8::kernel::outscape::FlyPathPoint(dino8::kernel::outscape::FlyPath const&, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "slot": 0,
+   "original": "double progress = (time - t0) / span;",
+   "mutated": "double progress = (time - t0) * span;",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeFlyPathEasesInAndOutWithSmoothstep",
+   "first_failing_check": "FAILED: eased: x(1)=1.5625, x(2)=5, x(3)=8.4375 (keyed time)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 482,
+   "function": "dino8::kernel::outscape::Smoothstep01(double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "slot": 0,
+   "original": "if (u > 1.0) u = 1.0;",
+   "mutated": "if (u > 2.0) u = 1.0;",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeFlyPathEasesInAndOutWithSmoothstep",
+   "first_failing_check": "FAILED: smoothstep is clamped just outside the interval too: 1.5 -> 1, -0.5 -> 0"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 546,
+   "function": "dino8::kernel::outscape::FlyPathPoint(dino8::kernel::outscape::FlyPath const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "slot": 0,
+   "original": "if (!p.constantSpeed) return FlyChannelsAt(MakeFlyChannels(p, true), t0 + progress * span);",
+   "mutated": "if (!p.constantSpeed) return {};",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeFlyPathEasesInAndOutWithSmoothstep",
+   "first_failing_check": "FAILED: eased: x(1)=1.5625, x(2)=5, x(3)=8.4375 (keyed time)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 481,
+   "function": "dino8::kernel::outscape::Smoothstep01(double)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "slot": 0,
+   "original": "if (u < 0.0) u = 0.0;",
+   "mutated": "if (u > 0.0) u = 0.0;",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeFlyPathEasesInAndOutWithSmoothstep",
+   "first_failing_check": "FAILED: eased: x(1)=1.5625, x(2)=5, x(3)=8.4375 (keyed time)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 545,
+   "function": "dino8::kernel::outscape::FlyPathPoint(dino8::kernel::outscape::FlyPath const&, double)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "slot": 0,
+   "original": "if (p.easeInOut) progress = Smoothstep01(progress);",
+   "mutated": "if (!(p.easeInOut)) progress = Smoothstep01(progress);",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeFlyPathEasesInAndOutWithSmoothstep",
+   "first_failing_check": "FAILED: eased: x(1)=1.5625, x(2)=5, x(3)=8.4375 (keyed time)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 544,
+   "function": "dino8::kernel::outscape::FlyPathPoint(dino8::kernel::outscape::FlyPath const&, double)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "slot": 1,
+   "original": "progress = progress < 0.0 ? 0.0 : (progress > 1.0 ? 1.0 : progress);",
+   "mutated": "progress = progress < 0.0 ? 0.0 : (progress < 1.0 ? 1.0 : progress);",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeFlyPathEasesInAndOutWithSmoothstep",
+   "first_failing_check": "FAILED: eased: x(1)=1.5625, x(2)=5, x(3)=8.4375 (keyed time)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 483,
+   "function": "dino8::kernel::outscape::Smoothstep01(double)",
+   "operator": "literal-float",
+   "desc": "2.0 -> 4.0",
+   "slot": 1,
+   "original": "return u * u * (3.0 - 2.0 * u);",
+   "mutated": "return u * u * (3.0 - 4.0 * u);",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeFlyPathEasesInAndOutWithSmoothstep",
+   "first_failing_check": "FAILED: eased: x(1)=1.5625, x(2)=5, x(3)=8.4375 (keyed time)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 543,
+   "function": "dino8::kernel::outscape::FlyPathPoint(dino8::kernel::outscape::FlyPath const&, double)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "slot": 1,
+   "original": "double progress = (time - t0) / span;",
+   "mutated": "double progress = (time + t0) / span;",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeFlyPathEasesInAndOutWithSmoothstep",
+   "first_failing_check": "FAILED: eased path starting at 10 s: 1.5625, 5, 8.4375 at 11, 12, 13 s and held before the start (keyed time)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 482,
+   "function": "dino8::kernel::outscape::Smoothstep01(double)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "slot": 1,
+   "original": "if (u > 1.0) u = 1.0;",
+   "mutated": "if (u > -1.0) u = 1.0;",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeFlyPathEasesInAndOutWithSmoothstep",
+   "first_failing_check": "FAILED: eased: x(1)=1.5625, x(2)=5, x(3)=8.4375 (keyed time)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 546,
+   "function": "dino8::kernel::outscape::FlyPathPoint(dino8::kernel::outscape::FlyPath const&, double)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "slot": 1,
+   "original": "if (!p.constantSpeed) return FlyChannelsAt(MakeFlyChannels(p, true), t0 + progress * span);",
+   "mutated": "if (!p.constantSpeed) return FlyChannelsAt(MakeFlyChannels(p, false), t0 + progress * span);",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeFlyPathEasesInAndOutWithSmoothstep",
+   "first_failing_check": "FAILED: eased: x(1)=1.5625, x(2)=5, x(3)=8.4375 (keyed time)"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_anim.h",
+   "line": 481,
+   "function": "dino8::kernel::outscape::Smoothstep01(double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "slot": 1,
+   "original": "if (u < 0.0) u = 0.0;",
+   "mutated": "if (u < 1.0) u = 0.0;",
+   "tag": "killed",
+   "killed_by": "extra::Sq9OutscapeFlyPathEasesInAndOutWithSmoothstep",
+   "first_failing_check": "FAILED: eased: x(1)=1.5625, x(2)=5, x(3)=8.4375 (keyed time)"
+  }
+ ],
+ "seed": "1",
+ "by_operator": {},
+ "row": "D8-ENSCAPE-VIDEO-0013",
+ "gate_group": "video0013e",
+ "executor": "mini_gate: the mutgate operators and sampler (kb/mutgate.py file_candidates and sample_mutants, seed 1, max-per-line 2) driving a small binary of the stub runner, the sq9 tests and ImageIO instead of the whole kernel test binary",
+ "survivor_justifications": {
+  "outscape_anim.h:544": "beyond the end the last point is returned whether or not the progress is clamped"
+ }
+}

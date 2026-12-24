@@ -1,0 +1,435 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq6CadMaterialKeynote",
+  "extra::Sq18R4MaterialKeynoteWithoutAChooserPlacesNothingUnlessAValueIsStored"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_view.h"
+ ],
+ "commit": "7464f21ffbbcdbd4a157f6c87732d7636b3c09db",
+ "seed": "2",
+ "executed_line_count": 13,
+ "candidate_mutants": 16,
+ "baseline": {
+  "extra::Sq6CadMaterialKeynote": {
+   "seconds": 0.0,
+   "checks_ok": 4,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq6CadMaterialKeynote"
+   ]
+  },
+  "extra::Sq18R4MaterialKeynoteWithoutAChooserPlacesNothingUnlessAValueIsStored": {
+   "seconds": 0.0,
+   "checks_ok": 3,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq18R4MaterialKeynoteWithoutAChooserPlacesNothingUnlessAValueIsStored"
+   ]
+  }
+ },
+ "mutants_tried": 12,
+ "killed": 11,
+ "survived": 0,
+ "compile_failed": 1,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 125,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "original": "  if (key.empty()) {",
+   "mutated": "  if (!(key.empty())) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: material keynote: Concrete uses its stored value, Brick (nothing stored) is asked and takes the table entry the user picks",
+   "killed_by": "extra::Sq6CadMaterialKeynote"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 126,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "original": "    r.prompted = true;",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: material keynote: Concrete uses its stored value, Brick (nothing stored) is asked and takes the table entry the user picks",
+   "killed_by": "extra::Sq6CadMaterialKeynote"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 126,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "original": "    r.prompted = true;",
+   "mutated": "    r.prompted = false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: material keynote: Concrete uses its stored value, Brick (nothing stored) is asked and takes the table entry the user picks",
+   "killed_by": "extra::Sq6CadMaterialKeynote"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 127,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "original": "    if (!choose || !choose(key)) { r.error = \"cancelled\"; return r; }",
+   "mutated": "    if (!choose || choose(key)) { r.error = \"cancelled\"; return r; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: material keynote: Concrete uses its stored value, Brick (nothing stored) is asked and takes the table entry the user picks",
+   "killed_by": "extra::Sq6CadMaterialKeynote"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 127,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "original": "    if (!choose || !choose(key)) { r.error = \"cancelled\"; return r; }",
+   "mutated": "    if (!choose && !choose(key)) { r.error = \"cancelled\"; return r; }",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: material keynote: Concrete uses its stored value, Brick (nothing stored) is asked and takes the table entry the user picks",
+   "killed_by": "extra::Sq6CadMaterialKeynote"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 130,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "original": "  if (it == table.end()) { r.error = \"the keynote \" + key + \" is not in the keynote table\"; return r; }",
+   "mutated": "  if (it != table.end()) { r.error = \"the keynote \" + key + \" is not in the keynote table\"; return r; }",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: material keynote: Concrete uses its stored value, Brick (nothing stored) is asked and takes the table entry the user picks",
+   "killed_by": "extra::Sq6CadMaterialKeynote"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 131,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "original": "  r.ok = true;",
+   "mutated": "  r.ok = false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: material keynote: Concrete uses its stored value, Brick (nothing stored) is asked and takes the table entry the user picks",
+   "killed_by": "extra::Sq6CadMaterialKeynote"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 131,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "original": "  r.ok = true;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: material keynote: Concrete uses its stored value, Brick (nothing stored) is asked and takes the table entry the user picks",
+   "killed_by": "extra::Sq6CadMaterialKeynote"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 132,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "original": "  r.key = key;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: material keynote: Concrete uses its stored value, Brick (nothing stored) is asked and takes the table entry the user picks",
+   "killed_by": "extra::Sq6CadMaterialKeynote"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 133,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "original": "  r.text = it->second;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: material keynote: Concrete uses its stored value, Brick (nothing stored) is asked and takes the table entry the user picks",
+   "killed_by": "extra::Sq6CadMaterialKeynote"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 134,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: material keynote: Concrete uses its stored value, Brick (nothing stored) is asked and takes the table entry the user picks",
+   "killed_by": "extra::Sq6CadMaterialKeynote"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 130,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  if (it == table.end()) { r.error = \"the keynote \" - key + \" is not in the keynote table\"; return r; }",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_view.h:130:53: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [13]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  }
+ ],
+ "by_operator": {
+  "negation": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/cad2d_view.h :: dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)": {
+   "killed": 11,
+   "survived": 0,
+   "compile_failed": 1
+  }
+ },
+ "seconds": {
+  "wall_total": 30.7,
+  "per_mutant_wall": 2.6,
+  "per_mutant_worker_mean": 2.6,
+  "build_mean": 2.5,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 125,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (key.empty()) {",
+   "mutated": "  if (!(key.empty())) {",
+   "build_seconds": 3.06,
+   "killed_by": "extra::Sq6CadMaterialKeynote",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: material keynote: Concrete uses its stored value, Brick (nothing stored) is asked and takes the table entry the user picks",
+   "test_seconds": 0.01,
+   "seconds": 3.07
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 126,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    r.prompted = true;",
+   "mutated": "    ;",
+   "build_seconds": 2.74,
+   "killed_by": "extra::Sq6CadMaterialKeynote",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: material keynote: Concrete uses its stored value, Brick (nothing stored) is asked and takes the table entry the user picks",
+   "test_seconds": 0.01,
+   "seconds": 2.75
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 126,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "    r.prompted = true;",
+   "mutated": "    r.prompted = false;",
+   "build_seconds": 2.84,
+   "killed_by": "extra::Sq6CadMaterialKeynote",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: material keynote: Concrete uses its stored value, Brick (nothing stored) is asked and takes the table entry the user picks",
+   "test_seconds": 0.01,
+   "seconds": 2.85
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 127,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!choose || !choose(key)) { r.error = \"cancelled\"; return r; }",
+   "mutated": "    if (!choose || choose(key)) { r.error = \"cancelled\"; return r; }",
+   "build_seconds": 2.73,
+   "killed_by": "extra::Sq6CadMaterialKeynote",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: material keynote: Concrete uses its stored value, Brick (nothing stored) is asked and takes the table entry the user picks",
+   "test_seconds": 0.0,
+   "seconds": 2.74
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 127,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "    if (!choose || !choose(key)) { r.error = \"cancelled\"; return r; }",
+   "mutated": "    if (!choose && !choose(key)) { r.error = \"cancelled\"; return r; }",
+   "build_seconds": 2.67,
+   "killed_by": "extra::Sq6CadMaterialKeynote",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: material keynote: Concrete uses its stored value, Brick (nothing stored) is asked and takes the table entry the user picks",
+   "test_seconds": 0.0,
+   "seconds": 2.68
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 130,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  if (it == table.end()) { r.error = \"the keynote \" + key + \" is not in the keynote table\"; return r; }",
+   "mutated": "  if (it == table.end()) { r.error = \"the keynote \" - key + \" is not in the keynote table\"; return r; }",
+   "build_seconds": 0.92,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/include/dino8/kernel/cad2d_view.h:130:53: error: no match for \u2018operator-\u2019 (operand types are \u2018const char [13]\u2019 and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 0.92
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 130,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (it == table.end()) { r.error = \"the keynote \" + key + \" is not in the keynote table\"; return r; }",
+   "mutated": "  if (it != table.end()) { r.error = \"the keynote \" + key + \" is not in the keynote table\"; return r; }",
+   "build_seconds": 2.57,
+   "killed_by": "extra::Sq6CadMaterialKeynote",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: material keynote: Concrete uses its stored value, Brick (nothing stored) is asked and takes the table entry the user picks",
+   "test_seconds": 0.0,
+   "seconds": 2.59
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 131,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  r.ok = true;",
+   "mutated": "  r.ok = false;",
+   "build_seconds": 2.56,
+   "killed_by": "extra::Sq6CadMaterialKeynote",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: material keynote: Concrete uses its stored value, Brick (nothing stored) is asked and takes the table entry the user picks",
+   "test_seconds": 0.01,
+   "seconds": 2.57
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 131,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  r.ok = true;",
+   "mutated": "  ;",
+   "build_seconds": 2.82,
+   "killed_by": "extra::Sq6CadMaterialKeynote",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: material keynote: Concrete uses its stored value, Brick (nothing stored) is asked and takes the table entry the user picks",
+   "test_seconds": 0.01,
+   "seconds": 2.83
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 132,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  r.key = key;",
+   "mutated": "  ;",
+   "build_seconds": 2.56,
+   "killed_by": "extra::Sq6CadMaterialKeynote",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: material keynote: Concrete uses its stored value, Brick (nothing stored) is asked and takes the table entry the user picks",
+   "test_seconds": 0.0,
+   "seconds": 2.57
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 133,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  r.text = it->second;",
+   "mutated": "  ;",
+   "build_seconds": 2.53,
+   "killed_by": "extra::Sq6CadMaterialKeynote",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: material keynote: Concrete uses its stored value, Brick (nothing stored) is asked and takes the table entry the user picks",
+   "test_seconds": 0.0,
+   "seconds": 2.54
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_view.h",
+   "line": 134,
+   "function": "dino8::kernel::cad2d::PlaceKeynote(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::function<bool (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)> const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return r;",
+   "mutated": "  return {};",
+   "build_seconds": 2.54,
+   "killed_by": "extra::Sq6CadMaterialKeynote",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: material keynote: Concrete uses its stored value, Brick (nothing stored) is asked and takes the table entry the user picks",
+   "test_seconds": 0.0,
+   "seconds": 2.55
+  }
+ ]
+}

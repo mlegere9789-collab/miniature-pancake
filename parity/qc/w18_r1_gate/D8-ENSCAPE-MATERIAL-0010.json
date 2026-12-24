@@ -1,0 +1,314 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8OutscapeNormalMapStrengthScalesTilt",
+  "extra::Sq18R1ZeroStrengthRemovesAGrazingTilt"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h"
+ ],
+ "commit": "226b0c067548482e6c2f9be31315ba9e1ae2badb",
+ "seed": "2",
+ "executed_line_count": 5,
+ "candidate_mutants": 39,
+ "baseline": {
+  "extra::Sq8OutscapeNormalMapStrengthScalesTilt": {
+   "seconds": 0.01,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8OutscapeNormalMapStrengthScalesTilt"
+   ]
+  },
+  "extra::Sq18R1ZeroStrengthRemovesAGrazingTilt": {
+   "seconds": 0.01,
+   "checks_ok": 3,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq18R1ZeroStrengthRemovesAGrazingTilt"
+   ]
+  }
+ },
+ "mutants_tried": 8,
+ "killed": 8,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 204,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "original": "  Vec3d n{(2.0 * texel.r - 1.0) * strength, (2.0 * texel.g - 1.0) * strength, 2.0 * texel.b - 1.0};",
+   "mutated": "  Vec3d n{(2.0 * texel.r - 0.0) * strength, (2.0 * texel.g - 1.0) * strength, 2.0 * texel.b - 1.0};",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal strength: half strength halves the tangent of the tilt",
+   "killed_by": "extra::Sq8OutscapeNormalMapStrengthScalesTilt"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 204,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "original": "  Vec3d n{(2.0 * texel.r - 1.0) * strength, (2.0 * texel.g - 1.0) * strength, 2.0 * texel.b - 1.0};",
+   "mutated": "  Vec3d n{(2.0 * texel.r - 1.0) * strength, (2.0 * texel.g + 1.0) * strength, 2.0 * texel.b - 1.0};",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal strength: half strength halves the tangent of the tilt",
+   "killed_by": "extra::Sq8OutscapeNormalMapStrengthScalesTilt"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 205,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "original": "  const double len = std::sqrt(n.x * n.x + n.y * n.y + n.z * n.z);",
+   "mutated": "  const double len = std::sqrt(n.x / n.x + n.y * n.y + n.z * n.z);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal strength: half strength halves the tangent of the tilt",
+   "killed_by": "extra::Sq8OutscapeNormalMapStrengthScalesTilt"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 205,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "original": "  const double len = std::sqrt(n.x * n.x + n.y * n.y + n.z * n.z);",
+   "mutated": "  const double len = std::sqrt(n.x * n.x - n.y * n.y + n.z * n.z);",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal strength: the green tilt scales like the red one",
+   "killed_by": "extra::Sq8OutscapeNormalMapStrengthScalesTilt"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 206,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "original": "  if (!(len > 0.0)) return {0.0, 0.0, 1.0};",
+   "mutated": "  if (!(len > 0.0)) return {0.0, 1.0, 1.0};",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal strength: zero strength leaves the flat normal for a texel with z = 0.5",
+   "killed_by": "extra::Sq18R1ZeroStrengthRemovesAGrazingTilt"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 206,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "original": "  if (!(len > 0.0)) return {0.0, 0.0, 1.0};",
+   "mutated": "  if (!(len < 0.0)) return {0.0, 0.0, 1.0};",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal strength: half strength halves the tangent of the tilt",
+   "killed_by": "extra::Sq8OutscapeNormalMapStrengthScalesTilt"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 207,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "original": "  return {n.x / len, n.y / len, n.z / len};",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal strength: zero removes the perturbation",
+   "killed_by": "extra::Sq8OutscapeNormalMapStrengthScalesTilt"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 207,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "original": "  return {n.x / len, n.y / len, n.z / len};",
+   "mutated": "  return {n.x / len, n.y / len, n.z * len};",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal strength: zero removes the perturbation",
+   "killed_by": "extra::Sq8OutscapeNormalMapStrengthScalesTilt"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-float": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h :: dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 139.2,
+  "per_mutant_wall": 17.4,
+  "per_mutant_worker_mean": 17.4,
+  "build_mean": 17.4,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 204,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "  Vec3d n{(2.0 * texel.r - 1.0) * strength, (2.0 * texel.g - 1.0) * strength, 2.0 * texel.b - 1.0};",
+   "mutated": "  Vec3d n{(2.0 * texel.r - 0.0) * strength, (2.0 * texel.g - 1.0) * strength, 2.0 * texel.b - 1.0};",
+   "build_seconds": 4.3,
+   "killed_by": "extra::Sq8OutscapeNormalMapStrengthScalesTilt",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal strength: half strength halves the tangent of the tilt",
+   "test_seconds": 0.01,
+   "seconds": 4.32
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 204,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  Vec3d n{(2.0 * texel.r - 1.0) * strength, (2.0 * texel.g - 1.0) * strength, 2.0 * texel.b - 1.0};",
+   "mutated": "  Vec3d n{(2.0 * texel.r - 1.0) * strength, (2.0 * texel.g + 1.0) * strength, 2.0 * texel.b - 1.0};",
+   "build_seconds": 4.18,
+   "killed_by": "extra::Sq8OutscapeNormalMapStrengthScalesTilt",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal strength: half strength halves the tangent of the tilt",
+   "test_seconds": 0.01,
+   "seconds": 4.21
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 205,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double len = std::sqrt(n.x * n.x + n.y * n.y + n.z * n.z);",
+   "mutated": "  const double len = std::sqrt(n.x / n.x + n.y * n.y + n.z * n.z);",
+   "build_seconds": 4.4,
+   "killed_by": "extra::Sq8OutscapeNormalMapStrengthScalesTilt",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal strength: half strength halves the tangent of the tilt",
+   "test_seconds": 0.01,
+   "seconds": 4.43
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 205,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  const double len = std::sqrt(n.x * n.x + n.y * n.y + n.z * n.z);",
+   "mutated": "  const double len = std::sqrt(n.x * n.x - n.y * n.y + n.z * n.z);",
+   "build_seconds": 3.71,
+   "killed_by": "extra::Sq8OutscapeNormalMapStrengthScalesTilt",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal strength: the green tilt scales like the red one",
+   "test_seconds": 0.01,
+   "seconds": 3.73
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 206,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  if (!(len > 0.0)) return {0.0, 0.0, 1.0};",
+   "mutated": "  if (!(len > 0.0)) return {0.0, 1.0, 1.0};",
+   "build_seconds": 4.58,
+   "killed_by": "extra::Sq18R1ZeroStrengthRemovesAGrazingTilt",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal strength: zero strength leaves the flat normal for a texel with z = 0.5",
+   "test_seconds": 0.02,
+   "seconds": 4.62
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 206,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "  if (!(len > 0.0)) return {0.0, 0.0, 1.0};",
+   "mutated": "  if (!(len < 0.0)) return {0.0, 0.0, 1.0};",
+   "build_seconds": 30.57,
+   "killed_by": "extra::Sq8OutscapeNormalMapStrengthScalesTilt",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal strength: half strength halves the tangent of the tilt",
+   "test_seconds": 0.01,
+   "seconds": 30.6
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 207,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return {n.x / len, n.y / len, n.z / len};",
+   "mutated": "  return {};",
+   "build_seconds": 42.54,
+   "killed_by": "extra::Sq8OutscapeNormalMapStrengthScalesTilt",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal strength: zero removes the perturbation",
+   "test_seconds": 0.01,
+   "seconds": 42.56
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 207,
+   "function": "dino8::kernel::outscape::TangentSpaceNormal(dino8::kernel::outscape::Rgb3 const&, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  return {n.x / len, n.y / len, n.z / len};",
+   "mutated": "  return {n.x / len, n.y / len, n.z * len};",
+   "build_seconds": 44.69,
+   "killed_by": "extra::Sq8OutscapeNormalMapStrengthScalesTilt",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: normal strength: zero removes the perturbation",
+   "test_seconds": 0.01,
+   "seconds": 44.72
+  }
+ ]
+}

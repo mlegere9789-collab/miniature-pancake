@@ -1,0 +1,255 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq15FlowIntegerNodeIsAConstantWholeNumber"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSq15Flow.cpp:349-361"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq15Flow.cpp"
+ ],
+ "commit": "e86abe67dbff31695960dc97deeadb243e64790b",
+ "seed": "1",
+ "executed_line_count": 4,
+ "candidate_mutants": 12,
+ "baseline": {
+  "extra::Sq15FlowIntegerNodeIsAConstantWholeNumber": {
+   "seconds": 0.02,
+   "checks_ok": 70,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq15FlowIntegerNodeIsAConstantWholeNumber"
+   ]
+  }
+ },
+ "mutants_tried": 6,
+ "killed": 6,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 356,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).AsNumber(x) || !std::isfinite(x)) { c.Fail(\"The value is not a finite number\"); return; }",
+   "mutated": "      if (!c.In(0).AsNumber(x) && !std::isfinite(x)) { c.Fail(\"The value is not a finite number\"); return; }",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: Integer of [inf] is flagged, no output",
+   "killed_by": "extra::Sq15FlowIntegerNodeIsAConstantWholeNumber"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 356,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!c.In(0).AsNumber(x) || !std::isfinite(x)) { c.Fail(\"The value is not a finite number\"); return; }",
+   "mutated": "      if (!(!c.In(0).AsNumber(x) || !std::isfinite(x))) { c.Fail(\"The value is not a finite number\"); return; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: Integer of [7] [solved]: 7 (got [0])",
+   "killed_by": "extra::Sq15FlowIntegerNodeIsAConstantWholeNumber"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 357,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      x = std::clamp(x, -2147483648.0, 2147483647.0);",
+   "mutated": "      x = std::clamp(x, -2147483648.0, 4294967294.0);",
+   "operator": "literal-float",
+   "desc": "2147483647.0 -> 4294967294.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: Integer of [2147483648] [solved]: 2147483647 (got [2147483648])",
+   "killed_by": "extra::Sq15FlowIntegerNodeIsAConstantWholeNumber"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 357,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      x = std::clamp(x, -2147483648.0, 2147483647.0);",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Integer of [2147483648] [solved]: 2147483647 (got [2147483648])",
+   "killed_by": "extra::Sq15FlowIntegerNodeIsAConstantWholeNumber"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 358,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Integer(std::llround(x)));",
+   "mutated": "      c.Out(1, Value::Integer(std::llround(x)));",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Integer of [7] [solved]: 7 (got [0])",
+   "killed_by": "extra::Sq15FlowIntegerNodeIsAConstantWholeNumber"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 358,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      c.Out(0, Value::Integer(std::llround(x)));",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Integer of [7] [solved]: 7 (got [0])",
+   "killed_by": "extra::Sq15FlowIntegerNodeIsAConstantWholeNumber"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq15Flow.cpp :: dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 6,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 52.0,
+  "per_mutant_wall": 8.7,
+  "per_mutant_worker_mean": 8.7,
+  "build_mean": 8.6,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 356,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "      if (!c.In(0).AsNumber(x) || !std::isfinite(x)) { c.Fail(\"The value is not a finite number\"); return; }",
+   "mutated": "      if (!c.In(0).AsNumber(x) && !std::isfinite(x)) { c.Fail(\"The value is not a finite number\"); return; }",
+   "build_seconds": 8.71,
+   "killed_by": "extra::Sq15FlowIntegerNodeIsAConstantWholeNumber",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Integer of [inf] is flagged, no output",
+   "test_seconds": 0.02,
+   "seconds": 8.76
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 356,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (!c.In(0).AsNumber(x) || !std::isfinite(x)) { c.Fail(\"The value is not a finite number\"); return; }",
+   "mutated": "      if (!(!c.In(0).AsNumber(x) || !std::isfinite(x))) { c.Fail(\"The value is not a finite number\"); return; }",
+   "build_seconds": 9.45,
+   "killed_by": "extra::Sq15FlowIntegerNodeIsAConstantWholeNumber",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Integer of [7] [solved]: 7 (got [0])",
+   "test_seconds": 0.01,
+   "seconds": 9.49
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 357,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-float",
+   "desc": "2147483647.0 -> 4294967294.0",
+   "original": "      x = std::clamp(x, -2147483648.0, 2147483647.0);",
+   "mutated": "      x = std::clamp(x, -2147483648.0, 4294967294.0);",
+   "build_seconds": 7.88,
+   "killed_by": "extra::Sq15FlowIntegerNodeIsAConstantWholeNumber",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Integer of [2147483648] [solved]: 2147483647 (got [2147483648])",
+   "test_seconds": 0.01,
+   "seconds": 7.91
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 357,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      x = std::clamp(x, -2147483648.0, 2147483647.0);",
+   "mutated": "      ;",
+   "build_seconds": 7.7,
+   "killed_by": "extra::Sq15FlowIntegerNodeIsAConstantWholeNumber",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Integer of [2147483648] [solved]: 2147483647 (got [2147483648])",
+   "test_seconds": 0.01,
+   "seconds": 7.74
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 358,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      c.Out(0, Value::Integer(std::llround(x)));",
+   "mutated": "      c.Out(1, Value::Integer(std::llround(x)));",
+   "build_seconds": 8.53,
+   "killed_by": "extra::Sq15FlowIntegerNodeIsAConstantWholeNumber",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Integer of [7] [solved]: 7 (got [0])",
+   "test_seconds": 0.02,
+   "seconds": 8.58
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq15Flow.cpp",
+   "line": 358,
+   "function": "dino8::flow::RegisterSq15FlowNodes()::{lambda(dino8::flow::EvalContext&)#12}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      c.Out(0, Value::Integer(std::llround(x)));",
+   "mutated": "      ;",
+   "build_seconds": 9.53,
+   "killed_by": "extra::Sq15FlowIntegerNodeIsAConstantWholeNumber",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Integer of [7] [solved]: 7 (got [0])",
+   "test_seconds": 0.01,
+   "seconds": 9.56
+  }
+ ]
+}

@@ -1,0 +1,924 @@
+{"name": "Point", "category": "Params > Geometry", "kind": "component", "note": "parameter holding 3D points, settable from Rhino"}
+{"name": "Vector", "category": "Params > Geometry", "kind": "component", "note": "parameter holding 3D vectors"}
+{"name": "Plane", "category": "Params > Geometry", "kind": "component", "note": "parameter holding construction planes"}
+{"name": "Line", "category": "Params > Geometry", "kind": "component", "note": "parameter holding line segments"}
+{"name": "Circle", "category": "Params > Geometry", "kind": "component", "note": "parameter holding circles"}
+{"name": "Arc", "category": "Params > Geometry", "kind": "component", "note": "parameter holding circular arcs"}
+{"name": "Curve", "category": "Params > Geometry", "kind": "component", "note": "parameter holding any curve type"}
+{"name": "Surface", "category": "Params > Geometry", "kind": "component", "note": "parameter holding surfaces"}
+{"name": "Brep", "category": "Params > Geometry", "kind": "component", "note": "parameter holding boundary-representation solids and polysurfaces"}
+{"name": "Mesh", "category": "Params > Geometry", "kind": "component", "note": "parameter holding polygon meshes"}
+{"name": "Mesh Face", "category": "Params > Geometry", "kind": "component", "note": "parameter holding a single mesh face"}
+{"name": "Mesh Edge", "category": "Params > Geometry", "kind": "component", "note": "parameter holding a mesh edge"}
+{"name": "SubD", "category": "Params > Geometry", "kind": "component", "note": "parameter holding subdivision surfaces"}
+{"name": "Box", "category": "Params > Geometry", "kind": "component", "note": "parameter holding axis-aligned or oriented boxes"}
+{"name": "Rectangle", "category": "Params > Geometry", "kind": "component", "note": "parameter holding planar rectangles"}
+{"name": "Twisted Box", "category": "Params > Geometry", "kind": "component", "note": "parameter holding a box with twisted corners for morphing"}
+{"name": "Field", "category": "Params > Geometry", "kind": "component", "note": "parameter holding vector or scalar fields"}
+{"name": "Geometry", "category": "Params > Geometry", "kind": "component", "note": "parameter accepting any geometry type"}
+{"name": "Geometry Cache", "category": "Params > Geometry", "kind": "component", "note": "parameter that stores geometry in the file, reloadable on demand"}
+{"name": "Geometry Pipeline", "category": "Params > Geometry", "kind": "component", "note": "parameter that live-queries Rhino objects by layer, name, type"}
+{"name": "Group", "category": "Params > Geometry", "kind": "component", "note": "parameter referencing Rhino groups"}
+{"name": "Transform", "category": "Params > Geometry", "kind": "component", "note": "parameter holding transformation matrices"}
+{"name": "Boolean", "category": "Params > Primitive", "kind": "component", "note": "parameter holding true or false values"}
+{"name": "Colour", "category": "Params > Primitive", "kind": "component", "note": "parameter holding colours"}
+{"name": "Complex", "category": "Params > Primitive", "kind": "component", "note": "parameter holding complex numbers"}
+{"name": "Culture", "category": "Params > Primitive", "kind": "component", "note": "parameter holding culture and language settings"}
+{"name": "Data", "category": "Params > Primitive", "kind": "component", "note": "parameter accepting any data type"}
+{"name": "Date", "category": "Params > Primitive", "kind": "component", "note": "parameter holding dates and times"}
+{"name": "Interval", "category": "Params > Primitive", "kind": "component", "note": "parameter holding numeric ranges"}
+{"name": "Interval2", "category": "Params > Primitive", "kind": "component", "note": "parameter holding two-dimensional numeric ranges"}
+{"name": "File Path", "category": "Params > Primitive", "kind": "component", "note": "parameter holding file system paths"}
+{"name": "Guid", "category": "Params > Primitive", "kind": "component", "note": "parameter holding unique identifiers"}
+{"name": "Integer", "category": "Params > Primitive", "kind": "component", "note": "parameter holding whole numbers"}
+{"name": "Matrix", "category": "Params > Primitive", "kind": "component", "note": "parameter holding numeric matrices"}
+{"name": "Number", "category": "Params > Primitive", "kind": "component", "note": "parameter holding floating point numbers"}
+{"name": "Text", "category": "Params > Primitive", "kind": "component", "note": "parameter holding strings"}
+{"name": "Time", "category": "Params > Primitive", "kind": "component", "note": "parameter holding clock times"}
+{"name": "Boolean Toggle", "category": "Params > Input", "kind": "component", "note": "canvas switch producing true or false"}
+{"name": "Button", "category": "Params > Input", "kind": "component", "note": "momentary click object producing a true pulse"}
+{"name": "Calendar", "category": "Params > Input", "kind": "component", "note": "date picker input object"}
+{"name": "Colour Picker", "category": "Params > Input", "kind": "component", "note": "in-place colour selection object"}
+{"name": "Colour Swatch", "category": "Params > Input", "kind": "component", "note": "small colour chip input object"}
+{"name": "Colour Wheel", "category": "Params > Input", "kind": "component", "note": "circular colour chooser object"}
+{"name": "Control Knob", "category": "Params > Input", "kind": "component", "note": "rotary dial number input"}
+{"name": "Digit Scroller", "category": "Params > Input", "kind": "component", "note": "number input with adjustable digit columns"}
+{"name": "Gradient", "category": "Params > Input", "kind": "component", "note": "editable colour gradient with stops"}
+{"name": "Graph Mapper", "category": "Params > Input", "kind": "component", "note": "function graph that remaps numbers through a curve"}
+{"name": "Image Sampler", "category": "Params > Input", "kind": "component", "note": "samples colour or brightness from a bitmap"}
+{"name": "MD Slider", "category": "Params > Input", "kind": "component", "note": "two or three dimensional point slider"}
+{"name": "Number Slider", "category": "Params > Input", "kind": "component", "note": "draggable numeric input with range and precision"}
+{"name": "Panel", "category": "Params > Input", "kind": "component", "note": "text area for notes and data display"}
+{"name": "Quick Graph", "category": "Params > Input", "kind": "component", "note": "small plot of a list of numbers"}
+{"name": "Value List", "category": "Params > Input", "kind": "component", "note": "drop-down list of named values"}
+{"name": "Scribble", "category": "Params > Input", "kind": "component", "note": "free text label on the canvas"}
+{"name": "Sketch", "category": "Params > Input", "kind": "component", "note": "freehand drawing on the canvas"}
+{"name": "Remote Control Panel", "category": "Params > Input", "kind": "component", "note": "panel exposing toggles for other parameters"}
+{"name": "Item Picker", "category": "Params > Input", "kind": "component", "note": "uncertain; picks an item through a pop-up"}
+{"name": "Bang", "category": "Params > Util", "kind": "component", "note": "triggers a recompute when it receives data"}
+{"name": "Data Dam", "category": "Params > Util", "kind": "component", "note": "holds data until a condition releases it"}
+{"name": "Data Recorder", "category": "Params > Util", "kind": "component", "note": "records values across solutions"}
+{"name": "Param Viewer", "category": "Params > Util", "kind": "component", "note": "shows the structure of a data tree"}
+{"name": "Relay", "category": "Params > Util", "kind": "component", "note": "pass-through node for tidy wiring"}
+{"name": "Timer", "category": "Params > Util", "kind": "component", "note": "periodically expires its target"}
+{"name": "Trigger", "category": "Params > Util", "kind": "component", "note": "interval or event driven recompute source"}
+{"name": "Expire Param", "category": "Params > Util", "kind": "component", "note": "forces a downstream object to expire"}
+{"name": "Cluster Input", "category": "Params > Util", "kind": "component", "note": "input node inside a cluster definition"}
+{"name": "Cluster Output", "category": "Params > Util", "kind": "component", "note": "output node inside a cluster definition"}
+{"name": "Cluster", "category": "Params > Special Objects", "kind": "feature", "note": "group of components packed into a reusable single node"}
+{"name": "Sticky Note", "category": "Params > Special Objects", "kind": "feature", "note": "uncertain; canvas annotation"}
+{"name": "Bounds", "category": "Maths > Domain", "kind": "component", "note": "smallest range covering a list of numbers"}
+{"name": "Bounds 2D", "category": "Maths > Domain", "kind": "component", "note": "rectangle domain covering a list of points"}
+{"name": "Consecutive Domains", "category": "Maths > Domain", "kind": "component", "note": "ranges built from consecutive numbers"}
+{"name": "Construct Domain", "category": "Maths > Domain", "kind": "component", "note": "make a range from two numbers"}
+{"name": "Construct Domain²", "category": "Maths > Domain", "kind": "component", "note": "make a two-dimensional range"}
+{"name": "Deconstruct Domain", "category": "Maths > Domain", "kind": "component", "note": "read the ends of a range"}
+{"name": "Deconstruct Domain²", "category": "Maths > Domain", "kind": "component", "note": "read the ends of a two-dimensional range"}
+{"name": "Divide Domain", "category": "Maths > Domain", "kind": "component", "note": "split a range into equal parts"}
+{"name": "Divide Domain²", "category": "Maths > Domain", "kind": "component", "note": "split a 2D range into cells"}
+{"name": "Includes", "category": "Maths > Domain", "kind": "component", "note": "test whether a number lies inside a range"}
+{"name": "Remap Numbers", "category": "Maths > Domain", "kind": "component", "note": "map numbers from one range to another"}
+{"name": "Construct Matrix", "category": "Maths > Matrix", "kind": "component", "note": "build a matrix from values"}
+{"name": "Deconstruct Matrix", "category": "Maths > Matrix", "kind": "component", "note": "read values out of a matrix"}
+{"name": "Invert Matrix", "category": "Maths > Matrix", "kind": "component", "note": "compute matrix inverse"}
+{"name": "Multiply Matrix", "category": "Maths > Matrix", "kind": "component", "note": "multiply two matrices"}
+{"name": "Transpose Matrix", "category": "Maths > Matrix", "kind": "component", "note": "swap rows and columns"}
+{"name": "Swap Columns", "category": "Maths > Matrix", "kind": "component", "note": "exchange two matrix columns"}
+{"name": "Swap Rows", "category": "Maths > Matrix", "kind": "component", "note": "exchange two matrix rows"}
+{"name": "Absolute", "category": "Maths > Operators", "kind": "component", "note": "absolute value of a number"}
+{"name": "Addition", "category": "Maths > Operators", "kind": "component", "note": "sum of two values"}
+{"name": "Subtraction", "category": "Maths > Operators", "kind": "component", "note": "difference of two values"}
+{"name": "Multiplication", "category": "Maths > Operators", "kind": "component", "note": "product of two values"}
+{"name": "Division", "category": "Maths > Operators", "kind": "component", "note": "quotient of two values"}
+{"name": "Negative", "category": "Maths > Operators", "kind": "component", "note": "flip sign"}
+{"name": "Power", "category": "Maths > Operators", "kind": "component", "note": "raise a number to an exponent"}
+{"name": "Integer Division", "category": "Maths > Operators", "kind": "component", "note": "division returning whole part"}
+{"name": "Modulus", "category": "Maths > Operators", "kind": "component", "note": "remainder of integer division"}
+{"name": "Factorial", "category": "Maths > Operators", "kind": "component", "note": "product of all positive integers up to n"}
+{"name": "Mass Addition", "category": "Maths > Operators", "kind": "component", "note": "sum of a list with partial sums"}
+{"name": "Mass Multiplication", "category": "Maths > Operators", "kind": "component", "note": "product of a list with partial products"}
+{"name": "Equality", "category": "Maths > Operators", "kind": "component", "note": "test two values for equal or not equal"}
+{"name": "Larger Than", "category": "Maths > Operators", "kind": "component", "note": "compare greater and greater-or-equal"}
+{"name": "Smaller Than", "category": "Maths > Operators", "kind": "component", "note": "compare less and less-or-equal"}
+{"name": "Similarity", "category": "Maths > Operators", "kind": "component", "note": "compare numbers within tolerance"}
+{"name": "Relative Differences", "category": "Maths > Operators", "kind": "component", "note": "differences between neighbouring list items"}
+{"name": "Gate And", "category": "Maths > Operators", "kind": "component", "note": "logical and"}
+{"name": "Gate Or", "category": "Maths > Operators", "kind": "component", "note": "logical or"}
+{"name": "Gate Not", "category": "Maths > Operators", "kind": "component", "note": "logical negation"}
+{"name": "Gate Xor", "category": "Maths > Operators", "kind": "component", "note": "exclusive or"}
+{"name": "Gate Nand", "category": "Maths > Operators", "kind": "component", "note": "negated and"}
+{"name": "Gate Nor", "category": "Maths > Operators", "kind": "component", "note": "negated or"}
+{"name": "Gate Xnor", "category": "Maths > Operators", "kind": "component", "note": "negated exclusive or"}
+{"name": "Gate Majority", "category": "Maths > Operators", "kind": "component", "note": "true when most inputs are true"}
+{"name": "Square Root", "category": "Maths > Polynomials", "kind": "component", "note": "root of a number"}
+{"name": "Cube Root", "category": "Maths > Polynomials", "kind": "component", "note": "cubic root of a number"}
+{"name": "Square", "category": "Maths > Polynomials", "kind": "component", "note": "number squared"}
+{"name": "Exponent", "category": "Maths > Polynomials", "kind": "component", "note": "e raised to a power"}
+{"name": "Logarithm", "category": "Maths > Polynomials", "kind": "component", "note": "base ten logarithm"}
+{"name": "Natural Logarithm", "category": "Maths > Polynomials", "kind": "component", "note": "base e logarithm"}
+{"name": "Log N", "category": "Maths > Polynomials", "kind": "component", "note": "logarithm with a chosen base"}
+{"name": "Power of 2", "category": "Maths > Polynomials", "kind": "component", "note": "two raised to a number"}
+{"name": "Power of 10", "category": "Maths > Polynomials", "kind": "component", "note": "ten raised to a number"}
+{"name": "Cubic", "category": "Maths > Polynomials", "kind": "component", "note": "evaluates a cubic polynomial"}
+{"name": "Quadratic", "category": "Maths > Polynomials", "kind": "component", "note": "evaluates a quadratic polynomial"}
+{"name": "Evaluate", "category": "Maths > Script", "kind": "component", "note": "evaluate an expression with named variables"}
+{"name": "Expression", "category": "Maths > Script", "kind": "component", "note": "formula component with variable inputs"}
+{"name": "C# Script", "category": "Maths > Script", "kind": "component", "note": "scripting component in C#"}
+{"name": "VB Script", "category": "Maths > Script", "kind": "component", "note": "scripting component in Visual Basic"}
+{"name": "Python 3 Script", "category": "Maths > Script", "kind": "component", "note": "scripting component in Python 3 (Rhino 8)"}
+{"name": "IronPython 2 Script", "category": "Maths > Script", "kind": "component", "note": "scripting component in IronPython 2"}
+{"name": "GhPython Script", "category": "Maths > Script", "kind": "component", "note": "legacy Python scripting component"}
+{"name": "Script Editor", "category": "Maths > Script", "kind": "component", "note": "Rhino 8 editor for script components"}
+{"name": "Construct Date", "category": "Maths > Time", "kind": "component", "note": "build a date from year month day"}
+{"name": "Construct Exotic Date", "category": "Maths > Time", "kind": "component", "note": "build a date in other calendars"}
+{"name": "Construct Smooth Time", "category": "Maths > Time", "kind": "component", "note": "time from fractional values"}
+{"name": "Construct Time", "category": "Maths > Time", "kind": "component", "note": "build a clock time"}
+{"name": "Date Range", "category": "Maths > Time", "kind": "component", "note": "list of dates between two dates"}
+{"name": "Deconstruct Date", "category": "Maths > Time", "kind": "component", "note": "split a date into parts"}
+{"name": "Interpolate Date", "category": "Maths > Time", "kind": "component", "note": "date between two dates by factor"}
+{"name": "Format Date", "category": "Maths > Time", "kind": "component", "note": "uncertain; text formatting of dates"}
+{"name": "Sine", "category": "Maths > Trig", "kind": "component", "note": "sine of an angle"}
+{"name": "Cosine", "category": "Maths > Trig", "kind": "component", "note": "cosine of an angle"}
+{"name": "Tangent", "category": "Maths > Trig", "kind": "component", "note": "tangent of an angle"}
+{"name": "Cosecant", "category": "Maths > Trig", "kind": "component", "note": "reciprocal of sine"}
+{"name": "Secant", "category": "Maths > Trig", "kind": "component", "note": "reciprocal of cosine"}
+{"name": "Cotangent", "category": "Maths > Trig", "kind": "component", "note": "reciprocal of tangent"}
+{"name": "Arcsine", "category": "Maths > Trig", "kind": "component", "note": "inverse sine"}
+{"name": "Arccosine", "category": "Maths > Trig", "kind": "component", "note": "inverse cosine"}
+{"name": "Arctangent", "category": "Maths > Trig", "kind": "component", "note": "inverse tangent"}
+{"name": "Sinh", "category": "Maths > Trig", "kind": "component", "note": "hyperbolic sine"}
+{"name": "Cosh", "category": "Maths > Trig", "kind": "component", "note": "hyperbolic cosine"}
+{"name": "Tanh", "category": "Maths > Trig", "kind": "component", "note": "hyperbolic tangent"}
+{"name": "Degrees", "category": "Maths > Trig", "kind": "component", "note": "radians to degrees"}
+{"name": "Radians", "category": "Maths > Trig", "kind": "component", "note": "degrees to radians"}
+{"name": "Pi", "category": "Maths > Trig", "kind": "component", "note": "multiples of pi"}
+{"name": "Average", "category": "Maths > Util", "kind": "component", "note": "mean of a list of numbers"}
+{"name": "Blur Numbers", "category": "Maths > Util", "kind": "component", "note": "smooth a list by neighbour averaging"}
+{"name": "Maximum", "category": "Maths > Util", "kind": "component", "note": "largest of two or a list"}
+{"name": "Minimum", "category": "Maths > Util", "kind": "component", "note": "smallest of two or a list"}
+{"name": "Truncate", "category": "Maths > Util", "kind": "component", "note": "trim lowest or highest values of a list"}
+{"name": "Round", "category": "Maths > Util", "kind": "component", "note": "round a number to nearest integer"}
+{"name": "Interpolate Data", "category": "Maths > Util", "kind": "component", "note": "uncertain; interpolates values"}
+{"name": "Smooth Step", "category": "Maths > Util", "kind": "component", "note": "uncertain; eased interpolation"}
+{"name": "Golden Ratio", "category": "Maths > Util", "kind": "component", "note": "uncertain; phi constant"}
+{"name": "Epsilon", "category": "Maths > Util", "kind": "component", "note": "uncertain; smallest number constant"}
+{"name": "Sinc", "category": "Maths > Series and Wave", "kind": "component", "note": "uncertain; sinc function"}
+{"name": "List Length", "category": "Sets > List", "kind": "component", "note": "count items in a list"}
+{"name": "List Item", "category": "Sets > List", "kind": "component", "note": "pick an item by index"}
+{"name": "Sub List", "category": "Sets > List", "kind": "component", "note": "extract a range of items"}
+{"name": "Reverse List", "category": "Sets > List", "kind": "component", "note": "reverse item order"}
+{"name": "Shift List", "category": "Sets > List", "kind": "component", "note": "rotate or shift list entries"}
+{"name": "Sort List", "category": "Sets > List", "kind": "component", "note": "sort keys and carry values along"}
+{"name": "Sort Along Curve", "category": "Sets > List", "kind": "component", "note": "sort points by position along a curve"}
+{"name": "Cull Index", "category": "Sets > List", "kind": "component", "note": "remove items at given indices"}
+{"name": "Cull Pattern", "category": "Sets > List", "kind": "component", "note": "remove items by boolean pattern"}
+{"name": "Cull Nth", "category": "Sets > List", "kind": "component", "note": "remove every nth item"}
+{"name": "Dispatch", "category": "Sets > List", "kind": "component", "note": "split a list in two by a boolean pattern"}
+{"name": "Weave", "category": "Sets > List", "kind": "component", "note": "interleave lists by a pattern"}
+{"name": "Replace Items", "category": "Sets > List", "kind": "component", "note": "overwrite items at chosen indices"}
+{"name": "Insert Items", "category": "Sets > List", "kind": "component", "note": "insert items at chosen indices"}
+{"name": "Partition List", "category": "Sets > List", "kind": "component", "note": "chop a list into fixed-size chunks"}
+{"name": "Split List", "category": "Sets > List", "kind": "component", "note": "split a list at an index"}
+{"name": "Stack Data", "category": "Sets > List", "kind": "component", "note": "repeat items by counts"}
+{"name": "Replace Nulls", "category": "Sets > List", "kind": "component", "note": "substitute null items with a value"}
+{"name": "Null Item", "category": "Sets > List", "kind": "component", "note": "test an item for null or invalid"}
+{"name": "Item Index", "category": "Sets > List", "kind": "component", "note": "find the index of an item in a list"}
+{"name": "Pick and Choose", "category": "Sets > List", "kind": "component", "note": "select from several lists by an index list"}
+{"name": "Random Reduce", "category": "Sets > List", "kind": "component", "note": "remove a random share of items"}
+{"name": "Jitter", "category": "Sets > List", "kind": "component", "note": "shuffle a list pseudo-randomly"}
+{"name": "Longest List", "category": "Sets > List", "kind": "component", "note": "pad lists to the longest length"}
+{"name": "Shortest List", "category": "Sets > List", "kind": "component", "note": "trim lists to the shortest length"}
+{"name": "Lace", "category": "Sets > List", "kind": "component", "note": "lace lists with a combination pattern"}
+{"name": "Sift Pattern", "category": "Sets > List", "kind": "component", "note": "select items by repeating index pattern"}
+{"name": "Cross Reference", "category": "Sets > List", "kind": "component", "note": "combine lists by all-pairs data matching"}
+{"name": "Series", "category": "Sets > Sequence", "kind": "component", "note": "arithmetic sequence of numbers"}
+{"name": "Range", "category": "Sets > Sequence", "kind": "component", "note": "numbers spanning a domain in equal steps"}
+{"name": "Repeat Data", "category": "Sets > Sequence", "kind": "component", "note": "repeat a list to a target length"}
+{"name": "Duplicate Data", "category": "Sets > Sequence", "kind": "component", "note": "copy data a number of times"}
+{"name": "Random", "category": "Sets > Sequence", "kind": "component", "note": "random numbers in a range with seed"}
+{"name": "Fibonacci", "category": "Sets > Sequence", "kind": "component", "note": "Fibonacci sequence"}
+{"name": "Create Set", "category": "Sets > Sets", "kind": "component", "note": "unique members of a list"}
+{"name": "Set Difference", "category": "Sets > Sets", "kind": "component", "note": "items in one set but not another"}
+{"name": "Set Intersection", "category": "Sets > Sets", "kind": "component", "note": "items common to two sets"}
+{"name": "Set Union", "category": "Sets > Sets", "kind": "component", "note": "combined unique items of two sets"}
+{"name": "Symmetric Difference", "category": "Sets > Sets", "kind": "component", "note": "items in exactly one of two sets"}
+{"name": "Member Index", "category": "Sets > Sets", "kind": "component", "note": "position of each item within a set"}
+{"name": "Delete Consecutive", "category": "Sets > Sets", "kind": "component", "note": "remove adjacent repeated items"}
+{"name": "Carthesian Product", "category": "Sets > Sets", "kind": "component", "note": "all pairings of two lists"}
+{"name": "Replace Members", "category": "Sets > Sets", "kind": "component", "note": "substitute members in a list"}
+{"name": "Set Majority", "category": "Sets > Sets", "kind": "component", "note": "most frequent item in a set"}
+{"name": "Sub Set", "category": "Sets > Sets", "kind": "component", "note": "test whether one set is within another"}
+{"name": "Concatenate", "category": "Sets > Text", "kind": "component", "note": "join pieces of text"}
+{"name": "Characters", "category": "Sets > Text", "kind": "component", "note": "split text into single characters"}
+{"name": "Format", "category": "Sets > Text", "kind": "component", "note": "fill placeholders in a template string"}
+{"name": "Match Text", "category": "Sets > Text", "kind": "component", "note": "pattern match text against a rule"}
+{"name": "Text Case", "category": "Sets > Text", "kind": "component", "note": "change letter case"}
+{"name": "Text Distance", "category": "Sets > Text", "kind": "component", "note": "edit distance between strings"}
+{"name": "Text Fragment", "category": "Sets > Text", "kind": "component", "note": "extract part of a string"}
+{"name": "Text Join", "category": "Sets > Text", "kind": "component", "note": "join items with a separator"}
+{"name": "Text Length", "category": "Sets > Text", "kind": "component", "note": "count characters"}
+{"name": "Text Replace", "category": "Sets > Text", "kind": "component", "note": "find and replace in strings"}
+{"name": "Text Split", "category": "Sets > Text", "kind": "component", "note": "break text at separators"}
+{"name": "Graft Tree", "category": "Sets > Tree", "kind": "component", "note": "put each item in its own branch"}
+{"name": "Flatten Tree", "category": "Sets > Tree", "kind": "component", "note": "collapse tree into one branch"}
+{"name": "Simplify Tree", "category": "Sets > Tree", "kind": "component", "note": "remove shared leading path indices"}
+{"name": "Prune Tree", "category": "Sets > Tree", "kind": "component", "note": "remove branches by item count"}
+{"name": "Trim Tree", "category": "Sets > Tree", "kind": "component", "note": "merge deepest branches upward"}
+{"name": "Merge", "category": "Sets > Tree", "kind": "component", "note": "combine several inputs into one stream"}
+{"name": "Merge 3", "category": "Sets > Tree", "kind": "component", "note": "merge three inputs"}
+{"name": "Merge 8", "category": "Sets > Tree", "kind": "component", "note": "merge eight inputs"}
+{"name": "Path Mapper", "category": "Sets > Tree", "kind": "component", "note": "remap branch paths with lexical rules"}
+{"name": "Tree Statistics", "category": "Sets > Tree", "kind": "component", "note": "branch counts and path info"}
+{"name": "Tree Branch", "category": "Sets > Tree", "kind": "component", "note": "extract a branch by path"}
+{"name": "Tree Item", "category": "Sets > Tree", "kind": "component", "note": "extract an item by path and index"}
+{"name": "Shift Paths", "category": "Sets > Tree", "kind": "component", "note": "shift path indices"}
+{"name": "Construct Path", "category": "Sets > Tree", "kind": "component", "note": "build a path from integers"}
+{"name": "Deconstruct Path", "category": "Sets > Tree", "kind": "component", "note": "break a path into integers"}
+{"name": "Path Compare", "category": "Sets > Tree", "kind": "component", "note": "test paths against a mask"}
+{"name": "Relative Item", "category": "Sets > Tree", "kind": "component", "note": "fetch neighbouring item by offset"}
+{"name": "Entwine", "category": "Sets > Tree", "kind": "component", "note": "merge into a tree of branches"}
+{"name": "Unflatten Tree", "category": "Sets > Tree", "kind": "component", "note": "rebuild structure from a guide tree"}
+{"name": "Flip Matrix", "category": "Sets > Tree", "kind": "component", "note": "swap rows and columns of a tree"}
+{"name": "Explode Tree", "category": "Sets > Tree", "kind": "component", "note": "split tree into one output per branch"}
+{"name": "Split Tree", "category": "Sets > Tree", "kind": "component", "note": "split tree by path mask"}
+{"name": "Replace Paths", "category": "Sets > Tree", "kind": "component", "note": "substitute whole paths"}
+{"name": "Stream Filter", "category": "Sets > Tree", "kind": "component", "note": "select one of several input streams"}
+{"name": "Stream Gate", "category": "Sets > Tree", "kind": "component", "note": "route data to one of several outputs"}
+{"name": "Point Charge", "category": "Vector > Field", "kind": "component", "note": "field of a point attractor or repulsor"}
+{"name": "Line Charge", "category": "Vector > Field", "kind": "component", "note": "field around a line"}
+{"name": "Spin Force", "category": "Vector > Field", "kind": "component", "note": "rotational force field"}
+{"name": "Vector Force", "category": "Vector > Field", "kind": "component", "note": "constant directional field"}
+{"name": "Perpendicular Fields", "category": "Vector > Field", "kind": "component", "note": "field of perpendiculars from curves"}
+{"name": "Bounded Field", "category": "Vector > Field", "kind": "component", "note": "field limited to a domain"}
+{"name": "Break Fields", "category": "Vector > Field", "kind": "component", "note": "split a field into parts"}
+{"name": "Merge Fields", "category": "Vector > Field", "kind": "component", "note": "combine several fields"}
+{"name": "Evaluate Field", "category": "Vector > Field", "kind": "component", "note": "sample a field at points"}
+{"name": "Field Line", "category": "Vector > Field", "kind": "component", "note": "trace flow lines through a field"}
+{"name": "Vector Display", "category": "Vector > Field", "kind": "component", "note": "draw field vectors"}
+{"name": "Scalar Display", "category": "Vector > Field", "kind": "component", "note": "draw scalar field values"}
+{"name": "Direction Display", "category": "Vector > Field", "kind": "component", "note": "draw field direction glyphs"}
+{"name": "Tensor Display", "category": "Vector > Field", "kind": "component", "note": "draw tensor field glyphs"}
+{"name": "Plane Display", "category": "Vector > Field", "kind": "component", "note": "draw planes as glyphs"}
+{"name": "Rectangular", "category": "Vector > Grid", "kind": "component", "note": "rectangular point grid"}
+{"name": "Square", "category": "Vector > Grid", "kind": "component", "note": "square point grid"}
+{"name": "Hexagonal", "category": "Vector > Grid", "kind": "component", "note": "hexagonal point grid"}
+{"name": "Radial", "category": "Vector > Grid", "kind": "component", "note": "radial point grid"}
+{"name": "Triangular", "category": "Vector > Grid", "kind": "component", "note": "triangular point grid"}
+{"name": "Populate 2D", "category": "Vector > Grid", "kind": "component", "note": "random points in a rectangle"}
+{"name": "Populate 3D", "category": "Vector > Grid", "kind": "component", "note": "random points in a box"}
+{"name": "Populate Geometry", "category": "Vector > Grid", "kind": "component", "note": "random points on or in geometry"}
+{"name": "XY Plane", "category": "Vector > Plane", "kind": "component", "note": "world XY plane at origin"}
+{"name": "XZ Plane", "category": "Vector > Plane", "kind": "component", "note": "world XZ plane at origin"}
+{"name": "YZ Plane", "category": "Vector > Plane", "kind": "component", "note": "world YZ plane at origin"}
+{"name": "Construct Plane", "category": "Vector > Plane", "kind": "component", "note": "plane from origin and axes"}
+{"name": "Deconstruct Plane", "category": "Vector > Plane", "kind": "component", "note": "read origin and axes"}
+{"name": "Plane Normal", "category": "Vector > Plane", "kind": "component", "note": "plane from origin and normal"}
+{"name": "Plane 3Pt", "category": "Vector > Plane", "kind": "component", "note": "plane through three points"}
+{"name": "Plane Fit", "category": "Vector > Plane", "kind": "component", "note": "best fit plane to points"}
+{"name": "Plane Origin", "category": "Vector > Plane", "kind": "component", "note": "move plane origin"}
+{"name": "Plane Offset", "category": "Vector > Plane", "kind": "component", "note": "shift plane along its normal"}
+{"name": "Plane Closest Point", "category": "Vector > Plane", "kind": "component", "note": "nearest plane point to a point"}
+{"name": "Plane Coordinates", "category": "Vector > Plane", "kind": "component", "note": "plane local coordinates of a point"}
+{"name": "Adjust Plane", "category": "Vector > Plane", "kind": "component", "note": "realign a plane to a normal"}
+{"name": "Align Plane", "category": "Vector > Plane", "kind": "component", "note": "rotate plane to match a direction"}
+{"name": "Flip Plane", "category": "Vector > Plane", "kind": "component", "note": "flip plane axes"}
+{"name": "Rotate Plane", "category": "Vector > Plane", "kind": "component", "note": "spin a plane around its normal"}
+{"name": "Plane Surface", "category": "Vector > Plane", "kind": "component", "note": "surface patch from plane and size"}
+{"name": "Construct Point", "category": "Vector > Point", "kind": "component", "note": "point from XYZ values"}
+{"name": "Deconstruct", "category": "Vector > Point", "kind": "component", "note": "point to XYZ values"}
+{"name": "Point Polar", "category": "Vector > Point", "kind": "component", "note": "point from polar coordinates"}
+{"name": "Point Cylindrical", "category": "Vector > Point", "kind": "component", "note": "point from cylindrical coordinates"}
+{"name": "Point Spherical", "category": "Vector > Point", "kind": "component", "note": "point from spherical coordinates"}
+{"name": "Distance", "category": "Vector > Point", "kind": "component", "note": "distance between two points"}
+{"name": "Closest Point", "category": "Vector > Point", "kind": "component", "note": "nearest point in a cloud to a point"}
+{"name": "Closest Points", "category": "Vector > Point", "kind": "component", "note": "several nearest points in a cloud"}
+{"name": "Sort Points", "category": "Vector > Point", "kind": "component", "note": "order points by coordinates"}
+{"name": "Cull Duplicates", "category": "Vector > Point", "kind": "component", "note": "remove coincident points"}
+{"name": "Point Groups", "category": "Vector > Point", "kind": "component", "note": "cluster points by distance"}
+{"name": "Barycentric", "category": "Vector > Point", "kind": "component", "note": "point from barycentric weights"}
+{"name": "Numbered Points", "category": "Vector > Point", "kind": "component", "note": "points labelled by index"}
+{"name": "Project Point", "category": "Vector > Point", "kind": "component", "note": "project point along a direction onto geometry"}
+{"name": "Pull Point", "category": "Vector > Point", "kind": "component", "note": "pull point to nearest geometry"}
+{"name": "Point Oriented", "category": "Vector > Point", "kind": "component", "note": "point relative to a plane"}
+{"name": "Point In Curve", "category": "Vector > Point", "kind": "component", "note": "containment test for a closed curve"}
+{"name": "Point In Curves", "category": "Vector > Point", "kind": "component", "note": "containment test against several curves"}
+{"name": "Point In Brep", "category": "Vector > Point", "kind": "component", "note": "containment test for a solid"}
+{"name": "Point In Trim", "category": "Vector > Point", "kind": "component", "note": "containment test for a trimmed surface"}
+{"name": "Point Cloud", "category": "Vector > Point", "kind": "component", "note": "create a point cloud with colours and normals"}
+{"name": "Cloud Closest", "category": "Vector > Point", "kind": "component", "note": "nearest cloud point to a point"}
+{"name": "Collinear", "category": "Vector > Point", "kind": "component", "note": "test points for collinearity"}
+{"name": "Vector XYZ", "category": "Vector > Vector", "kind": "component", "note": "vector from components"}
+{"name": "Vector 2Pt", "category": "Vector > Vector", "kind": "component", "note": "vector between two points"}
+{"name": "Unit Vector", "category": "Vector > Vector", "kind": "component", "note": "normalise a vector"}
+{"name": "Unit X", "category": "Vector > Vector", "kind": "component", "note": "unit vector along X"}
+{"name": "Unit Y", "category": "Vector > Vector", "kind": "component", "note": "unit vector along Y"}
+{"name": "Unit Z", "category": "Vector > Vector", "kind": "component", "note": "unit vector along Z"}
+{"name": "Amplitude", "category": "Vector > Vector", "kind": "component", "note": "set a vector length"}
+{"name": "Vector Length", "category": "Vector > Vector", "kind": "component", "note": "vector magnitude"}
+{"name": "Deconstruct Vector", "category": "Vector > Vector", "kind": "component", "note": "vector to components"}
+{"name": "Cross Product", "category": "Vector > Vector", "kind": "component", "note": "perpendicular vector product"}
+{"name": "Dot Product", "category": "Vector > Vector", "kind": "component", "note": "scalar product of vectors"}
+{"name": "Angle", "category": "Vector > Vector", "kind": "component", "note": "angle between two vectors"}
+{"name": "Vector Addition", "category": "Vector > Vector", "kind": "component", "note": "add vectors"}
+{"name": "Vector Subtraction", "category": "Vector > Vector", "kind": "component", "note": "subtract vectors"}
+{"name": "Vector Multiplication", "category": "Vector > Vector", "kind": "component", "note": "scale vector"}
+{"name": "Vector Reverse", "category": "Vector > Vector", "kind": "component", "note": "flip a vector"}
+{"name": "Vector Rotate", "category": "Vector > Vector", "kind": "component", "note": "rotate around an axis"}
+{"name": "Closest Point", "category": "Curve > Analysis", "kind": "component", "note": "nearest point on a curve to a point"}
+{"name": "Control Points", "category": "Curve > Analysis", "kind": "component", "note": "control points and weights of a curve"}
+{"name": "Curvature", "category": "Curve > Analysis", "kind": "component", "note": "curvature, centre and frame at a parameter"}
+{"name": "Curvature Graph", "category": "Curve > Analysis", "kind": "component", "note": "draw a curvature comb"}
+{"name": "Curve Closest Point", "category": "Curve > Analysis", "kind": "component", "note": "nearest curve point and parameter"}
+{"name": "Curve Domain", "category": "Curve > Analysis", "kind": "component", "note": "read or set the parameter range"}
+{"name": "Curve Proximity", "category": "Curve > Analysis", "kind": "component", "note": "closest points between two curves"}
+{"name": "Curve Side", "category": "Curve > Analysis", "kind": "component", "note": "tell which side of a curve a point lies"}
+{"name": "Deconstruct Arc", "category": "Curve > Analysis", "kind": "component", "note": "arc to base plane, radius, angle"}
+{"name": "Deconstruct Rectangle", "category": "Curve > Analysis", "kind": "component", "note": "rectangle to plane and sizes"}
+{"name": "Discontinuity", "category": "Curve > Analysis", "kind": "component", "note": "find kinks along a curve"}
+{"name": "End Points", "category": "Curve > Analysis", "kind": "component", "note": "start and end of a curve"}
+{"name": "Evaluate Curve", "category": "Curve > Analysis", "kind": "component", "note": "point and tangent at parameter"}
+{"name": "Evaluate Length", "category": "Curve > Analysis", "kind": "component", "note": "point at a length along a curve"}
+{"name": "Extremes", "category": "Curve > Analysis", "kind": "component", "note": "highest and lowest points of a curve"}
+{"name": "Is Closed", "category": "Curve > Analysis", "kind": "component", "note": "test closure of a curve"}
+{"name": "Is Linear", "category": "Curve > Analysis", "kind": "component", "note": "test whether a curve is straight"}
+{"name": "Is Planar", "category": "Curve > Analysis", "kind": "component", "note": "test whether a curve is flat"}
+{"name": "Is Periodic", "category": "Curve > Analysis", "kind": "component", "note": "test periodicity"}
+{"name": "Length", "category": "Curve > Analysis", "kind": "component", "note": "measure curve length"}
+{"name": "Length Domain", "category": "Curve > Analysis", "kind": "component", "note": "length of a sub-range of a curve"}
+{"name": "Point On Curve", "category": "Curve > Analysis", "kind": "component", "note": "test point against a curve"}
+{"name": "Curve Area", "category": "Curve > Analysis", "kind": "component", "note": "area enclosed by closed planar curve"}
+{"name": "Area Moments", "category": "Curve > Analysis", "kind": "component", "note": "centroid and inertia of planar region"}
+{"name": "Divide Curve", "category": "Curve > Division", "kind": "component", "note": "divide into equal segments"}
+{"name": "Divide Distance", "category": "Curve > Division", "kind": "component", "note": "divide by distance along a curve"}
+{"name": "Divide Length", "category": "Curve > Division", "kind": "component", "note": "divide by fixed length"}
+{"name": "Contour", "category": "Curve > Division", "kind": "component", "note": "contour curve with planes at a spacing"}
+{"name": "Contour (ex)", "category": "Curve > Division", "kind": "component", "note": "contour with offset and direction control"}
+{"name": "Dash Pattern", "category": "Curve > Division", "kind": "component", "note": "cut a curve to a dash pattern"}
+{"name": "Shatter", "category": "Curve > Division", "kind": "component", "note": "split a curve at parameters"}
+{"name": "Horizontal Frames", "category": "Curve > Division", "kind": "component", "note": "frames with horizontal x axes along a curve"}
+{"name": "Perp Frames", "category": "Curve > Division", "kind": "component", "note": "perpendicular frames along a curve"}
+{"name": "Perp Frame", "category": "Curve > Division", "kind": "component", "note": "single perpendicular frame at a parameter"}
+{"name": "Torsion Frame", "category": "Curve > Division", "kind": "component", "note": "rotation-minimising frame at a parameter"}
+{"name": "Torsion Frames", "category": "Curve > Division", "kind": "component", "note": "rotation-minimising frames along a curve"}
+{"name": "Line", "category": "Curve > Primitive", "kind": "component", "note": "line between two points"}
+{"name": "Line SDL", "category": "Curve > Primitive", "kind": "component", "note": "line from start, direction, length"}
+{"name": "Line 4Pt", "category": "Curve > Primitive", "kind": "component", "note": "line through four points"}
+{"name": "Circle", "category": "Curve > Primitive", "kind": "component", "note": "circle from plane and radius"}
+{"name": "Circle 3Pt", "category": "Curve > Primitive", "kind": "component", "note": "circle through three points"}
+{"name": "Circle CNR", "category": "Curve > Primitive", "kind": "component", "note": "circle from centre, normal, radius"}
+{"name": "Circle Fit", "category": "Curve > Primitive", "kind": "component", "note": "circle fitted to points"}
+{"name": "Arc", "category": "Curve > Primitive", "kind": "component", "note": "arc from plane radius angle"}
+{"name": "Arc 3Pt", "category": "Curve > Primitive", "kind": "component", "note": "arc through three points"}
+{"name": "Arc SED", "category": "Curve > Primitive", "kind": "component", "note": "arc from start, end, direction"}
+{"name": "Ellipse", "category": "Curve > Primitive", "kind": "component", "note": "ellipse from plane and radii"}
+{"name": "Ellipse Fit", "category": "Curve > Primitive", "kind": "component", "note": "ellipse fitted to points"}
+{"name": "Rectangle", "category": "Curve > Primitive", "kind": "component", "note": "rectangle from plane and sizes"}
+{"name": "Rectangle 3Pt", "category": "Curve > Primitive", "kind": "component", "note": "rectangle through three points"}
+{"name": "Rectangle 2Pt", "category": "Curve > Primitive", "kind": "component", "note": "rectangle from two corners"}
+{"name": "Rounded Rectangle", "category": "Curve > Primitive", "kind": "component", "note": "rectangle with filleted corners"}
+{"name": "Polygon", "category": "Curve > Primitive", "kind": "component", "note": "regular polygon"}
+{"name": "Polyline", "category": "Curve > Primitive", "kind": "component", "note": "polyline through points"}
+{"name": "Spiral", "category": "Curve > Primitive", "kind": "component", "note": "spiral curve"}
+{"name": "Helix", "category": "Curve > Primitive", "kind": "component", "note": "helical curve"}
+{"name": "Interpolate", "category": "Curve > Spline", "kind": "component", "note": "interpolating curve through points"}
+{"name": "Interpolate (t)", "category": "Curve > Spline", "kind": "component", "note": "interpolating curve with end tangents"}
+{"name": "Nurbs Curve", "category": "Curve > Spline", "kind": "component", "note": "curve from control points and degree"}
+{"name": "Curve On Surface", "category": "Curve > Spline", "kind": "component", "note": "curve through surface UV points"}
+{"name": "Kinky Curve", "category": "Curve > Spline", "kind": "component", "note": "interpolate with kink angle handling"}
+{"name": "Tween Curve", "category": "Curve > Spline", "kind": "component", "note": "blend between two curves"}
+{"name": "Bezier Span", "category": "Curve > Spline", "kind": "component", "note": "single Bezier segment from points and tangents"}
+{"name": "Blend Curve", "category": "Curve > Spline", "kind": "component", "note": "blend between two curves with continuity"}
+{"name": "Blend Curve Pt", "category": "Curve > Spline", "kind": "component", "note": "blend through a point"}
+{"name": "Catenary", "category": "Curve > Spline", "kind": "component", "note": "hanging chain curve"}
+{"name": "Catenary Ex", "category": "Curve > Spline", "kind": "component", "note": "hanging chain with extended controls"}
+{"name": "Connect Curves", "category": "Curve > Spline", "kind": "component", "note": "link curves end to end"}
+{"name": "Geodesic", "category": "Curve > Spline", "kind": "component", "note": "shortest path on a surface"}
+{"name": "Iso Curve", "category": "Curve > Spline", "kind": "component", "note": "isoparametric curve of surface"}
+{"name": "Sub Curve", "category": "Curve > Spline", "kind": "component", "note": "extract a section of a curve"}
+{"name": "PolyArc", "category": "Curve > Spline", "kind": "component", "note": "polyline with arcs"}
+{"name": "Fillet", "category": "Curve > Util", "kind": "component", "note": "round corners of a polyline"}
+{"name": "Fillet Distance", "category": "Curve > Util", "kind": "component", "note": "fillet by distance"}
+{"name": "Chamfer", "category": "Curve > Util", "kind": "component", "note": "bevel corners"}
+{"name": "Fit Curve", "category": "Curve > Util", "kind": "component", "note": "refit a curve with tolerance"}
+{"name": "Rebuild Curve", "category": "Curve > Util", "kind": "component", "note": "rebuild with given degree and points"}
+{"name": "Simplify Curve", "category": "Curve > Util", "kind": "component", "note": "remove redundant control points"}
+{"name": "Offset Curve", "category": "Curve > Util", "kind": "component", "note": "offset a curve by distance"}
+{"name": "Offset Curve Loose", "category": "Curve > Util", "kind": "component", "note": "fast offset keeping control points"}
+{"name": "Offset Polyline", "category": "Curve > Util", "kind": "component", "note": "offset a polyline"}
+{"name": "Offset On Surface", "category": "Curve > Util", "kind": "component", "note": "offset along a surface"}
+{"name": "Variable Offset", "category": "Curve > Util", "kind": "component", "note": "offset with distance varying per curve point"}
+{"name": "Join Curves", "category": "Curve > Util", "kind": "component", "note": "join curves into polycurves"}
+{"name": "Explode", "category": "Curve > Util", "kind": "component", "note": "break curves into segments"}
+{"name": "Flip Curve", "category": "Curve > Util", "kind": "component", "note": "reverse curve direction"}
+{"name": "Extend Curve", "category": "Curve > Util", "kind": "component", "note": "extend curve ends"}
+{"name": "Smooth Polyline", "category": "Curve > Util", "kind": "component", "note": "smooth a polyline"}
+{"name": "Project Curve", "category": "Curve > Util", "kind": "component", "note": "project curve to geometry"}
+{"name": "Pull Curve", "category": "Curve > Util", "kind": "component", "note": "pull curve to a surface"}
+{"name": "Curve To Polyline", "category": "Curve > Util", "kind": "component", "note": "approximate curve with polyline"}
+{"name": "Seam", "category": "Curve > Util", "kind": "component", "note": "move the seam of a closed curve"}
+{"name": "Polyline Collapse", "category": "Curve > Util", "kind": "component", "note": "remove short segments from a polyline"}
+{"name": "Trim", "category": "Curve > Util", "kind": "component", "note": "trim curve between parameters"}
+{"name": "Area", "category": "Surface > Analysis", "kind": "component", "note": "surface or brep area and centroid"}
+{"name": "Area Moments", "category": "Surface > Analysis", "kind": "component", "note": "area moments of surfaces"}
+{"name": "Brep Closest Point", "category": "Surface > Analysis", "kind": "component", "note": "nearest brep point to a point"}
+{"name": "Brep Edges", "category": "Surface > Analysis", "kind": "component", "note": "classify edges of a brep"}
+{"name": "Brep Topology", "category": "Surface > Analysis", "kind": "component", "note": "faces edges vertices connectivity of a brep"}
+{"name": "Brep Wireframe", "category": "Surface > Analysis", "kind": "component", "note": "isocurve style wireframe of a brep"}
+{"name": "Curvature", "category": "Surface > Analysis", "kind": "component", "note": "surface curvature at UV"}
+{"name": "Deconstruct Brep", "category": "Surface > Analysis", "kind": "component", "note": "brep to faces edges vertices"}
+{"name": "Deconstruct Box", "category": "Surface > Analysis", "kind": "component", "note": "box to plane and domains"}
+{"name": "Dimensions", "category": "Surface > Analysis", "kind": "component", "note": "surface size in U and V"}
+{"name": "Domain", "category": "Surface > Analysis", "kind": "component", "note": "surface parameter ranges"}
+{"name": "Edges From Directions", "category": "Surface > Analysis", "kind": "component", "note": "select brep edges by direction"}
+{"name": "Edges From Faces", "category": "Surface > Analysis", "kind": "component", "note": "select brep edges by face"}
+{"name": "Edges From Length", "category": "Surface > Analysis", "kind": "component", "note": "select brep edges by length"}
+{"name": "Edges From Points", "category": "Surface > Analysis", "kind": "component", "note": "select brep edges by nearby points"}
+{"name": "Evaluate Surface", "category": "Surface > Analysis", "kind": "component", "note": "point, normal, frame at UV"}
+{"name": "Face Boundaries", "category": "Surface > Analysis", "kind": "component", "note": "boundary curves of faces"}
+{"name": "Is Planar", "category": "Surface > Analysis", "kind": "component", "note": "test flatness of surface"}
+{"name": "Is Closed", "category": "Surface > Analysis", "kind": "component", "note": "test closure of surface"}
+{"name": "Is Periodic", "category": "Surface > Analysis", "kind": "component", "note": "test periodicity of surface"}
+{"name": "Surface Closest Point", "category": "Surface > Analysis", "kind": "component", "note": "nearest surface point to a point"}
+{"name": "Principal Curvature", "category": "Surface > Analysis", "kind": "component", "note": "principal curvature directions and values"}
+{"name": "Surface Points", "category": "Surface > Analysis", "kind": "component", "note": "control points of a surface"}
+{"name": "Surface Proximity", "category": "Surface > Analysis", "kind": "component", "note": "closest points between two surfaces"}
+{"name": "Surface Frames", "category": "Surface > Analysis", "kind": "component", "note": "frames across a surface grid"}
+{"name": "Volume", "category": "Surface > Analysis", "kind": "component", "note": "volume and centroid of a closed brep"}
+{"name": "Volume Moments", "category": "Surface > Analysis", "kind": "component", "note": "volume inertia moments"}
+{"name": "Boundary Surfaces", "category": "Surface > Freeform", "kind": "component", "note": "planar surfaces from boundary curves"}
+{"name": "Edge Surface", "category": "Surface > Freeform", "kind": "component", "note": "surface from two to four edge curves"}
+{"name": "Extrude", "category": "Surface > Freeform", "kind": "component", "note": "extrude along a vector"}
+{"name": "Extrude Point", "category": "Surface > Freeform", "kind": "component", "note": "extrude to a point (cone)"}
+{"name": "Extrude Along", "category": "Surface > Freeform", "kind": "component", "note": "extrude along a curve"}
+{"name": "Fragment Patch", "category": "Surface > Freeform", "kind": "component", "note": "patch fitting several boundary fragments"}
+{"name": "Loft", "category": "Surface > Freeform", "kind": "component", "note": "surface through section curves"}
+{"name": "Loft Options", "category": "Surface > Freeform", "kind": "component", "note": "loft with style options"}
+{"name": "Network Surface", "category": "Surface > Freeform", "kind": "component", "note": "surface through a network of curves"}
+{"name": "Patch", "category": "Surface > Freeform", "kind": "component", "note": "fitted surface through points and curves"}
+{"name": "Pipe", "category": "Surface > Freeform", "kind": "component", "note": "tube around a curve"}
+{"name": "Pipe Variable", "category": "Surface > Freeform", "kind": "component", "note": "tube with varying radius"}
+{"name": "Revolution", "category": "Surface > Freeform", "kind": "component", "note": "surface of revolution around an axis"}
+{"name": "Rail Revolution", "category": "Surface > Freeform", "kind": "component", "note": "revolution guided by a rail curve"}
+{"name": "Ruled Surface", "category": "Surface > Freeform", "kind": "component", "note": "ruled surface between two curves"}
+{"name": "Sum Surface", "category": "Surface > Freeform", "kind": "component", "note": "translation surface of two curves"}
+{"name": "Sweep1", "category": "Surface > Freeform", "kind": "component", "note": "sweep a profile along one rail"}
+{"name": "Sweep2", "category": "Surface > Freeform", "kind": "component", "note": "sweep profiles along two rails"}
+{"name": "Four Point Surface", "category": "Surface > Freeform", "kind": "component", "note": "surface through four corners"}
+{"name": "Surface From Points", "category": "Surface > Freeform", "kind": "component", "note": "interpolated surface through a point grid"}
+{"name": "Bounding Box", "category": "Surface > Primitive", "kind": "component", "note": "axis aligned box around geometry"}
+{"name": "Center Box", "category": "Surface > Primitive", "kind": "component", "note": "box from centre and sizes"}
+{"name": "Box 2Pt", "category": "Surface > Primitive", "kind": "component", "note": "box from two corners"}
+{"name": "Box Rectangle", "category": "Surface > Primitive", "kind": "component", "note": "box from rectangle and height"}
+{"name": "Domain Box", "category": "Surface > Primitive", "kind": "component", "note": "box from plane and ranges"}
+{"name": "Sphere", "category": "Surface > Primitive", "kind": "component", "note": "sphere from centre and radius"}
+{"name": "Sphere 4Pt", "category": "Surface > Primitive", "kind": "component", "note": "sphere through four points"}
+{"name": "Sphere Fit", "category": "Surface > Primitive", "kind": "component", "note": "sphere fitted to points"}
+{"name": "Cylinder", "category": "Surface > Primitive", "kind": "component", "note": "cylinder from base and height"}
+{"name": "Cone", "category": "Surface > Primitive", "kind": "component", "note": "cone from base and height"}
+{"name": "Plane Surface", "category": "Surface > Primitive", "kind": "component", "note": "surface from plane and ranges"}
+{"name": "Planar Surface", "category": "Surface > Primitive", "kind": "component", "note": "surface from planar curve"}
+{"name": "Brep Join", "category": "Surface > Util", "kind": "component", "note": "join breps along naked edges"}
+{"name": "Cap Holes", "category": "Surface > Util", "kind": "component", "note": "cap planar holes in a brep"}
+{"name": "Cap Holes Ex", "category": "Surface > Util", "kind": "component", "note": "cap holes with continuity options"}
+{"name": "Copy Trim", "category": "Surface > Util", "kind": "component", "note": "copy trimming from one surface to another"}
+{"name": "Divide Surface", "category": "Surface > Util", "kind": "component", "note": "grid of points over a surface"}
+{"name": "Flip Surface", "category": "Surface > Util", "kind": "component", "note": "flip the orientation of a surface"}
+{"name": "Isotrim", "category": "Surface > Util", "kind": "component", "note": "extract a sub-surface by UV domain"}
+{"name": "Isocurve", "category": "Surface > Util", "kind": "component", "note": "isoparametric curves of surface"}
+{"name": "Offset Surface", "category": "Surface > Util", "kind": "component", "note": "offset a surface by distance"}
+{"name": "Offset Surface Loose", "category": "Surface > Util", "kind": "component", "note": "fast surface offset"}
+{"name": "Rebuild Surface", "category": "Surface > Util", "kind": "component", "note": "rebuild with new degrees and spans"}
+{"name": "Retrim", "category": "Surface > Util", "kind": "component", "note": "restore trimming"}
+{"name": "Untrim", "category": "Surface > Util", "kind": "component", "note": "remove trims from a surface"}
+{"name": "Surface Split", "category": "Surface > Util", "kind": "component", "note": "split surface by curves"}
+{"name": "Surface Extend", "category": "Surface > Util", "kind": "component", "note": "extend surface edges"}
+{"name": "Dupe Border", "category": "Surface > Util", "kind": "component", "note": "duplicate border curves"}
+{"name": "Dupe Edges", "category": "Surface > Util", "kind": "component", "note": "duplicate edge curves"}
+{"name": "Merge Faces", "category": "Surface > Util", "kind": "component", "note": "merge faces of a brep"}
+{"name": "Fillet Edge", "category": "Surface > Util", "kind": "component", "note": "round brep edges"}
+{"name": "Chamfer Edge", "category": "Surface > Util", "kind": "component", "note": "bevel brep edges"}
+{"name": "Deconstruct SubD", "category": "Surface > SubD", "kind": "component", "note": "SubD to vertices edges faces"}
+{"name": "Mesh From SubD", "category": "Surface > SubD", "kind": "component", "note": "convert SubD to mesh"}
+{"name": "SubD From Mesh", "category": "Surface > SubD", "kind": "component", "note": "convert mesh to SubD"}
+{"name": "SubD From Brep", "category": "Surface > SubD", "kind": "component", "note": "convert brep to SubD"}
+{"name": "SubD Fuse", "category": "Surface > SubD", "kind": "component", "note": "fuse SubD pieces together"}
+{"name": "SubD Box", "category": "Surface > SubD", "kind": "component", "note": "SubD box primitive"}
+{"name": "SubD Edges", "category": "Surface > SubD", "kind": "component", "note": "uncertain; SubD edge information"}
+{"name": "SubD Faces", "category": "Surface > SubD", "kind": "component", "note": "uncertain; SubD face information"}
+{"name": "SubD Vertices", "category": "Surface > SubD", "kind": "component", "note": "uncertain; SubD vertex information"}
+{"name": "Deconstruct Mesh", "category": "Mesh > Analysis", "kind": "component", "note": "mesh to vertices faces colours normals"}
+{"name": "Face Normals", "category": "Mesh > Analysis", "kind": "component", "note": "normal and centre of each face"}
+{"name": "Face Boundaries", "category": "Mesh > Analysis", "kind": "component", "note": "outline curves of faces"}
+{"name": "Face Circles", "category": "Mesh > Analysis", "kind": "component", "note": "circumscribed circles of faces"}
+{"name": "Mesh Closest Point", "category": "Mesh > Analysis", "kind": "component", "note": "nearest mesh point to a point"}
+{"name": "Mesh Edges", "category": "Mesh > Analysis", "kind": "component", "note": "classify mesh edges"}
+{"name": "Mesh Eval", "category": "Mesh > Analysis", "kind": "component", "note": "point on a mesh from face and weights"}
+{"name": "Mesh Inclusion", "category": "Mesh > Analysis", "kind": "component", "note": "point in mesh test"}
+{"name": "Mesh Volume", "category": "Mesh > Analysis", "kind": "component", "note": "volume of a closed mesh"}
+{"name": "Construct Mesh", "category": "Mesh > Primitive", "kind": "component", "note": "mesh from vertices and faces"}
+{"name": "Mesh Box", "category": "Mesh > Primitive", "kind": "component", "note": "mesh box with subdivisions"}
+{"name": "Mesh Plane", "category": "Mesh > Primitive", "kind": "component", "note": "mesh plane with subdivisions"}
+{"name": "Mesh Quad", "category": "Mesh > Primitive", "kind": "component", "note": "single quad mesh from four points"}
+{"name": "Mesh Sphere", "category": "Mesh > Primitive", "kind": "component", "note": "sphere mesh"}
+{"name": "Mesh Sphere Ex", "category": "Mesh > Primitive", "kind": "component", "note": "sphere mesh with options"}
+{"name": "Mesh Triangle", "category": "Mesh > Primitive", "kind": "component", "note": "single triangle mesh from three points"}
+{"name": "Mesh Brep", "category": "Mesh > Primitive", "kind": "component", "note": "mesh a brep"}
+{"name": "Mesh Surface", "category": "Mesh > Primitive", "kind": "component", "note": "mesh a surface"}
+{"name": "Mesh Settings (Speed)", "category": "Mesh > Primitive", "kind": "component", "note": "mesh settings tuned for speed"}
+{"name": "Mesh Settings (Quality)", "category": "Mesh > Primitive", "kind": "component", "note": "mesh settings tuned for quality"}
+{"name": "Mesh Settings (Custom)", "category": "Mesh > Primitive", "kind": "component", "note": "custom mesh settings"}
+{"name": "Convex Hull", "category": "Mesh > Triangulation", "kind": "component", "note": "convex hull of points"}
+{"name": "Delaunay Edges", "category": "Mesh > Triangulation", "kind": "component", "note": "Delaunay edges of points"}
+{"name": "Delaunay Mesh", "category": "Mesh > Triangulation", "kind": "component", "note": "Delaunay triangulation of points"}
+{"name": "Facet Dome", "category": "Mesh > Triangulation", "kind": "component", "note": "dome mesh from triangles on a surface"}
+{"name": "Medial Axis", "category": "Mesh > Triangulation", "kind": "component", "note": "medial axis of a boundary"}
+{"name": "Quad Remesh", "category": "Mesh > Triangulation", "kind": "component", "note": "quad mesh with flow guides"}
+{"name": "Voronoi", "category": "Mesh > Triangulation", "kind": "component", "note": "Voronoi cells of points"}
+{"name": "Voronoi 3D", "category": "Mesh > Triangulation", "kind": "component", "note": "three-dimensional Voronoi cells"}
+{"name": "Mesh Join", "category": "Mesh > Util", "kind": "component", "note": "join meshes"}
+{"name": "Mesh Weld", "category": "Mesh > Util", "kind": "component", "note": "weld vertices"}
+{"name": "Mesh Unweld", "category": "Mesh > Util", "kind": "component", "note": "unweld by angle"}
+{"name": "Mesh Explode", "category": "Mesh > Util", "kind": "component", "note": "split into disjoint pieces"}
+{"name": "Disjoint Mesh", "category": "Mesh > Util", "kind": "component", "note": "separate disconnected mesh islands"}
+{"name": "Mesh Flip", "category": "Mesh > Util", "kind": "component", "note": "flip mesh orientation"}
+{"name": "Mesh Offset", "category": "Mesh > Util", "kind": "component", "note": "offset a mesh"}
+{"name": "Smooth Mesh", "category": "Mesh > Util", "kind": "component", "note": "relax mesh vertices"}
+{"name": "Triangulate Mesh", "category": "Mesh > Util", "kind": "component", "note": "convert quads to triangles"}
+{"name": "Curve | Curve", "category": "Intersect > Mathematical", "kind": "component", "note": "intersect two curves"}
+{"name": "Curve | Line", "category": "Intersect > Mathematical", "kind": "component", "note": "intersect curve and line"}
+{"name": "Curve | Plane", "category": "Intersect > Mathematical", "kind": "component", "note": "intersect curve and plane"}
+{"name": "Line | Line", "category": "Intersect > Mathematical", "kind": "component", "note": "intersect two lines"}
+{"name": "Plane | Plane", "category": "Intersect > Mathematical", "kind": "component", "note": "intersect two planes"}
+{"name": "Plane | Plane | Plane", "category": "Intersect > Mathematical", "kind": "component", "note": "intersect three planes"}
+{"name": "Brep | Brep", "category": "Intersect > Mathematical", "kind": "component", "note": "intersect two breps"}
+{"name": "Brep | Curve", "category": "Intersect > Mathematical", "kind": "component", "note": "intersect brep and curve"}
+{"name": "Brep | Plane", "category": "Intersect > Mathematical", "kind": "component", "note": "intersect brep and plane"}
+{"name": "Mesh | Plane", "category": "Intersect > Mathematical", "kind": "component", "note": "intersect mesh and plane"}
+{"name": "Mesh | Ray", "category": "Intersect > Mathematical", "kind": "component", "note": "intersect mesh and ray"}
+{"name": "Curve Self Intersection", "category": "Intersect > Mathematical", "kind": "component", "note": "find self crossings of a curve"}
+{"name": "Surface Split", "category": "Intersect > Mathematical", "kind": "component", "note": "split a surface by curves"}
+{"name": "Brep | Ray", "category": "Intersect > Physical", "kind": "component", "note": "intersect brep with a ray"}
+{"name": "Collision One|Many", "category": "Intersect > Physical", "kind": "component", "note": "collision test of one geometry against many"}
+{"name": "Collision Many|Many", "category": "Intersect > Physical", "kind": "component", "note": "collision test among many geometries"}
+{"name": "Shoot", "category": "Intersect > Physical", "kind": "component", "note": "shoot a ray and find the hit"}
+{"name": "Project", "category": "Intersect > Physical", "kind": "component", "note": "project geometry onto breps along a vector"}
+{"name": "Isovist", "category": "Intersect > Physical", "kind": "component", "note": "visibility polygon from a point"}
+{"name": "Mesh Ray", "category": "Intersect > Physical", "kind": "component", "note": "ray-bounce reflection on a mesh"}
+{"name": "Region Union", "category": "Intersect > Region", "kind": "component", "note": "union of planar curves"}
+{"name": "Region Intersection", "category": "Intersect > Region", "kind": "component", "note": "intersection of planar curves"}
+{"name": "Region Difference", "category": "Intersect > Region", "kind": "component", "note": "difference of planar curves"}
+{"name": "Trim With Region", "category": "Intersect > Region", "kind": "component", "note": "trim curves with a region curve"}
+{"name": "Solid Union", "category": "Intersect > Shape", "kind": "component", "note": "boolean union of solids"}
+{"name": "Solid Intersection", "category": "Intersect > Shape", "kind": "component", "note": "boolean intersection of solids"}
+{"name": "Solid Difference", "category": "Intersect > Shape", "kind": "component", "note": "boolean difference of solids"}
+{"name": "Solid XOR", "category": "Intersect > Shape", "kind": "component", "note": "boolean exclusive or of solids"}
+{"name": "Trim Solid", "category": "Intersect > Shape", "kind": "component", "note": "trim a solid with a brep"}
+{"name": "Split Brep", "category": "Intersect > Shape", "kind": "component", "note": "split a brep with another"}
+{"name": "Mesh Union", "category": "Intersect > Shape", "kind": "component", "note": "boolean union of meshes"}
+{"name": "Mesh Difference", "category": "Intersect > Shape", "kind": "component", "note": "boolean difference of meshes"}
+{"name": "Mesh Intersection", "category": "Intersect > Shape", "kind": "component", "note": "boolean intersection of meshes"}
+{"name": "Mesh Split", "category": "Intersect > Shape", "kind": "component", "note": "split meshes with meshes"}
+{"name": "Mirror", "category": "Transform > Euclidean", "kind": "component", "note": "reflect geometry in a plane"}
+{"name": "Move", "category": "Transform > Euclidean", "kind": "component", "note": "translate geometry"}
+{"name": "Move Away From", "category": "Transform > Euclidean", "kind": "component", "note": "push geometry away from a point"}
+{"name": "Move To Plane", "category": "Transform > Euclidean", "kind": "component", "note": "translate geometry onto a plane"}
+{"name": "Orient", "category": "Transform > Euclidean", "kind": "component", "note": "move and rotate between two planes"}
+{"name": "Rotate", "category": "Transform > Euclidean", "kind": "component", "note": "rotate around a plane axis"}
+{"name": "Rotate Axis", "category": "Transform > Euclidean", "kind": "component", "note": "rotate around an arbitrary axis"}
+{"name": "Rotate Direction", "category": "Transform > Euclidean", "kind": "component", "note": "rotate to align one vector with another"}
+{"name": "Plane To Plane", "category": "Transform > Euclidean", "kind": "component", "note": "transform between planes"}
+{"name": "Scale", "category": "Transform > Affine", "kind": "component", "note": "uniform scale"}
+{"name": "Scale NU", "category": "Transform > Affine", "kind": "component", "note": "non uniform scale"}
+{"name": "Shear", "category": "Transform > Affine", "kind": "component", "note": "shear transformation"}
+{"name": "Shear Angle", "category": "Transform > Affine", "kind": "component", "note": "shear defined by angles"}
+{"name": "Camera Obscura", "category": "Transform > Affine", "kind": "component", "note": "flip geometry through a pinhole camera"}
+{"name": "Linear Array", "category": "Transform > Array", "kind": "component", "note": "repeat along a vector"}
+{"name": "Rectangular Array", "category": "Transform > Array", "kind": "component", "note": "repeat in a two or three-way grid"}
+{"name": "Polar Array", "category": "Transform > Array", "kind": "component", "note": "repeat around a centre"}
+{"name": "Curve Array", "category": "Transform > Array", "kind": "component", "note": "repeat along a curve"}
+{"name": "Box Morph", "category": "Transform > Morph", "kind": "component", "note": "deform geometry between boxes"}
+{"name": "Blend Box", "category": "Transform > Morph", "kind": "component", "note": "box blended between two surfaces"}
+{"name": "Flow", "category": "Transform > Morph", "kind": "component", "note": "flow geometry from a base curve to a target curve"}
+{"name": "Map To Surface", "category": "Transform > Morph", "kind": "component", "note": "map geometry between surface domains"}
+{"name": "Maelstrom", "category": "Transform > Morph", "kind": "component", "note": "swirl deformation around a point"}
+{"name": "Splop", "category": "Transform > Morph", "kind": "component", "note": "surface-to-surface deformation preserving orientation"}
+{"name": "Sporph", "category": "Transform > Morph", "kind": "component", "note": "surface morph for geometry on surfaces"}
+{"name": "Surface Box", "category": "Transform > Morph", "kind": "component", "note": "box following a surface"}
+{"name": "Surface Morph", "category": "Transform > Morph", "kind": "component", "note": "morph geometry between surfaces"}
+{"name": "Transform", "category": "Transform > Util", "kind": "component", "note": "apply a transform to geometry"}
+{"name": "Inverse Transform", "category": "Transform > Util", "kind": "component", "note": "invert a transform"}
+{"name": "Compound Transform", "category": "Transform > Util", "kind": "component", "note": "combine several transforms"}
+{"name": "Colour RGB", "category": "Display > Colour", "kind": "component", "note": "colour from red green blue"}
+{"name": "Colour ARGB", "category": "Display > Colour", "kind": "component", "note": "colour from alpha red green blue"}
+{"name": "Colour HSL", "category": "Display > Colour", "kind": "component", "note": "colour from hue saturation lightness"}
+{"name": "Colour CMYK", "category": "Display > Colour", "kind": "component", "note": "colour from cyan magenta yellow black"}
+{"name": "Colour XYZ", "category": "Display > Colour", "kind": "component", "note": "colour from CIE XYZ"}
+{"name": "Colour Lab", "category": "Display > Colour", "kind": "component", "note": "colour from Lab values"}
+{"name": "Split AHSL", "category": "Display > Colour", "kind": "component", "note": "colour to alpha hue saturation lightness"}
+{"name": "Split ARGB", "category": "Display > Colour", "kind": "component", "note": "colour to alpha red green blue"}
+{"name": "Split CMYK", "category": "Display > Colour", "kind": "component", "note": "colour to cmyk"}
+{"name": "Custom Preview", "category": "Display > Preview", "kind": "component", "note": "preview geometry with a chosen material"}
+{"name": "Symbol Display", "category": "Display > Preview", "kind": "component", "note": "draw symbols at points"}
+{"name": "Symbol (Simple)", "category": "Display > Preview", "kind": "component", "note": "draw simple symbols"}
+{"name": "Symbol (Advanced)", "category": "Display > Preview", "kind": "component", "note": "draw symbols with full style control"}
+{"name": "Dot Display", "category": "Display > Preview", "kind": "component", "note": "draw text dots at points"}
+{"name": "Cloud Display", "category": "Display > Preview", "kind": "component", "note": "draw point clouds with colours"}
+{"name": "Create Material", "category": "Display > Preview", "kind": "component", "note": "make a display material"}
+{"name": "Clipping Plane", "category": "Display > Preview", "kind": "component", "note": "add a clipping plane to a viewport"}
+{"name": "Linear Dimension", "category": "Display > Dimensions", "kind": "component", "note": "draw a distance dimension"}
+{"name": "Angular Dimension", "category": "Display > Dimensions", "kind": "component", "note": "draw an angle dimension"}
+{"name": "Radial Dimension", "category": "Display > Dimensions", "kind": "component", "note": "draw a radius or diameter dimension"}
+{"name": "Leader", "category": "Display > Dimensions", "kind": "component", "note": "draw a leader with text"}
+{"name": "Text Tag", "category": "Display > Dimensions", "kind": "component", "note": "draw text at a point"}
+{"name": "Text Tag 3D", "category": "Display > Dimensions", "kind": "component", "note": "draw extruded or oriented text"}
+{"name": "Bar Graph", "category": "Display > Graphs", "kind": "component", "note": "draw a bar chart of numbers"}
+{"name": "Line Graph", "category": "Display > Graphs", "kind": "component", "note": "draw a line chart of numbers"}
+{"name": "Pie Chart", "category": "Display > Graphs", "kind": "component", "note": "draw a pie chart of numbers"}
+{"name": "New Document", "category": "Menu > File", "kind": "command", "note": "open a blank definition"}
+{"name": "Open Document", "category": "Menu > File", "kind": "command", "note": "open a saved definition"}
+{"name": "Open Recent Documents", "category": "Menu > File", "kind": "command", "note": "reopen from the recent files list"}
+{"name": "Save Document", "category": "Menu > File", "kind": "command", "note": "save the current definition"}
+{"name": "Save Document As", "category": "Menu > File", "kind": "command", "note": "save under a new name or format"}
+{"name": "Export Hi-res Image", "category": "Menu > File", "kind": "command", "note": "render the canvas to a large raster image"}
+{"name": "Special Folders", "category": "Menu > File", "kind": "command", "note": "shortcuts to settings, components and user object folders"}
+{"name": "Components Folder", "category": "Menu > File", "kind": "command", "note": "open the folder holding plug-in assemblies"}
+{"name": "User Object Folder", "category": "Menu > File", "kind": "command", "note": "open the folder holding user objects"}
+{"name": "Settings Folder", "category": "Menu > File", "kind": "command", "note": "open the folder holding settings files"}
+{"name": "Autosave Folder", "category": "Menu > File", "kind": "command", "note": "uncertain; open the folder holding automatic backups"}
+{"name": "Recover Recent File", "category": "Menu > File", "kind": "command", "note": "open a recovered autosave copy"}
+{"name": "Preferences", "category": "Menu > File", "kind": "command", "note": "open the settings fly-out"}
+{"name": "Undo", "category": "Menu > Edit", "kind": "command", "note": "step back one edit"}
+{"name": "Redo", "category": "Menu > Edit", "kind": "command", "note": "step forward one edit"}
+{"name": "Cut", "category": "Menu > Edit", "kind": "command", "note": "remove selection to clipboard"}
+{"name": "Copy", "category": "Menu > Edit", "kind": "command", "note": "copy selection to clipboard"}
+{"name": "Paste", "category": "Menu > Edit", "kind": "command", "note": "paste from clipboard at the cursor"}
+{"name": "Delete", "category": "Menu > Edit", "kind": "command", "note": "delete selected objects"}
+{"name": "Select All", "category": "Menu > Edit", "kind": "command", "note": "select every object on the canvas"}
+{"name": "Zoom Extents", "category": "Menu > View", "kind": "command", "note": "fit all objects in the window"}
+{"name": "Zoom Selected", "category": "Menu > View", "kind": "command", "note": "fit the selection in the window"}
+{"name": "Zoom Region", "category": "Menu > View", "kind": "command", "note": "zoom to a dragged rectangle"}
+{"name": "Named Views", "category": "Menu > View", "kind": "command", "note": "save and recall canvas views"}
+{"name": "Canvas Toolbar", "category": "Menu > View", "kind": "command", "note": "toggle the floating canvas toolbar"}
+{"name": "Draw Icons", "category": "Menu > Display", "kind": "setting", "note": "show icons instead of names on components"}
+{"name": "Draw Full Names", "category": "Menu > Display", "kind": "setting", "note": "show full names on components"}
+{"name": "Draw Fancy Wires", "category": "Menu > Display", "kind": "setting", "note": "draw wires with shaded styling"}
+{"name": "Wire Display Default", "category": "Menu > Display", "kind": "setting", "note": "standard wire display"}
+{"name": "Wire Display Faint", "category": "Menu > Display", "kind": "setting", "note": "dimmed wire display"}
+{"name": "Wire Display Hidden", "category": "Menu > Display", "kind": "setting", "note": "hide wires"}
+{"name": "Preview Off", "category": "Menu > Display", "kind": "setting", "note": "disable geometry preview in Rhino"}
+{"name": "Wireframe Preview", "category": "Menu > Display", "kind": "setting", "note": "preview geometry as wireframe"}
+{"name": "Shaded Preview", "category": "Menu > Display", "kind": "setting", "note": "preview geometry as shaded"}
+{"name": "Preview Selected", "category": "Menu > Display", "kind": "setting", "note": "limit preview to selected objects"}
+{"name": "Canvas Widgets", "category": "Menu > Display", "kind": "setting", "note": "toggle on-canvas widgets"}
+{"name": "Recompute", "category": "Menu > Solution", "kind": "command", "note": "force the whole solution to expire and recompute"}
+{"name": "Disable Solver", "category": "Menu > Solution", "kind": "command", "note": "pause automatic solving"}
+{"name": "Enable Solver", "category": "Menu > Solution", "kind": "command", "note": "resume automatic solving"}
+{"name": "Memory Recycling", "category": "Menu > Solution", "kind": "command", "note": "uncertain; reuse memory between solutions"}
+{"name": "Multi-threaded Solver", "category": "Menu > Solution", "kind": "command", "note": "solve independent branches in parallel"}
+{"name": "Profiler Widget", "category": "Menu > Solution", "kind": "command", "note": "show per-component solution timing"}
+{"name": "Cancel Solution", "category": "Menu > Solution", "kind": "command", "note": "abort a running solution"}
+{"name": "Grasshopper Help", "category": "Menu > Help", "kind": "command", "note": "uncertain; open the documentation"}
+{"name": "About Grasshopper", "category": "Menu > Help", "kind": "command", "note": "show version information"}
+{"name": "Autosave Interval", "category": "Preferences", "kind": "setting", "note": "time between automatic backups"}
+{"name": "Autosave Count", "category": "Preferences", "kind": "setting", "note": "number of backup files kept"}
+{"name": "Autosave Enable", "category": "Preferences", "kind": "setting", "note": "switch automatic saving on or off"}
+{"name": "Preview Colour Selected", "category": "Preferences", "kind": "setting", "note": "uncertain; colour of selected geometry preview"}
+{"name": "Preview Colour Unselected", "category": "Preferences", "kind": "setting", "note": "uncertain; colour of unselected geometry preview"}
+{"name": "Preview Mesh Quality", "category": "Preferences", "kind": "setting", "note": "meshing level used for previews"}
+{"name": "Wire Colour Settings", "category": "Preferences", "kind": "setting", "note": "uncertain; colours for wire states"}
+{"name": "Default Slider Range", "category": "Preferences", "kind": "setting", "note": "uncertain; default limits for new number sliders"}
+{"name": "Solver Thread Count", "category": "Preferences", "kind": "setting", "note": "uncertain; threads used by the solver"}
+{"name": "Developer Settings", "category": "Preferences", "kind": "setting", "note": "options for plug-in developers"}
+{"name": "Component Search", "category": "Canvas > Interaction", "kind": "feature", "note": "double-click popup to find and add components"}
+{"name": "Radial Menu", "category": "Canvas > Interaction", "kind": "feature", "note": "pie-style quick menu on the canvas"}
+{"name": "Rubber Band Selection", "category": "Canvas > Interaction", "kind": "feature", "note": "drag to select objects in a window"}
+{"name": "Crossing Selection", "category": "Canvas > Interaction", "kind": "feature", "note": "right-to-left drag selects touched objects"}
+{"name": "Wire Add", "category": "Canvas > Interaction", "kind": "feature", "note": "shift-drag to attach extra wires"}
+{"name": "Wire Remove", "category": "Canvas > Interaction", "kind": "feature", "note": "control-drag to detach a wire"}
+{"name": "Duplicate On Drag", "category": "Canvas > Interaction", "kind": "feature", "note": "uncertain; alt-drag copy of selected objects"}
+{"name": "Pan Canvas", "category": "Canvas > Interaction", "kind": "feature", "note": "move the view with mouse or space bar"}
+{"name": "Zoom Canvas", "category": "Canvas > Interaction", "kind": "feature", "note": "scroll or pinch to zoom"}
+{"name": "Group (Ctrl G)", "category": "Canvas > Interaction", "kind": "feature", "note": "group selected objects"}
+{"name": "Ungroup", "category": "Canvas > Interaction", "kind": "feature", "note": "dissolve a group"}
+{"name": "Group Colour", "category": "Canvas > Interaction", "kind": "feature", "note": "change the colour of a group"}
+{"name": "Group Name", "category": "Canvas > Interaction", "kind": "feature", "note": "label a group"}
+{"name": "Align Left", "category": "Canvas > Interaction", "kind": "feature", "note": "align selected objects to the left edge"}
+{"name": "Align Right", "category": "Canvas > Interaction", "kind": "feature", "note": "align to the right edge"}
+{"name": "Align Top", "category": "Canvas > Interaction", "kind": "feature", "note": "align to the top edge"}
+{"name": "Align Bottom", "category": "Canvas > Interaction", "kind": "feature", "note": "align to the bottom edge"}
+{"name": "Align Horizontal Centre", "category": "Canvas > Interaction", "kind": "feature", "note": "centre objects on a vertical line"}
+{"name": "Align Vertical Centre", "category": "Canvas > Interaction", "kind": "feature", "note": "centre objects on a horizontal line"}
+{"name": "Distribute Horizontal", "category": "Canvas > Interaction", "kind": "feature", "note": "even horizontal spacing"}
+{"name": "Distribute Vertical", "category": "Canvas > Interaction", "kind": "feature", "note": "even vertical spacing"}
+{"name": "Preview Toggle", "category": "Canvas > Object Menu", "kind": "feature", "note": "switch an object's preview on or off"}
+{"name": "Enabled Toggle", "category": "Canvas > Object Menu", "kind": "feature", "note": "disable an object so it does not compute"}
+{"name": "Bake", "category": "Canvas > Object Menu", "kind": "feature", "note": "copy an object's geometry into Rhino"}
+{"name": "Bake Selected", "category": "Canvas > Object Menu", "kind": "feature", "note": "bake the selection"}
+{"name": "Rename", "category": "Canvas > Object Menu", "kind": "feature", "note": "change an object's display name"}
+{"name": "Flatten", "category": "Canvas > Parameter Menu", "kind": "modifier", "note": "collapse data tree to one branch"}
+{"name": "Graft", "category": "Canvas > Parameter Menu", "kind": "modifier", "note": "give each item its own branch"}
+{"name": "Simplify", "category": "Canvas > Parameter Menu", "kind": "modifier", "note": "remove shared path prefix"}
+{"name": "Reverse", "category": "Canvas > Parameter Menu", "kind": "modifier", "note": "reverse each input list"}
+{"name": "Expression", "category": "Canvas > Parameter Menu", "kind": "modifier", "note": "apply a formula to incoming data"}
+{"name": "Reparameterize", "category": "Canvas > Parameter Menu", "kind": "modifier", "note": "remap a curve or surface domain to 0 to 1"}
+{"name": "Principal Parameter", "category": "Canvas > Parameter Menu", "kind": "modifier", "note": "mark the input that drives output tree shape"}
+{"name": "Unitize", "category": "Canvas > Parameter Menu", "kind": "modifier", "note": "normalise incoming vectors"}
+{"name": "Degrees", "category": "Canvas > Parameter Menu", "kind": "modifier", "note": "treat angle input as degrees"}
+{"name": "Set One Point", "category": "Canvas > Parameter Menu", "kind": "modifier", "note": "pick a single point in Rhino"}
+{"name": "Set Multiple Points", "category": "Canvas > Parameter Menu", "kind": "modifier", "note": "pick many points in Rhino"}
+{"name": "Manage Collection", "category": "Canvas > Parameter Menu", "kind": "modifier", "note": "edit stored data items"}
+{"name": "Clear Values", "category": "Canvas > Parameter Menu", "kind": "modifier", "note": "clear persistent data"}
+{"name": "Internalise Data", "category": "Canvas > Parameter Menu", "kind": "modifier", "note": "store incoming data inside the parameter"}
+{"name": "Extract Parameter", "category": "Canvas > Parameter Menu", "kind": "modifier", "note": "create a parameter wired to an input"}
+{"name": "Disable Preview", "category": "Canvas > Parameter Menu", "kind": "modifier", "note": "hide just this parameter's preview"}
+{"name": "Wire Display", "category": "Canvas > Parameter Menu", "kind": "modifier", "note": "per-parameter wire style"}
+{"name": "Slider Integer Mode", "category": "Canvas > Number Slider", "kind": "feature", "note": "slider returns whole numbers"}
+{"name": "Slider Floating Point Mode", "category": "Canvas > Number Slider", "kind": "feature", "note": "slider returns decimals"}
+{"name": "Slider Even Mode", "category": "Canvas > Number Slider", "kind": "feature", "note": "slider returns only even numbers"}
+{"name": "Slider Odd Mode", "category": "Canvas > Number Slider", "kind": "feature", "note": "slider returns only odd numbers"}
+{"name": "Slider Limits", "category": "Canvas > Number Slider", "kind": "feature", "note": "lower and upper bounds"}
+{"name": "Slider Digits", "category": "Canvas > Number Slider", "kind": "feature", "note": "displayed precision"}
+{"name": "Slider Animate", "category": "Canvas > Number Slider", "kind": "feature", "note": "animate slider across its range"}
+{"name": "Slider Edit Dialog", "category": "Canvas > Number Slider", "kind": "feature", "note": "double-click edit of value, limits and type"}
+{"name": "Panel Multiline Data", "category": "Canvas > Panel", "kind": "feature", "note": "show lists on multiple lines"}
+{"name": "Panel Wrap Items", "category": "Canvas > Panel", "kind": "feature", "note": "wrap long text"}
+{"name": "Panel Draw Indices", "category": "Canvas > Panel", "kind": "feature", "note": "show item indices"}
+{"name": "Panel Draw Paths", "category": "Canvas > Panel", "kind": "feature", "note": "show branch paths"}
+{"name": "Panel Special Codes", "category": "Canvas > Panel", "kind": "feature", "note": "interpret escape codes in text"}
+{"name": "Value List Dropdown Mode", "category": "Canvas > Value List", "kind": "feature", "note": "choose one value from a drop-down"}
+{"name": "Value List Checklist Mode", "category": "Canvas > Value List", "kind": "feature", "note": "tick multiple values"}
+{"name": "Value List Sequence Mode", "category": "Canvas > Value List", "kind": "feature", "note": "step through values"}
+{"name": "Value List Cycle Mode", "category": "Canvas > Value List", "kind": "feature", "note": "loop through values"}
+{"name": "Value List Edit Items", "category": "Canvas > Value List", "kind": "feature", "note": "edit names and values"}
+{"name": "Create Cluster", "category": "Special > Cluster", "kind": "feature", "note": "pack selected objects into one cluster"}
+{"name": "Explode Cluster", "category": "Special > Cluster", "kind": "feature", "note": "unpack cluster contents back to the canvas"}
+{"name": "Edit Cluster", "category": "Special > Cluster", "kind": "feature", "note": "open the cluster's internal document"}
+{"name": "Cluster Input Hint", "category": "Special > Cluster", "kind": "feature", "note": "set type hint on cluster input"}
+{"name": "Cluster Input Description", "category": "Special > Cluster", "kind": "feature", "note": "describe a cluster input"}
+{"name": "Cluster Input Access", "category": "Special > Cluster", "kind": "feature", "note": "set item list or tree access"}
+{"name": "Cluster Output Setup", "category": "Special > Cluster", "kind": "feature", "note": "name and describe cluster outputs"}
+{"name": "Insert Cluster", "category": "Special > Cluster", "kind": "feature", "note": "add a cluster from a file"}
+{"name": "Save Cluster", "category": "Special > Cluster", "kind": "feature", "note": "write a cluster to a file"}
+{"name": "Cluster Document Properties", "category": "Special > Cluster", "kind": "feature", "note": "name, description, icon of a cluster"}
+{"name": "Cluster Create User Object", "category": "Special > Cluster", "kind": "feature", "note": "publish a cluster as a user object"}
+{"name": "Create User Object", "category": "Special > User Objects", "kind": "feature", "note": "save selection as a reusable component"}
+{"name": "User Object Name", "category": "Special > User Objects", "kind": "feature", "note": "set user object display name"}
+{"name": "User Object Category", "category": "Special > User Objects", "kind": "feature", "note": "set tab for a user object"}
+{"name": "User Object Subcategory", "category": "Special > User Objects", "kind": "feature", "note": "set panel for a user object"}
+{"name": "User Object Icon", "category": "Special > User Objects", "kind": "feature", "note": "set icon for a user object"}
+{"name": "User Object Exposure", "category": "Special > User Objects", "kind": "feature", "note": "set visibility in the toolbar"}
+{"name": "User Object Description", "category": "Special > User Objects", "kind": "feature", "note": "set tooltip text"}
+{"name": "Grasshopper", "category": "Core > Commands in Rhino", "kind": "command", "note": "open the editor from the Rhino command line"}
+{"name": "GrasshopperPlayer", "category": "Core > Commands in Rhino", "kind": "command", "note": "run a definition from a file as a command"}
+{"name": "PackageManager", "category": "Core > Commands in Rhino", "kind": "command", "note": "open the package manager from Rhino"}
+{"name": "ScriptEditor", "category": "Core > Commands in Rhino", "kind": "command", "note": "open the Rhino 8 script editor"}
+{"name": "Hops Local Compute", "category": "Core > Hops", "kind": "feature", "note": "run Hops functions in a local Rhino.Compute process"}
+{"name": "Hops Remote Server", "category": "Core > Hops", "kind": "feature", "note": "call a remote Rhino.Compute server"}
+{"name": "Hops Cache", "category": "Core > Hops", "kind": "feature", "note": "cache results of Hops calls"}
+{"name": "Hops Async", "category": "Core > Hops", "kind": "feature", "note": "run Hops calls without blocking the canvas"}
+{"name": "Hops Input Definition", "category": "Core > Hops", "kind": "feature", "note": "define Hops function inputs"}
+{"name": "Hops Output Definition", "category": "Core > Hops", "kind": "feature", "note": "define Hops function outputs"}
+{"name": "Script Add Input", "category": "Core > Scripting", "kind": "feature", "note": "add an input parameter to a script component"}
+{"name": "Script Add Output", "category": "Core > Scripting", "kind": "feature", "note": "add an output parameter to a script component"}
+{"name": "Script Type Hint", "category": "Core > Scripting", "kind": "feature", "note": "choose data type of script parameter"}
+{"name": "Script Access Mode", "category": "Core > Scripting", "kind": "feature", "note": "choose item list or tree access for script parameters"}
+{"name": "Script NuGet Reference", "category": "Core > Scripting", "kind": "feature", "note": "add packages by reference line"}
+{"name": "Script Output Stream", "category": "Core > Scripting", "kind": "feature", "note": "view printed output and errors"}
+{"name": "Galapagos", "category": "Core > Galapagos", "kind": "component", "note": "evolutionary and annealing solver for sliders"}
+{"name": "Gene Pool", "category": "Core > Galapagos", "kind": "component", "note": "collection of numeric genes"}
+{"name": "Evolutionary Solver Options", "category": "Core > Galapagos", "kind": "component", "note": "population, mutation, and inbreeding controls"}
+{"name": "Annealing Solver Options", "category": "Core > Galapagos", "kind": "component", "note": "temperature and cooling settings"}
+{"name": "Galapagos Maximise", "category": "Core > Galapagos", "kind": "component", "note": "choose to maximise fitness"}
+{"name": "Galapagos Minimise", "category": "Core > Galapagos", "kind": "component", "note": "choose to minimise fitness"}
+{"name": "Galapagos Population", "category": "Core > Galapagos", "kind": "component", "note": "number of genomes per generation"}
+{"name": "Galapagos Initial Boost", "category": "Core > Galapagos", "kind": "component", "note": "extra starting population"}
+{"name": "Galapagos Maintain", "category": "Core > Galapagos", "kind": "component", "note": "share of best genomes kept"}
+{"name": "Galapagos Inbreeding", "category": "Core > Galapagos", "kind": "component", "note": "preference for similar parents"}
+{"name": "GH2 Parameter Modifiers", "category": "Core > Grasshopper 2", "kind": "feature", "note": "input transformations such as graft and flatten"}
+{"name": "Solver (Kangaroo2)", "category": "Plugin Kangaroo2 > Solver", "kind": "component", "note": "physics solver that iterates goals to equilibrium"}
+{"name": "Anchor (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal fixing points in place"}
+{"name": "Angle (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal driving the angle between three points"}
+{"name": "Length (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal driving the distance between two points"}
+{"name": "Length (Line) (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "length goal taking line inputs"}
+{"name": "Hinge (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal driving the fold angle between two faces"}
+{"name": "Pressure (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal inflating a closed mesh"}
+{"name": "Collider (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal preventing particles from overlapping"}
+{"name": "On Plane (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal holding points on a plane"}
+{"name": "On Curve (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal holding points on a curve"}
+{"name": "On Mesh (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal holding points on a mesh"}
+{"name": "Show (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal displaying force vectors"}
+{"name": "Smooth (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal relaxing curves or meshes toward smoothness"}
+{"name": "Soap Film (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal for minimal surface area on meshes"}
+{"name": "Spring From Line (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal making springs from lines"}
+{"name": "Unary Force (Kangaroo2)", "category": "Plugin Kangaroo2 > Goals", "kind": "component", "note": "goal applying a constant force to points"}
+{"name": "Line to Beam (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "convert lines to beam elements"}
+{"name": "Mesh to Shell (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "convert meshes to shell elements"}
+{"name": "Assemble Model (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "combine elements, supports and loads into a model"}
+{"name": "Analyze (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "first order linear structural analysis"}
+{"name": "Analyze ThII (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "second order analysis"}
+{"name": "Large Deformation Analysis (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "nonlinear geometric analysis"}
+{"name": "Eigen Modes (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "natural vibration modes of a model"}
+{"name": "Buckling Modes (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "buckling modes of a model"}
+{"name": "Support (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "define fixed or pinned supports"}
+{"name": "Model View (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "display analysed model results"}
+{"name": "Beam View (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "display beam results such as utilisation"}
+{"name": "Shell View (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "display shell results"}
+{"name": "Disassemble Model (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "split a model into its parts"}
+{"name": "Disassemble Element (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "read element data from a model"}
+{"name": "Cross Section Selector (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "choose a cross section from the library"}
+{"name": "Cross Section Range Selector (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "offer a range of sections for optimisation"}
+{"name": "Optimize Cross Section (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "size cross sections to stress limits"}
+{"name": "Material Selection (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "choose a material from the library"}
+{"name": "Material Properties (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "define material values"}
+{"name": "Point Load (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "load applied at a point"}
+{"name": "Gravity Load (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "self weight load"}
+{"name": "Mesh Load (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "load distributed over a mesh"}
+{"name": "Uniform Load (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "load distributed along beams"}
+{"name": "Pre-Stress Load (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "prestress load on elements"}
+{"name": "Temperature Load (Karamba3D)", "category": "Plugin Karamba3D > Model", "kind": "component", "note": "thermal load on elements"}
+{"name": "LB Import EPW", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "load a weather file"}
+{"name": "LB Download Weather", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "fetch a weather file by location"}
+{"name": "LB Sunpath", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "draw a sun path for a location"}
+{"name": "LB Wind Rose", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "plot wind speed and direction"}
+{"name": "LB Monthly Chart", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "chart of monthly data"}
+{"name": "LB Hourly Plot", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "heat map of hourly annual data"}
+{"name": "LB Psychrometric Chart", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "psychrometric chart of air state"}
+{"name": "LB Radiation Rose", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "plot radiation by direction"}
+{"name": "LB Sky Matrix", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "sky radiance matrix for a location"}
+{"name": "LB Cumulative Sky Matrix", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "radiation summed over a period"}
+{"name": "LB Incident Radiation", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "radiation falling on surfaces"}
+{"name": "LB Direct Sun Hours", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "hours of direct sun on surfaces"}
+{"name": "LB Outdoor Solar MRT", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "mean radiant temperature outdoors"}
+{"name": "LB PMV Comfort", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "predicted mean vote comfort calculation"}
+{"name": "LB Analysis Period", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "define a time range for analysis"}
+{"name": "LB Legend Parameters", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "control legend appearance"}
+{"name": "LB Spatial Heatmap", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "colour a mesh by data values"}
+{"name": "LB Construct Data", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "build a data collection"}
+{"name": "LB Deconstruct Data", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "split a data collection"}
+{"name": "LB Average Data", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "average a data collection"}
+{"name": "LB Generate Point Grid", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "grid of test points on geometry"}
+{"name": "LB Calculate HOY", "category": "Plugin Ladybug > Weather and Sun", "kind": "component", "note": "convert date to hour of year"}
+{"name": "HB Room", "category": "Plugin Honeybee > Model", "kind": "component", "note": "create a room from faces"}
+{"name": "HB Face", "category": "Plugin Honeybee > Model", "kind": "component", "note": "create a face with boundary condition"}
+{"name": "HB Aperture", "category": "Plugin Honeybee > Model", "kind": "component", "note": "create a window"}
+{"name": "HB Door", "category": "Plugin Honeybee > Model", "kind": "component", "note": "create a door"}
+{"name": "HB Shade", "category": "Plugin Honeybee > Model", "kind": "component", "note": "create a shading element"}
+{"name": "HB Model", "category": "Plugin Honeybee > Model", "kind": "component", "note": "assemble rooms into a model"}
+{"name": "HB Add Subface", "category": "Plugin Honeybee > Model", "kind": "component", "note": "add apertures or doors to a face"}
+{"name": "HB Apertures by Ratio", "category": "Plugin Honeybee > Model", "kind": "component", "note": "glazing set by area ratio"}
+{"name": "HB Louver Shades", "category": "Plugin Honeybee > Model", "kind": "component", "note": "louvred shading for apertures"}
+{"name": "HB Room From Solid", "category": "Plugin Honeybee > Model", "kind": "component", "note": "convert a closed brep to a room"}
+{"name": "HB Ideal Air System", "category": "Plugin Honeybee > Model", "kind": "component", "note": "ideal air HVAC definition"}
+{"name": "HB Opaque Construction", "category": "Plugin Honeybee > Model", "kind": "component", "note": "wall construction definition"}
+{"name": "HB Window Construction", "category": "Plugin Honeybee > Model", "kind": "component", "note": "glazing construction definition"}
+{"name": "HB Opaque Material", "category": "Plugin Honeybee > Model", "kind": "component", "note": "opaque material definition"}
+{"name": "Wasp Basic Part", "category": "Plugin Wasp > Aggregation", "kind": "component", "note": "define a discrete part with connections"}
+{"name": "Wasp Advanced Part", "category": "Plugin Wasp > Aggregation", "kind": "component", "note": "define a part with attributes and collider"}
+{"name": "Wasp Connection From Direction", "category": "Plugin Wasp > Aggregation", "kind": "component", "note": "connection defined by a direction"}
+{"name": "Wasp Rule Generator", "category": "Plugin Wasp > Aggregation", "kind": "component", "note": "generate rules from connections"}
+{"name": "Wasp Stochastic Aggregation", "category": "Plugin Wasp > Aggregation", "kind": "component", "note": "random growth by rules"}
+{"name": "Wasp Field-Driven Aggregation", "category": "Plugin Wasp > Aggregation", "kind": "component", "note": "growth guided by a scalar field"}
+{"name": "Wasp Deconstruct Part", "category": "Plugin Wasp > Aggregation", "kind": "component", "note": "read part data"}
+{"name": "Wasp Mesh Constraint", "category": "Plugin Wasp > Aggregation", "kind": "component", "note": "restrict growth to a mesh"}
+{"name": "Loop Start (Anemone)", "category": "Plugin Anemone > Loops", "kind": "component", "note": "begin a feedback loop"}
+{"name": "Loop End (Anemone)", "category": "Plugin Anemone > Loops", "kind": "component", "note": "close a feedback loop"}
+{"name": "Quad Panels", "category": "Plugin LunchBox > Panels", "kind": "component", "note": "rectangular panelling of a surface"}
+{"name": "Diamond Panels", "category": "Plugin LunchBox > Panels", "kind": "component", "note": "diamond panelling of a surface"}
+{"name": "Triangle Panels", "category": "Plugin LunchBox > Panels", "kind": "component", "note": "triangular panelling of a surface"}
+{"name": "Hexagon Cells", "category": "Plugin LunchBox > Panels", "kind": "component", "note": "hexagonal cell panelling of a surface"}
+{"name": "Diagrid Structure", "category": "Plugin LunchBox > Panels", "kind": "component", "note": "diagonal grid structure on a surface"}
+{"name": "Zig-Zag Quad Panels", "category": "Plugin LunchBox > Panels", "kind": "component", "note": "alternating quad panelling"}
+{"name": "Random Quad Panels", "category": "Plugin LunchBox > Panels", "kind": "component", "note": "quad panelling with random offsets"}
+{"name": "Staggered Quad Panels", "category": "Plugin LunchBox > Panels", "kind": "component", "note": "brick offset quad panelling"}
+{"name": "Excel Reader", "category": "Plugin LunchBox > Panels", "kind": "component", "note": "read spreadsheet cells"}
+{"name": "Excel Writer", "category": "Plugin LunchBox > Panels", "kind": "component", "note": "write spreadsheet cells"}
+{"name": "Weaverbird's Catmull-Clark Subdivision", "category": "Plugin Weaverbird > Subdivision", "kind": "component", "note": "smooth subdivision of quad meshes"}
+{"name": "Weaverbird's Loop Subdivision", "category": "Plugin Weaverbird > Subdivision", "kind": "component", "note": "smooth subdivision of triangle meshes"}
+{"name": "Weaverbird's Mesh Thicken", "category": "Plugin Weaverbird > Subdivision", "kind": "component", "note": "give a mesh thickness"}
+{"name": "Weaverbird's Picture Frame", "category": "Plugin Weaverbird > Subdivision", "kind": "component", "note": "inset frame on faces"}
+{"name": "Weaverbird's Windowing", "category": "Plugin Weaverbird > Subdivision", "kind": "component", "note": "open windows in faces"}
+{"name": "Weaverbird's Split Quad", "category": "Plugin Weaverbird > Subdivision", "kind": "component", "note": "subdivide quads"}
+{"name": "Weaverbird's Split Triangle", "category": "Plugin Weaverbird > Subdivision", "kind": "component", "note": "subdivide triangles"}
+{"name": "Weaverbird's Midedge Subdivision", "category": "Plugin Weaverbird > Subdivision", "kind": "component", "note": "midpoint edge subdivision"}
+{"name": "Weaverbird's Laplacian Smoothing", "category": "Plugin Weaverbird > Subdivision", "kind": "component", "note": "relax mesh with Laplacian smoothing"}
+{"name": "Hoopsnake", "category": "Plugin Solvers and Others", "kind": "component", "note": "feedback loop that feeds output back to input"}
+{"name": "Octopus", "category": "Plugin Solvers and Others", "kind": "component", "note": "multi-objective evolutionary solver"}
+{"name": "Biomorpher", "category": "Plugin Solvers and Others", "kind": "component", "note": "interactive evolutionary design solver"}
+{"name": "Opossum", "category": "Plugin Solvers and Others", "kind": "component", "note": "model-based optimisation solver"}
+{"name": "Wallacei X", "category": "Plugin Solvers and Others", "kind": "component", "note": "multi-objective solver with analytics"}
+{"name": "Uno Arduino Read (Firefly)", "category": "Plugin Solvers and Others", "kind": "component", "note": "read sensor data from an Arduino"}
+{"name": "Uno Arduino Write (Firefly)", "category": "Plugin Solvers and Others", "kind": "component", "note": "send commands to an Arduino"}
+{"name": "Fologram Sync", "category": "Plugin Solvers and Others", "kind": "component", "note": "stream geometry to mixed reality devices"}
+{"name": "Graph Mapper Bezier", "category": "Canvas > Graph Mapper Types", "kind": "setting", "note": "bezier curve mapping function"}
+{"name": "Graph Mapper Conic", "category": "Canvas > Graph Mapper Types", "kind": "setting", "note": "conic section mapping function"}
+{"name": "Graph Mapper Gaussian", "category": "Canvas > Graph Mapper Types", "kind": "setting", "note": "bell curve mapping function"}
+{"name": "Graph Mapper Linear", "category": "Canvas > Graph Mapper Types", "kind": "setting", "note": "straight line mapping function"}
+{"name": "Graph Mapper Parabola", "category": "Canvas > Graph Mapper Types", "kind": "setting", "note": "parabolic mapping function"}
+{"name": "Graph Mapper Perlin", "category": "Canvas > Graph Mapper Types", "kind": "setting", "note": "noise based mapping function"}
+{"name": "Graph Mapper Power", "category": "Canvas > Graph Mapper Types", "kind": "setting", "note": "power law mapping function"}
+{"name": "Graph Mapper Sinc", "category": "Canvas > Graph Mapper Types", "kind": "setting", "note": "sinc mapping function"}
+{"name": "Graph Mapper Sine", "category": "Canvas > Graph Mapper Types", "kind": "setting", "note": "sine mapping function"}
+{"name": "Graph Mapper Sine Summation", "category": "Canvas > Graph Mapper Types", "kind": "setting", "note": "summed sine waves mapping function"}
+{"name": "Graph Mapper Square Root", "category": "Canvas > Graph Mapper Types", "kind": "setting", "note": "square root mapping function"}
+{"name": "Set One Geometry", "category": "Canvas > Set From Rhino", "kind": "feature", "note": "pick one object of any type from Rhino"}
+{"name": "Set Multiple Geometries", "category": "Canvas > Set From Rhino", "kind": "feature", "note": "pick many objects of any type from Rhino"}

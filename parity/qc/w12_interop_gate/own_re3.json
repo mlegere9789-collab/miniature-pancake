@@ -1,0 +1,20 @@
+[
+ {
+  "id": "gate-mesh-3430",
+  "result": "killed",
+  "by": "Sq12InteropAmfUnitsAndRefusals",
+  "desc": "gate survivor 3430 (logical)",
+  "tests": [
+   "Sq12InteropAmfUnitsAndRefusals"
+  ]
+ },
+ {
+  "id": "gate-mesh-3958",
+  "result": "killed",
+  "by": "Sq12InteropVrmlRefusals",
+  "desc": "gate survivor 3958 (return-default)",
+  "tests": [
+   "Sq12InteropVrmlRefusals"
+  ]
+ }
+]

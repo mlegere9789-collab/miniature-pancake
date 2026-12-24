@@ -1,0 +1,239 @@
+# Architecture tab > Build @bim-arch
+Wall: Architectural | c | places a non-structural wall by sketching or picking a path
+Wall: Structural | c | places a load-bearing wall that carries an analytical model
+Wall by Face | c | creates a wall hosted on a face of a mass or model
+Wall: Sweep | c | adds a profile-based sweep running along wall faces
+Wall: Reveal | c | cuts a profile-based groove running along wall faces
+Door | c | places a door into a host wall
+Window | c | places a window into a host wall
+Place a Component | c | places an instance of a loadable family such as furniture or equipment
+Model In-Place | c | opens the in-place family editor to build a one-off element
+Column: Architectural | c | places a non-load-bearing column from a loadable family
+Column: Structural | c | places a vertical load-bearing column with analytical data
+Roof by Footprint | c | creates a roof from a sketched footprint with slope-defining edges
+Roof by Extrusion | c | creates a roof by extruding a profile along a work plane
+Roof by Face | c | creates a roof laid on a selected mass face
+Roof: Soffit | c | adds an underside soffit below a roof edge
+Roof: Fascia | c | adds a vertical board along roof edges
+Roof: Gutter | c | adds a gutter profile along roof edges
+Ceiling: Automatic Ceiling | c | creates a ceiling filling the room bounded by walls
+Ceiling: Sketch Ceiling | c | creates a ceiling from a sketched boundary
+Floor: Architectural | c | creates a floor from a sketched boundary
+Floor: Structural | c | creates a structural floor with analytical representation
+Floor by Face | c | creates a floor from a selected mass floor
+Floor: Slab Edge | c | adds an edge profile along the perimeter of a floor
+Curtain System by Face | c | creates a curtain system from a mass face
+Curtain Grid | c | divides a curtain wall or system with grid lines
+Mullion | c | places mullions along curtain grid lines
+Model Text | c | creates 3D text that is part of the model
+Model Line | c | draws a 3D line on a work plane in the model
+Model Group | c | groups model elements for reuse
+Create Group | c | combines selected elements into a named group
+Place Group | c | places an instance of a defined group
+# Architecture tab > Circulation @bim-arch
+Railing: Sketch Path | c | sketches the path of a railing
+Railing: Place on Host | c | places a railing along a stair or ramp
+Ramp | c | creates an inclined walkway from a sketched run
+Stair by Component | c | builds a stair from run, landing and support components
+Stair by Sketch | c | builds a stair by sketching boundary and riser lines
+# Architecture tab > Opening @bim-arch
+Opening: By Face | c | cuts an opening perpendicular to a face of a host
+Opening: Shaft | c | cuts a vertical opening through multiple levels
+Opening: Wall | c | cuts a rectangular opening in a wall
+Opening: Vertical | c | cuts a vertical opening through a floor, roof or ceiling
+Opening: Dormer | c | cuts a dormer opening through a roof
+# Architecture tab > Datum @bim-arch
+Level | c | creates a horizontal datum for story elevations
+Grid | c | creates a structural or architectural grid line
+Reference Plane | c | draws a plane used as a work plane and construction aid
+Scope Box | c | defines a volume used to control the extents of datums and views
+Reference Line | c | creates a reference line for parametric constraints in the family editor
+# Architecture tab > Work Plane @bim-arch
+Set Work Plane | c | picks the plane on which new elements are sketched
+Show Work Plane | c | displays the current work plane in the view
+Work Plane Viewer | c | opens a temporary view for editing on the work plane
+# Architecture tab > Room and Area @bim-arch
+Room | c | places a room object within bounded space
+Room Separator | c | draws a line that subdivides rooms
+Tag Room | c | tags a room with name and number
+Tag All Not Tagged | c | tags all elements of chosen categories that lack tags
+Area | c | creates an area based on an area scheme boundary
+Area Boundary | c | draws a boundary line for areas
+Tag Area | c | places a tag on an area
+Area Plan | c | creates a plan view for an area scheme
+Area and Volume Computations | s | sets whether areas and volumes are computed and boundary location
+Room Bounding | m | instance parameter that lets an element bound rooms
+Area Scheme | s | defines a set of area types such as gross building area
+Color Scheme | s | assigns colours to rooms or areas by parameter value
+# Architecture tab > Model @bim-arch
+Edit Group | c | opens a group for editing members
+Add to Group | c | adds elements to an existing group
+Remove from Group | c | removes elements from a group
+Attach Detail Group | c | attaches a detail group to a model group
+Ungroup | c | breaks a group into its member elements
+Link as Group | c | converts a link into a model group in the host
+Save Group | c | saves a group as a separate file
+Load as Group | c | loads a project file into another project as a group
+# Wall editing @bim-arch
+Edit Profile | c | edits the outline of a selected wall or element
+Reset Profile | c | restores the original rectangular profile of an edited wall
+Attach Top/Base | c | attaches a wall top or base to a roof, floor or ceiling
+Detach Top/Base | c | detaches a wall top or base from its attached element
+Wall Joins | c | changes the join type between two walls
+Wall Join: Miter | c | sets a mitred join between walls
+Wall Join: Butt | c | sets a butt join between walls
+Wall Join: Square Off | c | sets a squared-off join between walls
+Allow Join | c | re-enables joins at wall ends
+Disallow Join | c | prevents a wall end from joining adjacent walls
+Wall Function | s | tags a wall type as interior, exterior, foundation, retaining and similar
+Room Bounding Wall | s | indicates if a wall bounds rooms
+Structural Usage | s | defines wall as bearing, shear or non-bearing
+Edit Vertical Structure | c | edits wall layer function, material and thickness
+Wall Layer: Core Boundary | s | marks the boundaries of the core within a compound wall
+Wrapping at Inserts | s | controls wrapping of wall layers at doors and windows
+Wrapping at Ends | s | controls wrapping of layers at wall ends
+Sample Height | s | sets the height used for preview of a compound structure
+Modify Vertical Structure: Sweeps | c | adds sweeps to a wall type definition
+Modify Vertical Structure: Reveals | c | adds reveals to a wall type definition
+Modify Vertical Structure: Split Region | c | splits a layer vertically in the wall type preview
+Modify Vertical Structure: Merge Regions | c | merges regions of a wall layer
+Modify Vertical Structure: Assign Layers | c | assigns layers to a split region
+Base Constraint | s | level a wall base is constrained to
+Top Constraint | s | level or height that constrains the wall top
+Base Offset | s | vertical offset of the wall base from its constraint
+Top Offset | s | vertical offset of the wall top from its constraint
+Unconnected Height | s | wall height when not attached to a level
+Angle from Vertical | s | tilt angle of a slanted wall
+Edit Elevation Profile | c | edits the wall outline in an elevation view
+Stacked Wall | c | wall composed of multiple stacked wall types
+Wall Opening | c | cuts a rectangular opening in a wall
+# Floors, roofs, ceilings @bim-arch
+Modify Sub Elements | c | edits vertices and edges of a floor or roof to shape it
+Add Point | c | adds a point on a floor or roof for shape editing
+Add Split Line | c | adds a split line on a floor or roof for shape editing
+Pick Supports | c | picks structural supports to create slope for a floor
+Reset Shape | c | restores a floor or roof to its flat unshaped geometry
+Slope Arrow | c | sketches an arrow that defines a sloped floor or roof
+Defines Slope | s | edge property that makes a roof edge define a slope
+Defines Roof Slope | s | boundary line property that defines roof slope
+Overhang | s | sets overhang distance of a roof beyond its supporting wall
+Extend to Wall Core | s | uncertain: roof footprint option controlling extension to wall core
+Rafter Cut | s | sets how roof rafters are cut at the end
+Floor Span Direction | s | sets the direction a deck spans in a floor
+Slope | s | sets slope of a floor or roof boundary line
+Height Offset From Level | s | vertical offset of an element from its level
+Split Face | c | divides a face of an element so a separate material can be applied
+Paint | c | applies a material to a face without splitting it
+Remove Paint | c | removes a painted material from a face
+Cut Profile | c | edits the cut profile of an element in a view
+Compound Ceiling | s | ceiling type consisting of layers and pattern
+Ceiling Plan | c | creates a reflected ceiling plan view
+# Doors and windows @bim-arch
+Door Tag | c | annotates a door with its mark
+Window Tag | c | annotates a window with its mark
+Flip Hand | c | flips the handing of a door or window
+Flip Facing | c | flips the facing direction of a door or window
+Flip Controls | m | blue arrows that change facing and hand of an element
+Spacing Controls | m | arrows that change the spacing of repeating elements
+Sill Height | s | height of a window sill above level
+Head Height | s | height of the top of a door or window
+Reveal Constraints | c | shows locked dimensions and alignments in the view
+# Stairs and railings detail @bim-arch
+Stair Path | c | adds an annotation arrow indicating stair travel direction
+Stair Tread Number | c | annotates tread numbers along a stair run
+Stair Riser Number | c | annotates riser numbers along a stair run
+Stair Tread/Riser Number | c | annotates tread or riser numbers along a stair run
+Run Type | s | defines tread, riser and finish for a stair run
+Landing Type | s | defines thickness and finish for stair landings
+Maximum Riser Height | s | stair type limit on the riser height
+Minimum Tread Depth | s | stair type limit on tread depth
+Minimum Run Width | s | stair type limit on width of stair runs
+Calculation Rules | s | rules used by stairs for tread and riser calculation
+Nosing Length | s | length by which a tread projects past the riser
+Straight Run | c | draws a straight stair run
+Full-Step Spiral | c | draws a spiral stair run with full steps
+Center-Ends Spiral | c | draws a spiral stair run from center and end
+Create Sketch | c | draws a custom stair run by sketching
+Boundary | c | sketch tool for boundary lines of stairs
+Riser | c | sketch tool for riser lines of stairs
+Multistory Top Level | s | defines the top level for a stair that repeats across storeys
+Railing Type | s | defines top rail, rails, balusters and posts in a railing
+Top Rail | s | defines the profile and height of the top rail
+Handrail | s | defines handrail profile, offset and extension
+Baluster Placement | c | edits baluster pattern in a railing type
+Baluster Family | s | selects a baluster for the pattern
+Posts | s | defines start, corner and end posts in a railing
+Rail Structure | s | non-continuous rails in a railing type
+Edit Path | c | edits a railing path
+Railing: Pick New Host | c | assigns a different host to a railing
+# Curtain walls @bim-arch
+Curtain Panel | c | panel family inserted into a curtain grid cell
+Add/Remove Segments | c | adds or removes mullion segments along a grid line
+Mullion Type | s | mullion family and profile definition
+Corner Mullion | s | mullion type used at corners of curtain wall
+Rectangular Mullion | s | rectangular mullion profile family
+Circular Mullion | s | circular mullion profile family
+L Corner Mullion | s | L shaped corner mullion type
+V Corner Mullion | s | V shaped corner mullion type
+Quad Corner Mullion | s | quad shaped corner mullion type
+Trapezoid Corner Mullion | s | trapezoid shaped corner mullion type
+Stair: Run (Stair by Component) | c | component that creates a straight, spiral or winder stair run
+Stair: Landing (Stair by Component) | c | component that creates a landing between runs by picking or sketching
+Stair: Support (Stair by Component) | c | component that creates side or centre stair supports
+Assembled Stair | s | stair system family made from runs, landings and supports
+Cast-in-Place Stair | s | stair system family for concrete stairs cast on site
+Precast Stair | s | stair system family for precast concrete stairs
+Monolithic Stair | s | stair system family for stairs with the stair as one solid
+Stringer (Closed) | s | stair support type enclosing the treads at the sides
+Stringer (Open) | s | stair support type with a sawtooth profile
+Carriage | s | stair support type running centrally beneath the treads
+L-Shape Winder Run | c | stair run with winder treads forming an L turn
+U-Shape Winder Run | c | stair run with winder treads forming a U turn
+Nosing Profile | s | profile of the tread nosing in a stair run type
+Nosing Length | s | length by which a tread projects past the riser
+Max Incline Length | s | ramp type limit for length of each incline
+Ramp Shape: Thick | s | ramp type shape setting that gives thickness
+Ramp Shape: Solid | s | ramp type shape setting that makes a solid ramp
+Ramp Boundary (sketch) | c | sketch tool for the ramp edges
+Ramp Riser (sketch) | c | sketch tool for ramp riser lines
+Ramp Run (sketch) | c | sketch tool for ramp run centre line
+Edit Baluster Placement | c | opens the dialog that sets baluster pattern and posts
+Rail Connections | s | railing type option for how rail segments join
+Terminations | s | uncertain: handrail end termination family selection
+Extend to Wall Core | s | uncertain: roof footprint option controlling extension to wall core
+Span Direction | s | sketch option that sets structural direction of a floor deck
+Basic Ceiling | s | simple ceiling system family with a single material
+Compound Ceiling | s | ceiling system family with layered construction and pattern
+Layer Function: Structure [1] | s | wall layer function for the load-bearing layer
+Layer Function: Substrate [2] | s | wall layer function for a substrate
+Layer Function: Thermal/Air Layer [3] | s | wall layer function for insulation or air gap
+Layer Function: Membrane Layer | s | wall layer function for a zero-thickness membrane
+Layer Function: Finish 1 [4] | s | wall layer function for exterior finish
+Layer Function: Finish 2 [5] | s | wall layer function for interior finish
+Cross-Section | s | wall instance option that sets vertical or slanted section
+Join/Unjoin Roof | c | joins or separates a roof from adjoining walls or roofs
+Place Grid Line: All Segments | c | places a curtain grid line across all segments
+Place Grid Line: One Segment | c | places a curtain grid line across one segment
+Place Grid Line: All Except Picked | c | places a curtain grid line across all segments except picked ones
+Fixed Distance | s | curtain grid layout using fixed spacing
+Fixed Number | s | curtain grid layout using a set number of divisions
+Maximum Spacing | s | curtain grid layout using a maximum spacing
+Minimum Spacing | s | curtain grid layout using a minimum spacing
+Join Condition (Mullion) | s | curtain grid property defining which mullions run continuous
+Automatically Embed | s | curtain wall type option to embed in the host wall
+Adjust for Mullion Size | s | curtain wall option to account for mullion width in layout
+Curtain Wall Panel: System Panel | s | system family panel type for curtain wall cells
+Sketch Ceiling Boundary | c | sketch mode tool that draws the boundary of a ceiling
+Pick Walls | c | sketch tool that creates lines from picked walls
+Pick Lines | c | sketch tool that creates lines from existing lines or edges
+Pick Faces | c | sketch tool that creates lines from picked faces
+Pick Supports (Floor) | c | sketch tool that picks supporting beams or walls for slope
+Finish Edit Mode | c | accepts the sketch or edit and exits
+Cancel Edit Mode | c | discards the sketch or edit and exits
+Spacing Controls | m | draggable arrows that alter spacing of repeated components
+Is Reference | s | reference plane property that makes it a strong, weak or non-reference
+Pick a Plane | c | selects an existing plane as the active work plane
+Pick a Line and Use Work Plane | c | selects a line then uses its work plane
+
+Clean Join | s | wall join display option that cleans the join of layers
+Don't Clean Join | s | wall join display option that leaves layers un-cleaned

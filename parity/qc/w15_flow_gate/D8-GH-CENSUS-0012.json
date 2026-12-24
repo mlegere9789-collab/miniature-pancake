@@ -1,0 +1,425 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq26FlowStreamFilterPassesOneStream"
+ ],
+ "control": "extra::Sq6NodesMeshAreaSumsFaces",
+ "lines": [
+  "FlowNodesSq26Flow.cpp:28-29,103-107,298-315"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp"
+ ],
+ "commit": "193d74cd16eb27ea98c27ecb7528ac784068073c",
+ "seed": "1",
+ "executed_line_count": 12,
+ "candidate_mutants": 29,
+ "baseline": {
+  "extra::Sq26FlowStreamFilterPassesOneStream": {
+   "seconds": 0.03,
+   "checks_ok": 21,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq26FlowStreamFilterPassesOneStream"
+   ]
+  }
+ },
+ "mutants_tried": 12,
+ "killed": 11,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 2,
+ "kill_rate": 0.9167,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 307,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      double g = 0;",
+   "mutated": "      double g = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 104,
+   "function": "dino8::flow::(anonymous namespace)::EmitAt(dino8::flow::EvalContext&, int, std::vector<int, std::allocator<int> > const&, dino8::flow::Value const&)",
+   "original": "  if (static_cast<int>(c.outputs.size()) <= port) c.outputs.resize(static_cast<size_t>(port) + 1);",
+   "mutated": "  if (!(static_cast<int>(c.outputs.size()) <= port)) c.outputs.resize(static_cast<size_t>(port) + 1);",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 104,
+   "function": "dino8::flow::(anonymous namespace)::EmitAt(dino8::flow::EvalContext&, int, std::vector<int, std::allocator<int> > const&, dino8::flow::Value const&)",
+   "original": "  if (static_cast<int>(c.outputs.size()) <= port) c.outputs.resize(static_cast<size_t>(port) + 1);",
+   "mutated": "  if (static_cast<int>(c.outputs.size()) <= port) c.outputs.resize(static_cast<size_t>(port) - 1);",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq26FlowStreamFilterPassesOneStream threw an uncaught exception instead of completing (vector::_M_default_append)",
+   "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 105,
+   "function": "dino8::flow::(anonymous namespace)::EmitAt(dino8::flow::EvalContext&, int, std::vector<int, std::allocator<int> > const&, dino8::flow::Value const&)",
+   "original": "  c.outputs[static_cast<size_t>(port)].push_back({path, v});",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Stream Filter gate 0 [solved]: {0}[1,2];{1}[3] (got )",
+   "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 308,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!NumIn(c, 0, g)) { c.Fail(\"Gate must be a number\"); return; }",
+   "mutated": "      if (!NumIn(c, 1, g)) { c.Fail(\"Gate must be a number\"); return; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Stream Filter gate 0 [solved]: {0}[1,2];{1}[3] (got )",
+   "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 308,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!NumIn(c, 0, g)) { c.Fail(\"Gate must be a number\"); return; }",
+   "mutated": "      if (NumIn(c, 0, g)) { c.Fail(\"Gate must be a number\"); return; }",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Stream Filter gate 0 [solved]: {0}[1,2];{1}[3] (got )",
+   "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 309,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!(g >= 0 && g <= 3 && g == std::floor(g))) { c.Fail(\"Gate must be a whole number from 0 to 3\"); return; }",
+   "mutated": "      if (!(g >= 0 && g <= 3 && g != std::floor(g))) { c.Fail(\"Gate must be a whole number from 0 to 3\"); return; }",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: Stream Filter gate 0 [solved]: {0}[1,2];{1}[3] (got )",
+   "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 309,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!(g >= 0 && g <= 3 && g == std::floor(g))) { c.Fail(\"Gate must be a whole number from 0 to 3\"); return; }",
+   "mutated": "      if (!(g >= 1 && g <= 3 && g == std::floor(g))) { c.Fail(\"Gate must be a whole number from 0 to 3\"); return; }",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Stream Filter gate 0 [solved]: {0}[1,2];{1}[3] (got )",
+   "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 310,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const Tree* t = c.TreeIn(1 + static_cast<int>(g));",
+   "mutated": "      const Tree* t = c.TreeIn(2 + static_cast<int>(g));",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: Stream Filter gate 0 [solved]: {0}[1,2];{1}[3] (got {0}[p,q])",
+   "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 310,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      const Tree* t = c.TreeIn(1 + static_cast<int>(g));",
+   "mutated": "      const Tree* t = c.TreeIn(1 - static_cast<int>(g));",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Stream Filter gate 1 [solved]: {0}[p,q] (got {0}[1])",
+   "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 311,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      if (!t) return;",
+   "mutated": "      if (t) return;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: Stream Filter gate 0 [solved]: {0}[1,2];{1}[3] (got )",
+   "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 312,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "original": "      for (const Branch& b : t->branches) for (const Value& v : b.items) EmitAt(c, 0, b.path, v);",
+   "mutated": "      for (const Branch& b : t->branches) for (const Value& v : b.items) EmitAt(c, 1, b.path, v);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: Stream Filter gate 0 [solved]: {0}[1,2];{1}[3] (got )",
+   "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "negation": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 4,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp :: dino8::flow::(anonymous namespace)::EmitAt(dino8::flow::EvalContext&, int, std::vector<int, std::allocator<int> > const&, dino8::flow::Value const&)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesSq26Flow.cpp :: dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 8,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 53.0,
+  "per_mutant_wall": 4.4,
+  "per_mutant_worker_mean": 4.4,
+  "build_mean": 4.3,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 104,
+   "function": "dino8::flow::(anonymous namespace)::EmitAt(dino8::flow::EvalContext&, int, std::vector<int, std::allocator<int> > const&, dino8::flow::Value const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (static_cast<int>(c.outputs.size()) <= port) c.outputs.resize(static_cast<size_t>(port) + 1);",
+   "mutated": "  if (!(static_cast<int>(c.outputs.size()) <= port)) c.outputs.resize(static_cast<size_t>(port) + 1);",
+   "build_seconds": 4.36,
+   "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.02,
+   "seconds": 4.42
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 104,
+   "function": "dino8::flow::(anonymous namespace)::EmitAt(dino8::flow::EvalContext&, int, std::vector<int, std::allocator<int> > const&, dino8::flow::Value const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  if (static_cast<int>(c.outputs.size()) <= port) c.outputs.resize(static_cast<size_t>(port) + 1);",
+   "mutated": "  if (static_cast<int>(c.outputs.size()) <= port) c.outputs.resize(static_cast<size_t>(port) - 1);",
+   "build_seconds": 4.26,
+   "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq26FlowStreamFilterPassesOneStream threw an uncaught exception instead of completing (vector::_M_default_append)",
+   "test_seconds": 0.03,
+   "seconds": 4.36
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 105,
+   "function": "dino8::flow::(anonymous namespace)::EmitAt(dino8::flow::EvalContext&, int, std::vector<int, std::allocator<int> > const&, dino8::flow::Value const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  c.outputs[static_cast<size_t>(port)].push_back({path, v});",
+   "mutated": "  ;",
+   "build_seconds": 5.35,
+   "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Stream Filter gate 0 [solved]: {0}[1,2];{1}[3] (got )",
+   "test_seconds": 0.02,
+   "seconds": 5.41
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 307,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      double g = 0;",
+   "mutated": "      double g = 1;",
+   "build_seconds": 3.32,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 3.45
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 308,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (!NumIn(c, 0, g)) { c.Fail(\"Gate must be a number\"); return; }",
+   "mutated": "      if (!NumIn(c, 1, g)) { c.Fail(\"Gate must be a number\"); return; }",
+   "build_seconds": 5.51,
+   "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Stream Filter gate 0 [solved]: {0}[1,2];{1}[3] (got )",
+   "test_seconds": 0.03,
+   "seconds": 5.61
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 308,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!NumIn(c, 0, g)) { c.Fail(\"Gate must be a number\"); return; }",
+   "mutated": "      if (NumIn(c, 0, g)) { c.Fail(\"Gate must be a number\"); return; }",
+   "build_seconds": 4.81,
+   "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Stream Filter gate 0 [solved]: {0}[1,2];{1}[3] (got )",
+   "test_seconds": 0.03,
+   "seconds": 4.89
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 309,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "      if (!(g >= 0 && g <= 3 && g == std::floor(g))) { c.Fail(\"Gate must be a whole number from 0 to 3\"); return; }",
+   "mutated": "      if (!(g >= 0 && g <= 3 && g != std::floor(g))) { c.Fail(\"Gate must be a whole number from 0 to 3\"); return; }",
+   "build_seconds": 3.56,
+   "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Stream Filter gate 0 [solved]: {0}[1,2];{1}[3] (got )",
+   "test_seconds": 0.03,
+   "seconds": 3.62
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 309,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      if (!(g >= 0 && g <= 3 && g == std::floor(g))) { c.Fail(\"Gate must be a whole number from 0 to 3\"); return; }",
+   "mutated": "      if (!(g >= 1 && g <= 3 && g == std::floor(g))) { c.Fail(\"Gate must be a whole number from 0 to 3\"); return; }",
+   "build_seconds": 4.09,
+   "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Stream Filter gate 0 [solved]: {0}[1,2];{1}[3] (got )",
+   "test_seconds": 0.02,
+   "seconds": 4.15
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 310,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      const Tree* t = c.TreeIn(1 + static_cast<int>(g));",
+   "mutated": "      const Tree* t = c.TreeIn(2 + static_cast<int>(g));",
+   "build_seconds": 3.36,
+   "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Stream Filter gate 0 [solved]: {0}[1,2];{1}[3] (got {0}[p,q])",
+   "test_seconds": 0.02,
+   "seconds": 3.41
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 310,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "      const Tree* t = c.TreeIn(1 + static_cast<int>(g));",
+   "mutated": "      const Tree* t = c.TreeIn(1 - static_cast<int>(g));",
+   "build_seconds": 4.04,
+   "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: Stream Filter gate 1 [solved]: {0}[p,q] (got {0}[1])",
+   "test_seconds": 0.04,
+   "seconds": 4.12
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 311,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!t) return;",
+   "mutated": "      if (t) return;",
+   "build_seconds": 5.05,
+   "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Stream Filter gate 0 [solved]: {0}[1,2];{1}[3] (got )",
+   "test_seconds": 0.08,
+   "seconds": 5.21
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesSq26Flow.cpp",
+   "line": 312,
+   "function": "dino8::flow::RegisterSq26FlowNodes()::{lambda(dino8::flow::EvalContext&)#6}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      for (const Branch& b : t->branches) for (const Value& v : b.items) EmitAt(c, 0, b.path, v);",
+   "mutated": "      for (const Branch& b : t->branches) for (const Value& v : b.items) EmitAt(c, 1, b.path, v);",
+   "build_seconds": 4.26,
+   "killed_by": "extra::Sq26FlowStreamFilterPassesOneStream",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Stream Filter gate 0 [solved]: {0}[1,2];{1}[3] (got )",
+   "test_seconds": 0.03,
+   "seconds": 4.33
+  }
+ ]
+}

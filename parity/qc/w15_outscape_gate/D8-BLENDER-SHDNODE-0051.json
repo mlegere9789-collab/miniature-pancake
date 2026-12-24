@@ -1,0 +1,360 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq17OutscapeNodeMixShaderBlendsTwoShaders"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h"
+ ],
+ "commit": "cf39e44f2fd8d3e6f6dcd3e878ba1fffa4cb55ac",
+ "seed": "1",
+ "executed_line_count": 3,
+ "candidate_mutants": 26,
+ "baseline": {
+  "extra::Sq17OutscapeNodeMixShaderBlendsTwoShaders": {
+   "seconds": 0.0,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq17OutscapeNodeMixShaderBlendsTwoShaders"
+   ]
+  }
+ },
+ "mutants_tried": 10,
+ "killed": 10,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 124,
+   "function": "dino8::kernel::rendermath::MixShader(double, dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "original": "  const double f = std::min(std::max(fac, 0.0), 1.0);",
+   "mutated": "  const double f = std::min(std::max(fac, 0.0), -1.0);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.25: (0.75 a + 0.25 b) = (0.75, 0.625, 0.2)",
+   "killed_by": "extra::Sq17OutscapeNodeMixShaderBlendsTwoShaders"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 124,
+   "function": "dino8::kernel::rendermath::MixShader(double, dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "original": "  const double f = std::min(std::max(fac, 0.0), 1.0);",
+   "mutated": "  const double f = std::min(std::max(fac, 0.0), 0.0);",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.25: (0.75 a + 0.25 b) = (0.75, 0.625, 0.2)",
+   "killed_by": "extra::Sq17OutscapeNodeMixShaderBlendsTwoShaders"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 124,
+   "function": "dino8::kernel::rendermath::MixShader(double, dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "original": "  const double f = std::min(std::max(fac, 0.0), 1.0);",
+   "mutated": "  const double f = std::min(std::max(fac, 0.0), 2.0);",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a factor above 1 acts as 1",
+   "killed_by": "extra::Sq17OutscapeNodeMixShaderBlendsTwoShaders"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 124,
+   "function": "dino8::kernel::rendermath::MixShader(double, dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "original": "  const double f = std::min(std::max(fac, 0.0), 1.0);",
+   "mutated": "  const double f = std::min(std::max(fac, 1.0), 1.0);",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.25: (0.75 a + 0.25 b) = (0.75, 0.625, 0.2)",
+   "killed_by": "extra::Sq17OutscapeNodeMixShaderBlendsTwoShaders"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 125,
+   "function": "dino8::kernel::rendermath::MixShader(double, dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "original": "  return {a.r * (1.0 - f) + b.r * f, a.g * (1.0 - f) + b.g * f, a.b * (1.0 - f) + b.b * f};",
+   "mutated": "  return {a.r * (1.0 + f) + b.r * f, a.g * (1.0 - f) + b.g * f, a.b * (1.0 - f) + b.b * f};",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.25: (0.75 a + 0.25 b) = (0.75, 0.625, 0.2)",
+   "killed_by": "extra::Sq17OutscapeNodeMixShaderBlendsTwoShaders"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 125,
+   "function": "dino8::kernel::rendermath::MixShader(double, dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "original": "  return {a.r * (1.0 - f) + b.r * f, a.g * (1.0 - f) + b.g * f, a.b * (1.0 - f) + b.b * f};",
+   "mutated": "  return {a.r * (1.0 - f) + b.r * f, a.g * (2.0 - f) + b.g * f, a.b * (1.0 - f) + b.b * f};",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.25: (0.75 a + 0.25 b) = (0.75, 0.625, 0.2)",
+   "killed_by": "extra::Sq17OutscapeNodeMixShaderBlendsTwoShaders"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 125,
+   "function": "dino8::kernel::rendermath::MixShader(double, dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "original": "  return {a.r * (1.0 - f) + b.r * f, a.g * (1.0 - f) + b.g * f, a.b * (1.0 - f) + b.b * f};",
+   "mutated": "  return {a.r * (1.0 - f) + b.r * f, a.g * (1.0 - f) + b.g * f, a.b * (-1.0 - f) + b.b * f};",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: mixing a shader with itself changes nothing (values above 1 stay)",
+   "killed_by": "extra::Sq17OutscapeNodeMixShaderBlendsTwoShaders"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 125,
+   "function": "dino8::kernel::rendermath::MixShader(double, dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "original": "  return {a.r * (1.0 - f) + b.r * f, a.g * (1.0 - f) + b.g * f, a.b * (1.0 - f) + b.b * f};",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.25: (0.75 a + 0.25 b) = (0.75, 0.625, 0.2)",
+   "killed_by": "extra::Sq17OutscapeNodeMixShaderBlendsTwoShaders"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 125,
+   "function": "dino8::kernel::rendermath::MixShader(double, dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "original": "  return {a.r * (1.0 - f) + b.r * f, a.g * (1.0 - f) + b.g * f, a.b * (1.0 - f) + b.b * f};",
+   "mutated": "  return {a.r * (1.0 - f) + b.r * f, a.g * (1.0 - f) - b.g * f, a.b * (1.0 - f) + b.b * f};",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.25: (0.75 a + 0.25 b) = (0.75, 0.625, 0.2)",
+   "killed_by": "extra::Sq17OutscapeNodeMixShaderBlendsTwoShaders"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 125,
+   "function": "dino8::kernel::rendermath::MixShader(double, dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "original": "  return {a.r * (1.0 - f) + b.r * f, a.g * (1.0 - f) + b.g * f, a.b * (1.0 - f) + b.b * f};",
+   "mutated": "  return {a.r * (0.0 - f) + b.r * f, a.g * (1.0 - f) + b.g * f, a.b * (1.0 - f) + b.b * f};",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.25: (0.75 a + 0.25 b) = (0.75, 0.625, 0.2)",
+   "killed_by": "extra::Sq17OutscapeNodeMixShaderBlendsTwoShaders"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h :: dino8::kernel::rendermath::MixShader(double, dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)": {
+   "killed": 10,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 18.3,
+  "per_mutant_wall": 1.8,
+  "per_mutant_worker_mean": 1.8,
+  "build_mean": 1.8,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 124,
+   "function": "dino8::kernel::rendermath::MixShader(double, dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "  const double f = std::min(std::max(fac, 0.0), 1.0);",
+   "mutated": "  const double f = std::min(std::max(fac, 0.0), -1.0);",
+   "build_seconds": 1.82,
+   "killed_by": "extra::Sq17OutscapeNodeMixShaderBlendsTwoShaders",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.25: (0.75 a + 0.25 b) = (0.75, 0.625, 0.2)",
+   "test_seconds": 0.01,
+   "seconds": 1.84
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 124,
+   "function": "dino8::kernel::rendermath::MixShader(double, dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "  const double f = std::min(std::max(fac, 0.0), 1.0);",
+   "mutated": "  const double f = std::min(std::max(fac, 0.0), 0.0);",
+   "build_seconds": 1.77,
+   "killed_by": "extra::Sq17OutscapeNodeMixShaderBlendsTwoShaders",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.25: (0.75 a + 0.25 b) = (0.75, 0.625, 0.2)",
+   "test_seconds": 0.01,
+   "seconds": 1.78
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 124,
+   "function": "dino8::kernel::rendermath::MixShader(double, dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "original": "  const double f = std::min(std::max(fac, 0.0), 1.0);",
+   "mutated": "  const double f = std::min(std::max(fac, 0.0), 2.0);",
+   "build_seconds": 1.43,
+   "killed_by": "extra::Sq17OutscapeNodeMixShaderBlendsTwoShaders",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a factor above 1 acts as 1",
+   "test_seconds": 0.01,
+   "seconds": 1.44
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 124,
+   "function": "dino8::kernel::rendermath::MixShader(double, dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  const double f = std::min(std::max(fac, 0.0), 1.0);",
+   "mutated": "  const double f = std::min(std::max(fac, 1.0), 1.0);",
+   "build_seconds": 1.91,
+   "killed_by": "extra::Sq17OutscapeNodeMixShaderBlendsTwoShaders",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.25: (0.75 a + 0.25 b) = (0.75, 0.625, 0.2)",
+   "test_seconds": 0.01,
+   "seconds": 1.93
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 125,
+   "function": "dino8::kernel::rendermath::MixShader(double, dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  return {a.r * (1.0 - f) + b.r * f, a.g * (1.0 - f) + b.g * f, a.b * (1.0 - f) + b.b * f};",
+   "mutated": "  return {a.r * (1.0 + f) + b.r * f, a.g * (1.0 - f) + b.g * f, a.b * (1.0 - f) + b.b * f};",
+   "build_seconds": 1.9,
+   "killed_by": "extra::Sq17OutscapeNodeMixShaderBlendsTwoShaders",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.25: (0.75 a + 0.25 b) = (0.75, 0.625, 0.2)",
+   "test_seconds": 0.01,
+   "seconds": 1.92
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 125,
+   "function": "dino8::kernel::rendermath::MixShader(double, dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "original": "  return {a.r * (1.0 - f) + b.r * f, a.g * (1.0 - f) + b.g * f, a.b * (1.0 - f) + b.b * f};",
+   "mutated": "  return {a.r * (1.0 - f) + b.r * f, a.g * (2.0 - f) + b.g * f, a.b * (1.0 - f) + b.b * f};",
+   "build_seconds": 1.75,
+   "killed_by": "extra::Sq17OutscapeNodeMixShaderBlendsTwoShaders",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.25: (0.75 a + 0.25 b) = (0.75, 0.625, 0.2)",
+   "test_seconds": 0.01,
+   "seconds": 1.77
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 125,
+   "function": "dino8::kernel::rendermath::MixShader(double, dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "  return {a.r * (1.0 - f) + b.r * f, a.g * (1.0 - f) + b.g * f, a.b * (1.0 - f) + b.b * f};",
+   "mutated": "  return {a.r * (1.0 - f) + b.r * f, a.g * (1.0 - f) + b.g * f, a.b * (-1.0 - f) + b.b * f};",
+   "build_seconds": 1.79,
+   "killed_by": "extra::Sq17OutscapeNodeMixShaderBlendsTwoShaders",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: mixing a shader with itself changes nothing (values above 1 stay)",
+   "test_seconds": 0.0,
+   "seconds": 1.81
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 125,
+   "function": "dino8::kernel::rendermath::MixShader(double, dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return {a.r * (1.0 - f) + b.r * f, a.g * (1.0 - f) + b.g * f, a.b * (1.0 - f) + b.b * f};",
+   "mutated": "  return {};",
+   "build_seconds": 1.99,
+   "killed_by": "extra::Sq17OutscapeNodeMixShaderBlendsTwoShaders",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.25: (0.75 a + 0.25 b) = (0.75, 0.625, 0.2)",
+   "test_seconds": 0.01,
+   "seconds": 2.01
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 125,
+   "function": "dino8::kernel::rendermath::MixShader(double, dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  return {a.r * (1.0 - f) + b.r * f, a.g * (1.0 - f) + b.g * f, a.b * (1.0 - f) + b.b * f};",
+   "mutated": "  return {a.r * (1.0 - f) + b.r * f, a.g * (1.0 - f) - b.g * f, a.b * (1.0 - f) + b.b * f};",
+   "build_seconds": 1.67,
+   "killed_by": "extra::Sq17OutscapeNodeMixShaderBlendsTwoShaders",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.25: (0.75 a + 0.25 b) = (0.75, 0.625, 0.2)",
+   "test_seconds": 0.01,
+   "seconds": 1.69
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/render_nodes_sq17.h",
+   "line": 125,
+   "function": "dino8::kernel::rendermath::MixShader(double, dino8::kernel::rendermath::Rgb const&, dino8::kernel::rendermath::Rgb const&)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "  return {a.r * (1.0 - f) + b.r * f, a.g * (1.0 - f) + b.g * f, a.b * (1.0 - f) + b.b * f};",
+   "mutated": "  return {a.r * (0.0 - f) + b.r * f, a.g * (1.0 - f) + b.g * f, a.b * (1.0 - f) + b.b * f};",
+   "build_seconds": 2.06,
+   "killed_by": "extra::Sq17OutscapeNodeMixShaderBlendsTwoShaders",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: factor 0.25: (0.75 a + 0.25 b) = (0.75, 0.625, 0.2)",
+   "test_seconds": 0.01,
+   "seconds": 2.09
+  }
+ ]
+}

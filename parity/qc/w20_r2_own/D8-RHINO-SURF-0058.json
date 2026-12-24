@@ -1,0 +1,167 @@
+[
+ {
+  "id": "D8-RHINO-SURF-0058#1",
+  "row": "D8-RHINO-SURF-0058",
+  "tests": [
+   "extra::Sq6GeoParaboloidHasTheFocusPropertyArchimedesVolumeAndTheSheetArea",
+   "extra::Sq20R2ParaboloidRefusesBadArgumentsAndKeepsTheVolumeForEveryAxis"
+  ],
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 598,
+  "old": "std::sqrt(4.0 * focal_length * depth)",
+  "new": "std::sqrt(2.0 * focal_length * depth)",
+  "why": "rim radius uses 2 f h",
+  "result": "killed",
+  "first": "extra::Sq6GeoParaboloidHasTheFocusPropertyArchimedesVolumeAndTheSheetArea: FAILED: capped volume is (1/2) pi R^2 h (-21.205750)"
+ },
+ {
+  "id": "D8-RHINO-SURF-0058#2",
+  "row": "D8-RHINO-SURF-0058",
+  "tests": [
+   "extra::Sq6GeoParaboloidHasTheFocusPropertyArchimedesVolumeAndTheSheetArea",
+   "extra::Sq20R2ParaboloidRefusesBadArgumentsAndKeepsTheVolumeForEveryAxis"
+  ],
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 599,
+  "old": "focus - focal_length * d",
+  "new": "focus + focal_length * d",
+  "why": "vertex on the wrong side of the focus",
+  "result": "killed",
+  "first": "extra::Sq6GeoParaboloidHasTheFocusPropertyArchimedesVolumeAndTheSheetArea: FAILED: every surface point is as far from the focus as from the directrix (1.500000)"
+ },
+ {
+  "id": "D8-RHINO-SURF-0058#3",
+  "row": "D8-RHINO-SURF-0058",
+  "tests": [
+   "extra::Sq6GeoParaboloidHasTheFocusPropertyArchimedesVolumeAndTheSheetArea",
+   "extra::Sq20R2ParaboloidRefusesBadArgumentsAndKeepsTheVolumeForEveryAxis"
+  ],
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 601,
+  "old": "vertex + R * u + depth * d",
+  "new": "vertex + R * u - depth * d",
+  "why": "rim on the wrong side",
+  "result": "killed",
+  "first": "extra::Sq6GeoParaboloidHasTheFocusPropertyArchimedesVolumeAndTheSheetArea: FAILED: every surface point is as far from the focus as from the directrix (7.052343)"
+ },
+ {
+  "id": "D8-RHINO-SURF-0058#4",
+  "row": "D8-RHINO-SURF-0058",
+  "tests": [
+   "extra::Sq6GeoParaboloidHasTheFocusPropertyArchimedesVolumeAndTheSheetArea",
+   "extra::Sq20R2ParaboloidRefusesBadArgumentsAndKeepsTheVolumeForEveryAxis"
+  ],
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 601,
+  "old": "vertex + 0.5 * R * u",
+  "new": "vertex + 0.4 * R * u",
+  "why": "middle control point moved",
+  "result": "killed",
+  "first": "extra::Sq6GeoParaboloidHasTheFocusPropertyArchimedesVolumeAndTheSheetArea: FAILED: capped volume is (1/2) pi R^2 h (-3.279823)"
+ },
+ {
+  "id": "D8-RHINO-SURF-0058#5",
+  "row": "D8-RHINO-SURF-0058",
+  "tests": [
+   "extra::Sq6GeoParaboloidHasTheFocusPropertyArchimedesVolumeAndTheSheetArea",
+   "extra::Sq20R2ParaboloidRefusesBadArgumentsAndKeepsTheVolumeForEveryAxis"
+  ],
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 602,
+  "old": "2.0 * ON_PI, solid",
+  "new": "ON_PI, solid",
+  "why": "half revolution",
+  "result": "killed",
+  "first": "extra::Sq6GeoParaboloidHasTheFocusPropertyArchimedesVolumeAndTheSheetArea: FAILED: capped volume is (1/2) pi R^2 h (-21.205750)"
+ },
+ {
+  "id": "D8-RHINO-SURF-0058#6",
+  "row": "D8-RHINO-SURF-0058",
+  "tests": [
+   "extra::Sq6GeoParaboloidHasTheFocusPropertyArchimedesVolumeAndTheSheetArea",
+   "extra::Sq20R2ParaboloidRefusesBadArgumentsAndKeepsTheVolumeForEveryAxis"
+  ],
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 602,
+  "old": "2.0 * ON_PI, solid",
+  "new": "2.0 * ON_PI, !solid",
+  "why": "solid flag inverted",
+  "result": "killed",
+  "first": "extra::Sq6GeoParaboloidHasTheFocusPropertyArchimedesVolumeAndTheSheetArea: FAILED: the sheet and the capped solid are valid and the capped one is a closed solid"
+ },
+ {
+  "id": "D8-RHINO-SURF-0058#7",
+  "row": "D8-RHINO-SURF-0058",
+  "tests": [
+   "extra::Sq6GeoParaboloidHasTheFocusPropertyArchimedesVolumeAndTheSheetArea",
+   "extra::Sq20R2ParaboloidRefusesBadArgumentsAndKeepsTheVolumeForEveryAxis"
+  ],
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 594,
+  "old": "d.Unitize();",
+  "new": "",
+  "why": "axis not made unit",
+  "result": "killed",
+  "first": "extra::Sq6GeoParaboloidHasTheFocusPropertyArchimedesVolumeAndTheSheetArea: FAILED: capped volume is (1/2) pi R^2 h (42.411501)"
+ },
+ {
+  "id": "D8-RHINO-SURF-0058#8",
+  "row": "D8-RHINO-SURF-0058",
+  "tests": [
+   "extra::Sq6GeoParaboloidHasTheFocusPropertyArchimedesVolumeAndTheSheetArea",
+   "extra::Sq20R2ParaboloidRefusesBadArgumentsAndKeepsTheVolumeForEveryAxis"
+  ],
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 596,
+  "old": "u -= (u * d) * d;",
+  "new": "",
+  "why": "in-plane direction not made perpendicular",
+  "result": "killed",
+  "first": "extra::Sq6GeoParaboloidHasTheFocusPropertyArchimedesVolumeAndTheSheetArea: FAILED: a tilted axis gives the same volume"
+ },
+ {
+  "id": "D8-RHINO-SURF-0058#9",
+  "row": "D8-RHINO-SURF-0058",
+  "tests": [
+   "extra::Sq6GeoParaboloidHasTheFocusPropertyArchimedesVolumeAndTheSheetArea",
+   "extra::Sq20R2ParaboloidRefusesBadArgumentsAndKeepsTheVolumeForEveryAxis"
+  ],
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 595,
+  "old": "< 0.9",
+  "new": "< 0.0",
+  "why": "always the y direction as in-plane seed",
+  "result": "killed",
+  "first": "extra::Sq20R2ParaboloidRefusesBadArgumentsAndKeepsTheVolumeForEveryAxis: FAILED: extra::Sq20R2ParaboloidRefusesBadArgumentsAndKeepsTheVolumeForEveryAxis threw a"
+ },
+ {
+  "id": "D8-RHINO-SURF-0058#10",
+  "row": "D8-RHINO-SURF-0058",
+  "tests": [
+   "extra::Sq6GeoParaboloidHasTheFocusPropertyArchimedesVolumeAndTheSheetArea",
+   "extra::Sq20R2ParaboloidRefusesBadArgumentsAndKeepsTheVolumeForEveryAxis"
+  ],
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 592,
+  "old": "!(focal_length > 0.0)",
+  "new": "!(focal_length >= 0.0)",
+  "why": "zero focal length accepted",
+  "result": "killed",
+  "first": "extra::Sq20R2ParaboloidRefusesBadArgumentsAndKeepsTheVolumeForEveryAxis: FAILED: a focal length of 0, below 0, NaN or infinite is refused with a message that na"
+ },
+ {
+  "id": "D8-RHINO-SURF-0058#11",
+  "row": "D8-RHINO-SURF-0058",
+  "tests": [
+   "extra::Sq6GeoParaboloidHasTheFocusPropertyArchimedesVolumeAndTheSheetArea",
+   "extra::Sq20R2ParaboloidRefusesBadArgumentsAndKeepsTheVolumeForEveryAxis"
+  ],
+  "file": "dino8-kernel/src/geom_ops.cpp",
+  "line": 592,
+  "old": "!(depth > 0.0)",
+  "new": "!(depth >= 0.0)",
+  "why": "zero depth accepted",
+  "result": "killed",
+  "first": "extra::Sq20R2ParaboloidRefusesBadArgumentsAndKeepsTheVolumeForEveryAxis: FAILED: a depth of 0, below 0, NaN or infinite is refused with a message that names the"
+ }
+]

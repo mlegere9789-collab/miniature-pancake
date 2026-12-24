@@ -1,0 +1,58 @@
+[
+ {
+  "row": "D8-BLENDER-CENSUS-0395",
+  "test": "extra::Sq11FlowFloatToIntegerFourModes",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "floor and ceiling swapped",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0395",
+  "test": "extra::Sq11FlowFloatToIntegerFourModes",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "ties to even",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0395",
+  "test": "extra::Sq11FlowFloatToIntegerFourModes",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "truncate floors",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0395",
+  "test": "extra::Sq11FlowFloatToIntegerFourModes",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "2^53 itself refused",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0395",
+  "test": "extra::Sq11FlowFloatToIntegerFourModes",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "wrong default Mode",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0395",
+  "test": "extra::Sq11FlowFloatToIntegerFourModes",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "Mode 4 accepted",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0395",
+  "test": "extra::Sq11FlowFloatToIntegerFourModes",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "non-finite accepted",
+  "result": "killed"
+ },
+ {
+  "row": "D8-BLENDER-CENSUS-0395",
+  "test": "extra::Sq11FlowFloatToIntegerFourModes",
+  "file": "dino8-app/src/flow/FlowNodesSq11Flow.cpp",
+  "why": "a non-number Float counts as 1",
+  "result": "killed"
+ }
+]

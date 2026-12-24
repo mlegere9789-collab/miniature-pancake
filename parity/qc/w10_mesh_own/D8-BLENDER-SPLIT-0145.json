@@ -1,0 +1,170 @@
+{
+ "row": "D8-BLENDER-SPLIT-0145",
+ "tests": [
+  "extra::Sq10MeshSelectMoreLessInFaceModeFollowsTheFaceStepAndTheBoundary"
+ ],
+ "files": [
+  "dino8-kernel/src/mesh_edit.cpp"
+ ],
+ "kind": "own mutants: clause-driven and mechanical single-line mutants of the code the test executes (tests/extra/sq10_*), run with a private build; see parity/qc/w10_mesh_mutants.jsonl",
+ "mutants": 22,
+ "killed": 21,
+ "equivalent": 1,
+ "unjustified_survivors": 0,
+ "mutants_list": [
+  {
+   "id": "0145_1655_0",
+   "desc": "negate: if (!in[static_cast<size_t>(w)]) out[fi] = 0; -> if (!(!in[static_cast<size_t>(w)])) out[fi] = 0;",
+   "killed": true,
+   "first_failure": "FAILED: the same without the face step: the centre keeps its four edge neighbours and stays",
+   "equivalent": null
+  },
+  {
+   "id": "0145_1635_1",
+   "desc": "\\b0\\b(?!\\.): for (size_t fi = 0; fi < s.f.size(); ++fi) -> for (size_t fi = 1; fi < s.f.size(); ++fi)",
+   "killed": true,
+   "first_failure": "FAILED: More from the corner face: 4 faces with the face step, 3 without",
+   "equivalent": null
+  },
+  {
+   "id": "0145_1651_2",
+   "desc": " && : if (grow && in[fi]) { -> if (grow || in[fi]) {",
+   "killed": true,
+   "first_failure": "FAILED: block without its corner, with the face step: nothing stays (the centre touches the missing corner)",
+   "equivalent": null
+  },
+  {
+   "id": "0145_1660_3",
+   "desc": "negate: if (out[i]) result.push_back(static_cast<int>(i)); -> if (!(out[i])) result.push_back(static_cast<int>(i));",
+   "killed": true,
+   "first_failure": "FAILED: block without its corner, with the face step: nothing stays (the centre touches the missing corner)",
+   "equivalent": null
+  },
+  {
+   "id": "0145_1629_4",
+   "desc": "\\b1\\b(?![.e]): in[static_cast<size_t>(fi)] = 1; -> in[static_cast<size_t>(fi)] = 0;",
+   "killed": true,
+   "first_failure": "FAILED: the same without the face step: the centre keeps its four edge neighbours and stays",
+   "equivalent": null
+  },
+  {
+   "id": "0145_1640_5",
+   "desc": " != : if (a != b) nb[static_cast<size_t>(a)].insert(b); -> if (a == b) nb[static_cast<size_t>(a)].insert(b);",
+   "killed": true,
+   "first_failure": "FAILED: block without its corner, with the face step: nothing stays (the centre touches the missing corner)",
+   "equivalent": null
+  },
+  {
+   "id": "0145_1650_6",
+   "desc": " < : for (size_t fi = 0; fi < s.f.size(); ++fi) { -> for (size_t fi = 0; fi <= s.f.size(); ++fi) {",
+   "killed": true,
+   "first_failure": "timeout",
+   "equivalent": null
+  },
+  {
+   "id": "0145_1635_7",
+   "desc": " < : for (size_t fi = 0; fi < s.f.size(); ++fi) -> for (size_t fi = 0; fi <= s.f.size(); ++fi)",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "loop bound one too large reads one slot past a vector: undefined behaviour"
+  },
+  {
+   "id": "0145_1659_8",
+   "desc": " < : for (size_t i = 0; i < out.size(); ++i) -> for (size_t i = 0; i <= out.size(); ++i)",
+   "killed": true,
+   "first_failure": "FAILED: the full 3 x 3 block leaves its centre either way",
+   "equivalent": null
+  },
+  {
+   "id": "0145_1659_9",
+   "desc": "\\b0\\b(?!\\.): for (size_t i = 0; i < out.size(); ++i) -> for (size_t i = 1; i < out.size(); ++i)",
+   "killed": true,
+   "first_failure": "FAILED: the 3 x 3 block in the corner leaves the 2 x 2 block: faces on the mesh boundary are not removed for lacking a neighbour",
+   "equivalent": null
+  },
+  {
+   "id": "0145_1626_10",
+   "desc": "\\b0\\b(?!\\.): std::vector<char> in(s.f.size(), 0); -> std::vector<char> in(s.f.size(), 1);",
+   "killed": true,
+   "first_failure": "FAILED: block without its corner, with the face step: nothing stays (the centre touches the missing corner)",
+   "equivalent": null
+  },
+  {
+   "id": "0145_1652_11",
+   "desc": "\\b1\\b(?![.e]): for (int w : nb[fi]) out[static_cast<size_t>(w)] = 1; -> for (int w : nb[fi]) out[static_cast<size_t>(w)] = 0;",
+   "killed": true,
+   "first_failure": "FAILED: More from the centre face with the face step: the 3 x 3 block",
+   "equivalent": null
+  },
+  {
+   "id": "0145_1633_12",
+   "desc": "negate: if (face_step) { -> if (!(face_step)) {",
+   "killed": true,
+   "first_failure": "FAILED: block without its corner, with the face step: nothing stays (the centre touches the missing corner)",
+   "equivalent": null
+  },
+  {
+   "id": "0145_1628_13",
+   "desc": "delete: CheckFaceIndex(s, fi, \"face selection\"); -> ;",
+   "killed": true,
+   "first_failure": "FAILED: an index out of range is refused",
+   "equivalent": null
+  },
+  {
+   "id": "b0145_1650_0",
+   "desc": "\\b0\\b(?!\\.): for (size_t fi = 0; fi < s.f.size(); ++fi) { -> for (size_t fi = 1; fi < s.f.size(); ++fi) {",
+   "killed": true,
+   "first_failure": "FAILED: More from the corner face: 4 faces with the face step, 3 without",
+   "equivalent": null
+  },
+  {
+   "id": "b0145_1635_1",
+   "desc": "\\+\\+: for (size_t fi = 0; fi < s.f.size(); ++fi) -> for (size_t fi = 0; fi < s.f.size(); --fi)",
+   "killed": true,
+   "first_failure": "FAILED: block without its corner, with the face step: nothing stays (the centre touches the missing corner)",
+   "equivalent": null
+  },
+  {
+   "id": "b0145_1646_8",
+   "desc": " != : if (a != b) nb[static_cast<size_t>(a)].insert(b); -> if (a == b) nb[static_cast<size_t>(a)].insert(b);",
+   "killed": true,
+   "first_failure": "FAILED: the same without the face step: the centre keeps its four edge neighbours and stays",
+   "equivalent": null
+  },
+  {
+   "id": "b0145_1659_9",
+   "desc": "\\+\\+: for (size_t i = 0; i < out.size(); ++i) -> for (size_t i = 0; i < out.size(); --i)",
+   "killed": true,
+   "first_failure": "FAILED: the same without the face step: the centre keeps its four edge neighbours and stays",
+   "equivalent": null
+  },
+  {
+   "id": "b0145_1640_11",
+   "desc": "negate: if (a != b) nb[static_cast<size_t>(a)].insert(b); -> if (!(a != b)) nb[static_cast<size_t>(a)].insert(b);",
+   "killed": true,
+   "first_failure": "FAILED: block without its corner, with the face step: nothing stays (the centre touches the missing corner)",
+   "equivalent": null
+  },
+  {
+   "id": "b0145_1646_15",
+   "desc": "negate: if (a != b) nb[static_cast<size_t>(a)].insert(b); -> if (!(a != b)) nb[static_cast<size_t>(a)].insert(b);",
+   "killed": true,
+   "first_failure": "FAILED: the same without the face step: the centre keeps its four edge neighbours and stays",
+   "equivalent": null
+  },
+  {
+   "id": "b0145_1655_17",
+   "desc": "\\b0\\b(?!\\.): if (!in[static_cast<size_t>(w)]) out[fi] = 0; -> if (!in[static_cast<size_t>(w)]) out[fi] = 1;",
+   "killed": true,
+   "first_failure": "FAILED: block without its corner, with the face step: nothing stays (the centre touches the missing corner)",
+   "equivalent": null
+  },
+  {
+   "id": "b0145_1651_19",
+   "desc": "negate: if (grow && in[fi]) { -> if (!(grow && in[fi])) {",
+   "killed": true,
+   "first_failure": "FAILED: block without its corner, with the face step: nothing stays (the centre touches the missing corner)",
+   "equivalent": null
+  }
+ ]
+}

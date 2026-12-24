@@ -1,0 +1,349 @@
+{
+ "row": "D8-AUTOCAD-SYSVAR-0021",
+ "tests": [
+  "extra::Sq9DraftingSaveSettings"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h"
+ ],
+ "summary": {
+  "tried": 19,
+  "killed_first_pass": 19,
+  "fixed_by_new_assertions": 0,
+  "equivalent": 0,
+  "unresolved": 0,
+  "first_pass_rate": 1.0,
+  "final_rate": 1.0,
+  "official": [
+   0,
+   0
+  ],
+  "mini": [
+   19,
+   19
+  ],
+  "own": [
+   6,
+   6
+  ]
+ },
+ "survivors_justified_equivalent": [],
+ "survivors_killed_by_new_assertions": [],
+ "survivors_unresolved": [],
+ "official_gate_log": "parity/qc/w9_drafting_gate/official_gate_run1.log",
+ "mini_gate_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 477,
+   "function": "dino8::kernel::cad2d::sv::AutosaveDue(dino8::kernel::cad2d::sv::Store const&, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0021",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  return t != 0 && minutes_since_last_save >= t;",
+   "mutated": "  return t != 0 || minutes_since_last_save >= t;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 483,
+   "function": "dino8::kernel::cad2d::sv::AutosavePath[abi:cxx11](dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0021",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "  if (!dir.empty() && dir.back() != '/' && dir.back() != '\\\\') dir += \"/\";",
+   "mutated": "  if (!dir.empty() && dir.back() != '/' || dir.back() != '\\\\') dir += \"/\";",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 484,
+   "function": "dino8::kernel::cad2d::sv::AutosavePath[abi:cxx11](dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0021",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  return dir + file;",
+   "mutated": "  return dir - file;",
+   "status": "COMPILE_FAILED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 163,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0021",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkInt(\"ISAVEBAK\", 1).Min(0).Max(1),",
+   "mutated": "      MkInt(\"ISAVEBAK\", 1).Min(1).Max(1),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 164,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0021",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkInt(\"ISAVEPERCENT\", 50).Min(0).Max(100),",
+   "mutated": "      MkInt(\"ISAVEPERCENT\", 50).Min(1).Max(100),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 165,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0021",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkInt(\"SAVEFIDELITY\", 1).Min(0).Max(1),",
+   "mutated": "      MkInt(\"SAVEFIDELITY\", 1).Min(1).Max(1),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 162,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0021",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      MkInt(\"SAVETIME\", 10).Min(0).Max(600),",
+   "mutated": "      MkInt(\"SAVETIME\", 10).Min(1).Max(600),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 477,
+   "function": "dino8::kernel::cad2d::sv::AutosaveDue(dino8::kernel::cad2d::sv::Store const&, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0021",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  return t != 0 && minutes_since_last_save >= t;",
+   "mutated": "  return t != 1 && minutes_since_last_save >= t;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 483,
+   "function": "dino8::kernel::cad2d::sv::AutosavePath[abi:cxx11](dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0021",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (!dir.empty() && dir.back() != '/' && dir.back() != '\\\\') dir += \"/\";",
+   "mutated": "  if (!(!dir.empty() && dir.back() != '/' && dir.back() != '\\\\')) dir += \"/\";",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 484,
+   "function": "dino8::kernel::cad2d::sv::AutosavePath[abi:cxx11](dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0021",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return dir + file;",
+   "mutated": "  return {};",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 163,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0021",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      MkInt(\"ISAVEBAK\", 1).Min(0).Max(1),",
+   "mutated": "      MkInt(\"ISAVEBAK\", -1).Min(0).Max(1),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 164,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0021",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 50",
+   "original": "      MkInt(\"ISAVEPERCENT\", 50).Min(0).Max(100),",
+   "mutated": "      MkInt(\"ISAVEPERCENT\", -50).Min(0).Max(100),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 165,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0021",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      MkInt(\"SAVEFIDELITY\", 1).Min(0).Max(1),",
+   "mutated": "      MkInt(\"SAVEFIDELITY\", -1).Min(0).Max(1),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 162,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0021",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 10",
+   "original": "      MkInt(\"SAVETIME\", 10).Min(0).Max(600),",
+   "mutated": "      MkInt(\"SAVETIME\", -10).Min(0).Max(600),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 477,
+   "function": "dino8::kernel::cad2d::sv::AutosaveDue(dino8::kernel::cad2d::sv::Store const&, double)",
+   "row": "D8-AUTOCAD-SYSVAR-0021",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "  return t != 0 && minutes_since_last_save >= t;",
+   "mutated": "  return t == 0 && minutes_since_last_save >= t;",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 483,
+   "function": "dino8::kernel::cad2d::sv::AutosavePath[abi:cxx11](dino8::kernel::cad2d::sv::Store const&)",
+   "row": "D8-AUTOCAD-SYSVAR-0021",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "  if (!dir.empty() && dir.back() != '/' && dir.back() != '\\\\') dir += \"/\";",
+   "mutated": "  if (!dir.empty() && dir.back() == '/' && dir.back() != '\\\\') dir += \"/\";",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 163,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0021",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      MkInt(\"ISAVEBAK\", 1).Min(0).Max(1),",
+   "mutated": "      MkInt(\"ISAVEBAK\", 1).Min(0).Max(2),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 164,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0021",
+   "operator": "literal-int",
+   "desc": "50 -> 49",
+   "original": "      MkInt(\"ISAVEPERCENT\", 50).Min(0).Max(100),",
+   "mutated": "      MkInt(\"ISAVEPERCENT\", 49).Min(0).Max(100),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 165,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0021",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      MkInt(\"SAVEFIDELITY\", 1).Min(0).Max(1),",
+   "mutated": "      MkInt(\"SAVEFIDELITY\", 1).Min(0).Max(-1),",
+   "status": "KILLED"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h",
+   "line": 162,
+   "function": "dino8::kernel::cad2d::sv::Table()",
+   "row": "D8-AUTOCAD-SYSVAR-0021",
+   "operator": "literal-int",
+   "desc": "10 -> 9",
+   "original": "      MkInt(\"SAVETIME\", 10).Min(0).Max(600),",
+   "mutated": "      MkInt(\"SAVETIME\", 9).Min(0).Max(600),",
+   "status": "KILLED"
+  }
+ ],
+ "own_mutants": [
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0021",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingSaveSettings",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "return t != 0 && minutes_since_last_save >= t;",
+   "new": "return minutes_since_last_save >= t;",
+   "desc": "SAVETIME 0 not off",
+   "status": "KILLED",
+   "first": [
+    "FAILED: SAVETIME 0: autosave off, never due"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0021",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingSaveSettings",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkText(\"SAVEFILE\", \"\").Ro(),",
+   "new": "MkText(\"SAVEFILE\", \"\"),",
+   "desc": "SAVEFILE writable",
+   "status": "KILLED",
+   "first": [
+    "FAILED: SAVEFILE is read-only: both setters refuse and the value stays empty"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0021",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingSaveSettings",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "if (!dir.empty() && dir.back() != '/' && dir.back() != '\\\\') dir += \"/\";",
+   "new": "if (!dir.empty() && dir.back() != '/') dir += \"/\";",
+   "desc": "backslash folder gets a second separator",
+   "status": "KILLED",
+   "first": [
+    "FAILED: autosave path: a folder that ends in a backslash gets no separator either"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0021",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingSaveSettings",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkInt(\"SAVEFIDELITY\", 1).Min(0).Max(1),",
+   "new": "MkInt(\"SAVEFIDELITY\", 0).Min(0).Max(1),",
+   "desc": "SAVEFIDELITY default 0",
+   "status": "KILLED",
+   "first": [
+    "FAILED: SAVEFIDELITY: imperial default 1.000000"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0021",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingSaveSettings",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "MkInt(\"ISAVEBAK\", 1).Min(0).Max(1),",
+   "new": "MkInt(\"ISAVEBAK\", 1).Min(0).Max(2),",
+   "desc": "ISAVEBAK accepts 2",
+   "status": "KILLED",
+   "first": [
+    "FAILED: ISAVEBAK: 2.000000 above the range refused, value kept"
+   ]
+  },
+  {
+   "row": "D8-AUTOCAD-SYSVAR-0021",
+   "tests_files": [
+    "sq9_drafting_sysvars_a.cpp"
+   ],
+   "filter": "Sq9DraftingSaveSettings",
+   "file": "include/dino8/kernel/cad2d_sysvars.h",
+   "old": "return dir + file;",
+   "new": "return file + dir;",
+   "desc": "path parts swapped",
+   "status": "KILLED",
+   "first": [
+    "FAILED: autosave path: folder + '/' + file name"
+   ]
+  }
+ ],
+ "note": "mutants generated by the gate operators (mutgate.file_candidates / sample_mutants); the mini harness builds one translation unit at -O0 and runs only the row test; the official gate run covered only the first 130 mutants (draft_extra.h rows) before the per-mutant cost of rebuilding every including unit (about 70 s) made it unusable on the loaded machine"
+}

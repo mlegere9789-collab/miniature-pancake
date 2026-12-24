@@ -1,0 +1,365 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8OutscapeRadialDistortionBarrelPincushion",
+  "extra::Sq18R1DistortionOnNonSquareFramesMeasuresRadiusToTheHalfDiagonal"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_view.h"
+ ],
+ "commit": "23ea8fd4749073b96b0e24ba0467d37048ce32b0",
+ "seed": "2",
+ "executed_line_count": 8,
+ "candidate_mutants": 21,
+ "baseline": {
+  "extra::Sq8OutscapeRadialDistortionBarrelPincushion": {
+   "seconds": 0.01,
+   "checks_ok": 9,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8OutscapeRadialDistortionBarrelPincushion"
+   ]
+  },
+  "extra::Sq18R1DistortionOnNonSquareFramesMeasuresRadiusToTheHalfDiagonal": {
+   "seconds": 0.01,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq18R1DistortionOnNonSquareFramesMeasuresRadiusToTheHalfDiagonal"
+   ]
+  }
+ },
+ "mutants_tried": 10,
+ "killed": 10,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 100,
+   "function": "dino8::kernel::outscape::DistortRadial(double, double, double, double, double, double*, double*)",
+   "original": "  const double halfDiag = std::sqrt(aspect * aspect + 1.0);",
+   "mutated": "  const double halfDiag = std::sqrt(aspect * aspect + 0.0);",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: distortion: barrel k1 = -0.2 moves (0.5, 0) inward to 0.4875",
+   "killed_by": "extra::Sq8OutscapeRadialDistortionBarrelPincushion"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 100,
+   "function": "dino8::kernel::outscape::DistortRadial(double, double, double, double, double, double*, double*)",
+   "original": "  const double halfDiag = std::sqrt(aspect * aspect + 1.0);",
+   "mutated": "  const double halfDiag = std::sqrt(aspect * aspect + -1.0);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: distortion: barrel k1 = -0.2 moves (0.5, 0) inward to 0.4875",
+   "killed_by": "extra::Sq8OutscapeRadialDistortionBarrelPincushion"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 101,
+   "function": "dino8::kernel::outscape::DistortRadial(double, double, double, double, double, double*, double*)",
+   "original": "  const double ux = ndcX * aspect / halfDiag, uy = ndcY / halfDiag;",
+   "mutated": "  const double ux = ndcX / aspect / halfDiag, uy = ndcY / halfDiag;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: distortion: on a 2:1 frame the radius is measured to the half diagonal sqrt(5): r^2 = 0.8, factor 0.84",
+   "killed_by": "extra::Sq8OutscapeRadialDistortionBarrelPincushion"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 101,
+   "function": "dino8::kernel::outscape::DistortRadial(double, double, double, double, double, double*, double*)",
+   "original": "  const double ux = ndcX * aspect / halfDiag, uy = ndcY / halfDiag;",
+   "mutated": "  const double ux = ndcX * aspect * halfDiag, uy = ndcY / halfDiag;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: distortion: barrel k1 = -0.2 moves (0.5, 0) inward to 0.4875",
+   "killed_by": "extra::Sq8OutscapeRadialDistortionBarrelPincushion"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 102,
+   "function": "dino8::kernel::outscape::DistortRadial(double, double, double, double, double, double*, double*)",
+   "original": "  const double r2 = ux * ux + uy * uy;",
+   "mutated": "  const double r2 = ux * ux + uy / uy;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: distortion: barrel k1 = -0.2 moves (0.5, 0) inward to 0.4875",
+   "killed_by": "extra::Sq8OutscapeRadialDistortionBarrelPincushion"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 102,
+   "function": "dino8::kernel::outscape::DistortRadial(double, double, double, double, double, double*, double*)",
+   "original": "  const double r2 = ux * ux + uy * uy;",
+   "mutated": "  const double r2 = ux / ux + uy * uy;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: distortion: barrel k1 = -0.2 moves (0.5, 0) inward to 0.4875",
+   "killed_by": "extra::Sq8OutscapeRadialDistortionBarrelPincushion"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 103,
+   "function": "dino8::kernel::outscape::DistortRadial(double, double, double, double, double, double*, double*)",
+   "original": "  const double f = 1.0 + k1 * r2 + k2 * r2 * r2;",
+   "mutated": "  const double f = 1.0 + k1 * r2 + k2 * r2 / r2;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: distortion: the k2 term alone gives the r^4 factor 1.0078125",
+   "killed_by": "extra::Sq8OutscapeRadialDistortionBarrelPincushion"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 103,
+   "function": "dino8::kernel::outscape::DistortRadial(double, double, double, double, double, double*, double*)",
+   "original": "  const double f = 1.0 + k1 * r2 + k2 * r2 * r2;",
+   "mutated": "  const double f = -1.0 + k1 * r2 + k2 * r2 * r2;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: distortion: barrel k1 = -0.2 moves (0.5, 0) inward to 0.4875",
+   "killed_by": "extra::Sq8OutscapeRadialDistortionBarrelPincushion"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 104,
+   "function": "dino8::kernel::outscape::DistortRadial(double, double, double, double, double, double*, double*)",
+   "original": "  *outX = ndcX * f;",
+   "mutated": "  *outX = ndcX / f;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: distortion: barrel k1 = -0.2 moves (0.5, 0) inward to 0.4875",
+   "killed_by": "extra::Sq8OutscapeRadialDistortionBarrelPincushion"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 105,
+   "function": "dino8::kernel::outscape::DistortRadial(double, double, double, double, double, double*, double*)",
+   "original": "  *outY = ndcY * f;",
+   "mutated": "  *outY = ndcY / f;",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: distortion: the frame corner (radius 1) scales by 1 + k1 + k2",
+   "killed_by": "extra::Sq8OutscapeRadialDistortionBarrelPincushion"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_view.h :: dino8::kernel::outscape::DistortRadial(double, double, double, double, double, double*, double*)": {
+   "killed": 10,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 87.1,
+  "per_mutant_wall": 8.7,
+  "per_mutant_worker_mean": 8.7,
+  "build_mean": 8.7,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 100,
+   "function": "dino8::kernel::outscape::DistortRadial(double, double, double, double, double, double*, double*)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "  const double halfDiag = std::sqrt(aspect * aspect + 1.0);",
+   "mutated": "  const double halfDiag = std::sqrt(aspect * aspect + 0.0);",
+   "build_seconds": 9.14,
+   "killed_by": "extra::Sq8OutscapeRadialDistortionBarrelPincushion",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: distortion: barrel k1 = -0.2 moves (0.5, 0) inward to 0.4875",
+   "test_seconds": 0.01,
+   "seconds": 9.16
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 100,
+   "function": "dino8::kernel::outscape::DistortRadial(double, double, double, double, double, double*, double*)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "  const double halfDiag = std::sqrt(aspect * aspect + 1.0);",
+   "mutated": "  const double halfDiag = std::sqrt(aspect * aspect + -1.0);",
+   "build_seconds": 7.96,
+   "killed_by": "extra::Sq8OutscapeRadialDistortionBarrelPincushion",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: distortion: barrel k1 = -0.2 moves (0.5, 0) inward to 0.4875",
+   "test_seconds": 0.01,
+   "seconds": 7.98
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 101,
+   "function": "dino8::kernel::outscape::DistortRadial(double, double, double, double, double, double*, double*)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double ux = ndcX * aspect / halfDiag, uy = ndcY / halfDiag;",
+   "mutated": "  const double ux = ndcX / aspect / halfDiag, uy = ndcY / halfDiag;",
+   "build_seconds": 8.36,
+   "killed_by": "extra::Sq8OutscapeRadialDistortionBarrelPincushion",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: distortion: on a 2:1 frame the radius is measured to the half diagonal sqrt(5): r^2 = 0.8, factor 0.84",
+   "test_seconds": 0.01,
+   "seconds": 8.38
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 101,
+   "function": "dino8::kernel::outscape::DistortRadial(double, double, double, double, double, double*, double*)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  const double ux = ndcX * aspect / halfDiag, uy = ndcY / halfDiag;",
+   "mutated": "  const double ux = ndcX * aspect * halfDiag, uy = ndcY / halfDiag;",
+   "build_seconds": 8.87,
+   "killed_by": "extra::Sq8OutscapeRadialDistortionBarrelPincushion",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: distortion: barrel k1 = -0.2 moves (0.5, 0) inward to 0.4875",
+   "test_seconds": 0.01,
+   "seconds": 8.89
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 102,
+   "function": "dino8::kernel::outscape::DistortRadial(double, double, double, double, double, double*, double*)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double r2 = ux * ux + uy * uy;",
+   "mutated": "  const double r2 = ux * ux + uy / uy;",
+   "build_seconds": 8.6,
+   "killed_by": "extra::Sq8OutscapeRadialDistortionBarrelPincushion",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: distortion: barrel k1 = -0.2 moves (0.5, 0) inward to 0.4875",
+   "test_seconds": 0.01,
+   "seconds": 8.62
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 102,
+   "function": "dino8::kernel::outscape::DistortRadial(double, double, double, double, double, double*, double*)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double r2 = ux * ux + uy * uy;",
+   "mutated": "  const double r2 = ux / ux + uy * uy;",
+   "build_seconds": 8.39,
+   "killed_by": "extra::Sq8OutscapeRadialDistortionBarrelPincushion",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: distortion: barrel k1 = -0.2 moves (0.5, 0) inward to 0.4875",
+   "test_seconds": 0.01,
+   "seconds": 8.41
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 103,
+   "function": "dino8::kernel::outscape::DistortRadial(double, double, double, double, double, double*, double*)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  const double f = 1.0 + k1 * r2 + k2 * r2 * r2;",
+   "mutated": "  const double f = 1.0 + k1 * r2 + k2 * r2 / r2;",
+   "build_seconds": 8.74,
+   "killed_by": "extra::Sq8OutscapeRadialDistortionBarrelPincushion",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: distortion: the k2 term alone gives the r^4 factor 1.0078125",
+   "test_seconds": 0.01,
+   "seconds": 8.76
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 103,
+   "function": "dino8::kernel::outscape::DistortRadial(double, double, double, double, double, double*, double*)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "  const double f = 1.0 + k1 * r2 + k2 * r2 * r2;",
+   "mutated": "  const double f = -1.0 + k1 * r2 + k2 * r2 * r2;",
+   "build_seconds": 9.55,
+   "killed_by": "extra::Sq8OutscapeRadialDistortionBarrelPincushion",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: distortion: barrel k1 = -0.2 moves (0.5, 0) inward to 0.4875",
+   "test_seconds": 0.01,
+   "seconds": 9.56
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 104,
+   "function": "dino8::kernel::outscape::DistortRadial(double, double, double, double, double, double*, double*)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  *outX = ndcX * f;",
+   "mutated": "  *outX = ndcX / f;",
+   "build_seconds": 8.52,
+   "killed_by": "extra::Sq8OutscapeRadialDistortionBarrelPincushion",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: distortion: barrel k1 = -0.2 moves (0.5, 0) inward to 0.4875",
+   "test_seconds": 0.01,
+   "seconds": 8.54
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_view.h",
+   "line": 105,
+   "function": "dino8::kernel::outscape::DistortRadial(double, double, double, double, double, double*, double*)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  *outY = ndcY * f;",
+   "mutated": "  *outY = ndcY / f;",
+   "build_seconds": 8.78,
+   "killed_by": "extra::Sq8OutscapeRadialDistortionBarrelPincushion",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: distortion: the frame corner (radius 1) scales by 1 + k1 + k2",
+   "test_seconds": 0.01,
+   "seconds": 8.81
+  }
+ ]
+}

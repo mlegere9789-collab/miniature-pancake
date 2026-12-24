@@ -1,0 +1,460 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq23ScriptSplit5305ErrorHandlerExit"
+ ],
+ "control": null,
+ "lines": [
+  "Lisp.cpp:4029-4044,3774-3779"
+ ],
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "ccf4b862ef0757bd327080ec7c23fccdef72ca9a",
+ "seed": "2",
+ "executed_line_count": 19,
+ "candidate_mutants": 21,
+ "baseline": {
+  "extra::Sq23ScriptSplit5305ErrorHandlerExit": {
+   "seconds": 0.07,
+   "checks_ok": 25,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq23ScriptSplit5305ErrorHandlerExit"
+   ]
+  }
+ },
+ "mutants_tried": 13,
+ "killed": 10,
+ "survived": 3,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 0.7692,
+ "survivors": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4031,
+   "function": "dino8::lisp::Interp::HandleTopError(dino8::lisp::LispError const&)",
+   "original": "  if (in_error_handler_ || it == globals_.end() || it->second.t != Value::T::Lambda) throw e;",
+   "mutated": "  if (in_error_handler_ && it == globals_.end() || it->second.t != Value::T::Lambda) throw e;",
+   "operator": "logical",
+   "desc": "|| -> &&"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4034,
+   "function": "dino8::lisp::Interp::HandleTopError(dino8::lisp::LispError const&)",
+   "original": "  steps_ = 0;",
+   "mutated": "  steps_ = 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4041,
+   "function": "dino8::lisp::Interp::HandleTopError(dino8::lisp::LispError const&)",
+   "original": "  return Nil();",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3775,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#213}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"vl-exit-with-value\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"vl-exit-with-value\", a, 1, -1);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: SPLIT-5305 *error*: (error \"x9\") -> an error   [got 1 (type 2)]",
+   "killed_by": "extra::Sq23ScriptSplit5305ErrorHandlerExit"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3775,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#213}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      NeedArgs(\"vl-exit-with-value\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"vl-exit-with-value\", a, 2, 1);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: SPLIT-5305 *error*: (progn (error \"x1\") (setq after5 1)) -> integer 42   [got error: too few arguments to vl-exit-with-value]",
+   "killed_by": "extra::Sq23ScriptSplit5305ErrorHandlerExit"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3776,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#213}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      if (!in.in_error_handler_) Fail(\"vl-exit-with-value can only be called from an *error* function\");",
+   "mutated": "      if (in.in_error_handler_) Fail(\"vl-exit-with-value can only be called from an *error* function\");",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: SPLIT-5305 *error*: (progn (error \"x1\") (setq after5 1)) -> integer 42   [got error: vl-exit-with-value can only be called from an *error* function]",
+   "killed_by": "extra::Sq23ScriptSplit5305ErrorHandlerExit"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3777,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#213}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "      throw LispExit(a[0]);",
+   "mutated": "      throw LispExit(a[1]);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::Sq23ScriptSplit5305ErrorHandlerExit"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4031,
+   "function": "dino8::lisp::Interp::HandleTopError(dino8::lisp::LispError const&)",
+   "original": "  if (in_error_handler_ || it == globals_.end() || it->second.t != Value::T::Lambda) throw e;",
+   "mutated": "  if (in_error_handler_ || it != globals_.end() || it->second.t != Value::T::Lambda) throw e;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: SPLIT-5305 *error*: (progn (error \"boom\") (setq after 1)) -> nil   [got error: boom]",
+   "killed_by": "extra::Sq23ScriptSplit5305ErrorHandlerExit"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4033,
+   "function": "dino8::lisp::Interp::HandleTopError(dino8::lisp::LispError const&)",
+   "original": "  in_error_handler_ = true;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: SPLIT-5305 *error*: (progn (error \"x1\") (setq after5 1)) -> integer 42   [got error: vl-exit-with-value can only be called from an *error* function]",
+   "killed_by": "extra::Sq23ScriptSplit5305ErrorHandlerExit"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4033,
+   "function": "dino8::lisp::Interp::HandleTopError(dino8::lisp::LispError const&)",
+   "original": "  in_error_handler_ = true;",
+   "mutated": "  in_error_handler_ = false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: SPLIT-5305 *error*: (progn (error \"x1\") (setq after5 1)) -> integer 42   [got error: vl-exit-with-value can only be called from an *error* function]",
+   "killed_by": "extra::Sq23ScriptSplit5305ErrorHandlerExit"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4034,
+   "function": "dino8::lisp::Interp::HandleTopError(dino8::lisp::LispError const&)",
+   "original": "  steps_ = 0;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: SPLIT-5305 *error*: (while T) -> integer 77   [got error: evaluation step limit exceeded (possible endless loop)]",
+   "killed_by": "extra::Sq23ScriptSplit5305ErrorHandlerExit"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4037,
+   "function": "dino8::lisp::Interp::HandleTopError(dino8::lisp::LispError const&)",
+   "original": "    Apply(fn, {Str(e.what())});",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: SPLIT-5305 *error*: elog -> (\"boom\")   [got nil (type 0)]",
+   "killed_by": "extra::Sq23ScriptSplit5305ErrorHandlerExit"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4039,
+   "function": "dino8::lisp::Interp::HandleTopError(dino8::lisp::LispError const&)",
+   "original": "    return x.value;",
+   "mutated": "    return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: SPLIT-5305 *error*: (progn (error \"x1\") (setq after5 1)) -> integer 42   [got nil (type 0)]",
+   "killed_by": "extra::Sq23ScriptSplit5305ErrorHandlerExit"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#213}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Interp::HandleTopError(dino8::lisp::LispError const&)": {
+   "killed": 6,
+   "survived": 3,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 471.2,
+  "per_mutant_wall": 36.2,
+  "per_mutant_worker_mean": 36.2,
+  "build_mean": 36.1,
+  "test_mean": 0.1,
+  "baseline_tests": 0.1,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 24,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3775,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#213}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "      NeedArgs(\"vl-exit-with-value\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"vl-exit-with-value\", a, 1, -1);",
+   "build_seconds": 65.47,
+   "killed_by": "extra::Sq23ScriptSplit5305ErrorHandlerExit",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: SPLIT-5305 *error*: (error \"x9\") -> an error   [got 1 (type 2)]",
+   "test_seconds": 0.08,
+   "seconds": 65.58
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3775,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#213}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      NeedArgs(\"vl-exit-with-value\", a, 1, 1);",
+   "mutated": "      NeedArgs(\"vl-exit-with-value\", a, 2, 1);",
+   "build_seconds": 77.21,
+   "killed_by": "extra::Sq23ScriptSplit5305ErrorHandlerExit",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: SPLIT-5305 *error*: (progn (error \"x1\") (setq after5 1)) -> integer 42   [got error: too few arguments to vl-exit-with-value]",
+   "test_seconds": 0.07,
+   "seconds": 77.31
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3776,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#213}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "      if (!in.in_error_handler_) Fail(\"vl-exit-with-value can only be called from an *error* function\");",
+   "mutated": "      if (in.in_error_handler_) Fail(\"vl-exit-with-value can only be called from an *error* function\");",
+   "build_seconds": 2.1,
+   "killed_by": "extra::Sq23ScriptSplit5305ErrorHandlerExit",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: SPLIT-5305 *error*: (progn (error \"x1\") (setq after5 1)) -> integer 42   [got error: vl-exit-with-value can only be called from an *error* function]",
+   "test_seconds": 0.11,
+   "seconds": 2.25
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3777,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#213}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      throw LispExit(a[0]);",
+   "mutated": "      throw LispExit(a[1]);",
+   "build_seconds": 2.23,
+   "killed_by": "extra::Sq23ScriptSplit5305ErrorHandlerExit",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.01,
+   "seconds": 2.28
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4031,
+   "function": "dino8::lisp::Interp::HandleTopError(dino8::lisp::LispError const&)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (in_error_handler_ || it == globals_.end() || it->second.t != Value::T::Lambda) throw e;",
+   "mutated": "  if (in_error_handler_ && it == globals_.end() || it->second.t != Value::T::Lambda) throw e;",
+   "build_seconds": 74.9,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.09,
+   "seconds": 75.03
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4031,
+   "function": "dino8::lisp::Interp::HandleTopError(dino8::lisp::LispError const&)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  if (in_error_handler_ || it == globals_.end() || it->second.t != Value::T::Lambda) throw e;",
+   "mutated": "  if (in_error_handler_ || it != globals_.end() || it->second.t != Value::T::Lambda) throw e;",
+   "build_seconds": 74.08,
+   "killed_by": "extra::Sq23ScriptSplit5305ErrorHandlerExit",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: SPLIT-5305 *error*: (progn (error \"boom\") (setq after 1)) -> nil   [got error: boom]",
+   "test_seconds": 0.18,
+   "seconds": 74.3
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4033,
+   "function": "dino8::lisp::Interp::HandleTopError(dino8::lisp::LispError const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  in_error_handler_ = true;",
+   "mutated": "  ;",
+   "build_seconds": 2.8,
+   "killed_by": "extra::Sq23ScriptSplit5305ErrorHandlerExit",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: SPLIT-5305 *error*: (progn (error \"x1\") (setq after5 1)) -> integer 42   [got error: vl-exit-with-value can only be called from an *error* function]",
+   "test_seconds": 0.18,
+   "seconds": 3.01
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4033,
+   "function": "dino8::lisp::Interp::HandleTopError(dino8::lisp::LispError const&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  in_error_handler_ = true;",
+   "mutated": "  in_error_handler_ = false;",
+   "build_seconds": 75.58,
+   "killed_by": "extra::Sq23ScriptSplit5305ErrorHandlerExit",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: SPLIT-5305 *error*: (progn (error \"x1\") (setq after5 1)) -> integer 42   [got error: vl-exit-with-value can only be called from an *error* function]",
+   "test_seconds": 0.12,
+   "seconds": 75.8
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4034,
+   "function": "dino8::lisp::Interp::HandleTopError(dino8::lisp::LispError const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  steps_ = 0;",
+   "mutated": "  ;",
+   "build_seconds": 3.2,
+   "killed_by": "extra::Sq23ScriptSplit5305ErrorHandlerExit",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: SPLIT-5305 *error*: (while T) -> integer 77   [got error: evaluation step limit exceeded (possible endless loop)]",
+   "test_seconds": 0.14,
+   "seconds": 3.37
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4034,
+   "function": "dino8::lisp::Interp::HandleTopError(dino8::lisp::LispError const&)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  steps_ = 0;",
+   "mutated": "  steps_ = 1;",
+   "build_seconds": 82.71,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.16,
+   "seconds": 82.9
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4037,
+   "function": "dino8::lisp::Interp::HandleTopError(dino8::lisp::LispError const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    Apply(fn, {Str(e.what())});",
+   "mutated": "    ;",
+   "build_seconds": 3.0,
+   "killed_by": "extra::Sq23ScriptSplit5305ErrorHandlerExit",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: SPLIT-5305 *error*: elog -> (\"boom\")   [got nil (type 0)]",
+   "test_seconds": 0.18,
+   "seconds": 3.22
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4039,
+   "function": "dino8::lisp::Interp::HandleTopError(dino8::lisp::LispError const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return x.value;",
+   "mutated": "    return {};",
+   "build_seconds": 2.76,
+   "killed_by": "extra::Sq23ScriptSplit5305ErrorHandlerExit",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: SPLIT-5305 *error*: (progn (error \"x1\") (setq after5 1)) -> integer 42   [got nil (type 0)]",
+   "test_seconds": 0.12,
+   "seconds": 2.91
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 4041,
+   "function": "dino8::lisp::Interp::HandleTopError(dino8::lisp::LispError const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return Nil();",
+   "mutated": "  return {};",
+   "build_seconds": 3.03,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.2,
+   "seconds": 3.27
+  }
+ ]
+}

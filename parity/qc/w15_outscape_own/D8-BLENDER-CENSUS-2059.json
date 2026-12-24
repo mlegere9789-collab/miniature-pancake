@@ -1,0 +1,58 @@
+{
+ "row": "D8-BLENDER-CENSUS-2059",
+ "tests": "Sq26OutscapeParadeCountsChannelLevelsPerColumn",
+ "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+ "own_mutants": 7,
+ "own_killed": 7,
+ "results": [
+  {
+   "desc": "swap red and blue",
+   "old": "const double v[3] = {p.r, p.g, p.b};",
+   "new": "const double v[3] = {p.b, p.g, p.r};",
+   "status": "killed",
+   "by": "FAILED: red of column 0: 0 and 0.2499 are both level 0"
+  },
+  {
+   "desc": "level-major layout",
+   "old": "out.channel[c].at(static_cast<size_t>(x) * levels + k)",
+   "new": "out.channel[c].at(static_cast<size_t>(k) * width + x)",
+   "status": "killed",
+   "by": "FAILED: red of column 0: 0 and 0.2499 are both level 0"
+  },
+  {
+   "desc": "round levels up",
+   "old": "std::floor(v[c] * levels)",
+   "new": "std::ceil(v[c] * levels)",
+   "status": "killed",
+   "by": "FAILED: red of column 0: 0 and 0.2499 are both level 0"
+  },
+  {
+   "desc": "count NaN pixels",
+   "old": "      if (std::isnan(p.r) || std::isnan(p.g) || std::isnan(p.b)) continue;\n      const double v[3]",
+   "new": "      const double v[3]",
+   "status": "killed",
+   "by": "FAILED: extra::Sq26OutscapeParadeCountsChannelLevelsPerColumn threw an uncaught exception instead of completing (vector:"
+  },
+  {
+   "desc": "accept any image size",
+   "old": "|| levels < 1 || image.size() != static_cast<size_t>(width) * static_cast<size_t>(height)) return out;",
+   "new": "|| levels < 1) return out;",
+   "status": "killed",
+   "by": "FAILED: a wrong image size or a non-positive size gives empty grids"
+  },
+  {
+   "desc": "use the row as the column",
+   "old": "const Rgb3& p = image[static_cast<size_t>(y) * width + x];",
+   "new": "const Rgb3& p = image[static_cast<size_t>(x) * height + y];",
+   "status": "killed",
+   "by": "FAILED: red of column 0: 0 and 0.2499 are both level 0"
+  },
+  {
+   "desc": "no lower limit of the level",
+   "old": "std::max(std::floor(v[c] * levels), 0.0)",
+   "new": "std::floor(v[c] * levels)",
+   "status": "killed",
+   "by": "FAILED: red of column 0: 0 and 0.2499 are both level 0"
+  }
+ ]
+}

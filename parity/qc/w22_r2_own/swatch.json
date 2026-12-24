@@ -1,0 +1,92 @@
+[
+ {
+  "file": "dino8-app/src/flow/FlowGraph.cpp",
+  "old": "n.outputs[0].data = Tree::Single(Value::ColourV(n.colour));\n    n.dirty = false;\n    return;",
+  "new": "n.outputs[0].data = Tree::Single(Value::ColourV(n.colour));\n    return;",
+  "why": "solved swatch left dirty",
+  "status": "killed",
+  "first": [
+   "FAILED: the first solve evaluates the one node and leaves it clean"
+  ]
+ },
+ {
+  "file": "dino8-app/src/flow/FlowGraph.cpp",
+  "old": "n.outputs[0].data = Tree::Single(Value::ColourV(n.colour));",
+  "new": "n.outputs[0].data = Tree::Single(Value::ColourV(Colour{n.colour.r, n.colour.g, n.colour.b, 1.f}));",
+  "why": "alpha dropped from the output",
+  "status": "killed",
+  "first": [
+   "FAILED: Colour Swatch [0.123456701636, 0.76543211937, 0.333333343267, 0.25] [solved]: the output is exactly the swatch colour (got [0.123456701636, 0.76543211937, 0.333333343267, 1])"
+  ]
+ },
+ {
+  "file": "dino8-app/src/flow/FlowGraph.cpp",
+  "old": "n.outputs[0].data = Tree::Single(Value::ColourV(n.colour));",
+  "new": "n.outputs[0].data = Tree::Single(Value::ColourV(Colour{n.colour.g, n.colour.r, n.colour.b, n.colour.a}));",
+  "why": "red and green swapped in the output",
+  "status": "killed",
+  "first": [
+   "FAILED: the default swatch is the opaque orange (0.86, 0.42, 0.18, 1)"
+  ]
+ },
+ {
+  "file": "dino8-app/src/flow/FlowGraph.cpp",
+  "old": "<< \",\" << JNum(n->colour.b) << \",\" << JNum(n->colour.a) << \"]\"",
+  "new": "<< \",\" << JNum(n->colour.b) << \",\" << JNum(1.0) << \"]\"",
+  "why": "alpha not saved",
+  "status": "killed",
+  "first": [
+   "FAILED: Colour Swatch [0.123456701636, 0.76543211937, 0.333333343267, 0.25] [after save and reload]: the output is exactly the swatch colour (got [0.123456701636, 0.76543211937, 0.333333343267, 1])"
+  ]
+ },
+ {
+  "file": "dino8-app/src/flow/FlowGraph.cpp",
+  "old": "<< \",\" << JNum(n->colour.g) << \",\" << JNum(n->colour.b)",
+  "new": "<< \",\" << JNum(n->colour.b) << \",\" << JNum(n->colour.g)",
+  "why": "green and blue swapped on save",
+  "status": "killed",
+  "first": [
+   "FAILED: Colour Swatch [0.123456701636, 0.76543211937, 0.333333343267, 0.25] [after save and reload]: the output is exactly the swatch colour (got [0.123456701636, 0.333333343267, 0.76543211937, 0.25])"
+  ]
+ },
+ {
+  "file": "dino8-app/src/flow/FlowGraph.cpp",
+  "old": "jc.Size() >= 4 ? static_cast<float>(jc[3].number) : 1.f}",
+  "new": "jc.Size() >= 4 ? static_cast<float>(jc[3].number) : 0.f}",
+  "why": "a three-channel file loads transparent",
+  "status": "killed",
+  "first": [
+   "FAILED: and gives the opaque colour (0.25, 0.5, 0.75, 1)"
+  ]
+ },
+ {
+  "file": "dino8-app/src/flow/FlowGraph.cpp",
+  "old": "jc.IsArray() && jc.Size() >= 3",
+  "new": "jc.IsArray() && jc.Size() >= 4",
+  "why": "a three-channel file keeps the default colour",
+  "status": "killed",
+  "first": [
+   "FAILED: and gives the opaque colour (0.25, 0.5, 0.75, 1)"
+  ]
+ },
+ {
+  "file": "dino8-app/src/flow/FlowGraph.cpp",
+  "old": "static_cast<float>(jc[1].number), static_cast<float>(jc[2].number)",
+  "new": "static_cast<float>(jc[2].number), static_cast<float>(jc[2].number)",
+  "why": "green read from the blue slot",
+  "status": "killed",
+  "first": [
+   "FAILED: Colour Swatch [0.123456701636, 0.76543211937, 0.333333343267, 0.25] [after save and reload]: the output is exactly the swatch colour (got [0.123456701636, 0.333333343267, 0.333333343267, 0.25])"
+  ]
+ },
+ {
+  "file": "dino8-app/src/flow/FlowGraph.cpp",
+  "old": "jc.Size() >= 4 ? static_cast<float>(jc[3].number)",
+  "new": "jc.Size() >= 4 ? static_cast<float>(jc[2].number)",
+  "why": "alpha read from the blue slot",
+  "status": "killed",
+  "first": [
+   "FAILED: Colour Swatch [0.123456701636, 0.76543211937, 0.333333343267, 0.25] [after save and reload]: the output is exactly the swatch colour (got [0.123456701636, 0.76543211937, 0.333333343267, 0.333333343267])"
+  ]
+ }
+]

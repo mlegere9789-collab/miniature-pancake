@@ -1,0 +1,105 @@
+{
+ "tool": "mutgate 1.1",
+ "row": "D8-AUTOCAD-LISP-0357",
+ "tests": [
+  "extra::Sq23ScriptLisp0357VlStringElt"
+ ],
+ "group_run": "grp_str.json (tests extra::Sq23ScriptLisp0357VlStringElt,extra::Sq23ScriptLisp0359VlStringMismatch,extra::Sq23ScriptLisp0364VlStringTranslate,extra::Sq23ScriptLisp0366VlSymbolName,extra::Sq23ScriptLisp0538StrEqual,extra::Sq23ScriptLisp0320VlDocSet,extra::Sq23ScriptLisp0546KeyState, lines ['Lisp.cpp:3696-3741,3757-3772,1516-1522'])",
+ "control": "extra::Sq16ScriptLisp0305Ver",
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "35495326a074c989ab90190962238acc22c045ee",
+ "seed": "1",
+ "row_line_ranges": [
+  [
+   3696,
+   3702
+  ]
+ ],
+ "mutants_tried": 4,
+ "killed": 4,
+ "survived": 0,
+ "compile_failed": 1,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3697,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#204}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "      NeedArgs(\"vl-string-elt\", a, 2, 2);",
+   "mutated": "      NeedArgs(\"vl-string-elt\", a, 2, 3);",
+   "build_seconds": 89.2,
+   "killed_by": "extra::Sq23ScriptLisp0357VlStringElt",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0357 vl-string-elt: (vl-string-elt \"abc\" 1 2) -> an error   [got 98 (type 2)]",
+   "test_seconds": 0.02,
+   "seconds": 89.25
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3698,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#204}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "      const std::vector<uint32_t> cps = Utf8Decode(NeedStr(\"vl-string-elt\", a[0]));",
+   "mutated": "      const std::vector<uint32_t> cps = Utf8Decode(NeedStr(\"vl-string-elt\", a[1]));",
+   "build_seconds": 88.41,
+   "killed_by": "extra::Sq23ScriptLisp0357VlStringElt",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0357 vl-string-elt: (vl-string-elt \"abc\" 1) -> integer 98   [got error: bad argument type: stringp: 1 in vl-string-elt]",
+   "test_seconds": 0.03,
+   "seconds": 88.54
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3701,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#204}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      return Int(static_cast<long long>(cps[static_cast<size_t>(p)]));",
+   "mutated": "      return {};",
+   "build_seconds": 13.93,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:3701:15: error: returning initializer list",
+   "seconds": 14.03
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3699,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#204}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      const long long p = NeedInt(\"vl-string-elt\", a[1]);",
+   "mutated": "      const long long p = NeedInt(\"vl-string-elt\", a[2]);",
+   "build_seconds": 74.52,
+   "killed_by": "extra::Sq23ScriptLisp0357VlStringElt",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0357 vl-string-elt: (vl-string-elt \"abc\" 1) -> integer 98   [got error: bad argument type: integerp:  in vl-string-elt]",
+   "test_seconds": 0.02,
+   "seconds": 74.61
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3700,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#204}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "      if (p < 0 || static_cast<size_t>(p) >= cps.size()) Fail(\"vl-string-elt: position \" + std::to_string(p) + \" is outside the string\");",
+   "mutated": "      if (p <= 0 || static_cast<size_t>(p) >= cps.size()) Fail(\"vl-string-elt: position \" + std::to_string(p) + \" is outside the string\");",
+   "build_seconds": 80.79,
+   "killed_by": "extra::Sq23ScriptLisp0357VlStringElt",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0357 vl-string-elt: (vl-string-elt \"abc\" 0) -> integer 97   [got error: vl-string-elt: position 0 is outside the string]",
+   "test_seconds": 0.02,
+   "seconds": 80.93
+  }
+ ]
+}

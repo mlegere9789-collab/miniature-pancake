@@ -1,0 +1,83 @@
+{
+ "row": "D8-REVIT-ANALYZE-0008",
+ "tests": [
+  "extra::Sq10BimPoleShadowForSolarStudy"
+ ],
+ "group_tests": [
+  "extra::Sq10BimSunStudySeriesOverDatesAndTimes",
+  "extra::Sq10BimSunPathDiagramForDateAndPlace",
+  "extra::Sq10BimPoleShadowForSolarStudy"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/bim10_solar.h"
+ ],
+ "group": "solar_group",
+ "evidence": "final run",
+ "commit": "1e6724d9d4194707976396f8ecd15edf78351a6c",
+ "seed": "1",
+ "max": 80,
+ "executed_line_count": 87,
+ "mutants_tried": 80,
+ "killed": 75,
+ "survived": 5,
+ "compile_failed": 0,
+ "kill_rate": 0.9375,
+ "first_run": {
+  "tried": 80,
+  "killed": 75,
+  "kill_rate": 0.9375
+ },
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim10_solar.h",
+   "line": 128,
+   "function": "dino8::kernel::bim10::BuildSunPath(double, double, double, int, int, int, double)::{lambda(double, double)#1}::operator()(double, double) const",
+   "original": "    const bool up = elev(b) > 0;",
+   "mutated": "    const bool up = elev(b) >= 0;",
+   "operator": "relational",
+   "reason": "equivalent: > and >= differ only at an elevation of exactly 0, which a bisection step never lands on"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim10_solar.h",
+   "line": 129,
+   "function": "dino8::kernel::bim10::BuildSunPath(double, double, double, int, int, int, double)::{lambda(double, double)#1}::operator()(double, double) const",
+   "original": "    for (int i = 0; i < 40; ++i) {",
+   "mutated": "    for (int i = 0; i < 39; ++i) {",
+   "operator": "literal-int",
+   "reason": "equivalent: 39 against 40 bisection steps moves the crossing by under 1e-12 hour, far below the 0.001 degree the row pins"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim10_solar.h",
+   "line": 129,
+   "function": "dino8::kernel::bim10::BuildSunPath(double, double, double, int, int, int, double)::{lambda(double, double)#1}::operator()(double, double) const",
+   "original": "    for (int i = 0; i < 40; ++i) {",
+   "mutated": "    for (int i = 0; i + 1 < 40; ++i) {",
+   "operator": "loop-bound",
+   "reason": "equivalent: 39 against 40 bisection steps moves the crossing by under 1e-12 hour, far below the 0.001 degree the row pins"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim10_solar.h",
+   "line": 139,
+   "function": "dino8::kernel::bim10::BuildSunPath(double, double, double, int, int, int, double)",
+   "original": "  for (int k = 1; k <= 1440; ++k) {  // one-minute scan",
+   "mutated": "  for (int k = 0; k <= 1440; ++k) {  // one-minute scan",
+   "operator": "literal-int",
+   "reason": "equivalent: k = 0 compares the first sample with itself, so it finds no crossing"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim10_solar.h",
+   "line": 143,
+   "function": "dino8::kernel::bim10::BuildSunPath(double, double, double, int, int, int, double)",
+   "original": "    if (prev > 0 && e <= 0) g.sunsetHour = cross((k - 1) / 60.0, k / 60.0);",
+   "mutated": "    if (prev >= 0 && e <= 0) g.sunsetHour = cross((k - 1) / 60.0, k / 60.0);",
+   "operator": "relational",
+   "reason": "equivalent: prev == 0 needs an elevation of exactly 0 at a whole minute"
+  }
+ ],
+ "reapplied": [],
+ "own_mutants": {
+  "n": 5,
+  "killed": 5,
+  "survivors": []
+ }
+}

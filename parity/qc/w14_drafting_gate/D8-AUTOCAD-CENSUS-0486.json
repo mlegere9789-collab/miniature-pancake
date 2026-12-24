@@ -1,0 +1,403 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq19PolardistPolarSnapDistance"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h"
+ ],
+ "commit": "7cec9bbe6720274ed4d9eb0b15a30dfd99bbbab6",
+ "seed": "1",
+ "executed_line_count": 9,
+ "candidate_mutants": 26,
+ "baseline": {
+  "extra::Sq19PolardistPolarSnapDistance": {
+   "seconds": 0.01,
+   "checks_ok": 17,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq19PolardistPolarSnapDistance"
+   ]
+  }
+ },
+ "mutants_tried": 11,
+ "killed": 11,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 28,
+   "function": "dino8::kernel::cad2d::sq19::PolarSnapPoint(dino8::kernel::cad2d::sv::Store const&, bool, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2&, double&)",
+   "original": "  if (!sq16::PolarTrack(s, base, cursor, tolerance_deg, tracked, angle_deg)) return false;",
+   "mutated": "  if (sq16::PolarTrack(s, base, cursor, tolerance_deg, tracked, angle_deg)) return false;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: step 0: the cursor distance 7.3 is kept",
+   "killed_by": "extra::Sq19PolardistPolarSnapDistance"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 28,
+   "function": "dino8::kernel::cad2d::sq19::PolarSnapPoint(dino8::kernel::cad2d::sv::Store const&, bool, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2&, double&)",
+   "original": "  if (!sq16::PolarTrack(s, base, cursor, tolerance_deg, tracked, angle_deg)) return false;",
+   "mutated": "  if (!sq16::PolarTrack(s, base, cursor, tolerance_deg, tracked, angle_deg)) return true;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: outside the play of the polar direction: not tracked",
+   "killed_by": "extra::Sq19PolardistPolarSnapDistance"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 30,
+   "function": "dino8::kernel::cad2d::sq19::PolarSnapPoint(dino8::kernel::cad2d::sv::Store const&, bool, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2&, double&)",
+   "original": "  double d = std::hypot(tracked.x - base.x, tracked.y - base.y);",
+   "mutated": "  double d = std::hypot(tracked.x - base.x, tracked.y + base.y);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: the same from the base (10,10): (10,22)",
+   "killed_by": "extra::Sq19PolardistPolarSnapDistance"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 30,
+   "function": "dino8::kernel::cad2d::sq19::PolarSnapPoint(dino8::kernel::cad2d::sv::Store const&, bool, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2&, double&)",
+   "original": "  double d = std::hypot(tracked.x - base.x, tracked.y - base.y);",
+   "mutated": "  double d = std::hypot(tracked.x + base.x, tracked.y - base.y);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: the same from the base (10,10): (10,22)",
+   "killed_by": "extra::Sq19PolardistPolarSnapDistance"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 31,
+   "function": "dino8::kernel::cad2d::sq19::PolarSnapPoint(dino8::kernel::cad2d::sv::Store const&, bool, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2&, double&)",
+   "original": "  if (polar_snap_on && step > 0) d = std::floor(d / step + 0.5) * step;",
+   "mutated": "  if (polar_snap_on && step > 0) d = std::floor(d / step + -0.5) * step;",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.5",
+   "tag": "check",
+   "first_failing_check": "FAILED: step 2: 7.3 is 3.65 steps, 4 steps, (8,0)",
+   "killed_by": "extra::Sq19PolardistPolarSnapDistance"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 31,
+   "function": "dino8::kernel::cad2d::sq19::PolarSnapPoint(dino8::kernel::cad2d::sv::Store const&, bool, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2&, double&)",
+   "original": "  if (polar_snap_on && step > 0) d = std::floor(d / step + 0.5) * step;",
+   "mutated": "  if (polar_snap_on && step < 0) d = std::floor(d / step + 0.5) * step;",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: step 2: 7.3 is 3.65 steps, 4 steps, (8,0)",
+   "killed_by": "extra::Sq19PolardistPolarSnapDistance"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 32,
+   "function": "dino8::kernel::cad2d::sq19::PolarSnapPoint(dino8::kernel::cad2d::sv::Store const&, bool, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2&, double&)",
+   "original": "  const double r = angle_deg * 3.14159265358979323846 / 180.0;",
+   "mutated": "  const double r = angle_deg * 3.14159265358979323846 / 360.0;",
+   "operator": "literal-float",
+   "desc": "180.0 -> 360.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: step 3 on the Y axis: 12.4064 is 4.135 steps, (0,12)",
+   "killed_by": "extra::Sq19PolardistPolarSnapDistance"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 32,
+   "function": "dino8::kernel::cad2d::sq19::PolarSnapPoint(dino8::kernel::cad2d::sv::Store const&, bool, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2&, double&)",
+   "original": "  const double r = angle_deg * 3.14159265358979323846 / 180.0;",
+   "mutated": "  const double r = angle_deg * 3.14159265358979323846 * 180.0;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: step 3 on the Y axis: 12.4064 is 4.135 steps, (0,12)",
+   "killed_by": "extra::Sq19PolardistPolarSnapDistance"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 33,
+   "function": "dino8::kernel::cad2d::sq19::PolarSnapPoint(dino8::kernel::cad2d::sv::Store const&, bool, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2&, double&)",
+   "original": "  out = {base.x + d * std::cos(r), base.y + d * std::sin(r)};",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: step 0: the cursor distance 7.3 is kept",
+   "killed_by": "extra::Sq19PolardistPolarSnapDistance"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 33,
+   "function": "dino8::kernel::cad2d::sq19::PolarSnapPoint(dino8::kernel::cad2d::sv::Store const&, bool, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2&, double&)",
+   "original": "  out = {base.x + d * std::cos(r), base.y + d * std::sin(r)};",
+   "mutated": "  out = {base.x - d * std::cos(r), base.y + d * std::sin(r)};",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: step 0: the cursor distance 7.3 is kept",
+   "killed_by": "extra::Sq19PolardistPolarSnapDistance"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 34,
+   "function": "dino8::kernel::cad2d::sq19::PolarSnapPoint(dino8::kernel::cad2d::sv::Store const&, bool, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2&, double&)",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "tag": "check",
+   "first_failing_check": "FAILED: step 0: the cursor distance 7.3 is kept",
+   "killed_by": "extra::Sq19PolardistPolarSnapDistance"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "bool-literal": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h :: dino8::kernel::cad2d::sq19::PolarSnapPoint(dino8::kernel::cad2d::sv::Store const&, bool, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2&, double&)": {
+   "killed": 11,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 79.5,
+  "per_mutant_wall": 7.2,
+  "per_mutant_worker_mean": 7.2,
+  "build_mean": 7.2,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 28,
+   "function": "dino8::kernel::cad2d::sq19::PolarSnapPoint(dino8::kernel::cad2d::sv::Store const&, bool, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2&, double&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!sq16::PolarTrack(s, base, cursor, tolerance_deg, tracked, angle_deg)) return false;",
+   "mutated": "  if (sq16::PolarTrack(s, base, cursor, tolerance_deg, tracked, angle_deg)) return false;",
+   "build_seconds": 6.89,
+   "killed_by": "extra::Sq19PolardistPolarSnapDistance",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: step 0: the cursor distance 7.3 is kept",
+   "test_seconds": 0.01,
+   "seconds": 6.92
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 28,
+   "function": "dino8::kernel::cad2d::sq19::PolarSnapPoint(dino8::kernel::cad2d::sv::Store const&, bool, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2&, double&)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "  if (!sq16::PolarTrack(s, base, cursor, tolerance_deg, tracked, angle_deg)) return false;",
+   "mutated": "  if (!sq16::PolarTrack(s, base, cursor, tolerance_deg, tracked, angle_deg)) return true;",
+   "build_seconds": 8.26,
+   "killed_by": "extra::Sq19PolardistPolarSnapDistance",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: outside the play of the polar direction: not tracked",
+   "test_seconds": 0.02,
+   "seconds": 8.29
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 30,
+   "function": "dino8::kernel::cad2d::sq19::PolarSnapPoint(dino8::kernel::cad2d::sv::Store const&, bool, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2&, double&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  double d = std::hypot(tracked.x - base.x, tracked.y - base.y);",
+   "mutated": "  double d = std::hypot(tracked.x - base.x, tracked.y + base.y);",
+   "build_seconds": 7.52,
+   "killed_by": "extra::Sq19PolardistPolarSnapDistance",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the same from the base (10,10): (10,22)",
+   "test_seconds": 0.01,
+   "seconds": 7.56
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 30,
+   "function": "dino8::kernel::cad2d::sq19::PolarSnapPoint(dino8::kernel::cad2d::sv::Store const&, bool, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2&, double&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  double d = std::hypot(tracked.x - base.x, tracked.y - base.y);",
+   "mutated": "  double d = std::hypot(tracked.x + base.x, tracked.y - base.y);",
+   "build_seconds": 6.71,
+   "killed_by": "extra::Sq19PolardistPolarSnapDistance",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the same from the base (10,10): (10,22)",
+   "test_seconds": 0.01,
+   "seconds": 6.74
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 31,
+   "function": "dino8::kernel::cad2d::sq19::PolarSnapPoint(dino8::kernel::cad2d::sv::Store const&, bool, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2&, double&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.5",
+   "original": "  if (polar_snap_on && step > 0) d = std::floor(d / step + 0.5) * step;",
+   "mutated": "  if (polar_snap_on && step > 0) d = std::floor(d / step + -0.5) * step;",
+   "build_seconds": 7.4,
+   "killed_by": "extra::Sq19PolardistPolarSnapDistance",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: step 2: 7.3 is 3.65 steps, 4 steps, (8,0)",
+   "test_seconds": 0.01,
+   "seconds": 7.42
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 31,
+   "function": "dino8::kernel::cad2d::sq19::PolarSnapPoint(dino8::kernel::cad2d::sv::Store const&, bool, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2&, double&)",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "  if (polar_snap_on && step > 0) d = std::floor(d / step + 0.5) * step;",
+   "mutated": "  if (polar_snap_on && step < 0) d = std::floor(d / step + 0.5) * step;",
+   "build_seconds": 6.23,
+   "killed_by": "extra::Sq19PolardistPolarSnapDistance",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: step 2: 7.3 is 3.65 steps, 4 steps, (8,0)",
+   "test_seconds": 0.01,
+   "seconds": 6.26
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 32,
+   "function": "dino8::kernel::cad2d::sq19::PolarSnapPoint(dino8::kernel::cad2d::sv::Store const&, bool, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2&, double&)",
+   "operator": "literal-float",
+   "desc": "180.0 -> 360.0",
+   "original": "  const double r = angle_deg * 3.14159265358979323846 / 180.0;",
+   "mutated": "  const double r = angle_deg * 3.14159265358979323846 / 360.0;",
+   "build_seconds": 7.47,
+   "killed_by": "extra::Sq19PolardistPolarSnapDistance",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: step 3 on the Y axis: 12.4064 is 4.135 steps, (0,12)",
+   "test_seconds": 0.01,
+   "seconds": 7.5
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 32,
+   "function": "dino8::kernel::cad2d::sq19::PolarSnapPoint(dino8::kernel::cad2d::sv::Store const&, bool, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2&, double&)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  const double r = angle_deg * 3.14159265358979323846 / 180.0;",
+   "mutated": "  const double r = angle_deg * 3.14159265358979323846 * 180.0;",
+   "build_seconds": 6.77,
+   "killed_by": "extra::Sq19PolardistPolarSnapDistance",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: step 3 on the Y axis: 12.4064 is 4.135 steps, (0,12)",
+   "test_seconds": 0.01,
+   "seconds": 6.79
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 33,
+   "function": "dino8::kernel::cad2d::sq19::PolarSnapPoint(dino8::kernel::cad2d::sv::Store const&, bool, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2&, double&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  out = {base.x + d * std::cos(r), base.y + d * std::sin(r)};",
+   "mutated": "  ;",
+   "build_seconds": 6.96,
+   "killed_by": "extra::Sq19PolardistPolarSnapDistance",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: step 0: the cursor distance 7.3 is kept",
+   "test_seconds": 0.01,
+   "seconds": 6.99
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 33,
+   "function": "dino8::kernel::cad2d::sq19::PolarSnapPoint(dino8::kernel::cad2d::sv::Store const&, bool, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2&, double&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  out = {base.x + d * std::cos(r), base.y + d * std::sin(r)};",
+   "mutated": "  out = {base.x - d * std::cos(r), base.y + d * std::sin(r)};",
+   "build_seconds": 7.32,
+   "killed_by": "extra::Sq19PolardistPolarSnapDistance",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: step 0: the cursor distance 7.3 is kept",
+   "test_seconds": 0.01,
+   "seconds": 7.36
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_vars.h",
+   "line": 34,
+   "function": "dino8::kernel::cad2d::sq19::PolarSnapPoint(dino8::kernel::cad2d::sv::Store const&, bool, dino8::kernel::cad2d::P2, dino8::kernel::cad2d::P2, double, dino8::kernel::cad2d::P2&, double&)",
+   "operator": "bool-literal",
+   "desc": "true -> false",
+   "original": "  return true;",
+   "mutated": "  return false;",
+   "build_seconds": 7.62,
+   "killed_by": "extra::Sq19PolardistPolarSnapDistance",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: step 0: the cursor distance 7.3 is kept",
+   "test_seconds": 0.01,
+   "seconds": 7.65
+  }
+ ]
+}

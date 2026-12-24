@@ -1,0 +1,261 @@
+{
+ "row": "D8-BLENDER-SPLIT-0149",
+ "tests": [
+  "extra::Sq10MeshNonManifoldVerticesAndInteriorFaces"
+ ],
+ "files": [
+  "dino8-kernel/src/mesh_edit.cpp"
+ ],
+ "kind": "own mutants: clause-driven and mechanical single-line mutants of the code the test executes (tests/extra/sq10_*), run with a private build; see parity/qc/w10_mesh_mutants.jsonl",
+ "mutants": 35,
+ "killed": 32,
+ "equivalent": 3,
+ "unjustified_survivors": 0,
+ "mutants_list": [
+  {
+   "id": "v1",
+   "desc": "fan continues across three-face edges",
+   "killed": true,
+   "first_failure": "FAILED: two cubes sharing an edge: its two end vertices",
+   "equivalent": null
+  },
+  {
+   "id": "v2",
+   "desc": "needs three fans",
+   "killed": true,
+   "first_failure": "FAILED: two cubes touching at a corner: exactly that corner vertex",
+   "equivalent": null
+  },
+  {
+   "id": "v3",
+   "desc": "interior face needs only two-face edges",
+   "killed": true,
+   "first_failure": "FAILED: a cube, a sheet, edge- and corner-sharing cubes have no interior face",
+   "equivalent": null
+  },
+  {
+   "id": "v4",
+   "desc": "single-face vertex handled (equivalent probe)",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "a vertex with one face cannot have two fans: the guard is redundant"
+  },
+  {
+   "id": "0149_2063_0",
+   "desc": "\\b1\\b(?![.e]): dsu.Union(static_cast<int>(i), local(users[0] == faces[i] ? users[1] : -> dsu.Union(static_cast<int>(i), local(users[0] == faces[i] ? users[0] :",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "the edge is visited from both of its faces: one direction suffices"
+  },
+  {
+   "id": "0149_2067_1",
+   "desc": " < : for (size_t i = 0; i < faces.size(); ++i) roots.insert(dsu.Find(static -> for (size_t i = 0; i <= faces.size(); ++i) roots.insert(dsu.Find(stati",
+   "killed": true,
+   "first_failure": "exit -11",
+   "equivalent": null
+  },
+  {
+   "id": "0149_2053_2",
+   "desc": "\\bcontinue;: if (faces.size() < 2) continue; -> if (faces.size() < 2) break;",
+   "killed": true,
+   "first_failure": "FAILED: with an unused vertex 0 in front the corner is still found (index shifted by one)",
+   "equivalent": null
+  },
+  {
+   "id": "0149_2063_3",
+   "desc": "delete: dsu.Union(static_cast<int>(i), local(users[0] == faces[i] ? users[1] : -> ;",
+   "killed": true,
+   "first_failure": "FAILED: two cubes touching at a corner: exactly that corner vertex",
+   "equivalent": null
+  },
+  {
+   "id": "0149_2082_4",
+   "desc": "negate: if (all) out.push_back(static_cast<int>(fi)); -> if (!(all)) out.push_back(static_cast<int>(fi));",
+   "killed": true,
+   "first_failure": "FAILED: a cube, a sheet, edge- and corner-sharing cubes have no interior face",
+   "equivalent": null
+  },
+  {
+   "id": "0149_2048_5",
+   "desc": "\\+\\+: for (size_t fi = 0; fi < s.f.size(); ++fi) -> for (size_t fi = 0; fi < s.f.size(); --fi)",
+   "killed": true,
+   "first_failure": "FAILED: two cubes touching at a corner: exactly that corner vertex",
+   "equivalent": null
+  },
+  {
+   "id": "0149_2060_6",
+   "desc": " != : if (a != static_cast<int>(v) && b != static_cast<int>(v)) continue; -> if (a == static_cast<int>(v) && b != static_cast<int>(v)) continue;",
+   "killed": true,
+   "first_failure": "exit -11",
+   "equivalent": null
+  },
+  {
+   "id": "0149_2060_7",
+   "desc": " && : if (a != static_cast<int>(v) && b != static_cast<int>(v)) continue; -> if (a != static_cast<int>(v) || b != static_cast<int>(v)) continue;",
+   "killed": true,
+   "first_failure": "FAILED: two cubes touching at a corner: exactly that corner vertex",
+   "equivalent": null
+  },
+  {
+   "id": "0149_2056_8",
+   "desc": " < : for (size_t i = 0; i < faces.size(); ++i) { -> for (size_t i = 0; i <= faces.size(); ++i) {",
+   "killed": true,
+   "first_failure": "exit -11",
+   "equivalent": null
+  },
+  {
+   "id": "0149_2051_9",
+   "desc": "\\b0\\b(?!\\.): for (size_t v = 0; v < s.p.size(); ++v) { -> for (size_t v = 1; v < s.p.size(); ++v) {",
+   "killed": true,
+   "first_failure": "FAILED: two cubes touching at a corner that is vertex 0: exactly vertex 0",
+   "equivalent": null
+  },
+  {
+   "id": "0149_2081_10",
+   "desc": " < : if (ef.at(Key(poly[k], poly[(k + 1) % poly.size()])).size() < 3) all = -> if (ef.at(Key(poly[k], poly[(k + 1) % poly.size()])).size() <= 3) all ",
+   "killed": true,
+   "first_failure": "FAILED: stacked boxes: the shared middle quad is the only interior face",
+   "equivalent": null
+  },
+  {
+   "id": "0149_2059_11",
+   "desc": " \\+ : const int a = poly[k], b = poly[(k + 1) % poly.size()]; -> const int a = poly[k], b = poly[(k - 1) % poly.size()];",
+   "killed": true,
+   "first_failure": "FAILED: extra::Sq10MeshNonManifoldVerticesAndInteriorFaces threw an uncaught exception instead of completing (map::at)",
+   "equivalent": null
+  },
+  {
+   "id": "0149_2051_12",
+   "desc": "\\+\\+: for (size_t v = 0; v < s.p.size(); ++v) { -> for (size_t v = 0; v < s.p.size(); --v) {",
+   "killed": true,
+   "first_failure": "FAILED: two cubes touching at a corner: exactly that corner vertex",
+   "equivalent": null
+  },
+  {
+   "id": "0149_2058_13",
+   "desc": " < : for (size_t k = 0; k < poly.size(); ++k) { -> for (size_t k = 0; k <= poly.size(); ++k) {",
+   "killed": true,
+   "first_failure": "FAILED: extra::Sq10MeshNonManifoldVerticesAndInteriorFaces threw an uncaught exception instead of completing (map::at)",
+   "equivalent": null
+  },
+  {
+   "id": "b0149_2067_0",
+   "desc": "\\b0\\b(?!\\.): for (size_t i = 0; i < faces.size(); ++i) roots.insert(dsu.Find(static -> for (size_t i = 1; i < faces.size(); ++i) roots.insert(dsu.Find(static",
+   "killed": true,
+   "first_failure": "FAILED: a fin that is face 0: the two end vertices of the edge it is glued to",
+   "equivalent": null
+  },
+  {
+   "id": "b0149_2060_2",
+   "desc": "\\bcontinue;: if (a != static_cast<int>(v) && b != static_cast<int>(v)) continue; -> if (a != static_cast<int>(v) && b != static_cast<int>(v)) break;",
+   "killed": true,
+   "first_failure": "FAILED: two cubes touching at a corner: exactly that corner vertex",
+   "equivalent": null
+  },
+  {
+   "id": "b0149_2080_4",
+   "desc": "\\+\\+: for (size_t k = 0; k < poly.size(); ++k) -> for (size_t k = 0; k < poly.size(); --k)",
+   "killed": true,
+   "first_failure": "FAILED: a cube, a sheet, edge- and corner-sharing cubes have no interior face",
+   "equivalent": null
+  },
+  {
+   "id": "b0149_2053_5",
+   "desc": "\\b2\\b(?![.e]): if (faces.size() < 2) continue; -> if (faces.size() < 3) continue;",
+   "killed": true,
+   "first_failure": "FAILED: two triangles meeting only at vertex 0: a vertex with two faces and two fans is listed",
+   "equivalent": null
+  },
+  {
+   "id": "b0149_2080_6",
+   "desc": " < : for (size_t k = 0; k < poly.size(); ++k) -> for (size_t k = 0; k <= poly.size(); ++k)",
+   "killed": true,
+   "first_failure": "FAILED: extra::Sq10MeshNonManifoldVerticesAndInteriorFaces threw an uncaught exception instead of completing (map::at)",
+   "equivalent": null
+  },
+  {
+   "id": "b0149_2077_7",
+   "desc": "\\+\\+: for (size_t fi = 0; fi < s.f.size(); ++fi) { -> for (size_t fi = 0; fi < s.f.size(); --fi) {",
+   "killed": true,
+   "first_failure": "FAILED: stacked boxes: the shared middle quad is the only interior face",
+   "equivalent": null
+  },
+  {
+   "id": "b0149_2056_9",
+   "desc": "\\b0\\b(?!\\.): for (size_t i = 0; i < faces.size(); ++i) { -> for (size_t i = 1; i < faces.size(); ++i) {",
+   "killed": false,
+   "first_failure": "",
+   "equivalent": "every edge is visited from both of its faces, so skipping the first face loses no union"
+  },
+  {
+   "id": "b0149_2048_10",
+   "desc": " < : for (size_t fi = 0; fi < s.f.size(); ++fi) -> for (size_t fi = 0; fi <= s.f.size(); ++fi)",
+   "killed": true,
+   "first_failure": "FAILED: extra::Sq10MeshNonManifoldVerticesAndInteriorFaces threw an uncaught exception instead of completing (map::at)",
+   "equivalent": null
+  },
+  {
+   "id": "b0149_2081_11",
+   "desc": "\\b3\\b(?![.e]): if (ef.at(Key(poly[k], poly[(k + 1) % poly.size()])).size() < 3) all = -> if (ef.at(Key(poly[k], poly[(k + 1) % poly.size()])).size() < 4) all =",
+   "killed": true,
+   "first_failure": "FAILED: stacked boxes: the shared middle quad is the only interior face",
+   "equivalent": null
+  },
+  {
+   "id": "b0149_2053_12",
+   "desc": "negate: if (faces.size() < 2) continue; -> if (!(faces.size() < 2)) continue;",
+   "killed": true,
+   "first_failure": "FAILED: two cubes touching at a corner: exactly that corner vertex",
+   "equivalent": null
+  },
+  {
+   "id": "b0149_2059_13",
+   "desc": "\\b1\\b(?![.e]): const int a = poly[k], b = poly[(k + 1) % poly.size()]; -> const int a = poly[k], b = poly[(k + 0) % poly.size()];",
+   "killed": true,
+   "first_failure": "FAILED: extra::Sq10MeshNonManifoldVerticesAndInteriorFaces threw an uncaught exception instead of completing (map::at)",
+   "equivalent": null
+  },
+  {
+   "id": "b0149_2067_14",
+   "desc": "\\+\\+: for (size_t i = 0; i < faces.size(); ++i) roots.insert(dsu.Find(static -> for (size_t i = 0; i < faces.size(); --i) roots.insert(dsu.Find(static",
+   "killed": true,
+   "first_failure": "FAILED: two cubes touching at a corner: exactly that corner vertex",
+   "equivalent": null
+  },
+  {
+   "id": "b0149_2068_16",
+   "desc": "negate: if (roots.size() > 1) out.push_back(static_cast<int>(v)); -> if (!(roots.size() > 1)) out.push_back(static_cast<int>(v));",
+   "killed": true,
+   "first_failure": "FAILED: two cubes touching at a corner: exactly that corner vertex",
+   "equivalent": null
+  },
+  {
+   "id": "b0149_2081_17",
+   "desc": "\\bfalse\\b: if (ef.at(Key(poly[k], poly[(k + 1) % poly.size()])).size() < 3) all = -> if (ef.at(Key(poly[k], poly[(k + 1) % poly.size()])).size() < 3) all =",
+   "killed": true,
+   "first_failure": "FAILED: with an unused vertex 0 in front the corner is still found (index shifted by one)",
+   "equivalent": null
+  },
+  {
+   "id": "b0149_2048_19",
+   "desc": "\\b0\\b(?!\\.): for (size_t fi = 0; fi < s.f.size(); ++fi) -> for (size_t fi = 1; fi < s.f.size(); ++fi)",
+   "killed": true,
+   "first_failure": "exit -11",
+   "equivalent": null
+  },
+  {
+   "id": "b0149_2063_20",
+   "desc": "\\b0\\b(?!\\.): dsu.Union(static_cast<int>(i), local(users[0] == faces[i] ? users[1] : -> dsu.Union(static_cast<int>(i), local(users[1] == faces[i] ? users[1] :",
+   "killed": true,
+   "first_failure": "FAILED: two cubes touching at a corner: exactly that corner vertex",
+   "equivalent": null
+  },
+  {
+   "id": "b0149_2079_23",
+   "desc": "\\btrue\\b: bool all = true; -> bool all = false;",
+   "killed": true,
+   "first_failure": "FAILED: stacked boxes: the shared middle quad is the only interior face",
+   "equivalent": null
+  }
+ ]
+}

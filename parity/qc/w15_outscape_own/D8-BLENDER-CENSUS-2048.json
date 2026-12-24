@@ -1,0 +1,72 @@
+{
+ "row": "D8-BLENDER-CENSUS-2048",
+ "tests": "Sq26OutscapeProjectionModesMapPointsToImageCoordinates",
+ "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_scope.h",
+ "own_mutants": 9,
+ "own_killed": 9,
+ "results": [
+  {
+   "desc": "box tie goes to the last axis",
+   "old": "if (ax >= ay && ax >= az) return",
+   "new": "if (ax > ay && ax > az) return",
+   "status": "killed",
+   "by": "FAILED: the zero normal reads the +x face and a normal component of -0 counts as negative"
+  },
+  {
+   "desc": "box -z face not mirrored",
+   "old": "return std::signbit(nz) ? Uv{x, -y} : Uv{x, y};",
+   "new": "return std::signbit(nz) ? Uv{x, y} : Uv{x, y};",
+   "status": "killed",
+   "by": "FAILED: Box -z face reads (x, -y)"
+  },
+  {
+   "desc": "box -x face not mirrored",
+   "old": "return std::signbit(nx) ? Uv{-y, z} : Uv{y, z};",
+   "new": "return std::signbit(nx) ? Uv{y, z} : Uv{y, z};",
+   "status": "killed",
+   "by": "FAILED: Box -x face reads (-y, z)"
+  },
+  {
+   "desc": "box +y face reads x not -x",
+   "old": "return std::signbit(ny) ? Uv{x, z} : Uv{-x, z};",
+   "new": "return std::signbit(ny) ? Uv{x, z} : Uv{x, z};",
+   "status": "killed",
+   "by": "FAILED: Box +y face reads (-x, z)"
+  },
+  {
+   "desc": "sphere longitude without the half-turn offset",
+   "old": "case ProjectionMode::Sphere: return {std::atan2(y, x) / (2.0 * kScopePi) + 0.5,",
+   "new": "case ProjectionMode::Sphere: return {std::atan2(y, x) / (2.0 * kScopePi),",
+   "status": "killed",
+   "by": "FAILED: Sphere: +x is (0.5, 0.5), +y (0.75, 0.5), -y (0.25, 0.5)"
+  },
+  {
+   "desc": "sphere latitude from the z axis angle",
+   "old": "std::atan2(z, std::hypot(x, y)) / kScopePi + 0.5};",
+   "new": "std::atan2(std::hypot(x, y), z) / kScopePi};",
+   "status": "killed",
+   "by": "FAILED: Sphere: +z is v = 1 and -z is v = 0"
+  },
+  {
+   "desc": "tube height from y",
+   "old": "case ProjectionMode::Tube: return {std::atan2(y, x) / (2.0 * kScopePi) + 0.5, z + 0.5};",
+   "new": "case ProjectionMode::Tube: return {std::atan2(y, x) / (2.0 * kScopePi) + 0.5, y + 0.5};",
+   "status": "killed",
+   "by": "FAILED: Tube: u is the longitude and v = z + 1/2 whatever the radius"
+  },
+  {
+   "desc": "flat reads (x, z)",
+   "old": "case ProjectionMode::Flat: return {x, y};",
+   "new": "case ProjectionMode::Flat: return {x, z};",
+   "status": "killed",
+   "by": "FAILED: Flat gives (x, y) whatever the normal"
+  },
+  {
+   "desc": "box x sign by < 0 instead of the sign bit",
+   "old": "std::signbit(nx) ? Uv{-y, z} : Uv{y, z}",
+   "new": "nx < 0.0 ? Uv{-y, z} : Uv{y, z}",
+   "status": "killed",
+   "by": "FAILED: the zero normal reads the +x face and a normal component of -0 counts as negative"
+  }
+ ]
+}

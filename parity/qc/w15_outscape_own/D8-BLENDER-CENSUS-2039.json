@@ -1,0 +1,65 @@
+{
+ "row": "D8-BLENDER-CENSUS-2039",
+ "tests": "Sq26OutscapeTexturePaintingSkipsBackFacingFaces",
+ "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_bl.h",
+ "own_mutants": 8,
+ "own_killed": 8,
+ "results": [
+  {
+   "desc": "culling off ignored",
+   "old": "if (!cullBackFaces) return true;",
+   "new": "",
+   "status": "killed",
+   "by": "FAILED: with culling off every face is painted"
+  },
+  {
+   "desc": "edge-on face painted",
+   "old": "f.nx * (ex - f.px) + f.ny * (ey - f.py) + f.nz * (ez - f.pz) > 0.0;",
+   "new": "f.nx * (ex - f.px) + f.ny * (ey - f.py) + f.nz * (ez - f.pz) >= 0.0;",
+   "status": "killed",
+   "by": "FAILED: a face seen edge-on is not painted"
+  },
+  {
+   "desc": "back faces painted instead",
+   "old": "f.nx * (ex - f.px) + f.ny * (ey - f.py) + f.nz * (ez - f.pz) > 0.0;",
+   "new": "f.nx * (ex - f.px) + f.ny * (ey - f.py) + f.nz * (ez - f.pz) < 0.0;",
+   "status": "killed",
+   "by": "FAILED: a +z face is painted from above and not from below"
+  },
+  {
+   "desc": "face point ignored",
+   "old": "f.nx * (ex - f.px) + f.ny * (ey - f.py) + f.nz * (ez - f.pz) > 0.0;",
+   "new": "f.nx * ex + f.ny * ey + f.nz * ez > 0.0;",
+   "status": "killed",
+   "by": "FAILED: a +z face at z = 2 is painted from z = 3 and not from z = 1"
+  },
+  {
+   "desc": "z component ignored",
+   "old": "f.nx * (ex - f.px) + f.ny * (ey - f.py) + f.nz * (ez - f.pz) > 0.0;",
+   "new": "f.nx * (ex - f.px) + f.ny * (ey - f.py) > 0.0;",
+   "status": "killed",
+   "by": "FAILED: a +z face is painted from above and not from below"
+  },
+  {
+   "desc": "x component ignored",
+   "old": "f.nx * (ex - f.px) + f.ny * (ey - f.py) + f.nz * (ez - f.pz) > 0.0;",
+   "new": "f.ny * (ey - f.py) + f.nz * (ez - f.pz) > 0.0;",
+   "status": "killed",
+   "by": "FAILED: a +x face at x = 1 is painted from x = 3 and not from x = 0.5"
+  },
+  {
+   "desc": "cull flag inverted",
+   "old": "if (!cullBackFaces) return true;",
+   "new": "if (cullBackFaces) return true;",
+   "status": "killed",
+   "by": "FAILED: a +z face is painted from above and not from below"
+  },
+  {
+   "desc": "y component sign",
+   "old": "f.nx * (ex - f.px) + f.ny * (ey - f.py) + f.nz * (ez - f.pz) > 0.0;",
+   "new": "f.nx * (ex - f.px) - f.ny * (ey - f.py) + f.nz * (ez - f.pz) > 0.0;",
+   "status": "killed",
+   "by": "FAILED: a +y face at y = 1 is painted from y = 5 and from y = 1.5 off to the side, not from y = -5 or y = 0.5"
+  }
+ ]
+}

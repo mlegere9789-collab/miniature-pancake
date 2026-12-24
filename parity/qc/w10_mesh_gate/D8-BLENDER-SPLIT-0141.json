@@ -1,0 +1,1081 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes",
+  "extra::Sq10MeshFillHolesBySidesLimitIsInclusiveAndZeroFillsAll",
+  "extra::Sq10MeshTriangulateQuadMethodsAndMinimumVertices",
+  "extra::Sq10MeshSolidifyClosedMeshAndOffsetPlaceTheLayers"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/src/mesh_edit.cpp:1796-2001"
+ ],
+ "files": [
+  "dino8-kernel/src/mesh_edit.cpp"
+ ],
+ "commit": "9f56eb265b3ba1ba74375d461deb9cb21741e453",
+ "seed": "1",
+ "executed_line_count": 162,
+ "candidate_mutants": 448,
+ "baseline": {
+  "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes": {
+   "seconds": 0.01,
+   "checks_ok": 32,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes"
+   ]
+  },
+  "extra::Sq10MeshFillHolesBySidesLimitIsInclusiveAndZeroFillsAll": {
+   "seconds": 0.01,
+   "checks_ok": 37,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq10MeshFillHolesBySidesLimitIsInclusiveAndZeroFillsAll"
+   ]
+  },
+  "extra::Sq10MeshTriangulateQuadMethodsAndMinimumVertices": {
+   "seconds": 0.01,
+   "checks_ok": 38,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq10MeshTriangulateQuadMethodsAndMinimumVertices"
+   ]
+  },
+  "extra::Sq10MeshSolidifyClosedMeshAndOffsetPlaceTheLayers": {
+   "seconds": 0.01,
+   "checks_ok": 37,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq10MeshSolidifyClosedMeshAndOffsetPlaceTheLayers"
+   ]
+  }
+ },
+ "mutants_tried": 33,
+ "killed": 26,
+ "survived": 4,
+ "compile_failed": 3,
+ "timeout_killed": 1,
+ "crash_killed": 1,
+ "kill_rate": 0.8667,
+ "survivors": [
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1808,
+   "function": "dino8::kernel::(anonymous namespace)::SignedFanVolume(dino8::kernel::(anonymous namespace)::Soup const&, std::vector<unsigned long, std::allocator<unsigned long> > const&, std::vector<char, std::allocator<char> > const&)",
+   "original": "    const Vector3d a = s.p[static_cast<size_t>(poly[0])] - Point3d::Origin;",
+   "mutated": "    const Vector3d a = s.p[static_cast<size_t>(poly[0])] + Point3d::Origin;",
+   "operator": "arith",
+   "desc": "- -> +"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1809,
+   "function": "dino8::kernel::(anonymous namespace)::SignedFanVolume(dino8::kernel::(anonymous namespace)::Soup const&, std::vector<unsigned long, std::allocator<unsigned long> > const&, std::vector<char, std::allocator<char> > const&)",
+   "original": "    for (size_t k = 1; k + 1 < poly.size(); ++k) {",
+   "mutated": "    for (size_t k = -1; k + 1 < poly.size(); ++k) {",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1820,
+   "function": "dino8::kernel::(anonymous namespace)::WalkDirection(std::vector<int, std::allocator<int> > const&, int, int)",
+   "original": "  for (size_t k = 0; k < poly.size(); ++k) {",
+   "mutated": "  for (size_t k = 0; k <= poly.size(); ++k) {",
+   "operator": "relational",
+   "desc": "< -> <="
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1876,
+   "function": "dino8::kernel::RecalculateNormals(dino8::kernel::Mesh const&, bool)",
+   "original": "      for (size_t f : group) flip[f] = flip[f] ? 0 : 1;",
+   "mutated": "      for (size_t f : group) flip[f] = flip[f] ? 0 : 2;",
+   "operator": "literal-int",
+   "desc": "1 -> 2"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1804,
+   "function": "dino8::kernel::(anonymous namespace)::SignedFanVolume(dino8::kernel::(anonymous namespace)::Soup const&, std::vector<unsigned long, std::allocator<unsigned long> > const&, std::vector<char, std::allocator<char> > const&)",
+   "original": "  double vol = 0.0;",
+   "mutated": "  double vol = 1.0;",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: a 0.1 box (volume 0.001): Outside makes it positive and Inside negative, from either start",
+   "killed_by": "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1807,
+   "function": "dino8::kernel::(anonymous namespace)::SignedFanVolume(dino8::kernel::(anonymous namespace)::Soup const&, std::vector<unsigned long, std::allocator<unsigned long> > const&, std::vector<char, std::allocator<char> > const&)",
+   "original": "    if (reversed[fi]) std::reverse(poly.begin(), poly.end());",
+   "mutated": "    if (!(reversed[fi])) std::reverse(poly.begin(), poly.end());",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: outside: all six faces look away from the centre, closed, volume +1000",
+   "killed_by": "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1821,
+   "function": "dino8::kernel::(anonymous namespace)::WalkDirection(std::vector<int, std::allocator<int> > const&, int, int)",
+   "original": "    const int x = poly[k], y = poly[(k + 1) % poly.size()];",
+   "mutated": "    const int x = poly[k], y = poly[(k + 2) % poly.size()];",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: outside: all six faces look away from the centre, closed, volume +1000",
+   "killed_by": "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1823,
+   "function": "dino8::kernel::(anonymous namespace)::WalkDirection(std::vector<int, std::allocator<int> > const&, int, int)",
+   "original": "    if (x == b && y == a) return -1;",
+   "mutated": "    if (x == b && y == a) return 1;",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: outside: all six faces look away from the centre, closed, volume +1000",
+   "killed_by": "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1829,
+   "function": "dino8::kernel::(anonymous namespace)::FlipFaceInPlace(ON_MeshFace&)",
+   "original": "  if (f.IsQuad()) {",
+   "mutated": "  if (!(f.IsQuad())) {",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: outside: all six faces look away from the centre, closed, volume +1000",
+   "killed_by": "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1830,
+   "function": "dino8::kernel::(anonymous namespace)::FlipFaceInPlace(ON_MeshFace&)",
+   "original": "    std::swap(f.vi[0], f.vi[3]);",
+   "mutated": "    std::swap(f.vi[0], f.vi[4]);",
+   "operator": "literal-int",
+   "desc": "3 -> 4",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: outside: all six faces look away from the centre, closed, volume +1000",
+   "killed_by": "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1831,
+   "function": "dino8::kernel::(anonymous namespace)::FlipFaceInPlace(ON_MeshFace&)",
+   "original": "    std::swap(f.vi[1], f.vi[2]);",
+   "mutated": "    std::swap(f.vi[0], f.vi[2]);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: outside: all six faces look away from the centre, closed, volume +1000",
+   "killed_by": "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1833,
+   "function": "dino8::kernel::(anonymous namespace)::FlipFaceInPlace(ON_MeshFace&)",
+   "original": "    std::swap(f.vi[0], f.vi[2]);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Inside reverses the open pyramid (either way wound)",
+   "killed_by": "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1859,
+   "function": "dino8::kernel::RecalculateNormals(dino8::kernel::Mesh const&, bool)",
+   "original": "        const int effective_f = WalkDirection(poly, a, b) * (flip[f] ? -1 : 1);",
+   "mutated": "        const int effective_f = WalkDirection(poly, a, b) * (flip[f] ? -1 : 2);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: outside: all six faces look away from the centre, closed, volume +1000",
+   "killed_by": "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1867,
+   "function": "dino8::kernel::RecalculateNormals(dino8::kernel::Mesh const&, bool)",
+   "original": "        if (ef.at(Key(s.f[f][k], s.f[f][(k + 1) % s.f[f].size()])).size() != 2) closed = false;",
+   "mutated": "        if (!(ef.at(Key(s.f[f][k], s.f[f][(k + 1) % s.f[f].size()])).size() != 2)) closed = false;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: a fully reversed box: inside keeps it, outside turns it outward",
+   "killed_by": "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1873,
+   "function": "dino8::kernel::RecalculateNormals(dino8::kernel::Mesh const&, bool)",
+   "original": "      flip_group = inside;",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: Inside reverses the open pyramid (either way wound)",
+   "killed_by": "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1899,
+   "function": "dino8::kernel::FillHolesBySides(dino8::kernel::Mesh const&, int)",
+   "original": "    if (done.count(start) != 0) continue;",
+   "mutated": "    if (done.count(start) == 0) continue;",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "tag": "check",
+   "first_failing_check": "FAILED: limit 3: the face count is 23",
+   "killed_by": "extra::Sq10MeshFillHolesBySidesLimitIsInclusiveAndZeroFillsAll"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1907,
+   "function": "dino8::kernel::FillHolesBySides(dino8::kernel::Mesh const&, int)",
+   "original": "        break;",
+   "mutated": "        continue;",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "killed_by": "extra::Sq10MeshFillHolesBySidesLimitIsInclusiveAndZeroFillsAll"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1909,
+   "function": "dino8::kernel::FillHolesBySides(dino8::kernel::Mesh const&, int)",
+   "original": "      v = it->second[0];",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: limit 3: the face count is 23",
+   "killed_by": "extra::Sq10MeshFillHolesBySidesLimitIsInclusiveAndZeroFillsAll"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1915,
+   "function": "dino8::kernel::FillHolesBySides(dino8::kernel::Mesh const&, int)",
+   "original": "      loop.push_back(v);",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: limit 3: the face count is 23",
+   "killed_by": "extra::Sq10MeshFillHolesBySidesLimitIsInclusiveAndZeroFillsAll"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1925,
+   "function": "dino8::kernel::TriangulateFaces(dino8::kernel::Mesh const&, dino8::kernel::QuadTriangulation, int)",
+   "original": "  if (min_vertices < 3) throw std::invalid_argument(\"dino8::kernel::TriangulateFaces: min_vertices must be >= 3\");",
+   "mutated": "  if (!(min_vertices < 3)) throw std::invalid_argument(\"dino8::kernel::TriangulateFaces: min_vertices must be >= 3\");",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq10MeshTriangulateQuadMethodsAndMinimumVertices threw an uncaught exception instead of completing (dino8::kernel::TriangulateFaces: min_vertices must be >= 3)",
+   "killed_by": "extra::Sq10MeshTriangulateQuadMethodsAndMinimumVertices"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1928,
+   "function": "dino8::kernel::TriangulateFaces(dino8::kernel::Mesh const&, dino8::kernel::QuadTriangulation, int)::{lambda(ON_3dPoint const&, ON_3dPoint const&, ON_3dPoint const&)#1}::operator()(ON_3dPoint const&, ON_3dPoint const&, ON_3dPoint const&) const::{lambda(ON_3dPoint const&, ON_3dPoint const&, ON_3dPoint const&)#1}::operator()(ON_3dPoint const&, ON_3dPoint const&, ON_3dPoint const&) const",
+   "original": "      const Vector3d u = q - p, w = r - p;",
+   "mutated": "      const Vector3d u = q - p, w = r + p;",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: beauty: the quad splits along the diagonal this method picks, two counter-clockwise triangles of total area 10",
+   "killed_by": "extra::Sq10MeshTriangulateQuadMethodsAndMinimumVertices"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1940,
+   "function": "dino8::kernel::TriangulateFaces(dino8::kernel::Mesh const&, dino8::kernel::QuadTriangulation, int)",
+   "original": "      raw.m_F.Append(f);",
+   "mutated": "      ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: min vertices 4: the quad is split, the triangle kept as it was",
+   "killed_by": "extra::Sq10MeshTriangulateQuadMethodsAndMinimumVertices"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1951,
+   "function": "dino8::kernel::TriangulateFaces(dino8::kernel::Mesh const&, dino8::kernel::QuadTriangulation, int)",
+   "original": "      case QuadTriangulation::FixedAlternate: use02 = false; break;",
+   "mutated": "      case QuadTriangulation::FixedAlternate: use02 = true; break;",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "tag": "check",
+   "first_failing_check": "FAILED: fixed alternate: the quad splits along the diagonal this method picks, two counter-clockwise triangles of total area 10",
+   "killed_by": "extra::Sq10MeshTriangulateQuadMethodsAndMinimumVertices"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1964,
+   "function": "dino8::kernel::TriangulateFaces(dino8::kernel::Mesh const&, dino8::kernel::QuadTriangulation, int)",
+   "original": "      t1.vi[0] = f.vi[0]; t1.vi[1] = f.vi[2]; t1.vi[2] = f.vi[3]; t1.vi[3] = f.vi[3];",
+   "mutated": "      t1.vi[0] = f.vi[0]; t1.vi[1] = f.vi[2]; t1.vi[3] = f.vi[3]; t1.vi[3] = f.vi[3];",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "tag": "check",
+   "first_failing_check": "FAILED: fixed: the quad splits along the diagonal this method picks, two counter-clockwise triangles of total area 10",
+   "killed_by": "extra::Sq10MeshTriangulateQuadMethodsAndMinimumVertices"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1980,
+   "function": "dino8::kernel::SolidifyMesh(dino8::kernel::Mesh const&, double, double)",
+   "original": "  const double d_out = thickness * (1.0 + offset) / 2.0;",
+   "mutated": "  const double d_out = thickness * (2.0 + offset) / 2.0;",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: offset -1.0: shell volume c (Ro^3 - Ri^3) = 1.23764",
+   "killed_by": "extra::Sq10MeshSolidifyClosedMeshAndOffsetPlaceTheLayers"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1991,
+   "function": "dino8::kernel::SolidifyMesh(dino8::kernel::Mesh const&, double, double)",
+   "original": "  for (int i = 0; i < n; ++i) raw.m_V.Append(outer.raw().m_V[i]);",
+   "mutated": "  for (int i = 0; i <= n; ++i) raw.m_V.Append(outer.raw().m_V[i]);",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: offset -1.0: 24 vertices (none unused), 40 faces, 60 edges, closed",
+   "killed_by": "extra::Sq10MeshSolidifyClosedMeshAndOffsetPlaceTheLayers"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1992,
+   "function": "dino8::kernel::SolidifyMesh(dino8::kernel::Mesh const&, double, double)",
+   "original": "  for (int i = 0; i < n; ++i) raw.m_V.Append(inner.raw().m_V[i]);",
+   "mutated": "  for (int i = 0; i > n; ++i) raw.m_V.Append(inner.raw().m_V[i]);",
+   "operator": "relational",
+   "desc": "< -> >",
+   "tag": "check",
+   "first_failing_check": "FAILED: offset -1.0: 24 vertices (none unused), 40 faces, 60 edges, closed",
+   "killed_by": "extra::Sq10MeshSolidifyClosedMeshAndOffsetPlaceTheLayers"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1822,
+   "function": "dino8::kernel::(anonymous namespace)::WalkDirection(std::vector<int, std::allocator<int> > const&, int, int)",
+   "original": "    if (x == a && y == b) return 1;",
+   "mutated": "    if (x == a || y == b) return 1;",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "tag": "check",
+   "first_failing_check": "FAILED: outside: all six faces look away from the centre, closed, volume +1000",
+   "killed_by": "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1844,
+   "function": "dino8::kernel::RecalculateNormals(dino8::kernel::Mesh const&, bool)",
+   "original": "  std::vector<char> flip(nf, 0), seen(nf, 0);",
+   "mutated": "  std::vector<char> flip(nf, 0), seen(nf, 1);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: outside: all six faces look away from the centre, closed, volume +1000",
+   "killed_by": "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1997,
+   "function": "dino8::kernel::SolidifyMesh(dino8::kernel::Mesh const&, double, double)",
+   "original": "    for (int k = 0; k < 4; ++k) f.vi[k] += n;",
+   "mutated": "    for (int k = 0; k < 4; ++k) f.vi[k] -= n;",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "tag": "check",
+   "first_failing_check": "FAILED: offset -1.0: shell volume c (Ro^3 - Ri^3) = 1.23764",
+   "killed_by": "extra::Sq10MeshSolidifyClosedMeshAndOffsetPlaceTheLayers"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1929,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "      return {};",
+   "message": "../src/dino8-kernel/src/mesh_edit.cpp:1929:15: error: returning initializer list"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1931,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "    return {};",
+   "message": "../src/dino8-kernel/src/mesh_edit.cpp:1931:13: error: returning initializer list"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1945,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "      return {};",
+   "message": "../src/dino8-kernel/src/mesh_edit.cpp:1945:15: error: returning initializer list"
+  }
+ ],
+ "by_operator": {
+  "literal-float": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 2,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 6,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "break-continue": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 3
+  },
+  "bool-literal": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::(anonymous namespace)::SignedFanVolume(dino8::kernel::(anonymous namespace)::Soup const&, std::vector<unsigned long, std::allocator<unsigned long> > const&, std::vector<char, std::allocator<char> > const&)": {
+   "killed": 2,
+   "survived": 2,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::(anonymous namespace)::WalkDirection(std::vector<int, std::allocator<int> > const&, int, int)": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::(anonymous namespace)::FlipFaceInPlace(ON_MeshFace&)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::RecalculateNormals(dino8::kernel::Mesh const&, bool)": {
+   "killed": 4,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::FillHolesBySides(dino8::kernel::Mesh const&, int)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::TriangulateFaces(dino8::kernel::Mesh const&, dino8::kernel::QuadTriangulation, int)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::TriangulateFaces(dino8::kernel::Mesh const&, dino8::kernel::QuadTriangulation, int)::{lambda(ON_3dPoint const&, ON_3dPoint const&, ON_3dPoint const&)#1}::operator()(ON_3dPoint const&, ON_3dPoint const&, ON_3dPoint const&) const::{lambda(ON_3dPoint const&, ON_3dPoint const&, ON_3dPoint const&)#1}::operator()(ON_3dPoint const&, ON_3dPoint const&, ON_3dPoint const&) const": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::TriangulateFaces(dino8::kernel::Mesh const&, dino8::kernel::QuadTriangulation, int)::{lambda(ON_3dPoint const&, ON_3dPoint const&, ON_3dPoint const&)#1}::operator()(ON_3dPoint const&, ON_3dPoint const&, ON_3dPoint const&) const": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::TriangulateFaces(dino8::kernel::Mesh const&, dino8::kernel::QuadTriangulation, int)::{lambda(int)#1}::operator()(int) const": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-kernel/src/mesh_edit.cpp :: dino8::kernel::SolidifyMesh(dino8::kernel::Mesh const&, double, double)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 727.6,
+  "per_mutant_wall": 22.0,
+  "per_mutant_worker_mean": 22.0,
+  "build_mean": 21.4,
+  "test_mean": 0.7,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 30,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1804,
+   "function": "dino8::kernel::(anonymous namespace)::SignedFanVolume(dino8::kernel::(anonymous namespace)::Soup const&, std::vector<unsigned long, std::allocator<unsigned long> > const&, std::vector<char, std::allocator<char> > const&)",
+   "operator": "literal-float",
+   "desc": "0.0 -> 1.0",
+   "original": "  double vol = 0.0;",
+   "mutated": "  double vol = 1.0;",
+   "build_seconds": 22.43,
+   "killed_by": "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a 0.1 box (volume 0.001): Outside makes it positive and Inside negative, from either start",
+   "test_seconds": 0.01,
+   "seconds": 22.48
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1807,
+   "function": "dino8::kernel::(anonymous namespace)::SignedFanVolume(dino8::kernel::(anonymous namespace)::Soup const&, std::vector<unsigned long, std::allocator<unsigned long> > const&, std::vector<char, std::allocator<char> > const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "    if (reversed[fi]) std::reverse(poly.begin(), poly.end());",
+   "mutated": "    if (!(reversed[fi])) std::reverse(poly.begin(), poly.end());",
+   "build_seconds": 19.43,
+   "killed_by": "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: outside: all six faces look away from the centre, closed, volume +1000",
+   "test_seconds": 0.02,
+   "seconds": 19.47
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1808,
+   "function": "dino8::kernel::(anonymous namespace)::SignedFanVolume(dino8::kernel::(anonymous namespace)::Soup const&, std::vector<unsigned long, std::allocator<unsigned long> > const&, std::vector<char, std::allocator<char> > const&)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "    const Vector3d a = s.p[static_cast<size_t>(poly[0])] - Point3d::Origin;",
+   "mutated": "    const Vector3d a = s.p[static_cast<size_t>(poly[0])] + Point3d::Origin;",
+   "build_seconds": 24.82,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.05,
+   "seconds": 24.89
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1809,
+   "function": "dino8::kernel::(anonymous namespace)::SignedFanVolume(dino8::kernel::(anonymous namespace)::Soup const&, std::vector<unsigned long, std::allocator<unsigned long> > const&, std::vector<char, std::allocator<char> > const&)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "    for (size_t k = 1; k + 1 < poly.size(); ++k) {",
+   "mutated": "    for (size_t k = -1; k + 1 < poly.size(); ++k) {",
+   "build_seconds": 21.17,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.07,
+   "seconds": 21.28
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1820,
+   "function": "dino8::kernel::(anonymous namespace)::WalkDirection(std::vector<int, std::allocator<int> > const&, int, int)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  for (size_t k = 0; k < poly.size(); ++k) {",
+   "mutated": "  for (size_t k = 0; k <= poly.size(); ++k) {",
+   "build_seconds": 22.53,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.04,
+   "seconds": 22.59
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1821,
+   "function": "dino8::kernel::(anonymous namespace)::WalkDirection(std::vector<int, std::allocator<int> > const&, int, int)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "    const int x = poly[k], y = poly[(k + 1) % poly.size()];",
+   "mutated": "    const int x = poly[k], y = poly[(k + 2) % poly.size()];",
+   "build_seconds": 20.36,
+   "killed_by": "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: outside: all six faces look away from the centre, closed, volume +1000",
+   "test_seconds": 0.01,
+   "seconds": 20.4
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1823,
+   "function": "dino8::kernel::(anonymous namespace)::WalkDirection(std::vector<int, std::allocator<int> > const&, int, int)",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "    if (x == b && y == a) return -1;",
+   "mutated": "    if (x == b && y == a) return 1;",
+   "build_seconds": 20.98,
+   "killed_by": "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: outside: all six faces look away from the centre, closed, volume +1000",
+   "test_seconds": 0.01,
+   "seconds": 21.0
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1829,
+   "function": "dino8::kernel::(anonymous namespace)::FlipFaceInPlace(ON_MeshFace&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (f.IsQuad()) {",
+   "mutated": "  if (!(f.IsQuad())) {",
+   "build_seconds": 19.4,
+   "killed_by": "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: outside: all six faces look away from the centre, closed, volume +1000",
+   "test_seconds": 0.01,
+   "seconds": 19.43
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1830,
+   "function": "dino8::kernel::(anonymous namespace)::FlipFaceInPlace(ON_MeshFace&)",
+   "operator": "literal-int",
+   "desc": "3 -> 4",
+   "original": "    std::swap(f.vi[0], f.vi[3]);",
+   "mutated": "    std::swap(f.vi[0], f.vi[4]);",
+   "build_seconds": 18.67,
+   "killed_by": "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: outside: all six faces look away from the centre, closed, volume +1000",
+   "test_seconds": 0.02,
+   "seconds": 18.72
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1831,
+   "function": "dino8::kernel::(anonymous namespace)::FlipFaceInPlace(ON_MeshFace&)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "    std::swap(f.vi[1], f.vi[2]);",
+   "mutated": "    std::swap(f.vi[0], f.vi[2]);",
+   "build_seconds": 19.93,
+   "killed_by": "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: outside: all six faces look away from the centre, closed, volume +1000",
+   "test_seconds": 0.01,
+   "seconds": 19.96
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1833,
+   "function": "dino8::kernel::(anonymous namespace)::FlipFaceInPlace(ON_MeshFace&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    std::swap(f.vi[0], f.vi[2]);",
+   "mutated": "    ;",
+   "build_seconds": 18.58,
+   "killed_by": "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Inside reverses the open pyramid (either way wound)",
+   "test_seconds": 0.01,
+   "seconds": 18.59
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1859,
+   "function": "dino8::kernel::RecalculateNormals(dino8::kernel::Mesh const&, bool)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "        const int effective_f = WalkDirection(poly, a, b) * (flip[f] ? -1 : 1);",
+   "mutated": "        const int effective_f = WalkDirection(poly, a, b) * (flip[f] ? -1 : 2);",
+   "build_seconds": 19.66,
+   "killed_by": "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: outside: all six faces look away from the centre, closed, volume +1000",
+   "test_seconds": 0.02,
+   "seconds": 19.73
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1867,
+   "function": "dino8::kernel::RecalculateNormals(dino8::kernel::Mesh const&, bool)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "        if (ef.at(Key(s.f[f][k], s.f[f][(k + 1) % s.f[f].size()])).size() != 2) closed = false;",
+   "mutated": "        if (!(ef.at(Key(s.f[f][k], s.f[f][(k + 1) % s.f[f].size()])).size() != 2)) closed = false;",
+   "build_seconds": 24.32,
+   "killed_by": "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: a fully reversed box: inside keeps it, outside turns it outward",
+   "test_seconds": 0.02,
+   "seconds": 24.36
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1873,
+   "function": "dino8::kernel::RecalculateNormals(dino8::kernel::Mesh const&, bool)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      flip_group = inside;",
+   "mutated": "      ;",
+   "build_seconds": 21.78,
+   "killed_by": "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: Inside reverses the open pyramid (either way wound)",
+   "test_seconds": 0.01,
+   "seconds": 21.8
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1876,
+   "function": "dino8::kernel::RecalculateNormals(dino8::kernel::Mesh const&, bool)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "      for (size_t f : group) flip[f] = flip[f] ? 0 : 1;",
+   "mutated": "      for (size_t f : group) flip[f] = flip[f] ? 0 : 2;",
+   "build_seconds": 22.14,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.06,
+   "seconds": 22.21
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1899,
+   "function": "dino8::kernel::FillHolesBySides(dino8::kernel::Mesh const&, int)",
+   "operator": "relational",
+   "desc": "!= -> ==",
+   "original": "    if (done.count(start) != 0) continue;",
+   "mutated": "    if (done.count(start) == 0) continue;",
+   "build_seconds": 20.11,
+   "killed_by": "extra::Sq10MeshFillHolesBySidesLimitIsInclusiveAndZeroFillsAll",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: limit 3: the face count is 23",
+   "test_seconds": 0.03,
+   "seconds": 20.16
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1907,
+   "function": "dino8::kernel::FillHolesBySides(dino8::kernel::Mesh const&, int)",
+   "operator": "break-continue",
+   "desc": "break -> continue",
+   "original": "        break;",
+   "mutated": "        continue;",
+   "build_seconds": 20.76,
+   "killed_by": "extra::Sq10MeshFillHolesBySidesLimitIsInclusiveAndZeroFillsAll",
+   "status": "killed",
+   "tag": "timeout",
+   "first_failing_check": "timeout after 20s",
+   "test_seconds": 20.11,
+   "seconds": 40.9
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1909,
+   "function": "dino8::kernel::FillHolesBySides(dino8::kernel::Mesh const&, int)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      v = it->second[0];",
+   "mutated": "      ;",
+   "build_seconds": 23.36,
+   "killed_by": "extra::Sq10MeshFillHolesBySidesLimitIsInclusiveAndZeroFillsAll",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: limit 3: the face count is 23",
+   "test_seconds": 0.05,
+   "seconds": 23.45
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1915,
+   "function": "dino8::kernel::FillHolesBySides(dino8::kernel::Mesh const&, int)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      loop.push_back(v);",
+   "mutated": "      ;",
+   "build_seconds": 28.79,
+   "killed_by": "extra::Sq10MeshFillHolesBySidesLimitIsInclusiveAndZeroFillsAll",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: limit 3: the face count is 23",
+   "test_seconds": 0.03,
+   "seconds": 28.84
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1925,
+   "function": "dino8::kernel::TriangulateFaces(dino8::kernel::Mesh const&, dino8::kernel::QuadTriangulation, int)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (min_vertices < 3) throw std::invalid_argument(\"dino8::kernel::TriangulateFaces: min_vertices must be >= 3\");",
+   "mutated": "  if (!(min_vertices < 3)) throw std::invalid_argument(\"dino8::kernel::TriangulateFaces: min_vertices must be >= 3\");",
+   "build_seconds": 28.64,
+   "killed_by": "extra::Sq10MeshTriangulateQuadMethodsAndMinimumVertices",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: extra::Sq10MeshTriangulateQuadMethodsAndMinimumVertices threw an uncaught exception instead of completing (dino8::kernel::TriangulateFaces: min_vertices must be >= 3)",
+   "test_seconds": 0.04,
+   "seconds": 28.7
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1928,
+   "function": "dino8::kernel::TriangulateFaces(dino8::kernel::Mesh const&, dino8::kernel::QuadTriangulation, int)::{lambda(ON_3dPoint const&, ON_3dPoint const&, ON_3dPoint const&)#1}::operator()(ON_3dPoint const&, ON_3dPoint const&, ON_3dPoint const&) const::{lambda(ON_3dPoint const&, ON_3dPoint const&, ON_3dPoint const&)#1}::operator()(ON_3dPoint const&, ON_3dPoint const&, ON_3dPoint const&) const",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "      const Vector3d u = q - p, w = r - p;",
+   "mutated": "      const Vector3d u = q - p, w = r + p;",
+   "build_seconds": 29.41,
+   "killed_by": "extra::Sq10MeshTriangulateQuadMethodsAndMinimumVertices",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: beauty: the quad splits along the diagonal this method picks, two counter-clockwise triangles of total area 10",
+   "test_seconds": 0.06,
+   "seconds": 29.51
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1929,
+   "function": "dino8::kernel::TriangulateFaces(dino8::kernel::Mesh const&, dino8::kernel::QuadTriangulation, int)::{lambda(ON_3dPoint const&, ON_3dPoint const&, ON_3dPoint const&)#1}::operator()(ON_3dPoint const&, ON_3dPoint const&, ON_3dPoint const&) const::{lambda(ON_3dPoint const&, ON_3dPoint const&, ON_3dPoint const&)#1}::operator()(ON_3dPoint const&, ON_3dPoint const&, ON_3dPoint const&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      return std::atan2(ON_CrossProduct(u, w).Length(), u * w);",
+   "mutated": "      return {};",
+   "build_seconds": 5.27,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/mesh_edit.cpp:1929:15: error: returning initializer list",
+   "seconds": 5.29
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1931,
+   "function": "dino8::kernel::TriangulateFaces(dino8::kernel::Mesh const&, dino8::kernel::QuadTriangulation, int)::{lambda(ON_3dPoint const&, ON_3dPoint const&, ON_3dPoint const&)#1}::operator()(ON_3dPoint const&, ON_3dPoint const&, ON_3dPoint const&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "    return std::min({angle_at(a, b, c), angle_at(b, c, a), angle_at(c, a, b)});",
+   "mutated": "    return {};",
+   "build_seconds": 5.46,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/mesh_edit.cpp:1931:13: error: returning initializer list",
+   "seconds": 5.49
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1940,
+   "function": "dino8::kernel::TriangulateFaces(dino8::kernel::Mesh const&, dino8::kernel::QuadTriangulation, int)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      raw.m_F.Append(f);",
+   "mutated": "      ;",
+   "build_seconds": 25.32,
+   "killed_by": "extra::Sq10MeshTriangulateQuadMethodsAndMinimumVertices",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: min vertices 4: the quad is split, the triangle kept as it was",
+   "test_seconds": 0.06,
+   "seconds": 25.45
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1945,
+   "function": "dino8::kernel::TriangulateFaces(dino8::kernel::Mesh const&, dino8::kernel::QuadTriangulation, int)::{lambda(int)#1}::operator()(int) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      return Point3d(q.x, q.y, q.z);",
+   "mutated": "      return {};",
+   "build_seconds": 7.02,
+   "status": "compile_failed",
+   "message": "../src/dino8-kernel/src/mesh_edit.cpp:1945:15: error: returning initializer list",
+   "seconds": 7.04
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1951,
+   "function": "dino8::kernel::TriangulateFaces(dino8::kernel::Mesh const&, dino8::kernel::QuadTriangulation, int)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "      case QuadTriangulation::FixedAlternate: use02 = false; break;",
+   "mutated": "      case QuadTriangulation::FixedAlternate: use02 = true; break;",
+   "build_seconds": 23.75,
+   "killed_by": "extra::Sq10MeshTriangulateQuadMethodsAndMinimumVertices",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: fixed alternate: the quad splits along the diagonal this method picks, two counter-clockwise triangles of total area 10",
+   "test_seconds": 0.04,
+   "seconds": 23.81
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1964,
+   "function": "dino8::kernel::TriangulateFaces(dino8::kernel::Mesh const&, dino8::kernel::QuadTriangulation, int)",
+   "operator": "literal-int",
+   "desc": "2 -> 3",
+   "original": "      t1.vi[0] = f.vi[0]; t1.vi[1] = f.vi[2]; t1.vi[2] = f.vi[3]; t1.vi[3] = f.vi[3];",
+   "mutated": "      t1.vi[0] = f.vi[0]; t1.vi[1] = f.vi[2]; t1.vi[3] = f.vi[3]; t1.vi[3] = f.vi[3];",
+   "build_seconds": 26.72,
+   "killed_by": "extra::Sq10MeshTriangulateQuadMethodsAndMinimumVertices",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: fixed: the quad splits along the diagonal this method picks, two counter-clockwise triangles of total area 10",
+   "test_seconds": 0.04,
+   "seconds": 26.8
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1980,
+   "function": "dino8::kernel::SolidifyMesh(dino8::kernel::Mesh const&, double, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "original": "  const double d_out = thickness * (1.0 + offset) / 2.0;",
+   "mutated": "  const double d_out = thickness * (2.0 + offset) / 2.0;",
+   "build_seconds": 25.85,
+   "killed_by": "extra::Sq10MeshSolidifyClosedMeshAndOffsetPlaceTheLayers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: offset -1.0: shell volume c (Ro^3 - Ri^3) = 1.23764",
+   "test_seconds": 0.06,
+   "seconds": 25.92
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1991,
+   "function": "dino8::kernel::SolidifyMesh(dino8::kernel::Mesh const&, double, double)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  for (int i = 0; i < n; ++i) raw.m_V.Append(outer.raw().m_V[i]);",
+   "mutated": "  for (int i = 0; i <= n; ++i) raw.m_V.Append(outer.raw().m_V[i]);",
+   "build_seconds": 26.44,
+   "killed_by": "extra::Sq10MeshSolidifyClosedMeshAndOffsetPlaceTheLayers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: offset -1.0: 24 vertices (none unused), 40 faces, 60 edges, closed",
+   "test_seconds": 0.07,
+   "seconds": 26.53
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1992,
+   "function": "dino8::kernel::SolidifyMesh(dino8::kernel::Mesh const&, double, double)",
+   "operator": "relational",
+   "desc": "< -> >",
+   "original": "  for (int i = 0; i < n; ++i) raw.m_V.Append(inner.raw().m_V[i]);",
+   "mutated": "  for (int i = 0; i > n; ++i) raw.m_V.Append(inner.raw().m_V[i]);",
+   "build_seconds": 28.35,
+   "killed_by": "extra::Sq10MeshSolidifyClosedMeshAndOffsetPlaceTheLayers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: offset -1.0: 24 vertices (none unused), 40 faces, 60 edges, closed",
+   "test_seconds": 0.06,
+   "seconds": 28.43
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1822,
+   "function": "dino8::kernel::(anonymous namespace)::WalkDirection(std::vector<int, std::allocator<int> > const&, int, int)",
+   "operator": "logical",
+   "desc": "&& -> ||",
+   "original": "    if (x == a && y == b) return 1;",
+   "mutated": "    if (x == a || y == b) return 1;",
+   "build_seconds": 22.64,
+   "killed_by": "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: outside: all six faces look away from the centre, closed, volume +1000",
+   "test_seconds": 0.02,
+   "seconds": 22.71
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1844,
+   "function": "dino8::kernel::RecalculateNormals(dino8::kernel::Mesh const&, bool)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  std::vector<char> flip(nf, 0), seen(nf, 0);",
+   "mutated": "  std::vector<char> flip(nf, 0), seen(nf, 1);",
+   "build_seconds": 18.84,
+   "killed_by": "extra::Sq10MeshRecalculateNormalsInsideOptionGroupsAndOpenMeshes",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: outside: all six faces look away from the centre, closed, volume +1000",
+   "test_seconds": 0.01,
+   "seconds": 18.88
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 1997,
+   "function": "dino8::kernel::SolidifyMesh(dino8::kernel::Mesh const&, double, double)",
+   "operator": "arith",
+   "desc": "+= -> -=",
+   "original": "    for (int k = 0; k < 4; ++k) f.vi[k] += n;",
+   "mutated": "    for (int k = 0; k < 4; ++k) f.vi[k] -= n;",
+   "build_seconds": 22.68,
+   "killed_by": "extra::Sq10MeshSolidifyClosedMeshAndOffsetPlaceTheLayers",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: offset -1.0: shell volume c (Ro^3 - Ri^3) = 1.23764",
+   "test_seconds": 0.04,
+   "seconds": 22.74
+  }
+ ]
+}

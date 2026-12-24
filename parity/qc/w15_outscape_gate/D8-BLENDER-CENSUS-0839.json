@@ -1,0 +1,547 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq26OutscapeFrameStretchRemapsOutputFrames"
+ ],
+ "control": null,
+ "lines": [
+  "outscape_sq26_cam.h:124-127,128-131"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h"
+ ],
+ "commit": "7efa2146272498fcff31787b520741c06fe0b294",
+ "seed": "1",
+ "executed_line_count": 6,
+ "candidate_mutants": 42,
+ "baseline": {
+  "extra::Sq26OutscapeFrameStretchRemapsOutputFrames": {
+   "seconds": 0.02,
+   "checks_ok": 11,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq26OutscapeFrameStretchRemapsOutputFrames"
+   ]
+  }
+ },
+ "mutants_tried": 16,
+ "killed": 15,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9375,
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 125,
+   "function": "dino8::kernel::outscape::StretchedFrameCount(long long, long long, long long, long long)",
+   "original": "  if (oldRange < 1 || newRange < 1 || end < start) return 0;",
+   "mutated": "  if (oldRange < 1 || newRange < 1 || end < start) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 125,
+   "function": "dino8::kernel::outscape::StretchedFrameCount(long long, long long, long long, long long)",
+   "original": "  if (oldRange < 1 || newRange < 1 || end < start) return 0;",
+   "mutated": "  if (oldRange < 1 || newRange < 1 || end <= start) return 0;",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: ratio 1 keeps the frame count",
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 125,
+   "function": "dino8::kernel::outscape::StretchedFrameCount(long long, long long, long long, long long)",
+   "original": "  if (oldRange < 1 || newRange < 1 || end < start) return 0;",
+   "mutated": "  if (oldRange < 1 || newRange < 1 || end < start) return 1;",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: an old or new range of 0 or below gives 0 frames",
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 125,
+   "function": "dino8::kernel::outscape::StretchedFrameCount(long long, long long, long long, long long)",
+   "original": "  if (oldRange < 1 || newRange < 1 || end < start) return 0;",
+   "mutated": "  if (oldRange < 1 && newRange < 1 || end < start) return 0;",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "tag": "check",
+   "first_failing_check": "FAILED: an old or new range of 0 or below gives 0 frames",
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 126,
+   "function": "dino8::kernel::outscape::StretchedFrameCount(long long, long long, long long, long long)",
+   "original": "  return static_cast<long long>(std::floor(static_cast<double>(end - start + 1) * static_cast<double>(newRange) / static_cast<double>(oldRange) + 0.5));",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: ratio 1 keeps the frame count",
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 126,
+   "function": "dino8::kernel::outscape::StretchedFrameCount(long long, long long, long long, long long)",
+   "original": "  return static_cast<long long>(std::floor(static_cast<double>(end - start + 1) * static_cast<double>(newRange) / static_cast<double>(oldRange) + 0.5));",
+   "mutated": "  return static_cast<long long>(std::floor(static_cast<double>(end - start + 1) * static_cast<double>(newRange) * static_cast<double>(oldRange) + 0.5));",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: ratio 1 keeps the frame count",
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 126,
+   "function": "dino8::kernel::outscape::StretchedFrameCount(long long, long long, long long, long long)",
+   "original": "  return static_cast<long long>(std::floor(static_cast<double>(end - start + 1) * static_cast<double>(newRange) / static_cast<double>(oldRange) + 0.5));",
+   "mutated": "  return static_cast<long long>(std::floor(static_cast<double>(end - start + 0) * static_cast<double>(newRange) / static_cast<double>(oldRange) + 0.5));",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: ratio 1 keeps the frame count",
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 126,
+   "function": "dino8::kernel::outscape::StretchedFrameCount(long long, long long, long long, long long)",
+   "original": "  return static_cast<long long>(std::floor(static_cast<double>(end - start + 1) * static_cast<double>(newRange) / static_cast<double>(oldRange) + 0.5));",
+   "mutated": "  return static_cast<long long>(std::floor(static_cast<double>(end - start + 1) * static_cast<double>(newRange) / static_cast<double>(oldRange) + -0.5));",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.5",
+   "tag": "check",
+   "first_failing_check": "FAILED: ratio 1 keeps the frame count",
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 129,
+   "function": "dino8::kernel::outscape::SourceTimeForOutputFrame(long long, long long, long long, long long)",
+   "original": "  if (oldRange < 1 || newRange < 1) return static_cast<double>(start);",
+   "mutated": "  if (oldRange < 2 || newRange < 1) return static_cast<double>(start);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: ratio 1: every output frame shows its own time",
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 129,
+   "function": "dino8::kernel::outscape::SourceTimeForOutputFrame(long long, long long, long long, long long)",
+   "original": "  if (oldRange < 1 || newRange < 1) return static_cast<double>(start);",
+   "mutated": "  if (oldRange < 1 || newRange <= 1) return static_cast<double>(start);",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "tag": "check",
+   "first_failing_check": "FAILED: ratio 1: every output frame shows its own time",
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 129,
+   "function": "dino8::kernel::outscape::SourceTimeForOutputFrame(long long, long long, long long, long long)",
+   "original": "  if (oldRange < 1 || newRange < 1) return static_cast<double>(start);",
+   "mutated": "  if (!(oldRange < 1 || newRange < 1)) return static_cast<double>(start);",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: ratio 1: every output frame shows its own time",
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 129,
+   "function": "dino8::kernel::outscape::SourceTimeForOutputFrame(long long, long long, long long, long long)",
+   "original": "  if (oldRange < 1 || newRange < 1) return static_cast<double>(start);",
+   "mutated": "  if (oldRange < 1 || newRange < 1) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: the source time of a refused ratio is the start",
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 130,
+   "function": "dino8::kernel::outscape::SourceTimeForOutputFrame(long long, long long, long long, long long)",
+   "original": "  return static_cast<double>(start) + static_cast<double>(outFrame - start) * static_cast<double>(oldRange) / static_cast<double>(newRange);",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: ratio 1: every output frame shows its own time",
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 130,
+   "function": "dino8::kernel::outscape::SourceTimeForOutputFrame(long long, long long, long long, long long)",
+   "original": "  return static_cast<double>(start) + static_cast<double>(outFrame - start) * static_cast<double>(oldRange) / static_cast<double>(newRange);",
+   "mutated": "  return static_cast<double>(start) + static_cast<double>(outFrame - start) / static_cast<double>(oldRange) / static_cast<double>(newRange);",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: new 1, old 2 halves 10 frames to 5 and frame 3 shows time 5",
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 130,
+   "function": "dino8::kernel::outscape::SourceTimeForOutputFrame(long long, long long, long long, long long)",
+   "original": "  return static_cast<double>(start) + static_cast<double>(outFrame - start) * static_cast<double>(oldRange) / static_cast<double>(newRange);",
+   "mutated": "  return static_cast<double>(start) + static_cast<double>(outFrame + start) * static_cast<double>(oldRange) / static_cast<double>(newRange);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: ratio 1: every output frame shows its own time",
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 130,
+   "function": "dino8::kernel::outscape::SourceTimeForOutputFrame(long long, long long, long long, long long)",
+   "original": "  return static_cast<double>(start) + static_cast<double>(outFrame - start) * static_cast<double>(oldRange) / static_cast<double>(newRange);",
+   "mutated": "  return static_cast<double>(start) - static_cast<double>(outFrame - start) * static_cast<double>(oldRange) / static_cast<double>(newRange);",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: ratio 1: every output frame shows its own time",
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "relational": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 3,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "logical": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h :: dino8::kernel::outscape::StretchedFrameCount(long long, long long, long long, long long)": {
+   "killed": 7,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h :: dino8::kernel::outscape::SourceTimeForOutputFrame(long long, long long, long long, long long)": {
+   "killed": 8,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 156.1,
+  "per_mutant_wall": 9.8,
+  "per_mutant_worker_mean": 9.8,
+  "build_mean": 9.7,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 24,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 125,
+   "function": "dino8::kernel::outscape::StretchedFrameCount(long long, long long, long long, long long)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  if (oldRange < 1 || newRange < 1 || end < start) return 0;",
+   "mutated": "  if (oldRange < 1 || newRange < 1 || end <= start) return 0;",
+   "build_seconds": 10.19,
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ratio 1 keeps the frame count",
+   "test_seconds": 0.03,
+   "seconds": 10.28
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 125,
+   "function": "dino8::kernel::outscape::StretchedFrameCount(long long, long long, long long, long long)",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  if (oldRange < 1 || newRange < 1 || end < start) return 0;",
+   "mutated": "  if (oldRange < 1 || newRange < 1 || end < start) return 1;",
+   "build_seconds": 12.08,
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an old or new range of 0 or below gives 0 frames",
+   "test_seconds": 0.02,
+   "seconds": 12.14
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 125,
+   "function": "dino8::kernel::outscape::StretchedFrameCount(long long, long long, long long, long long)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (oldRange < 1 || newRange < 1 || end < start) return 0;",
+   "mutated": "  if (oldRange < 1 || newRange < 1 || end < start) return {};",
+   "build_seconds": 10.24,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.02,
+   "seconds": 10.31
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 125,
+   "function": "dino8::kernel::outscape::StretchedFrameCount(long long, long long, long long, long long)",
+   "operator": "logical",
+   "desc": "|| -> &&",
+   "original": "  if (oldRange < 1 || newRange < 1 || end < start) return 0;",
+   "mutated": "  if (oldRange < 1 && newRange < 1 || end < start) return 0;",
+   "build_seconds": 9.85,
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: an old or new range of 0 or below gives 0 frames",
+   "test_seconds": 0.03,
+   "seconds": 9.91
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 126,
+   "function": "dino8::kernel::outscape::StretchedFrameCount(long long, long long, long long, long long)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return static_cast<long long>(std::floor(static_cast<double>(end - start + 1) * static_cast<double>(newRange) / static_cast<double>(oldRange) + 0.5));",
+   "mutated": "  return {};",
+   "build_seconds": 8.39,
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ratio 1 keeps the frame count",
+   "test_seconds": 0.02,
+   "seconds": 8.5
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 126,
+   "function": "dino8::kernel::outscape::StretchedFrameCount(long long, long long, long long, long long)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  return static_cast<long long>(std::floor(static_cast<double>(end - start + 1) * static_cast<double>(newRange) / static_cast<double>(oldRange) + 0.5));",
+   "mutated": "  return static_cast<long long>(std::floor(static_cast<double>(end - start + 1) * static_cast<double>(newRange) * static_cast<double>(oldRange) + 0.5));",
+   "build_seconds": 8.89,
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ratio 1 keeps the frame count",
+   "test_seconds": 0.02,
+   "seconds": 8.99
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 126,
+   "function": "dino8::kernel::outscape::StretchedFrameCount(long long, long long, long long, long long)",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "  return static_cast<long long>(std::floor(static_cast<double>(end - start + 1) * static_cast<double>(newRange) / static_cast<double>(oldRange) + 0.5));",
+   "mutated": "  return static_cast<long long>(std::floor(static_cast<double>(end - start + 0) * static_cast<double>(newRange) / static_cast<double>(oldRange) + 0.5));",
+   "build_seconds": 11.38,
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ratio 1 keeps the frame count",
+   "test_seconds": 0.02,
+   "seconds": 11.42
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 126,
+   "function": "dino8::kernel::outscape::StretchedFrameCount(long long, long long, long long, long long)",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 0.5",
+   "original": "  return static_cast<long long>(std::floor(static_cast<double>(end - start + 1) * static_cast<double>(newRange) / static_cast<double>(oldRange) + 0.5));",
+   "mutated": "  return static_cast<long long>(std::floor(static_cast<double>(end - start + 1) * static_cast<double>(newRange) / static_cast<double>(oldRange) + -0.5));",
+   "build_seconds": 10.31,
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ratio 1 keeps the frame count",
+   "test_seconds": 0.02,
+   "seconds": 10.44
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 129,
+   "function": "dino8::kernel::outscape::SourceTimeForOutputFrame(long long, long long, long long, long long)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "  if (oldRange < 1 || newRange < 1) return static_cast<double>(start);",
+   "mutated": "  if (oldRange < 2 || newRange < 1) return static_cast<double>(start);",
+   "build_seconds": 9.46,
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ratio 1: every output frame shows its own time",
+   "test_seconds": 0.03,
+   "seconds": 9.53
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 129,
+   "function": "dino8::kernel::outscape::SourceTimeForOutputFrame(long long, long long, long long, long long)",
+   "operator": "relational",
+   "desc": "< -> <=",
+   "original": "  if (oldRange < 1 || newRange < 1) return static_cast<double>(start);",
+   "mutated": "  if (oldRange < 1 || newRange <= 1) return static_cast<double>(start);",
+   "build_seconds": 7.58,
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ratio 1: every output frame shows its own time",
+   "test_seconds": 0.01,
+   "seconds": 7.63
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 129,
+   "function": "dino8::kernel::outscape::SourceTimeForOutputFrame(long long, long long, long long, long long)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (oldRange < 1 || newRange < 1) return static_cast<double>(start);",
+   "mutated": "  if (!(oldRange < 1 || newRange < 1)) return static_cast<double>(start);",
+   "build_seconds": 10.15,
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ratio 1: every output frame shows its own time",
+   "test_seconds": 0.02,
+   "seconds": 10.21
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 129,
+   "function": "dino8::kernel::outscape::SourceTimeForOutputFrame(long long, long long, long long, long long)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (oldRange < 1 || newRange < 1) return static_cast<double>(start);",
+   "mutated": "  if (oldRange < 1 || newRange < 1) return {};",
+   "build_seconds": 10.85,
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: the source time of a refused ratio is the start",
+   "test_seconds": 0.02,
+   "seconds": 10.89
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 130,
+   "function": "dino8::kernel::outscape::SourceTimeForOutputFrame(long long, long long, long long, long long)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return static_cast<double>(start) + static_cast<double>(outFrame - start) * static_cast<double>(oldRange) / static_cast<double>(newRange);",
+   "mutated": "  return {};",
+   "build_seconds": 7.41,
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ratio 1: every output frame shows its own time",
+   "test_seconds": 0.02,
+   "seconds": 7.47
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 130,
+   "function": "dino8::kernel::outscape::SourceTimeForOutputFrame(long long, long long, long long, long long)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "  return static_cast<double>(start) + static_cast<double>(outFrame - start) * static_cast<double>(oldRange) / static_cast<double>(newRange);",
+   "mutated": "  return static_cast<double>(start) + static_cast<double>(outFrame - start) / static_cast<double>(oldRange) / static_cast<double>(newRange);",
+   "build_seconds": 7.89,
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: new 1, old 2 halves 10 frames to 5 and frame 3 shows time 5",
+   "test_seconds": 0.01,
+   "seconds": 7.94
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 130,
+   "function": "dino8::kernel::outscape::SourceTimeForOutputFrame(long long, long long, long long, long long)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "  return static_cast<double>(start) + static_cast<double>(outFrame - start) * static_cast<double>(oldRange) / static_cast<double>(newRange);",
+   "mutated": "  return static_cast<double>(start) + static_cast<double>(outFrame + start) * static_cast<double>(oldRange) / static_cast<double>(newRange);",
+   "build_seconds": 10.95,
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ratio 1: every output frame shows its own time",
+   "test_seconds": 0.02,
+   "seconds": 11.0
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_sq26_cam.h",
+   "line": 130,
+   "function": "dino8::kernel::outscape::SourceTimeForOutputFrame(long long, long long, long long, long long)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  return static_cast<double>(start) + static_cast<double>(outFrame - start) * static_cast<double>(oldRange) / static_cast<double>(newRange);",
+   "mutated": "  return static_cast<double>(start) - static_cast<double>(outFrame - start) * static_cast<double>(oldRange) / static_cast<double>(newRange);",
+   "build_seconds": 9.34,
+   "killed_by": "extra::Sq26OutscapeFrameStretchRemapsOutputFrames",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: ratio 1: every output frame shows its own time",
+   "test_seconds": 0.02,
+   "seconds": 9.39
+  }
+ ]
+}

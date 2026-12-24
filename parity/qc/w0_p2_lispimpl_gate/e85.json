@@ -1,0 +1,144 @@
+{
+ "tool": "mutgate2 2.0",
+ "tests": [
+  "extra::FamLispImplRow0085"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-app/src/script/Lisp.cpp:28,3831"
+ ],
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "27377e825daac1907fa171d8702b1e4198d2d5e5",
+ "seed": "4177",
+ "executed_line_count": 2,
+ "candidate_mutants": 2,
+ "baseline": {
+  "extra::FamLispImplRow0085": {
+   "seconds": 0.01,
+   "checks_ok": 26,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamLispImplRow0085"
+   ],
+   "ok_hash": "934a658e7080eab9"
+  }
+ },
+ "mutants_tried": 2,
+ "killed": 2,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3831,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#217}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\"*pop-error-mode*\"] = [](Interp&, List& a) { NeedArgs(\"*pop-error-mode*\", a, 0, 0); return True(); };",
+   "mutated": "    t[\"*pop-error-mode*\"] = [](Interp&, List& a) { NeedArgs(\"*pop-error-mode*\", a, 1, 0); return True(); };",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-LISP-0085 c1: (*pop-error-mode*) ->    [got error: too few arguments to *pop-error-mode*]",
+   "killed_by": "extra::FamLispImplRow0085"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3831,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#217}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\"*pop-error-mode*\"] = [](Interp&, List& a) { NeedArgs(\"*pop-error-mode*\", a, 0, 0); return True(); };",
+   "mutated": "    t[\"*pop-error-mode*\"] = [](Interp&, List& a) { NeedArgs(\"*pop-error-mode*\", a, 0, 1); return True(); };",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-LISP-0085 c4: (*pop-error-mode* 1) ->    [got T (type 1)]",
+   "killed_by": "extra::FamLispImplRow0085"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#217}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 28.4,
+  "per_mutant_wall": 14.18,
+  "per_mutant_worker_mean": 0.01,
+  "build_mean": null,
+  "test_mean": 0.01,
+  "baseline_tests": 0.0,
+  "jobs": 2,
+  "schemata_build_total": 28.3,
+  "end_to_end": 31.6
+ },
+ "jobs": 2,
+ "max": 9999,
+ "paths": {
+  "schemata": 2,
+  "fallback_rebuild": 0,
+  "syntax_check_compile_failed": 0,
+  "fallback_compile_failed": 0,
+  "fallback_reasons": {}
+ },
+ "schemata": {
+  "enabled": true,
+  "generations": 1,
+  "builds": 1,
+  "planned_in_pool": 2,
+  "rejected_in_pool": 0
+ },
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3831,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#217}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    t[\"*pop-error-mode*\"] = [](Interp&, List& a) { NeedArgs(\"*pop-error-mode*\", a, 0, 0); return True(); };",
+   "mutated": "    t[\"*pop-error-mode*\"] = [](Interp&, List& a) { NeedArgs(\"*pop-error-mode*\", a, 1, 0); return True(); };",
+   "mutant_id": 1,
+   "path": "schemata",
+   "killed_by": "extra::FamLispImplRow0085",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-LISP-0085 c1: (*pop-error-mode*) ->    [got error: too few arguments to *pop-error-mode*]",
+   "test_seconds": 0.01,
+   "seconds": 0.01,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3831,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#217}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    t[\"*pop-error-mode*\"] = [](Interp&, List& a) { NeedArgs(\"*pop-error-mode*\", a, 0, 0); return True(); };",
+   "mutated": "    t[\"*pop-error-mode*\"] = [](Interp&, List& a) { NeedArgs(\"*pop-error-mode*\", a, 0, 1); return True(); };",
+   "mutant_id": 2,
+   "path": "schemata",
+   "killed_by": "extra::FamLispImplRow0085",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-LISP-0085 c4: (*pop-error-mode* 1) ->    [got T (type 1)]",
+   "test_seconds": 0.01,
+   "seconds": 0.01,
+   "confirmed_alone": true
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq11OutscapeLambertianEmitterRadiatesPiLuminanceAreaLumens"
+ ],
+ "control": null,
+ "lines": [
+  "outscape_calc.h:292-292"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_calc.h"
+ ],
+ "commit": "e9f01ef15b5ccd59978d5a106f623f81cfc18c6b",
+ "seed": "1",
+ "executed_line_count": 1,
+ "candidate_mutants": 2,
+ "baseline": {
+  "extra::Sq11OutscapeLambertianEmitterRadiatesPiLuminanceAreaLumens": {
+   "seconds": 0.01,
+   "checks_ok": 22,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq11OutscapeLambertianEmitterRadiatesPiLuminanceAreaLumens"
+   ]
+  }
+ },
+ "mutants_tried": 2,
+ "killed": 2,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 292,
+   "function": "dino8::kernel::outscape::LambertianEmitterLumens(double, double)",
+   "original": "inline double LambertianEmitterLumens(double luminance, double areaSquareMetres) { return kPi * luminance * areaSquareMetres; }",
+   "mutated": "inline double LambertianEmitterLumens(double luminance, double areaSquareMetres) { return kPi / luminance * areaSquareMetres; }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: emitter: 100 cd/m2 over 2 m2 is 200 pi = 628.3185 lm",
+   "killed_by": "extra::Sq11OutscapeLambertianEmitterRadiatesPiLuminanceAreaLumens"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 292,
+   "function": "dino8::kernel::outscape::LambertianEmitterLumens(double, double)",
+   "original": "inline double LambertianEmitterLumens(double luminance, double areaSquareMetres) { return kPi * luminance * areaSquareMetres; }",
+   "mutated": "inline double LambertianEmitterLumens(double luminance, double areaSquareMetres) { return kPi * luminance / areaSquareMetres; }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: emitter: 100 cd/m2 over 2 m2 is 200 pi = 628.3185 lm",
+   "killed_by": "extra::Sq11OutscapeLambertianEmitterRadiatesPiLuminanceAreaLumens"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "arith": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_calc.h :: dino8::kernel::outscape::LambertianEmitterLumens(double, double)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 9.2,
+  "per_mutant_wall": 4.6,
+  "per_mutant_worker_mean": 4.6,
+  "build_mean": 4.6,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 292,
+   "function": "dino8::kernel::outscape::LambertianEmitterLumens(double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline double LambertianEmitterLumens(double luminance, double areaSquareMetres) { return kPi * luminance * areaSquareMetres; }",
+   "mutated": "inline double LambertianEmitterLumens(double luminance, double areaSquareMetres) { return kPi / luminance * areaSquareMetres; }",
+   "build_seconds": 4.94,
+   "killed_by": "extra::Sq11OutscapeLambertianEmitterRadiatesPiLuminanceAreaLumens",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: emitter: 100 cd/m2 over 2 m2 is 200 pi = 628.3185 lm",
+   "test_seconds": 0.0,
+   "seconds": 4.96
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+   "line": 292,
+   "function": "dino8::kernel::outscape::LambertianEmitterLumens(double, double)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline double LambertianEmitterLumens(double luminance, double areaSquareMetres) { return kPi * luminance * areaSquareMetres; }",
+   "mutated": "inline double LambertianEmitterLumens(double luminance, double areaSquareMetres) { return kPi * luminance / areaSquareMetres; }",
+   "build_seconds": 4.25,
+   "killed_by": "extra::Sq11OutscapeLambertianEmitterRadiatesPiLuminanceAreaLumens",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: emitter: 100 cd/m2 over 2 m2 is 200 pi = 628.3185 lm",
+   "test_seconds": 0.01,
+   "seconds": 4.28
+  }
+ ]
+}

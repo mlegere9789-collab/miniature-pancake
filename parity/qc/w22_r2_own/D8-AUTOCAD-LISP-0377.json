@@ -1,0 +1,92 @@
+[
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      NeedArgs(\"write-line\", a, 1, 2);",
+  "new": "      NeedArgs(\"write-line\", a, 0, 2);",
+  "why": "one argument too few accepted",
+  "status": "killed",
+  "how": "crash/exit",
+  "first": ""
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      NeedArgs(\"write-line\", a, 1, 2);",
+  "new": "      NeedArgs(\"write-line\", a, 1, 3);",
+  "why": "one argument too many accepted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0377 write-line: (write-line \"x\" g g) -> an error   [got \"x\" (type 4)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      const std::string& text = NeedStr(\"write-line\", a[0]);",
+  "new": "      const std::string& text = a[0].s;",
+  "why": "string type check dropped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0377 write-line: (write-line 5) -> an error   [got 5 (type 2)]"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      const std::string& text = NeedStr(\"write-line\", a[0]);\n      if (a.size() == 2) {",
+  "new": "      const std::string& text = NeedStr(\"write-line\", a[0]);\n      if (!(a.size() == 2)) {",
+  "why": "guard negated",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0377: the file holds each string followed by a newline, in order, unquoted"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "      const std::string& text = NeedStr(\"write-line\", a[0]);\n      if (a.size() == 2) {",
+  "new": "      const std::string& text = NeedStr(\"write-line\", a[0]);\n      if (a.size() != 2) {",
+  "why": "comparison == flipped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0377: the file holds each string followed by a newline, in order, unquoted"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "        if (a[1].t != Value::T::File || !in.files_.count(a[1].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[1], true) + \" in write-line\");",
+  "new": "        if (a[1].t == Value::T::File || !in.files_.count(a[1].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[1], true) + \" in write-line\");",
+  "why": "comparison != flipped",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0377 write-line: (write-line \"hello\" f) -> string \"hello\"   [got error: bad argument type: file descriptor of an open file: #<file \"/tmp/d8_sq8_script_wl_2700575064094/drawing/out.txt\"> i"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "        std::fwrite(text.data(), 1, text.size(), f.fp);",
+  "new": "        ;",
+  "why": "statement deleted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0377: the file holds each string followed by a newline, in order, unquoted"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "        if (a[1].t != Value::T::File || !in.files_.count(a[1].i)) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[1], true) + \" in write-line\");",
+  "new": "        if (!(a[1].t != Value::T::File || !in.files_.count(a[1].i))) Fail(\"bad argument type: file descriptor of an open file: \" + Interp::Format(a[1], true) + \" in write-line\");",
+  "why": "guard negated",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0377 write-line: (write-line \"hello\" f) -> string \"hello\"   [got error: bad argument type: file descriptor of an open file: #<file \"/tmp/d8_sq8_script_wl_2784054054212/drawing/out.txt\"> i"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "        std::fputc('\\n', f.fp);",
+  "new": "        ;",
+  "why": "statement deleted",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0377: the file holds each string followed by a newline, in order, unquoted"
+ },
+ {
+  "file": "dino8-app/src/script/Lisp.cpp",
+  "old": "        if (!f.writable) Fail(\"bad argument: the file is not open for writing in write-line\");",
+  "new": "        if (!(!f.writable)) Fail(\"bad argument: the file is not open for writing in write-line\");",
+  "why": "guard negated",
+  "status": "killed",
+  "how": "check",
+  "first": "FAILED: LISP-0377 write-line: (write-line \"hello\" f) -> string \"hello\"   [got error: bad argument: the file is not open for writing in write-line]"
+ }
+]

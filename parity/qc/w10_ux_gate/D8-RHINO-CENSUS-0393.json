@@ -1,0 +1,19 @@
+{
+ "row": "D8-RHINO-CENSUS-0393",
+ "group": "perp",
+ "group_file": "parity/qc/w10_ux_gate/perp_group.json",
+ "tests": [
+  "extra::Sq10UxSnapPerpendicular",
+  "extra::Sq10UxSnapPerpendicularEdge"
+ ],
+ "files": [
+  "dino8-kernel/src/ux_snap.cpp"
+ ],
+ "mutants_tried": 67,
+ "killed": 52,
+ "survived": 8,
+ "compile_failed": 7,
+ "kill_rate": 0.8667,
+ "seed": "1",
+ "survivors_note": "equivalent: return {} equals std::nullopt; start angle always 0 (see quad); comparisons at exactly 2 pi - 1e-9, 1e-9 and a length of 0 (a zero-length edge gives NaN, which never hits); a third loop pass or a negated half turn only repeats a point already listed"
+}

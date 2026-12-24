@@ -1,0 +1,93 @@
+[
+ {
+  "id": "P1",
+  "row": "D8-RHINO-PAIN-0071",
+  "result": "killed",
+  "desc": "dy beyond the bottom measured to y+h-2",
+  "first": "FAILED: a tie of 25 and 25 between A (first) and B goes to the first: A"
+ },
+ {
+  "id": "P2",
+  "row": "D8-RHINO-PAIN-0071",
+  "result": "killed",
+  "desc": "dy beyond the bottom measured to y+h+1",
+  "first": "FAILED: the same tie with B listed first goes to the first: B"
+ },
+ {
+  "id": "P3",
+  "row": "D8-RHINO-PAIN-0071",
+  "result": "killed",
+  "desc": "a monitor of width 1 refused",
+  "first": "FAILED: a 1 x 1 popup at the pointer of a 1 x 1 monitor sits on it"
+ },
+ {
+  "id": "P4",
+  "row": "D8-RHINO-PAIN-0071",
+  "result": "killed",
+  "desc": "a monitor of height 1 refused",
+  "first": "FAILED: a 1 x 1 popup at the pointer of a 1 x 1 monitor sits on it"
+ },
+ {
+  "id": "P5",
+  "row": "D8-RHINO-PAIN-0071",
+  "result": "killed",
+  "desc": "a popup of width 1 refused",
+  "first": "FAILED: a 1 x 1 popup at the pointer of a 1 x 1 monitor sits on it"
+ },
+ {
+  "id": "P6",
+  "row": "D8-RHINO-PAIN-0071",
+  "result": "killed",
+  "desc": "a popup of height 1 refused",
+  "first": "FAILED: a 1 x 1 popup at the pointer of a 1 x 1 monitor sits on it"
+ },
+ {
+  "id": "P7",
+  "row": "D8-RHINO-PAIN-0071",
+  "result": "killed",
+  "desc": "ties go to the later monitor",
+  "first": "FAILED: a tie of 25 and 25 between A (first) and B goes to the first: A"
+ },
+ {
+  "id": "P8",
+  "row": "D8-RHINO-PAIN-0071",
+  "result": "killed",
+  "desc": "dx beyond the right edge to x+w",
+  "first": "FAILED: the same tie with B listed first goes to the first: B"
+ },
+ {
+  "id": "S1",
+  "row": "D8-RHINO-PAIN-0071",
+  "result": "killed",
+  "desc": "a monitor of height 0 is not ignored",
+  "first": "FAILED: a monitor of height 0 or of width 0 is ignored even when the pointer is next to it"
+ },
+ {
+  "id": "S2",
+  "row": "D8-RHINO-PAIN-0071",
+  "result": "killed",
+  "desc": "a monitor of width 0 is not ignored",
+  "first": "FAILED: a monitor of height 0 or of width 0 is ignored even when the pointer is next to it"
+ },
+ {
+  "id": "S3",
+  "row": "D8-RHINO-PAIN-0071",
+  "result": "killed",
+  "desc": "the bottom threshold is y+h+1",
+  "first": "FAILED: the last row of the upper monitor is its own, the next row is the lower monitor's; one row below the lower one still maps to it"
+ },
+ {
+  "id": "S4",
+  "row": "D8-RHINO-PAIN-0071",
+  "result": "survived",
+  "desc": "the bottom threshold is y+h-2",
+  "first": null
+ },
+ {
+  "id": "S5",
+  "row": "D8-RHINO-PAIN-0071",
+  "result": "killed",
+  "desc": "the right threshold is x+w+1",
+  "first": "FAILED: the last column of the left monitor is its own, the next column is the right monitor's; one column right of the right one still maps to it"
+ }
+]

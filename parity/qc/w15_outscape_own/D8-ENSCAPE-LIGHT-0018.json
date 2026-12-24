@@ -1,0 +1,44 @@
+{
+ "row": "D8-ENSCAPE-LIGHT-0018",
+ "tests": [
+  "extra::Sq21OutscapePhotometricOpeningInFeetIsConvertedToMetres"
+ ],
+ "mutants": [
+  {
+   "name": "l18_foot",
+   "status": "killed",
+   "detail": "FAILED: 3.280839895 x 1.640419948 x 0.5 ft is 1 x 0.5 x 0.1524 m"
+  },
+  {
+   "name": "l18_swapped",
+   "status": "killed",
+   "detail": "FAILED: 3.280839895 x 1.640419948 x 0.5 ft is 1 x 0.5 x 0.1524 m"
+  },
+  {
+   "name": "l18_width_only",
+   "status": "killed",
+   "detail": "FAILED: 3.280839895 x 1.640419948 x 0.5 ft is 1 x 0.5 x 0.1524 m"
+  },
+  {
+   "name": "l18_height",
+   "status": "killed",
+   "detail": "FAILED: 3.280839895 x 1.640419948 x 0.5 ft is 1 x 0.5 x 0.1524 m"
+  },
+  {
+   "name": "l18_units_check",
+   "status": "killed",
+   "detail": "FAILED: an unknown units type gives NaN"
+  },
+  {
+   "name": "l18_ok_check",
+   "status": "killed",
+   "detail": "FAILED: a profile that did not parse gives NaN"
+  },
+  {
+   "name": "l18_divide",
+   "status": "killed",
+   "detail": "FAILED: 3.280839895 x 1.640419948 x 0.5 ft is 1 x 0.5 x 0.1524 m"
+  }
+ ],
+ "justified_equivalent": {}
+}

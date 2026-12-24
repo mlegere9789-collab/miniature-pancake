@@ -1,0 +1,253 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq8OutscapeGlassTintDeepensWithThickness"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h"
+ ],
+ "commit": "23ea8fd4749073b96b0e24ba0467d37048ce32b0",
+ "seed": "2",
+ "executed_line_count": 5,
+ "candidate_mutants": 31,
+ "baseline": {
+  "extra::Sq8OutscapeGlassTintDeepensWithThickness": {
+   "seconds": 0.01,
+   "checks_ok": 9,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq8OutscapeGlassTintDeepensWithThickness"
+   ]
+  }
+ },
+ "mutants_tried": 6,
+ "killed": 6,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 93,
+   "function": "dino8::kernel::outscape::GlassTintAtThickness(dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "original": "  if (!(referenceThickness > 0.0) || thickness < 0.0) return {-1.0, -1.0, -1.0};",
+   "mutated": "  if (!(referenceThickness > 0.0) || thickness < 0.0) return {-1.0, 1.0, -1.0};",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass tint: a negative thickness or a non-positive reference thickness is refused",
+   "killed_by": "extra::Sq8OutscapeGlassTintDeepensWithThickness"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 93,
+   "function": "dino8::kernel::outscape::GlassTintAtThickness(dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "original": "  if (!(referenceThickness > 0.0) || thickness < 0.0) return {-1.0, -1.0, -1.0};",
+   "mutated": "  if (!(referenceThickness > 0.0) || thickness < 0.0) return {-0.0, -1.0, -1.0};",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass tint: a negative thickness or a non-positive reference thickness is refused",
+   "killed_by": "extra::Sq8OutscapeGlassTintDeepensWithThickness"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 94,
+   "function": "dino8::kernel::outscape::GlassTintAtThickness(dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "original": "  const double k = thickness / referenceThickness;",
+   "mutated": "  const double k = thickness * referenceThickness;",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass tint: twice the thickness squares the colour",
+   "killed_by": "extra::Sq8OutscapeGlassTintDeepensWithThickness"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 95,
+   "function": "dino8::kernel::outscape::GlassTintAtThickness(dino8::kernel::outscape::Rgb3 const&, double, double)::{lambda(double)#1}::operator()(double) const",
+   "original": "  auto f = [&](double c) { return c <= 0.0 ? (k > 0.0 ? 0.0 : 1.0) : std::pow(c, k); };",
+   "mutated": "  auto f = [&](double c) { return c <= 0.0 ? (k > 0.0 ? 0.0 : 2.0) : std::pow(c, k); };",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass tint: an opaque channel stays opaque for t > 0, a clear channel stays clear",
+   "killed_by": "extra::Sq8OutscapeGlassTintDeepensWithThickness"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 95,
+   "function": "dino8::kernel::outscape::GlassTintAtThickness(dino8::kernel::outscape::Rgb3 const&, double, double)::{lambda(double)#1}::operator()(double) const",
+   "original": "  auto f = [&](double c) { return c <= 0.0 ? (k > 0.0 ? 0.0 : 1.0) : std::pow(c, k); };",
+   "mutated": "  auto f = [&](double c) { return c <= 0.0 ? (k > 0.0 ? 0.0 : -1.0) : std::pow(c, k); };",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass tint: an opaque channel stays opaque for t > 0, a clear channel stays clear",
+   "killed_by": "extra::Sq8OutscapeGlassTintDeepensWithThickness"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 96,
+   "function": "dino8::kernel::outscape::GlassTintAtThickness(dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "original": "  return {f(tintAtReference.r), f(tintAtReference.g), f(tintAtReference.b)};",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass tint: twice the thickness squares the colour",
+   "killed_by": "extra::Sq8OutscapeGlassTintDeepensWithThickness"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "unary-minus": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-float": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h :: dino8::kernel::outscape::GlassTintAtThickness(dino8::kernel::outscape::Rgb3 const&, double, double)": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/outscape_shade.h :: dino8::kernel::outscape::GlassTintAtThickness(dino8::kernel::outscape::Rgb3 const&, double, double)::{lambda(double)#1}::operator()(double) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 258.0,
+  "per_mutant_wall": 43.0,
+  "per_mutant_worker_mean": 43.0,
+  "build_mean": 43.0,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 93,
+   "function": "dino8::kernel::outscape::GlassTintAtThickness(dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "operator": "unary-minus",
+   "desc": "remove unary minus",
+   "original": "  if (!(referenceThickness > 0.0) || thickness < 0.0) return {-1.0, -1.0, -1.0};",
+   "mutated": "  if (!(referenceThickness > 0.0) || thickness < 0.0) return {-1.0, 1.0, -1.0};",
+   "build_seconds": 44.04,
+   "killed_by": "extra::Sq8OutscapeGlassTintDeepensWithThickness",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass tint: a negative thickness or a non-positive reference thickness is refused",
+   "test_seconds": 0.02,
+   "seconds": 44.08
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 93,
+   "function": "dino8::kernel::outscape::GlassTintAtThickness(dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "operator": "literal-float",
+   "desc": "1.0 -> 0.0",
+   "original": "  if (!(referenceThickness > 0.0) || thickness < 0.0) return {-1.0, -1.0, -1.0};",
+   "mutated": "  if (!(referenceThickness > 0.0) || thickness < 0.0) return {-0.0, -1.0, -1.0};",
+   "build_seconds": 42.33,
+   "killed_by": "extra::Sq8OutscapeGlassTintDeepensWithThickness",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass tint: a negative thickness or a non-positive reference thickness is refused",
+   "test_seconds": 0.01,
+   "seconds": 42.35
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 94,
+   "function": "dino8::kernel::outscape::GlassTintAtThickness(dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "operator": "arith",
+   "desc": "/ -> *",
+   "original": "  const double k = thickness / referenceThickness;",
+   "mutated": "  const double k = thickness * referenceThickness;",
+   "build_seconds": 43.9,
+   "killed_by": "extra::Sq8OutscapeGlassTintDeepensWithThickness",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass tint: twice the thickness squares the colour",
+   "test_seconds": 0.02,
+   "seconds": 43.94
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 95,
+   "function": "dino8::kernel::outscape::GlassTintAtThickness(dino8::kernel::outscape::Rgb3 const&, double, double)::{lambda(double)#1}::operator()(double) const",
+   "operator": "literal-float",
+   "desc": "1.0 -> 2.0",
+   "original": "  auto f = [&](double c) { return c <= 0.0 ? (k > 0.0 ? 0.0 : 1.0) : std::pow(c, k); };",
+   "mutated": "  auto f = [&](double c) { return c <= 0.0 ? (k > 0.0 ? 0.0 : 2.0) : std::pow(c, k); };",
+   "build_seconds": 44.77,
+   "killed_by": "extra::Sq8OutscapeGlassTintDeepensWithThickness",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass tint: an opaque channel stays opaque for t > 0, a clear channel stays clear",
+   "test_seconds": 0.01,
+   "seconds": 44.79
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 95,
+   "function": "dino8::kernel::outscape::GlassTintAtThickness(dino8::kernel::outscape::Rgb3 const&, double, double)::{lambda(double)#1}::operator()(double) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1.0",
+   "original": "  auto f = [&](double c) { return c <= 0.0 ? (k > 0.0 ? 0.0 : 1.0) : std::pow(c, k); };",
+   "mutated": "  auto f = [&](double c) { return c <= 0.0 ? (k > 0.0 ? 0.0 : -1.0) : std::pow(c, k); };",
+   "build_seconds": 41.95,
+   "killed_by": "extra::Sq8OutscapeGlassTintDeepensWithThickness",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass tint: an opaque channel stays opaque for t > 0, a clear channel stays clear",
+   "test_seconds": 0.01,
+   "seconds": 41.98
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/outscape_shade.h",
+   "line": 96,
+   "function": "dino8::kernel::outscape::GlassTintAtThickness(dino8::kernel::outscape::Rgb3 const&, double, double)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return {f(tintAtReference.r), f(tintAtReference.g), f(tintAtReference.b)};",
+   "mutated": "  return {};",
+   "build_seconds": 40.88,
+   "killed_by": "extra::Sq8OutscapeGlassTintDeepensWithThickness",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: glass tint: twice the thickness squares the colour",
+   "test_seconds": 0.01,
+   "seconds": 40.9
+  }
+ ]
+}

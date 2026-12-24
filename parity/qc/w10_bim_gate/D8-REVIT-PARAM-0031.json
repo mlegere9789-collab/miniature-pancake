@@ -1,0 +1,82 @@
+{
+ "row": "D8-REVIT-PARAM-0031",
+ "tests": [
+  "extra::Sq10BimUnitFormatRoundingSymbolZerosSign"
+ ],
+ "group_tests": [
+  "extra::Sq10BimUnitFormatRoundingSymbolZerosSign"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/bim8_units.h"
+ ],
+ "group": "units",
+ "evidence": "first run, survivors re-applied after test fixes",
+ "commit": "2e4ad47b01fdd9ae3b95ba3a31d06c6f399b3bea",
+ "seed": "1",
+ "max": 30,
+ "executed_line_count": 70,
+ "mutants_tried": 30,
+ "killed": 28,
+ "survived": 2,
+ "compile_failed": 10,
+ "kill_rate": 0.9333,
+ "first_run": {
+  "tried": 30,
+  "killed": 25,
+  "kill_rate": 0.8333
+ },
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 78,
+   "function": "dino8::kernel::bim8::FindUnit(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "original": "  return nullptr;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "reason": "equivalent: an empty braced return of a pointer is nullptr, the same value"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 132,
+   "function": "dino8::kernel::bim8::FormatValue[abi:cxx11](dino8::kernel::bim8::Quantity, double, dino8::kernel::bim8::Format const&)",
+   "original": "  const bool plus = f.show_plus && v > 0.0 && n.find_first_not_of(\"0.\") != std::string::npos;",
+   "mutated": "  const bool plus = f.show_plus && v >= 0.0 && n.find_first_not_of(\"0.\") != std::string::npos;",
+   "operator": "relational",
+   "reason": "equivalent: the digits check on the text already excludes a value that shows as zero, so v > 0 and v >= 0 give the same sign"
+  }
+ ],
+ "reapplied": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 78,
+   "result": "survived"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 114,
+   "result": "killed"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 129,
+   "result": "killed"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 115,
+   "result": "killed"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim8_units.h",
+   "line": 132,
+   "result": "survived"
+  }
+ ],
+ "own_mutants": {
+  "n": 6,
+  "killed": 5,
+  "survivors": [
+   "plus on zero"
+  ]
+ }
+}

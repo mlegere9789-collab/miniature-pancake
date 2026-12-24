@@ -1,0 +1,29 @@
+{
+ "row": "D8-BLENDER-SHDNODE-0036",
+ "groups": [
+  "g1b_colour_nodes"
+ ],
+ "attributed_killed": 26,
+ "attributed_survived": 4,
+ "survivors": [
+  [
+   "render_math.h:78:insert unary minus before 6",
+   "remainder by -6 equals remainder by 6 for the non-negative operand (the hue is wrapped into [0,1) first)"
+  ],
+  [
+   "render_math.h:93:insert unary minus before 0.5",
+   "+0.5 and -0.5 differ by one whole turn and HsvToRgb wraps the hue by whole turns"
+  ],
+  [
+   "render_math.h:94:delete statement",
+   "redundant: HsvToRgb itself wraps the hue by whole turns"
+  ],
+  [
+   "render_math.h:94:-= -> +=",
+   "redundant: HsvToRgb itself wraps the hue by whole turns (adding a whole number changes nothing)"
+  ]
+ ],
+ "group_json": [
+  "g1b_colour_nodes"
+ ]
+}

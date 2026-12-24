@@ -1,0 +1,100 @@
+{
+ "program": "grasshopper",
+ "key": "grasshopper",
+ "code": "GH",
+ "branch": "w0-census-grasshopper",
+ "inventory_A": {
+  "source": "parity/register/grasshopper/*.jsonl except PAIN, REQ, UX (and CENSUS)",
+  "rows_loaded": 727,
+  "n1_distinct_normalised_names": 726,
+  "normalisation": "lower-case, strip spaces underscores hyphens; plus split of comma lists, statement head, '|' read as 'x', plural/word-order fuzzy; 81 manual aliases in aliases.json"
+ },
+ "inventory_B": {
+  "file": "census/grasshopper/recall.jsonl",
+  "rows": 924,
+  "n2_distinct_certain_names": 885,
+  "excluded_uncertain": 20,
+  "composition": {
+   "component_tabs": 609,
+   "menus_canvas_prefs_special_features": 162,
+   "named_plugins": 114
+  }
+ },
+ "overlap": {
+  "m": 630,
+  "exact": 536,
+  "fuzzy": 13,
+  "manual_alias": 81
+ },
+ "gaps_found": 255,
+ "register_rows_added": 255,
+ "naive_pooled_lincoln_petersen": {
+  "N": 1020,
+  "union_AuB": 981,
+  "unseen": 39,
+  "unseen_pct_of_N": 3.8,
+  "validity": "NOT valid on its own: the Register has no plug-in rows, so the capture probabilities differ by stratum"
+ },
+ "stratified": {
+  "components_GH1_tabs": {
+   "n1": 619,
+   "n2": 609,
+   "m": 558,
+   "N_LP": 676,
+   "unseen_LP": 6,
+   "N_judged_range": [
+    680,
+    850
+   ],
+   "note": "92 percent overlap suggests high dependence (both lists favour well-known components), so LP is a floor"
+  },
+  "menus_canvas_prefs_special": {
+   "n1": 108,
+   "n2": 162,
+   "m": 72,
+   "N_LP": 243,
+   "N_judged_range": [
+    250,
+    400
+   ],
+   "note": "granularity differs: Register rows are coarse (one row per behaviour), recall is fine (one per menu item or option); aliases count as matches"
+  },
+  "named_plugins": {
+   "n1": 0,
+   "n2": 114,
+   "m": 0,
+   "N_LP": null,
+   "N_judged_range": [
+    1200,
+    2000
+   ],
+   "note": "LP undefined (m=0). Range is a judgement from rough component counts: Ladybug Tools family several hundred, Karamba3D about a hundred, LunchBox about a hundred, Kangaroo2, Wasp, Weaverbird, Pufferfish, Human, Elefront, Fologram, Firefly tens each"
+  }
+ },
+ "estimate_central": {
+  "N": 2550,
+  "union_after_census": 981,
+  "unseen": 1569,
+  "unseen_pct_of_N": 62
+ },
+ "estimate_range": {
+  "N": [
+   2130,
+   3250
+  ],
+  "unseen": [
+   1149,
+   2269
+  ],
+  "unseen_pct_of_N": [
+   54,
+   70
+  ]
+ },
+ "interpretation": "After this census the Register covers the GH1 component tabs almost completely (few unseen there) but the plug-in space and the fine-grained canvas, menu, context-menu and preference options are largely unseen. Most of the remaining unseen mass is plug-in components.",
+ "limits": [
+  "Recall was written from memory and is biased to well-known items; independence assumption fails",
+  "Items marked uncertain are in recall.jsonl but excluded from n2, gaps and Register rows",
+  "Names of plug-in components may differ in spelling from what users see; every census row needs Observer confirmation"
+ ]
+}

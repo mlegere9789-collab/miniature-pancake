@@ -1,0 +1,45 @@
+{
+ "row": "D8-ARCHICAD-TOOLBOX-0022",
+ "tests": [
+  "extra::Sq10BimSlabOutlineWithCurvedEdges"
+ ],
+ "group_tests": [
+  "extra::Sq10BimSlabOutlineWithCurvedEdges"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/bim10_slab.h"
+ ],
+ "group": "slab",
+ "evidence": "final run",
+ "commit": "de1468b974320058d7605eef42f68764d0893a12",
+ "seed": "1",
+ "max": 60,
+ "executed_line_count": 46,
+ "mutants_tried": 57,
+ "killed": 56,
+ "survived": 1,
+ "compile_failed": 3,
+ "kill_rate": 0.9825,
+ "first_run": {
+  "tried": 57,
+  "killed": 56,
+  "kill_rate": 0.9825
+ },
+ "survivors": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/bim10_slab.h",
+   "line": 41,
+   "function": "dino8::kernel::bim10::OutlineArea(std::vector<dino8::kernel::bim10::SlabVertex, std::allocator<dino8::kernel::bim10::SlabVertex> > const&)",
+   "original": "    if (!(chord > 0.0)) return q;  // an arc needs a chord",
+   "mutated": "    if (!(chord > 0.0)) return {};  // an arc needs a chord",
+   "operator": "return-default",
+   "reason": "equivalent: an empty braced return is the default-constructed refused result, the same value"
+  }
+ ],
+ "reapplied": [],
+ "own_mutants": {
+  "n": 8,
+  "killed": 8,
+  "survivors": []
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "row": "D8-ENSCAPE-EXPORT-0007",
+ "tests": "Sq26OutscapeExportedPngCarriesAStraightAlphaChannel",
+ "file": "dino8-app/src/render/ImageIO.cpp",
+ "own_mutants": 11,
+ "own_killed": 11,
+ "results": [
+  {
+   "desc": "colour type 2 for four channels",
+   "old": "ihdr.push_back(channels == 4 ? 6 : 2);",
+   "new": "ihdr.push_back(2);",
+   "status": "killed",
+   "by": "FAILED: the file is a PNG of 4 x 1, 8 bits, colour type 6 (RGBA) with valid chunk CRCs"
+  },
+  {
+   "desc": "rgb written with colour type 6",
+   "old": "ihdr.push_back(channels == 4 ? 6 : 2);",
+   "new": "ihdr.push_back(6);",
+   "status": "killed",
+   "by": "FAILED: the plain RGB encoder still writes colour type 2"
+  },
+  {
+   "desc": "colour premultiplied by the coverage",
+   "old": "rgba[i * 4 + c] = static_cast<unsigned char>(LinearToSrgbCode(linearRgb[i * 3 + c]));",
+   "new": "rgba[i * 4 + c] = static_cast<unsigned char>(LinearToSrgbCode(linearRgb[i * 3 + c] * coverage[i]));",
+   "status": "killed",
+   "by": "FAILED: the decoder reads (0,0,0,0), (255,255,255,255), (188,124,255,128), (188,124,255,64): straight colour codes and a"
+  },
+  {
+   "desc": "alpha truncated not rounded",
+   "old": "std::lround(std::fmin(std::fmax(static_cast<double>(coverage), 0.0), 1.0) * 255.0)",
+   "new": "static_cast<long>(std::fmin(std::fmax(static_cast<double>(coverage), 0.0), 1.0) * 255.0)",
+   "status": "killed",
+   "by": "FAILED: the decoder reads (0,0,0,0), (255,255,255,255), (188,124,255,128), (188,124,255,64): straight colour codes and a"
+  },
+  {
+   "desc": "alpha inverted",
+   "old": "rgba[i * 4 + 3] = AlphaCode(coverage[i]);",
+   "new": "rgba[i * 4 + 3] = static_cast<unsigned char>(255 - AlphaCode(coverage[i]));",
+   "status": "killed",
+   "by": "FAILED: the decoder reads (0,0,0,0), (255,255,255,255), (188,124,255,128), (188,124,255,64): straight colour codes and a"
+  },
+  {
+   "desc": "row order flipped",
+   "old": "for (int y = 0; y < height; ++y) {\n    unsigned char* dst = &raw[static_cast<size_t>(y) * (row_bytes + 1)];\n    dst[0] = 0;  // filter type None\n    std::memcpy(dst + 1, &pixels[static_cast<size_t>(y) * row_bytes], row_bytes);",
+   "new": "for (int y = 0; y < height; ++y) {\n    unsigned char* dst = &raw[static_cast<size_t>(y) * (row_bytes + 1)];\n    dst[0] = 0;  // filter type None\n    std::memcpy(dst + 1, &pixels[static_cast<size_t>(height - 1 - y) * row_bytes], row_bytes);",
+   "status": "killed",
+   "by": "FAILED: rows run top to bottom: coverages 0, 1 / 0.5, 0.25 land in that order with their colours"
+  },
+  {
+   "desc": "channels assumed 3 in the size check",
+   "old": "pixels.size() < static_cast<size_t>(width) * height * channels",
+   "new": "pixels.size() < static_cast<size_t>(width) * height * 3",
+   "status": "killed",
+   "by": "FAILED: a short buffer and a size of 0 or below are refused"
+  },
+  {
+   "desc": "short coverage accepted",
+   "old": "|| coverage.size() < static_cast<size_t>(w) * h)",
+   "new": ")",
+   "status": "killed",
+   "by": "FAILED: a short coverage buffer, a short colour buffer and a size of 0 are refused"
+  },
+  {
+   "desc": "alpha channel index",
+   "old": "rgba[i * 4 + 3] = AlphaCode(coverage[i]);",
+   "new": "rgba[i * 4 + 2] = AlphaCode(coverage[i]);",
+   "status": "killed",
+   "by": "FAILED: the decoder reads (0,0,0,0), (255,255,255,255), (188,124,255,128), (188,124,255,64): straight colour codes and a"
+  },
+  {
+   "desc": "coverage not limited above 1",
+   "old": "std::fmin(std::fmax(static_cast<double>(coverage), 0.0), 1.0)",
+   "new": "std::fmax(static_cast<double>(coverage), 0.0)",
+   "status": "killed",
+   "by": "FAILED: alpha is round(coverage x 255): 0, 0.001, 0.002, 0.25, 0.5, 0.998, 0.999, 1, -0.3, 7, NaN, +inf, -inf give 0, 0,"
+  },
+  {
+   "desc": "coverage not limited below 0",
+   "old": "std::fmin(std::fmax(static_cast<double>(coverage), 0.0), 1.0)",
+   "new": "std::fmin(static_cast<double>(coverage), 1.0)",
+   "status": "killed",
+   "by": "FAILED: alpha is round(coverage x 255): 0, 0.001, 0.002, 0.25, 0.5, 0.998, 0.999, 1, -0.3, 7, NaN, +inf, -inf give 0, 0,"
+  }
+ ]
+}

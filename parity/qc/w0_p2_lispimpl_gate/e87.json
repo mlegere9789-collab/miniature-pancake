@@ -1,0 +1,144 @@
+{
+ "tool": "mutgate2 2.0",
+ "tests": [
+  "extra::FamLispImplRow0087"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-app/src/script/Lisp.cpp:28,3830"
+ ],
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "27377e825daac1907fa171d8702b1e4198d2d5e5",
+ "seed": "4177",
+ "executed_line_count": 2,
+ "candidate_mutants": 2,
+ "baseline": {
+  "extra::FamLispImplRow0087": {
+   "seconds": 0.01,
+   "checks_ok": 26,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamLispImplRow0087"
+   ],
+   "ok_hash": "1eb5663f9f04ae22"
+  }
+ },
+ "mutants_tried": 2,
+ "killed": 2,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3830,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#216}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\"*push-error-using-stack*\"] = [](Interp&, List& a) { NeedArgs(\"*push-error-using-stack*\", a, 0, 0); return True(); };",
+   "mutated": "    t[\"*push-error-using-stack*\"] = [](Interp&, List& a) { NeedArgs(\"*push-error-using-stack*\", a, 1, 0); return True(); };",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-LISP-0087 c1: (*push-error-using-stack*) ->    [got error: too few arguments to *push-error-using-stack*]",
+   "killed_by": "extra::FamLispImplRow0087"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3830,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#216}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    t[\"*push-error-using-stack*\"] = [](Interp&, List& a) { NeedArgs(\"*push-error-using-stack*\", a, 0, 0); return True(); };",
+   "mutated": "    t[\"*push-error-using-stack*\"] = [](Interp&, List& a) { NeedArgs(\"*push-error-using-stack*\", a, 0, 1); return True(); };",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-LISP-0087 c4: (*push-error-using-stack* 1) ->    [got T (type 1)]",
+   "killed_by": "extra::FamLispImplRow0087"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#216}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 27.4,
+  "per_mutant_wall": 13.72,
+  "per_mutant_worker_mean": 0.01,
+  "build_mean": null,
+  "test_mean": 0.01,
+  "baseline_tests": 0.0,
+  "jobs": 2,
+  "schemata_build_total": 27.4,
+  "end_to_end": 30.8
+ },
+ "jobs": 2,
+ "max": 9999,
+ "paths": {
+  "schemata": 2,
+  "fallback_rebuild": 0,
+  "syntax_check_compile_failed": 0,
+  "fallback_compile_failed": 0,
+  "fallback_reasons": {}
+ },
+ "schemata": {
+  "enabled": true,
+  "generations": 1,
+  "builds": 1,
+  "planned_in_pool": 2,
+  "rejected_in_pool": 0
+ },
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3830,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#216}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    t[\"*push-error-using-stack*\"] = [](Interp&, List& a) { NeedArgs(\"*push-error-using-stack*\", a, 0, 0); return True(); };",
+   "mutated": "    t[\"*push-error-using-stack*\"] = [](Interp&, List& a) { NeedArgs(\"*push-error-using-stack*\", a, 1, 0); return True(); };",
+   "mutant_id": 1,
+   "path": "schemata",
+   "killed_by": "extra::FamLispImplRow0087",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-LISP-0087 c1: (*push-error-using-stack*) ->    [got error: too few arguments to *push-error-using-stack*]",
+   "test_seconds": 0.01,
+   "seconds": 0.01,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 3830,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#216}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    t[\"*push-error-using-stack*\"] = [](Interp&, List& a) { NeedArgs(\"*push-error-using-stack*\", a, 0, 0); return True(); };",
+   "mutated": "    t[\"*push-error-using-stack*\"] = [](Interp&, List& a) { NeedArgs(\"*push-error-using-stack*\", a, 0, 1); return True(); };",
+   "mutant_id": 2,
+   "path": "schemata",
+   "killed_by": "extra::FamLispImplRow0087",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-LISP-0087 c4: (*push-error-using-stack* 1) ->    [got T (type 1)]",
+   "test_seconds": 0.01,
+   "seconds": 0.01,
+   "confirmed_alone": true
+  }
+ ]
+}

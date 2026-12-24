@@ -1,0 +1,125 @@
+{
+ "tool": "mutgate 1.1",
+ "row": "D8-AUTOCAD-SPLIT-9927",
+ "tests": [
+  "extra::Sq23ScriptSplit9927VlCmdfCancel"
+ ],
+ "group_run": "grp_cancel.json (tests extra::Sq23ScriptSplit9928CommandCancel,extra::Sq23ScriptSplit9927VlCmdfCancel,extra::Sq23ScriptSplit5305ErrorHandlerExit, lines ['Lisp.cpp:1941-1946,2474-2478,2481-2485,3774-3778,4029-4044'])",
+ "control": "extra::Sq16ScriptLisp0305Ver",
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "7b0fbcee94e49c9fb559da06147e08b959457121",
+ "seed": "1",
+ "row_line_ranges": [
+  [
+   1941,
+   1946
+  ],
+  [
+   2481,
+   2485
+  ]
+ ],
+ "mutants_tried": 5,
+ "killed": 5,
+ "survived": 0,
+ "compile_failed": 1,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1942,
+   "function": "dino8::lisp::Builtins::CancelActiveCommand(dino8::lisp::Interp&, char const*)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "    if (!in.host.cancel_command) Fail(std::string(fn) + \" is not available here\");",
+   "mutated": "    if (in.host.cancel_command) Fail(std::string(fn) + \" is not available here\");",
+   "build_seconds": 1.89,
+   "killed_by": "extra::Sq23ScriptSplit9928CommandCancel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: SPLIT-9928 command: (command) -> nil   [got error: command is not available here]",
+   "test_seconds": 0.01,
+   "seconds": 1.94
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1943,
+   "function": "dino8::lisp::Builtins::CancelActiveCommand(dino8::lisp::Interp&, char const*)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    in.FlushOutput();",
+   "mutated": "    ;",
+   "build_seconds": 2.13,
+   "killed_by": "extra::Sq23ScriptSplit9928CommandCancel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: SPLIT-9928 command: (princ \"before\") (command) -> the text, then the cancel   [got 1 events]",
+   "test_seconds": 0.01,
+   "seconds": 2.19
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1944,
+   "function": "dino8::lisp::Builtins::CancelActiveCommand(dino8::lisp::Interp&, char const*)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    in.host.cancel_command();",
+   "mutated": "    ;",
+   "build_seconds": 3.98,
+   "killed_by": "extra::Sq23ScriptSplit9928CommandCancel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: SPLIT-9928 command: (command) -> one cancel and no command line call   [got 0 events]",
+   "test_seconds": 0.02,
+   "seconds": 4.04
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2482,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#79}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "      if (a.empty()) { CancelActiveCommand(in, \"vl-cmdf\"); return True(); }",
+   "mutated": "      if (!(a.empty())) { CancelActiveCommand(in, \"vl-cmdf\"); return True(); }",
+   "build_seconds": 2.17,
+   "killed_by": "extra::Sq23ScriptSplit9927VlCmdfCancel",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.03,
+   "seconds": 2.25
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2483,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#79}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "      RunCommandPieces(in, \"vl-cmdf\", a);",
+   "mutated": "      ;",
+   "build_seconds": 1.98,
+   "killed_by": "extra::Sq23ScriptSplit9927VlCmdfCancel",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: SPLIT-9927 vl-cmdf: (vl-cmdf ...) with arguments -> one command line call, no cancel   [got 0 events]",
+   "test_seconds": 0.03,
+   "seconds": 2.06
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 2484,
+   "function": "dino8::lisp::Builtins::Make[abi:cxx11]()::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#79}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "      return True();",
+   "mutated": "      return {};",
+   "build_seconds": 9.23,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:2484:15: error: returning initializer list",
+   "seconds": 9.28
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+Material Editor|Material Editor|editor|Window for adjusting how each material looks in Enscape||
+Material List|Material Editor|editor|List of project materials with search and filter|Material library presets|U
+Material Type|Material Editor|setting|Selects the shading model such as standard, glass or water||
+Standard Material|Material Editor|feature|General purpose opaque and semi-opaque surface|Generic material|
+Glass Material|Material Editor|feature|Transparent refractive surface|Glass material|
+Water Material|Material Editor|feature|Animated reflective liquid surface|Water material|
+Foliage Material|Material Editor|feature|Leaf surface with translucency and wind|Foliage material|
+Grass Material|Material Editor|feature|Surface that grows blades of grass|Grass material|
+Self-Illuminated Material|Material Editor|feature|Surface that gives off light|Self-illumination|
+Decal Material|Material Editor|feature|Image projected over other surfaces|Decal projection|U
+Albedo Colour|Material Editor|setting|Base colour of a surface|Generic material|
+Albedo Texture|Material Editor|setting|Image giving the base colour|Generic material|
+Texture Tint|Material Editor|setting|Colour multiplied with the image|Texture tint|
+Image Fade|Material Editor|setting|Blend between plain colour and image||U
+Roughness|Material Editor|setting|How blurred the reflections on the surface are|Roughness scale|
+Roughness Map|Material Editor|setting|Image driving roughness across a surface|Roughness scale|
+Metallic|Material Editor|setting|Whether the surface behaves like metal|Metallic behaviour|
+Metallic Map|Material Editor|setting|Image driving metalness across a surface|Metallic behaviour|
+Specular|Material Editor|setting|Strength of non-metal reflection|Specular level|
+Normal Map|Material Editor|setting|Image faking small surface relief|Normal map|
+Normal Map Strength|Material Editor|setting|How strong the faked relief appears|Normal map strength|
+Bump Map|Material Editor|setting|Greyscale image faking small surface relief|Bump map|
+Height Map|Material Editor|setting|Image giving apparent depth to a surface|Parallax height|U
+Transparency Amount|Material Editor|setting|How see-through a surface is||
+Cutout|Material Editor|setting|Transparent areas from an image cut-out|Cutout transparency|
+Opacity Map|Material Editor|setting|Image controlling where a surface is see-through|Cutout transparency|
+Translucency|Material Editor|setting|Light shining through thin material|Translucency|U
+Emission Colour|Material Editor|setting|Colour of light given off|Self-illumination|
+Emission Luminance|Material Editor|setting|Brightness of emissive surface in luminance units|Emissive luminance units|
+Emission Texture|Material Editor|setting|Image controlling where a surface glows|Emissive texture|
+Emissive Light Casting|Material Editor|setting|Whether the glow lights the scene|Emissive as area light|
+Texture Scale|Material Editor|setting|Real-world size of the image tile|Texture size in real units|
+Texture Rotation|Material Editor|setting|Turns the image on the surface|Texture rotation and flip|
+Texture Offset|Material Editor|setting|Shifts the image on the surface||
+Texture Flip|Material Editor|setting|Mirrors the image on the surface|Texture rotation and flip|U
+Texture Mapping Projection|Material Editor|setting|How the image wraps on surfaces such as box or UV|Mapping projection|U
+Two-Sided Material|Material Editor|setting|Renders the back of a face too|Two-sided shading|
+Glass Colour|Material Editor|setting|Tint of the glass|Glass tint with thickness|
+Glass Roughness|Material Editor|setting|Frosting amount of the glass|Frosted glass|
+Glass Thickness|Material Editor|setting|Depth of glass affecting tint|Thin and solid glass|U
+Glass Index of Refraction|Material Editor|setting|How strongly glass bends light|Glass reflection and refraction|U
+Water Colour|Material Editor|setting|Tint of the water|Water depth colour|
+Water Wave Height|Material Editor|setting|Size of the waves|Water waves|
+Water Ripples|Material Editor|setting|Amount of small surface ripples|Water ripples strength|U
+Water Direction|Material Editor|setting|Direction waves travel||U
+Water Transparency|Material Editor|setting|How clear the water is|Water depth colour|U
+Grass Height|Material Editor|setting|Length of the blades||U
+Grass Density|Material Editor|setting|How many blades grow on the surface|Grass density|
+Grass Colour|Material Editor|setting|Tint and variation of the blades|Grass colour variation|U
+Foliage Translucency|Material Editor|setting|Light passing through leaves|Leaf translucency|
+Mirror Material|Material Editor|feature|Perfect reflective surface|Mirror material|U
+Material Library|Material Editor|feature|Ready-made materials to apply|Material library presets|
+Material Reset|Material Editor|command|Restore host material values|Material reset|
+Material Picker|Material Editor|tool|Pick a material by clicking in the 3D view||
+Material Preview Sphere|Material Editor|feature|Preview shape showing the current material|Material preview|
+Material Search|Material Editor|feature|Find materials by name||
+Used Materials Filter|Material Editor|feature|Show only materials in the project or view||U
+Material Sync to Host|Material Editor|feature|Enscape edits stored back into the host document|Material edits persist|

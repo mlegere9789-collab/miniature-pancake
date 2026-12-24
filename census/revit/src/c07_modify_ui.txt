@@ -1,0 +1,278 @@
+# Modify tab @bim-arch
+Modify | c | default selection mode for picking and editing elements
+Select Multiple | s | selection mode that picks several elements with a window
+Select by ID | c | selects an element by its numeric id
+IDs of Selection | c | lists the ids of selected elements
+Select Previous | c | reselects the previous selection
+Select All Instances: Visible in View | c | selects all instances of a type in the active view
+Select All Instances: In Entire Project | c | selects all instances of a type in the project
+Select Instances | c | selects all instances of a type
+Select Elements by Face | s | status bar option selecting by face
+Select Links | s | status bar option for selecting linked elements
+Select Underlay Elements | s | status bar option for selecting underlay elements
+Select Pinned Elements | s | status bar option for selecting pinned elements
+Drag Elements on Selection | s | status bar option for dragging without selecting first
+Filter (Selection) | c | limits selection to categories
+Filter Selection | c | limits a selection to chosen categories
+Properties Palette | c | shows and edits properties of the selected element or view
+Type Properties | c | opens dialog for the type of the selection
+Edit Type | c | opens the type properties of the selected element
+Type Selector | s | drop-down that changes the type of selection
+Duplicate Type | c | creates a new type from an existing one
+Rename Type | c | renames the family type
+Type Mark | s | identity parameter shared by all instances of type
+Match Type Properties | c | copies the type of one element onto others
+Match Type | c | copies type properties from one element to another
+Copy to Clipboard | c | copies the selection for pasting
+Cut to Clipboard | c | cuts the selection for pasting
+Paste | c | pastes clipboard contents into the view
+Paste Aligned: Selected Levels | c | pastes to chosen levels at the same elevation
+Paste Aligned: Selected Views | c | pastes 2D elements to the same location in other views
+Paste Aligned: Same Place | c | pastes at the same place as the original
+Paste Aligned: Same Picked Place | c | pastes to a picked place in the same position
+Paste Aligned: Current View | c | pastes in the current view at the same place
+Paste from Clipboard | uncertain | c | uncertain
+Align | c | aligns elements to a reference
+Align: Multiple Alignment | s | option aligning several elements to one reference
+Align: Prefer | s | option choosing wall face or centre
+Offset | c | copies or moves a line parallel to itself
+Offset: Graphical | s | offset mode with picked distance
+Offset: Numerical | s | offset mode with typed distance
+Offset: Copy | s | offset option that copies
+Mirror: Pick Axis | c | mirrors elements across an existing line
+Mirror: Draw Axis | c | mirrors elements across a drawn line
+Move | c | moves selected elements
+Move: Constrain | s | option that restricts movement orthogonally
+Move: Disjoin | s | option that breaks joins and attachments when moving
+Copy | c | copies selected elements
+Copy: Multiple | s | option placing several copies
+Rotate | c | rotates selected elements around a point
+Rotate: Center of Rotation | s | movable pivot for rotation
+Rotate: Copy | s | option rotating a copy
+Rotate: Angle | s | typed rotation angle
+Trim/Extend to Corner | c | trims or extends two elements to form a corner
+Trim/Extend Single Element | c | trims or extends one element to a boundary
+Trim/Extend Multiple Elements | c | trims or extends several elements to a boundary
+Split Element | c | cuts an element into two parts at a point
+Split with Gap | c | cuts a wall with a gap
+Split with Gap: Joint Gap | s | gap width for a split
+Array | c | creates linear or radial arrays of selected elements
+Linear Array | c | creates copies along a line
+Radial Array | c | creates copies around a centre
+Array: Group and Associate | s | makes array members a group
+Array: Number | s | count of items in an array
+Array: Move To 2nd | s | positions second copy
+Array: Move To Last | s | positions last copy
+Array: Angle | s | angle of radial array
+Array: Constrain | s | restricts arrays to orthogonal move
+Scale | c | scales graphical elements by a factor
+Scale: Graphical | s | scale defined by picked points
+Scale: Numerical | s | scale defined by factor
+Pin | c | prevents elements from moving
+Unpin | c | releases pinned elements
+Delete | c | removes selected elements
+Cut | c | cuts selected elements
+Cope | c | trims one structural framing to fit another
+Join Geometry | c | joins geometry of elements that share a face
+Unjoin Geometry | c | separates previously joined elements
+Switch Join Order | c | changes which element cuts the other at a join
+Cut Geometry | c | cuts one solid out of another
+Uncut Geometry | c | removes a cut relationship
+Cut Geometry: Cut | c | makes a void cut in a host
+Cut Geometry: Uncut | c | removes a void cut
+Wall Joins (Modify) | c | edits wall join configuration
+Measure | c | measures distances in a view
+Measure: Chain | s | measure option that adds distances
+Dimension | c | places dimension from the measure panel
+Create Similar | c | starts the placement tool for the same type as the selection
+Create Group (Modify) | c | creates a group from selected elements
+Create Assembly | c | groups elements into an assembly with its own views
+Create Parts | c | splits an element into parts by layer
+Divide Parts | c | divides parts using intersecting references
+Merge Parts | c | joins parts into one
+Show Source Elements | uncertain | c | uncertain
+Part Divider | uncertain | s | uncertain
+Edit Division | uncertain | c | uncertain
+Edit Assembly | c | edits an assembly
+Assembly Views | c | creates views for an assembly
+Assembly Type | s | type of an assembly with naming and code
+Assembly Code | s | uniformat assembly code
+Disassemble | c | breaks an assembly into elements
+Create Assembly Views | c | creates standard views for an assembly
+Assembly Naming | s | defines assembly naming rules
+Edit Boundary | c | edits the boundary of a sketched element
+Edit Sketch | c | enters sketch mode of an element
+Edit Profile (Modify) | c | edits the profile of an element
+Edit Family | c | opens the family of the selected element in the family editor
+Edit In-Place | c | edits an in-place family
+Edit Extents | uncertain | c | uncertain
+Edit Work Plane | c | changes the work plane of an element
+Edit Path | c | edits a path of a sweep or railing
+Pick New Host | c | assigns a different host to an element
+Select Host | c | selects the host of a hosted element
+Rotate Mullion | uncertain | c | uncertain
+Edit Mass | uncertain | c | uncertain
+Edit Group | c | edits group members
+Edit Type (Context) | uncertain | c | uncertain
+Mode: Finish | uncertain | c | uncertain
+Constraints | m | displays and edits locked constraints of elements
+Lock | m | padlock that locks an alignment or dimension
+Unlock | m | padlock that unlocks an alignment or dimension
+Alignment Lock | m | lock icon that keeps aligned elements in sync
+Equality Constraint (Modify) | uncertain | m | uncertain
+Parameter Constraint | uncertain | m | uncertain
+Reset Constraint | uncertain | c | uncertain
+Reference Plane Constraint | uncertain | m | uncertain
+Group Constraint | uncertain | m | uncertain
+Constrain | s | option restricting move or copy directions
+Disjoin | s | option separating elements from joins before moving
+Multiple | s | option placing several copies
+Chain | s | option drawing connected elements in one go
+Radius | s | option setting fillet radius when sketching
+Rectangle | tool | draws a rectangle in a sketch
+Inscribed Polygon | tool | draws a polygon within a circle
+Circumscribed Polygon | tool | draws a polygon around a circle
+Circle | tool | draws a circle in a sketch
+Start-End-Radius Arc | tool | draws an arc from ends and radius
+Center-ends Arc | tool | draws an arc from centre and ends
+Tangent End Arc | tool | draws an arc tangent to an element
+Fillet Arc | tool | draws a fillet between two lines
+Spline | tool | draws a spline by control points
+Ellipse | tool | draws an ellipse
+Partial Ellipse | tool | draws an elliptical arc
+Pick Lines (Sketch) | tool | creates sketch lines from picked edges
+Pick Walls (Sketch) | tool | creates sketch lines from walls
+Pick Faces (Sketch) | tool | creates sketch lines from faces
+Line | tool | draws a straight line in a sketch
+Draw | s | contextual panel in sketch mode with draw tools
+Rectangle (Sketch) | uncertain | tool | uncertain
+Snaps | s | defines snap points for endpoints, midpoints, centres and more
+Snap Settings | s | dialog controlling snap increments and snap types
+Snap Endpoints | s | snap to endpoints
+Snap Midpoints | s | snap to midpoints
+Snap Centers | s | snap to centres
+Snap Intersections | s | snap to intersections
+Snap Perpendicular | s | snap to perpendicular
+Snap Tangents | s | snap to tangents
+Snap Nearest | s | snap to nearest
+Snap Work Plane Grid | s | snap to work plane grid
+Snap Quadrants | s | snap to quadrants
+Snap Points | s | snap to points
+Snap to Remote Objects | s | snap to objects not under cursor
+Snap Length Dimension Increments | s | length snap increments
+Snap Angular Dimension Increments | s | angle snap increments
+Shift Key Constraint | uncertain | s | uncertain
+Spacebar Flip | uncertain | s | uncertain
+Tab Key Cycle | s | cycles through pick candidates with the Tab key
+Tab Chain Selection | s | selects chains of elements with Tab and click
+Temporary Dimension | m | transient dimensions on selected element
+Properties Filter | s | properties palette box for filter of selection
+Instance Properties | s | parameters unique to an instance
+Type Properties (Dialog) | s | parameters shared by all instances of a type
+Element Properties | uncertain | s | uncertain
+Edit Pinned | uncertain | c | uncertain
+Selection Pre-highlight | s | pre-selection highlight colour
+Pre-Selection Highlight | uncertain | s | uncertain
+Selected Highlight | s | selection highlight colour
+Selection Color | s | colour used to draw selected elements
+Alert Color | s | colour used to show errors
+Pre-selection Color | s | colour on hover
+Drag Control | m | blue grips for moving ends of lines, walls or beams
+End Point Handle | m | grip at the end of a line
+Control Arrows | m | blue arrows to flip an element orientation
+Shape Handles | m | grips to change geometry sizes of family
+Move to Level | uncertain | c | uncertain
+Convert to Native | uncertain | c | uncertain
+Convert Linked Elements | uncertain | c | uncertain
+Convert Mass to Floor | uncertain | c | uncertain
+Convert Wall to Panels | uncertain | c | uncertain
+Convert Roof | uncertain | c | uncertain
+Replace with Shared Family | uncertain | c | uncertain
+Swap Type | uncertain | c | uncertain
+Replace Family | uncertain | c | uncertain
+# Status bar and view control bar @ux-access-i18n
+Status Bar | s | bottom bar with prompts and selection options
+Worksets Drop-Down | s | status bar control for active workset
+Design Options Drop-Down | s | status bar control for design option
+Main Model (Status Bar) | uncertain | s | uncertain
+Model Update Status | s | status bar indicator of local file status
+Sync Indicator | uncertain | s | uncertain
+Warnings Indicator | uncertain | s | uncertain
+Progress Bar | s | status bar element showing operation progress
+Cancel Operation | uncertain | s | uncertain
+Scale (View Control Bar) | s | selects the scale of the view
+Custom Scale | s | scale ratio set by user
+Detail Level (View Control Bar) | s | coarse, medium or fine display
+Visual Style (View Control Bar) | s | menu for the model graphics style
+Sun Path On | c | shows the path of the sun in the view
+Sun Path Off | c | hides the path of the sun in the view
+Shadows On | c | enables cast shadows
+Shadows Off | c | disables cast shadows
+Show Crop Region (View Control Bar) | uncertain | c | uncertain
+Hide Crop Region | c | hides the crop region in view
+Show Hidden Elements | uncertain | c | uncertain
+Reveal Hidden Elements (View Control Bar) | uncertain | c | uncertain
+Reveal Constraints (View Control Bar) | uncertain | c | uncertain
+Temporary Hide/Isolate (View Control Bar) | uncertain | c | uncertain
+Analysis Display | uncertain | c | uncertain
+Project Browser | c | hierarchical tree of views, sheets, schedules, families and links
+Browser Organization | s | rules for grouping and sorting views and sheets in the browser
+Project Browser Search | c | filters entries in the browser by text
+Project Browser: Views (all) | s | views branch of the browser
+Project Browser: Legends | s | legends branch of the browser
+Project Browser: Schedules/Quantities (all) | s | schedules branch of the browser
+Project Browser: Sheets (all) | s | sheets branch of the browser
+Project Browser: Families | s | families branch of the browser
+Project Browser: Groups | s | groups branch of the browser
+Project Browser: Revit Links | s | links branch of the browser
+Project Browser: Assemblies | s | assembly branch of the browser
+Project Browser: Annotation Symbols | uncertain | s | uncertain
+Project Browser: Detail Groups | uncertain | s | uncertain
+Project Browser: Model Groups | uncertain | s | uncertain
+Project Browser: Other | uncertain | s | uncertain
+Project Browser: Panel Schedules | uncertain | s | uncertain
+Project Browser: Analytical Models | uncertain | s | uncertain
+Project Browser: CAD Links | uncertain | s | uncertain
+Quick Access Toolbar | c | customisable toolbar with common commands
+Customize Quick Access Toolbar | c | adds, removes and reorders QAT commands
+Add to Quick Access Toolbar | c | adds a ribbon command to the quick access toolbar
+Ribbon | s | tabbed command area of the interface
+Ribbon Tabs | s | tabs of the ribbon
+Contextual Tab | s | ribbon tab shown while a tool or selection is active
+Ribbon Minimize | c | cycles the ribbon among full, tabs, panel titles and panel buttons
+Minimize to Tabs | s | ribbon state with tab names only
+Minimize to Panel Titles | s | ribbon state with panel titles
+Minimize to Panel Buttons | s | ribbon state with panel buttons
+Cycle Through All | s | ribbon state option cycling through all states
+Ribbon Panel Pin | uncertain | s | uncertain
+Floating Panels | s | ribbon panels dragged out of the ribbon
+Info Center | s | search box and help links in the title bar
+Autodesk Account | s | account sign-in section of the title bar
+Autodesk App Store | c | web store for Revit add-ins
+App Store | c | opens the Autodesk app store
+Help | c | opens online help
+Search Commands | c | searches the commands and help
+Command Search | uncertain | c | uncertain
+Search (Ribbon) | uncertain | c | uncertain
+Keyboard Shortcuts | c | assigns key combinations to commands
+Keyboard Shortcuts Dialog | s | window to edit shortcuts
+Import Shortcuts | c | loads a shortcuts file
+Export Shortcuts | c | saves a shortcuts file
+Shortcut Conflicts | uncertain | s | uncertain
+Two-Letter Shortcuts | s | key sequences like WA and DI that start commands
+Key Tips | s | keyboard access keys shown with Alt key
+Key Tips (Alt) | uncertain | s | uncertain
+Recent Documents | s | list of recently opened models
+Open Documents | s | list of open documents in the application menu
+Tooltips | s | hover help text for ribbon commands
+Tooltips: Normal | s | tooltip option
+Tooltips: Minimal | s | tooltip option
+Tooltips: High | s | tooltip option
+Tooltips: None | s | tooltip option
+Tooltip Assistance | s | option that sets tooltip level of detail
+Dark Theme | s | dark colour theme of the application
+Light Theme | s | light colour theme of the application
+Active Theme | s | selected application theme
+Theme: Light | uncertain | s | uncertain
+Theme: Dark | uncertain | s | uncertain
+Theme: Use System Setting | uncertain | s | uncertain

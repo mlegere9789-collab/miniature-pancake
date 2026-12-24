@@ -1,0 +1,425 @@
+{
+ "tool": "mutgate 1.1",
+ "tests": [
+  "extra::Sq19ScriptLisp0452SafearrayGetUBound"
+ ],
+ "control": "extra::Sq16ScriptLisp0305Ver",
+ "lines": [
+  "Lisp.cpp:1633-1636,1732-1738"
+ ],
+ "files": [
+  "dino8-app/src/script/Lisp.cpp"
+ ],
+ "commit": "20378ff903e1fe988bd9a69c6de1719d995c3ad8",
+ "seed": "1",
+ "executed_line_count": 8,
+ "candidate_mutants": 31,
+ "baseline": {
+  "extra::Sq19ScriptLisp0452SafearrayGetUBound": {
+   "seconds": 0.02,
+   "checks_ok": 20,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Sq19ScriptLisp0452SafearrayGetUBound"
+   ]
+  }
+ },
+ "mutants_tried": 12,
+ "killed": 10,
+ "survived": 0,
+ "compile_failed": 2,
+ "timeout_killed": 0,
+ "crash_killed": 2,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1634,
+   "function": "dino8::lisp::(anonymous namespace)::NeedSafe(char const*, dino8::lisp::Value const&)",
+   "original": "  if (v.t != Value::T::Vla || !v.sa) Fail(std::string(\"bad argument type: safearray: \") + Interp::Format(v, true) + \" in \" + fn);",
+   "mutated": "  if (v.t != Value::T::Vla || v.sa) Fail(std::string(\"bad argument type: safearray: \") + Interp::Format(v, true) + \" in \" + fn);",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: LISP-0452 vlax-safearray-get-u-bound: (vlax-safearray-get-u-bound a 1) -> integer 2   [got error: bad argument type: safearray: #<safearray...> in vlax-safearray-get-u-bound]",
+   "killed_by": "extra::Sq19ScriptLisp0452SafearrayGetUBound"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1733,
+   "function": "dino8::lisp::(anonymous namespace)::AddSafeArrays(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#8}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    NeedArgs(\"vlax-safearray-get-u-bound\", a, 2, 2);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: LISP-0452 vlax-safearray-get-u-bound: (vlax-safearray-get-u-bound a 1 1) -> an error   [got 2 (type 2)]",
+   "killed_by": "extra::Sq19ScriptLisp0452SafearrayGetUBound"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1733,
+   "function": "dino8::lisp::(anonymous namespace)::AddSafeArrays(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#8}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    NeedArgs(\"vlax-safearray-get-u-bound\", a, 2, 2);",
+   "mutated": "    NeedArgs(\"vlax-safearray-get-u-bound\", a, 2, -2);",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0452 vlax-safearray-get-u-bound: (vlax-safearray-get-u-bound a 1 1) -> an error   [got 2 (type 2)]",
+   "killed_by": "extra::Sq19ScriptLisp0452SafearrayGetUBound"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1734,
+   "function": "dino8::lisp::(anonymous namespace)::AddSafeArrays(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#8}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    const SafeArray& s = NeedSafe(\"vlax-safearray-get-u-bound\", a[0]);",
+   "mutated": "    const SafeArray& s = NeedSafe(\"vlax-safearray-get-u-bound\", a[1]);",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0452 vlax-safearray-get-u-bound: (vlax-safearray-get-u-bound a 1) -> integer 2   [got error: bad argument type: safearray: 1 in vlax-safearray-get-u-bound]",
+   "killed_by": "extra::Sq19ScriptLisp0452SafearrayGetUBound"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1735,
+   "function": "dino8::lisp::(anonymous namespace)::AddSafeArrays(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#8}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    const long long d = NeedInt(\"vlax-safearray-get-u-bound\", a[1]);",
+   "mutated": "    const long long d = NeedInt(\"vlax-safearray-get-u-bound\", a[0]);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0452 vlax-safearray-get-u-bound: (vlax-safearray-get-u-bound a 1) -> integer 2   [got error: bad argument type: integerp: #<safearray...> in vlax-safearray-get-u-bound]",
+   "killed_by": "extra::Sq19ScriptLisp0452SafearrayGetUBound"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1735,
+   "function": "dino8::lisp::(anonymous namespace)::AddSafeArrays(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#8}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    const long long d = NeedInt(\"vlax-safearray-get-u-bound\", a[1]);",
+   "mutated": "    const long long d = NeedInt(\"vlax-safearray-get-u-bound\", a[2]);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0452 vlax-safearray-get-u-bound: (vlax-safearray-get-u-bound a 1) -> integer 2   [got error: bad argument type: integerp: nil in vlax-safearray-get-u-bound]",
+   "killed_by": "extra::Sq19ScriptLisp0452SafearrayGetUBound"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1736,
+   "function": "dino8::lisp::(anonymous namespace)::AddSafeArrays(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#8}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    if (d < 1 || d > static_cast<long long>(s.bounds.size())) Fail(\"bad argument value: no such dimension in vlax-safearray-get-u-bound\");",
+   "mutated": "    if (d < 2 || d > static_cast<long long>(s.bounds.size())) Fail(\"bad argument value: no such dimension in vlax-safearray-get-u-bound\");",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0452 vlax-safearray-get-u-bound: (vlax-safearray-get-u-bound a 1) -> integer 2   [got error: bad argument value: no such dimension in vlax-safearray-get-u-bound]",
+   "killed_by": "extra::Sq19ScriptLisp0452SafearrayGetUBound"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1736,
+   "function": "dino8::lisp::(anonymous namespace)::AddSafeArrays(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#8}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    if (d < 1 || d > static_cast<long long>(s.bounds.size())) Fail(\"bad argument value: no such dimension in vlax-safearray-get-u-bound\");",
+   "mutated": "    if (d < 1 || d < static_cast<long long>(s.bounds.size())) Fail(\"bad argument value: no such dimension in vlax-safearray-get-u-bound\");",
+   "operator": "relational",
+   "desc": "> -> <",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0452 vlax-safearray-get-u-bound: (vlax-safearray-get-u-bound b 1) -> integer 2   [got error: bad argument value: no such dimension in vlax-safearray-get-u-bound]",
+   "killed_by": "extra::Sq19ScriptLisp0452SafearrayGetUBound"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1737,
+   "function": "dino8::lisp::(anonymous namespace)::AddSafeArrays(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#8}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    return Int(s.bounds[static_cast<size_t>(d - 1)].second);",
+   "mutated": "    return Int(s.bounds[static_cast<size_t>(d + 1)].second);",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0452 vlax-safearray-get-u-bound: (vlax-safearray-get-u-bound a 1) -> integer 2   [got 0 (type 2)]",
+   "killed_by": "extra::Sq19ScriptLisp0452SafearrayGetUBound"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1737,
+   "function": "dino8::lisp::(anonymous namespace)::AddSafeArrays(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#8}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "original": "    return Int(s.bounds[static_cast<size_t>(d - 1)].second);",
+   "mutated": "    return Int(s.bounds[static_cast<size_t>(d - 0)].second);",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0452 vlax-safearray-get-u-bound: (vlax-safearray-get-u-bound a 1) -> integer 2   [got 353 (type 2)]",
+   "killed_by": "extra::Sq19ScriptLisp0452SafearrayGetUBound"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1634,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "  if (v.t != Value::T::Vla || !v.sa) Fail(std::string(\"bad argument type: safearray: \") - Interp::Format(v, true) + \" in \" + fn);",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:1634:89: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})"
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1635,
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "mutated": "  return {};",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:1635:11: error: cannot bind non-const lvalue reference of type \u2018dino8::lisp::SafeArray&\u2019 to an rvalue of type \u2018dino8::lisp::SafeArray\u2019"
+  }
+ ],
+ "by_operator": {
+  "negation": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "return-default": {
+   "killed": 0,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::(anonymous namespace)::NeedSafe(char const*, dino8::lisp::Value const&)": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 2
+  },
+  "dino8-app/src/script/Lisp.cpp :: dino8::lisp::(anonymous namespace)::AddSafeArrays(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#8}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const": {
+   "killed": 9,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 25.3,
+  "per_mutant_wall": 2.1,
+  "per_mutant_worker_mean": 2.1,
+  "build_mean": 2.1,
+  "test_mean": 0.0,
+  "baseline_tests": 0.0,
+  "jobs": 1
+ },
+ "jobs": 1,
+ "max": 60,
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1634,
+   "function": "dino8::lisp::(anonymous namespace)::NeedSafe(char const*, dino8::lisp::Value const&)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (v.t != Value::T::Vla || !v.sa) Fail(std::string(\"bad argument type: safearray: \") + Interp::Format(v, true) + \" in \" + fn);",
+   "mutated": "  if (v.t != Value::T::Vla || v.sa) Fail(std::string(\"bad argument type: safearray: \") + Interp::Format(v, true) + \" in \" + fn);",
+   "build_seconds": 1.63,
+   "killed_by": "extra::Sq19ScriptLisp0452SafearrayGetUBound",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: LISP-0452 vlax-safearray-get-u-bound: (vlax-safearray-get-u-bound a 1) -> integer 2   [got error: bad argument type: safearray: #<safearray...> in vlax-safearray-get-u-bound]",
+   "test_seconds": 0.02,
+   "seconds": 1.67
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1634,
+   "function": "dino8::lisp::(anonymous namespace)::NeedSafe(char const*, dino8::lisp::Value const&)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "  if (v.t != Value::T::Vla || !v.sa) Fail(std::string(\"bad argument type: safearray: \") + Interp::Format(v, true) + \" in \" + fn);",
+   "mutated": "  if (v.t != Value::T::Vla || !v.sa) Fail(std::string(\"bad argument type: safearray: \") - Interp::Format(v, true) + \" in \" + fn);",
+   "build_seconds": 5.23,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:1634:89: error: no match for \u2018operator-\u2019 (operand types are \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019} and \u2018std::string\u2019 {aka \u2018std::__cxx11::basic_string<char>\u2019})",
+   "seconds": 5.26
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1635,
+   "function": "dino8::lisp::(anonymous namespace)::NeedSafe(char const*, dino8::lisp::Value const&)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return *v.sa;",
+   "mutated": "  return {};",
+   "build_seconds": 4.7,
+   "status": "compile_failed",
+   "message": "../src/dino8-app/src/script/Lisp.cpp:1635:11: error: cannot bind non-const lvalue reference of type \u2018dino8::lisp::SafeArray&\u2019 to an rvalue of type \u2018dino8::lisp::SafeArray\u2019",
+   "seconds": 4.73
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1733,
+   "function": "dino8::lisp::(anonymous namespace)::AddSafeArrays(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#8}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    NeedArgs(\"vlax-safearray-get-u-bound\", a, 2, 2);",
+   "mutated": "    ;",
+   "build_seconds": 1.77,
+   "killed_by": "extra::Sq19ScriptLisp0452SafearrayGetUBound",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11: FAILED: LISP-0452 vlax-safearray-get-u-bound: (vlax-safearray-get-u-bound a 1 1) -> an error   [got 2 (type 2)]",
+   "test_seconds": 0.01,
+   "seconds": 1.81
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1733,
+   "function": "dino8::lisp::(anonymous namespace)::AddSafeArrays(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#8}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 2",
+   "original": "    NeedArgs(\"vlax-safearray-get-u-bound\", a, 2, 2);",
+   "mutated": "    NeedArgs(\"vlax-safearray-get-u-bound\", a, 2, -2);",
+   "build_seconds": 1.33,
+   "killed_by": "extra::Sq19ScriptLisp0452SafearrayGetUBound",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0452 vlax-safearray-get-u-bound: (vlax-safearray-get-u-bound a 1 1) -> an error   [got 2 (type 2)]",
+   "test_seconds": 0.01,
+   "seconds": 1.35
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1734,
+   "function": "dino8::lisp::(anonymous namespace)::AddSafeArrays(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#8}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    const SafeArray& s = NeedSafe(\"vlax-safearray-get-u-bound\", a[0]);",
+   "mutated": "    const SafeArray& s = NeedSafe(\"vlax-safearray-get-u-bound\", a[1]);",
+   "build_seconds": 1.56,
+   "killed_by": "extra::Sq19ScriptLisp0452SafearrayGetUBound",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0452 vlax-safearray-get-u-bound: (vlax-safearray-get-u-bound a 1) -> integer 2   [got error: bad argument type: safearray: 1 in vlax-safearray-get-u-bound]",
+   "test_seconds": 0.01,
+   "seconds": 1.59
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1735,
+   "function": "dino8::lisp::(anonymous namespace)::AddSafeArrays(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#8}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "    const long long d = NeedInt(\"vlax-safearray-get-u-bound\", a[1]);",
+   "mutated": "    const long long d = NeedInt(\"vlax-safearray-get-u-bound\", a[0]);",
+   "build_seconds": 1.46,
+   "killed_by": "extra::Sq19ScriptLisp0452SafearrayGetUBound",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0452 vlax-safearray-get-u-bound: (vlax-safearray-get-u-bound a 1) -> integer 2   [got error: bad argument type: integerp: #<safearray...> in vlax-safearray-get-u-bound]",
+   "test_seconds": 0.01,
+   "seconds": 1.5
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1735,
+   "function": "dino8::lisp::(anonymous namespace)::AddSafeArrays(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#8}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "    const long long d = NeedInt(\"vlax-safearray-get-u-bound\", a[1]);",
+   "mutated": "    const long long d = NeedInt(\"vlax-safearray-get-u-bound\", a[2]);",
+   "build_seconds": 1.41,
+   "killed_by": "extra::Sq19ScriptLisp0452SafearrayGetUBound",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0452 vlax-safearray-get-u-bound: (vlax-safearray-get-u-bound a 1) -> integer 2   [got error: bad argument type: integerp: nil in vlax-safearray-get-u-bound]",
+   "test_seconds": 0.01,
+   "seconds": 1.44
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1736,
+   "function": "dino8::lisp::(anonymous namespace)::AddSafeArrays(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#8}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "    if (d < 1 || d > static_cast<long long>(s.bounds.size())) Fail(\"bad argument value: no such dimension in vlax-safearray-get-u-bound\");",
+   "mutated": "    if (d < 2 || d > static_cast<long long>(s.bounds.size())) Fail(\"bad argument value: no such dimension in vlax-safearray-get-u-bound\");",
+   "build_seconds": 1.61,
+   "killed_by": "extra::Sq19ScriptLisp0452SafearrayGetUBound",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0452 vlax-safearray-get-u-bound: (vlax-safearray-get-u-bound a 1) -> integer 2   [got error: bad argument value: no such dimension in vlax-safearray-get-u-bound]",
+   "test_seconds": 0.02,
+   "seconds": 1.65
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1736,
+   "function": "dino8::lisp::(anonymous namespace)::AddSafeArrays(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#8}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "relational",
+   "desc": "> -> <",
+   "original": "    if (d < 1 || d > static_cast<long long>(s.bounds.size())) Fail(\"bad argument value: no such dimension in vlax-safearray-get-u-bound\");",
+   "mutated": "    if (d < 1 || d < static_cast<long long>(s.bounds.size())) Fail(\"bad argument value: no such dimension in vlax-safearray-get-u-bound\");",
+   "build_seconds": 1.61,
+   "killed_by": "extra::Sq19ScriptLisp0452SafearrayGetUBound",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0452 vlax-safearray-get-u-bound: (vlax-safearray-get-u-bound b 1) -> integer 2   [got error: bad argument value: no such dimension in vlax-safearray-get-u-bound]",
+   "test_seconds": 0.01,
+   "seconds": 1.65
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1737,
+   "function": "dino8::lisp::(anonymous namespace)::AddSafeArrays(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#8}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "    return Int(s.bounds[static_cast<size_t>(d - 1)].second);",
+   "mutated": "    return Int(s.bounds[static_cast<size_t>(d + 1)].second);",
+   "build_seconds": 1.42,
+   "killed_by": "extra::Sq19ScriptLisp0452SafearrayGetUBound",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0452 vlax-safearray-get-u-bound: (vlax-safearray-get-u-bound a 1) -> integer 2   [got 0 (type 2)]",
+   "test_seconds": 0.01,
+   "seconds": 1.45
+  },
+  {
+   "file": "dino8-app/src/script/Lisp.cpp",
+   "line": 1737,
+   "function": "dino8::lisp::(anonymous namespace)::AddSafeArrays(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::function<dino8::lisp::Value (dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)> > > >&)::{lambda(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&)#8}::operator()(dino8::lisp::Interp&, std::vector<dino8::lisp::Value, std::allocator<dino8::lisp::Value> >&) const",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "    return Int(s.bounds[static_cast<size_t>(d - 1)].second);",
+   "mutated": "    return Int(s.bounds[static_cast<size_t>(d - 0)].second);",
+   "build_seconds": 1.12,
+   "killed_by": "extra::Sq19ScriptLisp0452SafearrayGetUBound",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: LISP-0452 vlax-safearray-get-u-bound: (vlax-safearray-get-u-bound a 1) -> integer 2   [got 353 (type 2)]",
+   "test_seconds": 0.02,
+   "seconds": 1.17
+  }
+ ]
+}
