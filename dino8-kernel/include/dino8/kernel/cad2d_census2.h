@@ -18,6 +18,16 @@
 
 namespace dino8::kernel::cad2d::census2 {
 
+namespace detail {
+constexpr double kTol = 1e-9;  // contact, parallel and coincidence tolerance of the clauses below
+inline double Distance(P2 a, P2 b) { return std::hypot(a.x - b.x, a.y - b.y); }
+inline double Degrees(double radians) { return radians * 180.0 / kPi; }
+inline double Norm360(double d) {  // 0 up to (not including) 360
+  d = std::fmod(d, 360.0);
+  return d < 0 ? d + 360.0 : d;
+}
+}  // namespace detail
+
 // ===========================================================================================================================
 // Arc through three points.
 struct ThreePointArc {
@@ -41,10 +51,10 @@ inline ThreePointArc ArcThroughThreePoints(P2 a, P2 m, P2 b) {
   const double cx = (v.y * uu - u.y * vv) / d, cy = (u.x * vv - v.x * uu) / d;
   r.centre = {a.x + cx, a.y + cy};
   r.radius = std::hypot(cx, cy);
-  r.start_deg = NormDeg(std::atan2(a.y - r.centre.y, a.x - r.centre.x) * 180.0 / kPi);
-  r.end_deg = NormDeg(std::atan2(b.y - r.centre.y, b.x - r.centre.x) * 180.0 / kPi);
+  r.start_deg = detail::Norm360(detail::Degrees(std::atan2(a.y - r.centre.y, a.x - r.centre.x)));
+  r.end_deg = detail::Norm360(detail::Degrees(std::atan2(b.y - r.centre.y, b.x - r.centre.x)));
   r.ccw = cross > 0;
-  r.sweep_deg = r.ccw ? NormDeg(r.end_deg - r.start_deg) : NormDeg(r.start_deg - r.end_deg);
+  r.sweep_deg = r.ccw ? detail::Norm360(r.end_deg - r.start_deg) : detail::Norm360(r.start_deg - r.end_deg);
   r.length = r.radius * r.sweep_deg * kPi / 180.0;
   const double t = std::tan(r.sweep_deg * kPi / 720.0);
   r.bulge = r.ccw ? t : -t;
@@ -60,7 +70,6 @@ struct TangentSource {
   double radius = 0;   // a circle: centre a and this radius
 };
 namespace detail {
-constexpr double kTol = 1e-9;
 struct Locus {          // the set of centres: a line n.p = d (unit n) or a circle about c
   bool circle = false;
   P2 c;
@@ -199,7 +208,7 @@ inline size_t WideSegmentCount(const WidePline& pl) { return pl.v.size() < 2 ? 0
 // The length of a segment along its arc (the chord when the bulge is 0): chord x sweep / (2 sin(sweep / 2)).
 inline double WideSegmentLength(const WidePline& pl, size_t i) {
   const P2 a = pl.v[i].p, b = pl.v[(i + 1) % pl.v.size()].p;
-  const double chord = Dist(a, b), bulge = pl.v[i].bulge;
+  const double chord = detail::Distance(a, b), bulge = pl.v[i].bulge;
   if (bulge == 0) return chord;
   const double sweep = 4.0 * std::atan(std::fabs(bulge));
   return chord * sweep / (2.0 * std::sin(sweep / 2.0));
@@ -285,8 +294,8 @@ inline bool StraightenBetween(WidePline& pl, size_t i, size_t j) {
 inline bool SetSegmentTangent(WidePline& pl, size_t i, double tangent_deg) {
   if (i >= WideSegmentCount(pl) || !std::isfinite(tangent_deg)) return false;
   const P2 a = pl.v[i].p, b = pl.v[(i + 1) % pl.v.size()].p;
-  if (!(Dist(a, b) > 0)) return false;
-  double delta = std::fmod(std::atan2(b.y - a.y, b.x - a.x) * 180.0 / kPi - tangent_deg, 360.0);
+  if (!(detail::Distance(a, b) > 0)) return false;
+  double delta = std::fmod(detail::Degrees(std::atan2(b.y - a.y, b.x - a.x)) - tangent_deg, 360.0);
   if (delta > 180.0) delta -= 360.0;
   if (delta <= -180.0) delta += 360.0;
   if (!(std::fabs(delta) < 180.0 - 1e-9)) return false;
@@ -316,7 +325,7 @@ inline bool ConvertSegmentToLine(Pline& pl, size_t i) {
 // centre or not finite.
 inline bool SetRadiusFromGrip(Ent& e, P2 grip) {
   if (e.kind != EntKind::Circle && e.kind != EntKind::Arc) return false;
-  const double r = Dist(e.c, grip);
+  const double r = detail::Distance(e.c, grip);
   if (!std::isfinite(r) || !(r > 0)) return false;
   e.r = r;
   return true;
