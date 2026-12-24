@@ -515,6 +515,7 @@ c1.append(case("5 items over -60 degrees", (0.0, 3.0, 0.0, 0.0, 5.0, -60.0), fla
 c2.append(case("6 items over a full 360 turn", (2.0, 0.0, 0.0, 0.0, 6.0, 360.0), flat(radial_array((2.0, 0.0), (0.0, 0.0), 6, 360.0))))
 c2.append(case("4 items over minus 360 turn clockwise", (1.0, 1.0, 0.0, 0.0, 4.0, -360.0), flat(radial_array((1.0, 1.0), (0.0, 0.0), 4, -360.0))))
 c2.append(case("4 items over 359.5 degrees use the partial rule", (2.0, 0.0, 0.0, 0.0, 4.0, 359.5), flat(radial_array((2.0, 0.0), (0.0, 0.0), 4, 359.5))))
+c2.append(case("4 items over 359.9999999 degrees still use the partial rule (the last item is the original turned by the total)", (2.0, 0.0, 0.0, 0.0, 4.0, 359.9999999), flat(radial_array((2.0, 0.0), (0.0, 0.0), 4, 359.9999999)), 1e-9))
 c2.append(case("total 0.5 degrees is accepted", (2.0, 0.0, 0.0, 0.0, 3.0, 0.5), flat(radial_array((2.0, 0.0), (0.0, 0.0), 3, 0.5)), 1e-11))
 c2.append(case("total 1 degree is accepted", (2.0, 0.0, 0.0, 0.0, 3.0, 1.0), flat(radial_array((2.0, 0.0), (0.0, 0.0), 3, 1.0)), 1e-11))
 c2.append(case("total -0.25 degrees is accepted", (2.0, 0.0, 0.0, 0.0, 3.0, -0.25), flat(radial_array((2.0, 0.0), (0.0, 0.0), 3, -0.25)), 1e-11))
@@ -621,12 +622,14 @@ c3 += [case("start and end on the negative x axis, one with signed zero y, are t
        case("end 1e-9 from the centre is refused", (0.0, 0.0, 1.0, 0.0, 0.0, 1e-9), None), case("start 2e-9 from the centre is accepted", (0.0, 0.0, 2e-9, 0.0, 0.0, 1.0), arc_centre((0.0, 0.0), (2e-9, 0.0), (0.0, 1.0)), 1e-10),
        case("end 2e-9 from the centre is accepted", (0.0, 0.0, 1.0, 0.0, 0.0, 2e-9), arc_centre((0.0, 0.0), (1.0, 0.0), (0.0, 2e-9)), 1e-10),
        case("sweep 1e-8 degrees is accepted", (0.0, 0.0, 1.0, 0.0, math.cos(math.radians(1e-8)), math.sin(math.radians(1e-8))), arc_centre((0.0, 0.0), (1.0, 0.0), (math.cos(math.radians(1e-8)), math.sin(math.radians(1e-8)))), 1e-12),
-       case("sweep 1e-10 degrees is refused", (0.0, 0.0, 1.0, 0.0, math.cos(math.radians(1e-10)), math.sin(math.radians(1e-10))), None)]
+       case("sweep 1e-10 degrees is refused", (0.0, 0.0, 1.0, 0.0, math.cos(math.radians(1e-10)), math.sin(math.radians(1e-10))), None),
+       # the end point (1, tan(1e-9 degrees)) is on the ray 1e-9 degrees from the start; atan2 of a quotient this small returns it unchanged in every maths library, so the sweep is exactly 1e-9
+       case("sweep of exactly 1e-9 degrees (end point 1, 1.7453292519943295e-11) is refused", (0.0, 0.0, 1.0, 0.0, 1.0, 1.7453292519943295e-11), None)]
 add_row("D8-REVIT-CENSUS-0929", "ArcCentreEnds", "ArcFromCentreAndEnds",
         "Centre-ends arc (kernel ArcFromCentreAndEnds): the arc runs counter-clockwise about the centre from the start point, its radius is the distance centre-start, the end point only gives the end direction (a far or a near end point on the same ray gives the same arc), the sweep is the counter-clockwise angle from start to end direction in (0, 360) degrees including across the cut of the angle range, the length is radius times sweep in radians; a start or end within 1e-9 of the centre, equal start and end directions, and a sweep of 1e-9 degrees or less are refused.",
         "the pointer prompts, the arc preview, the constraint to a work plane, and the arc as a sketch element with its handles",
         [("c1", "radius, start angle, end angle, sweep, length and the end point of five arcs equal the closed form"), ("c2", "arcs crossing the angle cut and end points at 100 and 0.25 give the closed-form arc"),
-         ("c3", "equal directions, a start or end at or 1e-9 from the centre and a 1e-10 degree sweep are refused; 2e-9 from the centre and a 1e-8 degree sweep are accepted")],
+         ("c3", "equal directions, a start or end at or 1e-9 from the centre and sweeps of exactly 1e-9 and of 1e-10 degrees are refused; 2e-9 from the centre and a 1e-8 degree sweep are accepted")],
         [("c1", "arccentre", c1), ("c2", "arccentre", c2), ("c3", "arccentre", c3)], "table of %d cases, angles by the complex phase and the modulo 360 rule" % (len(c1) + len(c2) + len(c3)), "ABS 1e-10 on the values (1e-12 for the tiny sweep)", "")
 
 c1, c2, c3 = [], [], []

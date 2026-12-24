@@ -43,6 +43,12 @@ struct LoadScenario {
 
 inline std::string Key(const char* clause, const char* what) { return std::string(clause) + " " + what; }
 
+// A refused request (a case with an empty `want`) must leave the caller's result list empty. The lists of the checkers below start with one
+// sentinel item, so a refusal that forgets to clear the list, or clears it only after the refusal checks, is seen.
+inline void CheckEmptyOnRefusal(const char* row, const char* clause, const Case& c, std::size_t items) {
+  if (c.want.empty()) d8test::Check(items == 0, famh::Where(row, c.label, Key(clause, "leaves the result list empty").c_str()).c_str());
+}
+
 // Compares a computed vector with a case's expectation (element by element), or checks the refusal.
 inline void CompareVector(const char* row, const char* clause, const Case& c, bool ok, const std::vector<double>& got) {
   if (c.want.empty()) {
@@ -94,6 +100,7 @@ inline void CheckRotateSet(const char* row, const char* clause, const std::vecto
     std::vector<double> flat;
     Flat(out, flat);
     CompareVector(row, clause, c, ok, flat);
+    CheckEmptyOnRefusal(row, clause, c, out.size());
   }
 }
 
@@ -105,6 +112,7 @@ inline void CheckLinearArray(const char* row, const char* clause, const std::vec
     std::vector<double> flat;
     Flat(out, flat);
     CompareVector(row, clause, c, ok, flat);
+    CheckEmptyOnRefusal(row, clause, c, out.size());
   }
 }
 
@@ -114,6 +122,7 @@ inline void CheckLinearCount(const char* row, const char* clause, const std::vec
     std::vector<bm::Pt> out{bm::Pt{9.0, 9.0}};  // a refusal must empty it
     const bool ok = bm::LinearArray(P(c.in, 0), P(c.in, 2), static_cast<int>(c.in[4]), c.in[5] != 0.0 ? bm::ArrayAnchor::LastItem : bm::ArrayAnchor::SecondItem, out);
     CompareVector(row, clause, c, ok, {static_cast<double>(out.size())});
+    CheckEmptyOnRefusal(row, clause, c, out.size());
   }
 }
 
@@ -125,6 +134,7 @@ inline void CheckRadialArray(const char* row, const char* clause, const std::vec
     std::vector<double> flat;
     Flat(out, flat);
     CompareVector(row, clause, c, ok, flat);
+    CheckEmptyOnRefusal(row, clause, c, out.size());
   }
 }
 
@@ -134,6 +144,7 @@ inline void CheckRadialCount(const char* row, const char* clause, const std::vec
     std::vector<bm::Pt> out{bm::Pt{9.0, 9.0}};  // a refusal must empty it
     const bool ok = bm::RadialArray(P(c.in, 0), P(c.in, 2), static_cast<int>(c.in[4]), c.in[5], out);
     CompareVector(row, clause, c, ok, {static_cast<double>(out.size())});
+    CheckEmptyOnRefusal(row, clause, c, out.size());
   }
 }
 
@@ -147,6 +158,7 @@ inline void CheckScale(const char* row, const char* clause, const std::vector<Ca
     std::vector<double> flat;
     Flat(out, flat);
     CompareVector(row, clause, c, ok, flat);
+    CheckEmptyOnRefusal(row, clause, c, out.size());
   }
 }
 
@@ -163,6 +175,7 @@ inline void CheckOffset(const char* row, const char* clause, const std::vector<C
       flat.push_back(s.b.y);
     }
     CompareVector(row, clause, c, ok, flat);
+    CheckEmptyOnRefusal(row, clause, c, out.size());
   }
 }
 
@@ -193,6 +206,7 @@ inline void CheckPolygon(const char* row, const char* clause, const std::vector<
     std::vector<double> flat;
     Flat(out, flat);
     CompareVector(row, clause, c, ok, flat);
+    CheckEmptyOnRefusal(row, clause, c, out.size());
   }
 }
 
@@ -205,6 +219,7 @@ inline void CheckPolygonCount(const char* row, const char* clause, const std::ve
     std::vector<double> got;
     if (!out.empty()) got = {static_cast<double>(out.size()), out.front().x, out.front().y, out.back().x, out.back().y};
     CompareVector(row, clause, c, ok, got);
+    CheckEmptyOnRefusal(row, clause, c, out.size());
   }
 }
 

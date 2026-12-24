@@ -270,7 +270,7 @@
     "text": "counts 2 and 10000 are accepted and 10001 is refused, for a partial and a full turn; every refusal leaves a pre-filled result list empty"
    }
   ],
-  "corpus": "table of 22 cases, rotations by complex multiplication",
+  "corpus": "table of 23 cases, rotations by complex multiplication",
   "id": "D8-REVIT-CENSUS-0888",
   "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) RadialArray; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4910; comparison with the reference application's own results is not claimed.",
   "op": "RadialArray",
@@ -407,10 +407,10 @@
    },
    {
     "id": "c3",
-    "text": "equal directions, a start or end at or 1e-9 from the centre and a 1e-10 degree sweep are refused; 2e-9 from the centre and a 1e-8 degree sweep are accepted"
+    "text": "equal directions, a start or end at or 1e-9 from the centre and sweeps of exactly 1e-9 and of 1e-10 degrees are refused; 2e-9 from the centre and a 1e-8 degree sweep are accepted"
    }
   ],
-  "corpus": "table of 22 cases, angles by the complex phase and the modulo 360 rule",
+  "corpus": "table of 23 cases, angles by the complex phase and the modulo 360 rule",
   "id": "D8-REVIT-CENSUS-0929",
   "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) ArcFromCentreAndEnds; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4915; comparison with the reference application's own results is not claimed.",
   "op": "ArcFromCentreAndEnds",
