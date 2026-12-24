@@ -134,7 +134,7 @@
   }
  },
  {
-  "cases": 120,
+  "cases": 124,
   "clauses": [
    {
     "id": "c1",
@@ -165,7 +165,7 @@
     "text": "unknown units and units of different kinds give nil, and non-numeric and wrong-count arguments are refused"
    }
   ],
-  "corpus": "120 table cases in all (setup statements included). Content: conversions over lengths, masses, times, areas, volumes, temperatures, angles and compound units, point lists of two and three numbers, unknown and incompatible units and refused arguments; factors from the exact definitions, computed in Python",
+  "corpus": "124 table cases in all (setup statements included). Content: conversions over lengths, masses, times, areas, volumes, temperatures, angles and compound units, point lists of two and three numbers, unknown and incompatible units and refused arguments; factors from the exact definitions, computed in Python",
   "id": "D8-AUTOCAD-LISP-0141",
   "notes": "P2 lispimpl 2026-12-23: table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to the units listed, not to the unit-definition file of the vendor. The unpinned remainder is open as D8-AUTOCAD-SPLITB-3804. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime converts with cvunit a number, or a two- or three-number point list, from one unit to another for the lengths, masses, times, areas, volumes, temperatures and angles named in the table (by the exact definitions of the units: inch = 0.0254 m, pound = 0.45359237 kg, US gallon = 231 cubic inches, degree = pi/180 rad, and so on), including compound units written with ^ (powers from -6 to 6), * and /, and gives nil for a unit it does not know and for units of different kinds.",
@@ -402,7 +402,7 @@
   }
  },
  {
-  "cases": 49,
+  "cases": 58,
   "clauses": [
    {
     "id": "c1",
@@ -410,7 +410,7 @@
    },
    {
     "id": "c1b",
-    "text": "a file named exactly is loaded as it is, also when its name has no extension"
+    "text": "a file named exactly is loaded as it is, also when its name has no extension, and it is preferred to the same name with .lsp added when both files exist (with different contents)"
    },
    {
     "id": "c2",
@@ -429,7 +429,7 @@
     "text": "a file name that is not a string and the wrong number of arguments are refused"
    }
   ],
-  "corpus": "49 table cases in all (setup statements included). Content: 4 files written into a table, loaded by exact name and without the extension, with their definitions used afterwards, a missing file with and without onfailure, and refused arguments; expected values from the text of the files",
+  "corpus": "58 table cases in all (setup statements included). Content: 16 files written into a table (among them names with a dot in a directory, with a backslash separator, with a leading dot, and the pairs pair and pair.lsp with different contents in two places), loaded by exact name and without the extension, with their definitions used afterwards, a missing file with and without onfailure, and refused arguments; expected values from the text of the files",
   "id": "D8-AUTOCAD-LISP-0227",
   "notes": "P2 lispimpl 2026-12-23: table-driven family test (tests/extra/sq28b_lispimpl_tests.cpp, data from tools/xo/family_harness/gen_lisp_impl.py); statement narrowed to .lsp files named exactly or without the extension, with the host's file reader supplied by the test. The unpinned remainder is open as D8-AUTOCAD-SPLITB-3812. The 'Acceptance sketch' text earlier in these notes is superseded by the narrowed statement.",
   "statement": "The AutoLISP runtime provides (load filename [onfailure]) for plain-text files: a name is looked up as written, and when the last component of the name has no dot the name with .lsp added is tried next (a name whose last component has a dot, a leading dot included, is never extended); it evaluates the expressions of the file in order in the running session (functions and variables defined there stay defined) and returns the value of the last one; for a file that cannot be found it returns the onfailure value when one is given (nil included) and raises an error when it is not; a file name that is not a string is refused.",

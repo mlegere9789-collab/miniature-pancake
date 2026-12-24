@@ -17,7 +17,7 @@
  {
   "id": "D8-AUTOCAD-SPLITB-3804",
   "parent": "D8-AUTOCAD-LISP-0141",
-  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0141 that its test does not cover: the unit-definition file and every unit of it beyond the lengths, masses, times, areas, volumes, temperatures and angles tested, units named in upper case or with the prefixes sq and cu, compound units that mix a temperature with another unit, and point lists with a non-numeric member."
+  "statement": "Everything in the statement of D8-AUTOCAD-LISP-0141 that its test does not cover: the unit-definition file and every unit of it beyond the lengths, masses, times, areas, volumes, temperatures and angles tested, units named in upper case or with the prefixes sq and cu, compound units that mix a temperature with another unit, temperatures with powers (celsius^2 and the like), and point lists with a non-numeric member."
  },
  {
   "id": "D8-AUTOCAD-SPLITB-3805",
