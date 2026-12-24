@@ -413,6 +413,17 @@ def gen_opening():
         return qs_
     for nm, V, H, tt in (("2 x 2 table", T2V, T2H, t2), ("3 x 3 table with h from 10 to 300", T3V, T3H, t3), ("3 x 4 table", T4V, T4H, t4), ("6 x 5 table", T5V, T5H, t5)):
         run("table reads: " + nm, 3, True, 2, 0.6, 0.6, 0.0, grid(V, H), t=tt, V=V, H=H)
+    # tables with a single angle in one direction (one column: a lamp read at one vertical angle; one row: rotationally symmetric) and with a repeated angle (a hard step)
+    def qgrid(V, H):
+        hs = sorted(set([h for h in H] + [0.0, 17.0, 90.0, 123.4, 359.0, 360.0, -45.0]))
+        vs = sorted(set([v for v in V] + [(V[0] + V[-1]) / 2.0]))
+        return [(v, h) for v in vs for h in hs]
+    for nm, V, H in (("one vertical angle", [0], [0, 180, 360]), ("one horizontal angle", [0, 40, 80], [0]), ("one angle each way", [0], [0]),
+                     ("a repeated horizontal angle", [0, 40, 80], [0, 90, 90, 360]), ("a repeated vertical angle", [0, 40, 40, 80], [0, 120, 360]),
+                     ("a repeated angle each way", [0, 30, 30, 80], [0, 90, 90, 200, 360]), ("two angles close together", [0, 40, 40.5, 80], [0, 100, 100.25, 360])):
+        tt = rtab(len(H), len(V))
+        run("table reads: " + nm, 3, True, 2, 0.6, 0.6, 0.0, qgrid(V, H), t=tt, V=V, H=H)
+    run("a table read at its repeated angles exactly", 3, True, 2, 0.6, 0.6, 0.0, [(40.0, 90.0), (40.0, 100.0), (30.0, 90.0), (30.0, 200.0), (0.0, 90.0)], t=rtab(5, 4), V=[0, 30, 30, 80], H=[0, 90, 90, 200, 360])
     edges = [(-1e-9, 20.0), (-5e-10, 20.0), (-5e-8, 20.0), (-2e-9, 20.0), (80.0 + 1e-9, 20.0), (80.0 + 5e-10, 20.0), (80.0 + 5e-8, 20.0), (80.0 + 2e-9, 20.0), (-1e-3, 20.0), (80.001, 20.0), (0.0, 20.0), (80.0, 20.0)]
     run("vertical range tolerance of 1e-9 degrees at both ends", 3, True, 2, 0.6, 0.6, 0.0, edges, t=t3, V=T3V, H=T3H)
     run("horizontal angles below the first and above the last are held at them", 3, True, 2, 0.6, 0.6, 0.0, [(40.0, 5.0), (40.0, 9.999), (40.0, 10.0), (40.0, 300.0), (40.0, 305.0), (40.0, 359.0), (40.0, 0.0), (40.0, -50.0)], t=t3, V=T3V, H=T3H)
