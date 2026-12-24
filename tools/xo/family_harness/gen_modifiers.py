@@ -1121,7 +1121,12 @@ def rows_remesh():
     cs.append(case("voxel negative refused", C, CF, prm=[-1.0, 0.0, 0.0, 0.0], throws=True))
     cs.append(case("voxel NaN refused", C, CF, prm=[NAN, 0.0, 0.0, 0.0], throws=True))
     cs.append(case("voxel infinite refused", C, CF, prm=[INF, 0.0, 0.0, 0.0], throws=True))
-    cs.append(case("origin NaN refused", C, CF, prm=[1.0, NAN, 0.0, 0.0], throws=True))
+    cs.append(case("origin x NaN refused", C, CF, prm=[1.0, NAN, 0.0, 0.0], throws=True))
+    cs.append(case("origin y NaN refused", C, CF, prm=[1.0, 0.0, NAN, 0.0], throws=True))
+    cs.append(case("origin z NaN refused", C, CF, prm=[1.0, 0.0, 0.0, NAN], throws=True))
+    cs.append(case("origin x +infinity refused", C, CF, prm=[1.0, INF, 0.0, 0.0], throws=True))
+    cs.append(case("origin y -infinity refused", C, CF, prm=[1.0, 0.0, -INF, 0.0], throws=True))
+    cs.append(case("origin z +infinity refused", C, CF, prm=[1.0, 0.0, 0.0, INF], throws=True))
     cs.append(case("empty solid refused", [], [], prm=[1.0, 0.0, 0.0, 0.0], throws=True))
     cs.append(case("solid without faces refused", C, [], prm=[1.0, 0.0, 0.0, 0.0], throws=True))
     cs.append(case("a face of no area refused", [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (2.0, 0.0, 0.0)], [[0, 1, 2]], prm=[1.0, 0.0, 0.0, 0.0], throws=True))
@@ -1382,7 +1387,7 @@ def build_rows():
            "Remesh modifier in blocks mode on a closed outward-oriented convex polyhedron, closed-form voxel model (kernel RemeshBlocks): a grid of cubes of side `voxel` aligned to an origin covers the bounding box rounded out to whole cubes; a cube is solid when its centre lies strictly behind every face plane, and the output is the surface of the union of the solid cubes (one outward quad per solid-empty neighbour pair, lattice vertices shared), so that its volume is the solid count times voxel^3 and its area the quad count times voxel^2; a cube of side 2 at voxel 0.5 gives 64 cubes, 96 quads, 98 vertices, 192 edges, area 24, volume 8; a centre exactly on a face plane is not inside; a grid of more than 100000 cubes, a grid with an index beyond 1e9 voxels from the origin on either side (worked out in floating point before any conversion to an integer, so a huge box or a far one is refused and never overflows), a voxel that is not positive and finite, a face of no area, an empty solid and non-finite numbers are refused with an invalid-argument error.",
            [("c1", "vertex, edge, face counts, area and volume of the output equal the oracle's (solid cubes counted from the solid's inequalities) for a cube at voxel 0.5, 1, 0.7 and with shifted origins, a box, two octahedra, a regular tetrahedron and a 1 x 100 x 1000 box of exactly 100000 cubes (counts and area only; the volume of that case is left out because fan-volume rounding exceeds the tolerance); two boxes at grid index exactly +1e9 and -1e9 (counts, area and bounds) are accepted"),
             ("c2", "cell centres lying exactly on faces are not solid (origin shifted so that centres land on the cube's faces), a voxel larger than the solid gives an empty result, a grid of 100001 cubes is refused, and so are a one-cube box with its upper index at 1e9+1, one with its lower index at -1e9-1, boxes near +-1e12 voxels, a cube of half-side 3e9 and a voxel of 1e-300"),
-            ("c3", "voxel zero, negative, NaN or infinite, a NaN origin, an empty solid, a solid without faces, a face of no area and a NaN vertex are refused with an invalid-argument error")],
+            ("c3", "voxel zero, negative, NaN or infinite, a NaN origin coordinate on each axis and an infinite one, an empty solid, a solid without faces, a face of no area and a NaN vertex are refused with an invalid-argument error")],
            "%d table cases (%d refusals) on cube, box, two octahedra, a tetrahedron and large boxes, expected counts from tools/xo/family_harness/gen_modifiers.py (inequalities of each solid, independent of the C++ face-plane test)" % n(cs),
            "the reference modifier's octree-depth, scale, smooth and sharp modes, its voxel-mode hole filling, non-convex and open input, remeshed attribute transfer and its own grid placement",
            "counts exact; area and volume 1e-12 (a one-cube or one-face error is caught)")

@@ -502,7 +502,6 @@ Soup SkinChain(const std::vector<V3>& pts, const std::vector<double>& radii) {
 
 Soup RemeshBlocks(const Soup& solid, double h, V3 origin) {
   CheckSoup(solid);
-  Need(Finite(origin), "non-finite origin");
   Need(std::isfinite(h) && h > 0.0, "voxel size must be positive");
   Need(!solid.v.empty() && !solid.f.empty(), "empty solid");
   std::vector<V3> pn, pp;
@@ -511,27 +510,29 @@ Soup RemeshBlocks(const Soup& solid, double h, V3 origin) {
     pn.push_back(Unit(n));  // refuses a face of no area
     pp.push_back(solid.v.at(f[0]));
   }
-  // The grid extent is worked out in double first and refused before any value is converted to int (a converted out-of-range double is undefined).
-  double lo_d[3], cnt_d[3];
+  // The grid extent is worked out in double first and refused before any value is converted to int (a converted out-of-range double is
+  // undefined). A non-finite origin coordinate makes its indices infinite or NaN, which the same test refuses.
+  std::array<double, 3> lo_d{}, cnt_d{};
   double count = 1.0;
-  for (int a = 0; a < 3; ++a) {
-    double mn = Axis(solid.v.front(), a), mx = mn;
+  for (std::size_t a = 0; a < 3; ++a) {
+    const int axis = static_cast<int>(a);
+    double mn = Axis(solid.v.front(), axis), mx = mn;
     for (const V3& p : solid.v) {
-      mn = std::min(mn, Axis(p, a));
-      mx = std::max(mx, Axis(p, a));
+      mn = std::min(mn, Axis(p, axis));
+      mx = std::max(mx, Axis(p, axis));
     }
-    const double o = Axis(origin, a);
-    lo_d[a] = std::floor((mn - o) / h);
+    const double o = Axis(origin, axis);
+    lo_d.at(a) = std::floor((mn - o) / h);
     const double hi_d = std::ceil((mx - o) / h);
-    Need(std::fabs(lo_d[a]) <= 1e9 && std::fabs(hi_d) <= 1e9, "grid more than 1e9 voxels from the origin");
-    cnt_d[a] = hi_d - lo_d[a];
-    count *= cnt_d[a];
+    Need(std::fabs(lo_d.at(a)) <= 1e9 && std::fabs(hi_d) <= 1e9, "grid more than 1e9 voxels from the origin, or a non-finite origin");
+    cnt_d.at(a) = hi_d - lo_d.at(a);
+    count *= cnt_d.at(a);
   }
   Need(count <= 100000.0, "more than 100000 cubes in the grid");
-  int lo[3], cnt[3];
-  for (int a = 0; a < 3; ++a) {
-    lo[a] = static_cast<int>(lo_d[a]);
-    cnt[a] = static_cast<int>(cnt_d[a]);
+  std::array<int, 3> lo{}, cnt{};
+  for (std::size_t a = 0; a < 3; ++a) {
+    lo.at(a) = static_cast<int>(lo_d.at(a));
+    cnt.at(a) = static_cast<int>(cnt_d.at(a));
   }
   std::vector<char> solid_cell(static_cast<std::size_t>(count));
   const auto idx = [&](int i, int j, int k) { return static_cast<std::size_t>((i * cnt[1] + j) * cnt[2] + k); };
