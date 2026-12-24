@@ -1,0 +1,1400 @@
+{
+ "batch_id": "p2-colornodes",
+ "branch": "w0-p2-colornodes",
+ "scope_note": "These 30 credits cover pixel-wise and value-wise compositor and shader node maths (blend modes, colour models, colour balance, curves, filters, geometry, tone mapping, normal map, checker) pinned by closed-form Python tables for the stated formula of each node; none claims equality with the reference application's output.",
+ "rows": [
+  {
+   "id": "D8-BLENDER-CMPNODE-0001",
+   "tests": [
+    "extra::FamColorNodesCmp0001"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4301"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "AlphaOver": [
+      [
+       134,
+       148
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0004",
+   "tests": [
+    "extra::FamColorNodesCmp0004"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4302"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "BlankImage": [
+      [
+       150,
+       163
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0005",
+   "tests": [
+    "extra::FamColorNodesCmp0005"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4303"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "Blur": [
+      [
+       165,
+       189
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0008",
+   "tests": [
+    "extra::FamColorNodesCmp0008"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4304"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "BoxMask": [
+      [
+       191,
+       195
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0009",
+   "tests": [
+    "extra::FamColorNodesCmp0009"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4305"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "BrightnessContrast": [
+      [
+       203,
+       209
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0012",
+   "tests": [
+    "extra::FamColorNodesCmp0012"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4306"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "ColorBalanceCdl": [
+      [
+       226,
+       237
+      ]
+     ],
+     "ColorBalanceLgg": [
+      [
+       211,
+       224
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0016",
+   "tests": [
+    "extra::FamColorNodesCmp0016"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4307"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "CombineColor": [
+      [
+       259,
+       274
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0021",
+   "tests": [
+    "extra::FamColorNodesCmp0021"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4308"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "Crop": [
+      [
+       276,
+       287
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0024",
+   "tests": [
+    "extra::FamColorNodesCmp0024"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4309"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "CurveEval": [
+      [
+       289,
+       297
+      ]
+     ],
+     "CurvesRgb": [
+      [
+       299,
+       306
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0031",
+   "tests": [
+    "extra::FamColorNodesCmp0031"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4310"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "DilateErode": [
+      [
+       308,
+       327
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0035",
+   "tests": [
+    "extra::FamColorNodesCmp0035"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4311"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "EllipseMask": [
+      [
+       197,
+       201
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0037",
+   "tests": [
+    "extra::FamColorNodesCmp0037"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4312"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "Filter": [
+      [
+       329,
+       357
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0038",
+   "tests": [
+    "extra::FamColorNodesCmp0038"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4313"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "Flip": [
+      [
+       359,
+       369
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0039",
+   "tests": [
+    "extra::FamColorNodesCmp0039"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4314"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "Gamma": [
+      [
+       371,
+       379
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0043",
+   "tests": [
+    "extra::FamColorNodesCmp0043"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4315"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "HueSaturationValue": [
+      [
+       381,
+       392
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0049",
+   "tests": [
+    "extra::FamColorNodesCmp0049"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4316"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "InvertColor": [
+      [
+       394,
+       403
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0062",
+   "tests": [
+    "extra::FamColorNodesCmp0062"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4317"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "NormalizeValues": [
+      [
+       405,
+       415
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0066",
+   "tests": [
+    "extra::FamColorNodesCmp0066"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4318"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "Posterize": [
+      [
+       417,
+       424
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0067",
+   "tests": [
+    "extra::FamColorNodesCmp0067"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4319"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "AlphaConvert": [
+      [
+       426,
+       434
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0069",
+   "tests": [
+    "extra::FamColorNodesCmp0069"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4320"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "RgbToBw": [
+      [
+       436,
+       444
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0075",
+   "tests": [
+    "extra::FamColorNodesCmp0075"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4321"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "SeparateColor": [
+      [
+       239,
+       257
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0077",
+   "tests": [
+    "extra::FamColorNodesCmp0077"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4322"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "SetAlpha": [
+      [
+       446,
+       452
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0084",
+   "tests": [
+    "extra::FamColorNodesCmp0084"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4323"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "TonemapReinhard": [
+      [
+       454,
+       468
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-CMPNODE-0087",
+   "tests": [
+    "extra::FamColorNodesCmp0087"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4324"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "Translate": [
+      [
+       470,
+       483
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-SHDNODE-0030",
+   "tests": [
+    "extra::FamColorNodesShd0030"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4325"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "CurveEval": [
+      [
+       289,
+       297
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-SHDNODE-0050",
+   "tests": [
+    "extra::FamColorNodesShd0050"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4326"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "MixLegacy": [
+      [
+       512,
+       521
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-SHDNODE-0064",
+   "tests": [
+    "extra::FamColorNodesShd0064"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4327"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "CurveEval": [
+      [
+       289,
+       297
+      ]
+     ],
+     "CurvesRgb": [
+      [
+       299,
+       306
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-SHDNODE-0073",
+   "tests": [
+    "extra::FamColorNodesShd0073"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4328"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {},
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-SHDNODE-0054",
+   "tests": [
+    "extra::FamColorNodesShd0054"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4329"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "NormalMap": [
+      [
+       525,
+       538
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D8-BLENDER-SHDNODE-0077",
+   "tests": [
+    "extra::FamColorNodesShd0077"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table (random inputs of several sizes and parameter values) equal the result of the stated formula within the stated tolerance, every number of every case compared"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (thresholds, clamps, degenerate inputs, identities) equal the formula, and each invalid input of the table is refused with std::invalid_argument and no result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_colornodes_gate/colornodes_family.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4330"
+   ],
+   "claim_map": {
+    "file": "dino8-kernel/src/colornodes_sq29.cpp",
+    "functions": {
+     "CheckerColor": [
+      [
+       540,
+       543
+      ]
+     ]
+    },
+    "helpers_anonymous_namespace_lines": [
+     [
+      9,
+      132
+     ],
+     [
+      485,
+      510
+     ]
+    ]
+   }
+  }
+ ],
+ "split_rows": [
+  "D8-BLENDER-SPLITB-4301",
+  "D8-BLENDER-SPLITB-4302",
+  "D8-BLENDER-SPLITB-4303",
+  "D8-BLENDER-SPLITB-4304",
+  "D8-BLENDER-SPLITB-4305",
+  "D8-BLENDER-SPLITB-4306",
+  "D8-BLENDER-SPLITB-4307",
+  "D8-BLENDER-SPLITB-4308",
+  "D8-BLENDER-SPLITB-4309",
+  "D8-BLENDER-SPLITB-4310",
+  "D8-BLENDER-SPLITB-4311",
+  "D8-BLENDER-SPLITB-4312",
+  "D8-BLENDER-SPLITB-4313",
+  "D8-BLENDER-SPLITB-4314",
+  "D8-BLENDER-SPLITB-4315",
+  "D8-BLENDER-SPLITB-4316",
+  "D8-BLENDER-SPLITB-4317",
+  "D8-BLENDER-SPLITB-4318",
+  "D8-BLENDER-SPLITB-4319",
+  "D8-BLENDER-SPLITB-4320",
+  "D8-BLENDER-SPLITB-4321",
+  "D8-BLENDER-SPLITB-4322",
+  "D8-BLENDER-SPLITB-4323",
+  "D8-BLENDER-SPLITB-4324",
+  "D8-BLENDER-SPLITB-4325",
+  "D8-BLENDER-SPLITB-4326",
+  "D8-BLENDER-SPLITB-4327",
+  "D8-BLENDER-SPLITB-4328",
+  "D8-BLENDER-SPLITB-4329",
+  "D8-BLENDER-SPLITB-4330"
+ ]
+}
