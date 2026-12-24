@@ -451,11 +451,14 @@ def rows():
         nb, eb = spins[(i + 1) % len(spins)]
         pairs.append((ct("owner %s toward target %s (second set)" % (na, nb), P((0, 1, 0), eb, (1, 1, 1)), P((3, 1, -2), ea, (1.4, 1.4, 0.6))), 0.9 - 0.1 * i))
     BO = P((1, 2, 3), (0, 0, 0), (1.1, 0.9, 1.3))
-    def far(th): return ct("target orientation %g rad from the owner's" % th, BO, P((-2, 0.5, 4), (th, 0, 0), (0.7, 1.6, 2.2)))
+    def far(th): return ct("target orientation %.13g rad from the owner's" % th, BO, P((-2, 0.5, 4), (th, 0, 0), (0.7, 1.6, 2.2)))
     R.append(dict(id="D8-BLENDER-CONSTRNT-0009", name="CopyTransforms", op="CopyTransforms", const="Copy Transforms", cases=row_cases([
         ct("generic poses", O1, T1), ct("second pair of poses", O2, T2), ct("third pair of poses", O2, T3), ct("owner at rest", P(), T1)], partial_idx=(0, 1),
         off_idx=(0, 2), partial_extra=pairs + [(far(2.999), 0.5), (far(3.0), 0.5), (far(2.9), 0.25)], full_extra=[far(3.1)], off_extra=[far(3.1)],
-        throw_extra=[(far(3.001), "orientations 3.001 rad apart at influence 0.5 refused", 0.5), (far(3.1), "orientations 3.1 rad apart at influence 0.9 refused", 0.9),
+        throw_extra=[(far(3.001), "orientations 3.001 rad apart at influence 0.5 refused", 0.5),
+                     (far(3.000001), "orientations 3.000001 rad apart at influence 0.5 refused", 0.5),
+                     (far(3.0 + 1e-12), "orientations 3.000000000001 rad apart at influence 0.5 refused", 0.5),
+                     (far(3.0 + 1e-9), "orientations 3.000000001 rad apart at influence 0.5 refused", 0.5), (far(3.1), "orientations 3.1 rad apart at influence 0.9 refused", 0.9),
                      (far(3.1), "orientations 3.1 rad apart at influence 0.1 refused", 0.1)]),
         what="gives the owner the target's world location, rotation and scale; the blend by influence moves location and scale linearly and rotation along the shortest arc between the two orientations (checked on ten pairs of orientations up to 2.9 rad apart); a blend with influence strictly between 0 and 1 of orientations more than 3.0 rad apart is refused, while influence 0 and influence 1 are never refused",
         rest="the mix modes (before, after, split), the remove-target-shear option, target and owner spaces, bones, and the evaluation order among several constraints"))

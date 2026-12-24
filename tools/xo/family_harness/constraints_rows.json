@@ -118,7 +118,7 @@
    }
   ],
   "const": "Copy Transforms",
-  "corpus": "36 table cases (5 at full influence, 15 at partial influence, 3 disabled or at zero influence, 13 refusals) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
+  "corpus": "39 table cases (5 at full influence, 15 at partial influence, 3 disabled or at zero influence, 16 refusals) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
   "id": "D8-BLENDER-CONSTRNT-0009",
   "notes": "P2 constraints 2026-12-24: table-driven family test (tests/extra/fam_constraints_tests.cpp, data from tools/xo/family_harness/gen_constraints.py) of the kernel function CopyTransforms in the world-pose constraint model; statement narrowed to that model; equality with the reference application's resulting transform is not claimed and lives in D8-BLENDER-SPLITB-4104.",
   "op": "CopyTransforms",
