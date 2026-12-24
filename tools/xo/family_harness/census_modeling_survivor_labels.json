@@ -1,0 +1,116 @@
+[
+ {
+  "file": "mesh_sq21.cpp",
+  "line": 266,
+  "kind": "equivalent",
+  "reason": "return {} for return 0.0: both are the double 0.0"
+ },
+ {
+  "file": "mesh_sq21.cpp",
+  "line": 296,
+  "kind": "equivalent",
+  "reason": "k = 4 for a triangle: its fourth corner repeats the third, so the extra step adds the self edge (v,v) and nothing else; shortest paths are unchanged"
+ },
+ {
+  "file": "mesh_sq21.cpp",
+  "line": 311,
+  "kind": "equivalent",
+  "reason": "d < dist[v] continue: an entry popped from the queue never has d below the final dist[v], so the test is never true; skipping a stale entry (d > dist[v]) is only an optimisation because processing it relaxes with distances that are not smaller"
+ },
+ {
+  "file": "object_transform.h",
+  "line": 30,
+  "kind": "equivalent",
+  "reason": "row 3 of the rotation matrix is (0,0,0,1) (a pure rotation, documented), so scaling its first three entries multiplies zeros; two mutants"
+ },
+ {
+  "file": "object_transform.h",
+  "line": 49,
+  "kind": "equivalent",
+  "reason": "fabs(m[3][3] - 1.0) >= tolerance: the difference of a double near 1 and 1.0 is a multiple of 2^-52, and 1e-9 / 2^-52 is not an integer, so the difference can never equal the tolerance exactly (checked: 1e-9 / 2^-52 and 1e-9 / 2^-53 are not integers)"
+ },
+ {
+  "file": "object_transform.h",
+  "line": 74,
+  "kind": "outside_claim",
+  "reason": "out.scale = Vector3d(sign[a] * len[b], ...) with an index mixed up: sign[] is 1.0 for every axis when the determinant is positive (line 59 sets all three; only lines 60-69, which are not gated, change them), so the mutants differ from the original only for a matrix of negative determinant (a mirror). The statements say 'positive scale' and claim no mirrored matrix; the mirror case belongs to D8-BLENDER-SPLITB-4709, which stays open. Not an equivalence proof for mirrors."
+ },
+ {
+  "file": "object_transform.h",
+  "line": 278,
+  "kind": "equivalent",
+  "reason": "j is only compared with 0 (j < 0) and used as an index after that check, so -2 and -1 behave the same"
+ },
+ {
+  "file": "object_transform.h",
+  "line": 316,
+  "kind": "equivalent",
+  "reason": "factor > 0.0 for >= 0.0: at factor 0 the fraction is 0 and SlideAlongEdge returns the point whichever rail end is named"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 36,
+  "kind": "equivalent",
+  "reason": "vi[3] for vi[2] in the triangle branch: IsQuad() is false exactly when vi[2] == vi[3]"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 81,
+  "kind": "equivalent",
+  "reason": "remap entries are only tested with < 0, so -2 and -1 behave the same"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 95,
+  "kind": "equivalent",
+  "reason": "used[] = -1 or 2 instead of 1: the entries are only tested for non-zero; two mutants"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 96,
+  "kind": "equivalent",
+  "reason": "i + 1 < size skips the last vertex in the pre-numbering: that vertex has the highest index, so it is numbered last whether pre-numbered or numbered at its first use"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 130,
+  "kind": "equivalent",
+  "reason": "deleting the path-halving step of the union-find changes only the length of later searches, never a root"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 182,
+  "kind": "equivalent",
+  "reason": "starting the union loop at 0 unites fl[0] with itself, which changes nothing"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 199,
+  "kind": "equivalent",
+  "reason": "face 0 is the first face around each of its vertices, and the first group keeps the original vertex number, so its corners are mapped to themselves"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 217,
+  "kind": "equivalent",
+  "reason": "count != 1 or == 0 for != 0 swaps the names of the inside and outside flags; an edge is split when both are set, which is symmetric; two mutants"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 1186,
+  "kind": "equivalent",
+  "reason": "best is only tested with >= 0, so -2 and -1 behave the same"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 1674,
+  "kind": "equivalent",
+  "reason": "every face is in its own edge list, so the seed face is marked seen in the first round whatever the seed's own flag holds; four mutants (0, deleted, 2, -1)"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 1682,
+  "kind": "equivalent",
+  "reason": "seen flags are only tested for non-zero: -1 and 2 behave like 1; two mutants"
+ }
+]
