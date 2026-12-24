@@ -64,9 +64,9 @@
    }
   ],
   "rest": "the unit handling of photometric files inside the renderer's light loader and the area light being drawn from the opening (equality with the reference application's lights)",
-  "corpus": "Table k0606c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 31 cases (group 1: 6, group 2: 11, group 3: 14) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: a 7 x 5 full-turn candela table (vertical 0 to 180 degrees, horizontal 0 to 360) with up to 11 query directions, openings in feet and metres, point sources, negative sides, unit types 0 and 3, an unparsed file and non-finite directions.",
+  "corpus": "Table k0606c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 32 cases (group 1: 6, group 2: 11, group 3: 15) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: a 7 x 5 full-turn candela table (vertical 0 to 180 degrees, horizontal 0 to 360) with up to 11 query directions, openings in feet and metres, point sources, negative sides, unit types 0 and 3, an unparsed file and non-finite directions.",
   "threshold": "each area and luminance within 1e-12 relative of the oracle; NaN where the oracle has NaN",
-  "cases": 31,
+  "cases": 32,
   "split_id": "D8-ENSCAPE-SPLITB-5703"
  },
  {

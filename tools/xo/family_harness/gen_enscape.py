@@ -423,6 +423,7 @@ def gen_opening():
                      ("a repeated angle each way", [0, 30, 30, 80], [0, 90, 90, 200, 360]), ("two angles close together", [0, 40, 40.5, 80], [0, 100, 100.25, 360])):
         tt = rtab(len(H), len(V))
         run("table reads: " + nm, 3, True, 2, 0.6, 0.6, 0.0, qgrid(V, H), t=tt, V=V, H=H)
+    run("a table whose last two vertical angles are equal, read just beyond them (inside the 1e-9 tolerance)", 3, True, 2, 0.6, 0.6, 0.0, [(80.0 + 5e-10, 20.0), (80.0 + 5e-10, 200.0), (80.0, 20.0), (79.0, 20.0), (80.0 + 2e-9, 20.0)], t=rtab(3, 4), V=[0, 40, 80, 80], H=[0, 180, 360])
     run("a table read at its repeated angles exactly", 3, True, 2, 0.6, 0.6, 0.0, [(40.0, 90.0), (40.0, 100.0), (30.0, 90.0), (30.0, 200.0), (0.0, 90.0)], t=rtab(5, 4), V=[0, 30, 30, 80], H=[0, 90, 90, 200, 360])
     edges = [(-1e-9, 20.0), (-5e-10, 20.0), (-5e-8, 20.0), (-2e-9, 20.0), (80.0 + 1e-9, 20.0), (80.0 + 5e-10, 20.0), (80.0 + 5e-8, 20.0), (80.0 + 2e-9, 20.0), (-1e-3, 20.0), (80.001, 20.0), (0.0, 20.0), (80.0, 20.0)]
     run("vertical range tolerance of 1e-9 degrees at both ends", 3, True, 2, 0.6, 0.6, 0.0, edges, t=t3, V=T3V, H=T3H)
