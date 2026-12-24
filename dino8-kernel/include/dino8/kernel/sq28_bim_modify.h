@@ -233,12 +233,13 @@ inline bool SnapAngle(double deg, double inc, double& out) {
 
 // A curtain-grid layout whose panels are as many as fit with each panel at least min_spacing wide (never fewer than one panel), all of equal width.
 // A quotient length / min_spacing within 1e-9 (relative to max(1, quotient)) of a whole number counts as that number. The result is CurtainGridLines
-// of that many equal panels, so its refusals apply too, and a min_spacing that is not above 0 or gives more than a million panels is refused.
+// of that many equal panels, so its refusals apply too (a length that is not positive and finite, more than a million panels); a min_spacing that is
+// not above 0 is refused.
 inline sq15::GridResult CurtainGridMinSpacing(double length, double height, double min_spacing, double angle_deg) {
   sq15::GridSpec spec;
   spec.rule = sq15::GridRule::FixedNumber;
   spec.angle_deg = angle_deg;
-  if (!(min_spacing > 0.0) || !(length / min_spacing <= 1e6)) {
+  if (!(min_spacing > 0.0)) {
     sq15::GridResult bad;
     bad.error = "the minimum spacing must be positive";
     return bad;

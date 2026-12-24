@@ -614,7 +614,7 @@
     "text": "999999 lines for a million panels is accepted, a million and one refused, distances 0, negative and nan refused, offsets of one distance repeat the pattern; every refusal carries an error message"
    }
   ],
-  "corpus": "table of 31 cases solved with exact fractions in the oracle",
+  "corpus": "table of 34 cases solved with exact fractions in the oracle",
   "id": "D8-REVIT-CENSUS-0133",
   "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) CurtainGridLines with the fixed-distance rule; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4922; comparison with the reference application's own results is not claimed.",
   "op": "CurtainGridLines with the fixed-distance rule",
@@ -698,13 +698,13 @@
     "text": "spacings 0, -1 and nan, a million and one panels, length 0 and angle 90 are refused; a million panels are accepted; a 25 degree lean gives the closed-form tops; every refusal carries an error message"
    }
   ],
-  "corpus": "table of 33 cases",
+  "corpus": "table of 34 cases",
   "id": "D8-REVIT-CENSUS-0136",
   "notes": "P2 census3 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_revit_census_bim_tests.cpp, data from tools/xo/family_harness/gen_census3.py) of the kernel function(s) CurtainGridMinSpacing (over CurtainGridLines); statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-4925; comparison with the reference application's own results is not claimed.",
   "op": "CurtainGridMinSpacing (over CurtainGridLines)",
   "rest": "the grid-line command, the mullion generation, and the host wall",
   "split_id": "D8-REVIT-SPLITB-4925",
-  "statement": "Curtain grid with a minimum spacing (kernel CurtainGridMinSpacing): the most equal panels each at least the spacing wide, n = floor(length / spacing) but never fewer than 1, n-1 lines at length * k / n; a quotient within 1e-9 (relative to max(1, quotient)) of a whole number counts as that number (3 + 2e-9 and 3 - 2e-9 give 3 panels, 3 - 4e-9 gives 2, 3 + 4e-9 gives 3); a length shorter than the spacing gives one panel; a spacing of 0, negative or nan, more than a million panels, a length of 0 and a lean angle of 90 degrees are refused. Every refusal carries a non-empty error message.",
+  "statement": "Curtain grid with a minimum spacing (kernel CurtainGridMinSpacing): the most equal panels each at least the spacing wide, n = floor(length / spacing) but never fewer than 1, n-1 lines at length * k / n; a quotient within 1e-9 (relative to max(1, quotient)) of a whole number counts as that number (3 + 2e-9 and 3 - 2e-9 give 3 panels, 3 - 4e-9 gives 2, 3 + 4e-9 gives 3); a length shorter than the spacing gives one panel; a spacing of 0, negative or nan, more than a million panels (also for a spacing so small that the quotient is infinite), a length of 0 and a lean angle of 90 degrees are refused. Every refusal carries a non-empty error message.",
   "test": "extra::FamRevitCensusBimGridMinSpacing",
   "tolerance": {
    "class": "ABS",

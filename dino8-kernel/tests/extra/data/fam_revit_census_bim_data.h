@@ -611,6 +611,9 @@ inline const std::vector<Case> k_gridfixeddistance_c1 = {
 };
 
 inline const std::vector<Case> k_gridfixeddistance_c2 = {
+    {"beginning offset -4 (the pattern starts before the wall)", {10.0, 0.0, 1.0, 3.0, 0.0, -4.0, 0.0}, {3.0, 2.0, 5.0, 8.0, 2.0, 5.0, 8.0, 2.0, 3.0, 3.0, 2.0}, 1e-09},
+    {"centre offset -8", {10.0, 0.0, 1.0, 3.0, 1.0, -8.0, 0.0}, {3.0, 3.0, 6.0, 9.0, 3.0, 6.0, 9.0, 3.0, 3.0, 3.0, 1.0}, 1e-09},
+    {"end offset -3 (the pattern starts beyond the end)", {10.0, 0.0, 1.0, 3.0, 2.0, -3.0, 0.0}, {3.0, 1.0, 4.0, 7.0, 1.0, 4.0, 7.0, 1.0, 3.0, 3.0, 3.0}, 1e-09},
     {"lean 20 degrees at height 3", {10.0, 3.0, 1.0, 3.0, 0.0, 0.0, 20.0}, {3.0, 3.0, 6.0, 9.0, 4.091910702798607, 7.091910702798607, 10.091910702798607, 3.0, 3.0, 3.0, 1.0}, 1e-09},
     {"lean -35 degrees at height 2.5", {10.0, 2.5, 1.0, 4.0, 2.0, 0.0, -35.0}, {2.0, 2.0, 6.0, 0.24948115447572583, 4.249481154475726, 2.0, 4.0, 4.0}, 1e-09},
     {"line 2e-9 from the start is kept", {6.0, 0.0, 1.0, 2.0, 0.0, 2e-09, 0.0}, {3.0, 2e-09, 2.000000002, 4.000000002, 2e-09, 2.000000002, 4.000000002, 2e-09, 2.0, 2.0, 1.999999998}, 1e-09},
@@ -748,6 +751,7 @@ inline const std::vector<Case> k_gridminspacing_c2 = {
 
 inline const std::vector<Case> k_gridminspacing_c3 = {
     {"one and a half million panels are refused", {1500000.0, 0.0, 4.0, 1.0, 0.0, 0.0, 0.0}, {}, 1e-11},
+    {"a denormal minimum spacing gives an infinite quotient and is refused", {1.0, 0.0, 4.0, 1e-320, 0.0, 0.0, 0.0}, {}, 1e-11},
     {"minimum spacing 0.0 is refused", {10.0, 0.0, 4.0, 0.0, 0.0, 0.0, 0.0}, {}, 1e-11},
     {"minimum spacing -1.0 is refused", {10.0, 0.0, 4.0, -1.0, 0.0, 0.0, 0.0}, {}, 1e-11},
     {"minimum spacing nan is refused", {10.0, 0.0, 4.0, std::numeric_limits<double>::quiet_NaN(), 0.0, 0.0, 0.0}, {}, 1e-11},

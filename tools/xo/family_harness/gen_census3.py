@@ -762,6 +762,9 @@ def gcount(label, L, rule, val, just=0, off=0.0):
 c1, c2, c3 = [], [], []
 for L, d, jst, off in ((10.0, 3.0, 0, 0.0), (10.0, 2.0, 0, 0.0), (10.0, 3.0, 2, 0.0), (10.0, 3.0, 1, 0.0), (10.0, 3.0, 0, 1.0), (10.0, 3.0, 2, 0.5), (10.0, 4.0, 1, 1.0), (7.5, 2.5, 0, 0.0), (10.0, 3.0, 0, 4.0), (10.0, 3.0, 0, -1.0), (10.0, 20.0, 0, 0.0)):
     c1.append(gcase("length %g, distance %g, %s, offset %g" % (L, d, ("beginning", "centre", "end")[jst], off), L, 0.0, 1, d, jst, off))
+c2.append(gcase("beginning offset -4 (the pattern starts before the wall)", 10.0, 0.0, 1, 3.0, 0, -4.0))
+c2.append(gcase("centre offset -8", 10.0, 0.0, 1, 3.0, 1, -8.0))
+c2.append(gcase("end offset -3 (the pattern starts beyond the end)", 10.0, 0.0, 1, 3.0, 2, -3.0))
 c2.append(gcase("lean 20 degrees at height 3", 10.0, 3.0, 1, 3.0, 0, 0.0, 20.0))
 c2.append(gcase("lean -35 degrees at height 2.5", 10.0, 2.5, 1, 4.0, 2, 0.0, -35.0))
 for off, nm in ((2e-9, "2e-9 from the start is kept"), (5e-10, "5e-10 from the start is dropped"), (1e-9, "exactly 1e-9 from the start is dropped")):
@@ -836,6 +839,7 @@ for L, m, nm in ((3.000000002, 1.0, "quotient 3 + 2e-9 counts as 3"), (3.0000000
 c2.append(case("quotient 2 - 1.5e-9 counts as 2 (margin grows with the quotient)", (1.9999999985, 0.0, 4.0, 1.0, 0.0, 0.0, 0.0), grid_oracle(1.9999999985, 0.0, 4, 1.0, 0, 0.0, 0.0), 1e-9))
 c2.append(case("quotient 2 + 1.5e-9 counts as 2", (2.0000000015, 0.0, 4.0, 1.0, 0.0, 0.0, 0.0), grid_oracle(2.0000000015, 0.0, 4, 1.0, 0, 0.0, 0.0), 1e-9))
 c3.append(case("one and a half million panels are refused", (1.5e6, 0.0, 4.0, 1.0, 0.0, 0.0, 0.0), None))
+c3.append(case("a denormal minimum spacing gives an infinite quotient and is refused", (1.0, 0.0, 4.0, 1e-320, 0.0, 0.0, 0.0), None))
 for m in (0.0, -1.0, NAN):
     c3.append(case("minimum spacing %s is refused" % m, (10.0, 0.0, 4.0, m, 0.0, 0.0, 0.0), None))
 c3.append(case("1e6 panels (length 1e6, minimum 1) are accepted", (1e6, 0.0, 4.0, 1.0, 0.0, 0.0, 0.0), grid_count_oracle(1e6, 0.0, 2, 1e6, 0, 0.0), 0.0))
@@ -845,7 +849,7 @@ c3 += [case("a million panels of width 2 are accepted", (2e6, 0.0, 4.0, 2.0, 0.0
        case("lean 25 degrees at height 3", (10.0, 3.0, 4.0, 4.0, 0.0, 0.0, 25.0), grid_oracle(10.0, 3.0, 4, 4.0, 0, 0.0, 25.0), 1e-9),
        case("angle 90 is refused", (10.0, 3.0, 4.0, 4.0, 0.0, 0.0, 90.0), None)]
 add_row("D8-REVIT-CENSUS-0136", "GridMinSpacing", "CurtainGridMinSpacing (over CurtainGridLines)",
-        "Curtain grid with a minimum spacing (kernel CurtainGridMinSpacing): the most equal panels each at least the spacing wide, n = floor(length / spacing) but never fewer than 1, n-1 lines at length * k / n; a quotient within 1e-9 (relative to max(1, quotient)) of a whole number counts as that number (3 + 2e-9 and 3 - 2e-9 give 3 panels, 3 - 4e-9 gives 2, 3 + 4e-9 gives 3); a length shorter than the spacing gives one panel; a spacing of 0, negative or nan, more than a million panels, a length of 0 and a lean angle of 90 degrees are refused.",
+        "Curtain grid with a minimum spacing (kernel CurtainGridMinSpacing): the most equal panels each at least the spacing wide, n = floor(length / spacing) but never fewer than 1, n-1 lines at length * k / n; a quotient within 1e-9 (relative to max(1, quotient)) of a whole number counts as that number (3 + 2e-9 and 3 - 2e-9 give 3 panels, 3 - 4e-9 gives 2, 3 + 4e-9 gives 3); a length shorter than the spacing gives one panel; a spacing of 0, negative or nan, more than a million panels (also for a spacing so small that the quotient is infinite), a length of 0 and a lean angle of 90 degrees are refused.",
         "the grid-line command, the mullion generation, and the host wall",
         [("c1", "nine length and spacing pairs, including 0.9 / 0.3 and 0.6 / 0.2, give the closed-form panels"), ("c2", "quotients inside and beyond the 1e-9 noise margin near 1, 3 and 100 and a length below the spacing give the exact-rational panel counts"),
          ("c3", "spacings 0, -1 and nan, a million and one panels, length 0 and angle 90 are refused; a million panels are accepted; a 25 degree lean gives the closed-form tops")],
