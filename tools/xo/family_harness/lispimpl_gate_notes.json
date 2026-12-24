@@ -18,7 +18,8 @@
    "998: equivalent, the later strtod end check refuses text without digits; 1074: equivalent, fmod's result does not depend on the sign of the divisor",
    "1002, 1145, 1172: outside the claim, text with an exponent is left to the remainder row D8-AUTOCAD-SPLITB-3801 (the table no longer pins it as nil); 1170 literal: outside the claim, a d suffix on decimal degrees is not pinned (nor is any suffix of another notation)",
    "1140,1143,1153,1156: equivalent, s[size()] of a std::string is the NUL character, neither a sign, a digit nor a mark, so a bound of <= acts as <",
-   "1147,1168,1186: dead initialisers (assigned before every read)"
+   "1147,1168,1186: dead initialisers (assigned before every read)",
+   "1185 size 3 to 2: equivalent, a two-letter text leaves an empty middle that the parser refuses"
   ]
  },
  "dist": {
@@ -59,7 +60,7 @@
   "ranges": "130-133,2272-2273,2276-2285,3607-3611,3614-3618,3628-3644,4199-4219,4222-4224,4228,4231,4234-4235,4237,4256,4333-4340",
   "justify": [
    "131: outside the claim, the wording of the refusal message of a non-list argument",
-   "3632 < to <=: equivalent, the extra pass has mid and hi at the end of the list and copies nothing"
+   "3630 and 3632 < to <=: equivalent, the extra pass or the extra run has mid and hi at the end of the list and copies the list unchanged"
   ]
  },
  "e85": {

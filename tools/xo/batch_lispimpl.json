@@ -60,7 +60,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "decimal degrees, grads and radians text is read with and without its suffix"
+     "text": "decimal degrees text is read as the number it spells, and grads and radians text with and without its suffix"
     },
     {
      "id": "c2",
@@ -72,7 +72,7 @@
     },
     {
      "id": "c4",
-     "text": "text that is not an angle of the mode gives nil"
+     "text": "text that is not an angle of the mode gives nil, a bearing with a negative angle or an angle above 90 degrees included"
     },
     {
      "id": "c5",
@@ -94,8 +94,8 @@
    "gate_files": [
     "parity/qc/w0_p2_lispimpl_gate/ang_tof.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 4,
+   "own_killed": 4,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-3801"
    ]
@@ -200,7 +200,7 @@
     },
     {
      "id": "c2",
-     "text": "letters match without regard to case by default and exactly when matchcase is non-nil"
+     "text": "letters match without regard to case when the third argument is absent, and the third argument T and nil give different results for text that differs only in case"
     },
     {
      "id": "c3",
@@ -208,7 +208,7 @@
     },
     {
      "id": "c4",
-     "text": "a regular expression of the tested subset gives the start of its first match, with the two case settings"
+     "text": "a regular expression of the tested subset gives the start of its first match, with the third argument nil and T, for texts whose result does not depend on the case treatment"
     },
     {
      "id": "c5",
@@ -237,7 +237,7 @@
     },
     {
      "id": "c2",
-     "text": "text without a placeholder is returned unchanged, a percent sign that is not followed by a digit from 1 to 9 stands for itself, and the surrounding text is kept"
+     "text": "text without a placeholder (and without a percent sign) is returned unchanged, and the text around a placeholder is kept"
     },
     {
      "id": "c3",
@@ -249,7 +249,7 @@
     },
     {
      "id": "c5",
-     "text": "a format that is not a string, a call with no argument, and a placeholder for which no argument was given are refused"
+     "text": "a format that is not a string and a call with no argument are refused"
     }
    ],
    "gate_files": [
@@ -278,7 +278,7 @@
     },
     {
      "id": "c3",
-     "text": "acet-str-find gives the 1-based position with the case and regex switches"
+     "text": "acet-str-find gives the 1-based position, ignoring the case of ASCII letters when it has no third argument, and with the regex switch for texts whose result does not depend on the case treatment"
     },
     {
      "id": "c4",
@@ -311,15 +311,15 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "function applied to a symbol gives the symbol itself, which apply, mapcar and vl-sort call as a function"
+     "text": "function applied to a symbol gives the symbol itself, which apply, mapcar and vl-sort call as a function when it names a built-in function"
     },
     {
      "id": "c2",
-     "text": "function applied to a lambda expression gives a function that apply, mapcar, vl-sort and vl-remove-if call"
+     "text": "function applied to a lambda expression gives a function (an atom, not a list) that apply, mapcar, vl-sort, vl-remove-if and vl-remove-if-not call"
     },
     {
      "id": "c3",
-     "text": "the parameters and the local variables of such a function are local to each call"
+     "text": "the parameters and the local variables of such a function are local to each call, a missing argument is nil and an extra argument is refused"
     },
     {
      "id": "c4",
@@ -327,10 +327,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_lispimpl_gate/small.json"
+    "parity/qc/w0_p2_lispimpl_gate/fn.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 9,
+   "own_killed": 9,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-3808"
    ]
@@ -359,10 +359,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_lispimpl_gate/small.json"
+    "parity/qc/w0_p2_lispimpl_gate/e85.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 19,
+   "own_killed": 19,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-3809"
    ]
@@ -391,10 +391,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_lispimpl_gate/small.json"
+    "parity/qc/w0_p2_lispimpl_gate/e86.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 19,
+   "own_killed": 19,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-3810"
    ]
@@ -423,10 +423,10 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_lispimpl_gate/small.json"
+    "parity/qc/w0_p2_lispimpl_gate/e87.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 19,
+   "own_killed": 19,
    "split_rows": [
     "D8-AUTOCAD-SPLITB-3811"
    ]
@@ -447,7 +447,7 @@
     },
     {
      "id": "c2",
-     "text": "a file named without an extension is found with the .lsp extension added, in a directory whose name has a dot too (with / or \\ as separator), while a name with another extension is not extended"
+     "text": "a name whose last component has no dot is tried with .lsp added, also in a directory whose name has a dot (with / or \\ as separator), while a name whose last component has a dot, a leading dot included, is looked up as written and not extended"
     },
     {
      "id": "c3",
@@ -463,7 +463,7 @@
     }
    ],
    "gate_files": [
-    "parity/qc/w0_p2_lispimpl_gate/small.json"
+    "parity/qc/w0_p2_lispimpl_gate/load.json"
    ],
    "own_mutants": 0,
    "own_killed": 0,
