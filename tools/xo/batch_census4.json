@@ -1,0 +1,794 @@
+{
+ "batch_id": "p2-census4",
+ "branch": "w0-p2-census4",
+ "split_rows": [
+  "D8-BLENDER-SPLITB-5001",
+  "D8-BLENDER-SPLITB-5002",
+  "D8-BLENDER-SPLITB-5003",
+  "D8-BLENDER-SPLITB-5004",
+  "D8-BLENDER-SPLITB-5005",
+  "D8-BLENDER-SPLITB-5006",
+  "D8-BLENDER-SPLITB-5007",
+  "D8-BLENDER-SPLITB-5008",
+  "D8-BLENDER-SPLITB-5009",
+  "D8-BLENDER-SPLITB-5010",
+  "D8-BLENDER-SPLITB-5011",
+  "D8-BLENDER-SPLITB-5012",
+  "D8-BLENDER-SPLITB-5013",
+  "D8-BLENDER-SPLITB-5014",
+  "D8-BLENDER-SPLITB-5015",
+  "D8-BLENDER-SPLITB-5016",
+  "D8-BLENDER-SPLITB-5017",
+  "D8-BLENDER-SPLITB-5018",
+  "D8-BLENDER-SPLITB-5019",
+  "D8-BLENDER-SPLITB-5020",
+  "D8-BLENDER-SPLITB-5021",
+  "D8-BLENDER-SPLITB-5022",
+  "D8-BLENDER-SPLITB-5023",
+  "D8-BLENDER-SPLITB-5024",
+  "D8-BLENDER-SPLITB-5025",
+  "D8-BLENDER-SPLITB-5026",
+  "D8-BLENDER-SPLITB-5027",
+  "D8-BLENDER-SPLITB-5028",
+  "D8-BLENDER-SPLITB-5029",
+  "D8-BLENDER-SPLITB-5030"
+ ],
+ "legacy": false,
+ "claim_map": {
+  "g1own": "render_census4.h ScaledSize, ValidAspect, PixelAspectRatio, DisplayAspect, ValidFrameRange, FrameCount, FrameList, ValidFrameRate, FrameSeconds, FrameAtSeconds, DisplayGamma, MapValue, ValidMist, MistValue, ShutterInterval, ShutterSamples, ClampSample, ClampedLight (lines 20-151)",
+  "g2col": "render_math.h Clamp, Lerp, Exposure, RgbToBw, InvertColor, Gamma, RgbToHsv, HsvToRgb, HueSaturationValue, MixChannel (without the darken and lighten lines 107 and 109 and the unreachable fall-through 118) and MixColors (lines 22-24, 34-37, 40, 43-45, 48-51, 61-99, 103-106, 108, 110-117, 120-124)",
+  "g3math": "render_math.h Clamp, MapRange and MathNode (lines 22, 128-208)",
+  "g4ramp": "render_math.h Clamp, Lerp, ColorRamp and GradientTexture (lines 22-24, 327-360)"
+ },
+ "rows": [
+  {
+   "id": "D8-BLENDER-CENSUS-0828",
+   "tests": [
+    "extra::BlenderCensus4ResolutionScale"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "scaled width is max(1, floor(w x p / 100 + 1/2)) inside the accepted ranges"
+    },
+    {
+     "id": "2",
+     "text": "half rounds up and just below half rounds down; a result under one pixel becomes one pixel"
+    },
+    {
+     "id": "3",
+     "text": "width outside 1..65536 and percentage outside (0, 10000] or not finite give 0, checked either side of every limit"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g1own.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0829",
+   "tests": [
+    "extra::BlenderCensus4ResolutionScale"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "scaled height is max(1, floor(h x p / 100 + 1/2)) inside the accepted ranges"
+    },
+    {
+     "id": "2",
+     "text": "half rounds up and just below half rounds down; a result under one pixel becomes one pixel"
+    },
+    {
+     "id": "3",
+     "text": "height outside 1..65536 and percentage outside (0, 10000] or not finite give 0, checked either side of every limit"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g1own.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0830",
+   "tests": [
+    "extra::BlenderCensus4ResolutionScale"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "percentage 10000 accepted and 10000.5 refused, a tiny positive percentage accepted"
+    },
+    {
+     "id": "2",
+     "text": "0, negative zero, negative, infinite and not-a-number percentages refused"
+    },
+    {
+     "id": "3",
+     "text": "100 percent keeps the size, 50 halves it and 200 doubles it, with half-up rounding and a floor of one pixel"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g1own.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0831",
+   "tests": [
+    "extra::BlenderCensus4PixelAspect"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "pixel ratio equals x / y for x and y inside 1..200"
+    },
+    {
+     "id": "2",
+     "text": "x below 1 or above 200 or not finite is refused, checked just inside and just outside both limits"
+    },
+    {
+     "id": "3",
+     "text": "displayed picture ratio is (w / h) x (x / y); a side under 1 pixel or a refused aspect gives 0"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g1own.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0832",
+   "tests": [
+    "extra::BlenderCensus4PixelAspect"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "pixel ratio equals x / y and falls as y rises"
+    },
+    {
+     "id": "2",
+     "text": "y below 1 or above 200 or not finite is refused, checked just inside and just outside both limits"
+    },
+    {
+     "id": "3",
+     "text": "displayed picture ratio shrinks with y: (w / h) x (x / y)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g1own.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0835",
+   "tests": [
+    "extra::BlenderCensus4FrameRangeStepping"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "first frame is the first listed frame, negative and zero starts included, a single frame range gives that frame"
+    },
+    {
+     "id": "2",
+     "text": "start after end gives no frames, one frame after already refused"
+    },
+    {
+     "id": "3",
+     "text": "start -1000000 accepted and -1000001 refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g1own.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0836",
+   "tests": [
+    "extra::BlenderCensus4FrameRangeStepping"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "end is included when (end - start) is a multiple of the step, and the last frame stays below the end otherwise"
+    },
+    {
+     "id": "2",
+     "text": "count is (end - start) / step + 1 in integer division, also over the full 2000001-frame span"
+    },
+    {
+     "id": "3",
+     "text": "end 1000000 accepted and 1000001 refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g1own.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0837",
+   "tests": [
+    "extra::BlenderCensus4FrameRangeStepping"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "step 1 lists every frame, step n lists every n-th starting at the first"
+    },
+    {
+     "id": "2",
+     "text": "step 0 and negative steps are refused, on single-frame ranges too"
+    },
+    {
+     "id": "3",
+     "text": "a step above the span leaves the first frame; a step equal to the span lists the first and last frame"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g1own.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0838",
+   "tests": [
+    "extra::BlenderCensus4FrameRateTime"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "frame to seconds is f x base / rate for a rate in 1..1000 and a base in 0.01..120, refused outside them"
+    },
+    {
+     "id": "2",
+     "text": "seconds to frame is floor(s x rate / base + 1e-9), refused for non-finite times and frames beyond +-1000000, both sides of the 1e-9 snap"
+    },
+    {
+     "id": "3",
+     "text": "limits of rate and base checked just inside and outside; a frame converted to seconds and back returns the same frame at 24, 25, 30/1.001 and 60"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g1own.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0760",
+   "tests": [
+    "extra::BlenderCensus4DisplayGamma"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "each channel above 0 becomes v ^ (1 / g), gamma 1 changes nothing"
+    },
+    {
+     "id": "2",
+     "text": "channels at or below 0 are left as they are"
+    },
+    {
+     "id": "3",
+     "text": "gamma 0, negative, infinite or not a number leaves all channels unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g1own.json",
+    "parity/qc/w0_p2_census4_gate/g2col.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0759",
+   "tests": [
+    "extra::BlenderCensus4ExposureStops"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "factor 2^s on every channel for whole and fractional s"
+    },
+    {
+     "id": "2",
+     "text": "0 stops is the identity, negative channels scale like positive ones"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g2col.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0461",
+   "tests": [
+    "extra::BlenderCensus4GammaNode"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "each channel above 0 becomes v ^ gamma for any real gamma"
+    },
+    {
+     "id": "2",
+     "text": "channels at or below 0 are unchanged"
+    },
+    {
+     "id": "3",
+     "text": "gamma 1 is the identity and gamma 0 gives 1 for positive channels"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g2col.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0480",
+   "tests": [
+    "extra::BlenderCensus4InvertColour"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "f = 0 keeps, f = 1 complements, f = 0.5 gives 0.5 for every channel"
+    },
+    {
+     "id": "2",
+     "text": "the blend is linear in f, also for f outside 0..1 and channels outside 0..1"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g2col.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0499",
+   "tests": [
+    "extra::BlenderCensus4RgbToBw"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "each primary contributes its own weight, so a swapped weight or colour order is seen"
+    },
+    {
+     "id": "2",
+     "text": "black gives 0, white gives 1 and the weights are linear for HDR and negative channels"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g2col.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0481",
+   "tests": [
+    "extra::BlenderCensus4MixColours"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the eight blend formulas for any f, also outside 0..1"
+    },
+    {
+     "id": "2",
+     "text": "divide by 0 leaves the base channel; overlay switches at a = 0.5 with both sides tested"
+    },
+    {
+     "id": "3",
+     "text": "the clamp limits to 0..1 and is off by default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g2col.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0479",
+   "tests": [
+    "extra::BlenderCensus4HueSaturation"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "rgb to hue/saturation/value follows the hexagonal model, ties and grey included"
+    },
+    {
+     "id": "2",
+     "text": "hue/saturation/value to rgb follows it too, hue wrapping every whole turn"
+    },
+    {
+     "id": "3",
+     "text": "hue rotates by (hue - 0.5) of a turn and wraps, saturation scales and stays within 0..1, value scales"
+    },
+    {
+     "id": "4",
+     "text": "the factor blends result and input (0 keeps the input) and negative results are raised to 0"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g2col.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0467",
+   "tests": [
+    "extra::BlenderCensus4MapRange"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "linear remap for ordinary, shifted and reversed ranges"
+    },
+    {
+     "id": "2",
+     "text": "zero-width source range gives 0, and the clamp then pulls it into the target"
+    },
+    {
+     "id": "3",
+     "text": "the clamp limits to the target interval in either direction"
+    },
+    {
+     "id": "4",
+     "text": "stepped, smooth and smoother step formulas with step counts of 0 or less handled"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g3math.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0469",
+   "tests": [
+    "extra::BlenderCensus4MathArithmetic"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "add, subtract, multiply, divide with the 0 result for a zero divisor and multiply-add"
+    },
+    {
+     "id": "2",
+     "text": "power incl. the negative-base exponent rule on both sides of 0.001 and 0.999; logarithm, roots and exponential with their 0 results"
+    },
+    {
+     "id": "3",
+     "text": "minimum, maximum, less than, greater than and sign at their boundaries"
+    },
+    {
+     "id": "4",
+     "text": "compare is true when |a - b| <= max(c, 1e-5), boundaries both sides; inputs left out default to 0"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g3math.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0498",
+   "tests": [
+    "extra::BlenderCensus4MathRounding"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "round (half up), floor, ceiling, truncate and fraction for negative and positive inputs"
+    },
+    {
+     "id": "2",
+     "text": "truncated and floored modulo with their zero-divisor and negative-divisor results"
+    },
+    {
+     "id": "3",
+     "text": "wrap, snap and ping-pong including their degenerate extents"
+    },
+    {
+     "id": "4",
+     "text": "sine, cosine, tangent, arctangent of two numbers and the angle conversions"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g3math.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0465",
+   "tests": [
+    "extra::BlenderCensus4ColorRampLinear"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "end colours hold outside the stops"
+    },
+    {
+     "id": "2",
+     "text": "blend by (x - p0) / (p1 - p0) between neighbouring stops and the stop colour exactly at a stop"
+    },
+    {
+     "id": "3",
+     "text": "duplicate positions jump and an empty or one-stop ramp is handled"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g4ramp.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0496",
+   "tests": [
+    "extra::BlenderCensus4ColorRampConstantEase"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "constant interpolation holds the lower stop's colour up to the next stop and takes the next stop's colour exactly at it"
+    },
+    {
+     "id": "2",
+     "text": "ease interpolation blends with 3t^2 - 2t^3 between neighbouring stops"
+    },
+    {
+     "id": "3",
+     "text": "end colours hold, duplicate positions jump, empty ramps give black"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g4ramp.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0486",
+   "tests": [
+    "extra::BlenderCensus4GradientBlend"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "linear, quadratic, easing and diagonal formulas with the limit to 0..1"
+    },
+    {
+     "id": "2",
+     "text": "spherical and quadratic sphere with the length of the 3D position"
+    },
+    {
+     "id": "3",
+     "text": "radial angle with both sides of the cut, every result limited to 0..1"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g4ramp.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0468",
+   "tests": [
+    "extra::BlenderCensus4MapValue"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the result is (v + offset) x size"
+    },
+    {
+     "id": "2",
+     "text": "the minimum and maximum act only when enabled, equal values stay and the order is minimum then maximum"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g1own.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0891",
+   "tests": [
+    "extra::BlenderCensus4MistPassLinear"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "value 1 at and before the start, 0 at and beyond start + depth, evenly falling between"
+    },
+    {
+     "id": "2",
+     "text": "start below 0, depth at or below 0 and non-finite settings or distance are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g1own.json",
+    "parity/qc/w0_p2_census4_gate/g2col.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0948",
+   "tests": [
+    "extra::BlenderCensus4MistWorldFalloff"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "quadratic falloff 1 - t^2 and inverse quadratic falloff 1 - sqrt(t)"
+    },
+    {
+     "id": "2",
+     "text": "t is clamped, so the value is 1 up to the start and 0 from start + depth on"
+    },
+    {
+     "id": "3",
+     "text": "refused settings give not a number"
+    },
+    {
+     "id": "4",
+     "text": "start 0 and a tiny depth are accepted, depth 0 and a negative start are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g1own.json",
+    "parity/qc/w0_p2_census4_gate/g2col.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0721",
+   "tests": [
+    "extra::BlenderCensus4ShutterLength"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the open span lasts exactly shutter frames in all three positions"
+    },
+    {
+     "id": "2",
+     "text": "shutter 0 gives an empty span, 10 is accepted and 10.0625 is refused"
+    },
+    {
+     "id": "3",
+     "text": "negative or non-finite shutter and frame are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g1own.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0720",
+   "tests": [
+    "extra::BlenderCensus4ShutterPlacement"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "start, centre and end placement of the span for whole, negative and fractional frames"
+    },
+    {
+     "id": "2",
+     "text": "a refused shutter or frame gives no span"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g1own.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0725",
+   "tests": [
+    "extra::BlenderCensus4ShutterSteps"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "steps midpoints evenly spaced across the span"
+    },
+    {
+     "id": "2",
+     "text": "a zero-length span puts every sample at one time"
+    },
+    {
+     "id": "3",
+     "text": "steps 0, negative or above 256 and refused spans give no samples, 256 is accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g1own.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0696",
+   "tests": [
+    "extra::BlenderCensus4ClampLight"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "largest channel scaled to the limit above it, the other channels in proportion, nothing at or below the limit"
+    },
+    {
+     "id": "2",
+     "text": "limit 0, negative or not a number is off"
+    },
+    {
+     "id": "3",
+     "text": "the direct limit leaves the indirect light alone, the two parts are added"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g1own.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0697",
+   "tests": [
+    "extra::BlenderCensus4ClampLight"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "largest channel scaled to the limit above it, the other channels in proportion, nothing at or below the limit"
+    },
+    {
+     "id": "2",
+     "text": "limit 0, negative or not a number is off"
+    },
+    {
+     "id": "3",
+     "text": "the indirect limit leaves the direct light alone, the two parts are added"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census4_gate/g1own.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0
+  }
+ ]
+}

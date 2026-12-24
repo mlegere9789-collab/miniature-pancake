@@ -1,0 +1,307 @@
+{
+ "g1own": {
+  "survivors": [
+   {
+    "file": "render_census4.h",
+    "line": 23,
+    "mutant": "return <expr> -> return {} in ScaledSize(int, double)",
+    "label": "equivalent",
+    "proof": "the replacement value {} is the value the plain statement returns (0 for an int, 0.0 for a double, an empty vector, a default-constructed struct)"
+   },
+   {
+    "file": "render_census4.h",
+    "line": 24,
+    "mutant": "return <expr> -> return {} in ScaledSize(int, double)",
+    "label": "equivalent",
+    "proof": "the replacement value {} is the value the plain statement returns (0 for an int, 0.0 for a double, an empty vector, a default-constructed struct)"
+   },
+   {
+    "file": "render_census4.h",
+    "line": 26,
+    "mutant": "< -> <= in ScaledSize(int, double)",
+    "label": "equivalent",
+    "proof": "scaled is a whole number from floor; at scaled == 1 the plain branch casts 1 and the mutant returns the constant 1"
+   },
+   {
+    "file": "render_census4.h",
+    "line": 26,
+    "mutant": "1.0 -> 2.0 in ScaledSize(int, double)",
+    "label": "equivalent",
+    "proof": "scaled is a whole number from floor, so scaled < 2.0 means scaled is 1 (or less, handled by the first test), and the cast of 1 is 1, the same as the constant returned"
+   },
+   {
+    "file": "render_census4.h",
+    "line": 36,
+    "mutant": "return <expr> -> return {} in DisplayAspect(int, int, double, double)",
+    "label": "equivalent",
+    "proof": "the replacement value {} is the value the plain statement returns (0 for an int, 0.0 for a double, an empty vector, a default-constructed struct)"
+   },
+   {
+    "file": "render_census4.h",
+    "line": 36,
+    "mutant": "1 -> 0 in DisplayAspect(int, int, double, double)",
+    "label": "equivalent",
+    "proof": "with a width of 0 the product (0 / h) x ratio is 0.0, the value the refusal returns; a height of 0 is the other operand and is killed by the height-zero case"
+   },
+   {
+    "file": "render_census4.h",
+    "line": 50,
+    "mutant": "return <expr> -> return {} in FrameList(int, int, int)",
+    "label": "equivalent",
+    "proof": "the replacement value {} is the value the plain statement returns (0 for an int, 0.0 for a double, an empty vector, a default-constructed struct)"
+   },
+   {
+    "file": "render_census4.h",
+    "line": 72,
+    "mutant": "return <expr> -> return {} in FrameAtSeconds(double, double, double)",
+    "label": "equivalent",
+    "proof": "the replacement value {} is the value the plain statement returns (0 for an int, 0.0 for a double, an empty vector, a default-constructed struct)"
+   },
+   {
+    "file": "render_census4.h",
+    "line": 74,
+    "mutant": "return <expr> -> return {} in FrameAtSeconds(double, double, double)",
+    "label": "equivalent",
+    "proof": "the replacement value {} is the value the plain statement returns (0 for an int, 0.0 for a double, an empty vector, a default-constructed struct)"
+   },
+   {
+    "file": "render_census4.h",
+    "line": 93,
+    "mutant": "< -> <= in MapValueSettings const&)",
+    "label": "equivalent",
+    "proof": "when r equals the minimum the assignment stores the minimum, which is r"
+   },
+   {
+    "file": "render_census4.h",
+    "line": 94,
+    "mutant": "> -> >= in MapValueSettings const&)",
+    "label": "equivalent",
+    "proof": "when r equals the maximum the assignment stores the maximum, which is r"
+   },
+   {
+    "file": "render_census4.h",
+    "line": 122,
+    "mutant": "return <expr> -> return {} in ShutterPosition)",
+    "label": "equivalent",
+    "proof": "the replacement value {} is the value the plain statement returns (0 for an int, 0.0 for a double, an empty vector, a default-constructed struct)"
+   },
+   {
+    "file": "render_census4.h",
+    "line": 134,
+    "mutant": "return <expr> -> return {} in ShutterSpan const&, int)",
+    "label": "equivalent",
+    "proof": "the replacement value {} is the value the plain statement returns (0 for an int, 0.0 for a double, an empty vector, a default-constructed struct)"
+   },
+   {
+    "file": "render_census4.h",
+    "line": 134,
+    "mutant": "1 -> 0 in ShutterSpan const&, int)",
+    "label": "equivalent",
+    "proof": "steps equal to 0 passes the guard and the loop for (i < 0) runs no time, so the empty vector of the refusal comes back"
+   },
+   {
+    "file": "render_census4.h",
+    "line": 143,
+    "mutant": "> -> >= in Rgb const&, double)",
+    "label": "equivalent",
+    "proof": "when the largest channel equals the limit the scale factor is limit / m = 1.0 exactly and every channel times 1.0 is itself"
+   }
+  ],
+  "valid": 261,
+  "killed": 246,
+  "rate": 0.9425,
+  "seed": "31"
+ },
+ "g2col": {
+  "survivors": [
+   {
+    "file": "render_math.h",
+    "line": 22,
+    "mutant": "< -> <= in Clamp(double, double, double)",
+    "label": "equivalent",
+    "proof": "the clamp helper returns lo when v equals lo (v < lo versus v <= lo) and hi when v equals hi, and both are v itself, so the result is the same number"
+   },
+   {
+    "file": "render_math.h",
+    "line": 22,
+    "mutant": "> -> >= in Clamp(double, double, double)",
+    "label": "equivalent",
+    "proof": "the clamp helper returns lo when v equals lo (v < lo versus v <= lo) and hi when v equals hi, and both are v itself, so the result is the same number"
+   },
+   {
+    "file": "render_math.h",
+    "line": 78,
+    "mutant": "insert unary minus before 6 in Rgb const&)",
+    "label": "equivalent",
+    "proof": "a remainder by -6 equals the remainder by 6 for every int in C++ (the sign follows the dividend)"
+   },
+   {
+    "file": "render_math.h",
+    "line": 93,
+    "mutant": "insert unary minus before 0.5 in Rgb const&, double, double, double, double)",
+    "label": "equivalent",
+    "proof": "hue + 0.5 versus hue - 0.5 differ by exactly one whole turn and the colour is a function of the fractional part of the hue (hsv-to-rgb takes the fraction itself)"
+   },
+   {
+    "file": "render_math.h",
+    "line": 93,
+    "mutant": "+ -> - in Rgb const&, double, double, double, double)",
+    "label": "equivalent",
+    "proof": "the surviving mutation turns the +0.5 into -0.5 (the first + is killed by the hue-shift cases); +0.5 and -0.5 differ by exactly one turn, which the periodic hsv-to-rgb removes"
+   },
+   {
+    "file": "render_math.h",
+    "line": 94,
+    "mutant": "-= -> += in Rgb const&, double, double, double, double)",
+    "label": "equivalent",
+    "proof": "the wrapped hue only enters hsv-to-rgb, which takes its own fractional part, and adding or subtracting a whole number does not change that"
+   },
+   {
+    "file": "render_math.h",
+    "line": 94,
+    "mutant": "delete statement in Rgb const&, double, double, double, double)",
+    "label": "equivalent",
+    "proof": "hsv-to-rgb takes the fractional part of the hue itself (h = hsv.r - floor(hsv.r)), so wrapping it first changes nothing"
+   },
+   {
+    "file": "render_math.h",
+    "line": 112,
+    "mutant": "< -> <= in MixBlend, double, double, double)",
+    "label": "equivalent",
+    "proof": "at a = 0.5 both overlay branches equal 0.5 x (1 - f) + f x b exactly (checked by expanding both), so the choice at the boundary is invisible"
+   }
+  ],
+  "valid": 200,
+  "killed": 192,
+  "rate": 0.96,
+  "seed": "31"
+ },
+ "g3math": {
+  "survivors": [
+   {
+    "file": "render_math.h",
+    "line": 22,
+    "mutant": "< -> <= in Clamp(double, double, double)",
+    "label": "equivalent",
+    "proof": "the clamp helper returns lo when v equals lo (v < lo versus v <= lo) and hi when v equals hi, and both are v itself, so the result is the same number"
+   },
+   {
+    "file": "render_math.h",
+    "line": 22,
+    "mutant": "> -> >= in Clamp(double, double, double)",
+    "label": "equivalent",
+    "proof": "the clamp helper returns lo when v equals lo (v < lo versus v <= lo) and hi when v equals hi, and both are v itself, so the result is the same number"
+   },
+   {
+    "file": "render_math.h",
+    "line": 130,
+    "mutant": "0.0 -> 1.0 in MapRangeMode, double, bool)",
+    "label": "equivalent",
+    "proof": "result is assigned in both branches of the if that follows, so the initial value is never read"
+   },
+   {
+    "file": "render_math.h",
+    "line": 132,
+    "mutant": "delete statement in MapRangeMode, double, bool)",
+    "label": "equivalent",
+    "proof": "the initial value of result is 0.0, the same value the deleted statement assigns"
+   },
+   {
+    "file": "render_math.h",
+    "line": 169,
+    "mutant": "insert unary minus before 1.0 in MathOp, double, double, double)",
+    "label": "equivalent",
+    "proof": "fmod(b, -1.0) equals fmod(b, 1.0) for every b (the sign follows the dividend)"
+   },
+   {
+    "file": "render_math.h",
+    "line": 172,
+    "mutant": "> -> >= in MathOp, double, double, double)",
+    "label": "equivalent",
+    "proof": "for a base of 0 the mutant computes log(a) / log(0) = x / -inf = -0.0, which equals the 0.0 the plain code returns under ==; only the sign of the zero differs"
+   },
+   {
+    "file": "render_math.h",
+    "line": 173,
+    "mutant": ">= -> > in MathOp, double, double, double)",
+    "label": "equivalent",
+    "proof": "at a = 0 the plain branch gives sqrt(0) = 0 and the mutant gives the constant 0.0"
+   },
+   {
+    "file": "render_math.h",
+    "line": 196,
+    "mutant": "return <expr> -> return {} in MathOp, double, double, double)",
+    "label": "equivalent",
+    "proof": "the replacement value {} is the value the plain statement returns (0 for an int, 0.0 for a double, an empty vector, a default-constructed struct)"
+   },
+   {
+    "file": "render_math.h",
+    "line": 197,
+    "mutant": "insert unary minus before 2.0 in MathOp, double, double, double)",
+    "label": "equivalent",
+    "proof": "t becomes -t; the triangle wave |frac(t) x 2b - b| is symmetric (frac(-t) = 1 - frac(t) gives the same absolute value)"
+   },
+   {
+    "file": "render_math.h",
+    "line": 197,
+    "mutant": "- -> + in MathOp, double, double, double)",
+    "label": "equivalent",
+    "proof": "(a + b) / (2b) is (a - b) / (2b) plus exactly 1, and the wave only uses the fractional part"
+   }
+  ],
+  "valid": 146,
+  "killed": 136,
+  "rate": 0.9315,
+  "seed": "31"
+ },
+ "g4ramp": {
+  "survivors": [
+   {
+    "file": "render_math.h",
+    "line": 22,
+    "mutant": "< -> <= in Clamp(double, double, double)",
+    "label": "equivalent",
+    "proof": "the clamp helper returns lo when v equals lo (v < lo versus v <= lo) and hi when v equals hi, and both are v itself, so the result is the same number"
+   },
+   {
+    "file": "render_math.h",
+    "line": 22,
+    "mutant": "> -> >= in Clamp(double, double, double)",
+    "label": "equivalent",
+    "proof": "the clamp helper returns lo when v equals lo (v < lo versus v <= lo) and hi when v equals hi, and both are v itself, so the result is the same number"
+   },
+   {
+    "file": "render_math.h",
+    "line": 331,
+    "mutant": "1 -> 0 in RampInterp, double)",
+    "label": "equivalent",
+    "proof": "at this point fac is above the first stop, so the loop steps over stop 0 anyway and ends on the same index"
+   },
+   {
+    "file": "render_math.h",
+    "line": 332,
+    "mutant": "loop bound: last iteration dropped (i + 1 < n) in RampInterp, double)",
+    "label": "equivalent",
+    "proof": "the earlier return at fac >= the last stop means the last stop is always above fac here, so the loop never reaches the last index and a bound one lower is never the limit"
+   },
+   {
+    "file": "render_math.h",
+    "line": 332,
+    "mutant": "< -> <= in RampInterp, double)",
+    "label": "equivalent",
+    "proof": "as above, the last stop is above fac, so hi never reaches stops.size() and the extra index is never evaluated"
+   },
+   {
+    "file": "render_math.h",
+    "line": 345,
+    "mutant": "0.0 -> 1.0 in Vec3 const&)",
+    "label": "equivalent",
+    "proof": "r is assigned in every case of the switch over all seven gradient types, so the initial value is never read"
+   }
+  ],
+  "valid": 76,
+  "killed": 70,
+  "rate": 0.9211,
+  "seed": "31"
+ }
+}
