@@ -564,7 +564,7 @@
   "op": "FacesInSet and ExtractFaces",
   "rest": "the reference application's face-set storage and display, the new object it creates with its name, transform and materials, deletion of the original faces and the thickened-solid option",
   "split_id": "D8-BLENDER-SPLITB-4723",
-  "statement": "Extract a face set to a new mesh (kernel FacesInSet then ExtractFaces): the faces whose set id equals the chosen id are listed in ascending order, and extracting a list of faces gives a new mesh of exactly those faces (each once, in the original winding) and the vertices they use, so its face, vertex and edge counts, total area and vertex positions equal those of the chosen faces; an empty list, a face out of range and a negative or non-finite thickness are refused with an invalid-argument error.",
+  "statement": "Extract a face set to a new mesh (kernel FacesInSet then ExtractFaces): the faces whose set id equals the chosen id are listed in ascending order, and extracting a list of faces gives a new mesh of exactly those faces (each once) and the vertices they use, so its face, vertex and edge counts, total area and vertex positions equal those of the chosen faces; an empty list, a face out of range and a negative or non-finite thickness are refused with an invalid-argument error.",
   "test": "extra::FamCensusModelingFaceSetExtract",
   "tolerance": {
    "class": "ABS",
@@ -670,7 +670,7 @@
     "text": "a vertex out of range and an axis outside 0 to 2 are refused with an invalid-argument error"
    }
   ],
-  "corpus": "table of 21 cases on a vertex set with exact and near partners, including both sides of the threshold, and 4 refusals; expected values by direct search in tools/xo/family_harness/gen_census_modeling.py",
+  "corpus": "table of 22 cases on a vertex set with exact and near partners, including both sides of the threshold and a doubled counterpart, and 4 refusals; expected values by direct search in tools/xo/family_harness/gen_census_modeling.py",
   "id": "D8-BLENDER-CENSUS-1839",
   "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) MirroredVertices on axis 0; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4728; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
   "op": "MirroredVertices on axis 0",
@@ -694,7 +694,7 @@
     "text": "a vertex out of range and an axis outside 0 to 2 are refused with an invalid-argument error"
    }
   ],
-  "corpus": "table of 21 cases on a vertex set with exact and near partners, including both sides of the threshold, and 4 refusals; expected values by direct search in tools/xo/family_harness/gen_census_modeling.py",
+  "corpus": "table of 22 cases on a vertex set with exact and near partners, including both sides of the threshold and a doubled counterpart, and 4 refusals; expected values by direct search in tools/xo/family_harness/gen_census_modeling.py",
   "id": "D8-BLENDER-CENSUS-1840",
   "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) MirroredVertices on axis 1; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4729; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
   "op": "MirroredVertices on axis 1",
@@ -718,7 +718,7 @@
     "text": "a vertex out of range and an axis outside 0 to 2 are refused with an invalid-argument error"
    }
   ],
-  "corpus": "table of 21 cases on a vertex set with exact and near partners, including both sides of the threshold, and 4 refusals; expected values by direct search in tools/xo/family_harness/gen_census_modeling.py",
+  "corpus": "table of 22 cases on a vertex set with exact and near partners, including both sides of the threshold and a doubled counterpart, and 4 refusals; expected values by direct search in tools/xo/family_harness/gen_census_modeling.py",
   "id": "D8-BLENDER-CENSUS-1841",
   "notes": "P2 census1 2026-12-24: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_modeling_tests.cpp, data from tools/xo/family_harness/gen_census_modeling.py) of the existing kernel function(s) MirroredVertices on axis 2; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-4730; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
   "op": "MirroredVertices on axis 2",
