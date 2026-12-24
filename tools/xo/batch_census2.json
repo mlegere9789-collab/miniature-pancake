@@ -1,0 +1,679 @@
+{
+ "batch_id": "p2-census2",
+ "branch": "w0-p2-census2",
+ "split_rows": [
+  "D8-AUTOCAD-SPLITB-4801",
+  "D8-AUTOCAD-SPLITB-4802",
+  "D8-AUTOCAD-SPLITB-4803",
+  "D8-AUTOCAD-SPLITB-4804",
+  "D8-AUTOCAD-SPLITB-4805",
+  "D8-AUTOCAD-SPLITB-4806",
+  "D8-AUTOCAD-SPLITB-4807",
+  "D8-AUTOCAD-SPLITB-4808",
+  "D8-AUTOCAD-SPLITB-4809",
+  "D8-AUTOCAD-SPLITB-4810",
+  "D8-AUTOCAD-SPLITB-4811",
+  "D8-AUTOCAD-SPLITB-4812",
+  "D8-AUTOCAD-SPLITB-4813",
+  "D8-AUTOCAD-SPLITB-4814",
+  "D8-AUTOCAD-SPLITB-4815",
+  "D8-AUTOCAD-SPLITB-4816",
+  "D8-AUTOCAD-SPLITB-4817",
+  "D8-AUTOCAD-SPLITB-4818",
+  "D8-AUTOCAD-SPLITB-4819",
+  "D8-AUTOCAD-SPLITB-4820",
+  "D8-AUTOCAD-SPLITB-4821",
+  "D8-AUTOCAD-SPLITB-4822",
+  "D8-AUTOCAD-SPLITB-4823",
+  "D8-AUTOCAD-SPLITB-4824",
+  "D8-AUTOCAD-SPLITB-4825"
+ ],
+ "legacy": false,
+ "claim_map": {
+  "g1arc": "cad2d_census2.h Norm360, Degrees and ArcThroughThreePoints (lines 25-30, 59-78)",
+  "g2tan": "cad2d_census2.h kTol, IsNegligible, ContactPoints and the tangent-circle code (lines 23, 34-42, 87-223)",
+  "g34": "cad2d_census2.h Distance, Degrees, SegmentCount, the polyline edits, grips and point entry (lines 24-25, 43, 229-324, 328-363)",
+  "g5grid": "cad2d_sq11_snap.h DisplayedGridSpacing, GridLine, GridLines (lines 174-201)",
+  "g6osnap": "cad2d_sq11_snap.h ParseOsnap3d (61-89) and cad2d_sysvars.h Up and Trim (67-76)",
+  "g7sel": "cad2d_sq12_select.h DistSeg, PickDistance, Add, SetRemoveMode, SetSingle, Selected, Last, Pick, Undo, PickId, Apply, ApplyChange (lines 42-47, 114-118, 124-132, 162-170, 181-187, 196-217)"
+ },
+ "rows": [
+  {
+   "id": "D8-AUTOCAD-CENSUS-0004",
+   "tests": [
+    "extra::Census2ArcThroughThreePointsCentreSweepAndBulge"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "centre and radius of the circle through the three points"
+    },
+    {
+     "id": "2",
+     "text": "start and end direction, sweep, sense, length and bulge of the arc through the middle point"
+    },
+    {
+     "id": "3",
+     "text": "collinear or repeated points give no arc"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census2_gate/g1arc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-4801"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0002",
+   "tests": [
+    "extra::Census2CircleCentresTwoObjectsRadius"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "lines that cross give four centres, parallel or equal lines none"
+    },
+    {
+     "id": "2",
+     "text": "line and circle or two circles: outside and inside contacts, double contact gives one centre, every centre touches both objects"
+    },
+    {
+     "id": "3",
+     "text": "invalid radius, objects without extent and concentric circles give none"
+    },
+    {
+     "id": "4",
+     "text": "contact tolerance 1e-9: near-contact offsets of 1e-10 and 1e-8 on both sides"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census2_gate/g2tan.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-4802"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0003",
+   "tests": [
+    "extra::Census2CirclesTangentToThreeLines"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "three lines in general position: incircle and three excircles"
+    },
+    {
+     "id": "2",
+     "text": "two parallels and a crossing line: two circles of half the distance"
+    },
+    {
+     "id": "3",
+     "text": "three parallel lines, concurrent lines and degenerate lines: none"
+    },
+    {
+     "id": "4",
+     "text": "a determinant or signed radius closer to zero than 1e-9 counts as zero (the tolerance helper at its edges)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census2_gate/g2tan.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-4803"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0006",
+   "tests": [
+    "extra::Census2PolylineTaperWidthsAlongLength"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "width follows the cumulative length along straight segments"
+    },
+    {
+     "id": "2",
+     "text": "arc segments count by arc length"
+    },
+    {
+     "id": "3",
+     "text": "a closed polyline includes the closing segment"
+    },
+    {
+     "id": "4",
+     "text": "negative width, fewer than two vertices or no length are refused and change nothing"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census2_gate/g34.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-4804"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0007",
+   "tests": [
+    "extra::Census2PolylineBreakBetweenVertices"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "open polyline: the parts before the first and after the second vertex"
+    },
+    {
+     "id": "2",
+     "text": "closed polyline: one open polyline from the second vertex round to the first"
+    },
+    {
+     "id": "3",
+     "text": "indices not in order or out of range are refused; the ends of kept parts carry bulge and widths 0"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census2_gate/g34.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-4805"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0008",
+   "tests": [
+    "extra::Census2PolylineMoveVertex"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "only the moved vertex's position changes"
+    },
+    {
+     "id": "2",
+     "text": "arc segments keep their bulge and their length follows the new chord"
+    },
+    {
+     "id": "3",
+     "text": "missing vertex is refused and changes nothing"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census2_gate/g34.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-4806"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0009",
+   "tests": [
+    "extra::Census2PolylineStraightenBetweenVertices"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "vertices between the two are removed and the leaving segment becomes straight with the stated widths"
+    },
+    {
+     "id": "2",
+     "text": "indices not in order or out of range are refused and change nothing"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census2_gate/g34.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-4807"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0010",
+   "tests": [
+    "extra::Census2PolylineSegmentTangentSetsBulge"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the bulge follows from the direction and the chord for arcs of both senses"
+    },
+    {
+     "id": "2",
+     "text": "a direction along the chord gives bulge 0"
+    },
+    {
+     "id": "3",
+     "text": "straight back (with the 1e-9 degree margin), zero length, a missing segment and a non-finite angle are refused"
+    },
+    {
+     "id": "4",
+     "text": "closing segment and later segments are indexed like the others; other segments stay"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census2_gate/g34.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-4808"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1360",
+   "tests": [
+    "extra::Census2GripConvertSegmentToArc"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the segment becomes the arc through its ends and the dragged point, other segments stay"
+    },
+    {
+     "id": "2",
+     "text": "collinear or missing segment is refused and changes nothing"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census2_gate/g1arc.json",
+    "parity/qc/w0_p2_census2_gate/g34.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-4809"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1361",
+   "tests": [
+    "extra::Census2GripConvertSegmentToLine"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the chosen segment's bulge becomes 0 and nothing else changes"
+    },
+    {
+     "id": "2",
+     "text": "a missing segment is refused and changes nothing"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census2_gate/g34.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-4810"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1364",
+   "tests": [
+    "extra::Census2GripRadiusFromDraggedPoint"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "new radius equals the distance from the centre to the dragged point, centre and angles stay"
+    },
+    {
+     "id": "2",
+     "text": "a line, a point on the centre or a non-finite point is refused and changes nothing"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census2_gate/g34.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-4811"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1365",
+   "tests": [
+    "extra::Census2GripCentreMovesCentre"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the centre becomes the dragged point, radius and angles stay"
+    },
+    {
+     "id": "2",
+     "text": "a line or a non-finite point is refused and changes nothing"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census2_gate/g34.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-4812"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1325",
+   "tests": [
+    "extra::Census2FromPointReferencePlusOffset"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the entered point is the reference point plus the offset in each coordinate"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census2_gate/g34.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-4813"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1328",
+   "tests": [
+    "extra::Census2MidBetweenTwoPoints"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the result is halfway between the two points in each coordinate, in either order"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census2_gate/g34.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-4814"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0984",
+   "tests": [
+    "extra::Census2GridLinesFromBaseWithMajorFrequency"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "lines at base plus whole multiples of the spacing inside the window, edges included within 1e-9 of a spacing (also exactly at that distance), increasing order"
+    },
+    {
+     "id": "2",
+     "text": "invalid spacing or window gives no lines"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census2_gate/g5grid.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-4815"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0986",
+   "tests": [
+    "extra::Census2GridLinesFromBaseWithMajorFrequency"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "every n-th line counted from the base is major, in both directions"
+    },
+    {
+     "id": "2",
+     "text": "n = 1 makes every line major, n below 1 gives no lines"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census2_gate/g5grid.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-4816"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0987",
+   "tests": [
+    "extra::Census2GridDisplayedSpacingSubdivision"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "adaptive display widens a grid whose lines are closer than 8 pixels by powers of the major frequency"
+    },
+    {
+     "id": "2",
+     "text": "with subdivision on, a zoomed-in grid is shown with finer lines (negative powers), without it never finer"
+    },
+    {
+     "id": "3",
+     "text": "adaptive off, a major frequency below 2, or a non-positive spacing or zoom keeps the spacing"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census2_gate/g5grid.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-4817"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-0990",
+   "tests": [
+    "extra::Census2Osnap3dModeWords"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "each of the six words, in any letter case and cut to three letters or more, switches on exactly its mode"
+    },
+    {
+     "id": "2",
+     "text": "comma lists combine modes, blanks around words are ignored"
+    },
+    {
+     "id": "3",
+     "text": "NONE clears; unknown, ambiguous, empty or mixed-with-NONE entries are refused and leave the set unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census2_gate/g6osnap.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-4818"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1346",
+   "tests": [
+    "extra::Census2Osnap3dModeWords"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "ZMIDPOINT in any case or cut to three letters or more switches on the midpoint mode only"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census2_gate/g6osnap.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-4819"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1347",
+   "tests": [
+    "extra::Census2Osnap3dModeWords"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "ZCENTER in any case or cut to three letters or more switches on the center-of-face mode only"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census2_gate/g6osnap.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-4820"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1348",
+   "tests": [
+    "extra::Census2Osnap3dModeWords"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "ZNEAREST in any case or cut to three letters or more switches on the nearest-to-face mode only"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census2_gate/g6osnap.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-4821"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1351",
+   "tests": [
+    "extra::Census2SelectionPickLastAddRemoveUndo"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "Last adds the newest object (removes it in remove mode)"
+    },
+    {
+     "id": "2",
+     "text": "no object or no change: nothing happens and no undo step is left"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census2_gate/g7sel.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-4822"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1353",
+   "tests": [
+    "extra::Census2SelectionPickLastAddRemoveUndo"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "a pick adds the nearest object within the aperture, aperture inclusive, the newest of equals"
+    },
+    {
+     "id": "2",
+     "text": "a pick of an object already selected, or of nothing, changes nothing and leaves no undo step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census2_gate/g7sel.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-4823"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1354",
+   "tests": [
+    "extra::Census2SelectionPickLastAddRemoveUndo"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "in Remove mode a pick or Last takes the hit object out; nothing to remove changes nothing"
+    },
+    {
+     "id": "2",
+     "text": "Add mode again adds; Shift toggles in either mode"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census2_gate/g7sel.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-4824"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-CENSUS-1356",
+   "tests": [
+    "extra::Census2SelectionPickLastAddRemoveUndo"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "Undo restores the set before the last changing operation, repeatedly, and reports false when none is left"
+    },
+    {
+     "id": "2",
+     "text": "operations that changed nothing add no undo step"
+    },
+    {
+     "id": "3",
+     "text": "single-pick mode: the first changing operation finishes the selection, an operation that changes nothing does not, and Undo reopens it"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census2_gate/g7sel.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-4825"
+   ]
+  }
+ ]
+}

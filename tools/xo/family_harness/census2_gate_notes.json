@@ -1,0 +1,103 @@
+{
+ "g1arc": {
+  "survivors": [
+   {
+    "file": "cad2d_census2.h",
+    "line": 28,
+    "mutant": "d < 0 -> d <= 0 in Norm360",
+    "label": "equivalent",
+    "proof": "d == 0 takes the added branch 0 + 360 = 360, which the following clamp (up < 360 ? up : 0) turns back into 0, the value the plain branch returns"
+   },
+   {
+    "file": "cad2d_census2.h",
+    "line": 70,
+    "mutant": "cross > 0 -> cross >= 0 in ArcThroughThreePoints",
+    "label": "equivalent",
+    "proof": "the statement is inside the block guarded by cross != 0, so cross == 0 never reaches it"
+   }
+  ]
+ },
+ "g2tan": {
+  "survivors": [
+   {
+    "file": "cad2d_census2.h",
+    "line": 39,
+    "mutant": "return 0 -> return {} in ContactPoints",
+    "label": "equivalent",
+    "proof": "{} for an int return type is the value 0"
+   }
+  ]
+ },
+ "g34": {
+  "survivors": [
+   {
+    "file": "cad2d_census2.h",
+    "line": 319,
+    "mutant": "remainder(x, 360.0) -> remainder(x, -360.0) in SetSegmentTangent",
+    "label": "equivalent",
+    "proof": "the IEEE remainder is x - n y with n the integer nearest x / y; replacing y by -y replaces n by -n and leaves the result unchanged"
+   }
+  ]
+ },
+ "g5grid": {
+  "survivors": [
+   {
+    "file": "cad2d_sq11_snap.h",
+    "line": 191,
+    "mutant": "return out -> return {} in GridLines",
+    "label": "equivalent",
+    "proof": "out is still empty at that point, {} is the empty vector"
+   },
+   {
+    "file": "cad2d_sq11_snap.h",
+    "line": 193,
+    "mutant": "k0 tolerance 1e-9 -> 1e-6",
+    "label": "outside the claim (equivalent except for rounding at the tolerance edge)",
+    "proof": "k0 only starts the scan; a candidate below the window by more than the edge tolerance is skipped by the p < lo - eps test that follows, so a larger fudge only adds such skipped candidates; the claim pins the edge tolerance itself with an exact-edge window and windows 100 times beyond it"
+   },
+   {
+    "file": "cad2d_sq11_snap.h",
+    "line": 196,
+    "mutant": "continue -> break when p < lo - eps",
+    "label": "outside the claim (equivalent except for rounding at the tolerance edge)",
+    "proof": "the first candidate k0 = ceil((lo - origin) / spacing - 1e-9) lies at or above lo - eps up to one unit of rounding, so the skipped case needs a candidate more than one rounding step below the edge, which the claim does not include"
+   }
+  ]
+ },
+ "g6osnap": {
+  "survivors": [
+   {
+    "file": "cad2d_sysvars.h",
+    "line": 73,
+    "mutant": "a < b -> a <= b and a < b -> a + 1 < b in Trim",
+    "label": "equivalent for the claim",
+    "proof": "they differ only for a blank-only or empty item; trimmed or not, such an item is empty or a blank word, matches no mode word and is refused, so ParseOsnap3d answers the same; a == b reads the terminating zero of a std::string, which is not blank"
+   },
+   {
+    "file": "cad2d_sysvars.h",
+    "line": 74,
+    "mutant": "b > a -> b >= a in Trim",
+    "label": "equivalent for the claim",
+    "proof": "when b == a the mutated loop either stops at once (the character before is not blank) or backs b below a, and substr(a, b - a) then returns the empty rest of the string; for an empty text it reads the byte before the string's first character, which lies inside the std::string object and is not blank; ASAN cannot observe it"
+   }
+  ]
+ },
+ "g7sel": {
+  "survivors": [
+   {
+    "file": "cad2d_sq12_select.h",
+    "line": 44,
+    "mutant": "l2 == 0 ? 0 -> l2 == 0 ? 1 in DistSeg",
+    "label": "equivalent",
+    "proof": "l2 == 0 means the segment has one point, dx = dy = 0, so the foot point a + t (b - a) is a for any t"
+   },
+   {
+    "file": "cad2d_sq12_select.h",
+    "line": 198,
+    "mutant": "double bd = 0 -> double bd = 1 in PickId",
+    "label": "equivalent",
+    "proof": "bd is read only when best != 0 (best == 0 || d <= bd short-circuits), and best != 0 only after bd was assigned"
+   }
+  ]
+ }
+}
