@@ -168,13 +168,13 @@ D8_EXTRA_TEST(Sq29BimNextDuctWrapAndFittings) {
   const std::vector<fambn::ElbowCase>& el = fambn::ElbowCases();
   for (std::size_t k = 0; k < el.size(); ++k) {
     const double v = b4::InsulationVolumeElbow(el[k].d, el[k].t, el[k].r, el[k].angle);
-    Ok(el[k].volume < 0 ? v < 0 : Near(v, el[k].volume, 1e-8), row, k, "elbow insulation volume is the annulus swept along the bend, refused for a bend that overlaps itself or non-positive dimensions");
+    Ok(el[k].volume < 0 ? v < 0 : Near(v, el[k].volume, 1e-9), row, k, "elbow insulation volume is the annulus swept along the bend, refused for a bend that overlaps itself or non-positive dimensions");
   }
   // clause: D8-REVIT-SPLIT-0072 c6
   const std::vector<fambn::ReducerCase>& rd = fambn::ReducerCases();
   for (std::size_t k = 0; k < rd.size(); ++k) {
     const double v = b4::InsulationVolumeReducer(rd[k].d1, rd[k].d2, rd[k].t, rd[k].length);
-    Ok(rd[k].volume < 0 ? v < 0 : Near(v, rd[k].volume, 1e-8), row, k, "reducer insulation volume is the annulus integrated along the axis, refused for non-positive dimensions");
+    Ok(rd[k].volume < 0 ? v < 0 : Near(v, rd[k].volume, 1e-9), row, k, "reducer insulation volume is the annulus integrated along the axis, refused for non-positive dimensions");
   }
 }
 
@@ -289,7 +289,7 @@ D8_EXTRA_TEST(Sq29BimNextCarbonPerStage) {
     };
     Ok(grouped(r.byMaterial, c.by_material) && grouped(r.bySystem, c.by_system) && grouped(r.byElement, c.by_element), row, k, "the groupings by material, system and element hold the same kept-stage sums");
     // clause: D8-FORMA-SPLIT-0017 c4
-    Ok(r.missing.size() == 1 && r.missing[0] == "mycelium", row, k, "a material without a factor adds nothing and is reported once");
+    Ok(r.missing == fambn::CarbonMissing(), row, k, "a material without a factor adds nothing and is reported once, however many items use it, in sorted order");
   }
   // clause: D8-FORMA-SPLIT-0017 c5
   const std::vector<fambn::LookupCase>& lk = fambn::LookupCases();

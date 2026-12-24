@@ -167,8 +167,12 @@ w("}")
 # ---------------------------------------------------------------------------------------------------------------------------------
 # duct wrap
 def mid(fn, a, b, n):
+    """Composite Simpson rule on n (even) intervals; the integrands used are smooth, the error is far below 1e-13 relative."""
     h = (b - a) / n
-    return sum(fn(a + (i + 0.5) * h) for i in range(n)) * h
+    tot = fn(a) + fn(b)
+    for i in range(1, n):
+        tot += (4 if i % 2 else 2) * fn(a + i * h)
+    return tot * h / 3.0
 
 
 def area_shape(shape, wd, ht):
@@ -177,7 +181,7 @@ def area_shape(shape, wd, ht):
     if shape == "round":
         return math.pi * wd * wd / 4
     lg, sh = max(wd, ht), min(wd, ht)
-    return mid(lambda th: ((lg - sh) + sh * math.cos(th)) * (sh / 2) * math.cos(th), -math.pi / 2, math.pi / 2, 20000)
+    return mid(lambda th: ((lg - sh) + sh * math.cos(th)) * (sh / 2) * math.cos(th), -math.pi / 2, math.pi / 2, 2000)
 
 
 def wrap(shape, wd, ht, kind, t, ln, lam, rho):
@@ -198,7 +202,7 @@ def wrap(shape, wd, ht, kind, t, ln, lam, rho):
     rr = 0.0
     if shape == "round":
         r1, r2 = min(wd, nw) / 2, max(wd, nw) / 2
-        rr = mid(lambda r: 1.0 / (2 * math.pi * lam * r), r1, r2, 20000)
+        rr = mid(lambda r: 1.0 / (2 * math.pi * lam * r), r1, r2, 2000)
     return ow, oh, fw, fh, fa, la, vol, vol * rho, t / lam, rr
 
 
@@ -206,6 +210,8 @@ WRAPS = [
     ("rect", 0.6, 0.4, "ins", 0.05, 10.0, 0.04, 30.0),
     ("rect", 0.6, 0.4, "lining", 0.1, 10.0, 0.04, 30.0),
     ("rect", 0.6, 0.4, "lining", 0.199, 3.0, 0.035, 48.0),
+    ("rect", 0.4, 0.6, "lining", 0.199, 3.0, 0.035, 48.0),
+    ("oval", 0.3, 0.6, "lining", 0.149, 2.0, 0.035, 48.0),
     ("rect", 0.4, 0.6, "ins", 0.025, 2.5, 0.032, 24.0),
     ("rect", 1.2, 0.3, "lining", 0.05, 7.0, 0.04, 60.0),
     ("round", 0.3, 99.0, "ins", 0.025, 2.0, 0.04, 30.0),
@@ -220,6 +226,8 @@ WRAPS = [
     ("rect", 0.6, 0.4, "ins", 0.05, 1.0, 0.04, 0.0),
     # refusals
     ("rect", 0.6, 0.4, "lining", 0.2, 1.0, 0.04, 30.0),
+    ("rect", 0.4, 0.6, "lining", 0.2, 1.0, 0.04, 30.0),      # a tall duct: the lining must also stay within the short side (the width here)
+    ("oval", 0.3, 0.6, "lining", 0.15, 1.0, 0.04, 30.0),
     ("rect", 0.0, 0.4, "ins", 0.05, 1.0, 0.04, 30.0),
     ("rect", 0.6, 0.0, "ins", 0.05, 1.0, 0.04, 30.0),
     ("round", 0.0, 0.0, "ins", 0.05, 1.0, 0.04, 30.0),
@@ -271,7 +279,7 @@ def reducer(d1, d2, t, ln):
     def area(x):
         r = d1 / 2 + (d2 / 2 - d1 / 2) * x / ln
         return math.pi * ((r + t) ** 2 - r ** 2)
-    return mid(area, 0.0, ln, 20000)
+    return mid(area, 0.0, ln, 2000)
 
 
 ELB = [(0.1, 0.02, 0.3, 90.0), (0.1, 0.02, 0.3, 0.5), (0.1, 0.02, 0.3, 45.0), (0.1, 0.02, 0.3, 360.0), (0.06, 0.03, 0.5, 30.0), (0.2, 0.05, 0.4, 135.0),
@@ -449,7 +457,27 @@ CH_E = [(0, 1), (1, 2), (2, 3), (3, 4)]
 T_P = [(0, 0), (6, 0), (6, 8), (12, 0), (6, -5), (12, 5)]
 T_Z = [2.0, 1.8, 1.9, 1.7, 1.6, 1.5]
 T_E = [(0, 1), (1, 2), (1, 3), (1, 4), (3, 5)]
+# oblique 3-4-5 segment, segments shorter than 1 m, nodes coincident in plan at other elevations
+OB_P = [(0, 0), (3, 4), (3, 4.5), (6, 8.5)]
+OB_Z = [1.0, 0.8, 0.7, 0.3]
+OB_E = [(0, 1), (1, 2), (2, 3)]
+SH_P = [(0, 0), (0.5, 0), (0.5, 0.5), (0.5, 0.5)]
+SH_Z = [2.0, 1.9, 1.8, 1.6]
+SH_E = [(0, 1), (1, 2), (2, 3)]
+CO_P = [(0, 0), (0, 0), (2, 0), (2, 0), (2, 1)]
+CO_Z = [1.0, 0.4, 0.9, 0.2, 0.1]
+CO_E = [(0, 1), (1, 2), (2, 3), (3, 4)]
 SLOPES = [
+    (OB_P, OB_Z, OB_E, [0, 1, 2], 0, 0.02),
+    (OB_P, OB_Z, OB_E, [0, 1, 2], 3, -0.01),
+    (OB_P, OB_Z, OB_E, [0, 1], 1, 0.05),
+    (SH_P, SH_Z, SH_E, [0, 1, 2], 0, 0.02),
+    (SH_P, SH_Z, SH_E, [0, 1, 2], 1, 0.02),
+    (SH_P, SH_Z, SH_E, [1, 2], 3, -0.03),
+    (CO_P, CO_Z, CO_E, [0, 1, 2, 3], 0, 0.02),
+    (CO_P, CO_Z, CO_E, [0, 1, 2, 3], 1, 0.02),
+    (CO_P, CO_Z, CO_E, [0, 1, 2, 3], 3, -0.02),
+    (CO_P, CO_Z, CO_E, [0, 1], 0, 0.02),
     (CH_P, CH_Z, CH_E, [0, 1, 2, 3], 0, 0.02),
     (CH_P, CH_Z, CH_E, [0, 1], 0, 0.02),
     (CH_P, CH_Z, CH_E, [1, 2], 1, 0.02),
@@ -489,7 +517,9 @@ FACT = {
     "glazing": ("m2", {"A1A3": 85.0, "A4": 5.0, "B4": 12.5, "C1C4": 6.0}),
 }
 ITEMS = [("e1", "structure", "concrete", 420.0), ("e2", "structure", "rebar", 33600.0), ("e3", "envelope", "timber", 150.0), ("e4", "envelope", "glazing", 800.0),
-         ("e5", "envelope", "mycelium", 10.0), ("e6", "structure", "concrete", 80.0), ("e7", "fitout", "timber", 12.5)]
+         ("e5", "envelope", "mycelium", 10.0), ("e6", "structure", "concrete", 80.0), ("e7", "fitout", "timber", 12.5),
+         ("e8", "envelope", "aerogel", 4.0), ("e9", "fitout", "mycelium", 3.0), ("e10", "fitout", "aerogel", 1.5)]
+MISSING = sorted({m for (_, _, m, _) in ITEMS if m not in FACT})   # each material without a factor once, sorted
 FILTERS = [[], ["A1A3"], ["A1A3", "D"], ["C1C4", "D", "A4"], ["B4"], ["X9"], ["A1A3", "X9"]]
 w("struct CarbonFactorRow { std::string material, unit; std::vector<std::pair<std::string, double>> stages; };")
 w("struct CarbonItemRow { std::string element, system, material; double quantity; };")
@@ -506,6 +536,10 @@ w("  static const std::vector<CarbonItemRow> v = {")
 for it in ITEMS:
     w("    {%s, %s, %s, %s}," % (q(it[0]), q(it[1]), q(it[2]), f(it[3])))
 w("  };")
+w("  return v;")
+w("}")
+w("inline const std::vector<std::string>& CarbonMissing() {")
+w("  static const std::vector<std::string> v = %s;" % slist(MISSING))
 w("  return v;")
 w("}")
 w("inline const std::vector<CarbonStageCase>& CarbonStageCases() {")
