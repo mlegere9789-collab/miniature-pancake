@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <stdexcept>
 
 namespace dino8::kernel::colornodes {
@@ -36,7 +37,7 @@ struct Hsx {
 double HueOf(double mx, double d, double r, double g, double b) {
   if (d == 0.0) return 0.0;
   double h;
-  if (mx == r) h = std::fmod((g - b) / d, 6.0);
+  if (mx == r) h = (g - b) / d;
   else if (mx == g) h = (b - r) / d + 2.0;
   else h = (r - g) / d + 4.0;
   h /= 6.0;
@@ -54,7 +55,7 @@ Hsx RgbToHsl(double r, double g, double b) {
 }
 
 // chroma c, hue in turns, offset m: the sector colour of the hexagon
-Rgba FromChroma(double h, double c, double m, double a) {
+Rgba FromChroma(double h, double c, double m) {
   const double h6 = (h - std::floor(h)) * 6.0;
   const double x = c * (1.0 - std::fabs(std::fmod(h6, 2.0) - 1.0));
   double r = 0, g = 0, b = 0;
@@ -66,13 +67,13 @@ Rgba FromChroma(double h, double c, double m, double a) {
     case 4: r = x; b = c; break;
     default: r = c; b = x; break;
   }
-  return {r + m, g + m, b + m, a};
+  return {r + m, g + m, b + m, 0.0};
 }
 
-Rgba HsvToRgb(double h, double s, double v, double a) { return FromChroma(h, v * s, v - v * s, a); }
-Rgba HslToRgb(double h, double s, double l, double a) {
+Rgba HsvToRgb(double h, double s, double v) { return FromChroma(h, v * s, v - v * s); }
+Rgba HslToRgb(double h, double s, double l) {
   const double c = (1.0 - std::fabs(2.0 * l - 1.0)) * s;
-  return FromChroma(h, c, l - c / 2.0, a);
+  return FromChroma(h, c, l - c / 2.0);
 }
 
 void KrKb(ColorModel m, double* kr, double* kb) {
@@ -90,9 +91,9 @@ double ApplyCurveChannel(const Curve& all, const Curve& ch, double v) { return C
 std::vector<double> MaskCombine(const std::vector<double>& in, const std::vector<double>& m, MaskOp op) {
   std::vector<double> out(m.size());
   for (std::size_t i = 0; i < m.size(); ++i) {
-    if (op == MaskOp::Add) out[i] = std::min(in[i] + m[i], 1.0);
-    else if (op == MaskOp::Subtract) out[i] = std::max(in[i] - m[i], 0.0);
-    else out[i] = in[i] * m[i];
+    if (op == MaskOp::Add) out.at(i) = std::min(in[i] + m[i], 1.0);
+    else if (op == MaskOp::Subtract) out.at(i) = std::max(in[i] - m[i], 0.0);
+    else out.at(i) = in[i] * m[i];
   }
   return out;
 }
@@ -107,18 +108,18 @@ std::vector<double> ShapeMask(int w, int h, double cx, double cy, double rotatio
   for (int y = 0; y < h; ++y) {
     for (int x = 0; x < w; ++x) {
       const double dx = (x + 0.5) / w - cx, dy = (y + 0.5) / h - cy;
-      m[static_cast<std::size_t>(y) * w + x] = inside(dx * cs + dy * sn, -dx * sn + dy * cs) ? value : 0.0;
+      m.at(static_cast<std::size_t>(y) * w + x) = inside(dx * cs + dy * sn, -dx * sn + dy * cs) ? value : 0.0;
     }
   }
   return MaskCombine(in, m, op);
 }
 
 std::vector<double> Weights(int radius, bool tent) {
-  std::vector<double> wgt(static_cast<std::size_t>(2 * radius + 1));
+  std::vector<double> wgt;
   double sum = 0.0;
   for (int i = -radius; i <= radius; ++i) {
     const double v = tent ? static_cast<double>(radius + 1 - std::abs(i)) : 1.0;
-    wgt[static_cast<std::size_t>(i + radius)] = v;
+    wgt.push_back(v);
     sum += v;
   }
   for (double& v : wgt) v /= sum;
@@ -137,8 +138,8 @@ Image AlphaOver(const Image& bg, const Image& fg, double fac) {
     const double fa = fg.data[i + 3] * k, ba = bg.data[i + 3];
     const double ao = fa + ba * (1.0 - fa);
     if (ao <= 0.0) continue;
-    for (int c = 0; c < 3; ++c) out.data[i + c] = (fg.data[i + c] * fa + bg.data[i + c] * ba * (1.0 - fa)) / ao;
     out.data[i + 3] = ao;
+    for (int c = 0; c < 3; ++c) out.data[i + c] = (fg.data[i + c] * fa + bg.data[i + c] * ba * (1.0 - fa)) / ao;
   }
   return out;
 }
@@ -167,8 +168,8 @@ Image Blur(const Image& img, int radiusX, int radiusY, bool tent) {
     for (int x = 0; x < img.w; ++x) {
       for (int c = 0; c < 4; ++c) {
         double s = 0.0;
-        for (int k = -radiusX; k <= radiusX; ++k) s += wx[static_cast<std::size_t>(k + radiusX)] * img.data[4 * (static_cast<std::size_t>(y) * img.w + ClampIndex(x + k, img.w)) + c];
-        tmp.data[4 * (static_cast<std::size_t>(y) * img.w + x) + c] = s;
+        for (int k = -radiusX; k <= radiusX; ++k) s += wx[static_cast<std::size_t>(k + radiusX)] * img.data.at(4 * (static_cast<std::size_t>(y) * img.w + ClampIndex(x + k, img.w)) + c);
+        tmp.data.at(4 * (static_cast<std::size_t>(y) * img.w + x) + c) = s;
       }
     }
   }
@@ -176,8 +177,8 @@ Image Blur(const Image& img, int radiusX, int radiusY, bool tent) {
     for (int x = 0; x < img.w; ++x) {
       for (int c = 0; c < 4; ++c) {
         double s = 0.0;
-        for (int k = -radiusY; k <= radiusY; ++k) s += wy[static_cast<std::size_t>(k + radiusY)] * tmp.data[4 * (static_cast<std::size_t>(ClampIndex(y + k, img.h)) * img.w + x) + c];
-        out.data[4 * (static_cast<std::size_t>(y) * img.w + x) + c] = s;
+        for (int k = -radiusY; k <= radiusY; ++k) s += wy[static_cast<std::size_t>(k + radiusY)] * tmp.data.at(4 * (static_cast<std::size_t>(ClampIndex(y + k, img.h)) * img.w + x) + c);
+        out.data.at(4 * (static_cast<std::size_t>(y) * img.w + x) + c) = s;
       }
     }
   }
@@ -253,8 +254,11 @@ Rgba SeparateColor(ColorModel model, const Rgba& c) {
 }
 
 Rgba CombineColor(ColorModel model, const Rgba& c) {
-  if (model == ColorModel::Hsv) return HsvToRgb(c.r, c.g, c.b, c.a);
-  if (model == ColorModel::Hsl) return HslToRgb(c.r, c.g, c.b, c.a);
+  if (model == ColorModel::Hsv || model == ColorModel::Hsl) {
+    Rgba o = model == ColorModel::Hsv ? HsvToRgb(c.r, c.g, c.b) : HslToRgb(c.r, c.g, c.b);
+    o.a = c.a;
+    return o;
+  }
   if (model == ColorModel::Yuv) {
     const double r = c.r + c.b / 0.877, b = c.r + c.g / 0.492;
     return {r, (c.r - 0.299 * r - 0.114 * b) / 0.587, b, c.a};
@@ -285,14 +289,13 @@ double CurveEval(const Curve& curve, double x) {
   for (std::size_t i = 1; i < n; ++i) Need(curve.x[i] > curve.x[i - 1], "curve x values must be strictly increasing");
   if (x <= curve.x[0]) return curve.y[0];
   if (x >= curve.x[n - 1]) return curve.y[n - 1];
-  std::size_t i = 1;
-  while (curve.x[i] < x) ++i;
+  const std::size_t i = static_cast<std::size_t>(std::lower_bound(curve.x.begin(), curve.x.end(), x) - curve.x.begin());
   return Lerp(curve.y[i - 1], curve.y[i], (x - curve.x[i - 1]) / (curve.x[i] - curve.x[i - 1]));
 }
 
 Image CurvesRgb(const Image& img, const Curve& all, const Curve& cr, const Curve& cg, const Curve& cb, double fac) {
   CheckImage(img);
-  const Curve* ch[3] = {&cr, &cg, &cb};
+  const Curve* const ch[] = {&cr, &cg, &cb};
   Image out = img;
   for (std::size_t i = 0; i < out.data.size(); i += 4)
     for (int c = 0; c < 3; ++c) out.data[i + c] = Lerp(img.data[i + c], ApplyCurveChannel(all, *ch[c], img.data[i + c]), fac);
@@ -306,14 +309,14 @@ Image DilateErode(const Image& img, bool erode, int distance) {
   for (int y = 0; y < img.h; ++y) {
     for (int x = 0; x < img.w; ++x) {
       for (int c = 0; c < 4; ++c) {
-        double best = img.data[4 * (static_cast<std::size_t>(y) * img.w + x) + c];
+        double best = img.data.at(4 * (static_cast<std::size_t>(y) * img.w + x) + c);
         for (int j = -distance; j <= distance; ++j) {
           for (int i = -distance; i <= distance; ++i) {
-            const double v = img.data[4 * (static_cast<std::size_t>(ClampIndex(y + j, img.h)) * img.w + ClampIndex(x + i, img.w)) + c];
+            const double v = img.data.at(4 * (static_cast<std::size_t>(ClampIndex(y + j, img.h)) * img.w + ClampIndex(x + i, img.w)) + c);
             best = erode ? std::min(best, v) : std::max(best, v);
           }
         }
-        out.data[4 * (static_cast<std::size_t>(y) * img.w + x) + c] = best;
+        out.data.at(4 * (static_cast<std::size_t>(y) * img.w + x) + c) = best;
       }
     }
   }
@@ -356,7 +359,7 @@ Image Flip(const Image& img, bool flipX, bool flipY) {
   for (int y = 0; y < img.h; ++y) {
     for (int x = 0; x < img.w; ++x) {
       const int sx = flipX ? img.w - 1 - x : x, sy = flipY ? img.h - 1 - y : y;
-      for (int c = 0; c < 4; ++c) out.data[4 * (static_cast<std::size_t>(y) * img.w + x) + c] = img.data[4 * (static_cast<std::size_t>(sy) * img.w + sx) + c];
+      for (int c = 0; c < 4; ++c) out.data.at(4 * (static_cast<std::size_t>(y) * img.w + x) + c) = img.data.at(4 * (static_cast<std::size_t>(sy) * img.w + sx) + c);
     }
   }
   return out;
@@ -377,7 +380,7 @@ Image HueSaturationValue(const Image& img, double hueShift, double saturation, d
   Image out = img;
   for (std::size_t i = 0; i < out.data.size(); i += 4) {
     const Hsx v = RgbToHsv(img.data[i], img.data[i + 1], img.data[i + 2]);
-    const Rgba c = HsvToRgb(v.h + hueShift, Clamp01(v.s * saturation), v.x * value, 0.0);
+    const Rgba c = HsvToRgb(v.h + hueShift, Clamp01(v.s * saturation), v.x * value);
     out.data[i] = Lerp(img.data[i], c.r, fac);
     out.data[i + 1] = Lerp(img.data[i + 1], c.g, fac);
     out.data[i + 2] = Lerp(img.data[i + 2], c.b, fac);
@@ -398,9 +401,12 @@ Image InvertColor(const Image& img, bool invertRgb, bool invertAlpha, double fac
 
 std::vector<double> NormalizeValues(const std::vector<double>& v) {
   std::vector<double> out(v.size(), 0.0);
-  if (v.empty()) return out;
-  const double mn = *std::min_element(v.begin(), v.end()), mx = *std::max_element(v.begin(), v.end());
-  if (mx == mn) return out;
+  double mn = std::numeric_limits<double>::infinity(), mx = -std::numeric_limits<double>::infinity();
+  for (double x : v) {
+    mn = std::min(mn, x);
+    mx = std::max(mx, x);
+  }
+  if (!(mx > mn)) return out;  // empty list (inf, -inf) or all values equal
   for (std::size_t i = 0; i < v.size(); ++i) out[i] = (v[i] - mn) / (mx - mn);
   return out;
 }
@@ -438,7 +444,7 @@ Image SetAlpha(const Image& img, const std::vector<double>& alpha, bool replace)
   CheckImage(img);
   Need(alpha.size() == img.data.size() / 4, "alpha needs one value per pixel");
   Image out = img;
-  for (std::size_t i = 0; i < alpha.size(); ++i) out.data[4 * i + 3] = replace ? alpha[i] : img.data[4 * i + 3] * alpha[i];
+  for (std::size_t i = 0; i < alpha.size(); ++i) out.data.at(4 * i + 3) = replace ? alpha.at(i) : img.data.at(4 * i + 3) * alpha.at(i);
   return out;
 }
 
@@ -467,7 +473,7 @@ Image Translate(const Image& img, int dx, int dy, bool wrapX, bool wrapY) {
       if (wrapX) sx = ((sx % img.w) + img.w) % img.w;
       if (wrapY) sy = ((sy % img.h) + img.h) % img.h;
       if (sx < 0 || sx >= img.w || sy < 0 || sy >= img.h) continue;
-      for (int c = 0; c < 4; ++c) out.data[4 * (static_cast<std::size_t>(y) * img.w + x) + c] = img.data[4 * (static_cast<std::size_t>(sy) * img.w + sx) + c];
+      for (int c = 0; c < 4; ++c) out.data.at(4 * (static_cast<std::size_t>(y) * img.w + x) + c) = img.data.at(4 * (static_cast<std::size_t>(sy) * img.w + sx) + c);
     }
   }
   return out;
@@ -521,20 +527,20 @@ Vec3 NormalMap(const Rgba& c, const Vec3& normal, const Vec3& tangent, double si
   Need(strength >= 0.0, "strength must not be negative");
   const double nl = std::sqrt(normal.x * normal.x + normal.y * normal.y + normal.z * normal.z);
   const double tl = std::sqrt(tangent.x * tangent.x + tangent.y * tangent.y + tangent.z * tangent.z);
-  Need(nl > 0.0 && tl > 0.0, "normal and tangent must not be zero");
   const Vec3 n{normal.x / nl, normal.y / nl, normal.z / nl}, t{tangent.x / tl, tangent.y / tl, tangent.z / tl};
   const Vec3 b{sign * (n.y * t.z - n.z * t.y), sign * (n.z * t.x - n.x * t.z), sign * (n.x * t.y - n.y * t.x)};
   const double mx = 2.0 * c.r - 1.0, my = 2.0 * c.g - 1.0, mz = 2.0 * c.b - 1.0;
   const Vec3 d{mx * t.x + my * b.x + mz * n.x, mx * t.y + my * b.y + mz * n.y, mx * t.z + my * b.z + mz * n.z};
   const Vec3 r{n.x + (d.x - n.x) * strength, n.y + (d.y - n.y) * strength, n.z + (d.z - n.z) * strength};
   const double rl = std::sqrt(r.x * r.x + r.y * r.y + r.z * r.z);
-  Need(rl > 0.0, "the perturbed normal has zero length");
+  // a zero normal or tangent leaves NaN here, so one check refuses it together with a result that cancels to zero length
+  Need(rl > 0.0, "the normal and tangent must be non-zero and the perturbed normal must not cancel to zero");
   return {r.x / rl, r.y / rl, r.z / rl};
 }
 
 Rgba CheckerColor(const Vec3& p, double scale, const Rgba& c1, const Rgba& c2) {
-  const long long parity = static_cast<long long>(std::floor(p.x * scale)) + static_cast<long long>(std::floor(p.y * scale)) + static_cast<long long>(std::floor(p.z * scale));
-  return (parity & 1) == 0 ? c1 : c2;
+  const long long cells = static_cast<long long>(std::floor(p.x * scale)) ^ static_cast<long long>(std::floor(p.y * scale)) ^ static_cast<long long>(std::floor(p.z * scale));
+  return (cells & 1) == 0 ? c1 : c2;  // the low bit of the xor is the parity of the sum
 }
 
 }  // namespace dino8::kernel::colornodes

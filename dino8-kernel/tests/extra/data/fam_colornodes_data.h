@@ -21,7 +21,11 @@ static const std::vector<Case> k0001c = {
     {"images of different size refused", 2, 1e-12, {4,1,2,2,1}, {0.2,0.4,0.6,1,0.9,0.1,0.3,0.5,0.5,0.5,0.5,0,0.7,0.2,0.1,0.25}, {0.9,0.8,0.1,1,0.1,0.2,0.3,0,0.4,0.3,0.2,0.5,0.6,0.6,0.6,0.5}, {}, true},
     {"data not matching its size refused", 2, 1e-12, {3,1,3,1,1}, {0.2,0.4,0.6,1,0.9,0.1,0.3,0.5,0.5,0.5,0.5,0,0.7,0.2,0.1,0.25}, {0.9,0.8,0.1,1,0.1,0.2,0.3,0,0.4,0.3,0.2,0.5}, {}, true},
     {"zero width refused", 2, 1e-12, {0,1,0,1,1}, {}, {}, {}, true},
-    {"zero height refused", 2, 1e-12, {1,0,1,0,1}, {}, {}, {}, true}
+    {"zero height refused", 2, 1e-12, {1,0,1,0,1}, {}, {}, {}, true},
+    {"same width, different height refused", 2, 1e-12, {2,2,2,1,1}, {0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5}, {0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5}, {}, true},
+    {"same height, different width refused", 2, 1e-12, {2,2,1,2,1}, {0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5}, {0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5}, {}, true},
+    {"foreground data not matching its size refused", 2, 1e-12, {2,1,2,1,1}, {0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5}, {0.5,0.5,0.5,0.5}, {}, true},
+    {"zero foreground width refused", 2, 1e-12, {1,1,0,1,1}, {0.5,0.5,0.5,0.5}, {}, {}, true}
 };
 
 static const std::vector<Case> k0004c = {
@@ -67,6 +71,8 @@ static const std::vector<Case> k0008c = {
     {"zero height refused", 2, 1e-12, {4,1,0.5,0.5,1,0,0,1,0}, {0,0,0,0}, {}, {}, true},
     {"negative size refused", 2, 1e-12, {4,1,0.5,0.5,-1,1,0,1,0}, {0,0,0,0}, {}, {}, true},
     {"input mask of wrong length refused", 2, 1e-12, {4,1,0.5,0.5,1,1,0,1,0}, {0,0,0}, {}, {}, true},
+    {"1x1 image is the smallest accepted size", 2, 1e-12, {1,1,0.5,0.5,0.5,0.5,0,0.75,0}, {0.125}, {}, {0.875}, false},
+    {"1x3 image (width 1) accepted", 2, 1e-12, {1,3,0.5,0.5,0.5,0.3,0,1,0}, {0,0.25,0}, {}, {0,1,0}, false},
     {"zero image width refused", 2, 1e-12, {0,1,0.5,0.5,1,1,0,1,0}, {}, {}, {}, true},
     {"zero image height refused", 2, 1e-12, {1,0,0.5,0.5,1,1,0,1,0}, {}, {}, {}, true}
 };
@@ -98,6 +104,9 @@ static const std::vector<Case> k0012c = {
     {"lift gamma gain: gamma 0 refused", 2, 1e-12, {2,1,0,1,0,0,0,0,1,1,1,1,1}, {0,0.5,1,0.7,0.25,0.75,0.125,0.2}, {}, {}, true},
     {"lift gamma gain: negative green gamma refused", 2, 1e-12, {2,1,0,1,0,0,0,1,-1,1,1,1,1}, {0,0.5,1,0.7,0.25,0.75,0.125,0.2}, {}, {}, true},
     {"lift gamma gain: negative blue gamma refused", 2, 1e-12, {2,1,0,1,0,0,0,1,1,-1,1,1,1}, {0,0.5,1,0.7,0.25,0.75,0.125,0.2}, {}, {}, true},
+    {"lift gamma gain: zero green gamma refused", 2, 1e-12, {2,1,0,1,0,0,0,1,0,1,1,1,1}, {0,0.5,1,0.7,0.25,0.75,0.125,0.2}, {}, {}, true},
+    {"lift gamma gain: zero blue gamma refused", 2, 1e-12, {2,1,0,1,0,0,0,1,1,0,1,1,1}, {0,0.5,1,0.7,0.25,0.75,0.125,0.2}, {}, {}, true},
+    {"CDL: data not matching its size refused", 2, 1e-12, {3,1,1,1,1,1,1,0,0,0,1,1,1}, {0,0.5,1,0.7,0.25,0.75,0.125,0.2}, {}, {}, true},
     {"lift gamma gain: zero red gamma refused", 2, 1e-12, {2,1,0,1,0,0,0,0,1,1,1,1,1}, {0,0.5,1,0.7,0.25,0.75,0.125,0.2}, {}, {}, true},
     {"CDL accepts a zero power", 2, 1e-12, {2,1,1,1,1,1,1,0,0,0,0,0,0}, {0,0.5,1,0.7,0.25,0.75,0.125,0.2}, {}, {2,1,1,1,1,0.7,1,1,1,0.2}, false},
     {"data not matching its size refused", 2, 1e-12, {3,1,0,1,0,0,0,1,1,1,1,1,1}, {0,0.5,1,0.7,0.25,0.75,0.125,0.2}, {}, {}, true}
@@ -177,6 +186,8 @@ static const std::vector<Case> k0035c = {
     {"zero height refused", 2, 1e-12, {4,1,0.5,0.5,1,0,0,1,0}, {0,0,0,0}, {}, {}, true},
     {"negative size refused", 2, 1e-12, {4,1,0.5,0.5,-1,1,0,1,0}, {0,0,0,0}, {}, {}, true},
     {"input mask of wrong length refused", 2, 1e-12, {4,1,0.5,0.5,1,1,0,1,0}, {0,0,0}, {}, {}, true},
+    {"1x1 image is the smallest accepted size", 2, 1e-12, {1,1,0.5,0.5,0.5,0.5,0,0.75,0}, {0.125}, {}, {0.875}, false},
+    {"1x3 image (width 1) accepted", 2, 1e-12, {1,3,0.5,0.5,0.5,0.3,0,1,0}, {0,0.25,0}, {}, {0,1,0}, false},
     {"zero image width refused", 2, 1e-12, {0,1,0.5,0.5,1,1,0,1,0}, {}, {}, {}, true},
     {"zero image height refused", 2, 1e-12, {1,0,0.5,0.5,1,1,0,1,0}, {}, {}, {}, true}
 };
@@ -329,7 +340,8 @@ static const std::vector<Case> k0077c = {
     {"apply with 0 and 1", 2, 1e-12, {2,1,0}, {0.1,0.2,0.3,0.5,0.4,0.5,0.6,1}, {0,1}, {2,1,0.1,0.2,0.3,0,0.4,0.5,0.6,1}, false},
     {"refused: one alpha value too few", 2, 1e-12, {2,1,1}, {0.1,0.2,0.3,0.5,0.4,0.5,0.6,1}, {0.5}, {}, true},
     {"refused: one alpha value too many", 2, 1e-12, {2,1,1}, {0.1,0.2,0.3,0.5,0.4,0.5,0.6,1}, {0.5,0.5,0.5}, {}, true},
-    {"refused: data not matching its size", 2, 1e-12, {3,1,1}, {0.1,0.2,0.3,0.5,0.4,0.5,0.6,1}, {0.5,0.5,0.5}, {}, true}
+    {"refused: data not matching its size", 2, 1e-12, {3,1,1}, {0.1,0.2,0.3,0.5,0.4,0.5,0.6,1}, {0.5,0.5,0.5}, {}, true},
+    {"refused: data not matching its size even when the alpha count fits the data", 2, 1e-12, {3,1,1}, {0.1,0.2,0.3,0.5,0.4,0.5,0.6,1}, {0.5,0.5}, {}, true}
 };
 
 static const std::vector<Case> k0084c = {
@@ -371,6 +383,9 @@ static const std::vector<Case> k0030s = {
     {"curve 1 at 12 inputs inside, on and outside its range", 1, 1e-12, {1}, {-2,-1,-0.5,0,0.1,0.25,0.5,0.75,1,2,3,5}, {0,0.5}, {0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5}, false},
     {"curve 2 at 12 inputs inside, on and outside its range", 1, 1e-12, {4}, {-2,-1,-0.5,0,0.1,0.25,0.5,0.75,1,2,3,5}, {-1,2,0,-1,0.5,0,3,4}, {2,2,0.5,-1,-0.8,-0.5,0,0.4,0.8,2.4,4,4}, false},
     {"curve 3 at 12 inputs inside, on and outside its range", 1, 1e-12, {2}, {-2,-1,-0.5,0,0.1,0.25,0.5,0.75,1,2,3,5}, {0.25,1,0.75,3}, {1,1,1,1,1,1,2,3,3,3,3,3}, false},
+    {"the value at the last control point is its value exactly (bit for bit)", 2, 0, {2}, {1}, {0,0.2,1,0.9}, {0.9}, false},
+    {"the value at the first control point is its value exactly", 2, 0, {2}, {0}, {0,0.2,1,0.9}, {0.2}, false},
+    {"values at interior and end control points, bit for bit", 2, 0, {3}, {0,0.5,1}, {0,0.7,0.5,0.1,1,0.3}, {0.7,0.09999999999999998,0.3}, false},
     {"midpoint of a segment is the mean of its ends", 2, 1e-12, {3}, {0.5,1.5}, {0,10,1,20,2,0}, {15,10}, false},
     {"refused: no points", 2, 1e-12, {0}, {-2,-1,-0.5,0,0.1,0.25,0.5,0.75,1,2,3,5}, {}, {}, true},
     {"refused: equal x values", 2, 1e-12, {3}, {-2,-1,-0.5,0,0.1,0.25,0.5,0.75,1,2,3,5}, {0,0,1,1,1,2}, {}, true},
@@ -485,6 +500,14 @@ static const std::vector<Case> k0050s = {
     {"burn with 0 and 1 operands", 2, 1e-12, {11,1,0}, {0,0.5,1,1}, {0,0,0,1}, {0,0,1,1}, false},
     {"burn with 0 and 1 operands", 2, 1e-12, {11,1,0}, {0,0.5,1,1}, {1,1,1,1}, {0,0.5,1,1}, false},
     {"burn with 0 and 1 operands", 2, 1e-12, {11,1,0}, {0.5,0.5,0.5,1}, {0,1,0.5,1}, {0,0.5,0,1}, false},
+    {"overlay: operands at the formula's switch points or beyond its saturation", 2, 0, {4,1,0}, {0.5,0.5,0.5,1}, {0.1,0.2,0.3,1}, {0.09999999999999998,0.2,0.3,1}, false},
+    {"dodge: operands at the formula's switch points or beyond its saturation", 2, 1e-12, {10,1,0}, {0.8,0.9,0.7,1}, {0.5,0.2,0.6,1}, {1,1,1,1}, false},
+    {"dodge: operands at the formula's switch points or beyond its saturation", 2, 1e-12, {10,1,0}, {-0.5,-0.5,-0.5,1}, {1,1,1,1}, {1,1,1,1}, false},
+    {"burn: operands at the formula's switch points or beyond its saturation", 2, 1e-12, {11,1,0}, {0.2,0.1,0.3,1}, {0.5,0.4,0.45,1}, {0,0,0,1}, false},
+    {"burn: operands at the formula's switch points or beyond its saturation", 2, 1e-12, {11,1,0}, {0.5,0.5,0.5,1}, {0,0,0,1}, {0,0,0,1}, false},
+    {"divide: operands at the formula's switch points or beyond its saturation", 2, 1e-12, {6,1,0}, {0.5,0.5,0.5,1}, {0,0.5,0.25,1}, {0,1,2,1}, false},
+    {"soft light: operands at the formula's switch points or beyond its saturation", 2, 1e-12, {12,1,0}, {0.5,0.25,0.3,1}, {0.5,0.5,0.5,1}, {0.5,0.25,0.3,1}, false},
+    {"soft light: operands at the formula's switch points or beyond its saturation", 2, 1e-12, {12,1,0}, {0.25,0.3,0.5,1}, {0.9,0.2,0.3,1}, {0.45,0.174,0.4,1}, false},
     {"factor above 1 clamps to 1", 2, 1e-12, {0,2.5,0}, {0.2,0.4,0.6,0.3}, {0.8,0.6,0.4,0.7}, {0.8,0.6,0.4,0.3}, false},
     {"factor below 0 clamps to 0", 2, 1e-12, {0,-2.5,0}, {0.2,0.4,0.6,0.3}, {0.8,0.6,0.4,0.7}, {0.2,0.4,0.6,0.3}, false},
     {"factor 0 keeps the first colour whatever the mode", 2, 1e-12, {1,0,0}, {0.2,0.4,0.6,0.3}, {0.8,0.6,0.4,0.7}, {0.2,0.4,0.6,0.3}, false},

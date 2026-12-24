@@ -122,6 +122,10 @@ def gen_0001():
     case(rid, "data not matching its size refused", 2, TOL, [3, 1, 3, 1, 1.0], bg, fg[:12], [], True)
     case(rid, "zero width refused", 2, TOL, [0, 1, 0, 1, 1.0], [], [], [], True)
     case(rid, "zero height refused", 2, TOL, [1, 0, 1, 0, 1.0], [], [], [], True)
+    case(rid, "same width, different height refused", 2, TOL, [2, 2, 2, 1, 1.0], [0.5] * 16, [0.5] * 8, [], True)
+    case(rid, "same height, different width refused", 2, TOL, [2, 2, 1, 2, 1.0], [0.5] * 16, [0.5] * 8, [], True)
+    case(rid, "foreground data not matching its size refused", 2, TOL, [2, 1, 2, 1, 1.0], [0.5] * 8, [0.5] * 4, [], True)
+    case(rid, "zero foreground width refused", 2, TOL, [1, 1, 0, 1, 1.0], [0.5] * 4, [], [], True)
     add_row(id=rid, name="AlphaOver", short="Alpha Over", test="FamColorNodesCmp0001", kind="cmp",
             statement="The Alpha Over compositor node, modelled by colornodes::AlphaOver: for two same-sized straight-alpha RGBA images it returns the Porter-Duff over of the foreground on the background, the foreground alpha first multiplied by the factor clamped to [0, 1]: output alpha fa + ba (1 - fa), colour the alpha-weighted mix divided by it, transparent black where that alpha is 0; images of different size, with a zero dimension, or with data that does not match their size are refused.",
             rest="the node's premultiplied-input option and its convert-to-premultiplied behaviour, input sockets of other sizes or positions, and colour management")
@@ -216,6 +220,8 @@ def gen_mask(rid, ellipse, name, short, test):
     case(rid, "zero height refused", 2, TOL, [4, 1, 0.5, 0.5, 1.0, 0.0, 0.0, 1.0, 0], z4, [], [], True)
     case(rid, "negative size refused", 2, TOL, [4, 1, 0.5, 0.5, -1.0, 1.0, 0.0, 1.0, 0], z4, [], [], True)
     case(rid, "input mask of wrong length refused", 2, TOL, [4, 1, 0.5, 0.5, 1.0, 1.0, 0.0, 1.0, 0], [0.0, 0.0, 0.0], [], [], True)
+    case(rid, "1x1 image is the smallest accepted size", 2, TOL, [1, 1, 0.5, 0.5, 0.5, 0.5, 0.0, 0.75, 0], [0.125], [], mask_ref(1, 1, 0.5, 0.5, 0.5, 0.5, 0.0, 0.75, [0.125], 0, ellipse))
+    case(rid, "1x3 image (width 1) accepted", 2, TOL, [1, 3, 0.5, 0.5, 0.5, 0.3, 0.0, 1.0, 0], [0.0, 0.25, 0.0], [], mask_ref(1, 3, 0.5, 0.5, 0.5, 0.3, 0.0, 1.0, [0.0, 0.25, 0.0], 0, ellipse))
     case(rid, "zero image width refused", 2, TOL, [0, 1, 0.5, 0.5, 1.0, 1.0, 0.0, 1.0, 0], [], [], [], True)
     case(rid, "zero image height refused", 2, TOL, [1, 0, 0.5, 0.5, 1.0, 1.0, 0.0, 1.0, 0], [], [], [], True)
     shape = "ellipse (x / hx)^2 + (y / hy)^2 <= 1" if ellipse else "rectangle |x| <= hx and |y| <= hy"
@@ -274,6 +280,9 @@ def gen_0012():
     case(rid, "lift gamma gain: gamma 0 refused", 2, TOL, [2, 1, 0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0], d, [], [], True)
     case(rid, "lift gamma gain: negative green gamma refused", 2, TOL, [2, 1, 0, 1.0, 0.0, 0.0, 0.0, 1.0, -1.0, 1.0, 1.0, 1.0, 1.0], d, [], [], True)
     case(rid, "lift gamma gain: negative blue gamma refused", 2, TOL, [2, 1, 0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0, -1.0, 1.0, 1.0, 1.0], d, [], [], True)
+    case(rid, "lift gamma gain: zero green gamma refused", 2, TOL, [2, 1, 0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0], d, [], [], True)
+    case(rid, "lift gamma gain: zero blue gamma refused", 2, TOL, [2, 1, 0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0], d, [], [], True)
+    case(rid, "CDL: data not matching its size refused", 2, TOL, [3, 1, 1, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0], d, [], [], True)
     case(rid, "lift gamma gain: zero red gamma refused", 2, TOL, [2, 1, 0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0], d, [], [], True)
     case(rid, "CDL accepts a zero power", 2, TOL, [2, 1, 1, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], d, [], im(2, 1, ref(d, 1, 1.0, (1.0,) * 3, (0.0,) * 3, (0.0,) * 3)))
     case(rid, "data not matching its size refused", 2, TOL, [3, 1, 0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], d, [], [], True)
@@ -459,6 +468,11 @@ def gen_0030():
     qs = [-2.0, -1.0, -0.5, 0.0, 0.1, 0.25, 0.5, 0.75, 1.0, 2.0, 3.0, 5.0]
     for ci, cv in enumerate(cvs):
         case(rid, "curve %d at %d inputs inside, on and outside its range" % (ci, len(qs)), 1, TOL, [len(cv)], qs, flat(cv), [curve_ref(cv, q) for q in qs])
+    kn = [(0.0, 0.2), (1.0, 0.9)]
+    case(rid, "the value at the last control point is its value exactly (bit for bit)", 2, 0.0, [2], [1.0], flat(kn), [0.9])
+    case(rid, "the value at the first control point is its value exactly", 2, 0.0, [2], [0.0], flat(kn), [0.2])
+    kn3 = [(0.0, 0.7), (0.5, 0.1), (1.0, 0.3)]
+    case(rid, "values at interior and end control points, bit for bit", 2, 0.0, [3], [0.0, 0.5, 1.0], flat(kn3), [curve_ref(kn3, 0.0), curve_ref(kn3, 0.5), curve_ref(kn3, 1.0)])
     case(rid, "midpoint of a segment is the mean of its ends", 2, TOL, [3], [0.5, 1.5], flat([(0.0, 10.0), (1.0, 20.0), (2.0, 0.0)]), [15.0, 10.0])
     case(rid, "refused: no points", 2, TOL, [0], qs, [], [], True)
     case(rid, "refused: equal x values", 2, TOL, [3], qs, flat([(0.0, 0.0), (1.0, 1.0), (1.0, 2.0)]), [], True)
@@ -736,6 +750,7 @@ def gen_0077():
     case(rid, "refused: one alpha value too few", 2, TOL, [2, 1, 1], d, [0.5], [], True)
     case(rid, "refused: one alpha value too many", 2, TOL, [2, 1, 1], d, [0.5, 0.5, 0.5], [], True)
     case(rid, "refused: data not matching its size", 2, TOL, [3, 1, 1], d, [0.5, 0.5, 0.5], [], True)
+    case(rid, "refused: data not matching its size even when the alpha count fits the data", 2, TOL, [3, 1, 1], d, [0.5, 0.5], [], True)
     add_row(id=rid, name="SetAlpha", short="Set Alpha", test="FamColorNodesCmp0077", kind="cmp",
             statement="The Set Alpha compositor node, modelled by colornodes::SetAlpha with one alpha value per pixel: replace mode sets the pixel alpha to that value, apply mode multiplies the pixel alpha by it, the colour channels never change, and an alpha list that does not hold one value per pixel (or data that does not match the size) is refused.",
             rest="the node's alpha socket given as an image or as a single value, its scalar-to-image broadcasting and the premultiplied-colour handling of the reference application")
@@ -866,6 +881,10 @@ def gen_0050():
     for mode in (6, 10, 11):
         for (a, b) in (([0.0, 0.5, 1.0, 1.0], [0.0, 0.0, 0.0, 1.0]), ([0.0, 0.5, 1.0, 1.0], [1.0, 1.0, 1.0, 1.0]), ([0.5, 0.5, 0.5, 1.0], [0.0, 1.0, 0.5, 1.0])):
             case(rid, "%s with 0 and 1 operands" % MIXNAMES[mode], 2, TOL, [mode, 1.0, 0], a, b, mix_ref(mode, 1.0, a, b, 0))
+    for mode, a, b in ((1 - 1 + 4, [0.5, 0.5, 0.5, 1.0], [0.1, 0.2, 0.3, 1.0]), (10, [0.8, 0.9, 0.7, 1.0], [0.5, 0.2, 0.6, 1.0]), (10, [-0.5, -0.5, -0.5, 1.0], [1.0, 1.0, 1.0, 1.0]),
+                       (11, [0.2, 0.1, 0.3, 1.0], [0.5, 0.4, 0.45, 1.0]), (11, [0.5, 0.5, 0.5, 1.0], [0.0, 0.0, 0.0, 1.0]), (6, [0.5, 0.5, 0.5, 1.0], [0.0, 0.5, 0.25, 1.0]),
+                       (12, [0.5, 0.25, 0.3, 1.0], [0.5, 0.5, 0.5, 1.0]), (12, [0.25, 0.3, 0.5, 1.0], [0.9, 0.2, 0.3, 1.0])):
+        case(rid, "%s: operands at the formula's switch points or beyond its saturation" % MIXNAMES[mode], 2, 0.0 if mode == 4 else TOL, [mode, 1.0, 0], a, b, mix_ref(mode, 1.0, a, b, 0))
     a, b = [0.2, 0.4, 0.6, 0.3], [0.8, 0.6, 0.4, 0.7]
     case(rid, "factor above 1 clamps to 1", 2, TOL, [0, 2.5, 0], a, b, mix_ref(0, 1.0, a, b, 0))
     case(rid, "factor below 0 clamps to 0", 2, TOL, [0, -2.5, 0], a, b, a[:3] + [0.3])
