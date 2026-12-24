@@ -50,7 +50,7 @@ for spec in a.own_mutants:
     own[rid] = (len(recs), sum(1 for r in recs if r["status"].startswith("killed")))
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
             "scope_note": "These credits cover 29 census rows of the drafting-docs factory whose feature the kernel has as a small function or gets one for this batch: the filter-rule operators of the Revit filter list (equals to has no value), the phase status of an element and five phase-filter presets (Dino 8's own preset definition), and the decimal text of dimensions with alternate units (decimals, rounding, zero suppression, affixes, placement), each rewritten into a measurable clause set and pinned by closed-form tables from an independent Python oracle; none claims equality with the reference application's output.",
-            "split_rows": [r["split_id"] for r in rows], "claim_map": claims, "rows": []}
+            "claim_map": claims, "rows": []}
 lines = []
 for r in rows:
     manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": gates,

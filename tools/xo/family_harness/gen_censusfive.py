@@ -475,10 +475,10 @@ def kindcode(v):
 
 def emit_value(v):
     if v is None:
-        return "0, 0.0, \"\""
+        return "{0, 0.0, \"\"}"
     if v[0] == "n":
-        return "1, %s, \"\"" % cnum(v[1])
-    return "2, 0.0, %s" % cstr(v[1])
+        return "{1, %s, \"\"}" % cnum(v[1])
+    return "{2, 0.0, %s}" % cstr(v[1])
 
 
 def build():
