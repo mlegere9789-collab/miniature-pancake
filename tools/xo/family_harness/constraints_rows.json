@@ -118,7 +118,7 @@
    }
   ],
   "const": "Copy Transforms",
-  "corpus": "35 table cases (5 at full influence, 14 at partial influence, 3 disabled or at zero influence, 13 refusals) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
+  "corpus": "36 table cases (5 at full influence, 15 at partial influence, 3 disabled or at zero influence, 13 refusals) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
   "id": "D8-BLENDER-CONSTRNT-0009",
   "notes": "P2 constraints 2026-12-24: table-driven family test (tests/extra/fam_constraints_tests.cpp, data from tools/xo/family_harness/gen_constraints.py) of the kernel function CopyTransforms in the world-pose constraint model; statement narrowed to that model; equality with the reference application's resulting transform is not claimed and lives in D8-BLENDER-SPLITB-4104.",
   "op": "CopyTransforms",
@@ -316,7 +316,7 @@
    }
   ],
   "const": "Damped Track",
-  "corpus": "34 table cases (18 at full influence, 2 at partial influence, 2 disabled or at zero influence, 12 refusals) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
+  "corpus": "35 table cases (19 at full influence, 2 at partial influence, 2 disabled or at zero influence, 12 refusals) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
   "id": "D8-BLENDER-CONSTRNT-0010",
   "notes": "P2 constraints 2026-12-24: table-driven family test (tests/extra/fam_constraints_tests.cpp, data from tools/xo/family_harness/gen_constraints.py) of the kernel function DampedTrack in the world-pose constraint model; statement narrowed to that model; equality with the reference application's resulting transform is not claimed and lives in D8-BLENDER-SPLITB-4110.",
   "op": "DampedTrack",
@@ -485,7 +485,7 @@
    }
   ],
   "const": "Child Of",
-  "corpus": "37 table cases (9 at full influence, 2 at partial influence, 2 disabled or at zero influence, 16 refusals, 8 set-inverse) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
+  "corpus": "43 table cases (11 at full influence, 2 at partial influence, 2 disabled or at zero influence, 19 refusals, 9 set-inverse) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
   "id": "D8-BLENDER-CONSTRNT-0004",
   "notes": "P2 constraints 2026-12-24: table-driven family test (tests/extra/fam_constraints_tests.cpp, data from tools/xo/family_harness/gen_constraints.py) of the kernel function ChildOf in the world-pose constraint model; statement narrowed to that model; equality with the reference application's resulting transform is not claimed and lives in D8-BLENDER-SPLITB-4115.",
   "op": "ChildOf",
@@ -551,7 +551,7 @@
    }
   ],
   "const": "Clamp To",
-  "corpus": "38 table cases (23 at full influence, 2 at partial influence, 2 disabled or at zero influence, 11 refusals) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
+  "corpus": "39 table cases (24 at full influence, 2 at partial influence, 2 disabled or at zero influence, 11 refusals) on generic and boundary poses, expected values from tools/xo/family_harness/gen_constraints.py",
   "id": "D8-BLENDER-CONSTRNT-0005",
   "notes": "P2 constraints 2026-12-24: table-driven family test (tests/extra/fam_constraints_tests.cpp, data from tools/xo/family_harness/gen_constraints.py) of the kernel function ClampTo in the world-pose constraint model; statement narrowed to that model; equality with the reference application's resulting transform is not claimed and lives in D8-BLENDER-SPLITB-4117.",
   "op": "ClampTo",

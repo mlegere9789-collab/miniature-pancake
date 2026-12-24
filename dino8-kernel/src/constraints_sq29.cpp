@@ -180,12 +180,14 @@ Mat4 MatrixOf(const Solved& s) {
   return m;
 }
 
-Mat4 MulM(const Mat4& a, const Mat4& b) {
+// a * b * c, the top three rows (the bottom row stays 0 0 0 1: every matrix here is affine).
+Mat4 Chain(const Mat4& a, const Mat4& b, const Mat4& c) {
   Mat4 r;
-  for (int i = 0; i < 4; ++i)
+  for (int i = 0; i < 3; ++i)
     for (int j = 0; j < 4; ++j) {
       double s = 0.0;
-      for (int k = 0; k < 4; ++k) s += a.m.at(4 * i + k) * b.m.at(4 * k + j);
+      for (int k = 0; k < 4; ++k)
+        for (int l = 0; l < 4; ++l) s += a.m.at(4 * i + k) * b.m.at(4 * k + l) * c.m.at(4 * l + j);
       r.m.at(4 * i + j) = s;
     }
   return r;
@@ -278,7 +280,7 @@ Solved LimitDistance(const Pose& owner, const Pose& target, const LimitDistanceO
   const double dist = Len(d);
   if (dist >= kTiny) {
     const bool move = o.mode == 0 ? dist > o.distance : (o.mode == 1 ? dist < o.distance : dist != o.distance);
-    if (move) p.loc = Add(target.loc, Mul(d, o.distance / dist));
+    if (move) p.loc = Add(owner.loc, Mul(d, o.distance / dist - 1.0));  // target + d * D / dist, written so that dist == D moves nothing
   }
   return Blend(Raw(owner), Raw(p), g);
 }
@@ -409,7 +411,7 @@ Solved ChildOf(const Pose& owner, const Mat4& target_world, const Mat4& stored_i
   CheckPose(owner);
   CheckGate(g);
   if (!Finite(target_world) || !Finite(stored_inverse)) throw std::invalid_argument("child of: matrix has a non-finite number");
-  const Mat4 w = MulM(MulM(target_world, stored_inverse), MatrixOf(Raw(owner)));
+  const Mat4 w = Chain(target_world, stored_inverse, MatrixOf(Raw(owner)));
   std::array<Vec3, 3> c;
   for (int j = 0; j < 3; ++j) c.at(j) = {w.m.at(j), w.m.at(4 + j), w.m.at(8 + j)};
   const std::array<double, 3> len{{Len(c.at(0)), Len(c.at(1)), Len(c.at(2))}};
