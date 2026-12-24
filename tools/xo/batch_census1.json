@@ -1,0 +1,862 @@
+{
+ "batch_id": "p2-census1",
+ "branch": "w0-p2-census1",
+ "scope_note": "These credits cover 30 census rows of the mesh-subd-sculpt and direct-modeling factories whose feature the kernel already has as a small function (falloff curves, proportional move, clear transform, pivots, grid snap, move constraints and typed moves, push/pull, edge-loop slide, curve tilt, face-set extract, linked faces, rip, mirror selection), each rewritten into a measurable clause set and pinned by closed-form tables from an independent Python oracle; none claims equality with Blender output data.",
+ "claim_map": {
+  "file": "three files, see the groups",
+  "note": "Claimed code: the kernel functions named in each group, each gated with every mutant the tool generates for the listed lines (--max-per-line 30, above the largest per-line count, --max 3000, above the candidate count, so nothing is sampled out), at the branch tip. Lines left out are named under 'excluded'; the rows' statements do not claim them.",
+  "tests_run": "all tests of the group against its ranges",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census1_gate/falloff.json",
+    "file": "dino8-kernel/src/mesh_sq21.cpp",
+    "lines": "263-332",
+    "what": "FalloffWeight and ProportionalMove (distance by straight line or by Dijkstra over mesh edges, weights, float storage)",
+    "rows": [
+     "D8-BLENDER-CENSUS-1827",
+     "D8-BLENDER-CENSUS-1828",
+     "D8-BLENDER-CENSUS-1829",
+     "D8-BLENDER-CENSUS-1831",
+     "D8-BLENDER-CENSUS-1832",
+     "D8-BLENDER-CENSUS-1833",
+     "D8-BLENDER-CENSUS-1823",
+     "D8-BLENDER-CENSUS-1824"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census1_gate/transform.json",
+    "file": "dino8-kernel/include/dino8/kernel/object_transform.h",
+    "lines": "28-39,48-55,59,70-77,81-99,188-220,225-248,256-287,309-320",
+    "what": "ComposeTrs, DecomposeTrs (checks and the no-mirror path), ClearLocation, ClearRotation, ClearScale, SnapToGrid, MedianCenter, BoundsCenter, MoveSelectionTo, SlideAlongEdge, PushPull, TiltNormal, ConstrainMove, NumericMove, SlideEdgeLoop",
+    "excluded": "lines 56, 58 and 60-69 of DecomposeTrs: the determinant and the choice of sign pattern for a mirrored (negative-determinant) matrix, which the statements do not claim; lines 100-187 and 289-307 (parenting, delta transforms, ChooseSlideNeighbour) belong to no row",
+    "rows": [
+     "D8-BLENDER-CENSUS-1850",
+     "D8-BLENDER-CENSUS-1809",
+     "D8-BLENDER-CENSUS-1812",
+     "D8-BLENDER-CENSUS-1858",
+     "D8-BLENDER-CENSUS-1855",
+     "D8-BLENDER-CENSUS-1846",
+     "D8-BLENDER-CENSUS-1847",
+     "D8-BLENDER-CENSUS-1845",
+     "D8-BLENDER-CENSUS-1815",
+     "D8-BLENDER-CENSUS-1816",
+     "D8-BLENDER-CENSUS-1821",
+     "D8-BLENDER-CENSUS-0545",
+     "D8-BLENDER-CENSUS-0543",
+     "D8-BLENDER-CENSUS-0552"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census1_gate/meshedit.json",
+    "file": "dino8-kernel/src/mesh_edit.cpp",
+    "lines": "26-41,80-103,108-111,113-141,164-222,1178-1199,1668-1704,1706-1713",
+    "what": "ToSoup, FromSoup (triangles and quads), Key, EdgeFaces, Dsu, CheckFaceIndex, SplitMeshEdges, SplitOffFaces, MirroredVertices, LinkedFaces, ExtractFaces, FacesInSet",
+    "excluded": "lines 38-79 and 104-107 (polygon triangulation for faces of 5 or more corners; the mesh type holds triangles and quads) and line 1705 (the thickened-solid branch of ExtractFaces, not claimed)",
+    "rows": [
+     "D8-BLENDER-CENSUS-0003",
+     "D8-BLENDER-CENSUS-1877",
+     "D8-BLENDER-CENSUS-1876",
+     "D8-BLENDER-CENSUS-0548",
+     "D8-BLENDER-CENSUS-0549",
+     "D8-BLENDER-CENSUS-1839",
+     "D8-BLENDER-CENSUS-1840",
+     "D8-BLENDER-CENSUS-1841"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-BLENDER-CENSUS-1827",
+   "tests": [
+    "extra::FamCensusModelingFalloffSmooth"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the weight at distances from 0 to exactly the radius equals the closed form (1 - (3 s^2 - 2 s^3) with s = d / r) for radii 1 and 2.5"
+    },
+    {
+     "id": "c2",
+     "text": "the weight is 0 for distances beyond the radius"
+    },
+    {
+     "id": "c3",
+     "text": "a negative distance and a radius of zero or below are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4701"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1828",
+   "tests": [
+    "extra::FamCensusModelingFalloffSphere"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the weight at distances from 0 to exactly the radius equals the closed form (sqrt(1 - s^2) with s = d / r) for radii 1 and 2.5"
+    },
+    {
+     "id": "c2",
+     "text": "the weight is 0 for distances beyond the radius"
+    },
+    {
+     "id": "c3",
+     "text": "a negative distance and a radius of zero or below are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4702"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1829",
+   "tests": [
+    "extra::FamCensusModelingFalloffRoot"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the weight at distances from 0 to exactly the radius equals the closed form (sqrt(1 - s) with s = d / r) for radii 1 and 2.5"
+    },
+    {
+     "id": "c2",
+     "text": "the weight is 0 for distances beyond the radius"
+    },
+    {
+     "id": "c3",
+     "text": "a negative distance and a radius of zero or below are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4703"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1831",
+   "tests": [
+    "extra::FamCensusModelingFalloffSharp"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the weight at distances from 0 to exactly the radius equals the closed form ((1 - s)^2 with s = d / r) for radii 1 and 2.5"
+    },
+    {
+     "id": "c2",
+     "text": "the weight is 0 for distances beyond the radius"
+    },
+    {
+     "id": "c3",
+     "text": "a negative distance and a radius of zero or below are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4704"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1832",
+   "tests": [
+    "extra::FamCensusModelingFalloffLinear"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the weight at distances from 0 to exactly the radius equals the closed form (1 - s with s = d / r) for radii 1 and 2.5"
+    },
+    {
+     "id": "c2",
+     "text": "the weight is 0 for distances beyond the radius"
+    },
+    {
+     "id": "c3",
+     "text": "a negative distance and a radius of zero or below are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4705"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1833",
+   "tests": [
+    "extra::FamCensusModelingFalloffConstant"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the weight at distances from 0 to exactly the radius equals the closed form (1 up to and including the radius) for radii 1 and 2.5"
+    },
+    {
+     "id": "c2",
+     "text": "the weight is 0 for distances beyond the radius"
+    },
+    {
+     "id": "c3",
+     "text": "a negative distance and a radius of zero or below are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4706"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1823",
+   "tests": [
+    "extra::FamCensusModelingProportionalStraight"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every vertex position equals the selected offset times the weight of the nearest selected vertex (straight distance), for linear, smooth, sharp, constant, root and sphere curves"
+    },
+    {
+     "id": "c2",
+     "text": "the vertex count and the corner lists of every face are unchanged and cached vertex and face normals of the input are not kept"
+    },
+    {
+     "id": "c3",
+     "text": "a radius that is zero, negative, infinite or not a number, an offset with a non-finite component and a selected vertex out of range are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4707"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1824",
+   "tests": [
+    "extra::FamCensusModelingProportionalConnected"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every vertex position equals the selected offset times the weight of the nearest selected vertex (path length along edges), for linear, smooth, sharp, constant, root and sphere curves"
+    },
+    {
+     "id": "c2",
+     "text": "the vertex count and the corner lists of every face are unchanged and cached vertex and face normals of the input are not kept"
+    },
+    {
+     "id": "c3",
+     "text": "a radius that is zero, negative, infinite or not a number, an offset with a non-finite component and a selected vertex out of range are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4708"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1850",
+   "tests": [
+    "extra::FamCensusModelingClearTransform"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "clearing the location gives the product of the rotation and the scale with no translation"
+    },
+    {
+     "id": "c2",
+     "text": "clearing the rotation gives the translation times the scale only"
+    },
+    {
+     "id": "c3",
+     "text": "clearing the scale gives the translation times the rotation only"
+    },
+    {
+     "id": "c4",
+     "text": "a sheared matrix, a matrix with a non-affine last row and a matrix with a zero scale are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4709"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1809",
+   "tests": [
+    "extra::FamCensusModelingPivotBounds"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the centre equals the midpoint of the per-axis minimum and maximum, also where it differs from the mean"
+    },
+    {
+     "id": "c2",
+     "text": "an empty point set is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4710"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1812",
+   "tests": [
+    "extra::FamCensusModelingPivotMedian"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the centre equals the exact mean of the coordinates, also where it differs from the bounds centre"
+    },
+    {
+     "id": "c2",
+     "text": "an empty point set is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4711"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1858",
+   "tests": [
+    "extra::FamCensusModelingCursorToGrid"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "every coordinate equals the nearest multiple of the spacing, with half-way values going up, for positive and negative values"
+    },
+    {
+     "id": "c2",
+     "text": "a zero or negative spacing is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4712"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1855",
+   "tests": [
+    "extra::FamCensusModelingSelectionToCursor"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "with offsets kept, every point is translated by the target minus the pivot"
+    },
+    {
+     "id": "c2",
+     "text": "without keeping offsets, every point equals the target"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4713"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1846",
+   "tests": [
+    "extra::FamCensusModelingAxisConstraint"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the constrained move equals the delta's projection on the chosen axis column of the frame, and equals the delta with no constraint"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4714"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1847",
+   "tests": [
+    "extra::FamCensusModelingPlaneConstraint"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the constrained move equals the sum of the delta's projections on the two plane axis columns of the frame"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4715"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1845",
+   "tests": [
+    "extra::FamCensusModelingTypedMove"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the move equals the typed value times the chosen axis column of the frame"
+    },
+    {
+     "id": "c2",
+     "text": "a request without a single axis is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4716"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1815",
+   "tests": [
+    "extra::FamCensusModelingWorldAxes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the constrained move equals the delta with the unconstrained coordinates zeroed, for all seven constraint choices"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4717"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1816",
+   "tests": [
+    "extra::FamCensusModelingObjectAxes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "for each rotation matrix the constrained move equals the sum of the delta's projections on the kept columns of that matrix"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4718"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1821",
+   "tests": [
+    "extra::FamCensusModelingParentAxes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "for each parent rotation matrix the constrained move equals the sum of the delta's projections on the kept columns of that matrix"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4719"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0545",
+   "tests": [
+    "extra::FamCensusModelingPushPull"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the new position equals the point plus the unit direction to the centre times the distance, and a point on the centre is unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4720"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0543",
+   "tests": [
+    "extra::FamCensusModelingSlideEdges"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the slid positions equal the vertices moved the factor fraction toward the chosen rail ends, with and without clamping"
+    },
+    {
+     "id": "c2",
+     "text": "rail lists of the wrong size and a non-finite factor are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4721"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0552",
+   "tests": [
+    "extra::FamCensusModelingCurveTilt"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result equals n cos(a) + (t x n) sin(a) for the unit tangent t and the unit normal n made perpendicular to it"
+    },
+    {
+     "id": "c2",
+     "text": "a normal parallel to the tangent and a zero normal are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4722"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0003",
+   "tests": [
+    "extra::FamCensusModelingFaceSetExtract"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the listed faces of each set id equal the faces carrying that id in ascending order, an unused id gives an empty list"
+    },
+    {
+     "id": "c2",
+     "text": "the extracted mesh has the face, vertex and edge counts, total area, vertex positions in the original vertex order and face corner lists of the chosen faces, each face once however often it is listed and with no unused vertex"
+    },
+    {
+     "id": "c3",
+     "text": "an empty list, a face index out of range and a negative, infinite or not-a-number thickness are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4723"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1877",
+   "tests": [
+    "extra::FamCensusModelingRestrictToFaceSet"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the returned faces equal the indices carrying the chosen id in ascending order, and an unused id or an empty id list gives no faces"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4724"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1876",
+   "tests": [
+    "extra::FamCensusModelingRestrictToConnected"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the faces equal the breadth-first reachable set over shared edges, sorted ascending"
+    },
+    {
+     "id": "c2",
+     "text": "a seed past the end and a negative seed are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4725"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0548",
+   "tests": [
+    "extra::FamCensusModelingRipRegion"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the vertex, edge and face counts, the total area, the vertex positions in result order and the face corner lists equal the union-find split of the input, also with an unused vertex in front"
+    },
+    {
+     "id": "c2",
+     "text": "a face index out of range is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4726"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0549",
+   "tests": [
+    "extra::FamCensusModelingRipEdge"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the vertex, edge and face counts, the total area, the vertex positions in result order and the face corner lists equal the union-find split of the input, also with an unused vertex in front"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4727"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1839",
+   "tests": [
+    "extra::FamCensusModelingMirrorX"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the counterparts equal the nearest vertex to the mirror image within the threshold, replacing or extending the selection, for exact and near partners and at the threshold"
+    },
+    {
+     "id": "c2",
+     "text": "a vertex out of range and an axis outside 0 to 2 are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4728"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1840",
+   "tests": [
+    "extra::FamCensusModelingMirrorY"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the counterparts equal the nearest vertex to the mirror image within the threshold, replacing or extending the selection, for exact and near partners and at the threshold"
+    },
+    {
+     "id": "c2",
+     "text": "a vertex out of range and an axis outside 0 to 2 are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4729"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1841",
+   "tests": [
+    "extra::FamCensusModelingMirrorZ"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the counterparts equal the nearest vertex to the mirror image within the threshold, replacing or extending the selection, for exact and near partners and at the threshold"
+    },
+    {
+     "id": "c2",
+     "text": "a vertex out of range and an axis outside 0 to 2 are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census1_gate/falloff.json",
+    "parity/qc/w0_p2_census1_gate/transform.json",
+    "parity/qc/w0_p2_census1_gate/meshedit.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-4730"
+   ]
+  }
+ ]
+}
