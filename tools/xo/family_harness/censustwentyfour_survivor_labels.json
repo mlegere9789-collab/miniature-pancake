@@ -1,0 +1,92 @@
+[
+ {
+  "gate": "numbers",
+  "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
+  "line": 82,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "equivalent",
+  "reason": "with lo equal to hi the swap exchanges two equal numbers"
+ },
+ {
+  "gate": "numbers",
+  "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
+  "line": 83,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "with x equal to lo the result lo and the result x are the same number"
+ },
+ {
+  "gate": "numbers",
+  "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
+  "line": 83,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "equivalent",
+  "reason": "with x equal to hi the result hi and the result x are the same number"
+ },
+ {
+  "gate": "numbers",
+  "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
+  "line": 92,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "with x equal to l the assignment stores the same number"
+ },
+ {
+  "gate": "numbers",
+  "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
+  "line": 93,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "equivalent",
+  "reason": "with x equal to h the assignment stores the same number"
+ },
+ {
+  "gate": "shapes",
+  "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
+  "line": 122,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "equivalent",
+  "reason": "a side of exactly 0 fails the triangle inequalities that follow (if a = 0 then the larger of the other two sides is not shorter than their sum), so the strict and the non-strict test refuse the same inputs"
+ },
+ {
+  "gate": "shapes",
+  "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
+  "line": 122,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "equivalent",
+  "reason": "a side of exactly 0 fails the triangle inequalities that follow (if a = 0 then the larger of the other two sides is not shorter than their sum), so the strict and the non-strict test refuse the same inputs"
+ },
+ {
+  "gate": "shapes",
+  "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
+  "line": 122,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "equivalent",
+  "reason": "a side of exactly 0 fails the triangle inequalities that follow (if a = 0 then the larger of the other two sides is not shorter than their sum), so the strict and the non-strict test refuse the same inputs"
+ },
+ {
+  "gate": "shapes",
+  "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
+  "line": 202,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "outside the claim",
+  "reason": "differs only for a sine of exactly 1e-12, which the pinned cases (1e-13 and 1e-7) do not reach; the statement does not claim the position of the limit"
+ },
+ {
+  "gate": "shapes",
+  "file": "dino8-kernel/src/gh_censustwentyfour.cpp",
+  "line": 202,
+  "operator": "literal-tolerance",
+  "mutation": "1e-12 -> 1e-9",
+  "label": "outside the claim",
+  "reason": "moves the parallel limit between the pinned sines 1e-13 and 1e-7 up to 1e-9, still between them; the statement says the position between the pinned values is not claimed (open remainder row)"
+ }
+]
