@@ -13,9 +13,10 @@ import argparse, glob, json, sys
 
 EXACT = {"count", "faces", "edges", "treads", "risers", "panels", "frames", "ok", "ifc_wall", "ifc_slab", "ifc_roof", "ifc_space",
          "ifc_column", "ifc_beam"}
-REL = {"inside_skin_volume", "outside_skin_volume", "net_inside_area", "area", "volume", "area_gross", "perimeter", "qto_area",
-       "qto_volume", "surface_area", "profile_area"}
-ABS = {"length", "height", "end_thickness", "ridge_height", "inches"}
+REL = {"inside_skin_volume", "outside_skin_volume", "net_inside_area", "area", "volume", "area_gross", "qto_area",
+       "qto_volume", "surface_area", "profile_area", "area_top", "area_bottom", "edge_area", "holes_area", "volume_gross",
+       "volume_net", "side_area_left", "side_area_right", "end_area"}
+ABS = {"length", "height", "end_thickness", "ridge_height", "inches", "thickness", "perimeter", "top_elev", "bottom_elev", "width"}
 ALLOWED = EXACT | REL | ABS | {"value", "rounded", "parsed", "layer_volumes"}
 REL_TOL, ABS_TOL = 1e-6, 1e-6
 

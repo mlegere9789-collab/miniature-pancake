@@ -1,4 +1,4 @@
-# Archicad: Phase B plan (design only; nothing has been run)
+﻿# Archicad: Phase B plan (design only; nothing has been run)
 
 Conventions: see ../OBSERVER_DECISIONS.md. Register rows: 924.
 
@@ -40,5 +40,6 @@ Archicad installed (version), the Python package (free), and the development kit
 
 ## Observed 2026-12-30 (update)
 * Build 29.3000 INT. The JSON interface of this build has no element-creation commands, so element creation is done by driving the application window and
-  reading built-in quantities over JSON. Only a wall length sweep (9 records) was observed. Everything else in cases.jsonl (470 cases) is an Unknown until the
+  reading built-in quantities over JSON. Only walls (lengths, two heights), rectangular slabs and beams (21 records) were observed. Everything else in cases.jsonl (482 cases) is an Unknown until the
   C++ add-on route or a longer supervised GUI session is used. See ../REPORT-2026-12-30-sketchup-archicad.md.
+

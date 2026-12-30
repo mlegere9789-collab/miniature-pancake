@@ -38,6 +38,17 @@ def gen():
     for L in (0.1, 0.5, 1.0, 2.5, 3.0, 4.0, 7.3, 12.5, 20.0):
         add("WLEN", "wall_default", {"length": L}, F,
             ["length", "inside_skin_volume", "outside_skin_volume", "net_inside_area", "height", "end_thickness", "count"])
+    # 4 m walls whose height was changed through the tool's top offset; the heights listed are the ones Archicad measured on the drawn walls.
+    for hgt in (2.4, 5.5):
+        add("WHGT", "wall_height_default", {"length": 4.0, "height": hgt}, F,
+            ["length", "inside_skin_volume", "outside_skin_volume", "net_inside_area", "height", "end_thickness", "count"])
+    # Rectangular slabs drawn with the tool defaults (composite slab, 0.3 m thick), and beams with the default cross-section.
+    for w, h in ((4.0, 3.0), (2.0, 3.0), (5.0, 2.0), (1.0, 1.0), (0.5, 0.5)):
+        add("SLABR", "slab_rect_default", {"w": w, "h": h}, "slabs",
+            ["area_top", "area_bottom", "edge_area", "holes_area", "thickness", "volume_gross", "volume_net", "perimeter", "top_elev", "bottom_elev", "count"])
+    for L in (0.5, 1.0, 2.0, 6.0, 12.0):
+        add("BEAMD", "beam_default", {"length": L}, "beams_columns",
+            ["length", "side_area_left", "side_area_right", "end_area", "volume_gross", "volume_net", "height", "width", "count"])
     M = ["area_gross", "volume", "length", "count"]
     for L, T, H in itertools.product((1.0, 4.0, 12.5), (0.1, 0.3, 0.5), (2.4, 3.0, 6.0)):
         add("WALL", "wall", {"length": L, "thickness": T, "height": H}, F, M)
