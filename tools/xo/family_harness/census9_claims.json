@@ -1,12 +1,12 @@
 {
  "file": "four files, see the groups",
- "note": "Claimed code: the functions named in each group, each gated with every mutant the tool generates for the listed lines (--max-per-line 100, above the largest per-line count, --max 3000, above the candidate count; every group ends with 'candidate pool exhausted'), at the branch tip or a commit after which the group's code and tests are unchanged (the geometry group was re-run last, at commit c72628a0; the other three at 727fe21c, with later commits touching only that group's file geom_ops.cpp and Register files). The new header rhino_construct9.h (lines 26-191) is gated whole. Lines left out are named under 'excluded'; the rows' statements do not claim them. The tangent-line row D8-RHINO-CENSUS-0425 was dropped from this batch: LinesTangentFromPoint (geom_ops.cpp 967-1002) is a sampling search whose constants (720 samples, 80 bisection steps, duplicate and touch thresholds) could not be pinned by any table (47 of 150 mutants survived).",
+ "note": "Claimed code: the functions named in each group, each gated with every mutant the tool generates for the listed lines (--max-per-line 100, above the largest per-line count, --max 3000, above the candidate count; every group ends with 'candidate pool exhausted'), at the branch tip or a commit after which the group's code and tests are unchanged (all four groups were re-run at commit 0bf90670 with seed 71; later commits touch only Register, manifest and gate-record files). The new header rhino_construct9.h (lines 26-193, including the return true of FitCircle at 192 and the end of the function at 193) is gated whole. Lines left out are named under 'excluded'; the rows' statements do not claim them. The tangent-line row D8-RHINO-CENSUS-0425 was dropped from this batch: LinesTangentFromPoint (geom_ops.cpp 967-1002) is a sampling search whose constants (720 samples, 80 bisection steps, duplicate and touch thresholds) could not be pinned by any table (47 of 150 mutants survived). Counts: valid = candidates minus compile_failed; cons 417 valid (411 killed, 6 survived), geom 70 valid (65 killed, 5 survived; 77 candidates, 7 compile_failed), arc 85 (84, 1), chamfer 30 (29, 1; 32 candidates, 2 compile_failed).",
  "tests_run": "extra::FamCensusNineStar, FamCensusNineEllipseAxis, FamCensusNineEllipseFoci, FamCensusNineCircleUpright, FamCensusNineRectangleUpright, FamCensusNineCircleFit, FamCensusNineArcRadius, FamCensusNineLinePerpendicular, FamCensusNineChamferCorner, FamCensusNineContourSpacing",
  "groups": [
   {
    "gate": "parity/qc/w0_p2_census9_gate/cons.json",
    "file": "dino8-kernel/include/dino8/kernel/rhino_construct9.h",
-   "lines": "26-191",
+   "lines": "26-193",
    "what": "StarCorners, EllipseFromAxisAndSide, EllipseFromFoci, UprightFrameOf, UprightCircle, UprightRectangle and FitCircle (the whole code of the header)",
    "excluded": "declarations of the result structs (lines 1-25) and the namespace end",
    "rows": [
