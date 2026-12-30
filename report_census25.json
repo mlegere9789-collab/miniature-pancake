@@ -1,0 +1,10 @@
+{
+  "branch": "none (w0-p2-census25 not created or pushed)",
+  "tip": null,
+  "rows_delivered": [],
+  "reviewer_rows_pass": [],
+  "reviewer_rows_reject": [],
+  "gate": {"valid": null, "killed": null, "rate": null, "seed": null},
+  "viability": {"rows_measured": 13, "rows_viable": 3},
+  "notes": "STEP 1 viability result: the pool has only 13 rows, not 30. At most 3 could have a closed-form clause set with an independent oracle and existing code. That is below the threshold of 6, so nothing was delivered. No branch exists on origin for w0-p2-census25; no commits, pushes or worktree changes were made. Rows with no kernel implementation: D8-BLENDER-CENSUS-1786, 1830 (inverse-square falloff is not an existing enum value), 1964, 1994, 2017, 1919, D8-BLENDER-SPLIT-0108, 0169, 0175, 8209. Rows 1882 and 1883 describe sculpt-stroke symmetry; the kernel only has SubD Symmetrize and SymmetrizeRadial, a different feature already tested by rowwork_subd_oracles and sq10_mesh_b. Rows 2018 and 2021 map to SymmetrizeBone and ConvertRotation, already tested by fam_rigmath under ARMATURE-0049 and ANIM-0056, so claiming them would duplicate; the mode choice for 2021 is a UI choice and not measurable. The lane1 build (ninja -j4 dino8_kernel_tests, pid 820931) was still running when the author stopped and was not touched. Catalogue, gate and presubmit items not applicable because nothing was built. No remainder rows were created."
+}
