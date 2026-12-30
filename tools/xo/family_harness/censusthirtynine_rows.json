@@ -484,8 +484,8 @@
     "text": "the eleven type names are accepted and the type that was read has the name that was typed; near misses (lower case, joined words, trailing space, empty, other names) are refused with a message that names the text"
    }
   ],
-  "cases": 49,
-  "corpus": "tables of 49 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 4 clauses",
+  "cases": 51,
+  "corpus": "tables of 51 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 4 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"

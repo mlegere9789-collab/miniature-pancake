@@ -12,7 +12,7 @@ R = {
     ("census39_textures.h", 236): lambda s: (EQ, "SampleBitmap: `return {0.0, 0.0, 0.0}` and `return {}` are the same value, an Rgb3 with all members default-initialised to 0.0"),
     ("census39_mappers.h", 76): lambda s: (OUT, "SolveParameter: 60 halvings of [0, 1] leave an interval of 2^-60 (below one unit in the last place of a double near 1); 59 or 61 halvings or one more or fewer iteration move the parameter by less than 1e-17, far below the 1e-10 tolerance of the table; a count of 30 would be caught (error 1e-9), which is why the count is 60"),
     ("census39_mappers.h", 78): lambda s: (EQ, "SolveParameter: x_of_t(mid) < x versus <=: they differ only when the curve value at the midpoint equals x exactly, in which case either bound moves to mid and the interval still contains the root, so the result is the same to within the interval width"),
-    ("census39_mappers.h", 110): lambda s: (EQ, "EvalMapper, Sine Summation: the number of numbers is a positive multiple of 3 (checked above), and i is a multiple of 3, so i + 2 == p.size() never occurs; < and <= give the same loop"),
+    ("census39_mappers.h", 110): lambda s: (EQ, "EvalMapper, Sine Summation: the number of numbers is a positive multiple of 3 (checked above), and i is a multiple of 3, so i + 2 == p.size() never occurs; < and <= give the same loop, and i + 1 < size is true for exactly the same multiples of 3 as i + 2 < size"),
     ("census39_mappers.h", 113): lambda s: (EQ, "EvalMapper, Sinc: sin(u) / u is an even function of u, so the sign of u does not change the value (and u == 0 is tested for equality with 0, unchanged by a sign)"),
 }
 out = []
