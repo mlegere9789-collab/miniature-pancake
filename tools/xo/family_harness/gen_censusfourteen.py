@@ -391,7 +391,7 @@ def build():
         names = "; ".join(f"{g}: {cl[g]}" for g in r["groups"])
         rows.append({"id": r["id"], "test": "extra::" + r["test"], "op": r["op"], "split_id": r["split"], "program": "grasshopper", "statement": r["statement"],
                      "corpus": r["corpus"], "tolerance": {"class": "EXACT" if r["tol"].startswith("exact") else "ABSOLUTE", "threshold": r["tol"]},
-                     "rest": r["rest"], "clauses": cl,
+                     "rest": r["rest"], "clauses": [{"id": g, "text": cl[g]} for g in r["groups"]],
                      "notes": f"P2 census14 2026-12-30: narrowed to the clauses {names}; independent Python oracle in tools/xo/family_harness/gen_censusfourteen.py; remainder row {r['split']}."})
     return {"dino8-kernel/tests/extra/data/fam_censusfourteen_data.h": "\n".join(data) + "\n",
             "dino8-kernel/tests/extra/fam_censusfourteen_tests.cpp": "\n".join(tests),

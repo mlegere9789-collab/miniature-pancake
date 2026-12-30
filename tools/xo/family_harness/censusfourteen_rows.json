@@ -1,10 +1,19 @@
 [
  {
-  "clauses": {
-   "c1": "the two rows are exchanged whole",
-   "c2": "the same row twice changes nothing",
-   "c3": "an index out of range is refused and the matrix is unchanged"
-  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the two rows are exchanged whole"
+   },
+   {
+    "id": "c2",
+    "text": "the same row twice changes nothing"
+   },
+   {
+    "id": "c3",
+    "text": "an index out of range is refused and the matrix is unchanged"
+   }
+  ],
   "corpus": "seven swap cases (ends, order of indices, adjacent, one column, ragged rows, same row twice) and six refusals (negative, at the row count, empty matrix, far out of range)",
   "id": "D8-GH-CENSUS-0001",
   "notes": "P2 census14 2026-12-30: narrowed to the clauses c1: the two rows are exchanged whole; c2: the same row twice changes nothing; c3: an index out of range is refused and the matrix is unchanged; independent Python oracle in tools/xo/family_harness/gen_censusfourteen.py; remainder row D8-GH-SPLITB-7401.",
@@ -20,13 +29,28 @@
   }
  },
  {
-  "clauses": {
-   "c1": "whole parts in range",
-   "c2": "fractional parts",
-   "c3": "carries into minutes, hours and days",
-   "c4": "a negative part cancelled by positive ones",
-   "c5": "refusals"
-  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "whole parts in range"
+   },
+   {
+    "id": "c2",
+    "text": "fractional parts"
+   },
+   {
+    "id": "c3",
+    "text": "carries into minutes, hours and days"
+   },
+   {
+    "id": "c4",
+    "text": "a negative part cancelled by positive ones"
+   },
+   {
+    "id": "c5",
+    "text": "refusals"
+   }
+  ],
   "corpus": "fourteen splits (whole, fractional, carrying and cancelled parts) and four refusals; expected values by exact rational arithmetic",
   "id": "D8-GH-CENSUS-0004",
   "notes": "P2 census14 2026-12-30: narrowed to the clauses c1: whole parts in range; c2: fractional parts; c3: carries into minutes, hours and days; c4: a negative part cancelled by positive ones; c5: refusals; independent Python oracle in tools/xo/family_harness/gen_censusfourteen.py; remainder row D8-GH-SPLITB-7402.",
@@ -42,12 +66,24 @@
   }
  },
  {
-  "clauses": {
-   "c1": "mean over the window in the interior",
-   "c2": "ends use only existing places",
-   "c3": "radius 0, huge radius, empty and constant lists",
-   "c4": "negative radius refused"
-  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "mean over the window in the interior"
+   },
+   {
+    "id": "c2",
+    "text": "ends use only existing places"
+   },
+   {
+    "id": "c3",
+    "text": "radius 0, huge radius, empty and constant lists"
+   },
+   {
+    "id": "c4",
+    "text": "negative radius refused"
+   }
+  ],
   "corpus": "ten blur cases (interior, ends, radius 0, huge radius, empty, constant) and two refusals; means by explicit window slices",
   "id": "D8-GH-CENSUS-0005",
   "notes": "P2 census14 2026-12-30: narrowed to the clauses c1: mean over the window in the interior; c2: ends use only existing places; c3: radius 0, huge radius, empty and constant lists; c4: negative radius refused; independent Python oracle in tools/xo/family_harness/gen_censusfourteen.py; remainder row D8-GH-SPLITB-7403.",
@@ -63,13 +99,28 @@
   }
  },
  {
-  "clauses": {
-   "c1": "runs shrink to one item",
-   "c2": "equal non-neighbours stay",
-   "c3": "closed ring wrap",
-   "c4": "empty, single and all-equal lists",
-   "c5": "text equality by content, case counts"
-  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "runs shrink to one item"
+   },
+   {
+    "id": "c2",
+    "text": "equal non-neighbours stay"
+   },
+   {
+    "id": "c3",
+    "text": "closed ring wrap"
+   },
+   {
+    "id": "c4",
+    "text": "empty, single and all-equal lists"
+   },
+   {
+    "id": "c5",
+    "text": "text equality by content, case counts"
+   }
+  ],
   "corpus": "eighteen lists of text items, open and closed, with an itertools grouping oracle",
   "id": "D8-GH-CENSUS-0007",
   "notes": "P2 census14 2026-12-30: narrowed to the clauses c1: runs shrink to one item; c2: equal non-neighbours stay; c3: closed ring wrap; c4: empty, single and all-equal lists; c5: text equality by content, case counts; independent Python oracle in tools/xo/family_harness/gen_censusfourteen.py; remainder row D8-GH-SPLITB-7404.",
@@ -85,12 +136,24 @@
   }
  },
  {
-  "clauses": {
-   "c1": "items placed at their places",
-   "c2": "a place named twice ends with the later item",
-   "c3": "refusals leave the list untouched",
-   "c4": "no places"
-  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "items placed at their places"
+   },
+   {
+    "id": "c2",
+    "text": "a place named twice ends with the later item"
+   },
+   {
+    "id": "c3",
+    "text": "refusals leave the list untouched"
+   },
+   {
+    "id": "c4",
+    "text": "no places"
+   }
+  ],
   "corpus": "eight replacements and six refusals over text items",
   "id": "D8-GH-CENSUS-0008",
   "notes": "P2 census14 2026-12-30: narrowed to the clauses c1: items placed at their places; c2: a place named twice ends with the later item; c3: refusals leave the list untouched; c4: no places; independent Python oracle in tools/xo/family_harness/gen_censusfourteen.py; remainder row D8-GH-SPLITB-7405.",
@@ -106,12 +169,24 @@
   }
  },
  {
-  "clauses": {
-   "c1": "the most frequent item",
-   "c2": "ties go to the first appearing",
-   "c3": "empty list refused",
-   "c4": "case, single item, empty text"
-  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the most frequent item"
+   },
+   {
+    "id": "c2",
+    "text": "ties go to the first appearing"
+   },
+   {
+    "id": "c3",
+    "text": "empty list refused"
+   },
+   {
+    "id": "c4",
+    "text": "case, single item, empty text"
+   }
+  ],
   "corpus": "nine lists (clear winner, ties, case, single item, empty text) and the empty list; counts by collections.Counter",
   "id": "D8-GH-CENSUS-0009",
   "notes": "P2 census14 2026-12-30: narrowed to the clauses c1: the most frequent item; c2: ties go to the first appearing; c3: empty list refused; c4: case, single item, empty text; independent Python oracle in tools/xo/family_harness/gen_censusfourteen.py; remainder row D8-GH-SPLITB-7406.",
@@ -127,11 +202,20 @@
   }
  },
  {
-  "clauses": {
-   "c1": "inside and equal",
-   "c2": "empty, repeats and order",
-   "c3": "not inside"
-  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "inside and equal"
+   },
+   {
+    "id": "c2",
+    "text": "empty, repeats and order"
+   },
+   {
+    "id": "c3",
+    "text": "not inside"
+   }
+  ],
   "corpus": "twelve list pairs; python set inclusion as the oracle",
   "id": "D8-GH-CENSUS-0010",
   "notes": "P2 census14 2026-12-30: narrowed to the clauses c1: inside and equal; c2: empty, repeats and order; c3: not inside; independent Python oracle in tools/xo/family_harness/gen_censusfourteen.py; remainder row D8-GH-SPLITB-7407.",
@@ -147,13 +231,28 @@
   }
  },
  {
-  "clauses": {
-   "c1": "exact paths",
-   "c2": "-1 matches any number",
-   "c3": "length must agree, empty mask",
-   "c4": "input order and partition",
-   "c5": "empty tree"
-  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "exact paths"
+   },
+   {
+    "id": "c2",
+    "text": "-1 matches any number"
+   },
+   {
+    "id": "c3",
+    "text": "length must agree, empty mask"
+   },
+   {
+    "id": "c4",
+    "text": "input order and partition"
+   },
+   {
+    "id": "c5",
+    "text": "empty tree"
+   }
+  ],
   "corpus": "fourteen mask cases over two small trees and an empty tree",
   "id": "D8-GH-CENSUS-0011",
   "notes": "P2 census14 2026-12-30: narrowed to the clauses c1: exact paths; c2: -1 matches any number; c3: length must agree, empty mask; c4: input order and partition; c5: empty tree; independent Python oracle in tools/xo/family_harness/gen_censusfourteen.py; remainder row D8-GH-SPLITB-7408.",
@@ -169,11 +268,20 @@
   }
  },
  {
-  "clauses": {
-   "c1": "whole input to the gated output",
-   "c2": "empty data and repeats",
-   "c3": "refusals"
-  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "whole input to the gated output"
+   },
+   {
+    "id": "c2",
+    "text": "empty data and repeats"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
   "corpus": "seven routings and five refusals",
   "id": "D8-GH-CENSUS-0013",
   "notes": "P2 census14 2026-12-30: narrowed to the clauses c1: whole input to the gated output; c2: empty data and repeats; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_censusfourteen.py; remainder row D8-GH-SPLITB-7409.",
@@ -189,11 +297,20 @@
   }
  },
  {
-  "clauses": {
-   "c1": "tangent points",
-   "c2": "radius and centre",
-   "c3": "refusals"
-  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "tangent points"
+   },
+   {
+    "id": "c2",
+    "text": "radius and centre"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
   "corpus": "nine corners (right angle both ways, 60 and 120 degrees, unequal, offset, sharp, open, distance equal to the shorter edge) pinned for tangent points and for radius and centre, and eight refusals; the oracle builds the circle from the normals at the tangent points",
   "id": "D8-GH-CENSUS-0018",
   "notes": "P2 census14 2026-12-30: narrowed to the clauses c1: tangent points; c2: radius and centre; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_censusfourteen.py; remainder row D8-GH-SPLITB-7410.",
