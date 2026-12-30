@@ -1,0 +1,47 @@
+[
+ {
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "original": "return std::fabs(q - r) <= 1e-9 * std::max(1.0, std::fabs(q)) ? r : q;",
+  "mutated": "return q;",
+  "why": "Snap: snap removed",
+  "test": "extra::FamCensusSixteen",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-ARCHICAD-CENSUS-0140 [2.1 high band 0.7] c4 has the expected number of values"
+ },
+ {
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "original": "return std::fabs(q - r) <= 1e-9 * std::max(1.0, std::fabs(q)) ? r : q;",
+  "mutated": "return std::fabs(q - r) <= 1e-8 * std::max(1.0, std::fabs(q)) ? r : q;",
+  "why": "Snap: snap tolerance 1e-8",
+  "test": "extra::FamCensusSixteen",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-ARCHICAD-CENSUS-0140 [3.000000004 high band 1.0] c4 has the expected number of values"
+ },
+ {
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "original": "return std::fabs(q - r) <= 1e-9 * std::max(1.0, std::fabs(q)) ? r : q;",
+  "mutated": "return std::fabs(q - r) <= 1e-10 * std::max(1.0, std::fabs(q)) ? r : q;",
+  "why": "Snap: snap tolerance 1e-10",
+  "test": "extra::FamCensusSixteen",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-ARCHICAD-CENSUS-0140 [3.000000002 high band 1.0] c4 has the expected number of values"
+ },
+ {
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "original": "return std::fabs(q - r) <= 1e-9 * std::max(1.0, std::fabs(q)) ? r : q;",
+  "mutated": "return std::fabs(q - r) <= 2e-9 * std::max(1.0, std::fabs(q)) ? r : q;",
+  "why": "Snap: snap tolerance 2e-9",
+  "test": "extra::FamCensusSixteen",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-ARCHICAD-CENSUS-0140 [3.000000004 high band 1.0] c4 has the expected number of values"
+ },
+ {
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "original": "return std::fabs(q - r) <= 1e-9 * std::max(1.0, std::fabs(q)) ? r : q;",
+  "mutated": "return std::fabs(q - r) <= 1e-9 ? r : q;",
+  "why": "Snap: snap tolerance not scaled by the quotient",
+  "test": "extra::FamCensusSixteen",
+  "status": "killed",
+  "first_failing_check": "FAILED: D8-ARCHICAD-CENSUS-0140 [3.000000002 high band 1.0] c4 has the expected number of values"
+ }
+]

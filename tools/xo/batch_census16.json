@@ -5,13 +5,13 @@
  "claim_map": {
   "file": "four files, see the groups",
   "note": "Claimed code: the kernel functions named in each group, gated with every mutant the tool generates (max per line 12) for the listed lines; no claimed line is excluded; the survivors are labelled in tools/xo/family_harness/censussixteen_survivor_labels.json.",
-  "tests_run": "all 21 tests of the family against every group",
+  "tests_run": "all 20 tests of the family against every group",
   "groups": [
    {
     "gate": "parity/qc/w0_p2_census16_gate/arch.json",
     "file": "dino8-kernel/src/arch_calc.cpp",
-    "lines": "21-80,133-192,220-250",
-    "what": "CheckStair, ProposeStairOptions, the pitch conversions, RoofPlaneFromPitch, RoofPlaneElevationAt, RoofPlaneNormal, PolygonArea (and the signed area it uses), ClipPolygonHalfPlane, ZoneAreaUnderLowCeilings",
+    "lines": "10,21-80,133-192,220-250",
+    "what": "kEps (line 10), CheckStair, ProposeStairOptions, the pitch conversions, RoofPlaneFromPitch, RoofPlaneElevationAt, RoofPlaneNormal, PolygonArea (and the signed area it uses), ClipPolygonHalfPlane, ZoneAreaUnderLowCeilings",
     "rows": [
      "D8-REVIT-CENSUS-0080",
      "D8-ARCHICAD-CENSUS-0132",
@@ -26,8 +26,8 @@
    {
     "gate": "parity/qc/w0_p2_census16_gate/bim3.json",
     "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
-    "lines": "90-114,178-221,227-307,344-355",
-    "what": "StackAtPoint, AnalyseRoof, PostStations, BalustersPerBay, BalusterGap, PlanRailing, StairNosingProfile, TopRailElevation, SectorTreadGeometry, StraightRunTreads",
+    "lines": "24,90-114,178-221,227-307,344-355",
+    "what": "kPi (line 24), StackAtPoint, AnalyseRoof, PostStations, BalustersPerBay, BalusterGap, PlanRailing, StairNosingProfile, TopRailElevation, SectorTreadGeometry, StraightRunTreads",
     "rows": [
      "D8-REVIT-CENSUS-0083",
      "D8-REVIT-CENSUS-0084",
@@ -44,8 +44,8 @@
    {
     "gate": "parity/qc/w0_p2_census16_gate/grid.json",
     "file": "dino8-kernel/src/sq15_bim_layout.cpp",
-    "lines": "13-61",
-    "what": "Snap and CurtainGridLines (the three layout rules, the refusals, the lean of the lines and the limit of a million segments)",
+    "lines": "8-9,13-61",
+    "what": "kPi and kEps (lines 8-9), Snap and CurtainGridLines (the three layout rules, the refusals, the lean of the lines and the limit of a million segments)",
     "rows": [
      "D8-REVIT-CENSUS-0131",
      "D8-ARCHICAD-CENSUS-0142",
@@ -81,8 +81,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census16_gate/arch.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-7601"
    ]
@@ -109,8 +109,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census16_gate/arch.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-ARCHICAD-SPLITB-7602"
    ]
@@ -141,8 +141,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census16_gate/arch.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-ARCHICAD-SPLITB-7603"
    ]
@@ -177,8 +177,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census16_gate/arch.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-ARCHICAD-SPLITB-7604"
    ]
@@ -213,8 +213,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census16_gate/arch.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-ARCHICAD-SPLITB-7605"
    ]
@@ -242,8 +242,8 @@
     "parity/qc/w0_p2_census16_gate/arch.json",
     "parity/qc/w0_p2_census16_gate/bim3.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-REVIT-SPLITB-7606"
    ]
@@ -270,8 +270,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census16_gate/bim3.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 2,
+   "own_killed": 2,
    "split_rows": [
     "D8-REVIT-SPLITB-7607"
    ]
@@ -294,8 +294,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census16_gate/bim3.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 2,
+   "own_killed": 2,
    "split_rows": [
     "D8-REVIT-SPLITB-7608"
    ]
@@ -318,8 +318,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census16_gate/bim3.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 2,
+   "own_killed": 2,
    "split_rows": [
     "D8-REVIT-SPLITB-7609"
    ]
@@ -430,8 +430,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census16_gate/bim3.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 2,
+   "own_killed": 2,
    "split_rows": [
     "D8-ARCHICAD-SPLITB-7613"
    ]
@@ -566,8 +566,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census16_gate/grid.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-REVIT-SPLITB-7617"
    ]
@@ -600,14 +600,14 @@
     },
     {
      "id": "c6",
-     "text": "the documented limit of a million panels (only the number of interior lines is compared): a million panels from a spacing or from a count is accepted, more are refused"
+     "text": "the kernel's own limit of a million panels (only the number of interior lines is compared): a million panels from a spacing or from a count is accepted, more are refused"
     }
    ],
    "gate_files": [
     "parity/qc/w0_p2_census16_gate/grid.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 7,
+   "own_killed": 7,
    "split_rows": [
     "D8-ARCHICAD-SPLITB-7618"
    ]
@@ -627,6 +627,14 @@
      "text": "a largest band 1.0 on heights 2.0, 2.5, 3.0 and 3.7, and 0.9 over 0.3 style quotients"
     },
     {
+     "id": "c4",
+     "text": "the snap of the quotient to a whole number is pinned on both sides: 2.1 over 0.7 (a quotient of 3.0000000000000004) gives 3 bands, a quotient 2e-9 above a whole number (3.000000002 over 1.0, inside 1e-9 times the quotient) gives 3 bands, 4e-9 above (outside) and 3.000001 over 1.0 give 4, and the tolerance grows with the quotient (1000.0000005 over 1.0 gives 1000, 1000.000002 over 1.0 gives 1001; only the number of frames is compared there)"
+    },
+    {
+     "id": "c5",
+     "text": "the snap tolerance scales with the quotient"
+    },
+    {
      "id": "c3",
      "text": "a band wider than the wall leaves one band and no frame; a band of 0 is refused"
     }
@@ -634,8 +642,8 @@
    "gate_files": [
     "parity/qc/w0_p2_census16_gate/grid.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 5,
+   "own_killed": 5,
    "split_rows": [
     "D8-ARCHICAD-SPLITB-7619"
    ]

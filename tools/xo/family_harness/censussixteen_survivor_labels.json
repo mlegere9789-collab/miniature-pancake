@@ -175,7 +175,7 @@
   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
   "line": 93,
   "operator": "literal-int",
-  "mutation": "1 -> 2",
+  "mutation": "1 -> 0",
   "label": "outside the claim",
   "reason": "tool artifact: the schema form of this loop body statement was not exercised; the same edit made by hand (`? 1 : 0` to `? 0 : 0`) fails 9 checks of FamCensusSixteenCompoundCeiling, and every other value (2, -1, or counting the layers that are not variable) makes a single variable layer give nvar != 1 and the accepting cases fail the same way"
  },
@@ -193,7 +193,7 @@
   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
   "line": 93,
   "operator": "literal-int",
-  "mutation": "1 -> 0",
+  "mutation": "1 -> 2",
   "label": "outside the claim",
   "reason": "tool artifact: the schema form of this loop body statement was not exercised; the same edit made by hand (`? 1 : 0` to `? 0 : 0`) fails 9 checks of FamCensusSixteenCompoundCeiling, and every other value (2, -1, or counting the layers that are not variable) makes a single variable layer give nvar != 1 and the accepting cases fail the same way"
  },
@@ -302,8 +302,8 @@
   "line": 299,
   "operator": "relational",
   "mutation": "< -> <=",
-  "label": "outside the claim",
-  "reason": "undefined behaviour: the mutant reads one element past the end of the profile vector when the station lies beyond the end; the value test cannot detect it (the memory read lies in the vector's allocation); not run under AddressSanitizer in this lane"
+  "label": "killed (AddressSanitizer abort)",
+  "reason": "undefined behaviour: the mutant reads one element past the end of the profile vector when the station lies beyond the end; the value test cannot see it, but under -fsanitize=address the profile cases abort with heap-buffer-overflow at line 300 (reproducer tools/xo/family_harness/censussixteen_asan_toprail.cpp, run for `i + 1 <= size` and `i + 0 < size`: both abort, the unmutated header prints done)"
  },
  {
   "gate": "bim3",
@@ -311,8 +311,8 @@
   "line": 299,
   "operator": "literal-int",
   "mutation": "1 -> 0",
-  "label": "outside the claim",
-  "reason": "undefined behaviour: the mutant reads one element past the end of the profile vector when the station lies beyond the end; the value test cannot detect it (the memory read lies in the vector's allocation); not run under AddressSanitizer in this lane"
+  "label": "killed (AddressSanitizer abort)",
+  "reason": "undefined behaviour: the mutant reads one element past the end of the profile vector when the station lies beyond the end; the value test cannot see it, but under -fsanitize=address the profile cases abort with heap-buffer-overflow at line 300 (reproducer tools/xo/family_harness/censussixteen_asan_toprail.cpp, run for `i + 1 <= size` and `i + 0 < size`: both abort, the unmutated header prints done)"
  },
  {
   "gate": "bim3",
@@ -345,15 +345,6 @@
   "gate": "grid",
   "file": "dino8-kernel/src/sq15_bim_layout.cpp",
   "line": 15,
-  "operator": "unary-minus",
-  "mutation": "insert unary minus before 1.0",
-  "label": "equivalent",
-  "reason": "Snap: for q below 1 the result n = ceil(...) is 1 or 0 panels either way (no interior line); the exact-equality case |q - r| = 1e-9 max(1, |q|) is a single double"
- },
- {
-  "gate": "grid",
-  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
-  "line": 15,
   "operator": "relational",
   "mutation": "<= -> <",
   "label": "outside the claim",
@@ -365,6 +356,15 @@
   "line": 15,
   "operator": "literal-float",
   "mutation": "1.0 -> 0.0",
+  "label": "equivalent",
+  "reason": "Snap: for q below 1 the result n = ceil(...) is 1 or 0 panels either way (no interior line); the exact-equality case |q - r| = 1e-9 max(1, |q|) is a single double"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 15,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 1.0",
   "label": "equivalent",
   "reason": "Snap: for q below 1 the result n = ceil(...) is 1 or 0 panels either way (no interior line); the exact-equality case |q - r| = 1e-9 max(1, |q|) is a single double"
  },
@@ -391,7 +391,34 @@
   "file": "dino8-kernel/src/sq15_bim_layout.cpp",
   "line": 43,
   "operator": "literal-int",
+  "mutation": "1 -> 2",
+  "label": "equivalent",
+  "reason": "CurtainGridLines: the integer range of the loop is a superset of the needed k (k0 - 1 and kmax + 1 give positions outside (0, length)); changing these by one or the sign of the added term only widens or narrows the part that is outside (0, length) and filtered out by the next line"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 43,
+  "operator": "literal-int",
   "mutation": "1 -> 0",
+  "label": "equivalent",
+  "reason": "CurtainGridLines: the integer range of the loop is a superset of the needed k (k0 - 1 and kmax + 1 give positions outside (0, length)); changing these by one or the sign of the added term only widens or narrows the part that is outside (0, length) and filtered out by the next line"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 43,
+  "operator": "literal-int",
+  "mutation": "1 -> 0",
+  "label": "equivalent",
+  "reason": "CurtainGridLines: the integer range of the loop is a superset of the needed k (k0 - 1 and kmax + 1 give positions outside (0, length)); changing these by one or the sign of the added term only widens or narrows the part that is outside (0, length) and filtered out by the next line"
+ },
+ {
+  "gate": "grid",
+  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
+  "line": 43,
+  "operator": "literal-int",
+  "mutation": "1 -> 2",
   "label": "equivalent",
   "reason": "CurtainGridLines: the integer range of the loop is a superset of the needed k (k0 - 1 and kmax + 1 give positions outside (0, length)); changing these by one or the sign of the added term only widens or narrows the part that is outside (0, length) and filtered out by the next line"
  },
@@ -407,36 +434,9 @@
  {
   "gate": "grid",
   "file": "dino8-kernel/src/sq15_bim_layout.cpp",
-  "line": 43,
-  "operator": "literal-int",
-  "mutation": "1 -> 2",
-  "label": "equivalent",
-  "reason": "CurtainGridLines: the integer range of the loop is a superset of the needed k (k0 - 1 and kmax + 1 give positions outside (0, length)); changing these by one or the sign of the added term only widens or narrows the part that is outside (0, length) and filtered out by the next line"
- },
- {
-  "gate": "grid",
-  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
-  "line": 43,
-  "operator": "literal-int",
-  "mutation": "1 -> 2",
-  "label": "equivalent",
-  "reason": "CurtainGridLines: the integer range of the loop is a superset of the needed k (k0 - 1 and kmax + 1 give positions outside (0, length)); changing these by one or the sign of the added term only widens or narrows the part that is outside (0, length) and filtered out by the next line"
- },
- {
-  "gate": "grid",
-  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
-  "line": 43,
-  "operator": "literal-int",
-  "mutation": "1 -> 0",
-  "label": "equivalent",
-  "reason": "CurtainGridLines: the integer range of the loop is a superset of the needed k (k0 - 1 and kmax + 1 give positions outside (0, length)); changing these by one or the sign of the added term only widens or narrows the part that is outside (0, length) and filtered out by the next line"
- },
- {
-  "gate": "grid",
-  "file": "dino8-kernel/src/sq15_bim_layout.cpp",
   "line": 44,
-  "operator": "relational",
-  "mutation": "<= -> <",
+  "operator": "loop-bound",
+  "mutation": "loop bound: last iteration dropped (i + 1 <= n)",
   "label": "equivalent",
   "reason": "CurtainGridLines: the last iteration k = kmax = floor((length - ref) / d) + 1 lies beyond the length and is filtered out by the position test"
  },
@@ -444,8 +444,8 @@
   "gate": "grid",
   "file": "dino8-kernel/src/sq15_bim_layout.cpp",
   "line": 44,
-  "operator": "loop-bound",
-  "mutation": "loop bound: last iteration dropped (i + 1 <= n)",
+  "operator": "relational",
+  "mutation": "<= -> <",
   "label": "equivalent",
   "reason": "CurtainGridLines: the last iteration k = kmax = floor((length - ref) / d) + 1 lies beyond the length and is filtered out by the position test"
  }
