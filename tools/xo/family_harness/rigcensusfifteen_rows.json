@@ -21,7 +21,7 @@
     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
    }
   ],
-  "corpus": "33 table cases (6 main, 12 edge, 15 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
+  "corpus": "41 table cases (6 main, 20 edge, 15 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
   "tolerance": {
    "class": "ABS",
    "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-9, only where the input is within 1e-9 of a rule boundary or the result is the difference of large numbers); integers and flags exact"
@@ -282,7 +282,7 @@
     "text": "negative radii or falloff, not-a-number and infinite values for radius, falloff, point or bone end are refused"
    }
   ],
-  "corpus": "30 table cases (10 main, 9 edge, 11 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
+  "corpus": "35 table cases (10 main, 14 edge, 11 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
   "tolerance": {
    "class": "ABS",
    "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-9, only where the input is within 1e-9 of a rule boundary or the result is the difference of large numbers); integers and flags exact"
