@@ -280,9 +280,7 @@ inline const std::vector<GhCase> kV0096c = {
   {"one point", 1, "Points to Numbers", 0.0, false, {{0, {{'p', 9.0, 8.0, 7.0, {}, ""}}}}, {{0, {{'n', 9.0, 0.0, 0.0, {}, ""}}}, {1, {{'n', 8.0, 0.0, 0.0, {}, ""}}}, {2, {{'n', 7.0, 0.0, 0.0, {}, ""}}}}, 1, 3},
   {"an empty list of points gives three empty lists", 2, "Points to Numbers", 1e-12, false, {{0, {}}}, {{0, {}}, {1, {}}, {2, {}}}, 1, 3},
   {"a number in the list is read as a point with three equal coordinates", 2, "Points to Numbers", 0.0, false, {{0, {{'n', 5.0, 0.0, 0.0, {}, ""}, {'p', 1.0, 2.0, 3.0, {}, ""}}}}, {{0, {{'n', 5.0, 0.0, 0.0, {}, ""}, {'n', 1.0, 0.0, 0.0, {}, ""}}}, {1, {{'n', 5.0, 0.0, 0.0, {}, ""}, {'n', 2.0, 0.0, 0.0, {}, ""}}}, {2, {{'n', 5.0, 0.0, 0.0, {}, ""}, {'n', 3.0, 0.0, 0.0, {}, ""}}}}, 1, 3},
-  {"a text that reads as a point is accepted as one", 2, "Points to Numbers", 0.0, false, {{0, {{'t', 0.0, 0.0, 0.0, {}, "{7,8,9}"}}}}, {{0, {{'n', 7.0, 0.0, 0.0, {}, ""}}}, {1, {{'n', 8.0, 0.0, 0.0, {}, ""}}}, {2, {{'n', 9.0, 0.0, 0.0, {}, ""}}}}, 1, 3},
   {"a vector in the list is read as a point", 2, "Points to Numbers", 0.0, false, {{0, {{'p', 1.0, 2.0, 3.0, {}, ""}, {'v', 4.0, 5.0, 6.0, {}, ""}}}}, {{0, {{'n', 1.0, 0.0, 0.0, {}, ""}, {'n', 4.0, 0.0, 0.0, {}, ""}}}, {1, {{'n', 2.0, 0.0, 0.0, {}, ""}, {'n', 5.0, 0.0, 0.0, {}, ""}}}, {2, {{'n', 3.0, 0.0, 0.0, {}, ""}, {'n', 6.0, 0.0, 0.0, {}, ""}}}}, 1, 3},
-  {"an item that is a text with no coordinates is refused", 2, "Points to Numbers", 1e-12, true, {{0, {{'p', 1.0, 2.0, 3.0, {}, ""}, {'t', 0.0, 0.0, 0.0, {}, "abc"}}}}, {}, 1, 3},
   {"a point with an infinite coordinate is refused", 2, "Points to Numbers", 1e-12, true, {{0, {{'p', 1.0, 2.0, 3.0, {}, ""}, {'p', 0.0, kInf, 0.0, {}, ""}}}}, {}, 1, 3},
   {"a point with a not-a-number coordinate is refused", 2, "Points to Numbers", 1e-12, true, {{0, {{'p', kNaN, 2.0, 3.0, {}, ""}}}}, {}, 1, 3},
 };

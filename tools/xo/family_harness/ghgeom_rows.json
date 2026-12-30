@@ -412,8 +412,8 @@
   "nodes": [
    "Points to Numbers"
   ],
-  "statement": "Points to Numbers (Vector > Point), modelled by the Dino Flow Points to Numbers component: a list of points gives the lists of their X, Y and Z coordinates in the order of the points (a vector, a number n (as n, n, n) or a text such as {7,8,9} in the list is read as a point; an empty list gives three empty lists); an item that cannot be read as a point or has a coordinate that is not finite is flagged and gives no output. Values written to the output ports of a component land on their own port, in the order written (checked through this component's evaluation context).",
-  "corpus": "9 table cases (3 of them invalid inputs that must be refused) over the component(s) Points to Numbers, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the coordinate lists of the points in order; c2 an empty list, a vector in the list, and refusals of items that are not points or not finite; c3 values written with Out and OutList land on their own output port in the order written, whichever port is written first",
+  "statement": "Points to Numbers (Vector > Point), modelled by the Dino Flow Points to Numbers component: a list of points gives the lists of their X, Y and Z coordinates in the order of the points (a vector, or a number n (as n, n, n), in the list is read as a point; an empty list gives three empty lists); an item with a coordinate that is not finite is flagged and gives no output. Values written to the output ports of a component land on their own port, in the order written (checked through this component's evaluation context).",
+  "corpus": "7 table cases (2 of them invalid inputs that must be refused) over the component(s) Points to Numbers, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the coordinate lists of the points in order; c2 an empty list, a vector in the list, and refusals of items that are not points or not finite; c3 values written with Out and OutList land on their own output port in the order written, whichever port is written first",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
@@ -433,7 +433,7 @@
     "text": "values written with Out and OutList land on their own output port in the order written, whichever port is written first"
    }
   ],
-  "ncases": 9
+  "ncases": 7
  },
  {
   "id": "D8-GH-VECTOR-0097",

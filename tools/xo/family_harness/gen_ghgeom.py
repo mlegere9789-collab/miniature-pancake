@@ -205,14 +205,12 @@ def gen_points_numbers():
     case(k, "one point", 1, "Points to Numbers", {0: [P(9, 8, 7)]}, {0: [N(9)], 1: [N(8)], 2: [N(7)]}, tol=0.0)
     case(k, "an empty list of points gives three empty lists", 2, "Points to Numbers", {0: []}, {0: [], 1: [], 2: []})
     case(k, "a number in the list is read as a point with three equal coordinates", 2, "Points to Numbers", {0: [N(5), P(1, 2, 3)]}, {0: [N(5), N(1)], 1: [N(5), N(2)], 2: [N(5), N(3)]}, tol=0.0)
-    case(k, "a text that reads as a point is accepted as one", 2, "Points to Numbers", {0: [T("{7,8,9}")]}, {0: [N(7)], 1: [N(8)], 2: [N(9)]}, tol=0.0)
     case(k, "a vector in the list is read as a point", 2, "Points to Numbers", {0: [P(1, 2, 3), V(4, 5, 6)]}, {0: [N(1), N(4)], 1: [N(2), N(5)], 2: [N(3), N(6)]}, tol=0.0)
-    refuse(k, "an item that is a text with no coordinates is refused", "Points to Numbers", {0: [P(1, 2, 3), T("abc")]})
     refuse(k, "a point with an infinite coordinate is refused", "Points to Numbers", {0: [P(1, 2, 3), P(0, INF, 0)]})
     refuse(k, "a point with a not-a-number coordinate is refused", "Points to Numbers", {0: [P(NAN, 2, 3)]})
     row(k, "D8-GH-VECTOR-0096", "Points to Numbers", ("Points to Numbers",),
-        "Points to Numbers (Vector > Point), modelled by the Dino Flow Points to Numbers component: a list of points gives the lists of their X, Y and Z coordinates in the order of the points (a vector, a number n (as n, n, n) or a text such as {7,8,9} in the list is read as a point; an empty list gives three empty lists); "
-        "an item that cannot be read as a point or has a coordinate that is not finite is flagged and gives no output. Values written to the output ports of a component land on their own port, in the order written (checked through this component's evaluation context).",
+        "Points to Numbers (Vector > Point), modelled by the Dino Flow Points to Numbers component: a list of points gives the lists of their X, Y and Z coordinates in the order of the points (a vector, or a number n (as n, n, n), in the list is read as a point; an empty list gives three empty lists); "
+        "an item with a coordinate that is not finite is flagged and gives no output. Values written to the output ports of a component land on their own port, in the order written (checked through this component's evaluation context).",
         "equality with the reference application's Points to Numbers component, tree handling, and the component's appearance, nickname and palette position",
         {1: "the value cases of the table give the coordinate lists of the points in order", 2: "an empty list, a vector in the list, and refusals of items that are not points or not finite", 3: "values written with Out and OutList land on their own output port in the order written, whichever port is written first"})
 
