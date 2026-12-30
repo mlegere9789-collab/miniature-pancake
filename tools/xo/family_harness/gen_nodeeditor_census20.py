@@ -496,6 +496,84 @@ def build():
     return rows
 
 
+# ------------------------------------------------------------------------------------------------ Register text per row
+SRC = "dino8-kernel/src/nodeeditor_census20.cpp"
+FLAG_WORDS = {0: "mute", 1: "collapse", 2: "preview", 3: "options display", 4: "hidden-socket display"}
+OPFUNC = {"add": ["AddNode"], "zone": ["AddZone"], "item_add": ["AddItem"], "item_move": ["MoveItem"], "item_remove": ["RemoveItem"],
+          "delete": ["DeleteSelected", "AddLink"], "duplicate": ["DuplicateSelected"], "flag": ["ToggleFlag"], "select": ["Select"], "selectall": ["SelectAll"]}
+C1 = {"add": "the node is created with the next unused id, the given position and the row's type code, is the only selected node and the active node, and every other node is deselected and otherwise unchanged",
+      "zone": "an input node and an output node of the row's zone kind are created with consecutive ids, the output 300 to the right of the input at the same height, each the partner of the other, both selected and the input active, every other node deselected and otherwise unchanged",
+      "item_add": "a new item (serial numbers count up from 1 per node) is placed directly after the active item, or first in an empty list, and becomes the active item; the other items and the other nodes are unchanged",
+      "item_move": "the item at the given index swaps places with its neighbour in the given direction, the active item stays the same item, and nothing else changes",
+      "item_remove": "the item at the given index is gone, the items after it keep their order, the active item stays the same item or, when the active one was removed, becomes the item now at that index (the last one when it was last), and no other node changes",
+      "delete": "every selected node is gone together with every link that touches one, a zone partner left behind loses its partner link, the active node is cleared only when it was removed, ids are not reused, and unselected nodes and the links between them are unchanged",
+      "duplicate": "every selected node is copied with the next ids in order, the same values and items, moved by the given offset, the links between two selected nodes are copied between their copies, the sources are deselected, the copies selected, the copy of the active node is active (the last copy when the active node was not copied), a zone partner outside the selection is not carried over",
+      "flag": "the %s flag of every selected node flips and nothing else of any node changes",
+      "select": "the three modes (replace, extend, toggle) change which nodes are selected as stated, the node becomes active when it ends selected, id 0 with replace deselects everything, and no node value other than selection changes",
+      "selectall": "the four actions (select, deselect, invert, toggle) set the selection of every node as stated and change nothing else"}
+C2 = {"add": "one undo restores the previous document exactly, id counter included, so the next node gets the id the undone one had; undo on an untouched editor does nothing",
+      "item_add": "one undo restores the previous document exactly, serial counter included",
+      "item_move": "one undo restores the previous document exactly, active item included",
+      "item_remove": "one undo restores the previous document exactly, active item included"}
+C3 = {"add": "a type code of zero or less is refused with std::invalid_argument and a valid code of 1 is accepted",
+      "zone": "a zone kind outside 1 to 4 is refused with std::invalid_argument and kinds 1 and 4 are accepted",
+      "item_add": "a node of another type, an unknown node and a full list (8 items) leave the document unchanged and store no undo step, while a list of 7 accepts one more and a full list accepts one after a removal",
+      "item_move": "a move off either end, an index out of range, a node of another type and a step other than -1 or 1 (refused with std::invalid_argument) leave the document unchanged and store no undo step",
+      "item_remove": "an index out of range, an empty list, a node of another type and an unknown node leave the document unchanged and store no undo step",
+      "delete": "with nothing selected or an empty editor nothing happens and no undo step is stored; the link set-up used by the table refuses a self link, an unknown end and a repeated link and accepts another socket pair",
+      "duplicate": "with nothing selected nothing happens and no undo step is stored",
+      "flag": "with nothing selected or an empty editor nothing happens and no undo step is stored, and a flag code outside 0 to 4 is refused with std::invalid_argument",
+      "select": "an unknown id, id 0 with extend or toggle, re-selecting the only selected node, and replace by id 0 with nothing selected change nothing (no undo step except where the selection really changed), and a mode outside 0 to 2 is refused with std::invalid_argument",
+      "selectall": "an action that changes nothing stores no undo step, and an action outside 0 to 3 is refused with std::invalid_argument"}
+UNDO_TXT = "one undo restores the previous document exactly (the selection, the flags and the active node included)"
+REST = {"add": "the reference application's own default values of the new node (its sockets, size, name and label), where it places the node for a pointer position, and equality of the saved document with its own",
+        "zone": "the reference application's own definition of a zone (how the two nodes are paired, their sockets and default item lists, size and placement) and equality with its output",
+        "item_add": "the reference application's own definition of the item list of this node type (the default item name and socket type, where the new item goes, the limit on the number of items, and what the node's sockets become)",
+        "item_move": "the reference application's own definition of moving an item of this node type (direction conventions, the effect on sockets and links, and the operator's own invocation arguments)",
+        "item_remove": "the reference application's own definition of removing an item of this node type (which item is removed when none is named, the effect on sockets and links)",
+        "delete": "the reference application's own handling of links across the deleted nodes (reconnecting through, frames, group interfaces), its report text and its own selection rules after the delete",
+        "duplicate": "the reference application's own duplicate options (keeping input links, the move that follows, frames and group handling) and the names it gives the copies",
+        "flag": "the reference application's own rules for this toggle (the choice between per-node and all-selected behaviour, its effect on dependent results and the UI) and saving and reloading of the state",
+        "select": "the reference application's own pick rules (the pick position test, tweak and drag behaviour, modifiers, the active node rules of its own) and the box, circle and lasso variants",
+        "selectall": "the reference application's own set of actions, and its own rule for the active node after the action"}
+
+
+def describe(r):
+    op = r["op"]
+    name = r["label"]
+    if op == "add":
+        return ("The node-editor operator '%s', modelled by the own implementation nodeeditor_census20::EditorSession::AddNode with this row's type code %d: %s; %s; a type code of zero or less is refused. "
+                "The values the reference application gives such a node are not claimed here." % (name, r["type"], C1[op], C2[op]))
+    if op == "zone":
+        return ("The node-editor operator '%s', modelled by nodeeditor_census20::EditorSession::AddZone with zone kind %d (node type codes %d and %d): %s; %s; a zone kind outside 1 to 4 is refused. "
+                "The reference application's own zone definition is not claimed here." % (name, r["kind"], 100 * r["kind"] + 1, 100 * r["kind"] + 2, C1[op], UNDO_TXT))
+    if op.startswith("item"):
+        return ("The node-editor operator '%s' on the ordered item list of a node whose type code is %d, modelled by nodeeditor_census20::EditorSession::%s: %s; the operator applies only to a node of that type code, a list holds at most %d items; %s. "
+                "The reference application's own item definition is not claimed here." % (name, r["kind"], {"item_add": "AddItem", "item_move": "MoveItem", "item_remove": "RemoveItem"}[op], C1[op], MAX_ITEMS, C2[op]))
+    if op == "flag":
+        return ("The node-editor operator '%s', modelled by nodeeditor_census20::EditorSession::ToggleFlag with the %s flag: %s; %s; with nothing selected nothing happens. "
+                "The reference application's own effect of the state on results is not claimed here." % (name, FLAG_WORDS[r["flag"]], C1[op] % FLAG_WORDS[r["flag"]], UNDO_TXT))
+    return ("The node-editor operator '%s', modelled by nodeeditor_census20::EditorSession::%s: %s; %s. The reference application's own definition of the operator is not claimed here."
+            % (name, OPFUNC[op][0], C1[op], UNDO_TXT))
+
+
+def clauses(r):
+    op = r["op"]
+    c2 = C2.get(op, UNDO_TXT)
+    return [{"id": "c1", "text": "effect cases of the table: " + (C1[op] % FLAG_WORDS[r["flag"]] if op == "flag" else C1[op])},
+            {"id": "c2", "text": "undo cases of the table: " + c2},
+            {"id": "c3", "text": "refusal and no-change cases of the table: " + C3[op]}]
+
+
+def corpus(r):
+    parts = []
+    for g, word in ((1, "effect"), (2, "undo"), (3, "refusal and no-change")):
+        labels = [c["label"] for c in r["cases"] if c["group"] == g]
+        parts.append("%d %s cases (%s)" % (len(labels), word, "; ".join(labels)))
+    return ("Cases generated by tools/xo/family_harness/gen_nodeeditor_census20.py in pure Python (a second, functional implementation of the stated model; "
+            "each case is a script of operator calls whose results and full document dumps are compared number by number): " + "; ".join(parts))
+
+
 def cnum(x):
     if float(x) == int(x) and abs(x) < 1e15:
         return "%d.0" % int(x)
@@ -537,8 +615,10 @@ def main():
     text = render(rows)
     tests = render_tests(rows)
     summary = [dict(id=r["id"], op=r["op"], label=r["label"], kind=r.get("kind"), type=r.get("type"), flag=r.get("flag"),
-                    test="extra::FamNodeEditorStateRow%04d" % int(r["id"][-4:]),
-                    cases={g: sum(1 for c in r["cases"] if c["group"] == g) for g in (1, 2, 3)}) for r in rows]
+                    test="extra::FamNodeEditorStateRow%04d" % int(r["id"][-4:]), src=SRC, funcs=OPFUNC[r["op"]],
+                    statement=describe(r), clauses=clauses(r), corpus=corpus(r),
+                    tolerance={"class": "EXACT", "threshold": "every number of every result and document dump equals the oracle's (tolerance 0)"},
+                    rest=REST[r["op"]], cases={g: sum(1 for c in r["cases"] if c["group"] == g) for g in (1, 2, 3)}) for r in rows]
     js = json.dumps(summary, indent=1) + "\n"
     if "--check" in sys.argv:
         ok = open(OUT_TESTS, encoding="utf-8").read() == tests and open(OUT, encoding="utf-8").read() == text and open(OUT_ROWS, encoding="utf-8").read() == js
