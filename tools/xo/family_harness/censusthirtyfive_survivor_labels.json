@@ -1,0 +1,56 @@
+[
+ {
+  "file": "cad2d_sq11_text.h",
+  "line": 29,
+  "kind": "equivalent",
+  "reason": "AliasTrim/Trim leading-blank loop: the alternative bounds change nothing observable. With 'a <= b' the extra step is at a == b, where s[a] is the terminating NUL of the string (always valid for a std::string, and not a blank), so the loop stops there as before. With 'a + 1 < b' the loop stops one blank early only when the single remaining position is a blank that is also the last character; the trailing-blank loop that follows then removes it, so the returned text is the same (an all-blank text gives the empty text either way)"
+ },
+ {
+  "file": "cad2d_sysvars.h",
+  "line": 73,
+  "kind": "equivalent",
+  "reason": "AliasTrim/Trim leading-blank loop: the alternative bounds change nothing observable. With 'a <= b' the extra step is at a == b, where s[a] is the terminating NUL of the string (always valid for a std::string, and not a blank), so the loop stops there as before. With 'a + 1 < b' the loop stops one blank early only when the single remaining position is a blank that is also the last character; the trailing-blank loop that follows then removes it, so the returned text is the same (an all-blank text gives the empty text either way)"
+ },
+ {
+  "file": "cad2d_sq11_text.h",
+  "line": 42,
+  "kind": "equivalent",
+  "reason": "the reader loop: the alternative bounds (pos < size, pos + 1 <= size) only drop the extra pass at pos == size, which reads the empty line text.substr(size, 0); an empty line is skipped (continue) before anything is counted or stored, so the result and the malformed count are the same"
+ },
+ {
+  "file": "cad2d_sysvars.h",
+  "line": 318,
+  "kind": "equivalent",
+  "reason": "Find returns a pointer; 'return {}' for a pointer is the null pointer, the same value as 'return nullptr'"
+ },
+ {
+  "file": "cad2d_sysvars.h",
+  "line": 427,
+  "kind": "equivalent",
+  "reason": "the index idx is only used when a '@' or '#' key was parsed, and then it is assigned from the parsed number first; for a plain key it is never read"
+ },
+ {
+  "file": "cad2d_sysvars.h",
+  "line": 428,
+  "kind": "equivalent",
+  "reason": "sep only matters when it equals '@' or '#' (the following comparisons); the initial 0 and 1 are both neither, so a plain key behaves the same"
+ },
+ {
+  "file": "cad2d_sysvars.h",
+  "line": 433,
+  "kind": "equivalent",
+  "reason": "n is the output of ParseInt; it is read only after ParseInt returned true, which assigns it first (a failed parse continues before the read)"
+ },
+ {
+  "file": "cad2d_sysvars.h",
+  "line": 485,
+  "kind": "equivalent",
+  "reason": "n is the output of ParseInt, read only after ParseInt returned true, which assigns it first (a failed parse returns before the read)"
+ },
+ {
+  "file": "cad2d_sysvars.h",
+  "line": 494,
+  "kind": "equivalent",
+  "reason": "'return {}' of the status enum is its value-initialised enumerator 0, which is Res::Ok (the first enumerator)"
+ }
+]
