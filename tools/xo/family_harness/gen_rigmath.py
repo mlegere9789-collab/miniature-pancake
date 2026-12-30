@@ -664,6 +664,10 @@ e = [0.5, PI / 2 - 1e-5, 0.2]
 r.case(2, "middle angle 1e-5 below a quarter turn collapses", inp=e + [0.0], prm=[1, 1], tol=1e-9)
 e = [0.5, PI / 2 - 1e-3, 0.2]
 r.case(2, "middle angle 1e-3 below a quarter turn is kept", inp=e + [0.0], prm=[1, 1], expect=e + [0.0, 1.0], tol=1e-9)
+for _d, _sg, _o, _w in [(5e-10, 1, 1, "collapses"), (0.9e-9, 1, 1, "collapses"), (1.1e-9, 1, 1, "is kept"), (2e-9, 1, 1, "is kept"), (5e-10, -1, 3, "collapses"), (2e-9, -1, 3, "is kept")]:
+    e = [0.5, 0.0, 0.2]
+    e[ORDERS[_o][1]] = _sg * math.asin(1 - _d)
+    r.case(2, "middle sine %+d * (1 - %.1e) order %d %s" % (_sg, _d, _o, _w), inp=e + [0.0], prm=[_o, _o], tol=1e-9)
 r.case(4, "source mode minus one", inp=[1, 0, 0, 0], prm=[-1, 0], refuse=True)
 r.case(4, "source mode eight", inp=[1, 0, 0, 0], prm=[8, 0], refuse=True)
 r.case(4, "target mode minus one", inp=[1, 0, 0, 0], prm=[0, -1], refuse=True)
@@ -1103,6 +1107,13 @@ r.case(4, "index past the end", inp=RB, aux=CHN, prm=[3.0] + w0, refuse=True)
 r.case(4, "parent chain invalid", inp=[0, 0, 0, 0, 1, 0, 0, 5], aux=REST, prm=[0.0] + w0, refuse=True)
 r.case(2, "axes at a cosine of 1e-7 are accepted", inp=RB[0:8], aux=REST, prm=[0.0] + [1.0, 1e-7, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], tol=1e-6)
 r.case(2, "second and third axes at a cosine of 1e-7", inp=RB[0:8], aux=REST, prm=[0.0] + [1.0, 0, 0, 0, 0, 1, 1e-7, 0, 0, 0, 1, 0, 0, 0, 0, 1], tol=1e-6)
+for _c, _ok in [(5e-7, True), (9e-7, True), (1.1e-6, False), (2e-6, False)]:
+    for _nm, _mm in [("first and second", [1.0, _c, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]), ("first and third", [1.0, 0, _c, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]),
+                     ("second and third", [1.0, 0, 0, 0, 0, 1, _c, 0, 0, 0, 1, 0, 0, 0, 0, 1])]:
+        if _ok:
+            r.case(2, "%s axes at a cosine of %.1e are accepted" % (_nm, _c), inp=RB[0:8], aux=REST, prm=[0.0] + _mm, tol=1e-6)
+        else:
+            r.case(4, "%s axes at a cosine of %.1e" % (_nm, _c), inp=RB[0:8], aux=REST, prm=[0.0] + _mm, refuse=True)
 r.case(4, "first and third axes at a cosine of 1e-5", inp=RB[0:8], aux=REST, prm=[0.0] + [1.0, 0, 1e-5, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], refuse=True)
 r.case(4, "second and third axes at a cosine of 1e-5", inp=RB[0:8], aux=REST, prm=[0.0] + [1.0, 0, 0, 0, 0, 1, 1e-5, 0, 0, 0, 1, 0, 0, 0, 0, 1], refuse=True)
 

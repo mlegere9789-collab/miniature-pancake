@@ -20,7 +20,7 @@
     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
    }
   ],
-  "corpus": "64 table cases (24 main, 20 edge, 20 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigmath.py",
+  "corpus": "70 table cases (24 main, 26 edge, 20 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigmath.py",
   "tolerance": {
    "class": "ABS",
    "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
@@ -464,7 +464,7 @@
     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
    }
   ],
-  "corpus": "88 table cases (10 main, 40 edge, 38 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigmath.py",
+  "corpus": "100 table cases (10 main, 46 edge, 44 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigmath.py",
   "tolerance": {
    "class": "ABS",
    "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
