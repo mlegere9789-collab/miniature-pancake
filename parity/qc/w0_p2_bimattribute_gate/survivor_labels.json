@@ -1,0 +1,942 @@
+[
+ {
+  "gate": "bimattribute_arch_calc.json",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 50,
+  "operator": "return-default",
+  "original": "if (!(total_rise > 0) || !(r.min_riser > 0)) return out;",
+  "mutated": "if (!(total_rise > 0) || !(r.min_riser > 0)) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_arch_calc.json",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 50,
+  "operator": "logical",
+  "original": "if (!(total_rise > 0) || !(r.min_riser > 0)) return out;",
+  "mutated": "if (!(total_rise > 0) && !(r.min_riser > 0)) return out;",
+  "label": "undefined-behaviour",
+  "reason": "out-of-range access or float-to-int overflow: killed under address, undefined-behaviour and float-cast-overflow sanitizers (killed (sanitizer))"
+ },
+ {
+  "gate": "bimattribute_arch_calc.json",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 50,
+  "operator": "relational",
+  "original": "if (!(total_rise > 0) || !(r.min_riser > 0)) return out;",
+  "mutated": "if (!(total_rise > 0) || !(r.min_riser >= 0)) return out;",
+  "label": "undefined-behaviour",
+  "reason": "out-of-range access or float-to-int overflow: killed under address, undefined-behaviour and float-cast-overflow sanitizers (killed (sanitizer))"
+ },
+ {
+  "gate": "bimattribute_arch_calc.json",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 50,
+  "operator": "relational",
+  "original": "if (!(total_rise > 0) || !(r.min_riser > 0)) return out;",
+  "mutated": "if (!(total_rise >= 0) || !(r.min_riser > 0)) return out;",
+  "label": "equivalent",
+  "reason": "a total rise of 0 gives n_max = 0, so the loop does not run and the result is empty as before"
+ },
+ {
+  "gate": "bimattribute_arch_calc.json",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 53,
+  "operator": "unary-minus",
+  "original": "for (int n = 1; n <= n_max; ++n) {",
+  "mutated": "for (int n = -1; n <= n_max; ++n) {",
+  "label": "equivalent",
+  "reason": "n <= 0 gives an infinite or negative riser, which the riser limit test on the next line rejects"
+ },
+ {
+  "gate": "bimattribute_arch_calc.json",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 53,
+  "operator": "literal-int",
+  "original": "for (int n = 1; n <= n_max; ++n) {",
+  "mutated": "for (int n = 0; n <= n_max; ++n) {",
+  "label": "equivalent",
+  "reason": "n <= 0 gives an infinite or negative riser, which the riser limit test on the next line rejects"
+ },
+ {
+  "gate": "bimattribute_arch_calc.json",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 55,
+  "operator": "relational",
+  "original": "if (riser > r.max_riser + kEps || riser < r.min_riser - kEps) continue;",
+  "mutated": "if (riser > r.max_riser + kEps || riser <= r.min_riser - kEps) continue;",
+  "label": "outside the claim",
+  "reason": "a riser exactly equal to min_riser - 1e-9 cannot reach this line: n_max = floor(total / min_riser + 1e-9) already excludes that riser count"
+ },
+ {
+  "gate": "bimattribute_arch_calc.json",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 71,
+  "operator": "relational",
+  "original": "if (reference_risers > 0) {",
+  "mutated": "if (reference_risers >= 0) {",
+  "label": "equivalent",
+  "reason": "ordering by |n - reference| with a reference of 0 or 1 is the same as ordering by n because n >= 1"
+ },
+ {
+  "gate": "bimattribute_arch_calc.json",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 71,
+  "operator": "literal-int",
+  "original": "if (reference_risers > 0) {",
+  "mutated": "if (reference_risers > 1) {",
+  "label": "equivalent",
+  "reason": "ordering by |n - reference| with a reference of 0 or 1 is the same as ordering by n because n >= 1"
+ },
+ {
+  "gate": "bimattribute_arch_calc.json",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 73,
+  "operator": "relational",
+  "original": "if (da != db) return da < db;",
+  "mutated": "if (da != db) return da <= db;",
+  "label": "equivalent",
+  "reason": "the comparison is only reached when da != db"
+ },
+ {
+  "gate": "bimattribute_arch_calc.json",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 74,
+  "operator": "relational",
+  "original": "return a.risers < b.risers;",
+  "mutated": "return a.risers <= b.risers;",
+  "label": "equivalent",
+  "reason": "two options never have the same riser count"
+ },
+ {
+  "gate": "bimattribute_arch_calc.json",
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 76,
+  "operator": "relational",
+  "original": "return a.risers < b.risers;  // tallest riser first == fewest risers first",
+  "mutated": "return a.risers <= b.risers;  // tallest riser first == fewest risers first",
+  "label": "equivalent",
+  "reason": "two options never have the same riser count"
+ },
+ {
+  "gate": "bimattribute_header_1.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 117,
+  "operator": "break-continue",
+  "original": "case QuickAction::HideSelected: if (in_sel) status_[i].shown = false; break;",
+  "mutated": "case QuickAction::HideSelected: if (in_sel) status_[i].shown = false; continue;",
+  "label": "equivalent",
+  "reason": "nothing follows the switch in the loop body, so continue and break leave the loop body the same way"
+ },
+ {
+  "gate": "bimattribute_header_1.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 118,
+  "operator": "break-continue",
+  "original": "case QuickAction::HideOthers: if (!in_sel) status_[i].shown = false; break;",
+  "mutated": "case QuickAction::HideOthers: if (!in_sel) status_[i].shown = false; continue;",
+  "label": "equivalent",
+  "reason": "nothing follows the switch in the loop body, so continue and break leave the loop body the same way"
+ },
+ {
+  "gate": "bimattribute_header_1.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 119,
+  "operator": "break-continue",
+  "original": "case QuickAction::LockSelected: if (in_sel) status_[i].locked = true; break;",
+  "mutated": "case QuickAction::LockSelected: if (in_sel) status_[i].locked = true; continue;",
+  "label": "equivalent",
+  "reason": "nothing follows the switch in the loop body, so continue and break leave the loop body the same way"
+ },
+ {
+  "gate": "bimattribute_header_1.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 120,
+  "operator": "break-continue",
+  "original": "case QuickAction::LockOthers: if (!in_sel) status_[i].locked = true; break;",
+  "mutated": "case QuickAction::LockOthers: if (!in_sel) status_[i].locked = true; continue;",
+  "label": "equivalent",
+  "reason": "nothing follows the switch in the loop body, so continue and break leave the loop body the same way"
+ },
+ {
+  "gate": "bimattribute_header_1.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 121,
+  "operator": "break-continue",
+  "original": "case QuickAction::UnlockSelected: if (in_sel) status_[i].locked = false; break;",
+  "mutated": "case QuickAction::UnlockSelected: if (in_sel) status_[i].locked = false; continue;",
+  "label": "equivalent",
+  "reason": "nothing follows the switch in the loop body, so continue and break leave the loop body the same way"
+ },
+ {
+  "gate": "bimattribute_header_1.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 122,
+  "operator": "break-continue",
+  "original": "case QuickAction::UnlockOthers: if (!in_sel) status_[i].locked = false; break;",
+  "mutated": "case QuickAction::UnlockOthers: if (!in_sel) status_[i].locked = false; continue;",
+  "label": "equivalent",
+  "reason": "nothing follows the switch in the loop body, so continue and break leave the loop body the same way"
+ },
+ {
+  "gate": "bimattribute_header_1.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 123,
+  "operator": "break-continue",
+  "original": "case QuickAction::ToggleAllShown: status_[i].shown = !status_[i].shown; break;",
+  "mutated": "case QuickAction::ToggleAllShown: status_[i].shown = !status_[i].shown; continue;",
+  "label": "equivalent",
+  "reason": "nothing follows the switch in the loop body, so continue and break leave the loop body the same way"
+ },
+ {
+  "gate": "bimattribute_header_1.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 147,
+  "operator": "literal-int",
+  "original": "return -1;",
+  "mutated": "return -2;",
+  "label": "equivalent",
+  "reason": "only the sign of the index is read by the callers"
+ },
+ {
+  "gate": "bimattribute_header_1.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 179,
+  "operator": "return-default",
+  "original": "return nullptr;",
+  "mutated": "return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_1.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 187,
+  "operator": "literal-int",
+  "original": "int Add(const std::string& name, const std::string& kind, const std::string& definition, int preferred = 0) {",
+  "mutated": "int Add(const std::string& name, const std::string& kind, const std::string& definition, int preferred = 1) {",
+  "label": "equivalent",
+  "reason": "a preferred index of 1 that is free is the lowest free index"
+ },
+ {
+  "gate": "bimattribute_header_1.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 188,
+  "operator": "return-default",
+  "original": "if (name.empty() || Find(name)) return 0;",
+  "mutated": "if (name.empty() || Find(name)) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_1.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 190,
+  "operator": "literal-int",
+  "original": "if (preferred > 0 && !IndexUsed(preferred)) idx = preferred;",
+  "mutated": "if (preferred > 1 && !IndexUsed(preferred)) idx = preferred;",
+  "label": "equivalent",
+  "reason": "a preferred index of 1 that is free is the lowest free index"
+ },
+ {
+  "gate": "bimattribute_header_1.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 196,
+  "operator": "relational",
+  "original": "auto pos = std::find_if(attrs_.begin(), attrs_.end(), [&](const Attribute& x) { return x.index > idx; });",
+  "mutated": "auto pos = std::find_if(attrs_.begin(), attrs_.end(), [&](const Attribute& x) { return x.index >= idx; });",
+  "label": "equivalent",
+  "reason": "attribute indexes are unique, so >= and > pick the same position"
+ },
+ {
+  "gate": "bimattribute_header_1.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 243,
+  "operator": "return-default",
+  "original": "if (!Find(name)) return r;",
+  "mutated": "if (!Find(name)) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_1.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 244,
+  "operator": "return-default",
+  "original": "if (!replacement.empty() && (replacement == name || !Find(replacement))) return r;",
+  "mutated": "if (!replacement.empty() && (replacement == name || !Find(replacement))) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_1.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 256,
+  "operator": "delete-statement",
+  "original": "++it;",
+  "mutated": ";",
+  "label": "equivalent",
+  "reason": "the element is visited once more with a value that is no longer the deleted name"
+ },
+ {
+  "gate": "bimattribute_header_1.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 300,
+  "operator": "relational",
+  "original": "FaceSurfaces(int faces, const std::string& material_surface, const std::string& general) : n_(faces < 0 ? 0 : faces), material_(material_surface), general_(general) {}",
+  "mutated": "FaceSurfaces(int faces, const std::string& material_surface, const std::string& general) : n_(faces <= 0 ? 0 : faces), material_(material_surface), general_(general) {}",
+  "label": "equivalent",
+  "reason": "faces <= 0 and faces < 1 select the same integers as faces < 0 together with the 0 result"
+ },
+ {
+  "gate": "bimattribute_header_1.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 300,
+  "operator": "literal-int",
+  "original": "FaceSurfaces(int faces, const std::string& material_surface, const std::string& general) : n_(faces < 0 ? 0 : faces), material_(material_surface), general_(general) {}",
+  "mutated": "FaceSurfaces(int faces, const std::string& material_surface, const std::string& general) : n_(faces < 1 ? 0 : faces), material_(material_surface), general_(general) {}",
+  "label": "equivalent",
+  "reason": "faces <= 0 and faces < 1 select the same integers as faces < 0 together with the 0 result"
+ },
+ {
+  "gate": "bimattribute_header_1.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 315,
+  "operator": "return-default",
+  "original": "if (face < 0 || face >= n_) return std::string();",
+  "mutated": "if (face < 0 || face >= n_) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_1.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 323,
+  "operator": "logical",
+  "original": "if (s.empty() || s == general_) return pen_colour;",
+  "mutated": "if (s.empty() && s == general_) return pen_colour;",
+  "label": "outside the claim",
+  "reason": "differs only for an own colour registered under the empty surface name"
+ },
+ {
+  "gate": "bimattribute_header_1.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 340,
+  "operator": "relational",
+  "original": "if (!true_to_weight || !(weight_mm > 0.0)) return 0.0;",
+  "mutated": "if (!true_to_weight || !(weight_mm >= 0.0)) return 0.0;",
+  "label": "equivalent",
+  "reason": "a weight of 0 returns weight_mm = 0 either way"
+ },
+ {
+  "gate": "bimattribute_header_1.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 340,
+  "operator": "return-default",
+  "original": "if (!true_to_weight || !(weight_mm > 0.0)) return 0.0;",
+  "mutated": "if (!true_to_weight || !(weight_mm > 0.0)) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 416,
+  "operator": "return-default",
+  "original": "return std::string();",
+  "mutated": "return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 463,
+  "operator": "literal-int",
+  "original": "double per_metre = 0;",
+  "mutated": "double per_metre = 1;",
+  "label": "equivalent",
+  "reason": "the initial value is overwritten in every branch that does not return"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 469,
+  "operator": "return-default",
+  "original": "else return std::string();",
+  "mutated": "else return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 470,
+  "operator": "return-default",
+  "original": "if (decimals < 0 || decimals > 6 || !std::isfinite(metres)) return std::string();",
+  "mutated": "if (decimals < 0 || decimals > 6 || !std::isfinite(metres)) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 472,
+  "operator": "unary-minus",
+  "original": "double p = 1.0;",
+  "mutated": "double p = -1.0;",
+  "label": "equivalent",
+  "reason": "round is odd, so rounding with a negated scale and dividing by it gives the same value"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 473,
+  "operator": "unary-minus",
+  "original": "for (int i = 0; i < decimals; ++i) p *= 10.0;",
+  "mutated": "for (int i = 0; i < decimals; ++i) p *= -10.0;",
+  "label": "equivalent",
+  "reason": "round is odd, so rounding with a negated scale and dividing by it gives the same value"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 505,
+  "operator": "return-default",
+  "original": "if (skins.empty() || !(gross_area >= 0.0) || !(opening_area >= 0.0) || opening_area > gross_area) return r;",
+  "mutated": "if (skins.empty() || !(gross_area >= 0.0) || !(opening_area >= 0.0) || opening_area > gross_area) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 508,
+  "operator": "return-default",
+  "original": "if (!(s.thickness > 0.0)) return SkinReport();",
+  "mutated": "if (!(s.thickness > 0.0)) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 550,
+  "operator": "return-default",
+  "original": "if (layers.empty()) return r;",
+  "mutated": "if (layers.empty()) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 554,
+  "operator": "return-default",
+  "original": "if (!(layers[i].thickness > 0.0)) return StackResult();",
+  "mutated": "if (!(layers[i].thickness > 0.0)) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 567,
+  "operator": "return-default",
+  "original": "if (decks > 1) return StackResult();",
+  "mutated": "if (decks > 1) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 574,
+  "operator": "return-default",
+  "original": "if (layers.empty()) return r;",
+  "mutated": "if (layers.empty()) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 578,
+  "operator": "return-default",
+  "original": "if (!(layers[i].thickness > 0.0)) return StackResult();",
+  "mutated": "if (!(layers[i].thickness > 0.0)) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 591,
+  "operator": "return-default",
+  "original": "if (decks > 1) return StackResult();",
+  "mutated": "if (decks > 1) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 599,
+  "operator": "return-default",
+  "original": "if (!(spacing > 0.0) || !(extent >= 0.0)) return out;",
+  "mutated": "if (!(spacing > 0.0) || !(extent >= 0.0)) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 618,
+  "operator": "return-default",
+  "original": "if (!(thickness > 0.0) || !(edge_length >= 0.0) || !(std::fabs(angle_deg) < 90.0)) return r;",
+  "mutated": "if (!(thickness > 0.0) || !(edge_length >= 0.0) || !(std::fabs(angle_deg) < 90.0)) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 635,
+  "operator": "arith",
+  "original": "s += a.x * b.y - b.x * a.y;",
+  "mutated": "s -= a.x * b.y - b.x * a.y;",
+  "label": "equivalent",
+  "reason": "the area is taken in absolute value, so its sign is not observed"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 637,
+  "operator": "unary-minus",
+  "original": "return 0.5 * s;",
+  "mutated": "return -0.5 * s;",
+  "label": "equivalent",
+  "reason": "the area is taken in absolute value, so its sign is not observed"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 652,
+  "operator": "relational",
+  "original": "for (std::size_t i = 0, j = n - 1; i < n; j = i++) {",
+  "mutated": "for (std::size_t i = 0, j = n - 1; i <= n; j = i++) {",
+  "label": "undefined-behaviour",
+  "reason": "out-of-range access or float-to-int overflow: killed under address, undefined-behaviour and float-cast-overflow sanitizers (killed (test failed))"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 652,
+  "operator": "literal-int",
+  "original": "for (std::size_t i = 0, j = n - 1; i < n; j = i++) {",
+  "mutated": "for (std::size_t i = 0, j = n - 0; i < n; j = i++) {",
+  "label": "undefined-behaviour",
+  "reason": "out-of-range access or float-to-int overflow: killed under address, undefined-behaviour and float-cast-overflow sanitizers (killed (test failed))"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 652,
+  "operator": "arith",
+  "original": "for (std::size_t i = 0, j = n - 1; i < n; j = i++) {",
+  "mutated": "for (std::size_t i = 0, j = n + 1; i < n; j = i++) {",
+  "label": "undefined-behaviour",
+  "reason": "out-of-range access or float-to-int overflow: killed under address, undefined-behaviour and float-cast-overflow sanitizers (killed (test failed))"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 657,
+  "operator": "relational",
+  "original": "if (len > 0.0) {",
+  "mutated": "if (len >= 0.0) {",
+  "label": "equivalent",
+  "reason": "a zero-length edge gives t = NaN and no boundary verdict, as when the block is skipped"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 659,
+  "operator": "unary-minus",
+  "original": "const double tc = t < 0.0 ? 0.0 : (t > 1.0 ? 1.0 : t);",
+  "mutated": "const double tc = t < 0.0 ? 0.0 : (t > 1.0 ? -1.0 : t);",
+  "label": "outside the claim",
+  "reason": "equal results for every outline whose edges are longer than 1e-9 (a point near an end is also near the next edge's start); only edges shorter than 1e-9 differ"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 659,
+  "operator": "relational",
+  "original": "const double tc = t < 0.0 ? 0.0 : (t > 1.0 ? 1.0 : t);",
+  "mutated": "const double tc = t < 0.0 ? 0.0 : (t >= 1.0 ? 1.0 : t);",
+  "label": "outside the claim",
+  "reason": "equal results for every outline whose edges are longer than 1e-9 (a point near an end is also near the next edge's start); only edges shorter than 1e-9 differ"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 659,
+  "operator": "literal-float",
+  "original": "const double tc = t < 0.0 ? 0.0 : (t > 1.0 ? 1.0 : t);",
+  "mutated": "const double tc = t < 0.0 ? 0.0 : (t > 1.0 ? 2.0 : t);",
+  "label": "outside the claim",
+  "reason": "equal results for every outline whose edges are longer than 1e-9 (a point near an end is also near the next edge's start); only edges shorter than 1e-9 differ"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 659,
+  "operator": "literal-float",
+  "original": "const double tc = t < 0.0 ? 0.0 : (t > 1.0 ? 1.0 : t);",
+  "mutated": "const double tc = t < 0.0 ? 1.0 : (t > 1.0 ? 1.0 : t);",
+  "label": "outside the claim",
+  "reason": "equal results for every outline whose edges are longer than 1e-9 (a point near an end is also near the next edge's start); only edges shorter than 1e-9 differ"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 659,
+  "operator": "relational",
+  "original": "const double tc = t < 0.0 ? 0.0 : (t > 1.0 ? 1.0 : t);",
+  "mutated": "const double tc = t <= 0.0 ? 0.0 : (t > 1.0 ? 1.0 : t);",
+  "label": "outside the claim",
+  "reason": "equal results for every outline whose edges are longer than 1e-9 (a point near an end is also near the next edge's start); only edges shorter than 1e-9 differ"
+ },
+ {
+  "gate": "bimattribute_header_2.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 659,
+  "operator": "literal-float",
+  "original": "const double tc = t < 0.0 ? 0.0 : (t > 1.0 ? 1.0 : t);",
+  "mutated": "const double tc = t < 0.0 ? 0.0 : (t > 1.0 ? 0.0 : t);",
+  "label": "outside the claim",
+  "reason": "equal results for every outline whose edges are longer than 1e-9 (a point near an end is also near the next edge's start); only edges shorter than 1e-9 differ"
+ },
+ {
+  "gate": "bimattribute_header_3.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 664,
+  "operator": "negation",
+  "original": "if (q.x < xc) inside = !inside;",
+  "mutated": "if (!(q.x < xc)) inside = !inside;",
+  "label": "equivalent",
+  "reason": "a closed polygon crosses a horizontal line an even number of times, so the parity of crossings on either side of the point is the same (a point on the boundary is decided earlier)"
+ },
+ {
+  "gate": "bimattribute_header_3.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 664,
+  "operator": "relational",
+  "original": "if (q.x < xc) inside = !inside;",
+  "mutated": "if (q.x <= xc) inside = !inside;",
+  "label": "equivalent",
+  "reason": "a closed polygon crosses a horizontal line an even number of times, so the parity of crossings on either side of the point is the same (a point on the boundary is decided earlier)"
+ },
+ {
+  "gate": "bimattribute_header_3.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 664,
+  "operator": "relational",
+  "original": "if (q.x < xc) inside = !inside;",
+  "mutated": "if (q.x > xc) inside = !inside;",
+  "label": "equivalent",
+  "reason": "a closed polygon crosses a horizontal line an even number of times, so the parity of crossings on either side of the point is the same (a point on the boundary is decided earlier)"
+ },
+ {
+  "gate": "bimattribute_header_3.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 678,
+  "operator": "return-default",
+  "original": "if (!(thickness > 0.0)) return r;",
+  "mutated": "if (!(thickness > 0.0)) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_3.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 680,
+  "operator": "return-default",
+  "original": "if (!(r.gross_area > 0.0)) return SlabNet();",
+  "mutated": "if (!(r.gross_area > 0.0)) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_3.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 680,
+  "operator": "relational",
+  "original": "if (!(r.gross_area > 0.0)) return SlabNet();",
+  "mutated": "if (!(r.gross_area >= 0.0)) return SlabNet();",
+  "label": "equivalent",
+  "reason": "an outline of area 0 gives a net area of at most 0, refused by the later test"
+ },
+ {
+  "gate": "bimattribute_header_3.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 684,
+  "operator": "return-default",
+  "original": "if (!(a > 0.0)) return SlabNet();",
+  "mutated": "if (!(a > 0.0)) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_3.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 686,
+  "operator": "return-default",
+  "original": "if (!PointInOrOnPolygon(outline, v)) return SlabNet();",
+  "mutated": "if (!PointInOrOnPolygon(outline, v)) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_3.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 691,
+  "operator": "return-default",
+  "original": "if (!(r.net_area > 0.0)) return SlabNet();",
+  "mutated": "if (!(r.net_area > 0.0)) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_3.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 708,
+  "operator": "return-default",
+  "original": "if (!(width > 0.0) || !(height > 0.0) || ref_point < 0 || ref_point > 8) return r;",
+  "mutated": "if (!(width > 0.0) || !(height > 0.0) || ref_point < 0 || ref_point > 8) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_3.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 709,
+  "operator": "unary-minus",
+  "original": "const double px = (ref_point % 3 - 1) * width / 2.0;",
+  "mutated": "const double px = (ref_point % -3 - 1) * width / 2.0;",
+  "label": "equivalent",
+  "reason": "the sign of the result of % follows the dividend in C++, so ref_point % -3 equals ref_point % 3"
+ },
+ {
+  "gate": "bimattribute_header_3.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 732,
+  "operator": "return-default",
+  "original": "if (!(len > 0.0) || !(thickness > 0.0)) return w;",
+  "mutated": "if (!(len > 0.0) || !(thickness > 0.0)) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_3.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 734,
+  "operator": "literal-int",
+  "original": "double left = 0;                             // distance of the left (outside) face from the reference line",
+  "mutated": "double left = 1;                             // distance of the left (outside) face from the reference line",
+  "label": "equivalent",
+  "reason": "the initial value is overwritten in every branch of the three-way choice"
+ },
+ {
+  "gate": "bimattribute_header_3.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 760,
+  "operator": "return-default",
+  "original": "if (!(length > 0.0) || !(height > 0.0)) return r;",
+  "mutated": "if (!(length > 0.0) || !(height > 0.0)) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_3.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 764,
+  "operator": "return-default",
+  "original": "if (!(o.x1 > o.x0) || !(o.y1 > o.y0)) return WallNet();",
+  "mutated": "if (!(o.x1 > o.x0) || !(o.y1 > o.y0)) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_3.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 765,
+  "operator": "return-default",
+  "original": "if (o.x0 < 0.0 || o.y0 < 0.0 || o.x1 > length || o.y1 > height) return WallNet();",
+  "mutated": "if (o.x0 < 0.0 || o.y0 < 0.0 || o.x1 > length || o.y1 > height) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_3.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 768,
+  "operator": "return-default",
+  "original": "if (o.x0 < p.x1 && p.x0 < o.x1 && o.y0 < p.y1 && p.y0 < o.y1) return WallNet();",
+  "mutated": "if (o.x0 < p.x1 && p.x0 < o.x1 && o.y0 < p.y1 && p.y0 < o.y1) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_3.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 786,
+  "operator": "return-default",
+  "original": "if (!(len > 0.0) || !(offset >= 0.0) || u0 < 0.0 || u1 < 0.0 || u0 > len || u1 > len || u0 == u1) return r;",
+  "mutated": "if (!(len > 0.0) || !(offset >= 0.0) || u0 < 0.0 || u1 < 0.0 || u0 > len || u1 > len || u0 == u1) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_3.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 786,
+  "operator": "relational",
+  "original": "if (!(len > 0.0) || !(offset >= 0.0) || u0 < 0.0 || u1 < 0.0 || u0 > len || u1 > len || u0 == u1) return r;",
+  "mutated": "if (!(len >= 0.0) || !(offset >= 0.0) || u0 < 0.0 || u1 < 0.0 || u0 > len || u1 > len || u0 == u1) return r;",
+  "label": "equivalent",
+  "reason": "a host of zero length leaves only distances 0 and 0, refused as equal distances"
+ },
+ {
+  "gate": "bimattribute_header_3.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 805,
+  "operator": "return-default",
+  "original": "if (!(turn_deg > 0.0) || !(turn_deg < 90.0) || steps < 1 || !(distance > 0.0)) return w;",
+  "mutated": "if (!(turn_deg > 0.0) || !(turn_deg < 90.0) || steps < 1 || !(distance > 0.0)) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_3.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 809,
+  "operator": "literal-int",
+  "original": "double ang = 0;",
+  "mutated": "double ang = 1;",
+  "label": "equivalent",
+  "reason": "the initial value is overwritten in every branch"
+ },
+ {
+  "gate": "bimattribute_header_3.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 829,
+  "operator": "relational",
+  "original": "if (!(box->x1 > box->x0) || !(box->y1 > box->y0)) return false;",
+  "mutated": "if (!(box->x1 > box->x0) || !(box->y1 >= box->y0)) return false;",
+  "label": "equivalent",
+  "reason": "an empty height is refused by the test of the stretched box a few lines later"
+ },
+ {
+  "gate": "bimattribute_header_4.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 862,
+  "operator": "relational",
+  "original": "while (d > 0 && last[d - 1] >= '0' && last[d - 1] <= '9') --d;",
+  "mutated": "while (d >= 0 && last[d - 1] >= '0' && last[d - 1] <= '9') --d;",
+  "label": "undefined-behaviour",
+  "reason": "out-of-range access or float-to-int overflow: killed under address, undefined-behaviour and float-cast-overflow sanitizers (killed (test failed))"
+ },
+ {
+  "gate": "bimattribute_header_4.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 883,
+  "operator": "return-default",
+  "original": "if (!upper && !lower) return std::string();",
+  "mutated": "if (!upper && !lower) return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ },
+ {
+  "gate": "bimattribute_header_4.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 905,
+  "operator": "relational",
+  "original": "for (int k = 0; k < 22; ++k) {",
+  "mutated": "for (int k = 0; k <= 22; ++k) {",
+  "label": "undefined-behaviour",
+  "reason": "out-of-range access or float-to-int overflow: killed under address, undefined-behaviour and float-cast-overflow sanitizers (killed (test failed))"
+ },
+ {
+  "gate": "bimattribute_header_4.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 905,
+  "operator": "literal-int",
+  "original": "for (int k = 0; k < 22; ++k) {",
+  "mutated": "for (int k = 0; k < 23; ++k) {",
+  "label": "undefined-behaviour",
+  "reason": "out-of-range access or float-to-int overflow: killed under address, undefined-behaviour and float-cast-overflow sanitizers (killed (test failed))"
+ },
+ {
+  "gate": "bimattribute_header_4.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 911,
+  "operator": "unary-minus",
+  "original": "const int bit = (bytes[static_cast<std::size_t>(pos / 8)] >> (7 - pos % 8)) & 1;",
+  "mutated": "const int bit = (bytes[static_cast<std::size_t>(pos / 8)] >> (7 - pos % -8)) & 1;",
+  "label": "equivalent",
+  "reason": "the sign of the result of % follows the dividend in C++, so pos % -8 equals pos % 8 (clean under the sanitizers)"
+ },
+ {
+  "gate": "bimattribute_header_4.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 928,
+  "operator": "relational",
+  "original": "for (int i = 0; i < bits; ++i) {",
+  "mutated": "for (int i = 0; i <= bits; ++i) {",
+  "label": "undefined-behaviour",
+  "reason": "out-of-range access or float-to-int overflow: killed under address, undefined-behaviour and float-cast-overflow sanitizers (killed (sanitizer))"
+ },
+ {
+  "gate": "bimattribute_header_4.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 930,
+  "operator": "unary-minus",
+  "original": "if ((v >> (bits - 1 - i)) & 1) b[static_cast<std::size_t>(pos / 8)] = static_cast<std::uint8_t>(b[static_cast<std::size_t>(pos / 8)] | (1 << (7 - pos % 8)));",
+  "mutated": "if ((v >> (bits - 1 - i)) & 1) b[static_cast<std::size_t>(pos / 8)] = static_cast<std::uint8_t>(b[static_cast<std::size_t>(pos / 8)] | (1 << (7 - pos % -8)));",
+  "label": "equivalent",
+  "reason": "the sign of the result of % follows the dividend in C++, so pos % -8 equals pos % 8 (clean under the sanitizers)"
+ },
+ {
+  "gate": "bimattribute_header_4.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 947,
+  "operator": "literal-int",
+  "original": "int v = 0;",
+  "mutated": "int v = 1;",
+  "label": "equivalent",
+  "reason": "the initial value is overwritten in every branch that does not return"
+ },
+ {
+  "gate": "bimattribute_header_4.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 952,
+  "operator": "unary-minus",
+  "original": "b[static_cast<std::size_t>(nib / 2)] = static_cast<std::uint8_t>(b[static_cast<std::size_t>(nib / 2)] | (nib % 2 == 0 ? v << 4 : v));",
+  "mutated": "b[static_cast<std::size_t>(nib / 2)] = static_cast<std::uint8_t>(b[static_cast<std::size_t>(nib / 2)] | (nib % -2 == 0 ? v << 4 : v));",
+  "label": "equivalent",
+  "reason": "the sign of the result of % follows the dividend in C++, so nib % -2 == 0 equals nib % 2 == 0 (clean under the sanitizers)"
+ },
+ {
+  "gate": "bimattribute_header_4.json",
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 994,
+  "operator": "return-default",
+  "original": "return 0.0;",
+  "mutated": "return {};",
+  "label": "equivalent",
+  "reason": "return {} builds the same default value the original returned (an untouched default result, an empty container or text, 0 or nullptr)"
+ }
+]

@@ -1,0 +1,58 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 862,
+  "original": "  while (d > 0 && last[d - 1] >= '0' && last[d - 1] <= '9') --d;",
+  "mutated": "  while (d >= 0 && last[d - 1] >= '0' && last[d - 1] <= '9') --d;",
+  "status": "killed (test failed)",
+  "detail": ""
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 905,
+  "original": "  for (int k = 0; k < 22; ++k) {",
+  "mutated": "  for (int k = 0; k <= 22; ++k) {",
+  "status": "killed (test failed)",
+  "detail": ""
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 905,
+  "original": "  for (int k = 0; k < 22; ++k) {",
+  "mutated": "  for (int k = 0; k < 23; ++k) {",
+  "status": "killed (test failed)",
+  "detail": ""
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 911,
+  "original": "      const int bit = (bytes[static_cast<std::size_t>(pos / 8)] >> (7 - pos % 8)) & 1;",
+  "mutated": "      const int bit = (bytes[static_cast<std::size_t>(pos / 8)] >> (7 - pos % -8)) & 1;",
+  "status": "survived (clean under address and undefined-behaviour sanitizers)",
+  "detail": ""
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 928,
+  "original": "    for (int i = 0; i < bits; ++i) {",
+  "mutated": "    for (int i = 0; i <= bits; ++i) {",
+  "status": "killed (sanitizer)",
+  "detail": "ok: D8-ARCHICAD-IFC-0012 [encode upper 00000000000000000000000000000000]: lines eq/tmp/claude-0/s/776610869302/scratchpad/g/asan_tmp/bimattribute_asan_i9cn1ttd/"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 930,
+  "original": "      if ((v >> (bits - 1 - i)) & 1) b[static_cast<std::size_t>(pos / 8)] = static_cast<std::uint8_t>(b[static_cast<std::size_t>(pos / 8)] | (1 << (7 - pos % 8)));",
+  "mutated": "      if ((v >> (bits - 1 - i)) & 1) b[static_cast<std::size_t>(pos / 8)] = static_cast<std::uint8_t>(b[static_cast<std::size_t>(pos / 8)] | (1 << (7 - pos % -8)));",
+  "status": "survived (clean under address and undefined-behaviour sanitizers)",
+  "detail": ""
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/sq32_bimattribute.h",
+  "line": 952,
+  "original": "    b[static_cast<std::size_t>(nib / 2)] = static_cast<std::uint8_t>(b[static_cast<std::size_t>(nib / 2)] | (nib % 2 == 0 ? v << 4 : v));",
+  "mutated": "    b[static_cast<std::size_t>(nib / 2)] = static_cast<std::uint8_t>(b[static_cast<std::size_t>(nib / 2)] | (nib % -2 == 0 ? v << 4 : v));",
+  "status": "survived (clean under address and undefined-behaviour sanitizers)",
+  "detail": ""
+ }
+]

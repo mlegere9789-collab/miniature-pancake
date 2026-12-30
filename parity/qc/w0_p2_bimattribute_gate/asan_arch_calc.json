@@ -1,0 +1,18 @@
+[
+ {
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 50,
+  "original": "  if (!(total_rise > 0) || !(r.min_riser > 0)) return out;",
+  "mutated": "  if (!(total_rise > 0) || !(r.min_riser >= 0)) return out;",
+  "status": "killed (sanitizer)",
+  "detail": "/tmp/claude-0/s/776610869302/scratchpad/g/asan_tmp/bimattribute_asan_1aoeo7ru/mut_0.cpp:52:48: runtime error: inf is outside the range of representable values o"
+ },
+ {
+  "file": "dino8-kernel/src/arch_calc.cpp",
+  "line": 50,
+  "original": "  if (!(total_rise > 0) || !(r.min_riser > 0)) return out;",
+  "mutated": "  if (!(total_rise > 0) && !(r.min_riser > 0)) return out;",
+  "status": "killed (sanitizer)",
+  "detail": "/tmp/claude-0/s/776610869302/scratchpad/g/asan_tmp/bimattribute_asan_1aoeo7ru/mut_1.cpp:52:48: runtime error: inf is outside the range of representable values o"
+ }
+]
