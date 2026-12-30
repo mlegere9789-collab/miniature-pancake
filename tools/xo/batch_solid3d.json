@@ -11,7 +11,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "volume equals the shoelace area of the polygon times the height along z, and the surface area is the two caps plus the parallelogram walls, whatever the slant of the direction, the winding of the polygon or its convexity"
+     "text": "volume equals the shoelace area of the polygon times the height along z, and the surface area is the two caps plus the parallelogram walls, whatever the slant of the direction or the convexity of the polygon; the capped solid has twice the vertices of the cap and, as faces, two per cap face plus two per outline edge"
     },
     {
      "id": "c2",
@@ -299,7 +299,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "number of separate bodies of a union of separate boxes, of a bar cut across, of overlapping boxes and of a body with a closed cavity"
+     "text": "number of separate bodies of a union of separate boxes, of a bar cut across, of overlapping boxes"
     },
     {
      "id": "c2",
