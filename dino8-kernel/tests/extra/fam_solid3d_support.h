@@ -37,7 +37,7 @@ struct Got {
   std::vector<Mass> pieces;  // separated bodies (volume and centroid only)
 };
 
-inline Mesh BoxMesh(const std::vector<double>& b) {
+inline Mesh BoxMesh(const std::vector<double>& b, bool quads = false) {
   Mesh m;
   const double xs[2] = {b[0], b[3]}, ys[2] = {b[1], b[4]}, zs[2] = {b[2], b[5]};
   for (int k = 0; k < 2; ++k)
@@ -45,6 +45,15 @@ inline Mesh BoxMesh(const std::vector<double>& b) {
       for (int i = 0; i < 2; ++i)
         m.raw().m_V.Append(ON_3fPoint(static_cast<float>(xs[i]), static_cast<float>(ys[j]), static_cast<float>(zs[k])));
   const int tri[12][3] = {{0, 2, 1}, {1, 2, 3}, {4, 5, 6}, {5, 7, 6}, {0, 1, 4}, {1, 5, 4}, {2, 6, 3}, {3, 6, 7}, {0, 4, 2}, {2, 4, 6}, {1, 3, 5}, {3, 7, 5}};
+  if (quads) {  // the same six sides as quad faces (corners in the winding of the triangles above)
+    const int quad[6][4] = {{0, 2, 3, 1}, {4, 5, 7, 6}, {0, 1, 5, 4}, {2, 6, 7, 3}, {0, 4, 6, 2}, {1, 3, 7, 5}};
+    for (const auto& q : quad) {
+      ON_MeshFace f;
+      for (int i = 0; i < 4; ++i) f.vi[i] = q[i];
+      m.raw().m_F.Append(f);
+    }
+    return m;
+  }
   for (const auto& t : tri) {
     ON_MeshFace f;
     f.vi[0] = t[0];
@@ -82,37 +91,44 @@ inline Got Run(const Case& c) {
   Got g;
   try {
     const std::vector<double>& p = c.p;
+    const bool quad = (c.groups & gQuad) != 0;
     switch (c.kind) {
       case kMeshExtrude: {
         Mesh cap;
         const size_t n = (p.size() - 1) / 2;
         for (size_t i = 0; i < n; ++i) cap.raw().m_V.Append(ON_3fPoint(static_cast<float>(p[1 + 2 * i]), static_cast<float>(p[2 + 2 * i]), static_cast<float>(p[0])));
-        for (size_t i = 0; i + 2 < c.r.size(); i += 3) {
+        if (c.r.size() == 4) {  // one quad face
           ON_MeshFace f;
-          f.vi[0] = static_cast<int>(c.r[i]);
-          f.vi[1] = static_cast<int>(c.r[i + 1]);
-          f.vi[2] = static_cast<int>(c.r[i + 2]);
-          f.vi[3] = f.vi[2];
+          for (int i = 0; i < 4; ++i) f.vi[i] = static_cast<int>(c.r[static_cast<size_t>(i)]);
           cap.raw().m_F.Append(f);
+        } else {
+          for (size_t i = 0; i + 2 < c.r.size(); i += 3) {
+            ON_MeshFace f;
+            f.vi[0] = static_cast<int>(c.r[i]);
+            f.vi[1] = static_cast<int>(c.r[i + 1]);
+            f.vi[2] = static_cast<int>(c.r[i + 2]);
+            f.vi[3] = f.vi[2];
+            cap.raw().m_F.Append(f);
+          }
         }
         MeshMass(Mesh::ExtrudeCappedSolid(cap, Vector3d(c.q[0], c.q[1], c.q[2])), g.m, g.has_mass, g.faces, &g.props);
         break;
       }
       case kMeshBool: {
-        Mesh m = dino8::kernel::BooleanCombine(BoxMesh(p), BoxMesh(c.q), ToOp(c.op));
-        if (c.op2 >= 0) m = dino8::kernel::BooleanCombine(m, BoxMesh(c.r), ToOp(c.op2));
+        Mesh m = dino8::kernel::BooleanCombine(BoxMesh(p, quad), BoxMesh(c.q), ToOp(c.op));
+        if (c.op2 >= 0) m = dino8::kernel::BooleanCombine(m, BoxMesh(c.r, quad), ToOp(c.op2));
         MeshMass(m, g.m, g.has_mass, g.faces, &g.props);
         break;
       }
       case kMeshSplit: {
-        const auto halves = dino8::kernel::SplitByPlane(BoxMesh(p), Vector3d(c.q[0], c.q[1], c.q[2]), c.q[3]);
+        const auto halves = dino8::kernel::SplitByPlane(BoxMesh(p, quad), Vector3d(c.q[0], c.q[1], c.q[2]), c.q[3]);
         MeshMass(halves.first, g.m, g.has_mass, g.faces, &g.props);
         MeshMass(halves.second, g.second, g.second_has_mass, g.second_faces, &g.second_props);
         break;
       }
       case kMeshDecompose: {
-        Mesh m = dino8::kernel::BooleanCombine(BoxMesh(p), BoxMesh(c.q), ToOp(c.op));
-        if (c.op2 >= 0) m = dino8::kernel::BooleanCombine(m, BoxMesh(c.r), ToOp(c.op2));
+        Mesh m = dino8::kernel::BooleanCombine(BoxMesh(p, quad), BoxMesh(c.q), ToOp(c.op));
+        if (c.op2 >= 0) m = dino8::kernel::BooleanCombine(m, BoxMesh(c.r, quad), ToOp(c.op2));
         for (const Mesh& piece : dino8::kernel::Decompose(m)) {
           Mass pm{};
           bool has = false;
@@ -202,6 +218,11 @@ inline void CheckRow(const char* row, const std::vector<Case>& cases, const char
   (void)clause;
   for (const Case& c : cases) {
     const int m = mask & c.groups;
+    if ((mask & gRefuse) && (c.groups & gRefuse)) {
+      const Got r = Run(c);
+      d8test::Check(!r.ok && !r.error.empty(), famh::Where(row, c.label, "refused with a message").c_str());
+      continue;
+    }
     if (!m && !(mask & (gCount | gPieces))) continue;
     if ((mask & (gCount | gPieces)) && c.kind != kMeshDecompose) continue;
     const Got g = Run(c);

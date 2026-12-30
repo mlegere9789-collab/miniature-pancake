@@ -27,7 +27,7 @@ PI = math.pi
 # kinds (must match fam_solid3d_types.h)
 K_BOX, K_SPHERE, K_SPHEREW, K_CYL, K_CONE, K_EXTRUDE, K_TAPER, K_REVOLVE, K_MBOOL, K_MSPLIT, K_MDECOMP, K_MEXTRUDE = range(12)
 # groups
-G_V, G_A, G_C, G_I, G_B = 1, 2, 4, 8, 16
+G_V, G_A, G_C, G_I, G_B, G_REFUSE, G_QUAD = 1, 2, 4, 8, 16, 128, 256
 OPS = {"union": 0, "intersect": 1, "subtract": 2}
 
 
@@ -364,7 +364,12 @@ def ear_clip(pts):
     return tris
 
 
-def mextrude_case(row, label, pts, z0, d, rel=(1e-6, 1e-6, 1e-6, 1e-6)):
+def mextrude_refusal(row, label, pts, tris):
+    case(row, label, K_MEXTRUDE, [0.0] + [v for xy in pts for v in xy], None, G_REFUSE, q=[0, 0, 1], r=[v for t in tris for v in t])
+    CASES[row][-1].update(tv=0, ta=0, tc=0, ti=0)
+
+
+def mextrude_case(row, label, pts, z0, d, rel=(1e-6, 1e-6, 1e-6, 1e-6), quad=False):
     fp = [(Fr(x).limit_denominator(10 ** 9), Fr(y).limit_denominator(10 ** 9)) for x, y in pts]
     zb, dd = z0, list(d)
     if dd[2] < 0:
@@ -376,9 +381,9 @@ def mextrude_case(row, label, pts, z0, d, rel=(1e-6, 1e-6, 1e-6, 1e-6)):
     w = want_from(mm.v, prism_area(fp, dd), c, C)
     area2 = sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1] for i in range(len(pts)))
     ccw = list(pts) if area2 > 0 else list(reversed(pts))
-    tris = ear_clip(ccw)
+    tris = ear_clip(ccw) if not quad else [(0, 1, 2, 3)]
     if d[2] > 0:                                   # the cap must face away from the extrusion: clockwise seen from +z
-        tris = [(a, c_, b) for (a, b, c_) in tris]
+        tris = [(a, c_, b) for (a, b, c_) in tris] if not quad else [(0, 3, 2, 1)]
     p = [z0]
     for x, y in ccw:
         p += [x, y]
@@ -425,6 +430,10 @@ mextrude_case(R9, "profile in the plane z=1 pushed by (-0.5, 2, 3)", [(-2, -1), 
 mextrude_case(R9, "concave arrow-head profile pushed up 4", [(0, 0), (6, 0), (6, 2), (2, 2), (2, 5), (0, 5)], 0, (0, 0, 4))
 mextrude_case(R9, "triangle profile pushed downwards by 2", [(0, 0), (5, 0), (0, 3)], 2, (0, 0, -2))
 mextrude_case(R9, "thin rectangle 0.2 x 9 pushed 0.3", [(0, 0), (0.2, 0), (0.2, 9), (0, 9)], 0, (0, 0, 0.3))
+mextrude_case(R9, "rectangle given as one quad face, pushed up 3", [(0, 0), (4, 0), (4, 2), (0, 2)], 0, (0, 0, 3), quad=True)
+mextrude_case(R9, "rectangle given as one quad face, pushed down 1.5", [(1, 1), (3, 1), (3, 5), (1, 5)], 2, (0, 0, -1.5), quad=True)
+mextrude_refusal(R9, "two triangles that touch only at a corner (the outline crosses itself) are refused", [(0, 0), (2, 0), (1, 1), (2, 2), (0, 2)], [(0, 1, 2), (2, 3, 4)])
+mextrude_refusal(R9, "a closed cap (a tetrahedron skin, no outline) is refused", [(0, 0), (2, 0), (0, 2), (0.5, 0.5)], [(0, 2, 1), (0, 1, 3), (1, 2, 3), (2, 0, 3)])
 mextrude_case(R9, "profile with negative coordinates pushed 1.5 in a direction tilted along -x", [(-5, -4), (-1, -4), (-1, -1), (-5, -1)], -2, (-1.5, 0, 1.5))
 
 # ---------------------------------------------------------------- row 0010: revolution of a rectangle
@@ -525,20 +534,20 @@ def combine(a, b, op):
     return {"union": a | b, "intersect": a & b, "subtract": a - b}[op]
 
 
-def mbool_case(row, label, a, b, op, c=None, op2=None, rel=(1e-6, 1e-6, 1e-6, 1e-6)):
+def mbool_case(row, label, a, b, op, c=None, op2=None, rel=(1e-6, 1e-6, 1e-6, 1e-6), quad=False):
     cs = combine(cells(a), cells(b), op)
     if c is not None:
         cs = combine(cs, cells(c), op2)
     res = cell_mass(cs)
     if res is None:
-        case(row, label, K_MBOOL, a, dict(v=0.0, a=0.0, cx=0, cy=0, cz=0, ixx=0, iyy=0, izz=0, ixy=0, iyz=0, ixz=0), G_V | G_A, rel, q=b,
+        case(row, label, K_MBOOL, a, dict(v=0.0, a=0.0, cx=0, cy=0, cz=0, ixx=0, iyy=0, izz=0, ixy=0, iyz=0, ixz=0), G_V | G_A | (G_QUAD if quad else 0), rel, q=b,
              r=c or [], op=OPS[op], op2=OPS[op2] if op2 else -1)
         CASES[row][-1].update(tv=1e-9, ta=1e-9)
         return
     mm, area = res
     cc, C = mm.report()
     w = want_from(mm.v, area, cc, C)
-    case(row, label, K_MBOOL, a, w, ALL, rel, q=b, r=c or [], op=OPS[op], op2=OPS[op2] if op2 else -1)
+    case(row, label, K_MBOOL, a, w, ALL | (G_QUAD if quad else 0), rel, q=b, r=c or [], op=OPS[op], op2=OPS[op2] if op2 else -1)
 
 
 R17 = "D8-AUTOCAD-SOLID3D-0017"
@@ -551,6 +560,8 @@ mbool_case(R17, "three boxes: (A union B) union C, an L shape", [0, 0, 0, 3, 1, 
 mbool_case(R17, "boxes with negative coordinates", [-3, -2, -1, 1, 2, 3], [-1, 0, 1, 4, 3, 5], "union")
 mbool_case(R17, "union is symmetric in its operands (operands swapped)", [1, 1, 1, 3, 3, 3], [0, 0, 0, 2, 2, 2], "union")
 
+mbool_case(R17, "overlapping cubes given as six-quad meshes", [0, 0, 0, 2, 2, 2], [1, 1, 1, 3, 3, 3], "union", quad=True)
+
 R18 = "D8-AUTOCAD-SOLID3D-0018"
 mbool_case(R18, "corner overlap: A minus B removes a unit cube from a 2-cube (volume 7)", [0, 0, 0, 2, 2, 2], [1, 1, 1, 3, 3, 3], "subtract")
 mbool_case(R18, "corner overlap, reversed operands: B minus A", [1, 1, 1, 3, 3, 3], [0, 0, 0, 2, 2, 2], "subtract")
@@ -562,6 +573,8 @@ mbool_case(R18, "cut across a bar leaves two separate blocks", [0, 0, 0, 5, 2, 2
 mbool_case(R18, "two tools in turn: (A minus B) minus C", [0, 0, 0, 6, 3, 3], [1, 0, 0, 2, 3, 3], "subtract", c=[3, 1, 1, 5, 2, 4], op2="subtract")
 mbool_case(R18, "target fully inside the tool: nothing left", [1, 1, 1, 2, 2, 2], [0, 0, 0, 4, 4, 4], "subtract")
 
+mbool_case(R18, "pocket in a cube given as six-quad meshes", [0, 0, 0, 4, 4, 4], [1, 1, 2, 3, 3, 5], "subtract", quad=True)
+
 R19 = "D8-AUTOCAD-SOLID3D-0019"
 mbool_case(R19, "corner overlap of two 2-cubes: a unit cube", [0, 0, 0, 2, 2, 2], [1, 1, 1, 3, 3, 3], "intersect")
 mbool_case(R19, "a box inside a larger box: the common part is the smaller box", [0, 0, 0, 4, 4, 4], [1, 1, 1, 2, 3, 2], "intersect")
@@ -570,6 +583,8 @@ mbool_case(R19, "separate boxes: the common part is empty", [0, 0, 0, 2, 2, 2], 
 mbool_case(R19, "boxes that only share a face: the common part is empty", [0, 0, 0, 2, 2, 2], [2, 0, 0, 4, 2, 2], "intersect")
 mbool_case(R19, "three boxes: (A intersect B) intersect C", [0, 0, 0, 5, 5, 5], [1, 1, 1, 6, 4, 4], "intersect", c=[2, 0, 2, 4, 3, 7], op2="intersect")
 mbool_case(R19, "off-centre overlap with negative coordinates", [-3, -2, -1, 1, 2, 3], [-1, 0, 1, 4, 3, 5], "intersect")
+
+mbool_case(R19, "overlapping cubes given as six-quad meshes", [0, 0, 0, 2, 2, 2], [1, 1, 1, 3, 3, 3], "intersect", quad=True)
 
 # ---------------------------------------------------------------- row 0021: split of a box by a plane (polygon clip oracle)
 
@@ -597,7 +612,7 @@ def piece_mass(poly, z0, z1):
     return want_from(mm.v, prism_area(fp, [0, 0, z1 - z0]), c, C)
 
 
-def split_case(row, label, nrm, off, box=(0, 0, 0, 4, 4, 2), rel=(1e-6, 1e-6, 1e-6, 1e-6)):
+def split_case(row, label, nrm, off, box=(0, 0, 0, 4, 4, 2), rel=(1e-6, 1e-6, 1e-6, 1e-6), quad=False):
     x0, y0, z0, x1, y1, z1 = box
     rect = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
     L = math.sqrt(nrm[0] ** 2 + nrm[1] ** 2 + nrm[2] ** 2)
@@ -624,7 +639,7 @@ def split_case(row, label, nrm, off, box=(0, 0, 0, 4, 4, 2), rel=(1e-6, 1e-6, 1e
     t = {k: max(ta_[k], tb_[k]) for k in ta_}
     case(row, label, K_MSPLIT, list(box), ent[0], ALL, rel, q=list(nrm) + [off], r=[])
     CASES[row][-1]["pieces"] = [ent[1]]
-    CASES[row][-1]["groups"] = ALL
+    CASES[row][-1]["groups"] = ALL | (G_QUAD if quad else 0)
     CASES[row][-1]["empty"] = [wa is None, wb is None]
     CASES[row][-1].update(t)
 
@@ -636,6 +651,7 @@ split_case(R21, "plane x=1.5 (normal +x)", (1, 0, 0), 1.5)
 split_case(R21, "plane y=-1 given by normal -y and offset -1 (the plane y=1): the first piece is the y<=1 side", (0, -1, 0), -1.0)
 split_case(R21, "vertical plane x+y=3 (normal (1,1,0), offset 3/sqrt(2) along the unit normal) cutting off a corner prism", (1, 1, 0), 3.0 / math.sqrt(2))
 split_case(R21, "vertical plane with normal (3,4,0): 3x+4y=12 is offset 12/5 along the unit normal", (3, 4, 0), 2.4)
+split_case(R21, "plane x=1.5 through a box given as a six-quad mesh", (1, 0, 0), 1.5, quad=True)
 split_case(R21, "plane well above the solid: the +normal piece is empty and the other is the whole box", (0, 0, 1), 10.0)
 split_case(R21, "plane well below the solid: the +normal piece is the whole box and the other is empty", (0, 0, 1), -5.0)
 
@@ -643,7 +659,7 @@ split_case(R21, "plane well below the solid: the +normal piece is the whole box 
 R51 = "D8-AUTOCAD-SOLID3D-0051"
 
 
-def decomp_case(row, label, a, b, op, c=None, op2=None):
+def decomp_case(row, label, a, b, op, c=None, op2=None, quad=False):
     cs = combine(cells(a), cells(b), op)
     if c is not None:
         cs = combine(cs, cells(c), op2)
@@ -654,12 +670,13 @@ def decomp_case(row, label, a, b, op, c=None, op2=None):
         cc, C = mm.report()
         pcs.append(dict(v=float(mm.v), a=float(area), cx=float(cc[0]), cy=float(cc[1]), cz=float(cc[2])))
     pcs.sort(key=lambda d: (round(d["cx"], 9), round(d["cy"], 9), round(d["cz"], 9)))
-    case(row, label, K_MDECOMP, a, None, G_V, q=b, r=c or [], op=OPS[op], op2=OPS[op2] if op2 else -1, pieces=pcs)
+    case(row, label, K_MDECOMP, a, None, G_V | (G_QUAD if quad else 0), q=b, r=c or [], op=OPS[op], op2=OPS[op2] if op2 else -1, pieces=pcs)
     CASES[row][-1].update(tv=1e-6, ta=1e-6, tc=1e-6, ti=0)
 
 
 decomp_case(R51, "union of two separate boxes separates into two bodies", [0, 0, 0, 1, 1, 1], [3, 0, 0, 5, 2, 1], "union")
 decomp_case(R51, "a cut across a bar separates it into two blocks", [0, 0, 0, 5, 2, 2], [2, -1, -1, 3, 3, 3], "subtract")
+decomp_case(R51, "separate boxes given as six-quad meshes", [0, 0, 0, 1, 1, 1], [3, 0, 0, 5, 2, 1], "union", quad=True)
 decomp_case(R51, "overlapping boxes stay one body", [0, 0, 0, 2, 2, 2], [1, 1, 1, 3, 3, 3], "union")
 decomp_case(R51, "three separate boxes in a row (A union B) union C", [0, 0, 0, 1, 1, 1], [3, 0, 0, 4, 1, 1], "union", c=[6, 0, 0, 8, 2, 2], op2="union")
 decomp_case(R51, "a slab cut by two tools into three blocks", [0, 0, 0, 7, 2, 1], [1, -1, -1, 2, 3, 2], "subtract", c=[4, -1, -1, 5, 3, 2], op2="subtract")
@@ -754,7 +771,8 @@ ROWS = {
              src="dino8-kernel/src/mesh.cpp", short="extrude", what="the capped mesh solid made by pushing a flat closed polygon along a direction",
              clauses=[("c1", "volume equals the shoelace area of the polygon times the height along z, and the surface area is the two caps plus the parallelogram walls, whatever the slant of the direction, the winding of the polygon or its convexity"),
                       ("c2", "centroid is the polygon centroid shifted by half the direction vector"),
-                      ("c3", "origin moments, centroidal moments and products of inertia, principal moments and radii of gyration from the exact polygon second moments")],
+                      ("c3", "origin moments, centroidal moments and products of inertia, principal moments and radii of gyration from the exact polygon second moments"),
+                      ("c4", "a cap whose outline touches itself, or a cap that has no outline at all, is refused")],
              rest="the exact B-rep extrusion (closed profiles to solids, open ones to surfaces, taper angle, path, formula-driven height, solid or surface mode), profiles that are not triangulated flat caps, a direction lying in the profile plane, the command prompts"),
     R10: dict(test="FamSolid3dRevolveMassProperties", op="Brep::Revolve with Volume, Area and VolumeMassProperties",
               src="dino8-kernel/src/sweep.cpp", short="revolve", what="the solid made by revolving a rectangular profile about an axis (two points) through a start angle and a sweep angle",
@@ -798,7 +816,7 @@ MASKS = {(R1, "c1"): G_V | G_A, (R1, "c2"): G_C, (R1, "c3"): G_I, (R1, "c4"): G_
          (R2, "c1"): G_V | G_A, (R2, "c2"): G_C | G_I, (R2, "c3"): G_B,
          (R3, "c1"): G_V | G_A, (R3, "c2"): G_C, (R3, "c3"): G_I, (R3, "c4"): G_B,
          (R4, "c1"): G_V | G_A, (R4, "c2"): G_C, (R4, "c3"): G_I, (R4, "c4"): G_B,
-         (R9, "c1"): G_V | G_A, (R9, "c2"): G_C, (R9, "c3"): G_I,
+         (R9, "c1"): G_V | G_A, (R9, "c2"): G_C, (R9, "c3"): G_I, (R9, "c4"): G_REFUSE,
          (R10, "c1"): G_V | G_A, (R10, "c2"): G_C, (R10, "c3"): G_I,
          (R17, "c1"): G_V | G_A, (R17, "c2"): G_C | G_I,
          (R18, "c1"): G_V | G_A, (R18, "c2"): G_C | G_I,

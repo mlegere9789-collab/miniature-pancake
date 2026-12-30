@@ -10,7 +10,7 @@ namespace fam_solid3d {
 // (the first eight numbers are reserved for the exact B-rep primitives of the generator, which this batch does not deliver)
 enum Kind { kMeshBool = 8, kMeshSplit = 9, kMeshDecompose = 10, kMeshExtrude = 11 };
 // groups of fields a case pins (and a clause checks)
-enum Group { gV = 1, gA = 2, gC = 4, gI = 8, gB = 16, gCount = 32, gPieces = 64 };
+enum Group { gV = 1, gA = 2, gC = 4, gI = 8, gB = 16, gCount = 32, gPieces = 64, gRefuse = 128, gQuad = 256 };
 
 // volume, area, centroid, centroidal moments (ixy etc. are the products of inertia, positive for an integral of xy that is positive), the same moments about the
 // world origin (o..) and the principal moments of the centroidal inertia tensor in ascending order (p0, p1, p2)
