@@ -12,7 +12,9 @@ TAB_CLAUSES = {
     "parse": ("the table parser returns the same names, header groups and entry records in order", "CheckTabParse"),
     "probes": ("a value outside the type of its group code is refused and a value on the type limit is accepted, in both encodings", "CheckTabProbes"),
     "bad_build": ("the builder refuses an unknown table name, an entry of another type and a 70 group in the header", "CheckTabBadBuild"),
-    "bad_parse": ("the table parser refuses a table without ENDTAB, an entry of another type, an unknown table name, a table without a name and groups before the first table", "CheckTabBadParse"),
+    "bad_parse": ("the table parser refuses a table without ENDTAB, an entry of another type, an unknown table name, a table without a name, a table with two counts and groups before the first table", "CheckTabBadParse"),
+    "kinds": ("the value type of every group code from -2 to 1079 is the one of the reference table (strings 0-9, reals 10-59, 16-bit 60-79, 32-bit 90-99 and so on)", "CheckTabKinds"),
+    "cprobes": ("a group outside 0 to 1071 is refused, a typed value on the limit of its type is accepted and one just beyond is refused at both ends of every range, in both encodings; a code without a type is written in ASCII only; a chunk of 255 bytes is written in binary and one of 256 is not", "CheckTabCodeProbes"),
 }
 
 COMMON_TAB = ["layout", "ascii", "binary", "parse", "probes"]
@@ -33,7 +35,7 @@ ROWS = [
             "all nine table names are accepted and any other name is refused; the file written for it equals the reference layout in ASCII and in binary and the section "
             "parses back to the same tables; an entry whose type is not the table's name, an empty entry, an entry that does not start with group 0 and a 70 group "
             "inside the header (the builder owns the count) are refused, and the parser refuses a table without ENDTAB, an entry of another type, an unknown table name, "
-            "a table without a name and groups before the first table.",
+            "a table without a name, a table with two counts and groups before the first table.",
             "LTYPE before LAYER, an empty table, all nine table names, a release 12 file without handles",
             "the handle group of each table (105 on DIMSTYLE), the 100 AcDbSymbolTable marker as a requirement, readers that do not use the 70 count (the parser here compares the count with the entries present) and deleted entries are outside the claim.",
             "that the 70 count is only an upper bound for readers (a reader must read entries up to ENDTAB whatever the count says), the table handle rules per release including DIMSTYLE, the AcDbSymbolTable marker as a requirement, and deleted entries left in the table",
@@ -49,11 +51,15 @@ ROWS = [
     tab_row("0112", "extra::BimArch3DxfTableEntryCodes", "entrycodes",
             "The groups common to every symbol-table entry (the type in 0, the handle in 5 or in 105 for a DIMSTYLE entry, persistent-reactor groups 102 {ACAD_REACTORS with "
             "330 entries and the closing 102 }, an extension-dictionary group, the owner 330 and the subclass markers 100) keep their order and values in the builder output, "
-            "in the written ASCII and binary file and in the parser result; an entry whose type is not the table's name is refused.",
-            "LAYER, STYLE and DIMSTYLE entries with handle, reactors, extension dictionary, owner and markers",
-            "the content of each table type's own groups is claimed by the rows for the individual tables, and extended data (1001 and above) is not claimed.",
+            "in the written ASCII and binary file and in the parser result; an entry whose type is not the table's name is refused; the value type of every group code is the "
+            "one of the reference table (strings for 0-9, 100-102, 105, 300-309, 320-369, 390-399, 410-419, 430-439, 470-481 and 999-1009, reals for 10-59, 110-149, 210-239, 460-469 and 1010-1059, "
+            "16-bit integers for 60-79, 170-179, 270-289, 370-389, 400-409 and 1060-1070, 32-bit integers for 90-99, 420-429, 440-459 and 1071, 64-bit integers for 160-169, booleans for 290-299, "
+            "binary chunks for 310-319, no type elsewhere), a group with a code outside 0 to 1071 is refused for writing, a value just beyond the limit of its type is refused and a value on the limit "
+            "accepted at both ends of every range in ASCII and binary, a code without a type is written in ASCII only, and a binary chunk record holds at most 255 bytes.",
+            "LAYER, STYLE and DIMSTYLE entries with handle, reactors, extension dictionary, owner and markers; every code from -2 to 1079 against the type table, and typed values on and beyond the limits at the ends of every range",
+            "the content of each table type's own groups is claimed by the rows for the individual tables, extended data (group 1001 and above) is not claimed, and text escapes in strings are not claimed.",
             "extended application data on entries (group 1001 and above), the per-release rule for which common groups must be present, and reading entries whose common groups come in another order",
-            checks=["layout", "ascii", "binary", "parse", "bad_build"]),
+            checks=["layout", "ascii", "binary", "parse", "bad_build", "kinds", "cprobes"]),
     tab_row("0113", "extra::BimArch3DxfAppIdTable", "appid",
             "An APPID table with entries holding the registered name (2) and the flags (70, with the externally-dependent bits 16 and 48) is written as the reference layout "
             "in ASCII and binary, the section parses back to the same entries, and the 70 flags value is held to the 16-bit integer range (32767 and -32768 accepted, "
@@ -109,7 +115,7 @@ ROWS = [
                  ("c3", "the written binary file equals the reference layout", "CheckBlkBinary"),
                  ("c4", "the parser returns the same definitions (name, layer, flags, base point, path, handles and entity records)", "CheckBlkParse"),
                  ("c5", "an entity record of type BLOCK, ENDBLK, SECTION, ENDSEC or EOF, a malformed entity, external-reference flags without a path, a path without the flags, flags outside 0 to 127 and missing handles are refused", "CheckBlkBadBuild"),
-                 ("c6", "the parser refuses a BLOCK inside a block, an ENDBLK without BLOCK, a block without ENDBLK, an entity outside a block and a BLOCK with two names", "CheckBlkBadParse"),
+                 ("c6", "the parser refuses a BLOCK inside a block, an ENDBLK without BLOCK, a block without ENDBLK, an entity outside a block, a BLOCK with two names or two flag groups, a path without the flags and flags outside 0 to 127", "CheckBlkBadParse"),
                  ("c7", "a value outside the type of its group code is refused and a value on the type limit accepted, in both encodings", "CheckBlkProbes")],
      "rem": "the rules for block names (forbidden characters, length, case-insensitive uniqueness) as part of this row, entities of every type inside blocks, the block-record table linkage and the handle rules, and reading definitions written by other programs"},
     {"id": A + "0122", "test": "extra::BimArch3DxfEndBlock", "kind": "blk", "key": "endblk",
@@ -135,9 +141,9 @@ ROWS = [
      "rem": "reading: that import accepts a file with or without the section and ignores an unreadable image, the switch that decides whether a preview is saved, and creating the preview image"},
     {"id": A + "0224", "test": "extra::BimArch3DxfThumbnailChunks", "kind": "thumb", "key": "thumbchunks",
      "statement": "The THUMBNAILIMAGE section holds the byte count of the preview in group 90 followed by the bytes in 310 records of at most 127 bytes (254 hexadecimal characters, upper case), "
-                  "the last record shorter, none for an empty image; the written ASCII and binary files equal the reference layout; the reader function returns the original bytes and refuses "
-                  "a section that is empty, does not start with 90, has a count that differs from the bytes held, holds a group other than 310 after the count, or holds a chunk that is not "
-                  "an even-length hexadecimal string.",
+                  "the last record shorter, none for an empty image; the written ASCII and binary files equal the reference layout (hexadecimal digits are kept in the case supplied); "
+                  "the reader function returns the original bytes (upper or lower case digits) and refuses a section that is empty, does not start with 90, has a negative or non-numeric count, a count that differs from the bytes held, "
+                  "holds a group other than 310 after the count, or holds a chunk that is not an even-length hexadecimal string or holds more than 127 bytes.",
      "corpus_what": "images of 0, 1, 2, 126, 127, 128, 254, 255, 256, 381, 382 and 500 bytes",
      "notes": "decoding the image format and chunks of other lengths in files from other programs are outside the claim.",
      "clauses": [("c1", "the section builder gives the count and the chunks of at most 127 bytes", "CheckThumbBuild"),
@@ -151,7 +157,7 @@ ROWS = [
      "statement": "The release ids AC1009 (R12), AC1012, AC1014, AC1015 (2000), AC1018, AC1021, AC1024, AC1027 and AC1032 are the recognised $ACADVER values and every other text is refused for writing; "
                   "a file written for a release carries that id as the first header variable (a stale $ACADVER in the supplied header is replaced and the other header variables kept); "
                   "the CLASSES and OBJECTS sections exist from AC1012, THUMBNAILIMAGE from AC1015 and ACDSDATA from AC1027, and a section that does not exist in the release is left out when the file is written; "
-                  "the written ASCII and binary files equal the reference layout.",
+                  "the written ASCII and binary files equal the reference layout, and a target that cannot be created is refused.",
      "corpus_what": "all nine ids, twelve refused texts, the section matrix for nine releases and ten section names, and header-merge cases",
      "notes": "reading and validating the id on open, the binary DWG container and R12 as a DXF-only output are outside the claim.",
      "clauses": [("c1", "the nine ids are recognised and other texts (including a trailing blank, lower case and unlisted releases) are not", "CheckVerKnown"),

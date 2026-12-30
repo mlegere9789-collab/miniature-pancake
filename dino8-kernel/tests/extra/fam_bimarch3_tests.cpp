@@ -48,6 +48,10 @@ D8_EXTRA_TEST(BimArch3DxfTableEntryCodes) {
   fam_bimarch3::CheckTabParse(row);
   // clause: D8-AUTOCAD-DWGFID-0112 c5
   fam_bimarch3::CheckTabBadBuild(row);
+  // clause: D8-AUTOCAD-DWGFID-0112 c6
+  fam_bimarch3::CheckTabKinds(row);
+  // clause: D8-AUTOCAD-DWGFID-0112 c7
+  fam_bimarch3::CheckTabCodeProbes(row);
 }
 
 D8_EXTRA_TEST(BimArch3DxfAppIdTable) {

@@ -115,6 +115,10 @@ def cs(s):
             out.append('\\"')
         elif ch == "\n":
             out.append("\\n")
+        elif ch == "\r":
+            out.append("\\r")
+        elif ch == "\t":
+            out.append("\\t")
         else:
             assert 0x20 <= ord(ch) < 0x7F, repr(s)
             out.append(ch)
@@ -151,24 +155,31 @@ class Out:
         return name, len(items)
 
     def probes(self, probes):
-        return self.arr("Probe", ["{%d, %s, %d}" % (i, cs(v), a) for i, v, a in probes], "p")
+        return self.arr("Probe", ["{%d, %s, %d, %d}" % (i, cs(v), a, b) for i, v, a, b in probes], "p")
 
 
 # ------------------------------------------------------------------------------------------------ probes
-BAD = {'d': ["abc", "", "1.5z", "inf"], 'h': ["32768", "-32769", "1.5", "", "abc"], 'i': ["2147483648", "-2147483649", "1.5", "", "3000000000"],
-       'b': ["2", "-1", "", "true"], 'c': ["ABC", "GG"]}
-GOOD = {'d': ["1e3", "-0.25"], 'h': ["32767", "-32768"], 'i': ["2147483647", "-2147483648"], 'b': ["0", "1"], 'c': ["00FF", "aB"]}
+BAD = {'d': ["abc", "", "1.5z", "inf", " "], 'h': ["32768", "-32769", "1.5", "", "abc", " "], 'i': ["2147483648", "-2147483649", "1.5", "", "3000000000", " "],
+       'b': ["2", "-1", "", "true", " "], 'c': ["ABC", "GG", " 00"], 'l': ["9223372036854775808", "-9223372036854775809", "1.5", ""]}
+GOOD = {'d': ["1e3", "-0.25"], 'h': ["32767", "-32768"], 'i': ["2147483647", "-2147483648"], 'b': ["0", "1"], 'c': ["00FF", "aB"], 'l': ["9223372036854775807", "-9223372036854775808"]}
+PADS = [" ", "\t", "\r", "\n", " \t\r\n"]
 
 
-def make_probes(groups, allowed):
-    """one group of each value type among the allowed indexes gets out-of-type texts (refused) and boundary texts (accepted)"""
+def make_probes(groups, allowed, sidx=None):
+    """one group of each value type among the allowed indexes gets out-of-type texts (refused), boundary texts (accepted) and its own value
+    padded with blanks (accepted and written trimmed: the file equals the unpadded one); a string group gets a CR or LF (refused in ASCII, kept in binary)"""
     out = []
     seen = set()
     for idx in allowed:
         k = kind(groups[idx][0])
         if k in BAD and k not in seen:
             seen.add(k)
-            out += [(idx, v, 0) for v in BAD[k]] + [(idx, v, 1) for v in GOOD[k]]
+            out += [(idx, v, 0, 0) for v in BAD[k]] + [(idx, v, 1, 1) for v in GOOD[k]]
+            if k in ('d', 'h', 'i', 'b'):
+                orig = groups[idx][1]
+                out += [(idx, p + orig + p, 2, 2) for p in PADS] + [(idx, p + orig, 2, 2) for p in (" ", "\t")] + [(idx, orig + p, 2, 2) for p in (" ", "\r\n")]
+    if sidx is not None:
+        out += [(sidx, "a\nb", 0, 1), (sidx, "a\rb", 0, 1)]
     return out
 
 
@@ -215,21 +226,24 @@ def table(name, entries_fields, version, h, extra_header=None, with_ext=False, r
 def section_of(tables):
     out = []
     idx = []  # indexes of entry groups (probe candidates)
+    sidx = []
     for t in tables:
         out += [(0, "TABLE"), (2, t["name"])] + t["header"] + [(70, str(len(t["entries"])))]
         for e in t["entries"]:
             for g in e:
                 if kind(g[0]) != 's':
                     idx.append(len(out))
+                elif g[0] == 2:
+                    sidx.append(len(out))
                 out.append(g)
         out.append((0, "ENDTAB"))
-    return out, idx
+    return out, idx, sidx
 
 
 def tab_case(o, label, version, tables, probes=True):
-    section, idx = section_of(tables)
+    section, idx, sidx = section_of(tables)
     asc, bn = both(version, [("TABLES", section)])
-    pr = make_probes(section, idx) if probes else []
+    pr = make_probes(section, idx, sidx[0] if sidx else None) if probes else []
     ins = []
     for t in tables:
         ents = [o.glist(e) for e in t["entries"]]
@@ -252,7 +266,7 @@ def gen_tab_rows(o):
     h = Hand()
     lt = [[(2, "ByBlock"), (70, "0"), (3, ""), (72, "65"), (73, "0"), (40, "0")],
           [(2, "Continuous"), (70, "0"), (3, "Solid line"), (72, "65"), (73, "0"), (40, "0")],
-          [(2, "DASHED"), (70, "0"), (3, "Dashed __ __"), (72, "65"), (73, "2"), (40, "0.75"), (49, "0.5"), (74, "0"), (49, "-0.25"), (74, "0")]]
+          [(2, "DASHED"), (70, "0"), (3, " Dashed __ __ "), (72, "65"), (73, "2"), (40, "0.75"), (49, "0.5"), (74, "0"), (49, "-0.25"), (74, "0")]]
     ly = [[(2, "0"), (70, "0"), (62, "7"), (6, "Continuous")], [(2, "WALLS"), (70, "0"), (62, "1"), (6, "DASHED")]]
     cases = [tab_case(o, "LTYPE before LAYER with entries, release 2000", "AC1015", [table("LTYPE", lt, "AC1015", h), table("LAYER", ly, "AC1015", h)])]
     h = Hand(0x40)
@@ -268,7 +282,11 @@ def gen_tab_rows(o):
                  ("unknown table name", [(0, "TABLE"), (2, "LAYERS"), (70, "0"), (0, "ENDTAB")]),
                  ("table without a name", [(0, "TABLE"), (70, "0"), (0, "ENDTAB")]),
                  ("groups before the first table", [(2, "LAYER"), (0, "TABLE"), (2, "LAYER"), (70, "0"), (0, "ENDTAB")]),
-                 ("a record that is not TABLE at the top", [(0, "LAYER"), (2, "A")])]
+                 ("a record that is not TABLE at the top", [(0, "LAYER"), (2, "A")]),
+                 ("a record that is not TABLE whose second group is the text TABLE", [(0, "LAYER"), (2, "TABLE"), (70, "0")]),
+                 ("a TABLE record with nothing else", [(0, "TABLE"), (0, "ENDTAB")]),
+                 ("a table whose name group has another code", [(0, "TABLE"), (70, "LAYER"), (0, "ENDTAB")]),
+                 ("a table with two 70 groups", [(0, "TABLE"), (2, "LAYER"), (70, "0"), (70, "0"), (0, "ENDTAB")])]
     bad_build = [("unknown table name", {"name": "LAYERS", "header": [], "entries": []}),
                  ("entry of another type", {"name": "STYLE", "header": [], "entries": [[(0, "LAYER"), (2, "S")]]}),
                  ("empty entry", {"name": "LAYER", "header": [], "entries": [[]]}),
@@ -477,7 +495,8 @@ def gen_blk_rows(o):
                  ("a path without the xref flags", [(0, "BLOCK"), (2, "A"), (70, "0"), (1, "a.dwg"), (0, "ENDBLK")]),
                  ("xref flag 8 without a path", [(0, "BLOCK"), (2, "A"), (70, "8"), (0, "ENDBLK")]),
                  ("flags above 127", [(0, "BLOCK"), (2, "A"), (70, "128"), (0, "ENDBLK")]),
-                 ("a BLOCK without a name", [(0, "BLOCK"), (70, "0"), (0, "ENDBLK")])]
+                 ("a BLOCK without a name", [(0, "BLOCK"), (70, "0"), (0, "ENDBLK")]),
+                 ("a BLOCK with two 70 groups", [(0, "BLOCK"), (2, "A"), (70, "0"), (70, "0"), (0, "ENDBLK")])]
     bad_parse_end = [("an ENDBLK whose owner differs", [(0, "BLOCK"), (5, "B1"), (330, "B0"), (8, "0"), (2, "A"), (70, "0"), (0, "ENDBLK"), (5, "B2"), (330, "OTHER"), (8, "0")]),
                      ("an ENDBLK without BLOCK", [(0, "ENDBLK"), (5, "B2"), (330, "B0"), (8, "0")]),
                      ("a block without ENDBLK", [(0, "BLOCK"), (5, "B1"), (330, "B0"), (8, "0"), (2, "A"), (70, "0")])]
@@ -498,20 +517,24 @@ def thumb_section(raw):
 
 def gen_thumb(o):
     cases = []
-    for n in [0, 1, 2, 126, 127, 128, 254, 255, 256, 381, 382, 500]:
+    for n, lower in [(0, 0), (1, 0), (2, 0), (126, 0), (127, 0), (128, 0), (254, 0), (255, 0), (256, 0), (381, 0), (382, 0), (500, 0), (130, 1)]:
         raw = thumb_bytes(n)
         sec = thumb_section(raw)
+        if lower:
+            sec = [(c, v.lower() if c == 310 else v) for c, v in sec]
         asc, bn = both("AC1015", [("THUMBNAILIMAGE", sec)])
         idx = [0] + ([1] if len(sec) > 1 else [])
         pr = make_probes(sec, idx) if n in (1, 500) else []
         pa, pn = o.probes(pr)
-        cases.append("{%s, %s, %s, %s, %s, %s, %d}" % (cs("%d bytes" % n), o.bytes(raw), o.glist(sec), o.bytes(asc), o.bytes(bn), pa, pn))
+        cases.append("{%s, %s, %s, %s, %s, %s, %d, %d}" % (cs("%d bytes%s" % (n, ", lower-case hexadecimal" if lower else "")), o.bytes(raw), o.glist(sec), o.bytes(asc), o.bytes(bn), pa, pn, 0 if lower else 1))
     sec5 = thumb_section(thumb_bytes(5))
     bad = [("empty section", []), ("does not start with 90", [(91, "5"), (310, sec5[1][1])]), ("count too large", [(90, "6"), (310, sec5[1][1])]),
            ("count too small", [(90, "4"), (310, sec5[1][1])]), ("count with no chunks", [(90, "5")]), ("negative count", [(90, "-1")]),
            ("count not a number", [(90, "five"), (310, sec5[1][1])]), ("a group other than 310 after the count", [(90, "5"), (1, sec5[1][1])]),
            ("odd-length chunk", [(90, "5"), (310, "ABCDEF012")]), ("chunk that is not hexadecimal", [(90, "5"), (310, "ZZZZZZZZZZ")]),
-           ("chunk records but a zero count", [(90, "0"), (310, "00")])]
+           ("chunk records but a zero count", [(90, "0"), (310, "00")]),
+           ("a chunk of 128 bytes", [(90, "128"), (310, thumb_bytes(128).hex().upper())]), ("a chunk of 255 bytes", [(90, "255"), (310, thumb_bytes(255).hex().upper())]),
+           ("a blank before the chunk", [(90, "1"), (310, " " + thumb_bytes(1).hex().upper())])]
     ba, bn_ = o.arr("BadSection", ["{%s, %s}" % (cs(l), o.glist(g)) for l, g in bad], "bs")
     ca, cn = o.arr("ThCase", cases, "th")
     return ca, cn, ba, bn_
@@ -554,6 +577,8 @@ def gen_files(o):
         ver.append(file_case(o, "CLASSES, THUMBNAILIMAGE and ACDSDATA supplied, %s" % v, v, [("CLASSES", []), ("THUMBNAILIMAGE", [(90, "0")]), ("ACDSDATA", [])]))
     ver.append(file_case(o, "stale $ACADVER replaced, other variables kept (AC1018)", "AC1018", [("HEADER", [(9, "$ACADVER"), (1, "AC1032"), (9, "$INSUNITS"), (70, "4")])]))
     ver.append(file_case(o, "$ACADVER after another variable (AC1027)", "AC1027", [("HEADER", [(9, "$INSUNITS"), (70, "6"), (9, "$ACADVER"), (1, "AC1009"), (9, "$MEASUREMENT"), (70, "1")])]))
+    ver.append(file_case(o, "an unavailable section before an available one (AC1009)", "AC1009", [("CLASSES", []), ("TABLES", [(0, "TABLE"), (2, "APPID"), (70, "0"), (0, "ENDTAB")])]))
+    ver.append(file_case(o, "a supplied HEADER between other sections (AC1015)", "AC1015", [("TABLES", [(0, "TABLE"), (2, "APPID"), (70, "0"), (0, "ENDTAB")]), ("HEADER", [(9, "$INSUNITS"), (70, "1")]), ("BLOCKS", [])]))
     ver.append(file_case(o, "header without $ACADVER (AC1009)", "AC1009", [("HEADER", [(9, "$INSUNITS"), (70, "1")])]))
     for bad in ["AC1006", "AC1013", "AC1033", "AC1019", "", "ac1015", "AC1015 ", " AC1015", "AC10150", "AC", "2000", "AC1015\n"]:
         ver.append(file_case(o, "unknown id '%s'" % bad.replace("\n", "\\n"), bad, [], ok=False))
@@ -567,6 +592,39 @@ def gen_files(o):
     pa, pn = o.arr("FileCase", pres, "fc")
     va, vn = o.arr("FileCase", ver, "fc")
     return (pa, pn), (ka, kn, aa, an, va, vn)
+
+
+# ------------------------------------------------------------------------------------------------ the value-type table
+def kind_or_u(code):
+    for lo, hi, k in RANGES:
+        if lo <= code <= hi:
+            return k
+    return 'u'
+
+
+GOOD_V = {'s': "abc", 'u': "abc", 'd': "1e3", 'h': "32767", 'i': "2147483647", 'l': "9223372036854775807", 'b': "1", 'c': "00FF"}
+BAD_V = {'d': "abc", 'h': "32768", 'i': "2147483648", 'l': "9223372036854775808", 'b': "2", 'c': "GG"}
+
+
+def gen_types(o):
+    kinds = ["{%d, '%s'}" % (c, kind_or_u(c)) for c in range(-2, 1080)]
+    ka, kn = o.arr("CodeKind", kinds, "ck")
+    codes = {-1, 0, 1071, 1072, 1073, 2000, 80, 89, 150, 254, 255, 256}
+    for lo, hi, k in RANGES:
+        codes.update([lo - 1, lo, hi, hi + 1])
+    pr = []
+    for c in sorted(codes):
+        k = kind_or_u(c)
+        inrange = 0 <= c <= 1071
+        pr.append("{%d, %s, %d, %d}" % (c, cs(GOOD_V[k]), 1 if inrange else 0, 1 if inrange and k != 'u' else 0))
+        if k in BAD_V:
+            pr.append("{%d, %s, 0, 0}" % (c, cs(BAD_V[k])))
+    pr.append("{310, %s, 1, 1}" % cs(thumb_bytes(255).hex().upper()))
+    pr.append("{310, %s, 1, 0}" % cs(thumb_bytes(256).hex().upper()))
+    pr.append("{310, %s, 1, 1}" % cs(""))
+    pr.append("{310, %s, 0, 0}" % cs("0"))
+    pa, pn = o.arr("CodeProbe", pr, "cp")
+    return ka, kn, pa, pn
 
 
 # ------------------------------------------------------------------------------------------------ units
@@ -603,6 +661,7 @@ def build():
     ths = gen_thumb(o)
     pres, ver = gen_files(o)
     units = gen_units(o)
+    types = gen_types(o)
     decls = []
     for r in bimarch3_rows.ROWS:
         rid = r["id"].split("-")[-1]
@@ -612,7 +671,8 @@ def build():
             ca, cn = o.arr("TabCase", cases, "tc")
             pa, pn = o.arr("BadSection", ["{%s, %s}" % (cs(l), o.glist(g)) for l, g in bp], "bs")
             ba, bn = o.arr("BadTable", ["{%s, %s}" % (cs(l), tabin_text(o, t)) for l, t in bb], "bt")
-            decls.append("static const TabRow %s = {%s, %s, %d, %s, %d, %s, %d};" % (nm, cs(r["id"]), ca, cn, pa, pn, ba, bn))
+            tk = types if r["key"] == "entrycodes" else ("nullptr", 0, "nullptr", 0)
+            decls.append("static const TabRow %s = {%s, %s, %d, %s, %d, %s, %d, %s, %d, %s, %d};" % (nm, cs(r["id"]), ca, cn, pa, pn, ba, bn, tk[0], tk[1], tk[2], tk[3]))
             counts[r["key"]] = len(cases)
         elif r["kind"] == "blk":
             cases, bb, _ = brows[r["key"]]

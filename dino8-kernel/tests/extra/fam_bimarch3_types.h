@@ -18,10 +18,21 @@ struct Bytes {
   const unsigned char* p;
   std::size_t n;
 };
-struct Probe {  // group `index` of the section gets `value`: Write must refuse (accept = 0) or accept (accept = 1)
+struct Probe {  // group `index` of the section gets `value`; per encoding Write must refuse (0), accept (1) or accept and write the same file as without the probe (2)
   int index;
   const char* value;
-  int accept;
+  int ascii;
+  int binary;
+};
+struct CodeKind {  // value type of a group code: s d h i l b c as in the reference, u for a code without a type
+  int code;
+  char kind;
+};
+struct CodeProbe {  // an ENTITIES record holding one group (code, value): what Write does in each encoding (0 refuse, 1 accept)
+  int code;
+  const char* value;
+  int ascii;
+  int binary;
 };
 
 struct TabIn {
@@ -57,6 +68,10 @@ struct TabRow {
   std::size_t n_bad_parse;
   const BadTable* bad_build;
   std::size_t n_bad_build;
+  const CodeKind* kinds;
+  std::size_t n_kinds;
+  const CodeProbe* cprobes;
+  std::size_t n_cprobes;
 };
 
 struct BlkDef {
@@ -125,6 +140,7 @@ struct ThCase {
   Bytes bin;
   const Probe* probes;
   std::size_t n_probes;
+  int build;  // 1: MakeThumbnailSection must give exactly `section` (0 for a spelling that the builder does not produce)
 };
 struct ThRow {
   const char* id;

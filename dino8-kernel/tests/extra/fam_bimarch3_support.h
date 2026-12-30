@@ -81,9 +81,18 @@ inline dxf::Section Sec(const char* name, const std::vector<dxf::Group>& groups)
   return s;
 }
 
-// ---- probes: out-of-type values refused and limit values accepted, in both encodings
+// ---- probes: out-of-type values refused, limit values accepted, padded values written trimmed, in both encodings
+inline void CheckProbeResult(const char* row, const char* label, const Probe& pr, int bin, Result r, const std::string& bytes, const std::string& base) {
+  const int want = bin ? pr.binary : pr.ascii;
+  const std::string what = std::string(bin ? "binary" : "ASCII") + " write with '" + Escaped(pr.value) + "' in group " + std::to_string(pr.index) +
+                           (want == 0 ? " refused" : want == 1 ? " accepted" : " accepted and written like the unpadded value");
+  d8test::Check((r == Result::Ok) == (want != 0), famh::Where(row, label, what.c_str()).c_str());
+  if (want == 0) d8test::Check(bytes.empty(), famh::Where(row, label, (what + ", no file made").c_str()).c_str());
+  if (want == 2) famh::CheckBytes(row, label, what.c_str(), bytes, base);
+}
+
 template <class CaseT>
-inline void ProbeCase(const char* row, const CaseT& c, const char* section_name) {
+inline void ProbeCase(const char* row, const CaseT& c, const char* version, const char* section_name) {
   const std::vector<dxf::Group> base = ToGroups(c.section);
   d8test::Check(c.n_probes >= 1, famh::Where(row, c.label, "case has probes").c_str());
   for (std::size_t p = 0; p < c.n_probes; ++p) {
@@ -91,12 +100,8 @@ inline void ProbeCase(const char* row, const CaseT& c, const char* section_name)
     g[static_cast<std::size_t>(c.probes[p].index)].value = c.probes[p].value;
     for (int bin = 0; bin < 2; ++bin) {
       std::string bytes;
-      const Result r = WriteFile(c.version, {Sec(section_name, g)}, bin != 0, bytes);
-      const bool ok = r == Result::Ok;
-      const std::string what = std::string(bin ? "binary" : "ASCII") + " write with '" + c.probes[p].value + "' in group " + std::to_string(c.probes[p].index) +
-                               (c.probes[p].accept ? " accepted" : " refused");
-      d8test::Check(ok == (c.probes[p].accept != 0), famh::Where(row, c.label, what.c_str()).c_str());
-      if (!c.probes[p].accept) d8test::Check(bytes.empty(), famh::Where(row, c.label, (what + ", no file made").c_str()).c_str());
+      const Result r = WriteFile(version, {Sec(section_name, g)}, bin != 0, bytes);
+      CheckProbeResult(row, c.label, c.probes[p], bin, r, bytes, BytesText(bin ? c.bin : c.ascii));
     }
   }
 }
@@ -196,7 +201,7 @@ inline void CheckTabParse(const TabRow& row) {
 
 inline void CheckTabProbes(const TabRow& row) {
   for (std::size_t k = 0; k < row.n_cases; ++k) {
-    if (row.cases[k].n_probes > 0) ProbeCase(row.id, row.cases[k], "TABLES");
+    if (row.cases[k].n_probes > 0) ProbeCase(row.id, row.cases[k], row.cases[k].version, "TABLES");
   }
 }
 
@@ -217,6 +222,41 @@ inline void CheckTabBadParse(const TabRow& row) {
     std::string err;
     const bool ok = dxf::ParseTablesSection(Sec("TABLES", ToGroups(row.bad_parse[k].groups)), got, &err);
     d8test::Check(!ok && !err.empty(), famh::Where(row.id, row.bad_parse[k].label, "parser refuses with a message").c_str());
+  }
+}
+
+inline void CheckTabKinds(const TabRow& row) {
+  d8test::Check(row.n_kinds >= 1000, famh::Where(row.id, "-", "the type table covers every code from -2 to 1079").c_str());
+  for (std::size_t k = 0; k < row.n_kinds; ++k) {
+    const CodeKind& w = row.kinds[k];
+    dxf::ValueKind want = dxf::ValueKind::Undefined;
+    switch (w.kind) {
+      case 's': want = dxf::ValueKind::String; break;
+      case 'd': want = dxf::ValueKind::Double; break;
+      case 'h': want = dxf::ValueKind::Int16; break;
+      case 'i': want = dxf::ValueKind::Int32; break;
+      case 'l': want = dxf::ValueKind::Int64; break;
+      case 'b': want = dxf::ValueKind::Bool; break;
+      case 'c': want = dxf::ValueKind::Chunk; break;
+      default: break;
+    }
+    d8test::Check(dxf::KindOfGroupCode(w.code) == want, famh::Where(row.id, "-", ("value type of group code " + std::to_string(w.code) + " is '" + std::string(1, w.kind) + "'").c_str()).c_str());
+  }
+}
+
+inline void CheckTabCodeProbes(const TabRow& row) {
+  d8test::Check(row.n_cprobes >= 50, famh::Where(row.id, "-", "row has code probes").c_str());
+  for (std::size_t k = 0; k < row.n_cprobes; ++k) {
+    const CodeProbe& p = row.cprobes[k];
+    for (int bin = 0; bin < 2; ++bin) {
+      std::string bytes;
+      const Result r = WriteFile("AC1015", {Sec("ENTITIES", {{0, "POINT"}, {p.code, p.value}})}, bin != 0, bytes);
+      const int want = bin ? p.binary : p.ascii;
+      const std::string what = std::string(bin ? "binary" : "ASCII") + " write of group " + std::to_string(p.code) + " with a value of " + std::to_string(std::string(p.value).size()) +
+                               " characters (" + Escaped(std::string(p.value).substr(0, 24)) + ") " + (want ? "accepted" : "refused");
+      d8test::Check((r == Result::Ok) == (want != 0), famh::Where(row.id, "-", what.c_str()).c_str());
+      if (!want) d8test::Check(bytes.empty(), famh::Where(row.id, "-", (what + ", no file made").c_str()).c_str());
+    }
   }
 }
 
@@ -295,7 +335,7 @@ inline void CheckBlkParse(const BlkRow& row) {
 
 inline void CheckBlkProbes(const BlkRow& row) {
   for (std::size_t k = 0; k < row.n_cases; ++k) {
-    if (row.cases[k].n_probes > 0) ProbeCase(row.id, row.cases[k], "BLOCKS");
+    if (row.cases[k].n_probes > 0) ProbeCase(row.id, row.cases[k], row.cases[k].version, "BLOCKS");
   }
 }
 
@@ -358,6 +398,14 @@ inline void CheckFileRefused(const VerRow& row) {
     }
   }
   d8test::Check(n >= 1, famh::Where(row.id, "-", "row has refused ids").c_str());
+  for (int bin = 0; bin < 2; ++bin) {  // a target that cannot be created is refused too
+    dxf::File f;
+    f.version = "AC1015";
+    dxf::WriteOptions o;
+    o.binary = bin != 0;
+    const std::string path = famh::TempPath("nodir") + "/x.dxf";
+    d8test::Check(dxf::Write(path, f, o) != Result::Ok && !famh::Exists(path), famh::Where(row.id, "-", bin ? "binary write into a missing folder refused" : "ASCII write into a missing folder refused").c_str());
+  }
 }
 
 inline void CheckVerKnown(const VerRow& row) {
@@ -379,6 +427,7 @@ inline void CheckVerAvail(const VerRow& row) {
 inline void CheckThumbBuild(const ThRow& row) {
   for (std::size_t k = 0; k < row.n_cases; ++k) {
     const ThCase& c = row.cases[k];
+    if (!c.build) continue;
     const dxf::Section s = dxf::MakeThumbnailSection(BytesText(c.data));
     d8test::Check(s.name == "THUMBNAILIMAGE", famh::Where(row.id, c.label, "section is named THUMBNAILIMAGE").c_str());
     CheckGroups(row.id, c.label, "built section equals the reference layout", s.groups, c.section);
@@ -422,18 +471,7 @@ inline void CheckThumbProbes(const ThRow& row) {
     const ThCase& c = row.cases[k];
     if (c.n_probes == 0) continue;
     ++n;
-    const std::vector<dxf::Group> base = ToGroups(c.section);
-    for (std::size_t p = 0; p < c.n_probes; ++p) {
-      std::vector<dxf::Group> g = base;
-      g[static_cast<std::size_t>(c.probes[p].index)].value = c.probes[p].value;
-      for (int bin = 0; bin < 2; ++bin) {
-        std::string bytes;
-        const bool ok = WriteFile("AC1015", {Sec("THUMBNAILIMAGE", g)}, bin != 0, bytes) == Result::Ok;
-        const std::string what = std::string(bin ? "binary" : "ASCII") + " write with '" + c.probes[p].value + "' in group " + std::to_string(c.probes[p].index) +
-                                 (c.probes[p].accept ? " accepted" : " refused");
-        d8test::Check(ok == (c.probes[p].accept != 0), famh::Where(row.id, c.label, what.c_str()).c_str());
-      }
-    }
+    ProbeCase(row.id, c, "AC1015", "THUMBNAILIMAGE");
   }
   d8test::Check(n >= 1, famh::Where(row.id, "-", "row has probes").c_str());
 }
