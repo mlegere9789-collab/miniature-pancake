@@ -8,7 +8,7 @@
 // Every function returns false and leaves its result untouched when the input cannot give a defined answer; none throws.
 //
 // Limits fixed here: a length at or below 1e-12 counts as zero; a transform whose columns are not square to each other within 1e-9 of the product of
-// their lengths, or whose last row is not 0 0 0 1 within 1e-12, cannot be split; a stroke edit works on at most 1000 copies, 100 cuts and 1000 steps.
+// their lengths, or whose last row is anything other than exactly 0 0 0 1, cannot be split; a stroke edit works on at most 1000 copies, 100 cuts and 1000 steps.
 #include <algorithm>
 #include <array>
 #include <cmath>

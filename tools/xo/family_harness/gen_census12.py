@@ -388,6 +388,10 @@ def align_cases():
     for phi, nm in ((3e-5, "inside the limit"), (5e-5, "outside the limit")):
         t = [-math.cos(phi), math.sin(phi), 0.0]
         out.append(case("x axis onto a direction %g rad from its opposite, %s" % (phi, nm), "c2", [0] + t, align_want(0, t), tol=1e-9))
+    # 0.95 and 1.05 times the limit: phi = sqrt(2 * 0.95e-9) and sqrt(2 * 1.05e-9)
+    for phi, nm in ((math.sqrt(1.9e-9), "0.95 times the limit, a half turn"), (math.sqrt(2.1e-9), "1.05 times the limit, the ordinary formula")):
+        t = [-math.cos(phi), math.sin(phi), 0.0]
+        out.append(case("x axis onto a direction with 1 + cos at %s" % nm, "c2", [0] + t, align_want(0, t), tol=1e-9))
     out.append(case("y axis onto an ordinary slanted target", "c2", [1, 0.3, -0.9, 0.1], align_want(1, [0.3, -0.9, 0.1])))
     for lab, inp in (("axis 3", [3, 1, 0, 0]), ("axis -1", [-1, 1, 0, 0]), ("zero target", [0, 0, 0, 0]), ("target length 5e-13", [1, 5e-13, 0, 0]),
                      ("target not a number", [2, NAN, 0, 1]), ("target infinite", [0, 0, INF, 0])):
@@ -494,6 +498,29 @@ def sep_cases():
     out.append(case("columns 0 and 2 exactly at the limit of squareness are accepted", "c2", m, [0, 0, 0, 1, 0, 0, 0, 1, 1, 1], tol=1e-8))
     m = [2, 2.5e-9, 0, 0, 0, 3, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]  # columns of length 2 and 3: dot 5e-9 is under 6e-9
     out.append(case("columns of length 2 and 3 with dot product 5e-9 (limit 6e-9) are accepted", "c2", m, [0, 0, 0, 1, 0, 0, 0, 2, 3, 1], tol=1e-8))
+    # 0.95 and 1.05 times the squareness limit, each pair and for lengths 2 and 3 (limit 6e-9)
+    for idx, pair in ((1, "0 and 1"), (6, "1 and 2"), (2, "0 and 2")):
+        m = trs_matrix((0, 0, 0), [1, 0, 0, 0], (1, 1, 1))
+        m[idx] = 0.95e-9
+        out.append(case("columns %s at 0.95 times the limit of squareness are accepted" % pair, "c2", m, [0, 0, 0, 1, 0, 0, 0, 1, 1, 1], tol=1e-8))
+        m = trs_matrix((0, 0, 0), [1, 0, 0, 0], (1, 1, 1))
+        m[idx] = 1.05e-9
+        out.append(case("columns %s at 1.05 times the limit of squareness" % pair, "c3", m, refuse=True))
+        m = trs_matrix((0, 0, 0), [1, 0, 0, 0], (1, 1, 1))
+        m[idx] = -1.05e-9
+        out.append(case("columns %s at -1.05 times the limit of squareness (negative dot product)" % pair, "c3", m, refuse=True))
+        m = trs_matrix((0, 0, 0), [1, 0, 0, 0], (1, 1, 1))
+        m[idx] = -0.95e-9
+        out.append(case("columns %s at -0.95 times the limit of squareness (negative dot product) are accepted" % pair, "c2", m, [0, 0, 0, 1, 0, 0, 0, 1, 1, 1], tol=1e-8))
+    out.append(case("columns of length 2 and 3 with dot product 5.7e-9 (0.95 times 6e-9) are accepted", "c2", [2, 2.85e-9, 0, 0, 0, 3, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], [0, 0, 0, 1, 0, 0, 0, 2, 3, 1], tol=1e-8))
+    out.append(case("columns of length 2 and 3 with dot product 6.3e-9 (1.05 times 6e-9)", "c3", [2, 3.15e-9, 0, 0, 0, 3, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], refuse=True))
+    # scale 0.95 and 1.05 times 1e-12 in each column
+    for col in range(3):
+        sc = [1.0, 1.0, 1.0]
+        sc[col] = 1.05e-12
+        out.append(sep_case("scale of column %d is 1.05e-12, accepted" % col, "c2", (0, 0, 0), [1, 0, 0, 0], tuple(sc), tol=1e-9))
+        sc[col] = 0.95e-12
+        out.append(case("scale of column %d 0.95e-12" % col, "c3", trs_matrix((0, 0, 0), [1, 0, 0, 0], tuple(sc)), refuse=True))
     # last row exactly 0 0 0 1 is required
     for lab, idx, val in (("last row x 1e-13", 12, 1e-13), ("last row y 1e-13", 13, 1e-13), ("last row z -1e-13", 14, -1e-13), ("last row w 1.0000000000001", 15, 1 + 1e-13),
                           ("last row w 0.9999999999999", 15, 1 - 1e-13), ("last row w 0", 15, 0.0)):
@@ -520,6 +547,13 @@ def sep_cases():
         m = trs_matrix((0, 0, 0), [1, 0, 0, 0], (1, 1, 1))
         m[idx] = 0.5
         out.append(case(lab, "c3", m, refuse=True))
+    for lab, idx in (("negative shear of column 1 by column 0", 1), ("negative shear of column 2 by column 0", 2), ("negative shear of column 2 by column 1", 6)):
+        m = trs_matrix((0, 0, 0), [1, 0, 0, 0], (1, 1, 1))
+        m[idx] = -0.5
+        out.append(case(lab, "c3", m, refuse=True))
+        m = trs_matrix((0, 0, 0), [1, 0, 0, 0], (1, 1, 1))
+        m[idx] = -2e-9
+        out.append(case(lab.replace("shear", "shear of -2e-9 (twice the limit)", 1) if False else lab + " of -2e-9 (twice the limit)", "c3", m, refuse=True))
     qm = axis_angle_q((1, 2, 3), 1.0)
     for lab, sc in (("mirrored x after a turn", (-1, 1, 1)), ("mirrored y after a turn", (1, -2, 1)), ("mirrored z after a turn", (1, 1, -2)), ("all three mirrored", (-1, -1, -1))):
         out.append(case(lab, "c3", trs_matrix((0, 0, 0), qm, sc), refuse=True))
@@ -602,6 +636,10 @@ def sharp_cases():
     out.append(sharp_case("coplanar triangles, threshold 0", "c1", 0.0, FLAT_V, FLAT_F))
     out.append(case("cube, threshold exactly half of pi: the 90 degree edges are not sharp", "c2", mesh_in(PI / 2, CUBE_V, CUBE_F), [], count=0, tol=0))
     out.append(sharp_case("cube, threshold just below half of pi (1.5707)", "c2", 1.5707, CUBE_V, CUBE_F))
+    out.append(sharp_case("cube, threshold 1e-9 below half of pi: the 90 degree edges are sharp", "c2", PI / 2 - 1e-9, CUBE_V, CUBE_F))
+    out.append(case("cube, threshold 1e-9 above half of pi: no edge is sharp", "c2", mesh_in(PI / 2 + 1e-9, CUBE_V, CUBE_F), [], count=0, tol=0))
+    out.append(case("a face whose normal has length 1.05e-12 (side 1.0247e-6) is accepted", "c3", mesh_in(0.5, [(0, 0, 0), (1.0246950765959598e-6, 0, 0), (0, 1.0246950765959598e-6, 0)], [[0, 1, 2]]), [], count=0, tol=0))
+    out.append(case("a face whose normal has length 0.95e-12 (side 9.747e-7) is refused", "c3", mesh_in(0.5, [(0, 0, 0), (9.746794344808963e-7, 0, 0), (0, 9.746794344808963e-7, 0)], [[0, 1, 2]]), refuse=True))
     out.append(sharp_case("cube, threshold just above half of pi (1.5709)", "c2", 1.5709, CUBE_V, CUBE_F))
     out.append(sharp_case("cube without its bottom: the boundary edges are never sharp", "c2", 0.1, CUBE_V, BOX_OPEN_F))
     out.append(sharp_case("three triangles on one edge are sharp even at threshold pi", "c2", PI, FANS_V, FANS_F))
@@ -891,7 +929,7 @@ ROWS_DEF = [
          statement="The kernel gives the shortest rotation that turns a coordinate axis onto a target direction (kernel AlignRotationToVector): the unit quaternion (1 + cos, axis x target) turned to unit length, applied to the axis it gives the unit target; when 1 + cos is below 1e-9 (target against the axis) the result is a half turn about the next axis; an axis number outside 0 to 2, a target of length 1e-12 or less and a non-finite target are refused.",
          oracle="axis-angle from atan2 of the cross product and dot product, with the property that the rotation maps the axis onto the target",
          clauses=[("c1", "the quaternion equals the atan2 route for each axis onto coordinate and slanted targets, a target already on the axis (identity), scaled targets and a very short target"),
-                  ("c2", "a target exactly against the axis gives the half turn about the next axis for all three axes; a direction 3e-5 from the opposite (inside the limit) gives the half turn and 5e-5 (outside) the ordinary rotation"),
+                  ("c2", "a target exactly against the axis gives the half turn about the next axis for all three axes; directions 3e-5 and 4.36e-5 from the opposite (1 + cos at 0.45 and 0.95 times the limit) give the half turn and 4.58e-5 and 5e-5 (1.05 and 1.25 times) the ordinary rotation"),
                   ("c3", "axis 3 and -1, the zero target, a target of 5e-13 and non-finite targets are refused; a target of length 2e-12 is accepted")],
          rest="the pivot axis choice, the blend factor, the second axis (up direction) constraint and the field form of the node"),
     dict(id="D8-BLENDER-CENSUS-0412", split="D8-BLENDER-SPLITB-7210", test="extra::FamCensusTwelveMultiplyMatrices", op="mul", fn="MultiplyMatrices", cases=mul_cases,
@@ -905,14 +943,14 @@ ROWS_DEF = [
          statement="The kernel splits a transform matrix made as translation * rotation * scale (kernel SeparateTransform) into the translation (last column), the scale (the lengths of the three columns of the upper block) and the rotation quaternion with w not negative; a last row other than exactly 0 0 0 1, a column length of 1e-12 or less, columns that are not square to each other (dot product above 1e-9 of the product of lengths), a mirror image and a non-finite entry are refused.",
          oracle="matrices built from known translation, quaternion and scale, whose parts are the expected values",
          clauses=[("c1", "identity, translation only, scale only and rotations of every quaternion-recovery branch (small turn, turns of 3.1 about x, y and z and of 3 about three slanted axes) give back the parts that built the matrix"),
-                  ("c2", "scales 1e-6 and 2e-12 (each column) and columns exactly at the squareness limit (each pair, and with lengths 2 and 3) are accepted"),
-                  ("c3", "last row errors of 1e-13 in each place, scales 5e-13, exactly 1e-12 and 0 in each column, columns just beyond the squareness limit (each pair, and with lengths 2 and 3), shears, mirrored transforms and non-finite entries are refused")],
-         rest="the euler-angle read-out of the rotation, shear removal for nearly-square columns, mirrored transforms and the field form"),
+                  ("c2", "scales 1e-6, 2e-12 and 1.05e-12 (each column) and columns at the squareness limit and at 0.95 times it, with either sign of the dot product (each pair, and with lengths 2 and 3), are accepted"),
+                  ("c3", "any last row other than exactly 0 0 0 1 (errors of 1e-13 in each place), scales 0.95e-12, 5e-13, exactly 1e-12 and 0 in each column, columns beyond the squareness limit (2e-9 and 1.05 times it, each pair, and with lengths 2 and 3, also with a negative dot product), shears of either sign, mirrored transforms and non-finite entries are refused")],
+         rest="the euler-angle read-out of the rotation, shear removal for nearly-square columns, mirrored transforms, the field form, and the accuracy of the rotation for columns that are square only within the 1e-9 limit (the quaternion route taken when two pivots tie is not pinned)"),
     dict(id="D8-BLENDER-CENSUS-0243", split="D8-BLENDER-SPLITB-7212", test="extra::FamCensusTwelveSharpEdgesByAngle", op="sharpangle", fn="SharpEdgesByAngle", cases=sharp_cases,
          statement="The kernel lists the edges of a mesh that are sharp for a threshold angle (kernel SharpEdgesByAngle): an edge shared by two faces is sharp when the angle between their unit face normals (from each face's winding, assumed consistent) is more than the threshold, an edge shared by three or more faces is always sharp, a boundary edge never is, each edge is listed once as a vertex pair with the smaller number first, in ascending order; a threshold outside 0 to pi or not a number, a face of fewer than 3 corners, an out-of-range vertex number, a non-finite vertex and a face with no area are refused.",
          oracle="face normals from fan triangles and atan2 dihedral angles in plain Python",
          clauses=[("c1", "cube, tetrahedron, a two-quad roof and two coplanar triangles give the edge lists at thresholds below and above their dihedral angles"),
-                  ("c2", "a threshold of exactly 90 degrees leaves a cube's 90 degree edges not sharp, thresholds 1e-4 either side flip them, boundary edges are never sharp, three faces on an edge are sharp at threshold pi, a wrongly wound face is not repaired, and a far-off or larger mesh gives the same list"),
+                  ("c2", "a threshold of exactly 90 degrees leaves a cube's 90 degree edges not sharp, thresholds 1e-4 and 1e-9 either side flip them, boundary edges are never sharp, three faces on an edge are sharp at threshold pi, a wrongly wound face is not repaired, and a far-off or larger mesh gives the same list"),
                   ("c3", "a threshold of -0.1, 3.15 or not a number, a 2-corner face, a vertex number out of range or negative, repeated corners, collinear corners, non-finite vertices a normal of length exactly 1e-12 and one of 2.5e-13 are refused; an empty mesh and a face with a normal of length 4e-12 are accepted and one of 2.5e-13 refused")],
          rest="the modifier's own shading state (smooth or flat faces, auto smooth), ignoring edges already marked sharp, the angle default, mesh element selection and the result as an edge attribute"),
     dict(id="D8-BLENDER-CENSUS-0254", split="D8-BLENDER-SPLITB-7213", test="extra::FamCensusTwelveStrokeSubdivide", op="subdivide", fn="SubdivideStroke", cases=sub_cases,
