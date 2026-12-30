@@ -91,12 +91,12 @@ def min_slope(rules, d):
 
 def drain_oracle(rules, d, length, zu, zd):
     if not (d > 0) or not (length > 0):
-        return None
+        return [0.0, 0.0, 0.0, 0.0]
     m = min_slope(rules, d)
     if m < 0:
-        return None
-    s = float((fr(zu) - fr(zd)) / fr(length))
-    return [1.0, s, m, 1.0 if float(Fraction(repr(s)) - Fraction(repr(m))) < -1e-9 else 0.0]
+        return [0.0, 0.0, m, 0.0]
+    s = (zu - zd) / length
+    return [1.0, s, m, 1.0 if s < m - 1e-9 else 0.0]
 
 
 def tol_rel(want, rel=1e-10, floor=1e-12):
@@ -155,7 +155,8 @@ def build_wire():
         c3.append(case("25A 45m limit %g" % limit, [25, 45, 230, 1, limit, rho] + areas, None if w is None else [w[0], w[1], w[2]]))
     # c4 boundary at the limit: exactly representable run, drop 1 percent for area 2; limit just above / below and inside / outside the 1e-12 slack
     for lim, name in [(1.0, "limit equals the drop"), (1.0 + 1e-9, "limit 1e-9 above"), (1.0 - 5e-13, "limit 5e-13 below (inside the slack)"), (1.0 - 5e-12, "limit 5e-12 below (outside the slack)"),
-                      (1.0 - 1e-9, "limit 1e-9 below"), (0.5, "limit half the drop")]:
+                      (1.0 - 1e-9, "limit 1e-9 below"), (0.5, "limit half the drop"),
+                      (1.0 - 1e-12, "limit exactly 1e-12 below (the slack makes the sum equal the drop)")]:
         ar = [1.0, 2.0, 4.0]
         w = wire_oracle(1, 1, 100, 1, lim, 1.0, ar)
         c4.append(case(name, [1, 1, 100, 1, lim, 1.0] + ar, None if w is None else [w[0], w[1], w[2]]))
@@ -180,7 +181,7 @@ def build_wire():
     r.clause("single phase: the drop volts 2 I (rho / A) L and its percent of the supply voltage for the chosen area (six requests)", "CheckWire", fix(c1))
     r.clause("three phase: the factor sqrt(3) in place of 2 for the volts and the percent (five requests)", "CheckWire", fix(c2))
     r.clause("the first area (ascending list) that meets the limit is chosen, from a loose limit to one that needs the last area", "CheckWire", fix(c3))
-    r.clause("limit boundary: a limit equal to the drop, 1e-9 above and 1e-9 below it, 5e-13 below it (inside the 1e-12 percent slack) and 5e-12 below it (outside), and a 0.1 percent step on a three phase drop", "CheckWire", fix(c4))
+    r.clause("limit boundary: a limit equal to the drop, 1e-9 above and 1e-9 below it, exactly 1e-12 below it (the slack makes the sum equal the drop), 5e-13 below it (inside the 1e-12 percent slack) and 5e-12 below it (outside), and a 0.1 percent step on a three phase drop", "CheckWire", fix(c4))
     r.clause("refused: no listed area enough (single and three phase), an empty area list, a limit of zero", "CheckWire", fix(c5))
 
 
@@ -221,7 +222,9 @@ def build_fixture():
           fixcase("between the first and second (5 units)", [("wc", 2)], units, demand), fixcase("at the second point (10 units)", [("shower", 5)], units, demand),
           fixcase("between the second and third (25 units)", [("wc", 10)], units, demand), fixcase("at the last point (40 units)", [("basin", 40)], units, demand),
           fixcase("just inside the last point", [("basin", 39), ("sink", 0)], units, demand), fixcase("a tiny load (0.5 units)", [("basin", 1)], [("basin", 0.5)], demand),
-          fixcase("a single point table", [("wc", 2)], units, [(8.0, 0.4)])]
+          fixcase("a single point table", [("wc", 2)], units, [(8.0, 0.4)]),
+          fixcase("a single point table, load exactly at the point", [("wc", 2)], units, [(5.0, 0.3)]), fixcase("a first point below one unit", [("basin", 1)], [("basin", 0.4)], [(0.8, 0.1), (3.0, 0.2)]),
+          fixcase("a demand point of zero flow", [("basin", 2)], units, [(3.0, 0.0), (10.0, 0.5)]), fixcase("between a zero flow point and the next", [("wc", 2)], units, [(3.0, 0.0), (10.0, 0.5)])]
     c3 = [fixcase("no fixtures", [], units, demand), fixcase("all counts zero", [("wc", 0), ("basin", 0)], units, demand),
           fixcase("first entry of a duplicated name applies", [("wc", 2)], [("wc", 2.0), ("wc", 9.0)], demand)]
     c4 = [fixcase("beyond the last point", [("basin", 41)], units, demand), fixcase("just beyond the last point", [("basin", 40), ("sink", 1)], units, demand), fixcase("unknown fixture", [("urinal", 1)], units, demand),
@@ -246,6 +249,12 @@ def build_fixture():
     pcases.append(pcase("non-positive limit", 1e-3, 0.0, diams))
     pcases.append(pcase("non-positive diameters skipped", 1e-4, 2.0, [0.0, -0.02, 0.0127, 0.0254]))
     pcases.append(pcase("empty size list", 1e-4, 2.0, []))
+    pcases.append(pcase("a limit below 1 m/s", 4e-4, 0.8, diams))
+    pcases.append(pcase("zero flow with a zero limit", 0.0, 0.0, diams))
+    pcases.append(pcase("an unlimited velocity skips a zero diameter", 1e-3, INF, [0.0, 0.0254]))
+    vt = 4.0 * 1e-3 / (math.pi * 0.0254 * 0.0254)
+    pcases.append(pcase("velocity exactly equal to the limit", 1e-3, vt, [0.0127, 0.0254, 0.0381]))
+    pcases.append(pcase("limit 1e-9 below the velocity", 1e-3, vt * (1 - 1e-9), [0.0127, 0.0254, 0.0381]))
     pcases.append(pcase("diameter order is the list order", 1.5e-3, 2.0, [0.0254, 0.0381, 0.0127]))
 
     def flow_cases(cs):
@@ -257,7 +266,7 @@ def build_fixture():
     r.clause("the flow from the demand table: below the first point (through the origin), at every point, between points, just inside the last point, a tiny load and a one-point table", "CheckFixtureFlow", flow_cases(c2))
     r.clause("zero units (no fixtures, all counts zero) give zero flow; the first unit-table entry of a duplicated name applies", "CheckFixtureFlow", flow_cases(c3))
     r.clause("refused: units beyond the last point (41 units, and 40 units plus a sink), unknown fixture, negative count, empty table, descending or repeated or zero-first units, a negative flow", "CheckFixtureFlow", flow_cases(c4))
-    r.clause("pipe size: the first listed inside diameter whose velocity 4 Q / (pi d^2) is at most the limit, with flows 0.01 percent either side of each limit, and the answers -1 for a flow no diameter carries, a negative flow, a limit of zero and an empty list; non-positive diameters are skipped", "CheckPipePick", pcases)
+    r.clause("pipe size: the first listed inside diameter whose velocity 4 Q / (pi d^2) is at most the limit, with flows 0.01 percent either side of each limit, and the answers -1 for a flow no diameter carries, a negative flow, a limit of zero and an empty list; non-positive diameters are skipped, a limit below 1 m/s and one equal to the velocity are honoured", "CheckPipePick", pcases)
 
 
 # ------------------------------------------------------------------ row 0235 change slope
@@ -266,7 +275,7 @@ def build_slope_check():
         "D8-REVIT-CENSUS-0235", "changeslope", "extra::FamCensusElevenRevitChangeSlope", "CheckDrainRun, MinimumDrainSlope, DrainViolations and SlopeList",
         "Changing the slope of a pipe run is judged by the fall per run (kernel CheckDrainRun, MinimumDrainSlope, DrainViolations, SlopeList): the slope of a run is its upstream elevation minus its downstream elevation over its plan length, "
         "falling runs positive and rising runs negative; the minimum fall for a diameter is that of the first rule of the list whose limit is above the diameter (a diameter equal to a limit takes the next rule), none when no rule applies "
-        "(the run is then not judged); a run is a violation when its slope is below the minimum by more than 1e-9, so a slope of exactly the minimum or within 1e-9 under it is not; a diameter or plan length that is not positive is not judged; "
+        "(the run is then not judged and its minimum reads -1; a rule may have a minimum of 0); a run is a violation when its slope is below the minimum by more than 1e-9, so a slope of exactly the minimum or within 1e-9 under it is not; a diameter or plan length that is not positive is not judged; "
         "the list of violating runs holds the positions of the runs that are judged and violate; the project list of selectable slopes starts as {0}, stays ascending without duplicates (a value within 1e-12 of one present is a duplicate), "
         "refuses negative and non-finite values, never removes zero, and a slope is steep when its magnitude is above the limit (default 1).",
         "the project's own default rule table, applying a chosen slope to the connected elements, the slope annotation, the change of fittings and the undo step",
@@ -277,7 +286,7 @@ def build_slope_check():
 
     def run(label, d, L, zu, zd, rl=rules):
         o = drain_oracle(rl, d, L, zu, zd)
-        return case(label, [d, L, zu, zd] + [x for p in rl for x in p], [0, 0, 0, 0] if o is None else o, 1e-12)
+        return case(label, [d, L, zu, zd] + [x for p in rl for x in p], o, 1e-12)
     for lab, d, L, zu, zd in [("falling 20 m by 0.5 m", 0.04, 20.0, 10.5, 10.0), ("falling 4 m by 0.2 m", 0.04, 4.0, 3.2, 3.0), ("level run", 0.04, 8.0, 5.0, 5.0),
                               ("rising run", 0.04, 8.0, 5.0, 5.4), ("steep fall", 0.08, 2.0, 3.0, 1.0)]:
         c1.append(run(lab, d, L, zu, zd))
@@ -289,9 +298,14 @@ def build_slope_check():
     c2.append(run("no rule for a diameter above the list", 0.2, 10.0, 1.0, 0.0, short))
     c2.append(run("no rule for a diameter equal to the last limit", 0.1, 10.0, 1.0, 0.0, short))
     c2.append(run("empty rule list", 0.04, 10.0, 1.0, 0.0, []))
+    flat0 = [(0.05, 0.0), (1e9, 0.01)]
+    c2.append(run("a rule with minimum 0 judges a level run as fine", 0.03, 10.0, 2.0, 2.0, flat0))
+    c2.append(run("a rule with minimum 0 still flags a rising run", 0.03, 10.0, 2.0, 2.1, flat0))
+    c2.append(run("a rule with minimum 0 passes a falling run", 0.03, 10.0, 2.5, 2.0, flat0))
     # c3 violation boundary: minimum 0.02 for d 0.04, length 1
     for lab, drop in [("slope exactly the minimum", 0.02), ("slope 5e-10 under the minimum", 0.02 - 5e-10), ("slope 5e-9 under the minimum", 0.02 - 5e-9), ("slope 1e-9 over the minimum", 0.02 + 1e-9),
-                      ("slope half the minimum", 0.01), ("slope zero", 0.0), ("slope 0.1 percent under the minimum", 0.02 * 0.999), ("slope 0.1 percent over the minimum", 0.02 * 1.001)]:
+                      ("slope half the minimum", 0.01), ("slope zero", 0.0), ("slope 0.1 percent under the minimum", 0.02 * 0.999), ("slope 0.1 percent over the minimum", 0.02 * 1.001),
+                      ("slope exactly 1e-9 under the minimum (strict boundary)", 0.02 - 1e-9)]:
         c3.append(run(lab, 0.04, 1.0, drop, 0.0))
     for lab, d, L in [("diameter zero", 0.0, 5.0), ("negative diameter", -0.05, 5.0), ("plan length zero", 0.04, 0.0), ("negative plan length", 0.04, -3.0)]:
         c3.append(run(lab, d, L, 1.0, 0.0))
@@ -307,7 +321,7 @@ def build_slope_check():
         out = []
         for i, (d, L, zu, zd) in enumerate(runs):
             o = drain_oracle(rl, d, L, zu, zd)
-            if o is not None and o[3] == 1.0:
+            if o[0] == 1.0 and o[3] == 1.0:
                 out.append(float(i))
         flat = [x for p in rl for x in p]
         inp = []
@@ -322,21 +336,23 @@ def build_slope_check():
     c5.append(vio("a diameter without a rule is skipped", [(0.2, 10, 0.0, 0.0), (0.04, 10, 0.0, 0.0)], short))
     # c6 selectable slopes: in = triples (op, a, b): op 0 Add(a), 1 Remove(a), 2 IsSteep(a, limit b) (b = 0 means default limit);  want = results then final list
     def scen(label, ops):
+        TOL = Fraction(1e-12)
+        fr = Fraction  # exact value of the double
         lst = [Fraction(0)]
         res = []
         for op, a, b in ops:
             if op == 0:
-                if not math.isfinite(a) or a < 0 or any(abs(x - fr(a)) <= Fraction(1, 10**12) for x in lst):
+                if not math.isfinite(a) or a < 0 or any(abs(x - fr(a)) <= TOL for x in lst):
                     res.append(0.0)
                 else:
                     lst.append(fr(a))
                     lst.sort()
                     res.append(1.0)
             elif op == 1:
-                if abs(fr(a)) <= Fraction(1, 10**12):
+                if abs(fr(a)) <= TOL:
                     res.append(0.0)
                 else:
-                    hit = [i for i, x in enumerate(lst) if abs(x - fr(a)) <= Fraction(1, 10**12)] if math.isfinite(a) else []
+                    hit = [i for i, x in enumerate(lst) if abs(x - fr(a)) <= TOL] if math.isfinite(a) else []
                     if hit:
                         del lst[hit[0]]
                         res.append(1.0)
@@ -350,15 +366,22 @@ def build_slope_check():
             flat += list(t)
         return case(label, flat, res + [float(x) for x in lst], 1e-15)
     c6.append(scen("starts as zero, add in any order stays ascending", [(0, 0.02, 0), (0, 0.01, 0), (0, 0.005, 0), (0, 0.04, 0)]))
-    c6.append(scen("duplicates and near duplicates", [(0, 0.01, 0), (0, 0.01, 0), (0, 0.01 + 5e-13, 0), (0, 0.01 + 5e-12, 0), (0, 0.0, 0), (0, 5e-13, 0)]))
+    c6.append(scen("duplicates and near duplicates", [(0, 0.01, 0), (0, 0.01, 0), (0, 0.01 + 5e-13, 0), (0, 0.01 + 5e-12, 0), (0, 0.0, 0), (0, 5e-13, 0), (0, 1e-12, 0), (0, 2e-12, 0)]))
+    ua = 4951760157141523 * 2.0 ** -92   # a and b differ by exactly the double 1e-12
+    ub = 9903520314283044 * 2.0 ** -92
+    assert Fraction(ub) - Fraction(ua) == Fraction(1e-12)
+    ub_out = ub + 2.0 ** -91             # one step further: the difference is just over 1e-12
+    c6.append(scen("a difference of exactly 1e-12 is a duplicate; one step more is not", [(0, ua, 0), (0, ub, 0), (1, ub_out, 0), (1, ub, 0), (0, ua, 0), (0, ub_out, 0)]))
+    c6.append(scen("removing a small slope does not remove zero", [(0, 5e-10, 0), (1, 1e-12, 0), (1, 5e-10, 0), (1, 0.0, 0)]))
+    c6.append(scen("a removed value cannot be removed twice", [(0, 0.02, 0), (1, 0.02, 0), (1, 0.02, 0), (0, 0.03, 0), (1, 0.03, 0), (1, 0.03, 0)]))
     c6.append(scen("negative and non-finite values refused", [(0, -0.01, 0), (0, NAN, 0), (0, INF, 0), (0, -INF, 0), (0, 0.03, 0)]))
     c6.append(scen("remove: present, absent, zero, near present", [(0, 0.02, 0), (0, 0.04, 0), (1, 0.02, 0), (1, 0.02, 0), (1, 0.0, 0), (1, 0.04 + 5e-12, 0), (1, 0.04 + 5e-13, 0), (1, 5e-13, 0)]))
     c6.append(scen("steep: strictly above the limit, either sign", [(2, 1.0, 0), (2, 1.0001, 0), (2, -1.0001, 0), (2, 0.9999, 0), (2, -1.0, 0), (2, 0.0, 0), (2, 0.5, 0.4), (2, 0.4, 0.4), (2, -0.5, 0.4)]))
     c6.append(scen("removed values can be added again", [(0, 0.02, 0), (1, 0.02, 0), (0, 0.02, 0), (0, 0.01, 0), (1, 0.01, 0), (1, 0.01, 0)]))
     c6.append(scen("a long run of additions", [(0, 0.001 * k, 0) for k in range(10, 0, -1)] + [(1, 0.005, 0), (1, 0.011, 0)]))
     r.clause("the slope is (upstream - downstream) / plan length: falling positive, level zero, rising negative, steep fall", "CheckDrain", c1)
-    r.clause("the minimum fall of the first rule whose limit is above the diameter (limits and neighbours both sides), no rule above the last limit or for an empty list, with the minimum reported for a judged run", "CheckDrain", c2)
-    r.clause("violation boundary: exactly the minimum and 5e-10 under it pass; 5e-9 under, half the minimum, zero, and 0.1 percent under it violate; 1e-9 and 0.1 percent over pass; refused: zero or negative diameter or length, a diameter that is not a number", "CheckDrain", c3)
+    r.clause("the minimum fall of the first rule whose limit is above the diameter (limits and neighbours both sides), no rule above the last limit or for an empty list (not judged, minimum -1), a rule with a minimum of 0", "CheckDrain", c2)
+    r.clause("violation boundary: exactly the minimum, 5e-10 under it and exactly 1e-9 under it (a strict boundary) pass; 5e-9 under, half the minimum, zero, and 0.1 percent under it violate; 1e-9 and 0.1 percent over pass; refused: zero or negative diameter or length, a diameter that is not a number", "CheckDrain", c3)
     r.clause("MinimumDrainSlope: below, at and above the limits, none above the last limit (-1), and the first matching rule of the list order wins", "CheckMinSlope", c4)
     r.clause("DrainViolations: the positions of the judged violating runs in order; runs that are not judged are skipped; no runs give an empty list", "CheckDrainViolations", c5)
     r.clause("the list of selectable slopes: ascending without duplicates, 1e-12 duplicate margin on both sides, refused negative and non-finite values, zero never removed, removal and re-adding, steepness strictly above the limit for either sign with the default and an explicit limit", "CheckSlopeList", c6)

@@ -1,6 +1,6 @@
 [
  {
-  "cases": 29,
+  "cases": 30,
   "clauses": [
    {
     "id": "c1",
@@ -16,14 +16,14 @@
    },
    {
     "id": "c4",
-    "text": "limit boundary: a limit equal to the drop, 1e-9 above and 1e-9 below it, 5e-13 below it (inside the 1e-12 percent slack) and 5e-12 below it (outside), and a 0.1 percent step on a three phase drop"
+    "text": "limit boundary: a limit equal to the drop, 1e-9 above and 1e-9 below it, exactly 1e-12 below it (the slack makes the sum equal the drop), 5e-13 below it (inside the 1e-12 percent slack) and 5e-12 below it (outside), and a 0.1 percent step on a three phase drop"
    },
    {
     "id": "c5",
     "text": "refused: no listed area enough (single and three phase), an empty area list, a limit of zero"
    }
   ],
-  "corpus": "table of 29 cases: conductor-size requests with the index, the drop and its percent from the closed form",
+  "corpus": "table of 30 cases: conductor-size requests with the index, the drop and its percent from the closed form",
   "id": "D8-REVIT-CENSUS-0273",
   "notes": "P2 census11 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_eleven_revit_tests.cpp, data from tools/xo/family_harness/gen_census11.py) of the kernel function(s) SizeWireByDrop; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-7101; comparison with the reference application's own results is not claimed.",
   "op": "SizeWireByDrop",
@@ -37,7 +37,7 @@
   }
  },
  {
-  "cases": 42,
+  "cases": 51,
   "clauses": [
    {
     "id": "c1",
@@ -57,10 +57,10 @@
    },
    {
     "id": "c5",
-    "text": "pipe size: the first listed inside diameter whose velocity 4 Q / (pi d^2) is at most the limit, with flows 0.01 percent either side of each limit, and the answers -1 for a flow no diameter carries, a negative flow, a limit of zero and an empty list; non-positive diameters are skipped"
+    "text": "pipe size: the first listed inside diameter whose velocity 4 Q / (pi d^2) is at most the limit, with flows 0.01 percent either side of each limit, and the answers -1 for a flow no diameter carries, a negative flow, a limit of zero and an empty list; non-positive diameters are skipped, a limit below 1 m/s and one equal to the velocity are honoured"
    }
   ],
-  "corpus": "table of 42 cases: flow requests from exact Fraction interpolation and pipe-size requests from the velocity formula",
+  "corpus": "table of 51 cases: flow requests from exact Fraction interpolation and pipe-size requests from the velocity formula",
   "id": "D8-REVIT-CENSUS-0249",
   "notes": "P2 census11 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_eleven_revit_tests.cpp, data from tools/xo/family_harness/gen_census11.py) of the kernel function(s) FlowFromFixtureUnits and SelectPipeSizeForFlow; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-7102; comparison with the reference application's own results is not claimed.",
   "op": "FlowFromFixtureUnits and SelectPipeSizeForFlow",
@@ -74,7 +74,7 @@
   }
  },
  {
-  "cases": 50,
+  "cases": 57,
   "clauses": [
    {
     "id": "c1",
@@ -82,11 +82,11 @@
    },
    {
     "id": "c2",
-    "text": "the minimum fall of the first rule whose limit is above the diameter (limits and neighbours both sides), no rule above the last limit or for an empty list, with the minimum reported for a judged run"
+    "text": "the minimum fall of the first rule whose limit is above the diameter (limits and neighbours both sides), no rule above the last limit or for an empty list (not judged, minimum -1), a rule with a minimum of 0"
    },
    {
     "id": "c3",
-    "text": "violation boundary: exactly the minimum and 5e-10 under it pass; 5e-9 under, half the minimum, zero, and 0.1 percent under it violate; 1e-9 and 0.1 percent over pass; refused: zero or negative diameter or length, a diameter that is not a number"
+    "text": "violation boundary: exactly the minimum, 5e-10 under it and exactly 1e-9 under it (a strict boundary) pass; 5e-9 under, half the minimum, zero, and 0.1 percent under it violate; 1e-9 and 0.1 percent over pass; refused: zero or negative diameter or length, a diameter that is not a number"
    },
    {
     "id": "c4",
@@ -101,13 +101,13 @@
     "text": "the list of selectable slopes: ascending without duplicates, 1e-12 duplicate margin on both sides, refused negative and non-finite values, zero never removed, removal and re-adding, steepness strictly above the limit for either sign with the default and an explicit limit"
    }
   ],
-  "corpus": "table of 50 cases: run checks, minimum-slope lookups, violation lists and selectable-slope scenarios (model computed in Python)",
+  "corpus": "table of 57 cases: run checks, minimum-slope lookups, violation lists and selectable-slope scenarios (model computed in Python)",
   "id": "D8-REVIT-CENSUS-0235",
   "notes": "P2 census11 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_eleven_revit_tests.cpp, data from tools/xo/family_harness/gen_census11.py) of the kernel function(s) CheckDrainRun, MinimumDrainSlope, DrainViolations and SlopeList; statement narrowed to what the table pins; the part not pinned lives in D8-REVIT-SPLITB-7103; comparison with the reference application's own results is not claimed.",
   "op": "CheckDrainRun, MinimumDrainSlope, DrainViolations and SlopeList",
   "rest": "the project's own default rule table, applying a chosen slope to the connected elements, the slope annotation, the change of fittings and the undo step",
   "split_id": "D8-REVIT-SPLITB-7103",
-  "statement": "Changing the slope of a pipe run is judged by the fall per run (kernel CheckDrainRun, MinimumDrainSlope, DrainViolations, SlopeList): the slope of a run is its upstream elevation minus its downstream elevation over its plan length, falling runs positive and rising runs negative; the minimum fall for a diameter is that of the first rule of the list whose limit is above the diameter (a diameter equal to a limit takes the next rule), none when no rule applies (the run is then not judged); a run is a violation when its slope is below the minimum by more than 1e-9, so a slope of exactly the minimum or within 1e-9 under it is not; a diameter or plan length that is not positive is not judged; the list of violating runs holds the positions of the runs that are judged and violate; the project list of selectable slopes starts as {0}, stays ascending without duplicates (a value within 1e-12 of one present is a duplicate), refuses negative and non-finite values, never removes zero, and a slope is steep when its magnitude is above the limit (default 1).",
+  "statement": "Changing the slope of a pipe run is judged by the fall per run (kernel CheckDrainRun, MinimumDrainSlope, DrainViolations, SlopeList): the slope of a run is its upstream elevation minus its downstream elevation over its plan length, falling runs positive and rising runs negative; the minimum fall for a diameter is that of the first rule of the list whose limit is above the diameter (a diameter equal to a limit takes the next rule), none when no rule applies (the run is then not judged and its minimum reads -1; a rule may have a minimum of 0); a run is a violation when its slope is below the minimum by more than 1e-9, so a slope of exactly the minimum or within 1e-9 under it is not; a diameter or plan length that is not positive is not judged; the list of violating runs holds the positions of the runs that are judged and violate; the project list of selectable slopes starts as {0}, stays ascending without duplicates (a value within 1e-12 of one present is a duplicate), refuses negative and non-finite values, never removes zero, and a slope is steep when its magnitude is above the limit (default 1).",
   "test": "extra::FamCensusElevenRevitChangeSlope",
   "tolerance": {
    "class": "ABS",

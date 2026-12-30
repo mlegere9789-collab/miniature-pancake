@@ -67,6 +67,7 @@ inline void CheckFixtureFlow(const char* row, const char* clause, const std::vec
   for (const FixCase& c : cases) {
     const s15::FixtureFlow f = s15::FlowFromFixtureUnits(c.fixtures, c.units, c.demand);
     d8test::Check(f.ok == c.ok, famh::Where(row, c.label, Key(clause, "accepted or refused as expected").c_str()).c_str());
+    d8test::Check(f.error.empty() == c.ok, famh::Where(row, c.label, Key(clause, "a refusal carries a message and an acceptance none").c_str()).c_str());
     if (!c.ok) {
       d8test::Check(f.flow == 0.0, famh::Where(row, c.label, Key(clause, "a refusal reports no flow").c_str()).c_str());
       continue;
@@ -91,14 +92,14 @@ inline std::vector<s15::DrainSlopeRule> Rules(const std::vector<double>& v, std:
   return r;
 }
 
-// in = {diameter, plan length, z upstream, z downstream, limit 0, min 0, limit 1, min 1, ...}; want = {ok, slope, minimum, violates}
+// in = {diameter, plan length, z upstream, z downstream, limit 0, min 0, limit 1, min 1, ...}; want = {ok, slope, minimum, violates} (all four are compared,
+// a run that is not judged reads slope 0 and, when no rule applies, minimum -1)
 inline void CheckDrain(const char* row, const char* clause, const std::vector<Case>& cases) {
   for (const Case& c : cases) {
     const std::vector<s15::DrainSlopeRule> rules = Rules(c.in, 4, (c.in.size() - 4) / 2);
     const s15::DrainCheck k = s15::CheckDrainRun(rules, s15::DrainRun{c.in[0], c.in[1], c.in[2], c.in[3]});
     d8test::Check(k.ok == (c.want[0] != 0.0), famh::Where(row, c.label, Key(clause, "judged or not as expected").c_str()).c_str());
     d8test::Check(k.violates == (c.want[3] != 0.0), famh::Where(row, c.label, Key(clause, "violation flag").c_str()).c_str());
-    if (c.want[0] == 0.0) continue;
     famh::CheckNumber(row, c.label, Key(clause, "slope"), k.slope, c.want[1], c.tol);
     famh::CheckNumber(row, c.label, Key(clause, "minimum"), k.minimum, c.want[2], c.tol);
   }
