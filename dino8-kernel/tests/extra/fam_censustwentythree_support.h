@@ -42,6 +42,11 @@ inline void Compare(const char* row, const char* clause, const Case& c, const st
   for (std::size_t i = 0; i < got.size(); ++i) famh::CheckNumber(row, c.label, Key(clause, "value " + std::to_string(i)), got[i], c.want[i], c.tol);
 }
 
+// A refused plane always says why (the wording is not claimed); an accepted one carries no reason.
+inline void CheckReason(const char* row, const Case& c, const char* clause, const s17::SlopePlane& p) {
+  d8test::Check(p.ok ? p.error.empty() : !p.error.empty(), famh::Where(row, c.label, Key(clause, "carries a refusal reason exactly when refused").c_str()).c_str());
+}
+
 inline std::vector<double> PlaneValues(const s17::SlopePlane& p, double qx, double qy) {
   if (!p.ok) return {};
   return {p.a, p.b, p.c, p.HeightAt(qx, qy)};
@@ -52,6 +57,7 @@ inline std::vector<double> PlaneValues(const s17::SlopePlane& p, double qx, doub
 inline void RunArrowSlope(const char* row, const char* clause, const std::vector<Case>& cases) {
   for (const Case& c : cases) {
     const s17::SlopePlane p = s17::SlopeFromArrowSlope({c.in[0], c.in[1]}, {c.in[2], c.in[3]}, c.in[4], c.in[5]);
+    CheckReason(row, c, clause, p);
     std::vector<double> got;
     if (p.ok) got = {p.a, p.b, p.c, p.Gradient(), p.AngleDeg(), p.AreaFactor(), p.HeightAt(c.in[6], c.in[7])};
     Compare(row, clause, c, got);
@@ -62,6 +68,7 @@ inline void RunArrowSlope(const char* row, const char* clause, const std::vector
 inline void RunArrowHeights(const char* row, const char* clause, const std::vector<Case>& cases) {
   for (const Case& c : cases) {
     const s17::SlopePlane p = s17::SlopeFromArrow({c.in[0], c.in[1]}, {c.in[2], c.in[3]}, c.in[4], c.in[5]);
+    CheckReason(row, c, clause, p);
     std::vector<double> got;
     if (p.ok) got = {p.a, p.b, p.c, p.Gradient(), p.AngleDeg(), p.AreaFactor(), p.HeightAt(c.in[6], c.in[7])};
     Compare(row, clause, c, got);
@@ -81,17 +88,19 @@ inline void RunSurfaceArea(const char* row, const char* clause, const std::vecto
   }
 }
 
-// in = tolerance, vertex count n, then n triples x, y, height; out = a, b, c of the plane through the heights, then the height of vertex 0 read back
+// in = tolerance, vertex count n, number of heights left out at the end (0 normally), then n triples x, y, height; out = a, b, c of the plane through the heights, then the height of vertex 0 read back
 inline void RunVertexHeights(const char* row, const char* clause, const std::vector<Case>& cases) {
   for (const Case& c : cases) {
     const int n = static_cast<int>(c.in[1]);
     std::vector<s17::P2> pts;
     std::vector<double> h;
     for (int i = 0; i < n; ++i) {
-      pts.push_back({c.in[2 + 3 * i], c.in[3 + 3 * i]});
-      h.push_back(c.in[4 + 3 * i]);
+      pts.push_back({c.in[3 + 3 * i], c.in[4 + 3 * i]});
+      h.push_back(c.in[5 + 3 * i]);
     }
+    for (int i = 0; i < static_cast<int>(c.in[2]); ++i) h.pop_back();
     const s17::SlopePlane p = s17::SlopeFromVertexHeights(pts, h, c.in[0]);
+    CheckReason(row, c, clause, p);
     std::vector<double> got;
     if (p.ok) got = {p.a, p.b, p.c, p.HeightAt(pts[0].x, pts[0].y)};
     Compare(row, clause, c, got);
@@ -100,13 +109,20 @@ inline void RunVertexHeights(const char* row, const char* clause, const std::vec
 
 // in = axis a x, a y, b x, b y, height on the axis, pitch in degrees, query x, query y; out = a, b, c and the height at the query point
 inline void RunAxisPitch(const char* row, const char* clause, const std::vector<Case>& cases) {
-  for (const Case& c : cases) Compare(row, clause, c, PlaneValues(s17::SlopeFromAxisPitch({c.in[0], c.in[1]}, {c.in[2], c.in[3]}, c.in[4], c.in[5]), c.in[6], c.in[7]));
+  for (const Case& c : cases) {
+    const s17::SlopePlane p = s17::SlopeFromAxisPitch({c.in[0], c.in[1]}, {c.in[2], c.in[3]}, c.in[4], c.in[5]);
+    CheckReason(row, c, clause, p);
+    Compare(row, clause, c, PlaneValues(p, c.in[6], c.in[7]));
+  }
 }
 
 // in = edge a x, a y, b x, b y, edge height, angle in degrees, interior point x, y, query x, query y; out = a, b, c and the height at the query point
 inline void RunEdgeAngle(const char* row, const char* clause, const std::vector<Case>& cases) {
-  for (const Case& c : cases)
-    Compare(row, clause, c, PlaneValues(s17::SlopeFromEdgeAngle({c.in[0], c.in[1]}, {c.in[2], c.in[3]}, c.in[4], c.in[5], {c.in[6], c.in[7]}), c.in[8], c.in[9]));
+  for (const Case& c : cases) {
+    const s17::SlopePlane p = s17::SlopeFromEdgeAngle({c.in[0], c.in[1]}, {c.in[2], c.in[3]}, c.in[4], c.in[5], {c.in[6], c.in[7]});
+    CheckReason(row, c, clause, p);
+    Compare(row, clause, c, PlaneValues(p, c.in[8], c.in[9]));
+  }
 }
 
 // in = vertex count n, n x, y, distance count m, m distances; out = the offset vertices x, y in order (empty when refused)

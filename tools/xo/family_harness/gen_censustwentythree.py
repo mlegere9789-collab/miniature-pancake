@@ -345,7 +345,8 @@ r28.add("height, plane coefficients, gradient, angle and area factor from a slop
 heads = [(lab, a, h0, h0 + s * math.hypot(a[2] - a[0], a[3] - a[1]), q) for lab, a, h0, s, q in arrows]
 r28.add("the head-height form gives the plane of the same slope: head height equal to the tail height plus slope times arrow length (ten arrows)",
         "RunArrowHeights", [(lab + " by heights", flat(a, h0, h1, q), o_arrow(a[0], a[1], a[2], a[3], h0, (h1 - h0) / math.hypot(a[2] - a[0], a[3] - a[1]), q[0], q[1]), 1e-9) for lab, a, h0, h1, q in heads])
-polys = [("8 x 6 rectangle", [(0, 0), (8, 0), (8, 6), (0, 6)]), ("L shape of area 12", [(0, 0), (4, 0), (4, 2), (2, 2), (2, 4), (0, 4)]),
+polys = [("8 x 6 rectangle shifted to (3, 2)", [(3, 2), (11, 2), (11, 8), (3, 8)]), ("scalene quadrilateral away from the origin", [(2, 1), (9, 3), (7, 9), (1, 6)]), ("triangle away from the origin", [(2, 3), (8, 3), (2, 7)]),
+         ("pentagon away from the origin", [(1, 1), (6, 0), (8, 4), (4, 8), (0, 5)]), ("hexagon away from the origin", [(3, 2), (7, 2), (9, 5), (7, 8), (3, 8), (1, 5)]), ("8 x 6 rectangle", [(0, 0), (8, 0), (8, 6), (0, 6)]), ("L shape of area 12", [(0, 0), (4, 0), (4, 2), (2, 2), (2, 4), (0, 4)]),
          ("triangle 6 x 4", [(0, 0), (6, 0), (0, 4)]), ("clockwise rectangle", [(0, 0), (0, 5), (7, 5), (7, 0)])]
 ar = []
 for lab, p in polys:
@@ -372,9 +373,9 @@ r05 = Row("D8-REVIT-SPLIT-0005", "extra::FamCensusTwentyThreeFloorSlopePlanes", 
 sq = [(0, 0), (6, 0), (6, 4), (0, 4)]
 
 
-def vcase(lab, tol, pts):
+def vcase(lab, tol, pts, drop=0):
     n = len(pts)
-    return (lab, flat(tol, n, pts), o_vertices(tol, pts) or [], 1e-9)
+    return (lab, flat(tol, n, drop, pts), ([] if drop else (o_vertices(tol, pts) or [])), 1e-9)
 
 
 plane = lambda a, b, c, x, y: a * x + b * y + c
@@ -383,21 +384,26 @@ v2 = [(x, y, plane(0.0, 0.1, 0.0, x, y)) for x, y in [(0, 0), (10, 0), (10, 5), 
 v3 = [(0, 0, 1.0), (4, 0, 1.0), (4, 3, 2.5), (0, 3, 2.5)]
 v4 = [(0, 0, 2.0), (3, 1, 2.3), (1, 4, 1.5)]
 v5 = [(0, 0, 0.0), (1, 0, 0.5), (2, 0, 1.0), (0, 2, 1.0)]  # vertex 2 collinear with 0 and 1: the third non-collinear is vertex 3
-v6 = [(-4, 2, 1.0), (3, -1, 4.0), (5, 6, 7.5), (-2, 7, 6.0)]
+v6 = [(-4, 2, plane(0.3, -0.2, 2.0, -4, 2)), (3, -1, plane(0.3, -0.2, 2.0, 3, -1)), (5, 6, plane(0.3, -0.2, 2.0, 5, 6)), (-2, 7, plane(0.3, -0.2, 2.0, -2, 7))]
+v7 = [(x + 3, y + 2, plane(-0.04, 0.07, 1.5, x + 3, y + 2)) for x, y in [(0, 0), (5, 1), (6, 5), (1, 4)]]
 r05.add("the plane through the heights at the vertices of a boundary, with every vertex height read back from it (rectangle, five-vertex polygon, tilted in one direction, a triangle, a plane with a collinear third vertex, vertices in all quadrants)",
         "RunVertexHeights", [vcase(*t) for t in [("rectangle on a two-way plane", 1e-6, v1), ("five-vertex polygon rising along y", 1e-6, v2), ("rectangle rising along y only", 1e-6, v3),
-                                                 ("triangle", 1e-6, v4), ("third vertex collinear with the first two", 1e-6, v5), ("vertices in all quadrants", 1e-6, v6)]])
+                                                 ("triangle", 1e-6, v4), ("third vertex collinear with the first two", 1e-6, v5), ("vertices in all quadrants", 1e-6, v6), ("shifted quadrilateral", 1e-6, v7)]])
 bad_in = [(x, y, h + (0.0009 if i == 2 else 0.0)) for i, (x, y, h) in enumerate(v1)]
 bad_out = [(x, y, h + (0.0011 if i == 2 else 0.0)) for i, (x, y, h) in enumerate(v1)]
 bad_neg = [(x, y, h - (0.0011 if i == 3 else 0.0)) for i, (x, y, h) in enumerate(v1)]
 fifth = [(0, 0, 0.0), (1, 0, 0.0), (0, 1, 0.0), (1, 1, 0.01)]
 r05.add("a vertex off the plane by 0.0009 passes a tolerance of 0.001 and one off by 0.0011 (above or below) refuses the plane; the fourth vertex is checked as well as the first three",
         "RunVertexHeights", [vcase("0.0009 off, tolerance 0.001", 0.001, bad_in), vcase("0.0011 off, tolerance 0.001", 0.001, bad_out), vcase("0.0011 below, tolerance 0.001", 0.001, bad_neg),
-                             vcase("fourth vertex 0.01 off, tolerance 0.001", 0.001, fifth), vcase("fourth vertex 0.01 off, tolerance 0.02", 0.02, fifth)])
+                             vcase("fourth vertex 0.01 off, tolerance 0.001", 0.001, fifth), vcase("fourth vertex 0.01 off, tolerance 0.02", 0.02, fifth),
+                             vcase("fourth vertex exactly 1 off, tolerance 1 (accepted)", 1.0, [(0, 0, 0.0), (1, 0, 0.0), (0, 1, 0.0), (1, 1, 1.0)]),
+                             vcase("fourth vertex exactly 1 off, tolerance 0.999 (refused)", 0.999, [(0, 0, 0.0), (1, 0, 0.0), (0, 1, 0.0), (1, 1, 1.0)])])
 r05.add("fewer than three vertices or vertices all collinear in plan are refused; a bend of 2e-12 (determinant above 1e-12) is accepted and 5e-13 refused",
         "RunVertexHeights", [vcase("two vertices", 1e-6, [(0, 0, 0.0), (1, 1, 1.0)]), vcase("three collinear vertices", 1e-6, [(0, 0, 0.0), (1, 1, 1.0), (2, 2, 2.0)]),
                              vcase("four collinear vertices", 1e-6, [(0, 0, 0.0), (1, 0, 1.0), (2, 0, 2.0), (3, 0, 3.0)]), vcase("bend 5e-13", 1e-6, [(0, 0, 0.0), (1, 0, 0.0), (2, 5e-13, 0.0)]),
-                             vcase("bend 2e-12", 1e-6, [(0, 0, 0.0), (1, 0, 0.0), (2, 2e-12, 0.0)])])
+                             vcase("bend 2e-12", 1e-6, [(0, 0, 0.0), (1, 0, 0.0), (2, 2e-12, 0.0)]),
+                             vcase("determinant exactly 1e-12 refused", 1e-6, [(0, 0, 0.0), (1, 0, 0.0), (0, 1e-12, 0.0)]),
+                             vcase("one height short for four vertices", 1e-6, v1, 1), vcase("two heights short for four vertices", 1e-6, v1, 2)])
 ax = [("axis along +x at 3.0, pitch 5", (0, 0, 10, 0), 3.0, 5.0, (4, 6)), ("axis along +x, falling pitch -5", (0, 0, 10, 0), 3.0, -5.0, (4, 6)),
       ("axis along +y, pitch 10", (2, 0, 2, 8), 0.0, 10.0, (-3, 4)), ("axis along -x, pitch 15", (8, 3, 1, 3), 2.0, 15.0, (5, 9)),
       ("oblique axis, pitch 30", (0, 0, 3, 4), 1.0, 30.0, (5, 0)), ("axis away from the origin, pitch 1", (7, -2, 9, 5), 0.5, 1.0, (0, 0)),
@@ -410,7 +416,10 @@ r05.add("axis pitch refusals: a pitch of 90, -90 or more, and an axis of zero le
 ed = [("interior left of a to b", (0, 0, 10, 0), 3.0, 5.0, (4, 3), (5, 8)), ("interior right of a to b", (0, 0, 10, 0), 3.0, 5.0, (4, -3), (5, -8)),
       ("edge along +y, interior to the right", (6, 0, 6, 8), 2.0, 10.0, (2, 4), (0, 4)), ("edge along +y, interior to the left", (0, 0, 0, 8), 2.0, 10.0, (4, 4), (4, 4)),
       ("oblique edge, interior above", (0, 0, 8, 6), 1.0, 20.0, (0, 5), (2, 9)), ("oblique edge, interior below", (0, 0, 8, 6), 1.0, 20.0, (8, 0), (6, -3)),
-      ("falling away from the edge, -8", (1, 1, 7, 1), 4.0, -8.0, (3, 5), (3, 5))]
+      ("falling away from the edge, -8", (1, 1, 7, 1), 4.0, -8.0, (3, 5), (3, 5)),
+      ("interior 0.05 left of a slanted edge", (3, 2, 9, 5), 1.5, 12.0, (5, 3.15), (8, 9)), ("interior 0.05 right of a slanted edge", (3, 2, 9, 5), 1.5, 12.0, (5, 2.95), (8, 9)),
+      ("interior 0.04 left of a short edge", (2, 3, 2.5, 3), 1.0, 7.0, (2.2, 3.04), (4, 6)), ("interior 0.04 right of a short edge", (2, 3, 2.5, 3), 1.0, 7.0, (2.2, 2.96), (4, 0)),
+      ("edge listed backwards, interior 0.5 left of a to b", (9, 5, 3, 2), 1.5, 12.0, (5, 2.3), (8, 9)), ("edge from a point with both coordinates negative", (-5, -4, -1, -2), 0.5, 3.0, (-3, -2.5), (0, 0))]
 r05.add("edge angle plane: the plane through the edge at its height rising at the angle toward the interior point's side, whichever way the edge is listed",
         "RunEdgeAngle", [(lab + ", query " + str(q), flat(e, h, ang, i, q), o_edge(e[0], e[1], e[2], e[3], h, ang, i[0], i[1], q[0], q[1]), 1e-9) for lab, e, h, ang, i, q in ed])
 r05.add("an interior point on the edge line is refused (also when the point lies beyond the edge's ends), a zero-length edge is refused, a 90 degree angle is refused",

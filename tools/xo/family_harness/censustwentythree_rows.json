@@ -27,8 +27,8 @@
     "text": "the head-height form refuses a zero-length arrow as well, and accepts an arrow 1e-3 long (heights 3 and 3.001)"
    }
   ],
-  "cases": 40,
-  "corpus": "tables of 40 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 5 clauses",
+  "cases": 60,
+  "corpus": "tables of 60 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 5 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-8 on coordinates and knots (1e-9 on closed forms, 1e-11 on the near-degenerate offsets); counts, flags and refusals exact"
@@ -72,8 +72,8 @@
     "text": "an interior point on the edge line is refused (also when the point lies beyond the edge's ends), a zero-length edge is refused, a 90 degree angle is refused"
    }
   ],
-  "cases": 39,
-  "corpus": "tables of 39 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 7 clauses",
+  "cases": 51,
+  "corpus": "tables of 51 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 7 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-8 on coordinates and knots (1e-9 on closed forms, 1e-11 on the near-degenerate offsets); counts, flags and refusals exact"
