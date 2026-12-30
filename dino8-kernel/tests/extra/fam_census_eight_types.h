@@ -80,15 +80,4 @@ struct SharpCase {
   int throws;
   std::vector<std::pair<int, int>> expected;
 };
-// V, E, F = -1: the counts are not pinned for this case
-struct BisectCase {
-  const char* label;
-  MeshIn in;
-  Pt3 point, normal;
-  int fill, clear_inner, clear_outer, throws;
-  int V, E, F;
-  double area, volume;
-  int closed;
-};
-
 }  // namespace fam_census_eight
