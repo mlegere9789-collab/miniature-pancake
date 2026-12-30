@@ -4,14 +4,14 @@
  "scope_note": "These credits cover 6 residual SPLIT rows (a roof slope arrow given by a slope value, floor sloped planes over a boundary, a concave foundation boundary offset by mitre, static-regain duct sizing, a ramp railing, and curve blends between lines and Bezier curves) whose feature the kernel has as a small function, each rewritten into a measurable clause set and pinned by tables from independent Python oracles (closed forms and exact rational arithmetic); none claims equality with the reference application output.",
  "claim_map": {
   "file": "four files, see the groups",
-  "note": "Claimed code: the kernel functions named in each group, gated with every mutant the tool generates (max per line 12) for the listed lines; no claimed line is excluded; the survivors are labelled in tools/xo/family_harness/censustwentythree_survivor_labels.json.",
+  "note": "Claimed code: the kernel functions named in each group, gated with every mutant the tool generates (max per line 12) for the listed lines; the survivors are labelled in tools/xo/family_harness/censustwentythree_survivor_labels.json. Relied-on helpers are inside the ranges (SlopePlane::HeightAt in sq17_bim_arch.h line 40; NurbsCurve::FromControlPoints construction, ControlPointCount and ControlPointAt for the blend). Not claimed and so not gated: the argument refusals of FromControlPoints (curve.cpp 1366-1388) and the index range check of ControlPointAt (curve.cpp 1756-1760), which the blend never reaches because the hosts and the blend output are always valid.",
   "tests_run": "all 6 tests of the family against every group",
   "groups": [
    {
     "gate": "parity/qc/w0_p2_census23_gate/sq17.json",
-    "file": "dino8-kernel/src/sq17_bim_arch.cpp",
-    "lines": "9-11,37-123",
-    "what": "kPi and Rad (lines 9-11), SlopePlane::Gradient, AngleDeg, AreaFactor, SlopeFromArrowSlope, SlopeFromArrow, SlopeFromVertexHeights, SlopeFromAxisPitch, SlopeFromEdgeAngle, PolygonPlanArea, PolygonSurfaceArea",
+    "file": "dino8-kernel/src/sq17_bim_arch.cpp and dino8-kernel/include/dino8/kernel/sq17_bim_arch.h",
+    "lines": "sq17_bim_arch.cpp 9-11,37-123; sq17_bim_arch.h 40",
+    "what": "kPi and Rad (lines 9-11), SlopePlane::Gradient, AngleDeg, AreaFactor, SlopeFromArrowSlope, SlopeFromArrow, SlopeFromVertexHeights, SlopeFromAxisPitch, SlopeFromEdgeAngle, PolygonPlanArea, PolygonSurfaceArea, and SlopePlane::HeightAt (header line 40, used by the vertex-height read-back and every height-at-query)",
     "rows": [
      "D8-REVIT-SPLIT-0028",
      "D8-REVIT-SPLIT-0005"
@@ -40,8 +40,8 @@
    {
     "gate": "parity/qc/w0_p2_census23_gate/blend.json",
     "file": "dino8-kernel/src/curve.cpp",
-    "lines": "1595-1714",
-    "what": "EvaluateBlendEnd and NurbsCurve::BlendCurves",
+    "lines": "1381-1382,1389-1405,1595-1714,1718,1761-1763",
+    "what": "EvaluateBlendEnd and NurbsCurve::BlendCurves, with the helpers they rely on: the construction part of FromControlPoints (order, cv count, Create, SetCV, knots), ControlPointCount and the read of ControlPointAt",
     "rows": [
      "D8-RHINO-SPLIT-0002"
     ]
@@ -177,7 +177,7 @@
     },
     {
      "id": "c3",
-     "text": "regain factor and density limits: R = 0, 1.0000001 and -0.5 and a density of 0 and -1 give no velocity; R = 1 and R = 1e-6 are accepted"
+     "text": "regain factor and density limits: R = 0 (with a loss of 5 Pa, a negative loss of -5 Pa and no loss), 1.0000001 and -0.5 and a density of 0 and -1 give no velocity; R = 1, R = 1e-6 and R = 0.01 with no loss or a negative loss are accepted, and R = 1e-6 with 5 Pa is refused because the regain cannot pay that loss"
     }
    ],
    "gate_files": [
@@ -198,7 +198,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "two lines, continuity 1 to 4, from the end of the first (parameter 1) to the start of the second (parameter 0), with the sense flags clear; the blend of degree 3, 5, 7 and 9"
+     "text": "two lines, continuity 1 to 4, from the end of the first (parameter 1) to the start of the second (parameter 0), with the sense flags clear; the blend of degree 3, 5, 7 and 9, that is 2g + 1"
     },
     {
      "id": "c2",
@@ -218,7 +218,7 @@
     },
     {
      "id": "c6",
-     "text": "refusals: coincident end points fail without throwing (any continuity, a coincidence of 1e-10 on points of scale 10); continuity 0 and 5 throw; a parameter outside [0, 1] on either host throws"
+     "text": "refusals: coincident end points fail without throwing (any continuity, a coincidence of 1e-10 on points of scale 10, a gap of exactly 1e-9 at scale 1 refused and 1.001e-9 accepted); continuity 0 and 5 throw; a parameter outside [0, 1] on either host throws"
     }
    ],
    "gate_files": [
@@ -254,7 +254,7 @@
     },
     {
      "id": "c5",
-     "text": "the vertex tolerance: a station within 1e-12 beyond a vertex still belongs to the segment before it (and 5e-10 beyond does not); a profile segment shorter than 1e-12 is a step taking its start elevation, one of 5e-10 is interpolated"
+     "text": "the vertex tolerance: a station within 1e-12 beyond a vertex still belongs to the segment before it (and 5e-10 beyond does not); a profile segment shorter than 1e-12 is a step taking its start elevation, one of exactly 1e-12 or of 5e-10 is interpolated"
     },
     {
      "id": "c6",

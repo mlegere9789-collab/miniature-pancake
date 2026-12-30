@@ -1,16 +1,46 @@
 {
  "file": "four files, see the groups",
- "note": "Claimed code: the kernel functions named in each group, gated with every mutant the tool generates (max per line 12) for the listed lines; no claimed line is excluded; the survivors are labelled in tools/xo/family_harness/censustwentythree_survivor_labels.json.",
+ "note": "Claimed code: the kernel functions named in each group, gated with every mutant the tool generates (max per line 12) for the listed lines; the survivors are labelled in tools/xo/family_harness/censustwentythree_survivor_labels.json. Relied-on helpers are inside the ranges (SlopePlane::HeightAt in sq17_bim_arch.h line 40; NurbsCurve::FromControlPoints construction, ControlPointCount and ControlPointAt for the blend). Not claimed and so not gated: the argument refusals of FromControlPoints (curve.cpp 1366-1388) and the index range check of ControlPointAt (curve.cpp 1756-1760), which the blend never reaches because the hosts and the blend output are always valid.",
  "tests_run": "all 6 tests of the family against every group",
  "groups": [
-  {"gate": "parity/qc/w0_p2_census23_gate/sq17.json", "file": "dino8-kernel/src/sq17_bim_arch.cpp", "lines": "9-11,37-123",
-   "what": "kPi and Rad (lines 9-11), SlopePlane::Gradient, AngleDeg, AreaFactor, SlopeFromArrowSlope, SlopeFromArrow, SlopeFromVertexHeights, SlopeFromAxisPitch, SlopeFromEdgeAngle, PolygonPlanArea, PolygonSurfaceArea",
-   "rows": ["D8-REVIT-SPLIT-0028", "D8-REVIT-SPLIT-0005"]},
-  {"gate": "parity/qc/w0_p2_census23_gate/bim4.json", "file": "dino8-kernel/include/dino8/kernel/bim4_calc.h", "lines": "274-296,548-553",
-   "what": "OffsetPolygonInward, StaticRegainDownstreamVelocity, StaticRegain", "rows": ["D8-REVIT-SPLIT-0064", "D8-REVIT-SPLIT-0066"]},
-  {"gate": "parity/qc/w0_p2_census23_gate/bim3.json", "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h", "lines": "24,227-270,295-307,528",
-   "what": "kPi (line 24), PostStations, BalustersPerBay, BalusterGap, PlanRailing, TopRailElevation, DiameterForVelocity (line 528)", "rows": ["D8-REVIT-SPLIT-0014", "D8-REVIT-SPLIT-0066"]},
-  {"gate": "parity/qc/w0_p2_census23_gate/blend.json", "file": "dino8-kernel/src/curve.cpp", "lines": "1595-1714",
-   "what": "EvaluateBlendEnd and NurbsCurve::BlendCurves", "rows": ["D8-RHINO-SPLIT-0002"]}
+  {
+   "gate": "parity/qc/w0_p2_census23_gate/sq17.json",
+   "file": "dino8-kernel/src/sq17_bim_arch.cpp and dino8-kernel/include/dino8/kernel/sq17_bim_arch.h",
+   "lines": "sq17_bim_arch.cpp 9-11,37-123; sq17_bim_arch.h 40",
+   "what": "kPi and Rad (lines 9-11), SlopePlane::Gradient, AngleDeg, AreaFactor, SlopeFromArrowSlope, SlopeFromArrow, SlopeFromVertexHeights, SlopeFromAxisPitch, SlopeFromEdgeAngle, PolygonPlanArea, PolygonSurfaceArea, and SlopePlane::HeightAt (header line 40, used by the vertex-height read-back and every height-at-query)",
+   "rows": [
+    "D8-REVIT-SPLIT-0028",
+    "D8-REVIT-SPLIT-0005"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census23_gate/bim4.json",
+   "file": "dino8-kernel/include/dino8/kernel/bim4_calc.h",
+   "lines": "274-296,548-553",
+   "what": "OffsetPolygonInward, StaticRegainDownstreamVelocity, StaticRegain",
+   "rows": [
+    "D8-REVIT-SPLIT-0064",
+    "D8-REVIT-SPLIT-0066"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census23_gate/bim3.json",
+   "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+   "lines": "24,227-270,295-307,528",
+   "what": "kPi (line 24), PostStations, BalustersPerBay, BalusterGap, PlanRailing, TopRailElevation, DiameterForVelocity (line 528)",
+   "rows": [
+    "D8-REVIT-SPLIT-0014",
+    "D8-REVIT-SPLIT-0066"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census23_gate/blend.json",
+   "file": "dino8-kernel/src/curve.cpp",
+   "lines": "1381-1382,1389-1405,1595-1714,1718,1761-1763",
+   "what": "EvaluateBlendEnd and NurbsCurve::BlendCurves, with the helpers they rely on: the construction part of FromControlPoints (order, cv count, Create, SetCV, knots), ControlPointCount and the read of ControlPointAt",
+   "rows": [
+    "D8-RHINO-SPLIT-0002"
+   ]
+  }
  ]
 }
