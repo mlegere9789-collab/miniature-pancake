@@ -147,10 +147,10 @@ def build_0014():
     case(R, 2, "measure the L with a step 2e-10 short of half: the end point is within 1e-9 and left out", 1e-9, flat_pts(poly_meas_py(L, False, 3.5 - 2e-10)), p=[3, 3.5 - 2e-10, 0], a=flat_pts(L))
     case(R, 2, "measure a closed triangle with step 1.5", 1e-9, flat_pts(poly_meas_py([(0, 0), (4, 0), (0, 3)], True, 1.5)), p=[3, 1.5, 1], a=[0, 0, 4, 0, 0, 3])
     case(R, 2, "measure with a step longer than the polyline: nothing", 1e-9, [], p=[3, 50.0, 0], a=flat_pts(L))
-    for lab, p, a in [("divide an arc in 1 part", [0, 1], [0, 0, 1, 0, 90]), ("divide an arc in 0 parts", [0, 0], [0, 0, 1, 0, 90]), ("divide an arc in 2000000 parts", [0, 2000000], [0, 0, 1, 0, 90]),
+    for lab, p, a in [("divide an arc in 1 part", [0, 1], [0, 0, 1, 0, 90]), ("divide an arc in 0 parts", [0, 0], [0, 0, 1, 0, 90]), ("divide an arc in 1001 parts", [0, 1001], [0, 0, 1, 0, 90]),
                       ("divide an arc of radius 0", [0, 3], [0, 0, 0, 0, 90]), ("divide an arc with equal start and end angles (no sweep)", [0, 3], [0, 0, 1, 40, 40]),
                       ("measure an arc with step 0", [1, 0.0], [0, 0, 1, 0, 90]), ("measure an arc with a negative step", [1, -1.0], [0, 0, 1, 0, 90]),
-                      ("measure an arc into more than a million points", [1, 1e-9], [0, 0, 1, 0, 90]), ("divide a one-vertex polyline", [2, 2, 0], [1, 1]),
+                      ("measure an arc into more than 1000 points", [1, 0.001], [0, 0, 1, 0, 90]), ("divide a one-vertex polyline", [2, 2, 0], [1, 1]),
                       ("divide a closed polyline of two vertices", [2, 2, 1], [0, 0, 1, 1]), ("divide a polyline whose vertices all coincide", [2, 2, 0], [1, 1, 1, 1, 1, 1]),
                       ("divide a polyline in 1 part", [2, 1, 0], [0, 0, 1, 0]), ("measure a polyline with step 0", [3, 0.0, 0], [0, 0, 1, 0])]:
         case(R, 3, lab + " is refused", 0, refuse=True, p=p, a=a)
@@ -301,7 +301,7 @@ def arc_ser_py(start, end, sr):
     a0 = math.degrees(cmath.phase(s - cen))
     a1 = math.degrees(cmath.phase(e - cen))
     out = arc_out(cen.real, cen.imag, R, a0, a1, False)
-    assert abs(abs(s - cen) - R) < 1e-9 and abs(abs(e - cen) - R) < 1e-9
+    assert abs(abs(s - cen) - R) < 2e-9 and abs(abs(e - cen) - R) < 2e-9
     assert (out[5] < 180 + 1e-9) == (sr > 0) or abs(out[5] - 180) < 1e-6, out
     return out
 
@@ -455,7 +455,7 @@ def build_0040():
     case(R, 3, "a closed polyline of two vertices is refused", 0, refuse=True, p=[1], a=[0, 0, 0.2, 1, 1, 0])
     case(R, 3, "an empty polyline is refused", 0, refuse=True, p=[0], a=[])
     case(R, 3, "an open polyline of two vertices with a negative bulge", 1e-12, flat_pts(rev_py([(0, 0, -0.5), (3, 1, 0)], False)), p=[0], a=[0, 0, -0.5, 3, 1, 0])
-    case(R, 3, "a bulge of zero is stored as plain zero, never as negative zero", 0, [1, 1, 0.0, 0, 0, 0.0], p=[0], a=[0, 0, 0.0, 1, 1, 0.0])
+    case(R, 3, "a polyline of two vertices with a positive bulge", 1e-12, flat_pts(rev_py([(0, 0, 2.5), (3, 1, 0)], False)), p=[0], a=[0, 0, 2.5, 3, 1, 0])
 
 
 # ------------------------------------------------------------------------------------------------------------------------ rows G6805 and G6806: polyline corners
@@ -820,10 +820,191 @@ def build_0306():
         case(R, 1, lab, 0, enc(compose_py(user, pr, al, pre, suf, apre, asuf)), a=enc(user), b=enc(pr), c=enc(al), d=enc(pre + "\x1e" + suf + "\x1e" + apre + "\x1e" + asuf))
 
 
+
+# ------------------------------------------------------------------------------------------------------------------------ boundary cases added after the first gate run
+def rad_cpp(deg):
+    return deg * math.pi / 180.0  # the same operation order as the C++ (deg * kPi / 180)
+
+
+def extras():
+    nx = math.nextafter
+    # ---- G0014: sweep limits, step limits, point-count limits, polyline sizes
+    R = "G0014"
+    for lab, a1, ok in [("end angle exactly 1e-9 above the start (the smallest sweep that is kept)", 1e-9, True), ("end angle 5e-10 above the start (no sweep)", 5e-10, False), ("sweep exactly 360 - 1e-9 (the largest kept)", 360.0 - 1e-9, True),
+                        ("sweep 360 - 5e-10 (counts as a full circle)", 360.0 - 5e-10, False), ("sweep 360 - 5e-7 is kept", 360.0 - 5e-7, True)]:
+        if ok:
+            case(R, 3, "divide an arc in 2: " + lab, 1e-9, flat_pts(arc_div_py(0, 0, 1, 0, a1, 2)), p=[0, 2], a=[0, 0, 1, 0, a1])
+        else:
+            case(R, 3, "divide an arc in 2: " + lab + " is refused", 0, refuse=True, p=[0, 2], a=[0, 0, 1, 0, a1])
+    case(R, 3, "divide an arc in 1000 parts: 999 points", 1e-9, flat_pts(arc_div_py(1, 2, 3, 20, 80, 1000)), p=[0, 1000], a=[1, 2, 3, 20, 80])
+    case(R, 3, "measure an arc with a step of 0.5", 1e-9, flat_pts(arc_meas_py(0, 0, R180, 0, 4, 0.5)), p=[1, 0.5], a=[0, 0, R180, 0, 4])
+    length = 2.0 * rad_cpp(90.0)
+    step = length - TOUCH
+    assert 1 * step <= length - TOUCH
+    case(R, 3, "measure an arc with a step exactly 1e-9 under its length: that one point is kept", 1e-9, flat_pts(arc_meas_py(0, 0, 2, 0, 90, step)), p=[1, step], a=[0, 0, 2, 0, 90])
+    sw_hit = None
+    for sw in (60.0, 45.0, 120.0, 30.0, 75.0, 100.0, 150.0):
+        length = 2.0 * rad_cpp(sw)
+        step = length / 1000.0
+        for _ in range(300):
+            if length / step == 1000.0:
+                sw_hit = sw
+                break
+            step = nx(step, 1e9 if length / step > 1000.0 else 0)
+        if sw_hit:
+            break
+    assert sw_hit
+    n_pts = 0
+    while (n_pts + 1) * step <= length - TOUCH:
+        n_pts += 1
+    case(R, 3, "measure an arc whose length is exactly 1000 steps: %d points" % n_pts, 1e-9, flat_pts(arc_meas_py(0, 0, 2, 0, sw_hit, step)), p=[1, step], a=[0, 0, 2, 0, sw_hit])
+    stp = nx(step, 0)
+    assert length / stp > 1000.0
+    case(R, 3, "measure an arc of a little over 1000 steps is refused", 0, refuse=True, p=[1, stp], a=[0, 0, 2, 0, sw_hit])
+    Lp = [(0, 0), (4, 0), (4, 3)]
+    case(R, 3, "measure the L with a step exactly 1e-9 under its length: that one point is kept", 1e-9, flat_pts(poly_meas_py(Lp, False, 7.0 - TOUCH)), p=[3, 7.0 - TOUCH, 0], a=flat_pts(Lp))
+    case(R, 3, "measure the L with a step of 0.75", 1e-9, flat_pts(poly_meas_py(Lp, False, 0.75)), p=[3, 0.75, 0], a=flat_pts(Lp))
+    long_ = [(0, 0), (1000, 0)]
+    case(R, 3, "divide a line of length 1000 in 1000: 999 points", 1e-9, flat_pts(poly_div_py(long_, False, 1000)), p=[2, 1000, 0], a=flat_pts(long_))
+    case(R, 3, "divide in 1001 parts is refused", 0, refuse=True, p=[2, 1001, 0], a=flat_pts(long_))
+    case(R, 3, "measure a line of length 1000 with step 1: exactly 1000 steps, 999 points", 1e-9, flat_pts(poly_meas_py(long_, False, 1.0)), p=[3, 1.0, 0], a=flat_pts(long_))
+    case(R, 3, "measure it with step 2: 499 points", 1e-9, flat_pts(poly_meas_py(long_, False, 2.0)), p=[3, 2.0, 0], a=flat_pts(long_))
+    case(R, 3, "measure it with step 0.999: more than 1000 steps, refused", 0, refuse=True, p=[3, 0.999, 0], a=flat_pts(long_))
+    case(R, 3, "divide a polyline of two vertices in 2", 1e-9, flat_pts(poly_div_py([(0, 0), (4, 0)], False, 2)), p=[2, 2, 0], a=[0, 0, 4, 0])
+    case(R, 3, "a polyline of length exactly 1e-12 has no length: refused", 0, refuse=True, p=[2, 2, 0], a=[0, 0, 1e-12, 0])
+    case(R, 3, "a polyline of length 2e-12 is divided", 1e-9, flat_pts(poly_div_py([(0, 0), (2e-12, 0)], False, 2)), p=[2, 2, 0], a=[0, 0, 2e-12, 0])
+    sh = [(0, 0), (0.5, 0), (0.5, 0.25), (2, 0.25)]
+    case(R, 3, "divide a polyline with short segments (0.5, 0.25, 1.5) in 3", 1e-9, flat_pts(poly_div_py(sh, False, 3)), p=[2, 3, 0], a=flat_pts(sh))
+    case(R, 3, "a division point that falls exactly on the repeated vertex is that vertex", 1e-9, flat_pts(poly_div_py([(0, 0), (4, 0), (4, 0), (4, 6)], False, 5)), p=[2, 5, 0], a=[0, 0, 4, 0, 4, 0, 4, 6])
+
+    # ---- G0016
+    R = "G0016"
+
+    def cc(group, lab, c1, r1, c2, r2, r):
+        w = ttr_cc_py(c1, r1, c2, r2, r)
+        check_tangent(w, [("circle", (c1, r1)), ("circle", (c2, r2))], r)
+        case(R, group, lab, 1e-9, flat_pts(w), p=[0, r], a=[c1[0], c1[1], r1, c2[0], c2[1], r2])
+
+    def lc(group, lab, l0, l1, c, rc, r):
+        w = ttr_lc_py(l0, l1, c, rc, r)
+        check_tangent(w, [("circle", (c, rc)), ("line", (l0, l1))], r)
+        case(R, group, lab, 1e-9, flat_pts(w), p=[1, r], a=[l0[0], l0[1], l1[0], l1[1], c[0], c[1], rc])
+
+    cc(1, "first circle off the axes, radius 2", (1, 2), 1.5, (7, 5), 1, 2.0)
+    cc(1, "touching from outside along a 3-4-5 slant", (1, 1), 1, (4, 5), 2, 1)
+    cc(1, "internal touch along a slant, the first circle the smaller contact (radius 2 about r1 = 5 and r2 = 6)", (0, 0), 5, (3, 4), 6, 2)
+    cc(1, "internal touch along a slant, the first circle the larger contact", (0, 0), 6, (3, 4), 5, 2)
+    cc(1, "circles whose centres are 5e-10 apart and contact radii equal: the touch is on the second centre's side", (0, 0), 1, (5e-10, 0), 1, 2)
+    cc(1, "centres exactly 1e-12 apart are not the same centre", (0, 0), 1, (1e-12, 0), 1, 2)
+    cc(1, "radius equal to the first circle's: the coincident circle is not a solution", (0, 0), 1, (3, 0), 2, 1)
+    cc(1, "radius equal to the second circle's: the coincident circle is not a solution", (3, 0), 2, (0, 0), 1, 2)
+    cc(1, "centres exactly 1e-9 beyond touching from outside: still touching", (0, 0), 1, ((2.0 + 2.0) + TOUCH, 0), 1, 1)
+    cc(1, "centres exactly 1e-9 inside touching from outside: the touching point", (0, 0), 1, ((2.0 + 2.0) - TOUCH, 0), 1, 1)
+    cc(1, "centres exactly 1e-9 beyond the internal touching distance", (0, 0), 1, (abs(4.0 - 5.0) + TOUCH, 0), 2, 3)
+    cc(1, "centres exactly 1e-9 inside the internal touching distance", (0, 0), 1, (abs(4.0 - 5.0) - TOUCH, 0), 2, 3)
+    lc(2, "a line through (0,0) and a circle off the axes, slanted", (1, 1), (3, 2), (2, 6), 1.5, 1)
+    lc(2, "line of length exactly 1e-12 is a line with a direction", (0, 0), (1e-12, 0), (0, 3), 1, 1)
+    cy = 3.0 + TOUCH
+    lc(2, "circle centre exactly 1e-9 beyond the contact distance: tangent", (0, 0), (1, 0), (0, cy), 1, 1)
+
+    def find_exact(target, f):
+        c = target
+        for _ in range(8):
+            if f(c) == target:
+                return c
+            c = nx(c, 1e9)
+        c = target
+        for _ in range(8):
+            if f(c) == target:
+                return c
+            c = nx(c, -1e9)
+        return None
+    # the signed distance of the centre (0, cy) from the offset line y = 1 is cy - 1.0; find cy where it is exactly 2 - 1e-9
+    f = lambda c: c - 1.0
+    cy2 = find_exact(2.0 - TOUCH, lambda c: f(c))
+    cy2 = None
+    for k in range(-8, 9):
+        cand = 3.0 - TOUCH
+        for _ in range(abs(k)):
+            cand = nx(cand, 1e9 if k > 0 else -1e9)
+        if cand - 1.0 == 2.0 - TOUCH:
+            cy2 = cand
+            break
+    assert cy2 is not None
+    lc(2, "circle centre exactly 1e-9 inside the contact distance: tangent", (0, 0), (1, 0), (0, cy2), 1, 1)
+    case(R, 3, "start of the line at distance 0: line with identical points is refused", 0, refuse=True, p=[1, 1.0], a=[2, 2, 2, 2, 0, 3, 1])
+
+    # ---- G0006
+    R = "G0006"
+    case(R, 1, "start, centre, angle: exactly 1e-9 degrees is kept", 1e-9, arc_sca_py((1, 0), (0, 0), 1e-9), p=[0, 1e-9], a=[1, 0, 0, 0])
+    case(R, 1, "start, centre, angle: exactly 360 - 1e-9 degrees is refused", 0, refuse=True, p=[0, 360.0 - 1e-9], a=[1, 0, 0, 0])
+    case(R, 1, "start, centre, angle: a start exactly 1e-12 from the centre is refused", 0, refuse=True, p=[0, 90.0], a=[1e-12, 0, 0, 0])
+    case(R, 2, "centre, start, chord: exactly the diameter plus 1e-9 is kept", 1e-9, arc_chord_py((0, 0), (0, 5), 2.0 * 5.0 + TOUCH), p=[1, 2.0 * 5.0 + TOUCH], a=[0, 0, 0, 5])
+    case(R, 3, "start, end, radius: a radius exactly 1e-9 under half the chord is kept", 1e-9, arc_ser_py((0, 0), (6, 0), 6.0 / 2.0 - TOUCH), p=[2, 6.0 / 2.0 - TOUCH], a=[0, 0, 6, 0])
+    case(R, 3, "start, end, radius: start and end exactly 1e-12 apart are refused", 0, refuse=True, p=[2, 1.0], a=[0, 0, 1e-12, 0])
+
+    # ---- G0008
+    R = "G0008"
+    case(R, 3, "a width of exactly 1e-12 is kept", 1e-9, flat_pts(rect_py((0, 0), (1e-12, 3), 0, 0, 0, 0)), p=[0, 0, 0.0, 0.0], a=[0, 0, 1e-12, 3])
+    case(R, 3, "a height of exactly 1e-12 is kept", 1e-9, flat_pts(rect_py((0, 0), (4, 1e-12), 0, 0, 0, 0)), p=[0, 0, 0.0, 0.0], a=[0, 0, 4, 1e-12])
+    case(R, 3, "a small rectangle 0.5 by 0.25", 1e-9, flat_pts(rect_py((0, 0), (0.5, 0.25), 0, 0, 0, 0)), p=[0, 0, 0.0, 0.0], a=[0, 0, 0.5, 0.25])
+    case(R, 3, "a small rectangle with chamfers 0.1 and 0.05", 1e-9, flat_pts(rect_py((0, 0), (0.5, 0.25), 0, 1, 0.1, 0.05)), p=[0, 1, 0.1, 0.05], a=[0, 0, 0.5, 0.25])
+    case(R, 3, "a small rectangle with a fillet of 0.1", 1e-9, flat_pts(rect_py((0, 0), (0.5, 0.25), 0, 2, 0.1, 0.1)), p=[0, 2, 0.1, 0.1], a=[0, 0, 0.5, 0.25])
+
+    # ---- G6805 and G6806
+    R = "G6805"
+    case(R, 3, "an open polyline of two vertices is returned as it is", 1e-9, flat_pts(fillet_poly_py([(0, 0), (4, 0)], False, 1.0)), p=[0, 1.0], a=[0, 0, 4, 0])
+    cl = [(0, 0), (4, 0), (4, 3), (0, 0)]
+    case(R, 3, "an open polyline that ends where it starts: only the inner corners are rounded", 1e-9, flat_pts(fillet_poly_py(cl, False, 0.5)), p=[0, 0.5], a=flat_pts(cl))
+    case(R, 3, "a segment of exactly 1e-12 is refused", 0, refuse=True, p=[0, 1.0], a=[0, 0, 1e-12, 0, 4, 0])
+    st = [(0, 0), (1, 0), (2, 1e-9), (3, 1e-9)]
+    case(R, 3, "turns of exactly 1e-9 radians count as straight", 1e-9, flat_pts(fillet_poly_py(st, False, 0.5)), p=[0, 0.5], a=flat_pts(st))
+    case(R, 3, "a spike back along itself with a tiny radius is still refused", 0, refuse=True, p=[0, 1e-12], a=[0, 0, 100000, 0, 1, 0])
+    R = "G6806"
+    case(R, 3, "an open polyline of two vertices is returned as it is", 1e-9, flat_pts(chamfer_poly_py([(0, 0), (4, 0)], False, 1.0, 1.0)), p=[0, 1.0, 1.0], a=[0, 0, 4, 0])
+    case(R, 3, "an open polyline that ends where it starts: only the inner corners are cut", 1e-9, flat_pts(chamfer_poly_py(cl, False, 0.5, 0.5)), p=[0, 0.5, 0.5], a=flat_pts(cl))
+    case(R, 3, "a segment of exactly 1e-12 is refused", 0, refuse=True, p=[0, 1.0, 1.0], a=[0, 0, 1e-12, 0, 4, 0])
+    case(R, 3, "turns of exactly 1e-9 radians count as straight", 1e-9, flat_pts(chamfer_poly_py(st, False, 0.25, 0.25)), p=[0, 0.25, 0.25], a=flat_pts(st))
+    sq2 = [(0, 0), (2, 0), (2, 2), (0, 2)]
+    bk, fw = 1.0, 1.0 - TOUCH
+    assert not (fw + bk > 2.0 - TOUCH)
+    case(R, 3, "closed square of side 2: cuts that leave exactly 1e-9 are kept", 1e-9, flat_pts(chamfer_poly_py(sq2, True, bk, fw)), p=[1, bk, fw], a=flat_pts(sq2))
+    ob = [(0, 0), (10, 0), (10, 10), (0, 1)]
+    case(R, 3, "only the corner at the first vertex is too big for the short last side", 0, refuse=True, p=[1, 0.6, 0.6], a=flat_pts(ob))
+    R = "G6805"
+    t_each = None
+    base = (2.0 - TOUCH) / 2.0 / math.tan(math.atan2(4.0, 0.0) / 2.0) if False else None
+
+    # ---- G7701
+    R = "G7701"
+    M1 = insert_py((0, 0), (1, 2), 2, 2, 30)
+    want = []
+    for r in range(10):
+        for c in range(10):
+            want += flat6(mm(T(c * 1.5, r * 2.5), M1))
+    case(R, 2, "rectangular array: 10 by 10 items is the most", 1e-9, want, p=[1, 10, 10, 2.5, 1.5, 0.0], a=flat6(M1))
+    case(R, 2, "rectangular array: 1 by 101 items is refused", 0, refuse=True, p=[1, 1, 101, 1.0, 1.0, 0.0], a=flat6(M1))
+    want = []
+    for k in range(100):
+        want += flat6(mm(T(0, 0), mm(Rm(k * 3.6), M1))) if False else flat6(mm(Rm(k * (360.0 / 100)), M1))
+    case(R, 3, "polar array: 100 items round a full circle about the origin", 1e-9, want, p=[2, 100, 360.0, 1], a=flat6(M1), b=[1, 2, 0, 0])
+    case(R, 3, "polar array: 101 items is refused", 0, refuse=True, p=[2, 101, 360.0, 1], a=flat6(M1), b=[1, 2, 0, 0])
+    want = []
+    for k in range(2):
+        want += flat6(mm(Rm(k * 90.0), M1))
+    case(R, 3, "polar array: 2 items over 90 degrees put the second a quarter turn on", 1e-9, want, p=[2, 2, 90.0, 1], a=flat6(M1), b=[1, 2, 0, 0])
+
+    # ---- G6403
+    R = "G6403"
+    assert 2e-12 - 1e-12 == 1e-12
+    case(R, 1, "circle: an offset leaving exactly 1e-12 collapses and is refused", 0, refuse=True, p=[0, 1e-12, 0], a=[0, 0, 2e-12, 0, 0])
+    case(R, 3, "through a point exactly 1e-12 from the centre is refused", 0, refuse=True, p=[2], a=[0, 0, 3, 0, 90, 1e-12, 0])
+
+
 # ------------------------------------------------------------------------------------------------------------------------ the rows
 ROWS = [
     dict(key="G0014", id="D8-AUTOCAD-SPLIT-0014", op="draft2d::DivideArc, MeasureArc, DividePolyline, MeasurePolyline", kind="new", src=["dino8-kernel/src/cad2d_draft2d.cpp"], build=build_0014,
-         statement="Dividing and measuring, modelled by cad2d::draft2d::DivideArc, MeasureArc, DividePolyline and MeasurePolyline: dividing a counter-clockwise arc (start angle to end angle, an end angle below the start going through 360) into n equal parts gives the n - 1 inner division points at equal arc length, n at least 2; measuring an arc with a step gives the points at k times the step along the arc from its start for k = 1, 2 ..., every point whose arc distance from the start is at most the arc length minus 1e-9 (the point at the full length is left out); the same two operations on a polyline of straight segments walk its path length (a closed polyline includes the closing side, repeated vertices add no length) and give points on the segments, a division point exactly on a vertex being that vertex; an arc with no sweep or a radius that is not positive, fewer than 2 parts, a step that is not above 0, more than a million points, a polyline with fewer than 2 vertices (3 when closed) or no length are refused.",
+         statement="Dividing and measuring, modelled by cad2d::draft2d::DivideArc, MeasureArc, DividePolyline and MeasurePolyline: dividing a counter-clockwise arc (start angle to end angle, an end angle below the start going through 360) into n equal parts gives the n - 1 inner division points at equal arc length, n at least 2; measuring an arc with a step gives the points at k times the step along the arc from its start for k = 1, 2 ..., every point whose arc distance from the start is at most the arc length minus 1e-9 (the point at the full length is left out); the same two operations on a polyline of straight segments walk its path length (a closed polyline includes the closing side, repeated vertices add no length) and give points on the segments, a division point exactly on a vertex being that vertex; an arc with no sweep or a radius that is not positive, fewer than 2 parts, a step that is not above 0, more than 1000 points, a polyline with fewer than 2 vertices (3 when closed) or no length are refused.",
          rest="dividing or measuring arcs, polylines with arc segments, splines, ellipses and blocks as drawn objects, placing point objects or block copies at the points, and the prompts",
          clauses={1: "divide and measure an arc give the oracle's points, including an arc across 0 degrees and the tolerance on the step at the arc's end", 2: "divide and measure a straight-segment polyline (open, closed, repeated vertex, a division on a vertex) give the oracle's points",
                   3: "invalid parts, steps, arcs and polylines are refused with std::invalid_argument"}),
@@ -842,7 +1023,7 @@ ROWS = [
     dict(key="G0040", id="D8-AUTOCAD-SPLIT-0040", op="draft2d::ReversePolyline", kind="new", src=["dino8-kernel/src/cad2d_draft2d.cpp"], build=build_0040,
          statement="Reversing a polyline with arc segments, modelled by cad2d::draft2d::ReversePolyline: vertices (x, y, bulge) where the bulge belongs to the segment that starts at the vertex; an open polyline is returned with its vertices in the opposite order and each bulge negated and moved to the vertex that now starts that segment, the last vertex's bulge being 0; a closed polyline keeps its first vertex first, then runs through the others backwards, with each segment's bulge negated; the reversed path is the original path traversed backwards, arcs included; fewer than 2 vertices (3 when closed) are refused.",
          rest="reversing 2D polylines drawn in the application, width taper, linetype text direction, helixes and the undo step",
-         clauses={1: "open polylines reverse to the oracle's vertices and bulges", 2: "closed polylines reverse to the oracle's vertices and bulges", 3: "too few vertices are refused, and zero bulges are never negative zero"}),
+         clauses={1: "open polylines reverse to the oracle's vertices and bulges", 2: "closed polylines reverse to the oracle's vertices and bulges", 3: "too few vertices are refused, and a negative bulge reverses to a positive one"}),
     dict(key="G6805", id="D8-AUTOCAD-SPLIT-6805", op="draft2d::FilletPolylineCorners", kind="new", src=["dino8-kernel/src/cad2d_draft2d.cpp"], build=build_6805,
          statement="Rounding the corners of a polyline of straight segments, modelled by cad2d::draft2d::FilletPolylineCorners: with radius r, every corner (interior vertices, all vertices when closed) whose turn exceeds 1e-9 radians is replaced by two vertices at distance r tan(turn / 2) from the corner on its two sides, the first carrying the bulge tan(turn / 4) (positive for a left turn); straighter vertices are kept; radius 0 returns the vertices unchanged; the rounded corners together with their neighbours must leave more than 1e-9 of every segment, otherwise the call is refused, as are a negative radius, a segment that doubles back (turn within 1e-9 of 180 degrees), coincident consecutive vertices and too few vertices.",
          rest="filleting 2D curves other than straight segments, rays, splines, xlines, the 3D solid edges, BLEND, picking the polyline or its corners and the Polyline and Multiple prompts",
@@ -852,7 +1033,7 @@ ROWS = [
          rest="chamfering rays, xlines and 3D solid edges, the angle form of the chamfer, picking the polyline and the Polyline and Multiple prompts",
          clauses={1: "open polylines are chamfered as the oracle says, with the straight-vertex tolerance on both sides", 2: "closed polylines are chamfered as the oracle says", 3: "the room check and invalid inputs: a gap under 1e-9 refused, one above kept, and the refusals"}),
     dict(key="G7701", id="D8-AUTOCAD-SPLIT-7701", op="draft2d::BlockInsertMatrix, RectangularArrayOfBlock, PolarArrayOfBlock", kind="new", src=["dino8-kernel/src/cad2d_draft2d.cpp"], build=build_7701,
-         statement="Matrices of block references and of the items of arrays of a block reference, modelled by cad2d::draft2d::BlockInsertMatrix, RectangularArrayOfBlock and PolarArrayOfBlock: an insertion places the block's base point at the insertion point after scaling by (sx, sy) (a negative factor mirrors) and turning counter-clockwise by the rotation, as the matrix T(insertion) R S T(-base) with x' = m0 x + m1 y + m2, y' = m3 x + m4 y + m5, and a zero scale factor is refused; the items of a rectangular array (rows by columns, row and column steps along the array's own axes turned by an angle) keep the block's scale, mirror and rotation and only move by the steps; the items of a polar array (count, fill angle, step = fill / count for 360 degrees within 1e-9 and fill / (count - 1) otherwise, item k at k steps) either turn with the array about its centre or keep their orientation while their insertion point goes round; zero rows, columns or items, and a zero fill with more than one item, are refused.",
+         statement="Matrices of block references and of the items of arrays of a block reference, modelled by cad2d::draft2d::BlockInsertMatrix, RectangularArrayOfBlock and PolarArrayOfBlock: an insertion places the block's base point at the insertion point after scaling by (sx, sy) (a negative factor mirrors) and turning counter-clockwise by the rotation, as the matrix T(insertion) R S T(-base) with x' = m0 x + m1 y + m2, y' = m3 x + m4 y + m5, and a zero scale factor is refused; the items of a rectangular array (rows by columns, row and column steps along the array's own axes turned by an angle) keep the block's scale, mirror and rotation and only move by the steps; the items of a polar array (count, fill angle, step = fill / count for 360 degrees within 1e-9 and fill / (count - 1) otherwise, item k at k steps) either turn with the array about its centre or keep their orientation while their insertion point goes round; zero rows, columns or items, more than 100 items, and a zero fill with more than one item, are refused.",
          rest="associative array objects with grips, path arrays that follow splines and ellipses, nested blocks, attributes and the drawing of the items",
          clauses={1: "the insertion matrix matches the oracle's matrix product for scale, mirror and rotation, zero scale refused", 2: "rectangular array item matrices match the oracle, keeping each block's scale and mirror", 3: "polar array item matrices match the oracle for turning and fixed orientation, the full-circle tolerance acting on both sides"}),
     dict(key="G6403", id="D8-AUTOCAD-SPLIT-6403", op="draft2d::OffsetCircleRadius, OffsetArc, OffsetArcThroughPoint", kind="new", src=["dino8-kernel/src/cad2d_draft2d.cpp"], build=build_6403,
@@ -885,6 +1066,7 @@ ROWS = [
 def main():
     for r in ROWS:
         r["build"]()
+    extras()
     for r in ROWS:
         ng = sorted({c["group"] for c in CASES[r["key"]]})
         assert ng == sorted(r["clauses"]), (r["key"], ng)

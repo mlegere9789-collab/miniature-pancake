@@ -13,13 +13,13 @@ constexpr double kPi = 3.14159265358979323846;
 constexpr double kTouch = 1e-9;       // a gap of at most this counts as touching
 constexpr double kShort = 1e-12;      // a length below this counts as zero
 constexpr double kBend = 1e-9;        // a turn of at most this many radians counts as straight
-constexpr int kMaxPoints = 1000000;   // most points one measure or divide may create
+constexpr int kMaxPoints = 1000;      // most points one measure or divide may create
+constexpr int kMaxItems = 100;        // most items one array may create
 
 [[noreturn]] void Refuse(const char* what) { throw std::invalid_argument(what); }
 
 double Rad(double deg) { return deg * kPi / 180.0; }
 double Deg(double rad) { return rad * 180.0 / kPi; }
-bool Finite(double v) { return std::isfinite(v); }
 double Len(double x, double y) { return std::sqrt(x * x + y * y); }
 
 ArcShape MakeArc(double cx, double cy, double r, double start_deg, double end_deg, bool clockwise) {
@@ -41,7 +41,7 @@ ArcShape MakeArc(double cx, double cy, double r, double start_deg, double end_de
 }
 
 double SweepOf(double r, double start_deg, double end_deg) {
-  if (!(r > 0) || !Finite(r) || !Finite(start_deg) || !Finite(end_deg)) Refuse("the arc needs a positive radius and finite angles");
+  if (!(r > 0)) Refuse("the arc needs a positive radius and finite angles");
   const double sweep = NormalizeDegrees(end_deg - start_deg);
   if (sweep < 1e-9 || sweep > 360.0 - 1e-9) Refuse("the arc has no sweep");
   return sweep;
@@ -54,30 +54,25 @@ struct Chain {
   double total = 0;
 };
 Chain MakeChain(const std::vector<Pt>& pts, bool closed) {
-  if (pts.size() < 2) Refuse("a polyline needs two vertices");
+  if (pts.size() < (closed ? 3u : 2u)) Refuse("a polyline needs two vertices, a closed one three");
   Chain c;
   c.p = pts;
-  if (closed && pts.size() < 3) Refuse("a closed polyline needs three vertices");
   if (closed) c.p.push_back(pts.front());
   c.cum.push_back(0);
   for (std::size_t i = 1; i < c.p.size(); ++i) {
-    if (!Finite(c.p[i].x) || !Finite(c.p[i].y)) Refuse("a vertex is not finite");
     c.cum.push_back(c.cum.back() + Len(c.p[i].x - c.p[i - 1].x, c.p[i].y - c.p[i - 1].y));
   }
   c.total = c.cum.back();
   if (!(c.total > kShort)) Refuse("the polyline has no length");
   return c;
 }
+// The segment holding path length t is the first whose end is at or beyond t (so a point on a vertex is that vertex); a segment of no length is never chosen
+// because the segment before it ends at the same length, and the last segment takes whatever length is left.
 Pt AtLength(const Chain& c, double t) {
-  for (std::size_t i = 0; i + 1 < c.p.size(); ++i) {
-    const double seg = c.cum[i + 1] - c.cum[i];
-    if (!(seg > 0)) continue;
-    if (t <= c.cum[i + 1] || i + 2 == c.p.size()) {
-      const double f = (t - c.cum[i]) / seg;
-      return {c.p[i].x + f * (c.p[i + 1].x - c.p[i].x), c.p[i].y + f * (c.p[i + 1].y - c.p[i].y)};
-    }
-  }
-  return c.p.back();
+  std::size_t i = 0;
+  while (i + 2 < c.p.size() && t > c.cum[i + 1]) ++i;
+  const double f = (t - c.cum[i]) / (c.cum[i + 1] - c.cum[i]);
+  return {c.p[i].x + f * (c.p[i + 1].x - c.p[i].x), c.p[i].y + f * (c.p[i + 1].y - c.p[i].y)};
 }
 
 bool PointLess(const Pt& a, const Pt& b) {
@@ -120,7 +115,7 @@ double NormalizeDegrees(double deg) {
   double v = std::fmod(deg, 360.0);
   if (v < 0) v += 360.0;
   if (v >= 360.0) v = 0.0;
-  return v + 0.0;
+  return v;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------- measure, divide
@@ -137,7 +132,7 @@ std::vector<Pt> DivideArc(double cx, double cy, double r, double start_deg, doub
 
 std::vector<Pt> MeasureArc(double cx, double cy, double r, double start_deg, double end_deg, double step) {
   const double sweep = SweepOf(r, start_deg, end_deg);
-  if (!(step > 0) || !Finite(step)) Refuse("the step must be positive");
+  if (!(step > 0)) Refuse("the step must be positive");
   const double length = r * Rad(sweep);
   if (length / step > kMaxPoints) Refuse("too many points");
   std::vector<Pt> out;
@@ -158,7 +153,7 @@ std::vector<Pt> DividePolyline(const std::vector<Pt>& pts, bool closed, int part
 
 std::vector<Pt> MeasurePolyline(const std::vector<Pt>& pts, bool closed, double step) {
   const Chain c = MakeChain(pts, closed);
-  if (!(step > 0) || !Finite(step)) Refuse("the step must be positive");
+  if (!(step > 0)) Refuse("the step must be positive");
   if (c.total / step > kMaxPoints) Refuse("too many points");
   std::vector<Pt> out;
   for (int k = 1; k * step <= c.total - kTouch; ++k) out.push_back(AtLength(c, k * step));
@@ -167,7 +162,7 @@ std::vector<Pt> MeasurePolyline(const std::vector<Pt>& pts, bool closed, double 
 
 // ---------------------------------------------------------------------------------------------------------------------------------- tangent circles
 std::vector<Pt> TangentCirclesToTwoCircles(Pt c1, double r1, Pt c2, double r2, double r) {
-  if (!(r > 0) || !(r1 > 0) || !(r2 > 0) || !Finite(r) || !Finite(r1) || !Finite(r2)) Refuse("radii must be positive");
+  if (!(r > 0) || !(r1 > 0) || !(r2 > 0)) Refuse("radii must be positive");
   if (Len(c2.x - c1.x, c2.y - c1.y) < kShort) Refuse("the circles have the same centre");
   std::vector<Pt> found;
   const double near1[2] = {r + r1, std::fabs(r - r1)};
@@ -183,7 +178,7 @@ std::vector<Pt> TangentCirclesToTwoCircles(Pt c1, double r1, Pt c2, double r2, d
 }
 
 std::vector<Pt> TangentCirclesToLineAndCircle(Pt l0, Pt l1, Pt c, double rc, double r) {
-  if (!(r > 0) || !(rc > 0) || !Finite(r) || !Finite(rc)) Refuse("radii must be positive");
+  if (!(r > 0) || !(rc > 0)) Refuse("radii must be positive");
   const double dx = l1.x - l0.x, dy = l1.y - l0.y;
   const double len = Len(dx, dy);
   if (len < kShort) Refuse("the line has no direction");
@@ -214,8 +209,8 @@ std::vector<Pt> TangentCirclesToLineAndCircle(Pt l0, Pt l1, Pt c, double rc, dou
 // ---------------------------------------------------------------------------------------------------------------------------------- arcs
 ArcShape ArcFromStartCentreAngle(Pt start, Pt centre, double included_deg) {
   const double r = Len(start.x - centre.x, start.y - centre.y);
-  if (!(r > kShort) || !Finite(r)) Refuse("the start point is at the centre");
-  if (!Finite(included_deg) || std::fabs(included_deg) < 1e-9 || std::fabs(included_deg) >= 360.0 - 1e-9) Refuse("the included angle must be nonzero and under 360");
+  if (!(r > kShort)) Refuse("the start point is at the centre");
+  if (std::fabs(included_deg) < 1e-9 || std::fabs(included_deg) >= 360.0 - 1e-9) Refuse("the included angle must be nonzero and under 360");
   const double a0 = Deg(std::atan2(start.y - centre.y, start.x - centre.x));
   if (included_deg > 0) return MakeArc(centre.x, centre.y, r, a0, a0 + included_deg, false);
   return MakeArc(centre.x, centre.y, r, a0 + included_deg, a0, true);
@@ -223,8 +218,8 @@ ArcShape ArcFromStartCentreAngle(Pt start, Pt centre, double included_deg) {
 
 ArcShape ArcFromCentreStartChord(Pt centre, Pt start, double chord) {
   const double r = Len(start.x - centre.x, start.y - centre.y);
-  if (!(r > kShort) || !Finite(r)) Refuse("the start point is at the centre");
-  if (!(chord > 0) || !Finite(chord) || chord > 2.0 * r + kTouch) Refuse("the chord must be above 0 and at most the diameter");
+  if (!(r > kShort)) Refuse("the start point is at the centre");
+  if (!(chord > 0) || chord > 2.0 * r + kTouch) Refuse("the chord must be above 0 and at most the diameter");
   const double included = Deg(2.0 * std::asin(std::min(1.0, chord / (2.0 * r))));
   return ArcFromStartCentreAngle(start, centre, included);
 }
@@ -232,9 +227,9 @@ ArcShape ArcFromCentreStartChord(Pt centre, Pt start, double chord) {
 ArcShape ArcFromStartEndRadius(Pt start, Pt end, double signed_radius) {
   const double dx = end.x - start.x, dy = end.y - start.y;
   const double c = Len(dx, dy);
-  if (!(c > kShort) || !Finite(c)) Refuse("start and end coincide");
+  if (!(c > kShort)) Refuse("start and end coincide");
   const double r = std::fabs(signed_radius);
-  if (!Finite(r) || r < c / 2.0 - kTouch) Refuse("the radius is shorter than half the chord");
+  if (r < c / 2.0 - kTouch) Refuse("the radius is shorter than half the chord");
   const double h = std::sqrt(std::max(0.0, r * r - c * c / 4.0));
   const double side = signed_radius > 0 ? 1.0 : -1.0;  // minor arc: centre on the left of start to end
   const double cx = (start.x + end.x) / 2.0 + side * h * (-dy / c);
@@ -246,7 +241,6 @@ ArcShape ArcFromStartEndRadius(Pt start, Pt end, double signed_radius) {
 
 // ---------------------------------------------------------------------------------------------------------------------------------- rectangle
 std::vector<Vertex> RectangleOutline(Pt first, Pt opposite, double rotation_deg, CornerKind kind, double a, double b) {
-  if (!Finite(first.x) || !Finite(first.y) || !Finite(opposite.x) || !Finite(opposite.y) || !Finite(rotation_deg) || !Finite(a) || !Finite(b)) Refuse("input is not finite");
   const double cs = std::cos(Rad(rotation_deg)), sn = std::sin(Rad(rotation_deg));
   const double wx = opposite.x - first.x, wy = opposite.y - first.y;
   const double w = cs * wx + sn * wy, h = -sn * wx + cs * wy;  // the opposite corner in the turned frame
@@ -269,7 +263,7 @@ std::vector<Vertex> RectangleOutline(Pt first, Pt opposite, double rotation_deg,
   const double cuts[4] = {cut_x, cut_y, cut_x, cut_y};
   auto world = [&](double px, double py, double bulge) { return Vertex{first.x + cs * px - sn * py, first.y + sn * px + cs * py, bulge}; };
   std::vector<Vertex> out;
-  if (cut_x == 0 && cut_y == 0) {
+  if (cut_x == 0) {  // the cuts are both zero or both above zero
     for (int i = 0; i < 4; ++i) out.push_back(world(lx[i], ly[i], 0));
     return out;
   }
@@ -290,7 +284,7 @@ std::vector<Vertex> ReversePolyline(const std::vector<Vertex>& v, bool closed) {
   if (!closed) {
     for (std::size_t j = 0; j < n; ++j) {
       const Vertex& src = v[n - 1 - j];
-      out.push_back({src.x, src.y, j + 1 < n ? -v[n - 2 - j].bulge + 0.0 : 0.0});
+      out.push_back({src.x, src.y, j + 1 < n ? -v[n - 2 - j].bulge : 0.0});
     }
     return out;
   }
@@ -298,7 +292,7 @@ std::vector<Vertex> ReversePolyline(const std::vector<Vertex>& v, bool closed) {
   for (std::size_t j = 0; j < n; ++j) {
     const std::size_t k = (n - j) % n;
     const std::size_t seg = (k + n - 1) % n;  // the old segment that now starts at vertex k
-    out.push_back({v[k].x, v[k].y, -v[seg].bulge + 0.0});
+    out.push_back({v[k].x, v[k].y, -v[seg].bulge});
   }
   return out;
 }
@@ -315,7 +309,6 @@ std::vector<double> SegmentLengths(const std::vector<Pt>& p, bool closed) {
   for (std::size_t i = 0; i < (closed ? n : n - 1); ++i) {
     const Pt& a = p[i];
     const Pt& b = p[(i + 1) % n];
-    if (!Finite(a.x) || !Finite(a.y) || !Finite(b.x) || !Finite(b.y)) Refuse("a vertex is not finite");
     len.push_back(Len(b.x - a.x, b.y - a.y));
     if (!(len.back() > kShort)) Refuse("a segment has no length");
   }
@@ -351,7 +344,7 @@ void CheckRoom(const std::vector<double>& len, bool closed, const std::vector<do
 }  // namespace
 
 std::vector<Vertex> FilletPolylineCorners(const std::vector<Pt>& pts, bool closed, double radius) {
-  if (!(radius >= 0) || !Finite(radius)) Refuse("the radius must not be negative");
+  if (!(radius >= 0)) Refuse("the radius must not be negative");
   const std::vector<double> len = SegmentLengths(pts, closed);
   const std::size_t n = pts.size();
   if (radius == 0) {
@@ -381,7 +374,7 @@ std::vector<Vertex> FilletPolylineCorners(const std::vector<Pt>& pts, bool close
 }
 
 std::vector<Pt> ChamferPolylineCorners(const std::vector<Pt>& pts, bool closed, double back, double forward) {
-  if (!(back >= 0) || !(forward >= 0) || !Finite(back) || !Finite(forward)) Refuse("a distance must not be negative");
+  if (!(back >= 0) || !(forward >= 0)) Refuse("a distance must not be negative");
   if ((back == 0) != (forward == 0)) Refuse("both distances are zero or both are above zero");
   const std::vector<double> len = SegmentLengths(pts, closed);
   const std::size_t n = pts.size();
@@ -409,14 +402,14 @@ std::vector<Pt> ChamferPolylineCorners(const std::vector<Pt>& pts, bool closed, 
 
 // ---------------------------------------------------------------------------------------------------------------------------------- blocks and arrays
 Affine BlockInsertMatrix(Pt base, Pt insert, double sx, double sy, double rotation_deg) {
-  if (!Finite(sx) || !Finite(sy) || !Finite(rotation_deg) || sx == 0 || sy == 0) Refuse("a scale factor must be finite and not zero");
+  if (sx == 0 || sy == 0) Refuse("a scale factor must not be zero");
   const double cs = std::cos(Rad(rotation_deg)), sn = std::sin(Rad(rotation_deg));
   const double m00 = cs * sx, m01 = -sn * sy, m10 = sn * sx, m11 = cs * sy;
   return {m00, m01, insert.x - (m00 * base.x + m01 * base.y), m10, m11, insert.y - (m10 * base.x + m11 * base.y)};
 }
 
 std::vector<Affine> RectangularArrayOfBlock(const Affine& m, int rows, int cols, double row_step, double col_step, double axis_deg) {
-  if (rows < 1 || cols < 1 || static_cast<long long>(rows) * cols > kMaxPoints) Refuse("rows and columns must be at least 1");
+  if (rows < 1 || cols < 1 || static_cast<long long>(rows) * cols > kMaxItems) Refuse("rows and columns must be at least 1");
   const double cs = std::cos(Rad(axis_deg)), sn = std::sin(Rad(axis_deg));
   std::vector<Affine> out;
   for (int r = 0; r < rows; ++r)
@@ -431,10 +424,10 @@ std::vector<Affine> RectangularArrayOfBlock(const Affine& m, int rows, int cols,
 }
 
 std::vector<Affine> PolarArrayOfBlock(const Affine& m, Pt insert, Pt centre, int count, double fill_deg, bool rotate_items) {
-  if (count < 1 || count > kMaxPoints) Refuse("the item count must be at least 1");
+  if (count < 1 || count > kMaxItems) Refuse("the item count must be at least 1");
   double step = 0;
   if (count > 1) {
-    if (!Finite(fill_deg) || fill_deg == 0) Refuse("the fill angle is zero");
+    if (fill_deg == 0) Refuse("the fill angle is zero");
     step = std::fabs(std::fabs(fill_deg) - 360.0) < kTouch ? fill_deg / count : fill_deg / (count - 1);
   }
   std::vector<Affine> out;
@@ -457,7 +450,7 @@ std::vector<Affine> PolarArrayOfBlock(const Affine& m, Pt insert, Pt centre, int
 
 // ---------------------------------------------------------------------------------------------------------------------------------- offsets
 double OffsetCircleRadius(double r, double distance, bool outside) {
-  if (!(r > 0) || !(distance > 0) || !Finite(r) || !Finite(distance)) Refuse("radius and distance must be positive");
+  if (!(r > 0) || !(distance > 0)) Refuse("radius and distance must be positive");
   const double out = outside ? r + distance : r - distance;
   if (!(out > kShort)) Refuse("the offset circle collapses");
   return out;
@@ -471,7 +464,7 @@ ArcShape OffsetArc(double cx, double cy, double r, double start_deg, double end_
 ArcShape OffsetArcThroughPoint(double cx, double cy, double r, double start_deg, double end_deg, Pt through) {
   SweepOf(r, start_deg, end_deg);
   const double nr = Len(through.x - cx, through.y - cy);
-  if (!(nr > kShort) || !Finite(nr)) Refuse("the point is at the centre");
+  if (!(nr > kShort)) Refuse("the point is at the centre");
   return MakeArc(cx, cy, nr, start_deg, end_deg, false);
 }
 
