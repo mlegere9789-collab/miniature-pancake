@@ -1,0 +1,417 @@
+{
+ "batch_id": "p2-census13",
+ "branch": "w0-p2-census13",
+ "scope_note": "These credits cover 11 Archicad census rows (slab rectangle outlines, composite skins, camera field of view, sun position, north direction and wall inclination) whose feature the kernel has as a small headless function, each rewritten into a measurable clause set and pinned by tables from an independent Python oracles (complex rotation, list model, closed forms, almanac sun model); none claims equality with the reference application output.",
+ "claim_map": {
+  "file": "four header files, see the groups",
+  "note": "Claimed code: the slab rectangle outlines and slab quantities (bim10_slab.h), the Composite skin and separator line functions (bim8_misc.h), the pinhole field of view, the sun setting and the solar position series (outscape_view.h, outscape_sunpath.h, outscape_calc.h) and the leaning wall (sq30_bimarch2_calc.h), with the constants and the clamp they rely on (kPi, kDegToRad, kRadToDeg, rendermath::Clamp). Each group is gated with every mutant the tool generates for the listed lines (--max-per-line 100, --max 3000, both above the candidate count, so nothing is sampled out), at the branch tip, seed 733. Only lines executed by the tests get a mutant. Defaults and one-line readers that the tool does not mutate (lines 300-308 and 341-342 of bim8_misc.h) are covered by 10 hand-made mutants, all killed (own_mutants_*.json).",
+  "tests_run": "all 11 tests of the family against every group",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census13_gate/slab.json",
+    "file": "dino8-kernel/include/dino8/kernel/bim10_slab.h",
+    "lines": "26-28,30-52,55-70,75-89",
+    "what": "OutlineArea for straight edges (vertex loop, area and perimeter sums), RectangleOutline, RotatedRectangleOutline, SlabFromOutline",
+    "excluded": "line 29 (an outline of fewer than three vertices is refused): neither rectangle method can produce one, so no row claims it; the arc branch of OutlineArea (lines 41-51) is never executed and gets no mutant",
+    "rows": [
+     "D8-ARCHICAD-CENSUS-0087",
+     "D8-ARCHICAD-CENSUS-0088"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census13_gate/composite.json",
+    "file": "dino8-kernel/include/dino8/kernel/bim8_misc.h",
+    "lines": "300-308,313-338,340-342",
+    "what": "the Skin and SepLine defaults (skin type Other, no skin-end lines, thickness 0, separator line solid with pen 1), Composite::AddSkin, RemoveSkin, SetLine, SetSkinType, TotalThickness and the Skins and Lines readers",
+    "excluded": "line 339 (SetEndLines, not claimed by any row), the private members; lines 300-308 and 341-342 hold only declarations with default values and one-line readers, so the tool generates no mutants there and they are covered by the 10 hand-made mutants",
+    "rows": [
+     "D8-ARCHICAD-CENSUS-0201",
+     "D8-ARCHICAD-CENSUS-0202",
+     "D8-ARCHICAD-CENSUS-0203",
+     "D8-ARCHICAD-CENSUS-0204",
+     "D8-ARCHICAD-CENSUS-0205"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census13_gate/sun.json",
+    "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h, dino8-kernel/include/dino8/kernel/outscape_sunpath.h, dino8-kernel/include/dino8/kernel/outscape_view.h, dino8-kernel/include/dino8/kernel/render_math.h",
+    "lines": "outscape_calc.h 25-27,101-148, outscape_sunpath.h 29-41, outscape_view.h 53-57, render_math.h 22",
+    "what": "the constants kPi, kDegToRad and kRadToDeg, rendermath::Clamp, JulianDay, ComputeSunPosition, SunPositionOf, SunDirection, HorizontalFov, VerticalFovFromHorizontal, HorizontalFovFromVertical, VerticalFov",
+    "excluded": "nothing inside the listed functions",
+    "rows": [
+     "D8-ARCHICAD-CENSUS-0057",
+     "D8-ARCHICAD-CENSUS-0463",
+     "D8-ARCHICAD-CENSUS-0191"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census13_gate/slant.json",
+    "file": "dino8-kernel/include/dino8/kernel/sq30_bimarch2_calc.h",
+    "lines": "18-19,254-271",
+    "what": "the constant kPi, the degree to radian helper Rad and DoubleSlantedWall",
+    "excluded": "nothing inside the listed functions",
+    "rows": [
+     "D8-ARCHICAD-CENSUS-0062"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-ARCHICAD-CENSUS-0087",
+   "tests": [
+    "extra::FamCensusThirteenSlabRectangle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the four vertices are the corners in counter-clockwise order from the lower left with no bulge, for each of the four corner pairs, negative, fractional and far corners and a flat rectangle"
+    },
+    {
+     "id": "c2",
+     "text": "area is width x height, perimeter 2 (width + height), volume is area x thickness"
+    },
+    {
+     "id": "c3",
+     "text": "the reference plane gives the top and bottom elevations: top (elevation, elevation - t), bottom (elevation + t, elevation), middle (elevation +- t/2), also at negative elevations"
+    },
+    {
+     "id": "c4",
+     "text": "a thickness of 0, a negative thickness, a thickness or an elevation that is not a number are refused, a very thin slab (1e-9) is accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census13_gate/slab.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7301"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0088",
+   "tests": [
+    "extra::FamCensusThirteenSlabRotatedRectangle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the four vertices equal centre + rotation by the angle of the four unrotated corners (-,-), (+,-), (+,+), (-,+), at 0, 30, 45, 90, -90, 180, 360, 37.5 and -123.4 degrees and with offset centres, no bulges"
+    },
+    {
+     "id": "c2",
+     "text": "area, perimeter and volume of a rotated slab equal width x height, 2 (width + height) and area x thickness whatever the angle and centre"
+    },
+    {
+     "id": "c3",
+     "text": "the middle reference plane of a rotated slab gives the top and bottom elevations elevation +- thickness / 2"
+    },
+    {
+     "id": "c4",
+     "text": "a rotated slab with thickness 0, or with a centre coordinate, an angle or a width that is not a number, is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census13_gate/slab.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7302"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0201",
+   "tests": [
+    "extra::FamCensusThirteenSkinThickness"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the total thickness is the sum of the skin thicknesses, 0 for an empty composite"
+    },
+    {
+     "id": "c2",
+     "text": "a skin inserted at an index lands there with its thickness and the others keep their order"
+    },
+    {
+     "id": "c3",
+     "text": "thickness 0, negative, not-a-number and never set (a skin left at its default thickness) are refused with no change; 1e-9 is accepted"
+    },
+    {
+     "id": "c4",
+     "text": "removing a skin takes its thickness out; an index outside the list is refused and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "48 skins are accepted and the 49th refused; after a removal another one fits"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census13_gate/composite.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7303"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0202",
+   "tests": [
+    "extra::FamCensusThirteenSkinMaterial"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "each skin keeps its material name and place in the list, also names with spaces and digits and for an inserted skin"
+    },
+    {
+     "id": "c2",
+     "text": "an empty material name is refused (also in an empty composite) and nothing changes"
+    },
+    {
+     "id": "c3",
+     "text": "the same material may appear in several skins"
+    },
+    {
+     "id": "c4",
+     "text": "insertion at 0, at the end index and with no index (append) is accepted, one past the end is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census13_gate/composite.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7304"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0203",
+   "tests": [
+    "extra::FamCensusThirteenSkinSeparatorLine"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "n skins have n + 1 lines, none for an empty composite, all solid with pen 1"
+    },
+    {
+     "id": "c2",
+     "text": "every line index 0 to n can be set to a line type and a pen and no other line changes"
+    },
+    {
+     "id": "c3",
+     "text": "an index below 0 or past n, an empty line type, pen 0 and negative pens are refused with no change; pen 1 is accepted"
+    },
+    {
+     "id": "c4",
+     "text": "inserting a skin adds a default line above it and moves the later lines down; appending keeps the bottom line at the bottom"
+    },
+    {
+     "id": "c5",
+     "text": "removing a skin removes the line above it; removing the last skin keeps the bottom line; removing the only skin removes all lines and a later skin gets default lines"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census13_gate/composite.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7305"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0204",
+   "tests": [
+    "extra::FamCensusThirteenSkinFinish"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a skin created as a finish skin keeps the type, setting a skin to finish changes that skin only"
+    },
+    {
+     "id": "c2",
+     "text": "a skin type index below 0, at the count or in an empty composite is refused with no change"
+    },
+    {
+     "id": "c3",
+     "text": "a finish skin can be set back to core, and the flag stays with the skin through insertions and removals of other skins"
+    },
+    {
+     "id": "c4",
+     "text": "a finish skin counts in the total thickness"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census13_gate/composite.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7306"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0205",
+   "tests": [
+    "extra::FamCensusThirteenSkinOther"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a skin added without a type is of the type other"
+    },
+    {
+     "id": "c2",
+     "text": "core and finish skins set to other become other, and an other skin stays other; a skin created with other keeps it"
+    },
+    {
+     "id": "c3",
+     "text": "core, finish and other skins sit side by side and setting one changes that skin only"
+    },
+    {
+     "id": "c4",
+     "text": "a skin type index below 0 or at the count is refused with no change"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census13_gate/composite.json"
+   ],
+   "own_mutants": 10,
+   "own_killed": 10,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7307"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0191",
+   "tests": [
+    "extra::FamCensusThirteenCameraFieldOfView"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "horizontal angle = 2 atan(36 / (2 focal length)) for 14, 18, 24, 35, 50, 85, 135 and 200 mm"
+    },
+    {
+     "id": "c2",
+     "text": "other sensor widths give 2 atan(sensor / (2 focal length))"
+    },
+    {
+     "id": "c3",
+     "text": "the vertical angle of a camera follows the horizontal angle and the aspect ratio (16:9, 3:2, 4:3, 1:1, 21:9, 5:4)"
+    },
+    {
+     "id": "c4",
+     "text": "vertical angle from a horizontal angle and an aspect: 2 atan(tan(h / 2) / aspect)"
+    },
+    {
+     "id": "c5",
+     "text": "horizontal angle from a vertical angle and an aspect: 2 atan(tan(v / 2) x aspect)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census13_gate/sun.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7308"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0057",
+   "tests": [
+    "extra::FamCensusThirteenSunToolPosition"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "elevation and azimuth for dates and places of both hemispheres equal the independent implementation of the published series (1e-7) and, for 1990 to 2060, the almanac model (0.015 degrees); also for dates from 1750 to 3000"
+    },
+    {
+     "id": "c2",
+     "text": "daylight saving adds one hour to the zone offset and the same instant in other zones gives the same position; times that cross midnight in universal time work"
+    },
+    {
+     "id": "c3",
+     "text": "declination, equation of time and hour angle equal the independent implementation; the azimuth stays in 0 to under 360 and the hour angle in the half turn each side of 0"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census13_gate/sun.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7309"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0463",
+   "tests": [
+    "extra::FamCensusThirteenGlobalNorthDirection"
+   ],
+   "clauses": [
+    {
+     "id": "c4",
+     "text": "the direction equals (sin(A + north) cos E, cos(A + north) cos E, sin E) for north angles 0, 90, 180, 270, 30, -45, 360, 123.4 and 77 and its length is 1"
+    },
+    {
+     "id": "c5",
+     "text": "a sun below the horizon (night, negative up component), high overhead and at the horizon is given the same way"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census13_gate/sun.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7310"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0062",
+   "tests": [
+    "extra::FamCensusThirteenWallInclination"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "equal lean of both faces keeps the thickness, area = height x bottom and volume = length x area, with 0, 10, 30, 45 and -5 degrees"
+    },
+    {
+     "id": "c2",
+     "text": "an outside lean alone, or larger than the inside lean, thins the wall at the top by height x tan difference, with the meeting height bottom / (tan outside - tan inside)"
+    },
+    {
+     "id": "c3",
+     "text": "an inside lean alone, or an outward lean of the outside face, thickens the wall; the faces do not meet"
+    },
+    {
+     "id": "c4",
+     "text": "meeting faces, and the thickness at right angles to the outside face = bottom x cos(outside)"
+    },
+    {
+     "id": "c5",
+     "text": "length, height or bottom not above 0 and angles of +-90 degrees are refused; 89.9 degrees is accepted; a top below 0 is refused and a top just above 0 accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census13_gate/slant.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-7311"
+   ]
+  }
+ ]
+}
