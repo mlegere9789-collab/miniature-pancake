@@ -1,0 +1,731 @@
+[
+ {
+  "gate": "polygon",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_geom.h",
+  "line": 301,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "'return {}' and 'return out' both return an empty vector: out has not been filled when the refusal is taken"
+ },
+ {
+  "gate": "measure",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
+  "line": 114,
+  "operator": "literal-int",
+  "mutation": "3 -> 2",
+  "label": "equivalent",
+  "reason": "with exactly two points the two cross terms are exact negatives of each other (q.x r.y - r.x q.y and r.x q.y - q.x r.y), so the doubled area is exactly 0 and line 124 refuses the same way"
+ },
+ {
+  "gate": "align",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
+  "line": 39,
+  "operator": "literal-int",
+  "mutation": "3 -> 4",
+  "label": "UB: killed under AddressSanitizer (abort)",
+  "reason": "the mutant indexes an array one past its end (for (int i = 0; i < 4; ++i)); the test binary rebuilt with the mutant and -fsanitize=address aborts on the first run of the family"
+ },
+ {
+  "gate": "align",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
+  "line": 39,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "UB: killed under AddressSanitizer (abort)",
+  "reason": "the mutant indexes an array one past its end (for (int i = 0; i <= 3; ++i)); the test binary rebuilt with the mutant and -fsanitize=address aborts on the first run of the family"
+ },
+ {
+  "gate": "align",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
+  "line": 40,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "UB: killed under AddressSanitizer (abort)",
+  "reason": "the mutant indexes an array one past its end (for (int j = 0; j <= 3; ++j) o.m[i][j] = a.m[i][0] * b.m[0][j] + a.m[i][1] * b.m); the test binary rebuilt with the mutant and -fsanitize=address aborts on the first run of the family"
+ },
+ {
+  "gate": "align",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
+  "line": 40,
+  "operator": "literal-int",
+  "mutation": "3 -> 4",
+  "label": "UB: killed under AddressSanitizer (abort)",
+  "reason": "the mutant indexes an array one past its end (for (int j = 0; j < 4; ++j) o.m[i][j] = a.m[i][0] * b.m[0][j] + a.m[i][1] * b.m[); the test binary rebuilt with the mutant and -fsanitize=address aborts on the first run of the family"
+ },
+ {
+  "gate": "align",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
+  "line": 58,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "outside the claim",
+  "reason": "the rotation is skipped when the edge directions differ by no more than 1e-12 radian; a difference of exactly 1e-12 cannot be produced through unit vectors, and no row claims a result for directions that close (both outcomes give points on the destination edge to within 1e-12 of the edge length)"
+ },
+ {
+  "gate": "align",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
+  "line": 59,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "'c > 0' and 'c >= 0' differ only for c == 0, which cannot occur when the cross product is below 1e-12 (then c is +1 or -1 to within 1e-24); 'return {}' value-initialises the same identity rotation as 'Rot{}'"
+ },
+ {
+  "gate": "align",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
+  "line": 59,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "equivalent",
+  "reason": "'c > 0' and 'c >= 0' differ only for c == 0, which cannot occur when the cross product is below 1e-12 (then c is +1 or -1 to within 1e-24); 'return {}' value-initialises the same identity rotation as 'Rot{}'"
+ },
+ {
+  "gate": "align",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
+  "line": 60,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "outside the claim",
+  "reason": "for two pairs the turn about the edge (the roll) is not part of the claim: any half turn about an axis perpendicular to the edge puts the edge on the destination edge, and the mutant picks another such axis; with three pairs the roll is fixed afterwards (cases of clause c4 pass)"
+ },
+ {
+  "gate": "align",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
+  "line": 60,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "outside the claim",
+  "reason": "for two pairs the turn about the edge (the roll) is not part of the claim: any half turn about an axis perpendicular to the edge puts the edge on the destination edge, and the mutant picks another such axis; with three pairs the roll is fixed afterwards (cases of clause c4 pass)"
+ },
+ {
+  "gate": "align",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
+  "line": 60,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 1",
+  "label": "outside the claim",
+  "reason": "for two pairs the turn about the edge (the roll) is not part of the claim: any half turn about an axis perpendicular to the edge puts the edge on the destination edge, and the mutant picks another such axis; with three pairs the roll is fixed afterwards (cases of clause c4 pass)"
+ },
+ {
+  "gate": "align",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
+  "line": 60,
+  "operator": "literal-int",
+  "mutation": "1 -> 2",
+  "label": "outside the claim",
+  "reason": "for two pairs the turn about the edge (the roll) is not part of the claim: any half turn about an axis perpendicular to the edge puts the edge on the destination edge, and the mutant picks another such axis; with three pairs the roll is fixed afterwards (cases of clause c4 pass)"
+ },
+ {
+  "gate": "align",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
+  "line": 60,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "outside the claim",
+  "reason": "for two pairs the turn about the edge (the roll) is not part of the claim: any half turn about an axis perpendicular to the edge puts the edge on the destination edge, and the mutant picks another such axis; with three pairs the roll is fixed afterwards (cases of clause c4 pass)"
+ },
+ {
+  "gate": "align",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
+  "line": 60,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "outside the claim",
+  "reason": "for two pairs the turn about the edge (the roll) is not part of the claim: any half turn about an axis perpendicular to the edge puts the edge on the destination edge, and the mutant picks another such axis; with three pairs the roll is fixed afterwards (cases of clause c4 pass)"
+ },
+ {
+  "gate": "align",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
+  "line": 60,
+  "operator": "literal-int",
+  "mutation": "1 -> 2",
+  "label": "outside the claim",
+  "reason": "for two pairs the turn about the edge (the roll) is not part of the claim: any half turn about an axis perpendicular to the edge puts the edge on the destination edge, and the mutant picks another such axis; with three pairs the roll is fixed afterwards (cases of clause c4 pass)"
+ },
+ {
+  "gate": "align",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
+  "line": 60,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 1",
+  "label": "outside the claim",
+  "reason": "for two pairs the turn about the edge (the roll) is not part of the claim: any half turn about an axis perpendicular to the edge puts the edge on the destination edge, and the mutant picks another such axis; with three pairs the roll is fixed afterwards (cases of clause c4 pass)"
+ },
+ {
+  "gate": "align",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
+  "line": 83,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "src[1] - src[0] differs from the replaced vector by a multiple of the edge direction, which line 84 removes (a = w - (w.v) v), so a is unchanged"
+ },
+ {
+  "gate": "align",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
+  "line": 85,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "dst[1] - dst[0] is a multiple of the edge direction v, which line 86 removes (b = e2 - (e2.v) v), so b is unchanged"
+ },
+ {
+  "gate": "align",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
+  "line": 88,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "outside the claim",
+  "reason": "equality of a computed distance with 1e-9 times an edge length cannot be constructed from inputs; both sides of the threshold are tested for the source and the destination (cases of clause c5)"
+ },
+ {
+  "gate": "align",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
+  "line": 88,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "outside the claim",
+  "reason": "equality of a computed distance with 1e-9 times an edge length cannot be constructed from inputs; both sides of the threshold are tested for the source and the destination (cases of clause c5)"
+ },
+ {
+  "gate": "align",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
+  "line": 93,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "UB: killed under AddressSanitizer (abort)",
+  "reason": "the mutant indexes an array one past its end (for (int i = 0; i <= 3; ++i)); the test binary rebuilt with the mutant and -fsanitize=address aborts on the first run of the family"
+ },
+ {
+  "gate": "align",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
+  "line": 93,
+  "operator": "literal-int",
+  "mutation": "3 -> 4",
+  "label": "UB: killed under AddressSanitizer (abort)",
+  "reason": "the mutant indexes an array one past its end (for (int i = 0; i < 4; ++i)); the test binary rebuilt with the mutant and -fsanitize=address aborts on the first run of the family"
+ },
+ {
+  "gate": "align",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
+  "line": 94,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "UB: killed under AddressSanitizer (abort)",
+  "reason": "the mutant indexes an array one past its end (for (int j = 0; j <= 3; ++j) x.r[i][j] = R.m[i][j];); the test binary rebuilt with the mutant and -fsanitize=address aborts on the first run of the family"
+ },
+ {
+  "gate": "align",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
+  "line": 94,
+  "operator": "literal-int",
+  "mutation": "3 -> 4",
+  "label": "UB: killed under AddressSanitizer (abort)",
+  "reason": "the mutant indexes an array one past its end (for (int j = 0; j < 4; ++j) x.r[i][j] = R.m[i][j];); the test binary rebuilt with the mutant and -fsanitize=address aborts on the first run of the family"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 50,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 3.14159265358979323846",
+  "label": "equivalent",
+  "reason": "cos(-pi x) equals cos(pi x), so the initial guesses are the same"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 51,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "UB: killed under AddressSanitizer (abort)",
+  "reason": "the mutant indexes an array one past its end (for (int i = 0; i <= n; ++i) {); the test binary rebuilt with the mutant and -fsanitize=address aborts on the first run of the family"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 53,
+  "operator": "literal-int",
+  "mutation": "1 -> 2",
+  "label": "equivalent",
+  "reason": "dp is a dead store: the Newton loop that follows always runs at least once and assigns it before any use"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 53,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 1",
+  "label": "equivalent",
+  "reason": "dp is a dead store: the Newton loop that follows always runs at least once and assigns it before any use"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 53,
+  "operator": "literal-int",
+  "mutation": "1 -> 0",
+  "label": "equivalent",
+  "reason": "dp is a dead store: the Newton loop that follows always runs at least once and assigns it before any use"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 54,
+  "operator": "literal-int",
+  "mutation": "100 -> 101",
+  "label": "equivalent",
+  "reason": "the Newton iteration leaves through its break after at most 5 passes for all 24 nodes (checked), far below every changed bound"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 54,
+  "operator": "loop-bound",
+  "mutation": "loop bound: last iteration dropped (i + 1 < n)",
+  "label": "equivalent",
+  "reason": "the Newton iteration leaves through its break after at most 5 passes for all 24 nodes (checked), far below every changed bound"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 54,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "the Newton iteration leaves through its break after at most 5 passes for all 24 nodes (checked), far below every changed bound"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 54,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "the Newton iteration leaves through its break after at most 5 passes for all 24 nodes (checked), far below every changed bound"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 54,
+  "operator": "literal-int",
+  "mutation": "100 -> 99",
+  "label": "equivalent",
+  "reason": "the Newton iteration leaves through its break after at most 5 passes for all 24 nodes (checked), far below every changed bound"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 56,
+  "operator": "literal-int",
+  "mutation": "2 -> 1",
+  "label": "outside the claim",
+  "reason": "the mutant starts the recurrence one term early; it finds the same nodes to 6e-17 (checked) and the rule still integrates t^0..t^47 exactly (clause c8 passes), so the claim holds"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 64,
+  "operator": "break-continue",
+  "mutation": "break -> continue",
+  "label": "outside the claim",
+  "reason": "stopping tolerance of the Newton iteration: the nodes are the same to far better than the 1e-14 of the claim (Newton converges quadratically, an error below 1e-13 becomes below 1e-26)"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 64,
+  "operator": "literal-tolerance",
+  "mutation": "1e-16 -> 1e-13",
+  "label": "outside the claim",
+  "reason": "stopping tolerance of the Newton iteration: the nodes are the same to far better than the 1e-14 of the claim (Newton converges quadratically, an error below 1e-13 becomes below 1e-26)"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 64,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "outside the claim",
+  "reason": "stopping tolerance of the Newton iteration: the nodes are the same to far better than the 1e-14 of the claim (Newton converges quadratically, an error below 1e-13 becomes below 1e-26)"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 72,
+  "operator": "delete-statement",
+  "mutation": "delete statement",
+  "label": "equivalent",
+  "reason": "the weight uses dp squared and p1 is about 0 at a root, so x*p1 + p0 and x*p1 - p0 give dp of opposite sign; deleting the line keeps the dp of the last Newton pass, equal to the converged one to 1e-16"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 72,
+  "operator": "arith",
+  "mutation": "- -> +",
+  "label": "equivalent",
+  "reason": "the weight uses dp squared and p1 is about 0 at a root, so x*p1 + p0 and x*p1 - p0 give dp of opposite sign; deleting the line keeps the dp of the last Newton pass, equal to the converged one to 1e-16"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 86,
+  "operator": "literal-int",
+  "mutation": "2 -> 1",
+  "label": "equivalent",
+  "reason": "a loop of one vertex has chord 0 on its only side, which is skipped; the area is 0 and line 132 refuses it the same way"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 92,
+  "operator": "logical",
+  "mutation": "|| -> &&",
+  "label": "equivalent",
+  "reason": "every non-finite coordinate or bulge makes the sums non-finite and line 132 refuses the loop (finite check); the changed condition only moves the refusal one line later"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 92,
+  "operator": "logical",
+  "mutation": "|| -> &&",
+  "label": "equivalent",
+  "reason": "every non-finite coordinate or bulge makes the sums non-finite and line 132 refuses the loop (finite check); the changed condition only moves the refusal one line later"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 96,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "cx, cy, r, a0 and sweep are only read in the arc branch, which assigns all of them first"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 96,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "cx, cy, r, a0 and sweep are only read in the arc branch, which assigns all of them first"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 96,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "cx, cy, r, a0 and sweep are only read in the arc branch, which assigns all of them first"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 96,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "cx, cy, r, a0 and sweep are only read in the arc branch, which assigns all of them first"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 96,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "cx, cy, r, a0 and sweep are only read in the arc branch, which assigns all of them first"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 109,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "UB: killed under AddressSanitizer (abort)",
+  "reason": "the mutant indexes an array one past its end (for (size_t k = 0; k <= g.t.size(); ++k) {); the test binary rebuilt with the mutant and -fsanitize=address aborts on the first run of the family"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 132,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "outside the claim",
+  "reason": "equality of the area with 1e-12 times the squared perimeter cannot be constructed from inputs; both sides of the threshold are tested (a sliver of 1e-8 accepted, 1e-9 refused, clause c5 and c6)"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 133,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "the area is not 0 here (line 132 refused 0), so '<= 0' equals '< 0'"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 143,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "m is the default MassProps at that point, equal to the '{}' that the mutant returns"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 147,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "m is the default MassProps at that point, equal to the '{}' that the mutant returns"
+ },
+ {
+  "gate": "mass",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+  "line": 156,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "m is the default MassProps at that point, equal to the '{}' that the mutant returns"
+ },
+ {
+  "gate": "bulge",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+  "line": 363,
+  "operator": "literal-float",
+  "mutation": "360.0 -> 720.0",
+  "label": "equivalent",
+  "reason": "the angles reach NormDeg from atan2 (-180 to 180 degrees), where fmod by 720 changes nothing, and fmod ignores the sign of its divisor"
+ },
+ {
+  "gate": "bulge",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+  "line": 363,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 360.0",
+  "label": "equivalent",
+  "reason": "the angles reach NormDeg from atan2 (-180 to 180 degrees), where fmod by 720 changes nothing, and fmod ignores the sign of its divisor"
+ },
+ {
+  "gate": "bulge",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+  "line": 370,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 4.0",
+  "label": "equivalent",
+  "reason": "the included angle is only used through std::fabs"
+ },
+ {
+  "gate": "bulge",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+  "line": 377,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "outside the claim",
+  "reason": "a bulge of exactly 0 is a straight segment, which the arc function is not asked for (the claim covers non-zero bulges); with 0 both branches give NaN angles"
+ },
+ {
+  "gate": "units",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h",
+  "line": 57,
+  "operator": "unary-minus",
+  "mutation": "remove unary minus",
+  "label": "equivalent",
+  "reason": "Gcd is called with a positive remainder and a power of two, so the result is at least 1 and the sign branch never takes the negative side"
+ },
+ {
+  "gate": "units",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h",
+  "line": 57,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "Gcd is called with a positive remainder and a power of two, so the result is at least 1 and the sign branch never takes the negative side"
+ },
+ {
+  "gate": "units",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h",
+  "line": 57,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "Gcd is called with a positive remainder and a power of two, so the result is at least 1 and the sign branch never takes the negative side"
+ },
+ {
+  "gate": "units",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h",
+  "line": 59,
+  "operator": "literal-int",
+  "mutation": "96 -> 95",
+  "label": "outside the claim",
+  "reason": "the 96 character scratch buffer truncates text longer than 95 characters (only values above 1e90); that limit is an implementation detail, not a claim"
+ },
+ {
+  "gate": "units",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h",
+  "line": 59,
+  "operator": "literal-int",
+  "mutation": "96 -> 97",
+  "label": "outside the claim",
+  "reason": "the 96 character scratch buffer truncates text longer than 95 characters (only values above 1e90); that limit is an implementation detail, not a claim"
+ },
+ {
+  "gate": "units",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h",
+  "line": 62,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "'return {}' and 'return \"\"' both give the empty string"
+ },
+ {
+  "gate": "units",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h",
+  "line": 95,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 12",
+  "label": "equivalent",
+  "reason": "whole_in is not negative here, so whole_in % -12 equals whole_in % 12"
+ },
+ {
+  "gate": "units",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h",
+  "line": 120,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 60",
+  "label": "equivalent",
+  "reason": "tm is not negative here, so tm % -60 equals tm % 60"
+ },
+ {
+  "gate": "units",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h",
+  "line": 122,
+  "operator": "literal-int",
+  "mutation": "4 -> 3",
+  "label": "equivalent",
+  "reason": "the precision is limited to 8 by SetAuprec, so prec - 4 is at most 4 and the caps 5, 6 and 7 never apply; at precision 4 both 'prec <= 4' and 'prec <= 3' or 'prec < 4' give 0 decimals because prec - 4 is 0"
+ },
+ {
+  "gate": "units",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h",
+  "line": 122,
+  "operator": "literal-int",
+  "mutation": "6 -> 5",
+  "label": "equivalent",
+  "reason": "the precision is limited to 8 by SetAuprec, so prec - 4 is at most 4 and the caps 5, 6 and 7 never apply; at precision 4 both 'prec <= 4' and 'prec <= 3' or 'prec < 4' give 0 decimals because prec - 4 is 0"
+ },
+ {
+  "gate": "units",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h",
+  "line": 122,
+  "operator": "literal-int",
+  "mutation": "6 -> 7",
+  "label": "equivalent",
+  "reason": "the precision is limited to 8 by SetAuprec, so prec - 4 is at most 4 and the caps 5, 6 and 7 never apply; at precision 4 both 'prec <= 4' and 'prec <= 3' or 'prec < 4' give 0 decimals because prec - 4 is 0"
+ },
+ {
+  "gate": "units",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h",
+  "line": 122,
+  "operator": "relational",
+  "mutation": "<= -> <",
+  "label": "equivalent",
+  "reason": "the precision is limited to 8 by SetAuprec, so prec - 4 is at most 4 and the caps 5, 6 and 7 never apply; at precision 4 both 'prec <= 4' and 'prec <= 3' or 'prec < 4' give 0 decimals because prec - 4 is 0"
+ },
+ {
+  "gate": "units",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h",
+  "line": 139,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 2",
+  "label": "equivalent",
+  "reason": "fmod ignores the sign of its divisor"
+ },
+ {
+  "gate": "units",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h",
+  "line": 152,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "equivalent",
+  "reason": "the text starts with the degrees, so '360d' can only be found at position 0; rfind with a limit of 1 still finds position 0 and cannot find another"
+ },
+ {
+  "gate": "units",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h",
+  "line": 163,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "outside the claim",
+  "reason": "the boundary value of exactly 1e-9 degrees cannot be produced through the conversion to radians and back; both sides of the tolerance are tested (5e-10 and 2e-9 degrees)"
+ },
+ {
+  "gate": "units",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h",
+  "line": 163,
+  "operator": "relational",
+  "mutation": "> -> >=",
+  "label": "outside the claim",
+  "reason": "the boundary value of exactly 1e-9 degrees cannot be produced through the conversion to radians and back; both sides of the tolerance are tested (5e-10 and 2e-9 degrees)"
+ },
+ {
+  "gate": "units",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h",
+  "line": 164,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "outside the claim",
+  "reason": "the boundary value of exactly 1e-9 degrees cannot be produced through the conversion to radians and back; both sides of the tolerance are tested"
+ },
+ {
+  "gate": "units",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h",
+  "line": 165,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "outside the claim",
+  "reason": "the boundary value of exactly 1e-9 degrees cannot be produced through the conversion to radians and back; both sides of the tolerance are tested"
+ },
+ {
+  "gate": "units",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h",
+  "line": 166,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "outside the claim",
+  "reason": "the boundary value of exactly 1e-9 degrees cannot be produced through the conversion to radians and back; both sides of the tolerance are tested"
+ },
+ {
+  "gate": "units",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h",
+  "line": 169,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "a bearing of exactly 90 degrees is returned as N by the axis test before this line, so '<' and '<=' agree"
+ },
+ {
+  "gate": "units",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h",
+  "line": 170,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "a bearing of exactly 180 degrees is returned as W by the axis test before this line, so '<' and '<=' agree"
+ },
+ {
+  "gate": "units",
+  "file": "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h",
+  "line": 171,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "a bearing of exactly 270 degrees is returned as S by the axis test before this line, so '<' and '<=' agree"
+ }
+]
