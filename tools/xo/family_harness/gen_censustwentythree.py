@@ -308,7 +308,9 @@ r05.add("a vertex off the plane by 0.0009 passes a tolerance of 0.001 and one of
         "RunVertexHeights", [vcase("0.0009 off, tolerance 0.001", 0.001, bad_in), vcase("0.0011 off, tolerance 0.001", 0.001, bad_out), vcase("0.0011 below, tolerance 0.001", 0.001, bad_neg),
                              vcase("fourth vertex 0.01 off, tolerance 0.001", 0.001, fifth), vcase("fourth vertex 0.01 off, tolerance 0.02", 0.02, fifth),
                              vcase("fourth vertex exactly 1 off, tolerance 1 (accepted)", 1.0, [(0, 0, 0.0), (1, 0, 0.0), (0, 1, 0.0), (1, 1, 1.0)]),
-                             vcase("fourth vertex exactly 1 off, tolerance 0.999 (refused)", 0.999, [(0, 0, 0.0), (1, 0, 0.0), (0, 1, 0.0), (1, 1, 1.0)])])
+                             vcase("fourth vertex exactly 1 off, tolerance 0.999 (refused)", 0.999, [(0, 0, 0.0), (1, 0, 0.0), (0, 1, 0.0), (1, 1, 1.0)]),
+                             vcase("fourth vertex exactly 1 off, tolerance 0.9995 (refused: a 0.1% widening would accept)", 0.9995, [(0, 0, 0.0), (1, 0, 0.0), (0, 1, 0.0), (1, 1, 1.0)]),
+                             vcase("fourth vertex exactly 1 off, tolerance 1.0005 (accepted)", 1.0005, [(0, 0, 0.0), (1, 0, 0.0), (0, 1, 0.0), (1, 1, 1.0)])])
 r05.add("fewer than three vertices or vertices all collinear in plan are refused; a bend of 2e-12 (determinant above 1e-12) is accepted and 5e-13 refused",
         "RunVertexHeights", [vcase("two vertices", 1e-6, [(0, 0, 0.0), (1, 1, 1.0)]), vcase("three collinear vertices", 1e-6, [(0, 0, 0.0), (1, 1, 1.0), (2, 2, 2.0)]),
                              vcase("four collinear vertices", 1e-6, [(0, 0, 0.0), (1, 0, 1.0), (2, 0, 2.0), (3, 0, 3.0)]), vcase("bend 5e-13", 1e-6, [(0, 0, 0.0), (1, 0, 0.0), (2, 5e-13, 0.0)]),
@@ -401,15 +403,17 @@ r66.add("losses the regain cannot pay: 50 Pa at R 0.75 (negative velocity square
         "RunRegain", [("50 Pa", flat(10, 1.2, 0.75, 50, 0.4), o_regain(10, 1.2, 0.75, 50, 0.4), 1e-9), ("exactly 45 Pa", flat(10, 1.2, 0.75, 45, 0.4), o_regain(10, 1.2, 0.75, 45, 0.4), 1e-9),
                       ("44.9 Pa", flat(10, 1.2, 0.75, 44.9, 0.4), o_regain(10, 1.2, 0.75, 44.9, 0.4), 1e-9),
                       ("velocity squared exactly 0 (V 4, rho 2, R 0.5, 8 Pa)", flat(4, 2.0, 0.5, 8.0, 0.4), o_regain(4, 2.0, 0.5, 8.0, 0.4), 1e-9), ("velocity squared exactly 1", flat(4, 2.0, 0.5, 7.5, 0.4), o_regain(4, 2.0, 0.5, 7.5, 0.4), 1e-9), ("100 Pa", flat(10, 1.2, 0.75, 100, 0.4), o_regain(10, 1.2, 0.75, 100, 0.4), 1e-9)])
-r66.add("regain factor and density limits: R = 0, 1.0000001 and -0.5 and a density of 0 and -1 give no velocity; R = 1 and R = 1e-6 are accepted",
+r66.add("regain factor and density limits: R = 0 (with a loss of 5 Pa, a negative loss of -5 Pa and no loss), 1.0000001 and -0.5 and a density of 0 and -1 give no velocity; R = 1, R = 1e-6 and R = 0.01 with no loss or a negative loss are accepted, and R = 1e-6 with 5 Pa is refused because the regain cannot pay that loss",
         "RunRegain", [(t[0], flat(10, t[1], t[2], t[3] if len(t) > 3 else 5.0, 0.4), o_regain(10, t[1], t[2], t[3] if len(t) > 3 else 5.0, 0.4), 1e-9) for t in [("R 0", 1.2, 0.0), ("R 1.0000001", 1.2, 1.0000001), ("R -0.5", 1.2, -0.5), ("density 0", 0.0, 0.75), ("density 0 with a negative loss", 0.0, 0.75, -5.0), ("density 1 accepted", 1.0, 0.75),
-                                                                                                                  ("density -1", -1.0, 0.75), ("R 1", 1.2, 1.0), ("R 1e-6, 5 Pa", 1.2, 1e-6)]])
+                                                                                                                  ("density -1", -1.0, 0.75), ("R 1", 1.2, 1.0), ("R 1e-6, 5 Pa", 1.2, 1e-6),
+                                                                                                                  ("R 0, loss -5 Pa", 1.2, 0.0, -5.0), ("R 0, no loss", 1.2, 0.0, 0.0), ("R 1e-6, no loss", 1.2, 1e-6, 0.0), ("R 1e-6, loss -5 Pa", 1.2, 1e-6, -5.0),
+                                                                                                                  ("R 0.01, no loss", 1.2, 0.01, 0.0), ("R 0.01, loss -5 Pa", 1.2, 0.01, -5.0), ("R 0.001, no loss", 1.2, 0.001, 0.0), ("R -0.5, loss -5 Pa", 1.2, -0.5, -5.0)]])
 rows.append(r66)
 
 # -------------------------------------------------------------------------------------------------------------- D8-RHINO-SPLIT-0002
 r02 = Row("D8-RHINO-SPLIT-0002", "extra::FamCensusTwentyThreeBlendCurves", "BlendCurves",
-          "Blend curves between lines and Bezier curves of other degrees, at interior parameters and with every flag combination (kernel NurbsCurve::BlendCurves): the blend is the Bezier curve of degree 2g + 3 "
-          "(g the continuity 1 to 4) from the point of the first curve at its parameter to the point of the second at its parameter whose derivatives of order 1 to g at the start equal the first "
+          "Blend curves between lines and Bezier curves of other degrees, at interior parameters and with every flag combination (kernel NurbsCurve::BlendCurves): the blend is the Bezier curve of degree 2g + 1 "
+          "(g the continuity 1 to 4: cubic for G1, degree 9 for G4) from the point of the first curve at its parameter to the point of the second at its parameter whose derivatives of order 1 to g at the start equal the first "
           "curve's own derivatives there and at the end equal the second curve's, an odd-order derivative negated when that curve's reverse flag is set; the host curves are lines (two control points) "
           "and Bezier curves of degree 2 to 5, taken at their ends and at interior parameters; the call fails when the two points coincide, and throws an invalid-argument error for a continuity "
           "outside 1 to 4 or a parameter outside the curve's domain",
@@ -431,7 +435,7 @@ def bcase(lab, cont, r0, r1, h0, s0, h1, s1, tol=1e-8):
     return (lab, flat(cont, int(r0), int(r1), len(h0) - 1, s0, h0, len(h1) - 1, s1, h1), exp, tol)
 
 
-r02.add("two lines, continuity 1 to 4, from the end of the first (parameter 1) to the start of the second (parameter 0), with the sense flags clear; the blend of degree 3, 5, 7 and 9",
+r02.add("two lines, continuity 1 to 4, from the end of the first (parameter 1) to the start of the second (parameter 0), with the sense flags clear; the blend of degree 3, 5, 7 and 9, that is 2g + 1",
         "RunBlend", [bcase("G%d line to line" % g, g, 0, 0, L1, 1.0, L2, 0.0) for g in (1, 2, 3, 4)])
 r02.add("lines and quadratic Bezier curves at their ends: line to quadratic, quadratic to line and quadratic to quadratic at continuity 1, 2 and 3",
         "RunBlend", [bcase("G1 line to quadratic", 1, 0, 0, L1, 1.0, Q2, 0.0), bcase("G2 line to quadratic", 2, 0, 0, L1, 1.0, Q2, 0.0), bcase("G3 line to quadratic", 3, 0, 0, L1, 1.0, Q2, 0.0),
@@ -527,6 +531,8 @@ r14.add("one ramp run: the length is the true hypotenuse, equal bays no longer t
                            rc("bay exactly at the clear limit", 5.0, 0.02, 0.5, [(0, 0), (0.5, 0)]),
                            rc("spacing 0.8", 0.8, 0.02, 0.1, [(0, 0), (4, 0)]), rc("spacing exactly 1", 1.0, 0.02, 0.1, [(0, 0), (4, 0)]),
                            rc("ratio 3.0000002 needs 4 bays", 1.0, 0.02, 0.1, [(0, 0), (3.0000002, 0)]), rc("ratio 3 + 5e-10 still 3 bays", 1.0, 0.02, 0.1, [(0, 0), (3.0000000005, 0)]),
+                           rc("segment 1e-12 long, spacing 1: two posts, one bay", 1.0, 0.02, 0.1, [(0, 0), (1e-12, 0)]), rc("segment 5e-10 long, spacing 1", 1.0, 0.02, 0.1, [(0, 0), (5e-10, 0)]),
+                           rc("segment 1e-12 long, spacing 1e-3", 1e-3, 0.02, 0.1, [(0, 0), (1e-12, 0)]),
                            rc("balusters: ratio 2 + 5e-10 needs 3", 5.0, 0.02, 0.1, [(0, 0), (0.34 + 6e-11, 0)]), rc("balusters: ratio 2 - 5e-13 needs 2", 5.0, 0.02, 0.1, [(0, 0), (0.34 - 6e-14, 0)])])
 r14.add("a ramp with a level landing (three runs, a post at each vertex shared by the neighbouring runs)",
         "RunRailingPath", [rc("ramp, landing, ramp", 1.5, 0.02, 0.1, ramp2), rc("two inclined runs of different slope", 1.2, 0.03, 0.1, [(0, 0), (6, 0.5), (11, 1.5)]), rc("ramp then landing, spacing 2.5", 2.5, 0.025, 0.12, [(0, 0), (8, 0.7), (10, 0.7)])])
@@ -546,6 +552,9 @@ tt = [("steep profile, station 1 + 5e-13 (inside the 1e-12 slack of the vertex)"
       ("steep profile, station 1 + 5e-10 (beyond the slack)", flat(1.0, 1, 1 + 5e-10, 3, steepp), [o_toprail(steepp, 1 + 5e-10, 1.0, True)], 1e-11),
       ("steep profile, station 1 - 5e-13", flat(1.0, 1, 1 - 5e-13, 3, steepp), [o_toprail(steepp, 1 - 5e-13, 1.0, True)], 1e-11),
       ("segment 5e-10 long, station in its middle", flat(1.0, 1, 1 + 2.5e-10, 4, dupp), [o_toprail(dupp, 1 + 2.5e-10, 1.0, True)], 1e-9),
+      ("steep profile, station 1 + 2e-12 (just beyond the slack)", flat(1.0, 1, 1 + 2e-12, 3, steepp), [o_toprail(steepp, 1 + 2e-12, 1.0, True)], 1e-11),
+      ("steep profile, station 1 + 1e-11 (ten times the slack)", flat(1.0, 1, 1 + 1e-11, 3, steepp), [o_toprail(steepp, 1 + 1e-11, 1.0, True)], 1e-11),
+      ("steep profile, station 1 + 1e-10", flat(1.0, 1, 1 + 1e-10, 3, steepp), [o_toprail(steepp, 1 + 1e-10, 1.0, True)], 1e-11),
       ("segment 5e-13 long at the start, station 7e-13", flat(1.0, 1, 7e-13, 3, tinyp), [o_toprail(tinyp, 7e-13, 1.0, True)], 1e-11)]
 r14.add("the vertex tolerance: a station within 1e-12 beyond a vertex still belongs to the segment before it (and 5e-10 beyond does not); a profile segment shorter than 1e-12 is a step taking its start elevation, one of 5e-10 is interpolated", "RunTopRail", tt)
 r14.add("a railing that does not follow its host stays at the starting elevation plus the height at every station", "RunTopRail", tl)

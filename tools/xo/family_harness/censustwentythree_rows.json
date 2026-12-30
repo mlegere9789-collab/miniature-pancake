@@ -72,8 +72,8 @@
     "text": "an interior point on the edge line is refused (also when the point lies beyond the edge's ends), a zero-length edge is refused, a 90 degree angle is refused"
    }
   ],
-  "cases": 51,
-  "corpus": "tables of 51 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 7 clauses",
+  "cases": 53,
+  "corpus": "tables of 53 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 7 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-8 on coordinates and knots (1e-9 on closed forms, 1e-11 on the near-degenerate offsets); counts, flags and refusals exact"
@@ -131,11 +131,11 @@
    },
    {
     "id": "c3",
-    "text": "regain factor and density limits: R = 0, 1.0000001 and -0.5 and a density of 0 and -1 give no velocity; R = 1 and R = 1e-6 are accepted"
+    "text": "regain factor and density limits: R = 0 (with a loss of 5 Pa, a negative loss of -5 Pa and no loss), 1.0000001 and -0.5 and a density of 0 and -1 give no velocity; R = 1, R = 1e-6 and R = 0.01 with no loss or a negative loss are accepted, and R = 1e-6 with 5 Pa is refused because the regain cannot pay that loss"
    }
   ],
-  "cases": 23,
-  "corpus": "tables of 23 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 3 clauses",
+  "cases": 31,
+  "corpus": "tables of 31 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 3 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-8 on coordinates and knots (1e-9 on closed forms, 1e-11 on the near-degenerate offsets); counts, flags and refusals exact"
@@ -147,12 +147,12 @@
   "id": "D8-RHINO-SPLIT-0002",
   "test": "extra::FamCensusTwentyThreeBlendCurves",
   "op": "BlendCurves",
-  "statement": "Blend curves between lines and Bezier curves of other degrees, at interior parameters and with every flag combination (kernel NurbsCurve::BlendCurves): the blend is the Bezier curve of degree 2g + 3 (g the continuity 1 to 4) from the point of the first curve at its parameter to the point of the second at its parameter whose derivatives of order 1 to g at the start equal the first curve's own derivatives there and at the end equal the second curve's, an odd-order derivative negated when that curve's reverse flag is set; the host curves are lines (two control points) and Bezier curves of degree 2 to 5, taken at their ends and at interior parameters; the call fails when the two points coincide, and throws an invalid-argument error for a continuity outside 1 to 4 or a parameter outside the curve's domain",
+  "statement": "Blend curves between lines and Bezier curves of other degrees, at interior parameters and with every flag combination (kernel NurbsCurve::BlendCurves): the blend is the Bezier curve of degree 2g + 1 (g the continuity 1 to 4: cubic for G1, degree 9 for G4) from the point of the first curve at its parameter to the point of the second at its parameter whose derivatives of order 1 to g at the start equal the first curve's own derivatives there and at the end equal the second curve's, an odd-order derivative negated when that curve's reverse flag is set; the host curves are lines (two control points) and Bezier curves of degree 2 to 5, taken at their ends and at interior parameters; the call fails when the two points coincide, and throws an invalid-argument error for a continuity outside 1 to 4 or a parameter outside the curve's domain",
   "rest": "arcs and other rational curves, closed and periodic hosts, hosts whose domain is not 0..1, the bulge handles of the command and the reference application's own results",
   "clauses": [
    {
     "id": "c1",
-    "text": "two lines, continuity 1 to 4, from the end of the first (parameter 1) to the start of the second (parameter 0), with the sense flags clear; the blend of degree 3, 5, 7 and 9"
+    "text": "two lines, continuity 1 to 4, from the end of the first (parameter 1) to the start of the second (parameter 0), with the sense flags clear; the blend of degree 3, 5, 7 and 9, that is 2g + 1"
    },
    {
     "id": "c2",
@@ -224,8 +224,8 @@
     "text": "an empty host profile gives the rail height alone"
    }
   ],
-  "cases": 63,
-  "corpus": "tables of 63 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 8 clauses",
+  "cases": 69,
+  "corpus": "tables of 69 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 8 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-8 on coordinates and knots (1e-9 on closed forms, 1e-11 on the near-degenerate offsets); counts, flags and refusals exact"
