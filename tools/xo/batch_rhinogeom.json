@@ -1,0 +1,552 @@
+{
+ "batch_id": "p2-rhinogeom",
+ "branch": "w0-p2-rhinogeom",
+ "scope_note": "These 9 credits cover small closed-form kernel geometry used by Rhino-lane commands, each narrowed to the model its table pins: Douglas-Peucker reduction of planar vertex lists, hyperbola construction from foci, vertices or coefficients with exact rational arcs, extending and trimming two straight curves to their common point, control and Greville edit points of NURBS curves, orthogonal projection of NURBS curves onto a plane, end-to-end chains of curves, the value of a polyline curve length, the area and centroid of a planar polygon and the signed volume of a closed mesh. Expected values come from independent Python mathematics (exact Fractions, Bernstein and Cox-de Boor forms, breadth-first search). None claims equality with the reference application's commands, curved cases, or the placed dimension objects, which stay in the open remainder rows.",
+ "rows": [
+  {
+   "id": "D8-RHINO-ANNOT-0006",
+   "tests": [
+    "extra::FamRhinogeomAnnot0006"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the area and centroid of the table's polygons (rectangle, reversed order, closed with a repeated vertex, right triangle, concave L, far from the origin, tilted planes, small area below 1, skew polygons accepted just above their largest plane distance) are the stated closed-form values"
+    },
+    {
+     "id": "c2",
+     "text": "a polygon with a vertex farther than the tolerance from the plane (just below the largest plane distance), collinear vertices, a closed pair of points, two points or none gives no value"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_sketch.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_curveacc.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_meshvol.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_hdr1.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_hdr2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-6501"
+   ],
+   "claim_map": {
+    "dino8-kernel/include/dino8/kernel/rhinogeom_calc.h": {
+     "PlanarPolygonProperties": [
+      [
+       257,
+       275
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-RHINO-ANNOT-0008",
+   "tests": [
+    "extra::FamRhinogeomAnnot0008"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the length of the table's polyline curves (single piece 3-4-5, three pieces in space, closed 6 x 8 rectangle, weighted, reversed, repeated point, far from the origin) is the sum of their piece lengths"
+    },
+    {
+     "id": "c2",
+     "text": "a quadratic or cubic curve gets no value from this measure"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_sketch.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_curveacc.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_meshvol.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_hdr1.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_hdr2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-6502"
+   ],
+   "claim_map": {
+    "dino8-kernel/include/dino8/kernel/rhinogeom_calc.h": {
+     "PolylineCurveLength": [
+      [
+       240,
+       245
+      ]
+     ]
+    },
+    "dino8-kernel/src/curve.cpp": {
+     "accessors Degree": [
+      [
+       1716,
+       1716
+      ]
+     ],
+     "accessors ControlPointCount": [
+      [
+       1718,
+       1718
+      ]
+     ],
+     "accessors ControlPointAt": [
+      [
+       1756,
+       1764
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-RHINO-ANNOT-0014",
+   "tests": [
+    "extra::FamRhinogeomAnnot0014"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the volume of boxes (triangles, quads, mixed, away from the origin, straddling it, half-unit size, and one non-planar quad split along its vertices 0 and 2) and tetrahedra is the stated closed-form value"
+    },
+    {
+     "id": "c2",
+     "text": "flipping every face gives the negative volume, an open mesh gives the sum of its tetrahedra, and a mesh without faces gives 0"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_sketch.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_curveacc.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_meshvol.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_hdr1.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_hdr2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-6503"
+   ],
+   "claim_map": {
+    "dino8-kernel/src/mesh.cpp": {
+     "Mesh::Volume": [
+      [
+       108,
+       134
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-RHINO-CURVE-0011",
+   "tests": [
+    "extra::FamRhinogeomCurve0011"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "for the table's crossing, T, L, skew-within-tolerance, tie and far-away cases the common point, the moved end of each line and the unchanged other ends are as stated"
+    },
+    {
+     "id": "c2",
+     "text": "parallel, collinear, zero-length, near-parallel below the 1e-12 relative cross product and skew lines beyond the tolerance (just beyond) are refused; a relative cross product of 0.999e-12 is refused and 1.001e-12 meets"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_sketch.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_curveacc.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_meshvol.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_hdr1.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_hdr2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-6504"
+   ],
+   "claim_map": {
+    "dino8-kernel/include/dino8/kernel/rhinogeom_calc.h": {
+     "MeetLines": [
+      [
+       129,
+       148
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-RHINO-CURVE-0060",
+   "tests": [
+    "extra::FamRhinogeomCurve0060"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "from two foci and a point: centre, axes, a and b are as stated for the table cases; coincident foci, equal distances, a point on the focal axis are refused; a = 0.9996 c is accepted"
+    },
+    {
+     "id": "c2",
+     "text": "from two vertices and a focus: the frame is as stated (either vertex order, either side); a focus off the vertex line by 0.99e-9 of its distance from the centre is accepted and by 1.01e-9 refused; c = 1.0004 a is accepted, and c = a, c = 0.9996 a and inside a vertex are refused; coincident vertices or a hint parallel to the axis are refused"
+    },
+    {
+     "id": "c3",
+     "text": "from the coefficients: a = sqrt(A), b = sqrt(B) and the frame as stated; non-positive coefficients, a zero direction or a parallel hint are refused"
+    },
+    {
+     "id": "c4",
+     "text": "the arc of branch +1 or -1 has degree 2, dimension 3, domain [0, 1], the stated control points and weights, and points equal to the Bernstein evaluation; a branch other than +1 or -1, r <= 0 or r > 50 are refused"
+    },
+    {
+     "id": "c5",
+     "text": "every sampled point of every arc has the difference 2a of the distances to the two foci"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_sketch.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_curveacc.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_meshvol.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_hdr1.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_hdr2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-6505"
+   ],
+   "claim_map": {
+    "dino8-kernel/include/dino8/kernel/rhinogeom_calc.h": {
+     "UnitFrom": [
+      [
+       31,
+       36
+      ]
+     ],
+     "HyperbolaFromFociAndPoint": [
+      [
+       40,
+       57
+      ]
+     ],
+     "HyperbolaFromVerticesAndFocus": [
+      [
+       61,
+       80
+      ]
+     ],
+     "HyperbolaFromCoefficients": [
+      [
+       83,
+       97
+      ]
+     ],
+     "HyperbolaArc": [
+      [
+       101,
+       116
+      ]
+     ]
+    },
+    "dino8-kernel/src/curve.cpp": {
+     "accessors Degree": [
+      [
+       1716,
+       1716
+      ]
+     ],
+     "accessors ControlPointCount": [
+      [
+       1718,
+       1718
+      ]
+     ],
+     "accessors WeightAt": [
+      [
+       1722,
+       1722
+      ]
+     ],
+     "accessors ControlPointAt": [
+      [
+       1756,
+       1764
+      ]
+     ],
+     "accessors Domain": [
+      [
+       2927,
+       2930
+      ]
+     ],
+     "accessors PointAt": [
+      [
+       3065,
+       3069
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-RHINO-CURVE-0105",
+   "tests": [
+    "extra::FamRhinogeomCurve0105"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the kept indices of the table (collinear points, a bump exactly the tolerance high, a hair above and below it, tolerance 0, clamped distances past both ends, a closed list, staircases, zigzag, one and two points) are as stated"
+    },
+    {
+     "id": "c2",
+     "text": "when two vertices are equally far, the earlier is kept first; the three table cases are chosen so that taking the later one would give a different result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_sketch.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_curveacc.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_meshvol.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_hdr1.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_hdr2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-6506"
+   ],
+   "claim_map": {
+    "dino8-kernel/include/dino8/kernel/cad2d_sketch.h": {
+     "DistToSegment": [
+      [
+       48,
+       53
+      ]
+     ],
+     "Simplify (Douglas-Peucker)": [
+      [
+       55,
+       73
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-RHINO-CURVE-0125",
+   "tests": [
+    "extra::FamRhinogeomCurve0125"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the chains of the table (in order, out of order and reversed, separate chains and a loose curve, three curves at one point, a closed loop, a chain joined through a middle member, none, one) are as stated"
+    },
+    {
+     "id": "c2",
+     "text": "ends exactly the tolerance apart link for each of the four end pairings, and ends a hair farther do not"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_sketch.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_curveacc.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_meshvol.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_hdr1.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_hdr2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-6507"
+   ],
+   "claim_map": {
+    "dino8-kernel/include/dino8/kernel/rhinogeom_calc.h": {
+     "ChainCurves": [
+      [
+       207,
+       236
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-RHINO-CURVE-0133",
+   "tests": [
+    "extra::FamRhinogeomCurve0133",
+    "extra::FamRhinogeomCurve0133Empty"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the control points as points of the table's curves (degrees 1 to 3, rational, with interior knots) are the stated points in order"
+    },
+    {
+     "id": "c2",
+     "text": "the edit points of the clamped curves are the stated points at the stated Greville abscissae"
+    },
+    {
+     "id": "c3",
+     "text": "a curve clamped at the start only, one with uniform knots, one whose first or last Greville abscissa is 2e-12 outside the domain, and an empty curve give no edit points and leave the list empty"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_sketch.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_curveacc.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_meshvol.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_hdr1.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_hdr2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-6508"
+   ],
+   "claim_map": {
+    "dino8-kernel/include/dino8/kernel/rhinogeom_calc.h": {
+     "GrevilleEditPoints": [
+      [
+       153,
+       169
+      ]
+     ],
+     "ControlPointsAsPoints": [
+      [
+       172,
+       176
+      ]
+     ]
+    },
+    "dino8-kernel/src/curve.cpp": {
+     "accessors Degree": [
+      [
+       1716,
+       1716
+      ]
+     ],
+     "accessors ControlPointCount": [
+      [
+       1718,
+       1718
+      ]
+     ],
+     "accessors ControlPointAt": [
+      [
+       1756,
+       1764
+      ]
+     ],
+     "accessors KnotCount": [
+      [
+       1777,
+       1777
+      ]
+     ],
+     "accessors KnotAt": [
+      [
+       1779,
+       1784
+      ]
+     ],
+     "accessors Domain": [
+      [
+       2927,
+       2930
+      ]
+     ],
+     "accessors PointAt": [
+      [
+       3065,
+       3069
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-RHINO-SURF-0035",
+   "tests": [
+    "extra::FamRhinogeomSurf0035"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the projected control points, weights, knots and degree of the table's curves (degree 1, 2 rational, 3, interior knots, on five planes) are as stated"
+    },
+    {
+     "id": "c2",
+     "text": "points of the projected curve equal the projection of the original curve's points at the same parameters and have distance 0 from the plane, including a curve already in the plane"
+    },
+    {
+     "id": "c3",
+     "text": "a zero normal is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_sketch.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_curveacc.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_meshvol.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_hdr1.json",
+    "parity/qc/w0_p2_rhinogeom_gate/rhinogeom_hdr2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-6509"
+   ],
+   "claim_map": {
+    "dino8-kernel/include/dino8/kernel/rhinogeom_calc.h": {
+     "UnitFrom": [
+      [
+       31,
+       36
+      ]
+     ],
+     "ProjectCurveToPlane": [
+      [
+       180,
+       198
+      ]
+     ]
+    },
+    "dino8-kernel/src/curve.cpp": {
+     "accessors Degree": [
+      [
+       1716,
+       1716
+      ]
+     ],
+     "accessors WeightAt": [
+      [
+       1722,
+       1722
+      ]
+     ],
+     "accessors ControlPointAt": [
+      [
+       1756,
+       1764
+      ]
+     ],
+     "accessors KnotCount": [
+      [
+       1777,
+       1777
+      ]
+     ],
+     "accessors KnotAt": [
+      [
+       1779,
+       1784
+      ]
+     ],
+     "accessors PointAt": [
+      [
+       3065,
+       3069
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}
