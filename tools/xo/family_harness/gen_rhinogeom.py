@@ -217,6 +217,11 @@ def build_tables():
     c05 = math.sqrt(25 - 0.25)
     p = (0.5 * math.cosh(1.0), c05 * math.sinh(1.0), 0.0)
     k0("a small a = 0.5 below 1 is accepted", (-5, 0, 0), (5, 0, 0), p, True, ((0, 0, 0), (1, 0, 0), (0, 1, 0), 0.5, c05))
+    # a hair below c: a = 5 (1 - 0.0004) = 4.998, b = sqrt(25 - 4.998^2)
+    a_ = 4.998
+    b_ = math.sqrt(25 - a_ * a_)
+    p = (a_ * math.cosh(1.0), b_ * math.sinh(1.0), 0.0)
+    k0("a = 0.9996 c (a hair below c) is accepted", (-5, 0, 0), (5, 0, 0), p, True, ((0, 0, 0), (1, 0, 0), (0, 1, 0), a_, b_))
     k0("a point equidistant from the foci is no point of any hyperbola", (-5, 0, 0), (5, 0, 0), (0, 7, 0), False)
     k0("a point on the focal axis beyond a focus has a = c and is refused", (-5, 0, 0), (5, 0, 0), (8, 0, 0), False)
     k0("coincident foci are refused", (2, 2, 2), (2, 2, 2), (3, 3, 3), False)
@@ -231,6 +236,11 @@ def build_tables():
     k1("the side hint is made perpendicular to the axis", (-3, 0, 0), (3, 0, 0), (5, 0, 0), (7, 0, -2), True, ((0, 0, 0), (1, 0, 0), (0, 0, -1), 3.0, 4.0))
     k1("a tilted frame in space", sub(c, mul(1.5, T)), add3(c, mul(1.5, T)), add3(c, mul(2.5, T)), (0, 0, 5), True, (c, T, B, 1.5, 2.0))
     k1("a focus 3e-10 off the line of the vertices is within the relative tolerance 1e-9 of c = 5", (-3, 0, 0), (3, 0, 0), (5, 3e-10, 0), (0, 1, 0), True, ((0, 0, 0), (1, 0, 0), (0, 1, 0), 3.0, 4.0))
+    b_ = math.sqrt(3.0012 ** 2 - 9)
+    k1("a focus at c = 1.0004 a (a hair beyond the vertex) is accepted", (-3, 0, 0), (3, 0, 0), (3.0012, 0, 0), (0, 1, 0), True, ((0, 0, 0), (1, 0, 0), (0, 1, 0), 3.0, b_))
+    k1("a focus at c = 0.9996 a (a hair inside the vertex) is refused", (-3, 0, 0), (3, 0, 0), (2.9988, 0, 0), (0, 1, 0), False)
+    k1("a focus 0.99e-9 of c off the line of the vertices (4.95e-9, c = 5) is accepted", (-3, 0, 0), (3, 0, 0), (5, 4.95e-9, 0), (0, 1, 0), True, ((0, 0, 0), (1, 0, 0), (0, 1, 0), 3.0, 4.0))
+    k1("a focus 1.01e-9 of c off the line of the vertices (5.05e-9, c = 5) is refused", (-3, 0, 0), (3, 0, 0), (5, 5.05e-9, 0), (0, 1, 0), False)
     k1("a focus 1e-7 off the line of the vertices is refused", (-3, 0, 0), (3, 0, 0), (5, 1e-7, 0), (0, 1, 0), False)
     k1("a focus at the vertex (c = a) is refused", (-3, 0, 0), (3, 0, 0), (3, 0, 0), (0, 1, 0), False)
     k1("a focus inside the vertices is refused", (-3, 0, 0), (3, 0, 0), (2, 0, 0), (0, 1, 0), False)
@@ -308,6 +318,9 @@ def meet_cases():
     add("lines on one line (overlapping) do not meet", (0, 0, 0), (4, 0, 0), (2, 0, 0), (9, 0, 0), 10.0)
     add("directions at a relative cross product of 2e-12 still meet (far away)", (0, 0, 0), (3, 0, 0), (0, 1, 0), (2, 1 - 4e-12, 0), 1.0)
     add("directions at a relative cross product of 5e-13 are treated as parallel", (0, 0, 0), (3, 0, 0), (0, 1, 0), (2, 1 - 1e-12, 0), 1.0)
+    # relative cross product r = |da x db| / (|da| |db|) = |dy| / 2 here (da = (3,0,0), db = (2,dy,0)); the threshold is 1e-12
+    add("directions at a relative cross product of 1.001e-12 (just above the threshold) meet", (0, 0, 0), (3, 0, 0), (0, 1, 0), (2, 1 - 2.002e-12, 0), 1.0)
+    add("directions at a relative cross product of 0.999e-12 (just below the threshold) are treated as parallel", (0, 0, 0), (3, 0, 0), (0, 1, 0), (2, 1 - 1.998e-12, 0), 1.0)
     add("a zero-length first line does not meet", (1, 1, 1), (1, 1, 1), (0, 0, 0), (4, 4, 4), 10.0)
     add("a zero-length second line does not meet", (0, 0, 0), (4, 4, 4), (1, 1, 1), (1, 1, 1), 10.0)
     add("steep long lines with a large coordinate offset", (100, 200, 300), (100, 200, 310), (95, 205, 307), (105, 195, 307), 1e-9)
@@ -352,6 +365,8 @@ def nurbs_defs():
     d.append(("degree 3 rational with unequal weights and a non-uniform knot", 3, [(0, 0, 0), (1, 2, 0), (3, 3, 1), (4, 1, 2), (6, 0, 1)], [1.0, 2.0, 0.5, 3.0, 1.0], [0, 0, 0, 0.25, 1, 1, 1]))
     d.append(("degree 2 non-rational clamped at the start only (the last Greville point is outside the domain)", 2, [(0, 0, 0), (1, 1, 0), (2, 0, 0), (3, 1, 0), (4, 0, 0)], [1] * 5, [0, 0, 1, 2, 3, 4]))
     d.append(("degree 2 non-rational on a knot vector that is not clamped (Greville points outside the domain)", 2, [(0, 0, 0), (1, 1, 0), (2, 0, 0), (3, 1, 0), (4, 0, 0)], [1] * 5, [0, 1, 2, 3, 4, 5]))
+    d.append(("degree 2 clamped except that the last Greville abscissa is 2e-12 above the end of the domain", 2, [(0, 0, 0), (1, 1, 0), (2, 0, 0), (3, 1, 0), (4, 0, 0)], [1] * 5, [0, 0, 1, 2, 3, 3 + 4e-12]))
+    d.append(("degree 2 clamped except that the first Greville abscissa is 2e-12 below the start of the domain", 2, [(0, 0, 0), (1, 1, 0), (2, 0, 0), (3, 1, 0), (4, 0, 0)], [1] * 5, [-4e-12, 0, 1, 2, 3, 3]))
     return d
 
 
@@ -564,6 +579,15 @@ def mesh_cases():
             vol += (A[0] * (B[1] * C[2] - B[2] * C[1]) - A[1] * (B[0] * C[2] - B[2] * C[0]) + A[2] * (B[0] * C[1] - B[1] * C[0])) / 6
         if expect is not None:
             assert vol == Fr(str(expect)), (label, vol, expect)
+        if any(len(fc) == 4 for fc in faces) and label.startswith("one non-planar"):
+            # the other diagonal gives a different volume (the four points are not in a plane), so the case pins the choice
+            fc = faces[0]
+
+            def tv(i, j, k):
+                A, B, C = [tuple(Fr(str(x)) for x in verts[t]) for t in (i, j, k)]
+                return (A[0] * (B[1] * C[2] - B[2] * C[1]) - A[1] * (B[0] * C[2] - B[2] * C[0]) + A[2] * (B[0] * C[1] - B[1] * C[0])) / 6
+            alt = tv(fc[0], fc[1], fc[3]) + tv(fc[1], fc[2], fc[3])
+            assert alt != vol and abs(alt - vol) > Fr(1, 10), (alt, vol)
         out.append((label, verts, faces, float(vol)))
 
     def box(x0, y0, z0, x1, y1, z1):
@@ -584,6 +608,8 @@ def mesh_cases():
     add("a tetrahedron away from the origin", [(10, 0, 0), (12, 0, 0), (10, 3, 0), (10, 0, 6)], [(0, 2, 1), (0, 1, 3), (0, 3, 2), (1, 2, 3)], 6)
     add("a mix of triangle faces and one quad (the top)", box(0, 0, 0, 2, 3, 4), tris[:2] + tris[4:] + [quads[1]], 24)
     add("a half-unit box (coordinates exact in single precision)", box(0, 0, 0, 0.5, 0.5, 0.5), quads, 0.125)
+    nq = [(1, 0, 1), (2, 3, 0), (0, 4, 2), (-1, 1, 5)]
+    add("one non-planar quad is split along its first diagonal (vertices 0 and 2): the sum of two tetrahedra", nq, [(0, 1, 2, 3)])
     add("an open mesh (one face of the box) has the volume the sum of its tetrahedra gives", box(0, 0, 0, 2, 3, 4), [(4, 5, 6, 7)])
     add("an empty mesh has volume 0", [(0, 0, 0)], [])
     return out

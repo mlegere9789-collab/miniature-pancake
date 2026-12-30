@@ -61,7 +61,7 @@
   "clauses": [
    [
     "c1",
-    "the volume of boxes (triangles, quads, mixed, away from the origin, straddling it, half-unit size) and tetrahedra is the stated closed-form value"
+    "the volume of boxes (triangles, quads, mixed, away from the origin, straddling it, half-unit size, and one non-planar quad split along its vertices 0 and 2) and tetrahedra is the stated closed-form value"
    ],
    [
     "c2",
@@ -71,7 +71,7 @@
   "rest": "the volume of curved solids, surfaces, SubD and breps, the unsigned dimension value, mesh coordinates beyond single precision, and the placed dimension object: its text, units, style and association with the solid",
   "split_id": "D8-RHINO-SPLITB-6503",
   "test": "extra::FamRhinogeomAnnot0014",
-  "corpus": "11 table cases generated in pure Python by tools/xo/family_harness/gen_rhinogeom.py (mesh); groups: c1 the volume of boxes (triangles, quads, mixed, away from the origin, straddling it, half-unit size) and tetrahedra is the stated closed-form value; c2 flipping every face gives the negative volume, an open mesh gives the sum of its tetrahedra, and a mesh without faces gives 0",
+  "corpus": "12 table cases generated in pure Python by tools/xo/family_harness/gen_rhinogeom.py (mesh); groups: c1 the volume of boxes (triangles, quads, mixed, away from the origin, straddling it, half-unit size, and one non-planar quad split along its vertices 0 and 2) and tetrahedra is the stated closed-form value; c2 flipping every face gives the negative volume, an open mesh gives the sum of its tetrahedra, and a mesh without faces gives 0",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "relative 1e-12 (scaled by max(1, |value|)) on every compared number; counts, indices, flags and chain lists exact"
@@ -91,13 +91,13 @@
    ],
    [
     "c2",
-    "parallel, collinear, zero-length, near-parallel below the 1e-12 relative cross product and skew lines beyond the tolerance (just beyond) are refused; just above the 1e-12 relative cross product the lines meet"
+    "parallel, collinear, zero-length, near-parallel below the 1e-12 relative cross product and skew lines beyond the tolerance (just beyond) are refused; a relative cross product of 0.999e-12 is refused and 1.001e-12 meets"
    ]
   ],
   "rest": "curves that are not straight (arcs, splines, extension by curve continuation), sets of more than two curves joined in one step, closed and periodic cases, and the choice of which curve of a set is moved",
   "split_id": "D8-RHINO-SPLITB-6504",
   "test": "extra::FamRhinogeomCurve0011",
-  "corpus": "17 table cases generated in pure Python by tools/xo/family_harness/gen_rhinogeom.py (meet); groups: c1 for the table's crossing, T, L, skew-within-tolerance, tie and far-away cases the common point, the moved end of each line and the unchanged other ends are as stated; c2 parallel, collinear, zero-length, near-parallel below the 1e-12 relative cross product and skew lines beyond the tolerance (just beyond) are refused; just above the 1e-12 relative cross product the lines meet",
+  "corpus": "19 table cases generated in pure Python by tools/xo/family_harness/gen_rhinogeom.py (meet); groups: c1 for the table's crossing, T, L, skew-within-tolerance, tie and far-away cases the common point, the moved end of each line and the unchanged other ends are as stated; c2 parallel, collinear, zero-length, near-parallel below the 1e-12 relative cross product and skew lines beyond the tolerance (just beyond) are refused; a relative cross product of 0.999e-12 is refused and 1.001e-12 meets",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "relative 1e-12 (scaled by max(1, |value|)) on every compared number; counts, indices, flags and chain lists exact"
@@ -113,11 +113,11 @@
   "clauses": [
    [
     "c1",
-    "from two foci and a point: centre, axes, a and b are as stated for the table cases; coincident foci, equal distances, a point on the focal axis are refused"
+    "from two foci and a point: centre, axes, a and b are as stated for the table cases; coincident foci, equal distances, a point on the focal axis are refused; a = 0.9996 c is accepted"
    ],
    [
     "c2",
-    "from two vertices and a focus: the frame is as stated (either vertex order, either side); a focus off the vertex line by more than 1e-9 of its distance from the centre, at or inside a vertex, coincident vertices or a hint parallel to the axis are refused"
+    "from two vertices and a focus: the frame is as stated (either vertex order, either side); a focus off the vertex line by 0.99e-9 of its distance from the centre is accepted and by 1.01e-9 refused; c = 1.0004 a is accepted, and c = a, c = 0.9996 a and inside a vertex are refused; coincident vertices or a hint parallel to the axis are refused"
    ],
    [
     "c3",
@@ -135,7 +135,7 @@
   "rest": "the interactive input of the command (picking, previews), further input forms, a curve over the whole infinite extent or trimmed to a view, other conic types, and equality of the control net with the reference application's curve",
   "split_id": "D8-RHINO-SPLITB-6505",
   "test": "extra::FamRhinogeomCurve0060",
-  "corpus": "44 table cases generated in pure Python by tools/xo/family_harness/gen_rhinogeom.py (hyperbola); groups: c1 from two foci and a point: centre, axes, a and b are as stated for the table cases; coincident foci, equal distances, a point on the focal axis are refused; c2 from two vertices and a focus: the frame is as stated (either vertex order, either side); a focus off the vertex line by more than 1e-9 of its distance from the centre, at or inside a vertex, coincident vertices or a hint parallel to the axis are refused; c3 from the coefficients: a = sqrt(A), b = sqrt(B) and the frame as stated; non-positive coefficients, a zero direction or a parallel hint are refused; c4 the arc of branch +1 or -1 has degree 2, dimension 3, domain [0, 1], the stated control points and weights, and points equal to the Bernstein evaluation; a branch other than +1 or -1, r <= 0 or r > 50 are refused; c5 every sampled point of every arc has the difference 2a of the distances to the two foci",
+  "corpus": "49 table cases generated in pure Python by tools/xo/family_harness/gen_rhinogeom.py (hyperbola); groups: c1 from two foci and a point: centre, axes, a and b are as stated for the table cases; coincident foci, equal distances, a point on the focal axis are refused; a = 0.9996 c is accepted; c2 from two vertices and a focus: the frame is as stated (either vertex order, either side); a focus off the vertex line by 0.99e-9 of its distance from the centre is accepted and by 1.01e-9 refused; c = 1.0004 a is accepted, and c = a, c = 0.9996 a and inside a vertex are refused; coincident vertices or a hint parallel to the axis are refused; c3 from the coefficients: a = sqrt(A), b = sqrt(B) and the frame as stated; non-positive coefficients, a zero direction or a parallel hint are refused; c4 the arc of branch +1 or -1 has degree 2, dimension 3, domain [0, 1], the stated control points and weights, and points equal to the Bernstein evaluation; a branch other than +1 or -1, r <= 0 or r > 50 are refused; c5 every sampled point of every arc has the difference 2a of the distances to the two foci",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "relative 1e-12 (scaled by max(1, |value|)) on every compared number; counts, indices, flags and chain lists exact"
@@ -212,13 +212,13 @@
    ],
    [
     "c3",
-    "a curve clamped at the start only, one with uniform knots, and an empty curve give no edit points and leave the list empty"
+    "a curve clamped at the start only, one with uniform knots, one whose first or last Greville abscissa is 2e-12 outside the domain, and an empty curve give no edit points and leave the list empty"
    ]
   ],
   "rest": "surface control points and mesh vertices as points, periodic curves, the object attributes of the created points (layer, colour), and equality with the reference application's edit points for curves with other parameterizations",
   "split_id": "D8-RHINO-SPLITB-6508",
   "test": "extra::FamRhinogeomCurve0133",
-  "corpus": "9 table cases generated in pure Python by tools/xo/family_harness/gen_rhinogeom.py (greville); groups: c1 the control points as points of the table's curves (degrees 1 to 3, rational, with interior knots) are the stated points in order; c2 the edit points of the clamped curves are the stated points at the stated Greville abscissae; c3 a curve clamped at the start only, one with uniform knots, and an empty curve give no edit points and leave the list empty",
+  "corpus": "11 table cases generated in pure Python by tools/xo/family_harness/gen_rhinogeom.py (greville); groups: c1 the control points as points of the table's curves (degrees 1 to 3, rational, with interior knots) are the stated points in order; c2 the edit points of the clamped curves are the stated points at the stated Greville abscissae; c3 a curve clamped at the start only, one with uniform knots, one whose first or last Greville abscissa is 2e-12 outside the domain, and an empty curve give no edit points and leave the list empty",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "relative 1e-12 (scaled by max(1, |value|)) on every compared number; counts, indices, flags and chain lists exact"
