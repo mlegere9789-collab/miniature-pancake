@@ -135,9 +135,11 @@ inline void RunOffset(const char* row, const char* clause, const std::vector<Cas
     const int m = static_cast<int>(c.in[1 + 2 * n]);
     std::vector<double> dist;
     for (int i = 0; i < m; ++i) dist.push_back(c.in[2 + 2 * n + i]);
-    std::vector<b4::P2> out;
+    std::vector<b4::P2> out = {{123.0, 456.0}};  // stale content a refusal must clear
     std::vector<double> got;
-    if (b4::OffsetPolygonInward(poly, dist, out))
+    const bool accepted = b4::OffsetPolygonInward(poly, dist, out);
+    d8test::Check(accepted == !c.want.empty(), famh::Where(row, c.label, Key(clause, "returns true exactly when accepted").c_str()).c_str());
+    if (accepted)
       for (const b4::P2& p : out) {
         got.push_back(p.x);
         got.push_back(p.y);
@@ -153,7 +155,7 @@ inline void RunRegain(const char* row, const char* clause, const std::vector<Cas
     namespace b4 = dino8::kernel::bim4;
     const double v2 = b4::StaticRegainDownstreamVelocity(c.in[0], c.in[1], c.in[2], c.in[3]);
     std::vector<double> got;
-    if (v2 < 0) got = {-1.0};
+    if (v2 < 0) got = {v2};
     else got = {v2, b4::StaticRegain(c.in[0], v2, c.in[1], c.in[2]), dino8::kernel::bim3::DiameterForVelocity(c.in[4], v2)};
     Compare(row, clause, c, got);
   }
@@ -183,7 +185,9 @@ inline void RunInterpolation(const char* row, const char* clause, const std::vec
     k::NurbsCurve curve;
     k::CurveInterpolationReport rep;
     std::vector<double> got;
-    if (k::InterpolateCurve(pts, opt, curve, &rep) == k::Result::Ok) {
+    const k::Result res = k::InterpolateCurve(pts, opt, curve, &rep);
+    d8test::Check(res == (c.want.empty() ? k::Result::Failed : k::Result::Ok), famh::Where(row, c.label, Key(clause, "reports Failed exactly when refused").c_str()).c_str());
+    if (res == k::Result::Ok) {
       got = rep.parameters;
       for (int i = 0; i < curve.KnotCount(); ++i) got.push_back(curve.KnotAt(i));
       for (int i = 0; i < curve.ControlPointCount(); ++i) {
@@ -221,7 +225,9 @@ inline void RunBlend(const char* row, const char* clause, const std::vector<Case
     k::NurbsCurve out;
     std::vector<double> got;
     try {
-      if (k::NurbsCurve::BlendCurves(a, t0, c.in[1] != 0.0, b, t1, c.in[2] != 0.0, static_cast<int>(c.in[0]), out) == k::Result::Ok)
+      const k::Result res = k::NurbsCurve::BlendCurves(a, t0, c.in[1] != 0.0, b, t1, c.in[2] != 0.0, static_cast<int>(c.in[0]), out);
+      d8test::Check(res == (c.want.empty() ? k::Result::Failed : k::Result::Ok), famh::Where(row, c.label, Key(clause, "reports Failed exactly when it fails").c_str()).c_str());
+      if (res == k::Result::Ok)
         for (int i = 0; i < out.ControlPointCount(); ++i) {
           const k::Point3d p = out.ControlPointAt(i);
           got.push_back(p.x);

@@ -105,8 +105,8 @@
     "text": "refusals: two vertices, a distance list shorter or longer than the vertex list, an edge of length 5e-13 (and 5e-12 accepted), neighbouring edges parallel (collinear vertex, a bend of 5e-13 refused and 2e-12 accepted)"
    }
   ],
-  "cases": 27,
-  "corpus": "tables of 27 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 4 clauses",
+  "cases": 29,
+  "corpus": "tables of 29 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 4 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-8 on coordinates and knots (1e-9 on closed forms, 1e-11 on the near-degenerate offsets); counts, flags and refusals exact"
@@ -134,8 +134,8 @@
     "text": "regain factor and density limits: R = 0, 1.0000001 and -0.5 and a density of 0 and -1 give no velocity; R = 1 and R = 1e-6 are accepted"
    }
   ],
-  "cases": 21,
-  "corpus": "tables of 21 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 3 clauses",
+  "cases": 23,
+  "corpus": "tables of 23 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 3 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-8 on coordinates and knots (1e-9 on closed forms, 1e-11 on the near-degenerate offsets); counts, flags and refusals exact"
@@ -176,11 +176,15 @@
    },
    {
     "id": "c7",
+    "text": "longer data sets (24 and 30 points) so every band of the collocation system is exercised: degrees 2 to 6, three styles, with end derivatives and end directions"
+   },
+   {
+    "id": "c8",
     "text": "refusals: one point, degree 0, degree above the point count minus 1 (and degree 6 accepted when both tangents add two), tangents with degree 1, zero direction at either end, coincident neighbours under chord and centripetal, explicit parameters equal or decreasing"
    }
   ],
-  "cases": 59,
-  "corpus": "tables of 59 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 7 clauses",
+  "cases": 69,
+  "corpus": "tables of 69 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 8 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-8 on coordinates and knots (1e-9 on closed forms, 1e-11 on the near-degenerate offsets); counts, flags and refusals exact"
@@ -220,8 +224,8 @@
     "text": "refusals: coincident end points fail without throwing (any continuity, a coincidence of 1e-10 on points of scale 10); continuity 0 and 5 throw; a parameter outside [0, 1] on either host throws"
    }
   ],
-  "cases": 51,
-  "corpus": "tables of 51 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 6 clauses",
+  "cases": 59,
+  "corpus": "tables of 59 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 6 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-8 on coordinates and knots (1e-9 on closed forms, 1e-11 on the near-degenerate offsets); counts, flags and refusals exact"

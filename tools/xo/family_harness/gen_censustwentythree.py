@@ -250,15 +250,15 @@ def bezier_deriv(cps, k, s):
     for coord in range(3):
         tot = Fraction(0)
         for i, c in enumerate(cps):
-            tot += Fraction(c[coord]).limit_denominator(10 ** 6) * poly_eval(poly_deriv(bern_poly(g, i), k), s)
+            tot += Fraction(c[coord]) * poly_eval(poly_deriv(bern_poly(g, i), k), s)
         out.append(tot)
     return out
 
 
 def o_blend(cont, rev0, rev1, h0, s0, h1, s1):
-    c0 = [tuple(Fraction(x).limit_denominator(10 ** 6) for x in p) for p in h0]
-    c1 = [tuple(Fraction(x).limit_denominator(10 ** 6) for x in p) for p in h1]
-    s0, s1 = Fraction(s0).limit_denominator(10 ** 6), Fraction(s1).limit_denominator(10 ** 6)
+    c0 = [tuple(Fraction(x) for x in p) for p in h0]
+    c1 = [tuple(Fraction(x) for x in p) for p in h1]
+    s0, s1 = Fraction(s0), Fraction(s1)
     P0 = bezier_deriv(c0, 0, s0)
     P1 = bezier_deriv(c1, 0, s1)
     if math.dist([float(x) for x in P0], [float(x) for x in P1]) <= 1e-9 * max(1.0, math.sqrt(sum(float(x) ** 2 for x in P0))):
@@ -467,6 +467,8 @@ r64.add("refusals: two vertices, a distance list shorter or longer than the vert
                       ("edge 5e-13 long", flat(4, [(0, 0), (5e-13, 0), (5e-13, 1), (0, 1)], 4, [0.0] * 4), [], 0.0),
                       ("collinear vertex on an edge", flat(5, [(0, 0), (2, 0), (4, 0), (4, 3), (0, 3)], 5, [0.1] * 5), [], 0.0),
                       ("bend 5e-13", flat(4, [(0, 0), (1, 0), (2, 5e-13), (0, 3)], 4, [0.0] * 4), [], 0.0),
+                      ocase("edge exactly 1e-12 long, distance 0", [(0, 0), (1e-12, 0), (1e-12, 1), (0, 1)], [0.0] * 4, 1e-11),
+                      ocase("bend exactly 1e-12 (determinant 1e-12) accepted, distance 0", [(0, 0), (1, 0), (2, 1e-12), (0, 3)], [0.0] * 4, 1e-9),
                       ocase("bend 2e-12, distance 0", [(0, 0), (1, 0), (2, 2e-12), (0, 3)], [0.0] * 4, 1e-9)])
 rows.append(r64)
 
@@ -489,7 +491,7 @@ r66.add("losses the regain cannot pay: 50 Pa at R 0.75 (negative velocity square
                       ("44.9 Pa", flat(10, 1.2, 0.75, 44.9, 0.4), o_regain(10, 1.2, 0.75, 44.9, 0.4), 1e-9),
                       ("velocity squared exactly 0 (V 4, rho 2, R 0.5, 8 Pa)", flat(4, 2.0, 0.5, 8.0, 0.4), o_regain(4, 2.0, 0.5, 8.0, 0.4), 1e-9), ("velocity squared exactly 1", flat(4, 2.0, 0.5, 7.5, 0.4), o_regain(4, 2.0, 0.5, 7.5, 0.4), 1e-9), ("100 Pa", flat(10, 1.2, 0.75, 100, 0.4), o_regain(10, 1.2, 0.75, 100, 0.4), 1e-9)])
 r66.add("regain factor and density limits: R = 0, 1.0000001 and -0.5 and a density of 0 and -1 give no velocity; R = 1 and R = 1e-6 are accepted",
-        "RunRegain", [(lab, flat(10, rho, R, 5.0, 0.4), o_regain(10, rho, R, 5.0, 0.4), 1e-9) for lab, rho, R in [("R 0", 1.2, 0.0), ("R 1.0000001", 1.2, 1.0000001), ("R -0.5", 1.2, -0.5), ("density 0", 0.0, 0.75),
+        "RunRegain", [(t[0], flat(10, t[1], t[2], t[3] if len(t) > 3 else 5.0, 0.4), o_regain(10, t[1], t[2], t[3] if len(t) > 3 else 5.0, 0.4), 1e-9) for t in [("R 0", 1.2, 0.0), ("R 1.0000001", 1.2, 1.0000001), ("R -0.5", 1.2, -0.5), ("density 0", 0.0, 0.75), ("density 0 with a negative loss", 0.0, 0.75, -5.0), ("density 1 accepted", 1.0, 0.75),
                                                                                                                   ("density -1", -1.0, 0.75), ("R 1", 1.2, 1.0), ("R 1e-6, 5 Pa", 1.2, 1e-6)]])
 rows.append(r66)
 
@@ -536,6 +538,17 @@ r04.add("end tangents given as directions (mode 1): the vector's length is ignor
         "RunInterpolation", [icase("deg 3 chord, unit", 3, 0, P1, (), 1, (1, 0, 0), (0, 1, 0)), icase("deg 3 chord, length 5", 3, 0, P1, (), 1, (5, 0, 0), (0, 5, 0)), icase("deg 3 chord, length 0.2", 3, 0, P1, (), 1, (0.2, 0, 0), (0, 0.2, 0)),
                              icase("deg 3 centripetal", 3, 1, P5, (), 1, (1, 1, 0), (0, 1, 1)), icase("deg 3 uniform", 3, 2, P1, (), 1, (1, 2, 3), (-1, 0, 2)),
                              icase("deg 3 explicit", 3, 3, P1, [2, 3, 5, 6.5, 10], 1, (1, 1, 0), (0, -1, 1)), icase("deg 2 chord", 2, 0, P2, (), 1, (0, 1, 0), (1, 0, 0)), icase("deg 4 chord", 4, 0, P2, (), 1, (0, 1, 0), (1, 0, 0))])
+def helix(m):
+    return [(0.5 * i + 0.3 * math.sin(0.7 * i), 2.0 * math.sin(0.45 * i) + 0.1 * i, 0.8 * math.cos(0.3 * i) + 0.05 * i * i % 3) for i in range(m)]
+
+
+H24, H30 = helix(24), helix(30)
+BIG = [("deg 3, 24 points chord", 3, 0, H24), ("deg 5, 24 points chord", 5, 0, H24), ("deg 4, 30 points centripetal", 4, 1, H30), ("deg 2, 30 points uniform", 2, 2, H30), ("deg 6, 30 points chord", 6, 0, H30)]
+r04.add("longer data sets (24 and 30 points) so every band of the collocation system is exercised: degrees 2 to 6, three styles, with end derivatives and end directions",
+        "RunInterpolation", [icase(*t) for t in BIG] + [icase("deg 3, 24 points, derivatives", 3, 0, H24, (), 2, (1, 0.5, 0), (1, -0.4, 0.2)), icase("deg 5, 30 points, directions", 5, 0, H30, (), 1, (0, 1, 0), (1, 0, 1)),
+                                                      icase("deg 3, 30 points explicit", 3, 3, H30, [1.5 * i * i / 30 + i for i in range(30)])])
+big4000 = [(0.01 * i, math.sin(0.01 * i), 0.0) for i in range(4000)]
+big4001 = [(0.01 * i, math.sin(0.01 * i), 0.0) for i in range(4001)]
 refused = [
     ("one point", flat(3, 0, 1, [(0, 0, 0)], 0), [], 0.0), ("degree 0", flat(0, 0, 5, P1, 0), [], 0.0), ("degree 5 through 5 points", flat(5, 0, 5, P1, 0), [], 0.0), ("degree 4 through 3 points", flat(4, 0, 3, P3, 0), [], 0.0),
     ("degree 7 with both tangents through 5 points", flat(7, 0, 5, P1, 2, (1, 0, 0), (0, 1, 0)), [], 0.0), ("tangents with degree 1", flat(1, 0, 5, P1, 2, (1, 0, 0), (0, 1, 0)), [], 0.0),
@@ -544,6 +557,8 @@ refused = [
     ("coincident neighbours, centripetal", flat(3, 1, 5, [(0, 0, 0), (1, 1, 0), (1, 1, 0), (3, 1, 1), (4, 4, 0)], 0), [], 0.0),
     ("explicit parameters not increasing", flat(3, 3, 5, P1, [0, 1, 1, 2, 3], 0), [], 0.0), ("explicit parameters decreasing", flat(3, 3, 5, P1, [0, 2, 1, 3, 4], 0), [], 0.0),
     icase("degree 6 with both tangents through 5 points is accepted", 6, 0, P1, (), 2, (1, 0, 0), (0, 1, 0)),
+    ("4001 points", flat(1, 2, 4001, big4001, 0), [], 0.0),
+    ("4000 points, degree 1, uniform", flat(1, 2, 4000, big4000, 0), flat([i / 3999.0 for i in range(4000)], [0.0] + [i / 3999.0 for i in range(1, 3999)] + [1.0], big4000), 1e-9),
 ]
 r04.add("refusals: one point, degree 0, degree above the point count minus 1 (and degree 6 accepted when both tangents add two), tangents with degree 1, zero direction at either end, coincident neighbours under chord and centripetal, explicit parameters equal or decreasing",
         "RunInterpolation", refused)
@@ -595,6 +610,14 @@ r02.add("refusals: coincident end points fail without throwing (any continuity, 
         "RunBlend", [("coincident end points", flat(2, 0, 0, 1, 1.0, [(0, 0, 0), (4, 0, 0)], 1, 0.0, [(4, 0, 0), (8, 3, 1)]), [], 0.0),
                      ("end points 1e-10 apart at scale 10", flat(1, 0, 0, 1, 1.0, [(0, 0, 0), (10, 0, 0)], 1, 0.0, [(10, 1e-10, 0), (14, 3, 1)]), [], 0.0),
                      ("end points 1e-6 apart is accepted", flat(1, 0, 0, 1, 1.0, [(0, 0, 0), (10, 0, 0)], 1, 0.0, [(10, 1e-6, 0), (14, 3, 1)]), o_blend(1, 0, 0, [(0, 0, 0), (10, 0, 0)], 1.0, [(10, 1e-6, 0), (14, 3, 1)], 0.0), 1e-8),
+                     ("scale 100 on x, gap 0.99999e-7 refused", flat(1, 0, 0, 1, 1.0, [(0, 0, 0), (100, 0, 0)], 1, 0.0, [(100, 0.99999e-7, 0), (104, 3, 1)]), [], 0.0),
+                     ("scale 100 on x, gap 1.000025e-7 accepted", flat(1, 0, 0, 1, 1.0, [(0, 0, 0), (100, 0, 0)], 1, 0.0, [(100, 1.000025e-7, 0), (104, 3, 1)]), o_blend(1, 0, 0, [(0, 0, 0), (100, 0, 0)], 1.0, [(100, 1.000025e-7, 0), (104, 3, 1)], 0.0), 1e-8),
+                     ("scale 100 on y, gap 0.99999e-7 refused", flat(1, 0, 0, 1, 1.0, [(0, 0, 0), (0, 100, 0)], 1, 0.0, [(0.99999e-7, 100, 0), (3, 104, 1)]), [], 0.0),
+                     ("scale 100 on y, gap 1.000025e-7 accepted", flat(1, 0, 0, 1, 1.0, [(0, 0, 0), (0, 100, 0)], 1, 0.0, [(1.000025e-7, 100, 0), (3, 104, 1)]), o_blend(1, 0, 0, [(0, 0, 0), (0, 100, 0)], 1.0, [(1.000025e-7, 100, 0), (3, 104, 1)], 0.0), 1e-8),
+                     ("scale 100 on z, gap 0.99999e-7 refused", flat(1, 0, 0, 1, 1.0, [(0, 0, 0), (0, 0, 100)], 1, 0.0, [(0.99999e-7, 0, 100), (3, 1, 104)]), [], 0.0),
+                     ("scale 100 on z, gap 1.000025e-7 accepted", flat(1, 0, 0, 1, 1.0, [(0, 0, 0), (0, 0, 100)], 1, 0.0, [(1.000025e-7, 0, 100), (3, 1, 104)]), o_blend(1, 0, 0, [(0, 0, 0), (0, 0, 100)], 1.0, [(1.000025e-7, 0, 100), (3, 1, 104)], 0.0), 1e-8),
+                     ("scale 0.5, gap 1.5e-9 accepted", flat(1, 0, 0, 1, 1.0, [(0, 0, 0), (0.5, 0, 0)], 1, 0.0, [(0.5, 1.5e-9, 0), (3, 1, 1)]), o_blend(1, 0, 0, [(0, 0, 0), (0.5, 0, 0)], 1.0, [(0.5, 1.5e-9, 0), (3, 1, 1)], 0.0), 1e-8),
+                     ("scale 0.5, gap 0.9e-9 refused", flat(1, 0, 0, 1, 1.0, [(0, 0, 0), (0.5, 0, 0)], 1, 0.0, [(0.5, 0.9e-9, 0), (3, 1, 1)]), [], 0.0),
                      ("continuity 0", flat(0, 0, 0, 1, 1.0, L1, 1, 0.0, L2), [-1.0], 0.0), ("continuity 5", flat(5, 0, 0, 1, 1.0, L1, 1, 0.0, L2), [-1.0], 0.0),
                      ("first parameter 1.01", flat(1, 0, 0, 1, 1.01, L1, 1, 0.0, L2), [-1.0], 0.0), ("first parameter -0.01", flat(1, 0, 0, 1, -0.01, L1, 1, 0.0, L2), [-1.0], 0.0),
                      ("second parameter 1.01", flat(1, 0, 0, 1, 1.0, L1, 1, 1.01, L2), [-1.0], 0.0), ("second parameter -0.01", flat(1, 0, 0, 1, 1.0, L1, 1, -0.01, L2), [-1.0], 0.0)])

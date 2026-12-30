@@ -69,6 +69,8 @@ D8_EXTRA_TEST(FamCensusTwentyThreeCurveInterpolation) {
   fam_censustwentythree::RunInterpolation("D8-RHINO-SPLIT-0004", "c6", fam_censustwentythree::k_rhino_split_0004_c6);
   // clause: D8-RHINO-SPLIT-0004 c7
   fam_censustwentythree::RunInterpolation("D8-RHINO-SPLIT-0004", "c7", fam_censustwentythree::k_rhino_split_0004_c7);
+  // clause: D8-RHINO-SPLIT-0004 c8
+  fam_censustwentythree::RunInterpolation("D8-RHINO-SPLIT-0004", "c8", fam_censustwentythree::k_rhino_split_0004_c8);
 }
 
 D8_EXTRA_TEST(FamCensusTwentyThreeBlendCurves) {
