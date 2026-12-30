@@ -273,6 +273,7 @@ inline void CheckVarDrawingText(const char* row, const std::vector<VarCase>& all
     const std::string bare = prefix.substr(0, prefix.size() - 1);
     Ck(s.LoadDrawing(bare + "@2=" + value + "\n" + bare + "#1=" + value + "\n") == 0, row, c.name, "a viewport or space key is not applied to a plain variable");
     Ck(Reads(s, c, c.def_number, c.def_text), row, c.name, "such keys leave the plain value at its default");
+    Ck(s.LoadDrawing(bare + "@2=" + value + "\n" + bare + "#1=" + value + "\n" + probe + "\n") == want_applied, row, c.name, "such keys do not stop the reading of the lines after them");
   }
   if (c.saved && c.alt >= 0 && !c.reject.empty()) {
     sv::Store s(false);
