@@ -1,0 +1,540 @@
+[
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the grown selection equals the independently computed vertex list for every case of the table, in both stepping modes"
+   },
+   {
+    "id": "c3",
+    "text": "a vertex id that is negative or not in the mesh is refused with an invalid-argument error"
+   }
+  ],
+  "code": "BLENDER",
+  "corpus": "40 table cases on a 3x3 quad grid, a 2x2 triangle grid with diagonals, two quads that meet at one vertex and a mesh of separate islands with a loose vertex, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "id": "D8-BLENDER-UV-0041",
+  "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function GrowVertexSelection (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-5801; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
+  "op": "GrowVertexSelection",
+  "rest": "the reference application's own definition of the operator on UV islands (seams, pinned and hidden UVs, sync selection), its element-mode handling and equality with its output",
+  "source": "mesh_edit.cpp",
+  "split_id": "D8-BLENDER-SPLITB-5801",
+  "statement": "Select More on a vertex selection of a UV layout held as a mesh (kernel GrowVertexSelection): with face stepping every vertex of every face that has a selected vertex becomes selected, without it every vertex joined by an edge to a selected vertex does; selected vertices stay selected, the result is the sorted vertex list, an empty selection stays empty, and a vertex id that is negative or past the end is refused with an invalid-argument error.",
+  "test": "extra::FamMeshSubTwoSelectMoreUv",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists and vertex or face ids compare exactly; corner positions within 1e-9 (a 0.1 percent error in a coordinate is caught)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the shrunk selection equals the independently computed vertex list for every case of the table, in both stepping modes"
+   },
+   {
+    "id": "c3",
+    "text": "a vertex id that is negative or not in the mesh is refused with an invalid-argument error"
+   }
+  ],
+  "code": "BLENDER",
+  "corpus": "40 table cases on a 3x3 quad grid, a 2x2 triangle grid with diagonals, two quads that meet at one vertex and a mesh of separate islands with a loose vertex, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "id": "D8-BLENDER-UV-0036",
+  "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function ShrinkVertexSelection (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-5802; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
+  "op": "ShrinkVertexSelection",
+  "rest": "the reference application's own definition of the operator on UV islands (seams, pinned and hidden UVs, sync selection), its treatment of the island border, and equality with its output",
+  "source": "mesh_edit.cpp",
+  "split_id": "D8-BLENDER-SPLITB-5802",
+  "statement": "Select Less on a vertex selection of a UV layout held as a mesh (kernel ShrinkVertexSelection): with face stepping every selected vertex that shares a face with an unselected vertex is dropped, without it every selected vertex that shares an edge with an unselected vertex is; other vertices stay, the result is the sorted vertex list, and a vertex id that is negative or past the end is refused with an invalid-argument error.",
+  "test": "extra::FamMeshSubTwoSelectLessUv",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists and vertex or face ids compare exactly; corner positions within 1e-9 (a 0.1 percent error in a coordinate is caught)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the linked vertex list equals the independently computed connected components of the seed vertices"
+   },
+   {
+    "id": "c2",
+    "text": "the linked face list equals the faces of the components of the seed faces"
+   },
+   {
+    "id": "c3",
+    "text": "a vertex or face id that is negative or not in the mesh is refused with an invalid-argument error"
+   }
+  ],
+  "code": "BLENDER",
+  "corpus": "18 table cases on a mesh of separate islands with a loose vertex, two quads that meet at one vertex and a 3x3 quad grid, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "id": "D8-BLENDER-UV-0037",
+  "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function LinkedVerticesOf (src/mesh_edit_sq13.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-5803; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
+  "op": "LinkedVerticesOf",
+  "rest": "the reference application's own definition of linked selection on UV islands (seams, stitching, sync selection), its delimit options and equality with its output",
+  "source": "mesh_edit_sq13.cpp",
+  "split_id": "D8-BLENDER-SPLITB-5803",
+  "statement": "Select Linked on a UV layout held as a mesh (kernels LinkedVerticesOf and LinkedFacesOf): from a set of vertices, or of faces, the selection grows to every vertex, or face, that is joined to it through a chain of shared vertices (two faces that meet at one corner are joined, a vertex that no face uses is joined to nothing); an empty seed gives an empty result, results are sorted, and an id that is negative or not in the mesh is refused with an invalid-argument error.",
+  "test": "extra::FamMeshSubTwoSelectLinkedUv",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists and vertex or face ids compare exactly; corner positions within 1e-9 (a 0.1 percent error in a coordinate is caught)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the reached face list equals the independently computed edge-connected component of the picked face"
+   },
+   {
+    "id": "c2",
+    "text": "a face id that is negative or past the end is refused with an invalid-argument error"
+   }
+  ],
+  "code": "BLENDER",
+  "corpus": "10 table cases on separate islands, a bowtie, a 3x3 grid, three triangles on one edge and a cube, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "id": "D8-BLENDER-UV-0038",
+  "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function LinkedFaces (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-5804; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
+  "op": "LinkedFaces",
+  "rest": "the reference application's own definition of the pick (nearest UV element, sync selection, seams and delimit options) and equality with its output",
+  "source": "mesh_edit.cpp",
+  "split_id": "D8-BLENDER-SPLITB-5804",
+  "statement": "Select Linked Pick on a UV layout held as a mesh (kernel LinkedFaces): the face under the pick grows to every face that can be reached from it across shared edges (faces that meet only at a corner are not reached, an edge used by three faces joins all three), returned sorted; a face id that is negative or past the end is refused with an invalid-argument error.",
+  "test": "extra::FamMeshSubTwoSelectLinkedPickUv",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists and vertex or face ids compare exactly; corner positions within 1e-9 (a 0.1 percent error in a coordinate is caught)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the face list equals the independently computed edge-connected component of the picked face"
+   },
+   {
+    "id": "c2",
+    "text": "a face id that is negative or past the end is refused with an invalid-argument error"
+   }
+  ],
+  "code": "RHINO",
+  "corpus": "8 table cases on a triangle strip with a separate quad, a hexagon fan with a separate triangle, three triangles on one edge and two quads that meet at a corner, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "id": "D8-RHINO-MESH-0017",
+  "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function LinkedFaces (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-RHINO-SPLITB-5805; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
+  "op": "LinkedFaces",
+  "rest": "building the new mesh object from the picked faces, removing them from the source, the welded or unwelded edge rule of the command and equality with the reference application's result",
+  "source": "mesh_edit.cpp",
+  "split_id": "D8-RHINO-SPLITB-5805",
+  "statement": "The set of faces that Separate Connected Faces would take with a picked face (kernel LinkedFaces): every face reachable from the picked face across shared edges, as a sorted face list (faces that touch only at a corner are not in it, an edge used by three faces joins all three); a face id that is negative or past the end is refused with an invalid-argument error.",
+  "test": "extra::FamMeshSubTwoSeparateConnectedFaces",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists and vertex or face ids compare exactly; corner positions within 1e-9 (a 0.1 percent error in a coordinate is caught)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the face list equals the independently computed comparison for each type, comparison and threshold of the table, including a difference exactly at the threshold and just beyond it"
+   },
+   {
+    "id": "c2",
+    "text": "a seed id out of range, a negative threshold or a threshold that is not a number is refused with an invalid-argument error"
+   }
+  ],
+  "code": "BLENDER",
+  "corpus": "78 table cases on seven faces: two squares, a rectangle, two triangles, a parallelogram, a tilted square and a square one unit up, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "id": "D8-BLENDER-UV-0044",
+  "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function SimilarFaces (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-5806; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
+  "op": "SimilarFaces",
+  "rest": "the reference application's own list of similarity types, its UV-specific measures (UV area, UV edge length, island), its threshold semantics and equality with its output",
+  "source": "mesh_edit.cpp",
+  "split_id": "D8-BLENDER-SPLITB-5806",
+  "statement": "Select Similar on the faces of a UV layout held as a mesh (kernel SimilarFaces): the faces whose area, perimeter, corner count, normal direction or plane compare with that of any seed face; area and perimeter take a numeric slack (equal within it, greater or less with it), the corner count is compared exactly whatever the threshold, a normal compares by the angle in degrees, and coplanar needs both the angle and the plane distance within the threshold; the result is a sorted face list, and a seed id out of range, a negative threshold or a threshold that is not a number is refused with an invalid-argument error.",
+  "test": "extra::FamMeshSubTwoSelectSimilarUv",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists and vertex or face ids compare exactly; corner positions within 1e-9 (a 0.1 percent error in a coordinate is caught)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the path equals the independently found best path over all simple paths for the length metric and the edge-count metric"
+   },
+   {
+    "id": "c2",
+    "text": "a vertex id that is negative or past the end is refused with an invalid-argument error"
+   }
+  ],
+  "code": "BLENDER",
+  "corpus": "15 table cases on a fan of triangles whose length-shortest and edge-shortest paths differ, a two-quad ladder with unequal spacing and a mesh of islands, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "id": "D8-BLENDER-UV-0047",
+  "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function ShortestEdgePath (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-5807; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
+  "op": "ShortestEdgePath",
+  "rest": "which of several equally short paths the reference application picks, its UV-space weighting, seams, island and sync options, and equality with its output",
+  "source": "mesh_edit.cpp",
+  "split_id": "D8-BLENDER-SPLITB-5807",
+  "statement": "Pick Shortest Path on a UV layout held as a mesh (kernel ShortestEdgePath): the vertex path from one vertex to another along mesh edges with the smallest total edge length, or with the fewest edges when topology distance is asked for; a vertex to itself gives the one-vertex path, vertices in different pieces give an empty path, and a vertex id that is negative or past the end is refused with an invalid-argument error. Only cases whose best path is unique are pinned.",
+  "test": "extra::FamMeshSubTwoPickShortestPathUv",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists and vertex or face ids compare exactly; corner positions within 1e-9 (a 0.1 percent error in a coordinate is caught)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the path equals the independently found best path over all simple paths when a step may cross a face"
+   },
+   {
+    "id": "c2",
+    "text": "a vertex id that is negative or past the end is refused with an invalid-argument error"
+   }
+  ],
+  "code": "BLENDER",
+  "corpus": "21 table cases on a two-quad ladder, a fan of triangles and a second two-quad strip, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "id": "D8-BLENDER-UV-0048",
+  "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function ShortestVertexPathAcrossFaces (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-5808; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
+  "op": "ShortestVertexPathAcrossFaces",
+  "rest": "which of several equally short paths the reference application picks, its UV-space weighting and options, the selection it leaves behind and equality with its output",
+  "source": "mesh_edit.cpp",
+  "split_id": "D8-BLENDER-SPLITB-5808",
+  "statement": "Select Shortest Path with face stepping on a UV layout held as a mesh (kernel ShortestVertexPathAcrossFaces): a step may go from a vertex to any other vertex of a face it belongs to, costing their distance (or 1 with topology distance); the best path is returned from the first vertex to the last, a vertex to itself gives the one-vertex path, and a vertex id that is negative or past the end is refused with an invalid-argument error. Only cases whose best path is unique are pinned.",
+  "test": "extra::FamMeshSubTwoSelectShortestPathUv",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists and vertex or face ids compare exactly; corner positions within 1e-9 (a 0.1 percent error in a coordinate is caught)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the ring edge list and the closed flag equal the independently computed ring for every case of the table"
+   },
+   {
+    "id": "c2",
+    "text": "an edge that is not in the mesh is refused with an invalid-argument error"
+   }
+  ],
+  "code": "BLENDER",
+  "corpus": "33 table cases on a quad grid, a square tube, a wrapped torus, a cube, a triangle grid, a mix of quads and triangles, three triangles on one edge, three quads on one edge (the ring stops at that edge with it included) and two quads at a corner, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "id": "D8-BLENDER-UV-0034",
+  "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function EdgeRingThrough (src/mesh_edit_sq13b.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-5809; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
+  "op": "EdgeRingThrough",
+  "rest": "the reference application's own definition of ring selection (pole and non-quad handling, multiple selected edges, hidden elements, selection mode) and equality with its output",
+  "source": "mesh_edit_sq13b.cpp",
+  "split_id": "D8-BLENDER-SPLITB-5809",
+  "statement": "Edge Ring Select on a UV layout held as a mesh (kernel EdgeRingThrough): from an edge the selection steps across each quad that uses it to the opposite edge, in both directions, until it reaches a boundary edge, an edge of other than two faces, a triangle, or the start edge again; the result is the sorted list of edges (start edge included) with a flag that is true when the walk closed on the start edge, and an edge that is not in the mesh is refused with an invalid-argument error.",
+  "test": "extra::FamMeshSubTwoEdgeRingSelectUv",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists and vertex or face ids compare exactly; corner positions within 1e-9 (a 0.1 percent error in a coordinate is caught)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the ring edge list and the closed flag equal the independently computed ring for every case of the table"
+   },
+   {
+    "id": "c2",
+    "text": "an edge that is not in the mesh is refused with an invalid-argument error"
+   }
+  ],
+  "code": "BLENDER",
+  "corpus": "33 table cases on a quad grid, a square tube, a wrapped torus, a cube, a triangle grid, a mix of quads and triangles, three triangles on one edge, three quads on one edge (the ring stops at that edge with it included) and two quads at a corner, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "id": "D8-BLENDER-MESH-0124",
+  "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function EdgeRingThrough (src/mesh_edit_sq13b.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-5810; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
+  "op": "EdgeRingThrough",
+  "rest": "the reference application's own definition of ring selection (pole and non-quad handling, multiple selected edges, hidden elements, selection mode) and equality with its output",
+  "source": "mesh_edit_sq13b.cpp",
+  "split_id": "D8-BLENDER-SPLITB-5810",
+  "statement": "Multi Select Edge Rings on a mesh (kernel EdgeRingThrough): from an edge the selection steps across each quad that uses it to the opposite edge, in both directions, until it reaches a boundary edge, an edge of other than two faces, a triangle, or the start edge again; the result is the sorted list of edges (start edge included) with a flag that is true when the walk closed on the start edge, and an edge that is not in the mesh is refused with an invalid-argument error.",
+  "test": "extra::FamMeshSubTwoMultiSelectEdgeRings",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists and vertex or face ids compare exactly; corner positions within 1e-9 (a 0.1 percent error in a coordinate is caught)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the vertex sequence and the closed flag equal the independently computed loop for every case of the table"
+   },
+   {
+    "id": "c2",
+    "text": "an edge that is not in the mesh is refused with an invalid-argument error"
+   }
+  ],
+  "code": "BLENDER",
+  "corpus": "38 table cases on a quad grid, a square tube, a torus, a cube, a triangle grid, three triangles on one edge and a 2x1 grid, starting edges in both directions, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "id": "D8-BLENDER-MESH-0123",
+  "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function EdgeLoopThrough (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-5811; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
+  "op": "EdgeLoopThrough",
+  "rest": "the reference application's own definition of loop selection (poles, triangles, several selected edges, selection mode, hidden elements) and equality with its output",
+  "source": "mesh_edit.cpp",
+  "split_id": "D8-BLENDER-SPLITB-5811",
+  "statement": "Multi Select Edge Loops on a mesh (kernel EdgeLoopThrough): from an edge the loop is walked both ways as a vertex sequence listed so that the start edge appears in its given direction; at a vertex with four edges it continues along the edge that shares no face with the edge it came in on, along a boundary it continues along the next boundary edge (a boundary vertex with three edges ends an interior loop), and anywhere else it stops; the closed flag is true when the walk returns to its start; an edge that is not in the mesh is refused with an invalid-argument error.",
+  "test": "extra::FamMeshSubTwoMultiSelectEdgeLoops",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists and vertex or face ids compare exactly; corner positions within 1e-9 (a 0.1 percent error in a coordinate is caught)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the sharp edge list equals the independently computed dihedral test for every case, including angles just under and just over the fold and exactly at it, a limit 2e-8 degrees under a fold (not marked, inside the slack) and 2e-7 and 2e-6 degrees under it (marked), and a three-face edge whose first two faces meet at 90 degrees (never marked)"
+   },
+   {
+    "id": "c2",
+    "text": "the shading form returns the marked edges and the smooth flag, with and without the keep option and with earlier marks, some not in the mesh"
+   },
+   {
+    "id": "c3",
+    "text": "a negative, infinite or non-numeric angle is refused with an invalid-argument error"
+   }
+  ],
+  "code": "BLENDER",
+  "corpus": "45 table cases on a cube, a 45 degree fold, a flat grid, a tetrahedron, three triangles on one edge (also with the first two at 90 degrees), a fold of about 30 degrees with limits at both edges of the slack, and two quads at a corner, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "id": "D8-BLENDER-MESH-0144",
+  "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function SharpMeshEdges (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-5812; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
+  "op": "SharpMeshEdges",
+  "rest": "the reference application's own definition of the operator (selection scope, the extend option, custom normals, face smoothing flags) and equality with its output",
+  "source": "mesh_edit.cpp",
+  "split_id": "D8-BLENDER-SPLITB-5812",
+  "statement": "Set Sharpness by Angle on a mesh (kernels SharpMeshEdges and ShadeSmoothByAngle): an edge used by exactly two faces is marked sharp when the angle between the unit normals of the two faces is more than the given angle in degrees plus a slack of 1e-9 radian (so an edge exactly at the angle, or above it by under about 6e-8 degrees, is not marked), edges on a boundary or used by three faces are never marked, and the marking is returned sorted; the shading form marks the same edges, reports the faces smooth, and with the keep option adds the earlier sharp marks that name an edge of the mesh (in either vertex order) while without it the earlier marks are dropped; a negative or non-finite angle is refused with an invalid-argument error.",
+  "test": "extra::FamMeshSubTwoSetSharpnessByAngle",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists and vertex or face ids compare exactly; corner positions within 1e-9 (a 0.1 percent error in a coordinate is caught)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the non-manifold edge list equals the independently computed list for every combination of the three kinds on every mesh of the table, including an edge of three faces whose first two uses run the same way (listed by the three-or-more kind only, never by the same-direction kind)"
+   },
+   {
+    "id": "c2",
+    "text": "the interior face list equals the faces whose every edge has three or more users"
+   }
+  ],
+  "code": "RHINO",
+  "corpus": "45 table cases on three triangles on one edge, two quads with a shared edge walked the same way, a cube, an open grid, a mix and three stacked triangles, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "id": "D8-RHINO-MESH-0026",
+  "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function NonManifoldMeshEdges (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-RHINO-SPLITB-5813; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
+  "op": "NonManifoldMeshEdges",
+  "rest": "turning those faces into a separate mesh object, the faces next to a non-manifold edge that are not interior, the welding rule of the command and equality with the reference application's result",
+  "source": "mesh_edit.cpp",
+  "split_id": "D8-RHINO-SPLITB-5813",
+  "statement": "The non-manifold part of a mesh that Separate Non-Manifold Faces works from (kernels NonManifoldMeshEdges and InteriorMeshFaces): the edges used by one face (boundary), by three or more faces, and by exactly two faces that walk the edge the same way (an edge of three faces whose first two uses agree is not of that kind), each kind switchable, returned sorted; and the faces all of whose edges are used by three or more faces.",
+  "test": "extra::FamMeshSubTwoNonManifoldFaces",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists and vertex or face ids compare exactly; corner positions within 1e-9 (a 0.1 percent error in a coordinate is caught)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the output triangles and untouched faces equal the independently computed split for every method and minimum option of the table"
+   },
+   {
+    "id": "c2",
+    "text": "the result keeps every vertex in index order"
+   },
+   {
+    "id": "c3",
+    "text": "cached face and vertex normals of the input are not carried over to the result"
+   },
+   {
+    "id": "c4",
+    "text": "a minimum corner count below 3 is refused with an invalid-argument error"
+   }
+  ],
+  "code": "RHINO",
+  "corpus": "16 table cases on seven faces (a skew quad in two labellings, a unit square, a triangle, a kite in two labellings, a non-planar quad), a cube and a set of integer quads chosen so that the beauty rule decides both ways, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "id": "D8-RHINO-MESH-0087",
+  "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function TriangulateFaces (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-RHINO-SPLITB-5814; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
+  "op": "TriangulateFaces",
+  "rest": "the order of the output faces and vertices, render-mesh versus object-mesh handling, n-gons, vertex normals and colours, the reference application's own choice of diagonal and equality with its output",
+  "source": "mesh_edit.cpp",
+  "split_id": "D8-RHINO-SPLITB-5814",
+  "statement": "Split Quads Into Triangles on a mesh (kernel TriangulateFaces): every quad of 4 or more corners (per the minimum-corner option, default 4) becomes two triangles along the diagonal 0-2 (fixed), 1-3 (fixed alternate), the shorter or the longer diagonal (0-2 when equal within 1e-12 of the length), or the one whose triangles have the larger smallest interior angle (beauty, 0-2 when equal); triangles are kept, a minimum above 4 keeps all quads, the corner windings are kept, and a minimum below 3 is refused with an invalid-argument error. The face set is compared up to the order of the output faces.",
+  "test": "extra::FamMeshSubTwoSplitQuadsToTriangles",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists and vertex or face ids compare exactly; corner positions within 1e-9 (a 0.1 percent error in a coordinate is caught)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the output vertices, each with its position and the faces that use it, equal the independently computed groups for every case of the table"
+   },
+   {
+    "id": "c2",
+    "text": "every face keeps its index, its corner order and its corner positions"
+   },
+   {
+    "id": "c3",
+    "text": "the result keeps the used vertices in index order (a vertex no face uses is dropped) and appends one more vertex per further group, in vertex order"
+   }
+  ],
+  "code": "RHINO",
+  "corpus": "18 table cases on a 2x1 and a 2x2 grid, a cube, three triangles on one edge, a triangle grid and two quads at a corner, with cuts that separate, cuts that do not, and listed edges that are absent, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "id": "D8-RHINO-MESH-0090",
+  "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function SplitMeshEdges (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-RHINO-SPLITB-5815; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
+  "op": "SplitMeshEdges",
+  "rest": "the vertex numbering of the result, unwelding per selected face or by draft angle, vertex normals and colours, render versus object mesh, and equality with the reference application's result",
+  "source": "mesh_edit.cpp",
+  "split_id": "D8-RHINO-SPLITB-5815",
+  "statement": "Unweld on a mesh edge list (kernel SplitMeshEdges): at every vertex the faces around it are divided into the groups that stay joined across the unlisted edges at that vertex, and each group gets its own vertex at the same position (an edge listed in either vertex order counts, an edge not in the mesh or on the boundary changes nothing, and one cut edge alone does not separate the faces around an interior vertex); every face keeps its position in the list and its corner positions.",
+  "test": "extra::FamMeshSubTwoUnweldEdges",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists and vertex or face ids compare exactly; corner positions within 1e-9 (a 0.1 percent error in a coordinate is caught)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the output vertex groups equal the independently computed unwelding at the sharp edges for every case"
+   },
+   {
+    "id": "c2",
+    "text": "every face keeps its index, its corner order and its corner positions"
+   },
+   {
+    "id": "c3",
+    "text": "the result keeps the used vertices in index order and appends one more vertex per further group, in vertex order"
+   },
+   {
+    "id": "c4",
+    "text": "a negative or non-numeric angle is refused with an invalid-argument error"
+   }
+  ],
+  "code": "RHINO",
+  "corpus": "12 table cases on a cube, a 45 degree fold, a tetrahedron, a flat grid and three triangles on one edge (also with the first two at 90 degrees), with angles just under, at and just over the fold angle and a fold of about 30 degrees with limits at both edges of the slack, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "id": "D8-RHINO-MESH-0031",
+  "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function EdgeSplitByAngle (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-RHINO-SPLITB-5816; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
+  "op": "EdgeSplitByAngle",
+  "rest": "unwelding a hand-picked edge selection, the vertex numbering, shading and vertex data of the result, and equality with the reference application's result",
+  "source": "mesh_edit.cpp",
+  "split_id": "D8-RHINO-SPLITB-5816",
+  "statement": "Making creases by unwelding the edges whose two faces meet at more than a given angle (kernels EdgeSplitByAngle with SharpMeshEdges and SplitMeshEdges): the edges used by two faces whose normals differ by more than the angle plus a slack of 1e-9 radian (not those exactly at it or above it by under about 6e-8 degrees) are unwelded, an edge of three faces is never unwelded, each vertex group that stays joined across the other edges keeps one vertex, and faces keep their positions; a negative or non-numeric angle is refused with an invalid-argument error.",
+  "test": "extra::FamMeshSubTwoUnweldByAngle",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists and vertex or face ids compare exactly; corner positions within 1e-9 (a 0.1 percent error in a coordinate is caught)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the output faces equal the independently computed outline polygons plus the unchanged faces for every case of the table"
+   },
+   {
+    "id": "c2",
+    "text": "the result keeps the vertices that the faces still use, in index order, and drops the others"
+   },
+   {
+    "id": "c3",
+    "text": "an edge that is not in the mesh, an outline of two loops, an outline that touches itself or no outline at all is refused with an invalid-argument error"
+   }
+  ],
+  "code": "BLENDER",
+  "corpus": "16 table cases on two triangles, a strip of four triangles, a fan of three, a square of four triangles and three triangles on one edge, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "id": "D8-BLENDER-MESH-0024",
+  "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function DissolveEdges (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-5817; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
+  "op": "DissolveEdges",
+  "rest": "outlines of more than four corners (stored as ear-clipped triangles), the order of the output faces, the reference application's options (dissolve vertices, face split, boundary tolerance) and equality with its output",
+  "source": "mesh_edit.cpp",
+  "split_id": "D8-BLENDER-SPLITB-5817",
+  "statement": "Dissolve Edges on a mesh (kernel DissolveEdges): the two faces on each listed edge that has exactly two faces become one polygon, faces joined through several listed edges become one polygon bounded by the outline of the group, edges with one face or with three or more faces are ignored, an edge may be listed in either vertex order or twice, and the other faces are kept; an edge that is not in the mesh, or a group whose outline is not one simple loop (a ring of faces round a hole, a chain that touches itself, a closed surface with no outline), is refused with an invalid-argument error. Compared up to the order of faces and the starting corner, for outlines of three or four corners.",
+  "test": "extra::FamMeshSubTwoDissolveEdgesMesh",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists and vertex or face ids compare exactly; corner positions within 1e-9 (a 0.1 percent error in a coordinate is caught)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the output faces equal the independently computed outline polygons plus the unchanged faces for every case of the table"
+   },
+   {
+    "id": "c2",
+    "text": "the result keeps the vertices that the faces still use, in index order, and drops the others (the dissolved vertices)"
+   },
+   {
+    "id": "c3",
+    "text": "a boundary vertex, a vertex on a non-manifold edge, an unused vertex or an id out of range is refused with an invalid-argument error"
+   }
+  ],
+  "code": "BLENDER",
+  "corpus": "8 table cases on a square of four triangles, three triangles round a point and two such squares side by side, with one, two and repeated vertices, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "id": "D8-BLENDER-MESH-0028",
+  "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function DissolveVertices (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-5818; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
+  "op": "DissolveVertices",
+  "rest": "outlines of more than four corners (stored as ear-clipped triangles), the order of the output faces, the reference application's face-split and tolerance options and equality with its output",
+  "source": "mesh_edit.cpp",
+  "split_id": "D8-BLENDER-SPLITB-5818",
+  "statement": "Dissolve Vertices on a mesh (kernel DissolveVertices): every listed interior vertex (all its edges used by two faces) disappears and the faces around it become one polygon bounded by their outline; faces around several listed vertices that touch become one polygon, an empty list or a repeated vertex changes nothing more, and other faces are kept; a vertex on the boundary or on an edge of three faces, a vertex that no face uses, or a vertex id that is negative or past the end is refused with an invalid-argument error. Compared up to the order of faces and the starting corner, for outlines of three or four corners.",
+  "test": "extra::FamMeshSubTwoDissolveVerticesMesh",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists and vertex or face ids compare exactly; corner positions within 1e-9 (a 0.1 percent error in a coordinate is caught)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result faces, in order, equal the original faces followed by the offset copies in list order, with their corner order"
+   },
+   {
+    "id": "c2",
+    "text": "the vertices of the result, with the faces that use each, show that copies share one vertex per original vertex and that the original vertices keep their original faces"
+   },
+   {
+    "id": "c3",
+    "text": "the result keeps the original vertices in order and appends the copies in order of first use"
+   },
+   {
+    "id": "c4",
+    "text": "a face id that is negative or past the end is refused with an invalid-argument error"
+   }
+  ],
+  "code": "BLENDER",
+  "corpus": "8 table cases on a 2x1 grid, a cube and a triangle grid, with one, several, repeated and no faces and zero and non-zero offsets, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "id": "D8-BLENDER-MESH-0030",
+  "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function DuplicateFaces (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-5819; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
+  "op": "DuplicateFaces",
+  "rest": "the reference application's own definition of duplicate (selection afterwards, interactive translation, linked data, hidden faces) and equality with its output",
+  "source": "mesh_edit.cpp",
+  "split_id": "D8-BLENDER-SPLITB-5819",
+  "statement": "Duplicate (and move) on a mesh face list (kernel DuplicateFaces): every listed face is copied after the existing faces in list order (a face listed twice is copied twice), the copies share one new vertex per original vertex they use, each placed at the original position plus the offset, with the corner order of the original, and the original faces and vertices are unchanged; a face id that is negative or past the end is refused with an invalid-argument error.",
+  "test": "extra::FamMeshSubTwoDuplicateFacesMesh",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists and vertex or face ids compare exactly; corner positions within 1e-9 (a 0.1 percent error in a coordinate is caught)"
+  }
+ }
+]
