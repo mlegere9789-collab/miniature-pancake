@@ -180,10 +180,7 @@ class AttributeStore {
   }
   int FreeIndex() const {
     int i = 1;
-    for (const Attribute& a : attrs_) {
-      if (a.index == i) ++i;
-      else if (a.index > i) break;
-    }
+    while (IndexUsed(i)) ++i;
     return i;
   }
   // The preferred index is kept when it is positive and free, else the lowest free index is taken. 0 for an empty or a used name.
@@ -648,8 +645,8 @@ inline double Perimeter(const std::vector<Pt2>& p) {
   }
   return s;
 }
-// 1 inside, 0 on the boundary (within 1e-9), -1 outside, for a simple polygon.
-inline int PointInPolygon(const std::vector<Pt2>& poly, Pt2 q) {
+// True when the point is inside a simple polygon or within 1e-9 of its boundary.
+inline bool PointInOrOnPolygon(const std::vector<Pt2>& poly, Pt2 q) {
   bool inside = false;
   const std::size_t n = poly.size();
   for (std::size_t i = 0, j = n - 1; i < n; j = i++) {
@@ -660,34 +657,33 @@ inline int PointInPolygon(const std::vector<Pt2>& poly, Pt2 q) {
     if (len > 0.0) {
       const double t = ((q.x - a.x) * abx + (q.y - a.y) * aby) / (len * len);
       const double tc = t < 0.0 ? 0.0 : (t > 1.0 ? 1.0 : t);
-      if (std::hypot(q.x - (a.x + tc * abx), q.y - (a.y + tc * aby)) <= 1e-9) return 0;
+      if (std::hypot(q.x - (a.x + tc * abx), q.y - (a.y + tc * aby)) <= 1e-9) return true;
     }
     if ((a.y > q.y) != (b.y > q.y)) {
       const double xc = a.x + (q.y - a.y) * abx / aby;
       if (q.x < xc) inside = !inside;
     }
   }
-  return inside ? 1 : -1;
+  return inside;
 }
 struct SlabNet {
   bool ok = false;
   double gross_area = 0, holes_area = 0, net_area = 0, net_volume = 0, hole_edge_area = 0;
 };
 // A slab outline with holes: net area = outline area - sum of the hole areas, net volume = net area x thickness, hole edge area = sum of the hole
-// perimeters x thickness. Refused for an outline or hole with fewer than 3 vertices or no area, a hole vertex outside the outline, a thickness that is
+// perimeters x thickness. Refused for an outline or hole without area (which includes fewer than 3 vertices), a hole vertex outside the outline, a thickness that is
 // not positive, or a net area that is not positive. Winding of the polygons does not matter.
 inline SlabNet SlabWithHoles(const std::vector<Pt2>& outline, const std::vector<std::vector<Pt2>>& holes, double thickness) {
   SlabNet r;
-  if (outline.size() < 3 || !(thickness > 0.0)) return r;
+  if (!(thickness > 0.0)) return r;
   r.gross_area = std::fabs(SignedArea2(outline));
   if (!(r.gross_area > 0.0)) return SlabNet();
   double perimeters = 0;
   for (const std::vector<Pt2>& h : holes) {
-    if (h.size() < 3) return SlabNet();
     const double a = std::fabs(SignedArea2(h));
     if (!(a > 0.0)) return SlabNet();
     for (const Pt2& v : h)
-      if (PointInPolygon(outline, v) < 0) return SlabNet();
+      if (!PointInOrOnPolygon(outline, v)) return SlabNet();
     r.holes_area += a;
     perimeters += Perimeter(h);
   }

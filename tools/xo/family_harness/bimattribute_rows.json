@@ -1,0 +1,644 @@
+[
+ {
+  "id": "D8-ARCHICAD-ATTRIB-0001",
+  "test": "extra::BimAttrLayersFallback",
+  "remainder": "D8-ARCHICAD-SPLITB-7201",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a layer is added only under a name that is not empty and not in use, after the fallback layer, in creation order"
+   },
+   {
+    "id": "c2",
+    "text": "an element is on exactly one layer: assigning again moves it, an empty layer name means the fallback layer, an unknown layer or an empty element is refused"
+   },
+   {
+    "id": "c3",
+    "text": "deleting a layer moves its elements to the fallback layer; the fallback layer and unknown layers cannot be deleted"
+   },
+   {
+    "id": "c4",
+    "text": "shown and locked flags are set per layer, start shown and unlocked, and an unknown layer is refused"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-ATTRIB-0002",
+  "test": "extra::BimAttrLayerCombinations",
+  "remainder": "D8-ARCHICAD-SPLITB-7202",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "storing records the shown and locked state of every layer and applying restores them"
+   },
+   {
+    "id": "c2",
+    "text": "layers created after storing keep their state when the combination is applied"
+   },
+   {
+    "id": "c3",
+    "text": "a layer deleted after storing is dropped from the combination"
+   },
+   {
+    "id": "c4",
+    "text": "storing under a used name overwrites, applying an unknown name and storing an empty name are refused"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-ATTRIB-0043",
+  "test": "extra::BimAttrQuickLayerActions",
+  "remainder": "D8-ARCHICAD-SPLITB-7203",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each of the seven actions changes exactly the layers of the selected elements, or all others, or toggles all"
+   },
+   {
+    "id": "c2",
+    "text": "undo and redo restore the statuses and are refused when no step is available"
+   },
+   {
+    "id": "c3",
+    "text": "only the last ten actions can be undone"
+   },
+   {
+    "id": "c4",
+    "text": "a new action clears the redo steps"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-ATTRIB-0026",
+  "test": "extra::BimAttrPurgeUnreferenced",
+  "remainder": "D8-ARCHICAD-SPLITB-7204",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the candidates are the unreferenced attributes of the selection, once each, in index order, unknown names ignored"
+   },
+   {
+    "id": "c2",
+    "text": "unticked candidates stay and the others are removed and returned in index order"
+   },
+   {
+    "id": "c3",
+    "text": "a referenced attribute is never removed and purging creates nothing"
+   },
+   {
+    "id": "c4",
+    "text": "dropping the last reference makes an attribute purgeable and its index free again"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-ATTRIB-0027",
+  "test": "extra::BimAttrDeleteAndReplace",
+  "remainder": "D8-ARCHICAD-SPLITB-7205",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a replacement receives every reference and the number of changed elements is reported"
+   },
+   {
+    "id": "c2",
+    "text": "without a replacement the references are dropped and counted as missing"
+   },
+   {
+    "id": "c3",
+    "text": "an unknown attribute, an unknown replacement or the attribute as its own replacement is refused and nothing changes"
+   },
+   {
+    "id": "c4",
+    "text": "an unused attribute is deleted without changes"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-ATTRIB-0051",
+  "test": "extra::BimAttrMapByName",
+  "remainder": "D8-ARCHICAD-SPLITB-7206",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "an unknown name is added with its incoming index when free, else the lowest free index"
+   },
+   {
+    "id": "c2",
+    "text": "the same name with the same kind and definition is reused"
+   },
+   {
+    "id": "c3",
+    "text": "the same name with another kind or definition becomes name~k with the smallest unused k from 2"
+   },
+   {
+    "id": "c4",
+    "text": "the result lists the local index of every incoming attribute in order, repeated names resolving to the same attribute"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-ATTRIB-0010",
+  "test": "extra::BimAttrFaceSurfaces",
+  "remainder": "D8-ARCHICAD-SPLITB-7207",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a face without override shows the building material surface"
+   },
+   {
+    "id": "c2",
+    "text": "an override applies to its face only; a face out of range or an empty surface is refused"
+   },
+   {
+    "id": "c3",
+    "text": "linking sets every face to one override and a single face can then differ"
+   },
+   {
+    "id": "c4",
+    "text": "removing one override or all restores the material surface, removing a missing one is refused"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-ATTRIB-0046",
+  "test": "extra::BimAttrGeneralSurface",
+  "remainder": "D8-ARCHICAD-SPLITB-7208",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a material without a surface falls back to the general surface"
+   },
+   {
+    "id": "c2",
+    "text": "the general surface shows the pen colour of the element and other surfaces their own colour, unknown surfaces the pen colour"
+   },
+   {
+    "id": "c3",
+    "text": "the shown colour follows the pen of the element"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-ATTRIB-0018",
+  "test": "extra::BimAttrPenSets",
+  "remainder": "D8-ARCHICAD-SPLITB-7209",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the standard set holds pens 1 to 255 and pens outside the range are refused"
+   },
+   {
+    "id": "c2",
+    "text": "every colour component must be 0 to 255 and the weight at least 0; both sides of each limit are tested"
+   },
+   {
+    "id": "c3",
+    "text": "a duplicate is an independent copy under a new non-empty name"
+   },
+   {
+    "id": "c4",
+    "text": "rename keeps assignments and refuses the standard set and used names, delete refuses the standard set and assigned sets"
+   },
+   {
+    "id": "c5",
+    "text": "model, layout and drawing assignments, a drawing defaulting to the model's set"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-ATTRIB-0019",
+  "test": "extra::BimAttrPenWeights",
+  "remainder": "D8-ARCHICAD-SPLITB-7210",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "points to millimetres is the factor 25.4/72"
+   },
+   {
+    "id": "c2",
+    "text": "millimetres to points is the factor 72/25.4"
+   },
+   {
+    "id": "c3",
+    "text": "the displayed weight is the true weight only when the display is on and the weight positive, else a hairline of 0"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-ATTRIB-0047",
+  "test": "extra::BimAttrTextureChannels",
+  "remainder": "D8-ARCHICAD-SPLITB-7211",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the channel comes from the text after the last underscore or hyphen of the stem, without regard to case, by the fixed table; none or unknown gives colour"
+   },
+   {
+    "id": "c2",
+    "text": "the stem has directory (either separator) and the last extension removed"
+   },
+   {
+    "id": "c3",
+    "text": "two names are the same texture when their stems agree without regard to case"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-ATTRIB-0030",
+  "test": "extra::BimAttrDimensionText",
+  "remainder": "D8-ARCHICAD-SPLITB-7212",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the value is converted to the unit and written with the number of decimals and the unit text"
+   },
+   {
+    "id": "c2",
+    "text": "the last digit rounds half away from zero and a zero result carries no sign"
+   },
+   {
+    "id": "c3",
+    "text": "an unknown unit or decimals outside 0 to 6 give an empty text"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-ATTRIB-0013",
+  "test": "extra::BimAttrSkinComponents",
+  "remainder": "D8-ARCHICAD-SPLITB-7213",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "one row per skin in order with material, thickness and gross volume area times thickness"
+   },
+   {
+    "id": "c2",
+    "text": "the net volume uses the gross area minus the opening area"
+   },
+   {
+    "id": "c3",
+    "text": "totals per building material add thickness and volumes, in order of first appearance, and the total thickness is the sum"
+   },
+   {
+    "id": "c4",
+    "text": "no skin, a thickness that is not positive, negative areas and openings larger than the wall give no report"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-ATTRIB-0011",
+  "test": "extra::BimAttrMaterialThermal",
+  "remainder": "D8-ARCHICAD-SPLITB-7214",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the layer resistance is the sum of thickness over conductivity and the surface resistances depend on the flow direction"
+   },
+   {
+    "id": "c2",
+    "text": "the transmittance is the inverse of the total resistance and the headline follows the report choice"
+   },
+   {
+    "id": "c3",
+    "text": "a manual transmittance replaces the total while mass and heat capacity per area stay from the skins"
+   },
+   {
+    "id": "c4",
+    "text": "empty structures without a manual value and non-positive or negative skin data are refused"
+   }
+  ]
+ },
+ {
+  "id": "D8-REVIT-ARCH-0114",
+  "test": "extra::BimAttrFloorStack",
+  "remainder": "D8-REVIT-SPLITB-7201",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the total thickness is the sum of the layer thicknesses"
+   },
+   {
+    "id": "c2",
+    "text": "each layer has upper and lower face elevations running down from the given upper face"
+   },
+   {
+    "id": "c3",
+    "text": "at most one deck layer, its index reported or -1"
+   },
+   {
+    "id": "c4",
+    "text": "empty stacks, non-positive thickness and two deck layers are refused"
+   }
+  ]
+ },
+ {
+  "id": "D8-REVIT-ARCH-0038",
+  "test": "extra::BimAttrCeilingStackAndGrid",
+  "remainder": "D8-REVIT-SPLITB-7202",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "total thickness and the lower and upper face elevation of each layer from the lower face up"
+   },
+   {
+    "id": "c2",
+    "text": "empty stacks, non-positive thickness and two deck layers are refused"
+   },
+   {
+    "id": "c3",
+    "text": "grid lines at origin plus k times spacing up to the extent, a position within 1e-9 beyond the extent counts"
+   },
+   {
+    "id": "c4",
+    "text": "a spacing that is not positive or a negative extent gives no lines"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-TOOLBOX-0001",
+  "test": "extra::BimAttrWallFootprint",
+  "remainder": "D8-ARCHICAD-SPLITB-7215",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the corners for the outside, centre and inside reference line"
+   },
+   {
+    "id": "c2",
+    "text": "length and area of the footprint"
+   },
+   {
+    "id": "c3",
+    "text": "zero length and thickness not positive are refused"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-TOOLBOX-0020",
+  "test": "extra::BimAttrBeamReferenceAxis",
+  "remainder": "D8-ARCHICAD-SPLITB-7216",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the section centre offset and elevations for each of the nine reference points"
+   },
+   {
+    "id": "c2",
+    "text": "the axis elevation is the story elevation plus the vertical offset"
+   },
+   {
+    "id": "c3",
+    "text": "a section that is not positive or a point outside 0 to 8 is refused"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-TOOLBOX-0024",
+  "test": "extra::BimAttrSlabEdgeAngle",
+  "remainder": "D8-ARCHICAD-SPLITB-7217",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the lower edge shifts by thickness times tan of the angle, with the sign of the angle"
+   },
+   {
+    "id": "c2",
+    "text": "the edge face width is thickness over cosine and its area for the edge length"
+   },
+   {
+    "id": "c3",
+    "text": "non-positive thickness, negative length and angles of 90 degrees or more are refused"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-TOOLBOX-0026",
+  "test": "extra::BimAttrSlabHoles",
+  "remainder": "D8-ARCHICAD-SPLITB-7218",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "net area, net volume from the outline and hole areas, either winding"
+   },
+   {
+    "id": "c2",
+    "text": "hole edge area is the hole perimeters times the thickness"
+   },
+   {
+    "id": "c3",
+    "text": "hole vertices on the boundary are accepted and a vertex outside is refused"
+   },
+   {
+    "id": "c4",
+    "text": "polygons without area, fewer than 3 vertices, non-positive thickness and non-positive net area are refused"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-TOOLBOX-0035",
+  "test": "extra::BimAttrStairLimits",
+  "remainder": "D8-ARCHICAD-SPLITB-7219",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the riser limits with the 1e-9 tolerance, both sides"
+   },
+   {
+    "id": "c2",
+    "text": "the minimum tread and minimum run width with the tolerance, both sides"
+   },
+   {
+    "id": "c3",
+    "text": "the comfort sum bounds with the tolerance, both sides, and the violation count"
+   },
+   {
+    "id": "c4",
+    "text": "the proposals: riser counts that fit, centred or preferred tread, dropped when the tread does not fit, refusals"
+   },
+   {
+    "id": "c5",
+    "text": "the ordering of the proposals: fewest risers, or distance from the reference count with ties to the smaller count"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-TOOLBOX-0113",
+  "test": "extra::BimAttrWinderDivision",
+  "remainder": "D8-ARCHICAD-SPLITB-7220",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "equal-angle division: lines turn/n apart and the goings cut from the straight edge"
+   },
+   {
+    "id": "c2",
+    "text": "equal-going division: equal cuts and the angles that give them"
+   },
+   {
+    "id": "c3",
+    "text": "a turn at or beyond 0 and 90 degrees, no steps and a distance that is not positive are refused"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-TOOLBOX-0126",
+  "test": "extra::BimAttrBoxStretchSkew",
+  "remainder": "D8-ARCHICAD-SPLITB-7221",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "stretching a face keeps the opposite face, positive outward"
+   },
+   {
+    "id": "c2",
+    "text": "the centre option and the refusal when the size would not stay positive"
+   },
+   {
+    "id": "c3",
+    "text": "skew of the content in proportion to the distance from the fixed edge"
+   }
+  ]
+ },
+ {
+  "id": "D8-REVIT-ARCH-0010",
+  "test": "extra::BimAttrWallOpeningNet",
+  "remainder": "D8-REVIT-SPLITB-7203",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "gross, opening and net areas of the face"
+   },
+   {
+    "id": "c2",
+    "text": "an opening must lie inside the wall face, touching the edges is fine"
+   },
+   {
+    "id": "c3",
+    "text": "overlapping openings are refused and touching ones are fine; degenerate rectangles and walls are refused"
+   }
+  ]
+ },
+ {
+  "id": "D8-REVIT-ARCH-0059",
+  "test": "extra::BimAttrGridLabels",
+  "remainder": "D8-REVIT-SPLITB-7204",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a trailing number counts up by one keeping its width and prefix"
+   },
+   {
+    "id": "c2",
+    "text": "capital letters count like spreadsheet columns"
+   },
+   {
+    "id": "c3",
+    "text": "lower case letters count likewise in lower case"
+   },
+   {
+    "id": "c4",
+    "text": "an empty label gives 1 and any other label gives none"
+   }
+  ]
+ },
+ {
+  "id": "D8-REVIT-ARCH-0146",
+  "test": "extra::BimAttrHostedWall",
+  "remainder": "D8-REVIT-SPLITB-7205",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "end points from the distances along the host and the offset to its left"
+   },
+   {
+    "id": "c2",
+    "text": "after a rigid move or rotation of the host the hosted wall's end points follow"
+   },
+   {
+    "id": "c3",
+    "text": "zero-length host, distances outside the host or equal, and a negative offset are refused"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-IFC-0012",
+  "test": "extra::BimAttrIfcGlobalIdCodec",
+  "remainder": "D8-ARCHICAD-SPLITB-7222",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the 128 bits become 22 characters, two bits then six bits per character"
+   },
+   {
+    "id": "c2",
+    "text": "a hyphenated 8-4-4-4-12 hexadecimal text of either case parses, anything else is refused"
+   },
+   {
+    "id": "c3",
+    "text": "decoding is the inverse and refuses wrong length, characters outside the alphabet and a first character above 3"
+   },
+   {
+    "id": "c4",
+    "text": "well formed means decodes"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-IFC-0054",
+  "test": "extra::BimAttrIfcSpatialZoneBySchema",
+  "remainder": "D8-ARCHICAD-SPLITB-7223",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "classified zones and morphs become IfcSpatialZone under IFC4 and IFC4x3"
+   },
+   {
+    "id": "c2",
+    "text": "under IFC2x3 and when unclassified a zone stays IfcSpace and a morph IfcBuildingElementProxy"
+   },
+   {
+    "id": "c3",
+    "text": "entity membership of the listed names in the three schemas, other names and other case not in"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-IFC-0045",
+  "test": "extra::BimAttrObjImportUnitsAxes",
+  "remainder": "D8-ARCHICAD-SPLITB-7224",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the unit factor converts the file point to metres"
+   },
+   {
+    "id": "c2",
+    "text": "a y-up file maps (x, y, z) to (x, -z, y), a z-up file keeps its axes"
+   },
+   {
+    "id": "c3",
+    "text": "an unknown or empty unit gives no result"
+   }
+  ]
+ },
+ {
+  "id": "D8-ARCHICAD-IFC-0046",
+  "test": "extra::BimAttrObjExportUnitsAxes",
+  "remainder": "D8-ARCHICAD-SPLITB-7225",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the metres are divided by the unit factor"
+   },
+   {
+    "id": "c2",
+    "text": "a y-up file receives (X, Z, -Y), a z-up file keeps the axes"
+   },
+   {
+    "id": "c3",
+    "text": "an unknown or empty unit gives no result"
+   }
+  ]
+ }
+]

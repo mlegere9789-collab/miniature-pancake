@@ -116,6 +116,9 @@ std::vector<std::string> RunLayers(const std::vector<std::string>& script) {
       out.push_back(Ok(t.SetShown(p[1], p[2] == "1")));
     } else if (op == "lock") {
       out.push_back(Ok(t.SetLocked(p[1], p[2] == "1")));
+    } else if (op == "status") {
+      ba::LayerStatus st;
+      out.push_back(t.StatusOf(p[1], &st) ? std::string(st.shown ? "S" : "H") + (st.locked ? "L" : "U") : "no");
     } else if (op == "store") {
       out.push_back(Ok(t.StoreCombination(p[1] == "-" ? "" : p[1])));
     } else if (op == "apply") {
@@ -199,7 +202,7 @@ std::vector<std::string> RunAttrs(const std::vector<std::string>& script) {
     const std::vector<std::string> p = Split(line, ' ');
     const std::string& op = p[0];
     if (op == "add") {
-      out.push_back(std::to_string(st.Add(p[1], p[2], p[3], p.size() > 4 ? std::atoi(p[4].c_str()) : 0)));
+      out.push_back(std::to_string(st.Add(p[1] == "-" ? "" : p[1], p[2], p[3], p.size() > 4 ? std::atoi(p[4].c_str()) : 0)));
     } else if (op == "use") {
       const bool ok = st.Use(p[1] == "-" ? "" : p[1], p[2]);
       if (ok) elems.insert(p[1]);
@@ -304,10 +307,9 @@ std::vector<std::string> RunFaces(const std::vector<std::string>& script) {
     } else if (op == "pen") {
       pen = static_cast<std::uint32_t>(std::strtoul(p[1].c_str(), nullptr, 16));
     } else if (op == "ov") {
-      out.push_back(Ok(holder[0].Override(std::atoi(p[1].c_str()), p[2])));
+      out.push_back(Ok(holder[0].Override(std::atoi(p[1].c_str()), p[2] == "-" ? "" : p[2])));
     } else if (op == "all") {
-      holder[0].OverrideAll(p[1]);
-      out.push_back("ok");
+      out.push_back(Ok(holder[0].OverrideAll(p[1] == "-" ? "" : p[1])));
     } else if (op == "rm") {
       out.push_back(Ok(holder[0].Remove(std::atoi(p[1].c_str()))));
     } else if (op == "rmall") {
@@ -456,7 +458,9 @@ D8_EXTRA_TEST(BimAttrSkinComponents) {
       for (const ba::SkinRow& x : r.rows) {
         got.push_back(x.gross_volume);
         got.push_back(x.net_volume);
+        mats.push_back(x.material);
       }
+      mats.push_back("/");
       got.push_back(static_cast<double>(r.by_material.size()));
       for (const ba::MaterialTotal& m : r.by_material) {
         got.push_back(m.thickness);
@@ -515,6 +519,12 @@ std::vector<double> StackNums(const ba::StackResult& r) {
   return got;
 }
 
+std::vector<std::string> StackNames(const ba::StackResult& r) {
+  std::vector<std::string> names;
+  for (const ba::StackPlaced& p : r.layers) names.push_back(p.name);
+  return names;
+}
+
 std::vector<ba::StackLayer> StackLayersOf(const Case& c) {
   std::vector<ba::StackLayer> ls;
   for (std::size_t i = 0; i < c.s.size(); ++i) ls.push_back(ba::StackLayer{c.s[i], c.d[1 + 2 * i], c.d[2 + 2 * i] != 0});
@@ -530,6 +540,7 @@ D8_EXTRA_TEST(BimAttrFloorStack) {
     // clause: D8-REVIT-ARCH-0114 c3
     // clause: D8-REVIT-ARCH-0114 c4
     CompareNums(row, c, StackNums(r));
+    CompareLines(row, c, StackNames(r), c.ws);
   }
 }
 
@@ -540,6 +551,7 @@ D8_EXTRA_TEST(BimAttrCeilingStackAndGrid) {
     // clause: D8-REVIT-ARCH-0038 c1
     // clause: D8-REVIT-ARCH-0038 c2
     CompareNums(row, c, StackNums(r));
+    CompareLines(row, c, StackNames(r), c.ws);
   }
   for (const Case& c : Rows_gridlines()) {
     const std::vector<double> pos = ba::GridLinePositions(c.d[0], c.d[1], c.d[2]);

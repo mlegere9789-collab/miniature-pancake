@@ -107,6 +107,11 @@ def layers_run(script):
             else:
                 st[n][0 if op == "show" else 1] = v
                 out.append("ok")
+        elif op == "status":
+            if p[1] not in st:
+                out.append("no")
+            else:
+                out.append(("S" if st[p[1]][0] else "H") + ("L" if st[p[1]][1] else "U"))
         elif op == "store":
             if p[1] == "-":
                 out.append("no")
@@ -176,6 +181,7 @@ def gen_layers():
     layer_case(k, "delete moves elements to the fallback", ["add A", "add B", "assign e1 A", "assign e2 A", "assign e3 B", "del A", "dump", "del A", "del Default", "del Z", "dump"])
     layer_case(k, "flags", ["add A", "show A 0", "lock A 1", "show Z 1", "lock Z 0", "show Default 0", "dump", "show A 1", "lock A 0", "dump"])
     layer_case(k, "delete the last layer after use", ["add A", "assign e A", "del A", "assign e A", "add A", "assign e A", "dump"])
+    layer_case(k, "status of a layer", ["add A", "status A", "show A 0", "lock A 1", "status A", "status Default", "status Z", "lock Default 1", "status Default"])
     layer_case(k, "many layers keep creation order", ["add Z", "add A", "add M", "del A", "add A", "assign x M", "dump"])
     k = "layers_combo"
     layer_case(k, "store and apply", ["add A", "add B", "show A 0", "lock B 1", "store C1", "show A 1", "lock B 0", "dump", "apply C1", "dump"])
@@ -191,6 +197,7 @@ def gen_layers():
         layer_case(k, act, base + pre + ["quick %s e1,e3" % act, "dump"])
     layer_case(k, "selection with an unknown element or none", base + ["quick HideSelected zz", "dump", "quick HideOthers -", "dump", "undo", "undo", "dump"])
     layer_case(k, "undo and redo", base + ["quick HideSelected e1", "quick LockOthers e1", "dump", "undo", "dump", "undo", "dump", "undo", "redo", "dump", "redo", "dump", "redo", "dump"])
+    layer_case(k, "undo after redo goes back again", base + ["quick HideSelected e1", "quick LockOthers e1", "undo", "redo", "dump", "undo", "dump", "undo", "dump", "redo", "redo", "dump"])
     layer_case(k, "a new action clears the redo steps", base + ["quick HideSelected e1", "undo", "quick LockSelected e3", "redo", "dump", "undo", "dump"])
     # ten steps are kept, the eleventh drops the oldest
     twelve = ["quick ToggleAllShown -"] * 11
@@ -240,7 +247,7 @@ def attrs_run(script):
         p = line.split(" ")
         op = p[0]
         if op == "add":
-            out.append(str(add(p[1], p[2], p[3], int(p[4]) if len(p) > 4 else 0)))
+            out.append(str(add("" if p[1] == "-" else p[1], p[2], p[3], int(p[4]) if len(p) > 4 else 0)))
         elif op == "use":
             if p[1] == "-" or not find(p[2]):
                 out.append("no")
@@ -317,10 +324,12 @@ def gen_attrs():
     attr_case(k, "delete without a replacement counts the missing", pre + ["replace Red -", "dump"])
     attr_case(k, "an unused attribute is deleted without effect", pre + ["replace Blue -", "dump", "replace Green Red", "dump"])
     attr_case(k, "refusals leave everything unchanged", pre + ["replace Zed Red", "replace Red Red", "replace Red Zed", "dump"])
+    attr_case(k, "use is refused for an empty element and an unknown attribute", pre + ["use - Red", "use e9 Zed", "use e9 Blue", "refs Blue", "dump"])
     attr_case(k, "replacement may be an attribute of another kind", pre + ["replace Wood Red", "dump"])
     k = "attr_map"
     attr_case(k, "unknown names keep their index when free", ["add A fill x 1", "add B fill y 3", "map C:fill:z:2,D:line:w:5", "dump"])
     attr_case(k, "an index in use gives the lowest free one", ["add A fill x 1", "add B fill y 2", "map C:fill:z:1,D:line:w:2,E:fill:q:0", "dump"])
+    attr_case(k, "add refuses a used name and an empty name, takes a free preferred index", ["add A fill x", "add A fill y", "add - fill z", "add B fill y 1", "add C fill y 7", "add D fill y 7", "add E fill y -4", "dump"])
     attr_case(k, "same name and definition is reused", ["add A fill x 4", "map A:fill:x:9", "dump"])
     attr_case(k, "same name with another definition or kind is renamed", ["add A fill x 1", "map A:fill:y:2,A:line:x:3,A:fill:z:4", "dump"])
     attr_case(k, "renamed name already taken", ["add A fill x 1", "add A~2 fill q 2", "map A:fill:y:2", "dump"])
@@ -360,14 +369,17 @@ def faces_run(script):
             pen = int(p[1], 16)
         elif op == "ov":
             f = int(p[1])
-            ok = 0 <= f < n
+            ok = 0 <= f < n and p[2] != "-"
             if ok:
                 over[f] = p[2]
             out.append("ok" if ok else "no")
         elif op == "all":
-            for f in range(n):
-                over[f] = p[1]
-            out.append("ok")
+            if p[1] == "-":
+                out.append("no")
+            else:
+                for f in range(n):
+                    over[f] = p[1]
+                out.append("ok")
         elif op == "rm":
             f = int(p[1])
             out.append("ok" if over.pop(f, None) is not None else "no")
@@ -397,7 +409,9 @@ def gen_faces():
     face_case(k, "removal restores the material surface", ["init 3 Brick Gen", "ov 0 Glass", "ov 1 Wood", "rm 0", "surf 0", "surf 1", "rm 0", "rm 2", "rmall", "surf 1"])
     face_case(k, "linking all faces to one override", ["init 3 Brick Gen", "all Glass", "surf 0", "surf 2", "ov 1 Wood", "surf 1", "surf 0", "rmall", "surf 2"])
     face_case(k, "a material without a surface falls back to the general surface", ["init 2 - Gen", "surf 0", "ov 1 Glass", "surf 1", "rm 1", "surf 1", "mat Brick", "surf 1", "mat -", "surf 0"])
-    face_case(k, "an empty override name is refused", ["init 2 Brick Gen", "surf 0"])
+    face_case(k, "an empty override name is refused", ["init 2 Brick Gen", "ov 0 -", "surf 0", "all -", "surf 1", "ov 0 Glass", "ov 0 -", "surf 0"])
+    face_case(k, "linking touches faces 0 to n-1 only", ["init 3 Brick Gen", "all Glass", "rm 3", "rm 2", "surf 3", "rm 2", "surf 2"])
+    face_case(k, "a negative face count is no face", ["init -3 Brick Gen", "ov 0 Glass", "surf 0", "all Glass", "surf 0"])
     face_case(k, "zero faces", ["init 0 Brick Gen", "surf 0", "ov 0 Glass", "all Glass", "surf 0"])
     face_case(k, "the general surface shows the pen colour, others their own", ["init 3 Brick Gen", "own Brick=aa0000,Glass=00bb00", "pen 112233", "colour 0", "ov 1 Glass", "colour 1", "ov 2 Gen", "colour 2", "ov 2 Unknown", "colour 2", "mat -", "colour 0"])
     face_case(k, "pen colour changes with the element", ["init 1 - Gen", "pen 010203", "colour 0", "pen ffffff", "colour 0", "surf 5", "colour 5"])
@@ -484,11 +498,16 @@ def gen_pens():
     s = ["setpen Standard 1 255 0 0 0.35", "getpen Standard 1", "setpen Standard 255 1 2 3 0", "getpen Standard 255", "setpen Standard 0 1 1 1 1", "setpen Standard 256 1 1 1 1",
          "setpen Standard 5 256 0 0 1", "setpen Standard 5 0 -1 0 1", "setpen Standard 5 0 0 0 -0.1", "setpen Nope 5 0 0 0 1", "getpen Standard 5", "setpen Standard 5 255 255 255 0.0"]
     case(k, "set one pen: colour range, weight, pen range", s=s, ws=pens_run(s))
+    s = ["setpen Standard 7 0 0 0 0", "getpen Standard 7", "setpen Standard 7 255 255 255 0", "getpen Standard 7", "setpen Standard 7 -1 0 0 1", "setpen Standard 7 0 -1 0 1", "setpen Standard 7 0 0 -1 1",
+         "setpen Standard 7 256 0 0 1", "setpen Standard 7 0 256 0 1", "setpen Standard 7 0 0 256 1", "setpen Standard 7 0 255 0 1", "setpen Standard 7 0 0 255 1", "setpen Standard 7 255 0 0 1", "getpen Standard 7"]
+    case(k, "colour components 0 and 255 pass, -1 and 256 fail, one at a time", s=s, ws=pens_run(s))
     s = ["setpen Standard 3 9 9 9 0.5", "dup Standard Mine", "setpen Mine 3 1 1 1 0.7", "getpen Standard 3", "getpen Mine 3", "dup Standard Mine", "dup Nope X", "dup Standard -", "names"]
     case(k, "duplicate a set: a copy, not a link; names unique", s=s, ws=pens_run(s))
+    s = ["dup Standard A", "rename A C", "getpen A 1", "getpen C 1", "dup Standard A", "names", "rename C A", "rename A Standard", "names"]
+    case(k, "rename leaves nothing under the old name", s=s, ws=pens_run(s))
     s = ["dup Standard A", "dup Standard B", "rename A C", "rename Standard D", "rename C B", "rename C -", "rename Z Y", "names", "assigned model", "assign model C", "rename C E", "assigned model", "names"]
     case(k, "rename: the standard set stays, names stay unique, assignments follow", s=s, ws=pens_run(s))
-    s = ["dup Standard A", "dup Standard B", "assign layout B", "del A", "del B", "del Standard", "del Nope", "names", "assign layout Standard", "del B", "names"]
+    s = ["dup Standard A", "dup Standard B", "assign layout B", "del A", "getpen A 1", "del B", "del Standard", "del Nope", "names", "assign layout Standard", "del B", "getpen B 1", "dup Standard B", "names"]
     case(k, "delete: not the standard set, not an assigned set", s=s, ws=pens_run(s))
     s = ["dup Standard A", "assigned model", "assigned layout", "assigned drawing:d1", "assign drawing:d1 A", "assigned drawing:d1", "assigned drawing:d2", "assign model A", "assigned drawing:d2", "assigned view", "assign view A", "assign x Nope", "assign - A", "assigned x"]
     case(k, "a different set for model views, layout and one drawing", s=s, ws=pens_run(s))
@@ -535,10 +554,10 @@ def gen_texture():
     paths = ["brick.jpg", "brick_color.png", "brick_COLOUR.png", "brick_diffuse.tga", "brick-bump.png", "brick_Normal.PNG", "brick_nrm.png", "brick_alpha.png", "brick_opacity.png",
              "brick_spec.jpg", "brick_specular.jpg", "brick_glow.jpg", "brick_emission.jpg", "brick_disp.exr", "brick_displacement.exr", "brick_unknown.png", "brick_col", "a/b/brick_bump.png",
              "C:\\tex\\wall-nrm.png", "wall_diff.v2.png", "x.y_bump", "_bump.png", "-glow.png", "plain_name_with_parts.jpg", "tile_dif.JPG", "tile_diffusion", "tile_dis.png", ".hidden_bump",
-             "dir.d/brick_alpha", "brick_alpha.", "brick_COL.PNG"]
+             "dir.d/brick_alpha", "brick_alpha.", "brick_COL.PNG", "brick_ALPHA.png", "brick_Alpha.png", "brick_ZSPEC.png", "tile_DISP.png", "tile_Z", "tile_A"]
     for p in paths:
         case(k, p, s=[p], ws=[channel_of(p), stem_of(p)])
-    for a, b in [("Brick.png", "brick.JPG"), ("a/brick.png", "brick.png"), ("brick_bump.png", "brick.png"), ("brick", "brick.tga"), ("brick.png", "bricks.png"), ("", ""), ("a.b.png", "a.b.jpg")]:
+    for a, b in [("Brick.png", "brick.JPG"), ("a/brick.png", "brick.png"), ("brick_bump.png", "brick.png"), ("brick", "brick.tga"), ("brick.png", "bricks.png"), ("", ""), ("a.b.png", "a.b.jpg"), ("Zed.png", "zed.PNG"), ("A.png", "a.png"), ("AZaz", "azAZ"), ("B", "b"), ("Y.x", "y.z"), ("@", "`"), ("[", "{")]:
         case("texture_same", "%s ~ %s" % (a, b), s=[a, b], ws=["1" if stem_of(a).lower() == stem_of(b).lower() else "0"])
 
 
@@ -602,7 +621,7 @@ def gen_skins():
                 w += [sum(ts), gross * sum(ts), net * sum(ts)]
         else:
             mats = []
-        case(k, label, d=[gross, opening] + [t for _, t in skins], s=[m for m, _ in skins], w=w, ws=[m for m in (mats if ok else [])])
+        case(k, label, d=[gross, opening] + [t for _, t in skins], s=[m for m, _ in skins], w=w, ws=([m for m, _ in skins] + ["/"] + mats) if ok else [])
 
 
 def gen_thermal():
@@ -679,6 +698,7 @@ def gen_stacks():
                 kk += 1
         case("gridlines", "origin %g spacing %g extent %g" % (origin, spacing, extent), d=[origin, spacing, extent], w=[float(len(pos))] + pos)
     # extent 1e-10 beyond the last grid position still counts, 1e-8 beyond does not add one; and 1e-8 short of the next
+    case("gridlines", "an offset of exactly the slack still counts", d=[0.0, 1e-9, 0.0], w=[2.0, 0.0, 1e-9])
     case("gridlines", "just short of the next position", d=[0.0, 1.0, 1.99999999], w=[2.0, 0.0, 1.0])
     case("gridlines", "just past the end within the slack", d=[0.0, 1.0, 1.9999999995], w=[3.0, 0.0, 1.0, 2.0])
 
@@ -701,7 +721,7 @@ def stack_case(key, label, ref, ls, lower):
     d = [ref]
     for _, t, dk in ls:
         d += [t, float(dk)]
-    case(key, label, d=d, s=[n for n, _, _ in ls], w=w)
+    case(key, label, d=d, s=[n for n, _, _ in ls], w=w, ws=[n for n, _, _ in ls] if ok else [])
 
 
 # ------------------------------------------------------------------------------------------------------------------ geometry rows
@@ -774,17 +794,32 @@ def per(p):
     return sum(math.hypot(p[(i + 1) % len(p)][0] - p[i][0], p[(i + 1) % len(p)][1] - p[i][1]) for i in range(len(p)))
 
 
+def seg_dist2(a, b, q):
+    """exact squared distance from the point q to the segment a-b"""
+    ax, ay, bx, by, qx, qy = [Fraction(v) for v in (a[0], a[1], b[0], b[1], q[0], q[1])]
+    dx, dy = bx - ax, by - ay
+    l2 = dx * dx + dy * dy
+    if l2 == 0:
+        return (qx - ax) ** 2 + (qy - ay) ** 2
+    t = ((qx - ax) * dx + (qy - ay) * dy) / l2
+    t = min(max(t, Fraction(0)), Fraction(1))
+    px, py = ax + t * dx, ay + t * dy
+    return (qx - px) ** 2 + (qy - py) ** 2
+
+
 def inside_or_on(poly, q):
-    """winding number test with exact cross products; boundary counts as inside"""
-    qx, qy = Fraction(q[0]), Fraction(q[1])
+    """true within 1e-9 of the boundary (exact distance), else a winding-number test with exact cross products"""
     n = len(poly)
+    tol = Fraction(1e-9) ** 2
+    for i in range(n):
+        if seg_dist2(poly[i], poly[(i + 1) % n], q) <= tol:
+            return True
+    qx, qy = Fraction(q[0]), Fraction(q[1])
     wn = 0
     for i in range(n):
         ax, ay = Fraction(poly[i][0]), Fraction(poly[i][1])
         bx, by = Fraction(poly[(i + 1) % n][0]), Fraction(poly[(i + 1) % n][1])
         cr = (bx - ax) * (qy - ay) - (by - ay) * (qx - ax)
-        if cr == 0 and min(ax, bx) <= qx <= max(ax, bx) and min(ay, by) <= qy <= max(ay, by):
-            return True
         if ay <= qy:
             if by > qy and cr > 0:
                 wn += 1
@@ -817,6 +852,19 @@ def gen_slabholes():
         ("negative thickness", sq, [], -0.2),
         ("triangle outline", [(0, 0), (6, 0), (0, 6)], [[(1, 1), (2, 1), (1, 2)]], 0.15),
         ("hole vertex on the hypotenuse", [(0, 0), (6, 0), (0, 6)], [[(3, 3), (2, 1), (1, 2)]], 0.15),
+        ("hole vertex on the top edge", sq, [[(5, 8), (6, 3), (4, 3)]], 0.3),
+        ("hole vertex on the right edge", sq, [[(10, 4), (6, 3), (6, 5)]], 0.3),
+        ("hole vertex on the extension of an edge, 1.2 edge lengths beyond", sq, [[(12, 0), (6, 3), (4, 3)]], 0.3),
+        ("hole vertex on the extension of an edge, before its start", sq, [[(-2, 0), (6, 3), (4, 3)]], 0.3),
+        ("hole vertex on the extension of an edge, 2.5 lengths beyond", sq, [[(25, 0), (6, 3), (4, 3)]], 0.3),
+        ("hole vertex 1e-9 outside an edge is still on the boundary", sq, [[(5, -1e-9), (6, 3), (4, 3)]], 0.3),
+        ("hole vertex 1.1e-9 outside an edge is outside", sq, [[(5, -1.1e-9), (6, 3), (4, 3)]], 0.3),
+        ("hole vertex 2e-9 outside an edge is outside", sq, [[(5, -2e-9), (6, 3), (4, 3)]], 0.3),
+        ("small outline, hole vertex on a short edge", [(0, 0), (0.8, 0), (0.8, 0.8), (0, 0.8)], [[(0.4, 0.8), (0.3, 0.3), (0.5, 0.3)]], 0.1),
+        ("hole vertices level with outline vertices of the L outline", lshape, [[(1, 4), (3, 4), (2, 6)]], 0.2),
+        ("hole vertex level with an outline vertex but outside", lshape, [[(12, 4), (2, 2), (3, 2)]], 0.2),
+        ("hole vertex level with a top outline vertex, inside the arm", lshape, [[(1, 10), (2, 9), (3, 9)]], 0.2),
+        ("hole vertex in the notch level with the corner", lshape, [[(6, 4.0001), (2, 2), (3, 2)]], 0.2),
         ("hole vertex just beyond the hypotenuse", [(0, 0), (6, 0), (0, 6)], [[(3.0001, 3), (2, 1), (1, 2)]], 0.15),
     ]
     for label, outline, holes, t in sets:
@@ -1154,10 +1202,7 @@ def gen_obj():
                 case(k, "export %s yup %d %s" % (unit, yup, p), d=[1, yup, p[0], p[1], p[2]], s=[unit], w=[1.0] + [float(v) for v in o])
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--check", action="store_true")
-    a = ap.parse_args()
+def build():
     gen_layers()
     gen_attrs()
     gen_faces()
@@ -1181,6 +1226,13 @@ def main():
     gen_guid()
     gen_zone()
     gen_obj()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true")
+    a = ap.parse_args()
+    build()
     lines = ["// GENERATED by tools/xo/family_harness/gen_bimattribute.py: do not edit.", "#pragma once", "", "#include <string>", "#include <vector>", "", "namespace fam_bimattribute {", "",
              "struct Case {", "  const char* label;", "  std::vector<double> d;", "  std::vector<std::string> s;", "  std::vector<double> w;", "  std::vector<std::string> ws;", "};", ""]
     for key, cs in ROWS.items():

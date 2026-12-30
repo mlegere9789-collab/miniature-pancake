@@ -21,6 +21,7 @@ inline const std::vector<Case>& Rows_layers_basic() {
       {"delete moves elements to the fallback", {}, {"add A", "add B", "assign e1 A", "assign e2 A", "assign e3 B", "del A", "dump", "del A", "del Default", "del Z", "dump"}, {}, {"ok", "ok", "ok", "ok", "ok", "ok", "Default:SU;B:SU|e1=Default,e2=Default,e3=B", "no", "no", "no", "Default:SU;B:SU|e1=Default,e2=Default,e3=B"}},
       {"flags", {}, {"add A", "show A 0", "lock A 1", "show Z 1", "lock Z 0", "show Default 0", "dump", "show A 1", "lock A 0", "dump"}, {}, {"ok", "ok", "ok", "no", "no", "ok", "Default:HU;A:HL|", "ok", "ok", "Default:HU;A:SU|"}},
       {"delete the last layer after use", {}, {"add A", "assign e A", "del A", "assign e A", "add A", "assign e A", "dump"}, {}, {"ok", "ok", "ok", "no", "ok", "ok", "Default:SU;A:SU|e=A"}},
+      {"status of a layer", {}, {"add A", "status A", "show A 0", "lock A 1", "status A", "status Default", "status Z", "lock Default 1", "status Default"}, {}, {"ok", "SU", "ok", "ok", "HL", "SU", "no", "ok", "SL"}},
       {"many layers keep creation order", {}, {"add Z", "add A", "add M", "del A", "add A", "assign x M", "dump"}, {}, {"ok", "ok", "ok", "ok", "ok", "ok", "Default:SU;Z:SU;M:SU;A:SU|x=M"}},
   };
   return v;
@@ -49,6 +50,7 @@ inline const std::vector<Case>& Rows_layers_quick() {
       {"ToggleAllShown", {}, {"add A", "add B", "add C", "assign e1 A", "assign e2 A", "assign e3 B", "assign e4 C", "quick ToggleAllShown e1,e3", "dump"}, {}, {"ok", "ok", "ok", "ok", "ok", "ok", "ok", "done", "Default:HU;A:HU;B:HU;C:HU|e1=A,e2=A,e3=B,e4=C"}},
       {"selection with an unknown element or none", {}, {"add A", "add B", "add C", "assign e1 A", "assign e2 A", "assign e3 B", "assign e4 C", "quick HideSelected zz", "dump", "quick HideOthers -", "dump", "undo", "undo", "dump"}, {}, {"ok", "ok", "ok", "ok", "ok", "ok", "ok", "done", "Default:SU;A:SU;B:SU;C:SU|e1=A,e2=A,e3=B,e4=C", "done", "Default:HU;A:HU;B:HU;C:HU|e1=A,e2=A,e3=B,e4=C", "ok", "ok", "Default:SU;A:SU;B:SU;C:SU|e1=A,e2=A,e3=B,e4=C"}},
       {"undo and redo", {}, {"add A", "add B", "add C", "assign e1 A", "assign e2 A", "assign e3 B", "assign e4 C", "quick HideSelected e1", "quick LockOthers e1", "dump", "undo", "dump", "undo", "dump", "undo", "redo", "dump", "redo", "dump", "redo", "dump"}, {}, {"ok", "ok", "ok", "ok", "ok", "ok", "ok", "done", "done", "Default:SL;A:HU;B:SL;C:SL|e1=A,e2=A,e3=B,e4=C", "ok", "Default:SU;A:HU;B:SU;C:SU|e1=A,e2=A,e3=B,e4=C", "ok", "Default:SU;A:SU;B:SU;C:SU|e1=A,e2=A,e3=B,e4=C", "no", "ok", "Default:SU;A:HU;B:SU;C:SU|e1=A,e2=A,e3=B,e4=C", "ok", "Default:SL;A:HU;B:SL;C:SL|e1=A,e2=A,e3=B,e4=C", "no", "Default:SL;A:HU;B:SL;C:SL|e1=A,e2=A,e3=B,e4=C"}},
+      {"undo after redo goes back again", {}, {"add A", "add B", "add C", "assign e1 A", "assign e2 A", "assign e3 B", "assign e4 C", "quick HideSelected e1", "quick LockOthers e1", "undo", "redo", "dump", "undo", "dump", "undo", "dump", "redo", "redo", "dump"}, {}, {"ok", "ok", "ok", "ok", "ok", "ok", "ok", "done", "done", "ok", "ok", "Default:SL;A:HU;B:SL;C:SL|e1=A,e2=A,e3=B,e4=C", "ok", "Default:SU;A:HU;B:SU;C:SU|e1=A,e2=A,e3=B,e4=C", "ok", "Default:SU;A:SU;B:SU;C:SU|e1=A,e2=A,e3=B,e4=C", "ok", "ok", "Default:SL;A:HU;B:SL;C:SL|e1=A,e2=A,e3=B,e4=C"}},
       {"a new action clears the redo steps", {}, {"add A", "add B", "add C", "assign e1 A", "assign e2 A", "assign e3 B", "assign e4 C", "quick HideSelected e1", "undo", "quick LockSelected e3", "redo", "dump", "undo", "dump"}, {}, {"ok", "ok", "ok", "ok", "ok", "ok", "ok", "done", "ok", "done", "no", "Default:SU;A:SU;B:SL;C:SU|e1=A,e2=A,e3=B,e4=C", "ok", "Default:SU;A:SU;B:SU;C:SU|e1=A,e2=A,e3=B,e4=C"}},
       {"history limited to ten", {}, {"add A", "add B", "add C", "assign e1 A", "assign e2 A", "assign e3 B", "assign e4 C", "quick ToggleAllShown -", "quick ToggleAllShown -", "quick ToggleAllShown -", "quick ToggleAllShown -", "quick ToggleAllShown -", "quick ToggleAllShown -", "quick ToggleAllShown -", "quick ToggleAllShown -", "quick ToggleAllShown -", "quick ToggleAllShown -", "quick ToggleAllShown -", "undo", "undo", "undo", "undo", "undo", "undo", "undo", "undo", "undo", "undo", "undo", "dump"}, {}, {"ok", "ok", "ok", "ok", "ok", "ok", "ok", "done", "done", "done", "done", "done", "done", "done", "done", "done", "done", "done", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "no", "Default:HU;A:HU;B:HU;C:HU|e1=A,e2=A,e3=B,e4=C"}},
       {"exactly ten steps", {}, {"add A", "add B", "add C", "assign e1 A", "assign e2 A", "assign e3 B", "assign e4 C", "quick HideSelected e1", "quick ToggleAllShown -", "quick LockOthers e1", "quick LockOthers e1", "quick LockOthers e1", "quick LockOthers e1", "quick LockOthers e1", "quick LockOthers e1", "quick LockOthers e1", "quick LockOthers e1", "undo", "undo", "undo", "undo", "undo", "undo", "undo", "undo", "undo", "undo", "undo", "dump"}, {}, {"ok", "ok", "ok", "ok", "ok", "ok", "ok", "done", "done", "done", "done", "done", "done", "done", "done", "done", "done", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "no", "Default:SU;A:SU;B:SU;C:SU|e1=A,e2=A,e3=B,e4=C"}},
@@ -76,6 +78,7 @@ inline const std::vector<Case>& Rows_attr_replace() {
       {"delete without a replacement counts the missing", {}, {"add Red fill f1", "add Blue fill f2", "add Green line l1", "add Wood surface s1", "use e1 Red", "use e2 Red", "use e3 Wood", "replace Red -", "dump"}, {}, {"1", "2", "3", "4", "ok", "ok", "ok", "ok 0 2", "2:Blue:fill:f2;3:Green:line:l1;4:Wood:surface:s1|e3=Wood"}},
       {"an unused attribute is deleted without effect", {}, {"add Red fill f1", "add Blue fill f2", "add Green line l1", "add Wood surface s1", "use e1 Red", "use e2 Red", "use e3 Wood", "replace Blue -", "dump", "replace Green Red", "dump"}, {}, {"1", "2", "3", "4", "ok", "ok", "ok", "ok 0 0", "1:Red:fill:f1;3:Green:line:l1;4:Wood:surface:s1|e1=Red,e2=Red,e3=Wood", "ok 0 0", "1:Red:fill:f1;4:Wood:surface:s1|e1=Red,e2=Red,e3=Wood"}},
       {"refusals leave everything unchanged", {}, {"add Red fill f1", "add Blue fill f2", "add Green line l1", "add Wood surface s1", "use e1 Red", "use e2 Red", "use e3 Wood", "replace Zed Red", "replace Red Red", "replace Red Zed", "dump"}, {}, {"1", "2", "3", "4", "ok", "ok", "ok", "no", "no", "no", "1:Red:fill:f1;2:Blue:fill:f2;3:Green:line:l1;4:Wood:surface:s1|e1=Red,e2=Red,e3=Wood"}},
+      {"use is refused for an empty element and an unknown attribute", {}, {"add Red fill f1", "add Blue fill f2", "add Green line l1", "add Wood surface s1", "use e1 Red", "use e2 Red", "use e3 Wood", "use - Red", "use e9 Zed", "use e9 Blue", "refs Blue", "dump"}, {}, {"1", "2", "3", "4", "ok", "ok", "ok", "no", "no", "ok", "1", "1:Red:fill:f1;2:Blue:fill:f2;3:Green:line:l1;4:Wood:surface:s1|e1=Red,e2=Red,e3=Wood,e9=Blue"}},
       {"replacement may be an attribute of another kind", {}, {"add Red fill f1", "add Blue fill f2", "add Green line l1", "add Wood surface s1", "use e1 Red", "use e2 Red", "use e3 Wood", "replace Wood Red", "dump"}, {}, {"1", "2", "3", "4", "ok", "ok", "ok", "ok 1 0", "1:Red:fill:f1;2:Blue:fill:f2;3:Green:line:l1|e1=Red,e2=Red,e3=Red"}},
   };
   return v;
@@ -85,6 +88,7 @@ inline const std::vector<Case>& Rows_attr_map() {
   static const std::vector<Case> v = {
       {"unknown names keep their index when free", {}, {"add A fill x 1", "add B fill y 3", "map C:fill:z:2,D:line:w:5", "dump"}, {}, {"1", "3", "2,5", "1:A:fill:x;2:C:fill:z;3:B:fill:y;5:D:line:w|"}},
       {"an index in use gives the lowest free one", {}, {"add A fill x 1", "add B fill y 2", "map C:fill:z:1,D:line:w:2,E:fill:q:0", "dump"}, {}, {"1", "2", "3,4,5", "1:A:fill:x;2:B:fill:y;3:C:fill:z;4:D:line:w;5:E:fill:q|"}},
+      {"add refuses a used name and an empty name, takes a free preferred index", {}, {"add A fill x", "add A fill y", "add - fill z", "add B fill y 1", "add C fill y 7", "add D fill y 7", "add E fill y -4", "dump"}, {}, {"1", "0", "0", "2", "7", "3", "4", "1:A:fill:x;2:B:fill:y;3:D:fill:y;4:E:fill:y;7:C:fill:y|"}},
       {"same name and definition is reused", {}, {"add A fill x 4", "map A:fill:x:9", "dump"}, {}, {"4", "4", "4:A:fill:x|"}},
       {"same name with another definition or kind is renamed", {}, {"add A fill x 1", "map A:fill:y:2,A:line:x:3,A:fill:z:4", "dump"}, {}, {"1", "2,3,4", "1:A:fill:x;2:A~2:fill:y;3:A~3:line:x;4:A~4:fill:z|"}},
       {"renamed name already taken", {}, {"add A fill x 1", "add A~2 fill q 2", "map A:fill:y:2", "dump"}, {}, {"1", "2", "3", "1:A:fill:x;2:A~2:fill:q;3:A~3:fill:y|"}},
@@ -100,7 +104,9 @@ inline const std::vector<Case>& Rows_faces() {
       {"removal restores the material surface", {}, {"init 3 Brick Gen", "ov 0 Glass", "ov 1 Wood", "rm 0", "surf 0", "surf 1", "rm 0", "rm 2", "rmall", "surf 1"}, {}, {"ok", "ok", "ok", "Brick", "Wood", "no", "no", "Brick"}},
       {"linking all faces to one override", {}, {"init 3 Brick Gen", "all Glass", "surf 0", "surf 2", "ov 1 Wood", "surf 1", "surf 0", "rmall", "surf 2"}, {}, {"ok", "Glass", "Glass", "ok", "Wood", "Glass", "Brick"}},
       {"a material without a surface falls back to the general surface", {}, {"init 2 - Gen", "surf 0", "ov 1 Glass", "surf 1", "rm 1", "surf 1", "mat Brick", "surf 1", "mat -", "surf 0"}, {}, {"Gen", "ok", "Glass", "ok", "Gen", "Brick", "Gen"}},
-      {"an empty override name is refused", {}, {"init 2 Brick Gen", "surf 0"}, {}, {"Brick"}},
+      {"an empty override name is refused", {}, {"init 2 Brick Gen", "ov 0 -", "surf 0", "all -", "surf 1", "ov 0 Glass", "ov 0 -", "surf 0"}, {}, {"no", "Brick", "no", "Brick", "ok", "no", "Glass"}},
+      {"linking touches faces 0 to n-1 only", {}, {"init 3 Brick Gen", "all Glass", "rm 3", "rm 2", "surf 3", "rm 2", "surf 2"}, {}, {"ok", "no", "ok", "-", "no", "Brick"}},
+      {"a negative face count is no face", {}, {"init -3 Brick Gen", "ov 0 Glass", "surf 0", "all Glass", "surf 0"}, {}, {"no", "-", "ok", "-"}},
       {"zero faces", {}, {"init 0 Brick Gen", "surf 0", "ov 0 Glass", "all Glass", "surf 0"}, {}, {"-", "no", "ok", "-"}},
       {"the general surface shows the pen colour, others their own", {}, {"init 3 Brick Gen", "own Brick=aa0000,Glass=00bb00", "pen 112233", "colour 0", "ov 1 Glass", "colour 1", "ov 2 Gen", "colour 2", "ov 2 Unknown", "colour 2", "mat -", "colour 0"}, {}, {"aa0000", "ok", "00bb00", "ok", "112233", "ok", "112233", "112233"}},
       {"pen colour changes with the element", {}, {"init 1 - Gen", "pen 010203", "colour 0", "pen ffffff", "colour 0", "surf 5", "colour 5"}, {}, {"010203", "ffffff", "-", "ffffff"}},
@@ -112,9 +118,11 @@ inline const std::vector<Case>& Rows_pens() {
   static const std::vector<Case> v = {
       {"255 numbered pens in the standard set", {}, {"getpen Standard 1", "getpen Standard 255", "getpen Standard 0", "getpen Standard 256", "getpen Nope 1", "names"}, {}, {"0 0 0 0.13", "0 0 0 0.13", "no", "no", "no", "Standard"}},
       {"set one pen: colour range, weight, pen range", {}, {"setpen Standard 1 255 0 0 0.35", "getpen Standard 1", "setpen Standard 255 1 2 3 0", "getpen Standard 255", "setpen Standard 0 1 1 1 1", "setpen Standard 256 1 1 1 1", "setpen Standard 5 256 0 0 1", "setpen Standard 5 0 -1 0 1", "setpen Standard 5 0 0 0 -0.1", "setpen Nope 5 0 0 0 1", "getpen Standard 5", "setpen Standard 5 255 255 255 0.0"}, {}, {"ok", "255 0 0 0.35", "ok", "1 2 3 0", "no", "no", "no", "no", "no", "no", "0 0 0 0.13", "ok"}},
+      {"colour components 0 and 255 pass, -1 and 256 fail, one at a time", {}, {"setpen Standard 7 0 0 0 0", "getpen Standard 7", "setpen Standard 7 255 255 255 0", "getpen Standard 7", "setpen Standard 7 -1 0 0 1", "setpen Standard 7 0 -1 0 1", "setpen Standard 7 0 0 -1 1", "setpen Standard 7 256 0 0 1", "setpen Standard 7 0 256 0 1", "setpen Standard 7 0 0 256 1", "setpen Standard 7 0 255 0 1", "setpen Standard 7 0 0 255 1", "setpen Standard 7 255 0 0 1", "getpen Standard 7"}, {}, {"ok", "0 0 0 0", "ok", "255 255 255 0", "no", "no", "no", "no", "no", "no", "ok", "ok", "ok", "255 0 0 1"}},
       {"duplicate a set: a copy, not a link; names unique", {}, {"setpen Standard 3 9 9 9 0.5", "dup Standard Mine", "setpen Mine 3 1 1 1 0.7", "getpen Standard 3", "getpen Mine 3", "dup Standard Mine", "dup Nope X", "dup Standard -", "names"}, {}, {"ok", "ok", "ok", "9 9 9 0.5", "1 1 1 0.7", "no", "no", "no", "Standard,Mine"}},
+      {"rename leaves nothing under the old name", {}, {"dup Standard A", "rename A C", "getpen A 1", "getpen C 1", "dup Standard A", "names", "rename C A", "rename A Standard", "names"}, {}, {"ok", "ok", "no", "0 0 0 0.13", "ok", "Standard,C,A", "no", "no", "Standard,C,A"}},
       {"rename: the standard set stays, names stay unique, assignments follow", {}, {"dup Standard A", "dup Standard B", "rename A C", "rename Standard D", "rename C B", "rename C -", "rename Z Y", "names", "assigned model", "assign model C", "rename C E", "assigned model", "names"}, {}, {"ok", "ok", "ok", "no", "no", "no", "no", "Standard,C,B", "Standard", "ok", "ok", "E", "Standard,E,B"}},
-      {"delete: not the standard set, not an assigned set", {}, {"dup Standard A", "dup Standard B", "assign layout B", "del A", "del B", "del Standard", "del Nope", "names", "assign layout Standard", "del B", "names"}, {}, {"ok", "ok", "ok", "ok", "no", "no", "no", "Standard,B", "ok", "ok", "Standard"}},
+      {"delete: not the standard set, not an assigned set", {}, {"dup Standard A", "dup Standard B", "assign layout B", "del A", "getpen A 1", "del B", "del Standard", "del Nope", "names", "assign layout Standard", "del B", "getpen B 1", "dup Standard B", "names"}, {}, {"ok", "ok", "ok", "ok", "no", "no", "no", "no", "Standard,B", "ok", "ok", "no", "ok", "Standard,B"}},
       {"a different set for model views, layout and one drawing", {}, {"dup Standard A", "assigned model", "assigned layout", "assigned drawing:d1", "assign drawing:d1 A", "assigned drawing:d1", "assigned drawing:d2", "assign model A", "assigned drawing:d2", "assigned view", "assign view A", "assign x Nope", "assign - A", "assigned x"}, {}, {"ok", "Standard", "Standard", "Standard", "ok", "A", "Standard", "ok", "A", "-", "ok", "no", "no", "-"}},
   };
   return v;
@@ -184,6 +192,12 @@ inline const std::vector<Case>& Rows_texture() {
       {"dir.d/brick_alpha", {}, {"dir.d/brick_alpha"}, {}, {"alpha", "brick_alpha"}},
       {"brick_alpha.", {}, {"brick_alpha."}, {}, {"alpha", "brick_alpha"}},
       {"brick_COL.PNG", {}, {"brick_COL.PNG"}, {}, {"colour", "brick_COL"}},
+      {"brick_ALPHA.png", {}, {"brick_ALPHA.png"}, {}, {"alpha", "brick_ALPHA"}},
+      {"brick_Alpha.png", {}, {"brick_Alpha.png"}, {}, {"alpha", "brick_Alpha"}},
+      {"brick_ZSPEC.png", {}, {"brick_ZSPEC.png"}, {}, {"colour", "brick_ZSPEC"}},
+      {"tile_DISP.png", {}, {"tile_DISP.png"}, {}, {"displacement", "tile_DISP"}},
+      {"tile_Z", {}, {"tile_Z"}, {}, {"colour", "tile_Z"}},
+      {"tile_A", {}, {"tile_A"}, {}, {"colour", "tile_A"}},
   };
   return v;
 }
@@ -197,6 +211,13 @@ inline const std::vector<Case>& Rows_texture_same() {
       {"brick.png ~ bricks.png", {}, {"brick.png", "bricks.png"}, {}, {"0"}},
       {" ~ ", {}, {"", ""}, {}, {"1"}},
       {"a.b.png ~ a.b.jpg", {}, {"a.b.png", "a.b.jpg"}, {}, {"1"}},
+      {"Zed.png ~ zed.PNG", {}, {"Zed.png", "zed.PNG"}, {}, {"1"}},
+      {"A.png ~ a.png", {}, {"A.png", "a.png"}, {}, {"1"}},
+      {"AZaz ~ azAZ", {}, {"AZaz", "azAZ"}, {}, {"1"}},
+      {"B ~ b", {}, {"B", "b"}, {}, {"1"}},
+      {"Y.x ~ y.z", {}, {"Y.x", "y.z"}, {}, {"1"}},
+      {"@ ~ `", {}, {"@", "`"}, {}, {"0"}},
+      {"[ ~ {", {}, {"[", "{"}, {}, {"0"}},
   };
   return v;
 }
@@ -238,19 +259,19 @@ inline const std::vector<Case>& Rows_format() {
 
 inline const std::vector<Case>& Rows_skins() {
   static const std::vector<Case> v = {
-      {"three skins", {10.0, 0.0, 0.015, 0.11, 0.08, 0.11}, {"Plaster", "Brick", "Insulation", "Brick"}, {1.0, 0.315, 0.15, 0.15, 1.1, 1.1, 0.8, 0.8, 1.1, 1.1, 3.0, 0.015, 0.15, 0.15, 0.22, 2.2, 2.2, 0.08, 0.8, 0.8}, {"Plaster", "Brick", "Insulation"}},
-      {"openings deducted", {12.5, 2.5, 0.2, 0.02}, {"Concrete", "Finish"}, {1.0, 0.22, 2.5, 2.0, 0.25, 0.2, 2.0, 0.2, 2.5, 2.0, 0.02, 0.25, 0.2}, {"Concrete", "Finish"}},
-      {"one skin, no openings", {7.0, 0.0, 0.045}, {"Timber"}, {1.0, 0.045, 0.315, 0.315, 1.0, 0.045, 0.315, 0.315}, {"Timber"}},
-      {"openings equal to the gross area", {4.0, 4.0, 0.1, 0.2}, {"A", "B"}, {1.0, 0.30000000000000004, 0.4, 0.0, 0.8, 0.0, 2.0, 0.1, 0.4, 0.0, 0.2, 0.8, 0.0}, {"A", "B"}},
-      {"zero gross area", {0.0, 0.0, 0.1}, {"A"}, {1.0, 0.1, 0.0, 0.0, 1.0, 0.1, 0.0, 0.0}, {"A"}},
-      {"same material three times", {3.0, 1.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6}, {"X", "Y", "X", "Z", "Y", "X"}, {1.0, 2.1, 0.30000000000000004, 0.2, 0.6000000000000001, 0.4, 0.8999999999999999, 0.6, 1.2000000000000002, 0.8, 1.5, 1.0, 1.7999999999999998, 1.2, 3.0, 1.0, 3.0, 2.0, 0.7, 2.0999999999999996, 1.4, 0.4, 1.2000000000000002, 0.8}, {"X", "Y", "Z"}},
+      {"three skins", {10.0, 0.0, 0.015, 0.11, 0.08, 0.11}, {"Plaster", "Brick", "Insulation", "Brick"}, {1.0, 0.315, 0.15, 0.15, 1.1, 1.1, 0.8, 0.8, 1.1, 1.1, 3.0, 0.015, 0.15, 0.15, 0.22, 2.2, 2.2, 0.08, 0.8, 0.8}, {"Plaster", "Brick", "Insulation", "Brick", "/", "Plaster", "Brick", "Insulation"}},
+      {"openings deducted", {12.5, 2.5, 0.2, 0.02}, {"Concrete", "Finish"}, {1.0, 0.22, 2.5, 2.0, 0.25, 0.2, 2.0, 0.2, 2.5, 2.0, 0.02, 0.25, 0.2}, {"Concrete", "Finish", "/", "Concrete", "Finish"}},
+      {"one skin, no openings", {7.0, 0.0, 0.045}, {"Timber"}, {1.0, 0.045, 0.315, 0.315, 1.0, 0.045, 0.315, 0.315}, {"Timber", "/", "Timber"}},
+      {"openings equal to the gross area", {4.0, 4.0, 0.1, 0.2}, {"A", "B"}, {1.0, 0.30000000000000004, 0.4, 0.0, 0.8, 0.0, 2.0, 0.1, 0.4, 0.0, 0.2, 0.8, 0.0}, {"A", "B", "/", "A", "B"}},
+      {"zero gross area", {0.0, 0.0, 0.1}, {"A"}, {1.0, 0.1, 0.0, 0.0, 1.0, 0.1, 0.0, 0.0}, {"A", "/", "A"}},
+      {"same material three times", {3.0, 1.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6}, {"X", "Y", "X", "Z", "Y", "X"}, {1.0, 2.1, 0.30000000000000004, 0.2, 0.6000000000000001, 0.4, 0.8999999999999999, 0.6, 1.2000000000000002, 0.8, 1.5, 1.0, 1.7999999999999998, 1.2, 3.0, 1.0, 3.0, 2.0, 0.7, 2.0999999999999996, 1.4, 0.4, 1.2000000000000002, 0.8}, {"X", "Y", "X", "Z", "Y", "X", "/", "X", "Y", "Z"}},
       {"refusals: no skin", {5.0, 0.0}, {}, {0.0}, {}},
       {"refusals: zero thickness", {5.0, 0.0, 0.1, 0.0}, {"A", "B"}, {0.0}, {}},
       {"refusals: negative thickness", {5.0, 0.0, -0.1}, {"A"}, {0.0}, {}},
       {"refusals: openings larger than the wall by a hair", {5.0, 5.000001, 0.1}, {"A"}, {0.0}, {}},
       {"refusals: negative opening", {5.0, -1.0, 0.1}, {"A"}, {0.0}, {}},
       {"refusals: negative gross", {-5.0, 0.0, 0.1}, {"A"}, {0.0}, {}},
-      {"tiny thickness", {100.0, 10.0, 1e-06, 0.3}, {"Film", "Core"}, {1.0, 0.30000099999999996, 9.999999999999999e-05, 8.999999999999999e-05, 30.0, 27.0, 2.0, 1e-06, 9.999999999999999e-05, 8.999999999999999e-05, 0.3, 30.0, 27.0}, {"Film", "Core"}},
+      {"tiny thickness", {100.0, 10.0, 1e-06, 0.3}, {"Film", "Core"}, {1.0, 0.30000099999999996, 9.999999999999999e-05, 8.999999999999999e-05, 30.0, 27.0, 2.0, 1e-06, 9.999999999999999e-05, 8.999999999999999e-05, 0.3, 30.0, 27.0}, {"Film", "Core", "/", "Film", "Core"}},
   };
   return v;
 }
@@ -278,27 +299,27 @@ inline const std::vector<Case>& Rows_thermal() {
 
 inline const std::vector<Case>& Rows_floor() {
   static const std::vector<Case> v = {
-      {"floor of four layers with a deck", {3.0, 0.02, 0.0, 0.05, 0.0, 0.15, 1.0, 0.1, 0.0}, {"Finish", "Screed", "Deck", "Insulation"}, {1.0, 0.32, 2.0, 3.0, 2.98, 2.98, 2.93, 2.93, 2.7800000000000002, 2.7800000000000002, 2.68}, {}},
-      {"single layer", {0.0, 0.25, 0.0}, {"Slab"}, {1.0, 0.25, -1.0, 0.0, -0.25}, {}},
-      {"no deck", {-1.5, 0.1, 0.0, 0.2, 0.0}, {"A", "B"}, {1.0, 0.30000000000000004, -1.0, -1.5, -1.6, -1.6, -1.8}, {}},
+      {"floor of four layers with a deck", {3.0, 0.02, 0.0, 0.05, 0.0, 0.15, 1.0, 0.1, 0.0}, {"Finish", "Screed", "Deck", "Insulation"}, {1.0, 0.32, 2.0, 3.0, 2.98, 2.98, 2.93, 2.93, 2.7800000000000002, 2.7800000000000002, 2.68}, {"Finish", "Screed", "Deck", "Insulation"}},
+      {"single layer", {0.0, 0.25, 0.0}, {"Slab"}, {1.0, 0.25, -1.0, 0.0, -0.25}, {"Slab"}},
+      {"no deck", {-1.5, 0.1, 0.0, 0.2, 0.0}, {"A", "B"}, {1.0, 0.30000000000000004, -1.0, -1.5, -1.6, -1.6, -1.8}, {"A", "B"}},
       {"two decks refused", {0.0, 0.1, 1.0, 0.2, 1.0}, {"A", "B"}, {0.0}, {}},
       {"no layer refused", {0.0}, {}, {0.0}, {}},
       {"zero thickness refused", {0.0, 0.1, 0.0, 0.0, 0.0}, {"A", "B"}, {0.0}, {}},
       {"negative thickness refused", {0.0, -0.1, 0.0}, {"A"}, {0.0}, {}},
-      {"a deck first", {10.0, 0.12, 1.0, 0.03, 0.0}, {"D", "F"}, {1.0, 0.15, 0.0, 10.0, 9.88, 9.88, 9.850000000000001}, {}},
-      {"tiny layers", {1.0, 0.0001, 0.0, 0.0001, 0.0, 0.0001, 0.0, 0.0001, 0.0, 0.0001, 0.0}, {"A", "A", "A", "A", "A"}, {1.0, 0.0005, -1.0, 1.0, 0.9999, 0.9999, 0.9998, 0.9998, 0.9997, 0.9997, 0.9996, 0.9996, 0.9995}, {}},
+      {"a deck first", {10.0, 0.12, 1.0, 0.03, 0.0}, {"D", "F"}, {1.0, 0.15, 0.0, 10.0, 9.88, 9.88, 9.850000000000001}, {"D", "F"}},
+      {"tiny layers", {1.0, 0.0001, 0.0, 0.0001, 0.0, 0.0001, 0.0, 0.0001, 0.0, 0.0001, 0.0}, {"A", "A", "A", "A", "A"}, {1.0, 0.0005, -1.0, 1.0, 0.9999, 0.9999, 0.9998, 0.9998, 0.9997, 0.9997, 0.9996, 0.9996, 0.9995}, {"A", "A", "A", "A", "A"}},
   };
   return v;
 }
 
 inline const std::vector<Case>& Rows_ceiling() {
   static const std::vector<Case> v = {
-      {"ceiling of three layers", {2.7, 0.0125, 0.0, 0.2, 0.0, 0.25, 1.0}, {"Board", "Void", "Slab"}, {1.0, 0.4625, 2.0, 2.7125000000000004, 2.7, 2.9125000000000005, 2.7125000000000004, 3.1625000000000005, 2.9125000000000005}, {}},
-      {"single layer", {3.0, 0.02, 0.0}, {"Board"}, {1.0, 0.02, -1.0, 3.02, 3.0}, {}},
+      {"ceiling of three layers", {2.7, 0.0125, 0.0, 0.2, 0.0, 0.25, 1.0}, {"Board", "Void", "Slab"}, {1.0, 0.4625, 2.0, 2.7125000000000004, 2.7, 2.9125000000000005, 2.7125000000000004, 3.1625000000000005, 2.9125000000000005}, {"Board", "Void", "Slab"}},
+      {"single layer", {3.0, 0.02, 0.0}, {"Board"}, {1.0, 0.02, -1.0, 3.02, 3.0}, {"Board"}},
       {"two decks refused", {0.0, 0.1, 1.0, 0.2, 1.0}, {"A", "B"}, {0.0}, {}},
       {"no layer refused", {0.0}, {}, {0.0}, {}},
       {"zero thickness refused", {2.0, 0.0, 0.0}, {"A"}, {0.0}, {}},
-      {"negative reference", {-0.3, 0.1, 0.0, 0.1, 1.0}, {"A", "B"}, {1.0, 0.2, 1.0, -0.19999999999999998, -0.3, -0.09999999999999998, -0.19999999999999998}, {}},
+      {"negative reference", {-0.3, 0.1, 0.0, 0.1, 1.0}, {"A", "B"}, {1.0, 0.2, 1.0, -0.19999999999999998, -0.3, -0.09999999999999998, -0.19999999999999998}, {"A", "B"}},
   };
   return v;
 }
@@ -315,6 +336,7 @@ inline const std::vector<Case>& Rows_gridlines() {
       {"origin 0 spacing 0.5 extent -0.1", {0.0, 0.5, -0.1}, {}, {0.0}, {}},
       {"origin 2 spacing 1 extent 3", {2.0, 1.0, 3.0}, {}, {4.0, 2.0, 3.0, 4.0, 5.0}, {}},
       {"origin 0 spacing 0.1 extent 0.3", {0.0, 0.1, 0.3}, {}, {4.0, 0.0, 0.1, 0.2, 0.30000000000000004}, {}},
+      {"an offset of exactly the slack still counts", {0.0, 1e-09, 0.0}, {}, {2.0, 0.0, 1e-09}, {}},
       {"just short of the next position", {0.0, 1.0, 1.99999999}, {}, {2.0, 0.0, 1.0}, {}},
       {"just past the end within the slack", {0.0, 1.0, 1.9999999995}, {}, {3.0, 0.0, 1.0, 2.0}, {}},
   };
@@ -403,6 +425,19 @@ inline const std::vector<Case>& Rows_slabholes() {
       {"negative thickness", {-0.2, 4.0, 0.0, 0.0, 10.0, 0.0, 10.0, 8.0, 0.0, 8.0, 0.0}, {}, {0.0}, {}},
       {"triangle outline", {0.15, 3.0, 0.0, 0.0, 6.0, 0.0, 0.0, 6.0, 1.0, 3.0, 1.0, 1.0, 2.0, 1.0, 1.0, 2.0}, {}, {1.0, 18.0, 0.5, 17.5, 2.625, 0.5121320343559642}, {}},
       {"hole vertex on the hypotenuse", {0.15, 3.0, 0.0, 0.0, 6.0, 0.0, 0.0, 6.0, 1.0, 3.0, 3.0, 3.0, 2.0, 1.0, 1.0, 2.0}, {}, {1.0, 18.0, 1.5, 16.5, 2.475, 0.8829524276059012}, {}},
+      {"hole vertex on the top edge", {0.3, 4.0, 0.0, 0.0, 10.0, 0.0, 10.0, 8.0, 0.0, 8.0, 1.0, 3.0, 5.0, 8.0, 6.0, 3.0, 4.0, 3.0}, {}, {1.0, 80.0, 5.0, 75.0, 22.5, 3.6594117081556705}, {}},
+      {"hole vertex on the right edge", {0.3, 4.0, 0.0, 0.0, 10.0, 0.0, 10.0, 8.0, 0.0, 8.0, 1.0, 3.0, 10.0, 4.0, 6.0, 3.0, 6.0, 5.0}, {}, {1.0, 80.0, 4.0, 76.0, 22.8, 3.073863375370596}, {}},
+      {"hole vertex on the extension of an edge, 1.2 edge lengths beyond", {0.3, 4.0, 0.0, 0.0, 10.0, 0.0, 10.0, 8.0, 0.0, 8.0, 1.0, 3.0, 12.0, 0.0, 6.0, 3.0, 4.0, 3.0}, {}, {0.0}, {}},
+      {"hole vertex on the extension of an edge, before its start", {0.3, 4.0, 0.0, 0.0, 10.0, 0.0, 10.0, 8.0, 0.0, 8.0, 1.0, 3.0, -2.0, 0.0, 6.0, 3.0, 4.0, 3.0}, {}, {0.0}, {}},
+      {"hole vertex on the extension of an edge, 2.5 lengths beyond", {0.3, 4.0, 0.0, 0.0, 10.0, 0.0, 10.0, 8.0, 0.0, 8.0, 1.0, 3.0, 25.0, 0.0, 6.0, 3.0, 4.0, 3.0}, {}, {0.0}, {}},
+      {"hole vertex 1e-9 outside an edge is still on the boundary", {0.3, 4.0, 0.0, 0.0, 10.0, 0.0, 10.0, 8.0, 0.0, 8.0, 1.0, 3.0, 5.0, -1e-09, 6.0, 3.0, 4.0, 3.0}, {}, {1.0, 80.0, 3.000000001, 76.999999999, 23.0999999997, 2.4973665966702376}, {}},
+      {"hole vertex 1.1e-9 outside an edge is outside", {0.3, 4.0, 0.0, 0.0, 10.0, 0.0, 10.0, 8.0, 0.0, 8.0, 1.0, 3.0, 5.0, -1.1e-09, 6.0, 3.0, 4.0, 3.0}, {}, {0.0}, {}},
+      {"hole vertex 2e-9 outside an edge is outside", {0.3, 4.0, 0.0, 0.0, 10.0, 0.0, 10.0, 8.0, 0.0, 8.0, 1.0, 3.0, 5.0, -2e-09, 6.0, 3.0, 4.0, 3.0}, {}, {0.0}, {}},
+      {"small outline, hole vertex on a short edge", {0.1, 4.0, 0.0, 0.0, 0.8, 0.0, 0.8, 0.8, 0.0, 0.8, 1.0, 3.0, 0.4, 0.8, 0.3, 0.3, 0.5, 0.3}, {}, {1.0, 0.6400000000000001, 0.05000000000000001, 0.5900000000000001, 0.059000000000000004, 0.1219803902718557}, {}},
+      {"hole vertices level with outline vertices of the L outline", {0.2, 6.0, 0.0, 0.0, 10.0, 0.0, 10.0, 4.0, 4.0, 4.0, 4.0, 10.0, 0.0, 10.0, 1.0, 3.0, 1.0, 4.0, 3.0, 4.0, 2.0, 6.0}, {}, {1.0, 64.0, 2.0, 62.0, 12.4, 1.294427190999916}, {}},
+      {"hole vertex level with an outline vertex but outside", {0.2, 6.0, 0.0, 0.0, 10.0, 0.0, 10.0, 4.0, 4.0, 4.0, 4.0, 10.0, 0.0, 10.0, 1.0, 3.0, 12.0, 4.0, 2.0, 2.0, 3.0, 2.0}, {}, {0.0}, {}},
+      {"hole vertex level with a top outline vertex, inside the arm", {0.2, 6.0, 0.0, 0.0, 10.0, 0.0, 10.0, 4.0, 4.0, 4.0, 4.0, 10.0, 0.0, 10.0, 1.0, 3.0, 1.0, 10.0, 2.0, 9.0, 3.0, 9.0}, {}, {1.0, 64.0, 0.5, 63.5, 12.7, 0.930056307974577}, {}},
+      {"hole vertex in the notch level with the corner", {0.2, 6.0, 0.0, 0.0, 10.0, 0.0, 10.0, 4.0, 4.0, 4.0, 4.0, 10.0, 0.0, 10.0, 1.0, 3.0, 6.0, 4.0001, 2.0, 2.0, 3.0, 2.0}, {}, {0.0}, {}},
       {"hole vertex just beyond the hypotenuse", {0.15, 3.0, 0.0, 0.0, 6.0, 0.0, 0.0, 6.0, 1.0, 3.0, 3.0001, 3.0, 2.0, 1.0, 1.0, 2.0}, {}, {0.0}, {}},
   };
   return v;
