@@ -1,0 +1,8 @@
+[
+ "equivalent: renderanim2_sq30.cpp JumpTimeByDelta, fps_base > 0.0 to >=: a base of exactly 0 makes seconds * fps / 0 equal to infinity or NaN (0/0), and ToInt refuses both with the same invalid-argument error as the base check, so the result is identical",
+ "equivalent: AnimationStep, step > 0 to step >= 0 (line 50) and step < 0 to step <= 0 or step < 1 (line 51): a step of 0 is refused before these lines, so the two tests differ only for a value that never reaches them",
+ "equivalent: SetEndFrame start > end to >= and SetStartFrame end < start to <=: at equality the assignment out.start = out.end (or out.end = out.start) stores the value the field already has",
+ "equivalent: JumpToKeyframe and JumpToMarker, f < best to <= and f > best to >=: for f equal to best the assignment stores the same number, so the returned frame is unchanged",
+ "equivalent: PreviewRangeFromKeys and PreviewRangeFromStrips, initial lo and hi 0.0 to 1.0: dead stores, read only after the first selected element has assigned them (the any flag guards the first comparison)",
+ "equivalent: PreviewRangeFromKeys and PreviewRangeFromStrips, k.frame < lo to <=, k.frame > hi to >=, s.start < lo to <=, s.end > hi to >=: for an equal value the assignment stores the same number"
+]
