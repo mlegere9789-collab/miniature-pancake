@@ -101,9 +101,13 @@ def o_cell(i):
     return [cell(int(i[0]), int(i[1]), int(i[2]), int(i[3]))]
 
 
+def clampcell(k):
+    return max(-(1 << 62), min(1 << 62, k))
+
+
 def cof(v, sc):
     c = v * sc
-    return math.floor(c) if math.isfinite(c) else 0
+    return clampcell(math.floor(c)) if math.isfinite(c) else 0
 
 
 def o_noisetex(i):
@@ -220,7 +224,7 @@ def o_bitmap(i):
     w, h = 3, 2
 
     def pick(t, n):
-        k = math.floor(t * n) if math.isfinite(t * n) else 0
+        k = clampcell(math.floor(t * n)) if math.isfinite(t * n) else 0
         return k % n if wrap else min(max(k, 0), n - 1)
     return list(BITMAP[pick(v, h) * w + pick(u, w)])
 
@@ -360,7 +364,7 @@ row("D8-RHINO-CENSUS-0504", "ProceduralExposure", "ExposeColour",
          mk("expose", "fractional minus", [1.0, 1.0, 1.0, -0.25])])])
 # ---- cell noise, granite
 row("D8-RHINO-CENSUS-0512", "ProceduralNoise", "CellNoise, NoiseTexture",
-    "Noise procedural texture (kernel CellNoise, NoiseTexture): white noise that is constant on each cell of the grid floor(scale p) and takes one value in 0 up to (not including) 1 per cell, given by chaining the public MurmurHash3 finaliser over the seed and the three cell numbers (taken modulo 2^32); the same cell and seed always give the same value.",
+    "Noise procedural texture (kernel CellNoise, NoiseTexture): white noise that is constant on each cell of the grid floor(scale p) and takes one value in 0 up to (not including) 1 per cell, given by chaining the public MurmurHash3 finaliser over the seed and the three cell numbers (taken modulo 2^32); the same cell and seed always give the same value; a cell number beyond plus or minus 2^62 (a very large point or scale) saturates at that limit and a point or product that is not finite is cell 0.",
     "the texture editor panel, colour output and ramps, filtering and anti-aliasing of the noise, three dimensional versus surface mapping and the resemblance to the reference application's pattern",
     [cl("c1", "the value of fixed cells (0 0 0, 1 0 0, 0 1 0, 0 0 1, 5 -7 12, a large cell 123456789) with seeds 0, 1 and 4000000000, equal to the hash chain", "cell",
         [mk("cell", "cell %d %d %d seed %d" % c, list(c), 1e-14) for c in ((0, 0, 0, 0), (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (5, -7, 12, 0), (0, 0, 0, 1), (5, -7, 12, 1), (123456789, 42, -9, 4000000000), (-1, -1, -1, 4000000000))]),
@@ -369,7 +373,9 @@ row("D8-RHINO-CENSUS-0512", "ProceduralNoise", "CellNoise, NoiseTexture",
      cl("c3", "the texture is constant over a cell and changes between cells: points inside cell 2 1 0 at scale 4, the cell border and the cell next to it", "noisetex",
         [mk("noisetex", "inside, low corner", [0.5, 0.25, 0.0, 4, 3], 1e-14), mk("noisetex", "inside, high corner", [0.7499, 0.4999, 0.2499, 4, 3], 1e-14), mk("noisetex", "next cell in x", [0.75, 0.25, 0.0, 4, 3], 1e-14),
          mk("noisetex", "next cell in y", [0.5, 0.5, 0.0, 4, 3], 1e-14), mk("noisetex", "next cell in z", [0.5, 0.25, 0.25, 4, 3], 1e-14), mk("noisetex", "negative point", [-0.1, -0.6, -0.3, 2, 3], 1e-14),
-         mk("noisetex", "scale 1", [2.5, 1.5, 0.5, 1, 9], 1e-14), mk("noisetex", "not finite point reads cell 0", [float("nan"), 0.5, 0.5, 1, 9], 1e-14)])])
+         mk("noisetex", "scale 1", [2.5, 1.5, 0.5, 1, 9], 1e-14), mk("noisetex", "not finite point reads cell 0", [float("nan"), 0.5, 0.5, 1, 9], 1e-14),
+         mk("noisetex", "huge point saturates", [1e30, -1e30, 1e19, 1, 9], 1e-14), mk("noisetex", "huge scale saturates", [3.0, -3.0, 0.5, 1e300, 9], 1e-14), mk("noisetex", "just below the limit", [4611686018427387392.0, -4611686018427387392.0, 0.0, 1, 9], 1e-14),
+         mk("noisetex", "at the limit", [4611686018427387904.0, -4611686018427387904.0, 0.0, 1, 9], 1e-14), mk("noisetex", "product overflows to infinity", [1e300, 1e300, 1e300, 1e300, 9], 1e-14)])])
 row("D8-RHINO-CENSUS-0506", "ProceduralGranite", "GraniteColour",
     "Granite procedural texture (kernel GraniteColour): speckles by cell noise: a point takes the speck colour where the noise of its cell floor(scale p) is below the density and the base colour elsewhere, so a density of 0 gives no speck and a density of 1 every cell.",
     "the texture editor panel, speck size distribution, colour variation inside a speck, the resemblance to real granite and the reference application's pattern",
@@ -507,14 +513,15 @@ row("D8-RHINO-CENSUS-0516", "ProceduralResample", "ResampleUv",
          mk("resample", "exactly zero and one", [0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0], 1e-12), mk("resample", "scaled into the limit", [0.6, 0.3, 2.0, 5.0, 0.1, 0.0, 0], 1e-12)])])
 # ---- bitmap
 row("D8-RHINO-CENSUS-0517", "ProceduralSimpleBitmap", "SampleBitmap",
-    "Simple Bitmap procedural texture (kernel SampleBitmap): a bitmap of width by height texels (row 0 at v = 0, column 0 at u = 0) is read at (u, v) with the nearest texel, column floor(u width) and row floor(v height), either wrapped modulo the size (also below zero) or limited to the first and last texel; an empty bitmap, or one whose texel count differs from width times height, reads black.",
+    "Simple Bitmap procedural texture (kernel SampleBitmap): a bitmap of width by height texels (row 0 at v = 0, column 0 at u = 0) is read at (u, v) with the nearest texel, column floor(u width) and row floor(v height), either wrapped modulo the size (also below zero) or limited to the first and last texel; an empty bitmap, or one whose texel count differs from width times height, reads black; a coordinate that is not finite reads index 0 and a very large one saturates its index at plus or minus 2^62 before the wrapping or limiting.",
     "decoding image files, mip-mapped or bilinear filtering, colour management of the bitmap, flipping conventions of image files and the appearance of the reference application's bitmap texture",
     [cl("c1", "the centres of the six texels of a 3 by 2 bitmap, and the lower edges of texels (u = 1/3 starts column 1, v = 1/2 starts row 1)", "bitmap",
         [mk("bitmap", "texel %d %d" % (i, j), [(i + 0.5) / 3.0, (j + 0.5) / 2.0, 0, 0], 0) for j in range(2) for i in range(3)] + [mk("bitmap", "lower edge column 1", [1.0 / 3.0 + 1e-9, 0.1, 0, 0], 0), mk("bitmap", "just under column 1", [1.0 / 3.0 - 1e-9, 0.1, 0, 0], 0),
          mk("bitmap", "lower edge row 1", [0.1, 0.5, 0, 0], 0), mk("bitmap", "just under row 1", [0.1, 0.4999, 0, 0], 0)]),
      cl("c2", "limit mode takes the first texel below 0 and the last above 1, wrap mode repeats with period 1 also for negative coordinates and takes u = 1 as column 0", "bitmap",
         [mk("bitmap", "limit below", [-0.7, -0.2, 0, 0], 0), mk("bitmap", "limit above", [1.7, 4.2, 0, 0], 0), mk("bitmap", "limit at one", [1.0, 1.0, 0, 0], 0), mk("bitmap", "wrap at one", [1.0, 1.0, 1, 0], 0),
-         mk("bitmap", "wrap period", [1.5, 1.75, 1, 0], 0), mk("bitmap", "wrap negative", [-0.1, -0.25, 1, 0], 0), mk("bitmap", "wrap far negative", [-3.5, -2.25, 1, 0], 0), mk("bitmap", "not finite reads index 0", [float("nan"), float("nan"), 1, 0], 0)]),
+         mk("bitmap", "wrap period", [1.5, 1.75, 1, 0], 0), mk("bitmap", "wrap negative", [-0.1, -0.25, 1, 0], 0), mk("bitmap", "wrap far negative", [-3.5, -2.25, 1, 0], 0), mk("bitmap", "not finite reads index 0", [float("nan"), float("nan"), 1, 0], 0),
+         mk("bitmap", "huge wrapped saturates", [1e30, -1e30, 1, 0], 0), mk("bitmap", "huge wrapped other sign", [-1e30, 1e19, 1, 0], 0), mk("bitmap", "huge limited", [1e30, -1e30, 0, 0], 0), mk("bitmap", "huge limited other sign", [-1e30, 1e30, 0, 0], 0)]),
      cl("c3", "an empty bitmap, one with five texels instead of six, and ones with a width or a height of 0 read black", "bitmap", [mk("bitmap", "empty", [0.5, 0.5, 0, 1], 0), mk("bitmap", "texel count mismatch", [0.5, 0.5, 0, 2], 0), mk("bitmap", "texel count mismatch wrapped", [0.1, 0.1, 1, 2], 0),
                                     mk("bitmap", "width 0", [0.5, 0.5, 0, 3], 0), mk("bitmap", "width 0 wrapped", [0.5, 0.5, 1, 3], 0), mk("bitmap", "height 0", [0.5, 0.5, 0, 4], 0), mk("bitmap", "height 0 wrapped", [0.5, 0.5, 1, 4], 0)]),
      cl("c4", "a bitmap of one texel is valid and is read everywhere, wrapped or limited", "bitmap", [mk("bitmap", "one texel limited", [0.7, 0.2, 0, 5], 0), mk("bitmap", "one texel wrapped far", [-4.3, 9.9, 1, 5], 0)])])
@@ -538,7 +545,7 @@ def parse_clause():
 
 
 row(GH + "0243", "GraphMapperBezier", "EvalMapper (Bezier)",
-    "Graph Mapper type Bezier (kernel EvalMapper, ParseMapperKind): y at x is read from the cubic Bezier curve from (0, 0) through the control points (x1, y1) and (x2, y2) to (1, 1) with x limited to 0 .. 1; control points whose x lies outside 0 .. 1 and a wrong count of numbers are refused with a message; the type name is read exactly (case and spaces count).",
+    "Graph Mapper type Bezier (kernel EvalMapper, ParseMapperKind): y at x is read from the cubic Bezier curve from (0, 0) through the control points (x1, y1) and (x2, y2) to (1, 1) with x limited to 0 .. 1, the curve parameter found by 60 halvings (precision about 1e-17, pinned here to 1e-10 on y); control points whose x lies outside 0 .. 1 and a wrong count of numbers are refused with a message; the type name is read exactly (case and spaces count).",
     "the interactive control point dragging on the canvas, domain mapping of the graph input and output ranges, snapping, saving of the graph and the appearance of the reference application's mapper",
     [cl("c1", "the straight curve (control points on the diagonal 1/3, 1/3 and 2/3, 2/3) gives y = x, and an S-curve and an ease-in curve at six x values each", "mapper",
         [mp("diagonal x %g" % x, "Bezier", x, (1 / 3.0, 1 / 3.0, 2 / 3.0, 2 / 3.0)) for x in XS] + [mp("S-curve x %g" % x, "Bezier", x, (0.5, 0.0, 0.5, 1.0)) for x in XS] + [mp("ease-in x %g" % x, "Bezier", x, (0.8, 0.1, 0.9, 0.4)) for x in XS]),
@@ -551,7 +558,7 @@ row(GH + "0243", "GraphMapperBezier", "EvalMapper (Bezier)",
          mp("three numbers", "Bezier", 0.5, (0.1, 0.2, 0.7)), mp("five numbers", "Bezier", 0.5, (0.1, 0.2, 0.7, 0.9, 1.0)), mp("x not finite", "Bezier", float("inf"), (0.1, 0.2, 0.7, 0.9))]),
      parse_clause()])
 row(GH + "0244", "GraphMapperConic", "EvalMapper (Conic)",
-    "Graph Mapper type Conic (kernel EvalMapper, ParseMapperKind): y at x is read from the rational quadratic (conic section) curve from (0, 0) with the control point (cx, cy) and weight w to (1, 1), x limited to 0 .. 1; a control x outside 0 .. 1, a weight that is not above 0 and a wrong count of numbers are refused with a message.",
+    "Graph Mapper type Conic (kernel EvalMapper, ParseMapperKind): y at x is read from the rational quadratic (conic section) curve from (0, 0) with the control point (cx, cy) and weight w to (1, 1), x limited to 0 .. 1, solved in closed form by the oracle and by 60 halvings of the parameter in the kernel (precision about 1e-17, pinned here to 1e-10 on y); a control x outside 0 .. 1, a weight that is not above 0 and a wrong count of numbers are refused with a message.",
     "the interactive control dragging on the canvas, domain mapping of the graph ranges, saving of the graph and the appearance of the reference application's mapper",
     [cl("c1", "weight 1 (a parabola arc), 3 (flatter towards the control point) and 0.4 with the control point (0.3, 0.8) at six x values each", "mapper",
         [mp("w 1 x %g" % x, "Conic", x, (0.3, 0.8, 1.0)) for x in XS] + [mp("w 3 x %g" % x, "Conic", x, (0.3, 0.8, 3.0)) for x in XS] + [mp("w 0.4 x %g" % x, "Conic", x, (0.3, 0.8, 0.4)) for x in XS]),

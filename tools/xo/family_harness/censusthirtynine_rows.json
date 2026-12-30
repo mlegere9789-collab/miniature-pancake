@@ -53,7 +53,7 @@
   "id": "D8-RHINO-CENSUS-0512",
   "test": "extra::FamCensusThirtyNineProceduralNoise",
   "op": "CellNoise, NoiseTexture",
-  "statement": "Noise procedural texture (kernel CellNoise, NoiseTexture): white noise that is constant on each cell of the grid floor(scale p) and takes one value in 0 up to (not including) 1 per cell, given by chaining the public MurmurHash3 finaliser over the seed and the three cell numbers (taken modulo 2^32); the same cell and seed always give the same value.",
+  "statement": "Noise procedural texture (kernel CellNoise, NoiseTexture): white noise that is constant on each cell of the grid floor(scale p) and takes one value in 0 up to (not including) 1 per cell, given by chaining the public MurmurHash3 finaliser over the seed and the three cell numbers (taken modulo 2^32); the same cell and seed always give the same value; a cell number beyond plus or minus 2^62 (a very large point or scale) saturates at that limit and a point or product that is not finite is cell 0.",
   "rest": "the texture editor panel, colour output and ramps, filtering and anti-aliasing of the noise, three dimensional versus surface mapping and the resemblance to the reference application's pattern",
   "clauses": [
    {
@@ -69,8 +69,8 @@
     "text": "the texture is constant over a cell and changes between cells: points inside cell 2 1 0 at scale 4, the cell border and the cell next to it"
    }
   ],
-  "cases": 21,
-  "corpus": "tables of 21 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 3 clauses",
+  "cases": 26,
+  "corpus": "tables of 26 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 3 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
@@ -431,7 +431,7 @@
   "id": "D8-RHINO-CENSUS-0517",
   "test": "extra::FamCensusThirtyNineProceduralSimpleBitmap",
   "op": "SampleBitmap",
-  "statement": "Simple Bitmap procedural texture (kernel SampleBitmap): a bitmap of width by height texels (row 0 at v = 0, column 0 at u = 0) is read at (u, v) with the nearest texel, column floor(u width) and row floor(v height), either wrapped modulo the size (also below zero) or limited to the first and last texel; an empty bitmap, or one whose texel count differs from width times height, reads black.",
+  "statement": "Simple Bitmap procedural texture (kernel SampleBitmap): a bitmap of width by height texels (row 0 at v = 0, column 0 at u = 0) is read at (u, v) with the nearest texel, column floor(u width) and row floor(v height), either wrapped modulo the size (also below zero) or limited to the first and last texel; an empty bitmap, or one whose texel count differs from width times height, reads black; a coordinate that is not finite reads index 0 and a very large one saturates its index at plus or minus 2^62 before the wrapping or limiting.",
   "rest": "decoding image files, mip-mapped or bilinear filtering, colour management of the bitmap, flipping conventions of image files and the appearance of the reference application's bitmap texture",
   "clauses": [
    {
@@ -451,8 +451,8 @@
     "text": "a bitmap of one texel is valid and is read everywhere, wrapped or limited"
    }
   ],
-  "cases": 27,
-  "corpus": "tables of 27 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 4 clauses",
+  "cases": 31,
+  "corpus": "tables of 31 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 4 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
@@ -464,7 +464,7 @@
   "id": "D8-GH-CENSUS-0243",
   "test": "extra::FamCensusThirtyNineGraphMapperBezier",
   "op": "EvalMapper (Bezier)",
-  "statement": "Graph Mapper type Bezier (kernel EvalMapper, ParseMapperKind): y at x is read from the cubic Bezier curve from (0, 0) through the control points (x1, y1) and (x2, y2) to (1, 1) with x limited to 0 .. 1; control points whose x lies outside 0 .. 1 and a wrong count of numbers are refused with a message; the type name is read exactly (case and spaces count).",
+  "statement": "Graph Mapper type Bezier (kernel EvalMapper, ParseMapperKind): y at x is read from the cubic Bezier curve from (0, 0) through the control points (x1, y1) and (x2, y2) to (1, 1) with x limited to 0 .. 1, the curve parameter found by 60 halvings (precision about 1e-17, pinned here to 1e-10 on y); control points whose x lies outside 0 .. 1 and a wrong count of numbers are refused with a message; the type name is read exactly (case and spaces count).",
   "rest": "the interactive control point dragging on the canvas, domain mapping of the graph input and output ranges, snapping, saving of the graph and the appearance of the reference application's mapper",
   "clauses": [
    {
@@ -497,7 +497,7 @@
   "id": "D8-GH-CENSUS-0244",
   "test": "extra::FamCensusThirtyNineGraphMapperConic",
   "op": "EvalMapper (Conic)",
-  "statement": "Graph Mapper type Conic (kernel EvalMapper, ParseMapperKind): y at x is read from the rational quadratic (conic section) curve from (0, 0) with the control point (cx, cy) and weight w to (1, 1), x limited to 0 .. 1; a control x outside 0 .. 1, a weight that is not above 0 and a wrong count of numbers are refused with a message.",
+  "statement": "Graph Mapper type Conic (kernel EvalMapper, ParseMapperKind): y at x is read from the rational quadratic (conic section) curve from (0, 0) with the control point (cx, cy) and weight w to (1, 1), x limited to 0 .. 1, solved in closed form by the oracle and by 60 halvings of the parameter in the kernel (precision about 1e-17, pinned here to 1e-10 on y); a control x outside 0 .. 1, a weight that is not above 0 and a wrong count of numbers are refused with a message.",
   "rest": "the interactive control dragging on the canvas, domain mapping of the graph ranges, saving of the graph and the appearance of the reference application's mapper",
   "clauses": [
    {

@@ -55,11 +55,16 @@ inline double CellNoise(long long ix, long long iy, long long iz, std::uint32_t 
   h = HashMix32(h ^ static_cast<std::uint32_t>(static_cast<std::uint64_t>(iz)));
   return static_cast<double>(h) / 4294967296.0;
 }
-// The cell number floor(v scale); a value that is not finite counts as cell 0.
-inline long long CellOf(double v, double scale) {
-  const double c = std::floor(v * scale);
-  return std::isfinite(c) ? static_cast<long long>(c) : 0LL;
+// A whole-number double as a cell number: a value that is not finite counts as 0, one beyond +-2^62 saturates at +-2^62 (so the conversion to an integer is always defined).
+inline long long ClampCell(double c) {
+  if (!std::isfinite(c)) return 0LL;
+  const double lim = 4611686018427387904.0;
+  if (c >= lim) return 4611686018427387904LL;
+  if (c <= -lim) return -4611686018427387904LL;
+  return static_cast<long long>(c);
 }
+// The cell number floor(v scale), saturating at +-2^62; a value that is not finite counts as cell 0.
+inline long long CellOf(double v, double scale) { return ClampCell(std::floor(v * scale)); }
 // The noise texture: the cell noise of the cell floor(scale p) in each axis.
 inline double NoiseTexture(double x, double y, double z, double scale, std::uint32_t seed) { return CellNoise(CellOf(x, scale), CellOf(y, scale), CellOf(z, scale), seed); }
 // The granite texture: the speck colour where the cell noise of the cell floor(scale p) is below the density (so a density of 0 gives none and of 1 or more every cell), else the base colour.
@@ -231,12 +236,12 @@ struct Bitmap {
   std::vector<Rgb3> texels;
 };
 // Nearest-texel reading: column floor(u width), row floor(v height); with `wrap` the index is reduced modulo the size (negative included), otherwise limited to the first and last texel.
-// An empty bitmap, or one whose texel count differs from width times height, reads black; a coordinate that is not finite reads index 0.
+// An empty bitmap, or one whose texel count differs from width times height, reads black; a coordinate that is not finite reads index 0; the index before wrapping or limiting saturates at +-2^62.
 inline Rgb3 SampleBitmap(const Bitmap& bm, double u, double v, bool wrap) {
   if (bm.width < 1 || bm.height < 1 || bm.texels.size() != static_cast<std::size_t>(bm.width) * static_cast<std::size_t>(bm.height)) return {0.0, 0.0, 0.0};
   auto pick = [wrap](double t, int n) {
     const double c = std::floor(t * n);
-    long long i = std::isfinite(c) ? static_cast<long long>(c) : 0LL;
+    long long i = ClampCell(c);
     if (wrap) {
       i %= n;
       if (i < 0) i += n;

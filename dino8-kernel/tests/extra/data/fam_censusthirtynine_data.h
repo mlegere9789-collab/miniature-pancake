@@ -65,6 +65,11 @@ inline const std::vector<Case> k_rhino0512_c3 = {
     {"negative point", {-0.1, -0.6, -0.3, 2.0, 3.0}, {0.3062001944053918}, 1e-14},
     {"scale 1", {2.5, 1.5, 0.5, 1.0, 9.0}, {0.33255760837346315}, 1e-14},
     {"not finite point reads cell 0", {NAN, 0.5, 0.5, 1.0, 9.0}, {0.24801649525761604}, 1e-14},
+    {"huge point saturates", {1e+30, -1e+30, 1e+19, 1.0, 9.0}, {0.24801649525761604}, 1e-14},
+    {"huge scale saturates", {3.0, -3.0, 0.5, 1e+300, 9.0}, {0.24801649525761604}, 1e-14},
+    {"just below the limit", {4.6116860184273874e+18, -4.6116860184273874e+18, 0.0, 1.0, 9.0}, {0.05811746185645461}, 1e-14},
+    {"at the limit", {4.611686018427388e+18, -4.611686018427388e+18, 0.0, 1.0, 9.0}, {0.24801649525761604}, 1e-14},
+    {"product overflows to infinity", {1e+300, 1e+300, 1e+300, 1e+300, 9.0}, {0.24801649525761604}, 1e-14},
 };
 
 inline const std::vector<Case> k_rhino0506_c1 = {
@@ -475,6 +480,10 @@ inline const std::vector<Case> k_rhino0517_c2 = {
     {"wrap negative", {-0.1, -0.25, 1.0, 0.0}, {1.0, 0.0, 1.0}, 0.0},
     {"wrap far negative", {-3.5, -2.25, 1.0, 0.0}, {0.0, 1.0, 1.0}, 0.0},
     {"not finite reads index 0", {NAN, NAN, 1.0, 0.0}, {1.0, 0.0, 0.0}, 0.0},
+    {"huge wrapped saturates", {1e+30, -1e+30, 1.0, 0.0}, {0.0, 1.0, 0.0}, 0.0},
+    {"huge wrapped other sign", {-1e+30, 1e+19, 1.0, 0.0}, {0.0, 0.0, 1.0}, 0.0},
+    {"huge limited", {1e+30, -1e+30, 0.0, 0.0}, {0.0, 0.0, 1.0}, 0.0},
+    {"huge limited other sign", {-1e+30, 1e+30, 0.0, 0.0}, {1.0, 1.0, 0.0}, 0.0},
 };
 
 inline const std::vector<Case> k_rhino0517_c3 = {
