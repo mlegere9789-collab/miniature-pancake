@@ -469,14 +469,14 @@
     "text": "NaN refused"
    }
   ],
-  "corpus": "twelve clampings (inside, at the ends, outside, a one-point range, reversed ends) and three NaN refusals",
+  "corpus": "sixteen clampings (inside, at the ends, zeros of both signs at the ends, outside, a one-point range, reversed ends) and three NaN refusals",
   "id": "D8-GH-MATHS-0156",
   "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: inside the range and at its ends; c2: clamped to an end; c3: ends given in either order; c4: NaN refused; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8516.",
   "op": "Clamp",
   "program": "grasshopper",
   "rest": "clamping to a domain object, trees of inputs, and the component's own port names",
   "split_id": "D8-GH-SPLITB-8516",
-  "statement": "Dino 8 provides Clamp (Maths > Util): a number is limited to the closed range between two given ends (the ends may come in either order); a number inside, or equal to an end, is unchanged, infinities clamp to the ends; NaN in any argument is refused and leaves the result untouched.",
+  "statement": "Dino 8 provides Clamp (Maths > Util): a number is limited to the closed range between two given ends (the ends may come in either order); a number inside, or equal to an end, is unchanged (including the sign of a zero: -0 stays -0 and +0 stays +0), infinities clamp to the ends; NaN in any argument is refused and leaves the result untouched.",
   "test": "extra::FamCensusTwentyFourClamp",
   "tolerance": {
    "class": "EXACT",
@@ -498,14 +498,14 @@
     "text": "empty list and NaN refused"
    }
   ],
-  "corpus": "seven lists (unsorted, the lowest last, the highest first, single, equal, negative, infinite) and four refusals",
+  "corpus": "eleven lists (unsorted, the lowest last, the highest first, single, equal, negative, infinite, zeros of both signs) and four refusals",
   "id": "D8-GH-MATHS-0157",
   "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: lowest and highest of a list; c2: single, equal, negative and infinite; c3: empty list and NaN refused; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8517.",
   "op": "Extremes",
   "program": "grasshopper",
   "rest": "extremes of a tree per branch, extremes of the domain objects, the indices of the extremes, and the component's own port names",
   "split_id": "D8-GH-SPLITB-8517",
-  "statement": "Dino 8 provides Extremes (Maths > Util): the lowest and the highest number of a list; a list with a NaN in any place, or an empty list, is refused and leaves both results untouched.",
+  "statement": "Dino 8 provides Extremes (Maths > Util): the lowest and the highest number of a list (of equal numbers, such as +0 and -0, the first one in the list is returned); a list with a NaN in any place, or an empty list, is refused and leaves both results untouched.",
   "test": "extra::FamCensusTwentyFourExtremes",
   "tolerance": {
    "class": "EXACT",
@@ -647,14 +647,14 @@
     "text": "empty list and NaN refused"
    }
   ],
-  "corpus": "seven nearest cases, five tie cases and five refusals; the oracle is python min over the distance",
+  "corpus": "seven nearest cases, five tie cases, seven huge-value cases and twelve refusals; the oracle is python min over the distance",
   "id": "D8-GH-SETS-0104",
   "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: the nearest member; c2: ties go to the first; c3: target beyond the ends; c4: empty list and NaN refused; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8522.",
   "op": "FindSimilar",
   "program": "grasshopper",
-  "rest": "the reference application's second closest member and its output for lists of points or text, and the component's own port names",
+  "rest": "the reference application's second closest member, its output for lists of points or text, and the result for infinite numbers (here refused, not pinned to any reference behaviour), and the component's own port names",
   "split_id": "D8-GH-SPLITB-8522",
-  "statement": "Dino 8 provides Find Similar Member (Sets > Sets) on a list of numbers and a target number: the index (from 0) and value of the member with the smallest distance to the target, the first of equally near members winning; an empty list, a NaN target or a NaN member is refused and leaves both results untouched.",
+  "statement": "Dino 8 provides Find Similar Member (Sets > Sets) on a list of numbers and a target number: the index (from 0) and value of the member with the smallest distance to the target, the first of equally near members winning; an empty list, a NaN or infinite target, or a NaN or infinite member is refused and leaves both results untouched; distances beyond the double range (huge members of opposite signs) are compared without overflow.",
   "test": "extra::FamCensusTwentyFourFindSimilarMember",
   "tolerance": {
    "class": "EXACT",
@@ -734,14 +734,14 @@
     "text": "zero, opposite and non-finite refused"
    }
   ],
-  "corpus": "six rotations about the origin, three about other centres, five parallel or nearly parallel cases, and twelve refusals; the oracle is a unit-quaternion rotation",
+  "corpus": "six rotations about the origin, three about other centres, eight parallel or nearly parallel cases, and twelve refusals; the oracle is a unit-quaternion rotation",
   "id": "D8-GH-XFORM-0033",
   "notes": "P2 census24 2026-12-30: narrowed to the clauses c1: rotation about the origin carrying one direction onto the other; c2: rotation about another centre; c3: parallel directions leave the point; c4: zero, opposite and non-finite refused; independent Python oracle in tools/xo/family_harness/gen_censustwentyfour.py; remainder row D8-GH-SPLITB-8525.",
   "op": "RotateDirection",
   "program": "grasshopper",
-  "rest": "rotating whole geometry objects, the exact position of the parallel limit between 1e-13 and 1e-7, the choice of axis for opposite directions, and the component's own port names",
+  "rest": "rotating whole geometry objects, the exact position of the parallel limit between 5e-13 and 2e-12, the choice of axis for opposite directions, and the component's own port names",
   "split_id": "D8-GH-SPLITB-8525",
-  "statement": "Dino 8 provides Rotate Direction (Transform > Euclidean) on a point: the point is turned about the centre by the shortest rotation that carries the first direction onto the second (axis along the cross product of the two directions, direction lengths do not matter, the centre and points on the axis stay); parallel directions (cross product of the unit directions below 1e-12, pinned between a sine of 1e-13 and 1e-7) leave the point as it is; opposite directions, zero or non-finite arguments are refused and leave the point untouched.",
+  "statement": "Dino 8 provides Rotate Direction (Transform > Euclidean) on a point: the point is turned about the centre by the shortest rotation that carries the first direction onto the second (axis along the cross product of the two directions, direction lengths do not matter, the centre and points on the axis stay); parallel directions (cross product of the unit directions below 1e-12, pinned between a sine of 5e-13, treated as parallel, and 2e-12, turned) leave the point as it is; opposite directions, zero or non-finite arguments are refused and leave the point untouched.",
   "test": "extra::FamCensusTwentyFourRotateDirection",
   "tolerance": {
    "class": "ABSOLUTE",

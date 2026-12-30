@@ -189,6 +189,9 @@ for lab, cl, x, lo, hi in [("inside the range", "c1", 5.0, 0.0, 10.0), ("negativ
                            ("a one-point range", "c2", 7.0, 3.0, 3.0), ("reversed range, inside", "c3", 5.0, 10.0, 0.0), ("reversed range, below", "c3", -1.0, 10.0, 0.0), ("reversed range, above", "c3", 11.0, 10.0, 0.0)]:
     a, bb = min(lo, hi), max(lo, hi)
     clamp.append((lab, cl, x, lo, hi, False, min(max(x, a), bb)))
+for lab, cl, x, lo, hi, w in [("negative zero at the low end stays negative zero", "c1", -0.0, 0.0, 10.0, -0.0), ("positive zero above a negative-zero low end stays positive zero", "c1", 0.0, -0.0, 10.0, 0.0),
+                              ("negative zero at the high end stays negative zero", "c1", -0.0, -10.0, 0.0, -0.0), ("positive zero below a negative-zero high end stays positive zero", "c1", 0.0, -10.0, -0.0, 0.0)]:
+    clamp.append((lab, cl, x, lo, hi, False, w))
 for lab, x, lo, hi in [("NaN value", NAN, 0.0, 1.0), ("NaN low end", 0.5, NAN, 1.0), ("NaN high end", 0.5, 0.0, NAN)]:
     clamp.append((lab, "c4", x, lo, hi, True, 0.0))
 OUT["k_clamp"] = ("ClampCase", [f'{{{q(l)}, {q(c)}, {d(x)}, {d(lo)}, {d(hi)}, {b(r)}, {d(w)}}}' for l, c, x, lo, hi, r, w in clamp])
@@ -198,6 +201,9 @@ ext = []
 for lab, cl, v in [("unsorted numbers", "c1", [3.0, -1.0, 7.5, 2.0]), ("the lowest comes last", "c1", [5.0, 4.0, 3.0, -9.0]), ("the highest comes first", "c1", [9.0, 1.0, 2.0]),
                    ("a single number", "c2", [4.0]), ("all equal", "c2", [2.0, 2.0, 2.0]), ("all negative", "c2", [-3.0, -7.0, -5.0]), ("infinities", "c2", [1.0, INF, -INF])]:
     ext.append((lab, cl, v, False, min(v), max(v)))
+for lab, v, lo, hi in [("zeros of both signs, positive first: the first of equal numbers is kept", [0.0, -0.0], 0.0, 0.0), ("zeros of both signs, negative first: the first of equal numbers is kept", [-0.0, 0.0], -0.0, -0.0),
+                       ("a later equal number does not replace an earlier one", [-0.0, 3.0, 0.0, -1.0, -0.0], -1.0, 3.0), ("an equal low and high of negative zero", [-0.0, -0.0], -0.0, -0.0)]:
+    ext.append((lab, "c2", v, False, lo, hi))
 for lab, v in [("an empty list", []), ("a NaN in the middle", [1.0, NAN, 3.0]), ("a NaN first", [NAN, 1.0]), ("a NaN last", [1.0, NAN])]:
     ext.append((lab, "c3", v, True, 0.0, 0.0))
 OUT["k_ext"] = ("ExtCase", [f'{{{q(l)}, {q(c)}, {dbls(v)}, {b(r)}, {d(lo)}, {d(hi)}}}' for l, c, v, r, lo, hi in ext])
@@ -333,9 +339,17 @@ for lab, cl, lst, t in [("a clear nearest", "c1", [1.0, 5.0, 9.0], 6.0), ("the n
                         ("an exact member", "c1", [3.0, 7.0, 11.0], 7.0), ("negative numbers", "c1", [-8.0, -3.0, 4.0], -4.0), ("a single number", "c1", [5.0], -100.0),
                         ("a tie goes to the first (below first)", "c2", [4.0, 6.0], 5.0), ("a tie goes to the first (above first)", "c2", [6.0, 4.0], 5.0), ("a tie later in the list", "c2", [0.0, 4.0, 6.0, 9.0], 5.0),
                         ("equal members give the first", "c2", [3.0, 3.0, 3.0], 3.0), ("a later one is strictly closer", "c2", [3.0, 4.0, 4.9], 5.0), ("target beyond both ends", "c3", [1.0, 2.0], 1e9)]:
-    idx = min(range(len(lst)), key=lambda i: abs(lst[i] - t))
+    idx = min(range(len(lst)), key=lambda i: abs(Fraction(lst[i]) - Fraction(t)))  # exact rational distances (no overflow); min keeps the first of equals
     sim.append((lab, cl, lst, t, False, idx, lst[idx]))
-for lab, lst, t in [("an empty list", [], 1.0), ("a NaN target", [1.0, 2.0], NAN), ("a NaN member", [1.0, NAN, 3.0], 2.0), ("a NaN member first", [NAN, 1.0], 1.0), ("a NaN member last", [1.0, NAN], 1.0)]:
+for lab, cl, lst, t in [("both distances overflow, the second member is nearer", "c3", [-1.7e308, -1e308], 1.7e308), ("both distances overflow, the first member is nearer", "c3", [-1e308, -1.7e308], 1.7e308),
+                        ("both distances overflow and are equal, the first wins", "c3", [-1.7e308, -1.7e308], 1.7e308), ("only the first distance overflows", "c3", [-1.7e308, 1e308], 1.7e308),
+                        ("only a later distance overflows", "c3", [1e308, -1.7e308], 1.7e308), ("both overflow, the nearest is the last of three", "c3", [-1.7e308, -1.5e308, -1.2e308], 1.7e308),
+                        ("huge members and a huge target of the same sign", "c3", [1.5e308, 1.7e308], 1.6e308)]:
+    idx = min(range(len(lst)), key=lambda i: abs(Fraction(lst[i]) - Fraction(t)))
+    sim.append((lab, cl, lst, t, False, idx, lst[idx]))
+for lab, lst, t in [("an empty list", [], 1.0), ("a NaN target", [1.0, 2.0], NAN), ("a NaN member", [1.0, NAN, 3.0], 2.0), ("a NaN member first", [NAN, 1.0], 1.0), ("a NaN member last", [1.0, NAN], 1.0),
+                    ("an infinite target", [1.0, 2.0], INF), ("a minus infinite target", [1.0, 2.0], -INF), ("an infinite member with an infinite target", [5.0, INF], INF), ("opposite infinite members with an infinite target", [-INF, INF], INF),
+                    ("an infinite member first", [INF, 1.0], 1.0), ("a minus infinite member last", [1.0, -INF], 1.0), ("an infinite member in the middle", [1.0, INF, 2.0], 1.5)]:
     sim.append((lab, "c4", lst, t, True, 0, 0.0))
 OUT["k_sim"] = ("SimCase", [f'{{{q(l)}, {q(c)}, {dbls(lst)}, {d(t)}, {b(r)}, {i}, {d(v)}}}' for l, c, lst, t, r, i, v in sim])
 
@@ -396,9 +410,13 @@ for lab, cl, p, c, f, t in [("x axis onto y axis turns (1,0,0) into (0,1,0)", "c
                             ("a general centre and directions", "c2", (5.0, 4.0, -2.0), (1.0, -2.0, 3.0), (2.0, 1.0, -1.0), (-1.0, 3.0, 2.0)),
                             ("equal directions leave the point", "c3", (1.0, 2.0, 3.0), (0.5, 0.5, 0.5), (1.0, 0.0, 0.0), (1.0, 0.0, 0.0)), ("parallel directions of different length", "c3", (1.0, 2.0, 3.0), O, (1.0, 0.0, 0.0), (7.0, 0.0, 0.0)),
                             ("a sine of 1e-13 counts as parallel", "c3", (1.0, 2.0, 3.0), O, (1.0, 0.0, 0.0), (1.0, 1e-13, 0.0)),
+                            ("a sine of 1e-13 far from the centre counts as parallel", "c3", (0.0, 1e6, 5.0), O, (1.0, 0.0, 0.0), (1.0, 1e-13, 0.0)),
+                            ("a sine of 5e-13 far from the centre counts as parallel", "c3", (0.0, 1e6, 5.0), O, (1.0, 0.0, 0.0), (1.0, 5e-13, 0.0)),
+                            ("a sine of 2e-12 far from the centre is turned", "c3", (0.0, 1e6, 5.0), O, (1.0, 0.0, 0.0), (1.0, 2e-12, 0.0)),
+                            ("a sine of 1e-11 far from the centre is turned", "c3", (0.0, 1e6, 5.0), O, (1.0, 0.0, 0.0), (1.0, 1e-11, 0.0)),
                             ("a sine of 1e-7 is turned", "c3", (1.0, 2.0, 3.0), O, (1.0, 0.0, 0.0), (1.0, 1e-7, 0.0)),
                             ("nearly against each other is turned (sine 1e-3)", "c3", (0.0, 1.0, 0.0), O, (1.0, 0.0, 0.0), (-1.0, 1e-3, 0.0))]:
-    w = (list(p) if cl == "c3" and ("parallel" in lab or "equal" in lab or "1e-13" in lab) else rot_o(p, c, f, t))
+    w = (list(p) if cl == "c3" and ("parallel" in lab or "equal" in lab or "counts as parallel" in lab) else rot_o(p, c, f, t))
     rot.append((lab, cl, p, c, f, t, False, w, 1e-9))
 for lab, p, c, f, t in [("a zero first direction", (1.0, 0.0, 0.0), O, (0.0, 0.0, 0.0), (1.0, 0.0, 0.0)), ("a zero second direction", (1.0, 0.0, 0.0), O, (1.0, 0.0, 0.0), (0.0, 0.0, 0.0)),
                         ("opposite directions", (1.0, 2.0, 3.0), O, (1.0, 0.0, 0.0), (-2.0, 0.0, 0.0)), ("opposite directions along a diagonal", (1.0, 2.0, 3.0), O, (1.0, 1.0, 1.0), (-1.0, -1.0, -1.0)),
@@ -474,12 +492,12 @@ ROWS = [
          rest="the reference application's own result for a number in no interval (an index of -1 or a null), two-dimensional domains, and the component's own port names", corpus="thirteen searches (inside, ends, overlap, reversed intervals) and nine refusals including numbers one step outside an end",
          tol="exact index"),
     dict(id="D8-GH-MATHS-0156", test="FamCensusTwentyFourClamp", op="Clamp", table="k_clamp", fn="CheckClamp", arg="", groups=["c1", "c2", "c3", "c4"], split="D8-GH-SPLITB-8516",
-         statement="Dino 8 provides Clamp (Maths > Util): a number is limited to the closed range between two given ends (the ends may come in either order); a number inside, or equal to an end, is unchanged, infinities clamp to the ends; NaN in any argument is refused and leaves the result untouched.",
-         rest="clamping to a domain object, trees of inputs, and the component's own port names", corpus="twelve clampings (inside, at the ends, outside, a one-point range, reversed ends) and three NaN refusals",
+         statement="Dino 8 provides Clamp (Maths > Util): a number is limited to the closed range between two given ends (the ends may come in either order); a number inside, or equal to an end, is unchanged (including the sign of a zero: -0 stays -0 and +0 stays +0), infinities clamp to the ends; NaN in any argument is refused and leaves the result untouched.",
+         rest="clamping to a domain object, trees of inputs, and the component's own port names", corpus="sixteen clampings (inside, at the ends, zeros of both signs at the ends, outside, a one-point range, reversed ends) and three NaN refusals",
          tol="exact value"),
     dict(id="D8-GH-MATHS-0157", test="FamCensusTwentyFourExtremes", op="Extremes", table="k_ext", fn="CheckExtremes", arg="", groups=["c1", "c2", "c3"], split="D8-GH-SPLITB-8517",
-         statement="Dino 8 provides Extremes (Maths > Util): the lowest and the highest number of a list; a list with a NaN in any place, or an empty list, is refused and leaves both results untouched.",
-         rest="extremes of a tree per branch, extremes of the domain objects, the indices of the extremes, and the component's own port names", corpus="seven lists (unsorted, the lowest last, the highest first, single, equal, negative, infinite) and four refusals",
+         statement="Dino 8 provides Extremes (Maths > Util): the lowest and the highest number of a list (of equal numbers, such as +0 and -0, the first one in the list is returned); a list with a NaN in any place, or an empty list, is refused and leaves both results untouched.",
+         rest="extremes of a tree per branch, extremes of the domain objects, the indices of the extremes, and the component's own port names", corpus="eleven lists (unsorted, the lowest last, the highest first, single, equal, negative, infinite, zeros of both signs) and four refusals",
          tol="exact values"),
     dict(id="D8-GH-MATHS-0159", test="FamCensusTwentyFourWeightedAverage", op="WeightedAverage", table="k_wav", fn="CheckWeighted", arg="", groups=["c1", "c2", "c3"], split="D8-GH-SPLITB-8518",
          statement="Dino 8 provides Weighted Average (Maths > Util): the sum of value times weight over the sum of the weights (negative and zero weights allowed); lists of different length, empty lists, a weight sum of exactly zero, and a result that is not finite are refused and leave the result untouched.",
@@ -498,8 +516,8 @@ ROWS = [
          rest="sets of numbers and other kinds of data, and the component's own port names and outputs", corpus="twelve list pairs; the oracle is python set.isdisjoint",
          tol="exact truth value"),
     dict(id="D8-GH-SETS-0104", test="FamCensusTwentyFourFindSimilarMember", op="FindSimilar", table="k_sim", fn="CheckSimilar", arg="", groups=["c1", "c2", "c3", "c4"], split="D8-GH-SPLITB-8522",
-         statement="Dino 8 provides Find Similar Member (Sets > Sets) on a list of numbers and a target number: the index (from 0) and value of the member with the smallest distance to the target, the first of equally near members winning; an empty list, a NaN target or a NaN member is refused and leaves both results untouched.",
-         rest="the reference application's second closest member and its output for lists of points or text, and the component's own port names", corpus="seven nearest cases, five tie cases and five refusals; the oracle is python min over the distance",
+         statement="Dino 8 provides Find Similar Member (Sets > Sets) on a list of numbers and a target number: the index (from 0) and value of the member with the smallest distance to the target, the first of equally near members winning; an empty list, a NaN or infinite target, or a NaN or infinite member is refused and leaves both results untouched; distances beyond the double range (huge members of opposite signs) are compared without overflow.",
+         rest="the reference application's second closest member, its output for lists of points or text, and the result for infinite numbers (here refused, not pinned to any reference behaviour), and the component's own port names", corpus="seven nearest cases, five tie cases, seven huge-value cases and twelve refusals; the oracle is python min over the distance",
          tol="exact index and value"),
     dict(id="D8-GH-SETS-0108", test="FamCensusTwentyFourSortText", op="SortText", table="k_sort", fn="CheckSort", arg="", groups=["c1", "c2", "c3"], split="D8-GH-SPLITB-8523",
          statement="Dino 8 provides Sort Text (Sets > Text) with ordinal ascending order: texts compare byte by byte (as UTF-8), so upper case letters sort before lower case, digits before letters, a prefix before its extensions and the empty text first; an empty list sorts to an empty list.",
@@ -510,8 +528,8 @@ ROWS = [
          rest="routing of trees by branch, wrapping or clamping of the gate, boolean gates, and the component's own port names", corpus="five selections and six refusals",
          tol="exact lists"),
     dict(id="D8-GH-XFORM-0033", test="FamCensusTwentyFourRotateDirection", op="RotateDirection", table="k_rot", fn="CheckRotate", arg="", groups=["c1", "c2", "c3", "c4"], split="D8-GH-SPLITB-8525",
-         statement="Dino 8 provides Rotate Direction (Transform > Euclidean) on a point: the point is turned about the centre by the shortest rotation that carries the first direction onto the second (axis along the cross product of the two directions, direction lengths do not matter, the centre and points on the axis stay); parallel directions (cross product of the unit directions below 1e-12, pinned between a sine of 1e-13 and 1e-7) leave the point as it is; opposite directions, zero or non-finite arguments are refused and leave the point untouched.",
-         rest="rotating whole geometry objects, the exact position of the parallel limit between 1e-13 and 1e-7, the choice of axis for opposite directions, and the component's own port names", corpus="six rotations about the origin, three about other centres, five parallel or nearly parallel cases, and twelve refusals; the oracle is a unit-quaternion rotation",
+         statement="Dino 8 provides Rotate Direction (Transform > Euclidean) on a point: the point is turned about the centre by the shortest rotation that carries the first direction onto the second (axis along the cross product of the two directions, direction lengths do not matter, the centre and points on the axis stay); parallel directions (cross product of the unit directions below 1e-12, pinned between a sine of 5e-13, treated as parallel, and 2e-12, turned) leave the point as it is; opposite directions, zero or non-finite arguments are refused and leave the point untouched.",
+         rest="rotating whole geometry objects, the exact position of the parallel limit between 5e-13 and 2e-12, the choice of axis for opposite directions, and the component's own port names", corpus="six rotations about the origin, three about other centres, eight parallel or nearly parallel cases, and twelve refusals; the oracle is a unit-quaternion rotation",
          tol="absolute 1e-9"),
 ]
 CLAUSES = {

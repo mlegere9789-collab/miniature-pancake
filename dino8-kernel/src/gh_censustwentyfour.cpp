@@ -165,11 +165,17 @@ bool Disjoint(const Items& a, const Items& b) {
 }
 
 bool FindSimilar(const Numbers& list, double target, int& index, double& value) {
-  if (list.empty() || std::isnan(target)) return false;
+  if (list.empty() || !Finite(target)) return false;
+  for (double x : list)
+    if (!Finite(x)) return false;
   size_t best = 0;
   for (size_t i = 0; i < list.size(); ++i) {
-    if (std::isnan(list[i])) return false;
-    if (std::fabs(list[i] - target) < std::fabs(list[best] - target)) best = i;
+    double di = std::fabs(list[i] - target), db = std::fabs(list[best] - target);
+    if (std::isinf(di) || std::isinf(db)) {  // a distance beyond the double range: compare half distances, which cannot overflow for finite numbers
+      di = std::fabs(list[i] * 0.5 - target * 0.5);
+      db = std::fabs(list[best] * 0.5 - target * 0.5);
+    }
+    if (di < db) best = i;
   }
   index = static_cast<int>(best);
   value = list[best];
