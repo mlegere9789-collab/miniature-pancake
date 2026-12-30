@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes parity/qc/w0_p2_enscape_gate/survivors.json from the ten mutgate2 outputs (<tag>_<group>_<seed>.json in --gatedir) and a label file.
+"""Writes parity/qc/w0_p2_enscape_gate/survivors.json from the eleven mutgate2 outputs (<tag>_<group>_<seed>.json in --gatedir) and a label file.
 
     python3 tools/xo/family_harness/make_survivors_enscape.py --gatedir DIR --tag f --seed N --labels tools/xo/family_harness/enscape_survivor_labels.json
 
@@ -19,15 +19,17 @@ ap.add_argument("--seed", required=True)
 ap.add_argument("--labels", required=True)
 ap.add_argument("--out", default=os.path.join(ROOT, "parity", "qc", "w0_p2_enscape_gate", "survivors.json"))
 a = ap.parse_args()
-GROUPS = ["sq29", "sq21", "calc", "post", "small", "out", "cam", "grade", "rm", "anim"]
+GROUPS = ["sq29", "sq21", "calc", "ies", "post", "small", "out", "cam", "grade", "rm", "anim"]
 labels = {(l["file"], l["line"], l["mutated"].strip()): l for l in json.load(open(a.labels, encoding="utf-8"))}
 outdir = os.path.dirname(a.out)
 groups, counts, bad = {}, {}, []
 for g in GROUPS:
     name = "%s_%s_%s.json" % (a.tag, g, a.seed)
     d = json.load(open(os.path.join(a.gatedir, name), encoding="utf-8"))
-    asan_path = os.path.join(outdir, "asan_%s.json" % g)
-    asan = json.load(open(asan_path, encoding="utf-8")) if os.path.exists(asan_path) else []
+    asan = []
+    for gg in ({g, "calc"} if g == "ies" else {g}):  # the table-read group 'ies' and the metering group 'calc' share one header and one record file
+        asan_path = os.path.join(outdir, "asan_%s.json" % gg)
+        asan += json.load(open(asan_path, encoding="utf-8")) if os.path.exists(asan_path) else []
     asan_keys = {(x["file"], x["line"], x["mutated"].strip()) for x in asan if x["status"] == "killed (asan)"}
     rows = []
     for s in d["survivors"]:
@@ -44,7 +46,7 @@ for g in GROUPS:
 if bad:
     sys.exit("\n".join(bad))
 total = sum(counts.values())
-just = "%d survivors in all over the ten claim groups: %s; reasons per mutant in parity/qc/w0_p2_enscape_gate/survivors.json" % (
-    total, ", ".join("%d %s" % (counts[k], k.replace("ub-killed-by-asan", "ub-killed-by-asan")) for k in sorted(counts)))
+just = "%d survivors in all over the %s claim groups: %s; reasons per mutant in parity/qc/w0_p2_enscape_gate/survivors.json" % (
+    total, "eleven" if len(GROUPS) == 11 else str(len(GROUPS)), ", ".join("%d %s" % (counts[k], k) for k in sorted(counts)))
 json.dump({"groups": groups, "justified": [just]}, open(a.out, "w", encoding="utf-8"), indent=1)
 print(just)
