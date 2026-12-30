@@ -1,0 +1,35 @@
+{
+ "method": "the mutant is applied to one line of a copy of the file, that translation unit and the family tests are compiled with -fsanitize=address -fno-omit-frame-pointer and linked with the unmodified kernel library; a sanitizer abort or a failed check is a kill; the control run (no change) passes all 642 checks with no report",
+ "mutants": [
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 140,
+   "mutant": "f >= static_cast<int>(rings.size()) -> f > static_cast<int>(rings.size())",
+   "result": "killed: segmentation fault"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "line": 140,
+   "mutant": "f < 0 || f >= ... -> f < 0 && f >= ...",
+   "result": "killed: segmentation fault"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13b.cpp",
+   "line": 25,
+   "mutant": "i < r.m_F.Count() -> i <= r.m_F.Count()",
+   "result": "killed: heap-buffer-overflow in Rings"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 96,
+   "mutant": "i < s.p.size() -> i <= s.p.size()",
+   "result": "killed: heap-buffer-overflow in FromSoup"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit_sq13b.cpp",
+   "line": 219,
+   "mutant": "k < 4 -> k <= 4, and k < 4 -> k < 5",
+   "result": "not killed and not reachable: the start edge is one of the quad's four edges, so the function returns before the fifth position; equivalent"
+  }
+ ]
+}
