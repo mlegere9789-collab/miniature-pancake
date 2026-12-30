@@ -1,0 +1,333 @@
+[
+ {
+  "id": "D8-RHINO-CENSUS-0001",
+  "split_id": "D8-RHINO-SPLITB-5901",
+  "test": "extra::FamCensusNineStar",
+  "program": "rhino",
+  "op": "StarCorners",
+  "statement": "The kernel gives the corners of a star by centre, outer radius, inner radius, point count and turn (kernel StarCorners): the outer corners lie on the outer circle, the first at the stated turn in degrees from the x axis and the others every 360 / n degrees counter-clockwise, and between two outer corners, half a step further round, lies an inner corner on the inner circle; the 2 n corners are listed outer, inner, outer, inner; a point count below 3 or above 10000, a radius that is zero, negative or not finite, and a turn or centre that is not finite are refused and leave the list empty.",
+  "corpus": "fam_censusnine_tests.cpp with data/fam_censusnine_data.h (gen_census9.py): 26 cases in 3 clause groups (c1 6, c2 4, c3 16) against complex exponentials (centre + r e^(i angle))",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-6 absolute, stated per case); refusals and counts equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the corners equal the complex-exponential closed form for 3, 4, 5, 6 and 10 points, turns of 0, 90, -30, 17.5, 45 and 720 degrees and off-origin centres"
+   },
+   {
+    "id": "c2",
+    "text": "2 n corners come back (6 for 3 points, 14 for 7, 20000 for 10000) in the order outer, inner, outer, inner"
+   },
+   {
+    "id": "c3",
+    "text": "a point count of 2, 10001 or negative, a zero, negative, NaN or infinite radius (each radius alone), a NaN or infinite turn and a NaN or infinite centre are refused with an empty list; a radius of 1e-9 and 1e-12 is accepted"
+   }
+  ],
+  "rest": "drawing the star by picking the centre and a corner on screen, the live preview, the choice of a second radius by pointing, making a closed curve object of the corners and the construction plane",
+  "notes": "P2 census9 2026-12-30: test extra::FamCensusNineStar in dino8-kernel/tests/extra/fam_censusnine_tests.cpp, tables from tools/xo/family_harness/gen_census9.py (oracle: complex exponentials (centre + r e^(i angle))); clauses c1, c2, c3 all asserted; narrowed to the kernel function StarCorners, remainder in open row D8-RHINO-SPLITB-5901"
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0436",
+  "split_id": "D8-RHINO-SPLITB-5902",
+  "test": "extra::FamCensusNineEllipseAxis",
+  "program": "rhino",
+  "op": "EllipseFromAxisAndSide",
+  "statement": "The kernel gives the ellipse whose first axis runs between two end points and whose second axis reaches a third point (kernel EllipseFromAxisAndSide): the centre is the middle of the two ends, the first half axis is half their distance, the second half axis is the distance of the third point from the line through the two ends, and the second direction is square to the first and points towards the third point; two ends 1e-9 apart or less, a third point 1e-9 from that line or nearer and a coordinate that is not finite are refused.",
+  "corpus": "fam_censusnine_tests.cpp with data/fam_censusnine_data.h (gen_census9.py): 24 cases in 3 clause groups (c1 9, c2 2, c3 13) against complex division into the frame of the axis",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-6 absolute, stated per case); refusals and counts equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "centre, both half axes and both unit directions equal the closed form for horizontal, vertical, diagonal, reversed and off-centre second ends and for a second half axis longer than the first"
+   },
+   {
+    "id": "c2",
+    "text": "a side distance of 5e-9 and an axis of 2e-9 are accepted with the closed-form values"
+   },
+   {
+    "id": "c3",
+    "text": "equal ends, an axis of exactly 1e-9 and of 5e-10, a second end on the axis, beyond it, at exactly 1e-9 and at 5e-10 from the line, and each coordinate not a number or infinite are refused"
+   }
+  ],
+  "rest": "picking the axis ends and the second axis end on screen, the live preview, making the curve object (a NURBS ellipse with its parameter frame) and the construction plane",
+  "notes": "P2 census9 2026-12-30: test extra::FamCensusNineEllipseAxis in dino8-kernel/tests/extra/fam_censusnine_tests.cpp, tables from tools/xo/family_harness/gen_census9.py (oracle: complex division into the frame of the axis); clauses c1, c2, c3 all asserted; narrowed to the kernel function EllipseFromAxisAndSide, remainder in open row D8-RHINO-SPLITB-5902"
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0437",
+  "split_id": "D8-RHINO-SPLITB-5903",
+  "test": "extra::FamCensusNineEllipseFoci",
+  "program": "rhino",
+  "op": "EllipseFromFoci",
+  "statement": "The kernel gives the ellipse with two foci that passes through a point (kernel EllipseFromFoci): the centre is the middle of the foci, the major half axis is half the sum of the distances from the point to the foci, the minor half axis is the square root of the difference of the squares of the major half axis and half the focal distance, and the major direction is the unit vector from the first to the second focus (the x axis when the foci are within 2e-12); a point on or within 1e-9 of making the minor half axis zero (the segment between the foci) and a coordinate that is not finite are refused.",
+  "corpus": "fam_censusnine_tests.cpp with data/fam_censusnine_data.h (gen_census9.py): 20 cases in 3 clause groups (c1 6, c2 4, c3 10) against the focal sum and Decimal square roots",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-6 absolute, stated per case); refusals and counts equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "centre, major and minor half axes and direction equal the closed form for foci on the x axis (3-4-5), swapped foci, a point at a vertex, vertical and slanted foci and a point between the foci and the curve"
+   },
+   {
+    "id": "c2",
+    "text": "coinciding foci give a circle with the x axis direction; foci 4e-12 apart take the direction from the foci and foci 1e-12 apart take the x axis; a point 1e-8 beyond a focus is accepted"
+   },
+   {
+    "id": "c3",
+    "text": "a point on the segment between the foci, on a focus, 1e-10 from a focus, the point on coinciding foci and each coordinate not a number or infinite are refused"
+   }
+  ],
+  "rest": "picking the foci and the point on screen, the live preview, making the curve object (a NURBS ellipse) and the construction plane",
+  "notes": "P2 census9 2026-12-30: test extra::FamCensusNineEllipseFoci in dino8-kernel/tests/extra/fam_censusnine_tests.cpp, tables from tools/xo/family_harness/gen_census9.py (oracle: the focal sum and Decimal square roots); clauses c1, c2, c3 all asserted; narrowed to the kernel function EllipseFromFoci, remainder in open row D8-RHINO-SPLITB-5903"
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0432",
+  "split_id": "D8-RHINO-SPLITB-5904",
+  "test": "extra::FamCensusNineCircleUpright",
+  "program": "rhino",
+  "op": "UprightCircle",
+  "statement": "The kernel gives the placement of a circle that stands upright on the construction plane (kernel UprightCircle): with the up direction as a unit vector, the circle's plane is spanned by that direction and the part of the stated direction that is square to it (turned to a unit vector), its normal is that part crossed with up, its highest point is the centre plus radius times up and its far end is the centre plus radius times the across vector; a radius that is zero, negative or not finite, a centre that is not finite, a zero or non-finite direction or up vector and a direction along up (the part square to up shorter than 1e-9 of the direction) are refused.",
+  "corpus": "fam_censusnine_tests.cpp with data/fam_censusnine_data.h (gen_census9.py): 22 cases in 3 clause groups (c1 7, c2 1, c3 14) against vector algebra with property assertions",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-6 absolute, stated per case); refusals and counts equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "across, up, normal, highest point and far end equal the closed form for directions x, y, diagonal, tilted out of the floor, a long up vector, a tilted up vector and a general direction"
+   },
+   {
+    "id": "c2",
+    "text": "a direction whose part square to up is 1e-8 of its length is accepted"
+   },
+   {
+    "id": "c3",
+    "text": "radius 0, negative, NaN or infinite, a non-finite centre, a zero direction or up vector, a direction along or against up, a part square to up of 1e-10 and a NaN direction or infinite up are refused"
+   }
+  ],
+  "rest": "picking the centre and the radius point on screen, the live preview, making the circle curve object from the frame, choosing the up direction from the construction plane or a view and the rule that picks the plane direction from the second point",
+  "notes": "P2 census9 2026-12-30: test extra::FamCensusNineCircleUpright in dino8-kernel/tests/extra/fam_censusnine_tests.cpp, tables from tools/xo/family_harness/gen_census9.py (oracle: vector algebra with property assertions); clauses c1, c2, c3 all asserted; narrowed to the kernel function UprightCircle, remainder in open row D8-RHINO-SPLITB-5904"
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0438",
+  "split_id": "D8-RHINO-SPLITB-5905",
+  "test": "extra::FamCensusNineRectangleUpright",
+  "program": "rhino",
+  "op": "UprightRectangle",
+  "statement": "The kernel gives the four corners of a rectangle that stands on a base segment (kernel UprightRectangle): in order the two base ends, then the second and the first base end moved by the height along the part of the up vector that is square to the base (turned to a unit vector, a negative height goes the other way), so the sides meet at right angles; a base of 1e-9 or less, a zero or non-finite up vector, an up vector along the base (its part square to the base shorter than 1e-9 of its length) and a height that is zero or not finite are refused.",
+  "corpus": "fam_censusnine_tests.cpp with data/fam_censusnine_data.h (gen_census9.py): 21 cases in 3 clause groups (c1 4, c2 4, c3 13) against vector algebra with rectangle property assertions",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-6 absolute, stated per case); refusals and counts equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "corners equal the closed form for a base along x, a slanted floor base, a negative height and a long up vector"
+   },
+   {
+    "id": "c2",
+    "text": "a rising base uses the part of up square to it, a tilted up vector works, an up vector 1e-8 off square and a base of 2e-9 are accepted"
+   },
+   {
+    "id": "c3",
+    "text": "a base of exactly 1e-9 and 5e-10, equal ends, a zero up, an up along or against the base, an up 1e-10 off the base direction, a height of 0, NaN or infinity and non-finite coordinates are refused"
+   }
+  ],
+  "rest": "picking the base corners and the height on screen, the live preview, making the closed polyline object, the choice of up from the construction plane or a view and the rectangle-by-three-points variants",
+  "notes": "P2 census9 2026-12-30: test extra::FamCensusNineRectangleUpright in dino8-kernel/tests/extra/fam_censusnine_tests.cpp, tables from tools/xo/family_harness/gen_census9.py (oracle: vector algebra with rectangle property assertions); clauses c1, c2, c3 all asserted; narrowed to the kernel function UprightRectangle, remainder in open row D8-RHINO-SPLITB-5905"
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0433",
+  "split_id": "D8-RHINO-SPLITB-5906",
+  "test": "extra::FamCensusNineCircleFit",
+  "program": "rhino",
+  "op": "FitCircle",
+  "statement": "The kernel gives the circle that best fits a set of points in the algebraic least-squares sense (kernel FitCircle): the centre and radius minimise the sum over the points of (squared distance from the centre minus squared radius) squared, which is the solution of the three linear normal equations; exact circles are recovered to rounding, fewer than 3 points, a coordinate that is not finite and points that lie nearly on a straight line (determinant of the centred moments at most 1e-12 of the squared spread) are refused.",
+  "corpus": "fam_censusnine_tests.cpp with data/fam_censusnine_data.h (gen_census9.py): 20 cases in 3 clause groups (c1 5, c2 4, c3 11) against exact Fraction solution of the normal equations",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-6 absolute, stated per case); refusals and counts equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "points on a circle (4 on the unit circle, 3 and 6 on a circle of radius 5, a half circle and a circle a million units from the origin) give its centre and radius"
+   },
+   {
+    "id": "c2",
+    "text": "scattered points (with a repeated point, in either order, and a rectangle's corners) give the exact least-squares solution of the normal equations"
+   },
+   {
+    "id": "c3",
+    "text": "an arc whose straightness measure is below 1e-12 (3e-13) is refused and one above it (3e-12) accepted; points on a line, on the axes, fewer than 3 points, equal points and a NaN or infinite coordinate are refused"
+   }
+  ],
+  "rest": "picking the points, the geometric (true least-squares distance) fit that differs from the algebraic one on scattered data, circles in space and the plane of the points, the preview and making the curve object",
+  "notes": "P2 census9 2026-12-30: test extra::FamCensusNineCircleFit in dino8-kernel/tests/extra/fam_censusnine_tests.cpp, tables from tools/xo/family_harness/gen_census9.py (oracle: exact Fraction solution of the normal equations); clauses c1, c2, c3 all asserted; narrowed to the kernel function FitCircle, remainder in open row D8-RHINO-SPLITB-5906"
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0435",
+  "split_id": "D8-RHINO-SPLITB-5907",
+  "test": "extra::FamCensusNineArcRadius",
+  "program": "rhino",
+  "op": "ArcFromEndsAndRadius",
+  "statement": "The kernel gives the shorter arc of a stated radius through two end points (kernel ArcFromEndsAndRadius): it bulges to the left (bulge 1) or the right (bulge -1) of the way from the first to the second end, its centre is on the other side of the chord at distance the square root of the squared radius minus the squared half chord, its middle point is the point of the arc halfway along it, its sweep is 2 asin(half chord / radius) in degrees (at most 180) and its length radius times the sweep in radians; a chord of 1e-9 or less, a radius that is not finite and greater than 0, a diameter shorter than the chord and a bulge other than 1 and -1 are refused.",
+  "corpus": "fam_censusnine_tests.cpp with data/fam_censusnine_data.h (gen_census9.py): 20 cases in 3 clause groups (c1 4, c2 5, c3 11) against Decimal closed form with geometric property assertions (equal radii, bulge side, angle between the radii)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-6 absolute, stated per case); refusals and counts equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "centre and middle point equal the closed form on both sides of horizontal, vertical and diagonal chords"
+   },
+   {
+    "id": "c2",
+    "text": "sweep and length equal the closed form for a short chord of a large circle, a semicircle (diameter equal to the chord), a chord of 20 percent of the diameter and decimal coordinates; a chord of 2e-9 is accepted"
+   },
+   {
+    "id": "c3",
+    "text": "a chord of exactly 1e-9 and 5e-10, equal ends, a radius of 0, negative, NaN or infinity, a diameter shorter than the chord by 1e-7 and bulges 0, 2 and -2 are refused"
+   }
+  ],
+  "rest": "picking the end points and the radius on screen, the choice of the longer arc, the live preview, making the arc curve object, the direction option and the construction plane",
+  "notes": "P2 census9 2026-12-30: test extra::FamCensusNineArcRadius in dino8-kernel/tests/extra/fam_censusnine_tests.cpp, tables from tools/xo/family_harness/gen_census9.py (oracle: Decimal closed form with geometric property assertions (equal radii, bulge side, angle between the radii)); clauses c1, c2, c3 all asserted; narrowed to the kernel function ArcFromEndsAndRadius, remainder in open row D8-RHINO-SPLITB-5907"
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0425",
+  "split_id": "D8-RHINO-SPLITB-5908",
+  "test": "extra::FamCensusNineLineTangent",
+  "program": "rhino",
+  "op": "LinesTangentFromPoint",
+  "statement": "The kernel gives the lines from a point to the planar curve that touch it (kernel LinesTangentFromPoint): for a circle or an ellipse in the plane with the given normal, a point at least 0.1 percent outside the curve gives two lines from the point to the two touching points, each of the length of the tangent segment, and a point inside, on the curve or a zero normal gives none; the normal's length and sign do not change the set of lines.",
+  "corpus": "fam_censusnine_tests.cpp with data/fam_censusnine_data.h (gen_census9.py): 16 cases in 4 clause groups (c1 4, c2 4, c3 2, c4 6) against the polar line of the point (circle and ellipse closed form), with tangency property assertions",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-6 absolute, stated per case); refusals and counts equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "circles from outside points (axis point, off-axis, 1 percent outside, far away) give the two touching points and tangent lengths of the closed form"
+   },
+   {
+    "id": "c2",
+    "text": "ellipses (axis-aligned from the x and y axes, turned 30 and -70 degrees, off-centre) give the two touching points and lengths of the polar-line closed form"
+   },
+   {
+    "id": "c3",
+    "text": "a downward normal and a normal of length 7 give the same lines"
+   },
+   {
+    "id": "c4",
+    "text": "a point inside the circle, at its centre, on the circle, inside and on the ellipse and a zero normal give no lines"
+   }
+  ],
+  "rest": "curves other than circles and ellipses, a point within 1e-8 of the curve (the sampling cannot separate its two lines), non-planar curves, choosing among the lines on screen, the live preview and making the line object",
+  "notes": "P2 census9 2026-12-30: test extra::FamCensusNineLineTangent in dino8-kernel/tests/extra/fam_censusnine_tests.cpp, tables from tools/xo/family_harness/gen_census9.py (oracle: the polar line of the point (circle and ellipse closed form), with tangency property assertions); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel function LinesTangentFromPoint, remainder in open row D8-RHINO-SPLITB-5908"
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0426",
+  "split_id": "D8-RHINO-SPLITB-5909",
+  "test": "extra::FamCensusNineLinePerpendicular",
+  "program": "rhino",
+  "op": "LinePerpendicularToCurve",
+  "statement": "The kernel gives the line from a point to the foot of the perpendicular on a curve (kernel LinePerpendicularToCurve): the foot is the nearest point of the curve and must be square to the curve there (the unit vector from the point to it makes a dot product of at most 1e-6 with the unit tangent); for a circle, a straight segment and an ellipse the foot equals the closed form; a point on the curve and a nearest point that is an end of the curve with a non-square tangent give no line.",
+  "corpus": "fam_censusnine_tests.cpp with data/fam_censusnine_data.h (gen_census9.py): 15 cases in 4 clause groups (c1 5, c2 2, c3 3, c4 5) against circle projection, segment projection and a dense scan with Newton refinement for the ellipse",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-6 absolute, stated per case); refusals and counts equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "circles (from outside and inside) and straight segments give the foot of the closed form"
+   },
+   {
+    "id": "c2",
+    "text": "a point square to the segment end gives the end; one 2e-6 off square is still accepted (dot product 4e-7)"
+   },
+   {
+    "id": "c3",
+    "text": "ellipses (axis-aligned, turned 30 and -70 degrees, from outside and inside) give the dense-scan foot, perpendicular to 1e-6"
+   },
+   {
+    "id": "c4",
+    "text": "a point on a segment or a circle, beyond either end of a segment and a point 2e-5 off square to the end (dot product 4e-6) give no line"
+   }
+  ],
+  "rest": "the nearest-point search of the curve itself, curves other than circles, ellipses and straight segments, points within 1e-11 of the curve, several perpendiculars from one point and the live preview",
+  "notes": "P2 census9 2026-12-30: test extra::FamCensusNineLinePerpendicular in dino8-kernel/tests/extra/fam_censusnine_tests.cpp, tables from tools/xo/family_harness/gen_census9.py (oracle: circle projection, segment projection and a dense scan with Newton refinement for the ellipse); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel function LinePerpendicularToCurve, remainder in open row D8-RHINO-SPLITB-5909"
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0443",
+  "split_id": "D8-RHINO-SPLITB-5910",
+  "test": "extra::FamCensusNineChamferCorner",
+  "program": "rhino",
+  "op": "NurbsCurve::ChamferCorner",
+  "statement": "The kernel gives the polyline that joins two legs through a chamfer (kernel NurbsCurve::ChamferCorner): from the first end, the corner point cut back along the first leg by the first distance, the corner cut back along the second leg by the second distance and the second end, as one degree-1 curve of four points; a distance of 0, negative or not a number and a leg end equal to the corner are refused with an exception, and a distance equal to or longer than its leg is reported as too large and leaves the result unchanged; a straight line through the corner is accepted.",
+  "corpus": "fam_censusnine_tests.cpp with data/fam_censusnine_data.h (gen_census9.py): 18 cases in 3 clause groups (c1 5, c2 2, c3 11) against exact unit-vector arithmetic",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-6 absolute, stated per case); refusals and counts equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the two cut points equal the corner moved along the unit leg vectors by the distances, for right, oblique and spatial corners, equal and unequal distances"
+   },
+   {
+    "id": "c2",
+    "text": "the curve has degree 1 and four points starting at the first end and finishing at the second; a straight line through the corner and a distance of 9.999999 on a leg of 10 are accepted"
+   },
+   {
+    "id": "c3",
+    "text": "a distance equal to or above its leg gives 'too large' and leaves a prefilled result unchanged; a distance of 0, negative or NaN and either end equal to the corner throw"
+   }
+  ],
+  "rest": "trimming or extending real curves and joining the pieces into one curve object, chamfer between curves that are not straight, the live preview and picking the legs on screen",
+  "notes": "P2 census9 2026-12-30: test extra::FamCensusNineChamferCorner in dino8-kernel/tests/extra/fam_censusnine_tests.cpp, tables from tools/xo/family_harness/gen_census9.py (oracle: exact unit-vector arithmetic); clauses c1, c2, c3 all asserted; narrowed to the kernel function NurbsCurve::ChamferCorner, remainder in open row D8-RHINO-SPLITB-5910"
+ },
+ {
+  "id": "D8-RHINO-CENSUS-0480",
+  "split_id": "D8-RHINO-SPLITB-5911",
+  "test": "extra::FamCensusNineContourSpacing",
+  "program": "rhino",
+  "op": "ContourCurvePoints",
+  "statement": "The kernel gives the points where evenly spaced parallel planes cut a curve (kernel ContourCurvePoints): the planes are the base plane moved along its unit normal by whole multiples of the spacing (offsets are signed multiples along that normal, so a downward normal gives negative offsets for planes above), every plane that meets the curve (including one through an end point) gives its points, and they come back with their offset; a spacing or tolerance that is zero, negative or not finite and a spacing so small that more than 100000 planes would be needed are refused with an exception, a zero normal gives no points.",
+  "corpus": "fam_censusnine_tests.cpp with data/fam_censusnine_data.h (gen_census9.py): 21 cases in 4 clause groups (c1 8, c2 1, c3 2, c4 10) against plane and straight-line / circle closed forms",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-6 absolute, stated per case); refusals and counts equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "straight lines cut by spacing-2 planes (rising, ending on a plane, offset base plane, long and downward normals, large spacing, below the base, parallel to the planes) give the closed-form points and offsets"
+   },
+   {
+    "id": "c2",
+    "text": "a spacing of 0.5 over a short line gives the closed-form points"
+   },
+   {
+    "id": "c3",
+    "text": "a circle cut by spacing-2 planes gives two points per level in the closed form, with the base plane at the origin and through the circle's centre height"
+   },
+   {
+    "id": "c4",
+    "text": "a spacing or tolerance of 0, negative, NaN or infinite and a spacing of 1e-6 over this extent throw; a zero plane normal gives no points"
+   }
+  ],
+  "rest": "the choice of the spacing from a count of contours, the direction of the cutting planes from a picked line, contours of surfaces, solids and meshes (the object-based command), the live preview and grouping the points into curves",
+  "notes": "P2 census9 2026-12-30: test extra::FamCensusNineContourSpacing in dino8-kernel/tests/extra/fam_censusnine_tests.cpp, tables from tools/xo/family_harness/gen_census9.py (oracle: plane and straight-line / circle closed forms); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel function ContourCurvePoints, remainder in open row D8-RHINO-SPLITB-5911"
+ }
+]
