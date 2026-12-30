@@ -582,6 +582,9 @@ inline const Step k_diesel_strlen_steps[] = {
     {'d', "$(nosuchfn,1)", "$\?", 0.0, 1e-09, 0},
     {'d', "x$(nosuchfn)y", "x$\?y", 0.0, 1e-09, 0},
     {'d', "$(,1)", "$\?", 0.0, 1e-09, 0},
+    {'d', "$(", "$\?", 0.0, 1e-09, 0},
+    {'d', "ab$(", "ab$\?", 0.0, 1e-09, 0},
+    {'d', "$()", "$\?", 0.0, 1e-09, 0},
 };
 inline const Group k_diesel_strlen = {"diesel_strlen", k_diesel_strlen_steps, sizeof k_diesel_strlen_steps / sizeof k_diesel_strlen_steps[0]};
 
@@ -849,6 +852,7 @@ inline const Step k_diesel_marked_steps[] = {
     {'M', "$(nosuch,1)", "$(nosuch)\?\?", 0.0, 1e-09, 0},
     {'M', "a$(nosuch)b", "a$(nosuch)\?\?b", 0.0, 1e-09, 0},
     {'M', "$(,1)", "$\?", 0.0, 1e-09, 0},
+    {'M', "$(xor,$(+,1,1),abc)", "$(xor,\?\?)", 0.0, 1e-09, 0},
     {'M', "$(strlen,abc)", "3", 0.0, 1e-09, 1},
     {'M', "$(fix,abc)", "$(fix,\?\?)", 0.0, 1e-09, 0},
 };
@@ -2879,6 +2883,16 @@ inline const Step k_entity_refused_steps[] = {
     {'e', "(vla-move o '(0 0 0) '(1))", "bad point", 0.0, 1e-09, 0},
     {'e', "(vla-move o '(0 0 0))", "wrong number of arguments", 0.0, 1e-09, 0},
     {'e', "(vla-move o '(0 0 0) '(1 1 1) '(2 2 2))", "wrong number of arguments", 0.0, 1e-09, 0},
+    {'x', "(entmake '((0 . \"LINE\") (10 0 0 0) (11 3 4 0) (210 0 0 1)))", "", 0.0, 1e-09, 0},
+    {'x', "(setq ln (vlax-ename->vla-object (entlast)))", "", 0.0, 1e-09, 0},
+    {'x', "(vla-move ln '(0 0 0) '(1 2 3))", "", 0.0, 1e-09, 0},
+    {'L', "(vla-get-startpoint ln)", "1.0 2.0 3.0", 0.0, 1e-09, 0},
+    {'L', "(vla-get-endpoint ln)", "4.0 6.0 3.0", 0.0, 1e-09, 0},
+    {'L', "(cdr (assoc 210 (entget (vlax-vla-object->ename ln))))", "0.0 0.0 1.0", 0.0, 1e-09, 0},
+    {'x', "(vla-rotate ln '(0 0 0) 0.5)", "", 0.0, 1e-09, 0},
+    {'L', "(cdr (assoc 210 (entget (vlax-vla-object->ename ln))))", "0.0 0.0 1.0", 0.0, 1e-09, 0},
+    {'x', "(vla-scaleentity ln '(0 0 0) 2.0)", "", 0.0, 1e-09, 0},
+    {'L', "(cdr (assoc 210 (entget (vlax-vla-object->ename ln))))", "0.0 0.0 1.0", 0.0, 1e-09, 0},
     {'L', "(vla-get-startpoint o)", "0.0 0.0 0.0", 0.0, 1e-09, 0},
     {'L', "(vla-get-endpoint o)", "3.0 4.0 0.0", 0.0, 1e-09, 0},
     {'x', "(vla-move o '(1 1 1) '(2 3 4))", "", 0.0, 1e-09, 0},
