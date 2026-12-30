@@ -37,3 +37,8 @@ Inference priority rules, auto-fold logic beyond sweeps, exact internal toleranc
 
 ## Needs from the owner
 SketchUp Pro installed (state version, licensed and signed in), and the C SDK download. Per-program G0: covered by `G0_BLANKET.md`.
+
+## Observed 2026-12-30 (update)
+* Kit written (905 cases, Ruby runner, compare script) but NOT run: the SketchUp executable was removed by Microsoft Defender (generic machine-learning detection) after the first
+  launch attempt, so there is no golden file. Unknown until the owner reinstalls from the vendor's own download. See ../REPORT-2026-12-30-sketchup-archicad.md.
+* Dynamic-component formula cases are not generated (the feature is an extension; extensions are out of bounds).

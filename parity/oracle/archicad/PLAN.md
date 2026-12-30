@@ -37,3 +37,8 @@ Solid-element-operation priority rules, zone-boundary heuristics, slab and roof 
 
 ## Needs from the owner
 Archicad installed (version), the Python package (free), and the development kit for the add-on. Per-program G0: covered by `G0_BLANKET.md`.
+
+## Observed 2026-12-30 (update)
+* Build 29.3000 INT. The JSON interface of this build has no element-creation commands, so element creation is done by driving the application window and
+  reading built-in quantities over JSON. Only a wall length sweep (9 records) was observed. Everything else in cases.jsonl (470 cases) is an Unknown until the
+  C++ add-on route or a longer supervised GUI session is used. See ../REPORT-2026-12-30-sketchup-archicad.md.
