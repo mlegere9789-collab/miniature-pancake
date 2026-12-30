@@ -451,7 +451,7 @@ row("D8-ARCHICAD-CENSUS-0129", "StairNumberOfRisers", "Stair Number of Risers", 
         [opt(0, "rise 2.8", 2.8), opt(0, "rise 3.0", 3.0), opt(0, "rise 2.4", 2.4), opt(0, "rise 1.0", 1.0), opt(0, "rise 5.0", 5.0)]),
      cl("c2", "the range limits inclusive: rise 1.9 (10 risers at exactly 0.19), 1.9 plus 5e-10 and 2e-9, rise 0.1 and 0.1 less 2e-9 (one riser at the minimum)", "options",
         [opt(0, "rise 1.9", 1.9), opt(0, "rise 1.9 plus 5e-10", 1.9 + 5e-10), opt(0, "rise 1.9 plus 2e-9", 1.9 + 2e-9), opt(0, "rise 0.1", 0.1), opt(0, "rise 0.1 minus 2e-9", 0.1 - 2e-9), opt(0, "rise 0.19", 0.19),
-         opt(0, "10 risers, riser 5e-10 over the maximum", rise_over_max(10, 5e-10)), opt(0, "10 risers, riser 1.2e-9 over the maximum", rise_over_max(10, 1.2e-9)),
+         opt(0, "10 risers, riser 5e-10 over the maximum", rise_over_max(10, 5e-10)), opt(0, "10 risers, riser 8e-10 over the maximum", rise_over_max(10, 8e-10)), opt(0, "20 risers, rise 8e-10 minimum risers short of 20", rise_under_min(20, 8e-10)), opt(0, "10 risers, riser 1.2e-9 over the maximum", rise_over_max(10, 1.2e-9)),
          opt(0, "10 risers, riser 1.5e-9 over the maximum", rise_over_max(10, 1.5e-9)), opt(0, "10 risers, riser 2e-9 over the maximum", rise_over_max(10, 2e-9)),
          opt(0, "20 risers, rise 5e-10 minimum risers short of 20", rise_under_min(20, 5e-10)), opt(0, "20 risers, rise 1.2e-9 minimum risers short of 20", rise_under_min(20, 1.2e-9)),
          opt(0, "20 risers, rise 1.5e-9 minimum risers short of 20", rise_under_min(20, 1.5e-9)), opt(0, "20 risers, rise 5e-9 minimum risers short of 20", rise_under_min(20, 5e-9))]),
@@ -490,7 +490,7 @@ row("D8-REVIT-CENSUS-0083", "StraightRun", "Straight Run", "ProposeStairOptions 
     "the plan outline of the run, its width and the sketch tool that places it",
     [cl("c1", "tread count of a run of n risers: 0, 1, 2, 10 and 17 risers (0 and negative give none)", "treads", [mk("treads", "%d risers" % n, [n]) for n in (-2, 0, 1, 2, 10, 17)]),
      cl("c2", "horizontal run lengths (n - 1) * tread of the offered options for rises 2.8, 2.4 and 3.0", "options", [opt(3, "rise 2.8", 2.8), opt(3, "rise 2.4", 2.4), opt(3, "rise 3.0", 3.0),
-         opt(3, "10 risers, riser 5e-10 over the maximum", rise_over_max(10, 5e-10)), opt(3, "10 risers, riser 1.2e-9 over the maximum", rise_over_max(10, 1.2e-9)),
+         opt(3, "10 risers, riser 5e-10 over the maximum", rise_over_max(10, 5e-10)), opt(3, "10 risers, riser 8e-10 over the maximum", rise_over_max(10, 8e-10)), opt(3, "20 risers, rise 8e-10 minimum risers short of 20", rise_under_min(20, 8e-10)), opt(3, "10 risers, riser 1.2e-9 over the maximum", rise_over_max(10, 1.2e-9)),
          opt(3, "20 risers, rise 5e-10 minimum risers short of 20", rise_under_min(20, 5e-10)), opt(3, "20 risers, rise 1.2e-9 minimum risers short of 20", rise_under_min(20, 1.2e-9))]),
      cl("c3", "the run follows a preferred tread: 0.27 on rise 2.8 and 0.30 on rise 2.4", "options", [opt(3, "rise 2.8 preferred 0.27", 2.8, pref=0.27), opt(3, "rise 2.4 preferred 0.30", 2.4, pref=0.30)])])
 # ---- spiral and winder

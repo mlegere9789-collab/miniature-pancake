@@ -122,8 +122,8 @@
     "text": "a rise that is not positive offers no count; other limits (range 0.15 to 0.2, minimum 0.12) change the list"
    }
   ],
-  "cases": 38,
-  "corpus": "tables of 38 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 5 clauses",
+  "cases": 40,
+  "corpus": "tables of 40 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 5 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
@@ -188,8 +188,8 @@
     "text": "the run follows a preferred tread: 0.27 on rise 2.8 and 0.30 on rise 2.4"
    }
   ],
-  "cases": 15,
-  "corpus": "tables of 15 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
+  "cases": 17,
+  "corpus": "tables of 17 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
