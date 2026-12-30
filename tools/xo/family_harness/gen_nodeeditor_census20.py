@@ -423,6 +423,8 @@ def cases_for(r):
             c1.append(("duplicate " + name, e))
             c2.append(("undo duplicate " + name, u))
         c1.append(("flags and items are copied", [ADD(31, 1.0, 2.0), TOG(0), TOG(1), TOG(2), TOG(3), TOG(4), AITEM(1, 31), AITEM(1, 31), MITEM(1, 31, 1, -1), DUP(4.0, 4.0), SNAP]))
+        c1.append(("active node deselected, two copies, last copy active", graph + [SEL(1, 0), SEL(2, 1), SEL(3, 1), SEL(3, 2), DUP(2.0, -3.0), SNAP]))
+        c1.append(("no active node, two copies, last copy active", graph + [SEL(3, 0), DEL, SALL(0), DUP(0.5, 0.5), SNAP]))
         c1.append(("duplicate twice", graph + [SEL(1, 0), DUP(1.0, 1.0), DUP(1.0, 1.0), SNAP]))
         c2.append(("undo twice after two duplicates", graph + [DUP(1.0, 1.0), DUP(1.0, 1.0), UNDO, UNDO, SNAP, DEPTH]))
         c3.append(("nothing selected", graph + [SALL(1), DUP(1.0, 1.0), SNAP, DEPTH]))
@@ -443,6 +445,8 @@ def cases_for(r):
         c3.append(("flag 5 refused", graph + [TOG(5)]))
         c3.append(("flag 5 refused on an empty editor", [TOG(5)]))
         c3.append(("flag -1 refused", graph + [TOG(-1)]))
+        c3.append(("flag -1 refused with nothing selected", graph + [SALL(1), TOG(-1)]))
+        c3.append(("flag -1 refused on an empty editor", [TOG(-1)]))
     elif op == "select":
         graph = [ADD(10, 0.0, 0.0), ADD(11, 1.0, 1.0), ADD(12, 2.0, 2.0)]
         for mode in (0, 1, 2):
@@ -478,6 +482,7 @@ def cases_for(r):
         c3.append(("action 4 refused", graph + [SALL(4)]))
         c3.append(("action 4 refused on an empty editor", [SALL(4)]))
         c3.append(("action -1 refused", graph + [SALL(-1)]))
+        c3.append(("action -1 refused on an empty editor", [SALL(-1)]))
     else:
         raise SystemExit("unknown op " + op)
     return [(1, c1), (2, c2), (3, c3)]
