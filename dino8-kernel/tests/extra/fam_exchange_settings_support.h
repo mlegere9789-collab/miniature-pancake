@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 
+#include "data/fam_exchange_settings_data.h"
 #include "dino8/kernel/interop_profile.h"
 #include "fam_exchange_settings_types.h"
 #include "fam_harness.h"
