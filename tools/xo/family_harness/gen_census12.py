@@ -846,6 +846,10 @@ def simp_cases():
     out.append(simp_case("recursion into both halves", "c1", 0.3, [(0, 0, 0), (1, 1, 0), (2, 0.1, 0), (3, 3, 0), (4, 0, 0), (5, 0.2, 0), (6, -2, 0)]))
     out.append(simp_case("space path", "c1", 0.4, [(0, 0, 0), (1, 0.2, 0.9), (2, 0, 0), (3, 1, 1), (4, 0, 2)]))
     out.append(simp_case("tolerance 0 drops only points exactly on the chord", "c1", 0.0, [(0, 0, 0), (1, 0, 0), (2, 0, 0), (3, 0.5, 0), (4, 0, 0)]))
+    for lab, (xa, xm, xb) in (("tolerance 0, a middle point exactly on a chord whose end is not exactly reached by start + (end - start), -6.5 to -0.57", (-6.5, -5.0, -0.5700000000000001)),
+                              ("the same with chord -8.8 to -1.73", (-8.8, -3.2, -1.73)),
+                              ("the same with chord -9.9 to -0.57", (-9.9, -8.5, -0.5700000000000001))):
+        out.append(simp_case(lab, "c1", 0.0, [(xa, 0.3, 0.2), (xm, 0.3, 0.2), (xb, 0.3, 0.2)]))
     out.append(simp_case("a point exactly the tolerance away is dropped (3-4-5)", "c2", 4.0, [(0, 0, 0), (3, 4, 0), (6, 0, 0)]))
     out.append(simp_case("a point just over the tolerance away is kept", "c2", 3.999, [(0, 0, 0), (3, 4, 0), (6, 0, 0)]))
     out.append(simp_case("a point at distance 4 from a slanted chord, tolerance 4", "c2", 4.0, [(0, 0, 0), (0, 4, 0), (6, 0, 0)]))
