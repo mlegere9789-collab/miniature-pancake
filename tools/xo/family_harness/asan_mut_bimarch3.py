@@ -23,7 +23,7 @@ for ln, sub in want:
     open(mut, "w", encoding="utf-8").write("\n".join(text))
     exe = os.path.join(work, "t_%d" % ln)
     cmd = ["g++", "-std=gnu++17", "-O1", "-g", "-fsanitize=address,undefined", "-fno-omit-frame-pointer", "-fno-sanitize-recover=undefined", "-D_GLIBCXX_ASSERTIONS",
-           "-I" + W + "/dino8-kernel/include", "-I" + W + "/dino8-kernel/tests", "-I" + W + "/dino8-kernel/tests/extra", W + "/dino8-kernel/tests/test_registry.cpp",
+           "-I" + W + "/dino8-kernel/include", "-I" + os.environ.get("D8_ONURBS_INC", ""), "-I" + W + "/dino8-kernel/tests", "-I" + W + "/dino8-kernel/tests/extra", W + "/dino8-kernel/tests/test_registry.cpp",
            W + "/dino8-kernel/tests/extra/fam_bimarch3_tests.cpp", main_cpp, mut, "-o", exe]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode != 0:
