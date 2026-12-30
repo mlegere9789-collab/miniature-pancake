@@ -1,0 +1,670 @@
+{
+ "file": "include/dino8/kernel/datamodel_census30_table.h",
+ "seed": 6,
+ "mutants": 110,
+ "valid": 110,
+ "killed": 110,
+ "survived": [],
+ "all": [
+  {
+   "line": 224,
+   "desc": "default of \"min_y\"",
+   "mutated": "{\"min_y\", Kind::Int, 0.0, 1048576.0, \"1\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 68,
+   "desc": "upper bound of \"size\"",
+   "mutated": "{\"size\", Kind::Float, 0.0, 999.9999, \"0.2500\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 236,
+   "desc": "lower bound of \"depth\"",
+   "mutated": "{\"depth\", Kind::Float, 0.0001, 10000.0, \"25.0000\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 112,
+   "desc": "is_id of type \"ShaderNodeTree\"",
+   "mutated": "{\"ShaderNodeTree\", \"NodeTree\", false, false, {",
+   "status": "killed"
+  },
+  {
+   "line": 98,
+   "desc": "upper bound of \"threshold\"",
+   "mutated": "{\"threshold\", Kind::Float, 0.0, 4.9999, \"0.6000\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 41,
+   "desc": "enum items of \"chain_mode\" (last item dropped)",
+   "mutated": "{\"chain_mode\", Kind::Enum, 0.0, 0.0, \"plain\", \"plain\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 16,
+   "desc": "lower bound of \"strength\"",
+   "mutated": "{\"strength\", Kind::Float, 0.0001, 1.0, \"0.5000\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 129,
+   "desc": "abstract flag of type \"ParticleSettings\"",
+   "mutated": "{\"ParticleSettings\", \"ID\", true, true, {",
+   "status": "killed"
+  },
+  {
+   "line": 168,
+   "desc": "lower bound of \"exposure\"",
+   "mutated": "{\"exposure\", Kind::Float, -9.9999, 10.0, \"0.0000\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 189,
+   "desc": "abstract flag of type \"ColorRampElement\"",
+   "mutated": "{\"ColorRampElement\", \"\", false, true, {",
+   "status": "killed"
+  },
+  {
+   "line": 51,
+   "desc": "default of \"half_float\"",
+   "mutated": "{\"half_float\", Kind::Bool, 0.0, 0.0, \"true\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 158,
+   "desc": "upper bound of \"intensity\"",
+   "mutated": "{\"intensity\", Kind::Float, 0.0, 1.9999, \"1.0000\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 35,
+   "desc": "upper bound of \"offset_x\"",
+   "mutated": "{\"offset_x\", Kind::Float, -10000.0, 9999.9999, \"0.0000\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 236,
+   "desc": "default of \"depth\"",
+   "mutated": "{\"depth\", Kind::Float, 0.0, 10000.0, \"25.0001\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 63,
+   "desc": "lower bound of \"soft_size\"",
+   "mutated": "{\"soft_size\", Kind::Float, 0.0001, 100.0, \"0.2500\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 183,
+   "desc": "is_id of type \"MeshPolygon\"",
+   "mutated": "{\"MeshPolygon\", \"\", true, false, {",
+   "status": "killed"
+  },
+  {
+   "line": 26,
+   "desc": "abstract flag of type \"Camera\"",
+   "mutated": "{\"Camera\", \"ID\", true, true, {",
+   "status": "killed"
+  },
+  {
+   "line": 64,
+   "desc": "default of \"casts_shadow\"",
+   "mutated": "{\"casts_shadow\", Kind::Bool, 0.0, 0.0, \"false\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 38,
+   "desc": "lower bound of \"thickness\"",
+   "mutated": "{\"thickness\", Kind::Float, 0.0001, 10000.0, \"3.0000\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 86,
+   "desc": "is_id of type \"Material\"",
+   "mutated": "{\"Material\", \"ID\", false, false, {",
+   "status": "killed"
+  },
+  {
+   "line": 62,
+   "desc": "upper bound of \"energy\"",
+   "mutated": "{\"energy\", Kind::Float, 0.0, 999999.9999, \"1000.0000\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 86,
+   "desc": "abstract flag of type \"Material\"",
+   "mutated": "{\"Material\", \"ID\", true, true, {",
+   "status": "killed"
+  },
+  {
+   "line": 132,
+   "desc": "upper bound of \"end\"",
+   "mutated": "{\"end\", Kind::Float, -1048574.0, 1048573.9999, \"200.0000\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 139,
+   "desc": "upper bound of \"frame_start\"",
+   "mutated": "{\"frame_start\", Kind::Int, 0.0, 1048573.0, \"1\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 148,
+   "desc": "base of type \"Speaker\"",
+   "mutated": "{\"Speaker\", \"\", true, false, {",
+   "status": "killed"
+  },
+  {
+   "line": 112,
+   "desc": "abstract flag of type \"ShaderNodeTree\"",
+   "mutated": "{\"ShaderNodeTree\", \"NodeTree\", true, true, {",
+   "status": "killed"
+  },
+  {
+   "line": 27,
+   "desc": "upper bound of \"focal_length\"",
+   "mutated": "{\"focal_length\", Kind::Float, 1.0, 4999.9999, \"50.0000\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 157,
+   "desc": "base of type \"Texture\"",
+   "mutated": "{\"Texture\", \"\", true, false, {",
+   "status": "killed"
+  },
+  {
+   "line": 21,
+   "desc": "text length of \"filepath\"",
+   "mutated": "{\"filepath\", Kind::Text, 0.0, 0.0, \"\", \"\", 199},",
+   "status": "killed"
+  },
+  {
+   "line": 180,
+   "desc": "default of \"seam\"",
+   "mutated": "{\"seam\", Kind::Bool, 0.0, 0.0, \"true\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 194,
+   "desc": "default of \"x\"",
+   "mutated": "{\"x\", Kind::Float, -100.0, 100.0, \"0.0001\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 84,
+   "desc": "enum items of \"shape\" (item renamed)",
+   "mutated": "{\"shape\", Kind::Enum, 0.0, 0.0, \"sphere\", \"sphere,xsphere,plane\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 22,
+   "desc": "default of \"scale\"",
+   "mutated": "{\"scale\", Kind::Float, 0.0001, 1000.0, \"1.0001\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 164,
+   "desc": "lower bound of \"velocity_scale\"",
+   "mutated": "{\"velocity_scale\", Kind::Float, 0.0001, 1000.0, \"1.0000\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 168,
+   "desc": "upper bound of \"exposure\"",
+   "mutated": "{\"exposure\", Kind::Float, -10.0, 9.9999, \"0.0000\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 88,
+   "desc": "default of \"roughness\"",
+   "mutated": "{\"roughness\", Kind::Float, 0.0, 1.0, \"0.5001\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 23,
+   "desc": "upper bound of \"frame_offset\"",
+   "mutated": "{\"frame_offset\", Kind::Float, -10000.0, 9999.9999, \"0.0000\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 167,
+   "desc": "default of \"use_nodes\"",
+   "mutated": "{\"use_nodes\", Kind::Bool, 0.0, 0.0, \"true\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 84,
+   "desc": "default of \"shape\"",
+   "mutated": "{\"shape\", Kind::Enum, 0.0, 0.0, \"plane\", \"sphere,volume,plane\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 43,
+   "desc": "is_id of type \"GreasePencil\"",
+   "mutated": "{\"GreasePencil\", \"ID\", false, false, {",
+   "status": "killed"
+  },
+  {
+   "line": 20,
+   "desc": "is_id of type \"CacheFile\"",
+   "mutated": "{\"CacheFile\", \"ID\", false, false, {",
+   "status": "killed"
+  },
+  {
+   "line": 204,
+   "desc": "enum items of \"system\" (item renamed)",
+   "mutated": "{\"system\", Kind::Enum, 0.0, 0.0, \"metric\", \"none,xnone,imperial\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 97,
+   "desc": "upper bound of \"resolution\"",
+   "mutated": "{\"resolution\", Kind::Float, 0.005, 9999.9999, \"0.4000\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 145,
+   "desc": "text length of \"filepath\"",
+   "mutated": "{\"filepath\", Kind::Text, 0.0, 0.0, \"\", \"\", 254},",
+   "status": "killed"
+  },
+  {
+   "line": 140,
+   "desc": "default of \"frame_end\"",
+   "mutated": "{\"frame_end\", Kind::Int, 0.0, 1048574.0, \"251\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 120,
+   "desc": "default of \"camera_visible\"",
+   "mutated": "{\"camera_visible\", Kind::Bool, 0.0, 0.0, \"false\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 155,
+   "desc": "enum items of \"indent\" (last item dropped)",
+   "mutated": "{\"indent\", Kind::Enum, 0.0, 0.0, \"tabs\", \"tabs\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 142,
+   "desc": "default of \"use_gravity\"",
+   "mutated": "{\"use_gravity\", Kind::Bool, 0.0, 0.0, \"false\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 149,
+   "desc": "upper bound of \"volume\"",
+   "mutated": "{\"volume\", Kind::Float, 0.0, 0.9999, \"1.0000\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 48,
+   "desc": "default of \"filepath\"",
+   "mutated": "{\"filepath\", Kind::Text, 0.0, 0.0, \"x\", \"\", 255},",
+   "status": "killed"
+  },
+  {
+   "line": 104,
+   "desc": "upper bound of \"frame_offset\"",
+   "mutated": "{\"frame_offset\", Kind::Int, -1048574.0, 1048573.0, \"0\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 252,
+   "desc": "element of collection \"BlendDataObjects\"",
+   "mutated": "{\"BlendDataObjects\", \"Camera\"},",
+   "status": "killed"
+  },
+  {
+   "line": 218,
+   "desc": "default of \"blue\"",
+   "mutated": "{\"blue\", Kind::Float, 0.0, 1.0, \"0.0001\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 101,
+   "desc": "base of type \"MovieClip\"",
+   "mutated": "{\"MovieClip\", \"\", true, false, {",
+   "status": "killed"
+  },
+  {
+   "line": 55,
+   "desc": "lower bound of \"eval_time\"",
+   "mutated": "{\"eval_time\", Kind::Float, -99999.9999, 100000.0, \"0.0000\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 222,
+   "desc": "lower bound of \"min_x\"",
+   "mutated": "{\"min_x\", Kind::Int, 1.0, 1048576.0, \"0\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 101,
+   "desc": "is_id of type \"MovieClip\"",
+   "mutated": "{\"MovieClip\", \"ID\", false, false, {",
+   "status": "killed"
+  },
+  {
+   "line": 175,
+   "desc": "lower bound of \"bevel_weight\"",
+   "mutated": "{\"bevel_weight\", Kind::Float, 0.0001, 1.0, \"0.0000\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 48,
+   "desc": "text length of \"filepath\"",
+   "mutated": "{\"filepath\", Kind::Text, 0.0, 0.0, \"\", \"\", 254},",
+   "status": "killed"
+  },
+  {
+   "line": 135,
+   "desc": "base of type \"PointCloud\"",
+   "mutated": "{\"PointCloud\", \"\", true, false, {",
+   "status": "killed"
+  },
+  {
+   "line": 191,
+   "desc": "upper bound of \"alpha\"",
+   "mutated": "{\"alpha\", Kind::Float, 0.0, 0.9999, \"1.0000\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 39,
+   "desc": "lower bound of \"alpha\"",
+   "mutated": "{\"alpha\", Kind::Float, 0.0001, 1.0, \"1.0000\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 138,
+   "desc": "base of type \"Scene\"",
+   "mutated": "{\"Scene\", \"\", true, false, {",
+   "status": "killed"
+  },
+  {
+   "line": 129,
+   "desc": "base of type \"ParticleSettings\"",
+   "mutated": "{\"ParticleSettings\", \"\", true, false, {",
+   "status": "killed"
+  },
+  {
+   "line": 63,
+   "desc": "upper bound of \"soft_size\"",
+   "mutated": "{\"soft_size\", Kind::Float, 0.0, 99.9999, \"0.2500\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 96,
+   "desc": "abstract flag of type \"MetaBall\"",
+   "mutated": "{\"MetaBall\", \"ID\", true, true, {",
+   "status": "killed"
+  },
+  {
+   "line": 62,
+   "desc": "default of \"energy\"",
+   "mutated": "{\"energy\", Kind::Float, 0.0, 1000000.0, \"1000.0001\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 34,
+   "desc": "enum items of \"color_tag\" (last item dropped)",
+   "mutated": "{\"color_tag\", Kind::Enum, 0.0, 0.0, \"none\", \"none,red,orange,yellow,green,blue,violet,pink\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 259,
+   "desc": "element of collection \"BlendDataVolumes\"",
+   "mutated": "{\"BlendDataVolumes\", \"Object\"},",
+   "status": "killed"
+  },
+  {
+   "line": 78,
+   "desc": "default of \"disc_angle\"",
+   "mutated": "{\"disc_angle\", Kind::Float, 0.0, 180.0, \"0.5001\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 43,
+   "desc": "abstract flag of type \"GreasePencil\"",
+   "mutated": "{\"GreasePencil\", \"ID\", true, true, {",
+   "status": "killed"
+  },
+  {
+   "line": 164,
+   "desc": "upper bound of \"velocity_scale\"",
+   "mutated": "{\"velocity_scale\", Kind::Float, 0.0, 999.9999, \"1.0000\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 162,
+   "desc": "base of type \"Volume\"",
+   "mutated": "{\"Volume\", \"\", true, false, {",
+   "status": "killed"
+  },
+  {
+   "line": 50,
+   "desc": "enum items of \"alpha_mode\" (last item dropped)",
+   "mutated": "{\"alpha_mode\", Kind::Enum, 0.0, 0.0, \"straight\", \"straight,premultiplied,channel_packed\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 181,
+   "desc": "default of \"loose\"",
+   "mutated": "{\"loose\", Kind::Bool, 0.0, 0.0, \"true\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 47,
+   "desc": "abstract flag of type \"Image\"",
+   "mutated": "{\"Image\", \"ID\", true, true, {",
+   "status": "killed"
+  },
+  {
+   "line": 131,
+   "desc": "lower bound of \"start\"",
+   "mutated": "{\"start\", Kind::Float, -1048573.9999, 1048574.0, \"1.0000\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 186,
+   "desc": "default of \"select\"",
+   "mutated": "{\"select\", Kind::Bool, 0.0, 0.0, \"true\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 44,
+   "desc": "enum items of \"depth_order\" (last item dropped)",
+   "mutated": "{\"depth_order\", Kind::Enum, 0.0, 0.0, \"view3d\", \"view2d\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 23,
+   "desc": "lower bound of \"frame_offset\"",
+   "mutated": "{\"frame_offset\", Kind::Float, -9999.9999, 10000.0, \"0.0000\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 196,
+   "desc": "default of \"handle\"",
+   "mutated": "{\"handle\", Kind::Enum, 0.0, 0.0, \"clamped\", \"auto,vector,clamped\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 227,
+   "desc": "is_id of type \"CameraDOFSettings\"",
+   "mutated": "{\"CameraDOFSettings\", \"\", true, false, {",
+   "status": "killed"
+  },
+  {
+   "line": 107,
+   "desc": "is_id of type \"NodeTree\"",
+   "mutated": "{\"NodeTree\", \"ID\", false, false, {",
+   "status": "killed"
+  },
+  {
+   "line": 28,
+   "desc": "upper bound of \"sensor_width\"",
+   "mutated": "{\"sensor_width\", Kind::Float, 1.0, 99.9999, \"36.0000\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 70,
+   "desc": "abstract flag of type \"PointLight\"",
+   "mutated": "{\"PointLight\", \"Light\", true, true, {",
+   "status": "killed"
+  },
+  {
+   "line": 37,
+   "desc": "base of type \"FreestyleLineStyle\"",
+   "mutated": "{\"FreestyleLineStyle\", \"\", true, false, {",
+   "status": "killed"
+  },
+  {
+   "line": 153,
+   "desc": "abstract flag of type \"Text\"",
+   "mutated": "{\"Text\", \"ID\", true, true, {",
+   "status": "killed"
+  },
+  {
+   "line": 99,
+   "desc": "enum items of \"update_mode\" (last item dropped)",
+   "mutated": "{\"update_mode\", Kind::Enum, 0.0, 0.0, \"always\", \"always,half,fast\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 196,
+   "desc": "enum items of \"handle\" (item renamed)",
+   "mutated": "{\"handle\", Kind::Enum, 0.0, 0.0, \"auto\", \"auto,xauto,clamped\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 22,
+   "desc": "lower bound of \"scale\"",
+   "mutated": "{\"scale\", Kind::Float, 0.0002, 1000.0, \"1.0000\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 92,
+   "desc": "base of type \"Mesh\"",
+   "mutated": "{\"Mesh\", \"\", true, false, {",
+   "status": "killed"
+  },
+  {
+   "line": 70,
+   "desc": "base of type \"PointLight\"",
+   "mutated": "{\"PointLight\", \"ID\", true, false, {",
+   "status": "killed"
+  },
+  {
+   "line": 136,
+   "desc": "upper bound of \"point_radius\"",
+   "mutated": "{\"point_radius\", Kind::Float, 0.0, 999.9999, \"0.0500\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 159,
+   "desc": "upper bound of \"contrast\"",
+   "mutated": "{\"contrast\", Kind::Float, 0.0, 4.9999, \"1.0000\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 50,
+   "desc": "default of \"alpha_mode\"",
+   "mutated": "{\"alpha_mode\", Kind::Enum, 0.0, 0.0, \"none\", \"straight,premultiplied,channel_packed,none\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 107,
+   "desc": "base of type \"NodeTree\"",
+   "mutated": "{\"NodeTree\", \"\", true, false, {",
+   "status": "killed"
+  },
+  {
+   "line": 66,
+   "desc": "base of type \"AreaLight\"",
+   "mutated": "{\"AreaLight\", \"ID\", true, false, {",
+   "status": "killed"
+  },
+  {
+   "line": 177,
+   "desc": "is_id of type \"MeshEdge\"",
+   "mutated": "{\"MeshEdge\", \"\", true, false, {",
+   "status": "killed"
+  },
+  {
+   "line": 187,
+   "desc": "default of \"hide\"",
+   "mutated": "{\"hide\", Kind::Bool, 0.0, 0.0, \"true\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 171,
+   "desc": "abstract flag of type \"MeshVertex\"",
+   "mutated": "{\"MeshVertex\", \"\", false, true, {",
+   "status": "killed"
+  },
+  {
+   "line": 71,
+   "desc": "default of \"bulb_radius\"",
+   "mutated": "{\"bulb_radius\", Kind::Float, 0.0, 1000.0, \"0.1001\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 171,
+   "desc": "is_id of type \"MeshVertex\"",
+   "mutated": "{\"MeshVertex\", \"\", true, false, {",
+   "status": "killed"
+  },
+  {
+   "line": 28,
+   "desc": "default of \"sensor_width\"",
+   "mutated": "{\"sensor_width\", Kind::Float, 1.0, 100.0, \"36.0001\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 172,
+   "desc": "lower bound of \"index\"",
+   "mutated": "{\"index\", Kind::Int, 1.0, 2147483647.0, \"0\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 164,
+   "desc": "default of \"velocity_scale\"",
+   "mutated": "{\"velocity_scale\", Kind::Float, 0.0, 1000.0, \"1.0001\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 122,
+   "desc": "enum items of \"display_type\" (item renamed)",
+   "mutated": "{\"display_type\", Kind::Enum, 0.0, 0.0, \"textured\", \"bounds,xbounds,solid,textured\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 66,
+   "desc": "is_id of type \"AreaLight\"",
+   "mutated": "{\"AreaLight\", \"Light\", false, false, {",
+   "status": "killed"
+  },
+  {
+   "line": 37,
+   "desc": "is_id of type \"FreestyleLineStyle\"",
+   "mutated": "{\"FreestyleLineStyle\", \"ID\", false, false, {",
+   "status": "killed"
+  },
+  {
+   "line": 201,
+   "desc": "default of \"select\"",
+   "mutated": "{\"select\", Kind::Bool, 0.0, 0.0, \"true\", \"\", 0},",
+   "status": "killed"
+  },
+  {
+   "line": 24,
+   "desc": "default of \"is_sequence\"",
+   "mutated": "{\"is_sequence\", Kind::Bool, 0.0, 0.0, \"true\", \"\", 0},",
+   "status": "killed"
+  }
+ ]
+}

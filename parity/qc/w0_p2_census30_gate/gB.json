@@ -1,0 +1,794 @@
+{
+ "tool": "mutgate2 2.0",
+ "tests": [
+  "extra::DatamodelCensus30Row1218",
+  "extra::DatamodelCensus30Row1219",
+  "extra::DatamodelCensus30Row1220",
+  "extra::DatamodelCensus30Row1221",
+  "extra::DatamodelCensus30Row1222",
+  "extra::DatamodelCensus30Row1223",
+  "extra::DatamodelCensus30Row1224",
+  "extra::DatamodelCensus30Row1225",
+  "extra::DatamodelCensus30Row1226",
+  "extra::DatamodelCensus30Row1227",
+  "extra::DatamodelCensus30Row1228",
+  "extra::DatamodelCensus30Row1229",
+  "extra::DatamodelCensus30Row1230",
+  "extra::DatamodelCensus30Row1231",
+  "extra::DatamodelCensus30Row1232",
+  "extra::DatamodelCensus30Row1233",
+  "extra::DatamodelCensus30Row1234",
+  "extra::DatamodelCensus30Row1235",
+  "extra::DatamodelCensus30Row1236",
+  "extra::DatamodelCensus30Row1238",
+  "extra::DatamodelCensus30Row1239",
+  "extra::DatamodelCensus30Row1242",
+  "extra::DatamodelCensus30Row1244",
+  "extra::DatamodelCensus30Row1245",
+  "extra::DatamodelCensus30Row1246",
+  "extra::DatamodelCensus30Row1247",
+  "extra::DatamodelCensus30Row1249",
+  "extra::DatamodelCensus30Row1250",
+  "extra::DatamodelCensus30Row1251",
+  "extra::DatamodelCensus30Row1252",
+  "extra::DatamodelCensus30Row1254",
+  "extra::DatamodelCensus30Row1257",
+  "extra::DatamodelCensus30Row1265",
+  "extra::DatamodelCensus30Row1266",
+  "extra::DatamodelCensus30Row1267",
+  "extra::DatamodelCensus30Row1271",
+  "extra::DatamodelCensus30Row1274",
+  "extra::DatamodelCensus30Row1276",
+  "extra::DatamodelCensus30Row1277",
+  "extra::DatamodelCensus30Row1281",
+  "extra::DatamodelCensus30Row1282",
+  "extra::DatamodelCensus30Row1283",
+  "extra::DatamodelCensus30Row1284",
+  "extra::DatamodelCensus30Row1285",
+  "extra::DatamodelCensus30Row1286",
+  "extra::DatamodelCensus30Row1287",
+  "extra::DatamodelCensus30Row1288",
+  "extra::DatamodelCensus30Row1289",
+  "extra::DatamodelCensus30Row1301",
+  "extra::DatamodelCensus30Row1302",
+  "extra::DatamodelCensus30Row1303",
+  "extra::DatamodelCensus30Row1343",
+  "extra::DatamodelCensus30Row1345",
+  "extra::DatamodelCensus30Row1406",
+  "extra::DatamodelCensus30Row1415",
+  "extra::DatamodelCensus30Row1426",
+  "extra::DatamodelCensus30Row1465",
+  "extra::DatamodelCensus30Row1600",
+  "extra::DatamodelCensus30Row1614",
+  "extra::DatamodelCensus30Row1617"
+ ],
+ "control": null,
+ "lines": [],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/datamodel_census30_table.h"
+ ],
+ "commit": "3748188008ecfe00cb1654f09ec5a0c6da83101d",
+ "seed": "37",
+ "executed_line_count": 8,
+ "candidate_mutants": 2,
+ "baseline": {
+  "extra::DatamodelCensus30Row1218": {
+   "seconds": 0.07,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1218"
+   ],
+   "ok_hash": "fabc6a54d65af37f"
+  },
+  "extra::DatamodelCensus30Row1219": {
+   "seconds": 0.05,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1219"
+   ],
+   "ok_hash": "7e99a4bc57883f0e"
+  },
+  "extra::DatamodelCensus30Row1220": {
+   "seconds": 0.06,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1220"
+   ],
+   "ok_hash": "877821641221ac2e"
+  },
+  "extra::DatamodelCensus30Row1221": {
+   "seconds": 0.04,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1221"
+   ],
+   "ok_hash": "5dd75e2ea0f3a406"
+  },
+  "extra::DatamodelCensus30Row1222": {
+   "seconds": 0.04,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1222"
+   ],
+   "ok_hash": "1c2cfc5663cab5fd"
+  },
+  "extra::DatamodelCensus30Row1223": {
+   "seconds": 0.04,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1223"
+   ],
+   "ok_hash": "455c6e73cdf50f8b"
+  },
+  "extra::DatamodelCensus30Row1224": {
+   "seconds": 0.04,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1224"
+   ],
+   "ok_hash": "df753528f3177631"
+  },
+  "extra::DatamodelCensus30Row1225": {
+   "seconds": 0.03,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1225"
+   ],
+   "ok_hash": "91e5d1bce760e7a9"
+  },
+  "extra::DatamodelCensus30Row1226": {
+   "seconds": 0.03,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1226"
+   ],
+   "ok_hash": "3816166a9befdbec"
+  },
+  "extra::DatamodelCensus30Row1227": {
+   "seconds": 0.04,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1227"
+   ],
+   "ok_hash": "e8cd0d4c2795b34b"
+  },
+  "extra::DatamodelCensus30Row1228": {
+   "seconds": 0.05,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1228"
+   ],
+   "ok_hash": "9d9fbab2c5b7d8c4"
+  },
+  "extra::DatamodelCensus30Row1229": {
+   "seconds": 0.05,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1229"
+   ],
+   "ok_hash": "2d9b7c07c78897a6"
+  },
+  "extra::DatamodelCensus30Row1230": {
+   "seconds": 0.05,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1230"
+   ],
+   "ok_hash": "521a911dc99bf25e"
+  },
+  "extra::DatamodelCensus30Row1231": {
+   "seconds": 0.05,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1231"
+   ],
+   "ok_hash": "801ad1a9ace6b45e"
+  },
+  "extra::DatamodelCensus30Row1232": {
+   "seconds": 0.04,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1232"
+   ],
+   "ok_hash": "c0ee5be7b06aa266"
+  },
+  "extra::DatamodelCensus30Row1233": {
+   "seconds": 0.04,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1233"
+   ],
+   "ok_hash": "a195cf6bb0f519ae"
+  },
+  "extra::DatamodelCensus30Row1234": {
+   "seconds": 0.04,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1234"
+   ],
+   "ok_hash": "eaad45465b98c7f1"
+  },
+  "extra::DatamodelCensus30Row1235": {
+   "seconds": 0.04,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1235"
+   ],
+   "ok_hash": "51a05d9848f831bd"
+  },
+  "extra::DatamodelCensus30Row1236": {
+   "seconds": 0.04,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1236"
+   ],
+   "ok_hash": "0f049b435ea79a2f"
+  },
+  "extra::DatamodelCensus30Row1238": {
+   "seconds": 0.07,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1238"
+   ],
+   "ok_hash": "032150c4449a87b1"
+  },
+  "extra::DatamodelCensus30Row1239": {
+   "seconds": 0.04,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1239"
+   ],
+   "ok_hash": "0a4b2a12f4b40dce"
+  },
+  "extra::DatamodelCensus30Row1242": {
+   "seconds": 0.04,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1242"
+   ],
+   "ok_hash": "8f1f02a9c1cafa56"
+  },
+  "extra::DatamodelCensus30Row1244": {
+   "seconds": 0.04,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1244"
+   ],
+   "ok_hash": "11c28e9bf522448a"
+  },
+  "extra::DatamodelCensus30Row1245": {
+   "seconds": 0.06,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1245"
+   ],
+   "ok_hash": "f475b57999af66b2"
+  },
+  "extra::DatamodelCensus30Row1246": {
+   "seconds": 0.04,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1246"
+   ],
+   "ok_hash": "5d471db6c36d81f2"
+  },
+  "extra::DatamodelCensus30Row1247": {
+   "seconds": 0.04,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1247"
+   ],
+   "ok_hash": "dc5803ad74bd2a61"
+  },
+  "extra::DatamodelCensus30Row1249": {
+   "seconds": 0.04,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1249"
+   ],
+   "ok_hash": "fc7407dfa168509d"
+  },
+  "extra::DatamodelCensus30Row1250": {
+   "seconds": 0.05,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1250"
+   ],
+   "ok_hash": "5cf0a1015974ac6f"
+  },
+  "extra::DatamodelCensus30Row1251": {
+   "seconds": 0.05,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1251"
+   ],
+   "ok_hash": "015b259486b8c0a0"
+  },
+  "extra::DatamodelCensus30Row1252": {
+   "seconds": 0.05,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1252"
+   ],
+   "ok_hash": "a7f26bf7e4e97074"
+  },
+  "extra::DatamodelCensus30Row1254": {
+   "seconds": 0.04,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1254"
+   ],
+   "ok_hash": "2ad53146eaf4d93f"
+  },
+  "extra::DatamodelCensus30Row1257": {
+   "seconds": 0.04,
+   "checks_ok": 8,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1257"
+   ],
+   "ok_hash": "2d2a0aed0955dca5"
+  },
+  "extra::DatamodelCensus30Row1265": {
+   "seconds": 0.04,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1265"
+   ],
+   "ok_hash": "18078d159b89e0de"
+  },
+  "extra::DatamodelCensus30Row1266": {
+   "seconds": 0.04,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1266"
+   ],
+   "ok_hash": "03f16449392619d8"
+  },
+  "extra::DatamodelCensus30Row1267": {
+   "seconds": 0.04,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1267"
+   ],
+   "ok_hash": "013c36990a1396d6"
+  },
+  "extra::DatamodelCensus30Row1271": {
+   "seconds": 0.04,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1271"
+   ],
+   "ok_hash": "cd669c5e28bf5ef1"
+  },
+  "extra::DatamodelCensus30Row1274": {
+   "seconds": 0.05,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1274"
+   ],
+   "ok_hash": "af44cb347cd1d41f"
+  },
+  "extra::DatamodelCensus30Row1276": {
+   "seconds": 0.04,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1276"
+   ],
+   "ok_hash": "375462e272decd93"
+  },
+  "extra::DatamodelCensus30Row1277": {
+   "seconds": 0.04,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1277"
+   ],
+   "ok_hash": "544b896c4a438715"
+  },
+  "extra::DatamodelCensus30Row1281": {
+   "seconds": 0.05,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1281"
+   ],
+   "ok_hash": "a505f8d105c5004d"
+  },
+  "extra::DatamodelCensus30Row1282": {
+   "seconds": 0.04,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1282"
+   ],
+   "ok_hash": "0cf4103557551b13"
+  },
+  "extra::DatamodelCensus30Row1283": {
+   "seconds": 0.04,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1283"
+   ],
+   "ok_hash": "1935c8bbad0f0976"
+  },
+  "extra::DatamodelCensus30Row1284": {
+   "seconds": 0.04,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1284"
+   ],
+   "ok_hash": "5f01bc398b9ba3f1"
+  },
+  "extra::DatamodelCensus30Row1285": {
+   "seconds": 0.04,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1285"
+   ],
+   "ok_hash": "54d1e65a89fc1c2e"
+  },
+  "extra::DatamodelCensus30Row1286": {
+   "seconds": 0.05,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1286"
+   ],
+   "ok_hash": "4d715e6d1a3e6636"
+  },
+  "extra::DatamodelCensus30Row1287": {
+   "seconds": 0.06,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1287"
+   ],
+   "ok_hash": "ff99ac318d758821"
+  },
+  "extra::DatamodelCensus30Row1288": {
+   "seconds": 0.03,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1288"
+   ],
+   "ok_hash": "91bb2a52eb3f9609"
+  },
+  "extra::DatamodelCensus30Row1289": {
+   "seconds": 0.04,
+   "checks_ok": 7,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1289"
+   ],
+   "ok_hash": "6a47202cc927384a"
+  },
+  "extra::DatamodelCensus30Row1301": {
+   "seconds": 0.03,
+   "checks_ok": 6,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1301"
+   ],
+   "ok_hash": "9ba9493ef558dca6"
+  },
+  "extra::DatamodelCensus30Row1302": {
+   "seconds": 0.03,
+   "checks_ok": 6,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1302"
+   ],
+   "ok_hash": "a3ed0f501efc1bfd"
+  },
+  "extra::DatamodelCensus30Row1303": {
+   "seconds": 0.03,
+   "checks_ok": 6,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1303"
+   ],
+   "ok_hash": "59af2a1977994823"
+  },
+  "extra::DatamodelCensus30Row1343": {
+   "seconds": 0.04,
+   "checks_ok": 6,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1343"
+   ],
+   "ok_hash": "71d30d38640729de"
+  },
+  "extra::DatamodelCensus30Row1345": {
+   "seconds": 0.03,
+   "checks_ok": 6,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1345"
+   ],
+   "ok_hash": "26f4bc124029643f"
+  },
+  "extra::DatamodelCensus30Row1406": {
+   "seconds": 0.03,
+   "checks_ok": 6,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1406"
+   ],
+   "ok_hash": "6f78f8794ae9d272"
+  },
+  "extra::DatamodelCensus30Row1415": {
+   "seconds": 0.03,
+   "checks_ok": 6,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1415"
+   ],
+   "ok_hash": "a7b5a3d168be22ab"
+  },
+  "extra::DatamodelCensus30Row1426": {
+   "seconds": 0.03,
+   "checks_ok": 6,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1426"
+   ],
+   "ok_hash": "36b3dcaf65bab1aa"
+  },
+  "extra::DatamodelCensus30Row1465": {
+   "seconds": 0.03,
+   "checks_ok": 6,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1465"
+   ],
+   "ok_hash": "264994ac96d5a714"
+  },
+  "extra::DatamodelCensus30Row1600": {
+   "seconds": 0.03,
+   "checks_ok": 6,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1600"
+   ],
+   "ok_hash": "1c368c11597bae8e"
+  },
+  "extra::DatamodelCensus30Row1614": {
+   "seconds": 0.03,
+   "checks_ok": 6,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1614"
+   ],
+   "ok_hash": "7161da2c0786a358"
+  },
+  "extra::DatamodelCensus30Row1617": {
+   "seconds": 0.03,
+   "checks_ok": 6,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::DatamodelCensus30Row1617"
+   ],
+   "ok_hash": "585be23fd6161ca1"
+  }
+ },
+ "mutants_tried": 2,
+ "killed": 2,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 2,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/datamodel_census30_table.h",
+   "line": 240,
+   "function": "dino8::kernel::datamodel_census30::TypeTable()",
+   "original": "  return table;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::DatamodelCensus30Row1218"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/datamodel_census30_table.h",
+   "line": 262,
+   "function": "dino8::kernel::datamodel_census30::ManagerTable()",
+   "original": "  return table;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::DatamodelCensus30Row1218"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "return-default": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/datamodel_census30_table.h :: dino8::kernel::datamodel_census30::TypeTable()": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/datamodel_census30_table.h :: dino8::kernel::datamodel_census30::ManagerTable()": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 12.1,
+  "per_mutant_wall": 6.04,
+  "per_mutant_worker_mean": 0.03,
+  "build_mean": null,
+  "test_mean": 0.03,
+  "baseline_tests": 2.5,
+  "jobs": 2,
+  "schemata_build_total": 7.7,
+  "end_to_end": 27.6
+ },
+ "jobs": 2,
+ "max": 3000,
+ "paths": {
+  "schemata": 2,
+  "fallback_rebuild": 0,
+  "syntax_check_compile_failed": 0,
+  "fallback_compile_failed": 0,
+  "fallback_reasons": {}
+ },
+ "schemata": {
+  "enabled": true,
+  "generations": 1,
+  "builds": 1,
+  "planned_in_pool": 2,
+  "rejected_in_pool": 0
+ },
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/datamodel_census30_table.h",
+   "line": 240,
+   "function": "dino8::kernel::datamodel_census30::TypeTable()",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return table;",
+   "mutated": "  return {};",
+   "mutant_id": 1,
+   "path": "schemata",
+   "killed_by": "extra::DatamodelCensus30Row1218",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.02,
+   "seconds": 0.02
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/datamodel_census30_table.h",
+   "line": 262,
+   "function": "dino8::kernel::datamodel_census30::ManagerTable()",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return table;",
+   "mutated": "  return {};",
+   "mutant_id": 2,
+   "path": "schemata",
+   "killed_by": "extra::DatamodelCensus30Row1218",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.03,
+   "seconds": 0.03
+  }
+ ]
+}

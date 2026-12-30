@@ -1,0 +1,2353 @@
+{
+ "batch_id": "p2-census30",
+ "branch": "w0-p2-census30",
+ "split_rows": [
+  "D8-BLENDER-SPLITB-8401",
+  "D8-BLENDER-SPLITB-8402",
+  "D8-BLENDER-SPLITB-8403",
+  "D8-BLENDER-SPLITB-8404",
+  "D8-BLENDER-SPLITB-8405",
+  "D8-BLENDER-SPLITB-8406",
+  "D8-BLENDER-SPLITB-8407",
+  "D8-BLENDER-SPLITB-8408",
+  "D8-BLENDER-SPLITB-8409",
+  "D8-BLENDER-SPLITB-8410",
+  "D8-BLENDER-SPLITB-8411",
+  "D8-BLENDER-SPLITB-8412",
+  "D8-BLENDER-SPLITB-8413",
+  "D8-BLENDER-SPLITB-8414",
+  "D8-BLENDER-SPLITB-8415",
+  "D8-BLENDER-SPLITB-8416",
+  "D8-BLENDER-SPLITB-8417",
+  "D8-BLENDER-SPLITB-8418",
+  "D8-BLENDER-SPLITB-8419",
+  "D8-BLENDER-SPLITB-8420",
+  "D8-BLENDER-SPLITB-8421",
+  "D8-BLENDER-SPLITB-8422",
+  "D8-BLENDER-SPLITB-8423",
+  "D8-BLENDER-SPLITB-8424",
+  "D8-BLENDER-SPLITB-8425",
+  "D8-BLENDER-SPLITB-8426",
+  "D8-BLENDER-SPLITB-8427",
+  "D8-BLENDER-SPLITB-8428",
+  "D8-BLENDER-SPLITB-8429",
+  "D8-BLENDER-SPLITB-8430",
+  "D8-BLENDER-SPLITB-8431",
+  "D8-BLENDER-SPLITB-8432",
+  "D8-BLENDER-SPLITB-8433",
+  "D8-BLENDER-SPLITB-8434",
+  "D8-BLENDER-SPLITB-8435",
+  "D8-BLENDER-SPLITB-8436",
+  "D8-BLENDER-SPLITB-8437",
+  "D8-BLENDER-SPLITB-8438",
+  "D8-BLENDER-SPLITB-8439",
+  "D8-BLENDER-SPLITB-8440",
+  "D8-BLENDER-SPLITB-8441",
+  "D8-BLENDER-SPLITB-8442",
+  "D8-BLENDER-SPLITB-8443",
+  "D8-BLENDER-SPLITB-8444",
+  "D8-BLENDER-SPLITB-8445",
+  "D8-BLENDER-SPLITB-8446",
+  "D8-BLENDER-SPLITB-8447",
+  "D8-BLENDER-SPLITB-8448",
+  "D8-BLENDER-SPLITB-8449",
+  "D8-BLENDER-SPLITB-8450",
+  "D8-BLENDER-SPLITB-8451",
+  "D8-BLENDER-SPLITB-8452",
+  "D8-BLENDER-SPLITB-8453",
+  "D8-BLENDER-SPLITB-8454",
+  "D8-BLENDER-SPLITB-8455",
+  "D8-BLENDER-SPLITB-8456",
+  "D8-BLENDER-SPLITB-8457",
+  "D8-BLENDER-SPLITB-8458",
+  "D8-BLENDER-SPLITB-8459",
+  "D8-BLENDER-SPLITB-8460"
+ ],
+ "legacy": false,
+ "claim_map": {
+  "gA": "datamodel_census30.h lines 1-end: Canonical and its number grammars (IsWholeNumber, IsDecimalNumber, AllDigits, SplitItems), Chain, DerivesFrom, AllProps, NameScope, Instance (Set, Reset, PropLines, ApplyLine, Save, Load), CheckName, ParseHandle and Bank (New, NewIn, Rename, Set, SetFake, Link, Unlink, Copy, Remove, Users, Count, Save, Load, Resolve, SplitFields, NameFree, Unique)",
+  "gB": "datamodel_census30_table.h: the generated type and collection table (the tool finds 2 mutants there because the literals are namespace-scope initialisers; so every literal kind of the table is also mutated by hand, 110 one-literal mutants in own_table_mutants.json, all killed)"
+ },
+ "rows": [
+  {
+   "id": "D8-BLENDER-CENSUS-1218",
+   "tests": [
+    "extra::DatamodelCensus30Row1218"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1219",
+   "tests": [
+    "extra::DatamodelCensus30Row1219"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1220",
+   "tests": [
+    "extra::DatamodelCensus30Row1220"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1221",
+   "tests": [
+    "extra::DatamodelCensus30Row1221"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1222",
+   "tests": [
+    "extra::DatamodelCensus30Row1222"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1223",
+   "tests": [
+    "extra::DatamodelCensus30Row1223"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1224",
+   "tests": [
+    "extra::DatamodelCensus30Row1224"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1225",
+   "tests": [
+    "extra::DatamodelCensus30Row1225"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1226",
+   "tests": [
+    "extra::DatamodelCensus30Row1226"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1227",
+   "tests": [
+    "extra::DatamodelCensus30Row1227"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1228",
+   "tests": [
+    "extra::DatamodelCensus30Row1228"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1229",
+   "tests": [
+    "extra::DatamodelCensus30Row1229"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1230",
+   "tests": [
+    "extra::DatamodelCensus30Row1230"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1231",
+   "tests": [
+    "extra::DatamodelCensus30Row1231"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1232",
+   "tests": [
+    "extra::DatamodelCensus30Row1232"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1233",
+   "tests": [
+    "extra::DatamodelCensus30Row1233"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1234",
+   "tests": [
+    "extra::DatamodelCensus30Row1234"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1235",
+   "tests": [
+    "extra::DatamodelCensus30Row1235"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1236",
+   "tests": [
+    "extra::DatamodelCensus30Row1236"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1238",
+   "tests": [
+    "extra::DatamodelCensus30Row1238"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1239",
+   "tests": [
+    "extra::DatamodelCensus30Row1239"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1242",
+   "tests": [
+    "extra::DatamodelCensus30Row1242"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1244",
+   "tests": [
+    "extra::DatamodelCensus30Row1244"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1245",
+   "tests": [
+    "extra::DatamodelCensus30Row1245"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1246",
+   "tests": [
+    "extra::DatamodelCensus30Row1246"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1247",
+   "tests": [
+    "extra::DatamodelCensus30Row1247"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1249",
+   "tests": [
+    "extra::DatamodelCensus30Row1249"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1250",
+   "tests": [
+    "extra::DatamodelCensus30Row1250"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1251",
+   "tests": [
+    "extra::DatamodelCensus30Row1251"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1252",
+   "tests": [
+    "extra::DatamodelCensus30Row1252"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1254",
+   "tests": [
+    "extra::DatamodelCensus30Row1254"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1257",
+   "tests": [
+    "extra::DatamodelCensus30Row1257"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the type is declared as a datablock type with the base type, the properties, their kinds and their defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "the name of a datablock is unique inside its family of types, a clash adds .001, .002, ... and the base is cut so that the name stays within 63 characters; empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "the user count is the fake-user flag plus the references that point at the datablock, a datablock with users is refused removal, an unused one is removed together with its own references"
+    },
+    {
+     "id": "5",
+     "text": "a copy has equal properties and references, no fake user and a new unique name, and later changes of the copy do not change the original"
+    },
+    {
+     "id": "6",
+     "text": "saving to text and loading it back gives a bank with the same content (Instance and Bank save text equal, handles kept), and malformed saved text is refused with a message that names the line and leaves the bank unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1265",
+   "tests": [
+    "extra::DatamodelCensus30Row1265"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the collection is declared with its element type and holds the datablocks of that type and the types derived from it"
+    },
+    {
+     "id": "2",
+     "text": "creating a datablock in the collection adds exactly one to its count and a type the collection does not hold is refused with a message naming the collection"
+    },
+    {
+     "id": "3",
+     "text": "names are unique inside the collection (a clash adds .001, .002, ...) and empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "removing a datablock with users is refused and changes no count, removing an unused one takes the count down by one and releases the references it held"
+    },
+    {
+     "id": "5",
+     "text": "a copy of an element adds one to the count and is independent of the original"
+    },
+    {
+     "id": "6",
+     "text": "saving and loading keeps the count and the content of the collection, and malformed saved text is refused with a message that names the line"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1266",
+   "tests": [
+    "extra::DatamodelCensus30Row1266"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the collection is declared with its element type and holds the datablocks of that type and the types derived from it"
+    },
+    {
+     "id": "2",
+     "text": "creating a datablock in the collection adds exactly one to its count and a type the collection does not hold is refused with a message naming the collection"
+    },
+    {
+     "id": "3",
+     "text": "names are unique inside the collection (a clash adds .001, .002, ...) and empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "removing a datablock with users is refused and changes no count, removing an unused one takes the count down by one and releases the references it held"
+    },
+    {
+     "id": "5",
+     "text": "a copy of an element adds one to the count and is independent of the original"
+    },
+    {
+     "id": "6",
+     "text": "saving and loading keeps the count and the content of the collection, and malformed saved text is refused with a message that names the line"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1267",
+   "tests": [
+    "extra::DatamodelCensus30Row1267"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the collection is declared with its element type and holds the datablocks of that type and the types derived from it"
+    },
+    {
+     "id": "2",
+     "text": "creating a datablock in the collection adds exactly one to its count and a type the collection does not hold is refused with a message naming the collection"
+    },
+    {
+     "id": "3",
+     "text": "names are unique inside the collection (a clash adds .001, .002, ...) and empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "removing a datablock with users is refused and changes no count, removing an unused one takes the count down by one and releases the references it held"
+    },
+    {
+     "id": "5",
+     "text": "a copy of an element adds one to the count and is independent of the original"
+    },
+    {
+     "id": "6",
+     "text": "saving and loading keeps the count and the content of the collection, and malformed saved text is refused with a message that names the line"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1271",
+   "tests": [
+    "extra::DatamodelCensus30Row1271"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the collection is declared with its element type and holds the datablocks of that type and the types derived from it"
+    },
+    {
+     "id": "2",
+     "text": "creating a datablock in the collection adds exactly one to its count and a type the collection does not hold is refused with a message naming the collection"
+    },
+    {
+     "id": "3",
+     "text": "names are unique inside the collection (a clash adds .001, .002, ...) and empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "removing a datablock with users is refused and changes no count, removing an unused one takes the count down by one and releases the references it held"
+    },
+    {
+     "id": "5",
+     "text": "a copy of an element adds one to the count and is independent of the original"
+    },
+    {
+     "id": "6",
+     "text": "saving and loading keeps the count and the content of the collection, and malformed saved text is refused with a message that names the line"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1274",
+   "tests": [
+    "extra::DatamodelCensus30Row1274"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the collection is declared with its element type and holds the datablocks of that type and the types derived from it"
+    },
+    {
+     "id": "2",
+     "text": "creating a datablock in the collection adds exactly one to its count and a type the collection does not hold is refused with a message naming the collection"
+    },
+    {
+     "id": "3",
+     "text": "names are unique inside the collection (a clash adds .001, .002, ...) and empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "removing a datablock with users is refused and changes no count, removing an unused one takes the count down by one and releases the references it held"
+    },
+    {
+     "id": "5",
+     "text": "a copy of an element adds one to the count and is independent of the original"
+    },
+    {
+     "id": "6",
+     "text": "saving and loading keeps the count and the content of the collection, and malformed saved text is refused with a message that names the line"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1276",
+   "tests": [
+    "extra::DatamodelCensus30Row1276"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the collection is declared with its element type and holds the datablocks of that type and the types derived from it"
+    },
+    {
+     "id": "2",
+     "text": "creating a datablock in the collection adds exactly one to its count and a type the collection does not hold is refused with a message naming the collection"
+    },
+    {
+     "id": "3",
+     "text": "names are unique inside the collection (a clash adds .001, .002, ...) and empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "removing a datablock with users is refused and changes no count, removing an unused one takes the count down by one and releases the references it held"
+    },
+    {
+     "id": "5",
+     "text": "a copy of an element adds one to the count and is independent of the original"
+    },
+    {
+     "id": "6",
+     "text": "saving and loading keeps the count and the content of the collection, and malformed saved text is refused with a message that names the line"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1277",
+   "tests": [
+    "extra::DatamodelCensus30Row1277"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the collection is declared with its element type and holds the datablocks of that type and the types derived from it"
+    },
+    {
+     "id": "2",
+     "text": "creating a datablock in the collection adds exactly one to its count and a type the collection does not hold is refused with a message naming the collection"
+    },
+    {
+     "id": "3",
+     "text": "names are unique inside the collection (a clash adds .001, .002, ...) and empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "removing a datablock with users is refused and changes no count, removing an unused one takes the count down by one and releases the references it held"
+    },
+    {
+     "id": "5",
+     "text": "a copy of an element adds one to the count and is independent of the original"
+    },
+    {
+     "id": "6",
+     "text": "saving and loading keeps the count and the content of the collection, and malformed saved text is refused with a message that names the line"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1281",
+   "tests": [
+    "extra::DatamodelCensus30Row1281"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the collection is declared with its element type and holds the datablocks of that type and the types derived from it"
+    },
+    {
+     "id": "2",
+     "text": "creating a datablock in the collection adds exactly one to its count and a type the collection does not hold is refused with a message naming the collection"
+    },
+    {
+     "id": "3",
+     "text": "names are unique inside the collection (a clash adds .001, .002, ...) and empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "removing a datablock with users is refused and changes no count, removing an unused one takes the count down by one and releases the references it held"
+    },
+    {
+     "id": "5",
+     "text": "a copy of an element adds one to the count and is independent of the original"
+    },
+    {
+     "id": "6",
+     "text": "saving and loading keeps the count and the content of the collection, and malformed saved text is refused with a message that names the line"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1282",
+   "tests": [
+    "extra::DatamodelCensus30Row1282"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the collection is declared with its element type and holds the datablocks of that type and the types derived from it"
+    },
+    {
+     "id": "2",
+     "text": "creating a datablock in the collection adds exactly one to its count and a type the collection does not hold is refused with a message naming the collection"
+    },
+    {
+     "id": "3",
+     "text": "names are unique inside the collection (a clash adds .001, .002, ...) and empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "removing a datablock with users is refused and changes no count, removing an unused one takes the count down by one and releases the references it held"
+    },
+    {
+     "id": "5",
+     "text": "a copy of an element adds one to the count and is independent of the original"
+    },
+    {
+     "id": "6",
+     "text": "saving and loading keeps the count and the content of the collection, and malformed saved text is refused with a message that names the line"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1283",
+   "tests": [
+    "extra::DatamodelCensus30Row1283"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the collection is declared with its element type and holds the datablocks of that type and the types derived from it"
+    },
+    {
+     "id": "2",
+     "text": "creating a datablock in the collection adds exactly one to its count and a type the collection does not hold is refused with a message naming the collection"
+    },
+    {
+     "id": "3",
+     "text": "names are unique inside the collection (a clash adds .001, .002, ...) and empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "removing a datablock with users is refused and changes no count, removing an unused one takes the count down by one and releases the references it held"
+    },
+    {
+     "id": "5",
+     "text": "a copy of an element adds one to the count and is independent of the original"
+    },
+    {
+     "id": "6",
+     "text": "saving and loading keeps the count and the content of the collection, and malformed saved text is refused with a message that names the line"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1284",
+   "tests": [
+    "extra::DatamodelCensus30Row1284"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the collection is declared with its element type and holds the datablocks of that type and the types derived from it"
+    },
+    {
+     "id": "2",
+     "text": "creating a datablock in the collection adds exactly one to its count and a type the collection does not hold is refused with a message naming the collection"
+    },
+    {
+     "id": "3",
+     "text": "names are unique inside the collection (a clash adds .001, .002, ...) and empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "removing a datablock with users is refused and changes no count, removing an unused one takes the count down by one and releases the references it held"
+    },
+    {
+     "id": "5",
+     "text": "a copy of an element adds one to the count and is independent of the original"
+    },
+    {
+     "id": "6",
+     "text": "saving and loading keeps the count and the content of the collection, and malformed saved text is refused with a message that names the line"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1285",
+   "tests": [
+    "extra::DatamodelCensus30Row1285"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the collection is declared with its element type and holds the datablocks of that type and the types derived from it"
+    },
+    {
+     "id": "2",
+     "text": "creating a datablock in the collection adds exactly one to its count and a type the collection does not hold is refused with a message naming the collection"
+    },
+    {
+     "id": "3",
+     "text": "names are unique inside the collection (a clash adds .001, .002, ...) and empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "removing a datablock with users is refused and changes no count, removing an unused one takes the count down by one and releases the references it held"
+    },
+    {
+     "id": "5",
+     "text": "a copy of an element adds one to the count and is independent of the original"
+    },
+    {
+     "id": "6",
+     "text": "saving and loading keeps the count and the content of the collection, and malformed saved text is refused with a message that names the line"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1286",
+   "tests": [
+    "extra::DatamodelCensus30Row1286"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the collection is declared with its element type and holds the datablocks of that type and the types derived from it"
+    },
+    {
+     "id": "2",
+     "text": "creating a datablock in the collection adds exactly one to its count and a type the collection does not hold is refused with a message naming the collection"
+    },
+    {
+     "id": "3",
+     "text": "names are unique inside the collection (a clash adds .001, .002, ...) and empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "removing a datablock with users is refused and changes no count, removing an unused one takes the count down by one and releases the references it held"
+    },
+    {
+     "id": "5",
+     "text": "a copy of an element adds one to the count and is independent of the original"
+    },
+    {
+     "id": "6",
+     "text": "saving and loading keeps the count and the content of the collection, and malformed saved text is refused with a message that names the line"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1287",
+   "tests": [
+    "extra::DatamodelCensus30Row1287"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the collection is declared with its element type and holds the datablocks of that type and the types derived from it"
+    },
+    {
+     "id": "2",
+     "text": "creating a datablock in the collection adds exactly one to its count and a type the collection does not hold is refused with a message naming the collection"
+    },
+    {
+     "id": "3",
+     "text": "names are unique inside the collection (a clash adds .001, .002, ...) and empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "removing a datablock with users is refused and changes no count, removing an unused one takes the count down by one and releases the references it held"
+    },
+    {
+     "id": "5",
+     "text": "a copy of an element adds one to the count and is independent of the original"
+    },
+    {
+     "id": "6",
+     "text": "saving and loading keeps the count and the content of the collection, and malformed saved text is refused with a message that names the line"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1288",
+   "tests": [
+    "extra::DatamodelCensus30Row1288"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the collection is declared with its element type and holds the datablocks of that type and the types derived from it"
+    },
+    {
+     "id": "2",
+     "text": "creating a datablock in the collection adds exactly one to its count and a type the collection does not hold is refused with a message naming the collection"
+    },
+    {
+     "id": "3",
+     "text": "names are unique inside the collection (a clash adds .001, .002, ...) and empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "removing a datablock with users is refused and changes no count, removing an unused one takes the count down by one and releases the references it held"
+    },
+    {
+     "id": "5",
+     "text": "a copy of an element adds one to the count and is independent of the original"
+    },
+    {
+     "id": "6",
+     "text": "saving and loading keeps the count and the content of the collection, and malformed saved text is refused with a message that names the line"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1289",
+   "tests": [
+    "extra::DatamodelCensus30Row1289"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the collection is declared with its element type and holds the datablocks of that type and the types derived from it"
+    },
+    {
+     "id": "2",
+     "text": "creating a datablock in the collection adds exactly one to its count and a type the collection does not hold is refused with a message naming the collection"
+    },
+    {
+     "id": "3",
+     "text": "names are unique inside the collection (a clash adds .001, .002, ...) and empty, overlong and non-printable names are refused"
+    },
+    {
+     "id": "4",
+     "text": "removing a datablock with users is refused and changes no count, removing an unused one takes the count down by one and releases the references it held"
+    },
+    {
+     "id": "5",
+     "text": "a copy of an element adds one to the count and is independent of the original"
+    },
+    {
+     "id": "6",
+     "text": "saving and loading keeps the count and the content of the collection, and malformed saved text is refused with a message that names the line"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1301",
+   "tests": [
+    "extra::DatamodelCensus30Row1301"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the record type is declared with the properties, kinds and defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "whole numbers outside the range are refused, decimals are limited to the range and kept to four places, enum values must be one of the declared items, text has a length and character limit"
+    },
+    {
+     "id": "4",
+     "text": "resetting a property restores its default and every other property keeps its value"
+    },
+    {
+     "id": "5",
+     "text": "saving to text and loading it back gives the same values, and a property that the text leaves out gets its default"
+    },
+    {
+     "id": "6",
+     "text": "malformed saved text (wrong header, unknown property, bad value, duplicated property, missing end, text after end) is refused with a message that names the line and leaves the record unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1302",
+   "tests": [
+    "extra::DatamodelCensus30Row1302"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the record type is declared with the properties, kinds and defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "whole numbers outside the range are refused, decimals are limited to the range and kept to four places, enum values must be one of the declared items, text has a length and character limit"
+    },
+    {
+     "id": "4",
+     "text": "resetting a property restores its default and every other property keeps its value"
+    },
+    {
+     "id": "5",
+     "text": "saving to text and loading it back gives the same values, and a property that the text leaves out gets its default"
+    },
+    {
+     "id": "6",
+     "text": "malformed saved text (wrong header, unknown property, bad value, duplicated property, missing end, text after end) is refused with a message that names the line and leaves the record unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1303",
+   "tests": [
+    "extra::DatamodelCensus30Row1303"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the record type is declared with the properties, kinds and defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "whole numbers outside the range are refused, decimals are limited to the range and kept to four places, enum values must be one of the declared items, text has a length and character limit"
+    },
+    {
+     "id": "4",
+     "text": "resetting a property restores its default and every other property keeps its value"
+    },
+    {
+     "id": "5",
+     "text": "saving to text and loading it back gives the same values, and a property that the text leaves out gets its default"
+    },
+    {
+     "id": "6",
+     "text": "malformed saved text (wrong header, unknown property, bad value, duplicated property, missing end, text after end) is refused with a message that names the line and leaves the record unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1343",
+   "tests": [
+    "extra::DatamodelCensus30Row1343"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the record type is declared with the properties, kinds and defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "whole numbers outside the range are refused, decimals are limited to the range and kept to four places, enum values must be one of the declared items, text has a length and character limit"
+    },
+    {
+     "id": "4",
+     "text": "resetting a property restores its default and every other property keeps its value"
+    },
+    {
+     "id": "5",
+     "text": "saving to text and loading it back gives the same values, and a property that the text leaves out gets its default"
+    },
+    {
+     "id": "6",
+     "text": "malformed saved text (wrong header, unknown property, bad value, duplicated property, missing end, text after end) is refused with a message that names the line and leaves the record unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1345",
+   "tests": [
+    "extra::DatamodelCensus30Row1345"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the record type is declared with the properties, kinds and defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "whole numbers outside the range are refused, decimals are limited to the range and kept to four places, enum values must be one of the declared items, text has a length and character limit"
+    },
+    {
+     "id": "4",
+     "text": "resetting a property restores its default and every other property keeps its value"
+    },
+    {
+     "id": "5",
+     "text": "saving to text and loading it back gives the same values, and a property that the text leaves out gets its default"
+    },
+    {
+     "id": "6",
+     "text": "malformed saved text (wrong header, unknown property, bad value, duplicated property, missing end, text after end) is refused with a message that names the line and leaves the record unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1406",
+   "tests": [
+    "extra::DatamodelCensus30Row1406"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the record type is declared with the properties, kinds and defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "whole numbers outside the range are refused, decimals are limited to the range and kept to four places, enum values must be one of the declared items, text has a length and character limit"
+    },
+    {
+     "id": "4",
+     "text": "resetting a property restores its default and every other property keeps its value"
+    },
+    {
+     "id": "5",
+     "text": "saving to text and loading it back gives the same values, and a property that the text leaves out gets its default"
+    },
+    {
+     "id": "6",
+     "text": "malformed saved text (wrong header, unknown property, bad value, duplicated property, missing end, text after end) is refused with a message that names the line and leaves the record unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1415",
+   "tests": [
+    "extra::DatamodelCensus30Row1415"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the record type is declared with the properties, kinds and defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "whole numbers outside the range are refused, decimals are limited to the range and kept to four places, enum values must be one of the declared items, text has a length and character limit"
+    },
+    {
+     "id": "4",
+     "text": "resetting a property restores its default and every other property keeps its value"
+    },
+    {
+     "id": "5",
+     "text": "saving to text and loading it back gives the same values, and a property that the text leaves out gets its default"
+    },
+    {
+     "id": "6",
+     "text": "malformed saved text (wrong header, unknown property, bad value, duplicated property, missing end, text after end) is refused with a message that names the line and leaves the record unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1426",
+   "tests": [
+    "extra::DatamodelCensus30Row1426"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the record type is declared with the properties, kinds and defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "whole numbers outside the range are refused, decimals are limited to the range and kept to four places, enum values must be one of the declared items, text has a length and character limit"
+    },
+    {
+     "id": "4",
+     "text": "resetting a property restores its default and every other property keeps its value"
+    },
+    {
+     "id": "5",
+     "text": "saving to text and loading it back gives the same values, and a property that the text leaves out gets its default"
+    },
+    {
+     "id": "6",
+     "text": "malformed saved text (wrong header, unknown property, bad value, duplicated property, missing end, text after end) is refused with a message that names the line and leaves the record unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1465",
+   "tests": [
+    "extra::DatamodelCensus30Row1465"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the record type is declared with the properties, kinds and defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "whole numbers outside the range are refused, decimals are limited to the range and kept to four places, enum values must be one of the declared items, text has a length and character limit"
+    },
+    {
+     "id": "4",
+     "text": "resetting a property restores its default and every other property keeps its value"
+    },
+    {
+     "id": "5",
+     "text": "saving to text and loading it back gives the same values, and a property that the text leaves out gets its default"
+    },
+    {
+     "id": "6",
+     "text": "malformed saved text (wrong header, unknown property, bad value, duplicated property, missing end, text after end) is refused with a message that names the line and leaves the record unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1600",
+   "tests": [
+    "extra::DatamodelCensus30Row1600"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the record type is declared with the properties, kinds and defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "whole numbers outside the range are refused, decimals are limited to the range and kept to four places, enum values must be one of the declared items, text has a length and character limit"
+    },
+    {
+     "id": "4",
+     "text": "resetting a property restores its default and every other property keeps its value"
+    },
+    {
+     "id": "5",
+     "text": "saving to text and loading it back gives the same values, and a property that the text leaves out gets its default"
+    },
+    {
+     "id": "6",
+     "text": "malformed saved text (wrong header, unknown property, bad value, duplicated property, missing end, text after end) is refused with a message that names the line and leaves the record unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1614",
+   "tests": [
+    "extra::DatamodelCensus30Row1614"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the record type is declared with the properties, kinds and defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "whole numbers outside the range are refused, decimals are limited to the range and kept to four places, enum values must be one of the declared items, text has a length and character limit"
+    },
+    {
+     "id": "4",
+     "text": "resetting a property restores its default and every other property keeps its value"
+    },
+    {
+     "id": "5",
+     "text": "saving to text and loading it back gives the same values, and a property that the text leaves out gets its default"
+    },
+    {
+     "id": "6",
+     "text": "malformed saved text (wrong header, unknown property, bad value, duplicated property, missing end, text after end) is refused with a message that names the line and leaves the record unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1617",
+   "tests": [
+    "extra::DatamodelCensus30Row1617"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the record type is declared with the properties, kinds and defaults of the spec table"
+    },
+    {
+     "id": "2",
+     "text": "a property accepts exactly the values of its declared kind and range and refuses the rest with a message that names the type and the property; a refusal leaves the value as it was"
+    },
+    {
+     "id": "3",
+     "text": "whole numbers outside the range are refused, decimals are limited to the range and kept to four places, enum values must be one of the declared items, text has a length and character limit"
+    },
+    {
+     "id": "4",
+     "text": "resetting a property restores its default and every other property keeps its value"
+    },
+    {
+     "id": "5",
+     "text": "saving to text and loading it back gives the same values, and a property that the text leaves out gets its default"
+    },
+    {
+     "id": "6",
+     "text": "malformed saved text (wrong header, unknown property, bad value, duplicated property, missing end, text after end) is refused with a message that names the line and leaves the record unchanged"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census30_gate/gA.json",
+    "parity/qc/w0_p2_census30_gate/gB.json"
+   ],
+   "own_mutants": 110,
+   "own_killed": 110
+  }
+ ]
+}
