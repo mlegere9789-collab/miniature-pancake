@@ -78,7 +78,7 @@
 "operator": "literal-tolerance",
 "mutation": "ceil(lo / spacing - 1e-9) -> ceil(lo / spacing - 1e-6)",
 "label": "outside the claim",
-"reason": "the slack only adds candidate planes within 1e-9 (1e-6 in the variant) of the extent of the control polygon; such a plane meets the curve or not by the intersection routine's own tolerance, so the output changes only for a curve whose end lies between 1e-9 and 1e-6 of a plane and a tolerance above 1e-9; the statement does not claim the treatment of such near-touches"
+"reason": "the 1e-9 slack itself is pinned (removing it is killed by the end-point cases of c1 and c2); this variant widens it to 1e-6, which only adds a candidate plane lying between 1e-9 and 1e-6 of a spacing beyond the lower end of the control polygon; such a plane does not meet the curve, so it yields no point unless the intersection tolerance exceeds that distance, and then whether a near-touch counts is the plane-intersection routine's own tolerance rule (not claimed code); the statement claims planes that meet the curve, not the width of this candidate slack"
 },
 {
 "gate": "geom",
@@ -87,7 +87,7 @@
 "operator": "literal-tolerance",
 "mutation": "floor(hi / spacing + 1e-9) -> floor(hi / spacing + 1e-6)",
 "label": "outside the claim",
-"reason": "same as the lower-end variant: slack that only widens the candidate planes"
+"reason": "the 1e-9 slack itself is pinned (removing it is killed by the end-point cases of c1 and c2); this variant widens it to 1e-6, which only adds a candidate plane lying between 1e-9 and 1e-6 of a spacing beyond the upper end of the control polygon; such a plane does not meet the curve, so it yields no point unless the intersection tolerance exceeds that distance, and then whether a near-touch counts is the plane-intersection routine's own tolerance rule (not claimed code); the statement claims planes that meet the curve, not the width of this candidate slack"
 },
 {
 "gate": "geom",

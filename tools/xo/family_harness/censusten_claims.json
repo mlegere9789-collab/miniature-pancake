@@ -1,6 +1,6 @@
 {
  "file": "six files, see the groups",
- "note": "Claimed code: the Flow component definitions named in each group, plus the shared input accessors of EvalContext (FlowGraph.h, group evalh, one schema build of the header for all its 92 including translation units, the full pool of 18 mutants) and its Out and OutList (FlowGraph.cpp, group evalout). Each group is gated with every mutant the tool generates for the listed lines (--max-per-line 100, --max 3000, both above the candidate count; every run ends with 'candidate pool exhausted' and tried equal to the candidates, so nothing is sampled out), at the branch tip, seed 71. Only lines executed by the tests get a mutant, so definitions that another registration replaces get none. Default-argument mutants of the header are rebuilt one by one by the tool (class scope), not sampled out.",
+ "note": "Claimed code: the Flow component definitions named in each group, plus the shared input accessors of EvalContext (FlowGraph.h, group evalh, one schema build of the header for all its 92 including translation units, the full pool of 18 mutants) and its Out and OutList (FlowGraph.cpp, group evalout). Each group is gated with every mutant the tool generates for the listed lines (--max-per-line 100, --max 3000, both above the candidate count; every run ends with 'candidate pool exhausted' and tried equal to the candidates, so nothing is sampled out), at the code tip {commit}, seed {seed}. Only lines executed by the tests get a mutant, so definitions that another registration replaces get none. Default-argument mutants of the header are rebuilt one by one by the tool (class scope), not sampled out.",
  "tests_run": "all 22 tests of the family against every group",
  "groups": [
   {
@@ -135,9 +135,9 @@
   {
    "gate": "parity/qc/w0_p2_census10_gate/evalh.json",
    "file": "dino8-app/src/flow/FlowGraph.h",
-   "lines": "62-79",
-   "what": "the input accessors of EvalContext that every component reads its inputs through: Num, Int (non-finite refusal and the clamp to the int range before rounding), Bool, Pt and Vec, with their default fallback values",
-   "excluded": "Text, PlaneIn, Has and the other members of the class (no claimed component reads through them)",
+   "lines": "59,62-79",
+   "what": "the input accessors of EvalContext that every component reads its inputs through: In (a missing input, also the one right after the last, reads as the fallback), Num, Int (non-finite refusal and the clamp to the int range before rounding), Bool, Pt and Vec, with their default fallback values",
+   "excluded": "List, TreeIn, Text, PlaneIn, Has and the other members of the class (no claimed component reads through them)",
    "rows": [
     "D8-REVIT-CENSUS-1437",
     "D8-REVIT-CENSUS-1460",
