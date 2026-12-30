@@ -1,0 +1,590 @@
+[
+ {
+  "id": "D8-BLENDER-CENSUS-2009",
+  "split_id": "D8-BLENDER-SPLITB-7501",
+  "rest": "the iterative solver for chains of more than two bones, joint limits, stretch, the reference application's own bend direction and pole conventions",
+  "op": "SolveTwoBoneIk",
+  "test": "extra::FamRigCensusFifteenIkSolver",
+  "statement": "In the kernel's own rig model (rigsolvefifteen): the two-bone inverse kinematics solver SolveTwoBoneIk: from a root, two bones of given positive lengths reach toward a target; the end lands on the target when its distance from the root lies from the difference to the sum of the lengths (inclusive), otherwise it stops on the root-target line at the nearest of those two distances (the report says whether the target was reached); the middle joint is at the exact distance of each bone length from the root and from the end, in the plane given by the pole, and fully extended or folded chains put it on the line; a target closer than 1e-9 to the root, a length that is not positive, or a value that is not finite is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the end and middle joint equal the closed form (law of cosines) on every main case: lengths, positions, reach flag"
+   },
+   {
+    "id": "c2",
+    "text": "the boundaries of the reach interval on both sides (exactly extended, exactly folded with either bone longer, just inside, just beyond, a target 2e-9 away) are right and out-of-reach targets are clamped on the target line"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "23 table cases (6 main, 9 edge, 8 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-9, only where the input is within 1e-9 of a rule boundary or the result is the difference of large numbers); integers and flags exact"
+  },
+  "notes": "P2 census15 2026-12-30: table-driven family test (tests/extra/fam_rigcensusfifteen_tests.cpp, data from tools/xo/family_harness/gen_rigcensusfifteen.py) of the kernel function SolveTwoBoneIk in the rig model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-7501."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2011",
+  "split_id": "D8-BLENDER-SPLITB-7502",
+  "rest": "the pole target as a bone in a scene, the conventions of the reference application for the angle zero direction, and chains with more than two bones",
+  "op": "SolveTwoBoneIk",
+  "test": "extra::FamRigCensusFifteenIkPole",
+  "statement": "In the kernel's own rig model (rigsolvefifteen): the bend plane of the two-bone solver SolveTwoBoneIk: the middle joint is on the side of the root-target line toward the part of the pole vector (pole minus root) that is perpendicular to the line, independent of how far the pole is and of how far along the line it lies, then turned about the root-target line by the pole angle in radians (by the right-hand rule about the direction from the root to the target), so a half turn flips the bend and a full turn changes nothing; a pole within 1e-9 of the line (or at the root) or a value that is not finite is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the middle joint is on the pole side, with the exact bend plane, on every main case"
+   },
+   {
+    "id": "c2",
+    "text": "pole angles of a quarter, a half, a full and minus a quarter turn, 40 and -70 degrees, and a fully extended chain (where the angle cannot matter) are right"
+   },
+   {
+    "id": "c3",
+    "text": "a pole on the line, behind the root, at the root, 5e-10 off the line or not finite is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "18 table cases (6 main, 7 edge, 5 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-9, only where the input is within 1e-9 of a rule boundary or the result is the difference of large numbers); integers and flags exact"
+  },
+  "notes": "P2 census15 2026-12-30: table-driven family test (tests/extra/fam_rigcensusfifteen_tests.cpp, data from tools/xo/family_harness/gen_rigcensusfifteen.py) of the kernel function SolveTwoBoneIk in the rig model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-7502."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2010",
+  "split_id": "D8-BLENDER-SPLITB-7503",
+  "rest": "the effect of the chain on the pose, solving, and chains that cross several roots or non-connected bones",
+  "op": "IkChain",
+  "test": "extra::FamRigCensusFifteenIkChainLength",
+  "statement": "In the kernel's own rig model (rigsolvefifteen): the bones of an inverse kinematics chain IkChain: from the tip bone, the chain takes the given number of bones counted along the parent links, the tip included, listed from the root side to the tip; a length of 0 means all the way to the root bone, and a length larger than the depth stops at the root bone; a tip outside the bone list, a negative length, or a list in which a parent does not come before its child is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the chain lists the right bones, in order from the root side, for chains of 1, 2 and 3 bones, from a middle tip and along a branch of a tree"
+   },
+   {
+    "id": "c2",
+    "text": "length 0, a length equal to, one above and far above the depth, and a tip that is the root bone give the whole available chain"
+   },
+   {
+    "id": "c3",
+    "text": "a tip below 0 or past the end, an empty list, a negative length and parent indices that are not before their child or below -1 are refused"
+   }
+  ],
+  "corpus": "18 table cases (5 main, 7 edge, 6 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-9, only where the input is within 1e-9 of a rule boundary or the result is the difference of large numbers); integers and flags exact"
+  },
+  "notes": "P2 census15 2026-12-30: table-driven family test (tests/extra/fam_rigcensusfifteen_tests.cpp, data from tools/xo/family_harness/gen_rigcensusfifteen.py) of the kernel function IkChain in the rig model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-7503."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2012",
+  "split_id": "D8-BLENDER-SPLITB-7504",
+  "rest": "inheritance of location, the average and aligned scale inheritance modes, shear, and the reference application's evaluation order with constraints",
+  "op": "EvaluateChain",
+  "test": "extra::FamRigCensusFifteenInheritRotation",
+  "statement": "In the kernel's own rig model (rigsolvefifteen): the inherit-rotation flag of EvaluateChain: a child bone's world turn is its parent's world turn followed by its own turn when the flag is set and only its own turn when it is not; the head of the child is placed by the parent's full turn and scale either way, a root bone has nothing to inherit, and the flag of a middle bone decides what the next bone inherits; rotation quaternions are normalised first, and a parent index not before the bone, a rotation of zero length or a value that is not finite is refused. Checked through the tail point and the world x axis of each bone.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "with the flag set, heads, tails and x axes equal the matrix-product closed form, also through a chain of three bones"
+   },
+   {
+    "id": "c2",
+    "text": "with the flag off the child's turn is its own alone while its head still follows the parent, the root flag is ignored, and non-unit quaternions are normalised"
+   },
+   {
+    "id": "c3",
+    "text": "a parent index not before its child, a zero quaternion and a length that is not a number are refused"
+   }
+  ],
+  "corpus": "12 table cases (4 main, 5 edge, 3 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-9, only where the input is within 1e-9 of a rule boundary or the result is the difference of large numbers); integers and flags exact"
+  },
+  "notes": "P2 census15 2026-12-30: table-driven family test (tests/extra/fam_rigcensusfifteen_tests.cpp, data from tools/xo/family_harness/gen_rigcensusfifteen.py) of the kernel function EvaluateChain in the rig model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-7504."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2013",
+  "split_id": "D8-BLENDER-SPLITB-7505",
+  "rest": "non-uniform scale, shear, the average and aligned inheritance modes and the reference application's scale conventions",
+  "op": "EvaluateChain",
+  "test": "extra::FamRigCensusFifteenInheritScale",
+  "statement": "In the kernel's own rig model (rigsolvefifteen): the inherit-scale flag of EvaluateChain with a single uniform scale per bone: a child's world scale is its parent's world scale times its own when the flag is set and its own alone when not; the child's head is placed by the parent's full world scale either way, and the tail lies at the world scale times the bone length along the bone's turned y axis; a root keeps its own scale, a scale of 0 collapses the bone to its head, and a parent index not before the bone or a value that is not finite is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "with the flag set, scales, heads and tails equal the closed form, also through three bones"
+   },
+   {
+    "id": "c2",
+    "text": "with the flag off the child keeps its own scale while its head still follows the parent scale; a root flag is ignored and scale 0 collapses the bone"
+   },
+   {
+    "id": "c3",
+    "text": "a parent index not before its child and a scale that is not finite are refused"
+   }
+  ],
+  "corpus": "11 table cases (3 main, 6 edge, 2 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-9, only where the input is within 1e-9 of a rule boundary or the result is the difference of large numbers); integers and flags exact"
+  },
+  "notes": "P2 census15 2026-12-30: table-driven family test (tests/extra/fam_rigcensusfifteen_tests.cpp, data from tools/xo/family_harness/gen_rigcensusfifteen.py) of the kernel function EvaluateChain in the rig model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-7505."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2005",
+  "split_id": "D8-BLENDER-SPLITB-7506",
+  "rest": "the mapping of the roll, handle types and the reference application's own handle length and inheritance conventions, and the shape of the bone's mesh",
+  "op": "BendyBonePoints",
+  "test": "extra::FamRigCensusFifteenBendyCurve",
+  "statement": "In the kernel's own rig model (rigsolvefifteen): the curve of a bendy bone BendyBonePoints: the points are the cubic Bezier curve with the head and the tail as ends and the two inner control points head + out-ease times outgoing handle and tail + in-ease times incoming handle, sampled at equal steps of the curve parameter; with zero handles the points lie on the straight bone at equal spacing; a head equal to the tail gives a closed loop; a value that is not finite is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the sampled points equal de Casteljau's closed form on every main case: straight, S curve, bow and a curve out of plane"
+   },
+   {
+    "id": "c2",
+    "text": "the one- and two-segment curves and a closed loop (head equal to tail) are right; the first and last points are exactly the head and the tail"
+   },
+   {
+    "id": "c3",
+    "text": "a head, tail or handle that is not finite is refused"
+   }
+  ],
+  "corpus": "11 table cases (5 main, 3 edge, 3 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-9, only where the input is within 1e-9 of a rule boundary or the result is the difference of large numbers); integers and flags exact"
+  },
+  "notes": "P2 census15 2026-12-30: table-driven family test (tests/extra/fam_rigcensusfifteen_tests.cpp, data from tools/xo/family_harness/gen_rigcensusfifteen.py) of the kernel function BendyBonePoints in the rig model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-7506."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2006",
+  "split_id": "D8-BLENDER-SPLITB-7507",
+  "rest": "how the segments are used to deform meshes, per-segment rolls and scales, and the reference application's maximum segment count",
+  "op": "BendyBonePoints",
+  "test": "extra::FamRigCensusFifteenBendySegments",
+  "statement": "In the kernel's own rig model (rigsolvefifteen): the segment count of a bendy bone BendyBonePoints: a bone cut into n segments, from 1 to 32 inclusive, gives n + 1 points at curve parameters i / n (a straight bone gives equal spacing, one segment gives exactly the head and the tail); a count below 1 or above 32 is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the number and the positions of the points are right for 1, 2, 3, 5, 8, 16, 31 and 32 segments on a straight bone and for a curved bone"
+   },
+   {
+    "id": "c2",
+    "text": "one segment and the largest accepted count 32 (curved) are right, with first and last points equal to the head and tail"
+   },
+   {
+    "id": "c3",
+    "text": "0, a negative count and 33 segments are refused"
+   }
+  ],
+  "corpus": "14 table cases (9 main, 2 edge, 3 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-9, only where the input is within 1e-9 of a rule boundary or the result is the difference of large numbers); integers and flags exact"
+  },
+  "notes": "P2 census15 2026-12-30: table-driven family test (tests/extra/fam_rigcensusfifteen_tests.cpp, data from tools/xo/family_harness/gen_rigcensusfifteen.py) of the kernel function BendyBonePoints in the rig model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-7507."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2007",
+  "split_id": "D8-BLENDER-SPLITB-7508",
+  "rest": "automatic handle choice from the neighbouring bones, handle types and the reference application's handle reference frames",
+  "op": "BendyBonePoints",
+  "test": "extra::FamRigCensusFifteenBendyHandles",
+  "statement": "In the kernel's own rig model (rigsolvefifteen): the handles of a bendy bone BendyBonePoints: the outgoing handle is a vector added to the head and the incoming handle a vector added to the tail to give the inner control points of the curve (so an outgoing handle pulls the curve away from the head and an incoming handle pulls it away from the tail, each measured from its own end); swapping opposite handles mirrors the curve; a handle that is not finite is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "an outgoing handle alone, an incoming handle alone and both handles give the closed-form points; each handle is measured from its own end"
+   },
+   {
+    "id": "c2",
+    "text": "mirrored handles and a handle of size 100 are right"
+   },
+   {
+    "id": "c3",
+    "text": "an outgoing or incoming handle that is not finite is refused"
+   }
+  ],
+  "corpus": "9 table cases (5 main, 2 edge, 2 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-9, only where the input is within 1e-9 of a rule boundary or the result is the difference of large numbers); integers and flags exact"
+  },
+  "notes": "P2 census15 2026-12-30: table-driven family test (tests/extra/fam_rigcensusfifteen_tests.cpp, data from tools/xo/family_harness/gen_rigcensusfifteen.py) of the kernel function BendyBonePoints in the rig model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-7508."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2008",
+  "split_id": "D8-BLENDER-SPLITB-7509",
+  "rest": "easing by curve-in and curve-out channels of the reference application, scale easing and roll easing, and animation of the values",
+  "op": "BendyBonePoints",
+  "test": "extra::FamRigCensusFifteenBendyEase",
+  "statement": "In the kernel's own rig model (rigsolvefifteen): the ease of a bendy bone BendyBonePoints: the outgoing ease multiplies the outgoing handle and the incoming ease the incoming handle before the control points are formed (0 gives a straight start or end without a handle effect, 1 the handle as given, larger values a stronger pull); a negative or non-finite ease is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "eases of 1, 0.5, 2 on both ends and different eases for each end give the closed-form points"
+   },
+   {
+    "id": "c2",
+    "text": "ease 0 on both or one end gives the straight or half straightened curve, and a very small ease (1e-9) is nearly straight but not zero"
+   },
+   {
+    "id": "c3",
+    "text": "a negative ease (also -1e-9), a not-a-number and an infinite ease are refused"
+   }
+  ],
+  "corpus": "12 table cases (5 main, 3 edge, 4 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-9, only where the input is within 1e-9 of a rule boundary or the result is the difference of large numbers); integers and flags exact"
+  },
+  "notes": "P2 census15 2026-12-30: table-driven family test (tests/extra/fam_rigcensusfifteen_tests.cpp, data from tools/xo/family_harness/gen_rigcensusfifteen.py) of the kernel function BendyBonePoints in the rig model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-7509."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2004",
+  "split_id": "D8-BLENDER-SPLITB-7510",
+  "rest": "creating weights from envelopes when parenting, blending with other bones, and the reference application's own falloff curve",
+  "op": "EnvelopeWeight",
+  "test": "extra::FamRigCensusFifteenEnvelopeWeight",
+  "statement": "In the kernel's own rig model (rigsolvefifteen): the envelope weight of a bone EnvelopeWeight: the nearest point on the bone segment to a point decides the radius (linear from head radius to tail radius); the weight is 1 up to and including that radius, 0 from radius plus falloff on, and between them 1 - s * s * (3 - 2 s) with s the part of the falloff passed; a falloff of 0 gives a hard edge, a bone of zero length is a sphere of the head radius, and a negative or non-finite radius or falloff, or a non-finite point or bone end, is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the weight equals the closed form (exact fractions and decimals) inside, in the falloff at a quarter, half and three quarters, and outside, with the radius varying along the bone and an oblique bone"
+   },
+   {
+    "id": "c2",
+    "text": "exactly on the radius, exactly at the end of the falloff, 0.001 inside it, beyond head and tail, falloff 0, radius 0 and a zero-length bone are right"
+   },
+   {
+    "id": "c3",
+    "text": "negative radii or falloff, not-a-number and infinite values for radius, falloff, point or bone end are refused"
+   }
+  ],
+  "corpus": "25 table cases (9 main, 9 edge, 7 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-9, only where the input is within 1e-9 of a rule boundary or the result is the difference of large numbers); integers and flags exact"
+  },
+  "notes": "P2 census15 2026-12-30: table-driven family test (tests/extra/fam_rigcensusfifteen_tests.cpp, data from tools/xo/family_harness/gen_rigcensusfifteen.py) of the kernel function EnvelopeWeight in the rig model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-7510."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0555",
+  "split_id": "D8-BLENDER-SPLITB-7511",
+  "rest": "the interactive size tool, the pointer drag, snapping and the undo behaviour of the reference application",
+  "op": "ScaleEnvelopeRadii",
+  "test": "extra::FamRigCensusFifteenEnvelopeRadiusScale",
+  "statement": "In the kernel's own rig model (rigsolvefifteen): scaling the envelope size of a bone ScaleEnvelopeRadii: the head radius and the tail radius are multiplied by the factor while the falloff and both ends of the bone stay; a factor of 0 gives radius 0; a negative or non-finite factor is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "radii are multiplied by the factor on every main case and the falloff and bone ends are unchanged"
+   },
+   {
+    "id": "c2",
+    "text": "factors 1, 0, 1e-9 and an envelope that is already 0 are right"
+   },
+   {
+    "id": "c3",
+    "text": "a negative, not-a-number or infinite factor is refused"
+   }
+  ],
+  "corpus": "10 table cases (3 main, 4 edge, 3 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-9, only where the input is within 1e-9 of a rule boundary or the result is the difference of large numbers); integers and flags exact"
+  },
+  "notes": "P2 census15 2026-12-30: table-driven family test (tests/extra/fam_rigcensusfifteen_tests.cpp, data from tools/xo/family_harness/gen_rigcensusfifteen.py) of the kernel function ScaleEnvelopeRadii in the rig model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-7511."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0556",
+  "split_id": "D8-BLENDER-SPLITB-7512",
+  "rest": "the interactive tool, the pointer drag, and the undo behaviour of the reference application",
+  "op": "ScaleEnvelopeFalloff",
+  "test": "extra::FamRigCensusFifteenEnvelopeFalloffScale",
+  "statement": "In the kernel's own rig model (rigsolvefifteen): scaling the envelope falloff distance of a bone ScaleEnvelopeFalloff: the falloff is multiplied by the factor while the head and tail radius and both ends of the bone stay; a factor of 0 gives a hard edge; a negative or non-finite factor is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the falloff is multiplied by the factor on every main case and the radii and bone ends are unchanged"
+   },
+   {
+    "id": "c2",
+    "text": "factors 1, 0, 1e-9 and an envelope that is already 0 are right"
+   },
+   {
+    "id": "c3",
+    "text": "a negative, not-a-number or infinite factor is refused"
+   }
+  ],
+  "corpus": "10 table cases (3 main, 4 edge, 3 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-9, only where the input is within 1e-9 of a rule boundary or the result is the difference of large numbers); integers and flags exact"
+  },
+  "notes": "P2 census15 2026-12-30: table-driven family test (tests/extra/fam_rigcensusfifteen_tests.cpp, data from tools/xo/family_harness/gen_rigcensusfifteen.py) of the kernel function ScaleEnvelopeFalloff in the rig model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-7512."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2016",
+  "split_id": "D8-BLENDER-SPLITB-7513",
+  "rest": "dual quaternion and other blend methods, envelope and automatic weights, vertex groups by bone name and the reference application's modifier options",
+  "op": "SkinPoint",
+  "test": "extra::FamRigCensusFifteenDeformBone",
+  "statement": "In the kernel's own rig model (rigsolvefifteen): the deform flag in SkinPoint: a point is moved by each bone's 3x4 matrix (rotation part, then translation column) and the results are blended with the bone weights, counting only the bones whose deform flag is set and dividing by the sum of their weights; when no bone deforms or the deforming weights add up to 0 the point stays; a negative or non-finite weight (also on a bone that does not deform), a weight list of another size than the bone list, a non-finite point or a non-finite matrix of a deforming bone is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "single and blended bones, weights not adding to 1 and three bones equal the closed form"
+   },
+   {
+    "id": "c2",
+    "text": "bones without the deform flag are dropped and the others scaled, no deforming bone, all weights 0, no bones and a very small total weight are right"
+   },
+   {
+    "id": "c3",
+    "text": "a negative or not-a-number weight, a missing weight, an infinite matrix entry and a point that is not finite are refused"
+   }
+  ],
+  "corpus": "17 table cases (4 main, 7 edge, 6 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-9, only where the input is within 1e-9 of a rule boundary or the result is the difference of large numbers); integers and flags exact"
+  },
+  "notes": "P2 census15 2026-12-30: table-driven family test (tests/extra/fam_rigcensusfifteen_tests.cpp, data from tools/xo/family_harness/gen_rigcensusfifteen.py) of the kernel function SkinPoint in the rig model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-7513."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1649",
+  "split_id": "D8-BLENDER-SPLITB-7514",
+  "rest": "the selection of bones in the interface, the painting restriction itself and the reference application's mode handling",
+  "op": "MaskedVertices",
+  "test": "extra::FamRigCensusFifteenBoneMask",
+  "statement": "In the kernel's own rig model (rigsolvefifteen): the vertex mask of selected bones MaskedVertices over a vertex-group set: the result lists, in ascending order, the vertices that have a weight above 0 (as stored, a 32-bit float) in at least one selected group; members with weight 0 and vertices in no group are not listed; no selected group gives an empty list; a selected group index out of range is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "one, two and all selected groups give the union of the members with a positive weight, in ascending order"
+   },
+   {
+    "id": "c2",
+    "text": "weight 0 members, a weight below the 32-bit range (counts as 0), no selection, an empty mesh and ungrouped vertices are right and the order of the selection does not matter"
+   },
+   {
+    "id": "c3",
+    "text": "a group index past the last or negative, also next to a valid one, is refused"
+   }
+  ],
+  "corpus": "13 table cases (4 main, 6 edge, 3 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-9, only where the input is within 1e-9 of a rule boundary or the result is the difference of large numbers); integers and flags exact"
+  },
+  "notes": "P2 census15 2026-12-30: table-driven family test (tests/extra/fam_rigcensusfifteen_tests.cpp, data from tools/xo/family_harness/gen_rigcensusfifteen.py) of the kernel function MaskedVertices in the rig model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-7514."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-1327",
+  "split_id": "D8-BLENDER-SPLITB-7515",
+  "rest": "the data-API object of the reference application, name lookup by group and the undo behaviour",
+  "op": "AssignToGroup",
+  "test": "extra::FamRigCensusFifteenVertexWeight",
+  "statement": "In the kernel's vertex group set (vertex_weights.h): assigning a weight to the vertices of a group, AssignToGroup, and reading it, Weight: a weight from 0 to 1 inclusive is stored as a 32-bit float and makes the vertex a member of the group (a replaced weight is overwritten, other vertices are not touched), and a weight below 0, above 1 or not a number is refused with the previous value kept.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "weights 0.25, 0.1 (rounded to 32 bits) and a replacement are stored and read back"
+   },
+   {
+    "id": "c2",
+    "text": "0, 1, just under 1, a tiny positive weight and another vertex that is not a member are right"
+   },
+   {
+    "id": "c3",
+    "text": "weights just below 0 and just above 1, far outside, not a number and infinite are refused and the previous weight stays"
+   }
+  ],
+  "corpus": "15 table cases (3 main, 5 edge, 7 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-9, only where the input is within 1e-9 of a rule boundary or the result is the difference of large numbers); integers and flags exact"
+  },
+  "notes": "P2 census15 2026-12-30: table-driven family test (tests/extra/fam_rigcensusfifteen_tests.cpp, data from tools/xo/family_harness/gen_rigcensusfifteen.py) of the kernel function AssignToGroup in the rig model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-7515."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0008",
+  "split_id": "D8-BLENDER-SPLITB-7516",
+  "rest": "the interactive operator over selected bones, the pose library and the reference application's own definition of the rest pose",
+  "op": "PushPose",
+  "test": "extra::FamRigCensusFifteenPushRest",
+  "statement": "In the kernel's own rig model (rigmath31 PushPose with the rest pose as both neighbours): pushing a pose away from the rest pose by a factor from 0 to 1: location is multiplied by 1 + factor, scale becomes 1 + (scale - 1) (1 + factor), and the rotation continues along the great circle from the identity through the current rotation by the ratio 1 + factor of its angle; a factor outside 0 to 1, a zero rotation quaternion or a non-finite value is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "location, scale and rotation equal the closed form on every main case with factors 0.25, 0.5, 0.75 and 1"
+   },
+   {
+    "id": "c2",
+    "text": "factor 0, the rest pose itself, a push past a half turn and a 170 degree rotation with the largest factor are right"
+   },
+   {
+    "id": "c3",
+    "text": "a factor below 0, above 1, not a number or infinite, a zero quaternion and a non-finite location are refused"
+   }
+  ],
+  "corpus": "14 table cases (4 main, 4 edge, 6 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-9, only where the input is within 1e-9 of a rule boundary or the result is the difference of large numbers); integers and flags exact"
+  },
+  "notes": "P2 census15 2026-12-30: table-driven family test (tests/extra/fam_rigcensusfifteen_tests.cpp, data from tools/xo/family_harness/gen_rigcensusfifteen.py) of the kernel function PushPose in the rig model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-7516."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0007",
+  "split_id": "D8-BLENDER-SPLITB-7517",
+  "rest": "the reference application's axis-mode choices, the flip option and the treatment of several selected bones",
+  "op": "CalculateRoll, BoneFrame",
+  "test": "extra::FamRigCensusFifteenCalcRoll",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): recalculating a bone's roll: the roll-0 frame of a bone is the shortest turn taking the y axis to the bone direction (a half turn about z when the direction points straight down, taken when its x and z parts have squared length under 1e-12 and y is negative), the roll turns that frame about the bone direction, and the roll that makes the frame's z axis point along the part of a target vector perpendicular to the bone is returned in radians in the range minus pi to pi; a bone shorter than 1e-9, a target with perpendicular part shorter than 1e-9 or a value that is not finite is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Recalculating a bone's roll: the roll-0 frame of a bone is the shortest turn taking the y axis to the bone direction (a half turn about z when the direction points straight down, taken when its x and z parts have squared length under 1e-12 and y is negative), the roll turns that frame about the bone direction, and the roll that makes the frame's z axis point along the part of a target vector perpendicular to the bone is returned in radians in the range minus pi to pi; a bone shorter than 1e-9, a target with perpendicular part shorter than 1e-9 or a value that is not finite is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "44 table cases (12 main, 16 edge, 16 refusals) on hand-built inputs, the same tables and expected values as the rig mathematics family (tools/xo/family_harness/gen_rigmath.py), run under this row's own test",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 census15 2026-12-30: this row's own registered test (tests/extra/fam_rigcensusfifteen_tests.cpp) runs the table of the kernel function CalculateRoll, BoneFrame of the rig mathematics model (tables and Python oracle of tools/xo/family_harness/gen_rigmath.py); statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-7517."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0009",
+  "split_id": "D8-BLENDER-SPLITB-7518",
+  "rest": "the interactive operator over selected bones and the reference application's own definition of the rest pose",
+  "op": "BlendWithRest",
+  "test": "extra::FamRigCensusFifteenRelaxRest",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): blending a pose toward the rest pose at a factor from 0 to 1: location moves linearly to (0,0,0), scale to (1,1,1) and the rotation (normalised first) along the shorter arc to the identity quaternion, factor 0 leaving the pose and 1 giving the rest pose; a factor outside 0 to 1 or an unusable channel value is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Blending a pose toward the rest pose at a factor from 0 to 1: location moves linearly to (0,0,0), scale to (1,1,1) and the rotation (normalised first) along the shorter arc to the identity quaternion, factor 0 leaving the pose and 1 giving the rest pose; a factor outside 0 to 1 or an unusable channel value is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "10 table cases (3 main, 4 edge, 3 refusals) on hand-built inputs, the same tables and expected values as the rig mathematics family (tools/xo/family_harness/gen_rigmath.py), run under this row's own test",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 census15 2026-12-30: this row's own registered test (tests/extra/fam_rigcensusfifteen_tests.cpp) runs the table of the kernel function BlendWithRest of the rig mathematics model (tables and Python oracle of tools/xo/family_harness/gen_rigmath.py); statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-7518."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2021",
+  "split_id": "D8-BLENDER-SPLITB-7519",
+  "rest": "the per-bone mode setting in the interface, locking of channels and the reference application's own gimbal conventions",
+  "op": "ConvertRotation",
+  "test": "extra::FamRigCensusFifteenRotationModes",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): converting a rotation between modes: a rotation given as a quaternion (w, x, y, z; normalised on input), as Euler angles in one of the six axis orders (the first named axis is rotated about first) or as axis-angle (angle, then axis; a zero axis means no rotation) is converted through the unit quaternion with w not negative (a w of exactly zero keeps its sign) into the requested mode; Euler output has the middle angle within plus or minus a quarter turn and, when its sine is within 1e-9 of plus or minus one, the third angle is set to zero and the first takes the whole rotation; axis-angle output has an angle from 0 to a half turn and, when the vector part is at most 1e-12 long, is the angle 0 about the y axis; a mode outside 0 to 7, a zero quaternion or a value that is not finite is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Converting a rotation between modes: a rotation given as a quaternion (w, x, y, z; normalised on input), as Euler angles in one of the six axis orders (the first named axis is rotated about first) or as axis-angle (angle, then axis; a zero axis means no rotation) is converted through the unit quaternion with w not negative (a w of exactly zero keeps its sign) into the requested mode; Euler output has the middle angle within plus or minus a quarter turn and, when its sine is within 1e-9 of plus or minus one, the third angle is set to zero and the first takes the whole rotation; axis-angle output has an angle from 0 to a half turn and, when the vector part is at most 1e-12 long, is the angle 0 about the y axis; a mode outside 0 to 7, a zero quaternion or a value that is not finite is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "70 table cases (24 main, 26 edge, 20 refusals) on hand-built inputs, the same tables and expected values as the rig mathematics family (tools/xo/family_harness/gen_rigmath.py), run under this row's own test",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 census15 2026-12-30: this row's own registered test (tests/extra/fam_rigcensusfifteen_tests.cpp) runs the table of the kernel function ConvertRotation of the rig mathematics model (tables and Python oracle of tools/xo/family_harness/gen_rigmath.py); statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-7519."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2018",
+  "split_id": "D8-BLENDER-SPLITB-7520",
+  "rest": "the live x-axis mirror editing option, the mirroring of the names and the reference application's treatment of the centre bones",
+  "op": "SymmetrizeBone",
+  "test": "extra::FamRigCensusFifteenMirrorEdit",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): symmetrizing a bone across the plane x = 0: the head and tail keep y and z and change the sign of x, and the roll becomes the roll that makes the new frame's z axis the mirror image (x sign changed) of the old frame's z axis; the selection is kept; a bone shorter than 1e-9 or a value that is not finite is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Symmetrizing a bone across the plane x = 0: the head and tail keep y and z and change the sign of x, and the roll becomes the roll that makes the new frame's z axis the mirror image (x sign changed) of the old frame's z axis; the selection is kept; a bone shorter than 1e-9 or a value that is not finite is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "9 table cases (5 main, 2 edge, 2 refusals) on hand-built inputs, the same tables and expected values as the rig mathematics family (tools/xo/family_harness/gen_rigmath.py), run under this row's own test",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 census15 2026-12-30: this row's own registered test (tests/extra/fam_rigcensusfifteen_tests.cpp) runs the table of the kernel function SymmetrizeBone of the rig mathematics model (tables and Python oracle of tools/xo/family_harness/gen_rigmath.py); statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-7520."
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-2014",
+  "split_id": "D8-BLENDER-SPLITB-7521",
+  "rest": "the connected flag as a persistent property that keeps the head at the parent's tail during later edits",
+  "op": "ConnectChild",
+  "test": "extra::FamRigCensusFifteenBoneConnected",
+  "statement": "In the kernel's own rig mathematics model (rigmath31): making a parent with the connected option: the child's head moves to the parent's tail while its tail, roll and selection stay, and without the option the child is unchanged; a connection that would leave the child shorter than 1e-9 or a value that is not finite is refused.",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the closed form on every main table case: Making a parent with the connected option: the child's head moves to the parent's tail while its tail, roll and selection stay, and without the option the child is unchanged; a connection that would leave the child shorter than 1e-9 or a value that is not finite is refused"
+   },
+   {
+    "id": "c2",
+    "text": "the same holds on the edge cases of the table: the boundaries of each rule and its thresholds on both sides, empty and single-element inputs and ties"
+   },
+   {
+    "id": "c3",
+    "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
+   }
+  ],
+  "corpus": "19 table cases (3 main, 3 edge, 13 refusals) on hand-built inputs, the same tables and expected values as the rig mathematics family (tools/xo/family_harness/gen_rigmath.py), run under this row's own test",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "absolute difference at most 1e-12 on every returned number unless a case states a looser bound (at most 1e-6, only where the input is within 1e-9 of a rule boundary); integers and flags exact; names exact"
+  },
+  "notes": "P2 census15 2026-12-30: this row's own registered test (tests/extra/fam_rigcensusfifteen_tests.cpp) runs the table of the kernel function ConnectChild of the rig mathematics model (tables and Python oracle of tools/xo/family_harness/gen_rigmath.py); statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-7521."
+ }
+]
