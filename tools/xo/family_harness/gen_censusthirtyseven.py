@@ -183,9 +183,9 @@ def reals_for(sp):
 
 
 TEXT_INPUTS = {
-    "ltype": (["DASHED", "dashdot", "ACAD_ISO02W100", "a", "A" * 31, "x$-_9", "BYLAYER"], ["", "A" * 32, "DASH ED", "DA.SH", "DASH,ED", "dash\u00e9", "line;1", "-" * 40]),
-    "color": (["10,20,30", "0,0,0", "255,255,255", " 1 , 2,3\t", "007,08,9", "255,0,128"], ["10,20", "10,20,30,40", "256,0,0", "0,300,0", "0,0,1000", "-1,0,0", "+1,2,3", "1,,3", ",,", "", "red", "1.5,2,3", "99999999999999999999,0,0"]),
-    "wsname": (["Modeling", "A", "My workspace 2", "x" * 63, "a-b_c.d"], ["", "x" * 64, " lead", "trail ", "a,b", "a;b", "tab\there", "caf\u00e9", "~~~~ \x7f"]),
+    "ltype": (["DASHED", "dashdot", "ACAD_ISO02W100", "a", "A" * 31, "x$-_9", "BYLAYER", "z", "Z", "az", "AZ09", "a-z"], ["", "A" * 32, "DASH ED", "DA.SH", "DASH,ED", "dash\u00e9", "line;1", "-" * 40, "@", "[", "`", "{", "/", ":", "A@", "a{", "A[", "0/", "9:", "\x7f", "!"]),
+    "color": (["10,20,30", "0,0,0", "255,255,255", " 1 , 2,3\t", "007,08,9", "255,0,128", "1 ,2,3", "1,2 ,3", "1,2,3 ", " 1,2,3", "1,\t2\t,3", "9,9,9\t"], ["10,20", "10,20,30,40", "256,0,0", "0,300,0", "0,0,1000", "-1,0,0", "+1,2,3", "1,,3", ",,", "", "red", "1, ,3", " ,1,2", "1,2, ", ",1,2", "1,2,", "1.5,2,3", "99999999999999999999,0,0"]),
+    "wsname": (["Modeling", "A", "My workspace 2", "x" * 63, "a-b_c.d", "~", "a~", "!x", " "[:0] + "a b"], ["", "x" * 64, " lead", "trail ", "a,b", "a;b", "tab\there", "caf\u00e9", "~~~~ \x7f"]),
 }
 
 
@@ -271,7 +271,7 @@ def persist(sp, seed_after):
 
 # ---------------------------------------------------------------- emission
 def cs(s):
-    return json.dumps(s, ensure_ascii=True)
+    return json.dumps(s, ensure_ascii=True).replace("\\u007f", "\\x7f")
 
 
 def clause_texts(sp):
@@ -349,7 +349,7 @@ def main():
             tests.append('  fam_censusthirtyseven::%s("%s");' % (fn, rid))
         tests.append("}\n")
         sid = "D8-AUTOCAD-SPLITB-%d" % (9101 + i)
-        rows_json.append({"id": rid, "split_id": sid, "test": "extra::" + tname, "program": "autocad", "setting": sp["name"],
+        rows_json.append({"id": rid, "split_id": sid, "test": "extra::" + tname, "program": "autocad", "setting": sp["name"], "op": "the registry setting %s" % sp["name"],
                           "statement": statement(sp), "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): %d accepted-value cases, %d refused-value cases, defaults in both unit systems and the drawing-text round trip of %s; expected values from a Python oracle with its own copy of the setting table" % (n2, n3, sp["name"]),
                           "tolerance": {"class": "EXACT", "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"},
                           "clauses": clause_texts(sp), "rest": REST,

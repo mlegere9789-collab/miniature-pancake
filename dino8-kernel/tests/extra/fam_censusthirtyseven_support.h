@@ -69,6 +69,15 @@ inline void CheckDefaults(const char* row) {
   Ck(probe.SetText(std::string(s.name) + "_NOSUCH37", "1") == sv::Res::Unknown, row, "unknown", "a name that is not a setting is reported as unknown");
 }
 
+// The text rules called on their own: an accepted text is written to the output argument whatever it held before, and a refused one is reported by the return value.
+inline bool CallRule(const VarSpec& s, const std::string& in, std::string& out) {
+  namespace cs = dino8::kernel::cad2d::censusthirtyseven;
+  const std::string name = s.name;
+  if (name == "GFCLR1" || name == "GFCLR2") return cs::GradientColor(in, out);
+  if (name == "WSCURRENT") return cs::WorkspaceName(in, out);
+  return cs::LinetypeName(in, out);
+}
+
 inline void RunSets(const char* row, const char* group) {
   const VarSpec& s = SpecOf(row);
   int n = 0;
@@ -84,6 +93,12 @@ inline void RunSets(const char* row, const char* group) {
     else r = st.SetInternal(s.name, c.input);
     Ck(Code(r) == c.result, row, label, "result code " + std::to_string(Code(r)) + ", expected " + std::to_string(c.result));
     Ck(Shown(st, s) == c.after, row, label, "value after is " + Shown(st, s) + ", expected " + c.after);
+    if (s.kind == 2 && c.via == 0) {
+      std::string out = "#sentinel#";
+      const bool accepted = CallRule(s, c.input, out);
+      Ck(accepted == (c.result == 0), row, label, "the text rule on its own gives the same verdict");
+      if (accepted) Ck(out == c.after, row, label, "the text rule on its own writes " + out + ", expected " + c.after);
+    }
   }
   Ck(n > 0, row, group, "the table holds cases for this clause");
 }

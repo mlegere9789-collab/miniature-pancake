@@ -5,6 +5,7 @@
   "test": "extra::FamCensusThirtySevenN3DDWFPREC",
   "program": "autocad",
   "setting": "3DDWFPREC",
+  "op": "the registry setting 3DDWFPREC",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the 3DDWFPREC setting (precision level of three-dimensional published output) exists as a whole number from 1 to 4 with default 1; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of 3DDWFPREC; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -38,6 +39,7 @@
   "test": "extra::FamCensusThirtySevenAttdia",
   "program": "autocad",
   "setting": "ATTDIA",
+  "op": "the registry setting ATTDIA",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the ATTDIA setting (whether attribute values are asked for in a dialog (1) or on the command line (0)) exists as a whole number from 0 to 1 with default 1; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of ATTDIA; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -71,6 +73,7 @@
   "test": "extra::FamCensusThirtySevenCenterltscale",
   "program": "autocad",
   "setting": "CENTERLTSCALE",
+  "op": "the registry setting CENTERLTSCALE",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the CENTERLTSCALE setting (linetype scale of centre lines) exists as a real number above 0 with default 1; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 10 accepted-value cases, 13 refused-value cases, defaults in both unit systems and the drawing-text round trip of CENTERLTSCALE; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -104,6 +107,7 @@
   "test": "extra::FamCensusThirtySevenCoords",
   "program": "autocad",
   "setting": "COORDS",
+  "op": "the registry setting COORDS",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the COORDS setting (style of the coordinate readout on the status bar) exists as a whole number from 0 to 2 with default 1; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of COORDS; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -137,6 +141,7 @@
   "test": "extra::FamCensusThirtySevenDiastat",
   "program": "autocad",
   "setting": "DIASTAT",
+  "op": "the registry setting DIASTAT",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the DIASTAT setting (how the last dialog was closed (0 cancelled, 1 confirmed), reported by the application) exists as a whole number from 0 to 1 with default 1; the user cannot set it (a text or number setting is refused as read-only) while the application's own update takes the declared values; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 9 accepted-value cases, 11 refused-value cases, defaults in both unit systems and the drawing-text round trip of DIASTAT; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -170,6 +175,7 @@
   "test": "extra::FamCensusThirtySevenDimanno",
   "program": "autocad",
   "setting": "DIMANNO",
+  "op": "the registry setting DIMANNO",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the DIMANNO setting (whether the current dimension style is annotative, reported by the application) exists as a whole number from 0 to 1 with default 0; the user cannot set it (a text or number setting is refused as read-only) while the application's own update takes the declared values; it is written to the drawing text as the application stored it and a reload restores it (a reload of text without it restores the default)",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 9 accepted-value cases, 11 refused-value cases, defaults in both unit systems and the drawing-text round trip of DIMANNO; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -203,8 +209,9 @@
   "test": "extra::FamCensusThirtySevenDimltex1",
   "program": "autocad",
   "setting": "DIMLTEX1",
+  "op": "the registry setting DIMLTEX1",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the DIMLTEX1 setting (linetype of the first extension line) exists as a linetype name (1 to 31 letters, digits, underscore, dollar sign or hyphen, stored in upper case) with default BYBLOCK; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
-  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 7 accepted-value cases, 9 refused-value cases, defaults in both unit systems and the drawing-text round trip of DIMLTEX1; expected values from a Python oracle with its own copy of the setting table",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 12 accepted-value cases, 22 refused-value cases, defaults in both unit systems and the drawing-text round trip of DIMLTEX1; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
@@ -236,8 +243,9 @@
   "test": "extra::FamCensusThirtySevenDimltex2",
   "program": "autocad",
   "setting": "DIMLTEX2",
+  "op": "the registry setting DIMLTEX2",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the DIMLTEX2 setting (linetype of the second extension line) exists as a linetype name (1 to 31 letters, digits, underscore, dollar sign or hyphen, stored in upper case) with default BYBLOCK; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
-  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 7 accepted-value cases, 9 refused-value cases, defaults in both unit systems and the drawing-text round trip of DIMLTEX2; expected values from a Python oracle with its own copy of the setting table",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 12 accepted-value cases, 22 refused-value cases, defaults in both unit systems and the drawing-text round trip of DIMLTEX2; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
@@ -269,8 +277,9 @@
   "test": "extra::FamCensusThirtySevenDimltype",
   "program": "autocad",
   "setting": "DIMLTYPE",
+  "op": "the registry setting DIMLTYPE",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the DIMLTYPE setting (linetype of the dimension line) exists as a linetype name (1 to 31 letters, digits, underscore, dollar sign or hyphen, stored in upper case) with default BYBLOCK; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
-  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 7 accepted-value cases, 9 refused-value cases, defaults in both unit systems and the drawing-text round trip of DIMLTYPE; expected values from a Python oracle with its own copy of the setting table",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 12 accepted-value cases, 22 refused-value cases, defaults in both unit systems and the drawing-text round trip of DIMLTYPE; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
@@ -302,6 +311,7 @@
   "test": "extra::FamCensusThirtySevenExportmodelspace",
   "program": "autocad",
   "setting": "EXPORTMODELSPACE",
+  "op": "the registry setting EXPORTMODELSPACE",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the EXPORTMODELSPACE setting (which part of model space is exported to document formats) exists as a whole number from 0 to 2 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of EXPORTMODELSPACE; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -335,8 +345,9 @@
   "test": "extra::FamCensusThirtySevenGfclr1",
   "program": "autocad",
   "setting": "GFCLR1",
+  "op": "the registry setting GFCLR1",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the GFCLR1 setting (first gradient colour as red,green,blue) exists as a true colour of three whole numbers 0 to 255 stored as red,green,blue with default 0,0,255; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
-  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 6 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of GFCLR1; expected values from a Python oracle with its own copy of the setting table",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 12 accepted-value cases, 19 refused-value cases, defaults in both unit systems and the drawing-text round trip of GFCLR1; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
@@ -368,8 +379,9 @@
   "test": "extra::FamCensusThirtySevenGfclr2",
   "program": "autocad",
   "setting": "GFCLR2",
+  "op": "the registry setting GFCLR2",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the GFCLR2 setting (second gradient colour as red,green,blue) exists as a true colour of three whole numbers 0 to 255 stored as red,green,blue with default 255,255,255; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
-  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 6 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of GFCLR2; expected values from a Python oracle with its own copy of the setting table",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 12 accepted-value cases, 19 refused-value cases, defaults in both unit systems and the drawing-text round trip of GFCLR2; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
@@ -401,6 +413,7 @@
   "test": "extra::FamCensusThirtySevenGfclrlum",
   "program": "autocad",
   "setting": "GFCLRLUM",
+  "op": "the registry setting GFCLRLUM",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the GFCLRLUM setting (tint or shade value of a one-colour gradient, from 0 to 1) exists as a real number from 0 to 1 with default 0.5; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 13 refused-value cases, defaults in both unit systems and the drawing-text round trip of GFCLRLUM; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -434,6 +447,7 @@
   "test": "extra::FamCensusThirtySevenGfclrstate",
   "program": "autocad",
   "setting": "GFCLRSTATE",
+  "op": "the registry setting GFCLRSTATE",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the GFCLRSTATE setting (whether a gradient has one colour (0) or two (1)) exists as a whole number from 0 to 1 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of GFCLRSTATE; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -467,6 +481,7 @@
   "test": "extra::FamCensusThirtySevenGfshift",
   "program": "autocad",
   "setting": "GFSHIFT",
+  "op": "the registry setting GFSHIFT",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the GFSHIFT setting (whether a gradient is centred (0) or shifted (1)) exists as a whole number from 0 to 1 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of GFSHIFT; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -500,6 +515,7 @@
   "test": "extra::FamCensusThirtySevenHpboundretain",
   "program": "autocad",
   "setting": "HPBOUNDRETAIN",
+  "op": "the registry setting HPBOUNDRETAIN",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the HPBOUNDRETAIN setting (whether the boundary objects of a new hatch are kept) exists as a whole number from 0 to 1 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of HPBOUNDRETAIN; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -533,6 +549,7 @@
   "test": "extra::FamCensusThirtySevenHpdouble",
   "program": "autocad",
   "setting": "HPDOUBLE",
+  "op": "the registry setting HPDOUBLE",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the HPDOUBLE setting (whether a user-defined hatch pattern is doubled) exists as a whole number from 0 to 1 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of HPDOUBLE; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -566,6 +583,7 @@
   "test": "extra::FamCensusThirtySevenHpislanddetectionmode",
   "program": "autocad",
   "setting": "HPISLANDDETECTIONMODE",
+  "op": "the registry setting HPISLANDDETECTIONMODE",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the HPISLANDDETECTIONMODE setting (how islands inside a hatch boundary are treated) exists as a whole number from 0 to 2 with default 1; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of HPISLANDDETECTIONMODE; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -599,6 +617,7 @@
   "test": "extra::FamCensusThirtySevenHporiginmode",
   "program": "autocad",
   "setting": "HPORIGINMODE",
+  "op": "the registry setting HPORIGINMODE",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the HPORIGINMODE setting (how the origin of a new hatch is chosen) exists as a whole number from 0 to 4 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of HPORIGINMODE; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -632,6 +651,7 @@
   "test": "extra::FamCensusThirtySevenHpspace",
   "program": "autocad",
   "setting": "HPSPACE",
+  "op": "the registry setting HPSPACE",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the HPSPACE setting (spacing of the lines of a user-defined hatch) exists as a real number above 0 with default 1 in imperial and 25 in metric drawings; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 10 accepted-value cases, 13 refused-value cases, defaults in both unit systems and the drawing-text round trip of HPSPACE; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -665,6 +685,7 @@
   "test": "extra::FamCensusThirtySevenLayerdlgmode",
   "program": "autocad",
   "setting": "LAYERDLGMODE",
+  "op": "the registry setting LAYERDLGMODE",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the LAYERDLGMODE setting (whether the layer manager opens as a dialog (0) or a palette (1)) exists as a whole number from 0 to 1 with default 1; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of LAYERDLGMODE; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -698,6 +719,7 @@
   "test": "extra::FamCensusThirtySevenLockui",
   "program": "autocad",
   "setting": "LOCKUI",
+  "op": "the registry setting LOCKUI",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the LOCKUI setting (which interface parts (as a bit code of 4 bits) are locked in place) exists as a whole number from 0 to 15 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of LOCKUI; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -731,6 +753,7 @@
   "test": "extra::FamCensusThirtySevenLtgapselection",
   "program": "autocad",
   "setting": "LTGAPSELECTION",
+  "op": "the registry setting LTGAPSELECTION",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the LTGAPSELECTION setting (whether the gaps of a dashed linetype can be picked) exists as a whole number from 0 to 1 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of LTGAPSELECTION; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -764,6 +787,7 @@
   "test": "extra::FamCensusThirtySevenMirrhatch",
   "program": "autocad",
   "setting": "MIRRHATCH",
+  "op": "the registry setting MIRRHATCH",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the MIRRHATCH setting (whether mirroring an object also reflects its hatch pattern) exists as a whole number from 0 to 1 with default 1; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of MIRRHATCH; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -797,6 +821,7 @@
   "test": "extra::FamCensusThirtySevenMtexttoolbar",
   "program": "autocad",
   "setting": "MTEXTTOOLBAR",
+  "op": "the registry setting MTEXTTOOLBAR",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the MTEXTTOOLBAR setting (display mode of the text formatting toolbar) exists as a whole number from 0 to 2 with default 2; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of MTEXTTOOLBAR; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -830,8 +855,9 @@
   "test": "extra::FamCensusThirtySevenObscuredltype",
   "program": "autocad",
   "setting": "OBSCUREDLTYPE",
+  "op": "the registry setting OBSCUREDLTYPE",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the OBSCUREDLTYPE setting (linetype of obscured lines) exists as a linetype name (1 to 31 letters, digits, underscore, dollar sign or hyphen, stored in upper case) with default HIDDEN; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
-  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 7 accepted-value cases, 9 refused-value cases, defaults in both unit systems and the drawing-text round trip of OBSCUREDLTYPE; expected values from a Python oracle with its own copy of the setting table",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 12 accepted-value cases, 22 refused-value cases, defaults in both unit systems and the drawing-text round trip of OBSCUREDLTYPE; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
@@ -863,6 +889,7 @@
   "test": "extra::FamCensusThirtySevenOpmstate",
   "program": "autocad",
   "setting": "OPMSTATE",
+  "op": "the registry setting OPMSTATE",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the OPMSTATE setting (whether the properties palette is open, reported by the application) exists as a whole number from 0 to 1 with default 0; the user cannot set it (a text or number setting is refused as read-only) while the application's own update takes the declared values; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 9 accepted-value cases, 11 refused-value cases, defaults in both unit systems and the drawing-text round trip of OPMSTATE; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -896,6 +923,7 @@
   "test": "extra::FamCensusThirtySevenOsnaphatch",
   "program": "autocad",
   "setting": "OSNAPHATCH",
+  "op": "the registry setting OSNAPHATCH",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the OSNAPHATCH setting (whether object snap also works on hatch objects) exists as a whole number from 0 to 1 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of OSNAPHATCH; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -929,6 +957,7 @@
   "test": "extra::FamCensusThirtySevenPaletteopaque",
   "program": "autocad",
   "setting": "PALETTEOPAQUE",
+  "op": "the registry setting PALETTEOPAQUE",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the PALETTEOPAQUE setting (whether palettes can be made translucent) exists as a whole number from 0 to 1 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of PALETTEOPAQUE; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -962,6 +991,7 @@
   "test": "extra::FamCensusThirtySevenPdfshx",
   "program": "autocad",
   "setting": "PDFSHX",
+  "op": "the registry setting PDFSHX",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the PDFSHX setting (whether stroked text is stored as comments in a PDF export) exists as a whole number from 0 to 1 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of PDFSHX; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -995,6 +1025,7 @@
   "test": "extra::FamCensusThirtySevenPlotlegacy",
   "program": "autocad",
   "setting": "PLOTLEGACY",
+  "op": "the registry setting PLOTLEGACY",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the PLOTLEGACY setting (whether the older plot dialog is used) exists as a whole number from 0 to 1 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of PLOTLEGACY; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -1028,6 +1059,7 @@
   "test": "extra::FamCensusThirtySevenPlquiet",
   "program": "autocad",
   "setting": "PLQUIET",
+  "op": "the registry setting PLQUIET",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the PLQUIET setting (whether plot dialogs are suppressed in scripts) exists as a whole number from 0 to 1 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of PLQUIET; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -1061,6 +1093,7 @@
   "test": "extra::FamCensusThirtySevenPopups",
   "program": "autocad",
   "setting": "POPUPS",
+  "op": "the registry setting POPUPS",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the POPUPS setting (whether the display driver supports dialogs, reported by the application) exists as a whole number from 0 to 1 with default 1; the user cannot set it (a text or number setting is refused as read-only) while the application's own update takes the declared values; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 9 accepted-value cases, 11 refused-value cases, defaults in both unit systems and the drawing-text round trip of POPUPS; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -1094,6 +1127,7 @@
   "test": "extra::FamCensusThirtySevenPropobjlimit",
   "program": "autocad",
   "setting": "PROPOBJLIMIT",
+  "op": "the registry setting PROPOBJLIMIT",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the PROPOBJLIMIT setting (the most objects the properties palette will show) exists as a whole number from 0 to 32767 with default 25000; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of PROPOBJLIMIT; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -1127,6 +1161,7 @@
   "test": "extra::FamCensusThirtySevenRibboncontextselect",
   "program": "autocad",
   "setting": "RIBBONCONTEXTSELECT",
+  "op": "the registry setting RIBBONCONTEXTSELECT",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the RIBBONCONTEXTSELECT setting (how contextual ribbon tabs appear on selection) exists as a whole number from 0 to 2 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of RIBBONCONTEXTSELECT; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -1160,6 +1195,7 @@
   "test": "extra::FamCensusThirtySevenRibbondockedheight",
   "program": "autocad",
   "setting": "RIBBONDOCKEDHEIGHT",
+  "op": "the registry setting RIBBONDOCKEDHEIGHT",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the RIBBONDOCKEDHEIGHT setting (height of the horizontally docked ribbon in pixels) exists as a whole number from 0 to 4000 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of RIBBONDOCKEDHEIGHT; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -1193,6 +1229,7 @@
   "test": "extra::FamCensusThirtySevenRibbonselectmode",
   "program": "autocad",
   "setting": "RIBBONSELECTMODE",
+  "op": "the registry setting RIBBONSELECTMODE",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the RIBBONSELECTMODE setting (whether the ribbon stays on its tab after a selection) exists as a whole number from 0 to 1 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of RIBBONSELECTMODE; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -1226,6 +1263,7 @@
   "test": "extra::FamCensusThirtySevenRibbonstate",
   "program": "autocad",
   "setting": "RIBBONSTATE",
+  "op": "the registry setting RIBBONSTATE",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the RIBBONSTATE setting (whether the ribbon is open, reported by the application) exists as a whole number from 0 to 1 with default 0; the user cannot set it (a text or number setting is refused as read-only) while the application's own update takes the declared values; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 9 accepted-value cases, 11 refused-value cases, defaults in both unit systems and the drawing-text round trip of RIBBONSTATE; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -1259,6 +1297,7 @@
   "test": "extra::FamCensusThirtySevenShowpagesetupfornewlayouts",
   "program": "autocad",
   "setting": "SHOWPAGESETUPFORNEWLAYOUTS",
+  "op": "the registry setting SHOWPAGESETUPFORNEWLAYOUTS",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the SHOWPAGESETUPFORNEWLAYOUTS setting (whether the page setup dialog opens for a new layout) exists as a whole number from 0 to 1 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of SHOWPAGESETUPFORNEWLAYOUTS; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -1292,6 +1331,7 @@
   "test": "extra::FamCensusThirtySevenSplinetype",
   "program": "autocad",
   "setting": "SPLINETYPE",
+  "op": "the registry setting SPLINETYPE",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the SPLINETYPE setting (kind of curve a polyline edit makes from a spline fit (0 quadratic, 1 cubic)) exists as a whole number from 0 to 1 with default 1; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of SPLINETYPE; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -1325,6 +1365,7 @@
   "test": "extra::FamCensusThirtySevenStepsize",
   "program": "autocad",
   "setting": "STEPSIZE",
+  "op": "the registry setting STEPSIZE",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the STEPSIZE setting (step length in walk mode) exists as a real number above 0 with default 1 in imperial and 25 in metric drawings; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 10 accepted-value cases, 13 refused-value cases, defaults in both unit systems and the drawing-text round trip of STEPSIZE; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -1358,6 +1399,7 @@
   "test": "extra::FamCensusThirtySevenStepspersec",
   "program": "autocad",
   "setting": "STEPSPERSEC",
+  "op": "the registry setting STEPSPERSEC",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the STEPSPERSEC setting (steps per second in walk mode, above 0 and up to 30) exists as a real number above 0 and at most 30 with default 2; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 9 accepted-value cases, 15 refused-value cases, defaults in both unit systems and the drawing-text round trip of STEPSPERSEC; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -1391,6 +1433,7 @@
   "test": "extra::FamCensusThirtySevenTbcustomize",
   "program": "autocad",
   "setting": "TBCUSTOMIZE",
+  "op": "the registry setting TBCUSTOMIZE",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the TBCUSTOMIZE setting (whether toolbars can be rearranged by dragging) exists as a whole number from 0 to 1 with default 1; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of TBCUSTOMIZE; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -1424,6 +1467,7 @@
   "test": "extra::FamCensusThirtySevenTpstate",
   "program": "autocad",
   "setting": "TPSTATE",
+  "op": "the registry setting TPSTATE",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the TPSTATE setting (whether the tool palettes window is open, reported by the application) exists as a whole number from 0 to 1 with default 0; the user cannot set it (a text or number setting is refused as read-only) while the application's own update takes the declared values; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 9 accepted-value cases, 11 refused-value cases, defaults in both unit systems and the drawing-text round trip of TPSTATE; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -1457,8 +1501,9 @@
   "test": "extra::FamCensusThirtySevenVsintersectionltype",
   "program": "autocad",
   "setting": "VSINTERSECTIONLTYPE",
+  "op": "the registry setting VSINTERSECTIONLTYPE",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the VSINTERSECTIONLTYPE setting (linetype of intersection edges of a flattened view) exists as a linetype name (1 to 31 letters, digits, underscore, dollar sign or hyphen, stored in upper case) with default CONTINUOUS; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
-  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 7 accepted-value cases, 9 refused-value cases, defaults in both unit systems and the drawing-text round trip of VSINTERSECTIONLTYPE; expected values from a Python oracle with its own copy of the setting table",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 12 accepted-value cases, 22 refused-value cases, defaults in both unit systems and the drawing-text round trip of VSINTERSECTIONLTYPE; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
@@ -1490,8 +1535,9 @@
   "test": "extra::FamCensusThirtySevenVsobscuredltype",
   "program": "autocad",
   "setting": "VSOBSCUREDLTYPE",
+  "op": "the registry setting VSOBSCUREDLTYPE",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the VSOBSCUREDLTYPE setting (linetype of obscured edges of a flattened view) exists as a linetype name (1 to 31 letters, digits, underscore, dollar sign or hyphen, stored in upper case) with default HIDDEN; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it is written to the drawing text and a reload restores it (a reload of text without it restores the default)",
-  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 7 accepted-value cases, 9 refused-value cases, defaults in both unit systems and the drawing-text round trip of VSOBSCUREDLTYPE; expected values from a Python oracle with its own copy of the setting table",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 12 accepted-value cases, 22 refused-value cases, defaults in both unit systems and the drawing-text round trip of VSOBSCUREDLTYPE; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
@@ -1523,6 +1569,7 @@
   "test": "extra::FamCensusThirtySevenWsautosave",
   "program": "autocad",
   "setting": "WSAUTOSAVE",
+  "op": "the registry setting WSAUTOSAVE",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the WSAUTOSAVE setting (whether workspace changes are saved automatically) exists as a whole number from 0 to 1 with default 0; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
   "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 8 accepted-value cases, 14 refused-value cases, defaults in both unit systems and the drawing-text round trip of WSAUTOSAVE; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
@@ -1556,8 +1603,9 @@
   "test": "extra::FamCensusThirtySevenWscurrent",
   "program": "autocad",
   "setting": "WSCURRENT",
+  "op": "the registry setting WSCURRENT",
   "statement": "In the kernel's system-variable registry (cad2d_sysvars.h) the WSCURRENT setting (name of the current workspace) exists as a workspace name (1 to 63 printable characters without comma, semicolon or an outer blank) with default Drafting; setting it accepts exactly that domain (by text or by number) and refuses a value out of range or not of the type with a distinct error, leaving the value as it was; it belongs to the session, so it is not written to the drawing text and a reload leaves it alone",
-  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 5 accepted-value cases, 10 refused-value cases, defaults in both unit systems and the drawing-text round trip of WSCURRENT; expected values from a Python oracle with its own copy of the setting table",
+  "corpus": "fam_censusthirtyseven_tests.cpp with data/fam_censusthirtyseven_data.h (gen_censusthirtyseven.py): 9 accepted-value cases, 10 refused-value cases, defaults in both unit systems and the drawing-text round trip of WSCURRENT; expected values from a Python oracle with its own copy of the setting table",
   "tolerance": {
    "class": "EXACT",
    "threshold": "result codes, canonical value text, drawing-text lines and defaults equal exactly"
