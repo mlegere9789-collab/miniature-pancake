@@ -1,0 +1,259 @@
+[
+ {
+  "squad": "c6de0d1eb5b17c9ae48362d172418fe3f2a3b6a2",
+  "branch": "w0-p2-meshobj",
+  "tip": "origin/w",
+  "pushed": true,
+  "rows_ready": [
+   {
+    "id": "D8-BLENDER-OBJECT-0116",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-OBJECT-0126",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-OBJECT-0125",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-OBJECT-0123",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-OBJECT-0124",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-OBJECT-0128",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-OBJECT-0127",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-OBJECT-0103",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-OBJECT-0108",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-OBJECT-0107",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-OBJECT-0109",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-CURVES-0007",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-CURVES-0008",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-CURVES-0010",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-CURVES-0030",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-CURVES-0031",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-CURVES-0024",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-CURVES-0028",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-CURVES-0002",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-CURVES-0018",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-CURVES-0022",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-CURVES-0019",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-MESH-0020",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-MESH-0050",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-MESH-0132",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-MESH-0075",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-MESH-0076",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-MESH-0063",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-MESH-0112",
+    "tests": []
+   }
+  ],
+  "rows_skipped": [],
+  "notes": ""
+ },
+ {
+  "squad": "67f6729a3d08d3a726c311a638f818bdc6676ffc",
+  "branch": "w0-p2-dxfspec",
+  "tip": "origin/w",
+  "pushed": true,
+  "rows_ready": [
+   {
+    "id": "D8-AUTOCAD-DWGFID-0191",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-DWGFID-0192",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-DWGFID-0193",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-DWGFID-0194",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-DWGFID-0195",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-DWGFID-0196",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-DWGFID-0197",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-DWGFID-0201",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-DWGFID-0209",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-DWGFID-0213",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-DWGFID-0218",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-DWGFID-0219",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-DWGFID-0221",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-DWGFID-0222",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-DWGFID-0106",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-DWGFID-0107",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-DWGFID-0104",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-DWGFID-0029",
+    "tests": [],
+    "review_reject": true
+   },
+   {
+    "id": "D8-AUTOCAD-XREF-0003",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-XREF-0079",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-XREF-0016",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-XREF-0017",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-XREF-0018",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-XREF-0059",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-XREF-0029",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-XREF-0070",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-XREF-0041",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-XREF-0046",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-XREF-0020",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-XREF-0019",
+    "tests": []
+   }
+  ],
+  "rows_skipped": [],
+  "notes": ""
+ }
+]

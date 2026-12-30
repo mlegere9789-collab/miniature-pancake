@@ -1,0 +1,205 @@
+[
+ {
+  "squad": "34db06135a39a787eb980f78b4ef8102dd4ff8ee",
+  "branch": "w0-p2-solid3d",
+  "tip": "34db0613",
+  "pushed": true,
+  "rows_ready": [
+   {
+    "id": "D8-AUTOCAD-SOLID3D-0009",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-SOLID3D-0017",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-SOLID3D-0018",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-SOLID3D-0019",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-SOLID3D-0021",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-SOLID3D-0051",
+    "tests": []
+   }
+  ],
+  "rows_skipped": [],
+  "notes": ""
+ },
+ {
+  "squad": "b62e0930f9f8563cb7b8535af40e058e68feb1ec",
+  "branch": "w0-p2-rigmath",
+  "tip": "13191870",
+  "pushed": true,
+  "rows_ready": [
+   {
+    "id": "D8-BLENDER-ANIM-0056",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-ARMATURE-0005",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-ARMATURE-0035",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-ARMATURE-0047",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-ARMATURE-0048",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-ARMATURE-0049",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-ARMATURE-0003",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-POSE-0002",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-ARMATURE-0033",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-ARMATURE-0028",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-POSE-0049",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-POSE-0005",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-POSE-0004",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-POSE-0003",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-POSE-0022",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-POSE-0024",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-POSE-0051",
+    "tests": [],
+    "review_reject": true
+   },
+   {
+    "id": "D8-BLENDER-GRAPH-0060",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-GRAPH-0005",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-GRAPH-0001",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-ACTION-0001",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-NLA-0004",
+    "tests": []
+   },
+   {
+    "id": "D8-BLENDER-NLA-0034",
+    "tests": []
+   }
+  ],
+  "rows_skipped": [],
+  "notes": ""
+ },
+ {
+  "squad": "fd9a7b58a994c9647c3af3c5b00c1cc69567278a",
+  "branch": "w0-p2-draft2d",
+  "tip": "37229b9b",
+  "pushed": true,
+  "rows_ready": [
+   {
+    "id": "D8-AUTOCAD-SPLIT-0014",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-SPLIT-0016",
+    "tests": [],
+    "review_reject": true
+   },
+   {
+    "id": "D8-AUTOCAD-SPLIT-0006",
+    "tests": [],
+    "review_reject": true
+   },
+   {
+    "id": "D8-AUTOCAD-SPLIT-0008",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-SPLIT-0040",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-SPLIT-6805",
+    "tests": [],
+    "review_reject": true
+   },
+   {
+    "id": "D8-AUTOCAD-SPLIT-6806",
+    "tests": [],
+    "review_reject": true
+   },
+   {
+    "id": "D8-AUTOCAD-SPLIT-7701",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-SPLIT-6403",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-CENSUS-1016",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-CENSUS-1021",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-CENSUS-1022",
+    "tests": []
+   },
+   {
+    "id": "D8-AUTOCAD-CENSUS-0306",
+    "tests": []
+   }
+  ],
+  "rows_skipped": [],
+  "notes": ""
+ }
+]
