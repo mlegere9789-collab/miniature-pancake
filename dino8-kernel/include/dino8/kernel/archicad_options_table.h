@@ -22,7 +22,6 @@ namespace ms = dino8::kernel::modelsettings;
 
 // The declared options of the grid, project location, work environment, quick-bar, screen, element-default and grid-tool groups.
 inline std::vector<ms::Spec> BuildRegistry() {
-  const std::vector<std::string> pens_lines = {"solid", "dashed", "dotted", "dash_dot"};
   return {
       ms::MkReal("grid.spacing", 500, 0, 100000, true),
       ms::MkSwitch("grid.visible", true),
@@ -67,8 +66,8 @@ inline std::vector<ms::Spec> BuildRegistry() {
       ms::MkWhole("element.cut_fill_pen", 1, 1, 255),
       ms::MkWhole("element.cut_fill_bg_pen", 0, 0, 255),
       ms::MkWhole("element.cut_line_pen", 1, 1, 255),
-      ms::MkChoice("element.uncut_line_type", pens_lines, "solid"),
-      ms::MkChoice("element.overhead_line_type", pens_lines, "dashed"),
+      ms::MkChoice("element.uncut_line_type", {"solid", "dashed", "dotted", "dash_dot"}, "solid"),
+      ms::MkChoice("element.overhead_line_type", {"solid", "dashed", "dotted", "dash_dot"}, "dashed"),
       ms::MkWhole("element.overhead_line_pen", 2, 1, 255),
       ms::MkSwitch("element.use_fill_origin", false),
       ms::MkSwitch("element.distorted_fill", false),
