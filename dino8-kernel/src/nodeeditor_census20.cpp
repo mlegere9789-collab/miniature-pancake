@@ -136,9 +136,8 @@ int EditorSession::DuplicateSelected(double dx, double dy) {
   }
   if (copies.empty()) return 0;
   auto copy_of = [&](int id) {
-    for (std::size_t i = 0; i < src_ids.size(); ++i)
-      if (src_ids[i] == id) return copy_ids[i];
-    return 0;
+    const auto it = std::find(src_ids.begin(), src_ids.end(), id);
+    return it == src_ids.end() ? 0 : copy_ids[static_cast<std::size_t>(it - src_ids.begin())];
   };
   for (EditorNode& c : copies) c.partner = copy_of(c.partner);
   std::vector<EditorLink> new_links;
