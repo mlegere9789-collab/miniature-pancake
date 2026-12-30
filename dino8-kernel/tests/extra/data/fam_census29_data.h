@@ -15,7 +15,7 @@ struct Probe {
   int depth;           // undo depth after the probe
 };
 struct LoadCase {
-  int mode;            // 0 replace the line of the property, 1 delete it, 2 append a line, 3 empty line in front, 4 empty line in front and replace, 5 replace and drop the final line feed
+  int mode;            // 0 replace the line of the property, 1 delete it, 2 append a line, 3 empty line in front, 4 empty line in front and replace, 5 replace and drop the final line feed, 6 append a one-character line and drop the final line feed
   std::string line;
   bool ok;
   int number;          // line number a refusal names
@@ -71,6 +71,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "eevee"},
         {3, "", true, 0, "", "eevee"},
         {4, "render.engine=", false, 2, "not an allowed choice", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "render.engine=workbench", true, 0, "", "workbench"},
     }, {
     }, {
@@ -94,6 +95,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "cpu"},
         {3, "", true, 0, "", "cpu"},
         {4, "render.device=", false, 3, "not an allowed choice", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "render.device=gpu", true, 0, "", "gpu"},
     }, {
     }, {
@@ -117,6 +119,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "supported"},
         {3, "", true, 0, "", "supported"},
         {4, "render.feature_set=", false, 4, "not an allowed choice", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "render.feature_set=experimental", true, 0, "", "experimental"},
     }, {
     }, {
@@ -158,6 +161,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "0.1"},
         {3, "", true, 0, "", "0.1"},
         {4, "sampling.viewport.noise_threshold=-0.000001", false, 5, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "sampling.viewport.noise_threshold=0.0", true, 0, "", "0"},
     }, {
     }, {
@@ -191,6 +195,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "32"},
         {3, "", true, 0, "", "32"},
         {4, "sampling.viewport.max_samples=0", false, 6, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "sampling.viewport.max_samples=00000000000000000000065536", true, 0, "", "65536"},
     }, {
     }, {
@@ -216,6 +221,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "true"},
         {3, "", true, 0, "", "true"},
         {4, "sampling.viewport.denoise=TRUE", false, 7, "not a boolean", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "sampling.viewport.denoise=false", true, 0, "", "false"},
     }, {
     }, {
@@ -249,6 +255,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "128"},
         {3, "", true, 0, "", "128"},
         {4, "sampling.render.max_samples=0", false, 8, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "sampling.render.max_samples=00000000000000000000065536", true, 0, "", "65536"},
     }, {
     }, {
@@ -290,6 +297,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "0"},
         {3, "", true, 0, "", "0"},
         {4, "sampling.time_limit=-0.000001", false, 9, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "sampling.time_limit=0.0", true, 0, "", "0"},
     }, {
     }, {
@@ -313,6 +321,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "cpu_filter"},
         {3, "", true, 0, "", "cpu_filter"},
         {4, "sampling.denoiser=", false, 10, "not an allowed choice", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "sampling.denoiser=gpu_filter", true, 0, "", "gpu_filter"},
     }, {
     }, {
@@ -337,6 +346,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "high"},
         {3, "", true, 0, "", "high"},
         {4, "sampling.denoise_quality=", false, 11, "not an allowed choice", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "sampling.denoise_quality=high", true, 0, "", "high"},
     }, {
     }, {
@@ -360,6 +370,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "tabulated_sobol"},
         {3, "", true, 0, "", "tabulated_sobol"},
         {4, "sampling.pattern=", false, 12, "not an allowed choice", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "sampling.pattern=tabulated_sobol", true, 0, "", "tabulated_sobol"},
     }, {
     }, {
@@ -394,6 +405,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "0"},
         {3, "", true, 0, "", "0"},
         {4, "sampling.seed=-1", false, 13, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "sampling.seed=-0", true, 0, "", "0"},
     }, {
     }, {
@@ -419,6 +431,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "false"},
         {3, "", true, 0, "", "false"},
         {4, "sampling.animated_seed=TRUE", false, 14, "not a boolean", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "sampling.animated_seed=false", true, 0, "", "false"},
     }, {
     }, {
@@ -453,6 +466,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "0"},
         {3, "", true, 0, "", "0"},
         {4, "paths.min_bounces=-1", false, 15, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "paths.min_bounces=-0", true, 0, "", "0"},
     }, {
     }, {
@@ -487,6 +501,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "12"},
         {3, "", true, 0, "", "12"},
         {4, "paths.max_total=-1", false, 16, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "paths.max_total=-0", true, 0, "", "0"},
     }, {
     }, {
@@ -520,6 +535,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "1 1 1"},
         {3, "", true, 0, "", "1 1 1"},
         {4, "light.color=-0.000001 0.5 0.5", false, 17, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "light.color=0 0 0", true, 0, "", "0 0 0"},
     }, {
     }, {
@@ -554,6 +570,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "0"},
         {3, "", true, 0, "", "0"},
         {4, "paths.max_volume=-1", false, 18, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "paths.max_volume=-0", true, 0, "", "0"},
     }, {
     }, {
@@ -595,6 +612,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "1"},
         {3, "", true, 0, "", "1"},
         {4, "paths.caustics_filter_glossy=-0.000001", false, 19, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "paths.caustics_filter_glossy=0.0", true, 0, "", "0"},
     }, {
     }, {
@@ -620,6 +638,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "true"},
         {3, "", true, 0, "", "true"},
         {4, "paths.reflective_caustics=TRUE", false, 20, "not a boolean", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "paths.reflective_caustics=false", true, 0, "", "false"},
     }, {
     }, {
@@ -643,6 +662,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "replace"},
         {3, "", true, 0, "", "replace"},
         {4, "paths.fast_gi_method=", false, 21, "not an allowed choice", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "paths.fast_gi_method=add", true, 0, "", "add"},
     }, {
     }, {
@@ -676,6 +696,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "1024"},
         {3, "", true, 0, "", "1024"},
         {4, "volumes.max_steps=1", false, 22, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "volumes.max_steps=00000000000000000000065536", true, 0, "", "65536"},
     }, {
     }, {
@@ -700,6 +721,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "thick"},
         {3, "", true, 0, "", "thick"},
         {4, "curves.shape=", false, 23, "not an allowed choice", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "curves.shape=thick", true, 0, "", "thick"},
     }, {
     }, {
@@ -734,6 +756,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "2"},
         {3, "", true, 0, "", "2"},
         {4, "curves.subdivisions=-1", false, 24, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "curves.subdivisions=-0", true, 0, "", "0"},
     }, {
     }, {
@@ -775,6 +798,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "1"},
         {3, "", true, 0, "", "1"},
         {4, "simplify.viewport.child_particles=-0.000001", false, 25, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "simplify.viewport.child_particles=0.0", true, 0, "", "0"},
     }, {
     }, {
@@ -804,6 +828,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "off"},
         {3, "", true, 0, "", "off"},
         {4, "simplify.viewport.texture_limit=", false, 26, "not an allowed choice", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "simplify.viewport.texture_limit=s8192", true, 0, "", "s8192"},
     }, {
     }, {
@@ -828,6 +853,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "gaussian"},
         {3, "", true, 0, "", "gaussian"},
         {4, "film.pixel_filter=", false, 27, "not an allowed choice", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "film.pixel_filter=blackman_harris", true, 0, "", "blackman_harris"},
     }, {
     }, {
@@ -866,6 +892,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "1.5"},
         {3, "", true, 0, "", "1.5"},
         {4, "film.filter_width=0.009999", false, 28, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "film.filter_width=10.000", true, 0, "", "10"},
     }, {
     }, {
@@ -891,6 +918,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "false"},
         {3, "", true, 0, "", "false"},
         {4, "film.transparent=TRUE", false, 29, "not a boolean", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "film.transparent=false", true, 0, "", "false"},
     }, {
     }, {
@@ -932,6 +960,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "0"},
         {3, "", true, 0, "", "0"},
         {4, "film.overscan=-0.000001", false, 30, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "film.overscan=0.0", true, 0, "", "0"},
     }, {
     }, {
@@ -955,6 +984,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "auto"},
         {3, "", true, 0, "", "auto"},
         {4, "performance.threads_mode=", false, 31, "not an allowed choice", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "performance.threads_mode=fixed", true, 0, "", "fixed"},
     }, {
     }, {
@@ -988,6 +1018,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "4"},
         {3, "", true, 0, "", "4"},
         {4, "performance.threads=0", false, 32, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "performance.threads=0000000000000000000001024", true, 0, "", "1024"},
     }, {
     }, {
@@ -1021,6 +1052,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "2048"},
         {3, "", true, 0, "", "2048"},
         {4, "performance.tile_size=7", false, 33, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "performance.tile_size=0000000000000000000008192", true, 0, "", "8192"},
     }, {
     }, {
@@ -1046,6 +1078,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "false"},
         {3, "", true, 0, "", "false"},
         {4, "performance.persistent_data=TRUE", false, 34, "not a boolean", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "performance.persistent_data=false", true, 0, "", "false"},
     }, {
     }, {
@@ -1080,6 +1113,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "16"},
         {3, "", true, 0, "", "16"},
         {4, "bake.margin=-1", false, 35, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "bake.margin=-0", true, 0, "", "0"},
     }, {
     }, {
@@ -1103,6 +1137,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "adjacent_faces"},
         {3, "", true, 0, "", "adjacent_faces"},
         {4, "bake.margin_type=", false, 36, "not an allowed choice", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "bake.margin_type=extend", true, 0, "", "extend"},
     }, {
     }, {
@@ -1126,6 +1161,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "image_textures"},
         {3, "", true, 0, "", "image_textures"},
         {4, "bake.target=", false, 37, "not an allowed choice", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "bake.target=vertex_colors", true, 0, "", "vertex_colors"},
     }, {
     }, {
@@ -1151,6 +1187,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "standard"},
         {3, "", true, 0, "", "standard"},
         {4, "color.view_transform=", false, 38, "not an allowed choice", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "color.view_transform=raw", true, 0, "", "raw"},
     }, {
     }, {
@@ -1174,6 +1211,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "screen"},
         {3, "", true, 0, "", "screen"},
         {4, "eevee.raytracing_method=", false, 39, "not an allowed choice", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "eevee.raytracing_method=screen", true, 0, "", "screen"},
     }, {
     }, {
@@ -1215,6 +1253,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "0.5"},
         {3, "", true, 0, "", "0.5"},
         {4, "eevee.raytracing_max_roughness=-0.000001", false, 40, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "eevee.raytracing_max_roughness=0.0", true, 0, "", "0"},
     }, {
     }, {
@@ -1248,6 +1287,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "2"},
         {3, "", true, 0, "", "2"},
         {4, "eevee.horizon_slices=0", false, 41, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "eevee.horizon_slices=00000000000000000000016", true, 0, "", "16"},
     }, {
     }, {
@@ -1272,6 +1312,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "center"},
         {3, "", true, 0, "", "center"},
         {4, "eevee.motion_blur_position=", false, 42, "not an allowed choice", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "eevee.motion_blur_position=end", true, 0, "", "end"},
     }, {
     }, {
@@ -1305,6 +1346,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "64"},
         {3, "", true, 0, "", "64"},
         {4, "eevee.render_samples=0", false, 43, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "eevee.render_samples=00000000000000000000065536", true, 0, "", "65536"},
     }, {
     }, {
@@ -1330,6 +1372,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "false"},
         {3, "", true, 0, "", "false"},
         {4, "output.stereoscopy=TRUE", false, 44, "not a boolean", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "output.stereoscopy=false", true, 0, "", "false"},
     }, {
     }, {
@@ -1357,6 +1400,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "render_output"},
         {3, "", true, 0, "", "render_output"},
         {4, "output.path=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", false, 45, "text too long", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "output.path=yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy", true, 0, "", "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"},
     }, {
     }, {
@@ -1384,6 +1428,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "png"},
         {3, "", true, 0, "", "png"},
         {4, "output.file_format=", false, 46, "not an allowed choice", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "output.file_format=tga", true, 0, "", "tga"},
     }, {
     }, {
@@ -1408,6 +1453,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "rgba"},
         {3, "", true, 0, "", "rgba"},
         {4, "output.color_mode=", false, 47, "not an allowed choice", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "output.color_mode=rgba", true, 0, "", "rgba"},
     }, {
     }, {
@@ -1442,6 +1488,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "15"},
         {3, "", true, 0, "", "15"},
         {4, "output.compression=-1", false, 48, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "output.compression=-0", true, 0, "", "0"},
     }, {
     }, {
@@ -1476,6 +1523,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "6000"},
         {3, "", true, 0, "", "6000"},
         {4, "output.bitrate=-1", false, 49, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "output.bitrate=-0", true, 0, "", "0"},
     }, {
     }, {
@@ -1503,6 +1551,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", ""},
         {3, "", true, 0, "", ""},
         {4, "metadata.note=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", false, 50, "text too long", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "metadata.note=yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy", true, 0, "", "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"},
     }, {
     }, {
@@ -1544,6 +1593,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "1"},
         {3, "", true, 0, "", "1"},
         {4, "post.dither=-0.000001", false, 51, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "post.dither=0.0", true, 0, "", "0"},
     }, {
     }, {
@@ -1578,6 +1628,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "0"},
         {3, "", true, 0, "", "0"},
         {4, "viewlayer.samples=-1", false, 52, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "viewlayer.samples=-0", true, 0, "", "0"},
     }, {
     }, {
@@ -1602,6 +1653,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "metric"},
         {3, "", true, 0, "", "metric"},
         {4, "scene.unit_system=", false, 53, "not an allowed choice", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "scene.unit_system=none", true, 0, "", "none"},
     }, {
     }, {
@@ -1640,6 +1692,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "1"},
         {3, "", true, 0, "", "1"},
         {4, "scene.unit_scale=0.000999", false, 54, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "scene.unit_scale=1000.000", true, 0, "", "1000"},
     }, {
     }, {
@@ -1765,6 +1818,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "m"},
         {3, "", true, 0, "", "m"},
         {4, "scene.length_unit=", false, 55, "not an allowed choice", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "scene.length_unit=m", true, 0, "", "m"},
     }, {
         {"mm", "mm", 0.0, 0.0},
@@ -2239,6 +2293,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "kg"},
         {3, "", true, 0, "", "kg"},
         {4, "scene.mass_unit=", false, 56, "not an allowed choice", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "scene.mass_unit=oz", true, 0, "", "oz"},
     }, {
         {"g", "g", 0.0, 0.0},
@@ -2440,6 +2495,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "s"},
         {3, "", true, 0, "", "s"},
         {4, "scene.time_unit=", false, 57, "not an allowed choice", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "scene.time_unit=d", true, 0, "", "d"},
     }, {
         {"ms", "ms", 0.0, 0.0},
@@ -2639,6 +2695,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "C"},
         {3, "", true, 0, "", "C"},
         {4, "scene.temperature_unit=", false, 58, "not an allowed choice", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "scene.temperature_unit=F", true, 0, "", "F"},
     }, {
         {"K", "K", 0.0, 0.0},
@@ -2725,6 +2782,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "deg"},
         {3, "", true, 0, "", "deg"},
         {4, "scene.rotation_unit=", false, 59, "not an allowed choice", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "scene.rotation_unit=rad", true, 0, "", "rad"},
     }, {
         {"deg", "deg", 0.0, 0.0},
@@ -2786,6 +2844,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "0 0 -9.81"},
         {3, "", true, 0, "", "0 0 -9.81"},
         {4, "scene.gravity=-1000.000001 0 0", false, 60, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "scene.gravity=000 1.50 -0", true, 0, "", "0 1.5 0"},
     }, {
     }, {
@@ -2819,6 +2878,7 @@ inline const std::vector<RowCase> kRows = {
         {1, "", true, 0, "", "0 0 0"},
         {3, "", true, 0, "", "0 0 0"},
         {4, "object.location=-100000.000001 0 0", false, 61, "out of range", ""},
+        {6, "x", false, 61, "no equals sign", ""},
         {5, "object.location=000 1.50 -0", true, 0, "", "0 1.5 0"},
     }, {
     }, {

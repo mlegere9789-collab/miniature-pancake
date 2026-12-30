@@ -157,7 +157,7 @@ inline void CheckSaveLoad(const RowCase& r) {
     std::vector<std::string> doc = defLines;
     if (c.mode == 0) doc[static_cast<std::size_t>(r.spec)] = c.line;
     if (c.mode == 1) doc.erase(doc.begin() + r.spec);
-    if (c.mode == 2) doc.push_back(c.line);
+    if (c.mode == 2 || c.mode == 6) doc.push_back(c.line);
     if (c.mode == 3 || c.mode == 4) {
       if (c.mode == 4) doc[static_cast<std::size_t>(r.spec)] = c.line;
       doc.insert(doc.begin(), "");
@@ -168,7 +168,7 @@ inline void CheckSaveLoad(const RowCase& r) {
     const std::string before = x.ToText();
     const std::size_t depth = x.UndoDepth();
     std::string docText = Join(doc);
-    if (c.mode == 5) docText.pop_back();
+    if (c.mode == 5 || c.mode == 6) docText.pop_back();
     const bp::SetResult lr = bp::Registry::FromText(docText, x);
     const std::string lab = "load mode " + std::to_string(c.mode) + " " + Shown(c.line);
     if (c.ok) {
