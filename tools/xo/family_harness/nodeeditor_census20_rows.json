@@ -303,8 +303,8 @@
   "test": "extra::FamNodeEditorStateRow0057",
   "cases": {
    "1": 8,
-   "2": 7,
-   "3": 2
+   "2": 8,
+   "3": 6
   }
  },
  {
@@ -401,7 +401,7 @@
   "test": "extra::FamNodeEditorStateRow0157",
   "cases": {
    "1": 10,
-   "2": 6,
+   "2": 7,
    "3": 8
   }
  },

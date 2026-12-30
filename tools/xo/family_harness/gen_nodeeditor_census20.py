@@ -404,6 +404,11 @@ def cases_for(r):
         c2.append(("undo twice after two deletes", graph + [DEL, SEL(1, 0), DEL, UNDO, UNDO, SNAP, DEPTH]))
         c3.append(("nothing selected", graph + [SALL(1), DEL, SNAP, DEPTH]))
         c3.append(("empty editor", [DEL, SNAP, DEPTH]))
+        c3.append(("link setup: self link refused", graph + [LINK(2, 0, 2, 0), SNAP, DEPTH]))
+        c3.append(("link setup: unknown end refused", graph + [LINK(2, 0, 9, 0), LINK(9, 0, 2, 0), SNAP, DEPTH]))
+        c3.append(("link setup: repeated link refused", graph + [LINK(1, 0, 2, 0), SNAP, DEPTH]))
+        c3.append(("link setup: same nodes other socket accepted", graph + [LINK(1, 5, 2, 0), SNAP, DEPTH]))
+        c2.append(("link setup: undo of a link", graph + [UNDO, SNAP, DEPTH]))
     elif op == "duplicate":
         graph = [ADD(10, 0.0, 0.0), ADD(11, 1.0, 1.0), ADD(12, 2.0, 2.0), LINK(1, 0, 2, 0), LINK(2, 1, 3, 0), LINK(1, 3, 3, 1)]
         for name, setup, ops in (
@@ -448,6 +453,7 @@ def cases_for(r):
         c1.append(("toggle off the active node", graph + [SEL(3, 2), SNAP]))
         c1.append(("toggle off a node that is not active", graph + [SEL(2, 1), SEL(3, 2), SNAP]))
         c1.append(("replace by id 0 deselects all", graph + [SALL(0), SEL(0, 0), SNAP]))
+        c2.append(("undo replace by id 0", graph + [SALL(0), SEL(0, 0), UNDO, SNAP, DEPTH]))
         c1.append(("extend keeps the others", graph + [SEL(1, 0), SEL(2, 1), SEL(3, 1), SNAP]))
         c3.append(("unknown id", graph + [SEL(9, 0), SNAP, DEPTH]))
         c3.append(("id 0 with extend", graph + [SEL(0, 1), SNAP, DEPTH]))

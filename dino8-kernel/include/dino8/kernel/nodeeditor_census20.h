@@ -37,10 +37,6 @@ struct EditorDoc {
   int next_id = 1;
 };
 
-// The node type codes of a zone of the given kind (1..4): input 100 * kind + 1, output 100 * kind + 2.
-int ZoneInputType(int kind);
-int ZoneOutputType(int kind);
-
 class EditorSession {
  public:
   const EditorDoc& Doc() const { return doc_; }
@@ -48,7 +44,7 @@ class EditorSession {
 
   // New node of a positive type code at (x, y): it is the only selected node and the active node. Returns its id.
   int AddNode(int type, double x, double y);
-  // New zone pair of a kind 1..4: input at (x, y), output kZoneGap to the right, each the partner of the other, both selected (all others
+  // New zone pair of a kind 1..4 (node types 100 * kind + 1 for the input and 100 * kind + 2 for the output): input at (x, y), output kZoneGap to the right, each the partner of the other, both selected (all others
   // deselected), the input active. Returns the input id.
   int AddZone(int kind, double x, double y);
   // New link between existing different nodes; a duplicate link or an unknown node returns false.

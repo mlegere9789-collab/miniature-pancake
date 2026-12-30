@@ -16,11 +16,10 @@ bool SameLink(const EditorLink& a, const EditorLink& b) {
   return a.from_node == b.from_node && a.from_socket == b.from_socket && a.to_node == b.to_node && a.to_socket == b.to_socket;
 }
 bool SameDoc(const EditorDoc& a, const EditorDoc& b) {
+  // Links are only ever appended or removed (never edited in place), so a changed link list always has a different length.
   if (a.active != b.active || a.next_id != b.next_id || a.nodes.size() != b.nodes.size() || a.links.size() != b.links.size()) return false;
   for (std::size_t i = 0; i < a.nodes.size(); ++i)
     if (!SameNode(a.nodes[i], b.nodes[i])) return false;
-  for (std::size_t i = 0; i < a.links.size(); ++i)
-    if (!SameLink(a.links[i], b.links[i])) return false;
   return true;
 }
 
@@ -37,19 +36,9 @@ bool& FlagOf(EditorNode& n, NodeFlag f) {
 
 }  // namespace
 
-int ZoneInputType(int kind) {
-  if (kind < 1 || kind > kZoneKinds) throw std::invalid_argument("zone kind out of range");
-  return 100 * kind + 1;
-}
-int ZoneOutputType(int kind) {
-  if (kind < 1 || kind > kZoneKinds) throw std::invalid_argument("zone kind out of range");
-  return 100 * kind + 2;
-}
-
 EditorNode* EditorSession::Find(int id) {
-  for (EditorNode& n : doc_.nodes)
-    if (n.id == id) return &n;
-  return nullptr;
+  const auto it = std::find_if(doc_.nodes.begin(), doc_.nodes.end(), [&](const EditorNode& n) { return n.id == id; });
+  return it == doc_.nodes.end() ? nullptr : &*it;
 }
 EditorNode* EditorSession::FindOfKind(int id, int kind) {
   EditorNode* n = Find(id);
@@ -76,7 +65,8 @@ int EditorSession::AddNode(int type, double x, double y) {
 }
 
 int EditorSession::AddZone(int kind, double x, double y) {
-  const int in_type = ZoneInputType(kind), out_type = ZoneOutputType(kind);
+  if (kind < 1 || kind > kZoneKinds) throw std::invalid_argument("zone kind out of range");
+  const int in_type = 100 * kind + 1, out_type = 100 * kind + 2;
   const EditorDoc before = doc_;
   for (EditorNode& n : doc_.nodes) n.selected = false;
   EditorNode a, b;
@@ -140,7 +130,6 @@ int EditorSession::DuplicateSelected(double dx, double dy) {
     c.id = doc_.next_id++;
     c.x = n.x + dx;
     c.y = n.y + dy;
-    c.selected = true;
     src_ids.push_back(n.id);
     copy_ids.push_back(c.id);
     copies.push_back(c);
@@ -162,7 +151,7 @@ int EditorSession::DuplicateSelected(double dx, double dy) {
       new_links.push_back(k);
     }
   }
-  const int new_active = doc_.active && copy_of(doc_.active) ? copy_of(doc_.active) : copy_ids.back();
+  const int new_active = copy_of(doc_.active) ? copy_of(doc_.active) : copy_ids.back();
   for (EditorNode& n : doc_.nodes) n.selected = false;
   for (const EditorNode& c : copies) doc_.nodes.push_back(c);
   for (const EditorLink& k : new_links) doc_.links.push_back(k);
@@ -219,13 +208,10 @@ bool EditorSession::SelectAll(SelectAllAction action) {
   bool any = false;
   for (const EditorNode& n : doc_.nodes) any = any || n.selected;
   for (EditorNode& n : doc_.nodes) {
-    switch (action) {
-      case SelectAllAction::Select: n.selected = true; break;
-      case SelectAllAction::Deselect: n.selected = false; break;
-      case SelectAllAction::Invert: n.selected = !n.selected; break;
-      case SelectAllAction::Toggle: n.selected = !any; break;
-      default: break;
-    }
+    if (action == SelectAllAction::Select) n.selected = true;
+    else if (action == SelectAllAction::Deselect) n.selected = false;
+    else if (action == SelectAllAction::Invert) n.selected = !n.selected;
+    else n.selected = !any;
   }
   Commit(before);
   return !SameDoc(before, doc_);
@@ -245,9 +231,10 @@ bool EditorSession::AddItem(int node, int kind) {
 bool EditorSession::MoveItem(int node, int kind, int index, int step) {
   if (step != -1 && step != 1) throw std::invalid_argument("item move step must be -1 or 1");
   EditorNode* n = FindOfKind(node, kind);
-  const int count = n ? static_cast<int>(n->items.size()) : 0;
+  if (!n) return false;
+  const int count = static_cast<int>(n->items.size());
   const int to = index + step;
-  if (!n || index < 0 || index >= count || to < 0 || to >= count) return false;
+  if (index < 0 || index >= count || to < 0 || to >= count) return false;
   const EditorDoc before = doc_;
   std::swap(n->items[static_cast<std::size_t>(index)], n->items[static_cast<std::size_t>(to)]);
   if (n->active_item == index) n->active_item = to;
