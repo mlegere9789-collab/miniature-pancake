@@ -418,9 +418,10 @@ inline ThreePointArc ArcThroughThreePoints(Pt2 p1, Pt2 p2, Pt2 p3, const std::ve
   r.cy = p1.y + uy;
   r.radius = std::hypot(ux, uy);
   r.counter_clockwise = cross > 0;
-  // The chord from the first to the third point subtends 2 asin(chord / 2r) on the minor arc; the arc through the second point is the major one
-  // exactly when the centre and the second point lie on the same side of the chord.
-  const double half = std::asin(std::min(1.0, std::hypot(bx, by) / (2.0 * r.radius)));
+  // Half the angle the chord from the first to the third point subtends at the centre: the chord half length against the distance from the
+  // centre to the chord midpoint (well conditioned at every angle, including a half turn). The arc through the second point is the major
+  // one exactly when the centre and the second point lie on the same side of the chord.
+  const double half = std::atan2(std::hypot(bx, by) / 2.0, std::hypot(ux - bx / 2.0, uy - by / 2.0));
   const bool major = (bx * ay - by * ax) * (bx * uy - by * ux) > 0;
   const double sweep = major ? 2.0 * kPi - 2.0 * half : 2.0 * half;
   r.sweep = sweep;
@@ -541,7 +542,8 @@ struct AdjustInput {
   double base = 0, top = 0;
   bool adjust_top = false, adjust_base = false;
   double slab_above_plane = 0, slab_below_plane = 0;  // elevations of the chosen planes
-  double sill = 0, header = 0;                         // absolute, of one opening
+  bool has_opening = false;                            // an opening is optional
+  double sill = 0, header = 0;                         // absolute, of one opening (used only when has_opening)
 };
 struct AdjustResult {
   bool ok = false;
@@ -553,12 +555,13 @@ inline AdjustResult AdjustToSlabs(const AdjustInput& in) {
   double base = in.base, top = in.top;
   if (in.adjust_top) top = in.slab_above_plane;
   if (in.adjust_base) base = in.slab_below_plane;
-  if (in.sill < base || in.header > top || !(in.header > in.sill)) return {};
+  if (!(top > base)) return {};
+  if (in.has_opening && (in.sill < base || in.header > top || !(in.header > in.sill))) return {};
   r.ok = true;
   r.base = base;
   r.top = top;
-  r.sill_from_base = in.sill - base;
-  r.header_below_top = top - in.header;
+  r.sill_from_base = in.has_opening ? in.sill - base : 0.0;
+  r.header_below_top = in.has_opening ? top - in.header : 0.0;
   return r;
 }
 

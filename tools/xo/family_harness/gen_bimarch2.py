@@ -26,6 +26,30 @@ def fmt(v):
     return r
 
 
+from decimal import Decimal, getcontext
+getcontext().prec = 60
+DPI = Decimal("3.14159265358979323846264338327950288419716939937510582097494459")
+
+
+def dsincos(deg):
+    """sine and cosine of an angle given in degrees (an exact binary double), 60-digit Taylor series: an oracle independent of any libm"""
+    x = Decimal(float(deg)) * DPI / 180
+    sn, cs, term, k = Decimal(0), Decimal(0), Decimal(1), 0
+    while abs(term) > Decimal(10) ** -58 or k < 4:
+        if k % 2 == 0:
+            cs += term if (k // 2) % 2 == 0 else -term
+        else:
+            sn += term if (k // 2) % 2 == 0 else -term
+        k += 1
+        term = term * x / k
+    return sn, cs
+
+
+def dtan(deg):
+    sn, cs = dsincos(deg)
+    return sn / cs
+
+
 class Table:
     def __init__(self, name, doc):
         self.name, self.doc, self.cases = name, doc, []
@@ -171,9 +195,7 @@ for ow, od in [(0.4, 0.4), (0.5, 0.3)]:
                 rx, ry = 10.0 + col, -4.0 + row
                 local = complex((col - 1) * ow / 2.0, (row - 1) * od / 2.0)
                 c = complex(rx, ry) - local * complex(math.cos(math.radians(rot)), math.sin(math.radians(rot)))
-                if ow == 0.4 and rot not in (0.0, 30.0) and (col, row) not in ((0, 0), (2, 1), (1, 2)):
-                    continue
-                if ow == 0.5 and rot not in (90.0,) and (col, row) not in ((0, 2), (1, 1), (2, 0)):
+                if rot == -45.0 and (col, row) not in ((0, 0), (2, 1), (1, 2), (0, 2), (1, 1), (2, 0)):
                     continue
                 t.add("%gx%g point %d,%d rot %g" % (ow, od, col, row, rot), (ow, od, col, row, rot, rx, ry), [1, c.real, c.imag])
 for lab, a in [("column 3 refused", (0.4, 0.4, 3, 0, 0, 0, 0)), ("column -1 refused", (0.4, 0.4, -1, 0, 0, 0, 0)), ("row 3 refused", (0.4, 0.4, 0, 3, 0, 0, 0)),
@@ -321,19 +343,20 @@ for lab, a in [("parallel faces tilted 10 degrees", (5.0, 3.0, 0.3, 10.0, 10.0))
                ("outside tilt of -100 refused", (3.0, 2.0, 0.3, -100.0, 85.0)), ("inside tilt of -100 refused", (3.0, 2.0, 0.3, -85.0, -100.0)),
                ("short wall of 0.5", (0.5, 2.0, 0.3, 5.0, 5.0)), ("low wall of 0.5", (3.0, 0.5, 0.3, 5.0, 5.0))]:
     t.add(lab, a, dslant(*a))
-# faces meeting exactly at the top: search the tilt of the outside face whose computed top thickness is exactly 0, and its neighbour just beyond
+# faces meeting at the top: margin cases a tiny angle either side of the meeting tilt (atan(tb/h) = 14.0362434679... degrees), expected values from a 60-digit series,
+# so no case depends on the last bit of a library tangent
 tb_, h_ = 0.5, 2.0
-ang = math.degrees(math.atan(tb_ / h_))
-for _ in range(2000):
-    if tb_ + h_ * (0.0 - math.tan(rad(ang))) == 0.0:
-        break
-    ang = math.nextafter(ang, 90.0) if tb_ + h_ * (0.0 - math.tan(rad(ang))) > 0 else math.nextafter(ang, 0.0)
-assert tb_ + h_ * (0.0 - math.tan(rad(ang))) == 0.0
-t.add("faces meeting exactly at the top", (3.0, h_, tb_, ang, 0.0), dslant(3.0, h_, tb_, ang, 0.0))
-ang2 = ang
-while tb_ + h_ * (0.0 - math.tan(rad(ang2))) >= 0.0:
-    ang2 = math.nextafter(ang2, 90.0)
-t.add("faces crossing by one step below the top refused", (3.0, h_, tb_, ang2, 0.0), dslant(3.0, h_, tb_, ang2, 0.0))
+ang_m = math.degrees(math.atan(tb_ / h_))
+for lab, da in (("faces meeting at the top, tilt 1e-6 degrees short of meeting", -1e-6), ("faces crossing the top by a tilt 1e-6 degrees past meeting refused", 1e-6)):
+    aa = ang_m + da
+    to_d = dtan(aa)
+    top_d = Decimal(tb_) + Decimal(h_) * (Decimal(0) - to_d)
+    if top_d < 0:
+        t.add(lab, (3.0, h_, tb_, aa, 0.0), [0] * 7)
+    else:
+        area_d = Decimal(h_) * (Decimal(tb_) + top_d) / 2
+        sn, cs = dsincos(aa)
+        t.add(lab, (3.0, h_, tb_, aa, 0.0), [1, float(top_d), float(area_d), float(3 * area_d), 1, float(Decimal(tb_) / to_d), float(Decimal(tb_) * cs)])
 # existing single slant (SlantedWall): in: L, h, angle, layers...   want: ok, top_offset, slant_height, face_area, volume, plan_width, layer_volumes..., layer_plan_widths...
 t = T("SingleSlantCases", "in: length, height, angle deg, layer thicknesses measured at right angles; want: ok, top offset, slant height, face area, volume, plan width, layer volumes, layer plan widths")
 
@@ -412,7 +435,13 @@ for lab, a in [("6 m by 1.5 m module", (6.0, 0, 1.5, 0.0, 0)), ("6.4 m by 1.5 m 
                ("remainder of exactly 1e-9 is kept", (1e-9, 0, 1.0, 0.0, 0)), ("count of 2.0000005 refused", (6.0, 2, 2.0000005, 0.0, 0)),
                ("count of 1e-10 refused", (6.0, 2, 1e-10, 0.0, 0)), ("count of 2.9999999999 accepted", (6.0, 2, 2.9999999999, 0.0, 0)),
                ("best division of a short length", (0.2, 1, 1.0, 0.0, 0)), ("best division just above half", (1.0, 1, 1.9, 0.0, 0)),
-               ("fixed size exactly one module", (1.5, 0, 1.5, 0.0, 1)), ("count with origin and split", (6.0, 2, 3.0, 0.9, 2))]:
+               ("fixed size exactly one module", (1.5, 0, 1.5, 0.0, 1)), ("count with origin and split", (6.0, 2, 3.0, 0.9, 2)),
+               ("fixed ratio 3 - 5e-10 counts as whole", (2.9999999995, 0, 1.0, 0.0, 0)), ("fixed ratio 3 - 2e-9 is not whole", (2.999999998, 0, 1.0, 0.0, 0)),
+               ("fixed ratio 3 - 5e-10 counts as whole, remainder at the start", (2.9999999995, 0, 1.0, 0.0, 1)), ("fixed ratio 3 - 2e-9 is not whole, remainder at the start", (2.999999998, 0, 1.0, 0.0, 1)),
+               ("fixed ratio 4 - 5e-10 with a module of 2", (7.999999999, 0, 2.0, 0.0, 0)), ("fixed ratio 4 - 2e-9 with a module of 2", (7.999999996, 0, 2.0, 0.0, 0)),
+               ("fixed ratio 3 - 5e-10 with an origin", (3.9999999995, 0, 1.0, 1.0, 0)), ("fixed ratio 3 - 2e-9 with an origin", (3.999999998, 0, 1.0, 1.0, 0)),
+               ("count of 2 + 5e-10 accepted", (6.0, 2, 2.0000000005, 0.0, 0)), ("count of 2 - 5e-10 accepted", (6.0, 2, 1.9999999995, 0.0, 0)),
+               ("count of 2 + 2e-9 refused", (6.0, 2, 2.000000002, 0.0, 0)), ("count of 2 - 2e-9 refused", (6.0, 2, 1.999999998, 0.0, 0))]:
     t.add(lab, a, divide(*a))
 
 # ------------------------------------------------------------------------------------------------------ grid intersections (TOOLBOX-0016)
@@ -571,6 +600,10 @@ arc_case("half turn", 2.0, 2.0, 1.5, 0.0, 90.0, 180.0, True, [-0.25, 0.25])
 arc_case("skins to the radius", 0.0, 0.0, 2.0, 30.0, 60.0, 120.0, True, [-1.999])
 arc_case("skin just beyond the centre refused", 0.0, 0.0, 2.0, 30.0, 60.0, 120.0, True, [-2.0001])
 arc_case("skin beyond the centre refused", 0.0, 0.0, 2.0, 30.0, 60.0, 120.0, True, [-2.5])
+for ang0 in (78.0, 0.0, 30.0, 45.0, 120.0, 150.0, 228.0, 300.0, 345.0):
+    arc_case("rotated half turn at %g degrees" % ang0, 2.0, 1.0, 5.0, ang0, ang0 + 50.0, ang0 + 180.0, True, [0.5])
+    arc_case("rotated half turn clockwise at %g degrees" % ang0, 2.0, 1.0, 5.0, ang0, ang0 + 130.0, ang0 + 180.0, False, [-0.5])
+arc_case("half turn with the second point beside the diameter end", 2.0, 1.0, 5.0, 78.0, 130.0, 258.0, True, [])
 t.add("collinear points refused", [0, 0, 1, 1, 2, 2], [0])
 t.add("repeated point refused", [0, 0, 0, 0, 1, 1], [0])
 t.add("collinear on the axis refused", [0, 0, 3, 0, 7, 0], [0])
@@ -648,6 +681,8 @@ add_beam("zero width refused", 6.0, 0.0, 0.5, [])
 add_beam("zero depth refused", 6.0, 0.3, 0.0, [])
 add_beam("short beam of 0.5", 0.5, 0.3, 0.5, [])
 add_beam("short beam with a hole", 0.5, 0.3, 0.5, [(1, 0.25, 0.1, 0.2, 0)])
+add_beam("holes overlapping along the beam at different heights refused", 6.0, 0.3, 0.5, [(0, 1.0, 0.05, 1.0, 0.1), (0, 1.5, 0.35, 1.0, 0.1)])
+add_beam("holes at different heights touching along the beam", 6.0, 0.3, 0.5, [(0, 1.0, 0.05, 1.0, 0.1), (0, 2.0, 0.35, 1.0, 0.1)])
 add_beam("holes touching in reverse order", 6.0, 0.3, 0.5, [(0, 2.0, 0.1, 1.0, 0.2), (0, 1.0, 0.1, 1.0, 0.2)])
 add_beam("holes overlapping in reverse order refused", 6.0, 0.3, 0.5, [(0, 2.0, 0.1, 1.0, 0.2), (0, 1.001, 0.1, 1.0, 0.2)])
 
@@ -730,7 +765,7 @@ for lab, a in [("30 degrees pivot 3 line at 4", (3.0, 30.0, 0.0, 0, 4.0, 10.0, 0
                ("bottom surface of a 0.2 roof", (3.0, 30.0, 0.2, 1, 4.0, 10.0, 0)), ("top surface ignores the thickness", (3.0, 30.0, 0.2, 0, 4.0, 10.0, 0)),
                ("line below the pivot kept", (3.0, 30.0, 0.0, 0, 2.0, 10.0, 0)), ("line below the pivot omitted", (3.0, 30.0, 0.0, 0, 2.0, 10.0, 1)),
                ("line beyond the extent kept", (3.0, 30.0, 0.0, 0, 8.0, 5.0, 0)), ("line beyond the extent omitted", (3.0, 30.0, 0.0, 0, 8.0, 5.0, 1)),
-               ("line exactly at the extent", (3.0, 45.0, 0.0, 0, 8.0, 5.0, 1)), ("line just beyond the extent", (3.0, 45.0, 0.0, 0, 8.0001, 5.0, 1)),
+               ("line just beyond the extent", (3.0, 45.0, 0.0, 0, 8.0001, 5.0, 1)),
                ("line exactly at the pivot omit option", (3.0, 45.0, 0.0, 0, 3.0, 5.0, 1)), ("bottom line becomes reachable", (3.0, 45.0, 0.5, 1, 3.0, 5.0, 1)),
                ("flat roof refused", (3.0, 0.0, 0.0, 0, 4.0, 5.0, 0)), ("vertical refused", (3.0, 90.0, 0.0, 0, 4.0, 5.0, 0)),
                ("negative thickness refused", (3.0, 30.0, -0.1, 1, 4.0, 5.0, 0)), ("zero extent refused", (3.0, 30.0, 0.1, 1, 4.0, 0.0, 0)),
@@ -738,20 +773,26 @@ for lab, a in [("30 degrees pivot 3 line at 4", (3.0, 30.0, 0.0, 0, 4.0, 10.0, 0
                ("pitch of 89.5 degrees", (3.0, 89.5, 0.0, 0, 10.0, 5.0, 0)), ("extent of 0.5", (3.0, 30.0, 0.0, 0, 3.1, 0.5, 1)), ("extent of 0.5 with the line beyond", (3.0, 30.0, 0.0, 0, 3.4, 0.5, 1))]:
     t.add(lab, a, level_line(*a))
 for bot in (0, 1):
-    d_exact = (8.0 - 3.0 + (0.3 / math.cos(math.radians(45.0)) if bot else 0.0)) / math.tan(math.radians(45.0))
-    t.add("line exactly at the extent %s" % ("bottom" if bot else "top"), (3.0, 45.0, 0.3, bot, 8.0, d_exact, 1), level_line(3.0, 45.0, 0.3, bot, 8.0, d_exact, 1))
+    # margin cases around the distance of the line from the pivot line, computed with a 60-digit series (a tangent of exactly 45 degrees is not available in doubles)
+    sn, cs = dsincos(45.0)
+    d_true = (Decimal(8.0) - Decimal(3.0) + (Decimal(0.3) / cs if bot else Decimal(0))) / (sn / cs)
+    for lab, f, ex in (("extent 1e-9 above the line distance", Decimal(1) + Decimal("1e-9"), 1), ("extent 1e-9 below the line distance", Decimal(1) - Decimal("1e-9"), 0)):
+        ext = float(d_true * f)
+        t.add("%s %s" % (lab, "bottom" if bot else "top"), (3.0, 45.0, 0.3, bot, 8.0, ext, 1), [1, ex, float(d_true)])
 
 # ------------------------------------------------------------------------------------------------------ adjust to slabs (TOOLBOX-0134)
 # in: base, top, adjust_top, adjust_base, above_plane, below_plane, sill, header   want: ok, base, top, sill_from_base, header_below_top
-t = T("AdjustCases", "in: base, top, adjust top(0/1), adjust base(0/1), plane of the slab above, plane of the slab below, sill, header (absolute); want: ok, base, top, sill above the base, header below the top")
+t = T("AdjustCases", "in: base, top, adjust top(0/1), adjust base(0/1), plane of the slab above, plane of the slab below, sill, header (absolute), opening present(0/1); want: ok, base, top, sill above the base, header below the top")
 
 
-def adjust(base, top, at, ab, above, below, sill, head):
+def adjust(base, top, at, ab, above, below, sill, head, op=1):
     nb = below if ab else base
     nt = above if at else top
-    if not nt > nb or sill < nb or head > nt or not head > sill:
+    if not nt > nb:
         return [0] * 5
-    return [1, nb, nt, sill - nb, nt - head]
+    if op and (sill < nb or head > nt or not head > sill):
+        return [0] * 5
+    return [1, nb, nt, sill - nb if op else 0.0, nt - head if op else 0.0]
 
 
 for lab, a in [("top to a slab bottom at 3.1", (0.0, 3.0, 1, 0, 3.1, -0.3, 0.9, 2.1)), ("base to a slab top below", (0.0, 3.0, 0, 1, 3.1, -0.3, 0.9, 2.1)),
@@ -761,7 +802,15 @@ for lab, a in [("top to a slab bottom at 3.1", (0.0, 3.0, 1, 0, 3.1, -0.3, 0.9, 
                ("header above the new top refused", (0.0, 3.0, 1, 0, 2.0999, 0.0, 0.9, 2.1)), ("top equal to base refused", (0.0, 3.0, 1, 0, 0.0, 0.0, 0.0, 0.0)),
                ("top below base refused", (0.0, 3.0, 1, 0, -1.0, 0.0, -0.5, -0.2)), ("header equal to sill refused", (0.0, 3.0, 0, 0, 3.0, 0.0, 1.0, 1.0)),
                ("header below sill refused", (0.0, 3.0, 0, 0, 3.0, 0.0, 1.0, 0.5)), ("opening kept in a lowered top", (0.0, 3.0, 1, 0, 3.3, 0.0, 1.0, 2.0))]:
-    t.add(lab, a, adjust(*a))
+    t.add(lab, a + (1,), adjust(*a))
+for lab, a in [("no opening, member kept", (0.0, 3.0, 0, 0, 2.8, 0.1, 0.0, 0.0)), ("no opening, top moved up", (0.0, 3.0, 1, 0, 3.4, 0.1, 0.0, 0.0)),
+               ("no opening, base moved down", (0.0, 3.0, 0, 1, 2.8, -0.3, 0.0, 0.0)), ("no opening, both moved", (0.0, 3.0, 1, 1, 2.8, 0.1, 0.0, 0.0)),
+               ("no opening ignores a stray sill and header", (0.0, 3.0, 1, 0, 3.3, 0.0, 99.0, -5.0)),
+               ("no opening, new top equal to base refused", (0.0, 3.0, 1, 0, 0.0, 0.0, 0.0, 0.0)), ("no opening, new top below base refused", (0.0, 3.0, 1, 0, -1.0, 0.0, 0.0, 0.0)),
+               ("no opening, new top just above base", (0.0, 3.0, 1, 0, 0.0001, 0.0, 0.0, 0.0)), ("no opening, new top just below base refused", (0.0, 3.0, 1, 0, -0.0001, 0.0, 0.0, 0.0)),
+               ("no opening, base raised to the top refused", (0.0, 3.0, 0, 1, 2.8, 3.0, 0.0, 0.0)), ("no opening, base raised past the top refused", (0.0, 3.0, 0, 1, 2.8, 3.5, 0.0, 0.0)),
+               ("no opening, both moved to the same elevation refused", (0.0, 3.0, 1, 1, 1.5, 1.5, 0.0, 0.0)), ("no opening, member already inverted refused", (3.0, 0.0, 0, 0, 2.8, 0.1, 0.0, 0.0))]:
+    t.add(lab, a + (0,), adjust(*a, op=0))
 
 # ------------------------------------------------------------------------------------------------------ distribute (EDIT-0008)
 # in: axis(0 X,1 Y,2 diagonal), anchor(0 low,1 centre,2 high), n, boxes (minx,miny,maxx,maxy)*   want: ok, (dx,dy)*
@@ -807,6 +856,16 @@ add_dist("diagonal by low corners reorders by x", 2, 0, [(8, 12, 9, 13), (3, 0, 
 add_dist("two boxes stay", 0, 1, [(0, 0, 1, 1), (5, 5, 6, 6)])
 add_dist("three boxes middle to the middle", 0, 0, [(0, 0, 1, 1), (1, 0, 2, 1), (10, 0, 11, 1)])
 add_dist("equal anchors keep input order", 0, 0, [(0, 0, 1, 1), (0, 5, 1, 6), (0, 9, 1, 10), (6, 0, 7, 1)])
+ties = [(0, 0, 1, 1)] + [(5, 0.5 * j, 6, 0.5 * j + 1) for j in range(20)] + [(10, 0, 11, 1)]
+add_dist("22 boxes, twenty with equal anchors keep input order", 0, 0, ties)
+add_dist("22 boxes, twenty with equal centres keep input order", 0, 1, ties)
+add_dist("22 boxes, twenty with equal anchors along the diagonal keep input order", 2, 0, ties)
+add_dist("22 boxes along Y, twenty with equal anchors keep input order", 1, 0, [(0.5 * j, 5, 0.5 * j + 1, 6) for j in range(20)] + [(0, 0, 1, 1), (0, 10, 1, 11)])
+ties2 = [(7, 0.25 * j, 8, 0.25 * j + 1) for j in range(30)] + [(0, 0, 1, 1), (9, 0, 10, 1), (3, 0, 4, 1)]
+add_dist("33 boxes, thirty with equal anchors keep input order", 0, 0, ties2)
+add_dist("coordinates near 1e5 leave the outermost boxes exactly in place along X", 0, 0, [(2.981925295367546, 0, 3.981925295367546, 1), (50000.5, 0, 50001.5, 1), (100000.42165951901, 0, 100001.42165951901, 1)])
+add_dist("coordinates near 1e5 leave the outermost boxes exactly in place along Y", 1, 0, [(0, 2.981925295367546, 1, 3.981925295367546), (0, 50000.5, 1, 50001.5), (0, 100000.42165951901, 1, 100001.42165951901)])
+add_dist("coordinates near 1e5 with four boxes along the diagonal", 2, 0, [(2.981925295367546, 2.981925295367546, 3.0, 3.0), (30000.25, 40000.5, 30001, 40001), (60000.125, 70000.75, 60001, 70001), (100000.42165951901, 100000.42165951901, 100001, 100001)])
 add_dist("a single box refused", 0, 1, [(0, 0, 1, 1)])
 add_dist("no boxes refused", 0, 1, [])
 

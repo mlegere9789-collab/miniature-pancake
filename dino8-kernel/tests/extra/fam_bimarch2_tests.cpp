@@ -375,6 +375,7 @@ inline Vec EvalAdjust(const Case& c) {
   in.adjust_base = c.in[3] == 1;
   in.slab_above_plane = c.in[4];
   in.slab_below_plane = c.in[5];
+  in.has_opening = c.in[8] == 1;
   in.sill = c.in[6];
   in.header = c.in[7];
   const bm::AdjustResult r = bm::AdjustToSlabs(in);
@@ -387,6 +388,15 @@ D8_EXTRA_TEST(BimArch2AdjustToSlabs) {
   Run(row, AdjustCases(), EvalAdjust, IsOk, "top and base follow the slab planes and opening offsets are recomputed");
   // clause: D8-ARCHICAD-TOOLBOX-0134 c2
   Run(row, AdjustCases(), EvalAdjust, IsRefused, "refused");
+  // clause: D8-ARCHICAD-TOOLBOX-0134 c3
+  // a default input has no opening: only the members' own limits matter and the opening offsets are zero
+  bm::AdjustInput d;
+  d.base = 0.0;
+  d.top = 3.0;
+  d.sill = 50.0;
+  d.header = -50.0;
+  const bm::AdjustResult dr = bm::AdjustToSlabs(d);
+  d8test::Check(dr.ok && dr.base == 0.0 && dr.top == 3.0 && dr.sill_from_base == 0.0 && dr.header_below_top == 0.0, "D8-ARCHICAD-TOOLBOX-0134 a default input has no opening");
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------

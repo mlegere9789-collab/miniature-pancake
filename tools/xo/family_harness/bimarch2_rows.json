@@ -288,7 +288,11 @@
    },
    {
     "id": "c2",
-    "text": "a top not above the base and an opening outside or without height are refused"
+    "text": "a top not above the base (with or without an opening) and an opening outside or without height are refused"
+   },
+   {
+    "id": "c3",
+    "text": "the opening is optional: without one the offsets are zero and the member is still adjusted"
    }
   ]
  },
