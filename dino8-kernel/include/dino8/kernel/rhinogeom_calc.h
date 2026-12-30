@@ -183,7 +183,7 @@ inline bool ProjectCurveToPlane(const NurbsCurve& curve, Point3d origin, Vector3
   ON_NurbsCurve nurbs = curve.raw();
   for (int i = 0; i < nurbs.CVCount(); ++i) {
     ON_3dPoint p;
-    nurbs.GetCV(i, p);
+    if (!nurbs.GetCV(i, p)) return false;
     const double dist = (p - origin) * n;
     const ON_3dPoint moved = p - n * dist;
     if (nurbs.IsRational()) {
