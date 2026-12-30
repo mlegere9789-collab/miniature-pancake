@@ -441,7 +441,7 @@
   "program": "blender",
   "op": "SimplifyStroke",
   "statement": "The kernel reduces the points of a drawn stroke (kernel SimplifyStroke): the end points are kept, and between two kept points the point farthest from the segment joining them (the first when tied) is kept when its distance to that segment is more than the tolerance, the two halves being treated the same way, so every dropped point is within the tolerance of the kept path; a negative or non-finite tolerance, no points and non-finite points are refused.",
-  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 27 cases in 3 clause groups (c1 7, c2 13, c3 7) against recursive reduction with exact Fraction squared distances to the segment",
+  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 30 cases in 3 clause groups (c1 10, c2 13, c3 7) against recursive reduction with exact Fraction squared distances to the segment",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-3 absolute, stated per case, most 1e-11 or tighter); lists, counts and refusals equal exactly"

@@ -123,15 +123,6 @@
   "operator": "literal-int",
   "mutation": "1 -> 0 in: for (std::size_t i = lo + 1; i < hi; ++i) {",
   "label": "equivalent",
-  "reason": "the extra index (lo for the start, hi for the bound) is an end point of the chord, whose squared distance to the chord is 0 and never exceeds best, which is 0 or more after any real point and cannot be kept, as 0 does not exceed tolerance squared"
- },
- {
-  "gate": "parity/qc/w0_p2_census12_gate/strokes.json",
-  "file": "dino8-kernel/include/dino8/kernel/nodemath_censustwelve.h",
-  "line": 393,
-  "operator": "relational",
-  "mutation": "< -> <= in: for (std::size_t i = lo + 1; i < hi; ++i) {",
-  "label": "equivalent",
-  "reason": "the extra index (lo for the start, hi for the bound) is an end point of the chord, whose squared distance to the chord is 0 and never exceeds best, which is 0 or more after any real point and cannot be kept, as 0 does not exceed tolerance squared"
+  "reason": "the loop then starts at the start point lo of the chord; the squared distance of a point to its own chord start is exactly 0 in floating point (t is 0 because the dot product is 0, a + ab * 0 is a, the difference is 0), so it never exceeds best, which is already at least 0 after the first real point or -1 when there is none, and a best of 0 is never more than tolerance squared (0 or more); no point is kept that was not kept before. (The other bound, i <= hi, is NOT equivalent: it is killed by the tolerance-0 chords with a middle point exactly on the chord)"
  }
 ]
