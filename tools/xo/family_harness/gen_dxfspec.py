@@ -51,6 +51,8 @@ def val_ok(kind, v):
         return is_int(v, -32768, 32767)
     if kind == "int32":
         return is_int(v, -2147483648, 2147483647)
+    if kind == "int64":
+        return is_int(v, -9223372036854775808, 9223372036854775807)
     if kind == "dbl":
         return re.fullmatch(r"[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?", v) is not None and math.isfinite(float(v))
     if kind == "clone":
@@ -72,6 +74,8 @@ def free_kind(code):
         return "int16"
     if 90 <= code <= 99:
         return "int32"
+    if 160 <= code <= 169:
+        return "int64"
     if 290 <= code <= 299:
         return "flag"
     if 310 <= code <= 319:
@@ -184,6 +188,10 @@ def obj_refuse_parse(key, label, rec):
     add(key, label + " (parse)", 2, ["parse"] + [g(c, v) for c, v in rec], refuse=True)
 
 
+def own_index(rec):
+    return [i for i, (c, v) in enumerate(rec) if c == 330 and rec[i - 1][0] != 330 and rec[i - 1] != (102, "{ACAD_REACTORS")][0]
+
+
 def refusals(key, t, handle, owner, reactors, fields, extra=()):
     """Automatic refusal cases made from one valid base case (build and parse sides)."""
     base = obj_record(t, handle, owner, reactors, fields)
@@ -197,8 +205,12 @@ def refusals(key, t, handle, owner, reactors, fields, extra=()):
     seen = set()
     for i, (c, v) in enumerate(fields):
         k = spec_kinds.get(c, free_kind(c) if t == "XRECORD" else "any")
-        bad = {"flag": ["2", "-1", ""], "handle": ["0", "XY", ""], "text": [""], "int16": ["32768", "x"], "int32": ["2147483648", "x"],
-               "dbl": ["x", "1e999", ""], "clone": ["6", "-1"], "chunk": ["ABC", "GG"], "any": []}[k]
+        bad = {"flag": ["2", "-1", ""], "handle": ["0", "XY", ""], "text": ["", "a\nb", "a\rb"], "int16": ["32768", "x", " 5", "5 ", ""], "int32": ["2147483648", "x", " 5", "5 ", "99999999999999999999"],
+               "dbl": ["x", "1e999", "", " 1", "1 "], "int64": ["9223372036854775808", "x", " 5"], "clone": ["6", "-1"], "chunk": ["ABC", "GG"], "any": ["a\nb", "a\rb"]}[k]
+        if t == "XRECORD" and 290 <= c <= 299:
+            bad = ["2", "-1", ""]
+        if t == "XRECORD" and 160 <= c <= 169:
+            bad = ["9223372036854775808", "x", " 5"]
         if t in COUNTED and c == (90 if t != "LIGHTLIST" else 90) and k == "int32":
             bad = ["-1", "x"]
         for b in bad:
@@ -206,7 +218,7 @@ def refusals(key, t, handle, owner, reactors, fields, extra=()):
             nf = list(fields)
             nf[i] = (c, b)
             if obj_body(t, nf) is None:
-                obj_refuse_build(key, "%s: group %d value '%s' refused" % (t, c, b), t, handle, owner, reactors, nf)
+                obj_refuse_build(key, "%s: group %d value '%s' refused" % (t, c, b.encode("unicode_escape").decode()), t, handle, owner, reactors, nf)
             seen.add((c, k, b))
     # drop each distinct group once
     dropped = set()
@@ -232,7 +244,18 @@ def refusals(key, t, handle, owner, reactors, fields, extra=()):
             r3 = rec[:i] + rec[i + 1:]
             obj_refuse_parse(key, "%s: marker %s missing" % (t, v), r3)
     obj_refuse_parse(key, "%s: a stray trailing group 999 is refused" % t, rec + [(999, "x")])
+    if t in COUNTED:
+        ci = [i for i, (c, v) in enumerate(rec) if c == fields[COUNTED[t][0]][0]]
+        pos = ci[1] if t == "LIGHTLIST" else ci[0]
+        for delta in (1, -1):
+            r2 = list(rec)
+            r2[pos] = (rec[pos][0], str(int(rec[pos][1]) + delta))
+            obj_refuse_parse(key, "%s: count off by %+d" % (t, delta), r2)
     obj_refuse_parse(key, "%s: handle group missing" % t, [rec[0]] + rec[2:])
+    obj_refuse_parse(key, "%s: only the type and the handle" % t, rec[:2])
+    obj_refuse_parse(key, "%s: only the type, the handle and the owner" % t, [rec[0], rec[1], (330, rec[own_index(rec)][1])])
+    obj_refuse_parse(key, "%s: no group at all" % t, [])
+    obj_refuse_parse(key, "%s: first group is not a type" % t, [(1, rec[0][1])] + rec[1:])
     r2 = list(rec)
     r2[1] = (5, "0")
     obj_refuse_parse(key, "%s: handle 0 is refused" % t, r2)
@@ -310,13 +333,13 @@ def build_objects():
     obj_refuse_build(k, "LAYER_INDEX: an entry with its groups in another order", "LAYER_INDEX", "50", "3", [], [(40, "1"), (8, "A"), (90, "1"), (360, "5")])
     # LIGHTLIST ---------------------------------------------------------------------------------------------------------------
     k = "dwg0197"
-    obj_case(k, "two lights", "LIGHTLIST", "60", "3", [], [(90, "0"), (90, "2"), (5, "61"), (1, "Sun"), (5, "62"), (1, "Lamp 2")],
-             ["0=LIGHTLIST", "5=60", "330=3", "100=AcDbLightList", "90=0", "90=2", "5=61", "1=Sun", "5=62", "1=Lamp 2"])
+    obj_case(k, "two lights", "LIGHTLIST", "60", "3", [], [(90, "0"), (90, "2"), (5, "611"), (1, "Sun"), (5, "6A2"), (1, "Lamp 2")],
+             ["0=LIGHTLIST", "5=60", "330=3", "100=AcDbLightList", "90=0", "90=2", "5=611", "1=Sun", "5=6A2", "1=Lamp 2"])
     obj_case(k, "no light", "LIGHTLIST", "60", "3", [], [(90, "1"), (90, "0")], ["0=LIGHTLIST", "5=60", "330=3", "100=AcDbLightList", "90=1", "90=0"])
     obj_case(k, "one light with a reactor", "LIGHTLIST", "60", "3", ["9"], [(90, "0"), (90, "1"), (5, "FF"), (1, "x")])
-    refusals(k, "LIGHTLIST", "60", "3", ["9"], [(90, "0"), (90, "2"), (5, "61"), (1, "Sun"), (5, "62"), (1, "Lamp 2")])
-    obj_refuse_build(k, "LIGHTLIST: count 3 for two lights", "LIGHTLIST", "60", "3", [], [(90, "0"), (90, "3"), (5, "61"), (1, "Sun"), (5, "62"), (1, "L")])
-    obj_refuse_build(k, "LIGHTLIST: count 1 for two lights", "LIGHTLIST", "60", "3", [], [(90, "0"), (90, "1"), (5, "61"), (1, "Sun"), (5, "62"), (1, "L")])
+    refusals(k, "LIGHTLIST", "60", "3", ["9"], [(90, "0"), (90, "2"), (5, "611"), (1, "Sun"), (5, "6A2"), (1, "Lamp 2")])
+    obj_refuse_build(k, "LIGHTLIST: count 3 for two lights", "LIGHTLIST", "60", "3", [], [(90, "0"), (90, "3"), (5, "611"), (1, "Sun"), (5, "6A2"), (1, "L")])
+    obj_refuse_build(k, "LIGHTLIST: count 1 for two lights", "LIGHTLIST", "60", "3", [], [(90, "0"), (90, "1"), (5, "611"), (1, "Sun"), (5, "6A2"), (1, "L")])
     obj_refuse_build(k, "LIGHTLIST: count 1 for no light", "LIGHTLIST", "60", "3", [], [(90, "0"), (90, "1")])
     # RASTERVARIABLES ---------------------------------------------------------------------------------------------------------
     k = "dwg0201"
@@ -330,13 +353,13 @@ def build_objects():
     obj_refuse_build(k, "RASTERVARIABLES: units beyond 16 bits", "RASTERVARIABLES", "70", "71", [], [(90, "0"), (70, "1"), (71, "1"), (72, "32768")])
     # SECTIONMANAGER ----------------------------------------------------------------------------------------------------------
     k = "dwg0209"
-    obj_case(k, "two sections", "SECTIONMANAGER", "80", "3", [], [(70, "1"), (90, "2"), (330, "81"), (330, "82")],
-             ["0=SECTIONMANAGER", "5=80", "330=3", "100=AcDbSectionManager", "70=1", "90=2", "330=81", "330=82"])
+    obj_case(k, "two sections", "SECTIONMANAGER", "80", "3", [], [(70, "1"), (90, "2"), (330, "811"), (330, "8A2")],
+             ["0=SECTIONMANAGER", "5=80", "330=3", "100=AcDbSectionManager", "70=1", "90=2", "330=811", "330=8A2"])
     obj_case(k, "no section", "SECTIONMANAGER", "80", "3", [], [(70, "0"), (90, "0")], ["0=SECTIONMANAGER", "5=80", "330=3", "100=AcDbSectionManager", "70=0", "90=0"])
     obj_case(k, "one section with a reactor", "SECTIONMANAGER", "80", "3", ["4"], [(70, "0"), (90, "1"), (330, "81")])
-    refusals(k, "SECTIONMANAGER", "80", "3", ["4"], [(70, "1"), (90, "2"), (330, "81"), (330, "82")])
-    obj_refuse_build(k, "SECTIONMANAGER: count 3 for two sections", "SECTIONMANAGER", "80", "3", [], [(70, "1"), (90, "3"), (330, "81"), (330, "82")])
-    obj_refuse_build(k, "SECTIONMANAGER: count 1 for two sections", "SECTIONMANAGER", "80", "3", [], [(70, "1"), (90, "1"), (330, "81"), (330, "82")])
+    refusals(k, "SECTIONMANAGER", "80", "3", ["4"], [(70, "1"), (90, "2"), (330, "811"), (330, "8A2")])
+    obj_refuse_build(k, "SECTIONMANAGER: count 3 for two sections", "SECTIONMANAGER", "80", "3", [], [(70, "1"), (90, "3"), (330, "811"), (330, "8A2")])
+    obj_refuse_build(k, "SECTIONMANAGER: count 1 for two sections", "SECTIONMANAGER", "80", "3", [], [(70, "1"), (90, "1"), (330, "811"), (330, "8A2")])
     obj_refuse_build(k, "SECTIONMANAGER: count 1 for none", "SECTIONMANAGER", "80", "3", [], [(70, "1"), (90, "1")])
     obj_refuse_build(k, "SECTIONMANAGER: negative count", "SECTIONMANAGER", "80", "3", [], [(70, "1"), (90, "-1")])
     # SORTENTSTABLE -----------------------------------------------------------------------------------------------------------
@@ -383,7 +406,13 @@ def build_objects():
     obj_case(k, "a long run of repeated groups", "XRECORD", "D0", "3", [], [(280, "3")] + [(1, "line %d" % i) for i in range(40)])
     obj_case(k, "16-bit boundaries", "XRECORD", "D0", "3", [], [(280, "4"), (70, "32767"), (70, "-32768"), (90, "2147483647"), (90, "-2147483648")])
     obj_case(k, "chunk data", "XRECORD", "D0", "3", [], [(280, "1"), (310, "00FF"), (310, "")])
-    refusals(k, "XRECORD", "D0", "3", ["9"], [(280, "1"), (1, "text"), (40, "1.5"), (70, "3"), (330, "1F")])
+    obj_case(k, "numbers with signs and the largest 64-bit values", "XRECORD", "D0", "3", [], [(280, "0"), (70, "+7"), (70, "9"), (70, "0"), (160, "9223372036854775807"), (160, "-9223372036854775808"), (290, "0"), (290, "1"), (319, "0A"), (320, "2A")])
+    refusals(k, "XRECORD", "D0", "3", ["9"], [(280, "1"), (1, "text"), (40, "1.5"), (70, "3"), (90, "5"), (160, "7"), (290, "1"), (310, "00FF"), (319, "0A"), (320, "2A"), (330, "1F"), (369, "B")])
+    obj_refuse_build(k, "XRECORD: 64-bit data past the largest value", "XRECORD", "D0", "3", [], [(280, "1"), (160, "9223372036854775808")])
+    add(k, "XRECORD: 64-bit data at the lowest value, after an overflow", 2, ["build", "XRECORD", "D0", "3", "", "280=1", "160=-9223372036854775808"],
+        ["0=XRECORD", "5=D0", "330=3", "100=AcDbXrecord", "280=1", "160=-9223372036854775808"])
+    add(k, "XRECORD: 64-bit data at the largest value", 2, ["build", "XRECORD", "D0", "3", "", "280=1", "160=9223372036854775807"],
+        ["0=XRECORD", "5=D0", "330=3", "100=AcDbXrecord", "280=1", "160=9223372036854775807"])
     for code in (5, 100, 102, 105):
         obj_refuse_build(k, "XRECORD: data group %d is refused" % code, "XRECORD", "D0", "3", [], [(280, "1"), (code, "1F" if code == 5 else "x")])
     obj_refuse_build(k, "XRECORD: data code 370 is out of range", "XRECORD", "D0", "3", [], [(280, "1"), (370, "1")])
@@ -428,6 +457,10 @@ def build_classes():
     add(key, "parse: 90 and 91 swapped", 2, ["parse"] + L[:4] + [L[5], L[4]] + L[6:], refuse=True)
     add(key, "parse: 280 and 281 swapped", 2, ["parse"] + L[:6] + [L[7], L[6]], refuse=True)
     add(key, "parse: a stray trailing group", 2, ["parse"] + L + ["999=x"], refuse=True)
+    add(key, "parse: first group is not code 0", 2, ["parse", "1=CLASS"] + L[1:], refuse=True)
+    add(key, "parse: last group has another code", 2, ["parse"] + L[:7] + ["282=1"], refuse=True)
+    add(key, "parse: seven groups", 2, ["parse"] + L[:7], refuse=True)
+    add(key, "parse: nine groups", 2, ["parse"] + L + ["281=1"], refuse=True)
     add(key, "parse: other record type", 2, ["parse", "0=CLASSX"] + L[1:], refuse=True)
     add(key, "parse: empty record name", 2, ["parse", L[0], "1="] + L[2:], refuse=True)
     add(key, "parse: empty C++ name", 2, ["parse", L[0], L[1], "2="] + L[3:], refuse=True)
@@ -498,6 +531,8 @@ def build_header():
     u = ["9=$MYVAR", "1=abc", "70=5", "40=2.5"]
     add(key, "unknown variable keeps its groups (build)", 1, ["build"] + u, u)
     add(key, "unknown variable keeps its groups (parse)", 1, ["parse"] + u, u)
+    add(key, "a two-character name is a name", 1, ["build", "9=$A", "1=x"], ["9=$A", "1=x"])
+    add(key, "a three-character name is a name", 1, ["build", "9=$AB", "1=x"], ["9=$AB", "1=x"])
     add(key, "unknown variable with a bad value for its code", 2, ["build", "9=$MYVAR", "70=abc"], refuse=True)
     add(key, "unknown variable with code 1072", 2, ["build", "9=$MYVAR", "1072=1"], refuse=True)
     add(key, "unknown variable with code 1071", 1, ["build", "9=$MYVAR", "1071=7"], ["9=$MYVAR", "1071=7"])
@@ -565,6 +600,29 @@ def build_header():
                    ("minute 60", (2000, 1, 1, 0, 60, 0.0)), ("minute -1", (2000, 1, 1, 0, -1, 0.0)), ("second 60", (2000, 1, 1, 0, 0, 60.0)), ("second -0.5", (2000, 1, 1, 0, 0, -0.5)),
                    ("second nan", (2000, 1, 1, 0, 0, float("nan")))):
         add(key, "Julian date refuses " + lab, 2, ["julian"] + [str(a[0]), str(a[1]), str(a[2]), str(a[3]), str(a[4]), "nan" if a[5] != a[5] else repr(a[5])], refuse=True)
+    seed = 12345
+    for i in range(260):
+        seed = (seed * 1103515245 + 12345) % 2147483648
+        y = 1 + (seed >> 8) % 9999
+        seed = (seed * 1103515245 + 12345) % 2147483648
+        mo = 1 + (seed >> 8) % 12
+        seed = (seed * 1103515245 + 12345) % 2147483648
+        dmax = [31, 29 if (y % 4 == 0 and (y % 100 != 0 or y % 400 == 0)) else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mo - 1]
+        d = 1 + (seed >> 8) % dmax
+        seed = (seed * 1103515245 + 12345) % 2147483648
+        sod = (seed >> 4) % 86400
+        h, mi, sc = sod // 3600, sod % 3600 // 60, sod % 60
+        x = jd(y, mo, d, h, mi, sc)
+        add(key, "pseudo-random date %d: %04d-%02d-%02d %02d:%02d:%02d" % (i, y, mo, d, h, mi, sc), 1, ["julian", str(y), str(mo), str(d), str(h), str(mi), repr(float(sc))], [fmt(x)], tol=1e-12)
+        add(key, "pseudo-random date %d back to the calendar" % i, 1, ["calendar", repr(float(x))], [str(y), str(mo), str(d), str(h), str(mi), str(sc)])
+    for y in (4, 100, 400, 1600, 1700, 1800, 1900, 2000, 2024, 2100, 9996):
+        for mo, d in ((1, 1), (1, 31), (2, 28), (2, 29), (3, 1), (12, 31)):
+            leap = y % 4 == 0 and (y % 100 != 0 or y % 400 == 0)
+            if mo == 2 and d == 29 and not leap:
+                continue
+            x = jd(y, mo, d, 12, 0, 0)
+            add(key, "boundary date %04d-%02d-%02d" % (y, mo, d), 1, ["julian", str(y), str(mo), str(d), "12", "0", "0.0"], [fmt(x)], tol=1e-12)
+            add(key, "boundary date %04d-%02d-%02d back to the calendar" % (y, mo, d), 1, ["calendar", repr(float(x))], [str(y), str(mo), str(d), "12", "0", "0"])
     add(key, "Julian date accepts second 59.999", 1, ["julian", "2000", "1", "1", "0", "0", "59.999"], [fmt(jd(2000, 1, 1, 0, 0, 59.999))], tol=1e-12)
     add(key, "Julian date accepts Feb 29 2000", 1, ["julian", "2000", "2", "29", "0", "0", "0"], [fmt(jd(2000, 2, 29, 0, 0, 0))], tol=1e-12)
     add(key, "Julian date accepts Dec 31 and 31 days in Jan", 1, ["julian", "2001", "1", "31", "23", "59", "0"], [fmt(jd(2001, 1, 31, 23, 59, 0))], tol=1e-12)
@@ -1178,11 +1236,20 @@ def cs(s):
             out.append("\\t")
         elif ch == "\n":
             out.append("\\n")
+        elif ch == "\r":
+            out.append("\\r")
         elif o < 32 or o > 126:
             raise ValueError("non-ascii or control character in a case string: %r" % s)
         else:
             out.append(ch)
     return '"' + "".join(out) + '"'
+
+
+def add_section_names():
+    for k in ("dwg0106", "dwg0107"):
+        CASES[k] = [(l, g_, t_, i_, (["name=CLASSES"] + w_) if (i_[0] == "section_build" and not r_) else w_, r_) for (l, g_, t_, i_, w_, r_) in CASES[k]]
+    for k in ("dwg0104", "dwg0029"):
+        CASES[k] = [(l, g_, t_, i_, (["name=HEADER"] + w_) if (i_[0] == "build" and not r_) else w_, r_) for (l, g_, t_, i_, w_, r_) in CASES[k]]
 
 
 def emit():
@@ -1193,6 +1260,7 @@ def emit():
     build_names()
     build_tree()
     build_adjust()
+    add_section_names()
     define_rows()
     data = ["// GENERATED by tools/xo/family_harness/gen_dxfspec.py - do not edit; regenerate with the script.",
             "// Expected values come from the Python models in the generator (written from the public group layouts, the Julian day number and posix path arithmetic), not from the C++ under test.",

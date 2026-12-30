@@ -135,7 +135,9 @@ inline Texts RunClasses(const Case& c) {
     for (std::size_t i = 2; i < in.size(); ++i) list.push_back(ToClass(Split(in[i], '\t'), 0));
     dx::Section s;
     Need(dx::BuildClassesSection(list, in.at(1), s), "section refused");
-    return Lines(s.groups);
+    Texts out = {"name=" + s.name};
+    for (const dx::Group& g : s.groups) out.push_back(FromGroup(g));
+    return out;
   }
   dx::Section s;
   s.name = "CLASSES";
@@ -179,7 +181,9 @@ inline Texts RunHeader(const Case& c) {
       }
     }
     Need(dx::BuildHeaderSection(vars, s), "header refused");
-    return Lines(s.groups);
+    Texts out = {"name=" + s.name};
+    for (const dx::Group& g : s.groups) out.push_back(FromGroup(g));
+    return out;
   }
   s.groups = groups;
   Need(dx::ParseHeaderSection(s, vars), "header refused");
