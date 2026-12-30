@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 159,
+"original": "MkSwitch(\"style.watermark_lock_aspect\", true),",
+"mutated": "MkSwitch(\"style.watermark_lock_aspect\", false),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 159,
+"original": "MkSwitch(\"style.watermark_lock_aspect\", true),",
+"mutated": "MkSwitch(\"style.watermark_lock_aspectx\", true),",
+"status": "killed",
+"round": "key renamed"
+}
+]

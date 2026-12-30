@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 163,
+"original": "MkColour(\"style.guide_color\", \"#00FF00\"),",
+"mutated": "MkColour(\"style.guide_color\", \"#10FF00\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 163,
+"original": "MkColour(\"style.guide_color\", \"#00FF00\"),",
+"mutated": "MkColour(\"style.guide_colorx\", \"#00FF00\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]

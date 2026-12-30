@@ -1,0 +1,18 @@
+[
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 168,
+"original": "MkColour(\"style.hidden_geometry_color\", \"#404040\"),",
+"mutated": "MkColour(\"style.hidden_geometry_color\", \"#004040\"),",
+"status": "killed",
+"round": "default changed"
+},
+{
+"file": "dino8-kernel/include/dino8/kernel/model_settings_table.h",
+"line": 168,
+"original": "MkColour(\"style.hidden_geometry_color\", \"#404040\"),",
+"mutated": "MkColour(\"style.hidden_geometry_colorx\", \"#404040\"),",
+"status": "killed",
+"round": "key renamed"
+}
+]
