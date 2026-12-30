@@ -1,0 +1,357 @@
+{
+ "batch_id": "p2-solid3d",
+ "branch": "w0-p2-solid3d",
+ "scope_note": "These 6 credits cover closed-form mass properties (volume, surface area, centroid, centroidal moments and products of inertia, bounding box) of the kernel's box, sphere, cylinder, cone and frustum, of extrusions and revolutions of rectangles and polygons, and of the union, difference, intersection, plane split and separation of axis-aligned boxes, each pinned by a table whose expected values are computed in Python from closed forms; none claims equality with the reference application's command results, prompts or options, which stay in the open remainder rows.",
+ "rows": [
+  {
+   "id": "D8-AUTOCAD-SOLID3D-0009",
+   "tests": [
+    "extra::FamSolid3dExtrudeMassProperties"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "volume equals the shoelace area of the polygon times the height along z, and the surface area is the two caps plus the parallelogram walls, whatever the slant of the direction or the convexity of the polygon; the capped solid has twice the vertices of the cap and, as faces, two per cap face plus two per outline edge"
+    },
+    {
+     "id": "c2",
+     "text": "centroid is the polygon centroid shifted by half the direction vector"
+    },
+    {
+     "id": "c3",
+     "text": "origin moments, centroidal moments and products of inertia, principal moments and radii of gyration from the exact polygon second moments"
+    },
+    {
+     "id": "c4",
+     "text": "a cap whose outline touches itself, a cap whose triangles disagree about their winding, or a cap that has no outline at all, is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_solid3d_gate/mesh_final.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6701"
+   ],
+   "claim_map": [
+    {
+     "file": "dino8-kernel/src/mesh.cpp",
+     "ranges": [
+      [
+       108,
+       133
+      ],
+      [
+       176,
+       203
+      ],
+      [
+       859,
+       990
+      ],
+      [
+       5406,
+       5522
+      ]
+     ],
+     "note": "Mesh::Volume, Area, VolumeMassProperties, ExtractValidatedBoundaryEdges, ExtrudeCappedSolid"
+    }
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-SOLID3D-0017",
+   "tests": [
+    "extra::FamSolid3dUnionBoxesMassProperties"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "volume and surface area of the union of overlapping, nested, face-touching and separate boxes equal the exact unit-cell count"
+    },
+    {
+     "id": "c2",
+     "text": "centroid and centroidal moments and products of inertia of the union equal the exact values; the union does not depend on operand order"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_solid3d_gate/mesh_final.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6702"
+   ],
+   "claim_map": [
+    {
+     "file": "dino8-kernel/src/boolean.cpp",
+     "ranges": [
+      [
+       55,
+       136
+      ],
+      [
+       160,
+       204
+      ]
+     ],
+     "note": "ToManifold, FromManifold, ToManifoldOp, BooleanCombine, SplitByPlane (mesh), Decompose as listed"
+    },
+    {
+     "file": "dino8-kernel/src/mesh.cpp",
+     "ranges": [
+      [
+       108,
+       133
+      ],
+      [
+       176,
+       203
+      ],
+      [
+       859,
+       990
+      ]
+     ],
+     "note": "Mesh::Volume, Mesh::Area, Mesh::VolumeMassProperties"
+    }
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-SOLID3D-0018",
+   "tests": [
+    "extra::FamSolid3dSubtractBoxesMassProperties"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "volume and surface area of A minus B (corner overlap, pocket, through hole, internal cavity, separate, fully removed) equal the exact unit-cell count; a fully removed target leaves nothing"
+    },
+    {
+     "id": "c2",
+     "text": "centroid and centroidal moments and products of inertia of the difference equal the exact values; the operand order matters; two tools in turn"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_solid3d_gate/mesh_final.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6703"
+   ],
+   "claim_map": [
+    {
+     "file": "dino8-kernel/src/boolean.cpp",
+     "ranges": [
+      [
+       55,
+       136
+      ],
+      [
+       160,
+       204
+      ]
+     ],
+     "note": "ToManifold, FromManifold, ToManifoldOp, BooleanCombine, SplitByPlane (mesh), Decompose as listed"
+    },
+    {
+     "file": "dino8-kernel/src/mesh.cpp",
+     "ranges": [
+      [
+       108,
+       133
+      ],
+      [
+       176,
+       203
+      ],
+      [
+       859,
+       990
+      ]
+     ],
+     "note": "Mesh::Volume, Mesh::Area, Mesh::VolumeMassProperties"
+    }
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-SOLID3D-0019",
+   "tests": [
+    "extra::FamSolid3dIntersectBoxesMassProperties"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "volume and surface area of the intersection equal the exact unit-cell count; separate boxes and boxes sharing only a face leave nothing"
+    },
+    {
+     "id": "c2",
+     "text": "centroid and centroidal moments and products of inertia of the common part equal the exact values, also for three operands"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_solid3d_gate/mesh_final.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6704"
+   ],
+   "claim_map": [
+    {
+     "file": "dino8-kernel/src/boolean.cpp",
+     "ranges": [
+      [
+       55,
+       136
+      ],
+      [
+       160,
+       204
+      ]
+     ],
+     "note": "ToManifold, FromManifold, ToManifoldOp, BooleanCombine, SplitByPlane (mesh), Decompose as listed"
+    },
+    {
+     "file": "dino8-kernel/src/mesh.cpp",
+     "ranges": [
+      [
+       108,
+       133
+      ],
+      [
+       176,
+       203
+      ],
+      [
+       859,
+       990
+      ]
+     ],
+     "note": "Mesh::Volume, Mesh::Area, Mesh::VolumeMassProperties"
+    }
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-SOLID3D-0021",
+   "tests": [
+    "extra::FamSolid3dSlicePlaneMassProperties"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "volume and surface area (including the new cut face) of the part on the normal side and of the part on the other side"
+    },
+    {
+     "id": "c2",
+     "text": "centroids and centroidal moments and products of inertia of both parts; a plane missing the solid gives the whole box on one side and nothing on the other"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_solid3d_gate/mesh_final.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6705"
+   ],
+   "claim_map": [
+    {
+     "file": "dino8-kernel/src/boolean.cpp",
+     "ranges": [
+      [
+       55,
+       136
+      ],
+      [
+       410,
+       426
+      ]
+     ],
+     "note": "ToManifold, FromManifold, ToManifoldOp, BooleanCombine, SplitByPlane (mesh), Decompose as listed"
+    },
+    {
+     "file": "dino8-kernel/src/mesh.cpp",
+     "ranges": [
+      [
+       108,
+       133
+      ],
+      [
+       176,
+       203
+      ],
+      [
+       859,
+       990
+      ]
+     ],
+     "note": "Mesh::Volume, Mesh::Area, Mesh::VolumeMassProperties"
+    }
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-SOLID3D-0051",
+   "tests": [
+    "extra::FamSolid3dSeparateBodiesMassProperties"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "number of separate bodies of a union of separate boxes, of a bar cut across, of overlapping boxes"
+    },
+    {
+     "id": "c2",
+     "text": "volume and centroid of every separated body, compared as a set sorted by centroid (the order of the pieces is not specified)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_solid3d_gate/mesh_final.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6706"
+   ],
+   "claim_map": [
+    {
+     "file": "dino8-kernel/src/boolean.cpp",
+     "ranges": [
+      [
+       55,
+       136
+      ],
+      [
+       160,
+       204
+      ],
+      [
+       603,
+       616
+      ]
+     ],
+     "note": "ToManifold, FromManifold, ToManifoldOp, BooleanCombine, SplitByPlane (mesh), Decompose as listed"
+    },
+    {
+     "file": "dino8-kernel/src/mesh.cpp",
+     "ranges": [
+      [
+       108,
+       133
+      ],
+      [
+       176,
+       203
+      ],
+      [
+       859,
+       990
+      ]
+     ],
+     "note": "Mesh::Volume, Mesh::Area, Mesh::VolumeMassProperties"
+    }
+   ]
+  }
+ ]
+}
