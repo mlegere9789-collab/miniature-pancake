@@ -285,7 +285,7 @@ def gen_tab_rows(o):
                  ("a record that is not TABLE at the top", [(0, "LAYER"), (2, "A")]),
                  ("a record that is not TABLE whose second group is the text TABLE", [(0, "LAYER"), (2, "TABLE"), (70, "0")]),
                  ("a TABLE record with nothing else", [(0, "TABLE"), (0, "ENDTAB")]),
-                 ("a table whose name group has another code", [(0, "TABLE"), (70, "LAYER"), (0, "ENDTAB")]),
+                 ("a table whose name group has another code", [(0, "TABLE"), (70, "LAYER"), (70, "0"), (0, "ENDTAB")]),
                  ("a table with two 70 groups", [(0, "TABLE"), (2, "LAYER"), (70, "0"), (70, "0"), (0, "ENDTAB")])]
     bad_build = [("unknown table name", {"name": "LAYERS", "header": [], "entries": []}),
                  ("entry of another type", {"name": "STYLE", "header": [], "entries": [[(0, "LAYER"), (2, "S")]]}),
@@ -624,7 +624,10 @@ def gen_types(o):
     pr.append("{310, %s, 1, 1}" % cs(""))
     pr.append("{310, %s, 0, 0}" % cs("0"))
     pa, pn = o.arr("CodeProbe", pr, "cp")
-    return ka, kn, pa, pn
+    typed = [("one value of each type, release 2000", "AC1015", [(0, "POINT"), (8, "L"), (10, "1.5"), (70, "-7"), (90, "123456"), (160, "-9000000000"), (290, "1"), (310, "00FF7F"), (1000, "x"), (1071, "-5")]),
+             ("one value of each type, release 12 (codes from 255 on carry the 255 escape)", "AC1009", [(0, "POINT"), (8, "L"), (10, "1.5"), (70, "-7"), (160, "9000000000"), (270, "2"), (290, "0"), (310, "7F"), (1000, "x")])]
+    fa, fn = o.arr("FileCase", [file_case(o, l, v, [("ENTITIES", g)]) for l, v, g in typed], "tf")
+    return ka, kn, pa, pn, fa, fn
 
 
 # ------------------------------------------------------------------------------------------------ units
@@ -671,8 +674,8 @@ def build():
             ca, cn = o.arr("TabCase", cases, "tc")
             pa, pn = o.arr("BadSection", ["{%s, %s}" % (cs(l), o.glist(g)) for l, g in bp], "bs")
             ba, bn = o.arr("BadTable", ["{%s, %s}" % (cs(l), tabin_text(o, t)) for l, t in bb], "bt")
-            tk = types if r["key"] == "entrycodes" else ("nullptr", 0, "nullptr", 0)
-            decls.append("static const TabRow %s = {%s, %s, %d, %s, %d, %s, %d, %s, %d, %s, %d};" % (nm, cs(r["id"]), ca, cn, pa, pn, ba, bn, tk[0], tk[1], tk[2], tk[3]))
+            tk = types if r["key"] == "entrycodes" else ("nullptr", 0, "nullptr", 0, "nullptr", 0)
+            decls.append("static const TabRow %s = {%s, %s, %d, %s, %d, %s, %d, %s, %d, %s, %d, %s, %d};" % (nm, cs(r["id"]), ca, cn, pa, pn, ba, bn, tk[0], tk[1], tk[2], tk[3], tk[4], tk[5]))
             counts[r["key"]] = len(cases)
         elif r["kind"] == "blk":
             cases, bb, _ = brows[r["key"]]

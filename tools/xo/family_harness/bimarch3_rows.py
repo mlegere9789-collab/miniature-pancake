@@ -13,6 +13,7 @@ TAB_CLAUSES = {
     "probes": ("a value outside the type of its group code is refused and a value on the type limit is accepted, in both encodings", "CheckTabProbes"),
     "bad_build": ("the builder refuses an unknown table name, an entry of another type and a 70 group in the header", "CheckTabBadBuild"),
     "bad_parse": ("the table parser refuses a table without ENDTAB, an entry of another type, an unknown table name, a table without a name, a table with two counts and groups before the first table", "CheckTabBadParse"),
+    "typed": ("a record holding one value of each type (real, 16-bit, 32-bit, 64-bit, boolean, binary chunk, string) is written in the reference layout in ASCII and binary, with the 255 escape of release 12", "CheckTabTypedFiles"),
     "kinds": ("the value type of every group code from -2 to 1079 is the one of the reference table (strings 0-9, reals 10-59, 16-bit 60-79, 32-bit 90-99 and so on)", "CheckTabKinds"),
     "cprobes": ("a group outside 0 to 1071 is refused, a typed value on the limit of its type is accepted and one just beyond is refused at both ends of every range, in both encodings; a code without a type is written in ASCII only; a chunk of 255 bytes is written in binary and one of 256 is not", "CheckTabCodeProbes"),
 }
@@ -59,7 +60,7 @@ ROWS = [
             "LAYER, STYLE and DIMSTYLE entries with handle, reactors, extension dictionary, owner and markers; every code from -2 to 1079 against the type table, and typed values on and beyond the limits at the ends of every range",
             "the content of each table type's own groups is claimed by the rows for the individual tables, extended data (group 1001 and above) is not claimed, and text escapes in strings are not claimed.",
             "extended application data on entries (group 1001 and above), the per-release rule for which common groups must be present, and reading entries whose common groups come in another order",
-            checks=["layout", "ascii", "binary", "parse", "bad_build", "kinds", "cprobes"]),
+            checks=["layout", "ascii", "binary", "parse", "bad_build", "kinds", "cprobes", "typed"]),
     tab_row("0113", "extra::BimArch3DxfAppIdTable", "appid",
             "An APPID table with entries holding the registered name (2) and the flags (70, with the externally-dependent bits 16 and 48) is written as the reference layout "
             "in ASCII and binary, the section parses back to the same entries, and the 70 flags value is held to the 16-bit integer range (32767 and -32768 accepted, "

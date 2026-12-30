@@ -35,6 +35,19 @@ struct CodeProbe {  // an ENTITIES record holding one group (code, value): what 
   int binary;
 };
 
+struct SecIn {
+  const char* name;
+  GList groups;
+};
+struct FileCase {  // a file made of sections; ok = 0 means Write must refuse it
+  const char* label;
+  const char* version;
+  const SecIn* secs;
+  std::size_t n_secs;
+  int ok;
+  Bytes ascii;
+  Bytes bin;
+};
 struct TabIn {
   const char* name;
   GList header;
@@ -72,6 +85,8 @@ struct TabRow {
   std::size_t n_kinds;
   const CodeProbe* cprobes;
   std::size_t n_cprobes;
+  const FileCase* files;  // whole files holding one value of each type
+  std::size_t n_files;
 };
 
 struct BlkDef {
@@ -113,19 +128,6 @@ struct BlkRow {
   std::size_t n_bad_parse;
 };
 
-struct SecIn {
-  const char* name;
-  GList groups;
-};
-struct FileCase {  // a file made of sections; ok = 0 means Write must refuse it
-  const char* label;
-  const char* version;
-  const SecIn* secs;
-  std::size_t n_secs;
-  int ok;
-  Bytes ascii;
-  Bytes bin;
-};
 struct FileRow {
   const char* id;
   const FileCase* cases;

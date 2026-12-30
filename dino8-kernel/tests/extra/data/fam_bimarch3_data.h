@@ -3053,168 +3053,178 @@ static const CodeProbe cp488[] = {{-1, "abc", 0, 0},
     {310, "0B30557A9FC4E90E33587DA2C7EC11365B80A5CAEF14395E83A8CDF2173C6186ABD0F51A3F6489AED3F81D42678CB1D6FB20456A8FB4D9FE23486D92B7DC01264B7095BADF04294E7398BDE2072C51769BC0E50A2F54799EC3E80D32577CA1C6EB10355A7FA4C9EE13385D82A7CCF1163B6085AACFF4193E6388ADD2F71C41668BB0D5FA1F44698EB3D8FD22476C91B6DB00254A6F94B9DE03284D7297BCE1062B50759ABFE4092E53789DC2E70C31567BA0C5EA0F34597EA3C8ED12375C81A6CBF0153A5F84A9CEF3183D6287ACD1F61B40658AAFD4F91E43688DB2D7FC21466B90B5DAFF24496E93B8DD02274C7196BBE0052A4F7499BEE3082D52779CC1E6", 1, 0},
     {310, "", 1, 1},
     {310, "0", 0, 0}};
-static const TabCase tc489[] = {{"LTYPE before LAYER with entries, release 2000", "AC1015", t10, 2, {g12, 69}, {b13, 1031}, {b14, 759}, p11, 35},
+static const Grp g489[] = {{0, "POINT"}, {8, "L"}, {10, "1.5"}, {70, "-7"}, {90, "123456"}, {160, "-9000000000"}, {290, "1"}, {310, "00FF7F"}, {1000, "x"}, {1071, "-5"}};
+static const SecIn s490[] = {{"ENTITIES", {g489, 10}}};
+static const unsigned char b491[] = {32,32,48,13,10,83,69,67,84,73,79,78,13,10,32,32,50,13,10,72,69,65,68,69,82,13,10,32,32,57,13,10,36,65,67,65,68,86,69,82,13,10,32,32,49,13,10,65,67,49,48,49,53,13,10,32,32,48,13,10,69,78,68,83,69,67,13,10,32,32,48,13,10,83,69,67,84,73,79,78,13,10,32,32,50,13,10,69,78,84,73,84,73,69,83,13,10,32,32,48,13,10,80,79,73,78,84,13,10,32,32,56,13,10,76,13,10,32,49,48,13,10,49,46,53,13,10,32,55,48,13,10,45,55,13,10,32,57,48,13,10,49,50,51,52,53,54,13,10,49,54,48,13,10,45,57,48,48,48,48,48,48,48,48,48,13,10,50,57,48,13,10,49,13,10,51,49,48,13,10,48,48,70,70,55,70,13,10,49,48,48,48,13,10,120,13,10,49,48,55,49,13,10,45,53,13,10,32,32,48,13,10,69,78,68,83,69,67,13,10,32,32,48,13,10,69,79,70,13,10};
+static const unsigned char b492[] = {65,117,116,111,67,65,68,32,66,105,110,97,114,121,32,68,88,70,13,10,26,0,0,0,83,69,67,84,73,79,78,0,2,0,72,69,65,68,69,82,0,9,0,36,65,67,65,68,86,69,82,0,1,0,65,67,49,48,49,53,0,0,0,69,78,68,83,69,67,0,0,0,83,69,67,84,73,79,78,0,2,0,69,78,84,73,84,73,69,83,0,0,0,80,79,73,78,84,0,8,0,76,0,10,0,0,0,0,0,0,0,248,63,70,0,249,255,90,0,64,226,1,0,160,0,0,230,142,231,253,255,255,255,34,1,1,54,1,3,0,255,127,232,3,120,0,47,4,251,255,255,255,0,0,69,78,68,83,69,67,0,0,0,69,79,70,0};
+static const Grp g493[] = {{0, "POINT"}, {8, "L"}, {10, "1.5"}, {70, "-7"}, {160, "9000000000"}, {270, "2"}, {290, "0"}, {310, "7F"}, {1000, "x"}};
+static const SecIn s494[] = {{"ENTITIES", {g493, 9}}};
+static const unsigned char b495[] = {32,32,48,13,10,83,69,67,84,73,79,78,13,10,32,32,50,13,10,72,69,65,68,69,82,13,10,32,32,57,13,10,36,65,67,65,68,86,69,82,13,10,32,32,49,13,10,65,67,49,48,48,57,13,10,32,32,48,13,10,69,78,68,83,69,67,13,10,32,32,48,13,10,83,69,67,84,73,79,78,13,10,32,32,50,13,10,69,78,84,73,84,73,69,83,13,10,32,32,48,13,10,80,79,73,78,84,13,10,32,32,56,13,10,76,13,10,32,49,48,13,10,49,46,53,13,10,32,55,48,13,10,45,55,13,10,49,54,48,13,10,57,48,48,48,48,48,48,48,48,48,13,10,50,55,48,13,10,50,13,10,50,57,48,13,10,48,13,10,51,49,48,13,10,55,70,13,10,49,48,48,48,13,10,120,13,10,32,32,48,13,10,69,78,68,83,69,67,13,10,32,32,48,13,10,69,79,70,13,10};
+static const unsigned char b496[] = {65,117,116,111,67,65,68,32,66,105,110,97,114,121,32,68,88,70,13,10,26,0,0,83,69,67,84,73,79,78,0,2,72,69,65,68,69,82,0,9,36,65,67,65,68,86,69,82,0,1,65,67,49,48,48,57,0,0,69,78,68,83,69,67,0,0,83,69,67,84,73,79,78,0,2,69,78,84,73,84,73,69,83,0,0,80,79,73,78,84,0,8,76,0,10,0,0,0,0,0,0,248,63,70,249,255,160,0,26,113,24,2,0,0,0,255,14,1,2,0,255,34,1,0,255,54,1,1,127,255,232,3,120,0,0,69,78,68,83,69,67,0,0,69,79,70,0};
+static const FileCase tf497[] = {{"one value of each type, release 2000", "AC1015", s490, 1, 1, {b491, 230}, {b492, 167}},
+    {"one value of each type, release 12 (codes from 255 on carry the 255 escape)", "AC1009", s494, 1, 1, {b495, 210}, {b496, 147}}};
+static const TabCase tc498[] = {{"LTYPE before LAYER with entries, release 2000", "AC1015", t10, 2, {g12, 69}, {b13, 1031}, {b14, 759}, p11, 35},
     {"an empty table and a one-entry table", "AC1015", t19, 2, {g21, 21}, {b22, 391}, {b23, 293}, p20, 19},
     {"all nine table names, minimal records", "AC1015", t42, 9, {g44, 99}, {b45, 1475}, {b46, 1065}, p43, 19},
     {"release 12 file without handles", "AC1009", t52, 2, {g54, 24}, {b55, 386}, {b56, 255}, p53, 35}};
-static const Grp g490[] = {{0, "TABLE"}, {2, "LAYER"}, {70, "0"}};
-static const Grp g491[] = {{0, "TABLE"}, {2, "LAYER"}, {70, "1"}, {0, "STYLE"}, {2, "S"}, {0, "ENDTAB"}};
-static const Grp g492[] = {{0, "TABLE"}, {2, "LAYERS"}, {70, "0"}, {0, "ENDTAB"}};
-static const Grp g493[] = {{0, "TABLE"}, {70, "0"}, {0, "ENDTAB"}};
-static const Grp g494[] = {{2, "LAYER"}, {0, "TABLE"}, {2, "LAYER"}, {70, "0"}, {0, "ENDTAB"}};
-static const Grp g495[] = {{0, "LAYER"}, {2, "A"}};
-static const Grp g496[] = {{0, "LAYER"}, {2, "TABLE"}, {70, "0"}};
-static const Grp g497[] = {{0, "TABLE"}, {0, "ENDTAB"}};
-static const Grp g498[] = {{0, "TABLE"}, {70, "LAYER"}, {0, "ENDTAB"}};
-static const Grp g499[] = {{0, "TABLE"}, {2, "LAYER"}, {70, "0"}, {70, "0"}, {0, "ENDTAB"}};
-static const BadSection bs500[] = {{"no ENDTAB", {g490, 3}},
-    {"entry of another type", {g491, 6}},
-    {"unknown table name", {g492, 4}},
-    {"table without a name", {g493, 3}},
-    {"groups before the first table", {g494, 5}},
-    {"a record that is not TABLE at the top", {g495, 2}},
-    {"a record that is not TABLE whose second group is the text TABLE", {g496, 3}},
-    {"a TABLE record with nothing else", {g497, 2}},
-    {"a table whose name group has another code", {g498, 3}},
-    {"a table with two 70 groups", {g499, 5}}};
-static const Grp g501[] = {{0, "LAYER"}, {2, "S"}};
-static const GList e502[] = {{g501, 2}};
-static const GList e503[] = {{nullptr, 0}};
-static const Grp g504[] = {{2, "A"}, {0, "LAYER"}};
-static const GList e505[] = {{g504, 2}};
-static const Grp g506[] = {{70, "3"}};
-static const BadTable bt507[] = {{"unknown table name", {"LAYERS", {nullptr, 0}, nullptr, 0}},
-    {"entry of another type", {"STYLE", {nullptr, 0}, e502, 1}},
-    {"empty entry", {"LAYER", {nullptr, 0}, e503, 1}},
-    {"entry not starting with group 0", {"LAYER", {nullptr, 0}, e505, 1}},
-    {"a 70 group in the header", {"LAYER", {g506, 1}, nullptr, 0}}};
-static const TabCase tc508[] = {{"LAYER table with handle, owner and marker", "AC1015", t60, 1, {g61, 14}, {b62, 303}, {b63, 233}, nullptr, 0},
+static const Grp g499[] = {{0, "TABLE"}, {2, "LAYER"}, {70, "0"}};
+static const Grp g500[] = {{0, "TABLE"}, {2, "LAYER"}, {70, "1"}, {0, "STYLE"}, {2, "S"}, {0, "ENDTAB"}};
+static const Grp g501[] = {{0, "TABLE"}, {2, "LAYERS"}, {70, "0"}, {0, "ENDTAB"}};
+static const Grp g502[] = {{0, "TABLE"}, {70, "0"}, {0, "ENDTAB"}};
+static const Grp g503[] = {{2, "LAYER"}, {0, "TABLE"}, {2, "LAYER"}, {70, "0"}, {0, "ENDTAB"}};
+static const Grp g504[] = {{0, "LAYER"}, {2, "A"}};
+static const Grp g505[] = {{0, "LAYER"}, {2, "TABLE"}, {70, "0"}};
+static const Grp g506[] = {{0, "TABLE"}, {0, "ENDTAB"}};
+static const Grp g507[] = {{0, "TABLE"}, {70, "LAYER"}, {70, "0"}, {0, "ENDTAB"}};
+static const Grp g508[] = {{0, "TABLE"}, {2, "LAYER"}, {70, "0"}, {70, "0"}, {0, "ENDTAB"}};
+static const BadSection bs509[] = {{"no ENDTAB", {g499, 3}},
+    {"entry of another type", {g500, 6}},
+    {"unknown table name", {g501, 4}},
+    {"table without a name", {g502, 3}},
+    {"groups before the first table", {g503, 5}},
+    {"a record that is not TABLE at the top", {g504, 2}},
+    {"a record that is not TABLE whose second group is the text TABLE", {g505, 3}},
+    {"a TABLE record with nothing else", {g506, 2}},
+    {"a table whose name group has another code", {g507, 4}},
+    {"a table with two 70 groups", {g508, 5}}};
+static const Grp g510[] = {{0, "LAYER"}, {2, "S"}};
+static const GList e511[] = {{g510, 2}};
+static const GList e512[] = {{nullptr, 0}};
+static const Grp g513[] = {{2, "A"}, {0, "LAYER"}};
+static const GList e514[] = {{g513, 2}};
+static const Grp g515[] = {{70, "3"}};
+static const BadTable bt516[] = {{"unknown table name", {"LAYERS", {nullptr, 0}, nullptr, 0}},
+    {"entry of another type", {"STYLE", {nullptr, 0}, e511, 1}},
+    {"empty entry", {"LAYER", {nullptr, 0}, e512, 1}},
+    {"entry not starting with group 0", {"LAYER", {nullptr, 0}, e514, 1}},
+    {"a 70 group in the header", {"LAYER", {g515, 1}, nullptr, 0}}};
+static const TabCase tc517[] = {{"LAYER table with handle, owner and marker", "AC1015", t60, 1, {g61, 14}, {b62, 303}, {b63, 233}, nullptr, 0},
     {"STYLE table with an extension dictionary", "AC1015", t67, 1, {g68, 17}, {b69, 355}, {b70, 273}, nullptr, 0},
     {"DIMSTYLE table with its handle in group 105", "AC1015", t74, 1, {g75, 14}, {b76, 319}, {b77, 249}, nullptr, 0},
     {"release 12 table without header groups", "AC1009", t80, 1, {g81, 7}, {b82, 194}, {b83, 136}, nullptr, 0}};
-static const TabCase tc509[] = {{"LAYER entries with extension dictionary and reactors", "AC1015", t88, 1, {g89, 37}, {b90, 612}, {b91, 450}, nullptr, 0},
+static const TabCase tc518[] = {{"LAYER entries with extension dictionary and reactors", "AC1015", t88, 1, {g89, 37}, {b90, 612}, {b91, 450}, nullptr, 0},
     {"STYLE entry with reactors only", "AC1015", t95, 1, {g96, 17}, {b97, 352}, {b98, 270}, nullptr, 0},
     {"DIMSTYLE entries with handle in group 105", "AC1015", t103, 1, {g104, 27}, {b105, 513}, {b106, 391}, nullptr, 0}};
-static const Grp g510[] = {{0, "STYLE"}, {5, "AA"}};
-static const GList e511[] = {{g510, 2}};
-static const BadTable bt512[] = {{"an entry of another type", {"LAYER", {nullptr, 0}, e511, 1}}};
-static const TabCase tc513[] = {{"four applications, flags 0, 16 and 48", "AC1015", t113, 1, {g115, 35}, {b116, 635}, {b117, 479}, p114, 19},
+static const Grp g519[] = {{0, "STYLE"}, {5, "AA"}};
+static const GList e520[] = {{g519, 2}};
+static const BadTable bt521[] = {{"an entry of another type", {"LAYER", {nullptr, 0}, e520, 1}}};
+static const TabCase tc522[] = {{"four applications, flags 0, 16 and 48", "AC1015", t113, 1, {g115, 35}, {b116, 635}, {b117, 479}, p114, 19},
     {"an empty table", "AC1015", t119, 1, {g120, 7}, {b121, 202}, {b122, 160}, nullptr, 0},
     {"release 12", "AC1009", t127, 1, {g129, 13}, {b130, 263}, {b131, 174}, p128, 19}};
-static const TabCase tc514[] = {{"inch style", "AC1015", t135, 1, {g137, 49}, {b138, 621}, {b139, 478}, p136, 35},
+static const TabCase tc523[] = {{"inch style", "AC1015", t135, 1, {g137, 49}, {b138, 621}, {b139, 478}, p136, 35},
     {"metric style with other values", "AC1015", t143, 1, {g145, 49}, {b146, 639}, {b147, 480}, p144, 35},
     {"release 12 style", "AC1009", t150, 1, {g152, 41}, {b153, 497}, {b154, 336}, p151, 35}};
-static const TabCase tc515[] = {{"layers on, off, frozen and locked with the release 2000 groups", "AC1015", t161, 1, {g163, 55}, {b164, 824}, {b165, 578}, p162, 35},
+static const TabCase tc524[] = {{"layers on, off, frozen and locked with the release 2000 groups", "AC1015", t161, 1, {g163, 55}, {b164, 824}, {b165, 578}, p162, 35},
     {"release 2000 without the plot groups", "AC1015", t169, 1, {g171, 16}, {b172, 328}, {b173, 250}, p170, 19},
     {"release 12", "AC1009", t177, 1, {g179, 14}, {b180, 268}, {b181, 174}, p178, 19}};
-static const TabCase tc516[] = {{"standard, condensed oblique and vertical styles", "AC1015", t187, 1, {g189, 49}, {b190, 733}, {b191, 584}, p188, 35},
+static const TabCase tc525[] = {{"standard, condensed oblique and vertical styles", "AC1015", t187, 1, {g189, 49}, {b190, 733}, {b191, 584}, p188, 35},
     {"release 12", "AC1009", t195, 1, {g197, 24}, {b198, 359}, {b199, 257}, p196, 35}};
-static const TabCase tc517[] = {{"plan, rotated and raised UCS", "AC1015", t205, 1, {g207, 61}, {b208, 812}, {b209, 689}, p206, 35},
+static const TabCase tc526[] = {{"plan, rotated and raised UCS", "AC1015", t205, 1, {g207, 61}, {b208, 812}, {b209, 689}, p206, 35},
     {"release 12", "AC1009", t212, 1, {g214, 17}, {b215, 313}, {b216, 217}, p213, 35}};
-static const TabCase tc518[] = {{"plan, perspective and paper-space views", "AC1015", t222, 1, {g224, 76}, {b225, 944}, {b226, 827}, p223, 35},
+static const TabCase tc527[] = {{"plan, perspective and paper-space views", "AC1015", t222, 1, {g224, 76}, {b225, 944}, {b226, 827}, p223, 35},
     {"release 12", "AC1009", t229, 1, {g231, 22}, {b232, 350}, {b233, 264}, p230, 35}};
-static const BlkCase bc519[] = {{"plain, nested INSERT, anonymous hatch and dimension blocks", "AC1015", d243, 4, {g245, 134}, {b246, 1614}, {b247, 1276}, p244, 50},
+static const BlkCase bc528[] = {{"plain, nested INSERT, anonymous hatch and dimension blocks", "AC1015", d243, 4, {g245, 134}, {b246, 1614}, {b247, 1276}, p244, 50},
     {"external references with paths, flags up to 127", "AC1015", d250, 4, {g252, 87}, {b253, 1152}, {b254, 894}, p251, 16},
     {"release 12 blocks", "AC1009", d260, 2, {g262, 40}, {b263, 497}, {b264, 381}, p261, 16},
     {"an empty block section", "AC1015", nullptr, 0, {nullptr, 0}, {b265, 118}, {b266, 104}, nullptr, 0}};
-static const Grp g520[] = {{0, "BLOCK"}, {2, "N"}};
-static const GList e521[] = {{g520, 2}};
-static const BlkDef d522[] = {{"B", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", e521, 1}};
-static const Grp g523[] = {{0, "ENDBLK"}};
-static const GList e524[] = {{g523, 1}};
-static const BlkDef d525[] = {{"B", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", e524, 1}};
-static const Grp g526[] = {{0, "SECTION"}, {2, "ENTITIES"}};
-static const GList e527[] = {{g526, 2}};
-static const BlkDef d528[] = {{"B", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", e527, 1}};
-static const Grp g529[] = {{0, "ENDSEC"}};
-static const GList e530[] = {{g529, 1}};
+static const Grp g529[] = {{0, "BLOCK"}, {2, "N"}};
+static const GList e530[] = {{g529, 2}};
 static const BlkDef d531[] = {{"B", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", e530, 1}};
-static const Grp g532[] = {{0, "EOF"}};
+static const Grp g532[] = {{0, "ENDBLK"}};
 static const GList e533[] = {{g532, 1}};
 static const BlkDef d534[] = {{"B", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", e533, 1}};
-static const GList e535[] = {{nullptr, 0}};
-static const BlkDef d536[] = {{"B", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", e535, 1}};
-static const Grp g537[] = {{8, "0"}, {0, "LINE"}};
-static const GList e538[] = {{g537, 2}};
-static const BlkDef d539[] = {{"B", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", e538, 1}};
-static const BlkDef d540[] = {{"B", "0", 4, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
-static const BlkDef d541[] = {{"B", "0", 8, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
-static const BlkDef d542[] = {{"B", "0", 0, 0, 0, 0, "a.dwg", "B1", "B0", "B2", nullptr, 0}};
-static const BlkDef d543[] = {{"B", "0", 3, 0, 0, 0, "a.dwg", "B1", "B0", "B2", nullptr, 0}};
-static const BlkDef d544[] = {{"B", "0", 128, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
-static const BlkDef d545[] = {{"B", "0", -1, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
-static const BlkDef d546[] = {{"B", "0", 0, 0, 0, 0, "", "", "B0", "B2", nullptr, 0}};
-static const BlkDef d547[] = {{"B", "0", 0, 0, 0, 0, "", "B1", "", "B2", nullptr, 0}};
-static const BlkDef d548[] = {{"B", "0", 0, 0, 0, 0, "", "B1", "B0", "", nullptr, 0}};
-static const BlkDef d549[] = {{"B", "", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
-static const BlkDef d550[] = {{"B", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
-static const BlkBad bb551[] = {{"a BLOCK record inside a definition", "AC1015", d522, 1},
-    {"an ENDBLK record as an entity", "AC1015", d525, 1},
-    {"a SECTION record as an entity", "AC1015", d528, 1},
-    {"an ENDSEC record as an entity", "AC1015", d531, 1},
-    {"an EOF record as an entity", "AC1015", d534, 1},
-    {"an empty entity record", "AC1015", d536, 1},
-    {"an entity not starting with group 0", "AC1015", d539, 1},
-    {"xref flag 4 without a path", "AC1015", d540, 1},
-    {"xref flag 8 without a path", "AC1015", d541, 1},
-    {"a path without the xref flags", "AC1015", d542, 1},
-    {"a path with the flags 1 and 2 only", "AC1015", d543, 1},
-    {"flags 128", "AC1015", d544, 1},
-    {"flags -1", "AC1015", d545, 1},
-    {"no handle (release 2000)", "AC1015", d546, 1},
-    {"no owner (release 2000)", "AC1015", d547, 1},
-    {"no end handle (release 2000)", "AC1015", d548, 1},
-    {"an empty layer", "AC1009", d549, 1},
-    {"an unknown release", "AC1033", d550, 1}};
-static const Grp g552[] = {{0, "BLOCK"}, {2, "A"}, {70, "0"}, {0, "BLOCK"}, {2, "B"}, {70, "0"}, {0, "ENDBLK"}, {0, "ENDBLK"}};
-static const Grp g553[] = {{0, "ENDBLK"}};
-static const Grp g554[] = {{0, "BLOCK"}, {2, "A"}, {70, "0"}};
-static const Grp g555[] = {{0, "LINE"}, {8, "0"}};
-static const Grp g556[] = {{0, "BLOCK"}, {2, "A"}, {2, "B"}, {70, "0"}, {0, "ENDBLK"}};
-static const Grp g557[] = {{2, "A"}, {0, "BLOCK"}, {2, "A"}, {0, "ENDBLK"}};
-static const Grp g558[] = {{0, "BLOCK"}, {2, "A"}, {70, "0"}, {0, "SECTION"}, {0, "ENDBLK"}};
-static const Grp g559[] = {{0, "BLOCK"}, {2, "A"}, {70, "0"}, {1, "a.dwg"}, {0, "ENDBLK"}};
-static const Grp g560[] = {{0, "BLOCK"}, {2, "A"}, {70, "8"}, {0, "ENDBLK"}};
-static const Grp g561[] = {{0, "BLOCK"}, {2, "A"}, {70, "128"}, {0, "ENDBLK"}};
-static const Grp g562[] = {{0, "BLOCK"}, {70, "0"}, {0, "ENDBLK"}};
-static const Grp g563[] = {{0, "BLOCK"}, {2, "A"}, {70, "0"}, {70, "0"}, {0, "ENDBLK"}};
-static const BadSection bs564[] = {{"a BLOCK inside a block", {g552, 8}},
-    {"an ENDBLK without BLOCK", {g553, 1}},
-    {"a block without ENDBLK", {g554, 3}},
-    {"an entity outside a block", {g555, 2}},
-    {"a BLOCK with two names", {g556, 5}},
-    {"a group before the first record", {g557, 4}},
-    {"a SECTION record inside a block", {g558, 5}},
-    {"a path without the xref flags", {g559, 5}},
-    {"xref flag 8 without a path", {g560, 4}},
-    {"flags above 127", {g561, 4}},
-    {"a BLOCK without a name", {g562, 3}},
-    {"a BLOCK with two 70 groups", {g563, 5}}};
-static const BlkCase bc565[] = {{"blocks on other layers with end handles", "AC1015", d272, 3, {g273, 88}, {b274, 1105}, {b275, 881}, nullptr, 0},
+static const Grp g535[] = {{0, "SECTION"}, {2, "ENTITIES"}};
+static const GList e536[] = {{g535, 2}};
+static const BlkDef d537[] = {{"B", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", e536, 1}};
+static const Grp g538[] = {{0, "ENDSEC"}};
+static const GList e539[] = {{g538, 1}};
+static const BlkDef d540[] = {{"B", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", e539, 1}};
+static const Grp g541[] = {{0, "EOF"}};
+static const GList e542[] = {{g541, 1}};
+static const BlkDef d543[] = {{"B", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", e542, 1}};
+static const GList e544[] = {{nullptr, 0}};
+static const BlkDef d545[] = {{"B", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", e544, 1}};
+static const Grp g546[] = {{8, "0"}, {0, "LINE"}};
+static const GList e547[] = {{g546, 2}};
+static const BlkDef d548[] = {{"B", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", e547, 1}};
+static const BlkDef d549[] = {{"B", "0", 4, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
+static const BlkDef d550[] = {{"B", "0", 8, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
+static const BlkDef d551[] = {{"B", "0", 0, 0, 0, 0, "a.dwg", "B1", "B0", "B2", nullptr, 0}};
+static const BlkDef d552[] = {{"B", "0", 3, 0, 0, 0, "a.dwg", "B1", "B0", "B2", nullptr, 0}};
+static const BlkDef d553[] = {{"B", "0", 128, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
+static const BlkDef d554[] = {{"B", "0", -1, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
+static const BlkDef d555[] = {{"B", "0", 0, 0, 0, 0, "", "", "B0", "B2", nullptr, 0}};
+static const BlkDef d556[] = {{"B", "0", 0, 0, 0, 0, "", "B1", "", "B2", nullptr, 0}};
+static const BlkDef d557[] = {{"B", "0", 0, 0, 0, 0, "", "B1", "B0", "", nullptr, 0}};
+static const BlkDef d558[] = {{"B", "", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
+static const BlkDef d559[] = {{"B", "0", 0, 0, 0, 0, "", "B1", "B0", "B2", nullptr, 0}};
+static const BlkBad bb560[] = {{"a BLOCK record inside a definition", "AC1015", d531, 1},
+    {"an ENDBLK record as an entity", "AC1015", d534, 1},
+    {"a SECTION record as an entity", "AC1015", d537, 1},
+    {"an ENDSEC record as an entity", "AC1015", d540, 1},
+    {"an EOF record as an entity", "AC1015", d543, 1},
+    {"an empty entity record", "AC1015", d545, 1},
+    {"an entity not starting with group 0", "AC1015", d548, 1},
+    {"xref flag 4 without a path", "AC1015", d549, 1},
+    {"xref flag 8 without a path", "AC1015", d550, 1},
+    {"a path without the xref flags", "AC1015", d551, 1},
+    {"a path with the flags 1 and 2 only", "AC1015", d552, 1},
+    {"flags 128", "AC1015", d553, 1},
+    {"flags -1", "AC1015", d554, 1},
+    {"no handle (release 2000)", "AC1015", d555, 1},
+    {"no owner (release 2000)", "AC1015", d556, 1},
+    {"no end handle (release 2000)", "AC1015", d557, 1},
+    {"an empty layer", "AC1009", d558, 1},
+    {"an unknown release", "AC1033", d559, 1}};
+static const Grp g561[] = {{0, "BLOCK"}, {2, "A"}, {70, "0"}, {0, "BLOCK"}, {2, "B"}, {70, "0"}, {0, "ENDBLK"}, {0, "ENDBLK"}};
+static const Grp g562[] = {{0, "ENDBLK"}};
+static const Grp g563[] = {{0, "BLOCK"}, {2, "A"}, {70, "0"}};
+static const Grp g564[] = {{0, "LINE"}, {8, "0"}};
+static const Grp g565[] = {{0, "BLOCK"}, {2, "A"}, {2, "B"}, {70, "0"}, {0, "ENDBLK"}};
+static const Grp g566[] = {{2, "A"}, {0, "BLOCK"}, {2, "A"}, {0, "ENDBLK"}};
+static const Grp g567[] = {{0, "BLOCK"}, {2, "A"}, {70, "0"}, {0, "SECTION"}, {0, "ENDBLK"}};
+static const Grp g568[] = {{0, "BLOCK"}, {2, "A"}, {70, "0"}, {1, "a.dwg"}, {0, "ENDBLK"}};
+static const Grp g569[] = {{0, "BLOCK"}, {2, "A"}, {70, "8"}, {0, "ENDBLK"}};
+static const Grp g570[] = {{0, "BLOCK"}, {2, "A"}, {70, "128"}, {0, "ENDBLK"}};
+static const Grp g571[] = {{0, "BLOCK"}, {70, "0"}, {0, "ENDBLK"}};
+static const Grp g572[] = {{0, "BLOCK"}, {2, "A"}, {70, "0"}, {70, "0"}, {0, "ENDBLK"}};
+static const BadSection bs573[] = {{"a BLOCK inside a block", {g561, 8}},
+    {"an ENDBLK without BLOCK", {g562, 1}},
+    {"a block without ENDBLK", {g563, 3}},
+    {"an entity outside a block", {g564, 2}},
+    {"a BLOCK with two names", {g565, 5}},
+    {"a group before the first record", {g566, 4}},
+    {"a SECTION record inside a block", {g567, 5}},
+    {"a path without the xref flags", {g568, 5}},
+    {"xref flag 8 without a path", {g569, 4}},
+    {"flags above 127", {g570, 4}},
+    {"a BLOCK without a name", {g571, 3}},
+    {"a BLOCK with two 70 groups", {g572, 5}}};
+static const BlkCase bc574[] = {{"blocks on other layers with end handles", "AC1015", d272, 3, {g273, 88}, {b274, 1105}, {b275, 881}, nullptr, 0},
     {"release 12 block on a layer", "AC1009", d278, 1, {g279, 18}, {b280, 286}, {b281, 227}, nullptr, 0},
     {"release 2018 block", "AC1032", d282, 1, {g283, 18}, {b284, 327}, {b285, 259}, nullptr, 0}};
-static const BlkDef d566[] = {{"B", "0", 0, 0, 0, 0, "", "B1", "B0", "", nullptr, 0}};
-static const BlkDef d567[] = {{"B", "0", 0, 0, 0, 0, "", "B1", "B0", "", nullptr, 0}};
-static const BlkBad bb568[] = {{"no end handle (release 2000)", "AC1015", d566, 1},
-    {"no end handle (release 2018)", "AC1032", d567, 1}};
-static const Grp g569[] = {{0, "BLOCK"}, {5, "B1"}, {330, "B0"}, {8, "0"}, {2, "A"}, {70, "0"}, {0, "ENDBLK"}, {5, "B2"}, {330, "OTHER"}, {8, "0"}};
-static const Grp g570[] = {{0, "ENDBLK"}, {5, "B2"}, {330, "B0"}, {8, "0"}};
-static const Grp g571[] = {{0, "BLOCK"}, {5, "B1"}, {330, "B0"}, {8, "0"}, {2, "A"}, {70, "0"}};
-static const BadSection bs572[] = {{"an ENDBLK whose owner differs", {g569, 10}},
-    {"an ENDBLK without BLOCK", {g570, 4}},
-    {"a block without ENDBLK", {g571, 6}}};
+static const BlkDef d575[] = {{"B", "0", 0, 0, 0, 0, "", "B1", "B0", "", nullptr, 0}};
+static const BlkDef d576[] = {{"B", "0", 0, 0, 0, 0, "", "B1", "B0", "", nullptr, 0}};
+static const BlkBad bb577[] = {{"no end handle (release 2000)", "AC1015", d575, 1},
+    {"no end handle (release 2018)", "AC1032", d576, 1}};
+static const Grp g578[] = {{0, "BLOCK"}, {5, "B1"}, {330, "B0"}, {8, "0"}, {2, "A"}, {70, "0"}, {0, "ENDBLK"}, {5, "B2"}, {330, "OTHER"}, {8, "0"}};
+static const Grp g579[] = {{0, "ENDBLK"}, {5, "B2"}, {330, "B0"}, {8, "0"}};
+static const Grp g580[] = {{0, "BLOCK"}, {5, "B1"}, {330, "B0"}, {8, "0"}, {2, "A"}, {70, "0"}};
+static const BadSection bs581[] = {{"an ENDBLK whose owner differs", {g578, 10}},
+    {"an ENDBLK without BLOCK", {g579, 4}},
+    {"a block without ENDBLK", {g580, 6}}};
 
-static const TabRow kRow_0110 = {"D8-AUTOCAD-DWGFID-0110", tc489, 4, bs500, 10, bt507, 5, nullptr, 0, nullptr, 0};
-static const TabRow kRow_0111 = {"D8-AUTOCAD-DWGFID-0111", tc508, 4, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0};
-static const TabRow kRow_0112 = {"D8-AUTOCAD-DWGFID-0112", tc509, 3, nullptr, 0, bt512, 1, ck487, 1082, cp488, 115};
-static const TabRow kRow_0113 = {"D8-AUTOCAD-DWGFID-0113", tc513, 3, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0};
-static const TabRow kRow_0114 = {"D8-AUTOCAD-DWGFID-0114", tc514, 3, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0};
-static const TabRow kRow_0115 = {"D8-AUTOCAD-DWGFID-0115", tc515, 3, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0};
-static const TabRow kRow_0116 = {"D8-AUTOCAD-DWGFID-0116", tc516, 2, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0};
-static const TabRow kRow_0117 = {"D8-AUTOCAD-DWGFID-0117", tc517, 2, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0};
-static const TabRow kRow_0118 = {"D8-AUTOCAD-DWGFID-0118", tc518, 2, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0};
-static const BlkRow kRow_0121 = {"D8-AUTOCAD-DWGFID-0121", bc519, 4, bb551, 18, bs564, 12};
-static const BlkRow kRow_0122 = {"D8-AUTOCAD-DWGFID-0122", bc565, 3, bb568, 2, bs572, 3};
+static const TabRow kRow_0110 = {"D8-AUTOCAD-DWGFID-0110", tc498, 4, bs509, 10, bt516, 5, nullptr, 0, nullptr, 0, nullptr, 0};
+static const TabRow kRow_0111 = {"D8-AUTOCAD-DWGFID-0111", tc517, 4, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0};
+static const TabRow kRow_0112 = {"D8-AUTOCAD-DWGFID-0112", tc518, 3, nullptr, 0, bt521, 1, ck487, 1082, cp488, 115, tf497, 2};
+static const TabRow kRow_0113 = {"D8-AUTOCAD-DWGFID-0113", tc522, 3, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0};
+static const TabRow kRow_0114 = {"D8-AUTOCAD-DWGFID-0114", tc523, 3, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0};
+static const TabRow kRow_0115 = {"D8-AUTOCAD-DWGFID-0115", tc524, 3, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0};
+static const TabRow kRow_0116 = {"D8-AUTOCAD-DWGFID-0116", tc525, 2, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0};
+static const TabRow kRow_0117 = {"D8-AUTOCAD-DWGFID-0117", tc526, 2, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0};
+static const TabRow kRow_0118 = {"D8-AUTOCAD-DWGFID-0118", tc527, 2, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0};
+static const BlkRow kRow_0121 = {"D8-AUTOCAD-DWGFID-0121", bc528, 4, bb560, 18, bs573, 12};
+static const BlkRow kRow_0122 = {"D8-AUTOCAD-DWGFID-0122", bc574, 3, bb577, 2, bs581, 3};
 static const FileRow kRow_0223 = {"D8-AUTOCAD-DWGFID-0223", fc484, 14};
 static const ThRow kRow_0224 = {"D8-AUTOCAD-DWGFID-0224", th354, 13, bs353, 14};
 static const VerRow kRow_0001 = {"D8-AUTOCAD-DWGFID-0001", k482, 21, va483, 88, fc485, 35};

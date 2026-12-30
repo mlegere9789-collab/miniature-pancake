@@ -225,6 +225,12 @@ inline void CheckTabBadParse(const TabRow& row) {
   }
 }
 
+inline std::vector<dxf::Section> ToSections(const FileCase& c) {
+  std::vector<dxf::Section> out;
+  for (std::size_t i = 0; i < c.n_secs; ++i) out.push_back(Sec(c.secs[i].name, ToGroups(c.secs[i].groups)));
+  return out;
+}
+
 inline void CheckTabKinds(const TabRow& row) {
   d8test::Check(row.n_kinds >= 1000, famh::Where(row.id, "-", "the type table covers every code from -2 to 1079").c_str());
   for (std::size_t k = 0; k < row.n_kinds; ++k) {
@@ -256,6 +262,19 @@ inline void CheckTabCodeProbes(const TabRow& row) {
                                " characters (" + Escaped(std::string(p.value).substr(0, 24)) + ") " + (want ? "accepted" : "refused");
       d8test::Check((r == Result::Ok) == (want != 0), famh::Where(row.id, "-", what.c_str()).c_str());
       if (!want) d8test::Check(bytes.empty(), famh::Where(row.id, "-", (what + ", no file made").c_str()).c_str());
+    }
+  }
+}
+
+inline void CheckTabTypedFiles(const TabRow& row) {
+  d8test::Check(row.n_files >= 2, famh::Where(row.id, "-", "row has typed file cases").c_str());
+  for (std::size_t k = 0; k < row.n_files; ++k) {
+    const FileCase& c = row.files[k];
+    for (int bin = 0; bin < 2; ++bin) {
+      std::string bytes;
+      const Result r = WriteFile(c.version, ToSections(c), bin != 0, bytes);
+      d8test::Check(r == Result::Ok, famh::Where(row.id, c.label, bin ? "binary write accepted" : "ASCII write accepted").c_str());
+      famh::CheckBytes(row.id, c.label, bin ? "binary file equals the reference layout" : "ASCII file equals the reference layout", bytes, BytesText(bin ? c.bin : c.ascii));
     }
   }
 }
@@ -360,12 +379,6 @@ inline void CheckBlkBadParse(const BlkRow& row) {
 }
 
 // ---- whole files made of sections (release ids, section availability, thumbnail presence)
-inline std::vector<dxf::Section> ToSections(const FileCase& c) {
-  std::vector<dxf::Section> out;
-  for (std::size_t i = 0; i < c.n_secs; ++i) out.push_back(Sec(c.secs[i].name, ToGroups(c.secs[i].groups)));
-  return out;
-}
-
 template <class RowT>
 inline void CheckFileEncoding(const RowT& row, bool binary) {
   int n = 0;

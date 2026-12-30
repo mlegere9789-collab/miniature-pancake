@@ -52,6 +52,8 @@ D8_EXTRA_TEST(BimArch3DxfTableEntryCodes) {
   fam_bimarch3::CheckTabKinds(row);
   // clause: D8-AUTOCAD-DWGFID-0112 c7
   fam_bimarch3::CheckTabCodeProbes(row);
+  // clause: D8-AUTOCAD-DWGFID-0112 c8
+  fam_bimarch3::CheckTabTypedFiles(row);
 }
 
 D8_EXTRA_TEST(BimArch3DxfAppIdTable) {
