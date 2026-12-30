@@ -55,7 +55,7 @@ class OptionProfile {
   // without `=`, an invalid value or a broken needs rule. Blank lines are ignored. A successful load empties the undo and redo lists.
   bool FromText(const std::string& text, std::string* message);
   const std::map<std::string, std::string>& Values() const { return values_; }
-  void Restore(const std::map<std::string, std::string>& values);              // used by SetupList; no checks, no history
+  void Restore(const std::map<std::string, std::string>& values);              // used by SetupList; no checks, history left as it is
 
  private:
   bool RulesHold(const std::map<std::string, std::string>& v, std::string* message) const;

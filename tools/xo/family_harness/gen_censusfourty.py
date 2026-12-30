@@ -87,6 +87,7 @@ PROFILES = {
         E("guid_handling", ["keep", "regenerate", "keep_if_valid"], "keep_if_valid"),
         E("property_set_export", ["none", "all", "selected"], "selected"),
         E("site_handling", ["project_origin", "survey_point", "site_location"], "project_origin"),
+        W("site_offset_mm", -10000, 10000, 0),
     ],
     "dwg_translator": [
         E("file_version", ["r2000", "r2004", "r2007", "r2010", "r2013", "r2018"], "r2018"),
@@ -169,6 +170,17 @@ ROWS = [
     ("ARCHICAD-CENSUS-0291", "map", "layer_conversion", None, "the table mapping CAD layers to target layers", "the reference application's conversion on import"),
     ("ARCHICAD-CENSUS-0292", "map", "pen_conversion", None, "the table mapping CAD colour numbers to pen numbers", "the reference application's pen set"),
 ]
+
+
+EXTRAS = {
+    "ARCHICAD-CENSUS-0265": [("tessellation_level", "c6", "rule", []), ("tessellation_level", "c7", "values", [("geometry_mode", "tessellated")])],
+    "ARCHICAD-CENSUS-0277": [("site_offset_mm", "c6", "values", [])],
+}
+EXTRA_CLAUSES = {
+    "ARCHICAD-CENSUS-0265": [("c6", "the mesh detail level tessellation_level may leave its default 3 only while geometry_mode is tessellated: setting it otherwise, or leaving tessellated while it is set, is refused with a message naming the rule, and a load that breaks the rule is refused and changes nothing"),
+                             ("c7", "with geometry_mode tessellated the detail level accepts the whole numbers 1 to 5 (sign, blanks and leading zeros allowed, stored without them) and refuses any other text or number with a message")],
+    "ARCHICAD-CENSUS-0277": [("c6", "the placement offset site_offset_mm accepts whole millimetres from -10000 to 10000 (a leading plus or minus sign, blanks around and leading zeros allowed, stored without plus sign and zeros, minus zero stored as 0) and refuses any other text or number with a message")],
+}
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------
@@ -505,7 +517,7 @@ def probes(spec):
         lo, hi = spec["lo"], spec["hi"]
         mid = (lo + hi) // 2
         out = [str(lo), str(hi), str(mid), str(lo - 1), str(hi + 1), "+" + str(hi), " %d " % mid, "000000000000000%d" % lo if 0 <= lo < 10 else str(lo),
-               "0" * 19 + str(lo) if lo >= 0 else "", "-0" if lo <= 0 <= hi else str(lo), "1.5", "abc", "", "-", "+", "1e2", "0x10", "9" * 18, "9" * 19, "- 5", "5-"]
+               "0" * 19 + str(lo) if lo >= 0 else "", "-0" if lo <= 0 <= hi else str(lo), "1.5", "abc", "", "-", "+", "1e2", "0x10", "9" * 18, "9" * 19, "- 5", "5-", "-1", "-" + str(hi), " -3 ", "+0", "-" + str(abs(lo) + 1)]
     else:
         pre = spec["prefix"]
         ml = spec["max_len"]
@@ -531,12 +543,15 @@ def emit(sc, clause, ref, key, o):
         nk = next(s_["needs_key"] for s_ in ref.specs if s_["key"] == key)
         ok, m = ref.set(nk, o[1])
         sc.append(step(clause, "S", nk, o[1], ok=ok, msg=m, want=ref.cur[nk], text=ref.text(), undo=ref.depths()[0], redo=ref.depths()[1]))
+    elif o[0] == "L":
+        ok, m = ref.load(o[1])
+        sc.append(step(clause, "F", o[1], ok=ok, msg=m, want=ref.cur[key], text=ref.text(), undo=ref.depths()[0], redo=ref.depths()[1]))
     else:
         ok = ref.undo() if o[0] == "U" else ref.redo()
         sc.append(step(clause, o[0], ok=ok, want=ref.cur[key], text=ref.text(), undo=ref.depths()[0], redo=ref.depths()[1]))
 
 
-def option_scripts(profile, key):
+def option_scripts(profile, key, extras=()):
     specs = PROFILES[profile]
     spec = next(s for s in specs if s["key"] == key)
     sc = []
@@ -569,7 +584,9 @@ def option_scripts(profile, key):
     sc.append(step("c4", "F", saved, ok=True, want=r.cur[key], text=saved, undo=0, redo=0))
     sc.append(step("c4", "F", "\n" + saved + "\n\n", ok=True, want=r.cur[key], text=saved))
     d0 = RefProfile(specs)
+    sc.append(step("c4", "F", saved.rstrip("\n"), ok=True, want=r.cur[key], text=saved, undo=0, redo=0))
     sc.append(step("c4", "F", "", ok=True, want=spec["default"], text=d0.text()))
+    sc.append(step("c4", "F", "zzz=1", ok=False, msg="zzz: unknown option", text=d0.text()))
     sc.append(step("c4", "F", "zzz=1\n", ok=False, msg="zzz: unknown option", text=d0.text()))
     sc.append(step("c4", "F", "novalue\n", ok=False, msg="line 1: no '='", text=d0.text()))
     sc.append(step("c4", "F", "\n" + "x\n", ok=False, msg="line 2: no '='", text=d0.text()))
@@ -588,26 +605,35 @@ def option_scripts(profile, key):
     if rejected:
         seq.append(("S", rejected[0][0]))
     seq += [("U",), ("U",), ("Y",), ("Y",), ("U",), ("S", nd_other), ("Y",), ("U",), ("U",)]
+    seq += [("S", p), ("U",), ("L", saved), ("Y",), ("U",)]
     for o in seq:
         emit(sc, "c5", lr, key, o)
-    # c6: the needs rule
-    if spec["needs_key"]:
-        nk = spec["needs_key"]
+    for ekey, clause, mode, prereqs in extras:
+        especs = next(x for x in specs if x["key"] == ekey)
+        if mode == "values":
+            for pr in probes(especs):
+                rr = RefProfile(specs)
+                sc.append(step(clause, "R"))
+                for pk, pv in prereqs:
+                    okp, _ = rr.set(pk, pv)
+                    sc.append(step(clause, "S", pk, pv, ok=okp, want=rr.cur[pk]))
+                ok_, m_ = rr.set(ekey, pr)
+                sc.append(step(clause, "S", ekey, pr, ok=ok_, msg=m_, want=rr.cur[ekey], undo=rr.depths()[0], redo=0 if ok_ else -1))
+            continue
+        nk = especs["needs_key"]
         nspec = next(s_ for s_ in specs if s_["key"] == nk)
-        good = spec["needs_values"][0]
-        bad = next(v for v in nspec["values"] if v not in spec["needs_values"])
-        nondef = next(x for x in probes(spec) if norm(spec, x)[0] and norm(spec, x)[1] != spec["default"])
+        good = especs["needs_values"][0]
+        bad = next(v for v in nspec["values"] if v not in especs["needs_values"])
+        nondef = next(x for x in probes(especs) if norm(especs, x)[0] and norm(especs, x)[1] != especs["default"])
         lr = RefProfile(specs)
-        for o in [("S", nondef), ("N", good), ("S", nondef), ("N", bad), ("S", spec["default"]), ("N", bad)]:
-            emit(sc, "c6", lr, key, o)
-        sc.append(step("c6", "T", text=lr.text()))
-        bad_text = "%s=%s\n%s=%s\n" % (nk, bad, key, norm(spec, nondef)[1])
-        okb, mb = RefProfile(specs).load(bad_text)
-        sc.append(step("c6", "F", bad_text, ok=okb, msg=mb, text=lr.text()))
-        good_text = "%s=%s\n%s=%s\n" % (nk, good, key, norm(spec, nondef)[1])
-        rg = RefProfile(specs)
-        okg, mg = rg.load(good_text)
-        sc.append(step("c6", "F", good_text, ok=okg, msg=mg, text=rg.text()))
+        for o in [("S", nondef), ("N", good), ("S", nondef), ("N", bad), ("S", especs["default"]), ("N", bad), ("N", good), ("S", nondef), ("U",), ("U",)]:
+            emit(sc, clause, lr, ekey, o)
+        sc.append(step(clause, "T", text=lr.text()))
+        for txt in ("%s=%s\n%s=%s\n" % (nk, bad, ekey, norm(especs, nondef)[1]), "%s=%s\n%s=%s\n" % (nk, good, ekey, norm(especs, nondef)[1])):
+            rg = RefProfile(specs)
+            okg, mg = rg.load(txt)
+            sc.append(step(clause, "R"))
+            sc.append(step(clause, "F", txt, ok=okg, msg=mg, text=rg.text() if okg else RefProfile(specs).text()))
     return sc
 
 
@@ -656,8 +682,13 @@ def map_scripts(name):
     v0, v1, v2 = good_v(0), good_v(1), good_v(2)
     bad_k = [p for p in probes(kspec) if not norm(kspec, p)[0]]
     bad_v = [p for p in probes(vspec) if not norm(vspec, p)[0]]
+    sign_ops = []
+    if kspec["type"] == "whole":
+        sign_ops += [("S", "+%d" % kspec["hi"], v0), ("L", str(kspec["hi"])), ("S", " 0%d\t" % kspec["lo"], v1), ("L", str(kspec["lo"])), ("L", "+%d" % kspec["lo"])]
+    if vspec["type"] == "whole":
+        sign_ops += [("S", k1, " +%d " % vspec["hi"]), ("L", k1), ("S", k2, "0%d" % vspec["lo"]), ("L", k2)]
     run("c1", [("L", k0), ("X", k0) if False else ("R", k0), ("U",), ("Y",), ("F", "")])
-    run("c2", [("S", k0, v0), ("S", k1, v1), ("S", k2, v2), ("L", k0), ("L", k1), ("L", k2), ("S", k0, v1), ("L", k0), ("S", k0, v1), ("R", k1), ("L", k1), ("R", k1)])
+    run("c2", [("S", k0, v0), ("S", k1, v1), ("S", k2, v2), ("L", k0), ("L", k1), ("L", k2), ("S", k0, v1), ("L", k0), ("S", k0, v1), ("R", k1), ("L", k1), ("R", k1)] + sign_ops)
     ref_ops = [("S", k0, v0)]
     for bk in bad_k:
         ref_ops.append(("S", bk, v0))
@@ -668,9 +699,11 @@ def map_scripts(name):
     ref_ops.append(("R", k2))
     run("c3", ref_ops)
     run("c4", [("S", k1, v1), ("S", k0, v0), ("S", k2, v2), ("F", "\n" + RefMapText([(k0, v0), (k1, v1), (k2, v2)], kspec, vspec) + "\n"), ("F", "novalue\n"),
-               ("F", "%s=%s\n%s=%s\n" % (k0, v0, k0, v1)), ("F", "%s=%s\n" % (k0, bad_v[0] if bad_v else v0)), ("F", "%s=%s\n" % (bad_k[0] if bad_k else k0, v0)), ("F", "")])
+               ("F", "%s=%s\n%s=%s\n" % (k0, v0, k0, v1)), ("F", "%s=%s\n" % (k0, bad_v[0] if bad_v else v0)), ("F", "%s=%s\n" % (bad_k[0] if bad_k else k0, v0)), ("F", ""),
+               ("S", k0, v0), ("U",), ("F", RefMapText([(k1, v1)], kspec, vspec).rstrip("\n")), ("U",), ("Y",)])
     run("c5", [("U",), ("Y",), ("S", k0, v0), ("S", k0, v0), ("S", k1, v1), ("U",), ("U",), ("U",), ("Y",), ("Y",), ("Y",), ("U",), ("S", k2, v2), ("Y",), ("R", k0), ("U",),
-               ("S", k0, bad_v[0] if bad_v else v0), ("U",)])
+               ("S", k0, bad_v[0] if bad_v else v0), ("U",),
+               ("S", k0, v0), ("S", k1, v1), ("U",), ("R", k0), ("Y",), ("U",), ("U",), ("U",)])
     return scripts
 
 
@@ -720,18 +753,21 @@ def setup_scripts(op):
         run("c2", [("M", "nobody", "file_type", "ifc"), ("M", "default", "no_such_key", "ifc"), ("M", "default", "file_type", "zip"), ("M", "default", "ifc_version", ""),
                    ("M", "default", "split_by_level", "maybe"), ("G", "default", "split_by_level"), ("M", "default", "export_as_class", "Wall"), ("G", "default", "export_as_class")])
         run("c3", [("M", "default", "file_type", "ifcxml"), ("M", "default", "file_type", "ifcxml"), ("M", "default", "split_by_level", "yes"), ("U",), ("G", "default", "split_by_level"), ("G", "default", "file_type"),
-                   ("U",), ("G", "default", "file_type"), ("U",), ("Y",), ("Y",), ("Y",), ("G", "default", "split_by_level")])
+                   ("U",), ("G", "default", "file_type"), ("U",), ("Y",), ("Y",), ("Y",), ("G", "default", "split_by_level"),
+                   ("U",), ("M", "default", "split_by_level", "no"), ("Y",), ("A", "extra"), ("U",), ("M", "extra", "file_type", "ifc"), ("U",)])
     elif op == "rename":
         run("c1", [("A", "second"), ("N", "second", "Archive"), ("N", "ARCHIVE", "archive"), ("N", "archive", "archive"), ("N", "default", "Archive"), ("N", "default", "DEFAULT2")])
         run("c2", [("N", "nobody", "x"), ("N", "default", ""), ("N", "default", "a" * 41), ("N", "default", "a" * 40), ("N", "a" * 40, "tab\there"), ("N", "a" * 40, "new\nline"),
-                   ("A", "other"), ("N", "other", "A" * 40), ("N", "other", "other")])
+                   ("A", "other"), ("N", "other", "A" * 40), ("N", "other", "other"),
+                   ("A", ""), ("A", "b" * 41), ("A", "c\nd"), ("A", "A" * 40), ("A", "b" * 40)])
         run("c3", [("A", "second"), ("N", "second", "renamed"), ("M", "renamed", "file_type", "ifczip"), ("N", "renamed", "again"), ("G", "again", "file_type"), ("U",), ("G", "renamed", "file_type"),
                    ("U",), ("U",), ("G", "second", "file_type"), ("U",), ("U",), ("Y",), ("Y",), ("Y",), ("Y",), ("N", "again", "x"), ("U",), ("Y",)])
     else:
         run("c1", [("A", "second"), ("A", "third"), ("D", "second"), ("D", "SECOND"), ("D", "THIRD"), ("D", "default"), ("A", "default")])
         run("c2", [("D", "default"), ("D", "nobody"), ("A", "x"), ("D", "default"), ("A", "default"), ("D", "x")])
         run("c3", [("A", "second"), ("M", "second", "file_type", "ifczip"), ("D", "second"), ("U",), ("G", "second", "file_type"), ("U",), ("U",), ("Y",), ("Y",), ("G", "second", "file_type"), ("U",), ("Y",),
-                   ("D", "default"), ("A", long_name), ("U",), ("U",), ("U",), ("U",)])
+                   ("D", "default"), ("A", long_name), ("U",), ("U",), ("U",), ("U",),
+                   ("A", "p"), ("A", "q"), ("U",), ("D", "p"), ("Y",), ("U",), ("U",), ("U",)])
     return scripts
 
 
@@ -795,7 +831,7 @@ def main():
         prog = rid.split("-")[0]
         full = "D8-" + rid
         if kind == "option":
-            scr = option_scripts(prof, key)
+            scr = option_scripts(prof, key, EXTRAS.get(rid, ()))
             pidx = pnames.index(prof)
             midx = -1
             spec = next(s for s in PROFILES[prof] if s["key"] == key)
@@ -807,30 +843,29 @@ def main():
                 ("c3", "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"),
                 ("c4", "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"),
                 ("c5", "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step")]
-            if spec["needs_key"]:
-                clauses.append(("c6", "the option can leave its default only while %s is %s; changing %s away from that is refused while the option is set, and a load that breaks the rule is refused" % (spec["needs_key"], " or ".join(spec["needs_values"]), spec["needs_key"])))
+            clauses += EXTRA_CLAUSES.get(rid, [])
             statement = ("Dino 8's %s profile has the option %s, which sets %s: it exists with default %s, takes %s, refuses every other value with a message naming the option and the reason and leaves the profile unchanged, "
                          "is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the effect of the option on a written file and equality with the reference application are not part of this row."
                          % (prof.replace("_", " "), key, desc, spec["default"], vdesc))
-            if spec["needs_key"]:
-                statement += " Setting a level other than the default needs %s to be %s." % (spec["needs_key"], " or ".join(spec["needs_values"]))
+            if rid in EXTRAS:
+                statement += " The same profile also pins: " + "; ".join(t for _, t in EXTRA_CLAUSES[rid]) + "."
             # rows that share a key with siblings pin one value of the enum explicitly
             m = re.search(r"\(value (\w+)\)", desc)
             if m:
-                clauses.append(("c7", "the value %s is accepted (also written in upper case or with blanks around) and is stored as %s" % (m.group(1), m.group(1))))
+                clauses.append(("c8", "the value %s is accepted (also written in upper case or with blanks around) and is stored as %s" % (m.group(1), m.group(1))))
                 for w in (m.group(1), m.group(1).upper(), " " + m.group(1) + "\t"):
                     rr = RefProfile(PROFILES[prof])
                     ok_, mm_ = rr.set(key, w)
-                    scr.append(step("c7", "S", key, w, ok=ok_, want=rr.cur[key], undo=rr.depths()[0], redo=0))
-                    scr.append(step("c7", "R"))
+                    scr.append(step("c8", "S", key, w, ok=ok_, want=rr.cur[key], undo=rr.depths()[0], redo=0))
+                    scr.append(step("c8", "R"))
                     if not ok_:
                         raise SystemExit("value %s not accepted" % w)
                 # c7 also pins that the neighbouring value is a different value
                 others = [v for v in spec["values"] if v != m.group(1)]
                 rr = RefProfile(PROFILES[prof])
                 rr.set(key, others[0])
-                scr.append(step("c7", "S", key, others[0], ok=True, want=others[0], undo=1 if others[0] != spec["default"] else 0, redo=0))
-                scr.append(step("c7", "R"))
+                scr.append(step("c8", "S", key, others[0], ok=True, want=others[0], undo=1 if others[0] != spec["default"] else 0, redo=0))
+                scr.append(step("c8", "R"))
         elif kind == "map":
             scr = map_scripts(prof)
             pidx = -1

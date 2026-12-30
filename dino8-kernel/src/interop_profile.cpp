@@ -222,8 +222,6 @@ bool OptionProfile::FromText(const std::string& text, std::string* message) {
 
 void OptionProfile::Restore(const std::map<std::string, std::string>& values) {
   values_ = values;
-  undo_.clear();
-  redo_.clear();
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------

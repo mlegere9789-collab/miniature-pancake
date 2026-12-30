@@ -341,8 +341,8 @@ D8_EXTRA_TEST(FamExchangeSettingsRevit2429) {
   fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2429", "c4");
   // clause: D8-REVIT-CENSUS-2429 c5
   fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2429", "c5");
-  // clause: D8-REVIT-CENSUS-2429 c7
-  fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2429", "c7");
+  // clause: D8-REVIT-CENSUS-2429 c8
+  fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2429", "c8");
 }
 
 D8_EXTRA_TEST(FamExchangeSettingsRevit2430) {
@@ -356,8 +356,8 @@ D8_EXTRA_TEST(FamExchangeSettingsRevit2430) {
   fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2430", "c4");
   // clause: D8-REVIT-CENSUS-2430 c5
   fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2430", "c5");
-  // clause: D8-REVIT-CENSUS-2430 c7
-  fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2430", "c7");
+  // clause: D8-REVIT-CENSUS-2430 c8
+  fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2430", "c8");
 }
 
 D8_EXTRA_TEST(FamExchangeSettingsRevit2431) {
@@ -371,8 +371,8 @@ D8_EXTRA_TEST(FamExchangeSettingsRevit2431) {
   fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2431", "c4");
   // clause: D8-REVIT-CENSUS-2431 c5
   fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2431", "c5");
-  // clause: D8-REVIT-CENSUS-2431 c7
-  fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2431", "c7");
+  // clause: D8-REVIT-CENSUS-2431 c8
+  fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2431", "c8");
 }
 
 D8_EXTRA_TEST(FamExchangeSettingsRevit2433) {
@@ -399,8 +399,8 @@ D8_EXTRA_TEST(FamExchangeSettingsRevit2435) {
   fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2435", "c4");
   // clause: D8-REVIT-CENSUS-2435 c5
   fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2435", "c5");
-  // clause: D8-REVIT-CENSUS-2435 c7
-  fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2435", "c7");
+  // clause: D8-REVIT-CENSUS-2435 c8
+  fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2435", "c8");
 }
 
 D8_EXTRA_TEST(FamExchangeSettingsRevit2436) {
@@ -414,8 +414,8 @@ D8_EXTRA_TEST(FamExchangeSettingsRevit2436) {
   fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2436", "c4");
   // clause: D8-REVIT-CENSUS-2436 c5
   fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2436", "c5");
-  // clause: D8-REVIT-CENSUS-2436 c7
-  fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2436", "c7");
+  // clause: D8-REVIT-CENSUS-2436 c8
+  fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2436", "c8");
 }
 
 D8_EXTRA_TEST(FamExchangeSettingsRevit2437) {
@@ -520,8 +520,8 @@ D8_EXTRA_TEST(FamExchangeSettingsRevit2444) {
   fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2444", "c4");
   // clause: D8-REVIT-CENSUS-2444 c5
   fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2444", "c5");
-  // clause: D8-REVIT-CENSUS-2444 c7
-  fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2444", "c7");
+  // clause: D8-REVIT-CENSUS-2444 c8
+  fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2444", "c8");
 }
 
 D8_EXTRA_TEST(FamExchangeSettingsRevit2445) {
@@ -535,8 +535,8 @@ D8_EXTRA_TEST(FamExchangeSettingsRevit2445) {
   fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2445", "c4");
   // clause: D8-REVIT-CENSUS-2445 c5
   fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2445", "c5");
-  // clause: D8-REVIT-CENSUS-2445 c7
-  fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2445", "c7");
+  // clause: D8-REVIT-CENSUS-2445 c8
+  fam_exchange_settings::RunScript("D8-REVIT-CENSUS-2445", "c8");
 }
 
 D8_EXTRA_TEST(FamExchangeSettingsRevit2447) {
@@ -615,8 +615,8 @@ D8_EXTRA_TEST(FamExchangeSettingsArchicad0263) {
   fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0263", "c4");
   // clause: D8-ARCHICAD-CENSUS-0263 c5
   fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0263", "c5");
-  // clause: D8-ARCHICAD-CENSUS-0263 c7
-  fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0263", "c7");
+  // clause: D8-ARCHICAD-CENSUS-0263 c8
+  fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0263", "c8");
 }
 
 D8_EXTRA_TEST(FamExchangeSettingsArchicad0265) {
@@ -630,8 +630,12 @@ D8_EXTRA_TEST(FamExchangeSettingsArchicad0265) {
   fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0265", "c4");
   // clause: D8-ARCHICAD-CENSUS-0265 c5
   fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0265", "c5");
+  // clause: D8-ARCHICAD-CENSUS-0265 c6
+  fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0265", "c6");
   // clause: D8-ARCHICAD-CENSUS-0265 c7
   fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0265", "c7");
+  // clause: D8-ARCHICAD-CENSUS-0265 c8
+  fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0265", "c8");
 }
 
 D8_EXTRA_TEST(FamExchangeSettingsArchicad0266) {
@@ -645,8 +649,8 @@ D8_EXTRA_TEST(FamExchangeSettingsArchicad0266) {
   fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0266", "c4");
   // clause: D8-ARCHICAD-CENSUS-0266 c5
   fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0266", "c5");
-  // clause: D8-ARCHICAD-CENSUS-0266 c7
-  fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0266", "c7");
+  // clause: D8-ARCHICAD-CENSUS-0266 c8
+  fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0266", "c8");
 }
 
 D8_EXTRA_TEST(FamExchangeSettingsArchicad0267) {
@@ -660,8 +664,8 @@ D8_EXTRA_TEST(FamExchangeSettingsArchicad0267) {
   fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0267", "c4");
   // clause: D8-ARCHICAD-CENSUS-0267 c5
   fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0267", "c5");
-  // clause: D8-ARCHICAD-CENSUS-0267 c7
-  fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0267", "c7");
+  // clause: D8-ARCHICAD-CENSUS-0267 c8
+  fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0267", "c8");
 }
 
 D8_EXTRA_TEST(FamExchangeSettingsArchicad0268) {
@@ -675,8 +679,8 @@ D8_EXTRA_TEST(FamExchangeSettingsArchicad0268) {
   fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0268", "c4");
   // clause: D8-ARCHICAD-CENSUS-0268 c5
   fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0268", "c5");
-  // clause: D8-ARCHICAD-CENSUS-0268 c7
-  fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0268", "c7");
+  // clause: D8-ARCHICAD-CENSUS-0268 c8
+  fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0268", "c8");
 }
 
 D8_EXTRA_TEST(FamExchangeSettingsArchicad0270) {
@@ -729,6 +733,8 @@ D8_EXTRA_TEST(FamExchangeSettingsArchicad0277) {
   fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0277", "c4");
   // clause: D8-ARCHICAD-CENSUS-0277 c5
   fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0277", "c5");
+  // clause: D8-ARCHICAD-CENSUS-0277 c6
+  fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0277", "c6");
 }
 
 D8_EXTRA_TEST(FamExchangeSettingsArchicad0297) {

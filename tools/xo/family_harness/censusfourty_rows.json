@@ -30,7 +30,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 52 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 59 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -68,7 +68,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 54 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 61 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -106,7 +106,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 48 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 55 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -144,7 +144,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 54 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 61 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -182,7 +182,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 58 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 65 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -220,7 +220,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 58 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 65 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -258,7 +258,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 58 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 65 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -296,7 +296,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 58 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 65 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -334,7 +334,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 58 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 65 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -372,7 +372,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 58 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 65 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -410,7 +410,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 58 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 65 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -448,7 +448,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 58 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 65 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -486,7 +486,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 58 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 65 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -524,7 +524,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 58 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 65 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -562,7 +562,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 58 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 65 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -600,7 +600,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 54 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 61 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -638,7 +638,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 48 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 55 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -676,7 +676,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 48 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 55 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -714,7 +714,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 60 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 67 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -752,7 +752,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 51 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 58 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -790,7 +790,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 48 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 55 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -828,7 +828,7 @@
     "text": "each accepted add, replacement or removal is one undo step, undo and redo walk through them in order, re-adding an identical pair is not a step, and a refused change is not a step"
    }
   ],
-  "corpus": "generated table: 77 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 90 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -866,7 +866,7 @@
     "text": "each accepted add, replacement or removal is one undo step, undo and redo walk through them in order, re-adding an identical pair is not a step, and a refused change is not a step"
    }
   ],
-  "corpus": "generated table: 84 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 97 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -896,7 +896,7 @@
     "text": "each accepted change is one undo step with redo, re-entering the current value is not a step, and a refused change is not a step"
    }
   ],
-  "corpus": "generated table: 34 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 41 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -926,7 +926,7 @@
     "text": "each accepted rename is one undo step with redo, keeps the setup's option values, and a refused or identical rename is not a step"
    }
   ],
-  "corpus": "generated table: 37 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 42 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -956,7 +956,7 @@
     "text": "each accepted delete is one undo step with redo and undo brings back the setup with its option values"
    }
   ],
-  "corpus": "generated table: 34 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 42 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -994,11 +994,11 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    },
    {
-    "id": "c7",
+    "id": "c8",
     "text": "the value aia is accepted (also written in upper case or with blanks around) and is stored as aia"
    }
   ],
-  "corpus": "generated table: 62 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 69 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1036,11 +1036,11 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    },
    {
-    "id": "c7",
+    "id": "c8",
     "text": "the value iso13567 is accepted (also written in upper case or with blanks around) and is stored as iso13567"
    }
   ],
-  "corpus": "generated table: 62 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 69 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1078,11 +1078,11 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    },
    {
-    "id": "c7",
+    "id": "c8",
     "text": "the value bs1192 is accepted (also written in upper case or with blanks around) and is stored as bs1192"
    }
   ],
-  "corpus": "generated table: 62 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 69 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1120,7 +1120,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 48 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 55 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1158,11 +1158,11 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    },
    {
-    "id": "c7",
+    "id": "c8",
     "text": "the value true_colour is accepted (also written in upper case or with blanks around) and is stored as true_colour"
    }
   ],
-  "corpus": "generated table: 56 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 63 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1200,11 +1200,11 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    },
    {
-    "id": "c7",
+    "id": "c8",
     "text": "the value indexed is accepted (also written in upper case or with blanks around) and is stored as indexed"
    }
   ],
-  "corpus": "generated table: 56 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 63 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1242,7 +1242,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 58 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 65 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1280,7 +1280,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 58 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 65 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1318,7 +1318,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 58 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 65 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1356,7 +1356,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 58 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 65 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1394,7 +1394,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 58 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 65 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1432,7 +1432,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 58 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 65 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1470,7 +1470,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 48 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 55 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1508,11 +1508,11 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    },
    {
-    "id": "c7",
+    "id": "c8",
     "text": "the value acis_solid is accepted (also written in upper case or with blanks around) and is stored as acis_solid"
    }
   ],
-  "corpus": "generated table: 56 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 63 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1550,11 +1550,11 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    },
    {
-    "id": "c7",
+    "id": "c8",
     "text": "the value polymesh is accepted (also written in upper case or with blanks around) and is stored as polymesh"
    }
   ],
-  "corpus": "generated table: 56 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 63 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1592,7 +1592,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 72 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 79 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1630,7 +1630,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 54 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 61 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1668,7 +1668,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 58 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 65 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1706,7 +1706,7 @@
     "text": "each accepted add, replacement or removal is one undo step, undo and redo walk through them in order, re-adding an identical pair is not a step, and a refused change is not a step"
    }
   ],
-  "corpus": "generated table: 70 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 83 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1744,7 +1744,7 @@
     "text": "each accepted add, replacement or removal is one undo step, undo and redo walk through them in order, re-adding an identical pair is not a step, and a refused change is not a step"
    }
   ],
-  "corpus": "generated table: 73 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 86 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1782,11 +1782,11 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    },
    {
-    "id": "c7",
+    "id": "c8",
     "text": "the value brep is accepted (also written in upper case or with blanks around) and is stored as brep"
    }
   ],
-  "corpus": "generated table: 62 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 69 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1797,7 +1797,7 @@
   "id": "D8-ARCHICAD-CENSUS-0265",
   "program": "archicad",
   "kind": "option",
-  "statement": "Dino 8's ifc translator profile has the option geometry_mode, which sets triangle-mesh geometry (value tessellated) and its detail level: it exists with default extruded, takes one of extruded, brep, tessellated, refuses every other value with a message naming the option and the reason and leaves the profile unchanged, is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the effect of the option on a written file and equality with the reference application are not part of this row.",
+  "statement": "Dino 8's ifc translator profile has the option geometry_mode, which sets triangle-mesh geometry (value tessellated) and its detail level: it exists with default extruded, takes one of extruded, brep, tessellated, refuses every other value with a message naming the option and the reason and leaves the profile unchanged, is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the effect of the option on a written file and equality with the reference application are not part of this row. The same profile also pins: the mesh detail level tessellation_level may leave its default 3 only while geometry_mode is tessellated: setting it otherwise, or leaving tessellated while it is set, is refused with a message naming the rule, and a load that breaks the rule is refused and changes nothing; with geometry_mode tessellated the detail level accepts the whole numbers 1 to 5 (sign, blanks and leading zeros allowed, stored without them) and refuses any other text or number with a message.",
   "test": "extra::FamExchangeSettingsArchicad0265",
   "split_id": "D8-ARCHICAD-SPLITB-9448",
   "desc": "triangle-mesh geometry (value tessellated) and its detail level",
@@ -1824,11 +1824,19 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    },
    {
+    "id": "c6",
+    "text": "the mesh detail level tessellation_level may leave its default 3 only while geometry_mode is tessellated: setting it otherwise, or leaving tessellated while it is set, is refused with a message naming the rule, and a load that breaks the rule is refused and changes nothing"
+   },
+   {
     "id": "c7",
+    "text": "with geometry_mode tessellated the detail level accepts the whole numbers 1 to 5 (sign, blanks and leading zeros allowed, stored without them) and refuses any other text or number with a message"
+   },
+   {
+    "id": "c8",
     "text": "the value tessellated is accepted (also written in upper case or with blanks around) and is stored as tessellated"
    }
   ],
-  "corpus": "generated table: 62 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 159 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1866,11 +1874,11 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    },
    {
-    "id": "c7",
+    "id": "c8",
     "text": "the value coordination_view_2 is accepted (also written in upper case or with blanks around) and is stored as coordination_view_2"
    }
   ],
-  "corpus": "generated table: 62 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 69 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1908,11 +1916,11 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    },
    {
-    "id": "c7",
+    "id": "c8",
     "text": "the value reference_view is accepted (also written in upper case or with blanks around) and is stored as reference_view"
    }
   ],
-  "corpus": "generated table: 62 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 69 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1950,11 +1958,11 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    },
    {
-    "id": "c7",
+    "id": "c8",
     "text": "the value design_transfer_view is accepted (also written in upper case or with blanks around) and is stored as design_transfer_view"
    }
   ],
-  "corpus": "generated table: 62 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 69 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1992,7 +2000,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 54 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 61 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -2030,7 +2038,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 54 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 61 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -2068,7 +2076,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 54 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 61 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -2079,7 +2087,7 @@
   "id": "D8-ARCHICAD-CENSUS-0277",
   "program": "archicad",
   "kind": "option",
-  "statement": "Dino 8's ifc translator profile has the option site_handling, which sets how site and building placement is written: it exists with default project_origin, takes one of project_origin, survey_point, site_location, refuses every other value with a message naming the option and the reason and leaves the profile unchanged, is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the effect of the option on a written file and equality with the reference application are not part of this row.",
+  "statement": "Dino 8's ifc translator profile has the option site_handling, which sets how site and building placement is written: it exists with default project_origin, takes one of project_origin, survey_point, site_location, refuses every other value with a message naming the option and the reason and leaves the profile unchanged, is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the effect of the option on a written file and equality with the reference application are not part of this row. The same profile also pins: the placement offset site_offset_mm accepts whole millimetres from -10000 to 10000 (a leading plus or minus sign, blanks around and leading zeros allowed, stored without plus sign and zeros, minus zero stored as 0) and refuses any other text or number with a message.",
   "test": "extra::FamExchangeSettingsArchicad0277",
   "split_id": "D8-ARCHICAD-SPLITB-9455",
   "desc": "how site and building placement is written",
@@ -2104,9 +2112,13 @@
    {
     "id": "c5",
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+   },
+   {
+    "id": "c6",
+    "text": "the placement offset site_offset_mm accepts whole millimetres from -10000 to 10000 (a leading plus or minus sign, blanks around and leading zeros allowed, stored without plus sign and zeros, minus zero stored as 0) and refuses any other text or number with a message"
    }
   ],
-  "corpus": "generated table: 54 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 105 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -2144,7 +2156,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 72 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 79 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -2182,7 +2194,7 @@
     "text": "each accepted add, replacement or removal is one undo step, undo and redo walk through them in order, re-adding an identical pair is not a step, and a refused change is not a step"
    }
   ],
-  "corpus": "generated table: 77 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 90 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -2220,7 +2232,7 @@
     "text": "each accepted add, replacement or removal is one undo step, undo and redo walk through them in order, re-adding an identical pair is not a step, and a refused change is not a step"
    }
   ],
-  "corpus": "generated table: 93 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 121 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -2258,7 +2270,7 @@
     "text": "each accepted add, replacement or removal is one undo step, undo and redo walk through them in order, re-adding an identical pair is not a step, and a refused change is not a step"
    }
   ],
-  "corpus": "generated table: 70 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 83 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -2296,7 +2308,7 @@
     "text": "each accepted add, replacement or removal is one undo step, undo and redo walk through them in order, re-adding an identical pair is not a step, and a refused change is not a step"
    }
   ],
-  "corpus": "generated table: 94 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 131 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
