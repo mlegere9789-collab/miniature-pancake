@@ -1,0 +1,2283 @@
+{
+ "batch_id": "p2-census40",
+ "branch": "w0-p2-census40",
+ "scope_note": "These credits cover 60 Revit and Archicad census rows about export and import options, mapping tables and named export setups: each is rewritten into a measurable settings clause set (declared option, canonical accepted values, refusal messages, saved text round trip, undo and redo) and pinned by tables from a separately written Python reference model; none claims equality with the reference application's files or its own value names.",
+ "claim_map": {
+  "file": "dino8-kernel/src/interop_profile.cpp",
+  "note": "Claimed code: every function of dino8-kernel/src/interop_profile.cpp: the text helpers (Trim, Lower, Join, Fail, HasControl, SplitLines), NormaliseValue, OptionProfile (Set, Undo, Redo, ToText, FromText, RulesHold, Restore, getters), MappingTable (Set, Remove, Lookup, Undo, Redo, ToText, FromText) and SetupList (Add, Rename, Delete, Modify, Get, Names, Undo, Redo, Capture, Apply, Find, NameOk). The gate is exhaustive: every mutant the tool generates for the whole file (--max-per-line 100, --max 3000, both above the candidate count, so nothing is sampled out), at the branch tip, seed 5105. The one surviving mutant (line 16, Trim: return \"\" replaced by return {}) is equivalent: both build the same empty std::string. The header interop_profile.h has declarations and one-line accessors only (no mutants are generated there); the accessors UndoDepth, RedoDepth, Size, Values and Has are read by the tests on every step.",
+  "tests_run": "all 60 tests of the family against the one group",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census40_gate/profile.json",
+    "file": "dino8-kernel/src/interop_profile.cpp",
+    "lines": "1-402 (whole file)",
+    "what": "the typed option profile, mapping table and setup list classes and the value normaliser",
+    "excluded": "nothing",
+    "rows": [
+     "D8-REVIT-CENSUS-2386",
+     "D8-REVIT-CENSUS-2387",
+     "D8-REVIT-CENSUS-2388",
+     "D8-REVIT-CENSUS-2389",
+     "D8-REVIT-CENSUS-2390",
+     "D8-REVIT-CENSUS-2392",
+     "D8-REVIT-CENSUS-2394",
+     "D8-REVIT-CENSUS-2396",
+     "D8-REVIT-CENSUS-2397",
+     "D8-REVIT-CENSUS-2398",
+     "D8-REVIT-CENSUS-2399",
+     "D8-REVIT-CENSUS-2400",
+     "D8-REVIT-CENSUS-2401",
+     "D8-REVIT-CENSUS-2403",
+     "D8-REVIT-CENSUS-2404",
+     "D8-REVIT-CENSUS-2406",
+     "D8-REVIT-CENSUS-2408",
+     "D8-REVIT-CENSUS-2409",
+     "D8-REVIT-CENSUS-2411",
+     "D8-REVIT-CENSUS-2413",
+     "D8-REVIT-CENSUS-2419",
+     "D8-REVIT-CENSUS-2410",
+     "D8-REVIT-CENSUS-2420",
+     "D8-REVIT-CENSUS-2416",
+     "D8-REVIT-CENSUS-2417",
+     "D8-REVIT-CENSUS-2418",
+     "D8-REVIT-CENSUS-2429",
+     "D8-REVIT-CENSUS-2430",
+     "D8-REVIT-CENSUS-2431",
+     "D8-REVIT-CENSUS-2433",
+     "D8-REVIT-CENSUS-2435",
+     "D8-REVIT-CENSUS-2436",
+     "D8-REVIT-CENSUS-2437",
+     "D8-REVIT-CENSUS-2438",
+     "D8-REVIT-CENSUS-2439",
+     "D8-REVIT-CENSUS-2440",
+     "D8-REVIT-CENSUS-2441",
+     "D8-REVIT-CENSUS-2442",
+     "D8-REVIT-CENSUS-2443",
+     "D8-REVIT-CENSUS-2444",
+     "D8-REVIT-CENSUS-2445",
+     "D8-REVIT-CENSUS-2447",
+     "D8-REVIT-CENSUS-2448",
+     "D8-REVIT-CENSUS-2449",
+     "D8-REVIT-CENSUS-2434",
+     "D8-REVIT-CENSUS-2446",
+     "D8-ARCHICAD-CENSUS-0263",
+     "D8-ARCHICAD-CENSUS-0265",
+     "D8-ARCHICAD-CENSUS-0266",
+     "D8-ARCHICAD-CENSUS-0267",
+     "D8-ARCHICAD-CENSUS-0268",
+     "D8-ARCHICAD-CENSUS-0270",
+     "D8-ARCHICAD-CENSUS-0272",
+     "D8-ARCHICAD-CENSUS-0273",
+     "D8-ARCHICAD-CENSUS-0277",
+     "D8-ARCHICAD-CENSUS-0297",
+     "D8-ARCHICAD-CENSUS-0279",
+     "D8-ARCHICAD-CENSUS-0282",
+     "D8-ARCHICAD-CENSUS-0291",
+     "D8-ARCHICAD-CENSUS-0292"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-REVIT-CENSUS-2386",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2386"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option ifc_version of the ifc export profile exists and starts at its default 4, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (one of 2x3, 4, 4x3; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9401"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2387",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2387"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option file_type of the ifc export profile exists and starts at its default ifc, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (one of ifc, ifcxml, ifczip; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9402"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2388",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2388"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option phase_to_export of the ifc export profile exists and starts at its default last phase, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (a text of 1 to 64 bytes; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9403"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2389",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2389"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option space_boundaries of the ifc export profile exists and starts at its default none, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (one of none, level1, level2; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9404"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2390",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2390"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option split_by_level of the ifc export profile exists and starts at its default false, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (a yes-no switch; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9405"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2392",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2392"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option schedules_as_property_sets of the ifc export profile exists and starts at its default false, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (a yes-no switch; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9406"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2394",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2394"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option parameter_property_sets of the ifc export profile exists and starts at its default true, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (a yes-no switch; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9407"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2396",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2396"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option rooms_in_3d_views of the ifc export profile exists and starts at its default false, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (a yes-no switch; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9408"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2397",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2397"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option steel_elements of the ifc export profile exists and starts at its default false, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (a yes-no switch; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9409"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2398",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2398"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option room_boundaries_2d of the ifc export profile exists and starts at its default false, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (a yes-no switch; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9410"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2399",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2399"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option name_from_family_and_type of the ifc export profile exists and starts at its default false, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (a yes-no switch; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9411"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2400",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2400"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option parts_as_elements of the ifc export profile exists and starts at its default false, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (a yes-no switch; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9412"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2401",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2401"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option geometry_from_active_view of the ifc export profile exists and starts at its default false, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (a yes-no switch; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9413"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2403",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2403"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option bounding_box of the ifc export profile exists and starts at its default false, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (a yes-no switch; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9414"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2404",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2404"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option links_as_separate_files of the ifc export profile exists and starts at its default false, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (a yes-no switch; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9415"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2406",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2406"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option level_of_detail of the ifc export profile exists and starts at its default medium, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (one of low, medium, high; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9416"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2408",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2408"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option classification_settings of the ifc export profile exists and starts at its default unclassified, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (a text of 1 to 80 bytes; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9417"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2409",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2409"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option property_mapping_file of the ifc export profile exists and starts at its default none, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (a text of 1 to 200 bytes; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9418"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2411",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2411"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option additional_content of the ifc export profile exists and starts at its default none, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (one of none, links, extra_elements, both; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9419"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2413",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2413"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option export_as_class of the ifc export profile exists and starts at its default IfcBuildingElementProxy, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (a text of 1 to 60 bytes that starts with Ifc and continues; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9420"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2419",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2419"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option link_path_mode of the ifc export profile exists and starts at its default relative, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (one of absolute, relative; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9421"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2410",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2410"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the table category_class starts empty (no entries, empty saved text), a lookup finds nothing, removing a missing key is refused with a message, and undo, redo and loading empty text on the empty table do nothing harmful"
+    },
+    {
+     "id": "c2",
+     "text": "adding stores each key with its value, a second add of a key replaces its value, a lookup returns the stored value, and removing a key deletes its entry"
+    },
+    {
+     "id": "c3",
+     "text": "a key or value that the category or ifc_class rule refuses, a key containing = (text keys), and removing a missing key are refused with a message and change nothing"
+    },
+    {
+     "id": "c4",
+     "text": "the table saves as key=value lines in ascending key order and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted add, replacement or removal is one undo step, undo and redo walk through them in order, re-adding an identical pair is not a step, and a refused change is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9422"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2420",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2420"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the table type_family starts empty (no entries, empty saved text), a lookup finds nothing, removing a missing key is refused with a message, and undo, redo and loading empty text on the empty table do nothing harmful"
+    },
+    {
+     "id": "c2",
+     "text": "adding stores each key with its value, a second add of a key replaces its value, a lookup returns the stored value, and removing a key deletes its entry"
+    },
+    {
+     "id": "c3",
+     "text": "a key or value that the ifc_type or family rule refuses, a key containing = (text keys), and removing a missing key are refused with a message and change nothing"
+    },
+    {
+     "id": "c4",
+     "text": "the table saves as key=value lines in ascending key order and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted add, replacement or removal is one undo step, undo and redo walk through them in order, re-adding an identical pair is not a step, and a refused change is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9423"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2416",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2416"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a setup is found by name in any letter case, changing an option of one setup leaves the others alone and reading an unknown setup or option fails"
+    },
+    {
+     "id": "c2",
+     "text": "a change to an unknown setup, an unknown option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c3",
+     "text": "each accepted change is one undo step with redo, re-entering the current value is not a step, and a refused change is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9424"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2417",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2417"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a setup is renamed to a new name, a change of letter case of its own name is accepted, a name already used by another setup in any letter case is refused"
+    },
+    {
+     "id": "c2",
+     "text": "an unknown setup, an empty name, a name over 40 bytes or a name with a control character is refused with a message and changes nothing; 40 bytes is accepted"
+    },
+    {
+     "id": "c3",
+     "text": "each accepted rename is one undo step with redo, keeps the setup's option values, and a refused or identical rename is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9425"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2418",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2418"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "a setup is deleted by name in any letter case and the others keep their order, the same name can be added again afterwards"
+    },
+    {
+     "id": "c2",
+     "text": "an unknown setup is refused and the last remaining setup cannot be deleted, each with a message and no change"
+    },
+    {
+     "id": "c3",
+     "text": "each accepted delete is one undo step with redo and undo brings back the setup with its option values"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9426"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2429",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2429"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option layer_standard of the dwg export profile exists and starts at its default aia, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (one of aia, iso13567, bs1192; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    },
+    {
+     "id": "c8",
+     "text": "the value aia is accepted (also written in upper case or with blanks around) and is stored as aia"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9427"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2430",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2430"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option layer_standard of the dwg export profile exists and starts at its default aia, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (one of aia, iso13567, bs1192; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    },
+    {
+     "id": "c8",
+     "text": "the value iso13567 is accepted (also written in upper case or with blanks around) and is stored as iso13567"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9428"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2431",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2431"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option layer_standard of the dwg export profile exists and starts at its default aia, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (one of aia, iso13567, bs1192; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    },
+    {
+     "id": "c8",
+     "text": "the value bs1192 is accepted (also written in upper case or with blanks around) and is stored as bs1192"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9429"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2433",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2433"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option layer_naming of the dwg export profile exists and starts at its default category, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (one of category, category_and_modifier; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9430"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2435",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2435"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option colour_mode of the dwg export profile exists and starts at its default indexed, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (one of true_colour, indexed; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    },
+    {
+     "id": "c8",
+     "text": "the value true_colour is accepted (also written in upper case or with blanks around) and is stored as true_colour"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9431"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2436",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2436"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option colour_mode of the dwg export profile exists and starts at its default indexed, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (one of true_colour, indexed; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    },
+    {
+     "id": "c8",
+     "text": "the value indexed is accepted (also written in upper case or with blanks around) and is stored as indexed"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9432"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2437",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2437"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option rooms_as_polylines of the dwg export profile exists and starts at its default false, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (a yes-no switch; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9433"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2438",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2438"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option views_as_external_references of the dwg export profile exists and starts at its default false, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (a yes-no switch; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9434"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2439",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2439"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option hide_scope_boxes of the dwg export profile exists and starts at its default true, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (a yes-no switch; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9435"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2440",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2440"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option hide_reference_planes of the dwg export profile exists and starts at its default true, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (a yes-no switch; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9436"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2441",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2441"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option hide_unreferenced_view_tags of the dwg export profile exists and starts at its default true, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (a yes-no switch; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9437"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2442",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2442"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option keep_coincident_lines of the dwg export profile exists and starts at its default false, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (a yes-no switch; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9438"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2443",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2443"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option coordinate_basis of the dwg export profile exists and starts at its default internal, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (one of shared, internal; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9439"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2444",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2444"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option solid_mode of the dwg export profile exists and starts at its default polymesh, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (one of acis_solid, polymesh; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    },
+    {
+     "id": "c8",
+     "text": "the value acis_solid is accepted (also written in upper case or with blanks around) and is stored as acis_solid"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9440"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2445",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2445"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option solid_mode of the dwg export profile exists and starts at its default polymesh, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (one of acis_solid, polymesh; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    },
+    {
+     "id": "c8",
+     "text": "the value polymesh is accepted (also written in upper case or with blanks around) and is stored as polymesh"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9441"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2447",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2447"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option file_version of the dwg export profile exists and starts at its default r2013, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (one of r2000, r2004, r2007, r2010, r2013, r2018; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9442"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2448",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2448"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option file_naming of the dwg export profile exists and starts at its default view_name, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (one of view_name, sheet_number, sheet_name_and_number; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9443"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2449",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2449"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option separate_files_per_view of the dwg export profile exists and starts at its default false, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (a yes-no switch; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9444"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2434",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2434"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the table layer_modifier starts empty (no entries, empty saved text), a lookup finds nothing, removing a missing key is refused with a message, and undo, redo and loading empty text on the empty table do nothing harmful"
+    },
+    {
+     "id": "c2",
+     "text": "adding stores each key with its value, a second add of a key replaces its value, a lookup returns the stored value, and removing a key deletes its entry"
+    },
+    {
+     "id": "c3",
+     "text": "a key or value that the layer or suffix rule refuses, a key containing = (text keys), and removing a missing key are refused with a message and change nothing"
+    },
+    {
+     "id": "c4",
+     "text": "the table saves as key=value lines in ascending key order and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted add, replacement or removal is one undo step, undo and redo walk through them in order, re-adding an identical pair is not a step, and a refused change is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9445"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-2446",
+   "tests": [
+    "extra::FamExchangeSettingsRevit2446"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the table non_plotting starts empty (no entries, empty saved text), a lookup finds nothing, removing a missing key is refused with a message, and undo, redo and loading empty text on the empty table do nothing harmful"
+    },
+    {
+     "id": "c2",
+     "text": "adding stores each key with its value, a second add of a key replaces its value, a lookup returns the stored value, and removing a key deletes its entry"
+    },
+    {
+     "id": "c3",
+     "text": "a key or value that the layer or non_plotting rule refuses, a key containing = (text keys), and removing a missing key are refused with a message and change nothing"
+    },
+    {
+     "id": "c4",
+     "text": "the table saves as key=value lines in ascending key order and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted add, replacement or removal is one undo step, undo and redo walk through them in order, re-adding an identical pair is not a step, and a refused change is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-9446"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0263",
+   "tests": [
+    "extra::FamExchangeSettingsArchicad0263"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option geometry_mode of the ifc translator profile exists and starts at its default extruded, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (one of extruded, brep, tessellated; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    },
+    {
+     "id": "c8",
+     "text": "the value brep is accepted (also written in upper case or with blanks around) and is stored as brep"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-9447"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0265",
+   "tests": [
+    "extra::FamExchangeSettingsArchicad0265"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option geometry_mode of the ifc translator profile exists and starts at its default extruded, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (one of extruded, brep, tessellated; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    },
+    {
+     "id": "c6",
+     "text": "the mesh detail level tessellation_level may leave its default 3 only while geometry_mode is tessellated: setting it otherwise, or leaving tessellated while it is set, is refused with a message naming the rule, and a load that breaks the rule is refused and changes nothing"
+    },
+    {
+     "id": "c7",
+     "text": "with geometry_mode tessellated the detail level accepts the whole numbers 1 to 5 (sign, blanks and leading zeros allowed, stored without them) and refuses any other text or number with a message"
+    },
+    {
+     "id": "c8",
+     "text": "the value tessellated is accepted (also written in upper case or with blanks around) and is stored as tessellated"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-9448"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0266",
+   "tests": [
+    "extra::FamExchangeSettingsArchicad0266"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option model_view of the ifc translator profile exists and starts at its default reference_view, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (one of coordination_view_2, reference_view, design_transfer_view; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    },
+    {
+     "id": "c8",
+     "text": "the value coordination_view_2 is accepted (also written in upper case or with blanks around) and is stored as coordination_view_2"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-9449"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0267",
+   "tests": [
+    "extra::FamExchangeSettingsArchicad0267"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option model_view of the ifc translator profile exists and starts at its default reference_view, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (one of coordination_view_2, reference_view, design_transfer_view; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    },
+    {
+     "id": "c8",
+     "text": "the value reference_view is accepted (also written in upper case or with blanks around) and is stored as reference_view"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-9450"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0268",
+   "tests": [
+    "extra::FamExchangeSettingsArchicad0268"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option model_view of the ifc translator profile exists and starts at its default reference_view, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (one of coordination_view_2, reference_view, design_transfer_view; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    },
+    {
+     "id": "c8",
+     "text": "the value design_transfer_view is accepted (also written in upper case or with blanks around) and is stored as design_transfer_view"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-9451"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0270",
+   "tests": [
+    "extra::FamExchangeSettingsArchicad0270"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option space_boundaries of the ifc translator profile exists and starts at its default none, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (one of none, level1, level2; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-9452"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0272",
+   "tests": [
+    "extra::FamExchangeSettingsArchicad0272"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option guid_handling of the ifc translator profile exists and starts at its default keep_if_valid, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (one of keep, regenerate, keep_if_valid; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-9453"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0273",
+   "tests": [
+    "extra::FamExchangeSettingsArchicad0273"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option property_set_export of the ifc translator profile exists and starts at its default selected, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (one of none, all, selected; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-9454"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0277",
+   "tests": [
+    "extra::FamExchangeSettingsArchicad0277"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option site_handling of the ifc translator profile exists and starts at its default project_origin, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (one of project_origin, survey_point, site_location; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    },
+    {
+     "id": "c7",
+     "text": "the placement offset site_offset_mm may leave its default 0 only while site_handling is survey_point or site_location: setting it otherwise, or going back to project_origin while it is set, is refused with a message naming the rule, and a load that breaks the rule is refused and changes nothing"
+    },
+    {
+     "id": "c6",
+     "text": "with site_handling survey_point the placement offset site_offset_mm accepts whole millimetres from -10000 to 10000 (a leading plus or minus sign, blanks around and leading zeros allowed, stored without plus sign and zeros, minus zero stored as 0) and refuses any other text or number with a message"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-9455"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0297",
+   "tests": [
+    "extra::FamExchangeSettingsArchicad0297"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the option file_version of the dwg translator profile exists and starts at its default r2018, an unknown option name is reported as unknown, and reading does not change the profile"
+    },
+    {
+     "id": "c2",
+     "text": "every accepted spelling (one of r2000, r2004, r2007, r2010, r2013, r2018; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    },
+    {
+     "id": "c3",
+     "text": "every other value is refused with a message that starts with the option name and states the reason, and the profile, undo and redo lists are left unchanged"
+    },
+    {
+     "id": "c4",
+     "text": "the profile saves as key=value lines in declaration order and loads back to the same values, and a load with an unknown option, a line without =, a repeated option or an invalid value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-9456"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0279",
+   "tests": [
+    "extra::FamExchangeSettingsArchicad0279"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the table element_class starts empty (no entries, empty saved text), a lookup finds nothing, removing a missing key is refused with a message, and undo, redo and loading empty text on the empty table do nothing harmful"
+    },
+    {
+     "id": "c2",
+     "text": "adding stores each key with its value, a second add of a key replaces its value, a lookup returns the stored value, and removing a key deletes its entry"
+    },
+    {
+     "id": "c3",
+     "text": "a key or value that the element_type or ifc_class rule refuses, a key containing = (text keys), and removing a missing key are refused with a message and change nothing"
+    },
+    {
+     "id": "c4",
+     "text": "the table saves as key=value lines in ascending key order and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted add, replacement or removal is one undo step, undo and redo walk through them in order, re-adding an identical pair is not a step, and a refused change is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-9457"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0282",
+   "tests": [
+    "extra::FamExchangeSettingsArchicad0282"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the table entity_override starts empty (no entries, empty saved text), a lookup finds nothing, removing a missing key is refused with a message, and undo, redo and loading empty text on the empty table do nothing harmful"
+    },
+    {
+     "id": "c2",
+     "text": "adding stores each key with its value, a second add of a key replaces its value, a lookup returns the stored value, and removing a key deletes its entry"
+    },
+    {
+     "id": "c3",
+     "text": "a key or value that the element_number or ifc_class rule refuses, a key containing = (text keys), and removing a missing key are refused with a message and change nothing"
+    },
+    {
+     "id": "c4",
+     "text": "the table saves as key=value lines in ascending key order and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted add, replacement or removal is one undo step, undo and redo walk through them in order, re-adding an identical pair is not a step, and a refused change is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-9458"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0291",
+   "tests": [
+    "extra::FamExchangeSettingsArchicad0291"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the table layer_conversion starts empty (no entries, empty saved text), a lookup finds nothing, removing a missing key is refused with a message, and undo, redo and loading empty text on the empty table do nothing harmful"
+    },
+    {
+     "id": "c2",
+     "text": "adding stores each key with its value, a second add of a key replaces its value, a lookup returns the stored value, and removing a key deletes its entry"
+    },
+    {
+     "id": "c3",
+     "text": "a key or value that the cad_layer or target_layer rule refuses, a key containing = (text keys), and removing a missing key are refused with a message and change nothing"
+    },
+    {
+     "id": "c4",
+     "text": "the table saves as key=value lines in ascending key order and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted add, replacement or removal is one undo step, undo and redo walk through them in order, re-adding an identical pair is not a step, and a refused change is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-9459"
+   ]
+  },
+  {
+   "id": "D8-ARCHICAD-CENSUS-0292",
+   "tests": [
+    "extra::FamExchangeSettingsArchicad0292"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the table pen_conversion starts empty (no entries, empty saved text), a lookup finds nothing, removing a missing key is refused with a message, and undo, redo and loading empty text on the empty table do nothing harmful"
+    },
+    {
+     "id": "c2",
+     "text": "adding stores each key with its value, a second add of a key replaces its value, a lookup returns the stored value, and removing a key deletes its entry"
+    },
+    {
+     "id": "c3",
+     "text": "a key or value that the cad_colour or pen rule refuses, a key containing = (text keys), and removing a missing key are refused with a message and change nothing"
+    },
+    {
+     "id": "c4",
+     "text": "the table saves as key=value lines in ascending key order and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
+    },
+    {
+     "id": "c5",
+     "text": "each accepted add, replacement or removal is one undo step, undo and redo walk through them in order, re-adding an identical pair is not a step, and a refused change is not a step"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census40_gate/profile.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-ARCHICAD-SPLITB-9460"
+   ]
+  }
+ ]
+}
