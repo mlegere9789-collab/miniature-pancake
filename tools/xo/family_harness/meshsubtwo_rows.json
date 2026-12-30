@@ -223,7 +223,7 @@
    }
   ],
   "code": "BLENDER",
-  "corpus": "28 table cases on a quad grid, a square tube, a wrapped torus, a cube, a triangle grid, a mix of quads and triangles, three triangles on one edge and two quads at a corner, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "corpus": "33 table cases on a quad grid, a square tube, a wrapped torus, a cube, a triangle grid, a mix of quads and triangles, three triangles on one edge, three quads on one edge (the ring stops at that edge with it included) and two quads at a corner, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
   "id": "D8-BLENDER-UV-0034",
   "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function EdgeRingThrough (src/mesh_edit_sq13b.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-5809; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
   "op": "EdgeRingThrough",
@@ -249,7 +249,7 @@
    }
   ],
   "code": "BLENDER",
-  "corpus": "28 table cases on a quad grid, a square tube, a wrapped torus, a cube, a triangle grid, a mix of quads and triangles, three triangles on one edge and two quads at a corner, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "corpus": "33 table cases on a quad grid, a square tube, a wrapped torus, a cube, a triangle grid, a mix of quads and triangles, three triangles on one edge, three quads on one edge (the ring stops at that edge with it included) and two quads at a corner, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
   "id": "D8-BLENDER-MESH-0124",
   "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function EdgeRingThrough (src/mesh_edit_sq13b.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-5810; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
   "op": "EdgeRingThrough",
@@ -293,7 +293,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "the sharp edge list equals the independently computed dihedral test for every case, including angles just under and just over the fold and exactly at it"
+    "text": "the sharp edge list equals the independently computed dihedral test for every case, including angles just under and just over the fold and exactly at it, a limit 2e-8 degrees under a fold (not marked, inside the slack) and 2e-7 and 2e-6 degrees under it (marked), and a three-face edge whose first two faces meet at 90 degrees (never marked)"
    },
    {
     "id": "c2",
@@ -305,14 +305,14 @@
    }
   ],
   "code": "BLENDER",
-  "corpus": "32 table cases on a cube, a 45 degree fold, a flat grid, a tetrahedron, three triangles on one edge and two quads at a corner, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "corpus": "45 table cases on a cube, a 45 degree fold, a flat grid, a tetrahedron, three triangles on one edge (also with the first two at 90 degrees), a fold of about 30 degrees with limits at both edges of the slack, and two quads at a corner, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
   "id": "D8-BLENDER-MESH-0144",
   "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function SharpMeshEdges (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-5812; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
   "op": "SharpMeshEdges",
   "rest": "the reference application's own definition of the operator (selection scope, the extend option, custom normals, face smoothing flags) and equality with its output",
   "source": "mesh_edit.cpp",
   "split_id": "D8-BLENDER-SPLITB-5812",
-  "statement": "Set Sharpness by Angle on a mesh (kernels SharpMeshEdges and ShadeSmoothByAngle): an edge used by exactly two faces is marked sharp when the angle between the unit normals of the two faces is more than the given angle in degrees (an edge exactly at the angle is not marked), edges on a boundary or used by three faces are never marked, and the marking is returned sorted; the shading form marks the same edges, reports the faces smooth, and with the keep option adds the earlier sharp marks that name an edge of the mesh (in either vertex order) while without it the earlier marks are dropped; a negative or non-finite angle is refused with an invalid-argument error.",
+  "statement": "Set Sharpness by Angle on a mesh (kernels SharpMeshEdges and ShadeSmoothByAngle): an edge used by exactly two faces is marked sharp when the angle between the unit normals of the two faces is more than the given angle in degrees plus a slack of 1e-9 radian (so an edge exactly at the angle, or above it by under about 6e-8 degrees, is not marked), edges on a boundary or used by three faces are never marked, and the marking is returned sorted; the shading form marks the same edges, reports the faces smooth, and with the keep option adds the earlier sharp marks that name an edge of the mesh (in either vertex order) while without it the earlier marks are dropped; a negative or non-finite angle is refused with an invalid-argument error.",
   "test": "extra::FamMeshSubTwoSetSharpnessByAngle",
   "tolerance": {
    "class": "EXACT",
@@ -323,7 +323,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "the non-manifold edge list equals the independently computed list for every combination of the three kinds on every mesh of the table"
+    "text": "the non-manifold edge list equals the independently computed list for every combination of the three kinds on every mesh of the table, including an edge of three faces whose first two uses run the same way (listed by the three-or-more kind only, never by the same-direction kind)"
    },
    {
     "id": "c2",
@@ -331,14 +331,14 @@
    }
   ],
   "code": "RHINO",
-  "corpus": "37 table cases on three triangles on one edge, two quads with a shared edge walked the same way, a cube, an open grid, a mix and three stacked triangles, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "corpus": "45 table cases on three triangles on one edge, two quads with a shared edge walked the same way, a cube, an open grid, a mix and three stacked triangles, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
   "id": "D8-RHINO-MESH-0026",
   "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function NonManifoldMeshEdges (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-RHINO-SPLITB-5813; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
   "op": "NonManifoldMeshEdges",
   "rest": "turning those faces into a separate mesh object, the faces next to a non-manifold edge that are not interior, the welding rule of the command and equality with the reference application's result",
   "source": "mesh_edit.cpp",
   "split_id": "D8-RHINO-SPLITB-5813",
-  "statement": "The non-manifold part of a mesh that Separate Non-Manifold Faces works from (kernels NonManifoldMeshEdges and InteriorMeshFaces): the edges used by one face (boundary), by three or more faces, and by two faces that walk the edge the same way, each kind switchable, returned sorted; and the faces all of whose edges are used by three or more faces.",
+  "statement": "The non-manifold part of a mesh that Separate Non-Manifold Faces works from (kernels NonManifoldMeshEdges and InteriorMeshFaces): the edges used by one face (boundary), by three or more faces, and by exactly two faces that walk the edge the same way (an edge of three faces whose first two uses agree is not of that kind), each kind switchable, returned sorted; and the faces all of whose edges are used by three or more faces.",
   "test": "extra::FamMeshSubTwoNonManifoldFaces",
   "tolerance": {
    "class": "EXACT",
@@ -429,14 +429,14 @@
    }
   ],
   "code": "RHINO",
-  "corpus": "8 table cases on a cube, a 45 degree fold, a tetrahedron, a flat grid and three triangles on one edge, with angles just under, at and just over the fold angle, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
+  "corpus": "12 table cases on a cube, a 45 degree fold, a tetrahedron, a flat grid and three triangles on one edge (also with the first two at 90 degrees), with angles just under, at and just over the fold angle and a fold of about 30 degrees with limits at both edges of the slack, expected values from tools/xo/family_harness/gen_meshsubtwo.py",
   "id": "D8-RHINO-MESH-0031",
   "notes": "P2 meshsub2 2026-12-30: table-driven family test (tests/extra/fam_meshsubtwo_tests.cpp, data from tools/xo/family_harness/gen_meshsubtwo.py) of the existing kernel function EdgeSplitByAngle (src/mesh_edit.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-RHINO-SPLITB-5816; the functions take the mesh by const reference, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's output data is not claimed.",
   "op": "EdgeSplitByAngle",
   "rest": "unwelding a hand-picked edge selection, the vertex numbering, shading and vertex data of the result, and equality with the reference application's result",
   "source": "mesh_edit.cpp",
   "split_id": "D8-RHINO-SPLITB-5816",
-  "statement": "Making creases by unwelding the edges whose two faces meet at more than a given angle (kernels EdgeSplitByAngle with SharpMeshEdges and SplitMeshEdges): the edges used by two faces whose normals differ by more than the angle (not those exactly at it) are unwelded, each vertex group that stays joined across the other edges keeps one vertex, and faces keep their positions; a negative or non-numeric angle is refused with an invalid-argument error.",
+  "statement": "Making creases by unwelding the edges whose two faces meet at more than a given angle (kernels EdgeSplitByAngle with SharpMeshEdges and SplitMeshEdges): the edges used by two faces whose normals differ by more than the angle plus a slack of 1e-9 radian (not those exactly at it or above it by under about 6e-8 degrees) are unwelded, an edge of three faces is never unwelded, each vertex group that stays joined across the other edges keeps one vertex, and faces keep their positions; a negative or non-numeric angle is refused with an invalid-argument error.",
   "test": "extra::FamMeshSubTwoUnweldByAngle",
   "tolerance": {
    "class": "EXACT",

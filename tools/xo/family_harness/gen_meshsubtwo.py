@@ -9,7 +9,7 @@ the 12 edges of a cube at 90 degrees, ...) are asserted against the general orac
   dino8-kernel/tests/extra/fam_meshsubtwo_tests.cpp     one D8_EXTRA_TEST per Register row
   tools/xo/family_harness/meshsubtwo_rows.json          Register edits (statement, acceptance, notes, clauses)
 `--check` fails if a committed output differs.  python3.9, standard library only."""
-import itertools, json, math, os, sys
+import itertools, json, math, os, struct, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 OUT_DATA = os.path.join(ROOT, "dino8-kernel/tests/extra/data/fam_meshsubtwo_data.h")
@@ -92,6 +92,21 @@ def fin():
 def fold():
     """two unit quads sharing the edge y = 1 and meeting at 45 degrees"""
     return [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 1.0, 0.0), (0.0, 1.0, 0.0), (1.0, 2.0, 1.0), (0.0, 2.0, 1.0)], [[0, 1, 2, 3], [3, 2, 4, 5]]
+
+def fin90():
+    """three triangles on the one edge 0-1; the first two meet at 90 degrees (normals +z and +y), the third at 90 degrees to the first"""
+    return [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.5, 1.0, 0.0), (0.5, 0.0, 1.0), (0.5, -1.0, 0.0)], [[0, 1, 2], [1, 0, 3], [0, 1, 4]]
+
+def slackfold():
+    """two quads sharing the edge y = 1 and meeting at about 30 degrees (the second rises by sin 30 over cos 30, rounded to single precision)"""
+    f32 = lambda v: struct.unpack("f", struct.pack("f", v))[0]   # the mesh stores single-precision vertices, so the table uses values that are exact in single precision
+    c, s_ = f32(math.cos(math.radians(30.0))), f32(math.sin(math.radians(30.0)))
+    return [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 1.0, 0.0), (0.0, 1.0, 0.0), (1.0, f32(1.0 + c), s_), (0.0, f32(1.0 + c), s_)], [[0, 1, 2, 3], [3, 2, 4, 5]]
+
+def fanquads():
+    """three quads on the one edge 0-1: quad 0 on the +y side, quad 1 on the -y side, quad 2 rising in +z"""
+    return [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 1.0, 0.0), (0.0, 1.0, 0.0), (1.0, -1.0, 0.0), (0.0, -1.0, 0.0), (1.0, 0.0, 1.0), (0.0, 0.0, 1.0)], \
+           [[0, 1, 2, 3], [1, 0, 5, 4], [0, 1, 6, 7]]
 
 def tetra():
     return [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)], [[0, 2, 1], [0, 1, 3], [0, 3, 2], [1, 2, 3]]
@@ -413,6 +428,16 @@ def edge_ring(P, F, a, b):
     for e in sorted(seen):
         flat += [e[0], e[1]]
     return flat, closed
+
+SLACK_DELTAS = (2e-8, 2e-7, 2e-6)
+
+def fold_degrees(m):
+    n0, n1 = unit(newell(m[0], m[1][0])), unit(newell(m[0], m[1][1]))
+    return math.degrees(math.acos(dot(n0, n1)))
+
+def slack_limit(m, below):
+    """the limit angle, `below` degrees under the fold angle of a two-face mesh"""
+    return fold_degrees(m) - below
 
 def sharp_edges(P, F, ang):
     ef = edge_faces(F)
@@ -837,6 +862,7 @@ def build_rows():
     c1 = ring_cases([("grid 3x2", grid(3, 2), [(0, 1), (5, 6), (1, 5), (4, 8), (9, 10)]), ("cylinder", cyl, [(0, 1), (0, 4), (5, 9), (8, 9)]), ("torus", tor, [(0, 1), (0, 4), (5, 6)]),
                      ("cube", cube(), [(0, 1), (4, 7)]), ("triangle grid", tg22, [(0, 1), (1, 4)]), ("quads and triangles", mixed, [(0, 1), (3, 4), (1, 4), (2, 5)]),
                      ("three triangles on one edge", fin(), [(0, 1)]), ("two quads at a corner", bow, [(0, 1), (0, 3)]),
+                     ("three quads on one edge", fanquads(), [(2, 3), (4, 5), (6, 7), (0, 1), (1, 2)]),
                      ("one triangle", ([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0)], [[0, 1, 2]]), [(0, 1), (2, 0), (1, 2)]), ("grid 3x2 with the labels 0 and 4 exchanged", relabel(grid(3, 2), [4, 1, 2, 3, 0] + list(range(5, 12))), [(5, 6), (1, 5)])])
     r2 = [case("edge that is not in the mesh", 9, grid(2, 2), p=0, q=8), case("vertex past the end", 9, grid(2, 2), p=0, q=99)]
     for rid, test, text, nm in [("D8-BLENDER-UV-0034", "FamMeshSubTwoEdgeRingSelectUv", "Edge Ring Select on a UV layout held as a mesh", "UV"),
@@ -850,7 +876,7 @@ def build_rows():
             "the reference application's own definition of ring selection (pole and non-quad handling, multiple selected edges, hidden elements, selection mode) and equality with its output",
             [("c1", "the ring edge list and the closed flag equal the independently computed ring for every case of the table", "CheckInts", sub_c1),
              ("c2", "an edge that is not in the mesh is refused with an invalid-argument error", "CheckRefused", r2)],
-            "%d table cases on a quad grid, a square tube, a wrapped torus, a cube, a triangle grid, a mix of quads and triangles, three triangles on one edge and two quads at a corner" % len(c1),
+            "%d table cases on a quad grid, a square tube, a wrapped torus, a cube, a triangle grid, a mix of quads and triangles, three triangles on one edge, three quads on one edge (the ring stops at that edge with it included) and two quads at a corner" % len(c1),
             EXACT, code)
 
     def loop_cases(meshes):
@@ -879,6 +905,7 @@ def build_rows():
 
     # ---- sharp edges
     fo = fold()
+    sf = slackfold()
     fl33 = grid(3, 3)
     def sharp_case(name, m, ang):
         return case("%s, angle %s" % (name, ang), 10, m, d=ang, exp=[flat_pairs(sharp_edges(m[0], m[1], ang))])
@@ -886,7 +913,11 @@ def build_rows():
          [sharp_case("flat grid", fl33, a) for a in (0.0, 10.0)] + [sharp_case("tetrahedron", tetra(), a) for a in (0.0, 89.9, 90.0, 90.1, 125.2, 125.3)] + \
          [sharp_case("two coincident triangles facing opposite ways", sandwich(), a) for a in (0.0, 179.9, 180.0)] + \
          [sharp_case("fold of 45 degrees plus 2.7e-5 degrees (a big quad rising 1048577 over 1048576)", bigfold(), a) for a in (45.0, 45.00003, 44.9)] + \
-         [sharp_case("three triangles on one edge", fin(), 0.0), sharp_case("two quads at a corner", bow, 0.0)]
+         [sharp_case("three triangles on one edge", fin(), 0.0), sharp_case("two quads at a corner", bow, 0.0),
+          sharp_case("three triangles on one edge, the first two at 90 degrees", fin90(), 10.0), sharp_case("three triangles on one edge, the first two at 90 degrees", fin90(), 0.0),
+          sharp_case("three triangles on one edge, the first two at 90 degrees", fin90(), 80.0)] + \
+         [sharp_case("fold of about 30 degrees, limit %s degrees under the fold" % dl, sf, slack_limit(sf, dl)) for dl in SLACK_DELTAS] + \
+         [sharp_case("fold of about 30 degrees, limit exactly the fold", sf, slack_limit(sf, 0.0)), sharp_case("fold of about 30 degrees, limit 1e-5 degrees above the fold", sf, slack_limit(sf, -1e-5))]
     def shade_case(name, m, ang, keep, existing):
         sharp = {key(a, b) for a, b in sharp_edges(m[0], m[1], ang)}
         if keep:
@@ -895,26 +926,29 @@ def build_rows():
         return case("%s, angle %s, %s, existing %s" % (name, ang, "keep" if keep else "replace", existing), 11, m, d=ang, r=int(keep), edges=existing, exp=[flat_pairs(sorted(sharp)), [1]])
     c2 = [shade_case("cube", cube(), 89.9, True, [(1, 0), (0, 7), (3, 7), (0, 99)]), shade_case("cube", cube(), 89.9, False, [(1, 0), (0, 7)]), shade_case("cube", cube(), 90.0, True, [(5, 6)]),
           shade_case("cube", cube(), 90.0, False, [(5, 6)]), shade_case("flat grid", fl33, 30.0, True, [(5, 6), (6, 10)]), shade_case("45 degree fold", fo, 44.9, True, [(0, 1)]),
-          shade_case("45 degree fold", fo, 45.0, True, [])]
+          shade_case("45 degree fold", fo, 45.0, True, []),
+          shade_case("three triangles on one edge, the first two at 90 degrees", fin90(), 10.0, True, []), shade_case("three triangles on one edge, the first two at 90 degrees", fin90(), 10.0, False, [(0, 1)])] + \
+         [shade_case("fold of about 30 degrees, limit %s degrees under the fold" % dl, sf, slack_limit(sf, dl), False, []) for dl in SLACK_DELTAS]
     c3 = [case("negative angle", 10, cube(), d=-1.0), case("angle not a number", 10, cube(), d=float("nan")), case("angle infinite", 10, cube(), d=float("inf")),
           case("negative angle in shade smooth", 11, cube(), d=-1.0)]
     row("D8-BLENDER-MESH-0144", "FamMeshSubTwoSetSharpnessByAngle", "SharpMeshEdges",
         "Set Sharpness by Angle on a mesh (kernels SharpMeshEdges and ShadeSmoothByAngle): an edge used by exactly two faces is marked sharp when the angle between the unit "
-        "normals of the two faces is more than the given angle in degrees (an edge exactly at the angle is not marked), edges on a boundary or used by three faces are never marked, "
+        "normals of the two faces is more than the given angle in degrees plus a slack of 1e-9 radian (so an edge exactly at the angle, or above it by under about 6e-8 degrees, is not marked), edges on a boundary or used by three faces are never marked, "
         "and the marking is returned sorted; the shading form marks the same edges, reports the faces smooth, and with the keep option adds the earlier sharp marks that name an edge of the mesh "
         "(in either vertex order) while without it the earlier marks are dropped; a negative or non-finite angle is refused with an invalid-argument error.",
         "the reference application's own definition of the operator (selection scope, the extend option, custom normals, face smoothing flags) and equality with its output",
-        [("c1", "the sharp edge list equals the independently computed dihedral test for every case, including angles just under and just over the fold and exactly at it", "CheckInts", c1),
+        [("c1", "the sharp edge list equals the independently computed dihedral test for every case, including angles just under and just over the fold and exactly at it, a limit 2e-8 degrees under a fold (not marked, inside the slack) and 2e-7 and 2e-6 degrees under it (marked), and a three-face edge whose first two faces meet at 90 degrees (never marked)", "CheckInts", c1),
          ("c2", "the shading form returns the marked edges and the smooth flag, with and without the keep option and with earlier marks, some not in the mesh", "CheckInts", c2),
          ("c3", "a negative, infinite or non-numeric angle is refused with an invalid-argument error", "CheckRefused", c3)],
-        "%d table cases on a cube, a 45 degree fold, a flat grid, a tetrahedron, three triangles on one edge and two quads at a corner" % (len(c1) + len(c2)), EXACT, "mesh_edit.cpp")
+        "%d table cases on a cube, a 45 degree fold, a flat grid, a tetrahedron, three triangles on one edge (also with the first two at 90 degrees), a fold of about 30 degrees with limits at both edges of the slack, and two quads at a corner" % (len(c1) + len(c2)), EXACT, "mesh_edit.cpp")
 
     # ---- non-manifold
     nc = ([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 1.0, 0.0), (0.0, 1.0, 0.0), (2.0, 0.0, 0.0), (2.0, 1.0, 0.0)], [[0, 1, 2, 3], [1, 2, 5, 4]])  # shared edge 1-2 walked 1->2 by both
     mixed_nm = ([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.5, 1.0, 0.0), (0.5, -1.0, 0.0), (0.5, 0.0, 1.0), (3.0, 0.0, 0.0), (4.0, 0.0, 0.0), (3.0, 1.0, 0.0), (4.0, 1.0, 0.0), (3.5, 2.0, 0.0)],
                 [[0, 1, 2], [1, 0, 3], [0, 1, 4], [5, 6, 8, 7], [7, 8, 9]])
+    same3 = ([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.5, 1.0, 0.0), (0.5, -1.0, 0.0), (0.5, 0.0, 1.0)], [[0, 1, 2], [0, 1, 3], [1, 0, 4]])  # edge 0-1 walked 0->1, 0->1, 1->0
     c1 = []
-    for name, m in [("three triangles on one edge", fin()), ("two quads with the shared edge walked the same way", nc), ("cube", cube()), ("open grid 2x1", grid(2, 1)), ("mixed", mixed_nm)]:
+    for name, m in [("three triangles on one edge", fin()), ("three triangles on one edge, the first two walking it the same way", same3), ("two quads with the shared edge walked the same way", nc), ("cube", cube()), ("open grid 2x1", grid(2, 1)), ("mixed", mixed_nm)]:
         for flags in itertools.product((1, 0), repeat=3):
             if name in ("cube", "open grid 2x1") and flags not in ((1, 1, 1), (1, 0, 0), (0, 0, 1)):
                 continue
@@ -930,9 +964,9 @@ def build_rows():
           ("cube", cube()), ("three triangles on one edge", fin()), ("open grid 2x1", grid(2, 1))]]
     row("D8-RHINO-MESH-0026", "FamMeshSubTwoNonManifoldFaces", "NonManifoldMeshEdges",
         "The non-manifold part of a mesh that Separate Non-Manifold Faces works from (kernels NonManifoldMeshEdges and InteriorMeshFaces): the edges used by one face (boundary), by three or "
-        "more faces, and by two faces that walk the edge the same way, each kind switchable, returned sorted; and the faces all of whose edges are used by three or more faces.",
+        "more faces, and by exactly two faces that walk the edge the same way (an edge of three faces whose first two uses agree is not of that kind), each kind switchable, returned sorted; and the faces all of whose edges are used by three or more faces.",
         "turning those faces into a separate mesh object, the faces next to a non-manifold edge that are not interior, the welding rule of the command and equality with the reference application's result",
-        [("c1", "the non-manifold edge list equals the independently computed list for every combination of the three kinds on every mesh of the table", "CheckInts", c1),
+        [("c1", "the non-manifold edge list equals the independently computed list for every combination of the three kinds on every mesh of the table, including an edge of three faces whose first two uses run the same way (listed by the three-or-more kind only, never by the same-direction kind)", "CheckInts", c1),
          ("c2", "the interior face list equals the faces whose every edge has three or more users", "CheckInts", c2)],
         "%d table cases on three triangles on one edge, two quads with a shared edge walked the same way, a cube, an open grid, a mix and three stacked triangles" % (len(c1) + len(c2)), EXACT, "mesh_edit.cpp")
 
@@ -997,18 +1031,19 @@ def build_rows():
         return case("%s, split at angle %s" % (name, ang), 19, m, d=ang, ordered=1, expf=pos, expg=unweld_groups(m[0], m[1], es), expv=unweld_vlist(m[0], m[1], es))
     a1 = [angle_case("cube", cb, 89.9), angle_case("cube", cb, 90.0), angle_case("45 degree fold", fo, 44.9), angle_case("45 degree fold", fo, 45.0), angle_case("tetrahedron", tetra(), 100.0),
           angle_case("two coincident triangles facing opposite ways", sandwich(), 179.0),
-          angle_case("flat grid", fl33, 0.0), angle_case("three triangles on one edge", fin(), 0.0)]
+          angle_case("flat grid", fl33, 0.0), angle_case("three triangles on one edge", fin(), 0.0), angle_case("three triangles on one edge, the first two at 90 degrees", fin90(), 10.0)] + \
+         [angle_case("fold of about 30 degrees, limit %s degrees under the fold" % dl, sf, slack_limit(sf, dl)) for dl in SLACK_DELTAS]
     a2 = [case("negative angle", 19, cb, d=-1.0), case("angle not a number", 19, cb, d=float("nan"))]
     row("D8-RHINO-MESH-0031", "FamMeshSubTwoUnweldByAngle", "EdgeSplitByAngle",
         "Making creases by unwelding the edges whose two faces meet at more than a given angle (kernels EdgeSplitByAngle with SharpMeshEdges and SplitMeshEdges): the edges used by two faces "
-        "whose normals differ by more than the angle (not those exactly at it) are unwelded, each vertex group that stays joined across the other edges keeps one vertex, and faces keep "
+        "whose normals differ by more than the angle plus a slack of 1e-9 radian (not those exactly at it or above it by under about 6e-8 degrees) are unwelded, an edge of three faces is never unwelded, each vertex group that stays joined across the other edges keeps one vertex, and faces keep "
         "their positions; a negative or non-numeric angle is refused with an invalid-argument error.",
         "unwelding a hand-picked edge selection, the vertex numbering, shading and vertex data of the result, and equality with the reference application's result",
         [("c1", "the output vertex groups equal the independently computed unwelding at the sharp edges for every case", "CheckGroups", a1),
          ("c2", "every face keeps its index, its corner order and its corner positions", "CheckFaces", a1),
          ("c3", "the result keeps the used vertices in index order and appends one more vertex per further group, in vertex order", "CheckVertices", a1),
          ("c4", "a negative or non-numeric angle is refused with an invalid-argument error", "CheckRefused", a2)],
-        "%d table cases on a cube, a 45 degree fold, a tetrahedron, a flat grid and three triangles on one edge, with angles just under, at and just over the fold angle" % len(a1), EXACT, "mesh_edit.cpp")
+        "%d table cases on a cube, a 45 degree fold, a tetrahedron, a flat grid and three triangles on one edge (also with the first two at 90 degrees), with angles just under, at and just over the fold angle and a fold of about 30 degrees with limits at both edges of the slack" % len(a1), EXACT, "mesh_edit.cpp")
 
     # ---- dissolve
     sq2 = ([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 1.0, 0.0), (0.0, 1.0, 0.0), (0.5, 0.5, 0.0)], [[0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4]])
@@ -1063,13 +1098,17 @@ def build_rows():
         fc, vl = dissolve(m[0], m[1], gl)
         return case("%s, dissolve vertices %s" % (name, verts), 17, m, a=verts, expf=fc, expv=vl)
     sq2c = ([(0.5, 0.5, 0.0), (0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 1.0, 0.0), (0.0, 1.0, 0.0)], [[1, 2, 0], [2, 3, 0], [3, 4, 0], [4, 1, 0]])
+    fan3 = (sq2c[0], sq2c[1] + [[1, 2, 0]])           # the square of four triangles round vertex 0 plus a second copy of one face: edges 0-1 and 0-2 have three faces
+    fan4 = (sq2c[0] + [(0.5, -1.0, 0.5)], sq2c[1] + [[0, 1, 5], [1, 0, 5]])   # plus two faces on a new vertex 5 that both use edge 0-1: it has four faces, every other edge of 0 has two
     p2 = ([(0.0, 0.0, 0.0), (2.0, 0.0, 0.0), (4.0, 0.0, 0.0), (0.0, 2.0, 0.0), (2.0, 2.0, 0.0), (4.0, 2.0, 0.0), (1.0, 1.0, 0.0), (3.0, 1.0, 0.0)],
           [[0, 1, 6], [1, 4, 6], [4, 3, 6], [3, 0, 6], [1, 2, 7], [2, 5, 7], [5, 4, 7], [4, 1, 7]])
     c1 = [dis_v("square of four triangles", sq2, [4]), dis_v("three triangles", tri3, [3]), dis_v("two squares of four triangles", p2, [6]), dis_v("two squares of four triangles", p2, [7]),
           dis_v("two squares of four triangles", p2, [6, 7]), dis_v("three triangles", tri3, [3, 3]), dis_v("square of four triangles", sq2, []),
           dis_v("square of four triangles with the centre numbered 0", sq2c, [0])]
     c2 = [case("vertex on the boundary", 17, sq2, a=[0]), case("vertex past the end", 17, sq2, a=[9]), case("vertex one past the end", 17, sq2, a=[5]), case("negative vertex", 17, sq2, a=[-1]), case("vertex that no face uses", 17, islands(), a=[11]),
-          case("vertex on an edge of three faces", 17, fin(), a=[0])]
+          case("vertex on an edge of three faces", 17, fin(), a=[0]),
+          case("interior vertex whose other edges have two faces each, two edges have three", 17, fan3, a=[0]),
+          case("interior vertex whose other edges have two faces each, one edge has four", 17, fan4, a=[0])]
     row("D8-BLENDER-MESH-0028", "FamMeshSubTwoDissolveVerticesMesh", "DissolveVertices",
         "Dissolve Vertices on a mesh (kernel DissolveVertices): every listed interior vertex (all its edges used by two faces) disappears and the faces around it become one polygon bounded "
         "by their outline; faces around several listed vertices that touch become one polygon, an empty list or a repeated vertex changes nothing more, and other faces are kept; a vertex "
@@ -1136,6 +1175,10 @@ def sanity():
     assert closed and flat == flat_pairs([(0, 1), (4, 5), (8, 9), (12, 13)])
     P, F = fold()
     assert sharp_edges(P, F, 44.9) == [(2, 3)] and sharp_edges(P, F, 45.0) == []
+    sf = slackfold()
+    assert [bool(sharp_edges(sf[0], sf[1], slack_limit(sf, dl))) for dl in SLACK_DELTAS] == [False, True, True]   # both edges of the 1e-9 radian slack
+    assert not sharp_edges(sf[0], sf[1], slack_limit(sf, 0.0)) and not sharp_edges(sf[0], sf[1], slack_limit(sf, -1e-5))
+    assert sharp_edges(*fin90(), 10.0) == [] and nonmanifold_edges([[0, 1, 2], [0, 1, 3], [1, 0, 4]], False, False, True) == []
     P, F = wheel()
     assert shortest(P, F, 0, 4, False, False)[0] == [0, 1, 2, 3, 4]
 

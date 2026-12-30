@@ -40,8 +40,8 @@
    "name": "linked_sq13",
    "gate": "parity/qc/w0_p2_meshsubtwo_gate/linked_sq13.json",
    "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
-   "lines": "21-57,121-149",
-   "what": "FaceRings, CheckVertices, Sorted, Find, LinkedVerticesOf, LinkedFacesOf",
+   "lines": "17-57,121-149",
+   "what": "FaceRings, Bad, CheckVertices, Sorted, Find, LinkedVerticesOf, LinkedFacesOf",
    "rows": ["D8-BLENDER-UV-0037"]
   },
   {
