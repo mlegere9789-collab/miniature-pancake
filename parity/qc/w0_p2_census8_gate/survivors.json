@@ -1,5 +1,5 @@
 {
- "note": "Survivors of the three mutgate2 runs at the branch tip (seed 59 (groups A1 A2 B1 C1 C2) and 60 (group B2)). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "note": "Survivors of the six mutgate2 runs at the branch code tip 12f7abf43 (seed 61, all groups). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
  "gate_groups": {
   "A1": {
    "tried": 620,
@@ -7,7 +7,7 @@
    "survived": 34,
    "compile_failed": 4,
    "kill_rate": 0.9448,
-   "seed": "59"
+   "seed": "61"
   },
   "A2": {
    "tried": 162,
@@ -15,7 +15,7 @@
    "survived": 6,
    "compile_failed": 2,
    "kill_rate": 0.9625,
-   "seed": "59"
+   "seed": "61"
   },
   "B1": {
    "tried": 106,
@@ -23,7 +23,7 @@
    "survived": 8,
    "compile_failed": 2,
    "kill_rate": 0.9231,
-   "seed": "59"
+   "seed": "61"
   },
   "C1": {
    "tried": 309,
@@ -31,7 +31,7 @@
    "survived": 1,
    "compile_failed": 3,
    "kill_rate": 0.9967,
-   "seed": "59"
+   "seed": "61"
   },
   "C2": {
    "tried": 207,
@@ -39,7 +39,7 @@
    "survived": 13,
    "compile_failed": 1,
    "kill_rate": 0.9369,
-   "seed": "59"
+   "seed": "61"
   },
   "B2": {
    "tried": 182,
@@ -47,7 +47,7 @@
    "survived": 16,
    "compile_failed": 3,
    "kill_rate": 0.9106,
-   "seed": "60"
+   "seed": "61"
   }
  },
  "sanitizer_runs": [

@@ -633,8 +633,8 @@
     "parity/qc/w0_p2_census8_gate/B1.json"
    ],
    "own_mutants": 70,
-   "own_killed": 64,
-   "own_kill_rate": 0.9143,
+   "own_killed": 63,
+   "own_kill_rate": 0.9,
    "split_rows": [
     "D8-BLENDER-SPLITB-5860"
    ]
