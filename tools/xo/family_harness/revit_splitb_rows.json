@@ -130,7 +130,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "10 cases of DevelopedLength (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "11 cases of DevelopedLength (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-STRUCT-0019",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: sum of legs less allowances; c2: a single leg has no bend; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8705.",
   "op": "DevelopedLength",
@@ -184,7 +184,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "13 cases of BarGroupTotals (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "15 cases of BarGroupTotals (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-STRUCT-0025",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: count and length are sums over the groups; c2: mass follows the diameter; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8707.",
   "op": "BarGroupTotals",
@@ -296,7 +296,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "11 cases of StockSplit (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "13 cases of StockSplit (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-STRUCT-0078",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: a bar within the stock is one piece; c2: pieces and last piece; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8711.",
   "op": "StockSplit",
@@ -375,7 +375,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "10 cases of PlanVolume (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "14 cases of PlanVolume (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-STRUCT-0007",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: area times thickness; c2: winding does not matter; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8714.",
   "op": "PlanVolume",
@@ -491,7 +491,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "10 cases of RotatedExtent (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "11 cases of RotatedExtent (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-STRUCT-0041",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: a quarter turn swaps the sizes; c2: no turn and a half turn keep the sizes; c3: an oblique angle; c4: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8718.",
   "op": "RotatedExtent",
@@ -632,7 +632,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "14 cases of DuctGeometry (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "15 cases of DuctGeometry (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-SYS-0001",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: length is the end point distance; c2: area and hydraulic diameter; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8723.",
   "op": "DuctGeometry",
@@ -661,7 +661,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "15 cases of DarcyLoss (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "17 cases of DarcyLoss (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-SYS-0088",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: laminar flow; c2: turbulent smooth and rough pipe; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8724.",
   "op": "DarcyLoss",
@@ -860,7 +860,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "9 cases of ShareFlow (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "10 cases of ShareFlow (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-SYS-0064",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: shares in proportion; c2: zero total flow; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8731.",
   "op": "ShareFlow",
@@ -935,7 +935,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "8 cases of PanelTotals (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "13 cases of PanelTotals (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-SYS-0040",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: circuit totals and panel total; c2: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8734.",
   "op": "PanelTotals",
@@ -1026,7 +1026,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "13 cases of RatingCheck (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "16 cases of RatingCheck (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-ANALYZE-0015",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: single phase; c2: three phase; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8737.",
   "op": "RatingCheck",
@@ -1059,7 +1059,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "19 cases of WireByAmpacity (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "20 cases of WireByAmpacity (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-SYS-0070",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: smallest sufficient entry; c2: equal to an ampacity; c3: just above an ampacity; c4: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8738.",
   "op": "WireByAmpacity",
@@ -1088,7 +1088,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "14 cases of ConduitFill (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "16 cases of ConduitFill (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-SYS-0072",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: allowed share by wire count; c2: the flag at the limit; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8739.",
   "op": "ConduitFill",
@@ -1142,7 +1142,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "13 cases of SplitSpace (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "17 cases of SplitSpace (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-SYS-0048",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: vertical separator; c2: horizontal separator; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8741.",
   "op": "SplitSpace",
@@ -1171,7 +1171,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "10 cases of ParallelRun (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "11 cases of ParallelRun (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-SYS-0024",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: points of the copy; c2: perpendicular distance equals the spacing; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8742.",
   "op": "ParallelRun",
@@ -1200,7 +1200,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "12 cases of ShortestRoute (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "26 cases of ShortestRoute (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-SYS-0050",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: a known maze; c2: open and straight; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8743.",
   "op": "ShortestRoute",
@@ -1258,7 +1258,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "10 cases of HeadCount (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "11 cases of HeadCount (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-SYS-0029",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: exact multiples; c2: rounded up; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8745.",
   "op": "HeadCount",
@@ -1291,7 +1291,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "6 cases of RiserLengths (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "8 cases of RiserLengths (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-SYS-0081",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: a pure riser; c2: mixed; c3: a level run has no vertical length; c4: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8746.",
   "op": "RiserLengths",
@@ -1370,7 +1370,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "9 cases of ElementCarbon (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "10 cases of ElementCarbon (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-ANALYZE-0022",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: volume times density times factor; c2: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8749.",
   "op": "ElementCarbon",
@@ -1424,7 +1424,7 @@
     "text": "the highest level allowed"
    }
   ],
-  "corpus": "11 cases of LevelTotals (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "13 cases of LevelTotals (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-ANALYZE-0024",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: per level sums; c2: refusals; c3: the highest level allowed; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8751.",
   "op": "LevelTotals",
@@ -1482,7 +1482,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "15 cases of PointSourceIlluminance (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "17 cases of PointSourceIlluminance (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-ANALYZE-0029",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: inverse square law at normal incidence; c2: cosine law; c3: facing away; c4: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8753.",
   "op": "PointSourceIlluminance",
@@ -1511,7 +1511,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "10 cases of FaceAreaNormal (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "15 cases of FaceAreaNormal (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-ANALYZE-0005",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: axis planes; c2: tilted and reversed; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8754.",
   "op": "FaceAreaNormal",
@@ -1561,7 +1561,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "10 cases of OpeningAreas (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "12 cases of OpeningAreas (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-ANALYZE-0006",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: opening and glazing; c2: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8756.",
   "op": "OpeningAreas",
@@ -1594,7 +1594,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "13 cases of SteadyLoad (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "19 cases of SteadyLoad (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-ANALYZE-0001",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: fabric loss; c2: ventilation loss; c3: zero temperature difference; c4: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8757.",
   "op": "SteadyLoad",
@@ -1648,7 +1648,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "13 cases of OverlappingPairs (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "corpus": "14 cases of OverlappingPairs (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
   "id": "D8-REVIT-ANALYZE-0026",
   "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: seeded overlaps; c2: touching and separate boxes do not count; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8759.",
   "op": "OverlappingPairs",

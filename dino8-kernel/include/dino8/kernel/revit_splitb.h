@@ -6,6 +6,7 @@
 #pragma once
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstddef>
 #include <string>
@@ -98,7 +99,7 @@ inline Calc BarGroupTotals(double diameter_mm, const std::vector<double>& count_
   if (count_length_pairs.empty() || count_length_pairs.size() % 2 != 0) return Refuse("give count and length for each group");
   double bars = 0.0;
   double length = 0.0;
-  for (std::size_t i = 0; i < count_length_pairs.size(); i += 2) {
+  for (std::size_t i = 0; i + 2 <= count_length_pairs.size(); i += 2) {
     const double n = count_length_pairs[i];
     const double l = count_length_pairs[i + 1];
     if (!(n >= 0.0) || !IsWhole(n)) return Refuse("a group count must be a whole number");
@@ -106,13 +107,12 @@ inline Calc BarGroupTotals(double diameter_mm, const std::vector<double>& count_
     bars += n;
     length += n * l;
   }
-  const double d = diameter_mm / 1000.0;
-  return Done({bars, length, length * Pi() * d * d / 4.0 * 7850.0});
+  return Done({bars, length, length * Pi() * diameter_mm * diameter_mm / 4.0e6 * 7850.0});
 }
 
 // a set of `count` bars at `spacing` split before bar number `at` (counted from 1 at the first bar)
 inline Calc SplitBarSet(double count, double at, double spacing) {
-  if (!(count >= 2.0) || !IsWhole(count) || !IsWhole(at)) return Refuse("a set of two or more whole bars is needed");
+  if (!IsWhole(count) || !IsWhole(at)) return Refuse("the bar count and the split position must be whole numbers");
   if (!(at >= 1.0) || !(at < count)) return Refuse("the split must leave at least one bar on each side");
   if (!(spacing > 0.0)) return Refuse("spacing must be positive");
   return Done({at, count - at, (at - 1.0) * spacing, (count - at - 1.0) * spacing, at * spacing});
@@ -136,7 +136,7 @@ inline Calc PrismVolume(double l, double w, double t) {
 // plan polygon (x,y pairs, either winding) extruded by a thickness: area by the shoelace formula, volume = area*thickness
 inline Calc PlanVolume(double thickness, const std::vector<double>& xy) {
   if (!(thickness > 0.0)) return Refuse("thickness must be positive");
-  if (xy.size() < 6 || xy.size() % 2 != 0) return Refuse("a plan needs at least three corner points");
+  if (xy.empty() || xy.size() % 2 != 0) return Refuse("a plan needs corner points given as x, y pairs");
   double twice = 0.0;
   const std::size_t n = xy.size() / 2;
   for (std::size_t i = 0; i < n; ++i) {
@@ -173,11 +173,8 @@ inline Calc RotatedExtent(double w, double h, double degrees) {
 // returns centre, top face and bottom face elevations
 inline Calc JustifiedElevations(double reference, double depth, double mode) {
   if (!(depth > 0.0)) return Refuse("depth must be positive");
-  double centre = 0.0;
-  if (mode == 0.0) centre = reference - depth / 2.0;
-  else if (mode == 1.0) centre = reference;
-  else if (mode == 2.0) centre = reference + depth / 2.0;
-  else return Refuse("justification must be 0 (top), 1 (middle) or 2 (bottom)");
+  if (mode != 0.0 && mode != 1.0 && mode != 2.0) return Refuse("justification must be 0 (top), 1 (middle) or 2 (bottom)");
+  const double centre = reference + (mode == 0.0 ? -depth / 2.0 : (mode == 1.0 ? 0.0 : depth / 2.0));
   return Done({centre, centre + depth / 2.0, centre - depth / 2.0});
 }
 
@@ -223,27 +220,18 @@ inline Calc DarcyLoss(double length, double diameter, double velocity, double de
   if (!(length > 0.0) || !(diameter > 0.0) || !(velocity > 0.0) || !(density > 0.0) || !(viscosity > 0.0)) return Refuse("length, diameter, velocity, density and viscosity must be positive");
   if (!(roughness >= 0.0)) return Refuse("roughness must not be negative");
   const double re = density * velocity * diameter / viscosity;
-  double f = 0.0;
-  if (re < 2300.0) {
-    f = 64.0 / re;
-  } else if (re >= 4000.0) {
-    const double t = std::log10(roughness / (3.7 * diameter) + 5.74 / std::pow(re, 0.9));
-    f = 0.25 / (t * t);
-  } else {
-    return Refuse("the Reynolds number is in the transition band");
-  }
+  if (re >= 2300.0 && re < 4000.0) return Refuse("the Reynolds number is in the transition band");
+  const double t = std::log10(roughness / (3.7 * diameter) + 5.74 / std::pow(re, 0.9));
+  const double f = re < 2300.0 ? 64.0 / re : 0.25 / (t * t);
   return Done({re, f, f * (length / diameter) * density * velocity * velocity / 2.0});
 }
 
 // water density in kg/m3 from a declared table at 0, 10, 20, 30, 40 degrees C, linear in between
 inline Calc WaterDensity(double celsius) {
-  static const double t[5] = {0.0, 10.0, 20.0, 30.0, 40.0};
   static const double rho[5] = {999.84, 999.70, 998.21, 995.65, 992.22};
   if (!(celsius >= 0.0) || !(celsius <= 40.0)) return Refuse("temperature outside the table (0 to 40 C)");
-  for (int i = 0; i < 4; ++i) {
-    if (celsius <= t[i + 1]) return Done({rho[i] + (rho[i + 1] - rho[i]) * (celsius - t[i]) / 10.0});
-  }
-  return Done({rho[4]});
+  const int i = std::min(3, static_cast<int>(celsius / 10.0));
+  return Done({rho[i] + (rho[i + 1] - rho[i]) * (celsius - 10.0 * i) / 10.0});
 }
 
 // fall in millimetres of a pipe run of `length` metres at `percent` slope
@@ -255,8 +243,7 @@ inline Calc PipeFall(double length, double percent) {
 
 // a run of length L broken at distance `at` from its start gives two runs
 inline Calc BreakRun(double length, double at) {
-  if (!(length > 0.0)) return Refuse("length must be positive");
-  if (!(at > 0.0) || !(at < length)) return Refuse("the break must lie strictly inside the run");
+  if (!(at > 0.0) || !(at < length)) return Refuse("the break must lie strictly inside the run, which must have a positive length");
   return Done({at, length - at});
 }
 
@@ -300,9 +287,9 @@ inline Calc PanelTotals(const std::vector<double>& encoded) {
   std::size_t i = 0;
   while (i < encoded.size()) {
     const double n = encoded[i++];
-    if (!(n >= 1.0) || !IsWhole(n) || i + static_cast<std::size_t>(n) > encoded.size()) return Refuse("each circuit needs a count and that many loads");
+    if (!(n >= 1.0) || !IsWhole(n) || n > static_cast<double>(encoded.size() - i)) return Refuse("each circuit needs a count and that many loads");
     double s = 0.0;
-    for (int k = 0; k < static_cast<int>(n); ++k) {
+    for (double k = 0.0; k < n; k += 1.0) {
       const double l = encoded[i++];
       if (!(l >= 0.0)) return Refuse("a load must not be negative");
       s += l;
@@ -324,7 +311,8 @@ inline Calc DemandLoad(double connected, double threshold, double factor) {
 
 // declared classification table: 0 lighting (all at 1.0), 1 receptacles (first 10000 VA at 1.0, rest at 0.5), 2 process equipment (all at 0.8)
 inline Calc ClassDemand(double classification, double connected) {
-  if (classification == 0.0) return DemandLoad(connected, 0.0, 1.0);
+  if (!(connected >= 0.0)) return Refuse("the connected load must not be negative");
+  if (classification == 0.0) return Done({connected});
   if (classification == 1.0) return DemandLoad(connected, 10000.0, 0.5);
   if (classification == 2.0) return DemandLoad(connected, 0.0, 0.8);
   return Refuse("classification must be 0, 1 or 2");
@@ -333,10 +321,8 @@ inline Calc ClassDemand(double classification, double connected) {
 // current of a load on a one or three phase circuit (volts line to line for three) and whether it exceeds the rating: {current, flag}
 inline Calc RatingCheck(double va, double volts, double phases, double rating_amps) {
   if (!(va >= 0.0) || !(volts > 0.0) || !(rating_amps > 0.0)) return Refuse("load must not be negative, voltage and rating must be positive");
-  double amps = 0.0;
-  if (phases == 1.0) amps = va / volts;
-  else if (phases == 3.0) amps = va / (std::sqrt(3.0) * volts);
-  else return Refuse("phases must be 1 or 3");
+  if (phases != 1.0 && phases != 3.0) return Refuse("phases must be 1 or 3");
+  const double amps = phases == 1.0 ? va / volts : va / (std::sqrt(3.0) * volts);
   return Done({amps, amps > rating_amps ? 1.0 : 0.0});
 }
 
@@ -345,10 +331,10 @@ inline Calc WireByAmpacity(double amps) {
   static const double area[7] = {1.5, 2.5, 4.0, 6.0, 10.0, 16.0, 25.0};
   static const double cap[7] = {16.0, 22.0, 30.0, 38.0, 52.0, 70.0, 92.0};
   if (!(amps > 0.0)) return Refuse("current must be positive");
-  for (int i = 0; i < 7; ++i) {
-    if (amps <= cap[i]) return Done({area[i], cap[i]});
-  }
-  return Refuse("the current exceeds the table");
+  if (amps > cap[6]) return Refuse("the current exceeds the table");
+  int i = 0;
+  while (amps > cap[i]) ++i;
+  return Done({area[i], cap[i]});
 }
 
 // conduit fill: allowed share of the conduit area is 53 percent for one wire, 31 for two, 40 for more; result {allowed, exceeds}
@@ -364,7 +350,7 @@ inline Calc ConduitFill(double wires, double wire_area_total, double conduit_are
 inline Calc ZoneArea(const std::vector<double>& corners) {
   if (corners.empty() || corners.size() % 4 != 0) return Refuse("each space needs two corner points");
   double sum = 0.0;
-  for (std::size_t i = 0; i < corners.size(); i += 4) {
+  for (std::size_t i = 0; i + 4 <= corners.size(); i += 4) {
     const double a = std::fabs(corners[i + 2] - corners[i]) * std::fabs(corners[i + 3] - corners[i + 1]);
     if (!(a > 0.0)) return Refuse("a space has no area");
     sum += a;
@@ -379,16 +365,11 @@ inline Calc SplitSpace(double x0, double y0, double x1, double y1, double axis, 
   const double lo_y = std::min(y0, y1);
   const double hi_y = std::max(y0, y1);
   if (!(hi_x > lo_x) || !(hi_y > lo_y)) return Refuse("the space has no area");
-  double a = 0.0;
-  if (axis == 0.0) {
-    if (!(c > lo_x) || !(c < hi_x)) return Refuse("the separator must cross the space");
-    a = (c - lo_x) * (hi_y - lo_y);
-  } else if (axis == 1.0) {
-    if (!(c > lo_y) || !(c < hi_y)) return Refuse("the separator must cross the space");
-    a = (c - lo_y) * (hi_x - lo_x);
-  } else {
-    return Refuse("axis must be 0 or 1");
-  }
+  if (axis != 0.0 && axis != 1.0) return Refuse("axis must be 0 or 1");
+  const double lo = axis == 0.0 ? lo_x : lo_y;
+  const double hi = axis == 0.0 ? hi_x : hi_y;
+  if (!(c > lo) || !(c < hi)) return Refuse("the separator must cross the space");
+  const double a = axis == 0.0 ? (c - lo_x) * (hi_y - lo_y) : (c - lo_y) * (hi_x - lo_x);
   const double total = (hi_x - lo_x) * (hi_y - lo_y);
   return Done({a, total - a, total});
 }
@@ -418,7 +399,8 @@ inline Calc ShortestRoute(const std::vector<double>& a) {
   if (!(cell > 0.0) || !(rd >= 1.0) || !(cd >= 1.0) || !IsWhole(rd) || !IsWhole(cd)) return Refuse("cell size and grid size must be positive whole numbers");
   const int rows = static_cast<int>(rd);
   const int cols = static_cast<int>(cd);
-  if (a.size() != 7 + static_cast<std::size_t>(rows) * static_cast<std::size_t>(cols)) return Refuse("the cell list does not match the grid size");
+  const std::size_t cells = static_cast<std::size_t>(rows) * static_cast<std::size_t>(cols);
+  if (a.size() != 7 + cells) return Refuse("the cell list does not match the grid size");
   const double vals[4] = {a[3], a[4], a[5], a[6]};
   for (double v : vals) {
     if (!IsWhole(v) || v < 0.0) return Refuse("start and target must be cells of the grid");
@@ -428,29 +410,30 @@ inline Calc ShortestRoute(const std::vector<double>& a) {
   const int tr = static_cast<int>(a[5]);
   const int tc = static_cast<int>(a[6]);
   if (sr >= rows || tr >= rows || sc >= cols || tc >= cols) return Refuse("start and target must be cells of the grid");
-  auto wall = [&](int r, int c) { return a[7 + static_cast<std::size_t>(r) * static_cast<std::size_t>(cols) + static_cast<std::size_t>(c)] != 0.0; };
-  if (wall(sr, sc) || wall(tr, tc)) return Refuse("start and target must be open cells");
-  std::vector<int> dist(static_cast<std::size_t>(rows) * static_cast<std::size_t>(cols), -1);
+  auto index = [&](int r, int c) { return static_cast<std::size_t>(r) * static_cast<std::size_t>(cols) + static_cast<std::size_t>(c); };
+  if (a.at(7 + index(sr, sc)) != 0.0 || a.at(7 + index(tr, tc)) != 0.0) return Refuse("start and target must be open cells");
+  std::vector<int> dist(cells, 0);
+  std::vector<char> seen(cells, 0);
   std::vector<int> queue;
-  dist[static_cast<std::size_t>(sr) * static_cast<std::size_t>(cols) + static_cast<std::size_t>(sc)] = 0;
+  seen.at(index(sr, sc)) = 1;
   queue.push_back(sr * cols + sc);
+  auto visit = [&](int from_r, int from_c, int r, int c) {
+    if (r < 0 || c < 0 || r >= rows || c >= cols) return;
+    if (a.at(7 + index(r, c)) != 0.0 || seen.at(index(r, c)) != 0) return;
+    seen.at(index(r, c)) = 1;
+    dist.at(index(r, c)) = dist.at(index(from_r, from_c)) + 1;
+    queue.push_back(r * cols + c);
+  };
   for (std::size_t head = 0; head < queue.size(); ++head) {
-    const int r = queue[head] / cols;
-    const int c = queue[head] % cols;
-    const int dr[4] = {1, -1, 0, 0};
-    const int dc[4] = {0, 0, 1, -1};
-    for (int k = 0; k < 4; ++k) {
-      const int nr = r + dr[k];
-      const int nc = c + dc[k];
-      if (nr < 0 || nc < 0 || nr >= rows || nc >= cols || wall(nr, nc)) continue;
-      int& d = dist[static_cast<std::size_t>(nr) * static_cast<std::size_t>(cols) + static_cast<std::size_t>(nc)];
-      if (d >= 0) continue;
-      d = dist[static_cast<std::size_t>(r) * static_cast<std::size_t>(cols) + static_cast<std::size_t>(c)] + 1;
-      queue.push_back(nr * cols + nc);
-    }
+    const int r = queue.at(head) / cols;
+    const int c = queue.at(head) % cols;
+    visit(r, c, r + 1, c);
+    visit(r, c, r - 1, c);
+    visit(r, c, r, c + 1);
+    visit(r, c, r, c - 1);
   }
-  const int steps = dist[static_cast<std::size_t>(tr) * static_cast<std::size_t>(cols) + static_cast<std::size_t>(tc)];
-  if (steps < 0) return Refuse("the target cannot be reached");
+  if (seen.at(index(tr, tc)) == 0) return Refuse("the target cannot be reached");
+  const int steps = dist.at(index(tr, tc));
   return Done({static_cast<double>(steps), steps * cell});
 }
 
@@ -492,13 +475,13 @@ inline Calc ElementCarbon(double volume, double density, double factor) {
 inline Calc LevelTotals(const std::vector<double>& pairs) {
   if (pairs.empty() || pairs.size() % 2 != 0) return Refuse("give a level and a value for each element");
   double top = 0.0;
-  for (std::size_t i = 0; i < pairs.size(); i += 2) {
+  for (std::size_t i = 0; i + 2 <= pairs.size(); i += 2) {
     if (!(pairs[i] >= 0.0) || !IsWhole(pairs[i]) || pairs[i] > 1000.0) return Refuse("a level must be a whole number from 0 to 1000");
     if (!(pairs[i + 1] >= 0.0)) return Refuse("a value must not be negative");
     top = std::max(top, pairs[i]);
   }
   std::vector<double> t(static_cast<std::size_t>(top) + 1, 0.0);
-  for (std::size_t i = 0; i < pairs.size(); i += 2) t[static_cast<std::size_t>(pairs[i])] += pairs[i + 1];
+  for (std::size_t i = 0; i + 2 <= pairs.size(); i += 2) t.at(static_cast<std::size_t>(pairs[i])) += pairs[i + 1];
   return Done(t);
 }
 
@@ -511,21 +494,21 @@ inline Calc Distance3(double x0, double y0, double z0, double x1, double y1, dou
 inline Calc PointSourceIlluminance(double intensity, double distance, double degrees) {
   if (!(intensity >= 0.0) || !(distance > 0.0)) return Refuse("intensity must not be negative, distance must be positive");
   if (!(degrees >= 0.0) || !(degrees <= 180.0)) return Refuse("the angle must be between 0 and 180 degrees");
-  const double c = std::cos(degrees * Pi() / 180.0);
-  return Done({c > 0.0 ? intensity * c / (distance * distance) : 0.0});
+  const double c = std::max(0.0, std::cos(degrees * Pi() / 180.0));
+  return Done({intensity * c / (distance * distance)});
 }
 
 // planar face of 3D corner points (x,y,z each): {area, unit normal x, y, z} by the Newell method
 inline Calc FaceAreaNormal(const std::vector<double>& pts) {
-  if (pts.size() < 9 || pts.size() % 3 != 0) return Refuse("a face needs at least three corner points");
+  if (pts.empty() || pts.size() % 3 != 0) return Refuse("give the corner points as x, y, z triples");
   const std::size_t n = pts.size() / 3;
   double nx = 0.0;
   double ny = 0.0;
   double nz = 0.0;
   for (std::size_t i = 0; i < n; ++i) {
     const std::size_t j = (i + 1) % n;
-    const double* p = &pts[3 * i];
-    const double* q = &pts[3 * j];
+    const double* p = &pts.at(3 * i);
+    const double* q = &pts.at(3 * j);
     nx += (p[1] - q[1]) * (p[2] + q[2]);
     ny += (p[2] - q[2]) * (p[0] + q[0]);
     nz += (p[0] - q[0]) * (p[1] + q[1]);
@@ -553,7 +536,7 @@ inline Calc SteadyLoad(double delta_t, double volume, double air_changes, const 
   if (!(delta_t >= 0.0) || !(volume > 0.0) || !(air_changes >= 0.0)) return Refuse("temperature difference and air changes must not be negative, volume must be positive");
   if (u_area_pairs.empty() || u_area_pairs.size() % 2 != 0) return Refuse("give a U-value and an area for each surface");
   double ua = 0.0;
-  for (std::size_t i = 0; i < u_area_pairs.size(); i += 2) {
+  for (std::size_t i = 0; i + 2 <= u_area_pairs.size(); i += 2) {
     if (!(u_area_pairs[i] >= 0.0) || !(u_area_pairs[i + 1] > 0.0)) return Refuse("U-values must not be negative and areas must be positive");
     ua += u_area_pairs[i] * u_area_pairs[i + 1];
   }
@@ -565,29 +548,28 @@ inline Calc SteadyLoad(double delta_t, double volume, double air_changes, const 
 // smallest and largest of the result values shown in a legend
 inline Calc LegendRange(const std::vector<double>& values) {
   if (values.empty()) return Refuse("there are no results to show");
-  double lo = values[0];
-  double hi = values[0];
-  for (double v : values) {
-    lo = std::min(lo, v);
-    hi = std::max(hi, v);
-  }
-  return Done({lo, hi});
+  const auto mm = std::minmax_element(values.begin(), values.end());
+  return Done({*mm.first, *mm.second});
 }
 
 // boxes (x0,y0,z0,x1,y1,z1 each, corners in any order): pairs (i, j), i<j, whose volumes overlap; touching faces do not count
-inline Calc OverlappingPairs(const std::vector<double>& boxes) {
-  if (boxes.empty() || boxes.size() % 6 != 0) return Refuse("each box needs six numbers");
-  const std::size_t n = boxes.size() / 6;
+inline Calc OverlappingPairs(const std::vector<double>& numbers) {
+  if (numbers.empty() || numbers.size() % 6 != 0) return Refuse("each box needs six numbers");
+  std::vector<std::array<double, 6>> boxes;
+  for (std::size_t i = 0; i + 6 <= numbers.size(); i += 6) {
+    std::array<double, 6> b{};
+    for (std::size_t k = 0; k < 3; ++k) {
+      b.at(k) = std::min(numbers.at(i + k), numbers.at(i + 3 + k));
+      b.at(3 + k) = std::max(numbers.at(i + k), numbers.at(i + 3 + k));
+    }
+    boxes.push_back(b);
+  }
   std::vector<double> out;
-  for (std::size_t i = 0; i < n; ++i) {
-    for (std::size_t j = i + 1; j < n; ++j) {
+  for (std::size_t i = 0; i < boxes.size(); ++i) {
+    for (std::size_t j = i + 1; j < boxes.size(); ++j) {
       bool overlap = true;
-      for (int k = 0; k < 3; ++k) {
-        const double a0 = std::min(boxes[6 * i + static_cast<std::size_t>(k)], boxes[6 * i + 3 + static_cast<std::size_t>(k)]);
-        const double a1 = std::max(boxes[6 * i + static_cast<std::size_t>(k)], boxes[6 * i + 3 + static_cast<std::size_t>(k)]);
-        const double b0 = std::min(boxes[6 * j + static_cast<std::size_t>(k)], boxes[6 * j + 3 + static_cast<std::size_t>(k)]);
-        const double b1 = std::max(boxes[6 * j + static_cast<std::size_t>(k)], boxes[6 * j + 3 + static_cast<std::size_t>(k)]);
-        if (!(std::min(a1, b1) > std::max(a0, b0))) overlap = false;
+      for (std::size_t k = 0; k < 3; ++k) {
+        if (!(std::min(boxes.at(i).at(3 + k), boxes.at(j).at(3 + k)) > std::max(boxes.at(i).at(k), boxes.at(j).at(k)))) overlap = false;
       }
       if (overlap) {
         out.push_back(static_cast<double>(i));
