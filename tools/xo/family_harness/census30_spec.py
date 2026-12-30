@@ -185,7 +185,7 @@ def build_rows():
             clauses = CLAUSES_MGR
             corpus = "%d scripted bank scenarios per collection (a fixed battery of creations, refusals, clashing names, references, removals, copies and reloads plus %d seeded random operations through the collection), with the expected state hash after every operation, against the Python oracle" % (SCENARIOS, RANDOM_OPS)
             rtext = ("The part of the statement of D8-BLENDER-CENSUS-%s that the data-model test leaves unpinned: the full method set of the bpy.types.%s collection of the Blender program (loading from files, removal options, "
-                     "orphan purging, the exact argument lists), and the same result as that program for %s." % (num, name, desc))
+                     "orphan purging, the exact argument lists), undo and redo of changes to the collection, the exposure of the collection and its elements through a typed scripting interface with versioned migration so that a script reads and writes the fields and its values survive a save and reload, and the same result as that program for %s." % (num, name, desc))
         else:
             own = [t for t in TYPES if t[0] == name][0]
             own_props = ", ".join(prop_phrase(p) for p in own[4])
@@ -193,9 +193,9 @@ def build_rows():
                   "type and the property (whole numbers outside the range are refused, decimals are limited to the range and kept to four places); a property can be reset to its default; and the record saves to text and loads back to "
                   "the same values, with malformed text refused." % (name, desc, own_props))
             clauses = CLAUSES_REC
-            corpus = "per-row probes of every property of the record (both sides of every bound, malformed text, every enum item and a wrong one), the reset of every property, a save and load round trip and 7 malformed saved texts, against the Python oracle"
+            corpus = "per-row probes of every property of the record (both sides of every bound, malformed text, every enum item and a wrong one), the reset of every property, a save and load round trip and 11 malformed saved texts, against the Python oracle"
             rtext = ("The part of the statement of D8-BLENDER-CENSUS-%s that the data-model test leaves unpinned: the full field list of the bpy.types.%s data-API type of the Blender program, the behaviour of its fields "
-                     "in the editors and operators, and the same result as that program for %s." % (num, name, desc))
+                     "in the editors and operators, undo and redo of changes to the record, the exposure of its fields through a typed scripting interface with versioned migration so that a script reads and writes the fields and its values survive a save and reload, and the same result as that program for %s." % (num, name, desc))
         rows.append({"id": P + num, "num": num, "kind": kind, "name": name, "remainder": SP + str(rem), "test": T + num, "tests": [T + num], "statement": st,
                      "corpus": DATA + ": " + corpus, "tolerance": {"class": "EXACT", "threshold": TOL}, "clauses": clauses, "remainder_text": rtext,
                      "note": "narrowed to the data-model clauses of the spec table (declared type, typed properties, name, user-count and copy rules, text round trip); the rest is in " + SP + str(rem) + "."})

@@ -70,6 +70,7 @@ inline void CheckDeclared(const RowWant& row) {
     if (!dm::DerivesFrom(row.type, "ID")) why = "type does not derive from ID";
     const dm::TypeSpec* root = dm::FindType("ID");
     if (root == nullptr || !root->abstract) why = "ID is not declared abstract";
+    else if (!root->is_id) why = "ID is not declared as a datablock type";
   }
   Report(row, "declared type, properties, kinds and defaults", why);
 }
