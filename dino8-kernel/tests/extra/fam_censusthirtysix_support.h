@@ -24,7 +24,8 @@ using dino8::lisp::LispError;
 using dino8::lisp::Value;
 
 // One step of a script. kind: x run (must not fail), i whole number, r real (tol), s string, n nil, t T, p printed form, e error mentioning text,
-// L list of numbers (text = the numbers separated by blanks), b T/nil from the flag, d diesel text (text = expected result, flag = all calls fine).
+// L list of numbers (text = the numbers separated by blanks), b T/nil from the flag, u run the expression then expect `flag` redraw requests at the host,
+// d diesel text (text = expected result, flag = all calls fine), h the same with a host that has no variable lookup, M the same with the marked evaluator.
 struct Step {
   char kind;
   const char* expr;
@@ -43,6 +44,7 @@ struct Store {
   std::map<long long, std::vector<DxfItem>> ents;
   std::vector<long long> order;
   long long next = 100;
+  long long updates = 0;
 };
 
 inline std::string HexName(long long id) {
@@ -53,8 +55,17 @@ inline std::string HexName(long long id) {
 
 inline void Attach(Interp& in, Store& st) {
   in.host.ent_make = [&st](const std::vector<DxfItem>& items) -> std::string {
+    // a host gives every new object its own name and handle: groups naming either are refused (the fixture's contract)
+    for (const DxfItem& d : items)
+      if (d.code == -1 || d.code == 5) return "the entity name and handle are assigned by the host";
     const long long id = st.next++;
-    std::vector<DxfItem> g = items;
+    std::vector<DxfItem> g;
+    DxfItem nm;
+    nm.code = -1;
+    nm.k = DxfItem::K::Int;
+    nm.i = id;
+    g.push_back(nm);
+    g.insert(g.end(), items.begin(), items.end());
     DxfItem h;
     h.code = 5;
     h.k = DxfItem::K::Str;
@@ -89,7 +100,10 @@ inline void Attach(Interp& in, Store& st) {
       if (st.order[k] == id) { st.order.erase(st.order.begin() + static_cast<long>(k)); break; }
     return true;
   };
-  in.host.ent_upd = [&st](long long id) { return st.ents.count(id) > 0; };
+  in.host.ent_upd = [&st](long long id) {
+    ++st.updates;
+    return st.ents.count(id) > 0;
+  };
 }
 
 inline bool Near(double got, double want, double tol) { return std::fabs(got - want) <= tol * std::fmax(1.0, std::fabs(want)); }
@@ -115,12 +129,15 @@ inline std::vector<double> Numbers(const std::string& text) {
 
 inline void RunDiesel(const std::string& row, const Group& g, size_t index, const Step& s) {
   dino8::kernel::cad2d::DieselHost host;
-  host.getvar = [](const std::string& n, std::string& v) {
-    if (n == "FORMULA") { v = "$(*,6,7)"; return true; }
-    if (n == "WORD") { v = "ab,cd"; return true; }
-    return false;
-  };
-  const dino8::kernel::cad2d::DieselResult r = dino8::kernel::cad2d::DieselEval(s.expr, host);
+  if (s.kind != 'h') {
+    host.getvar = [](const std::string& n, std::string& v) {
+      if (n == "FORMULA") { v = "$(*,6,7)"; return true; }
+      if (n == "WORD") { v = "ab,cd"; return true; }
+      if (n == "QUOTE") { v = "\""; return true; }
+      return false;
+    };
+  }
+  const dino8::kernel::cad2d::DieselResult r = s.kind == 'M' ? dino8::kernel::cad2d::DieselEvalMarked(s.expr, host) : dino8::kernel::cad2d::DieselEval(s.expr, host);
   const bool ok = r.text == s.text && r.ok == (s.flag != 0);
   Verdict(ok, row, g.name, index, s, "\"" + r.text + "\" ok=" + std::to_string(r.ok));
 }
@@ -129,10 +146,10 @@ inline void RunDiesel(const std::string& row, const Group& g, size_t index, cons
 inline void RunGroup(const std::string& row, const Group& g) {
   Interp in;
   Store st;
-  Attach(in, st);
+  if (std::string(g.name).find("nohost") == std::string::npos) Attach(in, st);
   for (size_t index = 0; index < g.count; ++index) {
     const Step& s = g.steps[index];
-    if (s.kind == 'd') { RunDiesel(row, g, index, s); continue; }
+    if (s.kind == 'd' || s.kind == 'h' || s.kind == 'M') { RunDiesel(row, g, index, s); continue; }
     bool threw = false;
     std::string what;
     Value v;
@@ -145,6 +162,7 @@ inline void RunGroup(const std::string& row, const Group& g) {
     bool ok = false;
     switch (s.kind) {
       case 'x': ok = !threw; break;
+      case 'u': ok = !threw && st.updates == s.flag; break;
       case 'i': ok = !threw && v.t == Value::T::Int && v.i == s.flag; break;
       case 'r': ok = !threw && v.t == Value::T::Real && Near(v.r, s.num, s.tol); break;
       case 's': ok = !threw && v.t == Value::T::Str && v.s == s.text; break;

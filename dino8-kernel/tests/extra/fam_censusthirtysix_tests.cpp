@@ -72,6 +72,8 @@ D8_EXTRA_TEST(FamCensusThirtySixPlusp) {
 D8_EXTRA_TEST(FamCensusThirtySixDieselStrlen) {
   // clause: D8-AUTOCAD-CENSUS-0684 c1
   fam_censusthirtysix::RunGroup("D8-AUTOCAD-CENSUS-0684", fam_censusthirtysix::k_diesel_strlen);
+  // clause: D8-AUTOCAD-CENSUS-0684 c2
+  fam_censusthirtysix::RunGroup("D8-AUTOCAD-CENSUS-0684", fam_censusthirtysix::k_diesel_marked);
 }
 
 D8_EXTRA_TEST(FamCensusThirtySixDieselUpper) {
@@ -120,6 +122,8 @@ D8_EXTRA_TEST(FamCensusThirtySixApiModelSpace) {
   fam_censusthirtysix::RunGroup("D8-AUTOCAD-CENSUS-0695", fam_censusthirtysix::k_ms_delete);
   // clause: D8-AUTOCAD-CENSUS-0695 c4
   fam_censusthirtysix::RunGroup("D8-AUTOCAD-CENSUS-0695", fam_censusthirtysix::k_ms_methods);
+  // clause: D8-AUTOCAD-CENSUS-0695 c5
+  fam_censusthirtysix::RunGroup("D8-AUTOCAD-CENSUS-0695", fam_censusthirtysix::k_ms_nohost);
 }
 
 D8_EXTRA_TEST(FamCensusThirtySixApiLine) {

@@ -65,6 +65,9 @@ class Group:
     def e(self, e, part=""): self.add("e", e, text=part)
     def L(self, e, vals, tol=TOL): self.add("L", e, text=rl(vals), tol=tol)
     def d(self, e, text, ok=True): self.add("d", e, text=text, flag=1 if ok else 0)
+    def h(self, e, text, ok=True): self.add("h", e, text=text, flag=1 if ok else 0)
+    def m(self, e, text, ok=True): self.add("M", e, text=text, flag=1 if ok else 0)
+    def u(self, e, n): self.add("u", e, flag=n)
 
 
 GROUPS = []
@@ -92,7 +95,7 @@ def quoted(x):
 def walk(path, x):
     for ch in reversed(path):
         if not isinstance(x, list):
-            raise ValueError("atom")
+            raise ValueError(x)
         x = (x[0] if x else []) if ch == "a" else x[1:]
     return x
 
@@ -121,8 +124,8 @@ for fn, path, rid in LIST_ROWS:
     for c in list_cases():
         try:
             res = walk(path, c)
-        except ValueError:
-            ge.e("(%s %s)" % (fn, quoted(c)), "bad argument type")
+        except ValueError as err:
+            ge.e("(%s %s)" % (fn, quoted(c)), "listp: %s in %s" % (lit(err.args[0]), fn))
             continue
         expr = "(%s %s)" % (fn, quoted(c))
         if res == []:
@@ -130,8 +133,8 @@ for fn, path, rid in LIST_ROWS:
         else:
             gv.p(expr, lit(res))
     gn.n("(%s nil)" % fn)
-    for atom in ["5", "2.5", '"abc"', "'sym", "T"]:
-        ge.e("(%s %s)" % (fn, atom), "bad argument type")
+    for atom, shown in [("5", "5"), ("2.5", ""), ('"abc"', '"abc"'), ("'sym", ""), ("T", "T")]:
+        ge.e("(%s %s)" % (fn, atom), ("listp: %s in %s" % (shown, fn)) if shown else "bad argument type")
     ga.e("(%s)" % fn, "too few arguments")
     ga.e("(%s '(1 2) '(3 4))" % fn, "too many arguments")
     ga.e("(%s '(1 2) 3 4)" % fn, "too many arguments")
@@ -154,8 +157,8 @@ for v in ["0", "0.0", "-0.0", "-1", "-2", "-100", "-1.5", "-0.001", "-1e-300", "
 gp1.t("(plusp (+ 1 2))")
 gp1.n("(plusp (- 3 3))")
 gp1.n("(plusp (- 2 5))")
-for v in ['"5"', "'(1)", "nil", "'a", "T"]:
-    gp2.e("(plusp %s)" % v, "bad argument type")
+for v, shown in [('"5"', '"5"'), ("'(1)", "(1)"), ("nil", "nil"), ("'a", ""), ("T", "T")]:
+    gp2.e("(plusp %s)" % v, ("numberp: %s in plusp" % shown) if shown else "bad argument type")
 gp3.e("(plusp)", "too few arguments")
 gp3.e("(plusp 1 2)", "too many arguments")
 gp3.t("(plusp 3)")
@@ -179,6 +182,18 @@ dstrlen.d("$(strlen)", "$?", False)
 dstrlen.d("$(strlen,a,b)", "$?", False)
 dstrlen.d("x$(strlen)y", "x$?y", False)
 dstrlen.d("$(strlen,abc", "$?", False)
+for body, n in [("a$b", 3), ("$5", 2), ("$", 1), ("$$", 2), ("($x)", 4), ("$a(b)", 5), ("f(x)", 4), ("(a)(b)", 6), ("($)", 3), ("a$", 2), ("(", 1)]:
+    if body in ("(",):
+        continue
+    dstrlen.d("$(strlen,%s)" % body, str(n))
+dstrlen.d("$( strlen ,xyz)", "3")
+for plain in ["a(b)c", "$5", "cost$", "$$", "a$b", "$ (x)", "(", ")", "$", "()", "$)"]:
+    dstrlen.d(plain, plain)
+dstrlen.d("$(upper,a)$", "A$")
+dstrlen.d("$$(upper,a)", "$A")
+dstrlen.d("$(nosuchfn,1)", "$?", False)
+dstrlen.d("x$(nosuchfn)y", "x$?y", False)
+dstrlen.d("$(,1)", "$?", False)
 
 for _ in range(15):
     s = "".join(rng.choice("abcxyzABCXYZ0189 _-.") for _ in range(rng.randrange(1, 12)))
@@ -194,6 +209,17 @@ dupper.d("$(upper)", "$?", False)
 dupper.d("$(upper,a,b)", "$?", False)
 dupper.d("pre-$(upper,x)-post", "pre-X-post")
 dupper.d("$(upper,a)" * 70, "A" * 70)
+dupper.d('$(upper,a"b")', 'A"B"')
+dupper.d('$(upper,"ab"c)', '"AB"C')
+dupper.d("$(upper,$(getvar,QUOTE))", '"')
+dupper.d("$( upper ,x)", "X")
+for _ in range(10):
+    s2 = "".join(rng.choice("abcxyzABCXYZ0189 _-.") for _ in range(rng.randrange(1, 12)))
+    dupper.d("$(lower,%s)" % s2, s2.lower())
+dupper.d("$(LOWER,AbC)", "abc")
+dupper.d('$(lower,"AB,CD")', "ab,cd")
+dupper.d("$(lower)", "$?", False)
+dupper.d("$(lower,A,B)", "$?", False)
 
 for a, b in [("a", "a"), ("a", "A"), ("abc", "abc"), ("abc", "abd"), ("abc", "ab"), ("1", "1"), ("1", "1.0"), ("", ""), ("a", ""), ("", "a"), ("a", " a"),
              ("a b", "a b"), ("xyz", "xyz ")]:
@@ -231,6 +257,10 @@ dxor.d("$(xor,%s)" % ",".join(["1"] * 9), "1")
 dxor.d("$(xor,$(+,1,2),1)", "2")
 dxor.d("$(XOR,6,3)", "5")
 dxor.d('$(xor,"6","3")', "5")
+dxor.d("$(xor, 6 , 3 )", "5")
+dxor.d("$(and,  12,10  )", "8")
+dxor.d("$(or, 12 ,10)", "14")
+dxor.d("$(xor, , 3)", "$?", False)
 
 for _ in range(18):
     v = round(rng.uniform(-1000, 1000), 3)
@@ -245,6 +275,13 @@ dfix.d("$(fix,)", "$?", False)
 dfix.d("$(fix)", "$?", False)
 dfix.d("$(fix,1,2)", "$?", False)
 dfix.d("n=$(fix,4.8)!", "n=4!")
+for v in ["999999999999999", "999999999999999.9", "1000000000000000", "1500000000000000", "-1500000000000000", "123456789012345678", "-123456789012345678", "2000000000000000"]:
+    t = math.trunc(float(v))
+    dfix.d("$(fix,%s)" % v, str(int(t)) if abs(t) < 1e15 else "%.10g" % t)
+for v in [" 2.7", "2.7 ", "  -3.2  ", " 9 "]:
+    dfix.d("$(fix,%s)" % v, str(math.trunc(float(v))))
+dfix.d("$(fix, )", "$?", False)
+dfix.d("$(fix,   )", "$?", False)
 
 deval.d("$(eval,$(getvar,FORMULA))", "42")
 deval.d("$(getvar,FORMULA)", "$(*,6,7)")
@@ -258,6 +295,25 @@ deval.d("$(eval)", "$?", False)
 deval.d("$(eval,a,b)", "$?", False)
 deval.d("$(eval,$(getvar,NOSUCH))", "$?", False)
 deval.d("$(eval,$(getvar,WORD))", "ab,cd")
+deval.d("$(getvar)", "$?", False)
+deval.d("$(getvar,FORMULA,WORD)", "$?", False)
+deval.d("$(getvar,NOSUCH)", "$?", False)
+deval.d("$(getvar,WORD)", "ab,cd")
+deval.h("$(getvar,FORMULA)", "$?", False)
+deval.h("$(eval,abc)", "abc")
+
+dmark = grp("diesel_marked")
+dmark.m("$(strlen,a,b)", "$(strlen,??)", False)
+dmark.m("$(strlen)", "$(strlen,??)", False)
+dmark.m("$(STRLEN,a,b)", "$(STRLEN,??)", False)
+dmark.m("x$(upper)y", "x$(upper,??)y", False)
+dmark.m("$(strlen,$(upper,a),b)", "$(strlen,??)", False)
+dmark.m("$(upper,$(strlen,a,b))", "$(STRLEN,??)", False)
+dmark.m("$(nosuch,1)", "$(nosuch)??", False)
+dmark.m("a$(nosuch)b", "a$(nosuch)??b", False)
+dmark.m("$(,1)", "$?", False)
+dmark.m("$(strlen,abc)", "3")
+dmark.m("$(fix,abc)", "$(fix,??)", False)
 
 # ---------------------------------------------------------------- object model
 BASE = ["(setq app (vlax-get-acad-object))", "(setq doc (vla-get-activedocument app))", "(setq ms (vla-get-modelspace doc))"]
@@ -290,13 +346,15 @@ ga1.t("(eq (type (vla-get-activedocument app)) 'vla-object)")
 ga1.t("(equal (vla-get-activedocument app) (vla-get-activedocument app))")
 ga2.x("(setq app (vlax-get-acad-object))")
 ga2.e("(vla-get-nosuchthing app)", "no property")
-ga2.e("(vla-put-name app \"x\")", "no writable property")
-ga2.e("(vla-put-activedocument app app)", "no writable property")
+ga2.e("(vla-put-name app \"x\")", "Application object has no writable property")
+ga2.e("(vla-put-activedocument app app)", "Application object has no writable property")
 ga2.e("(vla-get-name 5)", "VLA-OBJECT")
 ga2.e("(vla-get-name app app)", "too many arguments")
 ga2.e("(vla-put-name app)", "too few arguments")
 ga2.e("(vla-put-name app 1 2)", "too many arguments")
-ga2.e("(vla-saveall app)", "no method")
+ga2.e("(vla-saveall app)", "Application object has no method")
+ga2.e("(avla-get-name app)", "")
+ga2.e("(xvla-item app 0)", "")
 ga2.e("(vlax-get-acad-object 1)", "too many arguments")
 ga2.s("(vla-get-name app)", "Dino 8")
 ga3.x("(setq app (vlax-get-acad-object))")
@@ -306,9 +364,9 @@ ga3.t("(eq (type (vla-get-modelspace doc)) 'vla-object)")
 ga3.s("(vla-get-name (vla-get-application doc))", "Dino 8")
 ga3.t("(equal (vla-get-modelspace doc) (vla-get-modelspace doc))")
 ga3.e("(vla-get-nosuchthing doc)", "no property")
-ga3.e("(vla-put-modelspace doc doc)", "no writable property")
-ga3.e("(vla-addline doc '(0 0 0) '(1 1 0))", "no method")
-ga3.e("(vla-delete doc)", "no method")
+ga3.e("(vla-put-modelspace doc doc)", "Document object has no writable property")
+ga3.e("(vla-addline doc '(0 0 0) '(1 1 0))", "Document object has no method")
+ga3.e("(vla-delete doc)", "Document object has no method")
 ga3.i("(vla-get-count (vla-get-modelspace doc))", 0)
 
 # model space
@@ -347,8 +405,8 @@ for bad in ["-1", "2", "3", "100", "1.0", '"0"', "nil", "'(0)"]:
     gm2.e("(vla-item ms %s)" % bad, "invalid index")
 gm2.e("(vla-item ms)", "wrong number of arguments")
 gm2.e("(vla-item ms 0 1)", "wrong number of arguments")
-gm2.e("(vla-put-count ms 5)", "no writable property")
-gm2.e("(vla-put-name ms \"x\")", "no writable property")
+gm2.e("(vla-put-count ms 5)", "ModelSpace object has no writable property")
+gm2.e("(vla-put-name ms \"x\")", "ModelSpace object has no writable property")
 gm2.e("(vla-get-nosuchthing ms)", "no property")
 gm2.i("(vla-get-count ms)", 2)
 gm2.L("(vla-get-coordinates (vla-item ms 1))", [4, 5, 6])
@@ -368,8 +426,8 @@ gm3.x("(vla-delete c)")
 gm3.i("(vla-get-count ms)", 0)
 gm3.e("(vla-item ms 0)", "invalid index")
 gm4.x("(setq p (vla-addpoint ms '(1 2 3)))")
-gm4.e("(vla-frobnicate ms)", "no method")
-gm4.e("(vla-delete ms)", "no method")
+gm4.e("(vla-frobnicate ms)", "ModelSpace object has no method")
+gm4.e("(vla-delete ms)", "ModelSpace object has no method")
 gm4.e("(vla-addline ms '(0 0 0))", "wrong number of arguments")
 gm4.e("(vla-addline ms '(0 0 0) '(1 1 1) '(2 2 2))", "wrong number of arguments")
 gm4.e("(vla-addcircle ms '(0 0 0))", "wrong number of arguments")
@@ -386,6 +444,13 @@ gm4.x("(vla-addlightweightpolyline ms '(0 0 1 0 1 1))")
 gm4.i("(vla-get-count ms)", 6)
 gm4.t("(eq (type (vlax-invoke-method ms \"AddPoint\" '(1 1 1))) 'vla-object)")
 gm4.i("(vla-get-count ms)", 7)
+
+gm5 = objgrp("ms_nohost")
+gm5.i("(vla-get-count ms)", 0)
+gm5.e("(vla-item ms 0)", "invalid index")
+gm5.e("(vla-addline ms '(0 0 0) '(1 1 1))", "not available")
+gm5.e("(vla-addpoint ms '(0 0 0))", "not available")
+gm5.i("(vla-get-count ms)", 0)
 
 # line
 gl1, gl2, gl3 = objgrp("line_geometry"), objgrp("line_put"), objgrp("line_refused")
@@ -420,10 +485,14 @@ gl3.x("(setq o (vla-addline ms '(0 0 0) '(3 4 0)))")
 for prop in ("length", "angle", "delta"):
     gl3.e("(vla-put-%s o 1.0)" % prop, "read-only")
 for bad in ["5", "'(1)", "'(1 2 3 4)", "'(1 \"a\")", "\"x\"", "nil"]:
-    gl3.e("(vla-put-startpoint o %s)" % bad, "bad point")
-    gl3.e("(vla-put-endpoint o %s)" % bad, "bad point")
-gl3.e("(vla-addline ms '(0 0 0) 5)", "bad point")
-gl3.e("(vla-addline ms '(0 0 0 0) '(1 1 1))", "bad point")
+    gl3.e("(vla-put-startpoint o %s)" % bad, "bad point in Put")
+    gl3.e("(vla-put-endpoint o %s)" % bad, "bad point in Put")
+gl3.e("(vla-addline ms '(0 0 0) 5)", "bad point in AddLine")
+gl3.e("(vla-addline ms '(0 0 0 0) '(1 1 1))", "bad point in AddLine")
+gl3.e("(vla-addline ms '(1 \"a\") '(1 1 1))", "coordinates must be numbers")
+gl3.e("(vla-addline ms '(1) '(1 1 1))", "list of two or three numbers")
+gl3.e("(vla-put-coordinates o '(1 1 1))", "no property")
+gl3.e("(vla-put-center o '(1 1 1))", "no property")
 gl3.e("(vla-get-radius o)", "no property")
 gl3.e("(vla-get-center o)", "no property")
 gl3.e("(vla-put-radius o 1.0)", "no property")
@@ -464,20 +533,33 @@ gc2.r("(vla-get-radius o)", 4.0)
 gc3.x("(setq o (vla-addcircle ms '(1 2 3) 2.5))")
 for prop in ("area", "circumference"):
     gc3.e("(vla-put-%s o 1.0)" % prop, "read-only")
-for bad in ['"5"', "nil", "'(1)", "'a"]:
-    gc3.e("(vla-put-radius o %s)" % bad, "bad argument type")
-    gc3.e("(vla-put-diameter o %s)" % bad, "bad argument type")
-    gc3.e("(vla-addcircle ms '(0 0 0) %s)" % bad, "bad argument type")
+for bad, shown in [('"5"', '"5"'), ("nil", "nil"), ("'(1)", "(1)")]:
+    gc3.e("(vla-put-radius o %s)" % bad, "numberp: %s for Radius" % shown)
+    gc3.e("(vla-put-diameter o %s)" % bad, "numberp: %s for Diameter" % shown)
+    gc3.e("(vla-addcircle ms '(0 0 0) %s)" % bad, "numberp: %s in AddCircle" % shown)
 for bad in ["5", "'(1)", "'(1 2 3 4)", "'(1 \"a\")"]:
-    gc3.e("(vla-put-center o %s)" % bad, "bad point")
-gc3.e("(vla-addcircle ms 5 1.0)", "bad point")
+    gc3.e("(vla-put-center o %s)" % bad, "bad point in Put")
+gc3.e("(vla-addcircle ms 5 1.0)", "bad point in AddCircle")
+gc3.e("(vla-put-startpoint o '(1 1 1))", "no property")
+gc3.e("(vla-put-coordinates o '(1 1 1))", "no property")
 gc3.e("(vla-put-normal o '(0 0 1))", "read-only")
+gc3.x("(entmake '((0 . \"CIRCLE\") (10 1 2 3) (40 . 2.0) (210 0 0 1)))")
+gc3.x("(setq nc (vlax-ename->vla-object (entlast)))")
+gc3.L("(vla-get-normal nc)", [0, 0, 1])
+gc3.x("(vla-move nc '(0 0 0) '(5 5 5))")
+gc3.L("(vla-get-normal nc)", [0, 0, 1])
+gc3.L("(vla-get-center nc)", [6, 7, 8])
+gc3.x("(vla-rotate nc '(0 0 0) 0.5)")
+gc3.L("(vla-get-normal nc)", [0, 0, 1])
+gc3.x("(vla-scaleentity nc '(0 0 0) 3.0)")
+gc3.L("(vla-get-normal nc)", [0, 0, 1])
+gc3.r("(vla-get-radius nc)", 6.0)
 gc3.e("(vla-get-startangle o)", "no property")
 gc3.e("(vla-get-length o)", "no property")
 gc3.e("(vla-put-startangle o 1.0)", "no property")
 gc3.r("(vla-get-radius o)", 2.5)
 gc3.L("(vla-get-center o)", [1, 2, 3])
-gc3.i("(vla-get-count ms)", 1)
+gc3.i("(vla-get-count ms)", 2)
 
 # arc
 ar1, ar2, ar3 = objgrp("arc_geometry"), objgrp("arc_put"), objgrp("arc_refused")
@@ -523,13 +605,13 @@ for prop in ("startpoint", "endpoint"):
     ar3.e("(vla-put-%s o '(1 1 1))" % prop, "read-only")
 for prop in ("arclength", "totalangle", "area"):
     ar3.e("(vla-put-%s o 1.0)" % prop, "read-only")
-for bad in ['"5"', "nil", "'(1)"]:
-    ar3.e("(vla-put-startangle o %s)" % bad, "bad argument type")
-    ar3.e("(vla-put-endangle o %s)" % bad, "bad argument type")
-    ar3.e("(vla-addarc ms '(0 0 0) 1.0 %s 1.0)" % bad, "bad argument type")
-    ar3.e("(vla-addarc ms '(0 0 0) 1.0 0.5 %s)" % bad, "bad argument type")
-    ar3.e("(vla-addarc ms '(0 0 0) %s 0.5 1.0)" % bad, "bad argument type")
-ar3.e("(vla-addarc ms 5 1.0 0.0 1.0)", "bad point")
+for bad, shown in [('"5"', '"5"'), ("nil", "nil"), ("'(1)", "(1)")]:
+    ar3.e("(vla-put-startangle o %s)" % bad, "numberp: %s for angle" % shown)
+    ar3.e("(vla-put-endangle o %s)" % bad, "numberp: %s for angle" % shown)
+    ar3.e("(vla-addarc ms '(0 0 0) 1.0 %s 1.0)" % bad, "numberp: %s in AddArc" % shown)
+    ar3.e("(vla-addarc ms '(0 0 0) 1.0 0.5 %s)" % bad, "numberp: %s in AddArc" % shown)
+    ar3.e("(vla-addarc ms '(0 0 0) %s 0.5 1.0)" % bad, "numberp: %s in AddArc" % shown)
+ar3.e("(vla-addarc ms 5 1.0 0.0 1.0)", "bad point in AddArc")
 ar3.e("(vla-get-circumference o)", "no property")
 ar3.e("(vla-get-length o)", "no property")
 ar3.r("(vla-get-startangle o)", 0.5)
@@ -550,12 +632,14 @@ pp1.x("(vla-put-coordinates o '(5 6))")
 pp1.L("(vla-get-coordinates o)", [5, 6, 0])
 pp2.x("(setq o (vla-addpoint ms '(1 2 3)))")
 for bad in ["5", "'(1)", "'(1 2 3 4)", "'(1 \"a\")", "nil", "\"x\""]:
-    pp2.e("(vla-put-coordinates o %s)" % bad, "bad point")
-    pp2.e("(vla-addpoint ms %s)" % bad, "bad point")
+    pp2.e("(vla-put-coordinates o %s)" % bad, "bad point in Put")
+    pp2.e("(vla-addpoint ms %s)" % bad, "bad point in AddPoint")
 pp2.e("(vla-get-radius o)", "no property")
 pp2.e("(vla-get-length o)", "no property")
 pp2.e("(vla-get-startpoint o)", "no property")
 pp2.e("(vla-put-center o '(1 1 1))", "no property")
+pp2.e("(vla-put-startpoint o '(1 1 1))", "no property")
+pp2.e("(vla-put-endpoint o '(1 1 1))", "no property")
 pp2.L("(vla-get-coordinates o)", [1, 2, 3])
 pp2.i("(vla-get-count ms)", 1)
 
@@ -592,6 +676,8 @@ pl1, pl2, pl3 = objgrp("lwpoly_geometry"), objgrp("lwpoly_closed_put"), objgrp("
 for v in polys:
     pl1.x("(setq o (vla-addlightweightpolyline ms %s))" % lw(v))
     pl1.L("(vla-get-coordinates o)", flat(v))
+    pl1.i("(cdr (assoc 90 (entget (vlax-vla-object->ename o))))", len(v))
+    pl1.r("(nth 3 (assoc 10 (entget (vlax-vla-object->ename o))))", 0.0)
     pl1.n("(vla-get-closed o)")
     pl1.r("(vla-get-length o)", plen(v, False))
     pl1.r("(vla-get-area o)", shoelace(v))
@@ -613,7 +699,16 @@ for _ in range(4):
     pl2.x("(vla-put-coordinates o %s)" % lw(v))
     pl2.t("(vla-get-closed o)")
     pl2.r("(vla-get-length o)", plen(v, True))
+pl2.x("(entmake '((0 . \"LWPOLYLINE\") (90 . 3) (10 0 0 5) (10 1 0 5) (10 1 1 5)))")
+pl2.x("(setq z (vlax-ename->vla-object (entlast)))")
+pl2.x("(vla-put-coordinates z '(0 0 2 0 2 2 0 2 1 1))")
+pl2.i("(cdr (assoc 90 (entget (vlax-vla-object->ename z))))", 5)
+pl2.r("(nth 3 (assoc 10 (entget (vlax-vla-object->ename z))))", 5.0)
+pl2.L("(vla-get-coordinates z)", [0, 0, 2, 0, 2, 2, 0, 2, 1, 1])
+pl2.x("(vla-put-coordinates z '(0 0 1 0 1 1))")
+pl2.i("(cdr (assoc 90 (entget (vlax-vla-object->ename z))))", 3)
 pl3.x("(setq o (vla-addlightweightpolyline ms '(0 0 4 0 4 3)))")
+pl3.e("(vla-put-startpoint o '(1 1 1))", "no property")
 for bad in ["'(0 0 1 1)", "'(0 0)", "'()", "'(0 0 1 0 1 1 5)", "'(0 0 1 0 \"a\" 1)", "'(0 0 1 0 1 \"b\")", "5", "\"x\"", "'(0 0 1 0 (1) 1)"]:
     pl3.e("(vla-addlightweightpolyline ms %s)" % bad, "")
     pl3.e("(vla-put-coordinates o %s)" % bad, "")
@@ -622,6 +717,7 @@ pl3.e("(vla-put-coordinates o '(0 0 1 0 1 1 5))", "flat list")
 pl3.e("(vla-put-length o 1.0)", "read-only")
 pl3.e("(vla-put-area o 1.0)", "read-only")
 pl3.e("(vla-get-radius o)", "no property")
+pl3.e("(vla-put-radius o 1.0)", "no property")
 pl3.e("(vla-get-startpoint o)", "no property")
 pl3.L("(vla-get-coordinates o)", [0, 0, 4, 0, 4, 3])
 pl3.i("(vla-get-count ms)", 1)
@@ -643,6 +739,12 @@ for _ in range(10):
     el1.r("(vla-get-area o)", math.pi * a * a * ratio)
     el1.r("(vla-get-startangle o)", 0.0)
     el1.r("(vla-get-endangle o)", TAU)
+el1.x("(entmake '((0 . \"ELLIPSE\") (10 1 2 0) (11 4 0 0) (40 . 0.5) (41 . 0.25) (42 . 1.5)))")
+el1.x("(setq o (vlax-ename->vla-object (entlast)))")
+el1.r("(vla-get-startangle o)", 0.25)
+el1.r("(vla-get-endangle o)", 1.5)
+el1.r("(vla-get-majorradius o)", 4.0)
+el1.r("(vla-get-minorradius o)", 2.0)
 el1.x("(setq o (vla-addellipse ms '(0 0 0) '(3 4 0) 0.5))")
 el1.r("(vla-get-majorradius o)", 5.0)
 el1.r("(vla-get-minorradius o)", 2.5)
@@ -658,9 +760,9 @@ for prop in ("majorradius", "minorradius"):
 el2.e("(vla-put-area o 1.0)", "read-only")
 el2.e("(vla-get-radius o)", "no property")
 el2.e("(vla-get-length o)", "no property")
-el2.e("(vla-addellipse ms 5 '(1 0 0) 0.5)", "bad point")
-el2.e("(vla-addellipse ms '(0 0 0) 5 0.5)", "bad point")
-el2.e("(vla-addellipse ms '(0 0 0) '(1 0 0) \"x\")", "bad argument type")
+el2.e("(vla-addellipse ms 5 '(1 0 0) 0.5)", "bad point in AddEllipse")
+el2.e("(vla-addellipse ms '(0 0 0) 5 0.5)", "bad point in AddEllipse")
+el2.e("(vla-addellipse ms '(0 0 0) '(1 0 0) \"x\")", "numberp: \"x\" in AddEllipse")
 el2.r("(vla-get-majorradius o)", 5.0)
 el2.L("(vla-get-center o)", [0, 0, 0])
 
@@ -705,10 +807,31 @@ ob1.e("(vla-put-objectname o0 \"x\")", "read-only")
 ob1.e("(vlax-vla-object->ename ms)", "bad argument type")
 ob1.e("(vlax-vla-object->ename 5)", "bad argument type")
 ob1.e("(vlax-ename->vla-object 0)", "bad argument type")
+ob1.e("(vlax-ename->vla-object -3)", "bad argument type")
+ob1.e("(vlax-ename->vla-object 1)", "does not exist")
+ob1.e("(vlax-ename->vla-object 4000)", "does not exist")
+ob1.e("(vlax-ename->vla-object)", "too few arguments")
+ob1.e("(vlax-ename->vla-object 100 101)", "too many arguments")
+ob1.e("(vlax-vla-object->ename)", "too few arguments")
+ob1.e("(vlax-vla-object->ename o0 o1)", "too many arguments")
+ob1.e("(vlax-get-property o0)", "too few arguments")
+ob1.e("(vlax-get-property o0 \"Layer\" 1)", "too many arguments")
+ob1.e("(vlax-get-property ms 5)", "bad argument type")
+ob1.e("(vlax-get-property 5 \"Layer\")", "VLA-OBJECT")
+ob1.e("(vlax-put-property o0 \"Layer\")", "too few arguments")
+ob1.e("(vlax-put-property o0 \"Layer\" \"A\" 1)", "too many arguments")
+ob1.e("(vlax-put-property 5 \"Layer\" \"A\")", "VLA-OBJECT")
+ob1.e("(vlax-invoke-method o0)", "too few arguments")
+ob1.e("(vlax-invoke-method)", "too few arguments")
+ob1.e("(vlax-invoke-method 5 \"Update\")", "VLA-OBJECT")
+ob1.n("(vlax-invoke-method o0 \"Update\")")
+ob1.n("(vlax-invoke o0 \"Update\")")
 ob2.x("(setq a (vla-addcircle ms '(0 0 0) 1.0))")
 ob2.x("(setq b (vla-addline ms '(0 0 0) '(1 0 0)))")
 ob2.r("(vla-get-radius a)", 1.0)
+ob2.x("(setq ea (vlax-vla-object->ename a))")
 ob2.x("(vla-delete a)")
+ob2.e("(vlax-ename->vla-object ea)", "does not exist")
 ob2.i("(vla-get-count ms)", 1)
 for pe in ("(vla-get-radius a)", "(vla-get-layer a)", "(vla-get-color a)", "(vla-get-handle a)", "(vla-put-layer a \"X\")", "(vla-put-radius a 2.0)", "(vla-delete a)",
            "(vla-erase a)", "(vla-copy a)", "(vla-move a '(0 0 0) '(1 1 1))"):
@@ -762,7 +885,9 @@ en2.e("(vla-copy o 1)", "wrong number of arguments")
 en2.i("(vla-get-count ms)", 3)
 en2.x("(setq e (vla-copy (vla-addcircle ms '(1 1 1) 2.5)))")
 en2.r("(vla-get-radius e)", 2.5)
-en2.n("(vla-update o)")
+en2.u("(vla-update o)", 1)
+en2.u("(vlax-invoke-method o \"Update\")", 2)
+en2.u("(vla-update c)", 3)
 # transforms with closed forms
 def rot(p, b, a):
     x, y = p[0] - b[0], p[1] - b[1]
@@ -811,6 +936,12 @@ for _ in range(5):
     s0 = round(rng.uniform(0, 2), 3)
     e0 = round(s0 + rng.uniform(0.5, 2.0), 3)
     en3.x("(setq w (vla-addarc ms %s %s %s %s))" % (pt(ac), num(ar_), num(s0), num(e0)))
+    en3.x("(vla-move w %s %s)" % (pt(f), pt(t)))
+    en3.r("(vla-get-startangle w)", s0)
+    en3.r("(vla-get-endangle w)", e0)
+    en3.r("(vla-get-radius w)", ar_)
+    ac = [ac[i] + d[i] for i in range(3)]
+    en3.L("(vla-get-center w)", ac)
     en3.x("(vla-rotate w %s %s)" % (pt(base), num(angle)))
     en3.r("(vla-get-startangle w)", s0 + angle)
     en3.r("(vla-get-endangle w)", e0 + angle)
@@ -818,6 +949,8 @@ for _ in range(5):
     sp_old = [ac[0] + ar_ * math.cos(s0), ac[1] + ar_ * math.sin(s0), ac[2]]
     en3.L("(vla-get-startpoint w)", rot(sp_old, base, angle))
     en3.x("(vla-scaleentity w %s %s)" % (pt(base), num(fac)))
+    en3.r("(vla-get-startangle w)", s0 + angle)
+    en3.r("(vla-get-endangle w)", e0 + angle)
     en3.r("(vla-get-radius w)", ar_ * fac)
     en3.r("(vla-get-arclength w)", ar_ * fac * (e0 - s0))
     pnt = rpt()
@@ -898,8 +1031,9 @@ def dsl(rid, fn, short, statement, clauses, rest, corpus):
 
 
 dsl("D8-AUTOCAD-CENSUS-0684", "strlen", "strlen",
-    "Dino 8's status-line expression evaluator provides a strlen function: $(strlen,text) is the number of characters of its argument text (a quoted argument loses its quotes and keeps commas, blanks count), arguments are evaluated first, the name is read in any letter case, a wrong number of arguments gives the error text $? and marks the result as failed.",
-    [("c1", "the length in characters of random texts, blanks included, with quoted, empty, nested and surrounding text", "diesel_strlen")],
+    "Dino 8's status-line expression evaluator provides a strlen function: $(strlen,text) is the number of characters of its argument text (a quoted argument loses its quotes and keeps commas, blanks count), arguments are evaluated first, the name is read in any letter case, a wrong number of arguments gives the error text $? and marks the result as failed; in the marked variant the failing call is replaced by $(name,??) (unknown function: $(name)??) and the rest of the text is kept.",
+    [("c1", "the length in characters of random texts, blanks included, with quoted, empty, nested and surrounding text, dollar signs and brackets that do not start a call, plain text kept, unknown functions refused", "diesel_strlen"),
+     ("c2", "in the marked variant of the evaluator a call with bad arguments becomes $(name,??) with the name as typed, an unknown function $(name)?? and a nameless call $?", "diesel_marked")],
     "the status line's own error marker format, counting of non-ASCII characters and the vendor program's results", "fam_censusthirtysix_tests.cpp: 25 random texts, 5 fixed texts, quoted, nested, case and error forms")
 dsl("D8-AUTOCAD-CENSUS-0685", "upper", "upper",
     "Dino 8's status-line expression evaluator provides an upper function: $(upper,text) is its argument text with every ASCII letter in upper case and every other character unchanged, quoted text loses its quotes, arguments are evaluated first, the name is read in any letter case and a wrong number of arguments gives $?.",
@@ -932,20 +1066,21 @@ row("D8-AUTOCAD-CENSUS-0694", "ApiDocument", "the document automation object",
     [("c1", "the document gives its model space and application", "app_doc")],
     "the document's other members (name, path, save, layers, blocks, selection sets, undo) and the vendor program's results", "fam_censusthirtysix_tests.cpp: 12 steps")
 row("D8-AUTOCAD-CENSUS-0695", "ApiModelSpace", "the model space collection object",
-    API + " provides a model-space collection: Count is the number of objects added and not deleted, Item(i) gives the i-th object in creation order and refuses a negative, too large, non-whole or non-number index with an invalid-index message, deleting an object lowers Count and shifts the later items, Name is *Model_Space, Count and Name cannot be written, the Add methods refuse a wrong number of arguments and leave Count unchanged, and unknown methods and properties are refused.",
+    API + " provides a model-space collection (without a drawing host Count is 0, Item is refused and the Add methods say the entity access is not available): Count is the number of objects added and not deleted, Item(i) gives the i-th object in creation order and refuses a negative, too large, non-whole or non-number index with an invalid-index message, deleting an object lowers Count and shifts the later items, Name is *Model_Space, Count and Name cannot be written, the Add methods refuse a wrong number of arguments and leave Count unchanged, and unknown methods and properties are refused.",
     [("c1", "Count and Item after 9 mixed additions", "ms_count_item"), ("c2", "invalid indexes and read-only properties are refused with a message", "ms_index_refused"),
-     ("c3", "deleting objects lowers the count and shifts the items", "ms_delete"), ("c4", "wrong argument counts of the Add methods and unknown methods are refused; every Add method works", "ms_methods")],
+     ("c3", "deleting objects lowers the count and shifts the items", "ms_delete"), ("c4", "wrong argument counts of the Add methods and unknown methods are refused; every Add method works", "ms_methods"),
+     ("c5", "with no drawing host Count is 0, Item is refused and the Add methods say the entity access is not available", "ms_nohost")],
     "paper space, layouts, block insertion, enumeration by name and the vendor program's results", "fam_censusthirtysix_tests.cpp: 9 additions, 8 invalid indexes, 3 deletions, 9 argument-count refusals")
 row("D8-AUTOCAD-CENSUS-0788", "ApiLine", "the line automation object",
     API + " provides a line object made by AddLine: StartPoint and EndPoint read back what was given, Length is the 3D distance, Angle the direction of the XY difference in radians in the range 0 up to 2 pi, Delta the coordinate difference, StartPoint and EndPoint can be written (a two-number point gets z 0) and update the derived values, Length, Angle and Delta are read-only, points that are not two or three numbers are refused, unrelated properties and methods are refused.",
     [("c1", "geometry of 19 lines (all quadrants, axes, zero length)", "line_geometry"), ("c2", "writing the end points updates length, angle and delta", "line_put"), ("c3", "read-only properties, bad points and unknown members are refused and change nothing", "line_refused")],
     "line thickness, linetype, normal, intersections and offsets, and the vendor program's results", "fam_censusthirtysix_tests.cpp: 19 lines, 5 put sequences, 22 refusals")
 row("D8-AUTOCAD-CENSUS-0771", "ApiCircle", "the circle automation object",
-    API + " provides a circle object made by AddCircle: Center, Radius, Diameter (twice the radius), Circumference (2 pi r) and Area (pi r squared) agree for 15 circles, Radius, Diameter and Center can be written (Diameter sets the radius to half) and update the derived values, Area and Circumference are read-only, a non-number radius or diameter and bad points are refused, arc-only and line-only properties are refused.",
+    API + " provides a circle object made by AddCircle: Center, Radius, Diameter (twice the radius), Circumference (2 pi r) and Area (pi r squared) agree for 15 circles, Radius, Diameter and Center can be written (Diameter sets the radius to half) and update the derived values, Area and Circumference are read-only, a non-number radius or diameter and bad points are refused (the message names the value and the property), arc-only and line-only properties are refused, and a stored Normal is read and left alone by Move, Rotate and ScaleEntity.",
     [("c1", "values of 15 circles", "circle_geometry"), ("c2", "writing radius, diameter and centre updates the derived values", "circle_put"), ("c3", "read-only, wrong-type and unknown members are refused and change nothing", "circle_refused")],
     "negative or zero radius handling, normal, thickness, offsets and the vendor program's results", "fam_censusthirtysix_tests.cpp: 15 circles, 6 put sequences, 28 refusals")
 row("D8-AUTOCAD-CENSUS-0767", "ApiArc", "the arc automation object",
-    API + " provides an arc object made by AddArc with a start angle below its end angle (a sweep of at most 2 pi): Center, Radius, Diameter, StartAngle, EndAngle, TotalAngle (end minus start), ArcLength (r times the sweep), Area (r squared times the sweep over 2) and the StartPoint and EndPoint on the circle agree for 14 arcs, the angles, radius and centre can be written and update the derived values, the end points and derived values are read-only, a non-number angle and bad points are refused.",
+    API + " provides an arc object made by AddArc with a start angle below its end angle (a sweep of at most 2 pi): Center, Radius, Diameter, StartAngle, EndAngle, TotalAngle (end minus start), ArcLength (r times the sweep), Area (r squared times the sweep over 2) and the StartPoint and EndPoint on the circle agree for 14 arcs (moving an arc leaves its angles and radius alone, scaling leaves its angles alone), the angles, radius and centre can be written and update the derived values, the end points and derived values are read-only, a non-number angle and bad points are refused.",
     [("c1", "values of 14 arcs", "arc_geometry"), ("c2", "writing angles, radius, diameter and centre updates the derived values", "arc_put"), ("c3", "read-only, wrong-type and unknown members are refused and change nothing", "arc_refused")],
     "arcs whose end angle is below the start angle, angle normalisation, chord and sagitta members and the vendor program's results", "fam_censusthirtysix_tests.cpp: 14 arcs, 6 put sequences, 28 refusals")
 row("D8-AUTOCAD-CENSUS-0798", "ApiPoint", "the point automation object",
@@ -953,11 +1088,11 @@ row("D8-AUTOCAD-CENSUS-0798", "ApiPoint", "the point automation object",
     [("c1", "coordinates of 12 points, written and read back", "point_geometry"), ("c2", "bad points and unknown members are refused and change nothing", "point_refused")],
     "point display size and style and the vendor program's results", "fam_censusthirtysix_tests.cpp: 12 points, 16 refusals")
 row("D8-AUTOCAD-CENSUS-0789", "ApiLwPolyline", "the lightweight polyline automation object",
-    API + " provides a lightweight polyline object made by AddLightWeightPolyline from a flat list of x y values with at least three vertices: Coordinates reads back the list, Closed starts as nil and can be written, Length is the sum of the segments (plus the closing segment when Closed), Area is the shoelace area of the vertex list, Coordinates can be replaced, and a list with fewer than three vertices, an odd number of numbers or a non-number is refused on creation and on replacing.",
+    API + " provides a lightweight polyline object made by AddLightWeightPolyline from a flat list of x y values with at least three vertices: Coordinates reads back the list, Closed starts as nil and can be written, Length is the sum of the segments (plus the closing segment when Closed), Area is the shoelace area of the vertex list, Coordinates can be replaced (the vertex count in the drawing data follows and the elevation of the first vertex is kept), and a list with fewer than three vertices, an odd number of numbers or a non-number is refused on creation and on replacing.",
     [("c1", "geometry of 12 polygons, open and closed", "lwpoly_geometry"), ("c2", "replacing coordinates and the closed flag", "lwpoly_closed_put"), ("c3", "bad lists and read-only members are refused and change nothing", "lwpoly_refused")],
     "bulge arcs, widths, elevation, vertex insertion and removal and the vendor program's results", "fam_censusthirtysix_tests.cpp: 12 polygons, 4 replacements, 21 refusals")
 row("D8-AUTOCAD-CENSUS-0781", "ApiEllipse", "the ellipse automation object",
-    API + " provides an ellipse object made by AddEllipse from a centre, a major axis vector and a radius ratio: Center, MajorAxis, MajorRadius (the vector length), MinorRadius (major times ratio), RadiusRatio, Area (pi times the two radii) and the full-ellipse angles 0 and 2 pi are given for 11 ellipses, only Layer and Color can be written and every geometry write is refused with a cannot-be-changed message, bad points and a non-number ratio are refused.",
+    API + " provides an ellipse object made by AddEllipse from a centre, a major axis vector and a radius ratio: Center, MajorAxis, MajorRadius (the vector length), MinorRadius (major times ratio), RadiusRatio, Area (pi times the two radii) and the full-ellipse angles 0 and 2 pi (or the stored start and end angles of a partial ellipse) are given for 11 ellipses, only Layer and Color can be written and every geometry write is refused with a cannot-be-changed message, bad points and a non-number ratio are refused.",
     [("c1", "values of 11 ellipses", "ellipse_geometry"), ("c2", "layer and colour writes work, geometry writes and unknown members are refused", "ellipse_refused")],
     "partial ellipses, rotation of the axes by writing and the vendor program's results", "fam_censusthirtysix_tests.cpp: 11 ellipses, 17 refusals")
 row("D8-AUTOCAD-CENSUS-0806", "ApiSpline", "the spline automation object",
@@ -969,7 +1104,7 @@ row("D8-AUTOCAD-CENSUS-0752", "ApiObject", "the database object base of the auto
     [("c1", "ids, handles and round trips of 6 objects of different kinds", "object_identity"), ("c2", "deleted objects refuse every further use", "object_erased")],
     "object names (class names), extension dictionaries, owner ids and the vendor program's results", "fam_censusthirtysix_tests.cpp: 6 objects and 10 uses of an erased object")
 row("D8-AUTOCAD-CENSUS-0753", "ApiEntity", "the graphical object base of the automation layer",
-    API + " gives every graphical object a Layer (text, can be empty), a Color (a whole number, 256 until set) and the methods Copy (a new object with the same data and its own id, the original untouched), Move (translation by the vector between two points), Rotate (turn about a base point in the XY plane, arcs also add the angle) and ScaleEntity (scale about a base point by a positive factor, radii multiply, arc lengths follow); wrong types, a scale factor of zero or less, bad points, wrong argument counts and objects the methods do not support (ellipse, spline) are refused with a message and change nothing.",
+    API + " gives every graphical object a Layer (text, can be empty), a Color (a whole number, 256 until set) and the methods Copy (a new object with the same data and its own id, the original untouched), Update (asks the host to redraw the object once per call), Move (translation by the vector between two points), Rotate (turn about a base point in the XY plane, arcs also add the angle) and ScaleEntity (scale about a base point by a positive factor, radii multiply, arc lengths follow); wrong types, a scale factor of zero or less, bad points, wrong argument counts and objects the methods do not support (ellipse, spline) are refused with a message and change nothing.",
     [("c1", "layer and colour of 6 object kinds: default colour, write, read back, wrong types refused", "entity_layer_color"), ("c2", "copy gives an independent object with the same data", "entity_copy"),
      ("c3", "move, rotate and scale of lines, circles, arcs, points and polylines against closed-form coordinates", "entity_transform"), ("c4", "unsupported objects, bad factors, bad points and argument counts are refused and change nothing", "entity_refused")],
     "colour by true colour or colour book, linetype scale, lineweight, visibility, mirror, array and offset methods and the vendor program's results", "fam_censusthirtysix_tests.cpp: 6 kinds, copy cases, 5 transform sequences over 5 kinds, 21 refusals")

@@ -199,7 +199,7 @@
   "test": "extra::FamCensusThirtySixDieselStrlen",
   "program": "autocad",
   "op": "the DIESEL function strlen",
-  "statement": "Dino 8's status-line expression evaluator provides a strlen function: $(strlen,text) is the number of characters of its argument text (a quoted argument loses its quotes and keeps commas, blanks count), arguments are evaluated first, the name is read in any letter case, a wrong number of arguments gives the error text $? and marks the result as failed.",
+  "statement": "Dino 8's status-line expression evaluator provides a strlen function: $(strlen,text) is the number of characters of its argument text (a quoted argument loses its quotes and keeps commas, blanks count), arguments are evaluated first, the name is read in any letter case, a wrong number of arguments gives the error text $? and marks the result as failed; in the marked variant the failing call is replaced by $(name,??) (unknown function: $(name)??) and the rest of the text is kept.",
   "corpus": "fam_censusthirtysix_tests.cpp: 25 random texts, 5 fixed texts, quoted, nested, case and error forms",
   "tolerance": {
    "class": "EXACT",
@@ -208,11 +208,15 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "the length in characters of random texts, blanks included, with quoted, empty, nested and surrounding text"
+    "text": "the length in characters of random texts, blanks included, with quoted, empty, nested and surrounding text, dollar signs and brackets that do not start a call, plain text kept, unknown functions refused"
+   },
+   {
+    "id": "c2",
+    "text": "in the marked variant of the evaluator a call with bad arguments becomes $(name,??) with the name as typed, an unknown function $(name)?? and a nameless call $?"
    }
   ],
   "rest": "the status line's own error marker format, counting of non-ASCII characters and the vendor program's results",
-  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixDieselStrlen in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9007"
+  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixDieselStrlen in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1, c2 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9007"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0685",
@@ -371,7 +375,7 @@
   "test": "extra::FamCensusThirtySixApiModelSpace",
   "program": "autocad",
   "op": "the model space collection object",
-  "statement": "Dino 8's automation layer (the vla- functions) provides a model-space collection: Count is the number of objects added and not deleted, Item(i) gives the i-th object in creation order and refuses a negative, too large, non-whole or non-number index with an invalid-index message, deleting an object lowers Count and shifts the later items, Name is *Model_Space, Count and Name cannot be written, the Add methods refuse a wrong number of arguments and leave Count unchanged, and unknown methods and properties are refused.",
+  "statement": "Dino 8's automation layer (the vla- functions) provides a model-space collection (without a drawing host Count is 0, Item is refused and the Add methods say the entity access is not available): Count is the number of objects added and not deleted, Item(i) gives the i-th object in creation order and refuses a negative, too large, non-whole or non-number index with an invalid-index message, deleting an object lowers Count and shifts the later items, Name is *Model_Space, Count and Name cannot be written, the Add methods refuse a wrong number of arguments and leave Count unchanged, and unknown methods and properties are refused.",
   "corpus": "fam_censusthirtysix_tests.cpp: 9 additions, 8 invalid indexes, 3 deletions, 9 argument-count refusals",
   "tolerance": {
    "class": "BEHAVIOURAL",
@@ -393,10 +397,14 @@
    {
     "id": "c4",
     "text": "wrong argument counts of the Add methods and unknown methods are refused; every Add method works"
+   },
+   {
+    "id": "c5",
+    "text": "with no drawing host Count is 0, Item is refused and the Add methods say the entity access is not available"
    }
   ],
   "rest": "paper space, layouts, block insertion, enumeration by name and the vendor program's results",
-  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixApiModelSpace in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1, c2, c3, c4 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9015"
+  "notes": "P2 census36 2026-12-30: test extra::FamCensusThirtySixApiModelSpace in dino8-kernel/tests/extra/fam_censusthirtysix_tests.cpp, script tables from tools/xo/family_harness/gen_censusthirtysix.py (oracle: that generator alone, closed-form mathematics and plain definitions); clauses c1, c2, c3, c4, c5 all asserted; narrowed as in the statement, remainder in open row D8-AUTOCAD-SPLITB-9015"
  },
  {
   "id": "D8-AUTOCAD-CENSUS-0788",
@@ -433,7 +441,7 @@
   "test": "extra::FamCensusThirtySixApiCircle",
   "program": "autocad",
   "op": "the circle automation object",
-  "statement": "Dino 8's automation layer (the vla- functions) provides a circle object made by AddCircle: Center, Radius, Diameter (twice the radius), Circumference (2 pi r) and Area (pi r squared) agree for 15 circles, Radius, Diameter and Center can be written (Diameter sets the radius to half) and update the derived values, Area and Circumference are read-only, a non-number radius or diameter and bad points are refused, arc-only and line-only properties are refused.",
+  "statement": "Dino 8's automation layer (the vla- functions) provides a circle object made by AddCircle: Center, Radius, Diameter (twice the radius), Circumference (2 pi r) and Area (pi r squared) agree for 15 circles, Radius, Diameter and Center can be written (Diameter sets the radius to half) and update the derived values, Area and Circumference are read-only, a non-number radius or diameter and bad points are refused (the message names the value and the property), arc-only and line-only properties are refused, and a stored Normal is read and left alone by Move, Rotate and ScaleEntity.",
   "corpus": "fam_censusthirtysix_tests.cpp: 15 circles, 6 put sequences, 28 refusals",
   "tolerance": {
    "class": "BEHAVIOURAL",
@@ -462,7 +470,7 @@
   "test": "extra::FamCensusThirtySixApiArc",
   "program": "autocad",
   "op": "the arc automation object",
-  "statement": "Dino 8's automation layer (the vla- functions) provides an arc object made by AddArc with a start angle below its end angle (a sweep of at most 2 pi): Center, Radius, Diameter, StartAngle, EndAngle, TotalAngle (end minus start), ArcLength (r times the sweep), Area (r squared times the sweep over 2) and the StartPoint and EndPoint on the circle agree for 14 arcs, the angles, radius and centre can be written and update the derived values, the end points and derived values are read-only, a non-number angle and bad points are refused.",
+  "statement": "Dino 8's automation layer (the vla- functions) provides an arc object made by AddArc with a start angle below its end angle (a sweep of at most 2 pi): Center, Radius, Diameter, StartAngle, EndAngle, TotalAngle (end minus start), ArcLength (r times the sweep), Area (r squared times the sweep over 2) and the StartPoint and EndPoint on the circle agree for 14 arcs (moving an arc leaves its angles and radius alone, scaling leaves its angles alone), the angles, radius and centre can be written and update the derived values, the end points and derived values are read-only, a non-number angle and bad points are refused.",
   "corpus": "fam_censusthirtysix_tests.cpp: 14 arcs, 6 put sequences, 28 refusals",
   "tolerance": {
    "class": "BEHAVIOURAL",
@@ -516,7 +524,7 @@
   "test": "extra::FamCensusThirtySixApiLwPolyline",
   "program": "autocad",
   "op": "the lightweight polyline automation object",
-  "statement": "Dino 8's automation layer (the vla- functions) provides a lightweight polyline object made by AddLightWeightPolyline from a flat list of x y values with at least three vertices: Coordinates reads back the list, Closed starts as nil and can be written, Length is the sum of the segments (plus the closing segment when Closed), Area is the shoelace area of the vertex list, Coordinates can be replaced, and a list with fewer than three vertices, an odd number of numbers or a non-number is refused on creation and on replacing.",
+  "statement": "Dino 8's automation layer (the vla- functions) provides a lightweight polyline object made by AddLightWeightPolyline from a flat list of x y values with at least three vertices: Coordinates reads back the list, Closed starts as nil and can be written, Length is the sum of the segments (plus the closing segment when Closed), Area is the shoelace area of the vertex list, Coordinates can be replaced (the vertex count in the drawing data follows and the elevation of the first vertex is kept), and a list with fewer than three vertices, an odd number of numbers or a non-number is refused on creation and on replacing.",
   "corpus": "fam_censusthirtysix_tests.cpp: 12 polygons, 4 replacements, 21 refusals",
   "tolerance": {
    "class": "BEHAVIOURAL",
@@ -545,7 +553,7 @@
   "test": "extra::FamCensusThirtySixApiEllipse",
   "program": "autocad",
   "op": "the ellipse automation object",
-  "statement": "Dino 8's automation layer (the vla- functions) provides an ellipse object made by AddEllipse from a centre, a major axis vector and a radius ratio: Center, MajorAxis, MajorRadius (the vector length), MinorRadius (major times ratio), RadiusRatio, Area (pi times the two radii) and the full-ellipse angles 0 and 2 pi are given for 11 ellipses, only Layer and Color can be written and every geometry write is refused with a cannot-be-changed message, bad points and a non-number ratio are refused.",
+  "statement": "Dino 8's automation layer (the vla- functions) provides an ellipse object made by AddEllipse from a centre, a major axis vector and a radius ratio: Center, MajorAxis, MajorRadius (the vector length), MinorRadius (major times ratio), RadiusRatio, Area (pi times the two radii) and the full-ellipse angles 0 and 2 pi (or the stored start and end angles of a partial ellipse) are given for 11 ellipses, only Layer and Color can be written and every geometry write is refused with a cannot-be-changed message, bad points and a non-number ratio are refused.",
   "corpus": "fam_censusthirtysix_tests.cpp: 11 ellipses, 17 refusals",
   "tolerance": {
    "class": "BEHAVIOURAL",
@@ -620,7 +628,7 @@
   "test": "extra::FamCensusThirtySixApiEntity",
   "program": "autocad",
   "op": "the graphical object base of the automation layer",
-  "statement": "Dino 8's automation layer (the vla- functions) gives every graphical object a Layer (text, can be empty), a Color (a whole number, 256 until set) and the methods Copy (a new object with the same data and its own id, the original untouched), Move (translation by the vector between two points), Rotate (turn about a base point in the XY plane, arcs also add the angle) and ScaleEntity (scale about a base point by a positive factor, radii multiply, arc lengths follow); wrong types, a scale factor of zero or less, bad points, wrong argument counts and objects the methods do not support (ellipse, spline) are refused with a message and change nothing.",
+  "statement": "Dino 8's automation layer (the vla- functions) gives every graphical object a Layer (text, can be empty), a Color (a whole number, 256 until set) and the methods Copy (a new object with the same data and its own id, the original untouched), Update (asks the host to redraw the object once per call), Move (translation by the vector between two points), Rotate (turn about a base point in the XY plane, arcs also add the angle) and ScaleEntity (scale about a base point by a positive factor, radii multiply, arc lengths follow); wrong types, a scale factor of zero or less, bad points, wrong argument counts and objects the methods do not support (ellipse, spline) are refused with a message and change nothing.",
   "corpus": "fam_censusthirtysix_tests.cpp: 6 kinds, copy cases, 5 transform sequences over 5 kinds, 21 refusals",
   "tolerance": {
    "class": "BEHAVIOURAL",
