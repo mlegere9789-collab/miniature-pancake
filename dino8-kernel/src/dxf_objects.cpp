@@ -215,7 +215,6 @@ const std::vector<Schema>& Schemas() {
       Schema s;
       s.types = {"VBA_PROJECT"};
       s.slots = {Marker("AcDbVbaProject"), One(90, Check::Any), Many(310, Check::Any)};
-      s.count_field = 0;
       s.counted_code = 310;
       s.count_mode = CountMode::Bytes;
       v.push_back(s);
@@ -566,16 +565,23 @@ long long DaysFromCivil(long long y, int m, int d) {
   return era * 146097 + doe - 719468;
 }
 
+// The calendar date of a day count in the years 1 to 9999: the year is the largest one whose first day is not after the day (a search over the day count of
+// each year's first day), the month the largest one counted back from December, the day the rest.
 void CivilFromDays(long long z, long long& y, int& m, int& d) {
-  z += 719468;
-  const long long era = z / 146097;
-  const long long doe = z - era * 146097;
-  const long long yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
-  const long long doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
-  const long long mp = (5 * doy + 2) / 153;
-  d = static_cast<int>(doy - (153 * mp + 2) / 5 + 1);
-  m = static_cast<int>(mp < 10 ? mp + 3 : mp - 9);
-  y = yoe + era * 400 + (m <= 2 ? 1 : 0);
+  long long lo = 1;
+  long long hi = 9999;
+  while (lo < hi) {
+    const long long mid = (lo + hi + 1) / 2;
+    if (DaysFromCivil(mid, 1, 1) <= z) {
+      lo = mid;
+    } else {
+      hi = mid - 1;
+    }
+  }
+  y = lo;
+  m = 12;
+  while (DaysFromCivil(y, m, 1) > z) --m;
+  d = static_cast<int>(z - DaysFromCivil(y, m, 1)) + 1;
 }
 
 constexpr double kUnixEpochJulian = 2440587.5;
@@ -583,16 +589,13 @@ constexpr double kUnixEpochJulian = 2440587.5;
 }  // namespace
 
 bool JulianDateOf(int year, int month, int day, int hour, int minute, double second, double& jd) {
-  if (year < 1 || year > 9999 || month < 1 || month > 12 || day < 1 || day > 31) return false;
-  // a day that the month does not have comes back as a day of the next month
-  const long long days = DaysFromCivil(year, month, day);
-  long long y;
-  int m, d;
-  CivilFromDays(days, y, m, d);
-  if (y != year || m != month || d != day) return false;
+  if (year < 1 || year > 9999 || month < 1 || month > 12 || day < 1) return false;
+  const long long first = DaysFromCivil(year, month, 1);
+  const long long next = month == 12 ? DaysFromCivil(year + 1, 1, 1) : DaysFromCivil(year, month + 1, 1);
+  if (day > next - first) return false;  // the month does not have that day
   if (hour < 0 || hour > 23 || minute < 0 || minute > 59 || !(second >= 0.0 && second < 60.0)) return false;
   const double seconds_of_day = hour * 3600.0 + minute * 60.0 + second;
-  jd = static_cast<double>(days) + kUnixEpochJulian + seconds_of_day / 86400.0;
+  jd = static_cast<double>(first + day - 1) + kUnixEpochJulian + seconds_of_day / 86400.0;
   return true;
 }
 

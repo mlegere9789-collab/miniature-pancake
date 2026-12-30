@@ -141,7 +141,12 @@ inline Texts RunClasses(const Case& c) {
   }
   dx::Section s;
   s.name = "CLASSES";
-  s.groups = Groups(in, 1);
+  if (op == "section_parse_as") {
+    s.name = in.at(1);
+    s.groups = Groups(in, 2);
+  } else {
+    s.groups = Groups(in, 1);
+  }
   std::vector<dx::ClassRecord> list;
   Need(dx::ParseClassesSection(s, list), "section refused");
   Texts out;
@@ -165,10 +170,22 @@ inline Texts RunHeader(const Case& c) {
     return {std::to_string(y), std::to_string(mo), std::to_string(d), std::to_string(h), std::to_string(mi), std::to_string(s)};
   }
   if (op == "days") return {Num(dx::DaysOfSeconds(ToDouble(in.at(1))))};
-  std::vector<dx::Group> groups = Groups(in, 1);
+  std::vector<dx::Group> groups;
+  if (op != "build_raw" && op != "parse_as") groups = Groups(in, 1);
   dx::Section s;
   s.name = "HEADER";
   std::vector<dx::HeaderVar> vars;
+  if (op == "build_raw") {
+    dx::HeaderVar v;
+    v.name = in.at(1);
+    v.values = Groups(in, 2);
+    Need(dx::BuildHeaderSection({v}, s), "header refused");
+    return Lines(s.groups);
+  }
+  if (op == "parse_as") {
+    s.name = in.at(1);
+    groups = Groups(in, 2);
+  }
   if (op == "build") {
     for (const dx::Group& g : groups) {
       if (g.code == 9) {

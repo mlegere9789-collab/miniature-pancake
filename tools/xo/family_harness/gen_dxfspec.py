@@ -255,6 +255,11 @@ def refusals(key, t, handle, owner, reactors, fields, extra=()):
     obj_refuse_parse(key, "%s: only the type and the handle" % t, rec[:2])
     obj_refuse_parse(key, "%s: only the type, the handle and the owner" % t, [rec[0], rec[1], (330, rec[own_index(rec)][1])])
     obj_refuse_parse(key, "%s: no group at all" % t, [])
+    obj_refuse_parse(key, "%s: only the type" % t, rec[:1])
+    if reactors:
+        obj_refuse_parse(key, "%s: the record ends inside the reactor block" % t, rec[:4])
+        obj_refuse_parse(key, "%s: the reactor block is closed by another text" % t, [x if x != (102, "}") else (102, "}X") for x in rec])
+        obj_refuse_parse(key, "%s: the reactor block is closed by another code" % t, [x if x != (102, "}") else (1000, "}") for x in rec])
     obj_refuse_parse(key, "%s: first group is not a type" % t, [(1, rec[0][1])] + rec[1:])
     r2 = list(rec)
     r2[1] = (5, "0")
@@ -486,6 +491,8 @@ def build_classes():
         cls_lines(("a", "A", "", 0, 0, 0, 0)) + cls_lines(("A", "A", "", 0, 0, 0, 0)))
     add(key, "a bad class in a section is refused (build)", 2, sec("AC1015", [ex[0], ("", "Y", "", 0, 0, 0, 0)]), refuse=True)
     add(key, "a group before the first record is refused", 2, ["section_parse", "999=x"] + cls_lines(ex[0]), refuse=True)
+    add(key, "a HEADER section is not the classes", 2, ["section_parse_as", "HEADER"] + cls_lines(ex[0]), refuse=True)
+    add(key, "a section named CLASSES is parsed", 1, ["section_parse_as", "CLASSES"] + cls_lines(ex[0]), ["\t".join(flat(ex[0]))])
     add(key, "a bad class in a section is refused (parse)", 2, ["section_parse"] + cls_lines(ex[0]) + cls_lines(ex[1])[:5], refuse=True)
 
 
@@ -540,6 +547,10 @@ def build_header():
     add(key, "unknown variable with code 1", 1, ["build", "9=$MYVAR", "1=a"], ["9=$MYVAR", "1=a"])
     add(key, "unknown variable with a double value", 1, ["build", "9=$MYVAR", "40=-0.5e2"], ["9=$MYVAR", "40=-0.5e2"])
     add(key, "unknown variable with a non-finite double", 2, ["build", "9=$MYVAR", "40=1e999"], refuse=True)
+    add(key, "a group 9 among the values is refused", 2, ["build_raw", "$MYVAR", "1=a", "9=b"], refuse=True)
+    add(key, "the same groups without group 9 are accepted", 1, ["build_raw", "$MYVAR", "1=a", "1=b"], ["9=$MYVAR", "1=a", "1=b"])
+    add(key, "a CLASSES section is not a header", 2, ["parse_as", "CLASSES", "9=$LTSCALE", "40=1"], refuse=True)
+    add(key, "a section named HEADER is parsed", 1, ["parse_as", "HEADER", "9=$LTSCALE", "40=1"], ["9=$LTSCALE", "40=1"])
     add(key, "a variable without values", 2, ["build", "9=$LTSCALE"], refuse=True)
     add(key, "a variable without values (parse)", 2, ["parse", "9=$LTSCALE", "9=$INSUNITS", "70=1"], refuse=True)
     add(key, "a name without the dollar sign", 2, ["build", "9=LTSCALE", "40=1"], refuse=True)
