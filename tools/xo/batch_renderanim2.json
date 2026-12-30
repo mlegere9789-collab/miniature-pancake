@@ -267,7 +267,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the result equals the closed form on every main table case: Setting the current frame from a number in the kernel's own model: with subframes on the whole part is the floor and the rest the subframe; with subframes off the number is rounded half up to a whole frame and the subframe is zero; a number that is not finite or is a billion or more in size is refused"
+     "text": "the result equals the closed form on every main table case: Setting the current frame from a number in the kernel's own model: with subframes on the whole part is the floor and the rest the subframe; with subframes off the number is rounded half up to a whole frame and the subframe is zero; a number that is not finite, or whose resulting whole frame is a billion or more in size, is refused"
     },
     {
      "id": "c2",
