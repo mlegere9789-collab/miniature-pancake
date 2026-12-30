@@ -29,7 +29,7 @@ for path in sorted(glob.glob(os.path.join(ROOT, "parity", "register", "**", "*.j
                 if "P2 ghflow" in old:
                     old = old[:old.index("P2 ghflow")].strip()
                 r["notes"] = (old + " " if old else "") + (
-                    "P2 ghflow 2026-12-30: statement narrowed to the model the table pins (the Dino Flow component(s) %s, run in a real graph of one source feeding the component); "
+                    "P2 ghflow 2026-12-30: statement narrowed to the model the table pins (the evaluation function of the Dino Flow component(s) %s, run on the table's items with the palette defaults of a node created in a graph); "
                     "equality with the reference application's component and the unpinned graph behaviour are kept in the open remainder row %s." % (", ".join(p["nodes"]), p["split_id"]))
                 parents[r["id"]] = r
                 ln = json.dumps(r, ensure_ascii=False)
@@ -46,7 +46,7 @@ lines = [ln for ln in lines if json.loads(ln).get("id") not in mine]
 for rid, p in sorted(rows.items(), key=lambda kv: kv[1]["split_id"]):
     par = parents[rid]
     new = {"id": p["split_id"], "program": ["grasshopper"],
-           "statement": "The part of %s not covered by its narrowed test (modelled with the Dino Flow component(s) %s): %s; and, for the whole component, equality of its results with the reference application's for the same inputs, and the component wired into larger graphs (several sources, deeper trees, other components in between) with its settings saved and reloaded intact." % (rid, ", ".join(p["nodes"]), p["rest"]),
+           "statement": "The part of %s not covered by its narrowed test (modelled with the Dino Flow component(s) %s): %s; and, for the whole component, equality of its results with the reference application's for the same inputs, the matching of lists of different lengths and of trees as the graph solver performs it, and the component wired into graphs (several sources, deeper trees, other components in between) with its settings saved and reloaded intact." % (rid, ", ".join(p["nodes"]), p["rest"]),
            "source": par["source"], "tier_now": "None", "target": "Strong", "superiority": par.get("superiority", "Match the reference application's component results and exceed them with exact-kernel precision."),
            "acceptance": [{"test_id": "T-" + p["split_id"], "corpus": "to be set by the squad that takes the row; the remainder of %s" % rid,
                            "tolerance": {"class": "BEHAVIOURAL", "threshold": "every clause named in the statement gets a test that fails when that behaviour is removed"}}],
