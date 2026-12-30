@@ -52,7 +52,7 @@
   "test": "extra::FamEnscapeOpeningAreaLight",
   "short": "FamEnscapeOpeningAreaLight",
   "op": "IesOpeningArea and IesOpeningLuminance (outscape_sq29.h)",
-  "statement": "The luminous opening of a photometric file becomes an area light: its width, length and height in metres follow from the unit type (a file in feet is converted with 1 ft = 0.3048 m, so a square foot is 0.09290304 square metres; a file in metres keeps its numbers) and its area in square metres is width x length with a side that is not above 0 counted as 0 (a point source has area 0 and no luminance, NaN), while a profile that did not parse, has a unit type other than feet or metres or a side that is not a number gives NaN; the luminance seen from a direction at vertical angle v is the candela of the table divided by the area times cos v, and is 0 from 90 degrees up; the candela is read from a table over horizontal angles (rows) and vertical angles (columns) bilinearly, with the horizontal angle folded into one turn and then held between the first and the last horizontal angle of the table, and nothing (0) outside the vertical range of the table with a tolerance of 1e-9 degrees at both ends; this reading is claimed for tables whose first and last horizontal angle are not 0 and 90, 0 and 180 or 90 and 270 (tables of those symmetric layouts are folded differently and are not claimed).",
+  "statement": "The luminous opening of a photometric file becomes an area light: its width, length and height in metres follow from the unit type (a file in feet is converted with 1 ft = 0.3048 m, so a square foot is 0.09290304 square metres; a file in metres keeps its numbers) and its area in square metres is width x length with a side that is not above 0 counted as 0 (a point source has area 0 and no luminance, NaN), while a profile that did not parse, has a unit type other than feet or metres or a side that is not a number gives NaN; the luminance seen from a direction at vertical angle v is the candela of the table divided by the area times cos v, and is 0 from 90 degrees up; the candela is read from a table over horizontal angles (rows) and vertical angles (columns) bilinearly, with the horizontal angle folded into one turn and then held between the first and the last horizontal angle of the table (for a table that declares no symmetric layout: a first to last horizontal range that is none of 0 to 90, 0 to 180 and 90 to 270 degrees, and for a type C table not a single angle; the symmetric layouts and the layouts of type A and B tables are left to the remainder row), a repeated horizontal or vertical angle being a hard step, and nothing (0) outside the vertical range of the table with a tolerance of 1e-9 degrees at both ends.",
   "clauses": [
    {
     "id": "c1",
@@ -67,10 +67,10 @@
     "text": "the table read on 2 x 2, 3 x 3, 3 x 4 and 6 x 5 tables at and between the grid angles, with horizontal angles folded, held at the first and last angle, and the 1e-9 degree tolerance of the vertical range"
    }
   ],
-  "rest": "the unit handling of photometric files inside the renderer's light loader and the area light being drawn from the opening (equality with the reference application's lights), and the reading of tables with the symmetric horizontal layouts (first and last horizontal angle 0 and 90, 0 and 180 or 90 and 270)",
-  "corpus": "Table k0606c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 34 cases (group 1: 6, group 2: 11, group 3: 17) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: a 7 x 5 full-turn candela table (vertical 0 to 180 degrees, horizontal 0 to 360) with up to 11 query directions, openings in feet and metres, point sources, negative sides, unit types 0 and 3, an unparsed file and non-finite directions, and 2 x 2, 3 x 3, 3 x 4 and 6 x 5 tables and tables with a single or a repeated horizontal or vertical angle read at and between their angles.",
+  "rest": "the unit handling of photometric files inside the renderer's light loader and the area light being drawn from the opening (equality with the reference application's lights), and the reading of tables that declare a symmetric horizontal layout (horizontal range 0 to 90, 0 to 180 or 90 to 270 degrees for type C, and the front-mirrored and front-signed layouts of type A and B tables), where the horizontal angle is mirrored into the stored range",
+  "corpus": "Table k0606c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 37 cases (group 1: 6, group 2: 11, group 3: 20) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: a 7 x 5 full-turn candela table (vertical 0 to 180 degrees, horizontal 0 to 360) with up to 11 query directions, tables whose first two horizontal angles are equal (ranges 0 to 50 and 20 to 60, read at, below, between and above them), openings in feet and metres, point sources, negative sides, unit types 0 and 3, an unparsed file and non-finite directions, and 2 x 2, 3 x 3, 3 x 4 and 6 x 5 tables and tables with a single or a repeated horizontal or vertical angle read at and between their angles.",
   "threshold": "each area and luminance within 1e-12 relative of the oracle; NaN where the oracle has NaN",
-  "cases": 34,
+  "cases": 37,
   "split_id": "D8-ENSCAPE-SPLITB-5703"
  },
  {
@@ -112,9 +112,9 @@
    }
   ],
   "rest": "the clear-air haze controls in the settings window and the renderer applying the haze inside its image pipeline on a graphics card (equality with the reference application)",
-  "corpus": "Table k0608c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 25 cases (group 1: 11, group 2: 14) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: a 6-pixel image (black, white and four colours) with depths from 0 to 150000 m at visibilities 200 m, 1 km and 50 km, densities 0.5, 1 and 2, two air colours, background and non-numeric depths, switched-off and unusable settings.",
+  "corpus": "Table k0608c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 27 cases (group 1: 11, group 2: 16) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: a 6-pixel image (black, white and four colours) with depths from 0 to 150000 m at visibilities 200 m, 1 km and 50 km, densities 0.5, 1 and 2, two air colours, background and non-numeric depths, switched-off and unusable settings.",
   "threshold": "each channel within 1e-12 relative of the oracle",
-  "cases": 25,
+  "cases": 27,
   "split_id": "D8-ENSCAPE-SPLITB-5705"
  },
  {
@@ -134,9 +134,9 @@
    }
   ],
   "rest": "the placement tool of the decal and the renderer drawing the decal on a graphics card for the real scene geometry (equality with the reference application's picture)",
-  "corpus": "Table k0610c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 46 cases (group 1: 7, group 2: 39) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: wall, edge, turned, shifted and uncovered-pixel decal cases with a 2x2 image, and unusable boxes, non-finite positions and mismatching buffers.",
+  "corpus": "Table k0610c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 51 cases (group 1: 7, group 2: 44) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: wall, edge, turned, shifted and uncovered-pixel decal cases with a 2x2 image, and unusable boxes, non-finite positions and mismatching buffers.",
   "threshold": "each channel within 1e-12 of the oracle",
-  "cases": 46,
+  "cases": 51,
   "split_id": "D8-ENSCAPE-SPLITB-5706"
  },
  {
@@ -204,9 +204,9 @@
    }
   ],
   "rest": "the shadow maps and the volumetric pass of the renderer on a graphics card, and the fog density controls in the settings window (equality with the reference application)",
-  "corpus": "Table k0620c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 46 cases (group 1: 29, group 2: 15, group 3: 2) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: a slit wall in the plane y = 0 with the sun at (0.3, 0.8, 0.5) normalised and a camera ray from (-4, -3, 0), step counts 1 to 333, densities, phase asymmetries, slit widths, zero cases, and two convergence cases against a 300000-step reference.",
+  "corpus": "Table k0620c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 58 cases (group 1: 29, group 2: 27, group 3: 2) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: a slit wall in the plane y = 0 with the sun at (0.3, 0.8, 0.5) normalised and a camera ray from (-4, -3, 0), step counts 1 to 333, densities, phase asymmetries, slit widths, zero cases, and two convergence cases against a 300000-step reference.",
   "threshold": "exact-model cases within 1e-12 relative; the two convergence cases within 0.5 percent",
-  "cases": 46,
+  "cases": 58,
   "split_id": "D8-ENSCAPE-SPLITB-5709"
  },
  {
@@ -398,9 +398,9 @@
    }
   ],
   "rest": "the export commands writing these tags into the files they save, the EXR and TGA tags in the stereo and cube-face exports, and the rule of the reference application for what these tags mean for its readers",
-  "corpus": "Table k2603c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 99 cases (group 1: 22, group 2: 29, group 3: 27, group 4: 17, group 5: 4) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: complete small EXR files built byte by byte from the OpenEXR header layout and TGA files built from the TGA 2.0 extension-area layout, with insertion, replacement, other gamma numbers and refusals.",
+  "corpus": "Table k2603c of dino8-kernel/tests/extra/data/fam_enscape_data.h: 103 cases (group 1: 22, group 2: 29, group 3: 27, group 4: 21, group 5: 4) written by tools/xo/family_harness/gen_enscape.py from an independent Python oracle: complete small EXR files built byte by byte from the OpenEXR header layout and TGA files built from the TGA 2.0 extension-area layout, with insertion, replacement, other gamma numbers and refusals, and extension areas whose size field is 0, 256, 494, 496 and 65535.",
   "threshold": "output bytes exact",
-  "cases": 99,
+  "cases": 103,
   "split_id": "D8-ENSCAPE-SPLITB-5716"
  }
 ]

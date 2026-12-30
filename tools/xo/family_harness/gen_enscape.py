@@ -162,6 +162,8 @@ def gen_decal():
     run_decal(row, "a pixel that sees no surface keeps its colour", 2, WALL, IMG2, surf(3), cov)
     buf = [v for p_ in pts[:4] for v in px(*p_)]
     run_decal(row, "buffer shorter than the image: input unchanged", 2, WALL, IMG2, surf(8), buf)
+    run_decal(row, "buffer longer than the image: input unchanged", 2, WALL, IMG2, surf(8), buf8 + px(0.1, 0.1, 0.1) + px(-0.1, 0.1, 0.0))
+    run_decal(row, "buffer with one pixel more than the image: input unchanged", 2, WALL, IMG2, surf(8), buf8 + px(0.0, 0.1, 0.0))
     run_decal(row, "empty buffer and image", 2, WALL, [0, 0], [], [])
     OP = [2, 2, 1, 0, 0, 1.0, 0, 1, 0, 1.0, 0, 0, 1, 1.0, 1, 1, 0, 1.0]  # four opaque texels
     on_axis = {12: (0.0, 0.1, 0.2), 13: (-0.5, 0.1, 0.0), 14: (-0.5, 0.0, 0.2)}
@@ -182,6 +184,9 @@ def gen_decal():
     run_decal(row, "image with a wrong texel count draws nothing", 2, WALL, [2, 2, 1, 0, 0, 1.0], surf(2), two)
     run_decal(row, "an alpha plane one entry short draws nothing", 2, WALL, IMG2, surf(2), two, adrop=1)
     run_decal(row, "a colour plane one entry short draws nothing", 2, WALL, IMG2, surf(2), two, cdrop=1)
+    run_decal(row, "an alpha plane one entry long draws nothing", 2, WALL, IMG2, surf(2), two, adrop=-1)
+    run_decal(row, "a colour plane one entry long draws nothing", 2, WALL, IMG2, surf(2), two, cdrop=-1)
+    run_decal(row, "both planes longer draw nothing", 2, WALL, IMG2, surf(2), two, adrop=-3, cdrop=-3)
     run_decal(row, "an image of width 0 draws nothing", 2, WALL, [0, 3], surf(2), two)
     run_decal(row, "an image of height 0 draws nothing", 2, WALL, [3, 0], surf(2), two)
     run_decal(row, "an image of 1 x 1 texel is read everywhere", 1, WALL, [1, 1, 0.3, 0.6, 0.9, 0.75], surf(2), two)
@@ -433,6 +438,14 @@ def gen_opening():
                      ("a repeated first horizontal angle", [0, 40, 80], [0, 0, 360]), ("a repeated first vertical angle", [0, 0, 40, 80], [0, 180, 360]), ("two angles close together", [0, 40, 40.5, 80], [0, 100, 100.25, 360])):
         tt = rtab(len(H), len(V))
         run("table reads: " + nm, 3, True, 2, 0.6, 0.6, 0.0, qgrid(V, H), t=tt, V=V, H=H)
+    # the first two horizontal angles equal (a hard step at the start); the range 0 to 50 is none of the symmetric layouts, so the table is read as it stands
+    t0 = [[100.0, 200.0, 300.0, 400.0], [10.0, 20.0, 30.0, 40.0], [500.0, 600.0, 700.0, 800.0]]
+    run("a table whose first two horizontal angles are equal, read at and between them", 3, True, 2, 0.6, 0.6, 0.0,
+        [(v, h) for v in (0.0, 15.0, 40.0, 75.0) for h in (0.0, 10.0, 25.0, 50.0, 60.0, 360.0)], t=t0, V=[0, 20, 50, 80], H=[0, 0, 50])
+    run("a table whose first two horizontal angles are 20 and equal, read below, at and above them", 3, True, 2, 0.6, 0.6, 0.0,
+        [(v, h) for v in (10.0, 60.0) for h in (-5.0, 5.0, 20.0, 30.0, 45.0, 60.0)], t=[[100.0, 200.0, 300.0], [1.0, 2.0, 3.0], [50.0, 70.0, 90.0]], V=[0, 30, 60], H=[20, 20, 60])
+    run("a table whose first two horizontal angles are equal, read between two vertical angles of different rows", 3, True, 2, 0.6, 0.6, 0.0,
+        [(5.0, 0.0), (10.0, 0.0), (5.0, 25.0)], t=[[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]], V=[0, 10], H=[0, 0, 45])
     run("a table whose last two vertical angles are equal, read just beyond them (inside the 1e-9 tolerance)", 3, True, 2, 0.6, 0.6, 0.0, [(80.0 + 5e-10, 20.0), (80.0 + 5e-10, 200.0), (80.0, 20.0), (79.0, 20.0), (80.0 + 2e-9, 20.0)], t=rtab(3, 4), V=[0, 40, 80, 80], H=[0, 180, 360])
     run("a table read at its repeated angles exactly", 3, True, 2, 0.6, 0.6, 0.0, [(40.0, 90.0), (40.0, 100.0), (30.0, 90.0), (30.0, 200.0), (0.0, 90.0)], t=rtab(5, 4), V=[0, 30, 30, 80], H=[0, 90, 90, 200, 360])
     edges = [(-1e-9, 20.0), (-5e-10, 20.0), (-5e-8, 20.0), (-2e-9, 20.0), (80.0 + 1e-9, 20.0), (80.0 + 5e-10, 20.0), (80.0 + 5e-8, 20.0), (80.0 + 2e-9, 20.0), (-1e-3, 20.0), (80.001, 20.0), (0.0, 20.0), (80.0, 20.0)]
@@ -547,6 +560,8 @@ def gen_haze():
     for dn in (0.0, -1.0, NAN, INF):
         run("density %s means no haze" % dn, 2, [100.0, 200.0, 300.0, 400.0, 500.0, 600.0], dens=dn)
     run("depth buffer of another length", 2, [100.0, 200.0, 300.0])
+    run("a depth buffer one entry longer than the image leaves it unchanged", 2, [100.0, 200.0, 300.0, 400.0, 500.0, 600.0, 700.0])
+    run("a depth buffer twice as long as the image leaves it unchanged", 2, [50.0 * k for k in range(1, 13)])
     run("empty image", 2, [], im=[])
 
 
@@ -654,6 +669,15 @@ def gen_shaft():
     run("negative density gives 0", 2, 40, dens=-1.0)
     run("density NaN gives 0", 2, 40, dens=NAN)
     run("density infinite gives 0", 2, 40, dens=INF)
+    # a phase function that is 0 / 0 when the sun lies along (or against) the ray with g = 1 (or -1): every refusal must still give 0, not NaN
+    for gv, sd, rd, nm in ((1.0, (0.0, 1.0, 0.0), (0.0, 1.0, 0.0), "g = 1, sun along the ray"), (-1.0, (0.0, 1.0, 0.0), (0.0, -1.0, 0.0), "g = -1, sun against the ray")):
+        ob = dict(o=(ox_short, -3.0, 0.0), d=rd, sun=sd, length=0.5)
+        run("%s: steps 0 gives 0" % nm, 2, 0, fog=(0.02, 0.025, gv), **ob)
+        run("%s: length 0 gives 0" % nm, 2, 40, fog=(0.02, 0.025, gv), **dict(ob, length=0.0))
+        run("%s: no scattering gives 0" % nm, 2, 40, fog=(0.0, 0.025, gv), **ob)
+        run("%s: no extinction gives 0" % nm, 2, 40, fog=(0.02, 0.0, gv), **ob)
+        run("%s: no sun gives 0" % nm, 2, 40, fog=(0.02, 0.025, gv), E=0.0, **ob)
+        run("%s: density 0 gives 0" % nm, 2, 40, fog=(0.02, 0.025, gv), dens=0.0, **ob)
     lit1 = march(base["fog"], base["wall"], base["sun"], base["E"], base["o"], base["d"], base["length"], 1)
     assert lit1 > 0
     for st in (4000, 1500):
@@ -1353,6 +1377,10 @@ def gen_tags():
     tga_case("a buffer shorter than the header is refused", 4, body[:17])
     tga_case("an empty buffer is refused", 4, b"")
     tga_case("an extension area of another size is refused", 4, tga_file(extdata=ext_area(size=494)))
+    tga_case("an extension area whose size field is 496 is refused", 4, tga_file(extdata=ext_area(size=496)))
+    tga_case("an extension area whose size field is 65535 is refused", 4, tga_file(extdata=ext_area(size=65535)))
+    tga_case("an extension area whose size field is 0 is refused", 4, tga_file(extdata=ext_area(size=0)))
+    tga_case("an extension area whose size field is 256 (low byte 0, high byte 1) is refused", 4, tga_file(extdata=ext_area(size=256)))
     tga_case("an extension offset that leaves no room for the area is refused", 4, tga_file(ext=500, extdata=ex))
     f3 = bytearray(tga_file(extdata=ex))
     f3[-26:-22] = struct.pack("<I", 30 + (1 << 24))
@@ -1469,9 +1497,9 @@ def describe_rows():
         "Table k0603c: 56 text cases (36 accepted spellings, 20 refused) and 9 conversion cases (one per unit and a zero case, and the angle and level case) from gen_enscape.py.",
         "unit index and ok flag exact; converted lengths within 1e-12 relative")
     row("D8-ENSCAPE-SPLITB-0606", "OpeningAreaLight", "IesOpeningArea and IesOpeningLuminance (outscape_sq29.h)",
-        "The luminous opening of a photometric file becomes an area light: its width, length and height in metres follow from the unit type (a file in feet is converted with 1 ft = 0.3048 m, so a square foot is 0.09290304 square metres; a file in metres keeps its numbers) and its area in square metres is width x length with a side that is not above 0 counted as 0 (a point source has area 0 and no luminance, NaN), while a profile that did not parse, has a unit type other than feet or metres or a side that is not a number gives NaN; the luminance seen from a direction at vertical angle v is the candela of the table divided by the area times cos v, and is 0 from 90 degrees up; the candela is read from a table over horizontal angles (rows) and vertical angles (columns) bilinearly, with the horizontal angle folded into one turn and then held between the first and the last horizontal angle of the table, and nothing (0) outside the vertical range of the table with a tolerance of 1e-9 degrees at both ends; this reading is claimed for tables whose first and last horizontal angle are not 0 and 90, 0 and 180 or 90 and 270 (tables of those symmetric layouts are folded differently and are not claimed).",
+        "The luminous opening of a photometric file becomes an area light: its width, length and height in metres follow from the unit type (a file in feet is converted with 1 ft = 0.3048 m, so a square foot is 0.09290304 square metres; a file in metres keeps its numbers) and its area in square metres is width x length with a side that is not above 0 counted as 0 (a point source has area 0 and no luminance, NaN), while a profile that did not parse, has a unit type other than feet or metres or a side that is not a number gives NaN; the luminance seen from a direction at vertical angle v is the candela of the table divided by the area times cos v, and is 0 from 90 degrees up; the candela is read from a table over horizontal angles (rows) and vertical angles (columns) bilinearly, with the horizontal angle folded into one turn and then held between the first and the last horizontal angle of the table (for a table that declares no symmetric layout: a first to last horizontal range that is none of 0 to 90, 0 to 180 and 90 to 270 degrees, and for a type C table not a single angle; the symmetric layouts and the layouts of type A and B tables are left to the remainder row), a repeated horizontal or vertical angle being a hard step, and nothing (0) outside the vertical range of the table with a tolerance of 1e-9 degrees at both ends.",
         [("c1", "area in square metres for files in feet and in metres, and luminance = candela / (area cos v) at several directions"), ("c2", "point sources, negative sides, other unit types, unparsed profiles, non-finite directions and directions from 90 degrees up"), ("c3", "the table read on 2 x 2, 3 x 3, 3 x 4 and 6 x 5 tables at and between the grid angles, with horizontal angles folded, held at the first and last angle, and the 1e-9 degree tolerance of the vertical range")],
-        "the unit handling of photometric files inside the renderer's light loader and the area light being drawn from the opening (equality with the reference application's lights), and the reading of tables with the symmetric horizontal layouts (first and last horizontal angle 0 and 90, 0 and 180 or 90 and 270)",
+        "the unit handling of photometric files inside the renderer's light loader and the area light being drawn from the opening (equality with the reference application's lights), and the reading of tables that declare a symmetric horizontal layout (horizontal range 0 to 90, 0 to 180 or 90 to 270 degrees for type C, and the front-mirrored and front-signed layouts of type A and B tables), where the horizontal angle is mirrored into the stored range",
         "Table k0606c: 12 cases with a 7 x 5 full-turn candela table (vertical 0 to 180, horizontal 0 to 360) of 11 query directions each, openings in feet and metres, point sources, negative sides, unit types 0 and 3 and an unparsed file, from gen_enscape.py.",
         "each area and luminance within 1e-12 relative of the oracle; NaN where the oracle has NaN")
     row("D8-ENSCAPE-SPLITB-0607", "LampPoseTurnsPattern", "LampPoseFromYawPitchRoll and IesCandelaTowardWorld (outscape_sq29.h)",
@@ -1613,7 +1641,7 @@ def write_all():
 CORPUS_DESC = {
     "0601": "a 6-pixel wall image with a 2x2 decal image of alpha 1, 0.5, 1 and 0.25 at opacities 0, 0.25, 0.5, 0.9 and 1 and the edge opacities NaN, 2, -1 and infinity, and an 8-pixel image with pixels outside the box, a pixel that sees no surface and buffers of the wrong length",
     "0603": "36 accepted and 20 refused unit texts, and the material and sound lengths in each of the eight units, a zero case and an angle and level case",
-    "0606": "a 7 x 5 full-turn candela table (vertical 0 to 180 degrees, horizontal 0 to 360) with up to 11 query directions, openings in feet and metres, point sources, negative sides, unit types 0 and 3, an unparsed file and non-finite directions, and 2 x 2, 3 x 3, 3 x 4 and 6 x 5 tables and tables with a single or a repeated horizontal or vertical angle read at and between their angles",
+    "0606": "a 7 x 5 full-turn candela table (vertical 0 to 180 degrees, horizontal 0 to 360) with up to 11 query directions, tables whose first two horizontal angles are equal (ranges 0 to 50 and 20 to 60, read at, below, between and above them), openings in feet and metres, point sources, negative sides, unit types 0 and 3, an unparsed file and non-finite directions, and 2 x 2, 3 x 3, 3 x 4 and 6 x 5 tables and tables with a single or a repeated horizontal or vertical angle read at and between their angles",
     "0607": "a 7 x 5 candela table whose first and last vertical columns are equal for all horizontal angles, 13 world directions, poses with yaw 0, 30, 90, 180, 270, 450, -90, 45 and 359, pitch 90, -90, 35 and 180, roll 90, -40 and combined poses, non-finite angles and degenerate directions, and a 2 x 2 table",
     "0608": "a 6-pixel image (black, white and four colours) with depths from 0 to 150000 m at visibilities 200 m, 1 km and 50 km, densities 0.5, 1 and 2, two air colours, background and non-numeric depths, switched-off and unusable settings",
     "0610": "wall, edge, turned, shifted and uncovered-pixel decal cases with a 2x2 image, and unusable boxes, non-finite positions and mismatching buffers",
@@ -1626,7 +1654,7 @@ CORPUS_DESC = {
     "1808": "ramps, random 5x4 maps, single rows, columns and pixels, scale 0 and negative, eight light directions, codes out of range, and unusable sizes, pitch and scale",
     "1809": "planes seen from the front and behind with three sun directions and both windings, a shadowing triangle with shadows on and off, nothing hit, a degenerate triangle, a triangle behind the camera, two planes and unusable sizes; primary-ray barycentric margins are above 1e-5",
     "2601": "boxes added, deleted and moved, camera inside a box, oblique views, unusable boxes, corner depth values, depth values at and between the planes, and distances with their refusals",
-    "2603": "complete small EXR files built byte by byte from the OpenEXR header layout and TGA files built from the TGA 2.0 extension-area layout, with insertion, replacement, other gamma numbers and refusals",
+    "2603": "complete small EXR files built byte by byte from the OpenEXR header layout and TGA files built from the TGA 2.0 extension-area layout, with insertion, replacement, other gamma numbers and refusals, and extension areas whose size field is 0, 256, 494, 496 and 65535",
 }
 
 
