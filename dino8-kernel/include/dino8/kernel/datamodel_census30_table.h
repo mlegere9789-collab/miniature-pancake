@@ -4,6 +4,8 @@
 #include <string>
 #include <vector>
 
+#include "dino8/kernel/datamodel_census30_types.h"
+
 namespace dino8::kernel::datamodel_census30 {
 
 inline const std::vector<TypeSpec>& TypeTable() {
