@@ -456,6 +456,9 @@ for nm, (v, f) in SOUPS.items():
         flatp = [x for e in p for x in e]
         v2, f2 = s_delete(v, f, 1, flatp); ints, ds = soup_flat(v2, f2)
         soup_case(rid, "%s delete edges %s" % (nm, p), 21, 2, v, f, a=flatp, n1=1, expi=ints, expd=ds, tol=1e-12)
+    for e in es:
+        v2, f2 = s_delete(v, f, 1, list(e)); ints, ds = soup_flat(v2, f2)
+        soup_case(rid, "%s delete the single edge %s" % (nm, e), 21, 2, v, f, a=list(e), n1=1, expi=ints, expd=ds, tol=1e-12)
     flatp = [es[0][1], es[0][0]]
     v2, f2 = s_delete(v, f, 1, flatp); ints, ds = soup_flat(v2, f2)
     soup_case(rid, "%s delete edge given in reverse order" % nm, 21, 2, v, f, a=flatp, n1=1, expi=ints, expd=ds, tol=1e-12)

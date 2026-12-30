@@ -263,7 +263,6 @@ Curves CurvesSubdivide(const Curves& curves, int cuts) {
     const std::size_t m = static_cast<std::size_t>(curves.counts[i]);
     if (!curves.selected[i]) {
       CopyCurve(curves, i, first, false, &r);
-      r.selected.back() = curves.selected[i];
       first += m;
       continue;
     }
@@ -349,7 +348,7 @@ std::vector<char> PointsSelectEnds(const Curves& curves, const std::vector<char>
   std::vector<char> r = point_selected;
   std::size_t start = 0;
   for (std::size_t i = 0; i < curves.counts.size(); ++i) {
-    const int m = curves.counts[i];
+    const int m = curves.counts.at(i);
     if (!curves.cyclic[i]) {
       for (int k = 0; k < m; ++k) {
         if (k < first || k >= m - last) r[start + static_cast<std::size_t>(k)] = 1;
@@ -414,12 +413,12 @@ Soup SoupDelete(const Soup& soup, DeleteKind kind, const std::vector<int>& items
   const int nf = static_cast<int>(soup.f.size());
   Soup r;
   if (kind == DeleteKind::Vertices) {
-    std::vector<char> gone(soup.v.size(), 0);
+    std::vector<bool> gone(soup.v.size(), false);
     for (int id : items) {
       if (id < 0 || id >= nv) throw std::invalid_argument("delete: vertex out of range");
-      gone[static_cast<std::size_t>(id)] = 1;
+      gone[static_cast<std::size_t>(id)] = true;
     }
-    std::vector<int> renumber(soup.v.size(), -1);
+    std::vector<int> renumber(soup.v.size());
     for (int i = 0; i < nv; ++i) {
       if (gone[static_cast<std::size_t>(i)]) continue;
       renumber[static_cast<std::size_t>(i)] = static_cast<int>(r.v.size());
@@ -439,10 +438,10 @@ Soup SoupDelete(const Soup& soup, DeleteKind kind, const std::vector<int>& items
   }
   r.v = soup.v;
   if (kind == DeleteKind::Faces) {
-    std::vector<char> gone(soup.f.size(), 0);
+    std::vector<bool> gone(soup.f.size(), false);
     for (int id : items) {
       if (id < 0 || id >= nf) throw std::invalid_argument("delete: face out of range");
-      gone[static_cast<std::size_t>(id)] = 1;
+      gone[static_cast<std::size_t>(id)] = true;
     }
     for (int i = 0; i < nf; ++i) {
       if (!gone[static_cast<std::size_t>(i)]) r.f.push_back(soup.f[static_cast<std::size_t>(i)]);
@@ -453,14 +452,14 @@ Soup SoupDelete(const Soup& soup, DeleteKind kind, const std::vector<int>& items
   const std::vector<std::pair<int, int>> edges = EdgeList(soup);
   std::set<std::pair<int, int>> doomed;
   for (std::size_t i = 0; i < items.size(); i += 2) {
-    const std::pair<int, int> key = Key(items[i], items[i + 1]);
+    const std::pair<int, int> key = Key(items.at(i), items.at(i + 1));
     if (!std::binary_search(edges.begin(), edges.end(), key)) throw std::invalid_argument("delete: no such edge");
     doomed.insert(key);
   }
   for (const std::vector<int>& face : soup.f) {
     bool keep = true;
     for (std::size_t k = 0; k < face.size(); ++k) {
-      if (doomed.count(Key(face[k], face[(k + 1) % face.size()]))) keep = false;
+      if (doomed.count(Key(face.at(k), face[(k + 1) % face.size()]))) keep = false;
     }
     if (keep) r.f.push_back(face);
   }
@@ -487,8 +486,7 @@ ExtrudedVertices SoupExtrudeVertices(const Soup& soup, const std::vector<int>& v
 }
 
 std::vector<char> SelectionFlush(const Soup& soup, SelectMode from, SelectMode to, const std::vector<char>& flags) {
-  CheckSoup(soup);
-  const std::vector<std::pair<int, int>> edges = EdgeList(soup);
+  const std::vector<std::pair<int, int>> edges = EdgeList(soup);  // also refuses an invalid soup
   const auto count_of = [&](SelectMode m) -> std::size_t {
     if (m == SelectMode::Vertex) return soup.v.size();
     if (m == SelectMode::Edge) return edges.size();
@@ -502,7 +500,7 @@ std::vector<char> SelectionFlush(const Soup& soup, SelectMode from, SelectMode t
   std::vector<char> r(count_of(to), 0);
   if (from == SelectMode::Vertex && to == SelectMode::Edge) {
     for (std::size_t i = 0; i < edges.size(); ++i) {
-      if (flags[static_cast<std::size_t>(edges[i].first)] && flags[static_cast<std::size_t>(edges[i].second)]) r[i] = 1;
+      if (flags[static_cast<std::size_t>(edges.at(i).first)] && flags[static_cast<std::size_t>(edges.at(i).second)]) r[i] = 1;
     }
   } else if (from == SelectMode::Vertex && to == SelectMode::Face) {
     for (std::size_t i = 0; i < soup.f.size(); ++i) {
@@ -514,7 +512,7 @@ std::vector<char> SelectionFlush(const Soup& soup, SelectMode from, SelectMode t
     }
   } else if (from == SelectMode::Edge && to == SelectMode::Vertex) {
     for (std::size_t i = 0; i < edges.size(); ++i) {
-      if (!flags[i]) continue;
+      if (!flags.at(i)) continue;
       r[static_cast<std::size_t>(edges[i].first)] = 1;
       r[static_cast<std::size_t>(edges[i].second)] = 1;
     }

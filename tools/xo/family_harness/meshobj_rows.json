@@ -550,7 +550,7 @@
     "text": "ids out of range, an odd edge list, a missing edge and an invalid soup are refused with an invalid-argument error"
    }
   ],
-  "corpus": "68 table cases over 4 soups (a quad grid, a cube, a triangle with a pentagon and loose vertices, one quad) plus 11 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "corpus": "103 table cases over 4 soups (a quad grid, a cube, a triangle with a pentagon and loose vertices, one quad) plus 11 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
   "id": "D8-BLENDER-MESH-0020",
   "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function SoupDelete (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7023; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
   "op": "SoupDelete",

@@ -37,7 +37,7 @@ inline std::vector<char> Flags(const std::vector<int>& v) {
 }
 
 inline void PutFlags(const std::vector<char>& f, std::vector<int>* out) {
-  for (char x : f) out->push_back(x ? 1 : 0);
+  for (char x : f) out->push_back(static_cast<int>(x));
 }
 
 inline mo::Stack MakeStack(const Case& k) {
