@@ -311,6 +311,7 @@ def build_objects():
              [(90, "0"), (1, "plan.png"), (10, "1024"), (20, "768"), (11, "0.0025"), (21, "0.0025")],
              ["0=IMAGEDEF", "5=7A", "102={ACAD_REACTORS", "330=7C", "330=7D", "102=}", "330=7B", "100=AcDbRasterImageDef", "90=0", "1=plan.png", "10=1024", "20=768",
               "11=0.0025", "21=0.0025"])
+    obj_case(k, "numbers whose first character is 9, 0 or a point", "IMAGEDEF", "7A", "7B", [], [(90, "9"), (1, "x"), (10, "9"), (20, "9.5"), (11, "0.9"), (21, ".9")])
     obj_case(k, "no reactor", "IMAGEDEF", "7A", "7B", [], [(90, "0"), (1, "C:/maps/a b.tif"), (10, "1"), (20, "1"), (11, "1"), (21, "1")])
     obj_case(k, "negative and exponent numbers", "IMAGEDEF", "7A", "7B", [], [(90, "2"), (1, "x"), (10, "1.5e3"), (20, "-2"), (11, ".5"), (21, "+3.")])
     refusals(k, "IMAGEDEF", "7A", "7B", ["7C"], [(90, "0"), (1, "plan.png"), (10, "1024"), (20, "768"), (11, "0.0025"), (21, "0.0025")])
