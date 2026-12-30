@@ -6,6 +6,7 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdio>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -48,6 +49,7 @@ inline int Count(const char* row, const char* group, int n) {
 inline int CheckPolygon(const char* row, const std::vector<NumCase>& cases, const char* group) {
   int n = 0;
   dino8::kernel::cad2d::sv::Store store(false);
+  Ck(store.SetNumber("POLYSIDES", 7) == dino8::kernel::cad2d::sv::Res::Ok, row, group, "the polygon-sides variable is set to 7 for the cases that give 0 sides");
   for (const NumCase& c : cases) {
     if (std::string(c.clause) != group) continue;
     ++n;
@@ -81,6 +83,7 @@ inline int CheckDonut(const char* row, const std::vector<NumCase>& cases, const 
   namespace s23 = dino8::kernel::cad2d::sq23;
   const double pi = 3.14159265358979323846;
   int n = 0;
+  std::map<int, std::string> reason_text;  // refusal class -> message: the same reason gives the same message, different reasons different messages
   for (const NumCase& c : cases) {
     if (std::string(c.clause) != group) continue;
     ++n;
@@ -90,6 +93,16 @@ inline int CheckDonut(const char* row, const std::vector<NumCase>& cases, const 
     Ck(r.ok == (c.want[0] != 0.0), row, c.label, std::string("acceptance: got ") + (r.ok ? "ok" : "refused"));
     if (c.want[0] == 0.0) {
       Ck(r.rings.empty() && !r.error.empty(), row, c.label, "a refused donut has no ring and gives a message");
+      const int cls = static_cast<int>(c.want[6]);
+      if (cls != 0) {
+        const auto it = reason_text.find(cls);
+        if (it == reason_text.end()) {
+          for (const auto& kv : reason_text) Ck(kv.second != r.error, row, c.label, "a different refusal reason gives a different message");
+          reason_text[cls] = r.error;
+        } else {
+          Ck(it->second == r.error, row, c.label, "the same refusal reason gives the same message");
+        }
+      }
       continue;
     }
     Ck(r.error.empty(), row, c.label, "an accepted donut gives no message");
@@ -204,7 +217,31 @@ inline int CheckMass(const char* row, const std::vector<NumCase>& cases, const c
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------------
-// AlignObjects. a = [n, scale, src (3n), dst (3n), probes, probe points...]; want = [ok, mapped probe points...].
+// The Gauss rule on [0,1] behind the arc sides. a = [k]: want = [integral of t^k] for k >= 0; a = [-1]: want = [node count]; a = [-2]: want = [1] when all nodes lie in (0,1) and all weights are positive.
+inline int CheckGauss(const char* row, const std::vector<NumCase>& cases, const char* group) {
+  const auto& rule = dino8::kernel::cad2d::sq23::mass_detail::GaussLegendre24();
+  int n = 0;
+  for (const NumCase& c : cases) {
+    if (std::string(c.clause) != group) continue;
+    ++n;
+    Ck(rule.t.size() == rule.w.size(), row, c.label, "as many weights as nodes");
+    if (c.a[0] >= 0) {
+      double sum = 0;
+      for (size_t i = 0; i < rule.t.size(); ++i) sum += rule.w[i] * std::pow(rule.t[i], c.a[0]);
+      CkNum(row, c.label, "integral", sum, c.want[0], c.tol);
+    } else if (c.a[0] == -1) {
+      CkNum(row, c.label, "node count", static_cast<double>(rule.t.size()), c.want[0], c.tol);
+    } else {
+      bool ok = true;
+      for (size_t i = 0; i < rule.t.size(); ++i) ok = ok && rule.t[i] > 0 && rule.t[i] < 1 && rule.w[i] > 0;
+      Ck(ok == (c.want[0] != 0.0), row, c.label, "nodes inside (0,1) and positive weights");
+    }
+  }
+  return Count(row, group, n);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------------------------------
+// AlignObjects. a = [source count, destination count, scale, src (3 each), dst (3 each), probes, probe points...]; want = [ok, mapped probe points...].
 inline int CheckAlign(const char* row, const std::vector<NumCase>& cases, const char* group) {
   namespace s19 = dino8::kernel::cad2d::sq19;
   using dino8::kernel::cad2d::V3;
@@ -213,11 +250,12 @@ inline int CheckAlign(const char* row, const std::vector<NumCase>& cases, const 
     if (std::string(c.clause) != group) continue;
     ++n;
     size_t i = 0;
-    const size_t pairs = static_cast<size_t>(c.a[i++]);
+    const size_t nsrc = static_cast<size_t>(c.a[i++]);
+    const size_t ndst = static_cast<size_t>(c.a[i++]);
     const bool scale = c.a[i++] != 0.0;
     std::vector<V3> src, dst;
-    for (size_t k = 0; k < pairs; ++k, i += 3) src.push_back({c.a[i], c.a[i + 1], c.a[i + 2]});
-    for (size_t k = 0; k < pairs; ++k, i += 3) dst.push_back({c.a[i], c.a[i + 1], c.a[i + 2]});
+    for (size_t k = 0; k < nsrc; ++k, i += 3) src.push_back({c.a[i], c.a[i + 1], c.a[i + 2]});
+    for (size_t k = 0; k < ndst; ++k, i += 3) dst.push_back({c.a[i], c.a[i + 1], c.a[i + 2]});
     const size_t probes = static_cast<size_t>(c.a[i++]);
     s19::Xform3 x;
     std::string why;
@@ -246,6 +284,7 @@ inline int CheckBulge(const char* row, const std::vector<NumCase>& cases, const 
     if (std::string(c.clause) != group) continue;
     ++n;
     const c2d::Ent e = c2d::BulgeArc({c.a[0], c.a[1]}, {c.a[2], c.a[3]}, c.a[4]);
+    Ck(e.kind == c2d::EntKind::Arc, row, c.label, "the result is an arc");
     CkNum(row, c.label, "radius", e.r, c.want[0], c.tol);
     CkNum(row, c.label, "centre x", e.c.x, c.want[1], c.tol);
     CkNum(row, c.label, "centre y", e.c.y, c.want[2], c.tol);

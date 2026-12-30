@@ -96,6 +96,12 @@ D8_EXTRA_TEST(FamCensus28RegionMass) {
   fam_census28::CheckMass("D8-AUTOCAD-DRAW-0061", fam_census28::k_mass, "c4", 0, 18);
   // clause: D8-AUTOCAD-DRAW-0061 c5
   fam_census28::CheckMass("D8-AUTOCAD-DRAW-0061", fam_census28::k_mass, "c5", 0, 1);
+  // clause: D8-AUTOCAD-DRAW-0061 c6
+  fam_census28::CheckMass("D8-AUTOCAD-DRAW-0061", fam_census28::k_mass, "c6", 0, 18);
+  // clause: D8-AUTOCAD-DRAW-0061 c7
+  fam_census28::CheckMass("D8-AUTOCAD-DRAW-0061", fam_census28::k_mass, "c7", 0, 18);
+  // clause: D8-AUTOCAD-DRAW-0061 c8
+  fam_census28::CheckGauss("D8-AUTOCAD-DRAW-0061", fam_census28::k_gauss, "c8");
 }
 
 D8_EXTRA_TEST(FamCensus28PolylineBulge) {

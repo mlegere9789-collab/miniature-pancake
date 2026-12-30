@@ -1,6 +1,7 @@
 // Case types of the census28 family (AutoCAD 2D geometry rows). Namespace fam_census28 only; the generated tables in data/fam_census28_data.h use these types.
 #pragma once
 
+#include <limits>
 #include <vector>
 
 namespace fam_census28 {

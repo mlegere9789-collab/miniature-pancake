@@ -30,16 +30,22 @@ def add(table, clause, label, a, want, tol=TOL):
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------
 # 1. Regular polygons: a = [sides, cx, cy, radius, inscribed, start_deg]; want = [count, side, apothem, circumradius, first x, first y, second x, second y, last x, last y]
+POLYSIDES_SETTING = 7  # the test sets the polygon-sides variable to this before the cases run; 0 sides means "the current setting"
+
+
 def polygon(table, clause, label, n, cx, cy, r, ins, start):
+    a_in = [n, cx, cy, r, ins, start]
+    if n == 0:
+        n = POLYSIDES_SETTING
     if n < 3 or n > 1024 or not r > 0:
-        add(table, clause, label, [n, cx, cy, r, ins, start], [0] * 10)
+        add(table, clause, label, a_in, [0] * 10)
         return
     R = r if ins else r / math.cos(PI / n)
     a0 = math.radians(start) + (0 if ins else PI / n)
     v = [(cx + R * math.cos(a0 + 2 * PI * k / n), cy + R * math.sin(a0 + 2 * PI * k / n)) for k in (0, 1, n - 1)]
     side = 2 * R * math.sin(PI / n)
     apo = R * math.cos(PI / n)
-    add(table, clause, label, [n, cx, cy, r, ins, start], [n, side, apo, R, v[0][0], v[0][1], v[1][0], v[1][1], v[2][0], v[2][1]])
+    add(table, clause, label, a_in, [n, side, apo, R, v[0][0], v[0][1], v[1][0], v[1][1], v[2][0], v[2][1]])
 
 
 polygon("polygon", "c1", "inscribed hexagon R10 at (0,30): side equals the radius", 6, 0, 30, 10, 1, 0)
@@ -60,19 +66,24 @@ polygon("polygon", "c3", "negative sides refused", -3, 0, 0, 1, 1, 0)
 polygon("polygon", "c3", "zero radius refused", 6, 0, 0, 0, 1, 0)
 polygon("polygon", "c3", "negative radius refused", 6, 0, 0, -2, 0, 0)
 polygon("polygon", "c3", "a tiny radius is accepted", 5, 1, 1, 1e-6, 1, 0)
+polygon("polygon", "c3", "0 sides takes the current setting of the sides variable (set to 7)", 0, 2, 3, 5, 1, 10)
+polygon("polygon", "c3", "0 sides circumscribed takes the setting too", 0, 0, 0, 2, 0, 0)
+polygon("polygon", "c3", "1 side is refused, it is not the setting", 1, 0, 0, 5, 1, 0)
+polygon("polygon", "c3", "an explicit 4 does not use the setting", 4, 0, 0, 5, 1, 0)
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------
 # 2. Donuts: a = [inside, outside, centres...]; want = [ok, rings, rc, width, area, solid]
-def donut(clause, label, i, o, centres):
+def donut(clause, label, i, o, centres, cls=0):
+    """want = [ok, rings, middle radius, width, area, solid, refusal class]; classes: 1 outside not a positive number, 2 negative inside, 3 inside not smaller, 4 no centre (0 = not pinned)"""
     a = [i, o] + [c for p in centres for c in p]
-    if not (o > 0) or i < 0 or not i < o or not centres:
-        add("donut", clause, label, a, [0, 0, 0, 0, 0, 0])
+    if not (math.isfinite(i) and math.isfinite(o)) or not (o > 0) or i < 0 or not i < o or not centres:
+        add("donut", clause, label, a, [0, 0, 0, 0, 0, 0, cls])
         return
     rc = (i + o) / 4.0
     w = (o - i) / 2.0
     area = PI * (o * o - i * i) / 4.0  # closed form of the ring between the two diameters
-    add("donut", clause, label, a, [1, len(centres), rc, w, area, 1 if i == 0 else 0])
+    add("donut", clause, label, a, [1, len(centres), rc, w, area, 1 if i == 0 else 0, 0])
 
 
 donut("c1", "ID 2 OD 6 at the origin", 2, 6, [(0, 0)])
@@ -82,18 +93,24 @@ donut("c2", "ID 0 gives a solid disc", 0, 8, [(1, 1)])
 donut("c2", "ID 0 OD 3", 0, 3, [(-4, 2)])
 donut("c3", "three centres give three rings in order", 2, 6, [(0, 0), (10, 0), (10, 10)])
 donut("c3", "two centres", 4, 5, [(-1.5, 2.5), (7, -3)])
-donut("c4", "inside larger than outside refused", 6, 2, [(0, 0)])
-donut("c4", "inside equal to outside refused", 3, 3, [(0, 0)])
-donut("c4", "negative inside refused", -1, 5, [(0, 0)])
-donut("c4", "zero outside refused", 0, 0, [(0, 0)])
-donut("c4", "no centre refused", 2, 6, [])
-donut("c4", "negative outside refused", 1, -4, [(0, 0)])
+donut("c4", "inside larger than outside refused", 6, 2, [(0, 0)], 3)
+donut("c4", "inside equal to outside refused", 3, 3, [(0, 0)], 3)
+donut("c4", "negative inside refused", -1, 5, [(0, 0)], 2)
+donut("c4", "zero outside refused", 0, 0, [(0, 0)], 1)
+donut("c4", "no centre refused", 2, 6, [], 4)
+donut("c4", "negative outside refused", 1, -4, [(0, 0)], 1)
+donut("c4", "an infinite outside diameter is refused", 1, float("inf"), [(0, 0)], 1)
+donut("c4", "an outside diameter that is not a number is refused", 1, float("nan"), [(0, 0)], 1)
+donut("c4", "an inside diameter that is not a number is refused", float("nan"), 5, [(0, 0)])
+donut("c4", "an infinite inside diameter is refused", float("inf"), 5, [(0, 0)])
+donut("c4", "outside 0.8 is accepted (the smallest sizes are not refused)", 0.2, 0.8, [(1, 1)])
+donut("c4", "a tiny donut is accepted", 0, 1e-3, [(0, 0)])
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------
 # 3. Distances, polygon, circle and region measures (exact rational arithmetic for the polygon sums)
 def fr(x):
-    return F(x).limit_denominator(1 << 20) if not isinstance(x, F) else x
+    return F(x)  # exact binary value of the double
 
 
 def poly_exact(pts):
@@ -112,7 +129,7 @@ def poly_exact(pts):
         A += t
         cx += t * (p0[0] + p1[0] + p2[0]) / 3
         cy += t * (p0[1] + p1[1] + p2[1]) / 3
-    if abs(A) < F(1, 10 ** 12):
+    if abs(2 * A) < F(1e-14):  # the measure refuses a doubled area below 1e-14
         return None
     per = sum(math.hypot(float(pts[k][0] - pts[(k + 1) % n][0]), float(pts[k][1] - pts[(k + 1) % n][1])) for k in range(n))
     return float(abs(A)), per, float(cx / A), float(cy / A)
@@ -170,10 +187,17 @@ region("region", "c4", "10x10 square with a 2x4 hole", [(0, 0), (10, 0), (10, 10
 region("region", "c4", "square with two holes", [(0, 0), (10, 0), (10, 10), (0, 10)], [[(1, 1), (3, 1), (3, 3), (1, 3)], [(6, 6), (9, 6), (9, 9), (6, 9)]])
 region("region", "c4", "a hole as large as the outer loop refused", [(0, 0), (4, 0), (4, 4), (0, 4)], [[(0, 0), (4, 0), (4, 4), (0, 4)]])
 region("region", "c4", "a hole larger than the outer loop refused", [(0, 0), (2, 0), (2, 2), (0, 2)], [[(-1, -1), (5, -1), (5, 5), (-1, 5)]])
+region("region", "c4", "a unit square with a half-size hole: area 0.75 is accepted", [(0, 0), (1, 0), (1, 1), (0, 1)], [[(0.25, 0.25), (0.75, 0.25), (0.75, 0.75), (0.25, 0.75)]])
+region("region", "c4", "a collinear outer loop is refused", [(0, 0), (1, 1), (2, 2)], [])
+region("region", "c4", "a collinear hole is refused", [(0, 0), (4, 0), (4, 4), (0, 4)], [[(1, 1), (2, 2), (3, 3)]])
+region("region", "c4", "a two-point hole is refused", [(0, 0), (4, 0), (4, 4), (0, 4)], [[(1, 1), (2, 2)]])
 measure_poly("poly", "c5", "two points refused", [(0, 0), (1, 1)])
 measure_poly("poly", "c5", "three collinear points refused", [(0, 0), (1, 1), (3, 3)])
 measure_poly("poly", "c5", "one point refused", [(2, 2)])
 measure_poly("poly", "c5", "a thin triangle of area 1e-6 is accepted", [(0, 0), (1, 0), (1, 2e-6)])
+measure_poly("poly", "c5", "a doubled area of exactly 1e-14 is accepted", [(0, 0), (1, 0), (1, 1e-14)])
+measure_poly("poly", "c5", "a doubled area just under 1e-14 is refused", [(0, 0), (1, 0), (1, 9e-15)])
+measure_poly("poly", "c5", "two equal points and a third give no area", [(1, 1), (1, 1), (4, 5)])
 
 # mobile: its own corpus (distances between snapped points, rectangles and other point sequences)
 measure_dist("mdist", "c1", "3-4-5 triangle hypotenuse", (0, 0), (3, 4))
@@ -202,6 +226,9 @@ class M:
     def __sub__(s, o):
         return M(s.A - o.A, s.sx - o.sx, s.sy - o.sy, s.sxx - o.sxx, s.syy - o.syy, s.sxy - o.sxy)
 
+    def __mul__(s, k):
+        return M(k * s.A, k * s.sx, k * s.sy, k * s.sxx, k * s.syy, k * s.sxy)
+
     def at(s, x0, y0):  # the piece, built about the origin, moved by (x0, y0)
         return M(s.A, s.sx + x0 * s.A, s.sy + y0 * s.A, s.sxx + 2 * x0 * s.sx + x0 * x0 * s.A, s.syy + 2 * y0 * s.sy + y0 * y0 * s.A,
                  s.sxy + x0 * s.sy + y0 * s.sx + x0 * y0 * s.A)
@@ -219,6 +246,23 @@ def disc(cx, cy, r):
 
 def half_disc_right(cx, cy, r):  # the half of the disc with x >= cx
     return M(PI * r * r / 2, 2 * r ** 3 / 3, 0, PI * r ** 4 / 8, PI * r ** 4 / 8, 0).at(cx, cy)
+
+
+def sector_right(r, alpha):  # the sector from -alpha to +alpha about the +X axis, centre at the origin
+    sa, ca = math.sin(alpha), math.cos(alpha)
+    return M(r * r * alpha, 2 * r ** 3 * sa / 3, 0, r ** 4 / 4 * (alpha + sa * ca), r ** 4 / 4 * (alpha - sa * ca), 0)
+
+
+def segment_loops(r, alpha, x0, y0, clockwise):
+    """the circular segment cut by the chord between the angles -alpha and +alpha, moved by (x0, y0): (loop, moments, perimeter)"""
+    sa, ca = math.sin(alpha), math.cos(alpha)
+    P, Q = (r * ca + x0, -r * sa + y0), (r * ca + x0, r * sa + y0)
+    b = math.tan(alpha / 2)
+    sgn = 1 if sa * ca > 0 else (-1 if sa * ca < 0 else 0)
+    O = (0.0, 0.0)
+    m = (sector_right(r, alpha) - tri(O, (r * ca, -r * sa), (r * ca, r * sa)) * sgn).at(x0, y0)
+    loop = [(Q[0], Q[1], -b), (P[0], P[1], 0)] if clockwise else [(P[0], P[1], b), (Q[0], Q[1], 0)]
+    return loop, m, 2 * r * sa + 2 * r * alpha
 
 
 def tri(p, q, r):
@@ -263,7 +307,6 @@ mass("c1", "circle r 2 at (3,-1)", [CIRC(3, -1, 2)], disc(3, -1, 2), 4 * PI)
 mass("c1", "right triangle 6-8", [[(0, 0, 0), (6, 0, 0), (0, 8, 0)]], tri((0, 0), (6, 0), (0, 8)), 24)
 mass("c1", "D shape: square 2x2 with a half circle on the right side", [[(0, 0, 0), (2, 0, 1), (2, 2, 0), (0, 2, 0)]],
      rect(0, 0, 2, 2) + half_disc_right(2, 1, 1), 6 + PI)
-mass("c1", "rectangle given clockwise", [list(reversed(RECT(1, 2, 5, 5)))], rect(1, 2, 5, 5), 14)
 mass("c2", "rectangle 10x2 at (-3,4): moments about the origin axes", [RECT(-3, 4, 7, 6)], rect(-3, 4, 7, 6), 24)
 mass("c2", "circle r 1.5 at (2,3)", [CIRC(2, 3, 1.5)], disc(2, 3, 1.5), 3 * PI)
 mass("c2", "triangle (1,1) (7,2) (3,6)", [[(1, 1, 0), (7, 2, 0), (3, 6, 0)]], tri((1, 1), (7, 2), (3, 6)),
@@ -272,16 +315,47 @@ mass("c3", "rectangle 6x2 at the origin: centroidal moments, radii, polar and pr
 mass("c3", "triangle (0,0) (5,0) (1,4): a product of inertia", [[(0, 0, 0), (5, 0, 0), (1, 4, 0)]], tri((0, 0), (5, 0), (1, 4)),
      5 + math.hypot(4, 4) + math.hypot(1, 4))
 mass("c3", "D shape about its centroid", [[(0, 0, 0), (2, 0, 1), (2, 2, 0), (0, 2, 0)]], rect(0, 0, 2, 2) + half_disc_right(2, 1, 1), 6 + PI)
+mass("c1", "a unit square (sides of length 1 are not skipped)", [RECT(0, 0, 1, 1)], rect(0, 0, 1, 1), 4)
+mass("c1", "a small square of area 0.25 given counter-clockwise keeps its positive area", [RECT(2, 2, 2.5, 2.5)], rect(2, 2, 2.5, 2.5), 2)
+mass("c1", "a repeated vertex adds nothing", [[(0, 0, 0), (2, 0, 0), (2, 0, 0), (2, 2, 0), (0, 2, 0)]], rect(0, 0, 2, 2), 8)
+for (lab, r_, al, x0_, y0_, cw) in [("minor segment of a circle r 3 (half angle 30 degrees) at (2,1)", 3, math.radians(30), 2, 1, False),
+                                     ("major segment of a circle r 2 (half angle 120 degrees) at (-1,2)", 2, math.radians(120), -1, 2, False),
+                                     ("semicircle segment r 2 (half angle 90 degrees)", 2, math.radians(90), 0, 0, False),
+                                     ("clockwise minor segment r 4 (half angle 60 degrees) at (1,-2)", 4, math.radians(60), 1, -2, True),
+                                     ("clockwise major segment r 1.5 (half angle 150 degrees)", 1.5, math.radians(150), 0, 0, True)]:
+    lp, mm, pp = segment_loops(r_, al, x0_, y0_, cw)
+    mass("c7", lab, [lp], mm, pp)
+mass("c6", "rectangle given clockwise: every property equals the counter-clockwise one", [list(reversed(RECT(1, 2, 5, 5)))], rect(1, 2, 5, 5), 14)
+mass("c6", "triangle given clockwise", [[(1, 1, 0), (3, 6, 0), (7, 2, 0)]], tri((1, 1), (7, 2), (3, 6)), math.hypot(6, 1) + math.hypot(4, 4) + math.hypot(2, 5))
+mass("c6", "circle given clockwise", [[(1, 2, -1), (5, 2, -1)]], disc(3, 2, 2), 4 * PI)
+mass("c6", "D shape given clockwise", [[(0, 0, 0), (0, 2, 0), (2, 2, -1), (2, 0, 0)]], rect(0, 0, 2, 2) + half_disc_right(2, 1, 1), 6 + PI)
+mass("c6", "ring with a clockwise hole and a clockwise outer loop", [list(reversed(RECT(0, 0, 8, 6))), list(reversed(RECT(2, 1, 4, 3)))], rect(0, 0, 8, 6) - rect(2, 1, 4, 3), 36)
+mass("c6", "thin sliver 1000 x 1e-8 (area above the flatness limit) is accepted", [RECT(0, 0, 1000, 1e-8)], rect(0, 0, 1000, 1e-8), 2000 + 2e-8)
 mass("c4", "ring: circle r 3 with a circle r 1 hole", [CIRC(0, 0, 3), CIRC(0, 0, 1)], disc(0, 0, 3) - disc(0, 0, 1), 8 * PI)
 mass("c4", "square 10x10 with an off-centre 2x2 hole", [RECT(0, 0, 10, 10), RECT(1, 2, 3, 4)], rect(0, 0, 10, 10) - rect(1, 2, 3, 4), 48)
 mass("c4", "disc r 4 with a rectangular hole", [CIRC(5, 5, 4), RECT(4, 4, 6, 7)], disc(5, 5, 4) - rect(4, 4, 6, 7), 8 * PI + 10)
 mass_refused("c5", "a loop of two straight vertices has no area", [[(0, 0, 0), (3, 3, 0)]])
 mass_refused("c5", "collinear vertices have no area", [[(0, 0, 0), (1, 1, 0), (2, 2, 0)]])
 mass_refused("c5", "a hole larger than the outer loop is refused", [RECT(0, 0, 2, 2), RECT(-5, -5, 5, 5)])
+mass_refused("c5", "a hole equal to the outer loop leaves no area", [RECT(0, 0, 2, 2), RECT(0, 0, 2, 2)])
+mass_refused("c5", "a hole of one vertex is refused", [RECT(0, 0, 4, 4), [(1, 1, 0)]])
+mass_refused("c5", "a hole with a vertex that is not a number is refused", [RECT(0, 0, 4, 4), [(1, 1, 0), (2, float("nan"), 0), (3, 3, 0)]])
+mass_refused("c5", "a hole with an infinite bulge is refused", [RECT(0, 0, 4, 4), [(1, 1, float("inf")), (3, 1, 0), (3, 3, 0)]])
+mass_refused("c5", "an outer loop with a vertex that is not a number is refused", [[(0, 0, 0), (float("nan"), 0, 0), (2, 2, 0)]])
+mass_refused("c5", "a loop of one vertex is refused", [[(0, 0, 0)]])
+mass_refused("c5", "thin sliver 1000 x 1e-9 (area below the flatness limit) is refused", [RECT(0, 0, 1000, 1e-9)])
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------
-# 5. ALIGN point pairs. a = [n, scale, src (3n), dst (3n), probes count, probes (3 each)]; want = [ok, mapped probes (3 each)]
+# 4b. the 24-point rule used for arc sides: a = [k], want = [integral of t^k over [0,1]] for k = 0..47 (a Gauss rule with 24 nodes is exact up to degree 47)
+for k in range(0, 48):
+    add("gauss", "c8", "the rule integrates t^%d exactly" % k, [k], [1.0 / (k + 1)], 1e-14)
+add("gauss", "c8", "the rule has 24 nodes", [-1], [24], 0.0)
+add("gauss", "c8", "the nodes lie in (0,1) and the weights are positive", [-2], [1], 0.0)
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------
+# 5. ALIGN point pairs. a = [n source points, n destination points, scale, src (3n), dst (3n), probes count, probes (3 each)]; want = [ok, mapped probes (3 each)]
 def vsub(a, b):
     return [a[i] - b[i] for i in range(3)]
 
@@ -311,7 +385,7 @@ def rot(R, v):
 
 
 def align_a(src, dst, scale, probes):
-    a = [len(src), 1 if scale else 0] + [c for p in src for c in p] + [c for p in dst for c in p] + [len(probes)] + [c for p in probes for c in p]
+    a = [len(src), len(dst), 1 if scale else 0] + [c for p in src for c in p] + [c for p in dst for c in p] + [len(probes)] + [c for p in probes for c in p]
     return a
 
 
@@ -322,7 +396,7 @@ def align_rigid(clause, label, src, R, shift, probes):
     add("align", clause, label, align_a(src, dst, False, probes), want, 1e-9)
 
 
-def align_two(clause, label, src, dst, scale, probes):
+def align_two(clause, label, src, dst, scale, probes, tol=1e-9):
     """two pairs: the points on the source edge map onto the destination edge: p = src0 + t u maps to dst0 + (s t) v with s = |ed|/|es| when scaling, else 1"""
     es, ed = vsub(src[1], src[0]), vsub(dst[1], dst[0])
     ls, ld = vlen(es), vlen(ed)
@@ -331,7 +405,7 @@ def align_two(clause, label, src, dst, scale, probes):
     for p in probes:
         t = sum((p[i] - src[0][i]) * es[i] for i in range(3)) / ls  # the probes lie on the source edge line
         want += vadd(dst[0], vmul(s * t / ld, ed))
-    add("align", clause, label, align_a(src, dst, scale, probes), want, 1e-9)
+    add("align", clause, label, align_a(src, dst, scale, probes), want, tol)
 
 
 add("align", "c1", "one pair is a translation", align_a([[1, 2, 3]], [[4, -1, 0]], False, [[1, 2, 3], [2, 5, 1], [-3, 0, 7]]),
@@ -348,6 +422,46 @@ R3 = rodrigues([1, 0, 0], -2.1)
 align_rigid("c4", "three pairs, a rotation about a skew axis and a shift", [[0, 0, 0], [3, 0, 0], [0, 2, 0]], R1, [5, -2, 4], [[0, 0, 0], [3, 0, 0], [0, 2, 0], [1, 1, 1], [-2, 3, 5]])
 align_rigid("c4", "three pairs, a quarter turn about the Z axis", [[1, 1, 0], [4, 1, 0], [1, 3, 0]], R2, [0, 0, 0], [[1, 1, 0], [4, 1, 0], [1, 3, 0], [2, 2, 2]])
 align_rigid("c4", "three pairs, a turn about the X axis of a tilted triangle", [[0, 0, 0], [2, 1, 1], [-1, 3, 0]], R3, [1, 1, 1], [[0, 0, 0], [2, 1, 1], [-1, 3, 0], [0.5, 0.5, 0.5]])
+R_PI_Z = rodrigues([0, 0, 1], PI)
+R_PI_X = rodrigues([1, 0, 0], PI)
+R_PI_DIAG = rodrigues([1, -1, 0], PI)  # maps the direction (1,1,0) to its opposite
+R_PI_Y = rodrigues([0, 1, 0], PI)
+R_ABOUT_EDGE = rodrigues([1, 0, 0], PI / 2)
+align_two("c2", "two pairs, opposite edge directions along X", [[0, 0, 0], [2, 0, 0]], [[5, 5, 5], [3, 5, 5]], False, [[0, 0, 0], [2, 0, 0], [1, 0, 0]])
+align_two("c2", "two pairs, opposite edge directions along Y", [[0, 0, 0], [0, 3, 0]], [[1, 1, 1], [1, -2, 1]], False, [[0, 0, 0], [0, 3, 0], [0, 1, 0]])
+align_two("c2", "two pairs, opposite edge directions along Z", [[0, 0, 0], [0, 0, 4]], [[0, 0, 9], [0, 0, 5]], False, [[0, 0, 0], [0, 0, 4], [0, 0, 2]])
+align_two("c2", "two pairs, opposite edge directions along a diagonal", [[0, 0, 0], [1, 1, 0]], [[3, 3, 0], [2, 2, 0]], False, [[0, 0, 0], [1, 1, 0], [0.5, 0.5, 0]])
+align_two("c3", "two pairs with scaling, opposite directions", [[0, 0, 0], [2, 0, 0]], [[0, 0, 0], [-6, 0, 0]], True, [[0, 0, 0], [2, 0, 0], [1, 0, 0]])
+align_two("c2", "two pairs, the same direction: only a shift", [[1, 2, 3], [4, 2, 3]], [[0, 0, 0], [3, 0, 0]], False, [[1, 2, 3], [4, 2, 3], [2, 2, 3]])
+align_rigid("c4", "three pairs, a half turn about the Z axis (edge direction reversed)", [[0, 0, 0], [3, 0, 0], [0, 2, 0]], R_PI_Z, [1, 1, 1], [[0, 0, 0], [3, 0, 0], [0, 2, 0], [1, 1, 1]])
+align_rigid("c4", "three pairs, a half turn about the X axis with the edge along Y", [[0, 0, 0], [0, 3, 0], [0, 0, 2]], R_PI_X, [0, 0, 0], [[0, 0, 0], [0, 3, 0], [0, 0, 2], [1, 2, 3]])
+align_rigid("c4", "three pairs, a half turn about a diagonal axis with the edge along (1,1,0)", [[0, 0, 0], [1, 1, 0], [0, 0, 1]], R_PI_DIAG, [2, 0, 0], [[0, 0, 0], [1, 1, 0], [0, 0, 1], [0.5, 0.5, 0.5]])
+align_rigid("c4", "three pairs, a half turn about Y with the edge along Z", [[0, 0, 0], [0, 0, 2], [1, 0, 0]], R_PI_Y, [0, 0, 0], [[0, 0, 0], [0, 0, 2], [1, 0, 0], [1, 1, 1]])
+align_rigid("c4", "three pairs, equal edge directions, the plane turned a quarter turn about the edge", [[0, 0, 0], [3, 0, 0], [1, 2, 0]], R_ABOUT_EDGE, [4, 4, 4], [[0, 0, 0], [3, 0, 0], [1, 2, 0], [2, 1, 1]])
+align_rigid("c4", "three pairs, identity motion", [[0, 0, 0], [3, 0, 0], [1, 2, 0]], rodrigues([0, 0, 1], 0.0), [0, 0, 0], [[0, 0, 0], [3, 0, 0], [1, 2, 0], [2, 1, 1]])
+add("align", "c5", "a source edge of length 2e-12 is accepted", align_a([[0, 0, 0], [2e-12, 0, 0]], [[0, 0, 0], [1, 0, 0]], False, []), [1], 1e-9)
+add("align", "c5", "a source edge of length 5e-13 is refused", align_a([[0, 0, 0], [5e-13, 0, 0]], [[0, 0, 0], [1, 0, 0]], False, []), [0], 1e-9)
+add("align", "c5", "a destination edge of length 2e-12 is accepted", align_a([[0, 0, 0], [1, 0, 0]], [[0, 0, 0], [0, 2e-12, 0]], False, []), [1], 1e-9)
+add("align", "c5", "a destination edge of length 5e-13 is refused", align_a([[0, 0, 0], [1, 0, 0]], [[0, 0, 0], [0, 5e-13, 0]], False, []), [0], 1e-9)
+add("align", "c5", "a third source point 2e-9 off the edge line is accepted", align_a([[0, 0, 0], [1, 0, 0], [0.5, 2e-9, 0]], [[0, 0, 0], [1, 0, 0], [0, 1, 0]], False, []), [1], 1e-9)
+add("align", "c5", "a third source point 5e-10 off the edge line is refused", align_a([[0, 0, 0], [1, 0, 0], [0.5, 5e-10, 0]], [[0, 0, 0], [1, 0, 0], [0, 1, 0]], False, []), [0], 1e-9)
+add("align", "c5", "a third destination point 2e-9 off the edge line is accepted", align_a([[0, 0, 0], [1, 0, 0], [0, 1, 0]], [[0, 0, 0], [1, 0, 0], [0.5, 2e-9, 0]], False, []), [1], 1e-9)
+add("align", "c5", "a third destination point 5e-10 off the edge line is refused", align_a([[0, 0, 0], [1, 0, 0], [0, 1, 0]], [[0, 0, 0], [1, 0, 0], [0.5, 5e-10, 0]], False, []), [0], 1e-9)
+add("align", "c5", "two source points with three destination points are refused", align_a([[0, 0, 0], [1, 0, 0]], [[0, 0, 0], [1, 0, 0], [0, 1, 0]], False, []), [0], 1e-9)
+add("align", "c5", "three source points with two destination points are refused", align_a([[0, 0, 0], [1, 0, 0], [0, 1, 0]], [[0, 0, 0], [1, 0, 0]], False, []), [0], 1e-9)
+align_rigid("c4", "three pairs, generic points and a generic turn", [[1, 2, 3], [4, -1, 2], [-2, 3, 5]], rodrigues([2, -1, 1], 1.3), [-3, 2, 7], [[1, 2, 3], [4, -1, 2], [-2, 3, 5], [0.5, -2, 4], [7, 1, -3]])
+align_rigid("c4", "three pairs, a second generic turn about a nearly vertical axis", [[-1, 4, 2], [3, 3, -2], [0, -2, 6]], rodrigues([0.1, 0.2, 1], -2.4), [5, -5, 5], [[-1, 4, 2], [3, 3, -2], [0, -2, 6], [2, 2, 2], [-4, 0, 1]])
+align_rigid("c4", "three pairs, a turn about a nearly horizontal axis", [[2, 0, 1], [2, 5, 1], [-3, 2, 4]], rodrigues([1, 0.3, -0.2], 0.9), [0, 1, -1], [[2, 0, 1], [2, 5, 1], [-3, 2, 4], [1, 1, 1], [3, -2, 0]])
+align_rigid("c4", "three pairs, source edge along Z", [[1, 1, 1], [1, 1, 4], [3, 2, 1]], rodrigues([1, 1, 1], 2.0), [-2, 0, 3], [[1, 1, 1], [1, 1, 4], [3, 2, 1], [0, 0, 0], [2, 3, 4]])
+align_two("c2", "two pairs, edges 1e-10 radian apart: the turn is still made", [[0, 0, 0], [1, 0, 0]], [[0, 0, 0], [1, 1e-10, 0]], False, [[0, 0, 0], [1000, 0, 0]], 1e-13)
+align_two("c2", "two pairs, edges 1e-6 radian apart", [[0, 0, 0], [1, 0, 0]], [[0, 0, 0], [1, 1e-6, 0]], False, [[0, 0, 0], [1000, 0, 0]], 1e-13)
+add("align", "c5", "four distinct pairs are refused", align_a([[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]], [[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]], False, []), [0], 1e-9)
+add("align", "c5", "a source edge of length exactly 1e-12 is refused", align_a([[0, 0, 0], [1e-12, 0, 0]], [[0, 0, 0], [1, 0, 0]], False, []), [0], 1e-9)
+add("align", "c5", "a destination edge of length exactly 1e-12 is refused", align_a([[0, 0, 0], [1, 0, 0]], [[0, 0, 0], [0, 1e-12, 0]], False, []), [0], 1e-9)
+add("align", "c5", "a third source point 8e-9 off an edge of length 4 is accepted", align_a([[0, 0, 0], [4, 0, 0], [2, 8e-9, 0]], [[0, 0, 0], [4, 0, 0], [0, 1, 0]], False, []), [1], 1e-9)
+add("align", "c5", "a third source point 1e-9 off an edge of length 4 is refused", align_a([[0, 0, 0], [4, 0, 0], [2, 1e-9, 0]], [[0, 0, 0], [4, 0, 0], [0, 1, 0]], False, []), [0], 1e-9)
+add("align", "c5", "a third destination point 8e-9 off an edge of length 4 is accepted", align_a([[0, 0, 0], [4, 0, 0], [0, 1, 0]], [[0, 0, 0], [4, 0, 0], [2, 8e-9, 0]], False, []), [1], 1e-9)
+add("align", "c5", "a third destination point 1e-9 off an edge of length 4 is refused", align_a([[0, 0, 0], [4, 0, 0], [0, 1, 0]], [[0, 0, 0], [4, 0, 0], [2, 1e-9, 0]], False, []), [0], 1e-9)
 add("align", "c5", "no pair is refused", align_a([], [], False, []), [0], 1e-9)
 add("align", "c5", "four pairs are refused", align_a([[0, 0, 0]] * 4, [[1, 1, 1]] * 4, False, []), [0], 1e-9)
 add("align", "c5", "scaling with one pair is refused", align_a([[0, 0, 0]], [[1, 1, 1]], True, []), [0], 1e-9)
@@ -383,6 +497,9 @@ bulge("c1", "45 degrees", (0, 0), (0, 5), 45)
 bulge("c2", "half circle: bulge 1, radius is half the chord, centre at the chord midpoint", (0, 0), (6, 0), 180)
 bulge("c2", "a major arc of 270 degrees: the centre lies on the right of the chord", (0, 0), (4, 0), 270)
 bulge("c2", "a major arc of 200 degrees on a slanted chord", (1, 2), (-3, 5), 200)
+bulge("c2", "half circle whose start point lies exactly to the right of the centre (start angle 0)", (5, 0), (-3, 0), 180)
+bulge("c1", "start angle of half a degree: no wrap", (10 * math.cos(math.radians(0.5)), 10 * math.sin(math.radians(0.5))), (10 * math.cos(math.radians(90.5)), 10 * math.sin(math.radians(90.5))), 90)
+bulge("c3", "clockwise arc ending exactly to the right of the centre", (0, 4), (4, 0), -90)
 bulge("c3", "clockwise 90 degrees: negative bulge, counter-clockwise start and end swap", (0, 0), (2, 0), -90)
 bulge("c3", "clockwise 150 degrees", (3, -1), (5, 4), -150)
 bulge("c3", "clockwise half circle", (0, 0), (0, 8), -180)
@@ -629,7 +746,10 @@ ROWS = [
                   ("c2", "moments of inertia about the origin axes, the product of inertia and the radii of gyration"),
                   ("c3", "centroidal moments and product, centroidal radii, polar moment and principal moments"),
                   ("c4", "regions with holes: ring, square with a hole, disc with a rectangular hole"),
-                  ("c5", "refusals: two vertices, collinear vertices and a hole larger than the outer loop")],
+                  ("c5", "refusals: one or two vertices, collinear vertices, a flat sliver, a hole equal to or larger than the outer loop, a hole of one vertex or with a vertex that is not a number"),
+                  ("c6", "orientation: a loop (and its holes) given clockwise has the same properties, every one of them, as given counter-clockwise; a repeated vertex adds nothing"),
+                  ("c7", "arcs of other bulges: minor, major and half circle segments, counter-clockwise and clockwise, at an offset, against the closed forms of sector minus triangle"),
+                  ("c8", "the 24-point Gauss rule for arc sides integrates t^k over [0,1] exactly for k = 0..47 and has 24 nodes inside (0,1) with positive weights")],
          rest="the union, subtract and intersect of regions, regions from spline and ellipse loops, and the region objects and commands", tol="every property within 1e-9 (relative or absolute) of the closed form; acceptance exact"),
     dict(id="D8-AUTOCAD-DRAW-0002", split="D8-AUTOCAD-SPLITB-8109", test="FamCensus28PolylineBulge", check="CheckBulge", table="bulge", op="the bulge arcs of BulgeArc",
          statement="A polyline segment from p to q with bulge b = tan(angle / 4) is a circular arc whose included angle is 4 atan(b) (positive counter-clockwise, negative clockwise; a bulge of 1 is a half circle), with radius chord / (2 sin(|angle| / 2)) and a centre on the left of p to q at distance sign(b) r cos(|angle| / 2) from the chord midpoint (on the right for a clockwise arc under 180 degrees, past the chord for a major arc); the arc is reported counter-clockwise from its start angle to its end angle in [0, 360), so a clockwise segment starts at q.",
@@ -644,14 +764,23 @@ def c_str(s):
     return json.dumps(s)
 
 
+def c_num(x):
+    x = float(x)
+    if math.isnan(x):
+        return "std::numeric_limits<double>::quiet_NaN()"
+    if math.isinf(x):
+        return ("-" if x < 0 else "") + "std::numeric_limits<double>::infinity()"
+    return repr(x)
+
+
 def c_nums(v):
-    return "{" + ", ".join(repr(float(x)) for x in v) + "}"
+    return "{" + ", ".join(c_num(x) for x in v) + "}"
 
 
 def emit_data():
     out = ["// GENERATED by tools/xo/family_harness/gen_census28.py - do not edit; regenerate with the script.",
            "// Tables of the census28 family (AutoCAD 2D geometry rows). Expected values come from the independent Python oracle in the generator.",
-           "#pragma once", "", '#include "fam_census28_types.h"', "", "namespace fam_census28 {", ""]
+           "#pragma once", "", '#include "../fam_census28_types.h"', "", "namespace fam_census28 {", ""]
     for name in sorted(tables):
         out.append("inline const std::vector<NumCase> k_%s = {" % name)
         for (cl, lab, a, w, tol) in tables[name]:
@@ -686,7 +815,10 @@ def emit_tests():
                 kk = "dist" if kind == "mdist" else "poly"
                 out.append('  fam_census28::CheckMeasure("%s", fam_census28::k_%s, "%s", fam_census28::kMeasure_%s);' % (r["id"], kind, cid, kk))
             elif r["check"] == "CheckMass":
-                lo, hi = {"c1": (0, 5), "c2": (5, 10), "c3": (10, 18), "c4": (0, 18), "c5": (0, 1)}[cid]
+                if cid == "c8":
+                    out.append('  fam_census28::CheckGauss("%s", fam_census28::k_gauss, "%s");' % (r["id"], cid))
+                    continue
+                lo, hi = {"c1": (0, 5), "c2": (5, 10), "c3": (10, 18), "c4": (0, 18), "c5": (0, 1), "c6": (0, 18), "c7": (0, 18)}[cid]
                 out.append('  fam_census28::CheckMass("%s", fam_census28::k_mass, "%s", %d, %d);' % (r["id"], cid, lo, hi))
             else:
                 out.append('  fam_census28::%s("%s", fam_census28::k_%s, "%s");' % (r["check"], r["id"], tabs[0], cid))

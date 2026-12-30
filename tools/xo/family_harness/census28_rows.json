@@ -6,7 +6,7 @@
   "program": "autocad",
   "op": "the regular polygon vertices of RegularPolygon (centre method)",
   "statement": "A regular polygon made from a centre, a radius and a number of sides between 3 and 1024 has that many vertices, counter-clockwise from a first vertex set by a start angle; inscribed, the vertices lie at the radius from the centre (a hexagon of radius 10 has side 10); circumscribed, the radius is the distance from the centre to the sides (the apothem) and the vertices lie at radius / cos(180 / sides) from the centre, with a side touched in the start direction; fewer than 3 or more than 1024 sides, and a radius that is zero or negative, are refused.",
-  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 18 cases in 3 clause groups (c1 5, c2 4, c3 9); expected values from closed forms and exact arithmetic in Python",
+  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 22 cases in 3 clause groups (c1 5, c2 4, c3 13); expected values from closed forms and exact arithmetic in Python",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "vertex coordinates, side, apothem and circumradius within 1e-9 (relative or absolute, whichever is larger); counts and refusals exact"
@@ -35,7 +35,7 @@
   "program": "autocad",
   "op": "the donut rings of MakeDonuts",
   "statement": "A donut from an inside and an outside diameter is a closed polyline of two half-circle arcs (bulge 1) through the points left and right of the centre at the middle radius (inside + outside) / 4, drawn with the constant width (outside - inside) / 2, so that it covers the ring between the two diameters (area pi (OD^2 - ID^2) / 4); an inside diameter of 0 gives a filled disc of diameter OD; one ring is made at each centre, in the order given; an outside diameter that is not positive, a negative inside diameter, an inside diameter not smaller than the outside one, and no centre are refused.",
-  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 13 cases in 4 clause groups (c1 3, c2 2, c3 2, c4 6); expected values from closed forms and exact arithmetic in Python",
+  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 19 cases in 4 clause groups (c1 3, c2 2, c3 2, c4 12); expected values from closed forms and exact arithmetic in Python",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "vertex coordinates, widths, middle radius and area within 1e-9 (relative or absolute); counts, flags and refusals exact"
@@ -68,7 +68,7 @@
   "program": "autocad",
   "op": "the distance, polygon, circle and region measures of cad2d and sq19",
   "statement": "The measure functions give the distance between two points (3-4-5 gives 5), the area, perimeter (closing side included) and centroid of the polygon through three or more points whichever way round they run (a 2 x 2 square has area 4 and perimeter 8), the area pi r^2 and perimeter 2 pi r of a circle, and the area, perimeter (every boundary) and centroid of a region with holes; fewer than 3 points, collinear points and a hole as large as or larger than the outer loop are refused.",
-  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 24 cases in 5 clause groups (c1 5, c2 8, c3 3, c4 4, c5 4); expected values from closed forms and exact arithmetic in Python",
+  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 31 cases in 5 clause groups (c1 5, c2 8, c3 3, c4 8, c5 7); expected values from closed forms and exact arithmetic in Python",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "distances, areas, perimeters and centroids within 1e-9 (relative or absolute); acceptance flags exact"
@@ -208,7 +208,7 @@
   "program": "autocad",
   "op": "the ALIGN transform of AlignObjects",
   "statement": "Aligning with one pair of points moves the source point onto the destination point; with two pairs it also turns the source edge so it lies along the destination edge (the points on the source edge land on the destination edge, at their distance from the first point unless scaling is chosen, in which case at distances multiplied by the destination edge length over the source edge length); with three pairs it turns the source plane onto the destination plane so that all three source points land on their destinations (a rigid motion); scaling is offered with two pairs only; none or more than three pairs, differing counts, coincident points of an edge and three collinear points are refused.",
-  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 19 cases in 5 clause groups (c1 2, c2 2, c3 3, c4 3, c5 9); expected values from closed forms and exact arithmetic in Python",
+  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 54 cases in 5 clause groups (c1 2, c2 9, c3 4, c4 13, c5 26); expected values from closed forms and exact arithmetic in Python",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "mapped points within 1e-9 (relative or absolute); acceptance exact"
@@ -245,7 +245,7 @@
   "program": "autocad",
   "op": "the region mass properties of RegionMassProperties",
   "statement": "A closed loop of straight and arc (bulge) segments, with optional holes, has the mass properties of its region: area, perimeter (every loop), centroid, the moments of inertia about the X and Y axes through the origin (Ix = integral of y^2, Iy = integral of x^2) and the product Ixy, their radii of gyration, the same moments about the axes through the centroid, the polar moment (their sum) and the principal moments (the two roots of the centroidal tensor, larger first), whichever way round the loop runs; a loop with no area and a hole not smaller than the outer loop are refused.",
-  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 17 cases in 5 clause groups (c1 5, c2 3, c3 3, c4 3, c5 3); expected values from closed forms and exact arithmetic in Python",
+  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 37 cases in 7 clause groups (c1 7, c2 3, c3 3, c4 3, c5 10, c6 6, c7 5); expected values from closed forms and exact arithmetic in Python",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "every property within 1e-9 (relative or absolute) of the closed form; acceptance exact"
@@ -269,11 +269,23 @@
    },
    {
     "id": "c5",
-    "text": "refusals: two vertices, collinear vertices and a hole larger than the outer loop"
+    "text": "refusals: one or two vertices, collinear vertices, a flat sliver, a hole equal to or larger than the outer loop, a hole of one vertex or with a vertex that is not a number"
+   },
+   {
+    "id": "c6",
+    "text": "orientation: a loop (and its holes) given clockwise has the same properties, every one of them, as given counter-clockwise; a repeated vertex adds nothing"
+   },
+   {
+    "id": "c7",
+    "text": "arcs of other bulges: minor, major and half circle segments, counter-clockwise and clockwise, at an offset, against the closed forms of sector minus triangle"
+   },
+   {
+    "id": "c8",
+    "text": "the 24-point Gauss rule for arc sides integrates t^k over [0,1] exactly for k = 0..47 and has 24 nodes inside (0,1) with positive weights"
    }
   ],
   "rest": "the union, subtract and intersect of regions, regions from spline and ellipse loops, and the region objects and commands",
-  "notes": "P2 census28 2026-12-30: test extra::FamCensus28RegionMass in dino8-kernel/tests/extra/fam_census28_tests.cpp, tables from tools/xo/family_harness/gen_census28.py (oracle: closed-form plane geometry and exact arithmetic written in Python); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the region mass properties of RegionMassProperties, remainder in open row D8-AUTOCAD-SPLITB-8108"
+  "notes": "P2 census28 2026-12-30: test extra::FamCensus28RegionMass in dino8-kernel/tests/extra/fam_census28_tests.cpp, tables from tools/xo/family_harness/gen_census28.py (oracle: closed-form plane geometry and exact arithmetic written in Python); clauses c1, c2, c3, c4, c5, c6, c7, c8 all asserted; narrowed to the region mass properties of RegionMassProperties, remainder in open row D8-AUTOCAD-SPLITB-8108"
  },
  {
   "id": "D8-AUTOCAD-DRAW-0002",
@@ -282,7 +294,7 @@
   "program": "autocad",
   "op": "the bulge arcs of BulgeArc",
   "statement": "A polyline segment from p to q with bulge b = tan(angle / 4) is a circular arc whose included angle is 4 atan(b) (positive counter-clockwise, negative clockwise; a bulge of 1 is a half circle), with radius chord / (2 sin(|angle| / 2)) and a centre on the left of p to q at distance sign(b) r cos(|angle| / 2) from the chord midpoint (on the right for a clockwise arc under 180 degrees, past the chord for a major arc); the arc is reported counter-clockwise from its start angle to its end angle in [0, 360), so a clockwise segment starts at q.",
-  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 11 cases in 3 clause groups (c1 4, c2 3, c3 4); expected values from closed forms and exact arithmetic in Python",
+  "corpus": "fam_census28_tests.cpp with data/fam_census28_data.h (gen_census28.py): 14 cases in 3 clause groups (c1 5, c2 4, c3 5); expected values from closed forms and exact arithmetic in Python",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "radius, centre and angles within 1e-9 (relative or absolute)"
