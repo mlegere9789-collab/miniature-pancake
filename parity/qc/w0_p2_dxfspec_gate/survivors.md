@@ -1,4 +1,4 @@
-# Gate of the dxfspec family (seed 63 for dxf_objects.cpp, seed 59 for the others)
+# Gate of the dxfspec family (seed 71 for dxf_objects.cpp at commit b79a266c, seed 73 for the dxf_doc.cpp helpers, seed 59 for the others)
 
 Every candidate mutant of every executed line of each file was run (per-line cap 9, no sampling: the tried count equals the candidate count minus the mutants the
 compiler rejects). Claimed code: `dino8-kernel/src/dxf_objects.cpp` (all of it), `dino8-kernel/src/dxf_xref.cpp` (all of it). Relied-on helpers, gated with the family
@@ -10,7 +10,7 @@ dxf_objects.cpp see the gate JSON (its survivors are listed here).
 
 ## Survivors, all equivalent
 
-dxf_objects.cpp, CivilFromDays (year and month search, lines 571 to 582):
+dxf_objects.cpp, CivilFromDays (year and month search, lines 575 to 586):
 * `lo = 1` to `lo = -1` or `lo = 0`: the search finds the largest year whose first day is not after the day count; years below 1 are never that year for a day
   count in the years 1 to 9999 (the only ones the function is called with), so a lower start gives the same year.
 * `hi = 9999` to `hi = 10000`: same argument from above, the answer is never above 9999.
