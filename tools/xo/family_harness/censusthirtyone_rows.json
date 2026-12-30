@@ -1,0 +1,2258 @@
+[
+ {
+  "id": "D8-BLENDER-SEQUENCE-0026",
+  "test": "extra::FamCensusThirtyOneStripsLock",
+  "op": "strips.lock",
+  "kind": "flag",
+  "statement": "Dino 8 editor operator 'strips.lock' (kernel dino8::kernel::editoroperators, collection 'strips'): sets the locked flag to on on every selected item of the collection, leaves every other flag and field and every other collection and setting as they were, and refuses with the message 'no item in scope' when there is nothing in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id strips.lock is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "5 table cases: everything selected; everything selected and every flag already set; mixed selection and mixed flags; one selected item among unselected ones; only the last item selected"
+   },
+   {
+    "id": "c3",
+    "text": "3 refused calls (empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'wrong header' is refused with the message 'not an editor document'"
+   }
+  ],
+  "cases": 12,
+  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8501",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8501; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-SEQUENCE-0109",
+  "test": "extra::FamCensusThirtyOneStripsUnlock",
+  "op": "strips.unlock",
+  "kind": "flag",
+  "statement": "Dino 8 editor operator 'strips.unlock' (kernel dino8::kernel::editoroperators, collection 'strips'): sets the locked flag to off on every selected item of the collection, leaves every other flag and field and every other collection and setting as they were, and refuses with the message 'no item in scope' when there is nothing in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id strips.unlock is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "5 table cases: everything selected; everything selected and every flag already set; mixed selection and mixed flags; one selected item among unselected ones; only the last item selected"
+   },
+   {
+    "id": "c3",
+    "text": "3 refused calls (empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'item before any collection' is refused with the message 'item before any collection'"
+   }
+  ],
+  "cases": 12,
+  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8502",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8502; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-SEQUENCE-0033",
+  "test": "extra::FamCensusThirtyOneStripsMute",
+  "op": "strips.mute",
+  "kind": "flag",
+  "statement": "Dino 8 editor operator 'strips.mute' (kernel dino8::kernel::editoroperators, collection 'strips'): sets the muted flag to on on every selected item of the collection, leaves every other flag and field and every other collection and setting as they were, and refuses with the message 'no item in scope' when there is nothing in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id strips.mute is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "5 table cases: everything selected; everything selected and every flag already set; mixed selection and mixed flags; one selected item among unselected ones; only the last item selected"
+   },
+   {
+    "id": "c3",
+    "text": "3 refused calls (empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'repeated id' is refused with the message 'repeated item id'"
+   }
+  ],
+  "cases": 12,
+  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8503",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8503; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-GREASEPENCIL-0034",
+  "test": "extra::FamCensusThirtyOneLayersHide",
+  "op": "layers.hide",
+  "kind": "flag",
+  "statement": "Dino 8 editor operator 'layers.hide' (kernel dino8::kernel::editoroperators, collection 'layers'): sets the hidden flag to on on every selected item of the collection, leaves every other flag and field and every other collection and setting as they were, and refuses with the message 'no item in scope' when there is nothing in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id layers.hide is in the operator table exactly once and acts on the collection 'layers' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "5 table cases: everything selected; everything selected and every flag already set; mixed selection and mixed flags; one selected item among unselected ones; only the last item selected"
+   },
+   {
+    "id": "c3",
+    "text": "3 refused calls (empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'flag 2' is refused with the message 'bad item flag'"
+   }
+  ],
+  "cases": 12,
+  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8504",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8504; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-GREASEPENCIL-0043",
+  "test": "extra::FamCensusThirtyOneLayersReveal",
+  "op": "layers.reveal",
+  "kind": "flag",
+  "statement": "Dino 8 editor operator 'layers.reveal' (kernel dino8::kernel::editoroperators, collection 'layers'): sets the hidden flag to off on every item of the collection, leaves every other flag and field and every other collection and setting as they were, and refuses with the message 'no item in scope' when there is nothing in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id layers.reveal is in the operator table exactly once and acts on the collection 'layers' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "7 table cases: everything selected; everything selected and every flag already set; everything unselected and every flag clear; mixed selection and mixed flags; nothing selected; one selected item among unselected ones; only the last item selected"
+   },
+   {
+    "id": "c3",
+    "text": "1 refused calls (empty collection): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'active names no item' is refused with the message 'active id names no item'"
+   }
+  ],
+  "cases": 12,
+  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8505",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8505; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-GREASEPENCIL-0036",
+  "test": "extra::FamCensusThirtyOneLayersLockAll",
+  "op": "layers.lock_all",
+  "kind": "flag",
+  "statement": "Dino 8 editor operator 'layers.lock_all' (kernel dino8::kernel::editoroperators, collection 'layers'): sets the locked flag to on on every item of the collection, leaves every other flag and field and every other collection and setting as they were, and refuses with the message 'no item in scope' when there is nothing in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id layers.lock_all is in the operator table exactly once and acts on the collection 'layers' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "7 table cases: everything selected; everything selected and every flag already set; everything unselected and every flag clear; mixed selection and mixed flags; nothing selected; one selected item among unselected ones; only the last item selected"
+   },
+   {
+    "id": "c3",
+    "text": "1 refused calls (empty collection): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'next id too low' is refused with the message 'next id is not above every id'"
+   }
+  ],
+  "cases": 12,
+  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8506",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8506; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-GREASEPENCIL-0035",
+  "test": "extra::FamCensusThirtyOneLayersIsolate",
+  "op": "layers.isolate",
+  "kind": "flag",
+  "statement": "Dino 8 editor operator 'layers.isolate' (kernel dino8::kernel::editoroperators, collection 'layers'): sets the hidden flag to on on every item that is not selected of the collection, leaves every other flag and field and every other collection and setting as they were, and refuses with the message 'no item in scope' when there is nothing in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id layers.isolate is in the operator table exactly once and acts on the collection 'layers' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "5 table cases: everything unselected and every flag clear; mixed selection and mixed flags; nothing selected; one selected item among unselected ones; only the last item selected"
+   },
+   {
+    "id": "c3",
+    "text": "3 refused calls (empty collection; everything selected; everything selected and every flag already set): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'unknown line' is refused with the message 'unknown line'"
+   }
+  ],
+  "cases": 12,
+  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8507",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8507; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-GREASEPENCIL-0045",
+  "test": "extra::FamCensusThirtyOneMaterialsHide",
+  "op": "materials.hide",
+  "kind": "flag",
+  "statement": "Dino 8 editor operator 'materials.hide' (kernel dino8::kernel::editoroperators, collection 'materials'): sets the hidden flag to on on every selected item of the collection, leaves every other flag and field and every other collection and setting as they were, and refuses with the message 'no item in scope' when there is nothing in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id materials.hide is in the operator table exactly once and acts on the collection 'materials' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "5 table cases: everything selected; everything selected and every flag already set; mixed selection and mixed flags; one selected item among unselected ones; only the last item selected"
+   },
+   {
+    "id": "c3",
+    "text": "3 refused calls (empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'bad number' is refused with the message 'bad item value'"
+   }
+  ],
+  "cases": 12,
+  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8508",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8508; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-GREASEPENCIL-0050",
+  "test": "extra::FamCensusThirtyOneMaterialsReveal",
+  "op": "materials.reveal",
+  "kind": "flag",
+  "statement": "Dino 8 editor operator 'materials.reveal' (kernel dino8::kernel::editoroperators, collection 'materials'): sets the hidden flag to off on every item of the collection, leaves every other flag and field and every other collection and setting as they were, and refuses with the message 'no item in scope' when there is nothing in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id materials.reveal is in the operator table exactly once and acts on the collection 'materials' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "7 table cases: everything selected; everything selected and every flag already set; everything unselected and every flag clear; mixed selection and mixed flags; nothing selected; one selected item among unselected ones; only the last item selected"
+   },
+   {
+    "id": "c3",
+    "text": "1 refused calls (empty collection): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'renamed field' is refused with the message 'bad item field'"
+   }
+  ],
+  "cases": 12,
+  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8509",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8509; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-GREASEPENCIL-0048",
+  "test": "extra::FamCensusThirtyOneMaterialsLockUnselected",
+  "op": "materials.lock_unselected",
+  "kind": "flag",
+  "statement": "Dino 8 editor operator 'materials.lock_unselected' (kernel dino8::kernel::editoroperators, collection 'materials'): sets the locked flag to on on every item that is not selected of the collection, leaves every other flag and field and every other collection and setting as they were, and refuses with the message 'no item in scope' when there is nothing in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id materials.lock_unselected is in the operator table exactly once and acts on the collection 'materials' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "5 table cases: everything unselected and every flag clear; mixed selection and mixed flags; nothing selected; one selected item among unselected ones; only the last item selected"
+   },
+   {
+    "id": "c3",
+    "text": "3 refused calls (empty collection; everything selected; everything selected and every flag already set): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'collection with an extra word' is refused with the message 'unknown line'"
+   }
+  ],
+  "cases": 12,
+  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8510",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8510; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CLIP-0034",
+  "test": "extra::FamCensusThirtyOneTracksHide",
+  "op": "tracks.hide",
+  "kind": "flag",
+  "statement": "Dino 8 editor operator 'tracks.hide' (kernel dino8::kernel::editoroperators, collection 'tracks'): sets the hidden flag to on on every selected item of the collection, leaves every other flag and field and every other collection and setting as they were, and refuses with the message 'no item in scope' when there is nothing in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id tracks.hide is in the operator table exactly once and acts on the collection 'tracks' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "5 table cases: everything selected; everything selected and every flag already set; mixed selection and mixed flags; one selected item among unselected ones; only the last item selected"
+   },
+   {
+    "id": "c3",
+    "text": "3 refused calls (empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'repeated collection name' is refused with the message 'bad collection name'"
+   }
+  ],
+  "cases": 11,
+  "corpus": "tables of 11 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8511",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8511; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-MASK-0013",
+  "test": "extra::FamCensusThirtyOneSplinesHide",
+  "op": "splines.hide",
+  "kind": "flag",
+  "statement": "Dino 8 editor operator 'splines.hide' (kernel dino8::kernel::editoroperators, collection 'splines'): sets the hidden flag to on on every selected item of the collection, leaves every other flag and field and every other collection and setting as they were, and refuses with the message 'no item in scope' when there is nothing in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id splines.hide is in the operator table exactly once and acts on the collection 'splines' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "5 table cases: everything selected; everything selected and every flag already set; mixed selection and mixed flags; one selected item among unselected ones; only the last item selected"
+   },
+   {
+    "id": "c3",
+    "text": "3 refused calls (empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'setting without a name' is refused with the message 'bad setting line'"
+   }
+  ],
+  "cases": 12,
+  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8512",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8512; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-MASK-0012",
+  "test": "extra::FamCensusThirtyOneSplinesReveal",
+  "op": "splines.reveal",
+  "kind": "flag",
+  "statement": "Dino 8 editor operator 'splines.reveal' (kernel dino8::kernel::editoroperators, collection 'splines'): sets the hidden flag to off on every item of the collection, leaves every other flag and field and every other collection and setting as they were, and refuses with the message 'no item in scope' when there is nothing in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "which items the reference program's operator touches, the effect of the flag in its renderer and interface, and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id splines.reveal is in the operator table exactly once and acts on the collection 'splines' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "7 table cases: everything selected; everything selected and every flag already set; everything unselected and every flag clear; mixed selection and mixed flags; nothing selected; one selected item among unselected ones; only the last item selected"
+   },
+   {
+    "id": "c3",
+    "text": "1 refused calls (empty collection): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'wrong header' is refused with the message 'not an editor document'"
+   }
+  ],
+  "cases": 12,
+  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8513",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8513; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-SEQUENCE-0060",
+  "test": "extra::FamCensusThirtyOneStripsSelectAll",
+  "op": "strips.select_all",
+  "kind": "selall",
+  "statement": "Dino 8 editor operator 'strips.select_all' (kernel dino8::kernel::editoroperators, collection 'strips'): applies the argument action (SELECT, DESELECT, INVERT, TOGGLE; TOGGLE when it is left out, where TOGGLE selects everything when nothing is selected and clears the selection otherwise) to every item and refuses any other action with the message 'unknown action'; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the reference program's own action names and key bindings, and its selection display",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id strips.select_all is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "12 table cases: empty collection, action SELECT; everything selected, action TOGGLE; mixed selection, action DESELECT; mixed selection, action INVERT; mixed selection, action SELECT; mixed selection, action TOGGLE; mixed selection, action default; nothing selected, action DESELECT; nothing selected, action INVERT; nothing selected, action SELECT; nothing selected, action TOGGLE; nothing selected, action default"
+   },
+   {
+    "id": "c3",
+    "text": "2 refused calls (empty action; lower case action): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'item before any collection' is refused with the message 'item before any collection'"
+   }
+  ],
+  "cases": 18,
+  "corpus": "tables of 18 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8514",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8514; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-GREASEPENCIL-0071",
+  "test": "extra::FamCensusThirtyOneStrokesSelectAll",
+  "op": "strokes.select_all",
+  "kind": "selall",
+  "statement": "Dino 8 editor operator 'strokes.select_all' (kernel dino8::kernel::editoroperators, collection 'strokes'): applies the argument action (SELECT, DESELECT, INVERT, TOGGLE; TOGGLE when it is left out, where TOGGLE selects everything when nothing is selected and clears the selection otherwise) to every item and refuses any other action with the message 'unknown action'; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the reference program's own action names and key bindings, and its selection display",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id strokes.select_all is in the operator table exactly once and acts on the collection 'strokes' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "12 table cases: empty collection, action SELECT; everything selected, action TOGGLE; mixed selection, action DESELECT; mixed selection, action INVERT; mixed selection, action SELECT; mixed selection, action TOGGLE; mixed selection, action default; nothing selected, action DESELECT; nothing selected, action INVERT; nothing selected, action SELECT; nothing selected, action TOGGLE; nothing selected, action default"
+   },
+   {
+    "id": "c3",
+    "text": "2 refused calls (empty action; lower case action): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'repeated id' is refused with the message 'repeated item id'"
+   }
+  ],
+  "cases": 18,
+  "corpus": "tables of 18 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8515",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8515; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CLIP-0050",
+  "test": "extra::FamCensusThirtyOneTracksSelectAll",
+  "op": "tracks.select_all",
+  "kind": "selall",
+  "statement": "Dino 8 editor operator 'tracks.select_all' (kernel dino8::kernel::editoroperators, collection 'tracks'): applies the argument action (SELECT, DESELECT, INVERT, TOGGLE; TOGGLE when it is left out, where TOGGLE selects everything when nothing is selected and clears the selection otherwise) to every item and refuses any other action with the message 'unknown action'; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the reference program's own action names and key bindings, and its selection display",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id tracks.select_all is in the operator table exactly once and acts on the collection 'tracks' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "12 table cases: empty collection, action SELECT; everything selected, action TOGGLE; mixed selection, action DESELECT; mixed selection, action INVERT; mixed selection, action SELECT; mixed selection, action TOGGLE; mixed selection, action default; nothing selected, action DESELECT; nothing selected, action INVERT; nothing selected, action SELECT; nothing selected, action TOGGLE; nothing selected, action default"
+   },
+   {
+    "id": "c3",
+    "text": "2 refused calls (empty action; lower case action): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'flag 2' is refused with the message 'bad item flag'"
+   }
+  ],
+  "cases": 18,
+  "corpus": "tables of 18 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8516",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8516; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-MASK-0026",
+  "test": "extra::FamCensusThirtyOnePointsSelectAll",
+  "op": "points.select_all",
+  "kind": "selall",
+  "statement": "Dino 8 editor operator 'points.select_all' (kernel dino8::kernel::editoroperators, collection 'points'): applies the argument action (SELECT, DESELECT, INVERT, TOGGLE; TOGGLE when it is left out, where TOGGLE selects everything when nothing is selected and clears the selection otherwise) to every item and refuses any other action with the message 'unknown action'; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the reference program's own action names and key bindings, and its selection display",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id points.select_all is in the operator table exactly once and acts on the collection 'points' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "12 table cases: empty collection, action SELECT; everything selected, action TOGGLE; mixed selection, action DESELECT; mixed selection, action INVERT; mixed selection, action SELECT; mixed selection, action TOGGLE; mixed selection, action default; nothing selected, action DESELECT; nothing selected, action INVERT; nothing selected, action SELECT; nothing selected, action TOGGLE; nothing selected, action default"
+   },
+   {
+    "id": "c3",
+    "text": "2 refused calls (empty action; lower case action): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'active names no item' is refused with the message 'active id names no item'"
+   }
+  ],
+  "cases": 18,
+  "corpus": "tables of 18 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8517",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8517; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-SEQUENCE-0071",
+  "test": "extra::FamCensusThirtyOneStripsSelectMore",
+  "op": "strips.select_more",
+  "kind": "more",
+  "statement": "Dino 8 editor operator 'strips.select_more' (kernel dino8::kernel::editoroperators, collection 'strips'): selects every item that is selected or has a selected neighbour in the list order (the ends have one neighbour), and changes nothing else; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the reference program's idea of neighbours (by time, by overlap, by position) and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id strips.select_more is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "11 table cases: empty collection; pattern 0; pattern 00000; pattern 01000; pattern 0110111; pattern 01110; pattern 1; pattern 10001; pattern 11; pattern 1101001; pattern 11111"
+   },
+   {
+    "id": "c3",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c4",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'next id too low' is refused with the message 'next id is not above every id'"
+   }
+  ],
+  "cases": 15,
+  "corpus": "tables of 15 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8518",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8518; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-SEQUENCE-0068",
+  "test": "extra::FamCensusThirtyOneStripsSelectLess",
+  "op": "strips.select_less",
+  "kind": "less",
+  "statement": "Dino 8 editor operator 'strips.select_less' (kernel dino8::kernel::editoroperators, collection 'strips'): keeps an item selected only when both its neighbours in the list order are selected (a missing neighbour counts as not selected), and changes nothing else; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the reference program's idea of neighbours (by time, by overlap, by position) and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id strips.select_less is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "11 table cases: empty collection; pattern 0; pattern 00000; pattern 01000; pattern 0110111; pattern 01110; pattern 1; pattern 10001; pattern 11; pattern 1101001; pattern 11111"
+   },
+   {
+    "id": "c3",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c4",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'unknown line' is refused with the message 'unknown line'"
+   }
+  ],
+  "cases": 15,
+  "corpus": "tables of 15 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8519",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8519; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-GREASEPENCIL-0078",
+  "test": "extra::FamCensusThirtyOneStrokesSelectMore",
+  "op": "strokes.select_more",
+  "kind": "more",
+  "statement": "Dino 8 editor operator 'strokes.select_more' (kernel dino8::kernel::editoroperators, collection 'strokes'): selects every item that is selected or has a selected neighbour in the list order (the ends have one neighbour), and changes nothing else; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the reference program's idea of neighbours (by time, by overlap, by position) and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id strokes.select_more is in the operator table exactly once and acts on the collection 'strokes' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "11 table cases: empty collection; pattern 0; pattern 00000; pattern 01000; pattern 0110111; pattern 01110; pattern 1; pattern 10001; pattern 11; pattern 1101001; pattern 11111"
+   },
+   {
+    "id": "c3",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c4",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'bad number' is refused with the message 'bad item value'"
+   }
+  ],
+  "cases": 15,
+  "corpus": "tables of 15 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8520",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8520; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-GREASEPENCIL-0076",
+  "test": "extra::FamCensusThirtyOneStrokesSelectLess",
+  "op": "strokes.select_less",
+  "kind": "less",
+  "statement": "Dino 8 editor operator 'strokes.select_less' (kernel dino8::kernel::editoroperators, collection 'strokes'): keeps an item selected only when both its neighbours in the list order are selected (a missing neighbour counts as not selected), and changes nothing else; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the reference program's idea of neighbours (by time, by overlap, by position) and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id strokes.select_less is in the operator table exactly once and acts on the collection 'strokes' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "11 table cases: empty collection; pattern 0; pattern 00000; pattern 01000; pattern 0110111; pattern 01110; pattern 1; pattern 10001; pattern 11; pattern 1101001; pattern 11111"
+   },
+   {
+    "id": "c3",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c4",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'renamed field' is refused with the message 'bad item field'"
+   }
+  ],
+  "cases": 15,
+  "corpus": "tables of 15 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8521",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8521; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-MASK-0033",
+  "test": "extra::FamCensusThirtyOnePointsSelectMore",
+  "op": "points.select_more",
+  "kind": "more",
+  "statement": "Dino 8 editor operator 'points.select_more' (kernel dino8::kernel::editoroperators, collection 'points'): selects every item that is selected or has a selected neighbour in the list order (the ends have one neighbour), and changes nothing else; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the reference program's idea of neighbours (by time, by overlap, by position) and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id points.select_more is in the operator table exactly once and acts on the collection 'points' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "11 table cases: empty collection; pattern 0; pattern 00000; pattern 01000; pattern 0110111; pattern 01110; pattern 1; pattern 10001; pattern 11; pattern 1101001; pattern 11111"
+   },
+   {
+    "id": "c3",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c4",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'collection with an extra word' is refused with the message 'unknown line'"
+   }
+  ],
+  "cases": 15,
+  "corpus": "tables of 15 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8522",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8522; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-MASK-0030",
+  "test": "extra::FamCensusThirtyOnePointsSelectLess",
+  "op": "points.select_less",
+  "kind": "less",
+  "statement": "Dino 8 editor operator 'points.select_less' (kernel dino8::kernel::editoroperators, collection 'points'): keeps an item selected only when both its neighbours in the list order are selected (a missing neighbour counts as not selected), and changes nothing else; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the reference program's idea of neighbours (by time, by overlap, by position) and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id points.select_less is in the operator table exactly once and acts on the collection 'points' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "11 table cases: empty collection; pattern 0; pattern 00000; pattern 01000; pattern 0110111; pattern 01110; pattern 1; pattern 10001; pattern 11; pattern 1101001; pattern 11111"
+   },
+   {
+    "id": "c3",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c4",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'repeated collection name' is refused with the message 'bad collection name'"
+   }
+  ],
+  "cases": 15,
+  "corpus": "tables of 15 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 4 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8523",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8523; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-SEQUENCE-0069",
+  "test": "extra::FamCensusThirtyOneStripsSelectLinked",
+  "op": "strips.select_linked",
+  "kind": "share",
+  "statement": "Dino 8 editor operator 'strips.select_linked' (kernel dino8::kernel::editoroperators, collection 'strips'): selects, in addition to the current selection, every item whose group equals the group of a selected item and refuses with the message 'nothing selected' when nothing is selected; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the reference program's own definition of linked, grouped and similar and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id strips.select_linked is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "4 table cases: all selected; one selected; the only one with its value; two selected, one value 0"
+   },
+   {
+    "id": "c3",
+    "text": "2 refused calls (empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'setting without a name' is refused with the message 'bad setting line'"
+   }
+  ],
+  "cases": 10,
+  "corpus": "tables of 10 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8524",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8524; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-SEQUENCE-0064",
+  "test": "extra::FamCensusThirtyOneStripsSelectGrouped",
+  "op": "strips.select_grouped",
+  "kind": "share",
+  "statement": "Dino 8 editor operator 'strips.select_grouped' (kernel dino8::kernel::editoroperators, collection 'strips'): selects, in addition to the current selection, every item whose group equals the group of the active item and refuses with the message 'no active item' when there is none; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the reference program's own definition of linked, grouped and similar and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id strips.select_grouped is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "5 table cases: active item 1; active item 2; active item 4 alone; active item 6 with value 0; an earlier selection is kept"
+   },
+   {
+    "id": "c3",
+    "text": "1 refused calls (no active item): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'wrong header' is refused with the message 'not an editor document'"
+   }
+  ],
+  "cases": 10,
+  "corpus": "tables of 10 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8525",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8525; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CLIP-0053",
+  "test": "extra::FamCensusThirtyOneTracksSelectGrouped",
+  "op": "tracks.select_grouped",
+  "kind": "share",
+  "statement": "Dino 8 editor operator 'tracks.select_grouped' (kernel dino8::kernel::editoroperators, collection 'tracks'): selects, in addition to the current selection, every item whose group equals the group of the active item and refuses with the message 'no active item' when there is none; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the reference program's own definition of linked, grouped and similar and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id tracks.select_grouped is in the operator table exactly once and acts on the collection 'tracks' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "5 table cases: active item 1; active item 2; active item 4 alone; active item 6 with value 0; an earlier selection is kept"
+   },
+   {
+    "id": "c3",
+    "text": "1 refused calls (no active item): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'item before any collection' is refused with the message 'item before any collection'"
+   }
+  ],
+  "cases": 10,
+  "corpus": "tables of 10 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8526",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8526; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-SEQUENCE-0062",
+  "test": "extra::FamCensusThirtyOneStripsSelectByType",
+  "op": "strips.select_by_type",
+  "kind": "bykind",
+  "statement": "Dino 8 editor operator 'strips.select_by_type' (kernel dino8::kernel::editoroperators, collection 'strips'): selects exactly the items whose kind number equals the argument kind (a whole number, 0 or more) and refuses anything else with the message 'argument kind must be a whole number from 0'; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the reference program's list of types and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id strips.select_by_type is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "6 table cases: empty collection; kind 0; kind 1; kind 2; kind 5; kind 9"
+   },
+   {
+    "id": "c3",
+    "text": "7 refused calls (bad kind ' 1'; bad kind ''; bad kind '-1'; bad kind '1e1'; bad kind '2.5'; bad kind 'x'; kind missing): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'repeated id' is refused with the message 'repeated item id'"
+   }
+  ],
+  "cases": 17,
+  "corpus": "tables of 17 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8527",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8527; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-GREASEPENCIL-0073",
+  "test": "extra::FamCensusThirtyOneStrokesSelectByType",
+  "op": "strokes.select_by_type",
+  "kind": "bykind",
+  "statement": "Dino 8 editor operator 'strokes.select_by_type' (kernel dino8::kernel::editoroperators, collection 'strokes'): selects exactly the items whose kind number equals the argument kind (a whole number, 0 or more) and refuses anything else with the message 'argument kind must be a whole number from 0'; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the reference program's list of types and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id strokes.select_by_type is in the operator table exactly once and acts on the collection 'strokes' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "6 table cases: empty collection; kind 0; kind 1; kind 2; kind 5; kind 9"
+   },
+   {
+    "id": "c3",
+    "text": "7 refused calls (bad kind ' 1'; bad kind ''; bad kind '-1'; bad kind '1e1'; bad kind '2.5'; bad kind 'x'; kind missing): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'flag 2' is refused with the message 'bad item flag'"
+   }
+  ],
+  "cases": 17,
+  "corpus": "tables of 17 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8528",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8528; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-GREASEPENCIL-0080",
+  "test": "extra::FamCensusThirtyOneStrokesSelectSimilar",
+  "op": "strokes.select_similar",
+  "kind": "share",
+  "statement": "Dino 8 editor operator 'strokes.select_similar' (kernel dino8::kernel::editoroperators, collection 'strokes'): selects, in addition to the current selection, every item whose kind equals the kind of a selected item and refuses with the message 'nothing selected' when nothing is selected; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the reference program's own definition of linked, grouped and similar and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id strokes.select_similar is in the operator table exactly once and acts on the collection 'strokes' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "4 table cases: all selected; one selected; the only one with its value; two selected, one value 0"
+   },
+   {
+    "id": "c3",
+    "text": "2 refused calls (empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'active names no item' is refused with the message 'active id names no item'"
+   }
+  ],
+  "cases": 10,
+  "corpus": "tables of 10 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8529",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8529; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-GREASEPENCIL-0074",
+  "test": "extra::FamCensusThirtyOneStrokesSelectEnds",
+  "op": "strokes.select_ends",
+  "kind": "ends",
+  "statement": "Dino 8 editor operator 'strokes.select_ends' (kernel dino8::kernel::editoroperators, collection 'strokes'): leaves exactly the first and the last item of the list selected and refuses an empty list with the message 'no items'; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the reference program's definition of ends for strokes and points (per stroke, per curve) and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id strokes.select_ends is in the operator table exactly once and acts on the collection 'strokes' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "6 table cases: pattern 0000; pattern 0000010; pattern 01; pattern 01011; pattern 1; pattern 111"
+   },
+   {
+    "id": "c3",
+    "text": "1 refused calls (empty collection): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'next id too low' is refused with the message 'next id is not above every id'"
+   }
+  ],
+  "cases": 11,
+  "corpus": "tables of 11 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8530",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8530; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-GREASEPENCIL-0072",
+  "test": "extra::FamCensusThirtyOneStrokesSelectAlternate",
+  "op": "strokes.select_alternate",
+  "kind": "alt",
+  "statement": "Dino 8 editor operator 'strokes.select_alternate' (kernel dino8::kernel::editoroperators, collection 'strokes'): keeps the first, third, fifth ... of the selected items selected and deselects the second, fourth ... and refuses with the message 'nothing selected' when nothing is selected; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the reference program's checker-style rules and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id strokes.select_alternate is in the operator table exactly once and acts on the collection 'strokes' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "5 table cases: pattern 0001; pattern 01101101; pattern 10000; pattern 11; pattern 11111"
+   },
+   {
+    "id": "c3",
+    "text": "2 refused calls (empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'unknown line' is refused with the message 'unknown line'"
+   }
+  ],
+  "cases": 11,
+  "corpus": "tables of 11 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8531",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8531; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-SEQUENCE-0061",
+  "test": "extra::FamCensusThirtyOneStripsSelectBox",
+  "op": "strips.select_box",
+  "kind": "box",
+  "statement": "Dino 8 editor operator 'strips.select_box' (kernel dino8::kernel::editoroperators, collection 'strips'): selects the items whose position lies inside the rectangle given by the corners x0 y0 x1 y1 (any order, edges included) under the mode SET (replace), EXTEND (add) or SUBTRACT (remove), refusing a missing or non-finite number and an unknown mode; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the interactive gesture, the reference program's own hit rules for pictures, curves and handles, and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id strips.select_box is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "10 table cases: corners given in the opposite order; degenerate box on one point; edges inside and outside, mode default; empty collection; mixed corner order; mode EXTEND over a mixed selection; mode SET over a mixed selection; mode SUBTRACT over a mixed selection; negative coordinates; thin box"
+   },
+   {
+    "id": "c3",
+    "text": "8 refused calls (infinite corner; missing x0; missing x1; missing y0; missing y1; not a number; not-a-number corner; unknown mode): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'bad number' is refused with the message 'bad item value'"
+   }
+  ],
+  "cases": 22,
+  "corpus": "tables of 22 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8532",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8532; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CLIP-0051",
+  "test": "extra::FamCensusThirtyOneTracksSelectBox",
+  "op": "tracks.select_box",
+  "kind": "box",
+  "statement": "Dino 8 editor operator 'tracks.select_box' (kernel dino8::kernel::editoroperators, collection 'tracks'): selects the items whose position lies inside the rectangle given by the corners x0 y0 x1 y1 (any order, edges included) under the mode SET (replace), EXTEND (add) or SUBTRACT (remove), refusing a missing or non-finite number and an unknown mode; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the interactive gesture, the reference program's own hit rules for pictures, curves and handles, and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id tracks.select_box is in the operator table exactly once and acts on the collection 'tracks' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "10 table cases: corners given in the opposite order; degenerate box on one point; edges inside and outside, mode default; empty collection; mixed corner order; mode EXTEND over a mixed selection; mode SET over a mixed selection; mode SUBTRACT over a mixed selection; negative coordinates; thin box"
+   },
+   {
+    "id": "c3",
+    "text": "8 refused calls (infinite corner; missing x0; missing x1; missing y0; missing y1; not a number; not-a-number corner; unknown mode): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'renamed field' is refused with the message 'bad item field'"
+   }
+  ],
+  "cases": 22,
+  "corpus": "tables of 22 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8533",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8533; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-MASK-0027",
+  "test": "extra::FamCensusThirtyOnePointsSelectBox",
+  "op": "points.select_box",
+  "kind": "box",
+  "statement": "Dino 8 editor operator 'points.select_box' (kernel dino8::kernel::editoroperators, collection 'points'): selects the items whose position lies inside the rectangle given by the corners x0 y0 x1 y1 (any order, edges included) under the mode SET (replace), EXTEND (add) or SUBTRACT (remove), refusing a missing or non-finite number and an unknown mode; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the interactive gesture, the reference program's own hit rules for pictures, curves and handles, and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id points.select_box is in the operator table exactly once and acts on the collection 'points' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "10 table cases: corners given in the opposite order; degenerate box on one point; edges inside and outside, mode default; empty collection; mixed corner order; mode EXTEND over a mixed selection; mode SET over a mixed selection; mode SUBTRACT over a mixed selection; negative coordinates; thin box"
+   },
+   {
+    "id": "c3",
+    "text": "8 refused calls (infinite corner; missing x0; missing x1; missing y0; missing y1; not a number; not-a-number corner; unknown mode): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'collection with an extra word' is refused with the message 'unknown line'"
+   }
+  ],
+  "cases": 22,
+  "corpus": "tables of 22 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8534",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8534; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CLIP-0052",
+  "test": "extra::FamCensusThirtyOneTracksSelectCircle",
+  "op": "tracks.select_circle",
+  "kind": "circle",
+  "statement": "Dino 8 editor operator 'tracks.select_circle' (kernel dino8::kernel::editoroperators, collection 'tracks'): selects the items whose position lies within the radius r of the centre cx cy (the circle line included) under the mode SET, EXTEND or SUBTRACT, refusing a missing or non-finite number, a radius of 0 or less and an unknown mode; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the interactive gesture, the reference program's own hit rules for pictures, curves and handles, and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id tracks.select_circle is in the operator table exactly once and acts on the collection 'tracks' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "6 table cases: boundary points in and out, mode default; empty collection; mode EXTEND over a mixed selection; mode SET over a mixed selection; mode SUBTRACT over a mixed selection; small radius"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused calls (missing cx; missing cy; missing r; radius -0.5; radius -1; radius 0; radius inf; radius nan; radius x; unknown mode): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'repeated collection name' is refused with the message 'bad collection name'"
+   }
+  ],
+  "cases": 20,
+  "corpus": "tables of 20 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8535",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8535; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-MASK-0028",
+  "test": "extra::FamCensusThirtyOnePointsSelectCircle",
+  "op": "points.select_circle",
+  "kind": "circle",
+  "statement": "Dino 8 editor operator 'points.select_circle' (kernel dino8::kernel::editoroperators, collection 'points'): selects the items whose position lies within the radius r of the centre cx cy (the circle line included) under the mode SET, EXTEND or SUBTRACT, refusing a missing or non-finite number, a radius of 0 or less and an unknown mode; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the interactive gesture, the reference program's own hit rules for pictures, curves and handles, and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id points.select_circle is in the operator table exactly once and acts on the collection 'points' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "6 table cases: boundary points in and out, mode default; empty collection; mode EXTEND over a mixed selection; mode SET over a mixed selection; mode SUBTRACT over a mixed selection; small radius"
+   },
+   {
+    "id": "c3",
+    "text": "10 refused calls (missing cx; missing cy; missing r; radius -0.5; radius -1; radius 0; radius inf; radius nan; radius x; unknown mode): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'setting without a name' is refused with the message 'bad setting line'"
+   }
+  ],
+  "cases": 20,
+  "corpus": "tables of 20 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8536",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8536; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CLIP-0054",
+  "test": "extra::FamCensusThirtyOneTracksSelectLasso",
+  "op": "tracks.select_lasso",
+  "kind": "lasso",
+  "statement": "Dino 8 editor operator 'tracks.select_lasso' (kernel dino8::kernel::editoroperators, collection 'tracks'): selects the items inside the outline given by the points text 'x,y;x,y;...' by the published even-odd crossing rule (PNPOLY: points on the lower and left edges count as inside, on the upper and right edges as outside) under the mode SET, EXTEND or SUBTRACT, refusing fewer than three points, a malformed point and an unknown mode; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the interactive gesture, the reference program's own hit rules for pictures, curves and handles, and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id tracks.select_lasso is in the operator table exactly once and acts on the collection 'tracks' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "10 table cases: L shape; bow tie; empty collection; negative coordinates; square in reverse order; square, inside, outside and on the edges; square, mode EXTEND over a mixed selection; square, mode SET over a mixed selection; square, mode SUBTRACT over a mixed selection; triangle"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused calls (points missing; refused: a bad number; refused: a point with one number; refused: a point with three numbers; refused: an empty point; refused: an infinite number; refused: empty text; refused: two points; unknown mode): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'wrong header' is refused with the message 'not an editor document'"
+   }
+  ],
+  "cases": 23,
+  "corpus": "tables of 23 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8537",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8537; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-MASK-0029",
+  "test": "extra::FamCensusThirtyOnePointsSelectLasso",
+  "op": "points.select_lasso",
+  "kind": "lasso",
+  "statement": "Dino 8 editor operator 'points.select_lasso' (kernel dino8::kernel::editoroperators, collection 'points'): selects the items inside the outline given by the points text 'x,y;x,y;...' by the published even-odd crossing rule (PNPOLY: points on the lower and left edges count as inside, on the upper and right edges as outside) under the mode SET, EXTEND or SUBTRACT, refusing fewer than three points, a malformed point and an unknown mode; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the interactive gesture, the reference program's own hit rules for pictures, curves and handles, and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id points.select_lasso is in the operator table exactly once and acts on the collection 'points' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "10 table cases: L shape; bow tie; empty collection; negative coordinates; square in reverse order; square, inside, outside and on the edges; square, mode EXTEND over a mixed selection; square, mode SET over a mixed selection; square, mode SUBTRACT over a mixed selection; triangle"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused calls (points missing; refused: a bad number; refused: a point with one number; refused: a point with three numbers; refused: an empty point; refused: an infinite number; refused: empty text; refused: two points; unknown mode): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'item before any collection' is refused with the message 'item before any collection'"
+   }
+  ],
+  "cases": 23,
+  "corpus": "tables of 23 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8538",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8538; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-SEQUENCE-0012",
+  "test": "extra::FamCensusThirtyOneStripsDelete",
+  "op": "strips.delete",
+  "kind": "remove",
+  "statement": "Dino 8 editor operator 'strips.delete' (kernel dino8::kernel::editoroperators, collection 'strips'): removes every selected item from the collection, keeps the order and ids of the others, clears the active item when it was removed, and refuses with the message 'no item in scope' when nothing is in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "dependent data (references to the removed item, orphan clean-up) and equality of the reference program's results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id strips.delete is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "6 table cases: everything selected; first and last selected, next id kept; one of five selected, the active item kept; selected item with no active item; single item selected; the active item selected"
+   },
+   {
+    "id": "c3",
+    "text": "1 refused calls (nothing selected): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'repeated id' is refused with the message 'repeated item id'"
+   }
+  ],
+  "cases": 11,
+  "corpus": "tables of 11 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8539",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8539; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-GREASEPENCIL-0042",
+  "test": "extra::FamCensusThirtyOneLayersRemoveActive",
+  "op": "layers.remove_active",
+  "kind": "remove",
+  "statement": "Dino 8 editor operator 'layers.remove_active' (kernel dino8::kernel::editoroperators, collection 'layers'): removes the active item from the collection, keeps the order and ids of the others, clears the active item when it was removed, and refuses with the message 'no item in scope' when nothing is in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "dependent data (references to the removed item, orphan clean-up) and equality of the reference program's results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id layers.remove_active is in the operator table exactly once and acts on the collection 'layers' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "4 table cases: the active item first; the active item in the middle; the active item last, next id kept; the only item"
+   },
+   {
+    "id": "c3",
+    "text": "2 refused calls (empty collection; no active item): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'flag 2' is refused with the message 'bad item flag'"
+   }
+  ],
+  "cases": 10,
+  "corpus": "tables of 10 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8540",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8540; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CLIP-0019",
+  "test": "extra::FamCensusThirtyOneTracksDelete",
+  "op": "tracks.delete",
+  "kind": "remove",
+  "statement": "Dino 8 editor operator 'tracks.delete' (kernel dino8::kernel::editoroperators, collection 'tracks'): removes every selected item from the collection, keeps the order and ids of the others, clears the active item when it was removed, and refuses with the message 'no item in scope' when nothing is in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "dependent data (references to the removed item, orphan clean-up) and equality of the reference program's results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id tracks.delete is in the operator table exactly once and acts on the collection 'tracks' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "6 table cases: everything selected; first and last selected, next id kept; one of five selected, the active item kept; selected item with no active item; single item selected; the active item selected"
+   },
+   {
+    "id": "c3",
+    "text": "1 refused calls (nothing selected): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'active names no item' is refused with the message 'active id names no item'"
+   }
+  ],
+  "cases": 11,
+  "corpus": "tables of 11 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8541",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8541; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-CLIP-0017",
+  "test": "extra::FamCensusThirtyOneMarkersDelete",
+  "op": "markers.delete",
+  "kind": "remove",
+  "statement": "Dino 8 editor operator 'markers.delete' (kernel dino8::kernel::editoroperators, collection 'markers'): removes every selected item from the collection, keeps the order and ids of the others, clears the active item when it was removed, and refuses with the message 'no item in scope' when nothing is in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "dependent data (references to the removed item, orphan clean-up) and equality of the reference program's results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id markers.delete is in the operator table exactly once and acts on the collection 'markers' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "6 table cases: everything selected; first and last selected, next id kept; one of five selected, the active item kept; selected item with no active item; single item selected; the active item selected"
+   },
+   {
+    "id": "c3",
+    "text": "1 refused calls (nothing selected): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'next id too low' is refused with the message 'next id is not above every id'"
+   }
+  ],
+  "cases": 11,
+  "corpus": "tables of 11 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8542",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8542; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-MASK-0007",
+  "test": "extra::FamCensusThirtyOnePointsDelete",
+  "op": "points.delete",
+  "kind": "remove",
+  "statement": "Dino 8 editor operator 'points.delete' (kernel dino8::kernel::editoroperators, collection 'points'): removes every selected item from the collection, keeps the order and ids of the others, clears the active item when it was removed, and refuses with the message 'no item in scope' when nothing is in scope; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "dependent data (references to the removed item, orphan clean-up) and equality of the reference program's results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id points.delete is in the operator table exactly once and acts on the collection 'points' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "6 table cases: everything selected; first and last selected, next id kept; one of five selected, the active item kept; selected item with no active item; single item selected; the active item selected"
+   },
+   {
+    "id": "c3",
+    "text": "1 refused calls (nothing selected): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'unknown line' is refused with the message 'unknown line'"
+   }
+  ],
+  "cases": 11,
+  "corpus": "tables of 11 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8543",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8543; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-SEQUENCE-0057",
+  "test": "extra::FamCensusThirtyOneStripsAddScene",
+  "op": "strips.add_scene",
+  "kind": "add",
+  "statement": "Dino 8 editor operator 'strips.add_scene' (kernel dino8::kernel::editoroperators, collection 'strips'): appends one item named Scene (Scene.001, Scene.002 ... when the name is taken: the smallest unused suffix) with kind 1, a = 1 and b = 100, an id from the collection's next-id counter, makes it the only selected item and the active item, and takes the optional arguments name (no space or equals sign) and kind (0 to 15); one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the item's real content (media, scene, curve data), the values the reference program gives it and its placement in time",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id strips.add_scene is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "12 table cases: a gap in the suffixes; after existing items, selection moves to the new item; ids are never reused; into an empty collection; kind argument 0; kind argument 15; kind argument 7; name and kind arguments; name argument; name argument already taken; the base name and the first suffix are taken; the base name is taken"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused calls (bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name 'a b'; bad name 'a=b'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'bad number' is refused with the message 'bad item value'"
+   }
+  ],
+  "cases": 25,
+  "corpus": "tables of 25 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8544",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8544; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-SEQUENCE-0031",
+  "test": "extra::FamCensusThirtyOneStripsAddMovie",
+  "op": "strips.add_movie",
+  "kind": "add",
+  "statement": "Dino 8 editor operator 'strips.add_movie' (kernel dino8::kernel::editoroperators, collection 'strips'): appends one item named Movie (Movie.001, Movie.002 ... when the name is taken: the smallest unused suffix) with kind 2, a = 1 and b = 250, an id from the collection's next-id counter, makes it the only selected item and the active item, and takes the optional arguments name (no space or equals sign) and kind (0 to 15); one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the item's real content (media, scene, curve data), the values the reference program gives it and its placement in time",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id strips.add_movie is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "12 table cases: a gap in the suffixes; after existing items, selection moves to the new item; ids are never reused; into an empty collection; kind argument 0; kind argument 15; kind argument 7; name and kind arguments; name argument; name argument already taken; the base name and the first suffix are taken; the base name is taken"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused calls (bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name 'a b'; bad name 'a=b'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'renamed field' is refused with the message 'bad item field'"
+   }
+  ],
+  "cases": 25,
+  "corpus": "tables of 25 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8545",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8545; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-GREASEPENCIL-0028",
+  "test": "extra::FamCensusThirtyOneLayersAdd",
+  "op": "layers.add",
+  "kind": "add",
+  "statement": "Dino 8 editor operator 'layers.add' (kernel dino8::kernel::editoroperators, collection 'layers'): appends one item named Layer (Layer.001, Layer.002 ... when the name is taken: the smallest unused suffix) with kind 0, a = 0 and b = 1, an id from the collection's next-id counter, makes it the only selected item and the active item, and takes the optional arguments name (no space or equals sign) and kind (0 to 15); one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the item's real content (media, scene, curve data), the values the reference program gives it and its placement in time",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id layers.add is in the operator table exactly once and acts on the collection 'layers' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "12 table cases: a gap in the suffixes; after existing items, selection moves to the new item; ids are never reused; into an empty collection; kind argument 0; kind argument 15; kind argument 7; name and kind arguments; name argument; name argument already taken; the base name and the first suffix are taken; the base name is taken"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused calls (bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name 'a b'; bad name 'a=b'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'collection with an extra word' is refused with the message 'unknown line'"
+   }
+  ],
+  "cases": 25,
+  "corpus": "tables of 25 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8546",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8546; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-MASK-0015",
+  "test": "extra::FamCensusThirtyOneMaskLayersAdd",
+  "op": "mask_layers.add",
+  "kind": "add",
+  "statement": "Dino 8 editor operator 'mask_layers.add' (kernel dino8::kernel::editoroperators, collection 'mask_layers'): appends one item named MaskLayer (MaskLayer.001, MaskLayer.002 ... when the name is taken: the smallest unused suffix) with kind 0, a = 0 and b = 1, an id from the collection's next-id counter, makes it the only selected item and the active item, and takes the optional arguments name (no space or equals sign) and kind (0 to 15); one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the item's real content (media, scene, curve data), the values the reference program gives it and its placement in time",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id mask_layers.add is in the operator table exactly once and acts on the collection 'mask_layers' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "12 table cases: a gap in the suffixes; after existing items, selection moves to the new item; ids are never reused; into an empty collection; kind argument 0; kind argument 15; kind argument 7; name and kind arguments; name argument; name argument already taken; the base name and the first suffix are taken; the base name is taken"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused calls (bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name 'a b'; bad name 'a=b'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'repeated collection name' is refused with the message 'bad collection name'"
+   }
+  ],
+  "cases": 25,
+  "corpus": "tables of 25 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8547",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8547; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-GPENCIL-0003",
+  "test": "extra::FamCensusThirtyOneAnnotationsAdd",
+  "op": "annotations.add",
+  "kind": "add",
+  "statement": "Dino 8 editor operator 'annotations.add' (kernel dino8::kernel::editoroperators, collection 'annotations'): appends one item named Note (Note.001, Note.002 ... when the name is taken: the smallest unused suffix) with kind 3, a = 0 and b = 0, an id from the collection's next-id counter, makes it the only selected item and the active item, and takes the optional arguments name (no space or equals sign) and kind (0 to 15); one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the item's real content (media, scene, curve data), the values the reference program gives it and its placement in time",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id annotations.add is in the operator table exactly once and acts on the collection 'annotations' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "12 table cases: a gap in the suffixes; after existing items, selection moves to the new item; ids are never reused; into an empty collection; kind argument 0; kind argument 15; kind argument 7; name and kind arguments; name argument; name argument already taken; the base name and the first suffix are taken; the base name is taken"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused calls (bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name 'a b'; bad name 'a=b'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'setting without a name' is refused with the message 'bad setting line'"
+   }
+  ],
+  "cases": 25,
+  "corpus": "tables of 25 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8548",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8548; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-SEQUENCE-0014",
+  "test": "extra::FamCensusThirtyOneStripsDuplicate",
+  "op": "strips.duplicate",
+  "kind": "dup",
+  "statement": "Dino 8 editor operator 'strips.duplicate' (kernel dino8::kernel::editoroperators, collection 'strips'): appends a copy of every selected item (same values, a fresh id each and a name made unique by the numeric suffix rule), deselects the originals, selects the copies and makes the last copy active, and refuses with the message 'nothing selected' when nothing is selected; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the move that follows in the interactive version, linked copies and equality of the reference program's results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id strips.duplicate is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "5 table cases: a copy of a copy; all selected; one selected; same name twice; two selected, copy names follow"
+   },
+   {
+    "id": "c3",
+    "text": "2 refused calls (empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'wrong header' is refused with the message 'not an editor document'"
+   }
+  ],
+  "cases": 11,
+  "corpus": "tables of 11 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8549",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8549; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-MASK-0008",
+  "test": "extra::FamCensusThirtyOneSplinesDuplicate",
+  "op": "splines.duplicate",
+  "kind": "dup",
+  "statement": "Dino 8 editor operator 'splines.duplicate' (kernel dino8::kernel::editoroperators, collection 'splines'): appends a copy of every selected item (same values, a fresh id each and a name made unique by the numeric suffix rule), deselects the originals, selects the copies and makes the last copy active, and refuses with the message 'nothing selected' when nothing is selected; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the move that follows in the interactive version, linked copies and equality of the reference program's results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id splines.duplicate is in the operator table exactly once and acts on the collection 'splines' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "5 table cases: a copy of a copy; all selected; one selected; same name twice; two selected, copy names follow"
+   },
+   {
+    "id": "c3",
+    "text": "2 refused calls (empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'item before any collection' is refused with the message 'item before any collection'"
+   }
+  ],
+  "cases": 11,
+  "corpus": "tables of 11 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8550",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8550; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-GREASEPENCIL-0029",
+  "test": "extra::FamCensusThirtyOneLayersDuplicate",
+  "op": "layers.duplicate",
+  "kind": "dup",
+  "statement": "Dino 8 editor operator 'layers.duplicate' (kernel dino8::kernel::editoroperators, collection 'layers'): appends a copy of every selected item (same values, a fresh id each and a name made unique by the numeric suffix rule), deselects the originals, selects the copies and makes the last copy active, and refuses with the message 'nothing selected' when nothing is selected; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the move that follows in the interactive version, linked copies and equality of the reference program's results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id layers.duplicate is in the operator table exactly once and acts on the collection 'layers' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "5 table cases: a copy of a copy; all selected; one selected; same name twice; two selected, copy names follow"
+   },
+   {
+    "id": "c3",
+    "text": "2 refused calls (empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'repeated id' is refused with the message 'repeated item id'"
+   }
+  ],
+  "cases": 11,
+  "corpus": "tables of 11 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8551",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8551; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-GREASEPENCIL-0041",
+  "test": "extra::FamCensusThirtyOneLayersMove",
+  "op": "layers.move",
+  "kind": "move",
+  "statement": "Dino 8 editor operator 'layers.move' (kernel dino8::kernel::editoroperators, collection 'layers'): swaps the active item with its neighbour above (direction UP, the default) or below (DOWN) and refuses an unknown direction, no active item and an item already at that end of the list; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the reference program's list, its stacking rules and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id layers.move is in the operator table exactly once and acts on the collection 'layers' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "6 table cases: active first, DOWN; active in the middle, direction DOWN; active in the middle, direction UP; active in the middle, direction default; active last, UP; two items, DOWN"
+   },
+   {
+    "id": "c3",
+    "text": "8 refused calls (active first, UP; active last, DOWN; bad direction ''; bad direction 'LEFT'; bad direction 'up'; empty collection; no active item; one item): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'flag 2' is refused with the message 'bad item flag'"
+   }
+  ],
+  "cases": 18,
+  "corpus": "tables of 18 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8552",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8552; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-MASK-0014",
+  "test": "extra::FamCensusThirtyOneMaskLayersMove",
+  "op": "mask_layers.move",
+  "kind": "move",
+  "statement": "Dino 8 editor operator 'mask_layers.move' (kernel dino8::kernel::editoroperators, collection 'mask_layers'): swaps the active item with its neighbour above (direction UP, the default) or below (DOWN) and refuses an unknown direction, no active item and an item already at that end of the list; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the reference program's list, its stacking rules and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id mask_layers.move is in the operator table exactly once and acts on the collection 'mask_layers' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "6 table cases: active first, DOWN; active in the middle, direction DOWN; active in the middle, direction UP; active in the middle, direction default; active last, UP; two items, DOWN"
+   },
+   {
+    "id": "c3",
+    "text": "8 refused calls (active first, UP; active last, DOWN; bad direction ''; bad direction 'LEFT'; bad direction 'up'; empty collection; no active item; one item): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'active names no item' is refused with the message 'active id names no item'"
+   }
+  ],
+  "cases": 18,
+  "corpus": "tables of 18 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8553",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8553; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-MASK-0040",
+  "test": "extra::FamCensusThirtyOneSplinesSwitchDirection",
+  "op": "splines.switch_direction",
+  "kind": "reverse",
+  "statement": "Dino 8 editor operator 'splines.switch_direction' (kernel dino8::kernel::editoroperators, collection 'splines'): reverses the order of the selected items among the positions they occupy, leaving the unselected items where they are, and refuses with the message 'select at least two items' when fewer than two are selected; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the reference program's definition of direction for curves and points and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id splines.switch_direction is in the operator table exactly once and acts on the collection 'splines' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "5 table cases: all selected; first and last selected; four selected; three selected with gaps; two adjacent selected"
+   },
+   {
+    "id": "c3",
+    "text": "3 refused calls (empty collection; nothing selected; one selected): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'next id too low' is refused with the message 'next id is not above every id'"
+   }
+  ],
+  "cases": 12,
+  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8554",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8554; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-SEQUENCE-0080",
+  "test": "extra::FamCensusThirtyOneStripsSetColorTag",
+  "op": "strips.set_color_tag",
+  "kind": "field",
+  "statement": "Dino 8 editor operator 'strips.set_color_tag' (kernel dino8::kernel::editoroperators, collection 'strips'): sets the tag of every selected item to the argument value, a whole number from 0 to 9, and refuses a value outside that range or not of that kind; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the reference program's own list of values, what the setting does to rendering and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id strips.set_color_tag is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "5 table cases: all selected; value '0'; value '05'; value '5'; value '9'"
+   },
+   {
+    "id": "c3",
+    "text": "9 refused calls (empty collection; nothing selected; value ''; value '-1'; value '10'; value '1e1'; value '2.5'; value 'x'; value missing): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'unknown line' is refused with the message 'unknown line'"
+   }
+  ],
+  "cases": 18,
+  "corpus": "tables of 18 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8555",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8555; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-GREASEPENCIL-0086",
+  "test": "extra::FamCensusThirtyOneStrokesSetCurveType",
+  "op": "strokes.set_curve_type",
+  "kind": "field",
+  "statement": "Dino 8 editor operator 'strokes.set_curve_type' (kernel dino8::kernel::editoroperators, collection 'strokes'): sets the kind of every selected item to the index of the argument value in the list CATMULL|POLY|BEZIER|NURBS and refuses any other value; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the reference program's own list of values, what the setting does to rendering and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id strokes.set_curve_type is in the operator table exactly once and acts on the collection 'strokes' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "5 table cases: all selected; value 'BEZIER'; value 'CATMULL'; value 'NURBS'; value 'POLY'"
+   },
+   {
+    "id": "c3",
+    "text": "8 refused calls (empty collection; nothing selected; value ' POLY'; value ''; value '2'; value 'CATMULL|POLY'; value 'poly'; value missing): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'bad number' is refused with the message 'bad item value'"
+   }
+  ],
+  "cases": 17,
+  "corpus": "tables of 17 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8556",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8556; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-GREASEPENCIL-0092",
+  "test": "extra::FamCensusThirtyOneStrokesSetOpacity",
+  "op": "strokes.set_opacity",
+  "kind": "field",
+  "statement": "Dino 8 editor operator 'strokes.set_opacity' (kernel dino8::kernel::editoroperators, collection 'strokes'): sets the a of every selected item to the argument value, a number from 0 to 1, and refuses a value outside that range or not of that kind; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the reference program's own list of values, what the setting does to rendering and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id strokes.set_opacity is in the operator table exactly once and acts on the collection 'strokes' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "5 table cases: all selected; value '0'; value '0.25'; value '0.5'; value '1'"
+   },
+   {
+    "id": "c3",
+    "text": "12 refused calls (empty collection; nothing selected; value ''; value '-0.0000001'; value '-0.25'; value '1.0000001'; value '1.5'; value '2'; value 'inf'; value 'nan'; value 'x'; value missing): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'renamed field' is refused with the message 'bad item field'"
+   }
+  ],
+  "cases": 21,
+  "corpus": "tables of 21 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8557",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8557; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-SEQUENCE-0074",
+  "test": "extra::FamCensusThirtyOneStripsSetRangeToStrips",
+  "op": "strips.set_range_to_strips",
+  "kind": "range",
+  "statement": "Dino 8 editor operator 'strips.set_range_to_strips' (kernel dino8::kernel::editoroperators, collection 'strips'): stores the start (smallest a) and the end (largest a + b) of the selected items in the document settings range_start and range_end and refuses with the message 'nothing selected' when nothing is selected; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the frame range of the scene proper and equality of the reference program's results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id strips.set_range_to_strips is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "6 table cases: equal starts; later strip ends earlier; longer first strip; negative start; one selected, old settings replaced; two selected"
+   },
+   {
+    "id": "c3",
+    "text": "2 refused calls (empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'collection with an extra word' is refused with the message 'unknown line'"
+   }
+  ],
+  "cases": 12,
+  "corpus": "tables of 12 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8558",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8558; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-SEQUENCE-0076",
+  "test": "extra::FamCensusThirtyOneStripsSnap",
+  "op": "strips.snap",
+  "kind": "snap",
+  "statement": "Dino 8 editor operator 'strips.snap' (kernel dino8::kernel::editoroperators, collection 'strips'): sets the field a of every selected item to the argument to (a finite number) and refuses a missing or non-finite value and an empty selection; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "the reference program's snapping rules for handles and the current frame and equality of its results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id strips.snap is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "5 table cases: to -3.5; to 0; to 0.125; to 12; to 1e3"
+   },
+   {
+    "id": "c3",
+    "text": "8 refused calls (bad value ''; bad value '-inf'; bad value 'inf'; bad value 'nan'; bad value 'x'; empty collection; nothing selected; to missing): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'repeated collection name' is refused with the message 'bad collection name'"
+   }
+  ],
+  "cases": 17,
+  "corpus": "tables of 17 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8559",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8559; equality with the reference application is not claimed."
+ },
+ {
+  "id": "D8-BLENDER-SEQUENCE-0093",
+  "test": "extra::FamCensusThirtyOneStripsSwap",
+  "op": "strips.swap",
+  "kind": "swap",
+  "statement": "Dino 8 editor operator 'strips.swap' (kernel dino8::kernel::editoroperators, collection 'strips'): exchanges the field a of the two selected items, leaving all their other fields in place, and refuses any other number of selected items with the message 'select exactly two items'; one successful call is exactly one undo step and one redo step; the resulting document saves to Dino 8's editor text format and loads back identically; no claim is made that the result equals the reference application's.",
+  "rest": "swapping of strip contents, channels and equality of the reference program's results",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the operator id strips.swap is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+   },
+   {
+    "id": "c2",
+    "text": "3 table cases: equal values; two adjacent selected; two selected"
+   },
+   {
+    "id": "c3",
+    "text": "4 refused calls (empty collection; nothing selected; one selected; three selected): the exact message, the document unchanged and no undo step recorded"
+   },
+   {
+    "id": "c4",
+    "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+   },
+   {
+    "id": "c5",
+    "text": "the resulting document loads and saves back identically, and the damaged text 'setting without a name' is refused with the message 'bad setting line'"
+   }
+  ],
+  "cases": 11,
+  "corpus": "tables of 11 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "tolerance": {
+   "class": "BEHAVIOURAL",
+   "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
+  },
+  "split_id": "D8-BLENDER-SPLITB-8560",
+  "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8560; equality with the reference application is not claimed."
+ }
+]
