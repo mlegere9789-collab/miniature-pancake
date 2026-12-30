@@ -1,0 +1,382 @@
+{
+ "note": "Survivors of the three mutgate2 runs at the branch tip (seed 23). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "gate_groups": {
+  "A1": {
+   "tried": 660,
+   "killed": 597,
+   "survived": 52,
+   "compile_failed": 11,
+   "kill_rate": 0.9199,
+   "seed": "23"
+  },
+  "A2": {
+   "tried": 147,
+   "killed": 142,
+   "survived": 5,
+   "compile_failed": 0,
+   "kill_rate": 0.966,
+   "seed": "23"
+  },
+  "B1": {
+   "tried": 106,
+   "killed": 95,
+   "survived": 9,
+   "compile_failed": 2,
+   "kill_rate": 0.9135,
+   "seed": "23"
+  },
+  "B2": {
+   "tried": 118,
+   "killed": 101,
+   "survived": 14,
+   "compile_failed": 3,
+   "kill_rate": 0.8783,
+   "seed": "23"
+  },
+  "C1": {
+   "tried": 258,
+   "killed": 254,
+   "survived": 1,
+   "compile_failed": 3,
+   "kill_rate": 0.9961,
+   "seed": "23"
+  },
+  "C2": {
+   "tried": 207,
+   "killed": 193,
+   "survived": 13,
+   "compile_failed": 1,
+   "kill_rate": 0.9369,
+   "seed": "23"
+  }
+ },
+ "sanitizer_runs": [
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 30,
+   "original": "  for (int i = 0; i < r.m_V.Count(); ++i) s.p.emplace_back(r.m_V[i].x, r.m_V[i].y, r.m_V[i].z);",
+   "mutated": "  for (int i = 0; i <= r.m_V.Count(); ++i) s.p.emplace_back(r.m_V[i].x, r.m_V[i].y, r.m_V[i].z);",
+   "operator": "relational",
+   "status": "killed (address sanitizer / libstdc++ bounds assertion)",
+   "asan": "mid redzone:       f2   Stack right redzone:     f3   Stack after return:      f5   Stack use after scope:   f8   Global redzone:          f9   Global init order:       f6   Poisoned by user:        f7   Container overflow:      fc   Array cookie:            ac   Intra object redzone:    bb   ASan i",
+   "group": "A1",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 937,
+   "original": "  for (size_t i = 0; i < seen.size(); ++i)",
+   "mutated": "  for (size_t i = 0; i <= seen.size(); ++i)",
+   "operator": "relational",
+   "status": "killed (address sanitizer / libstdc++ bounds assertion)",
+   "asan": "/usr/include/c++/13/bits/stl_vector.h:1128: std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::operator[](size_type) [with _Tp = char; _Alloc = std::allocator<char>; reference = char&; size_type = long unsigned int]: Assertion '__n < this->size()' failed.",
+   "group": "B2",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2127,
+   "original": "    for (int v = 0; v < nv; ++v) {",
+   "mutated": "    for (int v = 0; v <= nv; ++v) {",
+   "operator": "relational",
+   "status": "killed (address sanitizer / libstdc++ bounds assertion)",
+   "asan": "/usr/include/c++/13/bits/stl_vector.h:1128: std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::operator[](size_type) [with _Tp = int; _Alloc = std::allocator<int>; reference = int&; size_type = long unsigned int]: Assertion '__n < this->size()' failed.",
+   "group": "B2",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "line": 2133,
+   "original": "  for (int v = 0; v < nv; ++v) {",
+   "mutated": "  for (int v = 0; v <= nv; ++v) {",
+   "operator": "relational",
+   "status": "killed (address sanitizer / libstdc++ bounds assertion)",
+   "asan": "/usr/include/c++/13/bits/stl_vector.h:1128: std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::operator[](size_type) [with _Tp = ON_3dVector; _Alloc = std::allocator<ON_3dVector>; reference = ON_3dVector&; size_type = long unsigned int]: Assertion '__n < this->size()' failed.",
+   "group": "B2",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 270,
+   "original": "  for (int v = 0; v < nv; ++v) {",
+   "mutated": "  for (int v = 0; v <= nv; ++v) {",
+   "operator": "relational",
+   "status": "killed (address sanitizer / libstdc++ bounds assertion)",
+   "asan": "/usr/include/c++/13/bits/stl_vector.h:1128: std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::operator[](size_type) [with _Tp = int; _Alloc = std::allocator<int>; reference = int&; size_type = long unsigned int]: Assertion '__n < this->size()' failed.",
+   "group": "C2",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 288,
+   "original": "    for (int i = 1; i + 1 < k; ++i) n += ON_CrossProduct(ON_3dPoint(raw.m_V[face.vi[i]]) - p0, ON_3dPoint(raw.m_V[face.vi[i + 1]]) - p0);",
+   "mutated": "    for (int i = -1; i + 1 < k; ++i) n += ON_CrossProduct(ON_3dPoint(raw.m_V[face.vi[i]]) - p0, ON_3dPoint(raw.m_V[face.vi[i + 1]]) - p0);",
+   "operator": "unary-minus",
+   "status": "killed (address sanitizer / libstdc++ bounds assertion)",
+   "asan": "mid redzone:       f2   Stack right redzone:     f3   Stack after return:      f5   Stack use after scope:   f8   Global redzone:          f9   Global init order:       f6   Poisoned by user:        f7   Container overflow:      fc   Array cookie:            ac   Intra object redzone:    bb   ASan i",
+   "group": "C2",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests; the out-of-range read is inside an uninstrumented library call, so the run adds -D_GLIBCXX_ASSERTIONS and the vector index check aborts"
+  },
+  {
+   "file": "dino8-kernel/src/mesh_sq17.cpp",
+   "line": 288,
+   "original": "    for (int i = 1; i + 1 < k; ++i) n += ON_CrossProduct(ON_3dPoint(raw.m_V[face.vi[i]]) - p0, ON_3dPoint(raw.m_V[face.vi[i + 1]]) - p0);",
+   "mutated": "    for (int i = 1; i + 1 < k; ++i) n += ON_CrossProduct(ON_3dPoint(raw.m_V[face.vi[i]]) - p0, ON_3dPoint(raw.m_V[face.vi[i + 1]]) + p0);",
+   "operator": "arith",
+   "status": "killed (a test failed)",
+   "asan": "ted 0.842106878757 FAILED: D8-BLENDER-CENSUS-0010 [bent quad sheet, gain 1.5] mask of vertex 5: got 0.270695149899, expected 0.148872837424 FAILED: D8-BLENDER-CENSUS-0010 [bent quad sheet, gain 1.5] mask of vertex 6: got 0.36927446723, expected 0.523114383221 FAILED: D8-BLENDER-CENSUS-0010 [bent qua",
+   "group": "C2",
+   "method": "the mutated file compiled with -fsanitize=address and linked with the family tests (abort = kill)"
+  }
+ ],
+ "equivalent": [
+  {
+   "file": "geom_ops.cpp",
+   "line": 1172,
+   "mutants": 1,
+   "reason": "acos is at most pi, so any limit from 180 degrees up (360 included) crosses every manifold edge"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 36,
+   "mutants": 1,
+   "reason": "in a triangle face the fourth stored corner repeats the third (vi[3] equals vi[2]), so vi[3] is the same index as vi[2]"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 81,
+   "mutants": 1,
+   "reason": "the remap entries are only tested with '< 0'; -2 behaves like -1"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 95,
+   "mutants": 2,
+   "reason": "used[] is a char flag that is only tested for being non-zero; 2 and -1 are non-zero"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 96,
+   "mutants": 1,
+   "reason": "the first pass numbers every used vertex in index order; if the last index is skipped there it receives the next free number when its first face is processed, and every other used vertex is already numbered, so it still comes last, the same place as in the original"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 104,
+   "mutants": 2,
+   "reason": "the branches for 3 and for 4 corners come first, so only polygons with more than 4 corners reach this test; 'k > 3' and 'k >= 4' give the same decision there"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 158,
+   "mutants": 1,
+   "reason": "the upper clamp of the cosine only matters when rounding puts it just above 1; acos then gives not-a-number and 'NaN > limit' is false, while with the clamp acos(1) = 0 is not above a limit that is not negative: both do not list the edge"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 389,
+   "mutants": 2,
+   "reason": "the value is only tested for being non-zero, and both 2 and -1 are non-zero"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 397,
+   "mutants": 1,
+   "reason": "the point Point3d::Origin is the zero point, so adding it or subtracting it changes nothing"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 399,
+   "mutants": 1,
+   "reason": "the point Point3d::Origin is the zero point, so adding it or subtracting it changes nothing"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 532,
+   "mutants": 1,
+   "reason": "'<' against '<=': the two angles are doubles in [4, 8), where doubles are spaced 2^-50 apart, so |angle| - 2 pi is an integer multiple of 2^-50, which never equals the double nearest 1e-12 (1e-12 / 2^-50 is about 1125.9, not an integer)"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 533,
+   "mutants": 1,
+   "reason": "the two extra copies of the profile are never referenced by a face and FromSoup drops every vertex that no face uses"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 536,
+   "mutants": 1,
+   "reason": "the one extra copy of the profile is never referenced by a face and FromSoup drops every vertex that no face uses"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 591,
+   "mutants": 1,
+   "reason": "index original_faces is never in the selection (every listed index was checked to be below the face count at the start), so the loop body takes its 'continue' for it"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 793,
+   "mutants": 1,
+   "reason": "first is only tested with '< 0'; -2 behaves like -1"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 918,
+   "mutants": 2,
+   "reason": "the value is only tested for being non-zero, and both 2 and -1 are non-zero"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 931,
+   "mutants": 2,
+   "reason": "the value is only tested for being non-zero, and both 2 and -1 are non-zero"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 1301,
+   "mutants": 2,
+   "reason": "an extra cube corner is not used by any face and FromSoup drops every vertex that no face uses"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 1373,
+   "mutants": 1,
+   "reason": "the point Point3d::Origin is the zero point, so adding it or subtracting it changes nothing"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 1383,
+   "mutants": 2,
+   "reason": "the point Point3d::Origin is the zero point, so adding it or subtracting it changes nothing"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 1401,
+   "mutants": 7,
+   "reason": "the orientation swap on line 1403 never fires for any input of the function: tools/xo/family_harness/verify_ico_winding.py parses the face list from the source and shows that the 20 base faces and every subdivision level 1 to 8 wind outward (n . c is positive for every face; the radius is applied afterwards and does not change winding); a surviving mutant of lines 1401 to 1403 is one that keeps the swap from firing on these faces, so its result equals the original"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 1402,
+   "mutants": 9,
+   "reason": "the orientation swap on line 1403 never fires for any input of the function: tools/xo/family_harness/verify_ico_winding.py parses the face list from the source and shows that the 20 base faces and every subdivision level 1 to 8 wind outward (n . c is positive for every face; the radius is applied afterwards and does not change winding); a surviving mutant of lines 1401 to 1403 is one that keeps the swap from firing on these faces, so its result equals the original"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 1403,
+   "mutants": 5,
+   "reason": "the orientation swap on line 1403 never fires for any input of the function: tools/xo/family_harness/verify_ico_winding.py parses the face list from the source and shows that the 20 base faces and every subdivision level 1 to 8 wind outward (n . c is positive for every face; the radius is applied afterwards and does not change winding); a surviving mutant of lines 1401 to 1403 is one that keeps the swap from firing on these faces, so its result equals the original"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 1405,
+   "mutants": 1,
+   "reason": "the point Point3d::Origin is the zero point, so adding it or subtracting it changes nothing"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 1740,
+   "mutants": 3,
+   "reason": "ComputeVertexNormals returns one normal per vertex and the soup holds one point per vertex, so both loop bounds are the same number and the variants stop at the same index"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 2128,
+   "mutants": 3,
+   "reason": "only vertices that no face uses have a count of 0, and their vertex normal is zero so their step is zero whatever the factor; a vertex with one face has the cosine 1 (its normal is that face's normal), so the step factor is 1 either way; 0/0 is not a number and fails the test 'c >= 1e-6' like 0.0 does"
+  },
+  {
+   "file": "mesh_sq17.cpp",
+   "line": 20,
+   "mutants": 2,
+   "reason": "both variants give a key that is unique per undirected edge (a <= b only differs for a == b, and swapping which end is first is applied to both directions alike); every use reads both ends symmetrically"
+  },
+  {
+   "file": "mesh_sq17.cpp",
+   "line": 241,
+   "mutants": 1,
+   "reason": "dist is only tested with '< 0'; -2 behaves like -1"
+  },
+  {
+   "file": "mesh_sq17.cpp",
+   "line": 255,
+   "mutants": 2,
+   "reason": "a source vertex that is already at distance 0 is set to 0 again and queued a second time; the breadth-first result does not change"
+  },
+  {
+   "file": "mesh_sq17.cpp",
+   "line": 288,
+   "mutants": 1,
+   "reason": "starting the fan at i = 0 adds the cross product of the zero vector (the first corner minus itself) and so nothing (the other two mutants of this line, i = -1 and the sum in the second operand, were killed in the sanitizer runs)"
+  }
+ ],
+ "outside_claim": [
+  {
+   "file": "mesh.cpp",
+   "line": 1346,
+   "mutants": 1,
+   "reason": "'>' against '>=' differs only for a vertex normal of length exactly equal to the zero tolerance, which no row pins"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 68,
+   "mutants": 12,
+   "reason": "the two-dimensional basis of the ear clipping of a polygon with more than four corners (only the caps of the n-gon cylinder, n of 5 or more, reach it): the rows pin the number of cap triangles, the area, the volume and the closedness, which hold for every triangulation of a convex cap; which diagonals the ear clipping picks and the basis it works in are not claimed"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 69,
+   "mutants": 2,
+   "reason": "the two-dimensional basis of the ear clipping of a polygon with more than four corners (only the caps of the n-gon cylinder, n of 5 or more, reach it): the rows pin the number of cap triangles, the area, the volume and the closedness, which hold for every triangulation of a convex cap; which diagonals the ear clipping picks and the basis it works in are not claimed"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 70,
+   "mutants": 1,
+   "reason": "the two-dimensional basis of the ear clipping of a polygon with more than four corners (only the caps of the n-gon cylinder, n of 5 or more, reach it): the rows pin the number of cap triangles, the area, the volume and the closedness, which hold for every triangulation of a convex cap; which diagonals the ear clipping picks and the basis it works in are not claimed"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 74,
+   "mutants": 1,
+   "reason": "the two-dimensional basis of the ear clipping of a polygon with more than four corners (only the caps of the n-gon cylinder, n of 5 or more, reach it): the rows pin the number of cap triangles, the area, the volume and the closedness, which hold for every triangulation of a convex cap; which diagonals the ear clipping picks and the basis it works in are not claimed"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 391,
+   "mutants": 4,
+   "reason": "the mutants that store 2 or -1 are equivalent (the flag is only tested for non-zero); the mutants '||' and '<=' differ only for a listed vertex index outside the mesh, which the statement leaves out (listed vertices are taken inside the mesh); with in-range lists they behave like the original, also in an address-sanitizer run"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 906,
+   "mutants": 1,
+   "reason": "argument checks of FlatLinkedFaces for direct calls; the rows claim InitFaceSets, which passes only face indices of the mesh and validates the angle itself before the call"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 907,
+   "mutants": 1,
+   "reason": "argument checks of FlatLinkedFaces for direct calls; the rows claim InitFaceSets, which passes only face indices of the mesh and validates the angle itself before the call"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 929,
+   "mutants": 1,
+   "reason": "the lower clamp of the cosine only matters when rounding puts the dot product of two unit normals just below -1 (faces folded flat onto each other), where the unclamped value gives not-a-number; the face-set rows do not claim joining such faces in the flat-regions mode (the same clamp is pinned for sharp edges, line 158)"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 1375,
+   "mutants": 1,
+   "reason": "the vertex-by-vertex placement of the sphere is not claimed; the mutant gives the point reflection of the same mesh (the vertex set of the icosahedron is point symmetric and the winding fix-up that follows re-orients the faces), which has the same counts, area, volume, radius and symmetric extent"
+  },
+  {
+   "file": "mesh_edit.cpp",
+   "line": 2129,
+   "mutants": 1,
+   "reason": "'>' against '>=' differs only when the mean cosine is exactly 1e-6, which the rows do not pin"
+  }
+ ]
+}

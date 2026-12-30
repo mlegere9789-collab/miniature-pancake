@@ -49,13 +49,14 @@ for spec in a.own_mutants:
     shutil.copyfile(path, os.path.join(ROOT, dest))
     own[rid] = (len(recs), sum(1 for r in recs if r["status"].startswith("killed")))
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 30 census rows of the mesh-subd-sculpt and direct-modeling factories whose feature the kernel already has as a small function (falloff curves, proportional move, clear transform, pivots, grid snap, move constraints and typed moves, push/pull, edge-loop slide, curve tilt, face-set extract, linked faces, rip, mirror selection), each rewritten into a measurable clause set and pinned by closed-form tables from an independent Python oracle; none claims equality with Blender output data.",
+            "scope_note": "These credits cover 17 census rows of the mesh-subd-sculpt and direct-modeling factories that the kernel covers with a small mesh function (add cube, cone, cylinder, UV sphere and ico sphere, extrude region and individual, spin and spin duplicates, smooth vertices, shrink/fatten, inflate, sculpt masks from cavity and boundary, face sets, sharp edges by angle), each rewritten into a measurable clause set and pinned by closed-form or constructive tables from an independent Python oracle; none claims equality with Blender output data.",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:
-    manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": gates,
+    mine = [g for g in gates if any(r["id"] in grp["rows"] and grp["gate"] == g for grp in claims.get("groups", []))] or gates
+    manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": mine,
                              "own_mutants": own.get(r["id"], (0, 0))[0], "own_killed": own.get(r["id"], (0, 0))[1], "split_rows": [r["split_id"]]})
-    lines.append(json.dumps({"row": r["id"], "tests": [r["test"]], "files": sorted(files), "gate_files": gates,
+    lines.append(json.dumps({"row": r["id"], "tests": [r["test"]], "files": sorted(files), "gate_files": mine,
                              "gate_kill_rate": round(rate, 4), "gate_mutants": valid, "gate_group": "census_eight_family", "gate_scope": a.scope,
                              "survivors_justified": a.justify, "own_mutants": own.get(r["id"], (0, 0))[0], "own_killed": own.get(r["id"], (0, 0))[1]}, sort_keys=False))
 json.dump(manifest, open(os.path.join(ROOT, "tools", "xo", "batch_census8.json"), "w"), indent=1)

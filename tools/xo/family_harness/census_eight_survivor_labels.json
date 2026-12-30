@@ -1,0 +1,248 @@
+[
+ {
+  "file": "mesh_edit.cpp",
+  "line": 36,
+  "kind": "equivalent",
+  "reason": "in a triangle face the fourth stored corner repeats the third (vi[3] equals vi[2]), so vi[3] is the same index as vi[2]"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 68,
+  "kind": "outside_claim",
+  "reason": "the two-dimensional basis of the ear clipping of a polygon with more than four corners (only the caps of the n-gon cylinder, n of 5 or more, reach it): the rows pin the number of cap triangles, the area, the volume and the closedness, which hold for every triangulation of a convex cap; which diagonals the ear clipping picks and the basis it works in are not claimed"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 69,
+  "kind": "outside_claim",
+  "reason": "the two-dimensional basis of the ear clipping of a polygon with more than four corners (only the caps of the n-gon cylinder, n of 5 or more, reach it): the rows pin the number of cap triangles, the area, the volume and the closedness, which hold for every triangulation of a convex cap; which diagonals the ear clipping picks and the basis it works in are not claimed"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 70,
+  "kind": "outside_claim",
+  "reason": "the two-dimensional basis of the ear clipping of a polygon with more than four corners (only the caps of the n-gon cylinder, n of 5 or more, reach it): the rows pin the number of cap triangles, the area, the volume and the closedness, which hold for every triangulation of a convex cap; which diagonals the ear clipping picks and the basis it works in are not claimed"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 74,
+  "kind": "outside_claim",
+  "reason": "the two-dimensional basis of the ear clipping of a polygon with more than four corners (only the caps of the n-gon cylinder, n of 5 or more, reach it): the rows pin the number of cap triangles, the area, the volume and the closedness, which hold for every triangulation of a convex cap; which diagonals the ear clipping picks and the basis it works in are not claimed"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 81,
+  "kind": "equivalent",
+  "reason": "the remap entries are only tested with '< 0'; -2 behaves like -1"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 95,
+  "kind": "equivalent",
+  "reason": "used[] is a char flag that is only tested for being non-zero; 2 and -1 are non-zero"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 96,
+  "kind": "equivalent",
+  "reason": "the first pass numbers every used vertex in index order; if the last index is skipped there it receives the next free number when its first face is processed, and every other used vertex is already numbered, so it still comes last, the same place as in the original"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 104,
+  "kind": "equivalent",
+  "reason": "the branches for 3 and for 4 corners come first, so only polygons with more than 4 corners reach this test; 'k > 3' and 'k >= 4' give the same decision there"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 1301,
+  "kind": "equivalent",
+  "reason": "an extra cube corner is not used by any face and FromSoup drops every vertex that no face uses"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 1373,
+  "kind": "equivalent",
+  "reason": "the point Point3d::Origin is the zero point, so adding it or subtracting it changes nothing"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 1375,
+  "kind": "outside_claim",
+  "reason": "the vertex-by-vertex placement of the sphere is not claimed; the mutant gives the point reflection of the same mesh (the vertex set of the icosahedron is point symmetric and the winding fix-up that follows re-orients the faces), which has the same counts, area, volume, radius and symmetric extent"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 1383,
+  "kind": "equivalent",
+  "reason": "the point Point3d::Origin is the zero point, so adding it or subtracting it changes nothing"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 1401,
+  "kind": "equivalent",
+  "reason": "the orientation swap on line 1403 never fires for any input of the function: tools/xo/family_harness/verify_ico_winding.py parses the face list from the source and shows that the 20 base faces and every subdivision level 1 to 8 wind outward (n . c is positive for every face; the radius is applied afterwards and does not change winding); a surviving mutant of lines 1401 to 1403 is one that keeps the swap from firing on these faces, so its result equals the original"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 1402,
+  "kind": "equivalent",
+  "reason": "the orientation swap on line 1403 never fires for any input of the function: tools/xo/family_harness/verify_ico_winding.py parses the face list from the source and shows that the 20 base faces and every subdivision level 1 to 8 wind outward (n . c is positive for every face; the radius is applied afterwards and does not change winding); a surviving mutant of lines 1401 to 1403 is one that keeps the swap from firing on these faces, so its result equals the original"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 1403,
+  "kind": "equivalent",
+  "reason": "the orientation swap on line 1403 never fires for any input of the function: tools/xo/family_harness/verify_ico_winding.py parses the face list from the source and shows that the 20 base faces and every subdivision level 1 to 8 wind outward (n . c is positive for every face; the radius is applied afterwards and does not change winding); a surviving mutant of lines 1401 to 1403 is one that keeps the swap from firing on these faces, so its result equals the original"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 1405,
+  "kind": "equivalent",
+  "reason": "the point Point3d::Origin is the zero point, so adding it or subtracting it changes nothing"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 532,
+  "kind": "equivalent",
+  "reason": "'<' against '<=': the two angles are doubles in [4, 8), where doubles are spaced 2^-50 apart, so |angle| - 2 pi is an integer multiple of 2^-50, which never equals the double nearest 1e-12 (1e-12 / 2^-50 is about 1125.9, not an integer)"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 533,
+  "kind": "equivalent",
+  "reason": "the two extra copies of the profile are never referenced by a face and FromSoup drops every vertex that no face uses"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 536,
+  "kind": "equivalent",
+  "reason": "the one extra copy of the profile is never referenced by a face and FromSoup drops every vertex that no face uses"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 591,
+  "kind": "equivalent",
+  "reason": "index original_faces is never in the selection (every listed index was checked to be below the face count at the start), so the loop body takes its 'continue' for it"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 793,
+  "kind": "equivalent",
+  "reason": "first is only tested with '< 0'; -2 behaves like -1"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 158,
+  "kind": "equivalent",
+  "reason": "the upper clamp of the cosine only matters when rounding puts it just above 1; acos then gives not-a-number and 'NaN > limit' is false, while with the clamp acos(1) = 0 is not above a limit that is not negative: both do not list the edge"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 389,
+  "kind": "equivalent",
+  "reason": "the value is only tested for being non-zero, and both 2 and -1 are non-zero"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 391,
+  "kind": "outside_claim",
+  "reason": "the mutants that store 2 or -1 are equivalent (the flag is only tested for non-zero); the mutants '||' and '<=' differ only for a listed vertex index outside the mesh, which the statement leaves out (listed vertices are taken inside the mesh); with in-range lists they behave like the original, also in an address-sanitizer run"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 397,
+  "kind": "equivalent",
+  "reason": "the point Point3d::Origin is the zero point, so adding it or subtracting it changes nothing"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 399,
+  "kind": "equivalent",
+  "reason": "the point Point3d::Origin is the zero point, so adding it or subtracting it changes nothing"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 906,
+  "kind": "outside_claim",
+  "reason": "argument checks of FlatLinkedFaces for direct calls; the rows claim InitFaceSets, which passes only face indices of the mesh and validates the angle itself before the call"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 907,
+  "kind": "outside_claim",
+  "reason": "argument checks of FlatLinkedFaces for direct calls; the rows claim InitFaceSets, which passes only face indices of the mesh and validates the angle itself before the call"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 918,
+  "kind": "equivalent",
+  "reason": "the value is only tested for being non-zero, and both 2 and -1 are non-zero"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 929,
+  "kind": "outside_claim",
+  "reason": "the lower clamp of the cosine only matters when rounding puts the dot product of two unit normals just below -1 (faces folded flat onto each other), where the unclamped value gives not-a-number; the face-set rows do not claim joining such faces in the flat-regions mode (the same clamp is pinned for sharp edges, line 158)"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 931,
+  "kind": "equivalent",
+  "reason": "the value is only tested for being non-zero, and both 2 and -1 are non-zero"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 2128,
+  "kind": "equivalent",
+  "reason": "only vertices that no face uses have a count of 0, and their vertex normal is zero so their step is zero whatever the factor; a vertex with one face has the cosine 1 (its normal is that face's normal), so the step factor is 1 either way; 0/0 is not a number and fails the test 'c >= 1e-6' like 0.0 does"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 2129,
+  "kind": "outside_claim",
+  "reason": "'>' against '>=' differs only when the mean cosine is exactly 1e-6, which the rows do not pin"
+ },
+ {
+  "file": "mesh_edit.cpp",
+  "line": 1740,
+  "kind": "equivalent",
+  "reason": "ComputeVertexNormals returns one normal per vertex and the soup holds one point per vertex, so both loop bounds are the same number and the variants stop at the same index"
+ },
+ {
+  "file": "geom_ops.cpp",
+  "line": 1172,
+  "kind": "equivalent",
+  "reason": "acos is at most pi, so any limit from 180 degrees up (360 included) crosses every manifold edge"
+ },
+ {
+  "file": "mesh.cpp",
+  "line": 1346,
+  "kind": "outside_claim",
+  "reason": "'>' against '>=' differs only for a vertex normal of length exactly equal to the zero tolerance, which no row pins"
+ },
+ {
+  "file": "mesh_sq17.cpp",
+  "line": 20,
+  "kind": "equivalent",
+  "reason": "both variants give a key that is unique per undirected edge (a <= b only differs for a == b, and swapping which end is first is applied to both directions alike); every use reads both ends symmetrically"
+ },
+ {
+  "file": "mesh_sq17.cpp",
+  "line": 241,
+  "kind": "equivalent",
+  "reason": "dist is only tested with '< 0'; -2 behaves like -1"
+ },
+ {
+  "file": "mesh_sq17.cpp",
+  "line": 255,
+  "kind": "equivalent",
+  "reason": "a source vertex that is already at distance 0 is set to 0 again and queued a second time; the breadth-first result does not change"
+ },
+ {
+  "file": "mesh_sq17.cpp",
+  "line": 288,
+  "kind": "equivalent",
+  "reason": "starting the fan at i = 0 adds the cross product of the zero vector (the first corner minus itself) and so nothing (the other two mutants of this line, i = -1 and the sum in the second operand, were killed in the sanitizer runs)"
+ }
+]

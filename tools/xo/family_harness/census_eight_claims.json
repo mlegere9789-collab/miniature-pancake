@@ -1,0 +1,83 @@
+{
+ "file": "six groups, see the groups",
+ "note": "Claimed code: the kernel functions named in each group (and the helpers they rely on), each gated with every mutant the tool generates for the listed lines (--max-per-line 100 and --max 3000, above the largest per-line count and the candidate count, so nothing is sampled out), at the code tip of the branch, seed 23. Survivors are accounted for in parity/qc/w0_p2_census8_gate/survivors.json. The Bisect operator was not delivered, so BisectMesh is not claimed.",
+ "tests_run": "the tests of the rows listed for the group",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_census8_gate/A1.json",
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "lines": "26-123,1297-1306,1318-1362,1364-1407",
+   "what": "the shared soup helpers (ToSoup, Newell, AddFace, TriangulatePolygon, FromSoup, Key, EdgeFaces) and MakeCubeMesh, MakeCylinderMesh with AddRing and AddCap, MakeIcoSphereMesh",
+   "rows": [
+    "D8-BLENDER-CENSUS-0522",
+    "D8-BLENDER-CENSUS-0524",
+    "D8-BLENDER-CENSUS-0526",
+    "D8-BLENDER-CENSUS-0525",
+    "D8-BLENDER-CENSUS-0527",
+    "D8-BLENDER-CENSUS-0530",
+    "D8-BLENDER-CENSUS-0539",
+    "D8-BLENDER-CENSUS-0540",
+    "D8-BLENDER-CENSUS-0541",
+    "D8-BLENDER-CENSUS-0544",
+    "D8-BLENDER-CENSUS-0593",
+    "D8-BLENDER-CENSUS-1946",
+    "D8-BLENDER-CENSUS-1873"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census8_gate/A2.json",
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "lines": "525-558,583-606,783-825",
+   "what": "ScrewPolyline, ExtrudeIndividualFaces, ExtrudeFaceRegion",
+   "rows": [
+    "D8-BLENDER-CENSUS-0527",
+    "D8-BLENDER-CENSUS-0530",
+    "D8-BLENDER-CENSUS-0539",
+    "D8-BLENDER-CENSUS-0540"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census8_gate/B1.json",
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "lines": "138-162,378-405",
+   "what": "CheckFaceIndex and SharpMeshEdges, SmoothMeshVertices",
+   "rows": [
+    "D8-BLENDER-CENSUS-1946",
+    "D8-BLENDER-CENSUS-0541"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census8_gate/B2.json",
+   "file": "dino8-kernel/src/mesh_edit.cpp",
+   "lines": "904-940,2101-2141",
+   "what": "FlatLinkedFaces (used by InitFaceSets) and ShrinkFattenMesh",
+   "rows": [
+    "D8-BLENDER-CENSUS-1873",
+    "D8-BLENDER-CENSUS-0544"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census8_gate/C1.json",
+   "file": "dino8-kernel/src/mesh_edit_sq13b.cpp, dino8-kernel/src/geom_ops.cpp",
+   "lines": "mesh_edit_sq13b.cpp 185-207; geom_ops.cpp 23-27, 102-127, 1164-1178",
+   "what": "MakeUvSphereMesh, MakeConeMeshByCounts with its argument check helpers, InitFaceSets",
+   "rows": [
+    "D8-BLENDER-CENSUS-0525",
+    "D8-BLENDER-CENSUS-0523",
+    "D8-BLENDER-CENSUS-1873"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census8_gate/C2.json",
+   "file": "dino8-kernel/src/mesh_sq17.cpp, dino8-kernel/src/mesh.cpp, dino8-kernel/src/mesh_edit.cpp",
+   "lines": "mesh_sq17.cpp 18-36, 235-306; mesh.cpp 1319-1351; mesh_edit.cpp 1737-1742",
+   "what": "the edge map and key helpers, MaskFromBoundary, MaskFromCavity, Mesh::ComputeVertexNormals and InflateMesh",
+   "rows": [
+    "D8-BLENDER-CENSUS-0010",
+    "D8-BLENDER-CENSUS-1880",
+    "D8-BLENDER-CENSUS-1878",
+    "D8-BLENDER-CENSUS-0593"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,561 @@
+{
+ "batch_id": "p2-census8",
+ "branch": "w0-p2-census8",
+ "scope_note": "These credits cover 17 census rows of the mesh-subd-sculpt and direct-modeling factories that the kernel covers with a small mesh function (add cube, cone, cylinder, UV sphere and ico sphere, extrude region and individual, spin and spin duplicates, smooth vertices, shrink/fatten, inflate, sculpt masks from cavity and boundary, face sets, sharp edges by angle), each rewritten into a measurable clause set and pinned by closed-form or constructive tables from an independent Python oracle; none claims equality with Blender output data.",
+ "claim_map": {
+  "file": "six groups, see the groups",
+  "note": "Claimed code: the kernel functions named in each group (and the helpers they rely on), each gated with every mutant the tool generates for the listed lines (--max-per-line 100 and --max 3000, above the largest per-line count and the candidate count, so nothing is sampled out), at the code tip of the branch, seed 23. Survivors are accounted for in parity/qc/w0_p2_census8_gate/survivors.json. The Bisect operator was not delivered, so BisectMesh is not claimed.",
+  "tests_run": "the tests of the rows listed for the group",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census8_gate/A1.json",
+    "file": "dino8-kernel/src/mesh_edit.cpp",
+    "lines": "26-123,1297-1306,1318-1362,1364-1407",
+    "what": "the shared soup helpers (ToSoup, Newell, AddFace, TriangulatePolygon, FromSoup, Key, EdgeFaces) and MakeCubeMesh, MakeCylinderMesh with AddRing and AddCap, MakeIcoSphereMesh",
+    "rows": [
+     "D8-BLENDER-CENSUS-0522",
+     "D8-BLENDER-CENSUS-0524",
+     "D8-BLENDER-CENSUS-0526",
+     "D8-BLENDER-CENSUS-0525",
+     "D8-BLENDER-CENSUS-0527",
+     "D8-BLENDER-CENSUS-0530",
+     "D8-BLENDER-CENSUS-0539",
+     "D8-BLENDER-CENSUS-0540",
+     "D8-BLENDER-CENSUS-0541",
+     "D8-BLENDER-CENSUS-0544",
+     "D8-BLENDER-CENSUS-0593",
+     "D8-BLENDER-CENSUS-1946",
+     "D8-BLENDER-CENSUS-1873"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census8_gate/A2.json",
+    "file": "dino8-kernel/src/mesh_edit.cpp",
+    "lines": "525-558,583-606,783-825",
+    "what": "ScrewPolyline, ExtrudeIndividualFaces, ExtrudeFaceRegion",
+    "rows": [
+     "D8-BLENDER-CENSUS-0527",
+     "D8-BLENDER-CENSUS-0530",
+     "D8-BLENDER-CENSUS-0539",
+     "D8-BLENDER-CENSUS-0540"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census8_gate/B1.json",
+    "file": "dino8-kernel/src/mesh_edit.cpp",
+    "lines": "138-162,378-405",
+    "what": "CheckFaceIndex and SharpMeshEdges, SmoothMeshVertices",
+    "rows": [
+     "D8-BLENDER-CENSUS-1946",
+     "D8-BLENDER-CENSUS-0541"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census8_gate/B2.json",
+    "file": "dino8-kernel/src/mesh_edit.cpp",
+    "lines": "904-940,2101-2141",
+    "what": "FlatLinkedFaces (used by InitFaceSets) and ShrinkFattenMesh",
+    "rows": [
+     "D8-BLENDER-CENSUS-1873",
+     "D8-BLENDER-CENSUS-0544"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census8_gate/C1.json",
+    "file": "dino8-kernel/src/mesh_edit_sq13b.cpp, dino8-kernel/src/geom_ops.cpp",
+    "lines": "mesh_edit_sq13b.cpp 185-207; geom_ops.cpp 23-27, 102-127, 1164-1178",
+    "what": "MakeUvSphereMesh, MakeConeMeshByCounts with its argument check helpers, InitFaceSets",
+    "rows": [
+     "D8-BLENDER-CENSUS-0525",
+     "D8-BLENDER-CENSUS-0523",
+     "D8-BLENDER-CENSUS-1873"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census8_gate/C2.json",
+    "file": "dino8-kernel/src/mesh_sq17.cpp, dino8-kernel/src/mesh.cpp, dino8-kernel/src/mesh_edit.cpp",
+    "lines": "mesh_sq17.cpp 18-36, 235-306; mesh.cpp 1319-1351; mesh_edit.cpp 1737-1742",
+    "what": "the edge map and key helpers, MaskFromBoundary, MaskFromCavity, Mesh::ComputeVertexNormals and InflateMesh",
+    "rows": [
+     "D8-BLENDER-CENSUS-0010",
+     "D8-BLENDER-CENSUS-1880",
+     "D8-BLENDER-CENSUS-1878",
+     "D8-BLENDER-CENSUS-0593"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-BLENDER-CENSUS-0522",
+   "tests": [
+    "extra::FamCensusEightAddCube"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the vertex, edge and face counts equal the closed form for the sizes of the table"
+    },
+    {
+     "id": "c2",
+     "text": "the area, the volume and the closed-manifold flag equal the closed form for the same sizes"
+    },
+    {
+     "id": "c3",
+     "text": "the bounding box is the cube from minus to plus half the edge length"
+    },
+    {
+     "id": "c4",
+     "text": "a size or count outside the allowed range is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census8_gate/A1.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5801"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0524",
+   "tests": [
+    "extra::FamCensusEightAddCylinder"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the vertex, edge and face counts equal the closed form for the sizes of the table"
+    },
+    {
+     "id": "c2",
+     "text": "the area, the volume and the closed-manifold flag equal the closed form for the same sizes"
+    },
+    {
+     "id": "c3",
+     "text": "the bounding box is the circle extent in x and y (the first vertex on the positive x axis) and plus and minus half the depth in z"
+    },
+    {
+     "id": "c4",
+     "text": "a size or count outside the allowed range is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census8_gate/A1.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5802"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0526",
+   "tests": [
+    "extra::FamCensusEightAddIcoSphere"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the vertex, edge and face counts equal the closed form for the sizes of the table"
+    },
+    {
+     "id": "c2",
+     "text": "the area, the volume and the closed-manifold flag equal the closed form for the same sizes"
+    },
+    {
+     "id": "c3",
+     "text": "every vertex lies on the sphere of the radius and the bounding box is symmetric about the origin"
+    },
+    {
+     "id": "c4",
+     "text": "a size or count outside the allowed range is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census8_gate/A1.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5803"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0525",
+   "tests": [
+    "extra::FamCensusEightAddUvSphere"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the vertex, edge and face counts equal the closed form for the sizes of the table"
+    },
+    {
+     "id": "c2",
+     "text": "the area, the volume and the closed-manifold flag equal the closed form for the same sizes"
+    },
+    {
+     "id": "c3",
+     "text": "every vertex lies on the sphere of the radius, the poles give the full extent in z"
+    },
+    {
+     "id": "c4",
+     "text": "a size or count outside the allowed range is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census8_gate/A1.json",
+    "parity/qc/w0_p2_census8_gate/C1.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5804"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0523",
+   "tests": [
+    "extra::FamCensusEightAddCone"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the vertex, edge and face counts equal the closed form for the sizes of the table"
+    },
+    {
+     "id": "c2",
+     "text": "the area, the volume and the closed-manifold flag equal the closed form for the same sizes"
+    },
+    {
+     "id": "c3",
+     "text": "the bounding box is the base circle extent and the height from 0 to the apex"
+    },
+    {
+     "id": "c4",
+     "text": "a size or count outside the allowed range is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census8_gate/C1.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5805"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0527",
+   "tests": [
+    "extra::FamCensusEightExtrudeRegion"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "counts, area, volume and closedness equal the closed form of the extruded prisms"
+    },
+    {
+     "id": "c2",
+     "text": "vertex positions and the face geometry equal the textbook construction"
+    },
+    {
+     "id": "c3",
+     "text": "a face index out of range is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census8_gate/A1.json",
+    "parity/qc/w0_p2_census8_gate/A2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5806"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0530",
+   "tests": [
+    "extra::FamCensusEightExtrudeIndividual"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "counts, area, volume and closedness equal the closed form of the separate prisms"
+    },
+    {
+     "id": "c2",
+     "text": "vertex positions and the face geometry equal the textbook construction"
+    },
+    {
+     "id": "c3",
+     "text": "a face index out of range is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census8_gate/A1.json",
+    "parity/qc/w0_p2_census8_gate/A2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5807"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0539",
+   "tests": [
+    "extra::FamCensusEightSpin"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "counts, area, volume and closedness equal the closed form of the surface of revolution"
+    },
+    {
+     "id": "c2",
+     "text": "vertex positions and the face geometry equal the textbook construction"
+    },
+    {
+     "id": "c3",
+     "text": "a zero axis, zero steps and a single profile point are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census8_gate/A1.json",
+    "parity/qc/w0_p2_census8_gate/A2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5808"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0540",
+   "tests": [
+    "extra::FamCensusEightSpinDuplicates"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "counts, area, volume and closedness equal the closed form for the repeated and screwed turns"
+    },
+    {
+     "id": "c2",
+     "text": "vertex positions and the face geometry equal the textbook construction"
+    },
+    {
+     "id": "c3",
+     "text": "a zero step count and a zero axis are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census8_gate/A1.json",
+    "parity/qc/w0_p2_census8_gate/A2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5809"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0541",
+   "tests": [
+    "extra::FamCensusEightSmoothVertices"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the vertex positions equal the Laplacian averaging of the table for factors, round counts, axis flags and vertex lists"
+    },
+    {
+     "id": "c2",
+     "text": "a factor outside 0 to 1 and a negative round count are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census8_gate/A1.json",
+    "parity/qc/w0_p2_census8_gate/B1.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5810"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0544",
+   "tests": [
+    "extra::FamCensusEightShrinkFatten"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the vertex positions equal the closed form of the normal offset for plain, weighted and even-thickness moves"
+    },
+    {
+     "id": "c2",
+     "text": "a non-finite distance, a weight list of the wrong length and a non-finite weight are refused with an invalid-argument error"
+    },
+    {
+     "id": "c3",
+     "text": "the result carries no cached face or vertex normals of the input"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census8_gate/A1.json",
+    "parity/qc/w0_p2_census8_gate/B2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5811"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0593",
+   "tests": [
+    "extra::FamCensusEightInflate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the vertex positions equal the vertex position plus the strength times the unit vertex normal of the symmetric solids and sheets of the table"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census8_gate/A1.json",
+    "parity/qc/w0_p2_census8_gate/C2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5812"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0010",
+   "tests": [
+    "extra::FamCensusEightDirtyMask"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the mask of every vertex equals the closed form for dents, crests, flat sheets and an unused vertex, for two gains"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census8_gate/C2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5813"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1880",
+   "tests": [
+    "extra::FamCensusEightAutoMaskCavity"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the mask equals the closed form at gain 2 (exactly 1), just below, with clamping at 1 and 0 and with cancelling normals"
+    },
+    {
+     "id": "c2",
+     "text": "a gain that is not positive and finite is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census8_gate/C2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5814"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1878",
+   "tests": [
+    "extra::FamCensusEightAutoMaskBoundary"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the mask of every vertex equals the breadth-first distance formula for sheets, a closed cube, an unused vertex and both modes"
+    },
+    {
+     "id": "c2",
+     "text": "a negative step count and a face-set list of the wrong length are refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census8_gate/C2.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5815"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1873",
+   "tests": [
+    "extra::FamCensusEightFaceSets"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the id of every face equals the union-find numbering of the table for cubes, strips, interleaved pieces and an edge of three faces, in both modes"
+    },
+    {
+     "id": "c2",
+     "text": "a negative, infinite or not-a-number angle is refused with an invalid-argument error in both modes"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census8_gate/A1.json",
+    "parity/qc/w0_p2_census8_gate/B2.json",
+    "parity/qc/w0_p2_census8_gate/C1.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5816"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-1946",
+   "tests": [
+    "extra::FamCensusEightSharpEdges"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the set of listed edges equals the dihedral-angle rule for cubes, folds, a tetrahedron, a flat sheet and an edge of three faces, on both sides of each limit"
+    },
+    {
+     "id": "c2",
+     "text": "a limit that is negative, infinite or not a number is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census8_gate/A1.json",
+    "parity/qc/w0_p2_census8_gate/B1.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5817"
+   ]
+  }
+ ]
+}
