@@ -6,8 +6,8 @@
   {
    "gate": "parity/qc/w0_p2_census39_gate/tex.json",
    "file": "dino8-kernel/include/dino8/kernel/census39_textures.h",
-   "lines": "17-251",
-   "what": "AddColours, ExposeColour, HashMix32, CellNoise, CellOf, NoiseTexture, GraniteColour, ClampOctaves, FbmValue, TurbulenceValue, PerlinMarbleValue, WavesValue, WaveWarp, WoodValue, GradientModeName, ParseGradientMode, GradientPosition, GradientColour, GridValue, MaskColour, PerturbUv, ProjectionName, ParseProjection, ProjectPoint, ResampleUv, SampleBitmap",
+   "lines": "17-256",
+   "what": "AddColours, ExposeColour, HashMix32, CellNoise, ClampCell, CellOf, NoiseTexture, GraniteColour, ClampOctaves, FbmValue, TurbulenceValue, PerlinMarbleValue, WavesValue, WaveWarp, WoodValue, GradientModeName, ParseGradientMode, GradientPosition, GradientColour, GridValue, MaskColour, PerturbUv, ProjectionName, ParseProjection, ProjectPoint, ResampleUv, SampleBitmap",
    "rows": [
     "D8-RHINO-CENSUS-0501",
     "D8-RHINO-CENSUS-0504",
