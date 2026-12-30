@@ -1,0 +1,422 @@
+{
+ "batch_id": "p2-census28",
+ "branch": "w0-p2-census28",
+ "scope_note": "These credits cover 9 AutoCAD 2D rows (regular polygon vertices, donut rings, point and area measures, region mass properties, ALIGN point pairs, polyline bulge arcs and the drawing units display) whose feature the kernel has as a small headless function, each rewritten into a measurable clause set and pinned by tables from an independent Python oracle (closed-form plane geometry, exact rational sums, shape moments by superposition, own formatting rules); none claims equality with the reference application output.",
+ "claim_map": {
+  "file": "nine header files, see the groups",
+  "note": "Claimed code: the regular polygon vertices (cad2d_sq11_geom.h), the donut rings (cad2d_sq23_draw.h), the area measures with the distance (cad2d_sq19_edit.h, cad2d_units_calc.h), the ALIGN transform with the vector helpers it relies on (cad2d_sq19_edit.h, cad2d_expr.h), the region mass properties with the Gauss rule behind the arc sides (cad2d_sq23_mass.h), the bulge arc (cad2d_geom.h) and the drawing units display with its setters (cad2d_units_calc.h). Each group is gated with every mutant the tool generates for the listed lines (--max-per-line 100 and --max 2000, both above the candidate count, so nothing is sampled out), at the branch tip, seed 777; tuning runs used seeds 101 to 103. Mutants that index an array out of range (undefined behaviour) are run under -fsanitize=address with the family's tests (all abort); every other survivor is labelled in census28_survivor_labels.json. constexpr kPi (units_calc.h line 28) is not mutated by the tool and is checked by the circle and radian cases.",
+  "tests_run": "all 9 tests of the family against every group",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census28_gate/polygon.json",
+    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq11_geom.h",
+    "lines": "298-307",
+    "what": "RegularPolygon (centre method)",
+    "excluded": "none",
+    "rows": [
+     "D8-AUTOCAD-DRAW-0009"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census28_gate/donut.json",
+    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_draw.h",
+    "lines": "36-53",
+    "what": "MakeDonuts",
+    "excluded": "none",
+    "rows": [
+     "D8-AUTOCAD-DRAW-0010"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census28_gate/measure.json",
+    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
+    "lines": "112-155",
+    "what": "PolygonMeasure, CircleMeasure, RegionMeasure",
+    "excluded": "AreaTotal (line 156 on) is not claimed",
+    "rows": [
+     "D8-AUTOCAD-DRAW-0046",
+     "D8-AUTOCAD-MOBILE-0019"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census28_gate/dist.json",
+    "file": "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h",
+    "lines": "34",
+    "what": "Dist (the distance of two points)",
+    "excluded": "none",
+    "rows": [
+     "D8-AUTOCAD-DRAW-0046",
+     "D8-AUTOCAD-MOBILE-0019"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census28_gate/align.json",
+    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq19_edit.h",
+    "lines": "21-98",
+    "what": "Xform3 (apply), the rotation helpers (Compose, AxisAngle, Unit, Shortest) and AlignObjects",
+    "excluded": "AlignOffersScaling (lines 99-102) is not claimed",
+    "rows": [
+     "D8-AUTOCAD-MODIFY-0018"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census28_gate/vec.json",
+    "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+    "lines": "25-30",
+    "what": "the V3 operators, Dot, Cross and Len that ALIGN relies on",
+    "excluded": "the calculator that follows is not claimed",
+    "rows": [
+     "D8-AUTOCAD-MODIFY-0018"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census28_gate/mass.json",
+    "file": "dino8-kernel/include/dino8/kernel/cad2d_sq23_mass.h",
+    "lines": "44-176",
+    "what": "the 24-point Gauss rule, LoopSums and RegionMassProperties",
+    "excluded": "none",
+    "rows": [
+     "D8-AUTOCAD-DRAW-0061"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census28_gate/bulge.json",
+    "file": "dino8-kernel/include/dino8/kernel/cad2d_geom.h",
+    "lines": "363-379",
+    "what": "NormDeg and BulgeArc",
+    "excluded": "none",
+    "rows": [
+     "D8-AUTOCAD-DRAW-0002"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census28_gate/units.json",
+    "file": "dino8-kernel/include/dino8/kernel/cad2d_units_calc.h",
+    "lines": "48-179",
+    "what": "the unit setters, Gcd, Pow10, Fmt, Frac, FormatLength, Dms and FormatAngle",
+    "excluded": "none",
+    "rows": [
+     "D8-AUTOCAD-WEB-0100",
+     "D8-AUTOCAD-SNAP-0033"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-AUTOCAD-DRAW-0009",
+   "tests": [
+    "extra::FamCensus28PolygonCentre"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "inscribed: all vertices at the radius from the centre, equal sides 2 R sin(pi / n), the first vertex in the start direction, for 3 to 12 sides and several centres and start angles"
+    },
+    {
+     "id": "c2",
+     "text": "circumscribed: the distance from the centre to every side is the radius (apothem), the vertices lie at radius / cos(pi / n), the first side is touched at the start angle"
+    },
+    {
+     "id": "c3",
+     "text": "the limits: 3 and 1024 sides are accepted (inscribed and circumscribed), 2, 1025 and negative counts are refused, a zero or negative radius is refused, a tiny radius is accepted, a side count of 0 takes the current setting of the sides variable (set to 7 by the test), 1 side is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census28_gate/polygon.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-8101"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-DRAW-0010",
+   "tests": [
+    "extra::FamCensus28Donut"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ring: two vertices at the middle radius left and right of the centre, bulge 1 at both, equal widths (OD - ID) / 2, closed, and the covered area pi (OD^2 - ID^2) / 4"
+    },
+    {
+     "id": "c2",
+     "text": "an inside diameter of 0 gives a solid disc: the same vertices with the width OD / 2 and the solid flag set, and a ring with a positive inside diameter does not set it"
+    },
+    {
+     "id": "c3",
+     "text": "one ring per centre, in the order of the centres, each placed at its own centre"
+    },
+    {
+     "id": "c4",
+     "text": "refusals: inside larger than or equal to outside, negative inside, outside zero, negative, infinite or not a number, inside not a number or infinite, no centre; the same reason gives the same message and different reasons different messages; small sizes (outside 0.8, outside 0.001) are accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census28_gate/donut.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-8102"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-DRAW-0046",
+   "tests": [
+    "extra::FamCensus28MeasureGeom"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "distance: the Euclidean distance between two points, zero for equal points, horizontal, vertical and negative-coordinate pairs"
+    },
+    {
+     "id": "c2",
+     "text": "polygon: area (shoelace), perimeter including the closing side and the area-weighted centroid, for counter-clockwise and clockwise point order, concave shapes and shapes far from the origin"
+    },
+    {
+     "id": "c3",
+     "text": "circle: area pi r^2, perimeter 2 pi r, centroid at the centre"
+    },
+    {
+     "id": "c4",
+     "text": "region with holes: area is the outer area less the holes, perimeter adds every hole, the centroid is area-weighted; a hole not smaller than the outer loop, a collinear outer loop or hole and a two-point hole are refused; a region of area 0.75 is accepted"
+    },
+    {
+     "id": "c5",
+     "text": "refusals: fewer than three points, three collinear points, repeated points with a third; a doubled area of exactly 1e-14 is accepted and one of 9e-15 refused; a thin triangle of area 1e-6 is accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census28_gate/measure.json",
+    "parity/qc/w0_p2_census28_gate/dist.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-8103"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-MOBILE-0019",
+   "tests": [
+    "extra::FamCensus28MobileMeasure"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "distance between two snapped points, including equal points and the diagonal of a unit square"
+    },
+    {
+     "id": "c2",
+     "text": "area and perimeter from four rectangle corners tapped counter-clockwise or clockwise, and of a unit square"
+    },
+    {
+     "id": "c3",
+     "text": "area, perimeter and centroid of a trapezoid, a 3-4-5 triangle and a concave arrow"
+    },
+    {
+     "id": "c4",
+     "text": "two points, or three points on a line, give no area"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census28_gate/measure.json",
+    "parity/qc/w0_p2_census28_gate/dist.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-8104"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-WEB-0100",
+   "tests": [
+    "extra::FamCensus28WebUnitsArch"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "architectural lengths at precision 1/16, 1/2 and others: feet, inches, reduced fraction, carry, sign, half-step rounding"
+    },
+    {
+     "id": "c2",
+     "text": "degrees-minutes-seconds angles at precision 0, 2, 4 and 6, and a value just under a full turn"
+    },
+    {
+     "id": "c3",
+     "text": "the same value displays differently when the precision setting changes, for lengths and angles"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census28_gate/units.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-8105"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-SNAP-0033",
+   "tests": [
+    "extra::FamCensus28SnapUnits"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the five length formats at several precisions, including carry, sign, and never a negative zero"
+    },
+    {
+     "id": "c2",
+     "text": "the input style of the length formats"
+    },
+    {
+     "id": "c3",
+     "text": "decimal degrees, degrees-minutes-seconds, grads and radians, with wrap into 0 to 360 degrees"
+    },
+    {
+     "id": "c4",
+     "text": "surveyor's bearings: the four quadrants, the four axes, minutes and the input style"
+    },
+    {
+     "id": "c5",
+     "text": "clockwise direction and a base angle shift the displayed value"
+    },
+    {
+     "id": "c6",
+     "text": "precision extremes 0 and 8 and the matching steps"
+    },
+    {
+     "id": "c7",
+     "text": "the unit settings are range checked: LUNITS 1 to 5, LUPREC 0 to 8, AUNITS 0 to 4, AUPREC 0 to 8, ANGDIR and UNITMODE 0 or 1, ANGBASE a finite number; a refused value leaves the setting as it was"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census28_gate/units.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-8106"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-MODIFY-0018",
+   "tests": [
+    "extra::FamCensus28AlignPairs"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "one pair is a pure translation of every point"
+    },
+    {
+     "id": "c2",
+     "text": "two pairs without scaling: points on the source edge land on the destination edge keeping their distance from the first point, also for opposite and nearly equal edge directions"
+    },
+    {
+     "id": "c3",
+     "text": "two pairs with scaling: distances along the edge are multiplied by the destination over source edge length, the second point lands on the second destination"
+    },
+    {
+     "id": "c4",
+     "text": "three pairs: every point of the source set maps by the rigid motion that carries the three source points onto the three destinations, for generic points and turns, half turns and a turn about the edge"
+    },
+    {
+     "id": "c5",
+     "text": "refusals: no pair, four distinct pairs, differing counts, scaling with one or three pairs, coincident or 1e-12 long edges, collinear triples; edges of 2e-12 and third points 2e-9 or 8e-9 off the line are accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census28_gate/align.json",
+    "parity/qc/w0_p2_census28_gate/vec.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-8107"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-DRAW-0061",
+   "tests": [
+    "extra::FamCensus28RegionMass"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "area, perimeter and centroid of a rectangle, a circle, a triangle, a D shape with an arc side and a rectangle given clockwise"
+    },
+    {
+     "id": "c2",
+     "text": "moments of inertia about the origin axes, the product of inertia and the radii of gyration"
+    },
+    {
+     "id": "c3",
+     "text": "centroidal moments and product, centroidal radii, polar moment and principal moments"
+    },
+    {
+     "id": "c4",
+     "text": "regions with holes: ring, square with a hole, disc with a rectangular hole"
+    },
+    {
+     "id": "c5",
+     "text": "refusals: one or two vertices, collinear vertices, a flat sliver, a hole equal to or larger than the outer loop, a hole of one vertex or with a vertex that is not a number"
+    },
+    {
+     "id": "c6",
+     "text": "orientation: a loop (and its holes) given clockwise has the same properties, every one of them, as given counter-clockwise; a repeated vertex adds nothing"
+    },
+    {
+     "id": "c7",
+     "text": "arcs of other bulges: minor, major and half circle segments, counter-clockwise and clockwise, at an offset, against the closed forms of sector minus triangle"
+    },
+    {
+     "id": "c8",
+     "text": "the 24-point Gauss rule for arc sides integrates t^k over [0,1] exactly for k = 0..47 and has 24 nodes inside (0,1) with positive weights"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census28_gate/mass.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-8108"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-DRAW-0002",
+   "tests": [
+    "extra::FamCensus28PolylineBulge"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "counter-clockwise arcs under 180 degrees: radius and centre from the bulge, start at p and end at q"
+    },
+    {
+     "id": "c2",
+     "text": "the half circle (bulge 1) and major arcs of more than 180 degrees"
+    },
+    {
+     "id": "c3",
+     "text": "clockwise (negative bulge) arcs: the same radius and centre, the counter-clockwise start and end angles swap"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census28_gate/bulge.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-8109"
+   ]
+  }
+ ]
+}

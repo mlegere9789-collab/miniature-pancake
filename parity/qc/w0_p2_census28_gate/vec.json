@@ -1,0 +1,597 @@
+{
+ "tool": "mutgate2 2.0",
+ "tests": [
+  "extra::FamCensus28PolygonCentre",
+  "extra::FamCensus28Donut",
+  "extra::FamCensus28MeasureGeom",
+  "extra::FamCensus28MobileMeasure",
+  "extra::FamCensus28WebUnitsArch",
+  "extra::FamCensus28SnapUnits",
+  "extra::FamCensus28AlignPairs",
+  "extra::FamCensus28RegionMass",
+  "extra::FamCensus28PolylineBulge"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h:25-30"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h"
+ ],
+ "commit": "42d5db587e3f32a0262475aa45c0a42a2ffe6217",
+ "seed": "777",
+ "executed_line_count": 5,
+ "candidate_mutants": 14,
+ "baseline": {
+  "extra::FamCensus28PolygonCentre": {
+   "seconds": 0.02,
+   "checks_ok": 172,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensus28PolygonCentre"
+   ],
+   "ok_hash": "f9e9806b7debf1f1"
+  },
+  "extra::FamCensus28Donut": {
+   "seconds": 0.02,
+   "checks_ok": 229,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensus28Donut"
+   ],
+   "ok_hash": "b27a355eba4b8a1e"
+  },
+  "extra::FamCensus28MeasureGeom": {
+   "seconds": 0.02,
+   "checks_ok": 97,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensus28MeasureGeom"
+   ],
+   "ok_hash": "20d7d6a6200a15ce"
+  },
+  "extra::FamCensus28MobileMeasure": {
+   "seconds": 0.02,
+   "checks_ok": 40,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensus28MobileMeasure"
+   ],
+   "ok_hash": "be127815c60c5af1"
+  },
+  "extra::FamCensus28WebUnitsArch": {
+   "seconds": 0.02,
+   "checks_ok": 37,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensus28WebUnitsArch"
+   ],
+   "ok_hash": "d76e7e26b44e5a8d"
+  },
+  "extra::FamCensus28SnapUnits": {
+   "seconds": 0.02,
+   "checks_ok": 293,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensus28SnapUnits"
+   ],
+   "ok_hash": "304817605467896b"
+  },
+  "extra::FamCensus28AlignPairs": {
+   "seconds": 0.02,
+   "checks_ok": 378,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensus28AlignPairs"
+   ],
+   "ok_hash": "b62d733b8117a2e3"
+  },
+  "extra::FamCensus28RegionMass": {
+   "seconds": 0.02,
+   "checks_ok": 541,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensus28RegionMass"
+   ],
+   "ok_hash": "6aa12319a49c12d2"
+  },
+  "extra::FamCensus28PolylineBulge": {
+   "seconds": 0.02,
+   "checks_ok": 101,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamCensus28PolylineBulge"
+   ],
+   "ok_hash": "6510690f6212b1cd"
+  }
+ },
+ "mutants_tried": 14,
+ "killed": 14,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 28,
+   "function": "dino8::kernel::cad2d::Dot(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "original": "inline double Dot(V3 a, V3 b) { return a.x * b.x + a.y * b.y + a.z * b.z; }",
+   "mutated": "inline double Dot(V3 a, V3 b) { return a.x * b.x + a.y * b.y + a.z / b.z; }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [two pairs, no scaling: the edge keeps its length] acceptance: got refused: the two points of a pair of edges coincide",
+   "killed_by": "extra::FamCensus28AlignPairs"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 28,
+   "function": "dino8::kernel::cad2d::Dot(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "original": "inline double Dot(V3 a, V3 b) { return a.x * b.x + a.y * b.y + a.z * b.z; }",
+   "mutated": "inline double Dot(V3 a, V3 b) { return a.x * b.x - a.y * b.y + a.z * b.z; }",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [two pairs, no scaling: the edge keeps its length] acceptance: got refused: the two points of a pair of edges coincide",
+   "killed_by": "extra::FamCensus28AlignPairs"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 28,
+   "function": "dino8::kernel::cad2d::Dot(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "original": "inline double Dot(V3 a, V3 b) { return a.x * b.x + a.y * b.y + a.z * b.z; }",
+   "mutated": "inline double Dot(V3 a, V3 b) { return a.x * b.x + a.y / b.y + a.z * b.z; }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [two pairs, no scaling: the edge keeps its length] acceptance: got refused: the two points of a pair of edges coincide",
+   "killed_by": "extra::FamCensus28AlignPairs"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 28,
+   "function": "dino8::kernel::cad2d::Dot(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "original": "inline double Dot(V3 a, V3 b) { return a.x * b.x + a.y * b.y + a.z * b.z; }",
+   "mutated": "inline double Dot(V3 a, V3 b) { return a.x / b.x + a.y * b.y + a.z * b.z; }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [two pairs, no scaling: the edge keeps its length] acceptance: got refused: the two points of a pair of edges coincide",
+   "killed_by": "extra::FamCensus28AlignPairs"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 28,
+   "function": "dino8::kernel::cad2d::Dot(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "original": "inline double Dot(V3 a, V3 b) { return a.x * b.x + a.y * b.y + a.z * b.z; }",
+   "mutated": "inline double Dot(V3 a, V3 b) { return a.x * b.x + a.y * b.y - a.z * b.z; }",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [two pairs, no scaling: the edge keeps its length] probe 0 x: got -nan, want 1, tolerance 1.0000000000000001e-09",
+   "killed_by": "extra::FamCensus28AlignPairs"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::Cross(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "original": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "mutated": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x / b.y - a.y * b.x}; }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [two pairs, no scaling, an edge in space] probe 0 x: got -nan, want 0, tolerance 1.0000000000000001e-09",
+   "killed_by": "extra::FamCensus28AlignPairs"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::Cross(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "original": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "mutated": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y + a.y * b.x}; }",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [two pairs, opposite edge directions along a diagonal] probe 1 x: got 3, want 2, tolerance 1.0000000000000001e-09",
+   "killed_by": "extra::FamCensus28AlignPairs"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::Cross(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "original": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "mutated": "inline V3 Cross(V3 a, V3 b) { return {a.y / b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [two pairs, no scaling: the edge keeps its length] probe 0 x: got -nan, want 1, tolerance 1.0000000000000001e-09",
+   "killed_by": "extra::FamCensus28AlignPairs"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::Cross(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "original": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "mutated": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z / b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [two pairs, no scaling, an edge in space] probe 1 x: got -2, want 0, tolerance 1.0000000000000001e-09",
+   "killed_by": "extra::FamCensus28AlignPairs"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::Cross(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "original": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "mutated": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x / b.z, a.x * b.y - a.y * b.x}; }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [two pairs, no scaling: the edge keeps its length] probe 0 x: got -nan, want 1, tolerance 1.0000000000000001e-09",
+   "killed_by": "extra::FamCensus28AlignPairs"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::Cross(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "original": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "mutated": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z / b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [two pairs, no scaling: the edge keeps its length] probe 0 x: got -nan, want 1, tolerance 1.0000000000000001e-09",
+   "killed_by": "extra::FamCensus28AlignPairs"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::Cross(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "original": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "mutated": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z + a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [three pairs, a rotation about a skew axis and a shift] probe 2 x: got 4.1035496772213165, want 4.0341414315715758, tolerance 1.0000000000000001e-09",
+   "killed_by": "extra::FamCensus28AlignPairs"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::Cross(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "original": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "mutated": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y / b.x}; }",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [two pairs, no scaling: the edge keeps its length] probe 0 x: got -nan, want 1, tolerance 1.0000000000000001e-09",
+   "killed_by": "extra::FamCensus28AlignPairs"
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::Cross(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "original": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "mutated": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x + a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "operator": "arith",
+   "desc": "- -> +",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [two pairs, no scaling, an edge in space] probe 1 z: got -2, want 2, tolerance 1.0000000000000001e-09",
+   "killed_by": "extra::FamCensus28AlignPairs"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "arith": {
+   "killed": 14,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::Dot(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)": {
+   "killed": 5,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-kernel/include/dino8/kernel/cad2d_expr.h :: dino8::kernel::cad2d::Cross(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)": {
+   "killed": 9,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 56.0,
+  "per_mutant_wall": 4.0,
+  "per_mutant_worker_mean": 0.13,
+  "build_mean": null,
+  "test_mean": 0.13,
+  "baseline_tests": 0.2,
+  "jobs": 2,
+  "schemata_build_total": 53.1,
+  "end_to_end": 66.1
+ },
+ "jobs": 2,
+ "max": 2000,
+ "paths": {
+  "schemata": 14,
+  "fallback_rebuild": 0,
+  "syntax_check_compile_failed": 0,
+  "fallback_compile_failed": 0,
+  "fallback_reasons": {}
+ },
+ "schemata": {
+  "enabled": true,
+  "generations": 1,
+  "builds": 1,
+  "planned_in_pool": 14,
+  "rejected_in_pool": 0
+ },
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 28,
+   "function": "dino8::kernel::cad2d::Dot(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline double Dot(V3 a, V3 b) { return a.x * b.x + a.y * b.y + a.z * b.z; }",
+   "mutated": "inline double Dot(V3 a, V3 b) { return a.x * b.x + a.y * b.y + a.z / b.z; }",
+   "mutant_id": 1,
+   "path": "schemata",
+   "killed_by": "extra::FamCensus28AlignPairs",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [two pairs, no scaling: the edge keeps its length] acceptance: got refused: the two points of a pair of edges coincide",
+   "test_seconds": 0.12,
+   "seconds": 0.12,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 28,
+   "function": "dino8::kernel::cad2d::Dot(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "inline double Dot(V3 a, V3 b) { return a.x * b.x + a.y * b.y + a.z * b.z; }",
+   "mutated": "inline double Dot(V3 a, V3 b) { return a.x * b.x - a.y * b.y + a.z * b.z; }",
+   "mutant_id": 3,
+   "path": "schemata",
+   "killed_by": "extra::FamCensus28AlignPairs",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [two pairs, no scaling: the edge keeps its length] acceptance: got refused: the two points of a pair of edges coincide",
+   "test_seconds": 0.12,
+   "seconds": 0.12,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 28,
+   "function": "dino8::kernel::cad2d::Dot(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline double Dot(V3 a, V3 b) { return a.x * b.x + a.y * b.y + a.z * b.z; }",
+   "mutated": "inline double Dot(V3 a, V3 b) { return a.x * b.x + a.y / b.y + a.z * b.z; }",
+   "mutant_id": 5,
+   "path": "schemata",
+   "killed_by": "extra::FamCensus28AlignPairs",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [two pairs, no scaling: the edge keeps its length] acceptance: got refused: the two points of a pair of edges coincide",
+   "test_seconds": 0.13,
+   "seconds": 0.13,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 28,
+   "function": "dino8::kernel::cad2d::Dot(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline double Dot(V3 a, V3 b) { return a.x * b.x + a.y * b.y + a.z * b.z; }",
+   "mutated": "inline double Dot(V3 a, V3 b) { return a.x / b.x + a.y * b.y + a.z * b.z; }",
+   "mutant_id": 7,
+   "path": "schemata",
+   "killed_by": "extra::FamCensus28AlignPairs",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [two pairs, no scaling: the edge keeps its length] acceptance: got refused: the two points of a pair of edges coincide",
+   "test_seconds": 0.13,
+   "seconds": 0.13,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 28,
+   "function": "dino8::kernel::cad2d::Dot(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "inline double Dot(V3 a, V3 b) { return a.x * b.x + a.y * b.y + a.z * b.z; }",
+   "mutated": "inline double Dot(V3 a, V3 b) { return a.x * b.x + a.y * b.y - a.z * b.z; }",
+   "mutant_id": 9,
+   "path": "schemata",
+   "killed_by": "extra::FamCensus28AlignPairs",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [two pairs, no scaling: the edge keeps its length] probe 0 x: got -nan, want 1, tolerance 1.0000000000000001e-09",
+   "test_seconds": 0.13,
+   "seconds": 0.13,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::Cross(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "mutated": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x / b.y - a.y * b.x}; }",
+   "mutant_id": 2,
+   "path": "schemata",
+   "killed_by": "extra::FamCensus28AlignPairs",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [two pairs, no scaling, an edge in space] probe 0 x: got -nan, want 0, tolerance 1.0000000000000001e-09",
+   "test_seconds": 0.13,
+   "seconds": 0.13,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::Cross(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "mutated": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y + a.y * b.x}; }",
+   "mutant_id": 4,
+   "path": "schemata",
+   "killed_by": "extra::FamCensus28AlignPairs",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [two pairs, opposite edge directions along a diagonal] probe 1 x: got 3, want 2, tolerance 1.0000000000000001e-09",
+   "test_seconds": 0.12,
+   "seconds": 0.13,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::Cross(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "mutated": "inline V3 Cross(V3 a, V3 b) { return {a.y / b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "mutant_id": 6,
+   "path": "schemata",
+   "killed_by": "extra::FamCensus28AlignPairs",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [two pairs, no scaling: the edge keeps its length] probe 0 x: got -nan, want 1, tolerance 1.0000000000000001e-09",
+   "test_seconds": 0.13,
+   "seconds": 0.13,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::Cross(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "mutated": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z / b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "mutant_id": 8,
+   "path": "schemata",
+   "killed_by": "extra::FamCensus28AlignPairs",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [two pairs, no scaling, an edge in space] probe 1 x: got -2, want 0, tolerance 1.0000000000000001e-09",
+   "test_seconds": 0.13,
+   "seconds": 0.13,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::Cross(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "mutated": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x / b.z, a.x * b.y - a.y * b.x}; }",
+   "mutant_id": 10,
+   "path": "schemata",
+   "killed_by": "extra::FamCensus28AlignPairs",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [two pairs, no scaling: the edge keeps its length] probe 0 x: got -nan, want 1, tolerance 1.0000000000000001e-09",
+   "test_seconds": 0.13,
+   "seconds": 0.13,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::Cross(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "mutated": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z / b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "mutant_id": 11,
+   "path": "schemata",
+   "killed_by": "extra::FamCensus28AlignPairs",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [two pairs, no scaling: the edge keeps its length] probe 0 x: got -nan, want 1, tolerance 1.0000000000000001e-09",
+   "test_seconds": 0.13,
+   "seconds": 0.13,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::Cross(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "mutated": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z + a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "mutant_id": 12,
+   "path": "schemata",
+   "killed_by": "extra::FamCensus28AlignPairs",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [three pairs, a rotation about a skew axis and a shift] probe 2 x: got 4.1035496772213165, want 4.0341414315715758, tolerance 1.0000000000000001e-09",
+   "test_seconds": 0.13,
+   "seconds": 0.13,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::Cross(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "mutated": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y / b.x}; }",
+   "mutant_id": 13,
+   "path": "schemata",
+   "killed_by": "extra::FamCensus28AlignPairs",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [two pairs, no scaling: the edge keeps its length] probe 0 x: got -nan, want 1, tolerance 1.0000000000000001e-09",
+   "test_seconds": 0.13,
+   "seconds": 0.13,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/cad2d_expr.h",
+   "line": 29,
+   "function": "dino8::kernel::cad2d::Cross(dino8::kernel::cad2d::V3, dino8::kernel::cad2d::V3)",
+   "operator": "arith",
+   "desc": "- -> +",
+   "original": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "mutated": "inline V3 Cross(V3 a, V3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x + a.x * b.z, a.x * b.y - a.y * b.x}; }",
+   "mutant_id": 14,
+   "path": "schemata",
+   "killed_by": "extra::FamCensus28AlignPairs",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-AUTOCAD-MODIFY-0018 [two pairs, no scaling, an edge in space] probe 1 z: got -2, want 2, tolerance 1.0000000000000001e-09",
+   "test_seconds": 0.13,
+   "seconds": 0.13,
+   "confirmed_alone": true
+  }
+ ]
+}
