@@ -43,7 +43,7 @@ Point3d Shift(const Point3d& p, const Vector3d& v) { return Point3d(p.x + v.x, p
 bool Frame(const Plane& pl, Vector3d& x, Vector3d& y, Vector3d& n) {
   x = pl.x;
   n = Cross(pl.x, pl.y);
-  if (!Fin(x) || !Fin(n) || !FinP(pl.origin) || !Unit(x) || !Unit(n)) return false;
+  if (!Fin(n) || !FinP(pl.origin) || !Unit(x) || !Unit(n)) return false;  // an infinite or NaN x axis makes n not finite
   y = Cross(n, x);
   return true;
 }
@@ -170,7 +170,7 @@ void RegisterGhGeomFlowNodes() {
     NodeDef d; d.name = "Line + Pt"; d.nick = "Ln+Pt"; d.category = "Vector"; d.subcategory = "Plane";
     d.description = "The plane through a line and a point: origin at the line's start, X along the line, Y towards the point (the part of start-to-point that is square to the line, made a unit vector). "
                     "The line is a straight curve of two control points longer than 1e-12; a point no further than 1e-9 from the line's infinite line, a line that is not such a curve and a point that is not finite are flagged and give no output.";
-    d.inputs = {In("Line", Kind::Curve), In("Point", Kind::Point, Access::Item, Value::Point(Point3d(0, 1, 0)))};
+    d.inputs = {In("Line", Kind::Curve), In("Point", Kind::Point, Access::Item, Value::Point(Point3d::Origin + Vector3d::YAxis))};
     d.outputs = {Out("Plane", Kind::Plane)};
     d.eval = [](EvalContext& c) {
       Point3d s, p;
@@ -238,8 +238,8 @@ void RegisterGhGeomFlowNodes() {
     d.description = "Moves geometry so that the point From goes to the point To and the direction From Direction turns onto the direction To Direction by the smallest rotation, about the target point (axis = from x to, angle between 0 and pi). "
                     "Directions with a cross product no longer than 1e-12 and pointing the same way leave the orientation as it is (translation only); directions that opposite turn half a turn about the axis from x e, "
                     "where e is the world axis (X, Y or Z, first on ties) with the smallest absolute component of the From Direction. Lengths of the directions do not matter. A zero direction and values that are not finite are flagged and give no output.";
-    d.inputs = {In("Geometry", Kind::Any), In("From", Kind::Point, Access::Item, Value::Point(Point3d(0, 0, 0))), In("From Direction", Kind::Vector, Access::Item, Value::Vector(Vector3d(1, 0, 0))),
-                In("To", Kind::Point, Access::Item, Value::Point(Point3d(0, 0, 0))), In("To Direction", Kind::Vector, Access::Item, Value::Vector(Vector3d(0, 1, 0)))};
+    d.inputs = {In("Geometry", Kind::Any), In("From", Kind::Point, Access::Item, Value::Point(Point3d(0, 0, 0))), In("From Direction", Kind::Vector, Access::Item, Value::Vector(Vector3d::XAxis)),
+                In("To", Kind::Point, Access::Item, Value::Point(Point3d(0, 0, 0))), In("To Direction", Kind::Vector, Access::Item, Value::Vector(Vector3d::YAxis))};
     d.outputs = {Out("Geometry", Kind::Any)};
     d.eval = [](EvalContext& c) {
       Point3d from, to;

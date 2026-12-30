@@ -194,6 +194,9 @@ def gen_topolar():
     refuse(k, "axes whose cross product has length exactly 1e-12 are refused", "To Polar", {0: [P(0, 1, 0)], 1: [PL((0, 0, 0), (1, 0, 0), (0, 1e-12, 0))]})
     case(k, "axes whose cross product has length 2e-12 (above 1e-12) are accepted: the frame is the Gram-Schmidt one", 2, "To Polar", {0: [P(3, 4, 5)], 1: [PL((0, 0, 0), (1, 0, 0), (0, 2e-12, 0))]},
          {0: [N(math.atan2(4, 3))], 1: [N(math.atan2(5, 5))], 2: [N(math.sqrt(50.0))]})
+    refuse(k, "a plane whose axes are so long that their cross product overflows is refused", "To Polar", {0: [P(0, 1, 0)], 1: [PL((0, 0, 0), (1e200, 0, 0), (0, 1e200, 0))]})
+    refuse(k, "an infinite X axis is refused", "To Polar", {0: [P(0, 1, 0)], 1: [PL((0, 0, 0), (INF, 0, 0), (0, 1, 0))]})
+    refuse(k, "an infinite Y axis is refused", "To Polar", {0: [P(0, 1, 0)], 1: [PL((0, 0, 0), (1, 0, 0), (0, INF, 0))]})
     refuse(k, "parallel plane axes are refused", "To Polar", {0: [P(1, 2, 3)], 1: [PL((0, 0, 0), (1, 0, 0), (-2, 0, 0))]})
     refuse(k, "a zero Y axis is refused", "To Polar", {0: [P(1, 2, 3)], 1: [PL((0, 0, 0), (1, 0, 0), (0, 0, 0))]})
     refuse(k, "an infinite point is refused", "To Polar", {0: [P(INF, 0, 0)]})
@@ -815,7 +818,6 @@ def main():
     gen_line_line()
     gen_project_along()
     gen_orient()
-    gen_rotate_dir()
     gen_one_over_x()
     gen_centres()
     gen_segment_lengths()

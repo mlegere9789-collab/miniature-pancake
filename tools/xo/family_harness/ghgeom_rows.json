@@ -24,7 +24,8 @@
     "text": "refusals of curves that are not polylines, non-finite vertices, wrong kinds and missing input"
    }
   ],
-  "ncases": 13
+  "ncases": 13,
+  "split_id": "D8-GH-SPLITB-6401"
  },
  {
   "id": "D8-GH-CURVE-0100",
@@ -51,7 +52,8 @@
     "text": "both sides of the 1e-12 closing limit and of the 1e-12 area limit, and refusals of open, degenerate, wrong-shaped and missing input"
    }
   ],
-  "ncases": 21
+  "ncases": 21,
+  "split_id": "D8-GH-SPLITB-6402"
  },
  {
   "id": "D8-GH-CURVE-0105",
@@ -78,7 +80,8 @@
     "text": "both sides of the 1e-12 length limit and refusals of wrong-shaped, non-finite and missing input"
    }
   ],
-  "ncases": 16
+  "ncases": 16,
+  "split_id": "D8-GH-SPLITB-6403"
  },
  {
   "id": "D8-GH-CURVE-0125",
@@ -105,7 +108,8 @@
     "text": "the unwired defaults, inputs wired to nothing, and refusals of a degree below 1 and a count not above the degree"
    }
   ],
-  "ncases": 20
+  "ncases": 20,
+  "split_id": "D8-GH-SPLITB-6404"
  },
  {
   "id": "D8-GH-MATHS-0146",
@@ -132,7 +136,8 @@
     "text": "the unwired default, the edge of the range, and refusals of 0, non-finite values, overflowing results and a missing input"
    }
   ],
-  "ncases": 12
+  "ncases": 12,
+  "split_id": "D8-GH-SPLITB-6405"
  },
  {
   "id": "D8-GH-MATHS-0151",
@@ -159,7 +164,8 @@
     "text": "the unwired defaults and refusals of collinear, equal, non-finite and missing points"
    }
   ],
-  "ncases": 18
+  "ncases": 18,
+  "split_id": "D8-GH-SPLITB-6406"
  },
  {
   "id": "D8-GH-MATHS-0152",
@@ -186,7 +192,8 @@
     "text": "the unwired defaults, both sides of the 1e-9 limit on the sine at A, and refusals of collinear, equal, non-finite and missing points"
    }
   ],
-  "ncases": 23
+  "ncases": 23,
+  "split_id": "D8-GH-SPLITB-6407"
  },
  {
   "id": "D8-GH-MATHS-0153",
@@ -213,7 +220,8 @@
     "text": "the unwired defaults and refusals of collinear, equal, non-finite and missing points"
    }
   ],
-  "ncases": 18
+  "ncases": 18,
+  "split_id": "D8-GH-SPLITB-6408"
  },
  {
   "id": "D8-GH-MATHS-0154",
@@ -240,7 +248,8 @@
     "text": "the unwired defaults, collinear and equal corners, and refusals of non-finite and missing points"
    }
   ],
-  "ncases": 16
+  "ncases": 16,
+  "split_id": "D8-GH-SPLITB-6409"
  },
  {
   "id": "D8-GH-VECTOR-0083",
@@ -272,7 +281,8 @@
     "text": "the sibling component Unit X, defined by the same table of axes, gives the X axis vector times the factor (the three entries are not mixed up)"
    }
   ],
-  "ncases": 6
+  "ncases": 6,
+  "split_id": "D8-GH-SPLITB-6410"
  },
  {
   "id": "D8-GH-VECTOR-0084",
@@ -299,7 +309,8 @@
     "text": "with nothing wired the factor is 1 and with the factor wired to nothing it counts as 0"
    }
   ],
-  "ncases": 4
+  "ncases": 4,
+  "split_id": "D8-GH-SPLITB-6411"
  },
  {
   "id": "D8-GH-VECTOR-0085",
@@ -326,7 +337,8 @@
     "text": "defaults of the unwired inputs, refusals of inputs wired to nothing, of non-finite values and of an overflowing result"
    }
   ],
-  "ncases": 13
+  "ncases": 13,
+  "split_id": "D8-GH-SPLITB-6412"
  },
  {
   "id": "D8-GH-VECTOR-0089",
@@ -353,7 +365,8 @@
     "text": "the unwired point default, both sides of the 1e-9 distance limit and the 1e-12 length limit, and refusals of degenerate, wrong-shaped, non-finite and missing inputs"
    }
   ],
-  "ncases": 23
+  "ncases": 23,
+  "split_id": "D8-GH-SPLITB-6413"
  },
  {
   "id": "D8-GH-VECTOR-0090",
@@ -380,7 +393,8 @@
     "text": "both sides of the 1e-9 parallel limit, and refusals of parallel, zero-length, wrong-shaped and missing lines"
    }
   ],
-  "ncases": 18
+  "ncases": 18,
+  "split_id": "D8-GH-SPLITB-6414"
  },
  {
   "id": "D8-GH-VECTOR-0095",
@@ -391,7 +405,7 @@
    "To Polar"
   ],
   "statement": "To Polar (Vector > Point), modelled by the Dino Flow To Polar component: the spherical coordinates of a point in the frame of a plane (X axis unit, normal = unit of X cross Y, Y = normal cross X, origin at the plane's origin): Azimuth = atan2(local Y, local X) in (-pi, pi] (0 on the normal axis), Elevation = atan2(local Z, distance from the axis) in [-pi/2, pi/2], Radius = distance to the origin, all item by item; the unwired Plane is the world XY plane and the unwired Point (0,0,0); a plane whose X axis is no longer than 1e-12 or whose axes are parallel, a non-finite point or plane, and an input wired to nothing are flagged and give no output.",
-  "corpus": "20 table cases (9 of them invalid inputs that must be refused) over the component(s) To Polar, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give azimuth, elevation and radius in the plane's frame, including shifted, turned, tilted and sheared planes; c2 defaults of the unwired inputs, a point on the normal axis, the 1e-12 limit on the X axis, and refusals of degenerate planes, non-finite values and inputs wired to nothing",
+  "corpus": "23 table cases (12 of them invalid inputs that must be refused) over the component(s) To Polar, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give azimuth, elevation and radius in the plane's frame, including shifted, turned, tilted and sheared planes; c2 defaults of the unwired inputs, a point on the normal axis, the 1e-12 limit on the X axis, and refusals of degenerate planes, non-finite values and inputs wired to nothing",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
@@ -407,7 +421,8 @@
     "text": "defaults of the unwired inputs, a point on the normal axis, the 1e-12 limit on the X axis, and refusals of degenerate planes, non-finite values and inputs wired to nothing"
    }
   ],
-  "ncases": 20
+  "ncases": 23,
+  "split_id": "D8-GH-SPLITB-6415"
  },
  {
   "id": "D8-GH-VECTOR-0096",
@@ -438,7 +453,8 @@
     "text": "values written with Out and OutList land on their own output port in the order written, whichever port is written first"
    }
   ],
-  "ncases": 7
+  "ncases": 7,
+  "split_id": "D8-GH-SPLITB-6416"
  },
  {
   "id": "D8-GH-VECTOR-0097",
@@ -465,7 +481,8 @@
     "text": "leftover numbers are dropped, short and empty lists give no point, and a Size other than 2 or 3 or a non-finite number is refused"
    }
   ],
-  "ncases": 17
+  "ncases": 17,
+  "split_id": "D8-GH-SPLITB-6417"
  },
  {
   "id": "D8-GH-VECTOR-0099",
@@ -492,7 +509,8 @@
     "text": "defaults of the unwired inputs, refusal of a factor of exactly 0, of inputs wired to nothing, of non-finite values and of an overflowing result, and a tiny non-zero factor accepted"
    }
   ],
-  "ncases": 15
+  "ncases": 15,
+  "split_id": "D8-GH-SPLITB-6418"
  },
  {
   "id": "D8-GH-XFORM-0025",
@@ -519,7 +537,8 @@
     "text": "the unwired defaults, both sides of the 1e-9 limit on |n.d| and the 1e-12 limit on the direction length, and refusals of degenerate, non-finite and missing inputs"
    }
   ],
-  "ncases": 25
+  "ncases": 25,
+  "split_id": "D8-GH-SPLITB-6419"
  },
  {
   "id": "D8-GH-XFORM-0029",
@@ -546,7 +565,8 @@
     "text": "half turns about the stated axes, both sides of the 1e-12 limit on the sine, the unwired defaults, and refusals of zero, non-finite and missing inputs"
    }
   ],
-  "ncases": 31
+  "ncases": 31,
+  "split_id": "D8-GH-SPLITB-6420"
  },
  {
   "id": "D8-GH-XSECT-0030",
@@ -573,33 +593,7 @@
     "text": "the unwired plane, both sides of the 1e-9 limit on |n.d|, and refusals of parallel, degenerate, wrong-shaped and missing input"
    }
   ],
-  "ncases": 22
- },
- {
-  "id": "D8-GH-XFORM-0033",
-  "key": "X0033",
-  "test": "extra::FamGhgeomX0033",
-  "name": "Rotate Direction",
-  "nodes": [
-   "Rotate Direction"
-  ],
-  "statement": "Rotate Direction (Transform > Euclidean), modelled by the Dino Flow Rotate Direction component: geometry (points; vectors are turned without moving) rotated about Center by the smallest rotation that takes the direction From onto the direction To (axis = from x to, angle = atan2(|from x to|, from.to), also returned); directions with sine below 1e-12 pointing the same way leave the geometry and give angle 0; directions with sine below 1e-12 pointing opposite ways give a half turn about the axis from x e, with e the world axis (X, Y, Z, first on ties) of the smallest absolute component of From; lengths of directions do not matter; unwired Center is (0,0,0), From X and To Y; a zero or non-finite vector, a non-finite centre and an input wired to nothing are flagged and give no output.",
-  "corpus": "25 table cases (6 of them invalid inputs that must be refused) over the component(s) Rotate Direction, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the rotated points and vectors and the angle; c2 equal and opposite directions with the stated half-turn axis, both sides of the 1e-12 limit on the sine, the unwired defaults, and refusals of zero, non-finite and missing inputs",
-  "tolerance": {
-   "class": "TOLERANCE",
-   "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
-  },
-  "rest": "equality with the reference application's Rotate Direction component (it returns a transform), curves, surfaces and other geometry types, data matching, and the component's appearance, nickname and palette position",
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "the value cases of the table give the rotated points and vectors and the angle"
-   },
-   {
-    "id": "c2",
-    "text": "equal and opposite directions with the stated half-turn axis, both sides of the 1e-12 limit on the sine, the unwired defaults, and refusals of zero, non-finite and missing inputs"
-   }
-  ],
-  "ncases": 25
+  "ncases": 22,
+  "split_id": "D8-GH-SPLITB-6421"
  }
 ]

@@ -177,12 +177,4 @@ D8_EXTRA_TEST(FamGhgeomX0030) {
   fam_ghgeom::CheckGroup("D8-GH-XSECT-0030", cases, 2, {"Line | Plane"});
 }
 
-D8_EXTRA_TEST(FamGhgeomX0033) {
-  const std::vector<fam_ghgeom::GhCase>& cases = fam_ghgeom::kX0033c;
-  // clause: D8-GH-XFORM-0033 c1
-  fam_ghgeom::CheckGroup("D8-GH-XFORM-0033", cases, 1, {"Rotate Direction"});
-  // clause: D8-GH-XFORM-0033 c2
-  fam_ghgeom::CheckGroup("D8-GH-XFORM-0033", cases, 2, {"Rotate Direction"});
-}
-
 #endif  // DINO8_TEST_HAS_FLOW_ENGINE

@@ -87,6 +87,7 @@ inline void RunCase(const char* row, const GhCase& c) {
     d8test::Check(false, (what + ": the component exists in the palette").c_str());
     return;
   }
+  d8test::Check(g.Find(node->id) == node, (what + ": the node is kept in the graph").c_str());
   const fl::NodeDef& def = *node->def;
   const std::size_t nin = def.inputs.size();
   d8test::Check(nin == static_cast<std::size_t>(c.nin), (what + ": the component has the expected number of inputs").c_str());
