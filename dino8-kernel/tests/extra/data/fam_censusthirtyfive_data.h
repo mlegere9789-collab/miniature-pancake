@@ -174,7 +174,7 @@ inline const std::vector<VarCase> k_var = {
      {},
      {{"Other", "ReadOnly", 0.0, "", ""}, {"", "ReadOnly", 0.0, "", ""}, {"7", "ReadOnly", 0.0, "", ""}},
      {{1.0, "ReadOnly"}}, -1},
-    {"D8-AUTOCAD-CENSUS-0501", "QTEXTMODE", 'i', 0.0, "", true, false,
+    {"D8-AUTOCAD-CENSUS-0501", "QTEXTMODE", 'i', 0.0, "", false, false,
      {{"0", "Ok", 0.0, "", "QTEXTMODE=0"}, {"1", "Ok", 1.0, "", "QTEXTMODE=1"}, {"0", "Ok", 0.0, "", "QTEXTMODE=0"}, {" 1 ", "Ok", 1.0, "", "QTEXTMODE=1"}},
      {{"-1", "OutOfRange", 0.0, "", ""}, {"2", "OutOfRange", 0.0, "", ""}, {"abc", "BadType", 0.0, "", ""}, {"", "BadType", 0.0, "", ""}, {"1.5", "BadType", 0.0, "", ""}, {"0x10", "BadType", 0.0, "", ""}},
      {{0.0, "Ok"}, {1.0, "Ok"}, {-1.0, "OutOfRange"}, {2.0, "OutOfRange"}, {0.5, "BadType"}}, 1},

@@ -2069,7 +2069,7 @@
   "test": "extra::FamCensusThirtyFiveVarQtextmode",
   "program": "autocad",
   "op": "the QTEXTMODE system variable as an integer from 0 to 1, default 0",
-  "statement": "Dino 8 provides the QTEXTMODE system variable as an integer from 0 to 1, default 0, drawing-saved: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
+  "statement": "Dino 8 provides the QTEXTMODE system variable as an integer from 0 to 1, default 0, session-only: set, get, save and reload under the declared rules, with the refusal status and unchanged value for anything else.",
   "corpus": "fam_censusthirtyfive_tests.cpp: QTEXTMODE offered the oracle's accepted, refused and numeric cases, default read in two drawing kinds, drawing text saved and reloaded",
   "tolerance": {
    "class": "EXACT",

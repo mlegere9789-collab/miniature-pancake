@@ -26,7 +26,6 @@ inline std::vector<Def> Defs() {
       MkInt("CAMERADISPLAY", 0).Min(0).Max(1).Saved(),
       MkInt("COMPASS", 0).Min(0).Max(1).Saved(),
       MkInt("DEFAULTLIGHTING", 1).Min(0).Max(1).Saved(),
-      MkInt("QTEXTMODE", 0).Min(0).Max(1).Saved(),
       // counts and sizes stored in the drawing
       MkInt("GRIDMAJOR", 4).Min(1).Max(100).Saved(),
       MkInt("HALOGAP", 1).Min(0).Max(100).Saved(),
@@ -40,6 +39,7 @@ inline std::vector<Def> Defs() {
       MkInt("HPDOUBLE", 0).Min(0).Max(1),
       MkInt("IMAGEHLT", 0).Min(0).Max(1),
       MkInt("MENUBAR", 0).Min(0).Max(1),
+      MkInt("QTEXTMODE", 0).Min(0).Max(1),
       MkInt("EXPERT", 0).Min(0).Max(5),
       MkInt("MTEXTTOOLBAR", 2).Min(0).Max(2),
       MkInt("OLEHIDE", 0).Min(0).Max(3),

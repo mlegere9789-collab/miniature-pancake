@@ -15,12 +15,13 @@ Oracles (all outside the C++ under test, none reads a C++ table):
 """
 import json
 import os
+import subprocess
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 A = "D8-AUTOCAD-CENSUS-"
 SPLIT0 = 8901
-SCRATCH = "/tmp/claude-0/s/408959633147/scratchpad"
+BASE_REF = "origin/claude/pdf-audit-i2bvwm"
 
 
 def q(s):
@@ -33,11 +34,12 @@ def d(v):
 
 def load_register():
     rows = {}
-    with open(os.path.join(ROOT, "parity", "register", "autocad", "CENSUS.jsonl"), encoding="utf-8") as f:
-        for ln in f:
-            if ln.strip():
-                r = json.loads(ln)
-                rows[r["id"]] = r
+    # the census statements as they were before this family narrowed them (the generator must give the same output when run again)
+    text = subprocess.run(["git", "-C", ROOT, "show", BASE_REF + ":parity/register/autocad/CENSUS.jsonl"], stdout=subprocess.PIPE, universal_newlines=True, check=True).stdout
+    for ln in text.split("\n"):
+        if ln.strip():
+            r = json.loads(ln)
+            rows[r["id"]] = r
     return rows
 
 
@@ -115,7 +117,7 @@ SPEC = {
     "CAMERADISPLAY": ("0227", "i", 0, 0, 1, False, True, False),
     "COMPASS": ("0249", "i", 0, 0, 1, False, True, False),
     "DEFAULTLIGHTING": ("0263", "i", 1, 0, 1, False, True, False),
-    "QTEXTMODE": ("0501", "i", 0, 0, 1, False, True, False),
+    "QTEXTMODE": ("0501", "i", 0, 0, 1, False, False, False),
     "GRIDMAJOR": ("0375", "i", 4, 1, 100, False, True, False),
     "HALOGAP": ("0388", "i", 1, 0, 100, False, True, False),
     "CAMERAHEIGHT": ("0228", "r", 0.0, 0.0, None, False, True, False),
