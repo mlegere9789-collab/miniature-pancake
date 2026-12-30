@@ -22,7 +22,7 @@ a = ap.parse_args()
 K = "dino8-kernel/include/dino8/kernel/"
 GROUPS = {
     "sq29": (K + "outscape_sq29.h", "all code of the header, lines 28 to the end"),
-    "sq21": (K + "outscape_sq21.h", "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction"),
+    "sq21": (K + "outscape_sq21.h", "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction; the eight unit factors of MetresPerUnit (lines 118 to 128) give mutgate2 no mutants and are pinned by 8 hand-made mutants, one 0.1 percent change per factor, all killed by the 0603 and 0611 tests (parity/qc/w0_p2_enscape_gate/own_mutants.json)"),
     "calc": (K + "outscape_calc.h", "LogAverageLuminance, AutoExposureScale, LinearToSrgb8, ToneReinhard and the table read of IesProfile::CandelaAt (the guards, the fold of the horizontal angle, the search over the angles and the bilinear read); the Layout() classification and the symmetric horizontal layouts are outside the claim, since a table that is none of them is read as it stands"),
     "post": (K + "outscape_post.h", "WhiteBalanceGains, ApplyWhiteBalance, ArtisticVignetteGain, ApplyArtisticVignette, ApplyLensStage"),
     "small": (K + "outscape_sq24.h", "CosSinDeg, InverseTransformTexCoord, BumpNormalFromHeightMap, TwoSidedNormal"),
@@ -39,6 +39,9 @@ ROWGROUPS = {
     "1809": ["sq29", "small", "sq21", "anim"], "2601": ["sq29", "cam"], "2603": ["sq29"],
 }
 rows = json.load(open(os.path.join(ROOT, "tools", "xo", "family_harness", "enscape_rows.json"), encoding="utf-8"))
+own_path = os.path.join(ROOT, "parity", "qc", "w0_p2_enscape_gate", "own_mutants.json")
+own = json.load(open(own_path, encoding="utf-8")) if os.path.exists(own_path) else []
+OWN_ROWS = ("0603", "0611")  # the rows whose tests pin the unit factors
 outdir = os.path.join(ROOT, "parity", "qc", "w0_p2_enscape_gate")
 os.makedirs(outdir, exist_ok=True)
 gate, rel = {}, {}
@@ -59,11 +62,11 @@ for r in rows:
     killed = sum(gate[g]["killed"] for g in gs)
     survived = sum(gate[g]["survived"] for g in gs)
     gfiles = [rel[g] for g in gs]
-    manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": gfiles, "own_mutants": 0, "own_killed": 0, "split_rows": [r["split_id"]],
+    manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": gfiles, "own_mutants": len(own) if suf in OWN_ROWS else 0, "own_killed": sum(1 for o in own if o["status"].startswith("killed")) if suf in OWN_ROWS else 0, "split_rows": [r["split_id"]],
                              "claim_map": {GROUPS[g][0]: GROUPS[g][1] for g in gs}})
     lines.append(json.dumps({"row": r["id"], "tests": [r["test"]], "files": [GROUPS[g][0] for g in gs], "gate_files": gfiles, "gate_kill_rate": round(killed / float(killed + survived), 4),
-                             "gate_mutants": valid, "gate_group": "enscape_family", "gate_scope": "; ".join("%s: %s" % (GROUPS[g][0].split("/")[-1], GROUPS[g][1]) for g in gs) + "; every mutant of the ranges, seed %s, branch tip" % a.seed,
-                             "survivors_justified": surv.get("justified", []), "own_mutants": 0, "own_killed": 0}))
+                             "gate_mutants": valid, "gate_group": "enscape_family", "gate_scope": "; ".join("%s: %s" % (GROUPS[g][0].split("/")[-1], GROUPS[g][1]) for g in gs) + "; every mutant of the ranges, seeds " + ", ".join("%s %s" % (g, gate[g]["seed"]) for g in gs) + ", run at the branch tip commit " + gate[gs[0]]["commit"][:12],
+                             "survivors_justified": surv.get("justified", []), "own_mutants": len(own) if suf in OWN_ROWS else 0, "own_killed": sum(1 for o in own if o["status"].startswith("killed")) if suf in OWN_ROWS else 0}))
 json.dump(manifest, open(os.path.join(ROOT, "tools", "xo", "batch_enscape.json"), "w"), indent=1)
 open(os.path.join(ROOT, "parity", "qc", "w0_p2_enscape_mutants.jsonl"), "w").write("\n".join(lines) + "\n")
 tot = lambda k: sum(g[k] for g in gate.values())

@@ -16,6 +16,10 @@
     {
      "id": "c2",
      "text": "opacity NaN counts as 0, opacity above 1 or infinite as 1, negative as 0, and opacity 0 leaves the image bit for bit"
+    },
+    {
+     "id": "c3",
+     "text": "pixels outside the box along the width, the height and the depth, pixels that see no surface and a buffer with fewer or more pixels than the image keep their colour (at opacity 0.5 and 1)"
     }
    ],
    "gate_files": [
@@ -30,7 +34,7 @@
    ],
    "claim_map": {
     "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
-    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction",
+    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction; the eight unit factors of MetresPerUnit (lines 118 to 128) give mutgate2 no mutants and are pinned by 8 hand-made mutants, one 0.1 percent change per factor, all killed by the 0603 and 0611 tests (parity/qc/w0_p2_enscape_gate/own_mutants.json)",
     "dino8-kernel/include/dino8/kernel/outscape_anim.h": "Pt3 operators, Dot, Cross, Norm, Unit"
    }
   },
@@ -54,14 +58,14 @@
     "parity/qc/w0_p2_enscape_gate/sq21.json",
     "parity/qc/w0_p2_enscape_gate/anim.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 8,
+   "own_killed": 8,
    "split_rows": [
     "D8-ENSCAPE-SPLITB-5702"
    ],
    "claim_map": {
     "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
-    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction",
+    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction; the eight unit factors of MetresPerUnit (lines 118 to 128) give mutgate2 no mutants and are pinned by 8 hand-made mutants, one 0.1 percent change per factor, all killed by the 0603 and 0611 tests (parity/qc/w0_p2_enscape_gate/own_mutants.json)",
     "dino8-kernel/include/dino8/kernel/outscape_anim.h": "Pt3 operators, Dot, Cross, Norm, Unit"
    }
   },
@@ -96,7 +100,7 @@
    ],
    "claim_map": {
     "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
-    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction",
+    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction; the eight unit factors of MetresPerUnit (lines 118 to 128) give mutgate2 no mutants and are pinned by 8 hand-made mutants, one 0.1 percent change per factor, all killed by the 0603 and 0611 tests (parity/qc/w0_p2_enscape_gate/own_mutants.json)",
     "dino8-kernel/include/dino8/kernel/outscape_calc.h": "LogAverageLuminance, AutoExposureScale, LinearToSrgb8, ToneReinhard and the table read of IesProfile::CandelaAt (the guards, the fold of the horizontal angle, the search over the angles and the bilinear read); the Layout() classification and the symmetric horizontal layouts are outside the claim, since a table that is none of them is read as it stands"
    }
   },
@@ -159,7 +163,7 @@
    ],
    "claim_map": {
     "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
-    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction"
+    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction; the eight unit factors of MetresPerUnit (lines 118 to 128) give mutgate2 no mutants and are pinned by 8 hand-made mutants, one 0.1 percent change per factor, all killed by the 0603 and 0611 tests (parity/qc/w0_p2_enscape_gate/own_mutants.json)"
    }
   },
   {
@@ -189,7 +193,7 @@
    ],
    "claim_map": {
     "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
-    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction",
+    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction; the eight unit factors of MetresPerUnit (lines 118 to 128) give mutgate2 no mutants and are pinned by 8 hand-made mutants, one 0.1 percent change per factor, all killed by the 0603 and 0611 tests (parity/qc/w0_p2_enscape_gate/own_mutants.json)",
     "dino8-kernel/include/dino8/kernel/outscape_anim.h": "Pt3 operators, Dot, Cross, Norm, Unit"
    }
   },
@@ -212,14 +216,14 @@
     "parity/qc/w0_p2_enscape_gate/sq29.json",
     "parity/qc/w0_p2_enscape_gate/sq21.json"
    ],
-   "own_mutants": 0,
-   "own_killed": 0,
+   "own_mutants": 8,
+   "own_killed": 8,
    "split_rows": [
     "D8-ENSCAPE-SPLITB-5707"
    ],
    "claim_map": {
     "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
-    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction"
+    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction; the eight unit factors of MetresPerUnit (lines 118 to 128) give mutgate2 no mutants and are pinned by 8 hand-made mutants, one 0.1 percent change per factor, all killed by the 0603 and 0611 tests (parity/qc/w0_p2_enscape_gate/own_mutants.json)"
    }
   },
   {
@@ -230,7 +234,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "bilinear and nearest reading at texel centres, between texels and beyond the outermost centres of 4x2 and 3x2 images, and on the cylinder without fade"
+     "text": "bilinear and nearest reading at texel centres, between texels and beyond the outermost centres of 4x3 and 3x2 images, and on the cylinder without fade"
     },
     {
      "id": "c2",
@@ -249,7 +253,7 @@
    ],
    "claim_map": {
     "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
-    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction",
+    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction; the eight unit factors of MetresPerUnit (lines 118 to 128) give mutgate2 no mutants and are pinned by 8 hand-made mutants, one 0.1 percent change per factor, all killed by the 0603 and 0611 tests (parity/qc/w0_p2_enscape_gate/own_mutants.json)",
     "dino8-kernel/include/dino8/kernel/outscape_anim.h": "Pt3 operators, Dot, Cross, Norm, Unit"
    }
   },
@@ -284,7 +288,7 @@
    ],
    "claim_map": {
     "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
-    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction",
+    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction; the eight unit factors of MetresPerUnit (lines 118 to 128) give mutgate2 no mutants and are pinned by 8 hand-made mutants, one 0.1 percent change per factor, all killed by the 0603 and 0611 tests (parity/qc/w0_p2_enscape_gate/own_mutants.json)",
     "dino8-kernel/include/dino8/kernel/outscape_anim.h": "Pt3 operators, Dot, Cross, Norm, Unit"
    }
   },
@@ -322,7 +326,7 @@
    ],
    "claim_map": {
     "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
-    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction",
+    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction; the eight unit factors of MetresPerUnit (lines 118 to 128) give mutgate2 no mutants and are pinned by 8 hand-made mutants, one 0.1 percent change per factor, all killed by the 0603 and 0611 tests (parity/qc/w0_p2_enscape_gate/own_mutants.json)",
     "dino8-kernel/include/dino8/kernel/outscape_post.h": "WhiteBalanceGains, ApplyWhiteBalance, ArtisticVignetteGain, ApplyArtisticVignette, ApplyLensStage",
     "dino8-kernel/include/dino8/kernel/outscape_calc.h": "LogAverageLuminance, AutoExposureScale, LinearToSrgb8, ToneReinhard and the table read of IesProfile::CandelaAt (the guards, the fold of the horizontal angle, the search over the angles and the bilinear read); the Layout() classification and the symmetric horizontal layouts are outside the claim, since a table that is none of them is read as it stands",
     "dino8-kernel/include/dino8/kernel/outscape_grade.h": "AdjustSaturation",
@@ -349,7 +353,7 @@
     },
     {
      "id": "c4",
-     "text": "the night frame and the daylit frame reach the same mean display value"
+     "text": "the night frame (800 lumens) and the daylit frame (100000 lumens): each mean display value and scale matches the model within 1e-9, the two means differ by under 1e-5 (the difference itself is pinned), and the darker frame gets the larger scale"
     }
    ],
    "gate_files": [
@@ -459,7 +463,7 @@
    "claim_map": {
     "dino8-kernel/include/dino8/kernel/outscape_sq29.h": "all code of the header, lines 28 to the end",
     "dino8-kernel/include/dino8/kernel/outscape_sq24.h": "CosSinDeg, InverseTransformTexCoord, BumpNormalFromHeightMap, TwoSidedNormal",
-    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction",
+    "dino8-kernel/include/dino8/kernel/outscape_sq21.h": "DecalProject, DecalSizeFromImage, Clamp01OrZero, DecalComposite, CameraSpaceDepth, MetresPerUnit, LengthToMetres, PointToMetres, the Reinhard case of ApplyToneChoice, RunGrade, HenyeyGreenstein, LitThroughSlit, IesOpeningMetres, FoggedRadiance, ClearAirExtinction; the eight unit factors of MetresPerUnit (lines 118 to 128) give mutgate2 no mutants and are pinned by 8 hand-made mutants, one 0.1 percent change per factor, all killed by the 0603 and 0611 tests (parity/qc/w0_p2_enscape_gate/own_mutants.json)",
     "dino8-kernel/include/dino8/kernel/outscape_anim.h": "Pt3 operators, Dot, Cross, Norm, Unit"
    }
   },
@@ -479,7 +483,7 @@
     },
     {
      "id": "c3",
-     "text": "every corner of the scene between 0 and 1 in the depth buffer"
+     "text": "the corners of the scene in front of the camera between 0 and 1 in the depth buffer, and NaN for corners at or behind the camera"
     },
     {
      "id": "c4",
