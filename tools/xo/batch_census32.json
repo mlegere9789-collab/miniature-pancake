@@ -1,0 +1,2290 @@
+{
+ "batch_id": "p2-census32",
+ "branch": "w0-p2-census32",
+ "scope_note": "These credits cover 60 Revit census rows (core list, math and text nodes and the four lacing modes) rewritten into clauses on Dino 8 own core-node value model (corenode_library.h): declared ports, closed-form results, refusals with a message, lacing as a Dino-defined rule; each is pinned by tables from an independent Python oracle; none claims equality with the vendor program.",
+ "claim_map": {
+  "file": "two header files corenode_library.h and corenode_values.h, see the groups",
+  "note": "every mutant of the listed lines, --max-per-line 100 --max 5000 (above the candidate counts, nothing sampled out), the whole family test filter FamCensusThirtyTwo, at the branch tip with seed 47; the test reader builds expected values by fields so they do not pass through the constructors under test",
+  "tests_run": "all 60 tests of the family against every group",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census32_gate/helpers.json",
+    "file": "dino8-kernel/include/dino8/kernel/corenode_library.h",
+    "lines": "1-258",
+    "what": "the shared helpers of the node table: Good, Bad, IsWhole, TypeAccepts, Numbers, Has, Flatten, NumberList, Finite, Shifted, Unique, Sliced, Chopped, Sorted, Extreme, RangeOf, Rounded, Replaced, Split, Joined, SetOp and the table row builder E",
+    "excluded": "nothing inside the listed lines",
+    "rows": [
+     "D8-REVIT-CENSUS-1379",
+     "D8-REVIT-CENSUS-1380",
+     "D8-REVIT-CENSUS-1381",
+     "D8-REVIT-CENSUS-1382",
+     "D8-REVIT-CENSUS-1383",
+     "D8-REVIT-CENSUS-1384",
+     "D8-REVIT-CENSUS-1385",
+     "D8-REVIT-CENSUS-1388",
+     "D8-REVIT-CENSUS-1389",
+     "D8-REVIT-CENSUS-1391",
+     "D8-REVIT-CENSUS-1393",
+     "D8-REVIT-CENSUS-1395",
+     "D8-REVIT-CENSUS-1403",
+     "D8-REVIT-CENSUS-1396",
+     "D8-REVIT-CENSUS-1397",
+     "D8-REVIT-CENSUS-1400",
+     "D8-REVIT-CENSUS-1402",
+     "D8-REVIT-CENSUS-1405",
+     "D8-REVIT-CENSUS-1406",
+     "D8-REVIT-CENSUS-1410",
+     "D8-REVIT-CENSUS-1414",
+     "D8-REVIT-CENSUS-1416",
+     "D8-REVIT-CENSUS-1417",
+     "D8-REVIT-CENSUS-1418",
+     "D8-REVIT-CENSUS-1419",
+     "D8-REVIT-CENSUS-1420",
+     "D8-REVIT-CENSUS-1427",
+     "D8-REVIT-CENSUS-1429",
+     "D8-REVIT-CENSUS-1438",
+     "D8-REVIT-CENSUS-1439",
+     "D8-REVIT-CENSUS-1440",
+     "D8-REVIT-CENSUS-1441",
+     "D8-REVIT-CENSUS-1442",
+     "D8-REVIT-CENSUS-1443",
+     "D8-REVIT-CENSUS-1448",
+     "D8-REVIT-CENSUS-1446",
+     "D8-REVIT-CENSUS-1449",
+     "D8-REVIT-CENSUS-1450",
+     "D8-REVIT-CENSUS-1458",
+     "D8-REVIT-CENSUS-1459",
+     "D8-REVIT-CENSUS-1464",
+     "D8-REVIT-CENSUS-1465",
+     "D8-REVIT-CENSUS-1466",
+     "D8-REVIT-CENSUS-1467",
+     "D8-REVIT-CENSUS-1468",
+     "D8-REVIT-CENSUS-1469",
+     "D8-REVIT-CENSUS-1470",
+     "D8-REVIT-CENSUS-1471",
+     "D8-REVIT-CENSUS-1506",
+     "D8-REVIT-CENSUS-1507",
+     "D8-REVIT-CENSUS-1508",
+     "D8-REVIT-CENSUS-1513",
+     "D8-REVIT-CENSUS-1509",
+     "D8-REVIT-CENSUS-1510",
+     "D8-REVIT-CENSUS-1511",
+     "D8-REVIT-CENSUS-1512",
+     "D8-REVIT-CENSUS-1431",
+     "D8-REVIT-CENSUS-1432",
+     "D8-REVIT-CENSUS-1433",
+     "D8-REVIT-CENSUS-1434"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "file": "dino8-kernel/include/dino8/kernel/corenode_library.h",
+    "lines": "259-368",
+    "what": "the table rows of the list nodes (Create to Slice) with their ports and closures",
+    "excluded": "nothing",
+    "rows": [
+     "D8-REVIT-CENSUS-1379",
+     "D8-REVIT-CENSUS-1380",
+     "D8-REVIT-CENSUS-1381",
+     "D8-REVIT-CENSUS-1382",
+     "D8-REVIT-CENSUS-1383",
+     "D8-REVIT-CENSUS-1384",
+     "D8-REVIT-CENSUS-1385",
+     "D8-REVIT-CENSUS-1388",
+     "D8-REVIT-CENSUS-1389",
+     "D8-REVIT-CENSUS-1391",
+     "D8-REVIT-CENSUS-1393",
+     "D8-REVIT-CENSUS-1395",
+     "D8-REVIT-CENSUS-1403",
+     "D8-REVIT-CENSUS-1396",
+     "D8-REVIT-CENSUS-1397",
+     "D8-REVIT-CENSUS-1400",
+     "D8-REVIT-CENSUS-1402",
+     "D8-REVIT-CENSUS-1405",
+     "D8-REVIT-CENSUS-1406",
+     "D8-REVIT-CENSUS-1410",
+     "D8-REVIT-CENSUS-1414",
+     "D8-REVIT-CENSUS-1416",
+     "D8-REVIT-CENSUS-1417",
+     "D8-REVIT-CENSUS-1418",
+     "D8-REVIT-CENSUS-1419",
+     "D8-REVIT-CENSUS-1420",
+     "D8-REVIT-CENSUS-1427",
+     "D8-REVIT-CENSUS-1429",
+     "D8-REVIT-CENSUS-1438",
+     "D8-REVIT-CENSUS-1439",
+     "D8-REVIT-CENSUS-1440",
+     "D8-REVIT-CENSUS-1441",
+     "D8-REVIT-CENSUS-1442",
+     "D8-REVIT-CENSUS-1443",
+     "D8-REVIT-CENSUS-1448",
+     "D8-REVIT-CENSUS-1446",
+     "D8-REVIT-CENSUS-1449",
+     "D8-REVIT-CENSUS-1450",
+     "D8-REVIT-CENSUS-1458",
+     "D8-REVIT-CENSUS-1459",
+     "D8-REVIT-CENSUS-1464",
+     "D8-REVIT-CENSUS-1465",
+     "D8-REVIT-CENSUS-1466",
+     "D8-REVIT-CENSUS-1467",
+     "D8-REVIT-CENSUS-1468",
+     "D8-REVIT-CENSUS-1469",
+     "D8-REVIT-CENSUS-1470",
+     "D8-REVIT-CENSUS-1471",
+     "D8-REVIT-CENSUS-1506",
+     "D8-REVIT-CENSUS-1507",
+     "D8-REVIT-CENSUS-1508",
+     "D8-REVIT-CENSUS-1513",
+     "D8-REVIT-CENSUS-1509",
+     "D8-REVIT-CENSUS-1510",
+     "D8-REVIT-CENSUS-1511",
+     "D8-REVIT-CENSUS-1512",
+     "D8-REVIT-CENSUS-1431",
+     "D8-REVIT-CENSUS-1432",
+     "D8-REVIT-CENSUS-1433",
+     "D8-REVIT-CENSUS-1434"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "file": "dino8-kernel/include/dino8/kernel/corenode_library.h",
+    "lines": "369-620",
+    "what": "the table rows of the math and text nodes, FindSpec, PortFor, Describe, Evaluate, LaceTuples and EvaluateLaced",
+    "excluded": "nothing",
+    "rows": [
+     "D8-REVIT-CENSUS-1379",
+     "D8-REVIT-CENSUS-1380",
+     "D8-REVIT-CENSUS-1381",
+     "D8-REVIT-CENSUS-1382",
+     "D8-REVIT-CENSUS-1383",
+     "D8-REVIT-CENSUS-1384",
+     "D8-REVIT-CENSUS-1385",
+     "D8-REVIT-CENSUS-1388",
+     "D8-REVIT-CENSUS-1389",
+     "D8-REVIT-CENSUS-1391",
+     "D8-REVIT-CENSUS-1393",
+     "D8-REVIT-CENSUS-1395",
+     "D8-REVIT-CENSUS-1403",
+     "D8-REVIT-CENSUS-1396",
+     "D8-REVIT-CENSUS-1397",
+     "D8-REVIT-CENSUS-1400",
+     "D8-REVIT-CENSUS-1402",
+     "D8-REVIT-CENSUS-1405",
+     "D8-REVIT-CENSUS-1406",
+     "D8-REVIT-CENSUS-1410",
+     "D8-REVIT-CENSUS-1414",
+     "D8-REVIT-CENSUS-1416",
+     "D8-REVIT-CENSUS-1417",
+     "D8-REVIT-CENSUS-1418",
+     "D8-REVIT-CENSUS-1419",
+     "D8-REVIT-CENSUS-1420",
+     "D8-REVIT-CENSUS-1427",
+     "D8-REVIT-CENSUS-1429",
+     "D8-REVIT-CENSUS-1438",
+     "D8-REVIT-CENSUS-1439",
+     "D8-REVIT-CENSUS-1440",
+     "D8-REVIT-CENSUS-1441",
+     "D8-REVIT-CENSUS-1442",
+     "D8-REVIT-CENSUS-1443",
+     "D8-REVIT-CENSUS-1448",
+     "D8-REVIT-CENSUS-1446",
+     "D8-REVIT-CENSUS-1449",
+     "D8-REVIT-CENSUS-1450",
+     "D8-REVIT-CENSUS-1458",
+     "D8-REVIT-CENSUS-1459",
+     "D8-REVIT-CENSUS-1464",
+     "D8-REVIT-CENSUS-1465",
+     "D8-REVIT-CENSUS-1466",
+     "D8-REVIT-CENSUS-1467",
+     "D8-REVIT-CENSUS-1468",
+     "D8-REVIT-CENSUS-1469",
+     "D8-REVIT-CENSUS-1470",
+     "D8-REVIT-CENSUS-1471",
+     "D8-REVIT-CENSUS-1506",
+     "D8-REVIT-CENSUS-1507",
+     "D8-REVIT-CENSUS-1508",
+     "D8-REVIT-CENSUS-1513",
+     "D8-REVIT-CENSUS-1509",
+     "D8-REVIT-CENSUS-1510",
+     "D8-REVIT-CENSUS-1511",
+     "D8-REVIT-CENSUS-1512",
+     "D8-REVIT-CENSUS-1431",
+     "D8-REVIT-CENSUS-1432",
+     "D8-REVIT-CENSUS-1433",
+     "D8-REVIT-CENSUS-1434"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census32_gate/values.json",
+    "file": "dino8-kernel/include/dino8/kernel/corenode_values.h",
+    "lines": "1-120",
+    "what": "the value constructors MakeNull, MakeBool, MakeNumber, MakeString, MakeList, MakeDictionary, KindName and DeepEqual",
+    "excluded": "nothing",
+    "rows": [
+     "D8-REVIT-CENSUS-1379",
+     "D8-REVIT-CENSUS-1380",
+     "D8-REVIT-CENSUS-1381",
+     "D8-REVIT-CENSUS-1382",
+     "D8-REVIT-CENSUS-1383",
+     "D8-REVIT-CENSUS-1384",
+     "D8-REVIT-CENSUS-1385",
+     "D8-REVIT-CENSUS-1388",
+     "D8-REVIT-CENSUS-1389",
+     "D8-REVIT-CENSUS-1391",
+     "D8-REVIT-CENSUS-1393",
+     "D8-REVIT-CENSUS-1395",
+     "D8-REVIT-CENSUS-1403",
+     "D8-REVIT-CENSUS-1396",
+     "D8-REVIT-CENSUS-1397",
+     "D8-REVIT-CENSUS-1400",
+     "D8-REVIT-CENSUS-1402",
+     "D8-REVIT-CENSUS-1405",
+     "D8-REVIT-CENSUS-1406",
+     "D8-REVIT-CENSUS-1410",
+     "D8-REVIT-CENSUS-1414",
+     "D8-REVIT-CENSUS-1416",
+     "D8-REVIT-CENSUS-1417",
+     "D8-REVIT-CENSUS-1418",
+     "D8-REVIT-CENSUS-1419",
+     "D8-REVIT-CENSUS-1420",
+     "D8-REVIT-CENSUS-1427",
+     "D8-REVIT-CENSUS-1429",
+     "D8-REVIT-CENSUS-1438",
+     "D8-REVIT-CENSUS-1439",
+     "D8-REVIT-CENSUS-1440",
+     "D8-REVIT-CENSUS-1441",
+     "D8-REVIT-CENSUS-1442",
+     "D8-REVIT-CENSUS-1443",
+     "D8-REVIT-CENSUS-1448",
+     "D8-REVIT-CENSUS-1446",
+     "D8-REVIT-CENSUS-1449",
+     "D8-REVIT-CENSUS-1450",
+     "D8-REVIT-CENSUS-1458",
+     "D8-REVIT-CENSUS-1459",
+     "D8-REVIT-CENSUS-1464",
+     "D8-REVIT-CENSUS-1465",
+     "D8-REVIT-CENSUS-1466",
+     "D8-REVIT-CENSUS-1467",
+     "D8-REVIT-CENSUS-1468",
+     "D8-REVIT-CENSUS-1469",
+     "D8-REVIT-CENSUS-1470",
+     "D8-REVIT-CENSUS-1471",
+     "D8-REVIT-CENSUS-1506",
+     "D8-REVIT-CENSUS-1507",
+     "D8-REVIT-CENSUS-1508",
+     "D8-REVIT-CENSUS-1513",
+     "D8-REVIT-CENSUS-1509",
+     "D8-REVIT-CENSUS-1510",
+     "D8-REVIT-CENSUS-1511",
+     "D8-REVIT-CENSUS-1512",
+     "D8-REVIT-CENSUS-1431",
+     "D8-REVIT-CENSUS-1432",
+     "D8-REVIT-CENSUS-1433",
+     "D8-REVIT-CENSUS-1434"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-REVIT-CENSUS-1379",
+   "tests": [
+    "extra::FamCensusThirtyTwoListCreate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.Create(item:any...)->list"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives a list of its inputs in order, any number of them (also none), each input kept as one item whatever its type"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8601"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1380",
+   "tests": [
+    "extra::FamCensusThirtyTwoListAddItemToEnd"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.AddItemToEnd(list:list,item:any)->list"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the list with the item appended as one new last item (a list item stays one item)"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"List.AddItemToEnd: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.AddItemToEnd: expects <n> inputs, got <m>\""
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8602"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1381",
+   "tests": [
+    "extra::FamCensusThirtyTwoListAddItemToFront"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.AddItemToFront(item:any,list:list)->list"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the list with the item put in front as one new first item (a list item stays one item)"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"List.AddItemToFront: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.AddItemToFront: expects <n> inputs, got <m>\""
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8603"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1382",
+   "tests": [
+    "extra::FamCensusThirtyTwoListAllIndicesOf"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.AllIndicesOf(list:list,item:any)->list"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the ascending indices of every item equal to the given item, by structural equality of kind and content (1 is not true, \"1\" is not 1, [1] equals [1]); an empty list when none"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"List.AllIndicesOf: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.AllIndicesOf: expects <n> inputs, got <m>\""
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8604"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1383",
+   "tests": [
+    "extra::FamCensusThirtyTwoListAllTrue"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.AllTrue(list:list)->bool"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it is true when every item is the boolean true, and true for an empty list; an item that is not a boolean is refused naming its index"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"List.AllTrue: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.AllTrue: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"List.AllTrue: ...\" and no result: an item that is not a boolean; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8605"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1384",
+   "tests": [
+    "extra::FamCensusThirtyTwoListAnyTrue"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.AnyTrue(list:list)->bool"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it is true when at least one item is the boolean true, and false for an empty list; an item that is not a boolean is refused naming its index"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"List.AnyTrue: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.AnyTrue: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"List.AnyTrue: ...\" and no result: an item that is not a boolean; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8606"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1385",
+   "tests": [
+    "extra::FamCensusThirtyTwoListChop"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.Chop(list:list,lengths:list)->list"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it cuts the list into consecutive sublists, taking the lengths in turn and starting again from the first length when they run out; the last sublist may be shorter; an empty list gives an empty list"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"List.Chop: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.Chop: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"List.Chop: ...\" and no result: a length list that is empty, or holds a length that is not a whole number of at least 1; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8607"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1388",
+   "tests": [
+    "extra::FamCensusThirtyTwoListContains"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.Contains(list:list,item:any)->bool"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it is true when some item equals the given item by structural equality"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"List.Contains: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.Contains: expects <n> inputs, got <m>\""
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8608"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1389",
+   "tests": [
+    "extra::FamCensusThirtyTwoListCount"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.Count(list:list)->int"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the number of items of the list at its top level"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"List.Count: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.Count: expects <n> inputs, got <m>\""
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8609"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1391",
+   "tests": [
+    "extra::FamCensusThirtyTwoListDropItems"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.DropItems(list:list,amount:int)->list"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it removes the first amount items, or the last |amount| items when amount is negative; an amount larger than the list leaves an empty list"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"List.DropItems: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.DropItems: expects <n> inputs, got <m>\""
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8610"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1393",
+   "tests": [
+    "extra::FamCensusThirtyTwoListEquals"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.Equals(a:any,b:any)->bool"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it is true when the two inputs, of any kind, are structurally equal: same kind, same content, lists and dictionaries item by item in order (dictionary key order counts), numbers exactly"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"List.Equals: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.Equals: expects <n> inputs, got <m>\""
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8611"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1395",
+   "tests": [
+    "extra::FamCensusThirtyTwoListFirstItem"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.FirstItem(list:list)->any"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the first item of the list; an empty list is refused"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"List.FirstItem: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.FirstItem: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"List.FirstItem: ...\" and no result: an empty list; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8612"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1403",
+   "tests": [
+    "extra::FamCensusThirtyTwoListLastItem"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.LastItem(list:list)->any"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the last item of the list; an empty list is refused"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"List.LastItem: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.LastItem: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"List.LastItem: ...\" and no result: an empty list; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8613"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1396",
+   "tests": [
+    "extra::FamCensusThirtyTwoListFlatten"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.Flatten(list:list,amount:int)->list"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it removes nesting: amount levels of lists are replaced by their items, amount -1 removes all levels, 0 changes nothing; empty lists inside vanish"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"List.Flatten: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.Flatten: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"List.Flatten: ...\" and no result: an amount below -1; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8614"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1397",
+   "tests": [
+    "extra::FamCensusThirtyTwoListGetItemAtIndex"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.GetItemAtIndex(list:list,index:int)->any"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the item at the index, counting from 0, or from the end when the index is negative (-1 is the last item); an index outside the list is refused"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"List.GetItemAtIndex: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.GetItemAtIndex: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"List.GetItemAtIndex: ...\" and no result: an index at or past the length, or before minus the length; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8615"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1400",
+   "tests": [
+    "extra::FamCensusThirtyTwoListInsert"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.Insert(list:list,item:any,index:int)->list"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the list with the item inserted so that it ends up at the index (0 puts it first, the length puts it last); a list item stays one item"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"List.Insert: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.Insert: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"List.Insert: ...\" and no result: an index below 0 or above the length; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8616"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1402",
+   "tests": [
+    "extra::FamCensusThirtyTwoListJoin"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.Join(lists:list)->list"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it concatenates the lists held in the input list into one list, one level only"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"List.Join: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.Join: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"List.Join: ...\" and no result: an item that is not a list; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8617"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1405",
+   "tests": [
+    "extra::FamCensusThirtyTwoListMaximumItem"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.MaximumItem(list:list)->number"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the largest of a list of numbers; an empty list or an item that is not a number is refused"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"List.MaximumItem: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.MaximumItem: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"List.MaximumItem: ...\" and no result: an empty list, an item that is not a finite number; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8618"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1406",
+   "tests": [
+    "extra::FamCensusThirtyTwoListMinimumItem"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.MinimumItem(list:list)->number"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the smallest of a list of numbers; an empty list or an item that is not a number is refused"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"List.MinimumItem: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.MinimumItem: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"List.MinimumItem: ...\" and no result: an empty list, an item that is not a finite number; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8619"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1410",
+   "tests": [
+    "extra::FamCensusThirtyTwoListRemoveItemAtIndex"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.RemoveItemAtIndex(list:list,indices:list)->list"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the list without the items at the listed indices (repeats are harmless, order is kept)"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"List.RemoveItemAtIndex: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.RemoveItemAtIndex: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"List.RemoveItemAtIndex: ...\" and no result: an index that is not a whole number from 0 to length - 1; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8620"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1414",
+   "tests": [
+    "extra::FamCensusThirtyTwoListReverse"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.Reverse(list:list)->list"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the items in reverse order"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"List.Reverse: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.Reverse: expects <n> inputs, got <m>\""
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8621"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1416",
+   "tests": [
+    "extra::FamCensusThirtyTwoListSetDifference"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.SetDifference(a:list,b:list)->list"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the distinct items of the first list, in order of first appearance, that do not occur in the second (structural equality)"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"List.SetDifference: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.SetDifference: expects <n> inputs, got <m>\""
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8622"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1417",
+   "tests": [
+    "extra::FamCensusThirtyTwoListSetIntersection"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.SetIntersection(a:list,b:list)->list"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the distinct items of the first list, in order of first appearance, that also occur in the second (structural equality)"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"List.SetIntersection: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.SetIntersection: expects <n> inputs, got <m>\""
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8623"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1418",
+   "tests": [
+    "extra::FamCensusThirtyTwoListSetUnion"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.SetUnion(a:list,b:list)->list"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the distinct items of the first list followed by the distinct items of the second that are not yet there, in order of first appearance"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"List.SetUnion: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.SetUnion: expects <n> inputs, got <m>\""
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8624"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1419",
+   "tests": [
+    "extra::FamCensusThirtyTwoListShiftIndices"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.ShiftIndices(list:list,amount:int)->list"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it moves every item amount places toward the end, wrapping around (negative amounts move toward the start); an empty list stays empty"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"List.ShiftIndices: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.ShiftIndices: expects <n> inputs, got <m>\""
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8625"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1420",
+   "tests": [
+    "extra::FamCensusThirtyTwoListSort"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.Sort(list:list)->list"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the items in ascending order: numbers by value, strings by their UTF-8 bytes (capitals before lower case), equal items keeping their order; mixed kinds are refused"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"List.Sort: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.Sort: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"List.Sort: ...\" and no result: items that are not all numbers or all strings; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8626"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1427",
+   "tests": [
+    "extra::FamCensusThirtyTwoListUniqueItems"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.UniqueItems(list:list)->list"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the items without repeats (structural equality), each kept at its first appearance"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"List.UniqueItems: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.UniqueItems: expects <n> inputs, got <m>\""
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8627"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1429",
+   "tests": [
+    "extra::FamCensusThirtyTwoListSlice"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: List.Slice(list:list,start:int,end:int,step:int)->list"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the items from start up to but not including end, taking every step-th one; a negative start or end counts from the end and both are clamped to the list; start at or past end gives an empty list"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"List.Slice: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.Slice: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"List.Slice: ...\" and no result: a step below 1; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8628"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1438",
+   "tests": [
+    "extra::FamCensusThirtyTwoMathAcos"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: Math.Acos(number:number)->number"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the angle in degrees, from 0 to 180, whose cosine is the input, which must be from -1 to 1"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"Math.Acos: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Acos: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"Math.Acos: ...\" and no result: an input outside -1 to 1; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8629"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1439",
+   "tests": [
+    "extra::FamCensusThirtyTwoMathAsin"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: Math.Asin(number:number)->number"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the angle in degrees, from -90 to 90, whose sine is the input, which must be from -1 to 1"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"Math.Asin: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Asin: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"Math.Asin: ...\" and no result: an input outside -1 to 1; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8630"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1440",
+   "tests": [
+    "extra::FamCensusThirtyTwoMathAtan"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: Math.Atan(number:number)->number"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the angle in degrees, strictly between -90 and 90, whose tangent is the input"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"Math.Atan: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Atan: expects <n> inputs, got <m>\""
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8631"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1441",
+   "tests": [
+    "extra::FamCensusThirtyTwoMathAtan2"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: Math.Atan2(y:number,x:number)->number"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the direction in degrees, from -180 to 180, of the point (x, y) seen from the origin, measured from the positive x axis (0 for a point on it, 180 for the negative axis, 0 for the origin)"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"Math.Atan2: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Atan2: expects <n> inputs, got <m>\""
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8632"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1442",
+   "tests": [
+    "extra::FamCensusThirtyTwoMathAverage"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: Math.Average(numbers:list)->number"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the sum of the numbers divided by their count; an empty list or an item that is not a number is refused"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"Math.Average: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Average: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"Math.Average: ...\" and no result: an empty list, an item that is not a number; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8633"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1443",
+   "tests": [
+    "extra::FamCensusThirtyTwoMathCeiling"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: Math.Ceiling(number:number)->number"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the smallest whole number not below the input"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"Math.Ceiling: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Ceiling: expects <n> inputs, got <m>\""
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8634"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1448",
+   "tests": [
+    "extra::FamCensusThirtyTwoMathFloor"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: Math.Floor(number:number)->number"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the largest whole number not above the input"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"Math.Floor: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Floor: expects <n> inputs, got <m>\""
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8635"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1446",
+   "tests": [
+    "extra::FamCensusThirtyTwoMathExp"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: Math.Exp(number:number)->number"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives e raised to the input; a result too large to be a finite number is refused"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"Math.Exp: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Exp: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"Math.Exp: ...\" and no result: a result that is not finite; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8636"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1449",
+   "tests": [
+    "extra::FamCensusThirtyTwoMathLog"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: Math.Log(number:number)->number"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the natural logarithm of the input, which must be greater than 0"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"Math.Log: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Log: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"Math.Log: ...\" and no result: an input of 0 or less; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8637"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1450",
+   "tests": [
+    "extra::FamCensusThirtyTwoMathLog10"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: Math.Log10(number:number)->number"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the base ten logarithm of the input, which must be greater than 0"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"Math.Log10: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Log10: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"Math.Log10: ...\" and no result: an input of 0 or less; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8638"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1458",
+   "tests": [
+    "extra::FamCensusThirtyTwoMathRound"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: Math.Round(number:number,digits:int)->number"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it rounds to the given number of decimal digits (0 to 15), halves going away from zero, judged on the exact value of the input"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"Math.Round: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Round: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"Math.Round: ...\" and no result: a digits input below 0 or above 15; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8639"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1459",
+   "tests": [
+    "extra::FamCensusThirtyTwoMathSign"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: Math.Sign(number:number)->number"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives 1 for a positive input, -1 for a negative one and 0 for zero"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"Math.Sign: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Sign: expects <n> inputs, got <m>\""
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8640"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1464",
+   "tests": [
+    "extra::FamCensusThirtyTwoMathClamp"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: Math.Clamp(number:number,low:number,high:number)->number"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the input limited to the range from low to high: low below it, high above it, the input itself in between; low must not exceed high"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"Math.Clamp: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Clamp: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"Math.Clamp: ...\" and no result: low above high; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8641"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1465",
+   "tests": [
+    "extra::FamCensusThirtyTwoMathPi"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: Math.Pi()->number"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the constant pi, the ratio of the circumference of a circle to its diameter"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"Math.Pi: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Pi: expects <n> inputs, got <m>\""
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8642"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1466",
+   "tests": [
+    "extra::FamCensusThirtyTwoMathE"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: Math.E()->number"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives Euler's number, the base of the natural logarithm"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"Math.E: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.E: expects <n> inputs, got <m>\""
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8643"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1467",
+   "tests": [
+    "extra::FamCensusThirtyTwoMathGoldenRatio"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: Math.GoldenRatio()->number"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the golden ratio (1 + sqrt 5) / 2"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"Math.GoldenRatio: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.GoldenRatio: expects <n> inputs, got <m>\""
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8644"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1468",
+   "tests": [
+    "extra::FamCensusThirtyTwoMathCosh"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: Math.Cosh(number:number)->number"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the hyperbolic cosine of the input; a result too large to be a finite number is refused"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"Math.Cosh: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Cosh: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"Math.Cosh: ...\" and no result: a result that is not finite; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8645"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1469",
+   "tests": [
+    "extra::FamCensusThirtyTwoMathSinh"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: Math.Sinh(number:number)->number"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the hyperbolic sine of the input; a result too large to be a finite number is refused"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"Math.Sinh: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Sinh: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"Math.Sinh: ...\" and no result: a result that is not finite; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8646"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1470",
+   "tests": [
+    "extra::FamCensusThirtyTwoMathTanh"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: Math.Tanh(number:number)->number"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the hyperbolic tangent of the input, always between -1 and 1"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"Math.Tanh: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Tanh: expects <n> inputs, got <m>\""
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8647"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1471",
+   "tests": [
+    "extra::FamCensusThirtyTwoMathRange"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: Math.Range(start:number,end:number,step:number)->list"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the numbers start, start + step, start + 2 step, ... as long as they do not pass end (below end for a positive step, above for a negative one), each worked out as start + i x step; an empty list when the step points away from end; at most 100000 numbers; a zero step is refused"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"Math.Range: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Range: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"Math.Range: ...\" and no result: a zero step, or more than 100000 numbers; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8648"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1506",
+   "tests": [
+    "extra::FamCensusThirtyTwoStringConcat"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: String.Concat(text:string...)->string"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the inputs joined end to end in order, any number of strings (none gives the empty string)"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"String.Concat: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8649"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1507",
+   "tests": [
+    "extra::FamCensusThirtyTwoStringContains"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: String.Contains(text:string,part:string)->bool"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it is true when the part occurs anywhere in the text (the empty part always does); case matters"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"String.Contains: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"String.Contains: expects <n> inputs, got <m>\""
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8650"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1508",
+   "tests": [
+    "extra::FamCensusThirtyTwoStringEndsWith"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: String.EndsWith(text:string,part:string)->bool"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it is true when the text ends with the part (the empty part always matches); case matters"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"String.EndsWith: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"String.EndsWith: expects <n> inputs, got <m>\""
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8651"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1513",
+   "tests": [
+    "extra::FamCensusThirtyTwoStringStartsWith"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: String.StartsWith(text:string,part:string)->bool"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it is true when the text starts with the part (the empty part always matches); case matters"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"String.StartsWith: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"String.StartsWith: expects <n> inputs, got <m>\""
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8652"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1509",
+   "tests": [
+    "extra::FamCensusThirtyTwoStringJoin"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: String.Join(separator:string,strings:list)->string"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the strings of the list joined with the separator between neighbours; an item that is not a string is refused naming its index"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"String.Join: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"String.Join: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"String.Join: ...\" and no result: an item that is not a string; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8653"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1510",
+   "tests": [
+    "extra::FamCensusThirtyTwoStringLength"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: String.Length(text:string)->int"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it gives the number of bytes of the text as UTF-8 (so \"\u00e9\" has 2)"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"String.Length: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"String.Length: expects <n> inputs, got <m>\""
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8654"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1511",
+   "tests": [
+    "extra::FamCensusThirtyTwoStringReplace"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: String.Replace(text:string,from:string,to:string)->string"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it replaces every non-overlapping occurrence of the from text, scanning left to right and not re-scanning the replacement; an empty from text is refused"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"String.Replace: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"String.Replace: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"String.Replace: ...\" and no result: an empty from text; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8655"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1512",
+   "tests": [
+    "extra::FamCensusThirtyTwoStringSplit"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the node exists in the node table with the declared inputs and output: String.Split(text:string,separator:string)->list"
+    },
+    {
+     "id": "c2",
+     "text": "closed form: it cuts the text at every non-overlapping occurrence of the separator, scanning left to right, keeping empty pieces; a text without the separator gives one piece; an empty separator is refused"
+    },
+    {
+     "id": "c3",
+     "text": "an input of another type than declared is refused with the message \"String.Split: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"String.Split: expects <n> inputs, got <m>\""
+    },
+    {
+     "id": "c4",
+     "text": "refused with the message \"String.Split: ...\" and no result: an empty separator; the values on each side of the limit are pinned"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8656"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1431",
+   "tests": [
+    "extra::FamCensusThirtyTwoLacingAuto"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the mode is applied to a node over lists, here Math.Atan2(y:number,x:number)->number"
+    },
+    {
+     "id": "c2",
+     "text": "index tuples for lists of different lengths (including 1, 0 and three or four lists): list inputs of length 1 repeat their one item; the other lists pair up item by item up to the shortest of them; an empty list gives no tuples"
+    },
+    {
+     "id": "c3",
+     "text": "applied to Math.Atan2 and String.Concat with list inputs, scalars repeating: the results equal the node applied tuple by tuple (nested once per laced list for the cross product)"
+    },
+    {
+     "id": "c4",
+     "text": "an input whose declared type is a list or any is not laced, and a call with nothing to lace is just the node call"
+    },
+    {
+     "id": "c5",
+     "text": "an item of the wrong type inside a laced list, a wrong count of inputs or an unknown node refuses the whole call with the node's own message"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8657"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1432",
+   "tests": [
+    "extra::FamCensusThirtyTwoLacingShortest"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the mode is applied to a node over lists, here Math.Atan2(y:number,x:number)->number"
+    },
+    {
+     "id": "c2",
+     "text": "index tuples for lists of different lengths (including 1, 0 and three or four lists): the lists pair up item by item up to the shortest list; an empty list gives no tuples"
+    },
+    {
+     "id": "c3",
+     "text": "applied to Math.Atan2 and String.Concat with list inputs, scalars repeating: the results equal the node applied tuple by tuple (nested once per laced list for the cross product)"
+    },
+    {
+     "id": "c4",
+     "text": "an input whose declared type is a list or any is not laced, and a call with nothing to lace is just the node call"
+    },
+    {
+     "id": "c5",
+     "text": "an item of the wrong type inside a laced list, a wrong count of inputs or an unknown node refuses the whole call with the node's own message"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8658"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1433",
+   "tests": [
+    "extra::FamCensusThirtyTwoLacingLongest"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the mode is applied to a node over lists, here Math.Atan2(y:number,x:number)->number"
+    },
+    {
+     "id": "c2",
+     "text": "index tuples for lists of different lengths (including 1, 0 and three or four lists): the lists pair up item by item up to the longest list, a shorter list repeating its last item; an empty list gives no tuples"
+    },
+    {
+     "id": "c3",
+     "text": "applied to Math.Atan2 and String.Concat with list inputs, scalars repeating: the results equal the node applied tuple by tuple (nested once per laced list for the cross product)"
+    },
+    {
+     "id": "c4",
+     "text": "an input whose declared type is a list or any is not laced, and a call with nothing to lace is just the node call"
+    },
+    {
+     "id": "c5",
+     "text": "an item of the wrong type inside a laced list, a wrong count of inputs or an unknown node refuses the whole call with the node's own message"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8659"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-1434",
+   "tests": [
+    "extra::FamCensusThirtyTwoLacingCrossProduct"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the mode is applied to a node over lists, here Math.Atan2(y:number,x:number)->number"
+    },
+    {
+     "id": "c2",
+     "text": "index tuples for lists of different lengths (including 1, 0 and three or four lists): every item of every list is combined with every item of the others, the first list changing slowest, and the results nest once per laced list; an empty list gives no tuples"
+    },
+    {
+     "id": "c3",
+     "text": "applied to Math.Atan2 and String.Concat with list inputs, scalars repeating: the results equal the node applied tuple by tuple (nested once per laced list for the cross product)"
+    },
+    {
+     "id": "c4",
+     "text": "an input whose declared type is a list or any is not laced, and a call with nothing to lace is just the node call"
+    },
+    {
+     "id": "c5",
+     "text": "an item of the wrong type inside a laced list, a wrong count of inputs or an unknown node refuses the whole call with the node's own message"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census32_gate/helpers.json",
+    "parity/qc/w0_p2_census32_gate/listnodes.json",
+    "parity/qc/w0_p2_census32_gate/mathtext.json",
+    "parity/qc/w0_p2_census32_gate/values.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-8660"
+   ]
+  }
+ ]
+}

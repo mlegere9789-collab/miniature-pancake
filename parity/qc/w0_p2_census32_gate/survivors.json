@@ -1,0 +1,56 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/corenode_library.h",
+  "line": 155,
+  "mutant": "sort comparator < -> <=",
+  "label": "equivalent: two items that compare equal are the same value (same number, or same bytes), so exchanging them changes nothing observable; the mutant was also run under AddressSanitizer and UndefinedBehaviorSanitizer with the whole family test and passed (no out-of-range access)"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/corenode_library.h",
+  "line": 155,
+  "mutant": "sort comparator < -> <= (second operand of the conditional)",
+  "label": "equivalent: same proof, for the string branch"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/corenode_library.h",
+  "line": 185,
+  "mutant": "power of ten made negative",
+  "label": "equivalent: x*(-p) = -(x*p) exactly, round() is odd and division by -p negates the quotient exactly, so round(x*(-p))/(-p) = round(x*p)/p in IEEE arithmetic"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/corenode_library.h",
+  "line": 301,
+  "mutant": "DropItems |k| for k<=0 and the k<0 test",
+  "label": "equivalent: for k=0 both -k and k are 0, so the dropped count is the same"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/corenode_library.h",
+  "line": 301,
+  "mutant": "DropItems 0 -> 1 in k<0",
+  "label": "equivalent: for k=0 the count is 0 either way"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/corenode_library.h",
+  "line": 302,
+  "mutant": "DropItems k>=0 -> k>0",
+  "label": "equivalent: for k=0 the other branch drops 0 items from the end, which leaves the whole list, as the first branch does"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/corenode_library.h",
+  "line": 302,
+  "mutant": "DropItems 0 -> 1 in k>=0",
+  "label": "equivalent: same proof, k=0 takes the other branch with the same result"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/corenode_library.h",
+  "line": 439,
+  "mutant": "FindSpec return nullptr -> return {}",
+  "label": "equivalent: a value-initialised pointer is nullptr"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/corenode_library.h",
+  "line": 483,
+  "mutant": "LaceTuples return out -> return {} on an empty list",
+  "label": "equivalent: out is still empty at that point, so returning it or an empty vector is the same"
+ }
+]
