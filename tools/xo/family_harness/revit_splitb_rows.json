@@ -1,0 +1,1665 @@
+[
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "length equals the end point distance"
+   },
+   {
+    "id": "c2",
+    "text": "section area is width times depth"
+   },
+   {
+    "id": "c3",
+    "text": "non-positive sizes and zero length are refused"
+   }
+  ],
+  "corpus": "12 cases of BeamGeometry (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-STRUCT-0002",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: length equals the end point distance; c2: section area is width times depth; c3: non-positive sizes and zero length are refused; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8701.",
+  "op": "BeamGeometry",
+  "program": "revit",
+  "rest": "the families' own type catalogue, non-rectangular sections and section area read from a loaded family",
+  "split_id": "D8-REVIT-SPLITB-8701",
+  "statement": "Dino 8 provides a structural beam element from two end points and a rectangular section b x h: its length is the straight distance between the end points (either order) and its section area is b times h; a non-positive section size or coinciding end points are refused with a message.",
+  "test": "extra::FamRevitSplitbStruct0002",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "exact multiples give span/spacing plus one"
+   },
+   {
+    "id": "c2",
+    "text": "a remainder is dropped"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "12 cases of CountBySpacing (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-STRUCT-0004",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: exact multiples give span/spacing plus one; c2: a remainder is dropped; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8702.",
+  "op": "CountBySpacing",
+  "program": "revit",
+  "rest": "layout by a given count or by maximum spacing with centring, edge offsets and the system's own placement rules",
+  "split_id": "D8-REVIT-SPLITB-8702",
+  "statement": "Dino 8 provides a beam system layout along a span at a fixed spacing: the number of beams is the whole number of spacings that fit in the span plus one, with a beam at the start; a span shorter than the spacing gives one beam; a negative span or a spacing that is not positive is refused with a message.",
+  "test": "extra::FamRevitSplitbStruct0004",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "bar count is length/spacing plus one"
+   },
+   {
+    "id": "c2",
+    "text": "bar length is the length less two covers"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "11 cases of RebarRun (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-STRUCT-0014",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: bar count is length/spacing plus one; c2: bar length is the length less two covers; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8703.",
+  "op": "RebarRun",
+  "program": "revit",
+  "rest": "bent shapes, hooks, bar marks and the reference application's own placement rule names",
+  "split_id": "D8-REVIT-SPLITB-8703",
+  "statement": "Dino 8 provides a rebar set along a member: the number of bars is the whole number of spacings in the member length plus one and a straight bar is the member length less the cover at each end; a spacing that is not positive, a negative cover, or a member not longer than twice the cover is refused with a message.",
+  "test": "extra::FamRevitSplitbStruct0014",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "bars across the cover-reduced width"
+   },
+   {
+    "id": "c2",
+    "text": "cover that uses the whole width leaves one bar"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "9 cases of BarsPerLayer (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-STRUCT-0015",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: bars across the cover-reduced width; c2: cover that uses the whole width leaves one bar; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8704.",
+  "op": "BarsPerLayer",
+  "program": "revit",
+  "rest": "area boundaries that are not rectangles, layer direction, and the reference application's own layer settings",
+  "split_id": "D8-REVIT-SPLITB-8704",
+  "statement": "Dino 8 provides rebar layers across an area: the number of bars in a layer is the whole number of spacings in the width left after the cover on both sides, plus one; a spacing that is not positive, a negative cover or a cover that leaves a negative width is refused with a message.",
+  "test": "extra::FamRevitSplitbStruct0015",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "sum of legs less allowances"
+   },
+   {
+    "id": "c2",
+    "text": "a single leg has no bend"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "10 cases of DevelopedLength (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-STRUCT-0019",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: sum of legs less allowances; c2: a single leg has no bend; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8705.",
+  "op": "DevelopedLength",
+  "program": "revit",
+  "rest": "bend radius derived from bar diameter and shape code, and the reference application's own shape catalogue",
+  "split_id": "D8-REVIT-SPLITB-8705",
+  "statement": "Dino 8 provides the developed length of a bent bar drawn as straight legs: the sum of the leg lengths less one bend allowance for each bend (one fewer than the number of legs); no legs, a negative allowance, a non-positive leg or an allowance that consumes the whole bar are refused with a message.",
+  "test": "extra::FamRevitSplitbStruct0019",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "legs in order"
+   },
+   {
+    "id": "c2",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "8 cases of StirrupLegs (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-STRUCT-0063",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: legs in order; c2: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8706.",
+  "op": "StirrupLegs",
+  "program": "revit",
+  "rest": "round and polygonal stirrups, the shape parameter names and the reference application's shape catalogue",
+  "split_id": "D8-REVIT-SPLITB-8706",
+  "statement": "Dino 8 provides the legs of a closed rectangular stirrup of a section w x h inside a cover: two legs w-2c, two legs h-2c in drawing order, then two hook legs of the given length; a cover that leaves no inner width or height, a negative cover or a negative hook is refused with a message.",
+  "test": "extra::FamRevitSplitbStruct0063",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "count and length are sums over the groups"
+   },
+   {
+    "id": "c2",
+    "text": "mass follows the diameter"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "13 cases of BarGroupTotals (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-STRUCT-0025",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: count and length are sums over the groups; c2: mass follows the diameter; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8707.",
+  "op": "BarGroupTotals",
+  "program": "revit",
+  "rest": "cages that hold several bar diameters, the reference application's own material density and its assembly objects",
+  "split_id": "D8-REVIT-SPLITB-8707",
+  "statement": "Dino 8 provides totals of a rebar cage from groups of identical bars (count, length in metres) and a bar diameter in millimetres: total bar count, total length, and mass using steel of 7850 kg per cubic metre; no groups, a non-positive diameter, a count that is negative or not whole, or a non-positive length are refused with a message.",
+  "test": "extra::FamRevitSplitbStruct0025",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "total length is the sum of count times length"
+   },
+   {
+    "id": "c2",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "7 cases of BarGroupTotals (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-STRUCT-0065",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: total length is the sum of count times length; c2: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8708.",
+  "op": "BarGroupTotals",
+  "program": "revit",
+  "rest": "length rounding increments, the schedule layout and the reference application's own rebar set object",
+  "split_id": "D8-REVIT-SPLITB-8708",
+  "statement": "Dino 8 provides the total bar length of a set of rebar groups as the sum of count times length of each group (with the diameter given in millimetres); an empty set, a non-whole or negative count, or a non-positive length is refused with a message.",
+  "test": "extra::FamRevitSplitbStruct0065",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the two parts hold all the bars"
+   },
+   {
+    "id": "c2",
+    "text": "each part keeps the spacing and the second starts where the first stops"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "13 cases of SplitBarSet (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-STRUCT-0021",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: the two parts hold all the bars; c2: each part keeps the spacing and the second starts where the first stops; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8709.",
+  "op": "SplitBarSet",
+  "program": "revit",
+  "rest": "constraints and hosts of the sets, tags and the reference application's own handling of the shared host",
+  "split_id": "D8-REVIT-SPLITB-8709",
+  "statement": "Dino 8 provides splitting a set of bars at equal spacing before a chosen bar: the two parts together hold the original number of bars, each keeps the spacing, and the second part starts at its own place along the original line; a split that leaves no bar on one side, a non-whole count or position, a set of fewer than two bars, or a spacing that is not positive is refused with a message.",
+  "test": "extra::FamRevitSplitbStruct0021",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "20 bars at 8 give 8 and 12"
+   },
+   {
+    "id": "c2",
+    "text": "other splits"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "6 cases of SplitBarSet (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-STRUCT-0088",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: 20 bars at 8 give 8 and 12; c2: other splits; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8710.",
+  "op": "SplitBarSet",
+  "program": "revit",
+  "rest": "constraints between the sets and their host elements and the reference application's own set editing",
+  "split_id": "D8-REVIT-SPLITB-8710",
+  "statement": "Dino 8 provides the example of splitting a 20-bar set at bar 8 into sets of 8 and 12 bars that keep their spacing and line up with the original positions; other splits follow the same arithmetic and impossible splits are refused with a message.",
+  "test": "extra::FamRevitSplitbStruct0088",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a bar within the stock is one piece"
+   },
+   {
+    "id": "c2",
+    "text": "pieces and last piece"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "11 cases of StockSplit (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-STRUCT-0078",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: a bar within the stock is one piece; c2: pieces and last piece; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8711.",
+  "op": "StockSplit",
+  "program": "revit",
+  "rest": "lap staggering, the reference application's own lap length tables and splice symbols",
+  "split_id": "D8-REVIT-SPLITB-8711",
+  "statement": "Dino 8 provides splitting a bar longer than the stock length into pieces joined by laps: n pieces supply n x stock less (n-1) x lap of bar, n is the least number that reaches the length, the last piece is what remains and the total bar used is the length plus the laps; a non-positive length, a negative lap or a stock not longer than the lap is refused with a message.",
+  "test": "extra::FamRevitSplitbStruct0078",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "product of the three sizes"
+   },
+   {
+    "id": "c2",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "9 cases of PrismVolume (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-STRUCT-0050",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: product of the three sizes; c2: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8712.",
+  "op": "PrismVolume",
+  "program": "revit",
+  "rest": "footings with sloped or stepped sections and the reference application's own volume parameter",
+  "split_id": "D8-REVIT-SPLITB-8712",
+  "statement": "Dino 8 provides a footing volume as length times width times thickness; a size that is not positive is refused with a message.",
+  "test": "extra::FamRevitSplitbStruct0050",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "length times width times depth"
+   },
+   {
+    "id": "c2",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "6 cases of PrismVolume (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-STRUCT-0081",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: length times width times depth; c2: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8713.",
+  "op": "PrismVolume",
+  "program": "revit",
+  "rest": "volumes of trimmed or joined members and the reference application's schedule fields",
+  "split_id": "D8-REVIT-SPLITB-8713",
+  "statement": "Dino 8 provides a rectangular member volume as length times width times depth, and the sum of two members' volumes is the volume of the combined set; a size that is not positive is refused with a message.",
+  "test": "extra::FamRevitSplitbStruct0081",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "area times thickness"
+   },
+   {
+    "id": "c2",
+    "text": "winding does not matter"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "10 cases of PlanVolume (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-STRUCT-0007",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: area times thickness; c2: winding does not matter; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8714.",
+  "op": "PlanVolume",
+  "program": "revit",
+  "rest": "span direction storage, openings in the slab and the reference application's own slab parameters",
+  "split_id": "D8-REVIT-SPLITB-8714",
+  "statement": "Dino 8 provides a floor slab volume from a plan polygon and a thickness: the plan area by the shoelace formula (either winding) times the thickness; fewer than three corners, a zero-area plan or a non-positive thickness is refused with a message.",
+  "test": "extra::FamRevitSplitbStruct0007",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "angle is atan(offset/height)"
+   },
+   {
+    "id": "c2",
+    "text": "sign follows the offset"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "8 cases of SlantAngle (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-STRUCT-0048",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: angle is atan(offset/height); c2: sign follows the offset; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8715.",
+  "op": "SlantAngle",
+  "program": "revit",
+  "rest": "the slanted column's own placement parameters and the reference application's sign conventions",
+  "split_id": "D8-REVIT-SPLITB-8715",
+  "statement": "Dino 8 provides the slant angle of a member whose end moves sideways by an offset over a height: the angle in degrees is atan(offset/height), negative for a negative offset; a height that is not positive is refused with a message.",
+  "test": "extra::FamRevitSplitbStruct0048",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "count is rows times columns"
+   },
+   {
+    "id": "c2",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "11 cases of BoltGrid (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-STRUCT-0074",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: count is rows times columns; c2: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8716.",
+  "op": "BoltGrid",
+  "program": "revit",
+  "rest": "the reference application's bolt types and the placement of the pattern on a connection",
+  "split_id": "D8-REVIT-SPLITB-8716",
+  "statement": "Dino 8 provides a rectangular bolt pattern: the number of bolts is rows times columns; whole rows and columns of at least one are required, and the pitches must be positive and the edge distance not negative, otherwise it is refused with a message.",
+  "test": "extra::FamRevitSplitbStruct0074",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "plate width and height"
+   },
+   {
+    "id": "c2",
+    "text": "edge distance is added on both sides"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "8 cases of BoltGrid (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-STRUCT-0038",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: plate width and height; c2: edge distance is added on both sides; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8717.",
+  "op": "BoltGrid",
+  "program": "revit",
+  "rest": "plate thickness, weld sizes, connection types and the reference application's own connection definition",
+  "split_id": "D8-REVIT-SPLITB-8717",
+  "statement": "Dino 8 provides the plate size of a rectangular bolt pattern: width is (columns-1) times the horizontal pitch plus an edge distance at each side, height is (rows-1) times the vertical pitch plus the same edge distances; invalid patterns are refused with a message.",
+  "test": "extra::FamRevitSplitbStruct0038",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a quarter turn swaps the sizes"
+   },
+   {
+    "id": "c2",
+    "text": "no turn and a half turn keep the sizes"
+   },
+   {
+    "id": "c3",
+    "text": "an oblique angle"
+   },
+   {
+    "id": "c4",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "10 cases of RotatedExtent (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-STRUCT-0041",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: a quarter turn swaps the sizes; c2: no turn and a half turn keep the sizes; c3: an oblique angle; c4: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8718.",
+  "op": "RotatedExtent",
+  "program": "revit",
+  "rest": "the member's own rotation about its axis in a view, and the reference application's cross-section rotation parameter",
+  "split_id": "D8-REVIT-SPLITB-8718",
+  "statement": "Dino 8 provides the elevation extent of a rectangular w x h section turned by an angle: across |w cos a| + |h sin a| and high |w sin a| + |h cos a|; a quarter turn swaps width and height; a non-positive size is refused with a message.",
+  "test": "extra::FamRevitSplitbStruct0041",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "top justified"
+   },
+   {
+    "id": "c2",
+    "text": "middle and bottom"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "11 cases of JustifiedElevations (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-STRUCT-0040",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: top justified; c2: middle and bottom; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8719.",
+  "op": "JustifiedElevations",
+  "program": "revit",
+  "rest": "cross-section offsets in the horizontal direction and the reference application's own justification names",
+  "split_id": "D8-REVIT-SPLITB-8719",
+  "statement": "Dino 8 provides vertical justification of a beam of a given depth against a reference elevation: with mode 0 the top face lies at the reference, with 1 the middle, with 2 the bottom; it returns the centre, top and bottom elevations, and refuses a non-positive depth or a mode other than 0, 1 or 2 with a message.",
+  "test": "extra::FamRevitSplitbStruct0040",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "fixed constrains all six"
+   },
+   {
+    "id": "c2",
+    "text": "the other kinds"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "7 cases of SupportConstraints (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-STRUCT-0028",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: fixed constrains all six; c2: the other kinds; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8720.",
+  "op": "SupportConstraints",
+  "program": "revit",
+  "rest": "springs, partial releases by degree and the reference application's own boundary condition names",
+  "split_id": "D8-REVIT-SPLITB-8720",
+  "statement": "Dino 8 provides support kinds numbered 0 fixed, 1 pinned, 2 roller, 3 free, and for each the six constrained flags in order translation x, y, z then rotation x, y, z; a fixed support constrains all six; any other kind number is refused with a message.",
+  "test": "extra::FamRevitSplitbStruct0028",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "pinned frees the rotations"
+   },
+   {
+    "id": "c2",
+    "text": "fixed keeps the rotations"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "4 cases of SupportConstraints (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-STRUCT-0056",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: pinned frees the rotations; c2: fixed keeps the rotations; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8721.",
+  "op": "SupportConstraints",
+  "program": "revit",
+  "rest": "releases on member ends by degree of freedom and the reference application's own release dialog",
+  "split_id": "D8-REVIT-SPLITB-8721",
+  "statement": "Dino 8 provides the pinned release: a pinned support keeps all three translations constrained and leaves all three rotations free, unlike the fixed support which constrains the rotations; a kind that is not 0, 1, 2 or 3 is refused with a message.",
+  "test": "extra::FamRevitSplitbStruct0056",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "each class gives its table entry"
+   },
+   {
+    "id": "c2",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "7 cases of CoverForExposure (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-STRUCT-0029",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: each class gives its table entry; c2: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8722.",
+  "op": "CoverForExposure",
+  "program": "revit",
+  "rest": "cover by member type and bar size, and the reference application's own cover settings",
+  "split_id": "D8-REVIT-SPLITB-8722",
+  "statement": "Dino 8 provides a declared concrete cover table in millimetres by exposure class: 0 dry interior 20, 1 humid 30, 2 exterior 40, 3 buried or marine 50; any other class is refused with a message.",
+  "test": "extra::FamRevitSplitbStruct0029",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "length is the end point distance"
+   },
+   {
+    "id": "c2",
+    "text": "area and hydraulic diameter"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "14 cases of DuctGeometry (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-SYS-0001",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: length is the end point distance; c2: area and hydraulic diameter; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8723.",
+  "op": "DuctGeometry",
+  "program": "revit",
+  "rest": "oval ducts, insulation and lining, and the reference application's own type catalogue",
+  "split_id": "D8-REVIT-SPLITB-8723",
+  "statement": "Dino 8 provides a duct segment of kind 0 rectangular (a x b) or 1 round (diameter a) between two end points: its length is the end point distance, its free area is a x b or pi a squared over 4, and its hydraulic diameter 2ab/(a+b) or a; coinciding ends, non-positive sizes or another kind are refused with a message.",
+  "test": "extra::FamRevitSplitbSys0001",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "laminar flow"
+   },
+   {
+    "id": "c2",
+    "text": "turbulent smooth and rough pipe"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "15 cases of DarcyLoss (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-SYS-0088",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: laminar flow; c2: turbulent smooth and rough pipe; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8724.",
+  "op": "DarcyLoss",
+  "program": "revit",
+  "rest": "iterative Colebrook friction factors, fittings and the reference application's own network sizing",
+  "split_id": "D8-REVIT-SPLITB-8724",
+  "statement": "Dino 8 provides the Darcy-Weisbach pressure loss of a straight full pipe, dp = f (L/D) rho V squared over 2, with f = 64/Re when Re = rho V D / mu is below 2300 and the explicit Swamee-Jain friction factor when Re is 4000 or more; the transition band, non-positive length, diameter, velocity, density or viscosity, and a negative roughness are refused with a message.",
+  "test": "extra::FamRevitSplitbSys0088",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "loss grows with roughness in turbulent flow"
+   },
+   {
+    "id": "c2",
+    "text": "laminar loss ignores roughness"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "9 cases of DarcyLoss (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-SYS-0013",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: loss grows with roughness in turbulent flow; c2: laminar loss ignores roughness; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8725.",
+  "op": "DarcyLoss",
+  "program": "revit",
+  "rest": "roughness values of the reference application's own material tables and its iterative solution",
+  "split_id": "D8-REVIT-SPLITB-8725",
+  "statement": "Dino 8 provides the turbulent-flow effect of pipe roughness on the Darcy-Weisbach loss: for the same pipe and flow a rougher wall gives a larger friction factor and loss, with exact values from the Swamee-Jain formula; in laminar flow the loss does not depend on roughness; invalid inputs are refused with a message.",
+  "test": "extra::FamRevitSplitbSys0013",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "water"
+   },
+   {
+    "id": "c2",
+    "text": "other fluids"
+   },
+   {
+    "id": "c3",
+    "text": "the same flow in a heavier fluid has a larger loss"
+   },
+   {
+    "id": "c4",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "8 cases of DarcyLoss (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-SYS-0014",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: water; c2: other fluids; c3: the same flow in a heavier fluid has a larger loss; c4: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8726.",
+  "op": "DarcyLoss",
+  "program": "revit",
+  "rest": "fluid property tables of the reference application, temperature dependence and its own network solver",
+  "split_id": "D8-REVIT-SPLITB-8726",
+  "statement": "Dino 8 provides the effect of the fluid on the Darcy-Weisbach loss: density and viscosity enter through Re = rho V D / mu and dp = f (L/D) rho V squared over 2, giving exact values for water at 20 C, a glycol-like fluid, air and oil for the same pipe and velocity; invalid inputs are refused with a message.",
+  "test": "extra::FamRevitSplitbSys0014",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "table entries"
+   },
+   {
+    "id": "c2",
+    "text": "interpolation"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "13 cases of WaterDensity (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-SYS-0016",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: table entries; c2: interpolation; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8727.",
+  "op": "WaterDensity",
+  "program": "revit",
+  "rest": "temperature ranges above 40 C, glycol mixtures and the reference application's own fluid tables",
+  "split_id": "D8-REVIT-SPLITB-8727",
+  "statement": "Dino 8 provides water density in kilograms per cubic metre from a declared table at 0, 10, 20, 30 and 40 degrees C with straight-line interpolation between entries (20 C gives 998.21); a temperature outside 0 to 40 C is refused with a message.",
+  "test": "extra::FamRevitSplitbSys0016",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "1 percent over 10 m is 100 mm"
+   },
+   {
+    "id": "c2",
+    "text": "other runs"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "7 cases of PipeFall (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-SYS-0018",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: 1 percent over 10 m is 100 mm; c2: other runs; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8728.",
+  "op": "PipeFall",
+  "program": "revit",
+  "rest": "slope displayed in ratio or angle units, the direction of the fall and the reference application's own slope settings",
+  "split_id": "D8-REVIT-SPLITB-8728",
+  "statement": "Dino 8 provides the fall of a pipe run from its slope: fall in millimetres is the run length in metres times the slope in percent times 10, so 1 percent over 10 m is 100 mm; a negative length or negative slope is refused with a message.",
+  "test": "extra::FamRevitSplitbSys0018",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "two parts sum to the original"
+   },
+   {
+    "id": "c2",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "9 cases of BreakRun (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-SYS-0058",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: two parts sum to the original; c2: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8729.",
+  "op": "BreakRun",
+  "program": "revit",
+  "rest": "connector creation at the break, system membership and the reference application's own break tool",
+  "split_id": "D8-REVIT-SPLITB-8729",
+  "statement": "Dino 8 provides breaking a run of length L at a distance from its start into two runs whose lengths are that distance and L minus it, summing to L; a break at either end or outside the run, or a run that is not positive, is refused with a message.",
+  "test": "extra::FamRevitSplitbSys0058",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "quarter turns"
+   },
+   {
+    "id": "c2",
+    "text": "oblique angles keep the length"
+   }
+  ],
+  "corpus": "9 cases of RotateDirection (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-SYS-0059",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: quarter turns; c2: oblique angles keep the length; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8730.",
+  "op": "RotateDirection",
+  "program": "revit",
+  "rest": "rotation of the connected fittings and the reference application's own rotate tool",
+  "split_id": "D8-REVIT-SPLITB-8730",
+  "statement": "Dino 8 provides turning a branch direction in plan by an angle counter-clockwise: (x cos a - y sin a, x sin a + y cos a); a quarter turn takes (1,0) to (0,1) and the length of the direction is kept.",
+  "test": "extra::FamRevitSplitbSys0059",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "shares in proportion"
+   },
+   {
+    "id": "c2",
+    "text": "zero total flow"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "9 cases of ShareFlow (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-SYS-0064",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: shares in proportion; c2: zero total flow; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8731.",
+  "op": "ShareFlow",
+  "program": "revit",
+  "rest": "pressure-balanced distribution, the reference application's own flow settings and its network computation",
+  "split_id": "D8-REVIT-SPLITB-8731",
+  "statement": "Dino 8 provides sharing a pump flow among branches in proportion to given weights: the branch flows sum to the pump flow; a negative flow, no branches, a negative weight or all-zero weights are refused with a message.",
+  "test": "extra::FamRevitSplitbSys0064",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "terminal shares sum to the total"
+   },
+   {
+    "id": "c2",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "6 cases of ShareFlow (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-SYS-0047",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: terminal shares sum to the total; c2: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8732.",
+  "op": "ShareFlow",
+  "program": "revit",
+  "rest": "inspector layout, system membership and the reference application's own flow reporting",
+  "split_id": "D8-REVIT-SPLITB-8732",
+  "statement": "Dino 8 provides the total flow of a system as the sum of its terminals' flows by treating each terminal flow as a weight of the total, so the flows returned for the terminals add back to the total; invalid inputs are refused with a message.",
+  "test": "extra::FamRevitSplitbSys0047",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "sum of the device loads"
+   },
+   {
+    "id": "c2",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "6 cases of SumLoads (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-SYS-0039",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: sum of the device loads; c2: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8733.",
+  "op": "SumLoads",
+  "program": "revit",
+  "rest": "voltage drop, demand factors and the reference application's own circuit objects",
+  "split_id": "D8-REVIT-SPLITB-8733",
+  "statement": "Dino 8 provides the load of a circuit as the sum of its devices' loads in volt-amperes; no devices or a negative load is refused with a message.",
+  "test": "extra::FamRevitSplitbSys0039",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "circuit totals and panel total"
+   },
+   {
+    "id": "c2",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "8 cases of PanelTotals (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-SYS-0040",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: circuit totals and panel total; c2: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8734.",
+  "op": "PanelTotals",
+  "program": "revit",
+  "rest": "phase balancing, the reference application's panel schedule and its own circuit numbering",
+  "split_id": "D8-REVIT-SPLITB-8734",
+  "statement": "Dino 8 provides the total load of a panel as the sum of its circuits' loads: each circuit is given as a device count followed by that many loads, and the result is each circuit total then the panel total; an empty panel, a circuit count that is not a whole number of at least one or runs past the data, or a negative load is refused with a message.",
+  "test": "extra::FamRevitSplitbSys0040",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "below the threshold nothing is reduced"
+   },
+   {
+    "id": "c2",
+    "text": "above the threshold the factor applies"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "11 cases of DemandLoad (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-SYS-0041",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: below the threshold nothing is reduced; c2: above the threshold the factor applies; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8735.",
+  "op": "DemandLoad",
+  "program": "revit",
+  "rest": "the reference application's own demand classification and the cascade of several tiers",
+  "split_id": "D8-REVIT-SPLITB-8735",
+  "statement": "Dino 8 provides a demand load: the connected load up to a threshold at 100 percent plus the rest at a factor between 0 and 1, so changing the factor changes the total linearly above the threshold; a negative load or threshold or a factor outside 0 to 1 is refused with a message.",
+  "test": "extra::FamRevitSplitbSys0041",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "lighting"
+   },
+   {
+    "id": "c2",
+    "text": "receptacles"
+   },
+   {
+    "id": "c3",
+    "text": "process"
+   },
+   {
+    "id": "c4",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "12 cases of ClassDemand (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-SYS-0042",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: lighting; c2: receptacles; c3: process; c4: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8736.",
+  "op": "ClassDemand",
+  "program": "revit",
+  "rest": "the reference application's own demand factor tables and their selection by building type",
+  "split_id": "D8-REVIT-SPLITB-8736",
+  "statement": "Dino 8 provides a declared demand table by load classification: 0 lighting at 100 percent, 1 receptacles with the first 10000 VA at 100 percent and the rest at 50 percent, 2 process equipment at 80 percent; any other classification or a negative load is refused with a message.",
+  "test": "extra::FamRevitSplitbSys0042",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "single phase"
+   },
+   {
+    "id": "c2",
+    "text": "three phase"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "13 cases of RatingCheck (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-ANALYZE-0015",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: single phase; c2: three phase; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8737.",
+  "op": "RatingCheck",
+  "program": "revit",
+  "rest": "the reference application's panel rating object, continuous load rules and its own check report",
+  "split_id": "D8-REVIT-SPLITB-8737",
+  "statement": "Dino 8 provides a circuit rating check: the current is VA/V on a single-phase circuit or VA/(sqrt(3) V) on a three-phase circuit (V line to line), and the flag is raised exactly when the current is above the rating; a negative load, a non-positive voltage or rating, or phases other than 1 or 3 is refused with a message.",
+  "test": "extra::FamRevitSplitbAnalyze0015",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "smallest sufficient entry"
+   },
+   {
+    "id": "c2",
+    "text": "equal to an ampacity"
+   },
+   {
+    "id": "c3",
+    "text": "just above an ampacity"
+   },
+   {
+    "id": "c4",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "19 cases of WireByAmpacity (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-SYS-0070",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: smallest sufficient entry; c2: equal to an ampacity; c3: just above an ampacity; c4: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8738.",
+  "op": "WireByAmpacity",
+  "program": "revit",
+  "rest": "the reference application's own wire type tables, derating and temperature corrections",
+  "split_id": "D8-REVIT-SPLITB-8738",
+  "statement": "Dino 8 provides conductor selection from a declared ampacity table (area mm2: 1.5 for 16 A, 2.5 for 22, 4 for 30, 6 for 38, 10 for 52, 16 for 70, 25 for 92): the smallest area whose ampacity covers the current, a current equal to an ampacity being covered; a non-positive current or one above the table is refused with a message.",
+  "test": "extra::FamRevitSplitbSys0070",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "allowed share by wire count"
+   },
+   {
+    "id": "c2",
+    "text": "the flag at the limit"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "14 cases of ConduitFill (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-SYS-0072",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: allowed share by wire count; c2: the flag at the limit; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8739.",
+  "op": "ConduitFill",
+  "program": "revit",
+  "rest": "the reference application's own conduit tables, wire catalogues and its fill report",
+  "split_id": "D8-REVIT-SPLITB-8739",
+  "statement": "Dino 8 provides the conduit fill limit: 53 percent of the conduit area for one wire, 31 percent for two, 40 percent for three or more; the result is the allowed area and a flag raised exactly when the total wire area is above it; fewer than one or non-whole wires or non-positive areas are refused with a message.",
+  "test": "extra::FamRevitSplitbSys0072",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "sum of space areas"
+   },
+   {
+    "id": "c2",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "8 cases of ZoneArea (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-SYS-0044",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: sum of space areas; c2: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8740.",
+  "op": "ZoneArea",
+  "program": "revit",
+  "rest": "spaces of any plan shape, room bounding rules and the reference application's own zone object",
+  "split_id": "D8-REVIT-SPLITB-8740",
+  "statement": "Dino 8 provides the area of a zone as the sum of the areas of its rectangular spaces given by two corner points each (corners in any order); no spaces, an incomplete space or a space of zero area is refused with a message.",
+  "test": "extra::FamRevitSplitbSys0044",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "vertical separator"
+   },
+   {
+    "id": "c2",
+    "text": "horizontal separator"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "13 cases of SplitSpace (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-SYS-0048",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: vertical separator; c2: horizontal separator; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8741.",
+  "op": "SplitSpace",
+  "program": "revit",
+  "rest": "separators of any shape, the room bounding rules and the reference application's own separator lines",
+  "split_id": "D8-REVIT-SPLITB-8741",
+  "statement": "Dino 8 provides splitting a rectangular space by a separator at a coordinate on the x axis (0) or the y axis (1): the two areas add up to the total; a separator that does not cross the space, another axis or a space of zero area is refused with a message.",
+  "test": "extra::FamRevitSplitbSys0048",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "points of the copy"
+   },
+   {
+    "id": "c2",
+    "text": "perpendicular distance equals the spacing"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "10 cases of ParallelRun (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-SYS-0024",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: points of the copy; c2: perpendicular distance equals the spacing; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8742.",
+  "op": "ParallelRun",
+  "program": "revit",
+  "rest": "several parallel runs with fittings, transition offsets and the reference application's own parallel pipe tool",
+  "split_id": "D8-REVIT-SPLITB-8742",
+  "statement": "Dino 8 provides a parallel run: a copy of a run shifted to its left by a spacing, so the distance between the two lines is that spacing; a zero-length run or a spacing that is not positive is refused with a message.",
+  "test": "extra::FamRevitSplitbSys0024",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a known maze"
+   },
+   {
+    "id": "c2",
+    "text": "open and straight"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "12 cases of ShortestRoute (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-SYS-0050",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: a known maze; c2: open and straight; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8743.",
+  "op": "ShortestRoute",
+  "program": "revit",
+  "rest": "routing in three dimensions, diagonal moves, route cost by fitting count and the reference application's own routing tool",
+  "split_id": "D8-REVIT-SPLITB-8743",
+  "statement": "Dino 8 provides the shortest route length between two cells of a grid maze (moves to the four neighbours, walls blocked), reported as steps and as steps times the cell size; a start or target that is outside the grid or in a wall, a cell list that does not match the grid, or an unreachable target is refused with a message.",
+  "test": "extra::FamRevitSplitbSys0050",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "weighted sum"
+   },
+   {
+    "id": "c2",
+    "text": "each weight shows"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "12 cases of FixtureUnits (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-SYS-0025",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: weighted sum; c2: each weight shows; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8744.",
+  "op": "FixtureUnits",
+  "program": "revit",
+  "rest": "the reference application's own fixture unit tables by code and its pipe sizing from them",
+  "split_id": "D8-REVIT-SPLITB-8744",
+  "statement": "Dino 8 provides the fixture unit sum of a group of fixtures as the counts of basins, showers, water closets and kitchen sinks times the declared weights 1, 2, 4 and 2; a list that is not four whole non-negative counts is refused with a message.",
+  "test": "extra::FamRevitSplitbSys0025",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "exact multiples"
+   },
+   {
+    "id": "c2",
+    "text": "rounded up"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "10 cases of HeadCount (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-SYS-0029",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: exact multiples; c2: rounded up; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8745.",
+  "op": "HeadCount",
+  "program": "revit",
+  "rest": "head spacing and wall distance rules of the reference application and its hazard classification",
+  "split_id": "D8-REVIT-SPLITB-8745",
+  "statement": "Dino 8 provides the number of sprinkler heads for an area as the area divided by the coverage of one head, rounded up to a whole head (an exact multiple is not rounded up); a non-positive area or coverage is refused with a message.",
+  "test": "extra::FamRevitSplitbSys0029",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "a pure riser"
+   },
+   {
+    "id": "c2",
+    "text": "mixed"
+   },
+   {
+    "id": "c3",
+    "text": "a level run has no vertical length"
+   },
+   {
+    "id": "c4",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "6 cases of RiserLengths (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-SYS-0081",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: a pure riser; c2: mixed; c3: a level run has no vertical length; c4: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8746.",
+  "op": "RiserLengths",
+  "program": "revit",
+  "rest": "riser creation across levels, fittings and the reference application's own riser tool",
+  "split_id": "D8-REVIT-SPLITB-8746",
+  "statement": "Dino 8 provides the lengths of a pipe from its two end points: the vertical length is the absolute elevation difference, the horizontal length the plan distance and the total the straight distance; a pipe whose end points coincide is refused with a message.",
+  "test": "extra::FamRevitSplitbSys0081",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "area times height"
+   },
+   {
+    "id": "c2",
+    "text": "winding"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "8 cases of PlanVolume (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-SYS-0043",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: area times height; c2: winding; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8747.",
+  "op": "PlanVolume",
+  "program": "revit",
+  "rest": "bounding rule volumes of the reference application and its own computation settings",
+  "split_id": "D8-REVIT-SPLITB-8747",
+  "statement": "Dino 8 provides the volume of a space from its plan polygon and its height: area by the shoelace formula (either winding) times the height; fewer than three corners, a zero-area plan or a non-positive height is refused with a message.",
+  "test": "extra::FamRevitSplitbSys0043",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "area times height"
+   },
+   {
+    "id": "c2",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "6 cases of PlanVolume (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-ANALYZE-0004",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: area times height; c2: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8748.",
+  "op": "PlanVolume",
+  "program": "revit",
+  "rest": "the tolerance to the reference application's own room volume and its energy model options",
+  "split_id": "D8-REVIT-SPLITB-8748",
+  "statement": "Dino 8 provides the analytical volume of a space as its plan area times height, from the plan polygon in either winding; invalid plans and heights are refused with a message.",
+  "test": "extra::FamRevitSplitbAnalyze0004",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "volume times density times factor"
+   },
+   {
+    "id": "c2",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "9 cases of ElementCarbon (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-ANALYZE-0022",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: volume times density times factor; c2: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8749.",
+  "op": "ElementCarbon",
+  "program": "revit",
+  "rest": "the reference application's own material carbon database and life-cycle stage rules",
+  "split_id": "D8-REVIT-SPLITB-8749",
+  "statement": "Dino 8 provides the embodied carbon of an element as volume times density times a carbon factor per unit mass; a negative volume or factor or a non-positive density is refused with a message.",
+  "test": "extra::FamRevitSplitbAnalyze0022",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "total is the sum"
+   },
+   {
+    "id": "c2",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "5 cases of SumLoads (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-ANALYZE-0023",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: total is the sum; c2: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8750.",
+  "op": "SumLoads",
+  "program": "revit",
+  "rest": "carbon of whole assemblies, category rollups and the reference application's own report",
+  "split_id": "D8-REVIT-SPLITB-8750",
+  "statement": "Dino 8 provides the report total of embodied carbon as the sum of the element values; an empty report or a negative value is refused with a message.",
+  "test": "extra::FamRevitSplitbAnalyze0023",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "per level sums"
+   },
+   {
+    "id": "c2",
+    "text": "refusals"
+   },
+   {
+    "id": "c3",
+    "text": "the highest level allowed"
+   }
+  ],
+  "corpus": "11 cases of LevelTotals (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-ANALYZE-0024",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: per level sums; c2: refusals; c3: the highest level allowed; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8751.",
+  "op": "LevelTotals",
+  "program": "revit",
+  "rest": "level names and elevations of the reference application, grouping by other keys and its own report layout",
+  "split_id": "D8-REVIT-SPLITB-8751",
+  "statement": "Dino 8 provides report totals per level from pairs of level number and element value: the total of each level 0 up to the highest level used (zero for a level with no element) and no value lost; an empty report, a level that is negative, not whole or above 1000, or a negative value is refused with a message.",
+  "test": "extra::FamRevitSplitbAnalyze0024",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "known distances"
+   },
+   {
+    "id": "c2",
+    "text": "order and equal points"
+   }
+  ],
+  "corpus": "6 cases of Distance3 (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-ANALYZE-0025",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: known distances; c2: order and equal points; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8752.",
+  "op": "Distance3",
+  "program": "revit",
+  "rest": "measuring along surfaces or paths and the reference application's own measure tool",
+  "split_id": "D8-REVIT-SPLITB-8752",
+  "statement": "Dino 8 provides the distance between two points in space as the square root of the sum of squared coordinate differences, the same in either order and zero for equal points.",
+  "test": "extra::FamRevitSplitbAnalyze0025",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "inverse square law at normal incidence"
+   },
+   {
+    "id": "c2",
+    "text": "cosine law"
+   },
+   {
+    "id": "c3",
+    "text": "facing away"
+   },
+   {
+    "id": "c4",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "15 cases of PointSourceIlluminance (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-ANALYZE-0029",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: inverse square law at normal incidence; c2: cosine law; c3: facing away; c4: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8753.",
+  "op": "PointSourceIlluminance",
+  "program": "revit",
+  "rest": "luminaire photometry files, light loss factors and the reference application's own lighting analysis",
+  "split_id": "D8-REVIT-SPLITB-8753",
+  "statement": "Dino 8 provides the illuminance on a surface from a point source of intensity I at distance d with the surface turned by an angle from facing the source: E = I cos(angle) / d squared, zero when the surface faces away (angle above 90 degrees); a negative intensity, a non-positive distance or an angle outside 0 to 180 degrees is refused with a message.",
+  "test": "extra::FamRevitSplitbAnalyze0029",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "axis planes"
+   },
+   {
+    "id": "c2",
+    "text": "tilted and reversed"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "10 cases of FaceAreaNormal (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-ANALYZE-0005",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: axis planes; c2: tilted and reversed; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8754.",
+  "op": "FaceAreaNormal",
+  "program": "revit",
+  "rest": "curved faces, faces with holes and the reference application's own analytical surface objects",
+  "split_id": "D8-REVIT-SPLITB-8754",
+  "statement": "Dino 8 provides the area and unit normal of a planar face from its corner points in order (counter-clockwise seen from the normal's side): the area of the polygon and the normal by the right-hand rule; fewer than three corners or corners with no area are refused with a message.",
+  "test": "extra::FamRevitSplitbAnalyze0005",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "areas of a box"
+   },
+   {
+    "id": "c2",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "8 cases of BoxSurfaceAreas (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-ANALYZE-0002",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: areas of a box; c2: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8755.",
+  "op": "BoxSurfaceAreas",
+  "program": "revit",
+  "rest": "surfaces of non-box zones, the tolerance to the reference application's analytical model and its own surface export",
+  "split_id": "D8-REVIT-SPLITB-8755",
+  "statement": "Dino 8 provides the surface areas of a closed box zone l x w x h in the order floor, roof, the two walls l x h, the two walls w x h and the total, which equals twice the sum of the three face products; a non-positive size is refused with a message.",
+  "test": "extra::FamRevitSplitbAnalyze0002",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "opening and glazing"
+   },
+   {
+    "id": "c2",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "10 cases of OpeningAreas (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-ANALYZE-0006",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: opening and glazing; c2: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8756.",
+  "op": "OpeningAreas",
+  "program": "revit",
+  "rest": "the reference application's own window family parameters and its percentage tolerance",
+  "split_id": "D8-REVIT-SPLITB-8756",
+  "statement": "Dino 8 provides the areas of a window opening w x h with a frame of a given width all round: the opening area w times h and the glazing area (w - 2f) times (h - 2f); a frame that leaves no glazing, a negative frame or a non-positive size is refused with a message.",
+  "test": "extra::FamRevitSplitbAnalyze0006",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "fabric loss"
+   },
+   {
+    "id": "c2",
+    "text": "ventilation loss"
+   },
+   {
+    "id": "c3",
+    "text": "zero temperature difference"
+   },
+   {
+    "id": "c4",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "13 cases of SteadyLoad (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-ANALYZE-0001",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: fabric loss; c2: ventilation loss; c3: zero temperature difference; c4: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8757.",
+  "op": "SteadyLoad",
+  "program": "revit",
+  "rest": "the reference application's own climate data, internal gains, schedules and the five percent comparison with its results",
+  "split_id": "D8-REVIT-SPLITB-8757",
+  "statement": "Dino 8 provides the steady-state heat loss of a single zone in watts: the sum of U times area over its surfaces times the temperature difference plus 0.335 times the volume times the air changes per hour times the temperature difference; a negative difference or air change rate, a non-positive volume, no surfaces, a negative U-value or a non-positive area is refused with a message.",
+  "test": "extra::FamRevitSplitbAnalyze0001",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "smallest and largest"
+   },
+   {
+    "id": "c2",
+    "text": "refusal"
+   }
+  ],
+  "corpus": "5 cases of LegendRange (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-ANALYZE-0011",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: smallest and largest; c2: refusal; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8758.",
+  "op": "LegendRange",
+  "program": "revit",
+  "rest": "legend colours, rounding of the scale and the reference application's own legend settings",
+  "split_id": "D8-REVIT-SPLITB-8758",
+  "statement": "Dino 8 provides the legend range of a result set as its smallest and largest value; an empty set is refused with a message.",
+  "test": "extra::FamRevitSplitbAnalyze0011",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "seeded overlaps"
+   },
+   {
+    "id": "c2",
+    "text": "touching and separate boxes do not count"
+   },
+   {
+    "id": "c3",
+    "text": "refusals"
+   }
+  ],
+  "corpus": "13 cases of OverlappingPairs (accepted cases and refusals) with expected values from the independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py",
+  "id": "D8-REVIT-ANALYZE-0026",
+  "notes": "P2 census33 2026-12-30: narrowed to the clauses c1: seeded overlaps; c2: touching and separate boxes do not count; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_revit_splitb.py; remainder row D8-REVIT-SPLITB-8759.",
+  "op": "OverlappingPairs",
+  "program": "revit",
+  "rest": "overlap tolerance, curved geometry, the reference application's own interference report and its category filters",
+  "split_id": "D8-REVIT-SPLITB-8759",
+  "statement": "Dino 8 provides a list of the pairs of boxes (six numbers each, corners in any order) whose volumes overlap, as index pairs i < j in order; boxes that only touch on a face do not count; an empty list or a box with missing numbers is refused with a message.",
+  "test": "extra::FamRevitSplitbAnalyze0026",
+  "tolerance": {
+   "class": "RELATIVE",
+   "threshold": "relative 1e-9 of the expected value; refusals and flags exact"
+  }
+ }
+]
