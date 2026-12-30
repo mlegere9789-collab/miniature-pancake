@@ -21,8 +21,11 @@ ap.add_argument("--batch-id", default="p2-meshsub2")
 ap.add_argument("--rows", default=os.path.join(ROOT, "tools", "xo", "family_harness", "meshsubtwo_rows.json"))
 ap.add_argument("--claims", default=os.path.join(ROOT, "tools", "xo", "family_harness", "meshsubtwo_claims.json"))
 ap.add_argument("--justify", action="append", default=[])
+ap.add_argument("--justify-file", default=None)
 ap.add_argument("--scope", default="")
 a = ap.parse_args()
+if a.justify_file:
+    a.justify += json.load(open(a.justify_file, encoding="utf-8"))
 rows = json.load(open(a.rows, encoding="utf-8"))
 claims = json.load(open(a.claims, encoding="utf-8")) if os.path.exists(a.claims) else {}
 gates = []

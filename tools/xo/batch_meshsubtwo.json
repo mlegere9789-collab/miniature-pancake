@@ -1,0 +1,612 @@
+{
+ "batch_id": "p2-meshsub2",
+ "branch": "w0-p2-meshsub2",
+ "scope_note": "These credits cover existing kernel functions for mesh selection and edit operations (select more and less, linked, similar, shortest path, edge loop and ring, sharp edges, non-manifold edges, quad splitting, unwelding, dissolving, duplicating) pinned by closed-form tables on small meshes; none claims equality with Blender or Rhino output data.",
+ "claim_map": {
+  "files": [
+   "dino8-kernel/src/mesh_edit.cpp",
+   "dino8-kernel/src/mesh_edit_sq13.cpp",
+   "dino8-kernel/src/mesh_edit_sq13b.cpp"
+  ],
+  "note": "Claimed code: the functions named below and the helpers they rely on, in six gated ranges. Each range was gated with every mutant the tool generates for it (--max-per-line 30 and --max 3000, both above the candidate counts, so nothing is sampled out), seed 47, at the branch tip, with all nineteen FamMeshSubTwo tests. Not claimed and so outside every range: mesh_edit.cpp TriangulatePolygon (lines 64-78) and the more-than-four-corners branch of FromSoup (lines 104-108), which only outlines of five or more corners reach (named in the remainder rows), and every other function of the three files (SplitOffFaces, DissolveFaces, DeleteEdgeLoop, FlatLinkedFaces, StepFaceSelection and so on). One kernel fix is part of this branch: SimilarFaces compared corner counts with the numeric slack although its header says the threshold plays no part; the Sides case now compares counts exactly.",
+  "tests_run": "all nineteen FamMeshSubTwo tests against every range",
+  "groups": [
+   {
+    "name": "helpers_sharp_split",
+    "gate": "parity/qc/w0_p2_meshsubtwo_gate/helpers_sharp_split.json",
+    "file": "dino8-kernel/src/mesh_edit.cpp",
+    "lines": "26-62,80-103,109-205",
+    "what": "shared helpers ToSoup, Newell, AddFace, FromSoup (up to the three-and-four-corner faces), Key, EdgeFaces, Dsu, CheckFaceIndex; SharpMeshEdges, SplitMeshEdges, EdgeSplitByAngle",
+    "relied_on_by": "every row",
+    "rows": [
+     "D8-BLENDER-MESH-0144",
+     "D8-RHINO-MESH-0090",
+     "D8-RHINO-MESH-0031"
+    ]
+   },
+   {
+    "name": "dissolve",
+    "gate": "parity/qc/w0_p2_meshsubtwo_gate/dissolve.json",
+    "file": "dino8-kernel/src/mesh_edit.cpp",
+    "lines": "629-679,702-740",
+    "what": "DissolveGroups, GroupsOf, DissolveEdges, DissolveVertices",
+    "rows": [
+     "D8-BLENDER-MESH-0024",
+     "D8-BLENDER-MESH-0028"
+    ]
+   },
+   {
+    "name": "select",
+    "gate": "parity/qc/w0_p2_meshsubtwo_gate/select.json",
+    "file": "dino8-kernel/src/mesh_edit.cpp",
+    "lines": "847-902,981-1137",
+    "what": "StepSelection, GrowVertexSelection, ShrinkVertexSelection, NonManifoldMeshEdges, ShadeSmoothByAngle, ShortestEdgePath, ShortestVertexPathAcrossFaces, EdgeLoopThrough",
+    "rows": [
+     "D8-BLENDER-UV-0041",
+     "D8-BLENDER-UV-0036",
+     "D8-RHINO-MESH-0026",
+     "D8-BLENDER-MESH-0144",
+     "D8-BLENDER-UV-0047",
+     "D8-BLENDER-UV-0048",
+     "D8-BLENDER-MESH-0123"
+    ]
+   },
+   {
+    "name": "misc",
+    "gate": "parity/qc/w0_p2_meshsubtwo_gate/misc.json",
+    "file": "dino8-kernel/src/mesh_edit.cpp",
+    "lines": "1492-1511,1566-1621,1668-1690,1924-1975,2073-2085",
+    "what": "DuplicateFaces, FacePerimeter, SimilarFaces, LinkedFaces, TriangulateFaces, InteriorMeshFaces",
+    "rows": [
+     "D8-BLENDER-MESH-0030",
+     "D8-BLENDER-UV-0044",
+     "D8-BLENDER-UV-0038",
+     "D8-RHINO-MESH-0017",
+     "D8-RHINO-MESH-0087",
+     "D8-RHINO-MESH-0026"
+    ]
+   },
+   {
+    "name": "linked_sq13",
+    "gate": "parity/qc/w0_p2_meshsubtwo_gate/linked_sq13.json",
+    "file": "dino8-kernel/src/mesh_edit_sq13.cpp",
+    "lines": "21-57,121-149",
+    "what": "FaceRings, CheckVertices, Sorted, Find, LinkedVerticesOf, LinkedFacesOf",
+    "rows": [
+     "D8-BLENDER-UV-0037"
+    ]
+   },
+   {
+    "name": "rings_sq13b",
+    "gate": "parity/qc/w0_p2_meshsubtwo_gate/rings_sq13b.json",
+    "file": "dino8-kernel/src/mesh_edit_sq13b.cpp",
+    "lines": "11-35,209-245",
+    "what": "Bad, Rings, Key, EdgeRingThrough",
+    "rows": [
+     "D8-BLENDER-UV-0034",
+     "D8-BLENDER-MESH-0124"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-BLENDER-UV-0041",
+   "tests": [
+    "extra::FamMeshSubTwoSelectMoreUv"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the grown selection equals the independently computed vertex list for every case of the table, in both stepping modes"
+    },
+    {
+     "id": "c3",
+     "text": "a vertex id that is negative or not in the mesh is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshsubtwo_gate/helpers_sharp_split.json",
+    "parity/qc/w0_p2_meshsubtwo_gate/select.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5801"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-UV-0036",
+   "tests": [
+    "extra::FamMeshSubTwoSelectLessUv"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the shrunk selection equals the independently computed vertex list for every case of the table, in both stepping modes"
+    },
+    {
+     "id": "c3",
+     "text": "a vertex id that is negative or not in the mesh is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshsubtwo_gate/helpers_sharp_split.json",
+    "parity/qc/w0_p2_meshsubtwo_gate/select.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5802"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-UV-0037",
+   "tests": [
+    "extra::FamMeshSubTwoSelectLinkedUv"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the linked vertex list equals the independently computed connected components of the seed vertices"
+    },
+    {
+     "id": "c2",
+     "text": "the linked face list equals the faces of the components of the seed faces"
+    },
+    {
+     "id": "c3",
+     "text": "a vertex or face id that is negative or not in the mesh is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshsubtwo_gate/helpers_sharp_split.json",
+    "parity/qc/w0_p2_meshsubtwo_gate/linked_sq13.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5803"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-UV-0038",
+   "tests": [
+    "extra::FamMeshSubTwoSelectLinkedPickUv"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the reached face list equals the independently computed edge-connected component of the picked face"
+    },
+    {
+     "id": "c2",
+     "text": "a face id that is negative or past the end is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshsubtwo_gate/helpers_sharp_split.json",
+    "parity/qc/w0_p2_meshsubtwo_gate/misc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5804"
+   ]
+  },
+  {
+   "id": "D8-RHINO-MESH-0017",
+   "tests": [
+    "extra::FamMeshSubTwoSeparateConnectedFaces"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the face list equals the independently computed edge-connected component of the picked face"
+    },
+    {
+     "id": "c2",
+     "text": "a face id that is negative or past the end is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshsubtwo_gate/helpers_sharp_split.json",
+    "parity/qc/w0_p2_meshsubtwo_gate/misc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-5805"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-UV-0044",
+   "tests": [
+    "extra::FamMeshSubTwoSelectSimilarUv"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the face list equals the independently computed comparison for each type, comparison and threshold of the table, including a difference exactly at the threshold and just beyond it"
+    },
+    {
+     "id": "c2",
+     "text": "a seed id out of range, a negative threshold or a threshold that is not a number is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshsubtwo_gate/helpers_sharp_split.json",
+    "parity/qc/w0_p2_meshsubtwo_gate/misc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5806"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-UV-0047",
+   "tests": [
+    "extra::FamMeshSubTwoPickShortestPathUv"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the path equals the independently found best path over all simple paths for the length metric and the edge-count metric"
+    },
+    {
+     "id": "c2",
+     "text": "a vertex id that is negative or past the end is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshsubtwo_gate/helpers_sharp_split.json",
+    "parity/qc/w0_p2_meshsubtwo_gate/select.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5807"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-UV-0048",
+   "tests": [
+    "extra::FamMeshSubTwoSelectShortestPathUv"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the path equals the independently found best path over all simple paths when a step may cross a face"
+    },
+    {
+     "id": "c2",
+     "text": "a vertex id that is negative or past the end is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshsubtwo_gate/helpers_sharp_split.json",
+    "parity/qc/w0_p2_meshsubtwo_gate/select.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5808"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-UV-0034",
+   "tests": [
+    "extra::FamMeshSubTwoEdgeRingSelectUv"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ring edge list and the closed flag equal the independently computed ring for every case of the table"
+    },
+    {
+     "id": "c2",
+     "text": "an edge that is not in the mesh is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshsubtwo_gate/helpers_sharp_split.json",
+    "parity/qc/w0_p2_meshsubtwo_gate/rings_sq13b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5809"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0124",
+   "tests": [
+    "extra::FamMeshSubTwoMultiSelectEdgeRings"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the ring edge list and the closed flag equal the independently computed ring for every case of the table"
+    },
+    {
+     "id": "c2",
+     "text": "an edge that is not in the mesh is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshsubtwo_gate/helpers_sharp_split.json",
+    "parity/qc/w0_p2_meshsubtwo_gate/rings_sq13b.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5810"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0123",
+   "tests": [
+    "extra::FamMeshSubTwoMultiSelectEdgeLoops"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the vertex sequence and the closed flag equal the independently computed loop for every case of the table"
+    },
+    {
+     "id": "c2",
+     "text": "an edge that is not in the mesh is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshsubtwo_gate/helpers_sharp_split.json",
+    "parity/qc/w0_p2_meshsubtwo_gate/select.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5811"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0144",
+   "tests": [
+    "extra::FamMeshSubTwoSetSharpnessByAngle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the sharp edge list equals the independently computed dihedral test for every case, including angles just under and just over the fold and exactly at it"
+    },
+    {
+     "id": "c2",
+     "text": "the shading form returns the marked edges and the smooth flag, with and without the keep option and with earlier marks, some not in the mesh"
+    },
+    {
+     "id": "c3",
+     "text": "a negative, infinite or non-numeric angle is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshsubtwo_gate/helpers_sharp_split.json",
+    "parity/qc/w0_p2_meshsubtwo_gate/select.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5812"
+   ]
+  },
+  {
+   "id": "D8-RHINO-MESH-0026",
+   "tests": [
+    "extra::FamMeshSubTwoNonManifoldFaces"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the non-manifold edge list equals the independently computed list for every combination of the three kinds on every mesh of the table"
+    },
+    {
+     "id": "c2",
+     "text": "the interior face list equals the faces whose every edge has three or more users"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshsubtwo_gate/helpers_sharp_split.json",
+    "parity/qc/w0_p2_meshsubtwo_gate/select.json",
+    "parity/qc/w0_p2_meshsubtwo_gate/misc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-5813"
+   ]
+  },
+  {
+   "id": "D8-RHINO-MESH-0087",
+   "tests": [
+    "extra::FamMeshSubTwoSplitQuadsToTriangles"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the output triangles and untouched faces equal the independently computed split for every method and minimum option of the table"
+    },
+    {
+     "id": "c2",
+     "text": "the result keeps every vertex in index order"
+    },
+    {
+     "id": "c3",
+     "text": "cached face and vertex normals of the input are not carried over to the result"
+    },
+    {
+     "id": "c4",
+     "text": "a minimum corner count below 3 is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshsubtwo_gate/helpers_sharp_split.json",
+    "parity/qc/w0_p2_meshsubtwo_gate/misc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-5814"
+   ]
+  },
+  {
+   "id": "D8-RHINO-MESH-0090",
+   "tests": [
+    "extra::FamMeshSubTwoUnweldEdges"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the output vertices, each with its position and the faces that use it, equal the independently computed groups for every case of the table"
+    },
+    {
+     "id": "c2",
+     "text": "every face keeps its index, its corner order and its corner positions"
+    },
+    {
+     "id": "c3",
+     "text": "the result keeps the used vertices in index order (a vertex no face uses is dropped) and appends one more vertex per further group, in vertex order"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshsubtwo_gate/helpers_sharp_split.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-5815"
+   ]
+  },
+  {
+   "id": "D8-RHINO-MESH-0031",
+   "tests": [
+    "extra::FamMeshSubTwoUnweldByAngle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the output vertex groups equal the independently computed unwelding at the sharp edges for every case"
+    },
+    {
+     "id": "c2",
+     "text": "every face keeps its index, its corner order and its corner positions"
+    },
+    {
+     "id": "c3",
+     "text": "the result keeps the used vertices in index order and appends one more vertex per further group, in vertex order"
+    },
+    {
+     "id": "c4",
+     "text": "a negative or non-numeric angle is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshsubtwo_gate/helpers_sharp_split.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-5816"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0024",
+   "tests": [
+    "extra::FamMeshSubTwoDissolveEdgesMesh"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the output faces equal the independently computed outline polygons plus the unchanged faces for every case of the table"
+    },
+    {
+     "id": "c2",
+     "text": "the result keeps the vertices that the faces still use, in index order, and drops the others"
+    },
+    {
+     "id": "c3",
+     "text": "an edge that is not in the mesh, an outline of two loops, an outline that touches itself or no outline at all is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshsubtwo_gate/helpers_sharp_split.json",
+    "parity/qc/w0_p2_meshsubtwo_gate/dissolve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5817"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0028",
+   "tests": [
+    "extra::FamMeshSubTwoDissolveVerticesMesh"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the output faces equal the independently computed outline polygons plus the unchanged faces for every case of the table"
+    },
+    {
+     "id": "c2",
+     "text": "the result keeps the vertices that the faces still use, in index order, and drops the others (the dissolved vertices)"
+    },
+    {
+     "id": "c3",
+     "text": "a boundary vertex, a vertex on a non-manifold edge, an unused vertex or an id out of range is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshsubtwo_gate/helpers_sharp_split.json",
+    "parity/qc/w0_p2_meshsubtwo_gate/dissolve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5818"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MESH-0030",
+   "tests": [
+    "extra::FamMeshSubTwoDuplicateFacesMesh"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the result faces, in order, equal the original faces followed by the offset copies in list order, with their corner order"
+    },
+    {
+     "id": "c2",
+     "text": "the vertices of the result, with the faces that use each, show that copies share one vertex per original vertex and that the original vertices keep their original faces"
+    },
+    {
+     "id": "c3",
+     "text": "the result keeps the original vertices in order and appends the copies in order of first use"
+    },
+    {
+     "id": "c4",
+     "text": "a face id that is negative or past the end is refused with an invalid-argument error"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_meshsubtwo_gate/helpers_sharp_split.json",
+    "parity/qc/w0_p2_meshsubtwo_gate/misc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-5819"
+   ]
+  }
+ ]
+}
