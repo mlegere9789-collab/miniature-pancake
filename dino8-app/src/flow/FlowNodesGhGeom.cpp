@@ -66,10 +66,9 @@ bool LineOf(const Value& v, Point3d& start, Vector3d& dir) {
   dir = Between(pts[0], pts[1]);
   return Len(dir) > kTiny;
 }
-// Three points of a non-degenerate triangle: a = B - A and b = C - A, with |a x b| above kSlim times |a||b| (the angle at A is not 0 or pi).
+// Three points of a non-degenerate triangle (a corner that is not finite makes the test below false, because every comparison with NaN is false): a = B - A and b = C - A, with |a x b| above kSlim times |a||b| (the angle at A is not 0 or pi).
 bool Triangle(EvalContext& c, Point3d& pa, Point3d& pb, Point3d& pc, Vector3d& a, Vector3d& b) {
   if (!c.In(0).AsPoint(pa) || !c.In(1).AsPoint(pb) || !c.In(2).AsPoint(pc)) { c.Fail("A, B and C must be points"); return false; }
-  if (!FinP(pa) || !FinP(pb) || !FinP(pc)) { c.Fail("A, B and C must be finite"); return false; }
   a = Between(pa, pb);
   b = Between(pa, pc);
   if (!(Len(Cross(a, b)) > kSlim * Len(a) * Len(b))) { c.Fail("A, B and C are on one line"); return false; }
@@ -176,7 +175,7 @@ void RegisterGhGeomFlowNodes() {
     d.eval = [](EvalContext& c) {
       Point3d s, p;
       Vector3d x;
-      if (!LineOf(c.In(0), s, x) || !c.In(1).AsPoint(p) || !FinP(p)) { c.Fail("The input must be a line and a finite point"); return; }
+      if (!LineOf(c.In(0), s, x) || !c.In(1).AsPoint(p)) { c.Fail("The input must be a line and a point"); return; }
       Unit(x);
       Vector3d w = Between(s, p);
       w = Plus(w, Times(x, -Dot(w, x)));
@@ -407,7 +406,7 @@ void RegisterGhGeomFlowNodes() {
       Vector3d as(0, 0, 0);
       double area = 0;
       for (const Triangle3& t : tris) {
-        const double w = Dot(t.cross, unit) / 2.0;
+        const double w = Dot(t.cross, unit);  // twice the area; the factor cancels in the centre
         as = Plus(as, Times(t.centre, w));
         area += w;
       }

@@ -21,7 +21,7 @@ INF, PI, NAN = float("inf"), math.pi, float("nan")
 CASES = {}
 ROWS = {}
 NODES = {  # node -> (inputs, outputs)
-    "Unit Y": (1, 1), "Unit Z": (1, 1), "Multiply": (2, 2), "Divide": (2, 2), "To Polar": (2, 3), "Points to Numbers": (1, 3), "Numbers to Points": (2, 1),
+    "Unit X": (1, 1), "Unit Y": (1, 1), "Unit Z": (1, 1), "Multiply": (2, 2), "Divide": (2, 2), "To Polar": (2, 3), "Points to Numbers": (1, 3), "Numbers to Points": (2, 1),
     "Line + Pt": (2, 1), "Line + Line": (2, 1), "Project Along": (3, 1), "Orient Direction": (5, 1), "Rotate Direction": (4, 2), "One Over X": (1, 1),
     "Circumcentre": (3, 2), "Incentre": (3, 2), "Orthocentre": (3, 1), "Centroid": (3, 1), "Segment Lengths": (1, 3), "Polygon Center": (1, 3),
     "Curve Middle": (1, 2), "Knot Vector": (2, 1), "Line | Plane": (2, 2),
@@ -98,7 +98,7 @@ def rot(turn, v):
 
 
 # ================================================================================================ Vector > Vector
-def gen_unit(key, rid, node, axis, name):
+def gen_unit(key, rid, node, axis, name, sibling=False):
     fs = [1.0, -2.0, 0.5, 0.0, 1e10, 3.25, -1e-9]
     ax = [0.0, 0.0, 0.0]
     ax[axis] = 1.0
@@ -106,11 +106,17 @@ def gen_unit(key, rid, node, axis, name):
     case(key, "%s with a whole number as factor" % node, 1, node, {0: [I(7)]}, {0: [V(ax[0] * 7, ax[1] * 7, ax[2] * 7)]}, tol=0.0)
     case(key, "%s with nothing wired uses the default factor 1" % node, 2, node, {}, {0: [V(*ax)]}, tol=0.0)
     case(key, "%s with the factor wired to nothing counts the factor as 0" % node, 2, node, {0: []}, {0: [V(0.0, 0.0, 0.0)]}, tol=0.0)
-    row(key, rid, name, (node,),
-        "%s (Vector > Vector), modelled by the Dino Flow %s component: the world %s axis unit vector multiplied by Factor, item by item (a whole number is accepted as factor); the unwired Factor is 1 and a Factor wired to nothing counts as 0." % (name, node, "XYZ"[axis]),
+    clauses = {1: "the value cases of the table give the %s axis vector times the factor, for every factor" % "XYZ"[axis],
+               2: "with nothing wired the factor is 1 and with the factor wired to nothing it counts as 0"}
+    if sibling:
+        fs3 = [1.0, -2.0, 0.5, 0.0]
+        case(key, "the sibling Unit X, built by the same table, gives the X axis vector times the factor", 3, "Unit X", {0: [N(f) for f in fs3]}, {0: [V(f, 0.0, 0.0) for f in fs3]}, tol=0.0)
+        case(key, "Unit X with nothing wired uses the default factor 1", 3, "Unit X", {}, {0: [V(1.0, 0.0, 0.0)]}, tol=0.0)
+        clauses[3] = "the sibling component Unit X, defined by the same table of axes, gives the X axis vector times the factor (the three entries are not mixed up)"
+    row(key, rid, name, (node,) + (("Unit X",) if sibling else ()),
+        "%s (Vector > Vector), modelled by the Dino Flow %s component: the world %s axis unit vector multiplied by Factor, item by item (a whole number is accepted as factor); the unwired Factor is 1 and a Factor wired to nothing counts as 0." % (name, node, "XYZ"[axis]) + (" The sibling Dino Flow Unit X component, built from the same table of axes, gives the X axis vector times the factor." if sibling else ""),
         "equality with the reference application's %s component, the handling of factors that are not numbers or not finite, and the component's appearance, nickname and palette position" % name,
-        {1: "the value cases of the table give the %s axis vector times the factor, for every factor" % "XYZ"[axis],
-         2: "with nothing wired the factor is 1 and with the factor wired to nothing it counts as 0"})
+        clauses)
 
 
 def gen_muldiv():
@@ -224,6 +230,7 @@ def gen_numbers_points():
     nums = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0]
     case(k, "six numbers, Size 3: two points", 1, "Numbers to Points", {0: [N(x) for x in nums[:6]], 1: [I(3)]}, {0: [P(1, 2, 3), P(4, 5, 6)]}, tol=0.0)
     case(k, "six numbers, Size 2: three points with Z = 0", 1, "Numbers to Points", {0: [N(x) for x in nums[:6]], 1: [I(2)]}, {0: [P(1, 2, 0), P(3, 4, 0), P(5, 6, 0)]}, tol=0.0)
+    case(k, "Size wired to nothing counts as 3", 2, "Numbers to Points", {0: [N(x) for x in nums[:6]], 1: []}, {0: [P(1, 2, 3), P(4, 5, 6)]}, tol=0.0)
     case(k, "nine numbers, Size unwired: the default is 3", 1, "Numbers to Points", {0: [N(x) for x in (0.5, -1, 2, 8, 9, 10, -7, 0, 0.25)]}, {0: [P(0.5, -1, 2), P(8, 9, 10), P(-7, 0, 0.25)]}, tol=0.0)
     case(k, "seven numbers, Size 3: the leftover number is dropped", 2, "Numbers to Points", {0: [N(x) for x in nums], 1: [I(3)]}, {0: [P(1, 2, 3), P(4, 5, 6)]}, tol=0.0)
     case(k, "five numbers, Size 2: the leftover number is dropped", 2, "Numbers to Points", {0: [N(x) for x in nums[:5]], 1: [I(2)]}, {0: [P(1, 2, 0), P(3, 4, 0)]}, tol=0.0)
@@ -274,6 +281,7 @@ def gen_line_pt():
     refuse(k, "a polyline of three vertices is not a line", "Line + Pt", {0: [POLY((0, 0, 0), (1, 0, 0), (1, 1, 0))], 1: [P(0, 1, 0)]})
     refuse(k, "a curve of degree 2 is not a line", "Line + Pt", {0: [QUAD((0, 0, 0), (1, 1, 0), (2, 0, 0))], 1: [P(0, 1, 0)]})
     refuse(k, "a line with a vertex that is not finite is refused", "Line + Pt", {0: [POLY((0, 0, 0), (INF, 0, 0))], 1: [P(0, 1, 0)]})
+    refuse(k, "a point with an infinite coordinate is refused", "Line + Pt", {0: [POLY((0, 0, 0), (1, 1, -1))], 1: [P(INF, 0, 0)]})
     refuse(k, "a point that is not finite is refused", "Line + Pt", {0: [POLY((0, 0, 0), (1, 0, 0))], 1: [P(0, NAN, 0)]})
     refuse(k, "a point wired to nothing is refused", "Line + Pt", {0: [POLY((0, 0, 0), (1, 0, 0))], 1: []})
     refuse(k, "nothing wired (no line) is refused", "Line + Pt", {})
@@ -567,6 +575,11 @@ def gen_centres():
     o, rad = in2d(p, q, r)
     case("M0152", "a thin triangle with the sine at A equal to about 2e-9 (above 1e-9) is accepted", 2, "Incentre", {0: [P(0, 0, 0)], 1: [P(1, 0, 0)], 2: [P(1, s, 0)]},
          {0: [PP(to3(o))], 1: [N(rad)]}, tol=1e-15)
+    refuse("M0152", "a long thin triangle with the sine at A about 5e-10 is refused (the limit is on the sine)", "Incentre", {0: [P(0, 0, 0)], 1: [P(1000, 0, 0)], 2: [P(1000, 5e-7, 0)]})
+    p, q, r, to3 = tri2d((0, 0, 0), (1e-3, 0, 0), (1e-3, 2e-12, 0))
+    o, rad = in2d(p, q, r)
+    case("M0152", "a short thin triangle with the sine at A about 2e-9 is accepted (the limit is on the sine)", 2, "Incentre", {0: [P(0, 0, 0)], 1: [P(1e-3, 0, 0)], 2: [P(1e-3, 2e-12, 0)]},
+         {0: [PP(to3(o))], 1: [N(rad)]}, tol=1e-18)
     refuse("M0152", "a thin triangle with the sine at A exactly 1e-9 is refused", "Incentre", {0: [P(0, 0, 0)], 1: [P(1, 0, 0)], 2: [P(1, 1e-9, 0)]})
     refuse("M0152", "a thin triangle with the sine at A about 5e-10 (at most 1e-9) is refused", "Incentre", {0: [P(0, 0, 0)], 1: [P(1, 0, 0)], 2: [P(1, 5e-10, 0)]})
     row("M0152", "D8-GH-MATHS-0152", "Incentre", ("Incentre",),
@@ -792,7 +805,7 @@ def cxx_ports(ports):
 
 
 def main():
-    gen_unit("U0083", "D8-GH-VECTOR-0083", "Unit Y", 1, "Unit Y")
+    gen_unit("U0083", "D8-GH-VECTOR-0083", "Unit Y", 1, "Unit Y", sibling=True)
     gen_unit("U0084", "D8-GH-VECTOR-0084", "Unit Z", 2, "Unit Z")
     gen_muldiv()
     gen_topolar()

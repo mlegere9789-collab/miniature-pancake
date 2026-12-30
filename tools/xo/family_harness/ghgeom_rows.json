@@ -170,7 +170,7 @@
    "Incentre"
   ],
   "statement": "Incentre (Maths > Trig), modelled by the Dino Flow Incentre component: for three points A, B, C (default (0,0,0), (1,0,0), (0,1,0)) not on one line, the centre of the circle inside the triangle touching all three sides (the corners averaged with the lengths of the opposite sides as weights) and its radius (area divided by half the perimeter); points whose angle at A has a sine of at most 1e-9, equal points, values that are not finite points and an input wired to nothing are flagged and give no output.",
-  "corpus": "21 table cases (10 of them invalid inputs that must be refused) over the component(s) Incentre, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the incircle centre and radius; c2 the unwired defaults, both sides of the 1e-9 limit on the sine at A, and refusals of collinear, equal, non-finite and missing points",
+  "corpus": "23 table cases (11 of them invalid inputs that must be refused) over the component(s) Incentre, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the incircle centre and radius; c2 the unwired defaults, both sides of the 1e-9 limit on the sine at A, and refusals of collinear, equal, non-finite and missing points",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
@@ -186,7 +186,7 @@
     "text": "the unwired defaults, both sides of the 1e-9 limit on the sine at A, and refusals of collinear, equal, non-finite and missing points"
    }
   ],
-  "ncases": 21
+  "ncases": 23
  },
  {
   "id": "D8-GH-MATHS-0153",
@@ -248,10 +248,11 @@
   "test": "extra::FamGhgeomU0083",
   "name": "Unit Y",
   "nodes": [
-   "Unit Y"
+   "Unit Y",
+   "Unit X"
   ],
-  "statement": "Unit Y (Vector > Vector), modelled by the Dino Flow Unit Y component: the world Y axis unit vector multiplied by Factor, item by item (a whole number is accepted as factor); the unwired Factor is 1 and a Factor wired to nothing counts as 0.",
-  "corpus": "4 table cases (0 of them invalid inputs that must be refused) over the component(s) Unit Y, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the Y axis vector times the factor, for every factor; c2 with nothing wired the factor is 1 and with the factor wired to nothing it counts as 0",
+  "statement": "Unit Y (Vector > Vector), modelled by the Dino Flow Unit Y component: the world Y axis unit vector multiplied by Factor, item by item (a whole number is accepted as factor); the unwired Factor is 1 and a Factor wired to nothing counts as 0. The sibling Dino Flow Unit X component, built from the same table of axes, gives the X axis vector times the factor.",
+  "corpus": "6 table cases (0 of them invalid inputs that must be refused) over the component(s) Unit Y, Unit X, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the Y axis vector times the factor, for every factor; c2 with nothing wired the factor is 1 and with the factor wired to nothing it counts as 0; c3 the sibling component Unit X, defined by the same table of axes, gives the X axis vector times the factor (the three entries are not mixed up)",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
@@ -265,9 +266,13 @@
    {
     "id": "c2",
     "text": "with nothing wired the factor is 1 and with the factor wired to nothing it counts as 0"
+   },
+   {
+    "id": "c3",
+    "text": "the sibling component Unit X, defined by the same table of axes, gives the X axis vector times the factor (the three entries are not mixed up)"
    }
   ],
-  "ncases": 4
+  "ncases": 6
  },
  {
   "id": "D8-GH-VECTOR-0084",
@@ -332,7 +337,7 @@
    "Line + Pt"
   ],
   "statement": "Line + Pt (Vector > Plane), modelled by the Dino Flow Line + Pt component: for a line (a degree-1 curve with exactly two control points, longer than 1e-12) and a point, the plane with origin at the line's start, X axis the unit direction of the line and Y axis the unit vector along the part of start-to-point that is square to the line; the unwired Point is (0,1,0); a point no further than 1e-9 from the line's infinite line, a line that is shorter, has more vertices or another degree, a non-finite vertex or point, and an input wired to nothing are flagged and give no output.",
-  "corpus": "22 table cases (12 of them invalid inputs that must be refused) over the component(s) Line + Pt, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give origin at the start, X along the line and Y towards the point; c2 the unwired point default, both sides of the 1e-9 distance limit and the 1e-12 length limit, and refusals of degenerate, wrong-shaped, non-finite and missing inputs",
+  "corpus": "23 table cases (13 of them invalid inputs that must be refused) over the component(s) Line + Pt, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give origin at the start, X along the line and Y towards the point; c2 the unwired point default, both sides of the 1e-9 distance limit and the 1e-12 length limit, and refusals of degenerate, wrong-shaped, non-finite and missing inputs",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
@@ -348,7 +353,7 @@
     "text": "the unwired point default, both sides of the 1e-9 distance limit and the 1e-12 length limit, and refusals of degenerate, wrong-shaped, non-finite and missing inputs"
    }
   ],
-  "ncases": 22
+  "ncases": 23
  },
  {
   "id": "D8-GH-VECTOR-0090",
@@ -444,7 +449,7 @@
    "Numbers to Points"
   ],
   "statement": "Numbers to Points (Vector > Point), modelled by the Dino Flow Numbers to Points component: a list of numbers taken in consecutive groups of Size (2 or 3, default 3) gives one point per whole group: a group of three is X, Y, Z and a group of two is X, Y with Z = 0; numbers left after the last whole group are dropped; a Size other than 2 or 3 and a number that is not finite are flagged and give no output.",
-  "corpus": "16 table cases (6 of them invalid inputs that must be refused) over the component(s) Numbers to Points, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give points from groups of 3, groups of 2 with Z = 0 and the default Size; c2 leftover numbers are dropped, short and empty lists give no point, and a Size other than 2 or 3 or a non-finite number is refused",
+  "corpus": "17 table cases (6 of them invalid inputs that must be refused) over the component(s) Numbers to Points, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give points from groups of 3, groups of 2 with Z = 0 and the default Size; c2 leftover numbers are dropped, short and empty lists give no point, and a Size other than 2 or 3 or a non-finite number is refused",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
@@ -460,7 +465,7 @@
     "text": "leftover numbers are dropped, short and empty lists give no point, and a Size other than 2 or 3 or a non-finite number is refused"
    }
   ],
-  "ncases": 16
+  "ncases": 17
  },
  {
   "id": "D8-GH-VECTOR-0099",

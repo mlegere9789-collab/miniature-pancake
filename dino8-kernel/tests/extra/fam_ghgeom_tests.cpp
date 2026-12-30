@@ -80,9 +80,11 @@ D8_EXTRA_TEST(FamGhgeomM0154) {
 D8_EXTRA_TEST(FamGhgeomU0083) {
   const std::vector<fam_ghgeom::GhCase>& cases = fam_ghgeom::kU0083c;
   // clause: D8-GH-VECTOR-0083 c1
-  fam_ghgeom::CheckGroup("D8-GH-VECTOR-0083", cases, 1, {"Unit Y"});
+  fam_ghgeom::CheckGroup("D8-GH-VECTOR-0083", cases, 1, {"Unit Y", "Unit X"});
   // clause: D8-GH-VECTOR-0083 c2
-  fam_ghgeom::CheckGroup("D8-GH-VECTOR-0083", cases, 2, {"Unit Y"});
+  fam_ghgeom::CheckGroup("D8-GH-VECTOR-0083", cases, 2, {"Unit Y", "Unit X"});
+  // clause: D8-GH-VECTOR-0083 c3
+  fam_ghgeom::CheckGroup("D8-GH-VECTOR-0083", cases, 3, {"Unit Y", "Unit X"});
 }
 
 D8_EXTRA_TEST(FamGhgeomU0084) {
