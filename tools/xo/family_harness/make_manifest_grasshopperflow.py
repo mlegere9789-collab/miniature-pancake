@@ -100,7 +100,6 @@ for r in rows:
     manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": rels, "own_mutants": 0, "own_killed": 0, "split_rows": [r["split_id"]], "claim_map": cm})
     lines.append(json.dumps({"row": r["id"], "tests": [r["test"]], "files": sorted(cm), "gate_files": rels, "gate_kill_rate": round(rate, 4), "gate_mutants": valid,
                              "gate_group": "ghflow_family", "gate_scope": a.scope, "survivors_justified": a.justify, "own_mutants": 0, "own_killed": 0}))
-manifest["split_rows"] = [r["split_id"] for r in rows]
 json.dump(manifest, open(os.path.join(ROOT, "tools", "xo", "batch_ghflow.json"), "w"), indent=1)
 open(os.path.join(ROOT, "parity", "qc", "w0_p2_ghflow_mutants.jsonl"), "w").write("\n".join(lines) + "\n")
 print("rows %d, gate valid %d, killed %d, rate %.4f" % (len(rows), valid, killed, rate))
