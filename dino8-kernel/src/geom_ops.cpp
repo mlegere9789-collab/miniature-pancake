@@ -1128,8 +1128,8 @@ std::vector<ContourPoint> ContourCurvePoints(const NurbsCurve& curve, const ON_P
   std::vector<ContourPoint> out;
   Vector3d n = base_plane.zaxis;
   if (!n.Unitize() || curve.ControlPointCount() == 0) return {};
-  double lo = std::numeric_limits<double>::infinity(), hi = -std::numeric_limits<double>::infinity();
-  for (int i = 0; i < curve.ControlPointCount(); ++i) {
+  double lo = (curve.ControlPointAt(0) - base_plane.origin) * n, hi = lo;
+  for (int i = 1; i < curve.ControlPointCount(); ++i) {
     const double h = (curve.ControlPointAt(i) - base_plane.origin) * n;
     lo = std::min(lo, h);
     hi = std::max(hi, h);
