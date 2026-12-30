@@ -166,6 +166,14 @@ def main():
     rnd("text length limit raised", maxlen_changed)
     rnd("text length limit lowered", maxlen_lowered)
     rnd("empty text flag flipped", empty_flipped)
+    # the %.10g precision of RealText is a string literal that the generated gate does not mutate: claim of every row with a real setting
+    real_rows = [rid for k, ids in key_rows.items() if re.search(r'^\s+MkReal\("%s",' % re.escape(k), lines[idx[k]]) for rid in ids]
+    pn = [n for n, l in enumerate(lines) if '"%.10g"' in l]
+    assert len(pn) == 1 and real_rows, (pn, real_rows)
+    for name, lit in (("real text precision raised", "%.11g"), ("real text precision lowered", "%.9g"), ("real text precision raised far", "%.17g")):
+        new_lines = list(lines)
+        new_lines[pn[0]] = lines[pn[0]].replace("%.10g", lit)
+        rounds.append((name, new_lines, {rid: (pn[0] + 1, lines[pn[0]].strip(), new_lines[pn[0]].strip()) for rid in real_rows}))
     per_row = {r["id"]: [] for r in rows}
     ovl = os.path.join(scratch, "ovl")
     for name, new, meta in rounds:
