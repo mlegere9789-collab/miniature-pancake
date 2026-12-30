@@ -67,6 +67,12 @@ inline const std::vector<FileCase> k_file = {
     {"x1 , *abc ; note\n", 0, "X1", "ABC"},
     {"X1, *A\nX1, *B\n", 0, "X1", "B"},
     {"  \t X1 ,\t*Abc  \n", 0, "X1", "ABC"},
+    {"   \n\t\n", 0, "", ""},
+    {" \t X1 \t, *ABC\n", 0, "X1", "ABC"},
+    {"X1, * Abc  \n", 0, "X1", "ABC"},
+    {"NOCOMMA\nX1, *ABC\n", 1, "X1", "ABC"},
+    {"X9, ARRAY\nX1, *ABC\n", 1, "X1", "ABC"},
+    {"X1,*ABC\n", 0, "X1", "ABC"},
 };
 
 inline const std::vector<VarCase> k_var = {

@@ -74,6 +74,9 @@ inline void CheckAliasUnknown(const char* row, const std::vector<AliasCase>& all
     Ck(!t.Remove(w), row, w, "removing an alias that does not exist reports false");
   }
   Ck(t.Size() == n, row, c.alias, "unknown words changed nothing");
+  Ck(t.Remove(c.alias), row, c.alias, "removing the alias reports true");
+  Ck(!t.Has(c.alias) && t.Size() == n - 1, row, c.alias, "the removed alias is gone and the others stay");
+  Ck(t.Resolve(c.alias) == c.alias && !t.Remove(c.alias), row, c.alias, "after removal it is an unknown word and cannot be removed again");
   for (const SetCase& s : sets) {
     sq11::AliasTable u;
     const bool ok = u.Set(s.alias, s.command);

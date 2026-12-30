@@ -86,6 +86,12 @@ FILE_CASES = [
     "x1 , *abc ; note\n",
     "X1, *A\nX1, *B\n",
     "  \t X1 ,\t*Abc  \n",
+    "   \n\t\n",
+    " \t X1 \t, *ABC\n",
+    "X1, * Abc  \n",
+    "NOCOMMA\nX1, *ABC\n",
+    "X9, ARRAY\nX1, *ABC\n",
+    "X1,*ABC\n",
 ]
 SET_CASES = [("X1", "ABC"), (" ", "ABC"), ("", "ABC"), ("A B", "ABC"), ("A,B", "ABC"), ("A;B", "ABC"), ("A*", "ABC"), ("A\tB", "ABC"), ("X1", ""), ("X1", "AB C"), ("X1", "*ABC")]
 
