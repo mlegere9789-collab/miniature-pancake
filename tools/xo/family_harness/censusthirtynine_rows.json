@@ -69,8 +69,8 @@
     "text": "the texture is constant over a cell and changes between cells: points inside cell 2 1 0 at scale 4, the cell border and the cell next to it"
    }
   ],
-  "cases": 26,
-  "corpus": "tables of 26 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 3 clauses",
+  "cases": 27,
+  "corpus": "tables of 27 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 3 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
@@ -451,8 +451,8 @@
     "text": "a bitmap of one texel is valid and is read everywhere, wrapped or limited"
    }
   ],
-  "cases": 31,
-  "corpus": "tables of 31 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 4 clauses",
+  "cases": 32,
+  "corpus": "tables of 32 cases in tools/xo/family_harness/gen_censusthirtynine.py (independent Python oracle), grouped into 4 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS per case as listed in the table (1e-10 for closed forms, 1e-12 for noise sums, 1e-14 for hashed values; exact for flags, texels and refusals)"
