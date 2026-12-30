@@ -159,8 +159,8 @@
     "text": "a preferred tread that sits on a band edge: the lower edge with 2 * riser + tread = 0.60 and the upper edge 0.66 within the slack, and the band edge plus 2e-9 refused for that count"
    }
   ],
-  "cases": 18,
-  "corpus": "tables of 18 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 5 clauses",
+  "cases": 22,
+  "corpus": "tables of 22 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 5 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
@@ -325,8 +325,8 @@
     "text": "a railing on a path: one straight segment, a path with a corner and a three segment path give the length, the bay count, the post and the baluster centres"
    }
   ],
-  "cases": 17,
-  "corpus": "tables of 17 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
+  "cases": 18,
+  "corpus": "tables of 18 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
@@ -383,8 +383,8 @@
     "text": "an empty profile gives the height alone, and heights 0.8 and 1.0 on one flight"
    }
   ],
-  "cases": 18,
-  "corpus": "tables of 18 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
+  "cases": 20,
+  "corpus": "tables of 20 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
@@ -420,8 +420,8 @@
     "text": "a flat roof (slope 0) drops nothing and has the plan area, and a steeper slope scales the drop (0.1 percent steps in the slope change the drop by that step)"
    }
   ],
-  "cases": 25,
-  "corpus": "tables of 25 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 5 clauses",
+  "cases": 28,
+  "corpus": "tables of 28 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 5 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
@@ -453,8 +453,8 @@
     "text": "refusals: a pitch of 90 degrees, one of 89.9 degrees accepted, a run of 0 or less, and coincident eave points"
    }
   ],
-  "cases": 27,
-  "corpus": "tables of 27 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 4 clauses",
+  "cases": 30,
+  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 4 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
@@ -482,8 +482,8 @@
     "text": "a ceiling that falls in both directions over a triangle and a pentagon, and a flat ceiling below and above the limit"
    }
   ],
-  "cases": 13,
-  "corpus": "tables of 13 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
+  "cases": 15,
+  "corpus": "tables of 15 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
@@ -515,8 +515,8 @@
     "text": "the lines at the ends are dropped (a line within 1e-9 of an end) and refusals: length 0, negative height, distance 0, angle 90 and -90"
    }
   ],
-  "cases": 23,
-  "corpus": "tables of 23 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 4 clauses",
+  "cases": 28,
+  "corpus": "tables of 28 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 4 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
@@ -548,8 +548,8 @@
     "text": "refusals: a spacing of 0 and a negative spacing, a panel count of 0, 2.5 and negative"
    }
   ],
-  "cases": 19,
-  "corpus": "tables of 19 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 4 clauses",
+  "cases": 22,
+  "corpus": "tables of 22 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 4 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
@@ -581,8 +581,8 @@
     "text": "refusals: spacing 0 and negative, length 0 and negative, angle 90 and -90"
    }
   ],
-  "cases": 18,
-  "corpus": "tables of 18 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 4 clauses",
+  "cases": 19,
+  "corpus": "tables of 19 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 4 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"

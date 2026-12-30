@@ -329,6 +329,18 @@ def _edge(sign):
     return 0.15, 0.3, 0.6
 
 
+def _ulp_search(riser, target):
+    t = target - 2 * riser
+    for k in range(0, 8):
+        for sgn in (-1, 1):
+            x = t
+            for _ in range(k):
+                x = math.nextafter(x, math.inf if sgn > 0 else -math.inf)
+            if 2.0 * riser + x == target:
+                return x
+    raise SystemExit("no exact edge")
+
+
 def edge_lo(label):
     r, t, bm = _edge(-1)
     return chk(label, r, t, 1.0, bmin=bm, bmax=bm + 0.2)
@@ -419,7 +431,11 @@ row("D8-ARCHICAD-CENSUS-0131", "StairTreadDepth", "Stair Tread Depth", "ProposeS
         [opt(2, "preferred 0.2", 2.8, pref=0.2), opt(2, "preferred 0.40", 2.8, pref=0.4), opt(2, "preferred 0.249", 2.8, pref=0.249), opt(2, "preferred slack", 2.8, pref=0.25 - 5e-10)]),
      cl("c5", "a preferred tread that sits on a band edge: the lower edge with 2 * riser + tread = 0.60 and the upper edge 0.66 within the slack, and the band edge plus 2e-9 refused for that count", "options",
         [opt(2, "preferred band edge low", 2.8, pref=0.60 - 2 * (2.8 / 16)), opt(2, "preferred band edge high", 2.8, pref=0.66 - 2 * (2.8 / 16)), opt(2, "preferred above band edge", 2.8, pref=0.66 - 2 * (2.8 / 16) + 2e-9),
-         opt(2, "preferred below band edge", 2.8, pref=0.60 - 2 * (2.8 / 16) - 2e-9)])])
+         opt(2, "preferred below band edge", 2.8, pref=0.60 - 2 * (2.8 / 16) - 2e-9),
+         opt(2, "preferred exactly on the lower slack edge of the band", 2.8, pref=_ulp_search(2.8 / 16, 0.60 - 1e-9)),
+         opt(2, "preferred exactly on the upper slack edge of the band", 2.8, pref=_ulp_search(2.8 / 16, 0.66 + 1e-9)),
+         opt(2, "preferred exactly on the lower slack edge of the minimum tread", 2.8, pref=0.25 - 1e-9),
+         opt(2, "preferred zero with a zero minimum tread", 0.31, mn=0.1, mx=0.4, mt=0.0, pref=0.0)])])
 row("D8-REVIT-CENSUS-0083", "StraightRun", "Straight Run", "ProposeStairOptions and StraightRunTreads",
     "Straight stair run (kernel ProposeStairOptions, StraightRunTreads): a straight run of n risers has n - 1 treads (the upper floor acts as the last tread), so its horizontal length is (n - 1) times the tread depth and its rise n times the riser; a run of 0 or 1 risers has no tread.",
     "the plan outline of the run, its width and the sketch tool that places it",
@@ -462,7 +478,7 @@ row("D8-REVIT-CENSUS-0092", "BalusterPlacement", "Baluster Placement", "Baluster
     [cl("c1", "baluster count and gap for bays 0.5, 0.9, 1.0, 1.2 and 1.5 with a baluster 0.04 wide and a largest gap 0.1", "baluster", [mk("baluster", "bay %g" % b, [b, 0.04, 0.1]) for b in (0.5, 0.9, 1.0, 1.2, 1.5, 2.0)]),
      cl("c2", "gap edges: a bay equal to the largest gap needs none, a bay slightly over it needs one, and the bay at which a count adds a baluster (n widths plus (n + 1) gaps)", "baluster",
         [mk("baluster", "bay equal to gap", [0.1, 0.04, 0.1]), mk("baluster", "bay just over gap", [0.1 + 1e-6, 0.04, 0.1]), mk("baluster", "bay with one baluster at limit", [0.24, 0.04, 0.1]),
-         mk("baluster", "bay with one baluster over limit", [0.24 + 1e-6, 0.04, 0.1]), mk("baluster", "bay with two balusters at limit", [0.38, 0.04, 0.1]), mk("baluster", "wide baluster", [1.0, 0.2, 0.1])]),
+         mk("baluster", "bay with one baluster over limit", [0.24 + 1e-6, 0.04, 0.1]), mk("baluster", "bay 7e-11 over the one baluster limit", [0.24 + 7e-11, 0.04, 0.1]), mk("baluster", "bay with two balusters at limit", [0.38, 0.04, 0.1]), mk("baluster", "wide baluster", [1.0, 0.2, 0.1])]),
      cl("c3", "a railing on a path: one straight segment, a path with a corner and a three segment path give the length, the bay count, the post and the baluster centres", "plan",
         [mk("plan", "straight 4 m", [1.2, 0.04, 0.1, 0, 0, 4, 0]), mk("plan", "corner", [1.2, 0.04, 0.1, 0, 0, 3, 0, 3, 2]), mk("plan", "three segments", [1.0, 0.05, 0.11, 0, 0, 2, 0, 2, 1.5, 4, 1.5]),
          mk("plan", "single short segment", [1.0, 0.04, 0.1, 0, 0, 0.5, 0]), mk("plan", "diagonal", [1.5, 0.04, 0.12, 0, 0, 3, 4])])])
@@ -483,7 +499,8 @@ row("D8-ARCHICAD-CENSUS-0137", "RailingHeight", "Railing Height", "TopRailElevat
         [mk("toprail", "level s=%g h=%g" % (s, h), [1.0, z0, h, 0, s, 9, 0.18, 0.27, 9, 0.18, 0.27]) for s, h, z0 in ((0.0, 0.9, 0.0), (2.5, 0.9, 0.0), (5.0, 1.1, 2.0))]),
      cl("c3", "an empty profile gives the height alone, and heights 0.8 and 1.0 on one flight", "toprail",
         [mk("toprail", "no flight", [1.0, 0.5, 0.9, 1, 1.0]), mk("toprail", "height 0.8", [0.0, 0.0, 0.8, 1, 1.4, 11, 0.17, 0.28]), mk("toprail", "height 1.0", [0.0, 0.0, 1.0, 1, 1.4, 11, 0.17, 0.28]),
-         mk("toprail", "empty profile, following", [-99.0, 0.5, 0.9, 1, 1.0]), mk("toprail", "empty profile, level", [-99.0, 0.5, 0.9, 0, 1.0]),
+         mk("toprail", "station 9e-10 past the landing end", [1.0, 0.0, 0.9, 1, profile(1.0, 0.0, [(9, 0.18, 0.27), (9, 0.18, 0.27)])[2][0] + 9e-10, 9, 0.18, 0.27, 9, 0.18, 0.27]),
+         mk("toprail", "very short first flight", [1.0, 0.0, 0.9, 1, 5e-11, 2, 0.18, 1e-10, 9, 0.18, 0.27]), mk("toprail", "empty profile, following", [-99.0, 0.5, 0.9, 1, 1.0]), mk("toprail", "empty profile, level", [-99.0, 0.5, 0.9, 0, 1.0]),
          mk("toprail", "one riser first flight, station 5e-13", [0.0, 0.0, 0.9, 1, 5e-13, 1, 0.18, 0.27, 9, 0.18, 0.27])])])
 # ---- roof
 row("D8-REVIT-CENSUS-0064", "RoofOverhang", "Overhang", "AnalyseRoof",
@@ -495,7 +512,7 @@ row("D8-REVIT-CENSUS-0064", "RoofOverhang", "Overhang", "AnalyseRoof",
      cl("c3", "half hip roofs (three sloped edges, each of the four gable edges): the ridge length grows by one overhang", "roof",
         [mk("roof", "half hip gable edge %d" % g, [6, 8, 0.4, 0.6] + [0 if k == g else 1 for k in range(4)]) for g in range(4)] + [mk("roof", "half hip too short", [8, 3, 0.4, 0.6, 1, 0, 1, 1]), mk("roof", "half hip along equals half span", [8, 4, 0.4, 0.6, 1, 0, 1, 1])]),
      cl("c4", "refusals: a negative overhang, a footprint with no width or length, and a pattern of sloped edges that is no roof (two adjacent edges, one edge, none)", "roof",
-        [mk("roof", "negative overhang", [6, 8, -0.1, 0.5, 1, 1, 1, 1]), mk("roof", "zero width", [0, 8, 0.3, 0.5, 1, 1, 1, 1]), mk("roof", "zero length", [6, 0, 0.3, 0.5, 1, 1, 1, 1]),
+        [mk("roof", "width one", [1, 8, 0.3, 0.5, 1, 1, 1, 1]), mk("roof", "length one", [6, 1, 0.3, 0.5, 1, 1, 1, 1]), mk("roof", "small gable", [0.5, 0.5, 0.0, 0.5, 1, 0, 1, 0]), mk("roof", "negative overhang", [6, 8, -0.1, 0.5, 1, 1, 1, 1]), mk("roof", "zero width", [0, 8, 0.3, 0.5, 1, 1, 1, 1]), mk("roof", "zero length", [6, 0, 0.3, 0.5, 1, 1, 1, 1]),
          mk("roof", "two adjacent edges", [6, 8, 0.3, 0.5, 1, 1, 0, 0]), mk("roof", "one edge", [6, 8, 0.3, 0.5, 1, 0, 0, 0]), mk("roof", "no edge", [6, 8, 0.3, 0.5, 0, 0, 0, 0])]),
      cl("c5", "a flat roof (slope 0) drops nothing and has the plan area, and a steeper slope scales the drop (0.1 percent steps in the slope change the drop by that step)", "roof",
         [mk("roof", "slope 0", [6, 8, 0.5, 0.0, 1, 1, 1, 1]), mk("roof", "slope 1", [6, 8, 0.5, 1.0, 1, 1, 1, 1]), mk("roof", "slope 0.5", [6, 8, 0.5, 0.5, 1, 1, 1, 1]), mk("roof", "slope 0.5005", [6, 8, 0.5, 0.5005, 1, 1, 1, 1])])])
@@ -509,7 +526,8 @@ row("D8-ARCHICAD-CENSUS-0096", "PitchedRoof", "Pitched Roof", "PitchFromDegrees,
      cl("c3", "pitch from two elevations: the eave height and a clicked height 1.2 higher at 2.4 m, one lower, and rising to the right of a slanted eave", "plane",
         [mk("plane", "clicked 1.2 higher", [0, 0, 5, 0, 3.0, 3, 1.2, 2.4, 1, 1.0, 1.0]), mk("plane", "clicked lower", [0, 0, 5, 0, 3.0, 3, -0.6, 2.4, 1, 1.0, 1.0]),
          mk("plane", "right of a slanted eave", [1, 1, 4, 5, 2.5, 0, 35, 0, 0, 3.0, 2.0]), mk("plane", "left of a slanted eave", [1, 1, 4, 5, 2.5, 0, 35, 0, 1, 3.0, 2.0]), mk("plane", "reversed eave rising left", [5, 0, 0, 0, 3.0, 0, 30, 0, 1, 2.0, -2.0]),
-         mk("plane", "eave half a metre long", [0, 0, 0.5, 0, 3.0, 0, 30, 0, 1, 1.0, 1.0]), mk("plane", "eave one metre long", [0, 0, 1, 0, 3.0, 0, 30, 0, 1, 0.5, 0.5])]),
+         mk("plane", "rise 0.25 run 0.5", [0, 0, 5, 0, 3.0, 2, 0.25, 0.5, 1, 1.0, 1.0]), mk("plane", "pitch 5e-10 under vertical", [0, 0, 5, 0, 3.0, 0, 90.0 - 5e-10 * 180.0 / math.pi, 0, 1, 1.0, 1.0]),
+         mk("plane", "pitch 5e-12 under vertical", [0, 0, 5, 0, 3.0, 0, 90.0 - 5e-12 * 180.0 / math.pi, 0, 1, 1.0, 1.0]), mk("plane", "eave half a metre long", [0, 0, 0.5, 0, 3.0, 0, 30, 0, 1, 1.0, 1.0]), mk("plane", "eave one metre long", [0, 0, 1, 0, 3.0, 0, 30, 0, 1, 0.5, 0.5])]),
      cl("c4", "refusals: a pitch of 90 degrees, one of 89.9 degrees accepted, a run of 0 or less, and coincident eave points", "plane",
         [mk("plane", "90 degrees", [0, 0, 5, 0, 3.0, 0, 90, 0, 1, 1, 1]), mk("plane", "89.9 degrees", [0, 0, 5, 0, 3.0, 0, 89.9, 0, 1, 1, 1]), mk("plane", "zero run", [0, 0, 5, 0, 3.0, 2, 1, 0, 1, 1, 1]),
          mk("plane", "negative run", [0, 0, 5, 0, 3.0, 2, 1, -1, 1, 1, 1]), mk("plane", "coincident eave", [2, 2, 2, 2, 3.0, 0, 30, 0, 1, 1, 1]), mk("plane", "elevation distance zero", [0, 0, 5, 0, 3.0, 3, 1, 0, 1, 1, 1]), mk("plane", "rise 0 run 0", [0, 0, 5, 0, 3.0, 2, 0, 0, 1, 1, 1])])])
@@ -525,6 +543,7 @@ row("D8-ARCHICAD-CENSUS-0123", "ZoneReducedArea", "Zone Reduced Area", "ZoneArea
      cl("c3", "a ceiling that falls in both directions over a triangle and a pentagon, and a flat ceiling below and above the limit", "lowceil",
         [mk("lowceil", "triangle two slopes", [2.0, -0.1, 0.2, 1.5, 0.5, 1, 1.0, 1.0, 0, 0, 6, 0, 0, 5]), mk("lowceil", "pentagon", [0.8, 0.3, 0.1, 1.5, 0.5, 1, 1.0, 1.0, 0, 0, 5, 0, 6, 3, 3, 6, 0, 4]),
          mk("lowceil", "flat low", [1.0, 0.0, 0.0, 1.5, 0.25, 0, 0, 0, 0, 0, 3, 0, 3, 3, 0, 3]), mk("lowceil", "flat high", [2.0, 0.0, 0.0, 1.5, 0.25, 0, 0, 0, 0, 0, 3, 0, 3, 3, 0, 3]),
+         mk("lowceil", "rectangle away from the origin", [1.0, 0.5, 0.0, 1.5, 0.5, 0, 0, 0, 1, 2, 5, 2, 5, 7, 1, 7]), mk("lowceil", "triangle away from the origin", [1.0, 0.2, 0.1, 1.5, 0.5, 1, 1.2, 1.0, 2, 1, 6, 1, 3, 5]),
          mk("lowceil", "clockwise polygon", [1.0, 0.5, 0.0, 1.5, 0.5, 0, 0, 0, 0, 0, 0, 5, 4, 5, 4, 0])])])
 # ---- curtain
 row("D8-REVIT-CENSUS-0131", "GridLineAllSegments", "Place Grid Line: All Segments", "CurtainGridLines",
@@ -534,12 +553,14 @@ row("D8-REVIT-CENSUS-0131", "GridLineAllSegments", "Place Grid Line: All Segment
         [mk("grid", "distance 1 length 4.5", [4.5, 3.0, 1, 1.0, 0, 0.0, 0.0]), mk("grid", "distance 1.5 length 4.5", [4.5, 3.0, 1, 1.5, 0, 0.0, 0.0]), mk("grid", "offset 0.3", [4.5, 3.0, 1, 1.0, 0, 0.3, 0.0]),
          mk("grid", "offset 1.2 over the distance", [4.5, 3.0, 1, 1.0, 0, 1.2, 0.0]), mk("grid", "distance over length", [4.5, 3.0, 1, 5.0, 0, 0.0, 0.0])]),
      cl("c2", "end and centre justification: distance 1.0 with offsets 0 and 0.3 from the end, and from the middle of lengths 4.5 and 5.0", "grid",
-        [mk("grid", "end offset 0", [4.5, 3.0, 1, 1.0, 2, 0.0, 0.0]), mk("grid", "end offset 0.3", [4.5, 3.0, 1, 1.0, 2, 0.3, 0.0]), mk("grid", "centre offset 0 length 4.5", [4.5, 3.0, 1, 1.0, 1, 0.0, 0.0]),
+        [mk("grid", "distance 0.5 beginning", [4.5, 3.0, 1, 0.5, 0, 0.0, 0.0]), mk("grid", "distance 0.5 centre", [4.5, 3.0, 1, 0.5, 1, 0.1, 0.0]), mk("grid", "distance 0.5 end", [4.5, 3.0, 1, 0.5, 2, 0.1, 0.0]),
+         mk("grid", "end offset 0", [4.5, 3.0, 1, 1.0, 2, 0.0, 0.0]), mk("grid", "end offset 0.3", [4.5, 3.0, 1, 1.0, 2, 0.3, 0.0]), mk("grid", "centre offset 0 length 4.5", [4.5, 3.0, 1, 1.0, 1, 0.0, 0.0]),
          mk("grid", "centre offset 0 length 5", [5.0, 3.0, 1, 1.0, 1, 0.0, 0.0]), mk("grid", "centre offset 0.25", [5.0, 3.0, 1, 1.0, 1, 0.25, 0.0])]),
      cl("c3", "leaning lines: angle 10, -10 and 45 degrees with height 3, and a height of 0", "grid",
         [mk("grid", "angle 10", [4.5, 3.0, 1, 1.5, 0, 0.0, 10.0]), mk("grid", "angle -10", [4.5, 3.0, 1, 1.5, 0, 0.0, -10.0]), mk("grid", "angle 45", [4.5, 3.0, 1, 1.5, 0, 0.0, 45.0]), mk("grid", "height 0", [4.5, 0.0, 1, 1.5, 0, 0.0, 30.0])]),
      cl("c4", "the lines at the ends are dropped (a line within 1e-9 of an end) and refusals: length 0, negative height, distance 0, angle 90 and -90", "grid",
         [mk("grid", "line at 2e-9 from the end", [3.0 + 2e-9, 3.0, 1, 1.0, 0, 0.0, 0.0]), mk("grid", "line at 5e-10 from the end", [3.0 + 5e-10, 3.0, 1, 1.0, 0, 0.0, 0.0]), mk("grid", "line at 5e-10 before the end", [3.0 - 5e-10, 3.0, 1, 1.0, 0, 0.0, 0.0]),
+         mk("grid", "offset exactly on the end tolerance", [3.0, 3.0, 1, 1.0, 0, 1e-9, 0.0]), mk("grid", "line exactly on the far end tolerance", [2.0 + 1e-9, 3.0, 1, 1.0, 0, 0.0, 0.0]),
          mk("grid", "length 0", [0.0, 3.0, 1, 1.0, 0, 0.0, 0.0]), mk("grid", "negative height", [4.5, -1.0, 1, 1.0, 0, 0.0, 0.0]), mk("grid", "distance 0", [4.5, 3.0, 1, 0.0, 0, 0.0, 0.0]), mk("grid", "distance negative", [4.5, 3.0, 1, -1.0, 0, 0.0, 0.0]),
          mk("grid", "angle 90", [4.5, 3.0, 1, 1.0, 0, 0.0, 90.0]), mk("grid", "angle -90", [4.5, 3.0, 1, 1.0, 0, 0.0, -90.0])])])
 row("D8-ARCHICAD-CENSUS-0142", "DivisionFrame", "Division Frame", "CurtainGridLines",
@@ -547,7 +568,8 @@ row("D8-ARCHICAD-CENSUS-0142", "DivisionFrame", "Division Frame", "CurtainGridLi
     "frames at the outer edge, custom frames, frame profiles and the interface that defines the scheme",
     [cl("c1", "largest spacing 1.2 on lengths 1.0, 1.2, 3.0, 3.6 and 6.1", "grid", [mk("grid", "length %g spacing 1.2" % L, [L, 3.0, 3, 1.2, 0, 0.0, 0.0]) for L in (1.0, 1.2, 3.0, 3.6, 6.1)]),
      cl("c2", "the quotient snap: 0.6 over 0.2 style quotients (length 0.6 spacing 0.2, 1.8 over 0.6, 3.3 over 1.1) and one clearly above a whole number", "grid",
-        [mk("grid", "0.6 over 0.2", [0.6, 3.0, 3, 0.2, 0, 0.0, 0.0]), mk("grid", "1.8 over 0.6", [1.8, 3.0, 3, 0.6, 0, 0.0, 0.0]), mk("grid", "3.3 over 1.1", [3.3, 3.0, 3, 1.1, 0, 0.0, 0.0]), mk("grid", "3.00001 over 1.0", [3.00001, 3.0, 3, 1.0, 0, 0.0, 0.0])]),
+        [mk("grid", "2.1 over 0.7 (a quotient just above 3)", [2.1, 3.0, 3, 0.7, 0, 0.0, 0.0]), mk("grid", "3.0000005 over 1.0", [3.0000005, 3.0, 3, 1.0, 0, 0.0, 0.0]), mk("grid", "1.0000000015 over 1.0", [1.0000000015, 3.0, 3, 1.0, 0, 0.0, 0.0]),
+         mk("grid", "0.6 over 0.2", [0.6, 3.0, 3, 0.2, 0, 0.0, 0.0]), mk("grid", "1.8 over 0.6", [1.8, 3.0, 3, 0.6, 0, 0.0, 0.0]), mk("grid", "3.3 over 1.1", [3.3, 3.0, 3, 1.1, 0, 0.0, 0.0]), mk("grid", "3.00001 over 1.0", [3.00001, 3.0, 3, 1.0, 0, 0.0, 0.0])]),
      cl("c3", "a number of panels: 1, 2, 3 and 8 on length 5.0, and a leaning grid of 4 panels at 20 degrees", "grid",
         [mk("grid", "%d panels" % n, [5.0, 3.0, 2, n, 0, 0.0, 0.0]) for n in (1, 2, 3, 8)] + [mk("grid", "4 panels at 20 degrees", [5.0, 3.0, 2, 4, 0, 0.0, 20.0])]),
      cl("c4", "refusals: a spacing of 0 and a negative spacing, a panel count of 0, 2.5 and negative", "grid",
@@ -558,7 +580,7 @@ row("D8-ARCHICAD-CENSUS-0139", "MullionSpacing", "Mullion", "CurtainGridMinSpaci
     "the mullion profile, join conditions at corners, mullion type and the interface that sets the spacing",
     [cl("c1", "minimum spacing 1.0 on lengths 0.5, 1.0, 2.9, 3.0, 4.7 and 10.0", "minspace", [mk("minspace", "length %g" % L, [L, 3.0, 1.0, 0.0]) for L in (0.5, 1.0, 2.9, 3.0, 4.7, 10.0)]),
      cl("c2", "the snap of a quotient near a whole number: 0.9 over 0.3, 2.1 over 0.7, 3 minus 5e-10 over 1 and 3 minus 5e-8 over 1", "minspace",
-        [mk("minspace", "0.9 over 0.3", [0.9, 3.0, 0.3, 0.0]), mk("minspace", "2.1 over 0.7", [2.1, 3.0, 0.7, 0.0]), mk("minspace", "3 minus 5e-10", [3.0 - 5e-10, 3.0, 1.0, 0.0]), mk("minspace", "3 minus 5e-8", [3.0 - 5e-8, 3.0, 1.0, 0.0])]),
+        [mk("minspace", "0.9 over 0.3", [0.9, 3.0, 0.3, 0.0]), mk("minspace", "2.1 over 0.7", [2.1, 3.0, 0.7, 0.0]), mk("minspace", "3 minus 5e-10", [3.0 - 5e-10, 3.0, 1.0, 0.0]), mk("minspace", "3 minus 1.5e-9", [3.0 - 1.5e-9, 3.0, 1.0, 0.0]), mk("minspace", "3 minus 5e-8", [3.0 - 5e-8, 3.0, 1.0, 0.0])]),
      cl("c3", "leaning frames: 15 and -15 degrees on 3 m height", "minspace", [mk("minspace", "15 degrees", [4.0, 3.0, 1.0, 15.0]), mk("minspace", "-15 degrees", [4.0, 3.0, 1.0, -15.0])]),
      cl("c4", "refusals: spacing 0 and negative, length 0 and negative, angle 90 and -90", "minspace",
         [mk("minspace", "spacing 0", [4.0, 3.0, 0.0, 0.0]), mk("minspace", "spacing negative", [4.0, 3.0, -1.0, 0.0]), mk("minspace", "length 0", [0.0, 3.0, 1.0, 0.0]), mk("minspace", "length negative", [-4.0, 3.0, 1.0, 0.0]),
