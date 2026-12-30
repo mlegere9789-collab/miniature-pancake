@@ -1,0 +1,3832 @@
+{
+ "batch_id": "p2-ghgeom",
+ "branch": "w0-p2-ghgeom",
+ "scope_note": "These 21 credits cover the Dino Flow components for vector multiply and divide, To Polar, Points to Numbers, Numbers to Points, Line + Pt, Line + Line, the Unit Y and Unit Z axis vectors, the projection Project Along and the orientation Orient Direction, One Over X, the triangle centres (circumcentre, incentre, orthocentre, centroid), the polyline measures Segment Lengths, Polygon Center and Curve Middle, Knot Vector, and the Line | Plane crossing, evaluated on the table's items with the palette defaults of a node created in a graph, pinned by closed-form Python tables written independently in Python; none claims equality with the reference application's components, the matching of lists and trees by the graph solver, or behaviour in larger graphs, which stay in the open remainder rows.",
+ "rows": [
+  {
+   "id": "D8-GH-CURVE-0099",
+   "tests": [
+    "extra::FamGhgeomC0099"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the lengths in order, the shortest and the longest"
+    },
+    {
+     "id": "c2",
+     "text": "refusals of curves that are not polylines, non-finite vertices, wrong kinds and missing input"
+    },
+    {
+     "id": "c3",
+     "text": "the vertex accessors the components read curves through give the degree, the count and the control points of lines and polylines, and refuse an index outside the list"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6401"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesGhGeom.cpp": {
+     "helpers (In, Out, vector arithmetic, Frame, Vertices, LineOf, Triangle)": [
+      [
+       16,
+       82
+      ]
+     ],
+     "Segment Lengths": [
+      [
+       356,
+       374
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71 and the modified flag line 76)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       75
+      ],
+      [
+       77,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds and the refusal)": [
+      [
+       127,
+       129
+      ],
+      [
+       138,
+       139
+      ]
+     ],
+     "Value::AsPoint (point, vector, number kinds and the refusal)": [
+      [
+       155,
+       156
+      ],
+      [
+       163,
+       163
+      ],
+      [
+       165,
+       168
+      ]
+     ],
+     "Value::AsVector (without the plane line 171)": [
+      [
+       170,
+       170
+      ],
+      [
+       172,
+       176
+      ]
+     ],
+     "Value::AsPlane (plane kind)": [
+      [
+       179,
+       179
+      ]
+     ],
+     "Value::Transformed (point and vector kinds)": [
+      [
+       233,
+       237
+      ],
+      [
+       243,
+       246
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Point, Vector and PlaneV (the kind of every output)": [
+      [
+       67,
+       67
+      ],
+      [
+       71,
+       73
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int (body without the default argument and the clamp of huge values) and Fail": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       71,
+       72
+      ],
+      [
+       74,
+       76
+      ],
+      [
+       87,
+       87
+      ]
+     ]
+    },
+    "dino8-kernel/src/curve.cpp": {
+     "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
+      [
+       1716,
+       1718
+      ],
+      [
+       1756,
+       1764
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-CURVE-0100",
+   "tests": [
+    "extra::FamGhgeomC0100"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the corner, edge and area centres of convex and concave polygons in the plane and in space"
+    },
+    {
+     "id": "c2",
+     "text": "both sides of the 1e-12 closing limit and of the 1e-12 area limit, and refusals of open, degenerate, wrong-shaped and missing input"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6402"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesGhGeom.cpp": {
+     "helpers (In, Out, vector arithmetic, Frame, Vertices, LineOf, Triangle)": [
+      [
+       16,
+       82
+      ]
+     ],
+     "Polygon Center": [
+      [
+       375,
+       418
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71 and the modified flag line 76)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       75
+      ],
+      [
+       77,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds and the refusal)": [
+      [
+       127,
+       129
+      ],
+      [
+       138,
+       139
+      ]
+     ],
+     "Value::AsPoint (point, vector, number kinds and the refusal)": [
+      [
+       155,
+       156
+      ],
+      [
+       163,
+       163
+      ],
+      [
+       165,
+       168
+      ]
+     ],
+     "Value::AsVector (without the plane line 171)": [
+      [
+       170,
+       170
+      ],
+      [
+       172,
+       176
+      ]
+     ],
+     "Value::AsPlane (plane kind)": [
+      [
+       179,
+       179
+      ]
+     ],
+     "Value::Transformed (point and vector kinds)": [
+      [
+       233,
+       237
+      ],
+      [
+       243,
+       246
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Point, Vector and PlaneV (the kind of every output)": [
+      [
+       67,
+       67
+      ],
+      [
+       71,
+       73
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int (body without the default argument and the clamp of huge values) and Fail": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       71,
+       72
+      ],
+      [
+       74,
+       76
+      ],
+      [
+       87,
+       87
+      ]
+     ]
+    },
+    "dino8-kernel/src/curve.cpp": {
+     "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
+      [
+       1716,
+       1718
+      ],
+      [
+       1756,
+       1764
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-CURVE-0105",
+   "tests": [
+    "extra::FamGhgeomC0105"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the point at half the length and the total length"
+    },
+    {
+     "id": "c2",
+     "text": "both sides of the 1e-12 length limit and refusals of wrong-shaped, non-finite and missing input"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6403"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesGhGeom.cpp": {
+     "helpers (In, Out, vector arithmetic, Frame, Vertices, LineOf, Triangle)": [
+      [
+       16,
+       82
+      ]
+     ],
+     "Curve Middle": [
+      [
+       419,
+       441
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71 and the modified flag line 76)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       75
+      ],
+      [
+       77,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds and the refusal)": [
+      [
+       127,
+       129
+      ],
+      [
+       138,
+       139
+      ]
+     ],
+     "Value::AsPoint (point, vector, number kinds and the refusal)": [
+      [
+       155,
+       156
+      ],
+      [
+       163,
+       163
+      ],
+      [
+       165,
+       168
+      ]
+     ],
+     "Value::AsVector (without the plane line 171)": [
+      [
+       170,
+       170
+      ],
+      [
+       172,
+       176
+      ]
+     ],
+     "Value::AsPlane (plane kind)": [
+      [
+       179,
+       179
+      ]
+     ],
+     "Value::Transformed (point and vector kinds)": [
+      [
+       233,
+       237
+      ],
+      [
+       243,
+       246
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Point, Vector and PlaneV (the kind of every output)": [
+      [
+       67,
+       67
+      ],
+      [
+       71,
+       73
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int (body without the default argument and the clamp of huge values) and Fail": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       71,
+       72
+      ],
+      [
+       74,
+       76
+      ],
+      [
+       87,
+       87
+      ]
+     ]
+    },
+    "dino8-kernel/src/curve.cpp": {
+     "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
+      [
+       1716,
+       1718
+      ],
+      [
+       1756,
+       1764
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-CURVE-0125",
+   "tests": [
+    "extra::FamGhgeomC0125"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the clamped uniform knots for several degrees and counts"
+    },
+    {
+     "id": "c2",
+     "text": "the unwired defaults, inputs wired to nothing, and refusals of a degree below 1 and a count not above the degree"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6404"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesGhGeom.cpp": {
+     "helpers (In, Out, vector arithmetic, Frame, Vertices, LineOf, Triangle)": [
+      [
+       16,
+       82
+      ]
+     ],
+     "Knot Vector": [
+      [
+       442,
+       460
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71 and the modified flag line 76)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       75
+      ],
+      [
+       77,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds and the refusal)": [
+      [
+       127,
+       129
+      ],
+      [
+       138,
+       139
+      ]
+     ],
+     "Value::AsPoint (point, vector, number kinds and the refusal)": [
+      [
+       155,
+       156
+      ],
+      [
+       163,
+       163
+      ],
+      [
+       165,
+       168
+      ]
+     ],
+     "Value::AsVector (without the plane line 171)": [
+      [
+       170,
+       170
+      ],
+      [
+       172,
+       176
+      ]
+     ],
+     "Value::AsPlane (plane kind)": [
+      [
+       179,
+       179
+      ]
+     ],
+     "Value::Transformed (point and vector kinds)": [
+      [
+       233,
+       237
+      ],
+      [
+       243,
+       246
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Point, Vector and PlaneV (the kind of every output)": [
+      [
+       67,
+       67
+      ],
+      [
+       71,
+       73
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int (body without the default argument and the clamp of huge values) and Fail": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       71,
+       72
+      ],
+      [
+       74,
+       76
+      ],
+      [
+       87,
+       87
+      ]
+     ]
+    },
+    "dino8-kernel/src/curve.cpp": {
+     "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
+      [
+       1716,
+       1718
+      ],
+      [
+       1756,
+       1764
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-MATHS-0146",
+   "tests": [
+    "extra::FamGhgeomM0146"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the exact reciprocal"
+    },
+    {
+     "id": "c2",
+     "text": "the unwired default, the edge of the range, and refusals of 0, non-finite values, overflowing results and a missing input"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6405"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesGhGeom.cpp": {
+     "helpers (In, Out, vector arithmetic, Frame, Vertices, LineOf, Triangle)": [
+      [
+       16,
+       82
+      ]
+     ],
+     "One Over X": [
+      [
+       275,
+       289
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71 and the modified flag line 76)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       75
+      ],
+      [
+       77,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds and the refusal)": [
+      [
+       127,
+       129
+      ],
+      [
+       138,
+       139
+      ]
+     ],
+     "Value::AsPoint (point, vector, number kinds and the refusal)": [
+      [
+       155,
+       156
+      ],
+      [
+       163,
+       163
+      ],
+      [
+       165,
+       168
+      ]
+     ],
+     "Value::AsVector (without the plane line 171)": [
+      [
+       170,
+       170
+      ],
+      [
+       172,
+       176
+      ]
+     ],
+     "Value::AsPlane (plane kind)": [
+      [
+       179,
+       179
+      ]
+     ],
+     "Value::Transformed (point and vector kinds)": [
+      [
+       233,
+       237
+      ],
+      [
+       243,
+       246
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Point, Vector and PlaneV (the kind of every output)": [
+      [
+       67,
+       67
+      ],
+      [
+       71,
+       73
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int (body without the default argument and the clamp of huge values) and Fail": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       71,
+       72
+      ],
+      [
+       74,
+       76
+      ],
+      [
+       87,
+       87
+      ]
+     ]
+    },
+    "dino8-kernel/src/curve.cpp": {
+     "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
+      [
+       1716,
+       1718
+      ],
+      [
+       1756,
+       1764
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-MATHS-0151",
+   "tests": [
+    "extra::FamGhgeomM0151"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the circle centre and radius of triangles in the plane and in space"
+    },
+    {
+     "id": "c2",
+     "text": "the unwired defaults and refusals of collinear, equal, non-finite and missing points"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6406"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesGhGeom.cpp": {
+     "helpers (In, Out, vector arithmetic, Frame, Vertices, LineOf, Triangle)": [
+      [
+       16,
+       82
+      ]
+     ],
+     "Circumcentre": [
+      [
+       290,
+       307
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71 and the modified flag line 76)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       75
+      ],
+      [
+       77,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds and the refusal)": [
+      [
+       127,
+       129
+      ],
+      [
+       138,
+       139
+      ]
+     ],
+     "Value::AsPoint (point, vector, number kinds and the refusal)": [
+      [
+       155,
+       156
+      ],
+      [
+       163,
+       163
+      ],
+      [
+       165,
+       168
+      ]
+     ],
+     "Value::AsVector (without the plane line 171)": [
+      [
+       170,
+       170
+      ],
+      [
+       172,
+       176
+      ]
+     ],
+     "Value::AsPlane (plane kind)": [
+      [
+       179,
+       179
+      ]
+     ],
+     "Value::Transformed (point and vector kinds)": [
+      [
+       233,
+       237
+      ],
+      [
+       243,
+       246
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Point, Vector and PlaneV (the kind of every output)": [
+      [
+       67,
+       67
+      ],
+      [
+       71,
+       73
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int (body without the default argument and the clamp of huge values) and Fail": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       71,
+       72
+      ],
+      [
+       74,
+       76
+      ],
+      [
+       87,
+       87
+      ]
+     ]
+    },
+    "dino8-kernel/src/curve.cpp": {
+     "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
+      [
+       1716,
+       1718
+      ],
+      [
+       1756,
+       1764
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-MATHS-0152",
+   "tests": [
+    "extra::FamGhgeomM0152"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the incircle centre and radius"
+    },
+    {
+     "id": "c2",
+     "text": "the unwired defaults, both sides of the 1e-9 limit on the sine at A, and refusals of collinear, equal, non-finite and missing points"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6407"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesGhGeom.cpp": {
+     "helpers (In, Out, vector arithmetic, Frame, Vertices, LineOf, Triangle)": [
+      [
+       16,
+       82
+      ]
+     ],
+     "Incentre": [
+      [
+       308,
+       324
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71 and the modified flag line 76)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       75
+      ],
+      [
+       77,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds and the refusal)": [
+      [
+       127,
+       129
+      ],
+      [
+       138,
+       139
+      ]
+     ],
+     "Value::AsPoint (point, vector, number kinds and the refusal)": [
+      [
+       155,
+       156
+      ],
+      [
+       163,
+       163
+      ],
+      [
+       165,
+       168
+      ]
+     ],
+     "Value::AsVector (without the plane line 171)": [
+      [
+       170,
+       170
+      ],
+      [
+       172,
+       176
+      ]
+     ],
+     "Value::AsPlane (plane kind)": [
+      [
+       179,
+       179
+      ]
+     ],
+     "Value::Transformed (point and vector kinds)": [
+      [
+       233,
+       237
+      ],
+      [
+       243,
+       246
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Point, Vector and PlaneV (the kind of every output)": [
+      [
+       67,
+       67
+      ],
+      [
+       71,
+       73
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int (body without the default argument and the clamp of huge values) and Fail": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       71,
+       72
+      ],
+      [
+       74,
+       76
+      ],
+      [
+       87,
+       87
+      ]
+     ]
+    },
+    "dino8-kernel/src/curve.cpp": {
+     "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
+      [
+       1716,
+       1718
+      ],
+      [
+       1756,
+       1764
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-MATHS-0153",
+   "tests": [
+    "extra::FamGhgeomM0153"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the point where the altitudes meet"
+    },
+    {
+     "id": "c2",
+     "text": "the unwired defaults and refusals of collinear, equal, non-finite and missing points"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6408"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesGhGeom.cpp": {
+     "helpers (In, Out, vector arithmetic, Frame, Vertices, LineOf, Triangle)": [
+      [
+       16,
+       82
+      ]
+     ],
+     "Orthocentre": [
+      [
+       325,
+       342
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71 and the modified flag line 76)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       75
+      ],
+      [
+       77,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds and the refusal)": [
+      [
+       127,
+       129
+      ],
+      [
+       138,
+       139
+      ]
+     ],
+     "Value::AsPoint (point, vector, number kinds and the refusal)": [
+      [
+       155,
+       156
+      ],
+      [
+       163,
+       163
+      ],
+      [
+       165,
+       168
+      ]
+     ],
+     "Value::AsVector (without the plane line 171)": [
+      [
+       170,
+       170
+      ],
+      [
+       172,
+       176
+      ]
+     ],
+     "Value::AsPlane (plane kind)": [
+      [
+       179,
+       179
+      ]
+     ],
+     "Value::Transformed (point and vector kinds)": [
+      [
+       233,
+       237
+      ],
+      [
+       243,
+       246
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Point, Vector and PlaneV (the kind of every output)": [
+      [
+       67,
+       67
+      ],
+      [
+       71,
+       73
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int (body without the default argument and the clamp of huge values) and Fail": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       71,
+       72
+      ],
+      [
+       74,
+       76
+      ],
+      [
+       87,
+       87
+      ]
+     ]
+    },
+    "dino8-kernel/src/curve.cpp": {
+     "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
+      [
+       1716,
+       1718
+      ],
+      [
+       1756,
+       1764
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-MATHS-0154",
+   "tests": [
+    "extra::FamGhgeomM0154"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the average of the three corners"
+    },
+    {
+     "id": "c2",
+     "text": "the unwired defaults, collinear and equal corners, and refusals of non-finite and missing points"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6409"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesGhGeom.cpp": {
+     "helpers (In, Out, vector arithmetic, Frame, Vertices, LineOf, Triangle)": [
+      [
+       16,
+       82
+      ]
+     ],
+     "Centroid": [
+      [
+       343,
+       355
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71 and the modified flag line 76)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       75
+      ],
+      [
+       77,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds and the refusal)": [
+      [
+       127,
+       129
+      ],
+      [
+       138,
+       139
+      ]
+     ],
+     "Value::AsPoint (point, vector, number kinds and the refusal)": [
+      [
+       155,
+       156
+      ],
+      [
+       163,
+       163
+      ],
+      [
+       165,
+       168
+      ]
+     ],
+     "Value::AsVector (without the plane line 171)": [
+      [
+       170,
+       170
+      ],
+      [
+       172,
+       176
+      ]
+     ],
+     "Value::AsPlane (plane kind)": [
+      [
+       179,
+       179
+      ]
+     ],
+     "Value::Transformed (point and vector kinds)": [
+      [
+       233,
+       237
+      ],
+      [
+       243,
+       246
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Point, Vector and PlaneV (the kind of every output)": [
+      [
+       67,
+       67
+      ],
+      [
+       71,
+       73
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int (body without the default argument and the clamp of huge values) and Fail": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       71,
+       72
+      ],
+      [
+       74,
+       76
+      ],
+      [
+       87,
+       87
+      ]
+     ]
+    },
+    "dino8-kernel/src/curve.cpp": {
+     "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
+      [
+       1716,
+       1718
+      ],
+      [
+       1756,
+       1764
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-VECTOR-0083",
+   "tests": [
+    "extra::FamGhgeomU0083"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the Y axis vector times the factor, for every factor"
+    },
+    {
+     "id": "c2",
+     "text": "with nothing wired the factor is 1 and with the factor wired to nothing it counts as 0"
+    },
+    {
+     "id": "c3",
+     "text": "the sibling component Unit X, defined by the same table of axes, gives the X axis vector times the factor (the three entries are not mixed up)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6410"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesGhGeom.cpp": {
+     "helpers (In, Out, vector arithmetic, Frame, Vertices, LineOf, Triangle)": [
+      [
+       16,
+       82
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowNodesRows3.cpp": {
+     "the axis nodes loop (Unit X, Unit Y, Unit Z) and the In and Out helpers": [
+      [
+       20,
+       23
+      ],
+      [
+       31,
+       41
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71 and the modified flag line 76)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       75
+      ],
+      [
+       77,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds and the refusal)": [
+      [
+       127,
+       129
+      ],
+      [
+       138,
+       139
+      ]
+     ],
+     "Value::AsPoint (point, vector, number kinds and the refusal)": [
+      [
+       155,
+       156
+      ],
+      [
+       163,
+       163
+      ],
+      [
+       165,
+       168
+      ]
+     ],
+     "Value::AsVector (without the plane line 171)": [
+      [
+       170,
+       170
+      ],
+      [
+       172,
+       176
+      ]
+     ],
+     "Value::AsPlane (plane kind)": [
+      [
+       179,
+       179
+      ]
+     ],
+     "Value::Transformed (point and vector kinds)": [
+      [
+       233,
+       237
+      ],
+      [
+       243,
+       246
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Point, Vector and PlaneV (the kind of every output)": [
+      [
+       67,
+       67
+      ],
+      [
+       71,
+       73
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int (body without the default argument and the clamp of huge values) and Fail": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       71,
+       72
+      ],
+      [
+       74,
+       76
+      ],
+      [
+       87,
+       87
+      ]
+     ]
+    },
+    "dino8-kernel/src/curve.cpp": {
+     "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
+      [
+       1716,
+       1718
+      ],
+      [
+       1756,
+       1764
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-VECTOR-0084",
+   "tests": [
+    "extra::FamGhgeomU0084"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the Z axis vector times the factor, for every factor"
+    },
+    {
+     "id": "c2",
+     "text": "with nothing wired the factor is 1 and with the factor wired to nothing it counts as 0"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6411"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesGhGeom.cpp": {
+     "helpers (In, Out, vector arithmetic, Frame, Vertices, LineOf, Triangle)": [
+      [
+       16,
+       82
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowNodesRows3.cpp": {
+     "the axis nodes loop (Unit X, Unit Y, Unit Z) and the In and Out helpers": [
+      [
+       20,
+       23
+      ],
+      [
+       31,
+       41
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71 and the modified flag line 76)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       75
+      ],
+      [
+       77,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds and the refusal)": [
+      [
+       127,
+       129
+      ],
+      [
+       138,
+       139
+      ]
+     ],
+     "Value::AsPoint (point, vector, number kinds and the refusal)": [
+      [
+       155,
+       156
+      ],
+      [
+       163,
+       163
+      ],
+      [
+       165,
+       168
+      ]
+     ],
+     "Value::AsVector (without the plane line 171)": [
+      [
+       170,
+       170
+      ],
+      [
+       172,
+       176
+      ]
+     ],
+     "Value::AsPlane (plane kind)": [
+      [
+       179,
+       179
+      ]
+     ],
+     "Value::Transformed (point and vector kinds)": [
+      [
+       233,
+       237
+      ],
+      [
+       243,
+       246
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Point, Vector and PlaneV (the kind of every output)": [
+      [
+       67,
+       67
+      ],
+      [
+       71,
+       73
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int (body without the default argument and the clamp of huge values) and Fail": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       71,
+       72
+      ],
+      [
+       74,
+       76
+      ],
+      [
+       87,
+       87
+      ]
+     ]
+    },
+    "dino8-kernel/src/curve.cpp": {
+     "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
+      [
+       1716,
+       1718
+      ],
+      [
+       1756,
+       1764
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-VECTOR-0085",
+   "tests": [
+    "extra::FamGhgeomV0085"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give each component times the factor and the length of the result"
+    },
+    {
+     "id": "c2",
+     "text": "defaults of the unwired inputs, refusals of inputs wired to nothing, of non-finite values and of an overflowing result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6412"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesGhGeom.cpp": {
+     "helpers (In, Out, vector arithmetic, Frame, Vertices, LineOf, Triangle)": [
+      [
+       16,
+       82
+      ]
+     ],
+     "Multiply": [
+      [
+       87,
+       106
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71 and the modified flag line 76)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       75
+      ],
+      [
+       77,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds and the refusal)": [
+      [
+       127,
+       129
+      ],
+      [
+       138,
+       139
+      ]
+     ],
+     "Value::AsPoint (point, vector, number kinds and the refusal)": [
+      [
+       155,
+       156
+      ],
+      [
+       163,
+       163
+      ],
+      [
+       165,
+       168
+      ]
+     ],
+     "Value::AsVector (without the plane line 171)": [
+      [
+       170,
+       170
+      ],
+      [
+       172,
+       176
+      ]
+     ],
+     "Value::AsPlane (plane kind)": [
+      [
+       179,
+       179
+      ]
+     ],
+     "Value::Transformed (point and vector kinds)": [
+      [
+       233,
+       237
+      ],
+      [
+       243,
+       246
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Point, Vector and PlaneV (the kind of every output)": [
+      [
+       67,
+       67
+      ],
+      [
+       71,
+       73
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int (body without the default argument and the clamp of huge values) and Fail": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       71,
+       72
+      ],
+      [
+       74,
+       76
+      ],
+      [
+       87,
+       87
+      ]
+     ]
+    },
+    "dino8-kernel/src/curve.cpp": {
+     "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
+      [
+       1716,
+       1718
+      ],
+      [
+       1756,
+       1764
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-VECTOR-0089",
+   "tests": [
+    "extra::FamGhgeomV0089"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give origin at the start, X along the line and Y towards the point"
+    },
+    {
+     "id": "c2",
+     "text": "the unwired point default, both sides of the 1e-9 distance limit and the 1e-12 length limit, and refusals of degenerate, wrong-shaped, non-finite and missing inputs"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6413"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesGhGeom.cpp": {
+     "helpers (In, Out, vector arithmetic, Frame, Vertices, LineOf, Triangle)": [
+      [
+       16,
+       82
+      ]
+     ],
+     "Line + Pt": [
+      [
+       168,
+       188
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71 and the modified flag line 76)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       75
+      ],
+      [
+       77,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds and the refusal)": [
+      [
+       127,
+       129
+      ],
+      [
+       138,
+       139
+      ]
+     ],
+     "Value::AsPoint (point, vector, number kinds and the refusal)": [
+      [
+       155,
+       156
+      ],
+      [
+       163,
+       163
+      ],
+      [
+       165,
+       168
+      ]
+     ],
+     "Value::AsVector (without the plane line 171)": [
+      [
+       170,
+       170
+      ],
+      [
+       172,
+       176
+      ]
+     ],
+     "Value::AsPlane (plane kind)": [
+      [
+       179,
+       179
+      ]
+     ],
+     "Value::Transformed (point and vector kinds)": [
+      [
+       233,
+       237
+      ],
+      [
+       243,
+       246
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Point, Vector and PlaneV (the kind of every output)": [
+      [
+       67,
+       67
+      ],
+      [
+       71,
+       73
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int (body without the default argument and the clamp of huge values) and Fail": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       71,
+       72
+      ],
+      [
+       74,
+       76
+      ],
+      [
+       87,
+       87
+      ]
+     ]
+    },
+    "dino8-kernel/src/curve.cpp": {
+     "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
+      [
+       1716,
+       1718
+      ],
+      [
+       1756,
+       1764
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-VECTOR-0090",
+   "tests": [
+    "extra::FamGhgeomV0090"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give origin at the first start, X along the first line and Y from the square part of the second direction"
+    },
+    {
+     "id": "c2",
+     "text": "both sides of the 1e-9 parallel limit, and refusals of parallel, zero-length, wrong-shaped and missing lines"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6414"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesGhGeom.cpp": {
+     "helpers (In, Out, vector arithmetic, Frame, Vertices, LineOf, Triangle)": [
+      [
+       16,
+       82
+      ]
+     ],
+     "Line + Line": [
+      [
+       189,
+       209
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71 and the modified flag line 76)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       75
+      ],
+      [
+       77,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds and the refusal)": [
+      [
+       127,
+       129
+      ],
+      [
+       138,
+       139
+      ]
+     ],
+     "Value::AsPoint (point, vector, number kinds and the refusal)": [
+      [
+       155,
+       156
+      ],
+      [
+       163,
+       163
+      ],
+      [
+       165,
+       168
+      ]
+     ],
+     "Value::AsVector (without the plane line 171)": [
+      [
+       170,
+       170
+      ],
+      [
+       172,
+       176
+      ]
+     ],
+     "Value::AsPlane (plane kind)": [
+      [
+       179,
+       179
+      ]
+     ],
+     "Value::Transformed (point and vector kinds)": [
+      [
+       233,
+       237
+      ],
+      [
+       243,
+       246
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Point, Vector and PlaneV (the kind of every output)": [
+      [
+       67,
+       67
+      ],
+      [
+       71,
+       73
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int (body without the default argument and the clamp of huge values) and Fail": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       71,
+       72
+      ],
+      [
+       74,
+       76
+      ],
+      [
+       87,
+       87
+      ]
+     ]
+    },
+    "dino8-kernel/src/curve.cpp": {
+     "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
+      [
+       1716,
+       1718
+      ],
+      [
+       1756,
+       1764
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-VECTOR-0095",
+   "tests": [
+    "extra::FamGhgeomV0095"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give azimuth, elevation and radius in the plane's frame, including shifted, turned, tilted and sheared planes"
+    },
+    {
+     "id": "c2",
+     "text": "defaults of the unwired inputs, a point on the normal axis, the 1e-12 limit on the X axis, and refusals of degenerate planes, non-finite values and inputs wired to nothing"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6415"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesGhGeom.cpp": {
+     "helpers (In, Out, vector arithmetic, Frame, Vertices, LineOf, Triangle)": [
+      [
+       16,
+       82
+      ]
+     ],
+     "To Polar": [
+      [
+       107,
+       128
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71 and the modified flag line 76)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       75
+      ],
+      [
+       77,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds and the refusal)": [
+      [
+       127,
+       129
+      ],
+      [
+       138,
+       139
+      ]
+     ],
+     "Value::AsPoint (point, vector, number kinds and the refusal)": [
+      [
+       155,
+       156
+      ],
+      [
+       163,
+       163
+      ],
+      [
+       165,
+       168
+      ]
+     ],
+     "Value::AsVector (without the plane line 171)": [
+      [
+       170,
+       170
+      ],
+      [
+       172,
+       176
+      ]
+     ],
+     "Value::AsPlane (plane kind)": [
+      [
+       179,
+       179
+      ]
+     ],
+     "Value::Transformed (point and vector kinds)": [
+      [
+       233,
+       237
+      ],
+      [
+       243,
+       246
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Point, Vector and PlaneV (the kind of every output)": [
+      [
+       67,
+       67
+      ],
+      [
+       71,
+       73
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int (body without the default argument and the clamp of huge values) and Fail": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       71,
+       72
+      ],
+      [
+       74,
+       76
+      ],
+      [
+       87,
+       87
+      ]
+     ]
+    },
+    "dino8-kernel/src/curve.cpp": {
+     "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
+      [
+       1716,
+       1718
+      ],
+      [
+       1756,
+       1764
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-VECTOR-0096",
+   "tests": [
+    "extra::FamGhgeomV0096"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the coordinate lists of the points in order"
+    },
+    {
+     "id": "c2",
+     "text": "an empty list, a vector in the list, and refusals of items that are not points or not finite"
+    },
+    {
+     "id": "c3",
+     "text": "values written with Out and OutList land on their own output port in the order written, whichever port is written first"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6416"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesGhGeom.cpp": {
+     "helpers (In, Out, vector arithmetic, Frame, Vertices, LineOf, Triangle)": [
+      [
+       16,
+       82
+      ]
+     ],
+     "Points to Numbers": [
+      [
+       129,
+       145
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71 and the modified flag line 76)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       75
+      ],
+      [
+       77,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds and the refusal)": [
+      [
+       127,
+       129
+      ],
+      [
+       138,
+       139
+      ]
+     ],
+     "Value::AsPoint (point, vector, number kinds and the refusal)": [
+      [
+       155,
+       156
+      ],
+      [
+       163,
+       163
+      ],
+      [
+       165,
+       168
+      ]
+     ],
+     "Value::AsVector (without the plane line 171)": [
+      [
+       170,
+       170
+      ],
+      [
+       172,
+       176
+      ]
+     ],
+     "Value::AsPlane (plane kind)": [
+      [
+       179,
+       179
+      ]
+     ],
+     "Value::Transformed (point and vector kinds)": [
+      [
+       233,
+       237
+      ],
+      [
+       243,
+       246
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Point, Vector and PlaneV (the kind of every output)": [
+      [
+       67,
+       67
+      ],
+      [
+       71,
+       73
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int (body without the default argument and the clamp of huge values) and Fail": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       71,
+       72
+      ],
+      [
+       74,
+       76
+      ],
+      [
+       87,
+       87
+      ]
+     ]
+    },
+    "dino8-kernel/src/curve.cpp": {
+     "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
+      [
+       1716,
+       1718
+      ],
+      [
+       1756,
+       1764
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-VECTOR-0097",
+   "tests": [
+    "extra::FamGhgeomV0097"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give points from groups of 3, groups of 2 with Z = 0 and the default Size"
+    },
+    {
+     "id": "c2",
+     "text": "leftover numbers are dropped, short and empty lists give no point, and a Size other than 2 or 3 or a non-finite number is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6417"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesGhGeom.cpp": {
+     "helpers (In, Out, vector arithmetic, Frame, Vertices, LineOf, Triangle)": [
+      [
+       16,
+       82
+      ]
+     ],
+     "Numbers to Points": [
+      [
+       146,
+       167
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71 and the modified flag line 76)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       75
+      ],
+      [
+       77,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds and the refusal)": [
+      [
+       127,
+       129
+      ],
+      [
+       138,
+       139
+      ]
+     ],
+     "Value::AsPoint (point, vector, number kinds and the refusal)": [
+      [
+       155,
+       156
+      ],
+      [
+       163,
+       163
+      ],
+      [
+       165,
+       168
+      ]
+     ],
+     "Value::AsVector (without the plane line 171)": [
+      [
+       170,
+       170
+      ],
+      [
+       172,
+       176
+      ]
+     ],
+     "Value::AsPlane (plane kind)": [
+      [
+       179,
+       179
+      ]
+     ],
+     "Value::Transformed (point and vector kinds)": [
+      [
+       233,
+       237
+      ],
+      [
+       243,
+       246
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Point, Vector and PlaneV (the kind of every output)": [
+      [
+       67,
+       67
+      ],
+      [
+       71,
+       73
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int (body without the default argument and the clamp of huge values) and Fail": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       71,
+       72
+      ],
+      [
+       74,
+       76
+      ],
+      [
+       87,
+       87
+      ]
+     ]
+    },
+    "dino8-kernel/src/curve.cpp": {
+     "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
+      [
+       1716,
+       1718
+      ],
+      [
+       1756,
+       1764
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-VECTOR-0099",
+   "tests": [
+    "extra::FamGhgeomV0099"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give each component divided by the factor and the length of the result"
+    },
+    {
+     "id": "c2",
+     "text": "defaults of the unwired inputs, refusal of a factor of exactly 0, of inputs wired to nothing, of non-finite values and of an overflowing result, and a tiny non-zero factor accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6418"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesGhGeom.cpp": {
+     "helpers (In, Out, vector arithmetic, Frame, Vertices, LineOf, Triangle)": [
+      [
+       16,
+       82
+      ]
+     ],
+     "Divide": [
+      [
+       87,
+       106
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71 and the modified flag line 76)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       75
+      ],
+      [
+       77,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds and the refusal)": [
+      [
+       127,
+       129
+      ],
+      [
+       138,
+       139
+      ]
+     ],
+     "Value::AsPoint (point, vector, number kinds and the refusal)": [
+      [
+       155,
+       156
+      ],
+      [
+       163,
+       163
+      ],
+      [
+       165,
+       168
+      ]
+     ],
+     "Value::AsVector (without the plane line 171)": [
+      [
+       170,
+       170
+      ],
+      [
+       172,
+       176
+      ]
+     ],
+     "Value::AsPlane (plane kind)": [
+      [
+       179,
+       179
+      ]
+     ],
+     "Value::Transformed (point and vector kinds)": [
+      [
+       233,
+       237
+      ],
+      [
+       243,
+       246
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Point, Vector and PlaneV (the kind of every output)": [
+      [
+       67,
+       67
+      ],
+      [
+       71,
+       73
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int (body without the default argument and the clamp of huge values) and Fail": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       71,
+       72
+      ],
+      [
+       74,
+       76
+      ],
+      [
+       87,
+       87
+      ]
+     ]
+    },
+    "dino8-kernel/src/curve.cpp": {
+     "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
+      [
+       1716,
+       1718
+      ],
+      [
+       1756,
+       1764
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-XFORM-0025",
+   "tests": [
+    "extra::FamGhgeomX0025"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the projected points and vectors"
+    },
+    {
+     "id": "c2",
+     "text": "the unwired defaults, both sides of the 1e-9 limit on |n.d| and the 1e-12 limit on the direction length, and refusals of degenerate, non-finite and missing inputs"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6419"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesGhGeom.cpp": {
+     "helpers (In, Out, vector arithmetic, Frame, Vertices, LineOf, Triangle)": [
+      [
+       16,
+       82
+      ]
+     ],
+     "Project Along": [
+      [
+       210,
+       234
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71 and the modified flag line 76)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       75
+      ],
+      [
+       77,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds and the refusal)": [
+      [
+       127,
+       129
+      ],
+      [
+       138,
+       139
+      ]
+     ],
+     "Value::AsPoint (point, vector, number kinds and the refusal)": [
+      [
+       155,
+       156
+      ],
+      [
+       163,
+       163
+      ],
+      [
+       165,
+       168
+      ]
+     ],
+     "Value::AsVector (without the plane line 171)": [
+      [
+       170,
+       170
+      ],
+      [
+       172,
+       176
+      ]
+     ],
+     "Value::AsPlane (plane kind)": [
+      [
+       179,
+       179
+      ]
+     ],
+     "Value::Transformed (point and vector kinds)": [
+      [
+       233,
+       237
+      ],
+      [
+       243,
+       246
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Point, Vector and PlaneV (the kind of every output)": [
+      [
+       67,
+       67
+      ],
+      [
+       71,
+       73
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int (body without the default argument and the clamp of huge values) and Fail": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       71,
+       72
+      ],
+      [
+       74,
+       76
+      ],
+      [
+       87,
+       87
+      ]
+     ]
+    },
+    "dino8-kernel/src/curve.cpp": {
+     "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
+      [
+       1716,
+       1718
+      ],
+      [
+       1756,
+       1764
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-XFORM-0029",
+   "tests": [
+    "extra::FamGhgeomX0029"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the moved and turned points and vectors"
+    },
+    {
+     "id": "c2",
+     "text": "half turns about the stated axes, both sides of the 1e-12 limit on the sine, the unwired defaults, and refusals of zero, non-finite and missing inputs"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6420"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesGhGeom.cpp": {
+     "helpers (In, Out, vector arithmetic, Frame, Vertices, LineOf, Triangle)": [
+      [
+       16,
+       82
+      ]
+     ],
+     "Orient Direction": [
+      [
+       235,
+       274
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71 and the modified flag line 76)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       75
+      ],
+      [
+       77,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds and the refusal)": [
+      [
+       127,
+       129
+      ],
+      [
+       138,
+       139
+      ]
+     ],
+     "Value::AsPoint (point, vector, number kinds and the refusal)": [
+      [
+       155,
+       156
+      ],
+      [
+       163,
+       163
+      ],
+      [
+       165,
+       168
+      ]
+     ],
+     "Value::AsVector (without the plane line 171)": [
+      [
+       170,
+       170
+      ],
+      [
+       172,
+       176
+      ]
+     ],
+     "Value::AsPlane (plane kind)": [
+      [
+       179,
+       179
+      ]
+     ],
+     "Value::Transformed (point and vector kinds)": [
+      [
+       233,
+       237
+      ],
+      [
+       243,
+       246
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Point, Vector and PlaneV (the kind of every output)": [
+      [
+       67,
+       67
+      ],
+      [
+       71,
+       73
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int (body without the default argument and the clamp of huge values) and Fail": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       71,
+       72
+      ],
+      [
+       74,
+       76
+      ],
+      [
+       87,
+       87
+      ]
+     ]
+    },
+    "dino8-kernel/src/curve.cpp": {
+     "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
+      [
+       1716,
+       1718
+      ],
+      [
+       1756,
+       1764
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-XSECT-0030",
+   "tests": [
+    "extra::FamGhgeomX0030"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the crossing point and the parameter, inside and beyond the ends of the line"
+    },
+    {
+     "id": "c2",
+     "text": "the unwired plane, both sides of the 1e-9 limit on |n.d|, and refusals of parallel, degenerate, wrong-shaped and missing input"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_own.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_rows3.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graph.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_data.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_graphh.json",
+    "parity/qc/w0_p2_ghgeom_gate/ghgeom_curve.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6421"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesGhGeom.cpp": {
+     "helpers (In, Out, vector arithmetic, Frame, Vertices, LineOf, Triangle)": [
+      [
+       16,
+       82
+      ]
+     ],
+     "Line | Plane": [
+      [
+       461,
+       484
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71 and the modified flag line 76)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       75
+      ],
+      [
+       77,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds and the refusal)": [
+      [
+       127,
+       129
+      ],
+      [
+       138,
+       139
+      ]
+     ],
+     "Value::AsPoint (point, vector, number kinds and the refusal)": [
+      [
+       155,
+       156
+      ],
+      [
+       163,
+       163
+      ],
+      [
+       165,
+       168
+      ]
+     ],
+     "Value::AsVector (without the plane line 171)": [
+      [
+       170,
+       170
+      ],
+      [
+       172,
+       176
+      ]
+     ],
+     "Value::AsPlane (plane kind)": [
+      [
+       179,
+       179
+      ]
+     ],
+     "Value::Transformed (point and vector kinds)": [
+      [
+       233,
+       237
+      ],
+      [
+       243,
+       246
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Point, Vector and PlaneV (the kind of every output)": [
+      [
+       67,
+       67
+      ],
+      [
+       71,
+       73
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int (body without the default argument and the clamp of huge values) and Fail": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       71,
+       72
+      ],
+      [
+       74,
+       76
+      ],
+      [
+       87,
+       87
+      ]
+     ]
+    },
+    "dino8-kernel/src/curve.cpp": {
+     "NurbsCurve::Degree, ControlPointCount and ControlPointAt (the vertex accessors of every curve input)": [
+      [
+       1716,
+       1718
+      ],
+      [
+       1756,
+       1764
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

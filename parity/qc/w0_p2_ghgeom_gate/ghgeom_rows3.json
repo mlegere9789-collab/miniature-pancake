@@ -1,0 +1,660 @@
+{
+ "tool": "mutgate2 2.0",
+ "tests": [
+  "extra::FamGhgeomC0099",
+  "extra::FamGhgeomC0100",
+  "extra::FamGhgeomC0105",
+  "extra::FamGhgeomC0125",
+  "extra::FamGhgeomM0146",
+  "extra::FamGhgeomM0151",
+  "extra::FamGhgeomM0152",
+  "extra::FamGhgeomM0153",
+  "extra::FamGhgeomM0154",
+  "extra::FamGhgeomU0083",
+  "extra::FamGhgeomU0084",
+  "extra::FamGhgeomV0085",
+  "extra::FamGhgeomV0089",
+  "extra::FamGhgeomV0090",
+  "extra::FamGhgeomV0095",
+  "extra::FamGhgeomV0096",
+  "extra::FamGhgeomV0097",
+  "extra::FamGhgeomV0099",
+  "extra::FamGhgeomX0025",
+  "extra::FamGhgeomX0029",
+  "extra::FamGhgeomX0030"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-app/src/flow/FlowNodesRows3.cpp:20-23,31-41"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesRows3.cpp"
+ ],
+ "commit": "a7a3e868fdac642b2eb3ab7915de51e5af8c5d85",
+ "seed": "95",
+ "executed_line_count": 13,
+ "candidate_mutants": 28,
+ "baseline": {
+  "extra::FamGhgeomC0099": {
+   "seconds": 0.02,
+   "checks_ok": 102,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomC0099"
+   ],
+   "ok_hash": "0f8d1070c7a56795"
+  },
+  "extra::FamGhgeomC0100": {
+   "seconds": 0.02,
+   "checks_ok": 152,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomC0100"
+   ],
+   "ok_hash": "5ec5798fd4b888b6"
+  },
+  "extra::FamGhgeomC0105": {
+   "seconds": 0.03,
+   "checks_ok": 108,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomC0105"
+   ],
+   "ok_hash": "d5c187e7e19c4bf4"
+  },
+  "extra::FamGhgeomC0125": {
+   "seconds": 0.02,
+   "checks_ok": 122,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomC0125"
+   ],
+   "ok_hash": "f48f8e8b6e49d317"
+  },
+  "extra::FamGhgeomM0146": {
+   "seconds": 0.02,
+   "checks_ok": 74,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomM0146"
+   ],
+   "ok_hash": "f1bc848caadf521a"
+  },
+  "extra::FamGhgeomM0151": {
+   "seconds": 0.02,
+   "checks_ok": 120,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomM0151"
+   ],
+   "ok_hash": "4f4497bf5d56eb7b"
+  },
+  "extra::FamGhgeomM0152": {
+   "seconds": 0.02,
+   "checks_ok": 152,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomM0152"
+   ],
+   "ok_hash": "757129701a7c3be9"
+  },
+  "extra::FamGhgeomM0153": {
+   "seconds": 0.02,
+   "checks_ok": 110,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomM0153"
+   ],
+   "ok_hash": "85628338539fb277"
+  },
+  "extra::FamGhgeomM0154": {
+   "seconds": 0.02,
+   "checks_ok": 98,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomM0154"
+   ],
+   "ok_hash": "00ebcef92caf18c5"
+  },
+  "extra::FamGhgeomU0083": {
+   "seconds": 0.02,
+   "checks_ok": 39,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomU0083"
+   ],
+   "ok_hash": "94c9068af62334f3"
+  },
+  "extra::FamGhgeomU0084": {
+   "seconds": 0.02,
+   "checks_ok": 26,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomU0084"
+   ],
+   "ok_hash": "c6a2560d1a41cc2a"
+  },
+  "extra::FamGhgeomV0085": {
+   "seconds": 0.02,
+   "checks_ok": 86,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomV0085"
+   ],
+   "ok_hash": "bfd1971e2e01ecea"
+  },
+  "extra::FamGhgeomV0089": {
+   "seconds": 0.02,
+   "checks_ok": 140,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomV0089"
+   ],
+   "ok_hash": "3006b0bac99f0f0d"
+  },
+  "extra::FamGhgeomV0090": {
+   "seconds": 0.02,
+   "checks_ok": 110,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomV0090"
+   ],
+   "ok_hash": "82aca2d7ef0123bf"
+  },
+  "extra::FamGhgeomV0095": {
+   "seconds": 0.02,
+   "checks_ok": 162,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomV0095"
+   ],
+   "ok_hash": "ef0bcace5ee44557"
+  },
+  "extra::FamGhgeomV0096": {
+   "seconds": 0.02,
+   "checks_ok": 60,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomV0096"
+   ],
+   "ok_hash": "57d27fc12b474988"
+  },
+  "extra::FamGhgeomV0097": {
+   "seconds": 0.02,
+   "checks_ok": 104,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomV0097"
+   ],
+   "ok_hash": "e281ebffd54cebe9"
+  },
+  "extra::FamGhgeomV0099": {
+   "seconds": 0.02,
+   "checks_ok": 98,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomV0099"
+   ],
+   "ok_hash": "2388e090e508ec55"
+  },
+  "extra::FamGhgeomX0025": {
+   "seconds": 0.02,
+   "checks_ok": 152,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomX0025"
+   ],
+   "ok_hash": "22429e59ed4fc285"
+  },
+  "extra::FamGhgeomX0029": {
+   "seconds": 0.02,
+   "checks_ok": 188,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomX0029"
+   ],
+   "ok_hash": "a86d5703b2719296"
+  },
+  "extra::FamGhgeomX0030": {
+   "seconds": 0.02,
+   "checks_ok": 145,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomX0030"
+   ],
+   "ok_hash": "7e1c8c3d489f2b5f"
+  }
+ },
+ "mutants_tried": 11,
+ "killed": 9,
+ "survived": 1,
+ "compile_failed": 1,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 0.9,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 20,
+   "function": "dino8::flow::(anonymous namespace)::In(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::flow::Kind, dino8::flow::Access, dino8::flow::Value, bool)",
+   "original": "PortDef In(std::string name, Kind k, Access acc = Access::Item, Value def = Value::Null(), bool optional = false) {",
+   "mutated": "PortDef In(std::string name, Kind k, Access acc = Access::Item, Value def = Value::Null(), bool optional = true) {",
+   "operator": "bool-literal",
+   "desc": "false -> true"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 33,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "original": "  const Axis axes[] = {{\"Unit X\", \"X\", Vector3d(1, 0, 0), \"X\"}, {\"Unit Y\", \"Y\", Vector3d(0, 1, 0), \"Y\"}, {\"Unit Z\", \"Z\", Vector3d(0, 0, 1), \"Z\"}};",
+   "mutated": "  const Axis axes[] = {{\"Unit X\", \"X\", Vector3d(-1, 0, 0), \"X\"}, {\"Unit Y\", \"Y\", Vector3d(0, 1, 0), \"Y\"}, {\"Unit Z\", \"Z\", Vector3d(0, 0, 1), \"Z\"}};",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0083 Unit X: the sibling Unit X, built by the same table, gives the X axis vector times the factor: output 0 item 0 is xyz -1 0 0 and does not match the table",
+   "killed_by": "extra::FamGhgeomU0083"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 33,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "original": "  const Axis axes[] = {{\"Unit X\", \"X\", Vector3d(1, 0, 0), \"X\"}, {\"Unit Y\", \"Y\", Vector3d(0, 1, 0), \"Y\"}, {\"Unit Z\", \"Z\", Vector3d(0, 0, 1), \"Z\"}};",
+   "mutated": "  const Axis axes[] = {{\"Unit X\", \"X\", Vector3d(1, 0, 0), \"X\"}, {\"Unit Y\", \"Y\", Vector3d(0, 1, 1), \"Y\"}, {\"Unit Z\", \"Z\", Vector3d(0, 0, 1), \"Z\"}};",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0083 Unit Y: Unit Y of 7 factors: output 0 item 0 is xyz 0 1 1 and does not match the table",
+   "killed_by": "extra::FamGhgeomU0083"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 36,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "original": "    d.description = std::string(\"The unit vector along the world \") + ax.what + \" axis, multiplied by Factor.\";",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0083 Unit Y: Unit Y of 7 factors: the component carries help text",
+   "killed_by": "extra::FamGhgeomU0083"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 37,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "original": "    d.inputs = {In(\"Factor\", Kind::Number, Access::Item, Value::Number(1))};",
+   "mutated": "    d.inputs = {In(\"Factor\", Kind::Number, Access::Item, Value::Number(0))};",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0083 Unit Y: Unit Y with nothing wired uses the default factor 1: output 0 item 0 is xyz 0 0 0 and does not match the table",
+   "killed_by": "extra::FamGhgeomU0083"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 37,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "original": "    d.inputs = {In(\"Factor\", Kind::Number, Access::Item, Value::Number(1))};",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0083 Unit Y: Unit Y of 7 factors: the component has the expected number of inputs",
+   "killed_by": "extra::FamGhgeomU0083"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 38,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "original": "    d.outputs = {Out(\"Unit vector\", Kind::Vector)};",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0083 Unit Y: Unit Y of 7 factors: the component has the expected number of outputs",
+   "killed_by": "extra::FamGhgeomU0083"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 40,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [dir](EvalContext& c) { c.Out(0, Value::Vector(dir * c.Num(0))); };",
+   "mutated": "    d.eval = [dir](EvalContext& c) { c.Out(0, Value::Vector(dir * c.Num(1))); };",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0083 Unit Y: Unit Y of 7 factors: output 0 item 0 is xyz 0 0 0 and does not match the table",
+   "killed_by": "extra::FamGhgeomU0083"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 40,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "original": "    d.eval = [dir](EvalContext& c) { c.Out(0, Value::Vector(dir * c.Num(0))); };",
+   "mutated": "    d.eval = [dir](EvalContext& c) { c.Out(0, Value::Vector(dir / c.Num(0))); };",
+   "operator": "arith",
+   "desc": "* -> /",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0083 Unit Y: Unit Y of 7 factors: output 0 item 1 is xyz -0 -0.5 -0 and does not match the table",
+   "killed_by": "extra::FamGhgeomU0083"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 41,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "original": "    r.Add(d);",
+   "mutated": "    ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0083 Unit Y: Unit Y of 7 factors: the component exists in the palette",
+   "killed_by": "extra::FamGhgeomU0083"
+  }
+ ],
+ "compile_failures": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 36,
+   "operator": "arith",
+   "desc": "+ -> -",
+   "mutated": "    d.description = std::string(\"The unit vector along the world \") + ax.what - \" axis, multiplied by Factor.\";",
+   "message": "/tmp/claude-0/s/776610869302/scratchpad/b/lane1-mg/mutgate-ws/src/dino8-app/src/flow/mgsyn_FlowNodesRows3.cpp:36:79: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [29]\u2019)"
+  }
+ ],
+ "by_operator": {
+  "bool-literal": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "unary-minus": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "arith": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "delete-statement": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesRows3.cpp :: dino8::flow::(anonymous namespace)::In(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::flow::Kind, dino8::flow::Access, dino8::flow::Value, bool)": {
+   "killed": 0,
+   "survived": 1,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowNodesRows3.cpp :: dino8::flow::(anonymous namespace)::AddVectors3()": {
+   "killed": 7,
+   "survived": 0,
+   "compile_failed": 1
+  },
+  "dino8-app/src/flow/FlowNodesRows3.cpp :: dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 12.5,
+  "per_mutant_wall": 1.13,
+  "per_mutant_worker_mean": 0.4,
+  "build_mean": 1.1,
+  "test_mean": 0.22,
+  "baseline_tests": 0.4,
+  "jobs": 2,
+  "schemata_build_total": 4.9,
+  "end_to_end": 16.4
+ },
+ "jobs": 2,
+ "max": 100000,
+ "paths": {
+  "schemata": 9,
+  "fallback_rebuild": 1,
+  "syntax_check_compile_failed": 1,
+  "fallback_compile_failed": 0,
+  "fallback_reasons": {
+   "static scope": 1,
+   "guarded form did not compile": 1
+  }
+ },
+ "schemata": {
+  "enabled": true,
+  "generations": 1,
+  "builds": 2,
+  "planned_in_pool": 9,
+  "rejected_in_pool": 2
+ },
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 20,
+   "function": "dino8::flow::(anonymous namespace)::In(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dino8::flow::Kind, dino8::flow::Access, dino8::flow::Value, bool)",
+   "operator": "bool-literal",
+   "desc": "false -> true",
+   "original": "PortDef In(std::string name, Kind k, Access acc = Access::Item, Value def = Value::Null(), bool optional = false) {",
+   "mutated": "PortDef In(std::string name, Kind k, Access acc = Access::Item, Value def = Value::Null(), bool optional = true) {",
+   "mutant_id": 1,
+   "path": "fallback",
+   "fallback_reason": "static scope",
+   "build_seconds": 1.16,
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.43,
+   "seconds": 1.6
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 33,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "operator": "unary-minus",
+   "desc": "insert unary minus before 1",
+   "original": "  const Axis axes[] = {{\"Unit X\", \"X\", Vector3d(1, 0, 0), \"X\"}, {\"Unit Y\", \"Y\", Vector3d(0, 1, 0), \"Y\"}, {\"Unit Z\", \"Z\", Vector3d(0, 0, 1), \"Z\"}};",
+   "mutated": "  const Axis axes[] = {{\"Unit X\", \"X\", Vector3d(-1, 0, 0), \"X\"}, {\"Unit Y\", \"Y\", Vector3d(0, 1, 0), \"Y\"}, {\"Unit Z\", \"Z\", Vector3d(0, 0, 1), \"Z\"}};",
+   "mutant_id": 6,
+   "path": "schemata",
+   "killed_by": "extra::FamGhgeomU0083",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0083 Unit X: the sibling Unit X, built by the same table, gives the X axis vector times the factor: output 0 item 0 is xyz -1 0 0 and does not match the table",
+   "test_seconds": 0.2,
+   "seconds": 0.2,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 33,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "  const Axis axes[] = {{\"Unit X\", \"X\", Vector3d(1, 0, 0), \"X\"}, {\"Unit Y\", \"Y\", Vector3d(0, 1, 0), \"Y\"}, {\"Unit Z\", \"Z\", Vector3d(0, 0, 1), \"Z\"}};",
+   "mutated": "  const Axis axes[] = {{\"Unit X\", \"X\", Vector3d(1, 0, 0), \"X\"}, {\"Unit Y\", \"Y\", Vector3d(0, 1, 1), \"Y\"}, {\"Unit Z\", \"Z\", Vector3d(0, 0, 1), \"Z\"}};",
+   "mutant_id": 11,
+   "path": "schemata",
+   "killed_by": "extra::FamGhgeomU0083",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0083 Unit Y: Unit Y of 7 factors: output 0 item 0 is xyz 0 1 1 and does not match the table",
+   "test_seconds": 0.2,
+   "seconds": 0.2,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 36,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "operator": "arith",
+   "desc": "+ -> -",
+   "original": "    d.description = std::string(\"The unit vector along the world \") + ax.what + \" axis, multiplied by Factor.\";",
+   "mutated": "    d.description = std::string(\"The unit vector along the world \") + ax.what - \" axis, multiplied by Factor.\";",
+   "mutant_id": 3,
+   "path": "syntax",
+   "status": "compile_failed",
+   "fallback_reason": "guarded form did not compile",
+   "message": "/tmp/claude-0/s/776610869302/scratchpad/b/lane1-mg/mutgate-ws/src/dino8-app/src/flow/mgsyn_FlowNodesRows3.cpp:36:79: error: no match for \u2018operator-\u2019 (operand types are \u2018std::__cxx11::basic_string<char>\u2019 and \u2018const char [29]\u2019)",
+   "build_seconds": 0.97,
+   "seconds": 0.97
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 36,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    d.description = std::string(\"The unit vector along the world \") + ax.what + \" axis, multiplied by Factor.\";",
+   "mutated": "    ;",
+   "mutant_id": 9,
+   "path": "schemata",
+   "killed_by": "extra::FamGhgeomU0083",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0083 Unit Y: Unit Y of 7 factors: the component carries help text",
+   "test_seconds": 0.2,
+   "seconds": 0.2,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 37,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "operator": "literal-int",
+   "desc": "1 -> 0",
+   "original": "    d.inputs = {In(\"Factor\", Kind::Number, Access::Item, Value::Number(1))};",
+   "mutated": "    d.inputs = {In(\"Factor\", Kind::Number, Access::Item, Value::Number(0))};",
+   "mutant_id": 5,
+   "path": "schemata",
+   "killed_by": "extra::FamGhgeomU0083",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0083 Unit Y: Unit Y with nothing wired uses the default factor 1: output 0 item 0 is xyz 0 0 0 and does not match the table",
+   "test_seconds": 0.2,
+   "seconds": 0.2,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 37,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    d.inputs = {In(\"Factor\", Kind::Number, Access::Item, Value::Number(1))};",
+   "mutated": "    ;",
+   "mutant_id": 10,
+   "path": "schemata",
+   "killed_by": "extra::FamGhgeomU0083",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0083 Unit Y: Unit Y of 7 factors: the component has the expected number of inputs",
+   "test_seconds": 0.2,
+   "seconds": 0.2,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 38,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    d.outputs = {Out(\"Unit vector\", Kind::Vector)};",
+   "mutated": "    ;",
+   "mutant_id": 7,
+   "path": "schemata",
+   "killed_by": "extra::FamGhgeomU0083",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0083 Unit Y: Unit Y of 7 factors: the component has the expected number of outputs",
+   "test_seconds": 0.19,
+   "seconds": 0.19,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 40,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "literal-int",
+   "desc": "0 -> 1",
+   "original": "    d.eval = [dir](EvalContext& c) { c.Out(0, Value::Vector(dir * c.Num(0))); };",
+   "mutated": "    d.eval = [dir](EvalContext& c) { c.Out(0, Value::Vector(dir * c.Num(1))); };",
+   "mutant_id": 2,
+   "path": "schemata",
+   "killed_by": "extra::FamGhgeomU0083",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0083 Unit Y: Unit Y of 7 factors: output 0 item 0 is xyz 0 0 0 and does not match the table",
+   "test_seconds": 0.2,
+   "seconds": 0.21,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 40,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()::{lambda(dino8::flow::EvalContext&)#1}::operator()(dino8::flow::EvalContext&) const",
+   "operator": "arith",
+   "desc": "* -> /",
+   "original": "    d.eval = [dir](EvalContext& c) { c.Out(0, Value::Vector(dir * c.Num(0))); };",
+   "mutated": "    d.eval = [dir](EvalContext& c) { c.Out(0, Value::Vector(dir / c.Num(0))); };",
+   "mutant_id": 8,
+   "path": "schemata",
+   "killed_by": "extra::FamGhgeomU0083",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0083 Unit Y: Unit Y of 7 factors: output 0 item 1 is xyz -0 -0.5 -0 and does not match the table",
+   "test_seconds": 0.2,
+   "seconds": 0.2,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowNodesRows3.cpp",
+   "line": 41,
+   "function": "dino8::flow::(anonymous namespace)::AddVectors3()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "    r.Add(d);",
+   "mutated": "    ;",
+   "mutant_id": 4,
+   "path": "schemata",
+   "killed_by": "extra::FamGhgeomU0083",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0083 Unit Y: Unit Y of 7 factors: the component exists in the palette",
+   "test_seconds": 0.19,
+   "seconds": 0.19,
+   "confirmed_alone": true
+  }
+ ]
+}

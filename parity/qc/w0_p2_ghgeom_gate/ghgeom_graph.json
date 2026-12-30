@@ -1,0 +1,788 @@
+{
+ "tool": "mutgate2 2.0",
+ "tests": [
+  "extra::FamGhgeomC0099",
+  "extra::FamGhgeomC0100",
+  "extra::FamGhgeomC0105",
+  "extra::FamGhgeomC0125",
+  "extra::FamGhgeomM0146",
+  "extra::FamGhgeomM0151",
+  "extra::FamGhgeomM0152",
+  "extra::FamGhgeomM0153",
+  "extra::FamGhgeomM0154",
+  "extra::FamGhgeomU0083",
+  "extra::FamGhgeomU0084",
+  "extra::FamGhgeomV0085",
+  "extra::FamGhgeomV0089",
+  "extra::FamGhgeomV0090",
+  "extra::FamGhgeomV0095",
+  "extra::FamGhgeomV0096",
+  "extra::FamGhgeomV0097",
+  "extra::FamGhgeomV0099",
+  "extra::FamGhgeomX0025",
+  "extra::FamGhgeomX0029",
+  "extra::FamGhgeomX0030"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-app/src/flow/FlowGraph.cpp:24-29,32-33,42-49,64-67,70,72-75,77"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowGraph.cpp"
+ ],
+ "commit": "a7a3e868fdac642b2eb3ab7915de51e5af8c5d85",
+ "seed": "95",
+ "executed_line_count": 23,
+ "candidate_mutants": 25,
+ "baseline": {
+  "extra::FamGhgeomC0099": {
+   "seconds": 0.02,
+   "checks_ok": 102,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomC0099"
+   ],
+   "ok_hash": "0f8d1070c7a56795"
+  },
+  "extra::FamGhgeomC0100": {
+   "seconds": 0.02,
+   "checks_ok": 152,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomC0100"
+   ],
+   "ok_hash": "5ec5798fd4b888b6"
+  },
+  "extra::FamGhgeomC0105": {
+   "seconds": 0.02,
+   "checks_ok": 108,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomC0105"
+   ],
+   "ok_hash": "d5c187e7e19c4bf4"
+  },
+  "extra::FamGhgeomC0125": {
+   "seconds": 0.02,
+   "checks_ok": 122,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomC0125"
+   ],
+   "ok_hash": "f48f8e8b6e49d317"
+  },
+  "extra::FamGhgeomM0146": {
+   "seconds": 0.02,
+   "checks_ok": 74,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomM0146"
+   ],
+   "ok_hash": "f1bc848caadf521a"
+  },
+  "extra::FamGhgeomM0151": {
+   "seconds": 0.02,
+   "checks_ok": 120,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomM0151"
+   ],
+   "ok_hash": "4f4497bf5d56eb7b"
+  },
+  "extra::FamGhgeomM0152": {
+   "seconds": 0.02,
+   "checks_ok": 152,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomM0152"
+   ],
+   "ok_hash": "757129701a7c3be9"
+  },
+  "extra::FamGhgeomM0153": {
+   "seconds": 0.02,
+   "checks_ok": 110,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomM0153"
+   ],
+   "ok_hash": "85628338539fb277"
+  },
+  "extra::FamGhgeomM0154": {
+   "seconds": 0.02,
+   "checks_ok": 98,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomM0154"
+   ],
+   "ok_hash": "00ebcef92caf18c5"
+  },
+  "extra::FamGhgeomU0083": {
+   "seconds": 0.02,
+   "checks_ok": 39,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomU0083"
+   ],
+   "ok_hash": "94c9068af62334f3"
+  },
+  "extra::FamGhgeomU0084": {
+   "seconds": 0.02,
+   "checks_ok": 26,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomU0084"
+   ],
+   "ok_hash": "c6a2560d1a41cc2a"
+  },
+  "extra::FamGhgeomV0085": {
+   "seconds": 0.02,
+   "checks_ok": 86,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomV0085"
+   ],
+   "ok_hash": "bfd1971e2e01ecea"
+  },
+  "extra::FamGhgeomV0089": {
+   "seconds": 0.02,
+   "checks_ok": 140,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomV0089"
+   ],
+   "ok_hash": "3006b0bac99f0f0d"
+  },
+  "extra::FamGhgeomV0090": {
+   "seconds": 0.02,
+   "checks_ok": 110,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomV0090"
+   ],
+   "ok_hash": "82aca2d7ef0123bf"
+  },
+  "extra::FamGhgeomV0095": {
+   "seconds": 0.02,
+   "checks_ok": 162,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomV0095"
+   ],
+   "ok_hash": "ef0bcace5ee44557"
+  },
+  "extra::FamGhgeomV0096": {
+   "seconds": 0.02,
+   "checks_ok": 60,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomV0096"
+   ],
+   "ok_hash": "57d27fc12b474988"
+  },
+  "extra::FamGhgeomV0097": {
+   "seconds": 0.02,
+   "checks_ok": 104,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomV0097"
+   ],
+   "ok_hash": "e281ebffd54cebe9"
+  },
+  "extra::FamGhgeomV0099": {
+   "seconds": 0.02,
+   "checks_ok": 98,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomV0099"
+   ],
+   "ok_hash": "2388e090e508ec55"
+  },
+  "extra::FamGhgeomX0025": {
+   "seconds": 0.02,
+   "checks_ok": 152,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomX0025"
+   ],
+   "ok_hash": "22429e59ed4fc285"
+  },
+  "extra::FamGhgeomX0029": {
+   "seconds": 0.02,
+   "checks_ok": 188,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomX0029"
+   ],
+   "ok_hash": "a86d5703b2719296"
+  },
+  "extra::FamGhgeomX0030": {
+   "seconds": 0.02,
+   "checks_ok": 145,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomX0030"
+   ],
+   "ok_hash": "7e1c8c3d489f2b5f"
+  }
+ },
+ "mutants_tried": 15,
+ "killed": 14,
+ "survived": 1,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 2,
+ "kill_rate": 0.9333,
+ "survivors": [
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 66,
+   "function": "dino8::flow::Graph::Add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, float, float)",
+   "original": "  if (!def) return nullptr;",
+   "mutated": "  if (!def) return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}"
+  }
+ ],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 25,
+   "function": "dino8::flow::EvalContext::Out(int, dino8::flow::Value const&)",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (!(i >= static_cast<int>(outputs.size()))) outputs.resize(static_cast<size_t>(i) + 1);",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::FamGhgeomC0099"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 25,
+   "function": "dino8::flow::EvalContext::Out(int, dino8::flow::Value const&)",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 2);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0096 output collection: two ports hold values",
+   "killed_by": "extra::FamGhgeomV0096"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 26,
+   "function": "dino8::flow::EvalContext::Out(int, dino8::flow::Value const&)",
+   "original": "  outputs[static_cast<size_t>(i)].push_back({path, v});",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CURVE-0099 Segment Lengths: a 3-4-5 step then 12 up: output 1 has 0 items, expected 1",
+   "killed_by": "extra::FamGhgeomC0099"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 29,
+   "function": "dino8::flow::EvalContext::OutList(int, std::vector<dino8::flow::Value, std::allocator<dino8::flow::Value> > const&)",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 2);",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0096 output collection: a list written to port 1 first still leaves two ports",
+   "killed_by": "extra::FamGhgeomV0096"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 29,
+   "function": "dino8::flow::EvalContext::OutList(int, std::vector<dino8::flow::Value, std::allocator<dino8::flow::Value> > const&)",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i > static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "extra::FamGhgeomC0099"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 43,
+   "function": "dino8::flow::Registry::Add(dino8::flow::NodeDef)",
+   "original": "  for (NodeDef& d : defs_) if (d.name == def.name) { d = std::move(def); return; }",
+   "mutated": "  for (NodeDef& d : defs_) if (!(d.name == def.name)) { d = std::move(def); return; }",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CURVE-0099 Segment Lengths: a 3-4-5 step then 12 up: the component exists in the palette",
+   "killed_by": "extra::FamGhgeomC0099"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 43,
+   "function": "dino8::flow::Registry::Add(dino8::flow::NodeDef)",
+   "original": "  for (NodeDef& d : defs_) if (d.name == def.name) { d = std::move(def); return; }",
+   "mutated": "  for (NodeDef& d : defs_) if (d.name != def.name) { d = std::move(def); return; }",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CURVE-0099 Segment Lengths: a 3-4-5 step then 12 up: the component exists in the palette",
+   "killed_by": "extra::FamGhgeomC0099"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 44,
+   "function": "dino8::flow::Registry::Add(dino8::flow::NodeDef)",
+   "original": "  defs_.push_back(std::move(def));",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CURVE-0099 Segment Lengths: a 3-4-5 step then 12 up: the component exists in the palette",
+   "killed_by": "extra::FamGhgeomC0099"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 47,
+   "function": "dino8::flow::Registry::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "  for (const NodeDef& d : defs_) if (d.name == name) return &d;",
+   "mutated": "  for (const NodeDef& d : defs_) if (!(d.name == name)) return &d;",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CURVE-0099 Segment Lengths: a 3-4-5 step then 12 up: the component has the expected number of inputs",
+   "killed_by": "extra::FamGhgeomC0099"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 47,
+   "function": "dino8::flow::Registry::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "original": "  for (const NodeDef& d : defs_) if (d.name == name) return &d;",
+   "mutated": "  for (const NodeDef& d : defs_) if (d.name != name) return &d;",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CURVE-0099 Segment Lengths: a 3-4-5 step then 12 up: the component has the expected number of inputs",
+   "killed_by": "extra::FamGhgeomC0099"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 66,
+   "function": "dino8::flow::Graph::Add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, float, float)",
+   "original": "  if (!def) return nullptr;",
+   "mutated": "  if (def) return nullptr;",
+   "operator": "negation",
+   "desc": "remove !",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CURVE-0099 Segment Lengths: a 3-4-5 step then 12 up: the component exists in the palette",
+   "killed_by": "extra::FamGhgeomC0099"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 70,
+   "function": "dino8::flow::Graph::Add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, float, float)",
+   "original": "  n->def = def;",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CURVE-0099 Segment Lengths: a 3-4-5 step then 12 up: the component exists in the palette",
+   "killed_by": "extra::FamGhgeomC0099"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 75,
+   "function": "dino8::flow::Graph::Add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, float, float)",
+   "original": "  nodes_.push_back(std::move(n));",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CURVE-0099 Segment Lengths: a 3-4-5 step then 12 up: the node is kept in the graph",
+   "killed_by": "extra::FamGhgeomC0099"
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 77,
+   "function": "dino8::flow::Graph::Add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, float, float)",
+   "original": "  return raw;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CURVE-0099 Segment Lengths: a 3-4-5 step then 12 up: the component exists in the palette",
+   "killed_by": "extra::FamGhgeomC0099"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "negation": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "literal-int": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "delete-statement": {
+   "killed": 4,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "relational": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "return-default": {
+   "killed": 1,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowGraph.cpp :: dino8::flow::EvalContext::Out(int, dino8::flow::Value const&)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowGraph.cpp :: dino8::flow::EvalContext::OutList(int, std::vector<dino8::flow::Value, std::allocator<dino8::flow::Value> > const&)": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowGraph.cpp :: dino8::flow::Registry::Add(dino8::flow::NodeDef)": {
+   "killed": 3,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowGraph.cpp :: dino8::flow::Registry::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const": {
+   "killed": 2,
+   "survived": 0,
+   "compile_failed": 0
+  },
+  "dino8-app/src/flow/FlowGraph.cpp :: dino8::flow::Graph::Add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, float, float)": {
+   "killed": 4,
+   "survived": 1,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 9.3,
+  "per_mutant_wall": 0.62,
+  "per_mutant_worker_mean": 0.09,
+  "build_mean": null,
+  "test_mean": 0.09,
+  "baseline_tests": 0.4,
+  "jobs": 2,
+  "schemata_build_total": 6.8,
+  "end_to_end": 13.5
+ },
+ "jobs": 2,
+ "max": 100000,
+ "paths": {
+  "schemata": 15,
+  "fallback_rebuild": 0,
+  "syntax_check_compile_failed": 0,
+  "fallback_compile_failed": 0,
+  "fallback_reasons": {}
+ },
+ "schemata": {
+  "enabled": true,
+  "generations": 1,
+  "builds": 1,
+  "planned_in_pool": 15,
+  "rejected_in_pool": 0
+ },
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 25,
+   "function": "dino8::flow::EvalContext::Out(int, dino8::flow::Value const&)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (!(i >= static_cast<int>(outputs.size()))) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutant_id": 5,
+   "path": "schemata",
+   "killed_by": "extra::FamGhgeomC0099",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.02,
+   "seconds": 0.02
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 25,
+   "function": "dino8::flow::EvalContext::Out(int, dino8::flow::Value const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 2);",
+   "mutant_id": 15,
+   "path": "schemata",
+   "killed_by": "extra::FamGhgeomV0096",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0096 output collection: two ports hold values",
+   "test_seconds": 0.34,
+   "seconds": 0.35,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 26,
+   "function": "dino8::flow::EvalContext::Out(int, dino8::flow::Value const&)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  outputs[static_cast<size_t>(i)].push_back({path, v});",
+   "mutated": "  ;",
+   "mutant_id": 8,
+   "path": "schemata",
+   "killed_by": "extra::FamGhgeomC0099",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CURVE-0099 Segment Lengths: a 3-4-5 step then 12 up: output 1 has 0 items, expected 1",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 29,
+   "function": "dino8::flow::EvalContext::OutList(int, std::vector<dino8::flow::Value, std::allocator<dino8::flow::Value> > const&)",
+   "operator": "literal-int",
+   "desc": "1 -> 2",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 2);",
+   "mutant_id": 3,
+   "path": "schemata",
+   "killed_by": "extra::FamGhgeomV0096",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-VECTOR-0096 output collection: a list written to port 1 first still leaves two ports",
+   "test_seconds": 0.33,
+   "seconds": 0.33,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 29,
+   "function": "dino8::flow::EvalContext::OutList(int, std::vector<dino8::flow::Value, std::allocator<dino8::flow::Value> > const&)",
+   "operator": "relational",
+   "desc": ">= -> >",
+   "original": "  if (i >= static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutated": "  if (i > static_cast<int>(outputs.size())) outputs.resize(static_cast<size_t>(i) + 1);",
+   "mutant_id": 13,
+   "path": "schemata",
+   "killed_by": "extra::FamGhgeomC0099",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.02,
+   "seconds": 0.02
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 43,
+   "function": "dino8::flow::Registry::Add(dino8::flow::NodeDef)",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  for (NodeDef& d : defs_) if (d.name == def.name) { d = std::move(def); return; }",
+   "mutated": "  for (NodeDef& d : defs_) if (!(d.name == def.name)) { d = std::move(def); return; }",
+   "mutant_id": 6,
+   "path": "schemata",
+   "killed_by": "extra::FamGhgeomC0099",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CURVE-0099 Segment Lengths: a 3-4-5 step then 12 up: the component exists in the palette",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 43,
+   "function": "dino8::flow::Registry::Add(dino8::flow::NodeDef)",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  for (NodeDef& d : defs_) if (d.name == def.name) { d = std::move(def); return; }",
+   "mutated": "  for (NodeDef& d : defs_) if (d.name != def.name) { d = std::move(def); return; }",
+   "mutant_id": 11,
+   "path": "schemata",
+   "killed_by": "extra::FamGhgeomC0099",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CURVE-0099 Segment Lengths: a 3-4-5 step then 12 up: the component exists in the palette",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 44,
+   "function": "dino8::flow::Registry::Add(dino8::flow::NodeDef)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  defs_.push_back(std::move(def));",
+   "mutated": "  ;",
+   "mutant_id": 1,
+   "path": "schemata",
+   "killed_by": "extra::FamGhgeomC0099",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CURVE-0099 Segment Lengths: a 3-4-5 step then 12 up: the component exists in the palette",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 47,
+   "function": "dino8::flow::Registry::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "negation",
+   "desc": "if (cond) -> if (!(cond))",
+   "original": "  for (const NodeDef& d : defs_) if (d.name == name) return &d;",
+   "mutated": "  for (const NodeDef& d : defs_) if (!(d.name == name)) return &d;",
+   "mutant_id": 2,
+   "path": "schemata",
+   "killed_by": "extra::FamGhgeomC0099",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CURVE-0099 Segment Lengths: a 3-4-5 step then 12 up: the component has the expected number of inputs",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 47,
+   "function": "dino8::flow::Registry::Find(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const",
+   "operator": "relational",
+   "desc": "== -> !=",
+   "original": "  for (const NodeDef& d : defs_) if (d.name == name) return &d;",
+   "mutated": "  for (const NodeDef& d : defs_) if (d.name != name) return &d;",
+   "mutant_id": 12,
+   "path": "schemata",
+   "killed_by": "extra::FamGhgeomC0099",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CURVE-0099 Segment Lengths: a 3-4-5 step then 12 up: the component has the expected number of inputs",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 66,
+   "function": "dino8::flow::Graph::Add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, float, float)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  if (!def) return nullptr;",
+   "mutated": "  if (!def) return {};",
+   "mutant_id": 7,
+   "path": "schemata",
+   "status": "survived",
+   "tag": null,
+   "first_failing_check": null,
+   "test_seconds": 0.43,
+   "seconds": 0.43
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 66,
+   "function": "dino8::flow::Graph::Add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, float, float)",
+   "operator": "negation",
+   "desc": "remove !",
+   "original": "  if (!def) return nullptr;",
+   "mutated": "  if (def) return nullptr;",
+   "mutant_id": 14,
+   "path": "schemata",
+   "killed_by": "extra::FamGhgeomC0099",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CURVE-0099 Segment Lengths: a 3-4-5 step then 12 up: the component exists in the palette",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 70,
+   "function": "dino8::flow::Graph::Add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, float, float)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  n->def = def;",
+   "mutated": "  ;",
+   "mutant_id": 4,
+   "path": "schemata",
+   "killed_by": "extra::FamGhgeomC0099",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CURVE-0099 Segment Lengths: a 3-4-5 step then 12 up: the component exists in the palette",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 75,
+   "function": "dino8::flow::Graph::Add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, float, float)",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  nodes_.push_back(std::move(n));",
+   "mutated": "  ;",
+   "mutant_id": 9,
+   "path": "schemata",
+   "killed_by": "extra::FamGhgeomC0099",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CURVE-0099 Segment Lengths: a 3-4-5 step then 12 up: the node is kept in the graph",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  },
+  {
+   "file": "dino8-app/src/flow/FlowGraph.cpp",
+   "line": 77,
+   "function": "dino8::flow::Graph::Add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, float, float)",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return raw;",
+   "mutated": "  return {};",
+   "mutant_id": 10,
+   "path": "schemata",
+   "killed_by": "extra::FamGhgeomC0099",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CURVE-0099 Segment Lengths: a 3-4-5 step then 12 up: the component exists in the palette",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  }
+ ]
+}
