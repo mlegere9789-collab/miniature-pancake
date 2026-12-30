@@ -117,11 +117,11 @@
   "rest": "scrubbing from the pointer, snapping to keys or markers, the animation update that follows and the reference application's undo behaviour",
   "op": "ChangeFrame",
   "test": "extra::FamRenderanim2ChangeFrame",
-  "statement": "In the kernel's own render and animation settings model (renderanim2): setting the current frame from a number in the kernel's own model: with subframes on the whole part is the floor and the rest the subframe; with subframes off the number is rounded half up to a whole frame and the subframe is zero; a number that is not finite or is a billion or more in size is refused.",
+  "statement": "In the kernel's own render and animation settings model (renderanim2): setting the current frame from a number in the kernel's own model: with subframes on the whole part is the floor and the rest the subframe; with subframes off the number is rounded half up to a whole frame and the subframe is zero; a number that is not finite, or whose resulting whole frame is a billion or more in size, is refused.",
   "clauses": [
    {
     "id": "c1",
-    "text": "the result equals the closed form on every main table case: Setting the current frame from a number in the kernel's own model: with subframes on the whole part is the floor and the rest the subframe; with subframes off the number is rounded half up to a whole frame and the subframe is zero; a number that is not finite or is a billion or more in size is refused"
+    "text": "the result equals the closed form on every main table case: Setting the current frame from a number in the kernel's own model: with subframes on the whole part is the floor and the rest the subframe; with subframes off the number is rounded half up to a whole frame and the subframe is zero; a number that is not finite, or whose resulting whole frame is a billion or more in size, is refused"
    },
    {
     "id": "c2",
@@ -132,7 +132,7 @@
     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
    }
   ],
-  "corpus": "13 table cases (5 main, 5 edge, 3 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "corpus": "18 table cases (5 main, 8 edge, 5 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
   "tolerance": {
    "class": "ABS",
    "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"
@@ -496,7 +496,7 @@
     "text": "every invalid argument of the table is refused with an invalid-argument error and nothing else is returned"
    }
   ],
-  "corpus": "12 table cases (5 main, 4 edge, 3 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
+  "corpus": "14 table cases (5 main, 6 edge, 3 refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_renderanim2.py",
   "tolerance": {
    "class": "ABS",
    "threshold": "absolute difference at most 1e-12 on every returned number; integers and flags exact"

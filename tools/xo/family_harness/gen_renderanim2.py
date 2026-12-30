@@ -62,12 +62,17 @@ def o_step(p):
 
 def o_change(p):
     f, sub = p
-    if not math.isfinite(f) or abs(f) >= 1e9:
+    if not math.isfinite(f):
         raise ValueError
     if sub:
         fl = math.floor(f)
+        if abs(fl) >= 1000000000:
+            raise ValueError
         return [fl, f - fl]
-    return [half_up(f), 0]
+    w = half_up(f)
+    if abs(w) >= 1000000000:
+        raise ValueError
+    return [w, 0]
 
 
 def o_set_end(p):
@@ -361,13 +366,17 @@ r.case(4, "base zero", prm=[0, 1, 24, 0], refuse=True); r.case(4, "base negative
 r.case(4, "seconds not finite", prm=[0, float("inf"), 24, 1], refuse=True)
 
 r = row("D8-BLENDER-ANIM-0001", "ChangeFrame", 4, "ChangeFrame",
-        "Setting the current frame from a number in the kernel's own model: with subframes on the whole part is the floor and the rest the subframe; with subframes off the number is rounded half up to a whole frame and the subframe is zero; a number that is not finite or is a billion or more in size is refused",
+        "Setting the current frame from a number in the kernel's own model: with subframes on the whole part is the floor and the rest the subframe; with subframes off the number is rounded half up to a whole frame and the subframe is zero; a number that is not finite, or whose resulting whole frame is a billion or more in size, is refused",
         "scrubbing from the pointer, snapping to keys or markers, the animation update that follows and the reference application's undo behaviour", "ChangeFrame")
 r.case(1, "whole frame, subframes on", prm=[12, 1]); r.case(1, "fraction, subframes on", prm=[12.25, 1]); r.case(1, "negative fraction, subframes on", prm=[-3.75, 1])
 r.case(1, "fraction rounds down, subframes off", prm=[12.25, 0]); r.case(1, "fraction rounds up, subframes off", prm=[12.75, 0])
 r.case(2, "half rounds up, subframes off", prm=[12.5, 0]); r.case(2, "negative half rounds up, subframes off", prm=[-12.5, 0])
 r.case(2, "just under half", prm=[12.49, 0]); r.case(2, "minus zero point one, subframes off", prm=[-0.1, 0])
 r.case(2, "just under a billion", prm=[999999999.0, 1])
+r.case(2, "just under half, rounding offset check", prm=[12.4999, 0]); r.case(2, "fraction just under a billion, subframes on", prm=[999999999.5, 1])
+r.case(2, "negative just under a billion, subframes off", prm=[-999999999.5, 0])
+r.case(4, "negative fraction past a billion, subframes on", prm=[-999999999.5, 1], refuse=True)
+r.case(4, "fraction rounds up to a billion, subframes off", prm=[999999999.5, 0], refuse=True)
 r.case(4, "nan", prm=[float("nan"), 1], refuse=True); r.case(4, "a billion", prm=[1e9, 0], refuse=True); r.case(4, "infinity", prm=[float("inf"), 0], refuse=True)
 
 r = row("D8-BLENDER-ANIM-0028", "SetEndFrame", 5, "SetEndFrame",
@@ -483,6 +492,9 @@ r.case(1, "values about 2.5", inp=fl(MK), prm=[1, 2.5]); r.case(1, "frames about
 r.case(2, "frame mirror reorders only selected", inp=fl([key(1, 0, 1, 0, 0, 0), key(4, 1, 1, 0, 0, 1), key(6, 2, 1, 0, 0, 0)]), prm=[0, 5])
 r.case(2, "ties keep the earlier order", inp=fl([key(3, 1, 1, 0, 0, 0), key(7, 2, 1, 0, 0, 1)]), prm=[0, 5]); r.case(2, "no selected key", inp=fl([key(3, 1, 1, 0, 0, 0)]), prm=[0, 5])
 r.case(2, "no keys", inp=[], prm=[1, 0])
+UK = [key(8, 1, 1, 0, 0, 0), key(3, 2, 2, 0, 0, 1), key(5, 3, 1, 0, 0, 0), key(3, 4, 3, 0, 0, 1), key(1, 5, 1, 0, 0, 0)]
+r.case(2, "values mode orders unsorted input by frame, ties earlier first", inp=fl(UK), prm=[1, 10])
+r.case(2, "values mode, unsorted, nothing selected", inp=fl([key(6, 1, 1, 0, 0, 0), key(2, 2, 1, 0, 0, 0)]), prm=[1, 0])
 r.case(4, "mode 2", inp=fl(MK), prm=[2, 0], refuse=True); r.case(4, "mode minus one", inp=fl(MK), prm=[-1, 0], refuse=True)
 r.case(4, "pivot not finite", inp=fl(MK), prm=[0, float("inf")], refuse=True)
 
