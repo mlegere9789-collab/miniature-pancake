@@ -1,0 +1,466 @@
+[
+ {
+  "id": "D8-BLENDER-CENSUS-0392",
+  "split_id": "D8-BLENDER-SPLITB-7201",
+  "test": "extra::FamCensusTwelveBooleanMath",
+  "program": "blender",
+  "op": "BooleanMath",
+  "statement": "The kernel gives the logic of two true or false values by operation number (kernel BooleanMath): 0 and, 1 or, 2 not a (b ignored), 3 nand, 4 nor, 5 equal (xnor), 6 different (xor), 7 a implies b, 8 a and not b; every operation matches its truth table for all four value pairs and any other operation number is refused.",
+  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 39 cases in 3 clause groups (c1 20, c2 16, c3 3) against truth tables from arithmetic identities (a*b, max, 1-a*b, (a+b) mod 2, 1-(a-b)^2)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-3 absolute, stated per case, most 1e-11 or tighter); lists, counts and refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "operations 0 to 4 (and, or, not, nand, nor) give the truth table for all four value pairs, not ignoring a and ignoring b"
+   },
+   {
+    "id": "c2",
+    "text": "operations 5 to 8 (xnor, xor, imply, a and not b) give the truth table for all four value pairs"
+   },
+   {
+    "id": "c3",
+    "text": "operations -1, 9 and 100 are refused"
+   }
+  ],
+  "rest": "the field form of the node (one value per element), the socket types and defaults, the node's presence in the editor and its link validation",
+  "notes": "P2 census12 2026-12-30: test extra::FamCensusTwelveBooleanMath in dino8-kernel/tests/extra/fam_censustwelve_tests.cpp, tables from tools/xo/family_harness/gen_census12.py (oracle: truth tables from arithmetic identities (a*b, max, 1-a*b, (a+b) mod 2, 1-(a-b)^2)); clauses c1, c2, c3 all asserted; narrowed to the kernel function BooleanMath, remainder in open row D8-BLENDER-SPLITB-7201"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0391",
+  "split_id": "D8-BLENDER-SPLITB-7202",
+  "test": "extra::FamCensusTwelveCompare",
+  "program": "blender",
+  "op": "CompareNumbers",
+  "statement": "The kernel compares two numbers by operation number (kernel CompareNumbers): 0 less, 1 less or equal, 2 greater, 3 greater or equal, 4 equal when the distance is at most eps, 5 not equal when it is more than eps; the ordering operations do not use eps; a negative or non-finite eps, a non-finite operand and any other operation number are refused.",
+  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 45 cases in 3 clause groups (c1 18, c2 18, c3 9) against exact Fraction comparison of the operands and of the distance against eps",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-3 absolute, stated per case, most 1e-11 or tighter); lists, counts and refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the four ordering operations give the exact answer for a below, equal to and above b, negative operands and with a large eps that does not change the ordering"
+   },
+   {
+    "id": "c2",
+    "text": "equal and not equal at a distance exactly eps (equal), just inside and just outside eps, with eps 0 and either operand larger"
+   },
+   {
+    "id": "c3",
+    "text": "operation 6 and -1, a not a number, an infinite operand, a negative eps for equal and for less, and an eps that is not a number or infinite are refused"
+   }
+  ],
+  "rest": "the vector, colour, string and integer variants of the node, the angle and element-wise modes, the field form and the socket defaults",
+  "notes": "P2 census12 2026-12-30: test extra::FamCensusTwelveCompare in dino8-kernel/tests/extra/fam_censustwelve_tests.cpp, tables from tools/xo/family_harness/gen_census12.py (oracle: exact Fraction comparison of the operands and of the distance against eps); clauses c1, c2, c3 all asserted; narrowed to the kernel function CompareNumbers, remainder in open row D8-BLENDER-SPLITB-7202"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0420",
+  "split_id": "D8-BLENDER-SPLITB-7203",
+  "test": "extra::FamCensusTwelveBitMath",
+  "program": "blender",
+  "op": "BitMath",
+  "statement": "The kernel gives bitwise operations on 32-bit whole numbers in two's complement (kernel BitMath): 0 and, 1 or, 2 xor, 3 not a (b ignored), 4 shift a left by b places with bits that leave the word lost, 5 shift a right by b places keeping the sign; a shift count outside 0 to 31 and any other operation number are refused.",
+  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 51 cases in 3 clause groups (c1 24, c2 20, c3 7) against Python integers masked to 32 bits, floor division for the arithmetic shift",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-3 absolute, stated per case, most 1e-11 or tighter); lists, counts and refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "and, or, xor and not equal the masked Python results for positive, negative, extreme and zero values"
+   },
+   {
+    "id": "c2",
+    "text": "left shifts (into the sign bit and past the top) and right shifts (negative and positive values, counts 0 and 31) equal the closed form"
+   },
+   {
+    "id": "c3",
+    "text": "shift counts 32, -1 and 100 and operation numbers 6 and -1 are refused"
+   }
+  ],
+  "rest": "the node's field form, the socket types and the rotate and other modes of the bit node in the reference application",
+  "notes": "P2 census12 2026-12-30: test extra::FamCensusTwelveBitMath in dino8-kernel/tests/extra/fam_censustwelve_tests.cpp, tables from tools/xo/family_harness/gen_census12.py (oracle: Python integers masked to 32 bits, floor division for the arithmetic shift); clauses c1, c2, c3 all asserted; narrowed to the kernel function BitMath, remainder in open row D8-BLENDER-SPLITB-7203"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0401",
+  "split_id": "D8-BLENDER-SPLITB-7204",
+  "test": "extra::FamCensusTwelveAxisAngle",
+  "program": "blender",
+  "op": "AxisAngleToRotation",
+  "statement": "The kernel gives the unit quaternion (w, x, y, z) of the rotation about an axis direction by an angle in radians (kernel AxisAngleToRotation): w is the cosine of half the angle and the vector part is the sine of half the angle times the unit axis, so the matrix of the result equals the Rodrigues rotation matrix; an axis of length 1e-12 or less and a non-finite axis or angle are refused.",
+  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 18 cases in 3 clause groups (c1 10, c2 3, c3 5) against half-angle closed form checked against the Rodrigues rotation matrix",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-3 absolute, stated per case, most 1e-11 or tighter); lists, counts and refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the quaternion equals the closed form for the three coordinate axes, slanted and non-unit axes, angles 0, pi, 2 pi, negative and above 2 pi"
+   },
+   {
+    "id": "c2",
+    "text": "an axis of length 2e-12 is accepted and one of 5e-13 and exactly 1e-12 is refused"
+   },
+   {
+    "id": "c3",
+    "text": "a zero axis, a non-finite axis coordinate and a non-finite angle are refused"
+   }
+  ],
+  "rest": "the field form, the euler-angle read-out, the socket defaults and the behaviour for the reference application's own rotation type",
+  "notes": "P2 census12 2026-12-30: test extra::FamCensusTwelveAxisAngle in dino8-kernel/tests/extra/fam_censustwelve_tests.cpp, tables from tools/xo/family_harness/gen_census12.py (oracle: half-angle closed form checked against the Rodrigues rotation matrix); clauses c1, c2, c3 all asserted; narrowed to the kernel function AxisAngleToRotation, remainder in open row D8-BLENDER-SPLITB-7204"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0402",
+  "split_id": "D8-BLENDER-SPLITB-7205",
+  "test": "extra::FamCensusTwelveEulerToRotation",
+  "program": "blender",
+  "op": "EulerToRotation",
+  "statement": "The kernel gives the unit quaternion of three turns in radians about the fixed x, y and z axes applied in that order (kernel EulerToRotation), with w not negative; the quaternion equals the one of the matrix Rz Ry Rx, and a turn that is not finite is refused.",
+  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 19 cases in 3 clause groups (c1 10, c2 6, c3 3) against rotation matrices Rz Ry Rx converted by the largest-of-four method",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-3 absolute, stated per case, most 1e-11 or tighter); lists, counts and refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the quaternion equals the matrix route for no turn, quarter turns about each axis, mixed turns and a gimbal-lock pitch of 90 degrees"
+   },
+   {
+    "id": "c2",
+    "text": "turns whose half-angle products would give a negative w come back with w not negative (the opposite sign of the same rotation)"
+   },
+   {
+    "id": "c3",
+    "text": "a turn that is not a number or infinite is refused"
+   }
+  ],
+  "rest": "the other turn orders, the angle units of the node and the degrees mode, and the quaternion type of the reference application",
+  "notes": "P2 census12 2026-12-30: test extra::FamCensusTwelveEulerToRotation in dino8-kernel/tests/extra/fam_censustwelve_tests.cpp, tables from tools/xo/family_harness/gen_census12.py (oracle: rotation matrices Rz Ry Rx converted by the largest-of-four method); clauses c1, c2, c3 all asserted; narrowed to the kernel function EulerToRotation, remainder in open row D8-BLENDER-SPLITB-7205"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0403",
+  "split_id": "D8-BLENDER-SPLITB-7206",
+  "test": "extra::FamCensusTwelveInvertRotation",
+  "program": "blender",
+  "op": "InvertRotation",
+  "statement": "The kernel gives the opposite of a rotation (kernel InvertRotation): the quaternion is turned to unit length and its vector part changes sign; a quaternion of length 1e-12 or less or with a non-finite part is refused.",
+  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 14 cases in 3 clause groups (c1 5, c2 4, c3 5) against normalisation and sign change in plain Python",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-3 absolute, stated per case, most 1e-11 or tighter); lists, counts and refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "unit quaternions of several axes and angles come back conjugated"
+   },
+   {
+    "id": "c2",
+    "text": "quaternions of length 4, 0.5 and 1e6 are turned to unit length first; length 2e-12 is accepted"
+   },
+   {
+    "id": "c3",
+    "text": "length 5e-13, exactly 1e-12, the zero quaternion and non-finite parts are refused"
+   }
+  ],
+  "rest": "the field form, the euler-angle read-out of the result and the node's socket types",
+  "notes": "P2 census12 2026-12-30: test extra::FamCensusTwelveInvertRotation in dino8-kernel/tests/extra/fam_censustwelve_tests.cpp, tables from tools/xo/family_harness/gen_census12.py (oracle: normalisation and sign change in plain Python); clauses c1, c2, c3 all asserted; narrowed to the kernel function InvertRotation, remainder in open row D8-BLENDER-SPLITB-7206"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0404",
+  "split_id": "D8-BLENDER-SPLITB-7207",
+  "test": "extra::FamCensusTwelveRotateRotation",
+  "program": "blender",
+  "op": "RotateRotation",
+  "statement": "The kernel composes two rotations (kernel RotateRotation): both quaternions are turned to unit length, in the fixed frame b is applied after a (the product b * a) and in the own frame of a the product is a * b, and the result has w not negative; a quaternion of length 1e-12 or less or with a non-finite part is refused.",
+  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 17 cases in 3 clause groups (c1 7, c2 5, c3 5) against rotation matrix products converted by the largest-of-four method",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-3 absolute, stated per case, most 1e-11 or tighter); lists, counts and refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "fixed-frame and own-frame results equal the matrix route for quarter turns about x and y, a general pair in both orders and the identity"
+   },
+   {
+    "id": "c2",
+    "text": "a product with negative w is flipped, scaled inputs are normalised and a first input of length 2e-12 is accepted"
+   },
+   {
+    "id": "c3",
+    "text": "a zero first, a zero second, a first of length 5e-13 and non-finite parts are refused"
+   }
+  ],
+  "rest": "the pivot-point variant, the field form and the node's socket defaults",
+  "notes": "P2 census12 2026-12-30: test extra::FamCensusTwelveRotateRotation in dino8-kernel/tests/extra/fam_censustwelve_tests.cpp, tables from tools/xo/family_harness/gen_census12.py (oracle: rotation matrix products converted by the largest-of-four method); clauses c1, c2, c3 all asserted; narrowed to the kernel function RotateRotation, remainder in open row D8-BLENDER-SPLITB-7207"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0405",
+  "split_id": "D8-BLENDER-SPLITB-7208",
+  "test": "extra::FamCensusTwelveRotateVector",
+  "program": "blender",
+  "op": "RotateVector",
+  "statement": "The kernel turns a vector by a rotation (kernel RotateVector): the quaternion is turned to unit length first and the vector becomes v + w t + u x t with u the vector part and t = 2 u x v, which equals the Rodrigues result for the axis and angle of the quaternion; a quaternion of length 1e-12 or less and any non-finite number are refused.",
+  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 16 cases in 3 clause groups (c1 7, c2 4, c3 5) against the Rodrigues rotation matrix applied to the vector",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-3 absolute, stated per case, most 1e-11 or tighter); lists, counts and refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the result equals the Rodrigues result for a quarter turn, a half turn, slanted axes, a negative angle, a vector along the axis, the zero vector and the identity"
+   },
+   {
+    "id": "c2",
+    "text": "scaled quaternions (length 4 and 0.01), the opposite sign of a rotation and a large vector give the same results to rounding"
+   },
+   {
+    "id": "c3",
+    "text": "the zero quaternion, length 5e-13, a non-finite vector and a non-finite quaternion are refused"
+   }
+  ],
+  "rest": "the inverse mode, the field form and the node's socket defaults",
+  "notes": "P2 census12 2026-12-30: test extra::FamCensusTwelveRotateVector in dino8-kernel/tests/extra/fam_censustwelve_tests.cpp, tables from tools/xo/family_harness/gen_census12.py (oracle: the Rodrigues rotation matrix applied to the vector); clauses c1, c2, c3 all asserted; narrowed to the kernel function RotateVector, remainder in open row D8-BLENDER-SPLITB-7208"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0407",
+  "split_id": "D8-BLENDER-SPLITB-7209",
+  "test": "extra::FamCensusTwelveAlignRotation",
+  "program": "blender",
+  "op": "AlignRotationToVector",
+  "statement": "The kernel gives the shortest rotation that turns a coordinate axis onto a target direction (kernel AlignRotationToVector): the unit quaternion (1 + cos, axis x target) turned to unit length, applied to the axis it gives the unit target; when 1 + cos is below 1e-9 (target against the axis) the result is a half turn about the next axis; an axis number outside 0 to 2, a target of length 1e-12 or less and a non-finite target are refused.",
+  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 26 cases in 3 clause groups (c1 13, c2 6, c3 7) against axis-angle from atan2 of the cross product and dot product, with the property that the rotation maps the axis onto the target",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-3 absolute, stated per case, most 1e-11 or tighter); lists, counts and refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the quaternion equals the atan2 route for each axis onto coordinate and slanted targets, a target already on the axis (identity), scaled targets and a very short target"
+   },
+   {
+    "id": "c2",
+    "text": "a target exactly against the axis gives the half turn about the next axis for all three axes; a direction 3e-5 from the opposite (inside the limit) gives the half turn and 5e-5 (outside) the ordinary rotation"
+   },
+   {
+    "id": "c3",
+    "text": "axis 3 and -1, the zero target, a target of 5e-13 and non-finite targets are refused; a target of length 2e-12 is accepted"
+   }
+  ],
+  "rest": "the pivot axis choice, the blend factor, the second axis (up direction) constraint and the field form of the node",
+  "notes": "P2 census12 2026-12-30: test extra::FamCensusTwelveAlignRotation in dino8-kernel/tests/extra/fam_censustwelve_tests.cpp, tables from tools/xo/family_harness/gen_census12.py (oracle: axis-angle from atan2 of the cross product and dot product, with the property that the rotation maps the axis onto the target); clauses c1, c2, c3 all asserted; narrowed to the kernel function AlignRotationToVector, remainder in open row D8-BLENDER-SPLITB-7209"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0412",
+  "split_id": "D8-BLENDER-SPLITB-7210",
+  "test": "extra::FamCensusTwelveMultiplyMatrices",
+  "program": "blender",
+  "op": "MultiplyMatrices",
+  "statement": "The kernel gives the product a * b of two 4x4 matrices (kernel MultiplyMatrices): matrices are 16 numbers row by row for column vectors, b is applied first and a second, the result entry (i, j) is the sum over k of a(i, k) b(k, j); a non-finite entry in either matrix is refused.",
+  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 16 cases in 3 clause groups (c1 7, c2 3, c3 6) against exact Fraction matrix products",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-3 absolute, stated per case, most 1e-11 or tighter); lists, counts and refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "integer products are exact in both orders (which differ), the identity on either side, a zero matrix and translate-after-scale against scale-after-translate"
+   },
+   {
+    "id": "c2",
+    "text": "products of rotation transforms, of fractional entries and of large entries match to rounding"
+   },
+   {
+    "id": "c3",
+    "text": "a non-finite entry in a (first, middle and last diagonal positions) or in b (positions 7 and 15) is refused"
+   }
+  ],
+  "rest": "the field form, the matrix socket defaults and the order chosen by the editor for a chain of products",
+  "notes": "P2 census12 2026-12-30: test extra::FamCensusTwelveMultiplyMatrices in dino8-kernel/tests/extra/fam_censustwelve_tests.cpp, tables from tools/xo/family_harness/gen_census12.py (oracle: exact Fraction matrix products); clauses c1, c2, c3 all asserted; narrowed to the kernel function MultiplyMatrices, remainder in open row D8-BLENDER-SPLITB-7210"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0414",
+  "split_id": "D8-BLENDER-SPLITB-7211",
+  "test": "extra::FamCensusTwelveSeparateTransform",
+  "program": "blender",
+  "op": "SeparateTransform",
+  "statement": "The kernel splits a transform matrix made as translation * rotation * scale (kernel SeparateTransform) into the translation (last column), the scale (the lengths of the three columns of the upper block) and the rotation quaternion with w not negative; a last row other than 0 0 0 1 (beyond 1e-12), a column length of 1e-12 or less, columns that are not square to each other (dot product above 1e-9 of the product of lengths), a mirror image and a non-finite entry are refused.",
+  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 29 cases in 3 clause groups (c1 11, c2 4, c3 14) against matrices built from known translation, quaternion and scale, whose parts are the expected values",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-3 absolute, stated per case, most 1e-11 or tighter); lists, counts and refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "identity, translation only, scale only and rotations of every quaternion-recovery branch (small turn, turns of 3.1 about x, y and z and of 3 about three slanted axes) give back the parts that built the matrix"
+   },
+   {
+    "id": "c2",
+    "text": "scales 1e-6 and 2e-12 are accepted, a last-row error of 1e-13 and columns 5e-10 away from square are accepted"
+   },
+   {
+    "id": "c3",
+    "text": "last row errors of 1e-11 in each place, scales 5e-13 and exactly 1e-12 and 0, columns 2e-9 from square, a shear, mirrored transforms and non-finite entries are refused"
+   }
+  ],
+  "rest": "the euler-angle read-out of the rotation, shear removal for nearly-square columns, mirrored transforms and the field form",
+  "notes": "P2 census12 2026-12-30: test extra::FamCensusTwelveSeparateTransform in dino8-kernel/tests/extra/fam_censustwelve_tests.cpp, tables from tools/xo/family_harness/gen_census12.py (oracle: matrices built from known translation, quaternion and scale, whose parts are the expected values); clauses c1, c2, c3 all asserted; narrowed to the kernel function SeparateTransform, remainder in open row D8-BLENDER-SPLITB-7211"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0243",
+  "split_id": "D8-BLENDER-SPLITB-7212",
+  "test": "extra::FamCensusTwelveSharpEdgesByAngle",
+  "program": "blender",
+  "op": "SharpEdgesByAngle",
+  "statement": "The kernel lists the edges of a mesh that are sharp for a threshold angle (kernel SharpEdgesByAngle): an edge shared by two faces is sharp when the angle between their unit face normals (from each face's winding, assumed consistent) is more than the threshold, an edge shared by three or more faces is always sharp, a boundary edge never is, each edge is listed once as a vertex pair with the smaller number first, in ascending order; a threshold outside 0 to pi or not a number, a face of fewer than 3 corners, an out-of-range vertex number, a non-finite vertex and a face with no area are refused.",
+  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 31 cases in 3 clause groups (c1 9, c2 9, c3 13) against face normals from fan triangles and atan2 dihedral angles in plain Python",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-3 absolute, stated per case, most 1e-11 or tighter); lists, counts and refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "cube, tetrahedron, a two-quad roof and two coplanar triangles give the edge lists at thresholds below and above their dihedral angles"
+   },
+   {
+    "id": "c2",
+    "text": "a threshold of exactly 90 degrees leaves a cube's 90 degree edges not sharp, thresholds 1e-4 either side flip them, boundary edges are never sharp, three faces on an edge are sharp at threshold pi, a wrongly wound face is not repaired, and a far-off or larger mesh gives the same list"
+   },
+   {
+    "id": "c3",
+    "text": "a threshold of -0.1, 3.15 or not a number, a 2-corner face, a vertex number out of range or negative, repeated corners, collinear corners, non-finite vertices and a normal of length 2.5e-13 are refused; an empty mesh and a face with a normal of length 4e-12 are accepted and one of 2.5e-13 refused"
+   }
+  ],
+  "rest": "the modifier's own shading state (smooth or flat faces, auto smooth), ignoring edges already marked sharp, the angle default, mesh element selection and the result as an edge attribute",
+  "notes": "P2 census12 2026-12-30: test extra::FamCensusTwelveSharpEdgesByAngle in dino8-kernel/tests/extra/fam_censustwelve_tests.cpp, tables from tools/xo/family_harness/gen_census12.py (oracle: face normals from fan triangles and atan2 dihedral angles in plain Python); clauses c1, c2, c3 all asserted; narrowed to the kernel function SharpEdgesByAngle, remainder in open row D8-BLENDER-SPLITB-7212"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0254",
+  "split_id": "D8-BLENDER-SPLITB-7213",
+  "test": "extra::FamCensusTwelveStrokeSubdivide",
+  "program": "blender",
+  "op": "SubdivideStroke",
+  "statement": "The kernel adds points to a drawn stroke (kernel SubdivideStroke): every segment gets `cuts` equally spaced points strictly inside it with the old points unchanged, a closed stroke also gets them between its last and first point without repeating the first, giving (n-1)(cuts+1)+1 points for an open stroke and n(cuts+1) for a closed one; no points, a closed stroke of one point, cuts outside 0 to 100 and non-finite points are refused.",
+  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 18 cases in 3 clause groups (c1 6, c2 6, c3 6) against exact Fraction linear interpolation",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-3 absolute, stated per case, most 1e-11 or tighter); lists, counts and refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "open strokes of 1, 2 and 4 points with 0, 1, 2 and 3 cuts give the exact interpolated lists"
+   },
+   {
+    "id": "c2",
+    "text": "closed strokes of 2, 3 and 4 points with 0 to 4 cuts, 100 cuts and fractional points give the exact lists"
+   },
+   {
+    "id": "c3",
+    "text": "no points, 101 cuts, negative cuts, a closed single point and non-finite points are refused"
+   }
+  ],
+  "rest": "the smooth (curve-following) subdivision, the per-stroke selection, thickness, strength and colour interpolation of new points and the layer and material filters",
+  "notes": "P2 census12 2026-12-30: test extra::FamCensusTwelveStrokeSubdivide in dino8-kernel/tests/extra/fam_censustwelve_tests.cpp, tables from tools/xo/family_harness/gen_census12.py (oracle: exact Fraction linear interpolation); clauses c1, c2, c3 all asserted; narrowed to the kernel function SubdivideStroke, remainder in open row D8-BLENDER-SPLITB-7213"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0244",
+  "split_id": "D8-BLENDER-SPLITB-7214",
+  "test": "extra::FamCensusTwelveStrokeArray",
+  "program": "blender",
+  "op": "ArrayStroke",
+  "statement": "The kernel repeats a drawn stroke (kernel ArrayStroke): `count` copies are made, copy k being the stroke moved by k times the offset, where with the relative option the offset is first multiplied axis by axis by the size of the box around the stroke; count outside 1 to 1000, no points and non-finite numbers are refused.",
+  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 18 cases in 3 clause groups (c1 5, c2 5, c3 8) against exact Fraction arithmetic of the shifted points and of the bounding box",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-3 absolute, stated per case, most 1e-11 or tighter); lists, counts and refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "1, 2, 3, 4 and 5 copies with constant offsets, zero offset and a single point stroke match the closed form"
+   },
+   {
+    "id": "c2",
+    "text": "relative offsets (unit, per axis, flat stroke, stroke off the origin) use the box size, and 1000 copies are accepted"
+   },
+   {
+    "id": "c3",
+    "text": "no points, counts 0, -2 and 1001, a non-finite offset and non-finite points are refused"
+   }
+  ],
+  "rest": "the rotation and scale per copy, the random offset, the object-offset and material options, the replace-of-material choice and the layer filters",
+  "notes": "P2 census12 2026-12-30: test extra::FamCensusTwelveStrokeArray in dino8-kernel/tests/extra/fam_censustwelve_tests.cpp, tables from tools/xo/family_harness/gen_census12.py (oracle: exact Fraction arithmetic of the shifted points and of the bounding box); clauses c1, c2, c3 all asserted; narrowed to the kernel function ArrayStroke, remainder in open row D8-BLENDER-SPLITB-7214"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0253",
+  "split_id": "D8-BLENDER-SPLITB-7215",
+  "test": "extra::FamCensusTwelveStrokeSmooth",
+  "program": "blender",
+  "op": "SmoothStroke",
+  "statement": "The kernel smooths a drawn stroke (kernel SmoothStroke): in each of `steps` passes every movable point goes the fraction `factor` of the way to the average of its two neighbours, all together from the previous pass; open strokes keep their end points, closed strokes wrap round, strokes of fewer than 3 points are unchanged; a factor outside 0 to 1, steps outside 0 to 1000, no points and non-finite points are refused.",
+  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 22 cases in 3 clause groups (c1 6, c2 8, c3 8) against exact Fraction iteration of the averaging pass",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-3 absolute, stated per case, most 1e-11 or tighter); lists, counts and refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "open strokes with factors 0.25, 0.5, 0.7 and 1 and 1 to 4 passes equal the exact iteration, including the three-point case"
+   },
+   {
+    "id": "c2",
+    "text": "factor 0 and 0 passes change nothing, strokes of 1 and 2 points are unchanged, closed strokes of 2, 4 and 5 points follow the wrapped iteration and 1000 passes are accepted"
+   },
+   {
+    "id": "c3",
+    "text": "no points, factors -0.1, 1.1 and not a number, steps -1 and 1001 and non-finite points are refused"
+   }
+  ],
+  "rest": "smoothing of thickness, strength and UV, the per-point influence, the keep-shape option, the layer filters and the modifier's own factor curve",
+  "notes": "P2 census12 2026-12-30: test extra::FamCensusTwelveStrokeSmooth in dino8-kernel/tests/extra/fam_censustwelve_tests.cpp, tables from tools/xo/family_harness/gen_census12.py (oracle: exact Fraction iteration of the averaging pass); clauses c1, c2, c3 all asserted; narrowed to the kernel function SmoothStroke, remainder in open row D8-BLENDER-SPLITB-7215"
+ },
+ {
+  "id": "D8-BLENDER-CENSUS-0252",
+  "split_id": "D8-BLENDER-SPLITB-7216",
+  "test": "extra::FamCensusTwelveStrokeSimplify",
+  "program": "blender",
+  "op": "SimplifyStroke",
+  "statement": "The kernel reduces the points of a drawn stroke (kernel SimplifyStroke): the end points are kept, and between two kept points the point farthest from the segment joining them (the first when tied) is kept when its distance to that segment is more than the tolerance, the two halves being treated the same way, so every dropped point is within the tolerance of the kept path; a negative or non-finite tolerance, no points and non-finite points are refused.",
+  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 25 cases in 3 clause groups (c1 7, c2 11, c3 7) against recursive reduction with exact Fraction squared distances to the segment",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-3 absolute, stated per case, most 1e-11 or tighter); lists, counts and refusals equal exactly"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "collinear points, a bump above and below the tolerance, a staircase, a two-sided recursion, a space path and tolerance 0 give the expected kept lists"
+   },
+   {
+    "id": "c2",
+    "text": "a point exactly the tolerance away is dropped and one just over is kept, tied points choose the first, points beyond either end of the chord are measured to the end point, closed loops measure to the repeated point, and 1 to 2 point strokes and repeated points are handled"
+   },
+   {
+    "id": "c3",
+    "text": "no points, negative, not-a-number and infinite tolerances and non-finite points are refused; tolerance 0 is accepted"
+   }
+  ],
+  "rest": "the fixed (every other point) mode, the sample mode with a length, the keep-shape option, thickness and strength handling and the layer filters",
+  "notes": "P2 census12 2026-12-30: test extra::FamCensusTwelveStrokeSimplify in dino8-kernel/tests/extra/fam_censustwelve_tests.cpp, tables from tools/xo/family_harness/gen_census12.py (oracle: recursive reduction with exact Fraction squared distances to the segment); clauses c1, c2, c3 all asserted; narrowed to the kernel function SimplifyStroke, remainder in open row D8-BLENDER-SPLITB-7216"
+ }
+]
