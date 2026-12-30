@@ -14,6 +14,7 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <map>
 #include <utility>
 #include <vector>
 
@@ -95,7 +96,7 @@ inline bool BitMath(int op, std::int32_t a, std::int32_t b, std::int32_t& out) {
       return true;
     case 5:
       if (b < 0 || b > 31) return false;
-      out = a >= 0 ? (a >> b) : ~((~a) >> b);
+      out = a >> b;  // arithmetic on every supported compiler (fixed by the standard from C++20)
       return true;
     default: return false;
   }
@@ -106,14 +107,25 @@ inline Quat Hamilton(const Quat& a, const Quat& b) {
               a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x, a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w};
 }
 
+// The same rotation with a fixed sign: w not negative; when w is exactly 0 the first of x, y, z that is not 0 is positive.
+inline Quat Canonical(const Quat& q) {
+  bool flip = q.w < 0;
+  if (!flip && q.w == 0) {
+    const double first = q.x != 0 ? q.x : (q.y != 0 ? q.y : q.z);
+    flip = first < 0;
+  }
+  return flip ? Quat{-q.w, -q.x, -q.y, -q.z} : q;
+}
+
 // The rotation about the direction `axis` (turned to a unit vector) by `angle`: w = cos(angle/2), the vector part is sin(angle/2) times the unit axis.
 // False for an axis of length 1e-12 or less or a number that is not finite.
 inline bool AxisAngleToRotation(V3 axis, double angle, Quat& out) {
   if (!IsFinite3(axis) || !std::isfinite(angle)) return false;
   const double len = Len3(axis);
   if (!(len > 1e-12)) return false;
-  const double s = std::sin(angle / 2) / len;
-  out = Quat{std::cos(angle / 2), axis.x * s, axis.y * s, axis.z * s};
+  const double half = angle / 2;
+  const double s = std::sin(half) / len;
+  out = Quat{std::cos(half), axis.x * s, axis.y * s, axis.z * s};
   return true;
 }
 
@@ -121,12 +133,11 @@ inline bool AxisAngleToRotation(V3 axis, double angle, Quat& out) {
 // negative. False for a turn that is not finite.
 inline bool EulerToRotation(V3 e, Quat& out) {
   if (!IsFinite3(e)) return false;
-  const double cx = std::cos(e.x / 2), sx = std::sin(e.x / 2);
-  const double cy = std::cos(e.y / 2), sy = std::sin(e.y / 2);
-  const double cz = std::cos(e.z / 2), sz = std::sin(e.z / 2);
-  Quat q{cx * cy * cz + sx * sy * sz, sx * cy * cz - cx * sy * sz, cx * sy * cz + sx * cy * sz, cx * cy * sz - sx * sy * cz};
-  if (q.w < 0) q = Quat{-q.w, -q.x, -q.y, -q.z};
-  out = q;
+  const double hx = e.x / 2, hy = e.y / 2, hz = e.z / 2;
+  const double cx = std::cos(hx), sx = std::sin(hx);
+  const double cy = std::cos(hy), sy = std::sin(hy);
+  const double cz = std::cos(hz), sz = std::sin(hz);
+  out = Canonical(Quat{cx * cy * cz + sx * sy * sz, sx * cy * cz - cx * sy * sz, cx * sy * cz + sx * cy * sz, cx * cy * sz - sx * sy * cz});
   return true;
 }
 
@@ -148,13 +159,11 @@ inline bool InvertRotation(const Quat& q, Quat& out) {
 }
 
 // Rotating the rotation a by the rotation b: in the fixed frame (local false) b is applied after a, the product b * a; in the frame of a (local true)
-// the product a * b. Both are first turned to unit length and the result has w not negative. False when either has length 1e-12 or less or is not finite.
+// the product a * b. Both are first turned to unit length and the result has the sign of Canonical. False when either has length 1e-12 or less or is not finite.
 inline bool RotateRotation(const Quat& a, const Quat& b, bool local, Quat& out) {
   Quat ua, ub;
   if (!Normalised(a, ua) || !Normalised(b, ub)) return false;
-  Quat r = local ? Hamilton(ua, ub) : Hamilton(ub, ua);
-  if (r.w < 0) r = Quat{-r.w, -r.x, -r.y, -r.z};
-  out = r;
+  out = Canonical(local ? Hamilton(ua, ub) : Hamilton(ub, ua));
   return true;
 }
 
@@ -196,9 +205,9 @@ inline bool MultiplyMatrices(const M4& a, const M4& b, M4& out) {
   M4 r{};
   for (int i = 0; i < 4; ++i)
     for (int j = 0; j < 4; ++j) {
-      double s = 0;
-      for (int k = 0; k < 4; ++k) s += a[i * 4 + k] * b[k * 4 + j];
-      r[i * 4 + j] = s;
+      double sum = 0;
+      for (int k = 0; k < 4; ++k) sum += a.at(i * 4 + k) * b.at(k * 4 + j);
+      r.at(i * 4 + j) = sum;
     }
   out = r;
   return true;
@@ -211,50 +220,37 @@ struct Parts {
 };
 
 // Splits a transform made of a scale, then a rotation, then a translation (the matrix is T R S): the translation is the last column, each scale is the
-// length of the matching column of the upper 3x3 block, and the rotation is that block with the columns turned to unit length, as a quaternion with
-// w not negative. False when the last row is not 0 0 0 1 (within 1e-12), a scale is 1e-12 or less, two columns are not square to each other (the dot
+// length of the matching column of the upper 3x3 block, and the rotation is that block with the columns turned to unit length, as a quaternion with the
+// sign of Canonical. False when the last row is not exactly 0 0 0 1, a scale is 1e-12 or less, two columns are not square to each other (the dot
 // product of two columns above 1e-9 times the product of their lengths), the rotation would be a mirror image (negative determinant) or an entry is not finite.
 inline bool SeparateTransform(const M4& m, Parts& out) {
   for (double v : m) if (!std::isfinite(v)) return false;
-  if (std::fabs(m[12]) > 1e-12 || std::fabs(m[13]) > 1e-12 || std::fabs(m[14]) > 1e-12 || std::fabs(m[15] - 1.0) > 1e-12) return false;
-  V3 col[3];
-  double len[3];
-  for (int c = 0; c < 3; ++c) {
-    col[c] = V3{m[c], m[4 + c], m[8 + c]};
-    len[c] = Len3(col[c]);
-    if (!(len[c] > 1e-12)) return false;
-  }
-  for (int c = 0; c < 3; ++c) {
-    const int d = (c + 1) % 3;
-    if (std::fabs(Dot3(col[c], col[d])) > 1e-9 * len[c] * len[d]) return false;
-  }
-  double r[9];
-  for (int c = 0; c < 3; ++c) {
-    r[c] = col[c].x / len[c];
-    r[3 + c] = col[c].y / len[c];
-    r[6 + c] = col[c].z / len[c];
-  }
-  const double det = r[0] * (r[4] * r[8] - r[5] * r[7]) - r[1] * (r[3] * r[8] - r[5] * r[6]) + r[2] * (r[3] * r[7] - r[4] * r[6]);
-  if (det < 0) return false;
+  if (m[12] != 0 || m[13] != 0 || m[14] != 0 || m[15] != 1) return false;
+  const V3 c0{m[0], m[4], m[8]}, c1{m[1], m[5], m[9]}, c2{m[2], m[6], m[10]};
+  const double l0 = Len3(c0), l1 = Len3(c1), l2 = Len3(c2);
+  if (!(l0 > 1e-12) || !(l1 > 1e-12) || !(l2 > 1e-12)) return false;
+  const auto square = [](V3 a, double la, V3 b, double lb) { return std::fabs(Dot3(a, b)) <= 1e-9 * la * lb; };
+  if (!square(c0, l0, c1, l1) || !square(c1, l1, c2, l2) || !square(c0, l0, c2, l2)) return false;
+  const V3 u0 = Mul3(c0, 1.0 / l0), u1 = Mul3(c1, 1.0 / l1), u2 = Mul3(c2, 1.0 / l2);
+  if (Dot3(u0, Cross3(u1, u2)) < 0) return false;
+  // rotation matrix entries r<row><column>: column j of the matrix is u<j>
+  const double r00 = u0.x, r01 = u1.x, r02 = u2.x, r10 = u0.y, r11 = u1.y, r12 = u2.y, r20 = u0.z, r21 = u1.z, r22 = u2.z;
+  // 4 w^2, 4 x^2, 4 y^2, 4 z^2 are these four numbers (each is 4 times the square of the component named); the largest gives the best-conditioned route
+  const std::array<double, 4> pivot{1 + r00 + r11 + r22, 1 + r00 - r11 - r22, 1 - r00 + r11 - r22, 1 - r00 - r11 + r22};
+  int best = 0;
+  for (int k = 1; k < 4; ++k)
+    if (pivot.at(k) > pivot.at(best)) best = k;
+  const double s = std::sqrt(pivot.at(best)) * 2;
   Quat q;
-  const double tr = r[0] + r[4] + r[8];
-  if (tr > 0) {
-    const double s = std::sqrt(tr + 1.0) * 2;
-    q = Quat{s / 4, (r[7] - r[5]) / s, (r[2] - r[6]) / s, (r[3] - r[1]) / s};
-  } else if (r[0] > r[4] && r[0] > r[8]) {
-    const double s = std::sqrt(1.0 + r[0] - r[4] - r[8]) * 2;
-    q = Quat{(r[7] - r[5]) / s, s / 4, (r[1] + r[3]) / s, (r[2] + r[6]) / s};
-  } else if (r[4] > r[8]) {
-    const double s = std::sqrt(1.0 + r[4] - r[0] - r[8]) * 2;
-    q = Quat{(r[2] - r[6]) / s, (r[1] + r[3]) / s, s / 4, (r[5] + r[7]) / s};
-  } else {
-    const double s = std::sqrt(1.0 + r[8] - r[0] - r[4]) * 2;
-    q = Quat{(r[3] - r[1]) / s, (r[2] + r[6]) / s, (r[5] + r[7]) / s, s / 4};
+  switch (best) {
+    case 0: q = Quat{s / 4, (r21 - r12) / s, (r02 - r20) / s, (r10 - r01) / s}; break;
+    case 1: q = Quat{(r21 - r12) / s, s / 4, (r01 + r10) / s, (r02 + r20) / s}; break;
+    case 2: q = Quat{(r02 - r20) / s, (r01 + r10) / s, s / 4, (r12 + r21) / s}; break;
+    default: q = Quat{(r10 - r01) / s, (r02 + r20) / s, (r12 + r21) / s, s / 4}; break;
   }
-  if (q.w < 0) q = Quat{-q.w, -q.x, -q.y, -q.z};
   out.translation = V3{m[3], m[7], m[11]};
-  out.rotation = q;
-  out.scale = V3{len[0], len[1], len[2]};
+  out.rotation = Canonical(q);
+  out.scale = V3{l0, l1, l2};
   return true;
 }
 
@@ -266,43 +262,35 @@ inline bool SeparateTransform(const M4& m, Parts& out) {
 inline bool SharpEdgesByAngle(const std::vector<V3>& verts, const std::vector<std::vector<int>>& faces, double angle, std::vector<Edge>& out) {
   if (!std::isfinite(angle) || angle < 0 || angle > 3.14159265358979323846) return false;
   for (const V3& v : verts) if (!IsFinite3(v)) return false;
+  const int count = static_cast<int>(verts.size());
   std::vector<V3> normals;
-  struct Use {
-    int a, b, face;
-  };
-  std::vector<Use> uses;
+  std::map<std::pair<int, int>, std::vector<int>> edge_faces;
   for (std::size_t f = 0; f < faces.size(); ++f) {
-    const std::vector<int>& fc = faces[f];
-    if (fc.size() < 3) return false;
+    const std::vector<int>& fc = faces.at(f);
     V3 n{0, 0, 0};
     for (std::size_t i = 0; i < fc.size(); ++i) {
-      const int i0 = fc[i], i1 = fc[(i + 1) % fc.size()];
-      if (i0 < 0 || i1 < 0 || i0 >= static_cast<int>(verts.size()) || i1 >= static_cast<int>(verts.size())) return false;
-      const V3 p = verts[i0], q = verts[i1];
+      const int i0 = fc.at(i), i1 = fc.at((i + 1) % fc.size());
+      if (i0 < 0 || i1 < 0 || i0 >= count || i1 >= count) return false;
+      const V3 p = verts.at(static_cast<std::size_t>(i0)), q = verts.at(static_cast<std::size_t>(i1));
       n.x += (p.y - q.y) * (p.z + q.z);
       n.y += (p.z - q.z) * (p.x + q.x);
       n.z += (p.x - q.x) * (p.y + q.y);
-      uses.push_back(Use{std::min(i0, i1), std::max(i0, i1), static_cast<int>(f)});
+      edge_faces[std::make_pair(std::min(i0, i1), std::max(i0, i1))].push_back(static_cast<int>(f));
     }
-    const double l = Len3(n);
-    if (!(l > 1e-12)) return false;
-    normals.push_back(Mul3(n, 1.0 / l));
+    if (!(Len3(n) > 1e-12)) return false;
+    normals.push_back(n);  // the angle below does not depend on the length of the normals
   }
-  std::sort(uses.begin(), uses.end(), [](const Use& p, const Use& q) { return p.a != q.a ? p.a < q.a : (p.b != q.b ? p.b < q.b : p.face < q.face); });
   std::vector<Edge> res;
-  for (std::size_t i = 0; i < uses.size();) {
-    std::size_t j = i;
-    while (j < uses.size() && uses[j].a == uses[i].a && uses[j].b == uses[i].b) ++j;
-    const std::size_t count = j - i;
+  for (const auto& entry : edge_faces) {
+    const std::vector<int>& fs = entry.second;
     bool sharp = false;
-    if (count >= 3) {
+    if (fs.size() >= 3) {
       sharp = true;
-    } else if (count == 2) {
-      const V3 n1 = normals[uses[i].face], n2 = normals[uses[i + 1].face];
+    } else if (fs.size() == 2) {
+      const V3 n1 = normals.at(static_cast<std::size_t>(fs[0])), n2 = normals.at(static_cast<std::size_t>(fs[1]));
       sharp = std::atan2(Len3(Cross3(n1, n2)), Dot3(n1, n2)) > angle;
     }
-    if (sharp) res.push_back(Edge{uses[i].a, uses[i].b});
-    i = j;
+    if (sharp) res.push_back(Edge{entry.first.first, entry.first.second});
   }
   out = res;
   return true;
@@ -335,7 +323,7 @@ inline bool SubdivideStroke(const std::vector<V3>& pts, int cuts, bool closed, s
 inline bool ArrayStroke(const std::vector<V3>& pts, int count, V3 offset, bool relative, std::vector<std::vector<V3>>& out) {
   if (pts.empty() || count < 1 || count > 1000 || !IsFinite3(offset)) return false;
   for (const V3& p : pts) if (!IsFinite3(p)) return false;
-  V3 lo = pts[0], hi = pts[0];
+  V3 lo = pts.front(), hi = pts.front();
   for (const V3& p : pts) {
     lo = V3{std::min(lo.x, p.x), std::min(lo.y, p.y), std::min(lo.z, p.z)};
     hi = V3{std::max(hi.x, p.x), std::max(hi.y, p.y), std::max(hi.z, p.z)};
@@ -379,8 +367,8 @@ inline bool SmoothStroke(const std::vector<V3>& pts, double factor, int steps, b
 inline double DistanceSquaredToSegment(V3 p, V3 a, V3 b) {
   const V3 ab = Sub3(b, a);
   const double l2 = Dot3(ab, ab);
-  double t = 0;
-  if (l2 > 0) t = std::min(1.0, std::max(0.0, Dot3(Sub3(p, a), ab) / l2));
+  if (!(l2 > 0)) return Dot3(Sub3(p, a), Sub3(p, a));
+  const double t = std::min(1.0, std::max(0.0, Dot3(Sub3(p, a), ab) / l2));
   const V3 d = Sub3(p, Add3(a, Mul3(ab, t)));
   return Dot3(d, d);
 }
@@ -392,31 +380,31 @@ inline bool SimplifyStroke(const std::vector<V3>& pts, double tolerance, std::ve
   if (pts.empty() || !std::isfinite(tolerance) || tolerance < 0) return false;
   for (const V3& p : pts) if (!IsFinite3(p)) return false;
   const std::size_t n = pts.size();
-  std::vector<char> keep(n, 0);
-  keep[0] = 1;
-  keep[n - 1] = 1;
+  std::vector<char> keep(n, false);
+  keep.at(0) = true;
+  keep.at(n - 1) = true;
   std::vector<std::pair<std::size_t, std::size_t>> stack;
-  if (n > 2) stack.push_back({0, n - 1});
+  stack.push_back({0, n - 1});
   while (!stack.empty()) {
     const auto [lo, hi] = stack.back();
     stack.pop_back();
     double best = -1;
     std::size_t at = lo;
     for (std::size_t i = lo + 1; i < hi; ++i) {
-      const double d = DistanceSquaredToSegment(pts[i], pts[lo], pts[hi]);
+      const double d = DistanceSquaredToSegment(pts.at(i), pts.at(lo), pts.at(hi));
       if (d > best) {
         best = d;
         at = i;
       }
     }
     if (best > tolerance * tolerance) {
-      keep[at] = 1;
-      if (at - lo > 1) stack.push_back({lo, at});
-      if (hi - at > 1) stack.push_back({at, hi});
+      keep.at(at) = true;
+      stack.push_back({lo, at});
+      stack.push_back({at, hi});
     }
   }
   std::vector<V3> r;
-  for (std::size_t i = 0; i < n; ++i) if (keep[i]) r.push_back(pts[i]);
+  for (std::size_t i = 0; i < n; ++i) if (keep.at(i)) r.push_back(pts.at(i));
   out = r;
   return true;
 }

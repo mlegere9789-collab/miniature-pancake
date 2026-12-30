@@ -180,7 +180,7 @@
   "program": "blender",
   "op": "RotateRotation",
   "statement": "The kernel composes two rotations (kernel RotateRotation): both quaternions are turned to unit length, in the fixed frame b is applied after a (the product b * a) and in the own frame of a the product is a * b, and the result has w not negative; a quaternion of length 1e-12 or less or with a non-finite part is refused.",
-  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 17 cases in 3 clause groups (c1 7, c2 5, c3 5) against rotation matrix products converted by the largest-of-four method",
+  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 29 cases in 3 clause groups (c1 7, c2 17, c3 5) against rotation matrix products converted by the largest-of-four method",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-3 absolute, stated per case, most 1e-11 or tighter); lists, counts and refusals equal exactly"
@@ -192,7 +192,7 @@
    },
    {
     "id": "c2",
-    "text": "a product with negative w is flipped, scaled inputs are normalised and a first input of length 2e-12 is accepted"
+    "text": "a product with negative w is flipped, exact zero-w products take the sign that makes the first non-zero vector part positive, scaled inputs are normalised and a first input of length 2e-12 is accepted"
    },
    {
     "id": "c3",
@@ -238,7 +238,7 @@
   "program": "blender",
   "op": "AlignRotationToVector",
   "statement": "The kernel gives the shortest rotation that turns a coordinate axis onto a target direction (kernel AlignRotationToVector): the unit quaternion (1 + cos, axis x target) turned to unit length, applied to the axis it gives the unit target; when 1 + cos is below 1e-9 (target against the axis) the result is a half turn about the next axis; an axis number outside 0 to 2, a target of length 1e-12 or less and a non-finite target are refused.",
-  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 26 cases in 3 clause groups (c1 13, c2 6, c3 7) against axis-angle from atan2 of the cross product and dot product, with the property that the rotation maps the axis onto the target",
+  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 27 cases in 3 clause groups (c1 13, c2 6, c3 8) against axis-angle from atan2 of the cross product and dot product, with the property that the rotation maps the axis onto the target",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-3 absolute, stated per case, most 1e-11 or tighter); lists, counts and refusals equal exactly"
@@ -295,8 +295,8 @@
   "test": "extra::FamCensusTwelveSeparateTransform",
   "program": "blender",
   "op": "SeparateTransform",
-  "statement": "The kernel splits a transform matrix made as translation * rotation * scale (kernel SeparateTransform) into the translation (last column), the scale (the lengths of the three columns of the upper block) and the rotation quaternion with w not negative; a last row other than 0 0 0 1 (beyond 1e-12), a column length of 1e-12 or less, columns that are not square to each other (dot product above 1e-9 of the product of lengths), a mirror image and a non-finite entry are refused.",
-  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 29 cases in 3 clause groups (c1 11, c2 4, c3 14) against matrices built from known translation, quaternion and scale, whose parts are the expected values",
+  "statement": "The kernel splits a transform matrix made as translation * rotation * scale (kernel SeparateTransform) into the translation (last column), the scale (the lengths of the three columns of the upper block) and the rotation quaternion with w not negative; a last row other than exactly 0 0 0 1, a column length of 1e-12 or less, columns that are not square to each other (dot product above 1e-9 of the product of lengths), a mirror image and a non-finite entry are refused.",
+  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 53 cases in 3 clause groups (c1 16, c2 8, c3 29) against matrices built from known translation, quaternion and scale, whose parts are the expected values",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-3 absolute, stated per case, most 1e-11 or tighter); lists, counts and refusals equal exactly"
@@ -308,11 +308,11 @@
    },
    {
     "id": "c2",
-    "text": "scales 1e-6 and 2e-12 are accepted, a last-row error of 1e-13 and columns 5e-10 away from square are accepted"
+    "text": "scales 1e-6 and 2e-12 (each column) and columns exactly at the squareness limit (each pair, and with lengths 2 and 3) are accepted"
    },
    {
     "id": "c3",
-    "text": "last row errors of 1e-11 in each place, scales 5e-13 and exactly 1e-12 and 0, columns 2e-9 from square, a shear, mirrored transforms and non-finite entries are refused"
+    "text": "last row errors of 1e-13 in each place, scales 5e-13, exactly 1e-12 and 0 in each column, columns just beyond the squareness limit (each pair, and with lengths 2 and 3), shears, mirrored transforms and non-finite entries are refused"
    }
   ],
   "rest": "the euler-angle read-out of the rotation, shear removal for nearly-square columns, mirrored transforms and the field form",
@@ -325,7 +325,7 @@
   "program": "blender",
   "op": "SharpEdgesByAngle",
   "statement": "The kernel lists the edges of a mesh that are sharp for a threshold angle (kernel SharpEdgesByAngle): an edge shared by two faces is sharp when the angle between their unit face normals (from each face's winding, assumed consistent) is more than the threshold, an edge shared by three or more faces is always sharp, a boundary edge never is, each edge is listed once as a vertex pair with the smaller number first, in ascending order; a threshold outside 0 to pi or not a number, a face of fewer than 3 corners, an out-of-range vertex number, a non-finite vertex and a face with no area are refused.",
-  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 31 cases in 3 clause groups (c1 9, c2 9, c3 13) against face normals from fan triangles and atan2 dihedral angles in plain Python",
+  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 32 cases in 3 clause groups (c1 9, c2 9, c3 14) against face normals from fan triangles and atan2 dihedral angles in plain Python",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-3 absolute, stated per case, most 1e-11 or tighter); lists, counts and refusals equal exactly"
@@ -341,7 +341,7 @@
    },
    {
     "id": "c3",
-    "text": "a threshold of -0.1, 3.15 or not a number, a 2-corner face, a vertex number out of range or negative, repeated corners, collinear corners, non-finite vertices and a normal of length 2.5e-13 are refused; an empty mesh and a face with a normal of length 4e-12 are accepted and one of 2.5e-13 refused"
+    "text": "a threshold of -0.1, 3.15 or not a number, a 2-corner face, a vertex number out of range or negative, repeated corners, collinear corners, non-finite vertices a normal of length exactly 1e-12 and one of 2.5e-13 are refused; an empty mesh and a face with a normal of length 4e-12 are accepted and one of 2.5e-13 refused"
    }
   ],
   "rest": "the modifier's own shading state (smooth or flat faces, auto smooth), ignoring edges already marked sharp, the angle default, mesh element selection and the result as an edge attribute",
@@ -383,7 +383,7 @@
   "program": "blender",
   "op": "ArrayStroke",
   "statement": "The kernel repeats a drawn stroke (kernel ArrayStroke): `count` copies are made, copy k being the stroke moved by k times the offset, where with the relative option the offset is first multiplied axis by axis by the size of the box around the stroke; count outside 1 to 1000, no points and non-finite numbers are refused.",
-  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 18 cases in 3 clause groups (c1 5, c2 5, c3 8) against exact Fraction arithmetic of the shifted points and of the bounding box",
+  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 19 cases in 3 clause groups (c1 5, c2 6, c3 8) against exact Fraction arithmetic of the shifted points and of the bounding box",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-3 absolute, stated per case, most 1e-11 or tighter); lists, counts and refusals equal exactly"
@@ -441,7 +441,7 @@
   "program": "blender",
   "op": "SimplifyStroke",
   "statement": "The kernel reduces the points of a drawn stroke (kernel SimplifyStroke): the end points are kept, and between two kept points the point farthest from the segment joining them (the first when tied) is kept when its distance to that segment is more than the tolerance, the two halves being treated the same way, so every dropped point is within the tolerance of the kept path; a negative or non-finite tolerance, no points and non-finite points are refused.",
-  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 25 cases in 3 clause groups (c1 7, c2 11, c3 7) against recursive reduction with exact Fraction squared distances to the segment",
+  "corpus": "fam_censustwelve_tests.cpp with data/fam_censustwelve_data.h (gen_census12.py): 27 cases in 3 clause groups (c1 7, c2 13, c3 7) against recursive reduction with exact Fraction squared distances to the segment",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within the tolerance column of each case (1e-12 to 1e-3 absolute, stated per case, most 1e-11 or tighter); lists, counts and refusals equal exactly"

@@ -308,6 +308,17 @@ def rotrot_cases():
     out.append(rotrot_case("same, own frame", "c2", 1, q1, q2))
     out.append(rotrot_case("scaled inputs are turned to unit length", "c2", 0, [3 * c for c in qc], [0.25 * c for c in qd]))
     out.append(rotrot_case("scaled inputs, own frame", "c2", 1, [3 * c for c in qc], [0.25 * c for c in qd]))
+    ident = [1, 0, 0, 0]
+    for lab, a, w in (("w 0, x positive stays", [0, 1, 0, 0], [0, 1, 0, 0]), ("w 0, x negative flips", [0, -1, 0, 0], [0, 1, 0, 0]),
+                      ("w 0, only y negative flips", [0, 0, -1, 0], [0, 0, 1, 0]), ("w 0, only y positive stays", [0, 0, 1, 0], [0, 0, 1, 0]),
+                      ("w 0, only z negative flips", [0, 0, 0, -1], [0, 0, 0, 1]), ("w 0, only z positive stays", [0, 0, 0, 1], [0, 0, 0, 1]),
+                      ("w 0, x positive and y negative stays (the first non-zero part decides)", [0, 0.6, -0.8, 0], [0, 0.6, -0.8, 0]),
+                      ("w 0, x negative and y positive flips", [0, -0.6, 0.8, 0], [0, 0.6, -0.8, 0]),
+                      ("w 0, x 0, y negative and z positive flips", [0, 0, -0.6, 0.8], [0, 0, 0.6, -0.8]),
+                      ("w 0, x 0, y positive and z negative stays", [0, 0, 0.6, -0.8], [0, 0, 0.6, -0.8]),
+                      ("w tiny negative flips", [-1e-3, 1, 0, 0], [1e-3 / math.sqrt(1 + 1e-6), -1 / math.sqrt(1 + 1e-6), 0, 0]),
+                      ("w tiny positive stays", [1e-3, -1, 0, 0], [1e-3 / math.sqrt(1 + 1e-6), -1 / math.sqrt(1 + 1e-6), 0, 0])):
+        out.append(case(lab, "c2", [0] + a + ident, w, tol=1e-12))
     out.append(case("a of length 2e-12 is accepted", "c2", [0, 2e-12, 0, 0, 0] + qc, mat_to_quat(mat_mul(quat_to_mat(qc), quat_to_mat([1, 0, 0, 0]))), tol=1e-11))
     for lab, inp in (("a zero", [0, 0, 0, 0, 0] + qc), ("b zero", [1] + qc + [0, 0, 0, 0]), ("a of length 5e-13", [0, 5e-13, 0, 0, 0] + qc),
                      ("b not a number", [0] + qc + [NAN, 0, 0, 1]), ("a infinite", [1, 1, INF, 0, 0] + qc)):
@@ -381,6 +392,7 @@ def align_cases():
     for lab, inp in (("axis 3", [3, 1, 0, 0]), ("axis -1", [-1, 1, 0, 0]), ("zero target", [0, 0, 0, 0]), ("target length 5e-13", [1, 5e-13, 0, 0]),
                      ("target not a number", [2, NAN, 0, 1]), ("target infinite", [0, 0, INF, 0])):
         out.append(case(lab, "c3", inp, refuse=True))
+    out.append(case("target length exactly 1e-12 is refused", "c3", [0, 1e-12, 0, 0], refuse=True))
     out.append(case("target length 2e-12 is accepted", "c3", [0, 0, 2e-12, 0], align_want(0, [0, 2e-12, 0])))
     return out
 
@@ -457,36 +469,61 @@ def sep_cases():
     out.append(sep_case("turn of 3.1 about x (x largest)", "c1", (0, 1, 0), axis_angle_q((1, 0, 0), 3.1), (1, 2, 3), tol=1e-11))
     out.append(sep_case("turn of 3.1 about y (y largest)", "c1", (0, 1, 0), axis_angle_q((0, 1, 0), 3.1), (3, 2, 1), tol=1e-11))
     out.append(sep_case("turn of 3.1 about z (z largest)", "c1", (0, 1, 0), axis_angle_q((0, 0, 1), 3.1), (1, 5, 1), tol=1e-11))
-    out.append(sep_case("turn of 3.0 about a slanted axis (x largest)", "c1", (2, 2, 2), axis_angle_q((3, 1, 1), 3.0), (1, 1, 2)))
-    out.append(sep_case("turn of 3.0 about a slanted axis (y largest)", "c1", (2, 2, 2), axis_angle_q((1, 3, 1), 3.0), (1, 2, 1)))
-    out.append(sep_case("turn of 3.0 about a slanted axis (z largest)", "c1", (2, 2, 2), axis_angle_q((1, 1, 3), 3.0), (2, 1, 1)))
+    out.append(sep_case("turn of 3.0 about a slanted axis (x largest)", "c1", (2, 2, 2), axis_angle_q((3, 1.3, 0.6), 3.0), (1, 1, 2)))
+    out.append(sep_case("turn of 3.0 about a slanted axis (y largest)", "c1", (2, 2, 2), axis_angle_q((0.5, 3, 1.1), 3.0), (1, 2, 1)))
+    out.append(sep_case("turn of 3.0 about a slanted axis (z largest)", "c1", (2, 2, 2), axis_angle_q((1.2, 0.7, 3), 3.0), (2, 1, 1)))
+    out.append(sep_case("turn of 1.0 about a slanted axis (w largest, all parts distinct)", "c1", (0, 0, 0), axis_angle_q((0.4, 1.3, 2.1), 1.0), (1, 1, 1)))
+    for lab, m, q in (("exact half turn about x (w exactly 0)", [1, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1], [0, 1, 0, 0]),
+                      ("exact half turn about y (w exactly 0)", [-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1], [0, 0, 1, 0]),
+                      ("exact half turn about z (w exactly 0)", [-1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], [0, 0, 0, 1]),
+                      ("exact third of a turn about (1,1,1) (trace exactly 0)", [0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1], [0.5, 0.5, 0.5, 0.5])):
+        out.append(case(lab, "c1", m, [0, 0, 0] + q + [1, 1, 1], tol=1e-12))
     out.append(sep_case("scale 1e-6", "c2", (0, 0, 0), axis_angle_q((1, 1, 1), 1.0), (1e-6, 1e-6, 1e-6), tol=1e-9))
-    out.append(sep_case("scale 2e-12 is accepted", "c2", (0, 0, 0), [1, 0, 0, 0], (2e-12, 1, 1), tol=1e-9))
+    for col in range(3):
+        sc = [1.0, 1.0, 1.0]
+        sc[col] = 2e-12
+        out.append(sep_case("scale of column %d is 2e-12, accepted" % col, "c2", (0, 0, 0), [1, 0, 0, 0], tuple(sc), tol=1e-9))
     m = trs_matrix((0, 0, 0), [1, 0, 0, 0], (1, 1, 1))
-    m[12] = 1e-13
-    out.append(case("last row entry 1e-13 off is accepted", "c2", m, [0, 0, 0, 1, 0, 0, 0, 1, 1, 1], tol=1e-11))
+    m[1] = 1e-9  # dot product exactly 1e-9 of the product of the lengths
+    out.append(case("columns 0 and 1 exactly at the limit of squareness are accepted", "c2", m, [0, 0, 0, 1, 0, 0, 0, 1, 1, 1], tol=1e-8))
     m = trs_matrix((0, 0, 0), [1, 0, 0, 0], (1, 1, 1))
-    m[1] = 5e-10  # column 1 has x component 5e-10: the columns' dot product is 5e-10 of the product of lengths
-    out.append(case("columns 5e-10 away from square are accepted", "c2", m, [0, 0, 0, 1, 0, 0, 0, 1, 1, 1], tol=1e-8))
-    # refusals
-    for lab, idx, val in (("last row x 1e-11", 12, 1e-11), ("last row y 1e-11", 13, 1e-11), ("last row z -1e-11", 14, -1e-11), ("last row w 1.00000000001", 15, 1 + 1e-11),
-                          ("last row w 1 - 1e-11", 15, 1 - 1e-11)):
+    m[6] = 1e-9  # column 2, y component: dot with column 1 is 1e-9
+    out.append(case("columns 1 and 2 exactly at the limit of squareness are accepted", "c2", m, [0, 0, 0, 1, 0, 0, 0, 1, 1, 1], tol=1e-8))
+    m = trs_matrix((0, 0, 0), [1, 0, 0, 0], (1, 1, 1))
+    m[2] = 1e-9  # column 2, x component: dot with column 0 is 1e-9
+    out.append(case("columns 0 and 2 exactly at the limit of squareness are accepted", "c2", m, [0, 0, 0, 1, 0, 0, 0, 1, 1, 1], tol=1e-8))
+    m = [2, 2.5e-9, 0, 0, 0, 3, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]  # columns of length 2 and 3: dot 5e-9 is under 6e-9
+    out.append(case("columns of length 2 and 3 with dot product 5e-9 (limit 6e-9) are accepted", "c2", m, [0, 0, 0, 1, 0, 0, 0, 2, 3, 1], tol=1e-8))
+    # last row exactly 0 0 0 1 is required
+    for lab, idx, val in (("last row x 1e-13", 12, 1e-13), ("last row y 1e-13", 13, 1e-13), ("last row z -1e-13", 14, -1e-13), ("last row w 1.0000000000001", 15, 1 + 1e-13),
+                          ("last row w 0.9999999999999", 15, 1 - 1e-13), ("last row w 0", 15, 0.0)):
         m = trs_matrix((0, 0, 0), [1, 0, 0, 0], (1, 1, 1))
         m[idx] = val
         out.append(case(lab, "c3", m, refuse=True))
-    out.append(case("scale 5e-13", "c3", trs_matrix((0, 0, 0), [1, 0, 0, 0], (5e-13, 1, 1)), refuse=True))
-    out.append(case("scale of the third column 0", "c3", trs_matrix((0, 0, 0), [1, 0, 0, 0], (1, 1, 0)), refuse=True))
-    out.append(case("scale of the second column exactly 1e-12", "c3", trs_matrix((0, 0, 0), [1, 0, 0, 0], (1, 1e-12, 1)), refuse=True))
+    for col in range(3):
+        for v, nm in ((5e-13, "5e-13"), (1e-12, "exactly 1e-12"), (0.0, "0")):
+            sc = [1.0, 1.0, 1.0]
+            sc[col] = v
+            out.append(case("scale of column %d %s" % (col, nm), "c3", trs_matrix((0, 0, 0), [1, 0, 0, 0], tuple(sc)), refuse=True))
     m = trs_matrix((0, 0, 0), [1, 0, 0, 0], (1, 1, 1))
     m[1] = 2e-9
-    out.append(case("columns 2e-9 away from square", "c3", m, refuse=True))
+    out.append(case("columns 0 and 1 2e-9 away from square", "c3", m, refuse=True))
     m = trs_matrix((0, 0, 0), [1, 0, 0, 0], (1, 1, 1))
-    m[2] = 0.5
-    out.append(case("shear of column 3", "c3", m, refuse=True))
-    m = trs_matrix((0, 0, 0), [1, 0, 0, 0], (-1, 1, 1))
-    out.append(case("mirrored x (negative determinant)", "c3", m, refuse=True))
-    m = trs_matrix((0, 0, 0), axis_angle_q((1, 1, 0), 1.0), (1, 1, -2))
-    out.append(case("mirrored z after a turn", "c3", m, refuse=True))
+    m[6] = 2e-9
+    out.append(case("columns 1 and 2 2e-9 away from square", "c3", m, refuse=True))
+    m = trs_matrix((0, 0, 0), [1, 0, 0, 0], (1, 1, 1))
+    m[2] = 2e-9
+    out.append(case("columns 0 and 2 2e-9 away from square", "c3", m, refuse=True))
+    m = [2, 3.5e-9, 0, 0, 0, 3, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]  # dot 7e-9 over the limit 6e-9
+    out.append(case("columns of length 2 and 3 with dot product 7e-9 (limit 6e-9)", "c3", m, refuse=True))
+    for lab, idx in (("shear of column 1 by column 0 (x of column 1)", 1), ("shear of column 2 by column 0", 2), ("shear of column 2 by column 1", 6)):
+        m = trs_matrix((0, 0, 0), [1, 0, 0, 0], (1, 1, 1))
+        m[idx] = 0.5
+        out.append(case(lab, "c3", m, refuse=True))
+    qm = axis_angle_q((1, 2, 3), 1.0)
+    for lab, sc in (("mirrored x after a turn", (-1, 1, 1)), ("mirrored y after a turn", (1, -2, 1)), ("mirrored z after a turn", (1, 1, -2)), ("all three mirrored", (-1, -1, -1))):
+        out.append(case(lab, "c3", trs_matrix((0, 0, 0), qm, sc), refuse=True))
+    out.append(case("mirrored x, plain axes", "c3", trs_matrix((0, 0, 0), [1, 0, 0, 0], (-1, 1, 1)), refuse=True))
     m = trs_matrix((0, 0, 0), [1, 0, 0, 0], (1, 1, 1))
     m[3] = NAN
     out.append(case("translation not a number", "c3", m, refuse=True))
@@ -582,6 +619,7 @@ def sharp_cases():
         out.append(case(lab, "c3", inp, refuse=True))
     out.append(case("an empty mesh gives no edges", "c3", [0.5, 0, 0], [], count=0, tol=0))
     out.append(case("a face whose normal has length 4e-12 (side 2e-6) is accepted", "c3", mesh_in(0.5, [(0, 0, 0), (2e-6, 0, 0), (0, 2e-6, 0)], [[0, 1, 2]]), [], count=0, tol=0))
+    out.append(case("a face whose normal has length exactly 1e-12 (side 1e-6) is refused", "c3", mesh_in(0.5, [(0, 0, 0), (1e-6, 0, 0), (0, 1e-6, 0)], [[0, 1, 2]]), refuse=True))
     out.append(case("a face whose normal has length 2.5e-13 (side 5e-7) is refused", "c3", mesh_in(0.5, [(0, 0, 0), (5e-7, 0, 0), (0, 5e-7, 0)], [[0, 1, 2]]), refuse=True))
     return out
 
@@ -663,6 +701,7 @@ def arr_cases():
     out.append(arr_case("relative offset on every axis", "c2", 3, True, (1.5, -0.5, 2), pts))
     out.append(arr_case("relative offset of a flat stroke is zero along the flat axis", "c2", 3, True, (1, 1, 1), [(0, 0, 0), (2, 0, 0), (2, 3, 0)]))
     out.append(arr_case("relative offset of a stroke off the origin", "c2", 2, True, (1, 1, 0), [(5, 6, 7), (7, 9, 7)]))
+    out.append(arr_case("relative offset when the smallest values are not at the first point and every axis is off the origin", "c2", 3, True, (1, 0.5, 2), [(5, 6, 7), (3, 9, 4), (4, 2, 10)]))
     out.append(arr_case("1000 copies are accepted", "c2", 1000, False, (0.001, 0, 0), [(0, 0, 0)]))
     for lab, inp in (("no points", [1, 0, 0, 0, 0]), ("count 0", [0, 0, 1, 0, 0, 1, 1, 1]), ("count -2", [-2, 0, 1, 0, 0, 1, 1, 1]), ("count 1001", [1001, 0, 1, 0, 0, 1, 1, 1]),
                      ("offset not a number", [2, 0, NAN, 0, 0, 1, 1, 1]), ("offset infinite", [2, 1, 0, INF, 0, 1, 1, 1]), ("point not a number", [2, 0, 1, 0, 0, 1, NAN, 1]),
@@ -710,7 +749,7 @@ def smooth_cases():
     out.append(smooth_case("one point is unchanged", "c2", 0.5, 3, False, [(1, 2, 3)]))
     out.append(smooth_case("closed square of four, factor 0.5, one pass (all points move)", "c2", 0.5, 1, True, [(0, 0, 0), (4, 0, 0), (4, 4, 0), (0, 4, 0)]))
     out.append(smooth_case("closed five points, factor 0.8, three passes", "c2", 0.8, 3, True, [(0, 0, 0), (3, 1, 0), (4, 5, 2), (1, 6, 1), (-2, 3, 0)]))
-    out.append(smooth_case("closed two points are unchanged", "c2", 1.0, 2, True, [(0, 0, 0), (1, 1, 1)]))
+    out.append(smooth_case("closed two points are unchanged (a single pass at factor 0.5 would move them)", "c2", 0.5, 1, True, [(0, 0, 0), (1, 1, 1)]))
     out.append(smooth_case("1000 passes are accepted", "c2", 0.5, 1000, False, zig, tol=1e-9))
     for lab, inp in (("no points", [0.5, 1, 0]), ("factor -0.1", [-0.1, 1, 0, 0, 0, 0]), ("factor 1.1", [1.1, 1, 0, 0, 0, 0]), ("factor not a number", [NAN, 1, 0, 0, 0, 0]),
                      ("steps -1", [0.5, -1, 0, 0, 0, 0]), ("steps 1001", [0.5, 1001, 0, 0, 0, 0]), ("point not a number", [0.5, 1, 0, 0, 0, 0, NAN, 0, 1, 1, 1]),
@@ -772,11 +811,13 @@ def simp_cases():
     out.append(simp_case("a point exactly the tolerance away is dropped (3-4-5)", "c2", 4.0, [(0, 0, 0), (3, 4, 0), (6, 0, 0)]))
     out.append(simp_case("a point just over the tolerance away is kept", "c2", 3.999, [(0, 0, 0), (3, 4, 0), (6, 0, 0)]))
     out.append(simp_case("a point at distance 4 from a slanted chord, tolerance 4", "c2", 4.0, [(0, 0, 0), (0, 4, 0), (6, 0, 0)]))
-    out.append(simp_case("equally far points: the first of them is tried first, tolerance 1", "c2", 1.0, [(0, 0, 0), (1, 2, 0), (2, -2, 0), (3, 0, 0)]))
-    out.append(simp_case("a point beyond the end of the chord is measured to the end point (not to the line)", "c2", 1.0, [(0, 0, 0), (3, 0.5, 0), (1, 0, 0)]))
-    out.append(simp_case("a point beyond the start of the chord is measured to the start point", "c2", 1.0, [(1, 0, 0), (-2, 0.5, 0), (3, 0, 0)]))
+    out.append(simp_case("equally far points: the first is kept and the second is then within the tolerance of the new chord", "c2", 1.0, [(0, 0, 0), (1, 2, 0), (2, 2, 0), (3, 0, 0)]))
+    out.append(simp_case("a point beyond the end of the chord is measured to the end point (not to the line, not to a point past the end), tolerance 1.5", "c2", 1.5, [(0, 0, 0), (3, 0.5, 0), (1, 0, 0)]))
+    out.append(simp_case("a point beyond the start of the chord is measured to the start point (3.04 away; the end point is 5.02 away), tolerance 4", "c2", 4.0, [(1, 0, 0), (-2, 0.5, 0), (3, 0, 0)]))
     out.append(simp_case("a closed loop (first point equals the last): distance to that point, tolerance 0.5", "c2", 0.5, [(0, 0, 0), (1, 0, 0), (0, 0, 0)]))
     out.append(simp_case("the same loop at tolerance 1 drops the middle point", "c2", 1.0, [(0, 0, 0), (1, 0, 0), (0, 0, 0)]))
+    out.append(simp_case("a short chord (length 0.5) with a bump of 0.2 at its middle, tolerance 0.25: measured to the segment, not the start", "c2", 0.25, [(0, 0, 0), (0.25, 0.2, 0), (0.5, 0, 0)]))
+    out.append(simp_case("the same bump at tolerance 0.15 stays", "c2", 0.15, [(0, 0, 0), (0.25, 0.2, 0), (0.5, 0, 0)]))
     out.append(simp_case("two points", "c2", 5.0, [(0, 0, 0), (1, 1, 1)]))
     out.append(simp_case("one point", "c2", 5.0, [(2, 3, 4)]))
     out.append(simp_case("repeated points on a line", "c2", 0.1, [(0, 0, 0), (0, 0, 0), (0, 0, 0), (1, 0, 0)]))
@@ -836,7 +877,7 @@ ROWS_DEF = [
          statement="The kernel composes two rotations (kernel RotateRotation): both quaternions are turned to unit length, in the fixed frame b is applied after a (the product b * a) and in the own frame of a the product is a * b, and the result has w not negative; a quaternion of length 1e-12 or less or with a non-finite part is refused.",
          oracle="rotation matrix products converted by the largest-of-four method",
          clauses=[("c1", "fixed-frame and own-frame results equal the matrix route for quarter turns about x and y, a general pair in both orders and the identity"),
-                  ("c2", "a product with negative w is flipped, scaled inputs are normalised and a first input of length 2e-12 is accepted"),
+                  ("c2", "a product with negative w is flipped, exact zero-w products take the sign that makes the first non-zero vector part positive, scaled inputs are normalised and a first input of length 2e-12 is accepted"),
                   ("c3", "a zero first, a zero second, a first of length 5e-13 and non-finite parts are refused")],
          rest="the pivot-point variant, the field form and the node's socket defaults"),
     dict(id="D8-BLENDER-CENSUS-0405", split="D8-BLENDER-SPLITB-7208", test="extra::FamCensusTwelveRotateVector", op="rotvec", fn="RotateVector", cases=rotvec_cases,
@@ -861,18 +902,18 @@ ROWS_DEF = [
                   ("c3", "a non-finite entry in a (first, middle and last diagonal positions) or in b (positions 7 and 15) is refused")],
          rest="the field form, the matrix socket defaults and the order chosen by the editor for a chain of products"),
     dict(id="D8-BLENDER-CENSUS-0414", split="D8-BLENDER-SPLITB-7211", test="extra::FamCensusTwelveSeparateTransform", op="septransform", fn="SeparateTransform", cases=sep_cases,
-         statement="The kernel splits a transform matrix made as translation * rotation * scale (kernel SeparateTransform) into the translation (last column), the scale (the lengths of the three columns of the upper block) and the rotation quaternion with w not negative; a last row other than 0 0 0 1 (beyond 1e-12), a column length of 1e-12 or less, columns that are not square to each other (dot product above 1e-9 of the product of lengths), a mirror image and a non-finite entry are refused.",
+         statement="The kernel splits a transform matrix made as translation * rotation * scale (kernel SeparateTransform) into the translation (last column), the scale (the lengths of the three columns of the upper block) and the rotation quaternion with w not negative; a last row other than exactly 0 0 0 1, a column length of 1e-12 or less, columns that are not square to each other (dot product above 1e-9 of the product of lengths), a mirror image and a non-finite entry are refused.",
          oracle="matrices built from known translation, quaternion and scale, whose parts are the expected values",
          clauses=[("c1", "identity, translation only, scale only and rotations of every quaternion-recovery branch (small turn, turns of 3.1 about x, y and z and of 3 about three slanted axes) give back the parts that built the matrix"),
-                  ("c2", "scales 1e-6 and 2e-12 are accepted, a last-row error of 1e-13 and columns 5e-10 away from square are accepted"),
-                  ("c3", "last row errors of 1e-11 in each place, scales 5e-13 and exactly 1e-12 and 0, columns 2e-9 from square, a shear, mirrored transforms and non-finite entries are refused")],
+                  ("c2", "scales 1e-6 and 2e-12 (each column) and columns exactly at the squareness limit (each pair, and with lengths 2 and 3) are accepted"),
+                  ("c3", "last row errors of 1e-13 in each place, scales 5e-13, exactly 1e-12 and 0 in each column, columns just beyond the squareness limit (each pair, and with lengths 2 and 3), shears, mirrored transforms and non-finite entries are refused")],
          rest="the euler-angle read-out of the rotation, shear removal for nearly-square columns, mirrored transforms and the field form"),
     dict(id="D8-BLENDER-CENSUS-0243", split="D8-BLENDER-SPLITB-7212", test="extra::FamCensusTwelveSharpEdgesByAngle", op="sharpangle", fn="SharpEdgesByAngle", cases=sharp_cases,
          statement="The kernel lists the edges of a mesh that are sharp for a threshold angle (kernel SharpEdgesByAngle): an edge shared by two faces is sharp when the angle between their unit face normals (from each face's winding, assumed consistent) is more than the threshold, an edge shared by three or more faces is always sharp, a boundary edge never is, each edge is listed once as a vertex pair with the smaller number first, in ascending order; a threshold outside 0 to pi or not a number, a face of fewer than 3 corners, an out-of-range vertex number, a non-finite vertex and a face with no area are refused.",
          oracle="face normals from fan triangles and atan2 dihedral angles in plain Python",
          clauses=[("c1", "cube, tetrahedron, a two-quad roof and two coplanar triangles give the edge lists at thresholds below and above their dihedral angles"),
                   ("c2", "a threshold of exactly 90 degrees leaves a cube's 90 degree edges not sharp, thresholds 1e-4 either side flip them, boundary edges are never sharp, three faces on an edge are sharp at threshold pi, a wrongly wound face is not repaired, and a far-off or larger mesh gives the same list"),
-                  ("c3", "a threshold of -0.1, 3.15 or not a number, a 2-corner face, a vertex number out of range or negative, repeated corners, collinear corners, non-finite vertices and a normal of length 2.5e-13 are refused; an empty mesh and a face with a normal of length 4e-12 are accepted and one of 2.5e-13 refused")],
+                  ("c3", "a threshold of -0.1, 3.15 or not a number, a 2-corner face, a vertex number out of range or negative, repeated corners, collinear corners, non-finite vertices a normal of length exactly 1e-12 and one of 2.5e-13 are refused; an empty mesh and a face with a normal of length 4e-12 are accepted and one of 2.5e-13 refused")],
          rest="the modifier's own shading state (smooth or flat faces, auto smooth), ignoring edges already marked sharp, the angle default, mesh element selection and the result as an edge attribute"),
     dict(id="D8-BLENDER-CENSUS-0254", split="D8-BLENDER-SPLITB-7213", test="extra::FamCensusTwelveStrokeSubdivide", op="subdivide", fn="SubdivideStroke", cases=sub_cases,
          statement="The kernel adds points to a drawn stroke (kernel SubdivideStroke): every segment gets `cuts` equally spaced points strictly inside it with the old points unchanged, a closed stroke also gets them between its last and first point without repeating the first, giving (n-1)(cuts+1)+1 points for an open stroke and n(cuts+1) for a closed one; no points, a closed stroke of one point, cuts outside 0 to 100 and non-finite points are refused.",
