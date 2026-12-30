@@ -155,24 +155,6 @@
  {
   "gate": "sun",
   "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
-  "line": 143,
-  "operator": "literal-float",
-  "mutation": "1.0 -> 2.0",
-  "label": "outside the claim",
-  "reason": "the clamp only matters when sin(elevation) exceeds 1 by a rounding error of 1e-16 with the sun at the zenith or nadir to 1e-8 degrees; a case that lands there depends on the last bit of the platform sin and cos"
- },
- {
-  "gate": "sun",
-  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
-  "line": 143,
-  "operator": "literal-float",
-  "mutation": "1.0 -> 2.0",
-  "label": "outside the claim",
-  "reason": "the clamp only matters when sin(elevation) exceeds 1 by a rounding error of 1e-16 with the sun at the zenith or nadir to 1e-8 degrees; a case that lands there depends on the last bit of the platform sin and cos"
- },
- {
-  "gate": "sun",
-  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
   "line": 146,
   "operator": "unary-minus",
   "mutation": "insert unary minus before 360.0",

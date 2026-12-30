@@ -206,6 +206,23 @@ inline int CheckSunPosition(const char* row, const std::vector<SunCase>& cases, 
   return Count(row, group, n);
 }
 
+// The sun exactly overhead or underfoot: the raw sine of the elevation lies an ulp outside -1..1 for these cases, so the elevation is a
+// real number only if the sine is clamped before the arcsine. Plain comparisons (no tolerance of the oracle) so a NaN always fails.
+inline int CheckSunPole(const char* row, const std::vector<SunCase>& cases, const char* group) {
+  namespace os = dino8::kernel::outscape;
+  int n = 0;
+  for (const SunCase& c : cases) {
+    if (std::string(c.clause) != group) continue;
+    ++n;
+    const os::SunPosition p = os::SunPositionOf(MakeSun(c));
+    Ck(!std::isnan(p.elevationDeg), row, c.label, "the elevation is not a number");
+    if (c.el > 0.0) Ck(p.elevationDeg >= 89.99, row, c.label, "the elevation is at least 89.99 degrees (zenith)");
+    else Ck(p.elevationDeg <= -89.99, row, c.label, "the elevation is at most -89.99 degrees (nadir)");
+    Ck(p.elevationDeg >= -90.0 && p.elevationDeg <= 90.0, row, c.label, "the elevation lies in -90 to 90");
+  }
+  return Count(row, group, n);
+}
+
 inline int CheckSunDirection(const char* row, const std::vector<SunCase>& cases, const char* group) {
   namespace os = dino8::kernel::outscape;
   int n = 0;
@@ -216,6 +233,7 @@ inline int CheckSunDirection(const char* row, const std::vector<SunCase>& cases,
     CkNum(row, c.label, "x", d.x, c.dir[0], c.tol_dir);
     CkNum(row, c.label, "y", d.y, c.dir[1], c.tol_dir);
     CkNum(row, c.label, "z", d.z, c.dir[2], c.tol_dir);
+    Ck(!std::isnan(d.x) && !std::isnan(d.y) && !std::isnan(d.z), row, c.label, "no component is a number that is not a number");
     CkNum(row, c.label, "length", std::sqrt(d.x * d.x + d.y * d.y + d.z * d.z), 1.0, 1e-12);
   }
   return Count(row, group, n);

@@ -403,6 +403,16 @@ def sun_cases():
         sun_case("the sun high overhead at the equator", "c5", 2026, 3, 20, 12.0, 0.0, False, 0.0, 0.0, 40.0),
         sun_case("the sun at the horizon at sunrise", "c5", 2026, 3, 20, 6.0, 0.0, False, 0.0, 0.0, 15.0),
     ]
+    # the sun standing exactly overhead (latitude = declination, longitude = right ascension - sidereal angle, found with a scan of the
+    # series) and the nadir (the antipode): the raw sine of the elevation lands an ulp outside -1..1 on these, so only a clamp keeps the arcsine real
+    ZEN = [(1990, 1, 7, 15.0, -22.353887290222513, -43.420781812397763), (1990, 1, 22, 0.0, -19.784123307808191, -177.13489451468922),
+           (1990, 2, 28, 12.0, -7.9557404559699787, 3.1541714663617313), (1990, 3, 13, 9.0, -2.9659269220562905, 47.403318384196609)]
+    NAD = [(1990, 1, 7, 15.0, 22.353887290222513, 136.57921818760224), (1990, 1, 22, 0.0, 19.784123307808191, 2.865105485310778),
+           (1990, 2, 28, 12.0, 7.9557404559699787, -176.84582853363827), (1990, 3, 13, 9.0, 2.9659269220562905, -132.59668161580339)]
+    for y, m, dd, clock, lat, lon in ZEN:
+        S.append(sun_case("the sun at the zenith on %d-%02d-%02d at %g h universal time" % (y, m, dd, clock), "c6", y, m, dd, clock, 0.0, False, lat, lon, 20.0))
+    for y, m, dd, clock, lat, lon in NAD:
+        S.append(sun_case("the sun at the nadir on %d-%02d-%02d at %g h universal time" % (y, m, dd, clock), "c6", y, m, dd, clock, 0.0, False, lat, lon, 20.0))
     return S
 
 
@@ -579,22 +589,24 @@ row(A + "0191", test="FamCensusThirteenCameraFieldOfView", split="D8-ARCHICAD-SP
     rest="the camera settings dialog, the choice of units (degrees and lens presets), the relation to lens shift, roll and cropped sensors, and the view in the 3D window",
     notes_oracle="the closed form 2 atan(sensor / (2 f)) and tan(v/2) = tan(h/2) / aspect")
 row(A + "0057", test="FamCensusThirteenSunToolPosition", split="D8-ARCHICAD-SPLITB-7309", op="the sun setting of outscape_sunpath.h and the solar position of outscape_calc.h",
-    claims=["c1", "c2", "c3"],
-    statement="The sun setting fixes the sun's position from the date, the clock time, the time zone offset (east positive), the daylight saving flag (one hour ahead of standard time) and the latitude and longitude (east positive): the elevation above the horizon and the azimuth from north clockwise, the declination, the equation of time in minutes and the hour angle equal, within 1e-7 (degrees or minutes), an independent Python implementation of the published low-accuracy solar series (Meeus, Astronomical Algorithms ch. 25) for places in both hemispheres, at sunrise, at night and in a polar summer, and, for dates from 1990 to 2060, agree within 0.015 degrees (on the sky) with a second, different model (the low-precision formulas of the Astronomical Almanac); the series is also evaluated exactly as published far from the year 2000 (1750 to 3000); daylight saving adds one hour to the zone offset and the same instant written in other zones gives the same position; the azimuth lies in 0 to under 360 and the hour angle within the half turn.",
-    corpus="fam_censusthirteen_tests.cpp with data/fam_censusthirteen_data.h (gen_censusthirteen.py): positions of both hemispheres, the far dates 1750 to 3000 and the years around 2000, zone and daylight saving cases, and declination, equation of time and hour angle cases, from sun_oracle_censusthirteen.py: the published series written independently, and the Astronomical Almanac low-precision formulas as a cross-check",
+    claims=["c1", "c2", "c3", "c6"],
+    statement="The sun setting fixes the sun's position from the date, the clock time, the time zone offset (east positive), the daylight saving flag (one hour ahead of standard time) and the latitude and longitude (east positive): the elevation above the horizon and the azimuth from north clockwise, the declination, the equation of time in minutes and the hour angle equal, within 1e-7 (degrees or minutes), an independent Python implementation of the published low-accuracy solar series (Meeus, Astronomical Algorithms ch. 25) for places in both hemispheres, at sunrise, at night and in a polar summer, and, for dates from 1990 to 2060, agree within 0.015 degrees (on the sky) with a second, different model (the low-precision formulas of the Astronomical Almanac); the series is also evaluated exactly as published far from the year 2000 (1750 to 3000); daylight saving adds one hour to the zone offset and the same instant written in other zones gives the same position; the azimuth lies in 0 to under 360 and the hour angle within the half turn; with the sun exactly overhead or exactly underfoot (latitude equal to the declination, or its negative, at hour angle 0 or a half turn) the elevation is a real number, at least 89.99 or at most -89.99 degrees, however the last bits of the trigonometric functions fall.",
+    corpus="fam_censusthirteen_tests.cpp with data/fam_censusthirteen_data.h (gen_censusthirteen.py): eight places with the sun at the zenith or the nadir, positions of both hemispheres, the far dates 1750 to 3000 and the years around 2000, zone and daylight saving cases, and declination, equation of time and hour angle cases, from sun_oracle_censusthirteen.py: the published series written independently, and the Astronomical Almanac low-precision formulas as a cross-check",
     tol="angles and the equation of time within 1e-7 of the independent implementation of the published series; elevation and azimuth within 0.015 degrees of the almanac model (the two models differ by at most 0.006 degrees on the probe set)",
     clauses={"c1": "elevation and azimuth for dates and places of both hemispheres equal the independent implementation of the published series (1e-7) and, for 1990 to 2060, the almanac model (0.015 degrees); also for dates from 1750 to 3000",
              "c2": "daylight saving adds one hour to the zone offset and the same instant in other zones gives the same position; times that cross midnight in universal time work",
-             "c3": "declination, equation of time and hour angle equal the independent implementation; the azimuth stays in 0 to under 360 and the hour angle in the half turn each side of 0"},
+             "c3": "declination, equation of time and hour angle equal the independent implementation; the azimuth stays in 0 to under 360 and the hour angle in the half turn each side of 0",
+             "c6": "with the sun at the zenith or the nadir (found where the raw sine of the elevation falls an ulp outside -1..1) the elevation is not NaN and is at least 89.99 or at most -89.99 degrees, and equals the independent implementation"},
     rest="sunlight intensity and colour, the sun's light in the 3D window and in renders, shadows, sunrise and sunset times, refraction near the horizon, accuracy beyond 0.015 degrees and the sun settings dialog",
     notes_oracle="the published low-accuracy solar series written independently in Python, cross-checked with the Astronomical Almanac formulas")
 row(A + "0463", test="FamCensusThirteenGlobalNorthDirection", split="D8-ARCHICAD-SPLITB-7310", op="the north angle of the sun setting in outscape_sunpath.h",
-    claims=["c4", "c5"],
-    statement="The north direction of a model is an angle, clockwise seen from above, from the model +y axis to true north; the direction of the sun in model space is the unit vector (sin A cos E, cos A cos E, sin E) with E the elevation and A the true azimuth plus the north angle, so that the up component does not depend on the north angle, a north angle of 90 puts north on +x, 180 on -y, 360 is the same as 0, negative angles turn the other way, and the vector has length 1 also for a sun below the horizon (negative up component); the true position is an independent Python implementation of the published low-accuracy solar series, direction within 1e-9.",
+    claims=["c4", "c5", "c6"],
+    statement="The north direction of a model is an angle, clockwise seen from above, from the model +y axis to true north; the direction of the sun in model space is the unit vector (sin A cos E, cos A cos E, sin E) with E the elevation and A the true azimuth plus the north angle, so that the up component does not depend on the north angle, a north angle of 90 puts north on +x, 180 on -y, 360 is the same as 0, negative angles turn the other way, and the vector has length 1 also for a sun below the horizon (negative up component) and for a sun exactly overhead or underfoot (up component within 1e-9 of 1 or -1, no component a NaN); the true position is an independent Python implementation of the published low-accuracy solar series, direction within 1e-9.",
     corpus="fam_censusthirteen_tests.cpp with data/fam_censusthirteen_data.h (gen_censusthirteen.py): 9 north angles (0, 90, 180, 270, 30, -45, 360, 123.4, 77 with daylight saving) and 4 sun heights, from the independently written published series, rotated by the angle",
     tol="components within 1e-9 of the independent implementation, length 1 within 1e-12",
     clauses={"c4": "the direction equals (sin(A + north) cos E, cos(A + north) cos E, sin E) for north angles 0, 90, 180, 270, 30, -45, 360, 123.4 and 77 and its length is 1",
-             "c5": "a sun below the horizon (night, negative up component), high overhead and at the horizon is given the same way"},
+             "c5": "a sun below the horizon (night, negative up component), high overhead and at the horizon is given the same way",
+             "c6": "a sun exactly at the zenith or the nadir gives a direction without NaN, of length 1 and with up component near 1 or -1, for a north angle of 20 degrees"},
     rest="the north direction in plans and 3D views, its on-screen compass, entry in the project location dialog and the sign convention seen from other programs",
     notes_oracle="the published low-accuracy solar series written independently in Python, rotated by the north angle")
 row(A + "0062", test="FamCensusThirteenWallInclination", split="D8-ARCHICAD-SPLITB-7311", op="the leaning wall of sq30_bimarch2_calc.h (DoubleSlantedWall)",
@@ -691,19 +703,22 @@ def emit():
         A + "0204": [(c, "CheckComposite", "k_finish") for c in ("c1", "c2", "c3", "c4")],
         A + "0205": [(c, "CheckComposite", "k_other") for c in ("c1", "c2", "c3", "c4")],
         A + "0191": [("c1", "CheckFov", "k_fov"), ("c2", "CheckFov", "k_fov"), ("c3", "CheckFov", "k_fov"), ("c4", "CheckFov", "k_fov"), ("c5", "CheckFov", "k_fov")],
-        A + "0057": [("c1", "CheckSunPosition", "k_sun"), ("c2", "CheckSunPosition", "k_sun"), ("c3", "CheckSunPosition", "k_sun")],
-        A + "0463": [("c4", "CheckSunDirection", "k_sun"), ("c5", "CheckSunDirection", "k_sun")],
+        A + "0057": [("c1", "CheckSunPosition", "k_sun"), ("c2", "CheckSunPosition", "k_sun"), ("c3", "CheckSunPosition", "k_sun"), ("c6", "CheckSunPosition", "k_sun"), ("c6", "CheckSunPole", "k_sun")],
+        A + "0463": [("c4", "CheckSunDirection", "k_sun"), ("c5", "CheckSunDirection", "k_sun"), ("c6", "CheckSunDirection", "k_sun")],
         A + "0062": [(c, "CheckSlant", "k_slant") for c in ("c1", "c2", "c3", "c4", "c5")],
     }
     # the slab rows share the slab table, so each row gets only the cases of its own kind through a row filter in the case label groups
     for rid, lst in calls.items():
         T("D8_EXTRA_TEST(%s) {" % ROWS[rid]["test"])
+        seen_cl = set()
         for cl, fn, tbl in lst:
-            T("  // clause: %s %s" % (rid, cl))
+            if cl not in seen_cl:
+                T("  // clause: %s %s" % (rid, cl))
+                seen_cl.add(cl)
             if fn == "CheckSlab":
                 kind = 0 if rid.endswith("0087") else 1
                 T('  fam_censusthirteen::CheckSlabKind("%s", fam_censusthirteen::%s, "%s", %d);' % (rid, tbl, cl, kind))
-            elif fn == "CheckSunPosition" or fn == "CheckSunDirection":
+            elif fn in ("CheckSunPosition", "CheckSunDirection", "CheckSunPole"):
                 T('  fam_censusthirteen::%s("%s", fam_censusthirteen::%s, "%s");' % (fn, rid, tbl, cl))
             else:
                 T('  fam_censusthirteen::%s("%s", fam_censusthirteen::%s, "%s");' % (fn, rid, tbl, cl))
@@ -728,9 +743,9 @@ def rows_json(calls):
         elif rid.endswith("0191"):
             cases = [(c[0], c[1]) for c in fov_cases()]
         elif rid.endswith("0057"):
-            cases = [(c[0], c[1]) for c in sun_cases() if c[1] in ("c1", "c2", "c3")]
+            cases = [(c[0], c[1]) for c in sun_cases() if c[1] in ("c1", "c2", "c3", "c6")]
         elif rid.endswith("0463"):
-            cases = [(c[0], c[1]) for c in sun_cases() if c[1] in ("c4", "c5")]
+            cases = [(c[0], c[1]) for c in sun_cases() if c[1] in ("c4", "c5", "c6")]
         else:
             cases = [(c[0], c[1]) for c in slant_cases()]
         for lab, cl in cases:

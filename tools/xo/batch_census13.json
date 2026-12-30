@@ -4,7 +4,7 @@
  "scope_note": "These credits cover 11 Archicad census rows (slab rectangle outlines, composite skins, camera field of view, sun position, north direction and wall inclination) whose feature the kernel has as a small headless function, each rewritten into a measurable clause set and pinned by tables from an independent Python oracles (complex rotation, list model, closed forms, almanac sun model); none claims equality with the reference application output.",
  "claim_map": {
   "file": "four header files, see the groups",
-  "note": "Claimed code: the slab rectangle outlines and slab quantities (bim10_slab.h), the Composite skin and separator line functions (bim8_misc.h), the pinhole field of view, the sun setting and the solar position series (outscape_view.h, outscape_sunpath.h, outscape_calc.h) and the leaning wall (sq30_bimarch2_calc.h), with the constants and the clamp they rely on (kPi, kDegToRad, kRadToDeg, rendermath::Clamp). Each group is gated with every mutant the tool generates for the listed lines (--max-per-line 100, --max 3000, both above the candidate count, so nothing is sampled out), at the branch tip, seed 733. Only lines executed by the tests get a mutant. Defaults and one-line readers that the tool does not mutate (lines 300-308 and 341-342 of bim8_misc.h) are covered by 10 hand-made mutants, all killed (own_mutants_*.json).",
+  "note": "Claimed code: the slab rectangle outlines and slab quantities (bim10_slab.h), the Composite skin and separator line functions (bim8_misc.h), the pinhole field of view, the sun setting and the solar position series (outscape_view.h, outscape_sunpath.h, outscape_calc.h) and the leaning wall (sq30_bimarch2_calc.h), with the constants and the clamp they rely on (kPi, kDegToRad, kRadToDeg, rendermath::Clamp). Each group is gated with every mutant the tool generates for the listed lines (--max-per-line 100, --max 3000, both above the candidate count, so nothing is sampled out), at the branch tip, seed 733; the sun group was gated again at the tip 69133f11 with seed 9157 after zenith and nadir cases (clause c6 of rows 0057 and 0463) were added, which kill both Clamp bound mutants. Only lines executed by the tests get a mutant. Defaults and one-line readers that the tool does not mutate (lines 300-308 and 341-342 of bim8_misc.h) are covered by 10 hand-made mutants, all killed (own_mutants_*.json).",
   "tests_run": "all 11 tests of the family against every group",
   "groups": [
    {
@@ -342,6 +342,10 @@
     {
      "id": "c3",
      "text": "declination, equation of time and hour angle equal the independent implementation; the azimuth stays in 0 to under 360 and the hour angle in the half turn each side of 0"
+    },
+    {
+     "id": "c6",
+     "text": "with the sun at the zenith or the nadir (found where the raw sine of the elevation falls an ulp outside -1..1) the elevation is not NaN and is at least 89.99 or at most -89.99 degrees, and equals the independent implementation"
     }
    ],
    "gate_files": [
@@ -366,6 +370,10 @@
     {
      "id": "c5",
      "text": "a sun below the horizon (night, negative up component), high overhead and at the horizon is given the same way"
+    },
+    {
+     "id": "c6",
+     "text": "a sun exactly at the zenith or the nadir gives a direction without NaN, of length 1 and with up component near 1 or -1, for a north angle of 20 degrees"
     }
    ],
    "gate_files": [
