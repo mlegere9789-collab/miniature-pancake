@@ -113,15 +113,14 @@ bool FilletByDistance(P2 a, P2 b, P2 c, double d, Fillet& out) {
   const double cross = nux * nvy - nuy * nvx;
   const double dot = nux * nvx + nuy * nvy;
   if (std::fabs(cross) < 1e-9) return false;
-  const double theta = std::atan2(std::fabs(cross), dot);  // angle between the two edges, in (0, pi)
-  const double r = d * std::tan(theta / 2.0);
-  const double bx = nux + nvx, by = nuy + nvy;
-  const double lb = std::sqrt(bx * bx + by * by);
-  const double reach = d / std::cos(theta / 2.0);
+  // tan(theta / 2) written so that neither a blunt nor a nearly straight corner loses digits
+  const double half_tan = dot < 0 ? (1.0 - dot) / std::fabs(cross) : std::fabs(cross) / (1.0 + dot);
+  const double r = d * half_tan;
+  const double side = cross > 0 ? 1.0 : -1.0;  // the second edge lies to the left (1) or right (-1) of the first
   Fillet f;
   f.t1 = P2{b.x + d * nux, b.y + d * nuy};
   f.t2 = P2{b.x + d * nvx, b.y + d * nvy};
-  f.centre = P2{b.x + reach * bx / lb, b.y + reach * by / lb};
+  f.centre = P2{f.t1.x - side * r * nuy, f.t1.y + side * r * nux};  // the normal to the first edge at its tangent point, towards the second edge
   f.radius = r;
   out = f;
   return true;

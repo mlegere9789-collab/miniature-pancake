@@ -151,12 +151,16 @@ inline const std::vector<TimeCase> k_time = {
     {"hours carry into days", "c3", 49.0, 0.0, 0.0, false, 2L, 1, 0, 0.0, 1e-09},
     {"the carry reaches a full day exactly", "c3", 23.0, 59.0, 60.0, false, 1L, 0, 0, 0.0, 1e-09},
     {"all carry together", "c3", 47.0, 119.0, 3601.0, false, 2L, 1, 59, 1.0, 1e-09},
+    {"the supported total exactly", "c4", 0.0, 0.0, 1000000000000.0, false, 11574074L, 1, 46, 40.0, 1e-09},
+    {"a total just inside the limit", "c4", 0.0, 0.0, 999999999999.5, false, 11574074L, 1, 46, 39.5, 1e-09},
     {"a negative part cancelled by a positive one", "c4", 2.0, -30.0, 0.0, false, 0L, 1, 30, 0.0, 1e-09},
     {"a total of exactly zero from negative parts", "c4", 1.0, -60.0, 0.0, false, 0L, 0, 0, 0.0, 1e-09},
     {"a negative total", "c5", -1.0, 0.0, 0.0, true, 0L, 0, 0, 0.0, 1e-09},
     {"negative total from mixed parts", "c5", 1.0, -61.0, 0.0, true, 0L, 0, 0, 0.0, 1e-09},
     {"not a number", "c5", std::numeric_limits<double>::quiet_NaN(), 0.0, 0.0, true, 0L, 0, 0, 0.0, 1e-09},
     {"beyond the supported total", "c5", 1000000000.0, 0.0, 0.0, true, 0L, 0, 0, 0.0, 1e-09},
+    {"just beyond the supported total", "c5", 0.0, 0.0, 1000000000001.0, true, 0L, 0, 0, 0.0, 1e-09},
+    {"well beyond the supported total in seconds", "c5", 0.0, 0.0, 1500000000000.0, true, 0L, 0, 0, 0.0, 1e-09},
 };
 
 inline const std::vector<FilletCase> k_fil = {
@@ -178,6 +182,11 @@ inline const std::vector<FilletCase> k_fil = {
     {"a very open corner", "c2", {10.0, 0.0}, {0.0, 0.0}, {-10.0, 1.0}, 1.0, false, {1.0, 0.0}, {-0.9950371902099892, 0.09950371902099886}, {1.0, 20.0498756211209}, 20.0498756211209, 1e-10},
     {"the distance equals the shorter edge", "c1", {6.0, 0.0}, {0.0, 0.0}, {0.0, 10.0}, 6.0, false, {6.0, 0.0}, {3.6739403974420594e-16, 6.0}, {6.0, 5.999999999999999}, 5.999999999999999, 1e-10},
     {"the distance equals the shorter edge", "c2", {6.0, 0.0}, {0.0, 0.0}, {0.0, 10.0}, 6.0, false, {6.0, 0.0}, {3.6739403974420594e-16, 6.0}, {6.0, 5.999999999999999}, 5.999999999999999, 1e-10},
+    {"almost straight, still accepted", "c1", {10.0, 0.0}, {0.0, 0.0}, {-10.0, 5e-06}, 1.0, false, {1.0, 0.0}, {-0.999999999999875, 4.999999999999375e-07}, {1.0, 4000000.0000002496}, 4000000.0000002496, 1e-10},
+    {"almost straight, still accepted", "c2", {10.0, 0.0}, {0.0, 0.0}, {-10.0, 5e-06}, 1.0, false, {1.0, 0.0}, {-0.999999999999875, 4.999999999999375e-07}, {1.0, 4000000.0000002496}, 4000000.0000002496, 1e-06},
+    {"almost straight the other way, still accepted", "c1", {10.0, 0.0}, {0.0, 0.0}, {-10.0, -5e-06}, 1.0, false, {1.0, 0.0}, {-0.999999999999875, -4.999999999999375e-07}, {1.0, -4000000.0000002496}, 4000000.0000002496, 1e-10},
+    {"almost straight the other way, still accepted", "c2", {10.0, 0.0}, {0.0, 0.0}, {-10.0, -5e-06}, 1.0, false, {1.0, 0.0}, {-0.999999999999875, -4.999999999999375e-07}, {1.0, -4000000.0000002496}, 4000000.0000002496, 1e-06},
+    {"almost straight, closer than the limit", "c3", {10.0, 0.0}, {0.0, 0.0}, {-10.0, 5e-09}, 1.0, true, {0.0, 0.0}, {0.0, 0.0}, {0.0, 0.0}, 0.0, 1e-10},
     {"distance above the shorter edge", "c3", {6.0, 0.0}, {0.0, 0.0}, {0.0, 10.0}, 6.001, true, {0.0, 0.0}, {0.0, 0.0}, {0.0, 0.0}, 0.0, 1e-10},
     {"distance zero", "c3", {6.0, 0.0}, {0.0, 0.0}, {0.0, 10.0}, 0.0, true, {0.0, 0.0}, {0.0, 0.0}, {0.0, 0.0}, 0.0, 1e-10},
     {"negative distance", "c3", {6.0, 0.0}, {0.0, 0.0}, {0.0, 10.0}, -1.0, true, {0.0, 0.0}, {0.0, 0.0}, {0.0, 0.0}, 0.0, 1e-10},

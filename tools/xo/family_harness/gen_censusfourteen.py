@@ -226,11 +226,12 @@ for lab, h, m, s, cl in [
     ("fractional hours", 1.5, 0.0, 0.0, "c2"), ("fractional minutes", 0.0, 90.25, 0.0, "c2"), ("fractional seconds", 0.0, 0.0, 3661.5, "c2"), ("all three fractional", 0.25, 0.5, 0.25, "c2"),
     ("seconds carry into minutes", 0.0, 0.0, 75.0, "c3"), ("minutes carry into hours", 0.0, 125.0, 0.0, "c3"), ("hours carry into days", 49.0, 0.0, 0.0, "c3"),
     ("the carry reaches a full day exactly", 23.0, 59.0, 60.0, "c3"), ("all carry together", 47.0, 119.0, 3601.0, "c3"),
+    ("the supported total exactly", 0.0, 0.0, 1e12, "c4"), ("a total just inside the limit", 0.0, 0.0, 999999999999.5, "c4"),
     ("a negative part cancelled by a positive one", 2.0, -30.0, 0.0, "c4"), ("a total of exactly zero from negative parts", 1.0, -60.0, 0.0, "c4"),
 ]:
     dd, hh, mm, ss = time_oracle(h, m, s)
     tm.append((lab, cl, h, m, s, False, dd, hh, mm, ss, 1e-9))
-for lab, h, m, s in [("a negative total", -1.0, 0.0, 0.0), ("negative total from mixed parts", 1.0, -61.0, 0.0), ("not a number", float("nan"), 0.0, 0.0), ("beyond the supported total", 1e9, 0.0, 0.0)]:
+for lab, h, m, s in [("a negative total", -1.0, 0.0, 0.0), ("negative total from mixed parts", 1.0, -61.0, 0.0), ("not a number", float("nan"), 0.0, 0.0), ("beyond the supported total", 1e9, 0.0, 0.0), ("just beyond the supported total", 0.0, 0.0, 1000000000001.0), ("well beyond the supported total in seconds", 0.0, 0.0, 1.5e12)]:
     tm.append((lab, "c5", h, m, s, True, 0, 0, 0, 0.0, 1e-9))
 def dn(x):
     return "std::numeric_limits<double>::quiet_NaN()" if x != x else d(x)
@@ -252,6 +253,24 @@ def fillet_oracle(a, bp, c, dist):
     return t1, t2, centre, r
 
 
+def fillet_oracle_exact(a, bp, c, dist):
+    """50 digit decimal arithmetic: unit vectors, then the circle through the tangent points from the normal at the first one"""
+    from decimal import Decimal as D, getcontext
+    getcontext().prec = 60
+    ux, uy, vx, vy = D(a[0]) - D(bp[0]), D(a[1]) - D(bp[1]), D(c[0]) - D(bp[0]), D(c[1]) - D(bp[1])
+    lu, lv = (ux * ux + uy * uy).sqrt(), (vx * vx + vy * vy).sqrt()
+    ux, uy, vx, vy = ux / lu, uy / lu, vx / lv, vy / lv
+    cross = ux * vy - uy * vx
+    dot = ux * vx + uy * vy
+    dd = D(dist)
+    r = dd * (D(1) - dot) / abs(cross) if dot < 0 else dd * abs(cross) / (D(1) + dot)
+    side = D(1) if cross > 0 else D(-1)
+    t1 = (D(bp[0]) + dd * ux, D(bp[1]) + dd * uy)
+    t2 = (D(bp[0]) + dd * vx, D(bp[1]) + dd * vy)
+    cc = (t1[0] - side * r * uy, t1[1] + side * r * ux)
+    return tuple(float(x) for x in t1), tuple(float(x) for x in t2), tuple(float(x) for x in cc), float(r)
+
+
 fil = []
 for lab, a, bp, c, dist, cls in [
     ("a right angle", (10.0, 0.0), (0.0, 0.0), (0.0, 10.0), 2.0, ("c1", "c2")), ("a right angle turning the other way", (10.0, 0.0), (0.0, 0.0), (0.0, -10.0), 3.0, ("c1", "c2")),
@@ -263,8 +282,12 @@ for lab, a, bp, c, dist, cls in [
     t1, t2, cc, r = fillet_oracle(a, bp, c, dist)
     for cl in cls:
         fil.append((lab, cl, a, bp, c, dist, False, t1, t2, cc, r, 1e-10))
+for lab, a, bp, c, dist in [("almost straight, still accepted", (10.0, 0.0), (0.0, 0.0), (-10.0, 5e-6), 1.0), ("almost straight the other way, still accepted", (10.0, 0.0), (0.0, 0.0), (-10.0, -5e-6), 1.0)]:
+    t1, t2, cc, r = fillet_oracle_exact(a, bp, c, dist)
+    for cl in ("c1", "c2"):
+        fil.append((lab, cl, a, bp, c, dist, False, t1, t2, cc, r, 1e-6 if cl == "c2" else 1e-10))
 Z = (0.0, 0.0)
-for lab, a, bp, c, dist in [("distance above the shorter edge", (6.0, 0.0), (0.0, 0.0), (0.0, 10.0), 6.001), ("distance zero", (6.0, 0.0), (0.0, 0.0), (0.0, 10.0), 0.0),
+for lab, a, bp, c, dist in [("almost straight, closer than the limit", (10.0, 0.0), (0.0, 0.0), (-10.0, 5e-9), 1.0),("distance above the shorter edge", (6.0, 0.0), (0.0, 0.0), (0.0, 10.0), 6.001), ("distance zero", (6.0, 0.0), (0.0, 0.0), (0.0, 10.0), 0.0),
                             ("negative distance", (6.0, 0.0), (0.0, 0.0), (0.0, 10.0), -1.0), ("the edges on one line, opposite ways", (6.0, 0.0), (0.0, 0.0), (-6.0, 0.0), 1.0),
                             ("the edges on one line, same way", (6.0, 0.0), (0.0, 0.0), (3.0, 0.0), 1.0), ("a zero length first edge", (0.0, 0.0), (0.0, 0.0), (0.0, 5.0), 1.0),
                             ("a zero length second edge", (5.0, 0.0), (0.0, 0.0), (0.0, 0.0), 1.0), ("distance above the shorter edge, other edge", (10.0, 0.0), (0.0, 0.0), (0.0, 4.0), 4.5)]:

@@ -140,7 +140,7 @@ inline int CheckSplit(const char* row, const std::vector<SplitCase>& cases, cons
     ++n;
     std::vector<k::Branch> tree;
     for (const BranchData& b : c.tree) tree.push_back(k::Branch{b.path, b.items});
-    std::vector<k::Branch> matched, rest;
+    std::vector<k::Branch> matched = {k::Branch{{99}, {"stale"}}}, rest = {k::Branch{{98}, {"stale"}}};  // the call must clear both
     k::SplitTree(tree, c.mask, matched, rest);
     auto same = [&](const std::vector<k::Branch>& got, const std::vector<int>& want) {
       if (got.size() != want.size()) return false;
