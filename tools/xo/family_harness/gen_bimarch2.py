@@ -14,6 +14,11 @@ OUT = os.path.join(ROOT, "dino8-kernel", "tests", "extra", "data", "fam_bimarch2
 rnd = random.Random(30210)
 
 
+def rad(deg):
+    return deg * math.pi / 180.0  # same operation order as the code under test
+
+
+
 def fmt(v):
     if isinstance(v, bool):
         return "1.0" if v else "0.0"
@@ -274,6 +279,8 @@ for lab, cf, cl, fr, elev, to, how, sk in [
         ("bottom to top, moves", -1, -1, 1, 3.0, 0, 0, [0.3]), ("bottom to top, kept", -1, -1, 1, 3.0, 0, 1, [0.3]),
         ("composite top to core top, moves", 2, 2, 0, 3.0, 2, 0, skins4), ("composite top to core top, kept", 2, 2, 0, 3.0, 2, 1, skins4),
         ("composite core bottom to top, kept", 2, 2, 3, 1.0, 0, 1, skins4), ("composite core bottom to bottom, moves", 2, 2, 3, 1.0, 1, 0, skins4),
+        ("keep, core first skin, to core top", 0, 0, 0, 3.0, 2, 1, skins4), ("keep, core first skin, to core bottom", 0, 0, 1, 3.0, 3, 1, skins4),
+        ("keep, target core plane without a core refused", -1, -1, 0, 3.0, 2, 1, skins4), ("keep, target core bottom without a core refused", -1, -1, 1, 3.0, 3, 1, skins4),
         ("same plane moves nothing", 2, 2, 2, 1.5, 2, 0, skins4), ("same plane kept", 2, 2, 2, 1.5, 2, 1, skins4),
         ("target core plane without core refused", -1, -1, 0, 3.0, 2, 0, skins4), ("source core plane without core refused", -1, -1, 3, 3.0, 0, 1, skins4),
         ("invalid skin refused", -1, -1, 0, 3.0, 1, 0, [0.3, 0.0])]:
@@ -287,7 +294,7 @@ t = T("DoubleSlantCases", "in: length, height, bottom plan thickness, outside ti
 def dslant(L, h, tb, ao, ai):
     if not (L > 0 and h > 0 and tb > 0 and -90 < ao < 90 and -90 < ai < 90):
         return [0] * 7
-    to, ti = math.tan(math.radians(ao)), math.tan(math.radians(ai))
+    to, ti = math.tan(rad(ao)), math.tan(rad(ai))
     # section polygon (outside bottom, inside bottom, inside top, outside top) by the shoelace formula
     pts = [(0.0, 0.0), (tb, 0.0), (tb + h * ti, h), (h * to, h)]
     top = tb + h * (ti - to)
@@ -310,19 +317,21 @@ for lab, a in [("parallel faces tilted 10 degrees", (5.0, 3.0, 0.3, 10.0, 10.0))
                ("steep tilts", (2.0, 1.0, 0.5, 60.0, 60.0)), ("negative outside tilt", (2.0, 1.0, 0.5, -30.0, -30.0)),
                ("outside tilt of -90 refused", (3.0, 2.0, 0.3, -90.0, 0.0)), ("inside tilt of 90 refused", (3.0, 2.0, 0.3, 0.0, 90.0)),
                ("outside tilt of 89.9", (3.0, 2.0, 0.3, 89.9, 89.9)), ("outside tilt of -89.9", (3.0, 2.0, 0.3, -89.9, 0.0)), ("inside tilt of 89.9", (3.0, 2.0, 0.3, 0.0, 89.9)),
-               ("inside tilt of -89.9 refused", (3.0, 2.0, 0.3, 0.0, -89.9)), ("short wall of 0.5", (0.5, 2.0, 0.3, 5.0, 5.0)), ("low wall of 0.5", (3.0, 0.5, 0.3, 5.0, 5.0))]:
+               ("inside tilt of -89.9 refused", (3.0, 2.0, 0.3, 0.0, -89.9)), ("outside tilt of 100 refused", (3.0, 2.0, 0.3, 100.0, 0.0)), ("inside tilt of 100 refused", (3.0, 2.0, 0.3, -85.0, 100.0)),
+               ("outside tilt of -100 refused", (3.0, 2.0, 0.3, -100.0, 85.0)), ("inside tilt of -100 refused", (3.0, 2.0, 0.3, -85.0, -100.0)),
+               ("short wall of 0.5", (0.5, 2.0, 0.3, 5.0, 5.0)), ("low wall of 0.5", (3.0, 0.5, 0.3, 5.0, 5.0))]:
     t.add(lab, a, dslant(*a))
 # faces meeting exactly at the top: search the tilt of the outside face whose computed top thickness is exactly 0, and its neighbour just beyond
 tb_, h_ = 0.5, 2.0
 ang = math.degrees(math.atan(tb_ / h_))
 for _ in range(2000):
-    if tb_ + h_ * (0.0 - math.tan(math.radians(ang))) == 0.0:
+    if tb_ + h_ * (0.0 - math.tan(rad(ang))) == 0.0:
         break
-    ang = math.nextafter(ang, 90.0) if tb_ + h_ * (0.0 - math.tan(math.radians(ang))) > 0 else math.nextafter(ang, 0.0)
-assert tb_ + h_ * (0.0 - math.tan(math.radians(ang))) == 0.0
+    ang = math.nextafter(ang, 90.0) if tb_ + h_ * (0.0 - math.tan(rad(ang))) > 0 else math.nextafter(ang, 0.0)
+assert tb_ + h_ * (0.0 - math.tan(rad(ang))) == 0.0
 t.add("faces meeting exactly at the top", (3.0, h_, tb_, ang, 0.0), dslant(3.0, h_, tb_, ang, 0.0))
 ang2 = ang
-while tb_ + h_ * (0.0 - math.tan(math.radians(ang2))) >= 0.0:
+while tb_ + h_ * (0.0 - math.tan(rad(ang2))) >= 0.0:
     ang2 = math.nextafter(ang2, 90.0)
 t.add("faces crossing by one step below the top refused", (3.0, h_, tb_, ang2, 0.0), dslant(3.0, h_, tb_, ang2, 0.0))
 # existing single slant (SlantedWall): in: L, h, angle, layers...   want: ok, top_offset, slant_height, face_area, volume, plan_width, layer_volumes..., layer_plan_widths...
@@ -397,8 +406,8 @@ for lab, a in [("6 m by 1.5 m module", (6.0, 0, 1.5, 0.0, 0)), ("6.4 m by 1.5 m 
                ("count not an integer refused", (6.0, 2, 2.5, 0.0, 0)), ("count of 0 refused", (6.0, 2, 0.0, 0.0, 0)), ("count of 2.0000000001 accepted", (6.0, 2, 2.0000000001, 0.0, 0)),
                ("origin at the end refused", (6.0, 0, 1.0, 6.0, 0)), ("origin just before the end", (6.0, 0, 1.0, 5.999, 0)), ("negative origin refused", (6.0, 0, 1.0, -0.1, 0)),
                ("zero length refused", (0.0, 0, 1.0, 0.0, 0)), ("zero value refused", (6.0, 0, 0.0, 0.0, 0)), ("negative value refused", (6.0, 1, -1.0, 0.0, 0)),
-               ("6 m by 1.5 m module with the remainder split", (6.0, 0, 1.5, 0.0, 2)), ("ratio 5e-7 below a whole number", (3.0, 0, 1.0000005, 0.0, 0)),
-               ("remainder of 5e-10 is dropped", (3.0000000005, 0, 1.0, 0.0, 0)), ("remainder of 2e-9 is kept", (3.000000002, 0, 1.0, 0.0, 0)),
+               ("6 m by 1.5 m module with the remainder split", (6.0, 0, 1.5, 0.0, 2)), ("ratio 5e-7 below a whole number", (2.9999995, 0, 1.0, 0.0, 0)),
+               ("remainder of 5e-10 is dropped", (3.0000000005, 0, 1.0, 0.0, 0)), ("remainder of 5e-10 after modules of 2 is dropped", (6.0000000005, 0, 2.0, 0.0, 0)), ("remainder of 2e-9 is kept", (3.000000002, 0, 1.0, 0.0, 0)),
                ("remainder of exactly 1e-9 is kept", (1e-9, 0, 1.0, 0.0, 0)), ("count of 2.0000005 refused", (6.0, 2, 2.0000005, 0.0, 0)),
                ("count of 1e-10 refused", (6.0, 2, 1e-10, 0.0, 0)), ("count of 2.9999999999 accepted", (6.0, 2, 2.9999999999, 0.0, 0)),
                ("best division of a short length", (0.2, 1, 1.0, 0.0, 0)), ("best division just above half", (1.0, 1, 1.9, 0.0, 0)),
@@ -568,6 +577,8 @@ t.add("collinear on the axis refused", [0, 0, 3, 0, 7, 0], [0])
 arc_case("counter-clockwise across the 180 degree branch cut", 0.0, 0.0, 3.0, 150.0, 200.0, 250.0, True, [0.25])
 arc_case("clockwise across the 180 degree branch cut", 2.0, -1.0, 2.5, 170.0, 200.0, 250.0, False, [-0.25])
 arc_case("small radius counter-clockwise", 0.5, 0.5, 0.2, 10.0, 50.0, 100.0, True, [0.05])
+arc_case("half turn with the chord rounding above the diameter", 0.0, -1.0, 1.1, 60.0, 150.0, 240.0, True, [])
+arc_case("small radius major arc", 0.0, 0.0, 0.2, 20.0, 150.0, 320.0, True, [0.01])
 arc_case("counter-clockwise past 360 degrees", 0.0, 0.0, 4.0, 300.0, 330.0, 420.0, True, [])
 arc_case("clockwise three quarters", 1.0, 1.0, 2.0, 20.0, 200.0, 330.0, False, [0.1])
 arc_case("counter-clockwise third quadrant start", -2.0, -3.0, 1.5, 200.0, 230.0, 260.0, True, [])
@@ -752,20 +763,20 @@ for lab, a in [("top to a slab bottom at 3.1", (0.0, 3.0, 1, 0, 3.1, -0.3, 0.9, 
     t.add(lab, a, adjust(*a))
 
 # ------------------------------------------------------------------------------------------------------ distribute (EDIT-0008)
-# in: axis(0 X,1 Y,2 diagonal), anchor(0 low,1 centre,2 high,3 point), px, py, n, boxes (minx,miny,maxx,maxy)*   want: ok, (dx,dy)*
-t = T("DistributeCases", "in: axis(0 X,1 Y,2 diagonal), anchor(0 low,1 centre,2 high,3 point), point offset x, y, count, boxes min x, min y, max x, max y; want: ok, then dx, dy of every box in the order given")
+# in: axis(0 X,1 Y,2 diagonal), anchor(0 low,1 centre,2 high), n, boxes (minx,miny,maxx,maxy)*   want: ok, (dx,dy)*
+t = T("DistributeCases", "in: axis(0 X,1 Y,2 diagonal), anchor(0 low corner,1 centre,2 high corner), count, boxes min x, min y, max x, max y; want: ok, then dx, dy of every box in the order given")
 
 
-def anchor(b, k, px, py):
+def anchor(b, k):
     mnx, mny, mxx, mxy = b
-    return [(mnx, mny), ((mnx + mxx) / 2.0, (mny + mxy) / 2.0), (mxx, mxy), (mnx + px, mny + py)][k]
+    return [(mnx, mny), ((mnx + mxx) / 2.0, (mny + mxy) / 2.0), (mxx, mxy)][k]
 
 
-def distribute(axis, k, px, py, boxes):
+def distribute(axis, k, boxes):
     n = len(boxes)
     if n < 2:
         return [0]
-    a = [anchor(b, k, px, py) for b in boxes]
+    a = [anchor(b, k) for b in boxes]
     key = (lambda i: (a[i][1], i)) if axis == 1 else (lambda i: (a[i][0], i))
     order = sorted(range(n), key=key)
     lo, hi = a[order[0]], a[order[-1]]
@@ -778,27 +789,25 @@ def distribute(axis, k, px, py, boxes):
     return [1] + [c for m in mv for c in m]
 
 
-def add_dist(lab, axis, k, px, py, boxes):
-    t.add(lab, [axis, k, px, py, len(boxes)] + [c for b in boxes for c in b], distribute(axis, k, px, py, boxes))
+def add_dist(lab, axis, k, boxes):
+    t.add(lab, [axis, k, len(boxes)] + [c for b in boxes for c in b], distribute(axis, k, boxes))
 
 
 cols = [(0, 0, 1, 1), (1.3, 0, 2.3, 1), (5.2, 0, 6.2, 1), (6.1, 0, 7.1, 1), (7, 0, 8, 1)]
-add_dist("5 columns along X by low edges", 0, 0, 0, 0, cols)
-add_dist("5 columns along X by centres", 0, 1, 0, 0, cols)
-add_dist("5 columns along X by high edges", 0, 2, 0, 0, cols)
-add_dist("5 columns along X by a chosen point", 0, 3, 0.25, 0.5, cols)
-add_dist("shuffled order along X", 0, 1, 0, 0, [cols[3], cols[0], cols[4], cols[2], cols[1]])
-add_dist("along Y by centres", 1, 1, 0, 0, [(0, 0, 1, 2), (3, 1.0, 4, 2.0), (2, 5, 3, 7), (0, 9, 2, 10)])
-add_dist("along Y by high edges", 1, 2, 0, 0, [(0, 0, 1, 2), (3, 0.5, 4, 2.0), (2, 5, 3, 7), (0, 9, 2, 10)])
-add_dist("diagonal by centres", 2, 1, 0, 0, [(0, 0, 1, 1), (3, 0, 4, 1), (2, 5, 3, 6), (8, 12, 9, 13)])
-add_dist("diagonal by low corners reorders by x", 2, 0, 0, 0, [(8, 12, 9, 13), (3, 0, 4, 1), (0, 0, 1, 1), (2, 5, 3, 6)])
-add_dist("two boxes stay", 0, 1, 0, 0, [(0, 0, 1, 1), (5, 5, 6, 6)])
-add_dist("three boxes middle to the middle", 0, 0, 0, 0, [(0, 0, 1, 1), (1, 0, 2, 1), (10, 0, 11, 1)])
-add_dist("equal anchors keep input order", 0, 0, 0, 0, [(0, 0, 1, 1), (0, 5, 1, 6), (0, 9, 1, 10), (6, 0, 7, 1)])
-add_dist("along Y by a chosen point", 1, 3, 0.3, 0.7, [(0, 0, 1, 2), (3, 1.0, 4, 2.0), (2, 5, 3, 7), (0, 9, 2, 10)])
-add_dist("along the diagonal by a chosen point", 2, 3, 0.3, 0.7, [(0, 0, 1, 1), (3, 0, 4, 1), (2, 5, 3, 6), (8, 12, 9, 13)])
-add_dist("a single box refused", 0, 1, 0, 0, [(0, 0, 1, 1)])
-add_dist("no boxes refused", 0, 1, 0, 0, [])
+add_dist("5 columns between 0 and 8 with gaps of 2", 0, 0, [(0, 0, 1, 1), (1, 0, 2, 1), (5, 0, 6, 1), (6, 0, 7, 1), (8, 0, 9, 1)])
+add_dist("5 columns along X by low corners", 0, 0, cols)
+add_dist("5 columns along X by centres", 0, 1, cols)
+add_dist("5 columns along X by high edges", 0, 2, cols)
+add_dist("shuffled order along X", 0, 1, [cols[3], cols[0], cols[4], cols[2], cols[1]])
+add_dist("along Y by centres", 1, 1, [(0, 0, 1, 2), (3, 1.0, 4, 2.0), (2, 5, 3, 7), (0, 9, 2, 10)])
+add_dist("along Y by high edges", 1, 2, [(0, 0, 1, 2), (3, 0.5, 4, 2.0), (2, 5, 3, 7), (0, 9, 2, 10)])
+add_dist("diagonal by centres", 2, 1, [(0, 0, 1, 1), (3, 0, 4, 1), (2, 5, 3, 6), (8, 12, 9, 13)])
+add_dist("diagonal by low corners reorders by x", 2, 0, [(8, 12, 9, 13), (3, 0, 4, 1), (0, 0, 1, 1), (2, 5, 3, 6)])
+add_dist("two boxes stay", 0, 1, [(0, 0, 1, 1), (5, 5, 6, 6)])
+add_dist("three boxes middle to the middle", 0, 0, [(0, 0, 1, 1), (1, 0, 2, 1), (10, 0, 11, 1)])
+add_dist("equal anchors keep input order", 0, 0, [(0, 0, 1, 1), (0, 5, 1, 6), (0, 9, 1, 10), (6, 0, 7, 1)])
+add_dist("a single box refused", 0, 1, [(0, 0, 1, 1)])
+add_dist("no boxes refused", 0, 1, [])
 
 # ------------------------------------------------------------------------------------------------------ align (EDIT-0009)
 # in: side(0 left,1 right,2 bottom,3 top,4 centre x,5 centre y), n, boxes   want: ok, (dx,dy)*

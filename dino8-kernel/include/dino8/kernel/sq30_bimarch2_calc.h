@@ -500,7 +500,7 @@ inline RoofProfile MakeRoofProfile(double home_elevation, double pivot_offset, d
 // Roof surface elevation at horizontal distance d >= 0 from the pivot line (false for a negative distance or an invalid profile). A flat segment
 // never reaches the next level, so it continues to infinity.
 inline bool RoofElevationAt(const RoofProfile& p, double d, double* z) {
-  if (!p.ok || d < 0) return false;
+  if (!p.ok || !(d >= 0)) return false;
   double start_d = 0, start_z = p.levels[0].elevation;
   for (std::size_t i = 0; i < p.levels.size(); ++i) {
     const double slope = std::tan(Rad(p.levels[i].pitch_deg));
@@ -563,34 +563,27 @@ inline AdjustResult AdjustToSlabs(const AdjustInput& in) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------
-// Distribute and align boxes. A box is its extent; the anchor of a box is its low edge, centre or high edge on the axis (or a chosen point
-// given as an offset from the low corner, taken on both axes).
+// Distribute and align boxes. A box is its extent; the anchor of a box is its low corner, centre or high corner.
 struct Box {
   double min_x = 0, min_y = 0, max_x = 0, max_y = 0;
 };
 enum class DistAxis { X, Y, Diagonal };
-enum class AnchorKind { Low, Centre, High, Point };
+enum class AnchorKind { Low, Centre, High };
 struct Move {
   double dx = 0, dy = 0;
 };
-inline Pt2 BoxAnchor(const Box& b, AnchorKind k, double px, double py) {
-  switch (k) {
-    case AnchorKind::Low: return {b.min_x, b.min_y};
-    case AnchorKind::Centre: return {(b.min_x + b.max_x) / 2.0, (b.min_y + b.max_y) / 2.0};
-    case AnchorKind::High: return {b.max_x, b.max_y};
-    case AnchorKind::Point: return {b.min_x + px, b.min_y + py};
-  }
-  return {};
+inline Pt2 BoxAnchor(const Box& b, AnchorKind k) {
+  return k == AnchorKind::Low ? Pt2{b.min_x, b.min_y} : k == AnchorKind::Centre ? Pt2{(b.min_x + b.max_x) / 2.0, (b.min_y + b.max_y) / 2.0} : Pt2{b.max_x, b.max_y};
 }
 // Translations (one per box, in the order given) that spread the anchors evenly between the two outermost anchors; the outermost stay.
 // X and Y move only along their axis; Diagonal orders the anchors by x, puts them on the line between the outermost two and moves both.
-inline std::vector<Move> DistributeBoxes(const std::vector<Box>& boxes, DistAxis axis, AnchorKind kind, double px, double py, bool* ok) {
+inline std::vector<Move> DistributeBoxes(const std::vector<Box>& boxes, DistAxis axis, AnchorKind kind, bool* ok) {
   std::vector<Move> mv(boxes.size());
   *ok = false;
   const std::size_t n = boxes.size();
   if (n < 2) return {};
   std::vector<Pt2> a(n);
-  for (std::size_t i = 0; i < n; ++i) a[i] = BoxAnchor(boxes[i], kind, px, py);
+  for (std::size_t i = 0; i < n; ++i) a[i] = BoxAnchor(boxes[i], kind);
   std::vector<std::size_t> order(n);
   std::iota(order.begin(), order.end(), std::size_t(0));
   std::stable_sort(order.begin(), order.end(), [&](std::size_t u, std::size_t v) {

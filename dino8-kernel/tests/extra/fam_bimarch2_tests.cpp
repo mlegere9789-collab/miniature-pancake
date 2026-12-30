@@ -404,11 +404,11 @@ inline Vec MovesVec(const std::vector<bm::Move>& mv) {
   return v;
 }
 inline Vec EvalDistribute(const Case& c) {
-  const std::size_t n = static_cast<std::size_t>(c.in[4]);
+  const std::size_t n = static_cast<std::size_t>(c.in[2]);
   const bm::DistAxis axis = c.in[0] == 0 ? bm::DistAxis::X : (c.in[0] == 1 ? bm::DistAxis::Y : bm::DistAxis::Diagonal);
   const bm::AnchorKind k = static_cast<bm::AnchorKind>(static_cast<int>(c.in[1]));
   bool ok = false;
-  const std::vector<bm::Move> mv = bm::DistributeBoxes(BoxesFrom(c.in, 5, n), axis, k, c.in[2], c.in[3], &ok);
+  const std::vector<bm::Move> mv = bm::DistributeBoxes(BoxesFrom(c.in, 3, n), axis, k, &ok);
   if (!ok) return Refusal(1);
   return MovesVec(mv);
 }
