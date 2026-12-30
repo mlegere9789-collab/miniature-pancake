@@ -33,7 +33,7 @@ for g in a.gate:
 rate = killed / float(killed + survived)
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
             "scope_note": "These %d credits cover closed-form mass properties (volume, surface area, centroid, centroidal moments and products of inertia, bounding box) of the kernel's box, sphere, cylinder, cone and frustum, of extrusions and revolutions of rectangles and polygons, and of the union, difference, intersection, plane split and separation of axis-aligned boxes, each pinned by a table whose expected values are computed in Python from closed forms; none claims equality with the reference application's command results, prompts or options, which stay in the open remainder rows." % len(rows),
-            "split_rows": [r["split_id"] for r in rows], "rows": []}
+            "rows": []}
 lines = []
 for r in rows:
     cl = claims[r["id"]]
