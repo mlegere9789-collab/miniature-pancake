@@ -85,7 +85,7 @@ CLAIM = {
 }
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
             "scope_note": "These %d credits cover small closed-form kernel geometry used by Rhino-lane commands, each narrowed to the model its table pins: Douglas-Peucker reduction of planar vertex lists, hyperbola construction from foci, vertices or coefficients with exact rational arcs, extending and trimming two straight curves to their common point, control and Greville edit points of NURBS curves, orthogonal projection of NURBS curves onto a plane, end-to-end chains of curves, the value of a polyline curve length, the area and centroid of a planar polygon and the signed volume of a closed mesh. Expected values come from independent Python mathematics (exact Fractions, Bernstein and Cox-de Boor forms, breadth-first search). None claims equality with the reference application's commands, curved cases, or the placed dimension objects, which stay in the open remainder rows." % len(rows),
-            "split_rows": [r["split_id"] for r in rows], "rows": []}
+            "rows": []}
 lines = []
 for r in rows:
     cm = CLAIM[r["id"]]
