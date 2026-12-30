@@ -1,0 +1,386 @@
+{
+ "batch_id": "p2-census11",
+ "branch": "w0-p2-census11",
+ "scope_note": "These credits cover 11 census rows of the bim-struct-mep factory whose feature the kernel has, or now has, as a small closed-form function (voltage drop of a circuit and its conductor choice, fixture units with pipe sizing, the slope check and selectable slopes of pipe runs, sloping a run up or down, duct bottom, middle and top elevation, beam y, z and yz justification), each rewritten into a measurable clause set and pinned by closed-form tables from an independent Python oracle; none claims equality with the reference application's output data.",
+ "claim_map": {
+  "file": "three files, see the groups",
+  "note": "Claimed code: the kernel functions named in each group, gated with every mutant the tool generates for the listed lines; lines left out are named under 'excluded'.",
+  "tests_run": "all tests of the group against its ranges",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census11_gate/wire.json",
+    "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
+    "lines": "664-683",
+    "what": "struct WireChoice and SizeWireByDrop (drop formula for one and three phases, the limit test with its 1e-12 slack, the first sufficient area, the refusal)",
+    "rows": [
+     "D8-REVIT-CENSUS-0273"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census11_gate/plumbing.json",
+    "file": "dino8-kernel/src/sq15_bim_mep.cpp",
+    "lines": "9,78-122,124-163",
+    "what": "the constant kPi, MinimumDrainSlope, CheckDrainRun, DrainViolations, SlopeList (Add, Remove, IsSteep), FlowFromFixtureUnits and SelectPipeSizeForFlow",
+    "excluded": "lines 76 (DefaultDrainSlopeRules, its values are a model-code table that no row here pins) and 10-75 and 164 on (insulation, bends, other functions); no row of this batch claims them",
+    "rows": [
+     "D8-REVIT-CENSUS-0249",
+     "D8-REVIT-CENSUS-0235"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census11_gate/runs.json",
+    "file": "dino8-kernel/include/dino8/kernel/sq28_revit_runs.h",
+    "lines": "1-103",
+    "what": "the whole new header: ElevationsFromReference, SlopeRun, ZShift, YShift, PlaceSection",
+    "rows": [
+     "D8-REVIT-CENSUS-0232",
+     "D8-REVIT-CENSUS-0233",
+     "D8-REVIT-CENSUS-0234",
+     "D8-REVIT-CENSUS-0236",
+     "D8-REVIT-CENSUS-0237",
+     "D8-REVIT-CENSUS-0157",
+     "D8-REVIT-CENSUS-0158",
+     "D8-REVIT-CENSUS-0159"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-REVIT-CENSUS-0273",
+   "tests": [
+    "extra::FamCensusElevenRevitVoltageDrop"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "single phase: the drop volts 2 I (rho / A) L and its percent of the supply voltage for the chosen area (six requests)"
+    },
+    {
+     "id": "c2",
+     "text": "three phase: the factor sqrt(3) in place of 2 for the volts and the percent (five requests)"
+    },
+    {
+     "id": "c3",
+     "text": "the first area (ascending list) that meets the limit is chosen, from a loose limit to one that needs the last area"
+    },
+    {
+     "id": "c4",
+     "text": "limit boundary: a limit equal to the drop, 1e-9 above and 1e-9 below it, exactly 1e-12 below it (the slack makes the sum equal the drop), 5e-13 below it (inside the 1e-12 percent slack) and 5e-12 below it (outside), and a 0.1 percent step on a three phase drop"
+    },
+    {
+     "id": "c5",
+     "text": "refused: no listed area enough (single and three phase), an empty area list, a limit of zero"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census11_gate/wire.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7101"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0249",
+   "tests": [
+    "extra::FamCensusElevenRevitFixtureUnits"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the total units are the sum of count times unit value over the fixture types: five fixture mixes including a zero count and the same name given twice"
+    },
+    {
+     "id": "c2",
+     "text": "the flow from the demand table: below the first point (through the origin), at every point, between points, just inside the last point, a tiny load and a one-point table"
+    },
+    {
+     "id": "c3",
+     "text": "zero units (no fixtures, all counts zero) give zero flow; the first unit-table entry of a duplicated name applies"
+    },
+    {
+     "id": "c4",
+     "text": "refused: units beyond the last point (41 units, and 40 units plus a sink), unknown fixture, negative count, empty table, descending or repeated or zero-first units, a negative flow"
+    },
+    {
+     "id": "c5",
+     "text": "pipe size: the first listed inside diameter whose velocity 4 Q / (pi d^2) is at most the limit, with flows 0.01 percent either side of each limit, and the answers -1 for a flow no diameter carries, a negative flow, a limit of zero and an empty list; non-positive diameters are skipped, a limit below 1 m/s and one equal to the velocity are honoured"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census11_gate/plumbing.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7102"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0235",
+   "tests": [
+    "extra::FamCensusElevenRevitChangeSlope"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the slope is (upstream - downstream) / plan length: falling positive, level zero, rising negative, steep fall"
+    },
+    {
+     "id": "c2",
+     "text": "the minimum fall of the first rule whose limit is above the diameter (limits and neighbours both sides), no rule above the last limit or for an empty list (not judged, minimum -1), a rule with a minimum of 0"
+    },
+    {
+     "id": "c3",
+     "text": "violation boundary: exactly the minimum, 5e-10 under it and exactly 1e-9 under it (a strict boundary) pass; 5e-9 under, half the minimum, zero, and 0.1 percent under it violate; 1e-9 and 0.1 percent over pass; refused: zero or negative diameter or length, a diameter that is not a number"
+    },
+    {
+     "id": "c4",
+     "text": "MinimumDrainSlope: below, at and above the limits, none above the last limit (-1), and the first matching rule of the list order wins"
+    },
+    {
+     "id": "c5",
+     "text": "DrainViolations: the positions of the judged violating runs in order; runs that are not judged are skipped; no runs give an empty list"
+    },
+    {
+     "id": "c6",
+     "text": "the list of selectable slopes: ascending without duplicates, 1e-12 duplicate margin on both sides, refused negative and non-finite values, zero never removed, removal and re-adding, steepness strictly above the limit for either sign with the default and an explicit limit"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census11_gate/plumbing.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7103"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0236",
+   "tests": [
+    "extra::FamCensusElevenRevitSlopeUp"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "end elevation start + slope x length and the signed slope s, eight runs from 2 m to 5 km and from 1e-6 to 100 percent"
+    },
+    {
+     "id": "c2",
+     "text": "a slope of zero keeps the run level at its start elevation"
+    },
+    {
+     "id": "c3",
+     "text": "refused: zero or negative plan length, negative slope, and a start, length or slope that is not a number or infinite"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census11_gate/runs.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7104"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0237",
+   "tests": [
+    "extra::FamCensusElevenRevitSlopeDown"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "end elevation start - slope x length and the signed slope -s, eight runs from 2 m to 5 km and from 1e-6 to 100 percent"
+    },
+    {
+     "id": "c2",
+     "text": "a slope of zero keeps the run level at its start elevation"
+    },
+    {
+     "id": "c3",
+     "text": "refused: zero or negative plan length, negative slope, and a start, length or slope that is not a number or infinite"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census11_gate/runs.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7105"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0232",
+   "tests": [
+    "extra::FamCensusElevenRevitMiddleElevation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the middle elevation when the other two references (bottom, middle, top without middle) are the one given with the height, five ducts"
+    },
+    {
+     "id": "c2",
+     "text": "the middle elevation when it is the one given, five ducts"
+    },
+    {
+     "id": "c3",
+     "text": "refused: zero, negative, not-a-number and infinite height; not-a-number and infinite elevation"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census11_gate/runs.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7106"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0233",
+   "tests": [
+    "extra::FamCensusElevenRevitBottomElevation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the bottom elevation when the other two references (bottom, middle, top without bottom) are the one given with the height, five ducts"
+    },
+    {
+     "id": "c2",
+     "text": "the bottom elevation when it is the one given, five ducts"
+    },
+    {
+     "id": "c3",
+     "text": "refused: zero, negative, not-a-number and infinite height; not-a-number and infinite elevation"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census11_gate/runs.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7107"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0234",
+   "tests": [
+    "extra::FamCensusElevenRevitTopElevation"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the top elevation when the other two references (bottom, middle, top without top) are the one given with the height, five ducts"
+    },
+    {
+     "id": "c2",
+     "text": "the top elevation when it is the one given, five ducts"
+    },
+    {
+     "id": "c3",
+     "text": "refused: zero, negative, not-a-number and infinite height; not-a-number and infinite elevation"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census11_gate/runs.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7108"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0157",
+   "tests": [
+    "extra::FamCensusElevenRevitZJustification"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "without an extra offset: Top, Center, Origin and Bottom for four sections (16 requests)"
+    },
+    {
+     "id": "c2",
+     "text": "with an extra offset added in every option (12 requests with a positive, a negative and a larger offset)"
+    },
+    {
+     "id": "c3",
+     "text": "refused: zero, negative, not-a-number and infinite depth; not-a-number origin; infinite extra offset"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census11_gate/runs.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7109"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0158",
+   "tests": [
+    "extra::FamCensusElevenRevitYJustification"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "without an extra offset: Left, Center, Origin and Right for four sections (16 requests)"
+    },
+    {
+     "id": "c2",
+     "text": "with an extra offset added in every option (12 requests with a positive, a negative and a larger offset)"
+    },
+    {
+     "id": "c3",
+     "text": "refused: zero, negative, not-a-number and infinite width; infinite origin distance; not-a-number extra offset"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census11_gate/runs.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7110"
+   ]
+  },
+  {
+   "id": "D8-REVIT-CENSUS-0159",
+   "tests": [
+    "extra::FamCensusElevenRevitYzJustification"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "all 16 combinations of the four y and four z options with no extra offsets: dy follows the y rule and dz the z rule"
+    },
+    {
+     "id": "c2",
+     "text": "all 16 combinations with a different extra offset on each axis: each extra is added to its own axis only"
+    },
+    {
+     "id": "c3",
+     "text": "refused: zero or negative or not-a-number size on either axis, infinite origin, infinite or not-a-number extra on either axis"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census11_gate/runs.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-REVIT-SPLITB-7111"
+   ]
+  }
+ ]
+}
