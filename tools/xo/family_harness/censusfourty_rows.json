@@ -79,7 +79,7 @@
   "id": "D8-REVIT-CENSUS-2388",
   "program": "revit",
   "kind": "option",
-  "statement": "Dino 8's ifc export profile has the option phase_to_export, which sets the name of the phase that is exported: it exists with default last phase, takes a text of 1 to 64 bytes, refuses every other value with a message naming the option and the reason and leaves the profile unchanged, is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the effect of the option on a written file and equality with the reference application are not part of this row.",
+  "statement": "Dino 8's ifc export profile has the option phase_to_export, which sets the name of the phase that is exported: it exists with default last phase, takes a text of 1 to 64 bytes without control characters, refuses every other value with a message naming the option and the reason and leaves the profile unchanged, is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the effect of the option on a written file and equality with the reference application are not part of this row.",
   "test": "extra::FamExchangeSettingsRevit2388",
   "split_id": "D8-REVIT-SPLITB-9403",
   "desc": "the name of the phase that is exported",
@@ -91,7 +91,7 @@
    },
    {
     "id": "c2",
-    "text": "every accepted spelling (a text of 1 to 64 bytes; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    "text": "every accepted spelling (a text of 1 to 64 bytes without control characters; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
    },
    {
     "id": "c3",
@@ -106,7 +106,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 59 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 68 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -611,7 +611,7 @@
   "id": "D8-REVIT-CENSUS-2408",
   "program": "revit",
   "kind": "option",
-  "statement": "Dino 8's ifc export profile has the option classification_settings, which sets the name of the classification written: it exists with default unclassified, takes a text of 1 to 80 bytes, refuses every other value with a message naming the option and the reason and leaves the profile unchanged, is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the effect of the option on a written file and equality with the reference application are not part of this row.",
+  "statement": "Dino 8's ifc export profile has the option classification_settings, which sets the name of the classification written: it exists with default unclassified, takes a text of 1 to 80 bytes without control characters, refuses every other value with a message naming the option and the reason and leaves the profile unchanged, is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the effect of the option on a written file and equality with the reference application are not part of this row.",
   "test": "extra::FamExchangeSettingsRevit2408",
   "split_id": "D8-REVIT-SPLITB-9417",
   "desc": "the name of the classification written",
@@ -623,7 +623,7 @@
    },
    {
     "id": "c2",
-    "text": "every accepted spelling (a text of 1 to 80 bytes; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    "text": "every accepted spelling (a text of 1 to 80 bytes without control characters; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
    },
    {
     "id": "c3",
@@ -638,7 +638,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 59 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 68 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -649,7 +649,7 @@
   "id": "D8-REVIT-CENSUS-2409",
   "program": "revit",
   "kind": "option",
-  "statement": "Dino 8's ifc export profile has the option property_mapping_file, which sets the path of the property mapping file: it exists with default none, takes a text of 1 to 200 bytes, refuses every other value with a message naming the option and the reason and leaves the profile unchanged, is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the effect of the option on a written file and equality with the reference application are not part of this row.",
+  "statement": "Dino 8's ifc export profile has the option property_mapping_file, which sets the path of the property mapping file: it exists with default none, takes a text of 1 to 200 bytes without control characters, refuses every other value with a message naming the option and the reason and leaves the profile unchanged, is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the effect of the option on a written file and equality with the reference application are not part of this row.",
   "test": "extra::FamExchangeSettingsRevit2409",
   "split_id": "D8-REVIT-SPLITB-9418",
   "desc": "the path of the property mapping file",
@@ -661,7 +661,7 @@
    },
    {
     "id": "c2",
-    "text": "every accepted spelling (a text of 1 to 200 bytes; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    "text": "every accepted spelling (a text of 1 to 200 bytes without control characters; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
    },
    {
     "id": "c3",
@@ -676,7 +676,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 59 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 68 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -725,7 +725,7 @@
   "id": "D8-REVIT-CENSUS-2413",
   "program": "revit",
   "kind": "option",
-  "statement": "Dino 8's ifc export profile has the option export_as_class, which sets the IFC class an element is exported as: it exists with default IfcBuildingElementProxy, takes a text of 1 to 60 bytes that starts with Ifc and continues, refuses every other value with a message naming the option and the reason and leaves the profile unchanged, is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the effect of the option on a written file and equality with the reference application are not part of this row.",
+  "statement": "Dino 8's ifc export profile has the option export_as_class, which sets the IFC class an element is exported as: it exists with default IfcBuildingElementProxy, takes a text of 1 to 60 bytes without control characters that starts with Ifc and continues, refuses every other value with a message naming the option and the reason and leaves the profile unchanged, is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the effect of the option on a written file and equality with the reference application are not part of this row.",
   "test": "extra::FamExchangeSettingsRevit2413",
   "split_id": "D8-REVIT-SPLITB-9420",
   "desc": "the IFC class an element is exported as",
@@ -737,7 +737,7 @@
    },
    {
     "id": "c2",
-    "text": "every accepted spelling (a text of 1 to 60 bytes that starts with Ifc and continues; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
+    "text": "every accepted spelling (a text of 1 to 60 bytes without control characters that starts with Ifc and continues; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step"
    },
    {
     "id": "c3",
@@ -752,7 +752,7 @@
     "text": "undo and redo restore the previous and the later value, a new value ends the redo list, re-entering the current value is not a step, and a refused value is not a step"
    }
   ],
-  "corpus": "generated table: 62 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 68 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -801,7 +801,7 @@
   "id": "D8-REVIT-CENSUS-2410",
   "program": "revit",
   "kind": "map",
-  "statement": "Dino 8 has the mapping table category_class, the table from model categories to IFC classes: keys and values are validated (key a text of 1 to 60 bytes, value a text of 1 to 60 bytes starting with Ifc), an add replaces an existing key's value, a missing key cannot be removed, refused input leaves the table unchanged with a message, the table is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the use of the table when a file is written or read and equality with the reference application are not part of this row.",
+  "statement": "Dino 8 has the mapping table category_class, the table from model categories to IFC classes: keys and values are validated (key a text of 1 to 60 bytes without control characters, value a text of 1 to 60 bytes without control characters starting with Ifc), entries are saved in ascending text order of the canonical key, an add replaces an existing key's value, a missing key cannot be removed, refused input leaves the table unchanged with a message, the table is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the use of the table when a file is written or read and equality with the reference application are not part of this row.",
   "test": "extra::FamExchangeSettingsRevit2410",
   "split_id": "D8-REVIT-SPLITB-9422",
   "desc": "the table from model categories to IFC classes",
@@ -821,14 +821,14 @@
    },
    {
     "id": "c4",
-    "text": "the table saves as key=value lines in ascending key order and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
+    "text": "the table saves as key=value lines in ascending order of the canonical key text compared as text byte by byte (so the whole-number key 10 is saved before 9 and 100 before 2) and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
    },
    {
     "id": "c5",
     "text": "each accepted add, replacement or removal is one undo step, undo and redo walk through them in order, re-adding an identical pair is not a step, and a refused change is not a step"
    }
   ],
-  "corpus": "generated table: 90 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 108 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -839,7 +839,7 @@
   "id": "D8-REVIT-CENSUS-2420",
   "program": "revit",
   "kind": "map",
-  "statement": "Dino 8 has the mapping table type_family, the table from IFC types to families: keys and values are validated (key a text of 1 to 60 bytes, value a text of 1 to 80 bytes), an add replaces an existing key's value, a missing key cannot be removed, refused input leaves the table unchanged with a message, the table is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the use of the table when a file is written or read and equality with the reference application are not part of this row.",
+  "statement": "Dino 8 has the mapping table type_family, the table from IFC types to families: keys and values are validated (key a text of 1 to 60 bytes without control characters, value a text of 1 to 80 bytes without control characters), entries are saved in ascending text order of the canonical key, an add replaces an existing key's value, a missing key cannot be removed, refused input leaves the table unchanged with a message, the table is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the use of the table when a file is written or read and equality with the reference application are not part of this row.",
   "test": "extra::FamExchangeSettingsRevit2420",
   "split_id": "D8-REVIT-SPLITB-9423",
   "desc": "the table from IFC types to families",
@@ -859,14 +859,14 @@
    },
    {
     "id": "c4",
-    "text": "the table saves as key=value lines in ascending key order and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
+    "text": "the table saves as key=value lines in ascending order of the canonical key text compared as text byte by byte (so the whole-number key 10 is saved before 9 and 100 before 2) and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
    },
    {
     "id": "c5",
     "text": "each accepted add, replacement or removal is one undo step, undo and redo walk through them in order, re-adding an identical pair is not a step, and a refused change is not a step"
    }
   ],
-  "corpus": "generated table: 97 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 118 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -919,14 +919,14 @@
    },
    {
     "id": "c2",
-    "text": "an unknown setup, an empty name, a name over 40 bytes or a name with a control character is refused with a message and changes nothing; 40 bytes is accepted"
+    "text": "an unknown setup, an empty name, a name over 40 bytes or a name containing a byte below 0x20 or the byte 0x7f is refused with a message and changes nothing; 40 bytes, a blank inside a name and the byte 0x7e are accepted"
    },
    {
     "id": "c3",
-    "text": "each accepted rename is one undo step with redo, keeps the setup's option values, and a refused or identical rename is not a step"
+    "text": "each accepted rename is one undo step with redo, keeps the setup's option values, and a refused rename, or a rename to the exact current name, is not a step (undo then reverses the step before it)"
    }
   ],
-  "corpus": "generated table: 49 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 80 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1679,7 +1679,7 @@
   "id": "D8-REVIT-CENSUS-2434",
   "program": "revit",
   "kind": "map",
-  "statement": "Dino 8 has the mapping table layer_modifier, the table of layer suffixes for overrides: keys and values are validated (key a text of 1 to 60 bytes, value a text of 1 to 20 bytes), an add replaces an existing key's value, a missing key cannot be removed, refused input leaves the table unchanged with a message, the table is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the use of the table when a file is written or read and equality with the reference application are not part of this row.",
+  "statement": "Dino 8 has the mapping table layer_modifier, the table of layer suffixes for overrides: keys and values are validated (key a text of 1 to 60 bytes without control characters, value a text of 1 to 20 bytes without control characters), entries are saved in ascending text order of the canonical key, an add replaces an existing key's value, a missing key cannot be removed, refused input leaves the table unchanged with a message, the table is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the use of the table when a file is written or read and equality with the reference application are not part of this row.",
   "test": "extra::FamExchangeSettingsRevit2434",
   "split_id": "D8-REVIT-SPLITB-9445",
   "desc": "the table of layer suffixes for overrides",
@@ -1699,14 +1699,14 @@
    },
    {
     "id": "c4",
-    "text": "the table saves as key=value lines in ascending key order and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
+    "text": "the table saves as key=value lines in ascending order of the canonical key text compared as text byte by byte (so the whole-number key 10 is saved before 9 and 100 before 2) and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
    },
    {
     "id": "c5",
     "text": "each accepted add, replacement or removal is one undo step, undo and redo walk through them in order, re-adding an identical pair is not a step, and a refused change is not a step"
    }
   ],
-  "corpus": "generated table: 83 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 98 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1717,7 +1717,7 @@
   "id": "D8-REVIT-CENSUS-2446",
   "program": "revit",
   "kind": "map",
-  "statement": "Dino 8 has the mapping table non_plotting, the table marking layers as non-plotting: keys and values are validated (key a text of 1 to 60 bytes, value a yes-no switch), an add replaces an existing key's value, a missing key cannot be removed, refused input leaves the table unchanged with a message, the table is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the use of the table when a file is written or read and equality with the reference application are not part of this row.",
+  "statement": "Dino 8 has the mapping table non_plotting, the table marking layers as non-plotting: keys and values are validated (key a text of 1 to 60 bytes without control characters, value a yes-no switch), entries are saved in ascending text order of the canonical key, an add replaces an existing key's value, a missing key cannot be removed, refused input leaves the table unchanged with a message, the table is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the use of the table when a file is written or read and equality with the reference application are not part of this row.",
   "test": "extra::FamExchangeSettingsRevit2446",
   "split_id": "D8-REVIT-SPLITB-9446",
   "desc": "the table marking layers as non-plotting",
@@ -1737,14 +1737,14 @@
    },
    {
     "id": "c4",
-    "text": "the table saves as key=value lines in ascending key order and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
+    "text": "the table saves as key=value lines in ascending order of the canonical key text compared as text byte by byte (so the whole-number key 10 is saved before 9 and 100 before 2) and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
    },
    {
     "id": "c5",
     "text": "each accepted add, replacement or removal is one undo step, undo and redo walk through them in order, re-adding an identical pair is not a step, and a refused change is not a step"
    }
   ],
-  "corpus": "generated table: 86 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 98 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -1797,7 +1797,7 @@
   "id": "D8-ARCHICAD-CENSUS-0265",
   "program": "archicad",
   "kind": "option",
-  "statement": "Dino 8's ifc translator profile has the option geometry_mode, which sets triangle-mesh geometry (value tessellated) and its detail level: it exists with default extruded, takes one of extruded, brep, tessellated, refuses every other value with a message naming the option and the reason and leaves the profile unchanged, is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the effect of the option on a written file and equality with the reference application are not part of this row. The same profile also pins: the mesh detail level tessellation_level may leave its default 3 only while geometry_mode is tessellated: setting it otherwise, or leaving tessellated while it is set, is refused with a message naming the rule, and a load that breaks the rule is refused and changes nothing; with geometry_mode tessellated the detail level accepts the whole numbers 1 to 5 (sign, blanks and leading zeros allowed, stored without them) and refuses any other text or number with a message.",
+  "statement": "Dino 8's ifc translator profile has the option geometry_mode, which sets triangle-mesh geometry (value tessellated) and its detail level: it exists with default extruded, takes one of extruded, brep, tessellated, refuses every other value with a message naming the option and the reason and leaves the profile unchanged, is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the effect of the option on a written file and equality with the reference application are not part of this row. The same profile also pins: the mesh detail level tessellation_level may leave its default 3 only while geometry_mode is tessellated: setting it otherwise, or leaving tessellated while it is set, is refused with a message naming the rule, and a load that breaks the rule is refused and changes nothing; with geometry_mode tessellated the detail level accepts the whole numbers 1 to 5 written as an optional sign and 1 to 18 digits (so leading zeros are allowed up to that many digits; blanks around ignored; stored without sign and zeros) and refuses any other text, a digit string longer than 18 digits, or a number outside 1 to 5 with a message.",
   "test": "extra::FamExchangeSettingsArchicad0265",
   "split_id": "D8-ARCHICAD-SPLITB-9448",
   "desc": "triangle-mesh geometry (value tessellated) and its detail level",
@@ -1829,14 +1829,14 @@
    },
    {
     "id": "c7",
-    "text": "with geometry_mode tessellated the detail level accepts the whole numbers 1 to 5 (sign, blanks and leading zeros allowed, stored without them) and refuses any other text or number with a message"
+    "text": "with geometry_mode tessellated the detail level accepts the whole numbers 1 to 5 written as an optional sign and 1 to 18 digits (so leading zeros are allowed up to that many digits; blanks around ignored; stored without sign and zeros) and refuses any other text, a digit string longer than 18 digits, or a number outside 1 to 5 with a message"
    },
    {
     "id": "c8",
     "text": "the value tessellated is accepted (also written in upper case or with blanks around) and is stored as tessellated"
    }
   ],
-  "corpus": "generated table: 163 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 176 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -2087,7 +2087,7 @@
   "id": "D8-ARCHICAD-CENSUS-0277",
   "program": "archicad",
   "kind": "option",
-  "statement": "Dino 8's ifc translator profile has the option site_handling, which sets how site and building placement is written: it exists with default project_origin, takes one of project_origin, survey_point, site_location, refuses every other value with a message naming the option and the reason and leaves the profile unchanged, is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the effect of the option on a written file and equality with the reference application are not part of this row. The same profile also pins: the placement offset site_offset_mm may leave its default 0 only while site_handling is survey_point or site_location: setting it otherwise, or going back to project_origin while it is set, is refused with a message naming the rule, and a load that breaks the rule is refused and changes nothing; with site_handling survey_point the placement offset site_offset_mm accepts whole millimetres from -10000 to 10000 (a leading plus or minus sign, blanks around and leading zeros allowed, stored without plus sign and zeros, minus zero stored as 0) and refuses any other text or number with a message.",
+  "statement": "Dino 8's ifc translator profile has the option site_handling, which sets how site and building placement is written: it exists with default project_origin, takes one of project_origin, survey_point, site_location, refuses every other value with a message naming the option and the reason and leaves the profile unchanged, is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the effect of the option on a written file and equality with the reference application are not part of this row. The same profile also pins: the placement offset site_offset_mm may leave its default 0 only while site_handling is survey_point or site_location: setting it otherwise, or going back to project_origin while it is set, is refused with a message naming the rule, and a load that breaks the rule is refused and changes nothing; with site_handling survey_point the placement offset site_offset_mm accepts whole millimetres from -10000 to 10000 written as an optional plus or minus sign and 1 to 18 digits (blanks around ignored, leading zeros allowed up to that many digits, stored without plus sign and zeros, minus zero stored as 0) and refuses any other text, a digit string longer than 18 digits, or a number outside that range with a message; and when site_handling is site_location the offset is accepted in the same way (the rule above holds for both survey_point and site_location).",
   "test": "extra::FamExchangeSettingsArchicad0277",
   "split_id": "D8-ARCHICAD-SPLITB-9455",
   "desc": "how site and building placement is written",
@@ -2119,10 +2119,10 @@
    },
    {
     "id": "c6",
-    "text": "with site_handling survey_point the placement offset site_offset_mm accepts whole millimetres from -10000 to 10000 (a leading plus or minus sign, blanks around and leading zeros allowed, stored without plus sign and zeros, minus zero stored as 0) and refuses any other text or number with a message"
+    "text": "with site_handling survey_point the placement offset site_offset_mm accepts whole millimetres from -10000 to 10000 written as an optional plus or minus sign and 1 to 18 digits (blanks around ignored, leading zeros allowed up to that many digits, stored without plus sign and zeros, minus zero stored as 0) and refuses any other text, a digit string longer than 18 digits, or a number outside that range with a message; and when site_handling is site_location the offset is accepted in the same way (the rule above holds for both survey_point and site_location)"
    }
   ],
-  "corpus": "generated table: 146 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 253 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -2171,7 +2171,7 @@
   "id": "D8-ARCHICAD-CENSUS-0279",
   "program": "archicad",
   "kind": "map",
-  "statement": "Dino 8 has the mapping table element_class, the table from element types to IFC entity types: keys and values are validated (key a text of 1 to 60 bytes, value a text of 1 to 60 bytes starting with Ifc), an add replaces an existing key's value, a missing key cannot be removed, refused input leaves the table unchanged with a message, the table is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the use of the table when a file is written or read and equality with the reference application are not part of this row.",
+  "statement": "Dino 8 has the mapping table element_class, the table from element types to IFC entity types: keys and values are validated (key a text of 1 to 60 bytes without control characters, value a text of 1 to 60 bytes without control characters starting with Ifc), entries are saved in ascending text order of the canonical key, an add replaces an existing key's value, a missing key cannot be removed, refused input leaves the table unchanged with a message, the table is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the use of the table when a file is written or read and equality with the reference application are not part of this row.",
   "test": "extra::FamExchangeSettingsArchicad0279",
   "split_id": "D8-ARCHICAD-SPLITB-9457",
   "desc": "the table from element types to IFC entity types",
@@ -2191,14 +2191,14 @@
    },
    {
     "id": "c4",
-    "text": "the table saves as key=value lines in ascending key order and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
+    "text": "the table saves as key=value lines in ascending order of the canonical key text compared as text byte by byte (so the whole-number key 10 is saved before 9 and 100 before 2) and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
    },
    {
     "id": "c5",
     "text": "each accepted add, replacement or removal is one undo step, undo and redo walk through them in order, re-adding an identical pair is not a step, and a refused change is not a step"
    }
   ],
-  "corpus": "generated table: 90 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 108 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -2209,7 +2209,7 @@
   "id": "D8-ARCHICAD-CENSUS-0282",
   "program": "archicad",
   "kind": "map",
-  "statement": "Dino 8 has the mapping table entity_override, the table of per-element IFC type overrides: keys and values are validated (key a whole number 1 to 99999, value a text of 1 to 60 bytes starting with Ifc), an add replaces an existing key's value, a missing key cannot be removed, refused input leaves the table unchanged with a message, the table is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the use of the table when a file is written or read and equality with the reference application are not part of this row.",
+  "statement": "Dino 8 has the mapping table entity_override, the table of per-element IFC type overrides: keys and values are validated (key a whole number 1 to 99999 written as an optional sign and 1 to 18 digits, value a text of 1 to 60 bytes without control characters starting with Ifc), entries are saved in ascending text order of the canonical key, an add replaces an existing key's value, a missing key cannot be removed, refused input leaves the table unchanged with a message, the table is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the use of the table when a file is written or read and equality with the reference application are not part of this row.",
   "test": "extra::FamExchangeSettingsArchicad0282",
   "split_id": "D8-ARCHICAD-SPLITB-9458",
   "desc": "the table of per-element IFC type overrides",
@@ -2229,14 +2229,14 @@
    },
    {
     "id": "c4",
-    "text": "the table saves as key=value lines in ascending key order and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
+    "text": "the table saves as key=value lines in ascending order of the canonical key text compared as text byte by byte (so the whole-number key 10 is saved before 9 and 100 before 2) and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
    },
    {
     "id": "c5",
     "text": "each accepted add, replacement or removal is one undo step, undo and redo walk through them in order, re-adding an identical pair is not a step, and a refused change is not a step"
    }
   ],
-  "corpus": "generated table: 121 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 139 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -2247,7 +2247,7 @@
   "id": "D8-ARCHICAD-CENSUS-0291",
   "program": "archicad",
   "kind": "map",
-  "statement": "Dino 8 has the mapping table layer_conversion, the table mapping CAD layers to target layers: keys and values are validated (key a text of 1 to 60 bytes, value a text of 1 to 60 bytes), an add replaces an existing key's value, a missing key cannot be removed, refused input leaves the table unchanged with a message, the table is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the use of the table when a file is written or read and equality with the reference application are not part of this row.",
+  "statement": "Dino 8 has the mapping table layer_conversion, the table mapping CAD layers to target layers: keys and values are validated (key a text of 1 to 60 bytes without control characters, value a text of 1 to 60 bytes without control characters), entries are saved in ascending text order of the canonical key, an add replaces an existing key's value, a missing key cannot be removed, refused input leaves the table unchanged with a message, the table is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the use of the table when a file is written or read and equality with the reference application are not part of this row.",
   "test": "extra::FamExchangeSettingsArchicad0291",
   "split_id": "D8-ARCHICAD-SPLITB-9459",
   "desc": "the table mapping CAD layers to target layers",
@@ -2267,14 +2267,14 @@
    },
    {
     "id": "c4",
-    "text": "the table saves as key=value lines in ascending key order and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
+    "text": "the table saves as key=value lines in ascending order of the canonical key text compared as text byte by byte (so the whole-number key 10 is saved before 9 and 100 before 2) and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
    },
    {
     "id": "c5",
     "text": "each accepted add, replacement or removal is one undo step, undo and redo walk through them in order, re-adding an identical pair is not a step, and a refused change is not a step"
    }
   ],
-  "corpus": "generated table: 83 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 98 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"
@@ -2285,7 +2285,7 @@
   "id": "D8-ARCHICAD-CENSUS-0292",
   "program": "archicad",
   "kind": "map",
-  "statement": "Dino 8 has the mapping table pen_conversion, the table mapping CAD colour numbers to pen numbers: keys and values are validated (key a whole number 1 to 255, value a whole number 1 to 255), an add replaces an existing key's value, a missing key cannot be removed, refused input leaves the table unchanged with a message, the table is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the use of the table when a file is written or read and equality with the reference application are not part of this row.",
+  "statement": "Dino 8 has the mapping table pen_conversion, the table mapping CAD colour numbers to pen numbers: keys and values are validated (key a whole number 1 to 255 written as an optional sign and 1 to 18 digits, value a whole number 1 to 255 written as an optional sign and 1 to 18 digits), entries are saved in ascending text order of the canonical key, an add replaces an existing key's value, a missing key cannot be removed, refused input leaves the table unchanged with a message, the table is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the use of the table when a file is written or read and equality with the reference application are not part of this row.",
   "test": "extra::FamExchangeSettingsArchicad0292",
   "split_id": "D8-ARCHICAD-SPLITB-9460",
   "desc": "the table mapping CAD colour numbers to pen numbers",
@@ -2305,14 +2305,14 @@
    },
    {
     "id": "c4",
-    "text": "the table saves as key=value lines in ascending key order and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
+    "text": "the table saves as key=value lines in ascending order of the canonical key text compared as text byte by byte (so the whole-number key 10 is saved before 9 and 100 before 2) and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"
    },
    {
     "id": "c5",
     "text": "each accepted add, replacement or removal is one undo step, undo and redo walk through them in order, re-adding an identical pair is not a step, and a refused change is not a step"
    }
   ],
-  "corpus": "generated table: 131 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
+  "corpus": "generated table: 145 scripted steps from tools/xo/family_harness/gen_censusfourty.py (spec table in the generator, expected values from its separate reference model)",
   "tolerance": {
    "class": "EXACT",
    "threshold": "every refusal message, canonical value, saved text and undo depth equals the reference model's string exactly (no numeric tolerance)"

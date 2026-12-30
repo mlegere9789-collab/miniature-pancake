@@ -70,7 +70,7 @@ inline std::string StepOption(dino8::kernel::interop::OptionProfile& p, const St
   bool ok = false;
   switch (s.op) {
     case 'S': ok = p.Set(s.a, s.b, &msg); break;
-    case 'G': ok = p.Get(s.a, &got); if (ok && s.want != nullptr && got != s.want) return "value " + got + " want " + s.want; break;
+    case 'G': ok = p.Get(s.a, &got); if (p.Has(s.a) != s.ok) return "Has disagrees with the expected presence"; if (ok && s.want != nullptr && got != s.want) return "value " + got + " want " + s.want; break;
     case 'T': ok = true; break;
     case 'F': ok = p.FromText(s.a, &msg); break;
     case 'U': ok = p.Undo(); break;
@@ -88,6 +88,21 @@ inline std::string StepOption(dino8::kernel::interop::OptionProfile& p, const St
     if (v != s.want) return "stored " + v + " want " + s.want;
   }
   if (s.text != nullptr && p.ToText() != s.text) return "text '" + p.ToText() + "' want '" + s.text + "'";
+  if (s.text != nullptr) {
+    // Values() must hold exactly the key=value pairs of the expected saved text
+    std::size_t at = 0, n = 0;
+    const std::string want = s.text;
+    while (at < want.size()) {
+      const std::size_t nl = want.find('\n', at);
+      const std::string line = want.substr(at, nl - at);
+      const std::size_t eq = line.find('=');
+      const auto it = p.Values().find(line.substr(0, eq));
+      if (it == p.Values().end() || it->second != line.substr(eq + 1)) return "Values() lacks " + line;
+      ++n;
+      at = nl + 1;
+    }
+    if (p.Values().size() != n) return "Values() has " + std::to_string(p.Values().size()) + " entries, want " + std::to_string(n);
+  }
   if (s.undo >= 0 && static_cast<int>(p.UndoDepth()) != s.undo) return "undo depth " + std::to_string(p.UndoDepth());
   if (s.redo >= 0 && static_cast<int>(p.RedoDepth()) != s.redo) return "redo depth " + std::to_string(p.RedoDepth());
   return "";
@@ -95,6 +110,7 @@ inline std::string StepOption(dino8::kernel::interop::OptionProfile& p, const St
 
 inline std::string StepMap(dino8::kernel::interop::MappingTable& t, const Step& s) {
   std::string msg, got, before = t.ToText();
+  const std::size_t u0 = t.UndoDepth(), r0 = t.RedoDepth();
   bool ok = false;
   switch (s.op) {
     case 'S': ok = t.Set(s.a, s.b, &msg); break;
@@ -108,15 +124,24 @@ inline std::string StepMap(dino8::kernel::interop::MappingTable& t, const Step& 
   if (ok != s.ok) return std::string("ok is ") + (ok ? "true" : "false");
   if (!ok && (s.op == 'S' || s.op == 'X' || s.op == 'F')) {
     if (msg != s.msg) return "message '" + msg + "' want '" + s.msg + "'";
-    if (t.ToText() != before) return "a refusal changed the table";
+    if (t.ToText() != before || t.UndoDepth() != u0 || t.RedoDepth() != r0) return "a refusal changed the table";
   }
   if (s.text != nullptr && t.ToText() != s.text) return "text '" + t.ToText() + "' want '" + s.text + "'";
+  if (s.text != nullptr) {
+    // Size() is the number of lines of the expected saved text
+    std::size_t lines = 0;
+    for (const char* q = s.text; *q != 0; ++q) lines += *q == '\n' ? 1 : 0;
+    if (t.Size() != lines) return "Size " + std::to_string(t.Size()) + " want " + std::to_string(lines);
+  }
+  if (s.undo >= 0 && static_cast<int>(t.UndoDepth()) != s.undo) return "undo depth " + std::to_string(t.UndoDepth());
+  if (s.redo >= 0 && static_cast<int>(t.RedoDepth()) != s.redo) return "redo depth " + std::to_string(t.RedoDepth());
   return "";
 }
 
 inline std::string StepSetup(dino8::kernel::interop::SetupList& l, const Step& s) {
   std::string msg, got;
   const std::string before = Names(l);
+  const std::size_t u0 = l.UndoDepth(), r0 = l.RedoDepth();
   bool ok = false;
   switch (s.op) {
     case 'A': ok = l.Add(s.a, &msg); break;
@@ -131,9 +156,11 @@ inline std::string StepSetup(dino8::kernel::interop::SetupList& l, const Step& s
   if (ok != s.ok) return std::string("ok is ") + (ok ? "true" : "false");
   if (!ok && s.op != 'G' && s.op != 'U' && s.op != 'Y') {
     if (msg != s.msg) return "message '" + msg + "' want '" + s.msg + "'";
-    if (Names(l) != before) return "a refusal changed the list";
+    if (Names(l) != before || l.UndoDepth() != u0 || l.RedoDepth() != r0) return "a refusal changed the list";
   }
   if (s.text != nullptr && Names(l) != s.text) return "names " + Names(l) + " want " + s.text;
+  if (s.undo >= 0 && static_cast<int>(l.UndoDepth()) != s.undo) return "undo depth " + std::to_string(l.UndoDepth());
+  if (s.redo >= 0 && static_cast<int>(l.RedoDepth()) != s.redo) return "redo depth " + std::to_string(l.RedoDepth());
   return "";
 }
 

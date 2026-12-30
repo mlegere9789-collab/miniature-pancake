@@ -75,7 +75,8 @@ class MappingTable {
   bool Undo();
   bool Redo();
   std::size_t UndoDepth() const { return undo_.size(); }
-  std::string ToText() const;                                                        // `key=value` lines in ascending key order
+  std::size_t RedoDepth() const { return redo_.size(); }
+  std::string ToText() const;                                                        // `key=value` lines in ascending order of the canonical key text (byte order, so "10" comes before "9")
   bool FromText(const std::string& text, std::string* message);                      // replaces all entries; same refusal style as OptionProfile
 
  private:
@@ -95,6 +96,8 @@ class SetupList {
   std::vector<std::string> Names() const;                                                 // creation order
   bool Undo();
   bool Redo();
+  std::size_t UndoDepth() const { return undo_.size(); }
+  std::size_t RedoDepth() const { return redo_.size(); }
 
  private:
   using Snapshot = std::vector<std::pair<std::string, std::map<std::string, std::string>>>;

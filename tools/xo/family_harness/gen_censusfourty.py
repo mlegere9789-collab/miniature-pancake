@@ -174,13 +174,13 @@ ROWS = [
 
 EXTRAS = {
     "ARCHICAD-CENSUS-0265": [("tessellation_level", "c6", "rule", []), ("tessellation_level", "c7", "values", [("geometry_mode", "tessellated")])],
-    "ARCHICAD-CENSUS-0277": [("site_offset_mm", "c6", "values", [("site_handling", "survey_point")]), ("site_offset_mm", "c7", "rule", [])],
+    "ARCHICAD-CENSUS-0277": [("site_offset_mm", "c6", "values", [("site_handling", "survey_point")]), ("site_offset_mm", "c6", "values", [("site_handling", "site_location")]), ("site_offset_mm", "c7", "rule", [])],
 }
 EXTRA_CLAUSES = {
     "ARCHICAD-CENSUS-0265": [("c6", "the mesh detail level tessellation_level may leave its default 3 only while geometry_mode is tessellated: setting it otherwise, or leaving tessellated while it is set, is refused with a message naming the rule, and a load that breaks the rule is refused and changes nothing"),
-                             ("c7", "with geometry_mode tessellated the detail level accepts the whole numbers 1 to 5 (sign, blanks and leading zeros allowed, stored without them) and refuses any other text or number with a message")],
+                             ("c7", "with geometry_mode tessellated the detail level accepts the whole numbers 1 to 5 written as an optional sign and 1 to 18 digits (so leading zeros are allowed up to that many digits; blanks around ignored; stored without sign and zeros) and refuses any other text, a digit string longer than 18 digits, or a number outside 1 to 5 with a message")],
     "ARCHICAD-CENSUS-0277": [("c7", "the placement offset site_offset_mm may leave its default 0 only while site_handling is survey_point or site_location: setting it otherwise, or going back to project_origin while it is set, is refused with a message naming the rule, and a load that breaks the rule is refused and changes nothing"),
-                             ("c6", "with site_handling survey_point the placement offset site_offset_mm accepts whole millimetres from -10000 to 10000 (a leading plus or minus sign, blanks around and leading zeros allowed, stored without plus sign and zeros, minus zero stored as 0) and refuses any other text or number with a message")],
+                             ("c6", "with site_handling survey_point the placement offset site_offset_mm accepts whole millimetres from -10000 to 10000 written as an optional plus or minus sign and 1 to 18 digits (blanks around ignored, leading zeros allowed up to that many digits, stored without plus sign and zeros, minus zero stored as 0) and refuses any other text, a digit string longer than 18 digits, or a number outside that range with a message; and when site_handling is site_location the offset is accepted in the same way (the rule above holds for both survey_point and site_location)")],
 }
 
 
@@ -362,6 +362,9 @@ class RefMap:
         self.at += 1
         return True
 
+    def depths(self):
+        return self.at, len(self.states) - 1 - self.at
+
     def text(self):
         return "".join("%s=%s\n" % (k, self.cur[k]) for k in sorted(self.cur))
 
@@ -494,6 +497,9 @@ class RefSetups:
         self.at += 1
         return True
 
+    def depths(self):
+        return self.at, len(self.states) - 1 - self.at
+
     def names(self):
         return "|".join(n for n, _ in self.cur)
 
@@ -518,12 +524,12 @@ def probes(spec):
         lo, hi = spec["lo"], spec["hi"]
         mid = (lo + hi) // 2
         out = [str(lo), str(hi), str(mid), str(lo - 1), str(hi + 1), "+" + str(hi), " %d " % mid, "000000000000000%d" % lo if 0 <= lo < 10 else str(lo),
-               "0" * 19 + str(lo) if lo >= 0 else "", "-0" if lo <= 0 <= hi else str(lo), "1.5", "abc", "", "-", "+", "1e2", "0x10", "9" * 18, "9" * 19, "- 5", "5-", "-1", "-" + str(hi), " -3 ", "+0", "-" + str(abs(lo) + 1)]
+               "0" * 19 + str(lo) if lo >= 0 else "", "-0" if lo <= 0 <= hi else str(lo), "1.5", "abc", "", "-", "+", "1e2", "0x10", "9" * 18, "9" * 19, str(hi).zfill(18), str(hi).zfill(19), (("-" + str(-lo).zfill(18)) if lo < 0 else str(lo).zfill(18)), (("-" + str(-lo).zfill(19)) if lo < 0 else str(lo).zfill(19)), "- 5", "5-", "-1", "-" + str(hi), " -3 ", "+0", "-" + str(abs(lo) + 1)]
     else:
         pre = spec["prefix"]
         ml = spec["max_len"]
         out = [pre + "x" if pre else "a", pre + "abc" if pre else "Wall", (pre + "a" * (ml - len(pre))) if pre else "a" * ml,
-               (pre + "a" * (ml - len(pre) + 1)) if pre else "a" * (ml + 1), "", " lead and trail ", "a=b", "tab\there", "line\nbreak", "bell\x07", "del\x7f"]
+               (pre + "a" * (ml - len(pre) + 1)) if pre else "a" * (ml + 1), "", " lead and trail ", "a=b", "tab\there", "line\nbreak", "bell\x07", "del\x7f", "unit\x1fsep", "sp ace", "tilde~\x7e", "\x1f", " ", "x\x1f"]
         if pre:
             out += [pre, pre[:-1] + "x", pre.lower() + "x", pre.upper() + "x", " " + pre + "x"]
         out.append(pre + "caf\u00e9")
@@ -623,18 +629,19 @@ def option_scripts(profile, key, extras=()):
             continue
         nk = especs["needs_key"]
         nspec = next(s_ for s_ in specs if s_["key"] == nk)
-        good = especs["needs_values"][0]
         bad = next(v for v in nspec["values"] if v not in especs["needs_values"])
         nondef = next(x for x in probes(especs) if norm(especs, x)[0] and norm(especs, x)[1] != especs["default"])
-        lr = RefProfile(specs)
-        for o in [("S", nondef), ("N", good), ("S", nondef), ("N", bad), ("S", especs["default"]), ("N", bad), ("N", good), ("S", nondef), ("U",), ("U",)]:
-            emit(sc, clause, lr, ekey, o)
-        sc.append(step(clause, "T", text=lr.text()))
-        for txt in ("%s=%s\n%s=%s\n" % (nk, bad, ekey, norm(especs, nondef)[1]), "%s=%s\n%s=%s\n" % (nk, good, ekey, norm(especs, nondef)[1])):
-            rg = RefProfile(specs)
-            okg, mg = rg.load(txt)
+        for good in especs["needs_values"]:
+            lr = RefProfile(specs)
             sc.append(step(clause, "R"))
-            sc.append(step(clause, "F", txt, ok=okg, msg=mg, text=rg.text() if okg else RefProfile(specs).text()))
+            for o in [("S", nondef), ("N", good), ("S", nondef), ("N", bad), ("S", especs["default"]), ("N", bad), ("N", good), ("S", nondef), ("U",), ("U",)]:
+                emit(sc, clause, lr, ekey, o)
+            sc.append(step(clause, "T", text=lr.text()))
+            for txt in ("%s=%s\n%s=%s\n" % (nk, bad, ekey, norm(especs, nondef)[1]), "%s=%s\n%s=%s\n" % (nk, good, ekey, norm(especs, nondef)[1])):
+                rg = RefProfile(specs)
+                okg, mg = rg.load(txt)
+                sc.append(step(clause, "R"))
+                sc.append(step(clause, "F", txt, ok=okg, msg=mg, text=rg.text() if okg else RefProfile(specs).text()))
     return sc
 
 
@@ -648,22 +655,22 @@ def map_scripts(name):
             o = op[0]
             if o == "S":
                 ok, m = ref.set(op[1], op[2])
-                scripts.append(step(clause, "S", op[1], op[2], ok=ok, msg=m, text=ref.text()))
+                scripts.append(step(clause, "S", op[1], op[2], ok=ok, msg=m, text=ref.text(), undo=ref.depths()[0], redo=ref.depths()[1]))
             elif o == "R":
                 ok, m = ref.remove(op[1])
-                scripts.append(step(clause, "X", op[1], ok=ok, msg=m, text=ref.text()))
+                scripts.append(step(clause, "X", op[1], ok=ok, msg=m, text=ref.text(), undo=ref.depths()[0], redo=ref.depths()[1]))
             elif o == "L":
                 ok, v = ref.lookup(op[1])
-                scripts.append(step(clause, "L", op[1], ok=ok, want=v if ok else None, text=ref.text()))
+                scripts.append(step(clause, "L", op[1], ok=ok, want=v if ok else None, text=ref.text(), undo=ref.depths()[0], redo=ref.depths()[1]))
             elif o == "U":
                 ok = ref.undo()
-                scripts.append(step(clause, "U", ok=ok, text=ref.text()))
+                scripts.append(step(clause, "U", ok=ok, text=ref.text(), undo=ref.depths()[0], redo=ref.depths()[1]))
             elif o == "Y":
                 ok = ref.redo()
-                scripts.append(step(clause, "Y", ok=ok, text=ref.text()))
+                scripts.append(step(clause, "Y", ok=ok, text=ref.text(), undo=ref.depths()[0], redo=ref.depths()[1]))
             elif o == "F":
                 ok, m = ref.load(op[1])
-                scripts.append(step(clause, "F", op[1], ok=ok, msg=m, text=ref.text()))
+                scripts.append(step(clause, "F", op[1], ok=ok, msg=m, text=ref.text(), undo=ref.depths()[0], redo=ref.depths()[1]))
         scripts.append(step(clause, "R"))
 
     def good_k(i):
@@ -699,6 +706,12 @@ def map_scripts(name):
     ref_ops.append(("S", "a=b" if kspec["type"] == "text" else k1, v0))
     ref_ops.append(("R", k2))
     run("c3", ref_ops)
+    order_ops = []
+    if kspec["type"] == "whole":
+        order_ops = [("S", "9", v0), ("S", "10", v1), ("S", "2", v2), ("S", "100", v0)]
+    else:
+        order_ops = [("S", "abc", v0), ("S", "Zed", v1), ("S", "ABC", v2)]
+    run("c4", order_ops + [("S", k1, v1), ("S", k0, v0)] + [("F", RefMapText([("9", v0), ("10", v1), ("100", v2)], kspec, vspec))] * (1 if kspec["type"] == "whole" else 0))
     run("c4", [("S", k1, v1), ("S", k0, v0), ("S", k2, v2), ("F", "\n" + RefMapText([(k0, v0), (k1, v1), (k2, v2)], kspec, vspec) + "\n"), ("F", "novalue\n"),
                ("F", "%s=%s\n%s=%s\n" % (k0, v0, k0, v1)), ("F", "%s=%s\n" % (k0, bad_v[0] if bad_v else v0)), ("F", "%s=%s\n" % (bad_k[0] if bad_k else k0, v0)), ("F", ""),
                ("S", k0, v0), ("U",), ("F", RefMapText([(k1, v1)], kspec, vspec).rstrip("\n")), ("U",), ("Y",)])
@@ -726,25 +739,25 @@ def setup_scripts(op):
             c = o[0]
             if c == "A":
                 ok, m = ref.add(o[1])
-                scripts.append(step(clause, "A", o[1], ok=ok, msg=m, text=ref.names()))
+                scripts.append(step(clause, "A", o[1], ok=ok, msg=m, text=ref.names(), undo=ref.depths()[0], redo=ref.depths()[1]))
             elif c == "N":
                 ok, m = ref.rename(o[1], o[2])
-                scripts.append(step(clause, "N", o[1], o[2], ok=ok, msg=m, text=ref.names()))
+                scripts.append(step(clause, "N", o[1], o[2], ok=ok, msg=m, text=ref.names(), undo=ref.depths()[0], redo=ref.depths()[1]))
             elif c == "D":
                 ok, m = ref.delete(o[1])
-                scripts.append(step(clause, "D", o[1], ok=ok, msg=m, text=ref.names()))
+                scripts.append(step(clause, "D", o[1], ok=ok, msg=m, text=ref.names(), undo=ref.depths()[0], redo=ref.depths()[1]))
             elif c == "M":
                 ok, m = ref.modify(o[1], o[2], o[3])
-                scripts.append(step(clause, "M", o[1], o[2], o[3], ok=ok, msg=m, text=ref.names()))
+                scripts.append(step(clause, "M", o[1], o[2], o[3], ok=ok, msg=m, text=ref.names(), undo=ref.depths()[0], redo=ref.depths()[1]))
             elif c == "G":
                 ok, v = ref.get(o[1], o[2])
-                scripts.append(step(clause, "G", o[1], o[2], ok=ok, want=v if ok else None, text=ref.names()))
+                scripts.append(step(clause, "G", o[1], o[2], ok=ok, want=v if ok else None, text=ref.names(), undo=ref.depths()[0], redo=ref.depths()[1]))
             elif c == "U":
                 ok = ref.undo()
-                scripts.append(step(clause, "U", ok=ok, text=ref.names()))
+                scripts.append(step(clause, "U", ok=ok, text=ref.names(), undo=ref.depths()[0], redo=ref.depths()[1]))
             elif c == "Y":
                 ok = ref.redo()
-                scripts.append(step(clause, "Y", ok=ok, text=ref.names()))
+                scripts.append(step(clause, "Y", ok=ok, text=ref.names(), undo=ref.depths()[0], redo=ref.depths()[1]))
         scripts.append(step(clause, "R"))
 
     long_name = "n" * 40
@@ -761,9 +774,13 @@ def setup_scripts(op):
         run("c2", [("N", "nobody", "x"), ("N", "default", ""), ("N", "default", "a" * 41), ("N", "default", "a" * 40), ("N", "a" * 40, "tab\there"), ("N", "a" * 40, "new\nline"),
                    ("A", "other"), ("N", "other", "A" * 40), ("N", "other", "other"),
                    ("A", ""), ("A", "b" * 41), ("A", "c\nd"), ("A", "A" * 40), ("A", "b" * 40)])
+        run("c2", [("N", "default", "ctl\x1fx"), ("N", "default", "\x1f"), ("N", "default", "x\x1f"), ("N", "default", "sp ace"), ("N", "sp ace", "tilde\x7e"), ("N", "tilde\x7e", "del\x7fx"),
+                   ("A", "ctl\x1fy"), ("A", "sp ace2"), ("A", "q\x7f"), ("A", "\x1f"), ("A", " ")])
         run("c3", [("A", "second"), ("N", "second", "renamed"), ("M", "renamed", "file_type", "ifczip"), ("N", "renamed", "again"), ("G", "again", "file_type"), ("U",), ("G", "renamed", "file_type"),
                    ("U",), ("U",), ("G", "second", "file_type"), ("U",), ("U",), ("Y",), ("Y",), ("Y",), ("Y",), ("N", "again", "x"), ("U",), ("Y",),
                    ("U",), ("N", "default", "other"), ("Y",), ("A", "zz"), ("U",), ("A", "yy"), ("Y",)])
+        run("c3", [("A", "second"), ("N", "second", "renamed"), ("N", "renamed", "renamed"), ("U",), ("G", "second", "file_type"), ("Y",), ("N", "renamed", "renamed"), ("N", "RENAMED", "RENAMED"),
+                    ("U",), ("U",), ("U",), ("N", "default", "default"), ("U",), ("Y",), ("Y",), ("N", "default", "bad\x1f"), ("U",), ("Y",)])
     else:
         run("c1", [("A", "second"), ("A", "third"), ("D", "second"), ("D", "SECOND"), ("D", "THIRD"), ("D", "default"), ("A", "default")])
         run("c2", [("D", "default"), ("D", "nobody"), ("A", "x"), ("D", "default"), ("A", "default"), ("D", "x")])
@@ -837,8 +854,8 @@ def main():
             pidx = pnames.index(prof)
             midx = -1
             spec = next(s for s in PROFILES[prof] if s["key"] == key)
-            vdesc = {"bool": "a yes-no switch", "enum": "one of %s" % ", ".join(spec["values"]), "whole": "a whole number from %d to %d" % (spec["lo"], spec["hi"]),
-                     "text": "a text of 1 to %d bytes%s" % (spec["max_len"], (" that starts with " + spec["prefix"] + " and continues") if spec["prefix"] else "")}[spec["type"]]
+            vdesc = {"bool": "a yes-no switch", "enum": "one of %s" % ", ".join(spec["values"]), "whole": "a whole number from %d to %d (an optional sign, then 1 to 18 digits)" % (spec["lo"], spec["hi"]),
+                     "text": "a text of 1 to %d bytes without control characters%s" % (spec["max_len"], (" that starts with " + spec["prefix"] + " and continues") if spec["prefix"] else "")}[spec["type"]]
             clauses = [
                 ("c1", "the option %s of the %s profile exists and starts at its default %s, an unknown option name is reported as unknown, and reading does not change the profile" % (key, prof.replace("_", " "), spec["default"])),
                 ("c2", "every accepted spelling (%s; blanks around and letter case are ignored where the type says so) is stored in its canonical form, as one undo step" % vdesc),
@@ -877,12 +894,12 @@ def main():
                 ("c1", "the table %s starts empty (no entries, empty saved text), a lookup finds nothing, removing a missing key is refused with a message, and undo, redo and loading empty text on the empty table do nothing harmful" % prof),
                 ("c2", "adding stores each key with its value, a second add of a key replaces its value, a lookup returns the stored value, and removing a key deletes its entry"),
                 ("c3", "a key or value that the %s or %s rule refuses, a key containing = (text keys), and removing a missing key are refused with a message and change nothing" % (kspec["key"], vspec["key"])),
-                ("c4", "the table saves as key=value lines in ascending key order and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"),
+                ("c4", "the table saves as key=value lines in ascending order of the canonical key text compared as text byte by byte (so the whole-number key 10 is saved before 9 and 100 before 2) and loads back exactly (blank lines ignored), and a load with a line without =, a repeated key or an invalid key or value is refused with a message and changes nothing"),
                 ("c5", "each accepted add, replacement or removal is one undo step, undo and redo walk through them in order, re-adding an identical pair is not a step, and a refused change is not a step")]
-            statement = ("Dino 8 has the mapping table %s, %s: keys and values are validated (key %s, value %s), an add replaces an existing key's value, a missing key cannot be removed, refused input leaves the table unchanged with a message, "
+            statement = ("Dino 8 has the mapping table %s, %s: keys and values are validated (key %s, value %s), entries are saved in ascending text order of the canonical key, an add replaces an existing key's value, a missing key cannot be removed, refused input leaves the table unchanged with a message, "
                          "the table is saved to text and loaded back exactly, and each accepted change is one undo step with redo; the use of the table when a file is written or read and equality with the reference application are not part of this row."
-                         % (prof, desc, "a whole number %d to %d" % (kspec["lo"], kspec["hi"]) if kspec["type"] == "whole" else "a text of 1 to %d bytes" % kspec["max_len"],
-                            "a whole number %d to %d" % (vspec["lo"], vspec["hi"]) if vspec["type"] == "whole" else ("a yes-no switch" if vspec["type"] == "bool" else "a text of 1 to %d bytes%s" % (vspec["max_len"], " starting with " + vspec["prefix"] if vspec["prefix"] else ""))))
+                         % (prof, desc, "a whole number %d to %d written as an optional sign and 1 to 18 digits" % (kspec["lo"], kspec["hi"]) if kspec["type"] == "whole" else "a text of 1 to %d bytes without control characters" % kspec["max_len"],
+                            "a whole number %d to %d written as an optional sign and 1 to 18 digits" % (vspec["lo"], vspec["hi"]) if vspec["type"] == "whole" else ("a yes-no switch" if vspec["type"] == "bool" else "a text of 1 to %d bytes without control characters%s" % (vspec["max_len"], " starting with " + vspec["prefix"] if vspec["prefix"] else ""))))
         else:
             scr = setup_scripts(key)
             pidx = pnames.index(prof)
@@ -891,8 +908,8 @@ def main():
                                "c2", "a change to an unknown setup, an unknown option or an invalid value is refused with a message and changes nothing",
                                "c3", "each accepted change is one undo step with redo, re-entering the current value is not a step, and a refused change is not a step"),
                     "rename": ("c1", "a setup is renamed to a new name, a change of letter case of its own name is accepted, a name already used by another setup in any letter case is refused",
-                               "c2", "an unknown setup, an empty name, a name over 40 bytes or a name with a control character is refused with a message and changes nothing; 40 bytes is accepted",
-                               "c3", "each accepted rename is one undo step with redo, keeps the setup's option values, and a refused or identical rename is not a step"),
+                               "c2", "an unknown setup, an empty name, a name over 40 bytes or a name containing a byte below 0x20 or the byte 0x7f is refused with a message and changes nothing; 40 bytes, a blank inside a name and the byte 0x7e are accepted",
+                               "c3", "each accepted rename is one undo step with redo, keeps the setup's option values, and a refused rename, or a rename to the exact current name, is not a step (undo then reverses the step before it)"),
                     "delete": ("c1", "a setup is deleted by name in any letter case and the others keep their order, the same name can be added again afterwards",
                                "c2", "an unknown setup is refused and the last remaining setup cannot be deleted, each with a message and no change",
                                "c3", "each accepted delete is one undo step with redo and undo brings back the setup with its option values")}[key]
