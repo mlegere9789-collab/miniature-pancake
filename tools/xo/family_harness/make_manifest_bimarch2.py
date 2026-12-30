@@ -23,7 +23,7 @@ for i, g in enumerate(a.gate):
     stats.append(json.load(open(g, encoding="utf-8")))
 rows = json.load(open(os.path.join(ROOT, "tools", "xo", "family_harness", "bimarch2_rows.json"), encoding="utf-8"))
 man = {"batch_id": "p2-bimarch2", "branch": "w0-p2-bimarch2", "scope_note": a.scope, "legacy": False,
-       "split_rows": [r["remainder"] for r in rows], "rows": [{"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": rel, "own_mutants": 0, "own_killed": 0, "split_rows": [r["remainder"]]} for r in rows]}
+       "rows": [{"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": rel, "own_mutants": 0, "own_killed": 0, "split_rows": [r["remainder"]]} for r in rows]}
 json.dump(man, open(os.path.join(ROOT, "tools", "xo", "batch_bimarch2.json"), "w"), indent=1)
 k = sum(s["killed"] for s in stats)
 sv = sum(s["survived"] for s in stats)

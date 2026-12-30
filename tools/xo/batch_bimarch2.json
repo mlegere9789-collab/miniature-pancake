@@ -3,26 +3,6 @@
  "branch": "w0-p2-bimarch2",
  "scope_note": "exhaustive over every valid mutant of the claimed ranges, seed 11, run in the reduced gate project (tools/xo/family_harness/gate_trim_bimarch2.sh: the branch's own files copied byte for byte, the claimed translation unit as library and tests/extra/fam_bimarch2_tests.cpp with a small runner as test binary), the gate tree at the branch tip content: group 1 = dino8-kernel/include/dino8/kernel/sq30_bimarch2_calc.h lines 1-end (all new code: 1053 valid of 1054 candidates, 1 does not compile; 1038 killed, 15 survived, 98.6 percent; the survivor at line 616 (loop bound past the end) aborts under -fsanitize=address and counts as a kill, 1039/1053); group 2 = dino8-kernel/src/sq15_bim_layout.cpp lines 203-222 (SlantedWall, relied on by the single-slant clauses of D8-ARCHICAD-TOOLBOX-0007): 44 valid, 44 killed",
  "legacy": false,
- "split_rows": [
-  "D8-ARCHICAD-SPLITB-5901",
-  "D8-ARCHICAD-SPLITB-5902",
-  "D8-ARCHICAD-SPLITB-5903",
-  "D8-ARCHICAD-SPLITB-5904",
-  "D8-ARCHICAD-SPLITB-5905",
-  "D8-ARCHICAD-SPLITB-5906",
-  "D8-ARCHICAD-SPLITB-5907",
-  "D8-ARCHICAD-SPLITB-5908",
-  "D8-ARCHICAD-SPLITB-5909",
-  "D8-ARCHICAD-SPLITB-5910",
-  "D8-ARCHICAD-SPLITB-5911",
-  "D8-ARCHICAD-SPLITB-5912",
-  "D8-ARCHICAD-SPLITB-5913",
-  "D8-ARCHICAD-SPLITB-5914",
-  "D8-ARCHICAD-SPLITB-5915",
-  "D8-ARCHICAD-SPLITB-5916",
-  "D8-ARCHICAD-SPLITB-5917",
-  "D8-REVIT-SPLITB-5901"
- ],
  "rows": [
   {
    "id": "D8-ARCHICAD-TOOLBOX-0100",
