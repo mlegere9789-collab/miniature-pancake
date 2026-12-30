@@ -83,6 +83,8 @@ def dp_cases():
     add("a bump a hair above the tolerance is kept", [(0, 0), (5, 3), (10, 0)], 2.999999)
     add("a bump below the tolerance is dropped", [(0, 0), (5, 3), (10, 0)], 3.5)
     add("a bump at tolerance 0 is kept", [(0, 0), (5, 3), (10, 0)], 0.0)
+    add("a half-unit scale polyline (base segment shorter than 1)", [(0, 0), (0.25, 0.125), (0.5, 0)], 0.0625)
+    add("a half-unit scale polyline just inside the tolerance", [(0, 0), (0.25, 0.125), (0.5, 0)], 0.125)
     add("a single point", [(2, 3)], 1.0)
     add("two points", [(2, 3), (4, 7)], 1.0)
     add("a point past the end of the base segment is measured from that end (clamped projection)", [(0, 0), (10, 3), (4, 0)], 4.0)
@@ -341,6 +343,7 @@ NURBS = []  # (label, degree, cps, ws, knots)
 
 def nurbs_defs():
     d = []
+    d.append(("degree 1 line of two points (the fewest control points a curve has)", 1, [(1, 2, 3), (4, 6, 3)], [1, 1], [0, 1]))
     d.append(("degree 1 polyline of four points", 1, [(0, 0, 0), (2, 0, 1), (2, 3, 1), (-1, 3, 4)], [1, 1, 1, 1], [0, 1, 2, 3]))
     d.append(("degree 2 non-rational clamped, two spans", 2, [(0, 0, 0), (1, 2, 0), (3, 2, 1), (4, 0, 2)], [1, 1, 1, 1], [0, 0, 1, 2, 2]))
     d.append(("degree 3 non-rational clamped single span (a cubic Bezier)", 3, [(0, 0, 0), (1, 3, 1), (3, 3, 2), (4, 0, 0)], [1, 1, 1, 1], [0, 0, 0, 1, 1, 1]))
@@ -383,7 +386,7 @@ def project_pt(p, o, n):
 def proj_cases():
     out = []
     defs = nurbs_defs()
-    pick = [0, 1, 4, 5, 3]
+    pick = [1, 2, 5, 6, 4]
     for k, di in enumerate(pick):
         label, p, cps, ws, kn = defs[di]
         pl = PLANES[k % len(PLANES)]

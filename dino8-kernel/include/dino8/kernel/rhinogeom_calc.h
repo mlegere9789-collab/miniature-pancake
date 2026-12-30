@@ -106,18 +106,17 @@ inline bool HyperbolaArc(const Hyperbola& h, int branch, double r, NurbsCurve& o
   const Point3d p0 = h.center + h.transverse * (s * h.a * ch) - h.conjugate * (h.b * sh);
   const Point3d p1 = h.center + h.transverse * (s * h.a / ch);
   const Point3d p2 = h.center + h.transverse * (s * h.a * ch) + h.conjugate * (h.b * sh);
-  ON_NurbsCurve nurbs(3, true, 3, 3);
-  nurbs.SetCV(0, ON_4dPoint(p0.x, p0.y, p0.z, 1.0));
-  nurbs.SetCV(1, ON_4dPoint(p1.x * ch, p1.y * ch, p1.z * ch, ch));
-  nurbs.SetCV(2, ON_4dPoint(p2.x, p2.y, p2.z, 1.0));
-  for (int i = 0; i < 4; ++i) nurbs.SetKnot(i, i < 2 ? 0.0 : 1.0);
+  ON_BezierCurve bezier(3, true, 3);
+  bezier.SetCV(0, ON_4dPoint(p0.x, p0.y, p0.z, 1.0));
+  bezier.SetCV(1, ON_4dPoint(p1.x * ch, p1.y * ch, p1.z * ch, ch));
+  bezier.SetCV(2, ON_4dPoint(p2.x, p2.y, p2.z, 1.0));
+  const ON_NurbsCurve nurbs(bezier);
   out.raw() = nurbs;
   return true;
 }
 
 // ---- extending or trimming two straight curves to meet -----------------------------------------------------------------------------
 struct MeetResult {
-  bool ok = false;
   Point3d point;           // the common point
   Point3d a0, a1, b0, b1;  // the new end points of the two lines (one end of each moved to `point`, the other unchanged)
   int moved_a = -1;        // which end of the first line moved (0 or 1)
@@ -125,19 +124,19 @@ struct MeetResult {
 };
 
 // The end nearer to `point` moves (a tie moves end 0). Lines whose directions have a cross product of at most 1e-12 of the product of
-// their lengths (parallel, or a zero-length line), or that are farther apart than `tolerance`, do not meet and are refused.
-inline MeetResult MeetLines(Point3d a0, Point3d a1, Point3d b0, Point3d b1, double tolerance) {
+// their lengths (parallel, or a zero-length line), or that are farther apart than `tolerance`, do not meet: false is returned and
+// `r` is not written.
+inline bool MeetLines(Point3d a0, Point3d a1, Point3d b0, Point3d b1, double tolerance, MeetResult& r) {
   const Vector3d da = a1 - a0, db = b1 - b0;
   const Vector3d w = b0 - a0;
   const Vector3d n = ON_CrossProduct(da, db);
   const double nn = n * n;
-  if (!(nn > 1e-24 * (da * da) * (db * db))) return MeetResult();
+  if (!(nn > 1e-24 * (da * da) * (db * db))) return false;
   const double s = (ON_CrossProduct(w, db) * n) / nn;
   const double t = (ON_CrossProduct(w, da) * n) / nn;
   const Point3d pa = a0 + da * s;
   const Point3d pb = b0 + db * t;
-  if (pa.DistanceTo(pb) > tolerance) return MeetResult();
-  MeetResult r;
+  if (pa.DistanceTo(pb) > tolerance) return false;
   r.point = pa + (pb - pa) / 2.0;
   r.moved_a = a0.DistanceTo(r.point) <= a1.DistanceTo(r.point) ? 0 : 1;
   r.moved_b = b0.DistanceTo(r.point) <= b1.DistanceTo(r.point) ? 0 : 1;
@@ -145,8 +144,7 @@ inline MeetResult MeetLines(Point3d a0, Point3d a1, Point3d b0, Point3d b1, doub
   r.a1 = r.moved_a == 1 ? r.point : a1;
   r.b0 = r.moved_b == 0 ? r.point : b0;
   r.b1 = r.moved_b == 1 ? r.point : b1;
-  r.ok = true;
-  return r;
+  return true;
 }
 
 // ---- edit points and projection of NURBS curves ------------------------------------------------------------------------------------
@@ -156,7 +154,7 @@ inline bool GrevilleEditPoints(const NurbsCurve& curve, std::vector<Point3d>& ou
   out.clear();
   const int p = curve.Degree();
   const int n = curve.ControlPointCount();
-  if (n < 1) return false;
+  if (n < 2) return false;
   for (int i = 0; i < n; ++i) {
     double g = 0.0;
     for (int j = 0; j < p; ++j) g += curve.KnotAt(i + j);

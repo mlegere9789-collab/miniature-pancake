@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -156,11 +157,17 @@ D8_EXTRA_TEST(FamRhinogeomCurve0060) {
 D8_EXTRA_TEST(FamRhinogeomCurve0011) {
   const char* row = "D8-RHINO-CURVE-0011";
   for (const MeetCase& c : MeetCases()) {
-    const rg::MeetResult r = rg::MeetLines(Pt(c.a0), Pt(c.a1), Pt(c.b0), Pt(c.b1), c.tol);
+    rg::MeetResult r;
+    r.point = r.a0 = r.a1 = r.b0 = r.b1 = Point3d(9, 9, 9);  // a refusal must leave this untouched
+    const bool met = rg::MeetLines(Pt(c.a0), Pt(c.a1), Pt(c.b0), Pt(c.b1), c.tol, r);
     // clause: D8-RHINO-CURVE-0011 c1
     // clause: D8-RHINO-CURVE-0011 c2
-    famh::CheckNumber(row, c.label, c.ok ? "meets" : "does not meet", r.ok ? 1.0 : 0.0, c.ok ? 1.0 : 0.0, 0.0);
-    if (!c.ok || !r.ok) continue;
+    famh::CheckNumber(row, c.label, c.ok ? "meets" : "does not meet", met ? 1.0 : 0.0, c.ok ? 1.0 : 0.0, 0.0);
+    if (!c.ok || !met) {
+      famh::CheckNumber(row, c.label, "result untouched on refusal", r.point.x + r.a0.x + r.a1.x + r.b0.x + r.b1.x, 45.0, 0.0);
+      famh::CheckNumber(row, c.label, "moved ends untouched on refusal", r.moved_a + r.moved_b, -2.0, 0.0);
+      continue;
+    }
     CheckPoint(row, c.label, "common point", r.point, c.point, 1e-12);
     CheckPoint(row, c.label, "first line start", r.a0, c.na0, 1e-12);
     CheckPoint(row, c.label, "first line end", r.a1, c.na1, 1e-12);
@@ -177,6 +184,25 @@ D8_EXTRA_TEST(FamRhinogeomCurve0133) {
     const NurbsCurve curve = MakeCurve(c.degree, c.cps, c.ws, c.knots);
     // clause: D8-RHINO-CURVE-0133 c1
     const std::vector<Point3d> cps = rg::ControlPointsAsPoints(curve);
+    // the accessors the points are read through refuse an index outside the curve
+    for (int bad : {-1, curve.ControlPointCount()}) {
+      bool threw = false;
+      try {
+        (void)curve.ControlPointAt(bad);
+      } catch (const std::out_of_range&) {
+        threw = true;
+      }
+      famh::CheckNumber(row, c.label, "control point index " + std::to_string(bad) + " refused", threw ? 1.0 : 0.0, 1.0, 0.0);
+    }
+    for (int bad : {-1, curve.KnotCount()}) {
+      bool threw = false;
+      try {
+        (void)curve.KnotAt(bad);
+      } catch (const std::out_of_range&) {
+        threw = true;
+      }
+      famh::CheckNumber(row, c.label, "knot index " + std::to_string(bad) + " refused", threw ? 1.0 : 0.0, 1.0, 0.0);
+    }
     famh::CheckNumber(row, c.label, "number of control points as points", static_cast<double>(cps.size()), static_cast<double>(c.cps.size()), 0.0);
     for (std::size_t i = 0; i < cps.size() && i < c.cps.size(); ++i) CheckPoint(row, c.label, "control point " + std::to_string(i), cps[i], c.cps[i], 1e-12);
     std::vector<Point3d> edit{Point3d(9, 9, 9)};  // a leftover from an earlier call must never survive
