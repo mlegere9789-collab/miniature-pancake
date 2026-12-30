@@ -67,17 +67,6 @@ D8_EXTRA_TEST(FamCensusNineArcRadius) {
   fam_censusnine::Check_arc("D8-RHINO-CENSUS-0435", fam_censusnine::k_arc, "c3");
 }
 
-D8_EXTRA_TEST(FamCensusNineLineTangent) {
-  // clause: D8-RHINO-CENSUS-0425 c1
-  fam_censusnine::Check_tangent("D8-RHINO-CENSUS-0425", fam_censusnine::k_tangent, "c1");
-  // clause: D8-RHINO-CENSUS-0425 c2
-  fam_censusnine::Check_tangent("D8-RHINO-CENSUS-0425", fam_censusnine::k_tangent, "c2");
-  // clause: D8-RHINO-CENSUS-0425 c3
-  fam_censusnine::Check_tangent("D8-RHINO-CENSUS-0425", fam_censusnine::k_tangent, "c3");
-  // clause: D8-RHINO-CENSUS-0425 c4
-  fam_censusnine::Check_tangent("D8-RHINO-CENSUS-0425", fam_censusnine::k_tangent, "c4");
-}
-
 D8_EXTRA_TEST(FamCensusNineLinePerpendicular) {
   // clause: D8-RHINO-CENSUS-0426 c1
   fam_censusnine::Check_foot("D8-RHINO-CENSUS-0426", fam_censusnine::k_foot, "c1");

@@ -129,10 +129,13 @@ inline void Check_circle(const char* row, const std::vector<Case>& cases, const 
     if (std::string(c.clause) != group) continue;
     ++n;
     rc::UprightFrame f;
+    f.across = rc::Q3{9, 9, 9};
+    f.up = rc::Q3{9, 9, 9};
+    f.normal = rc::Q3{9, 9, 9};
     rc::Q3 high{9, 9, 9}, far_end{9, 9, 9};
     const bool ok = rc::UprightCircle(Q3v(c.in, 0), c.in[3], Q3v(c.in, 4), Q3v(c.in, 7), f, high, far_end);
     if (c.refuse) {
-      Ck(!ok && high.x == 0.0 && high.y == 0.0 && high.z == 0.0 && far_end.x == 0.0 && far_end.y == 0.0 && far_end.z == 0.0, row, c.label, "the request is refused and the points are cleared");
+      Ck(!ok && high.x == 0.0 && high.y == 0.0 && high.z == 0.0 && far_end.x == 0.0 && far_end.y == 0.0 && far_end.z == 0.0 && f.across.x == 0.0 && f.up.x == 0.0 && f.normal.x == 0.0, row, c.label, "the request is refused and the points and the frame are cleared");
       continue;
     }
     Ck(ok, row, c.label, "the request is accepted");
@@ -228,25 +231,6 @@ inline gk::NurbsCurve CurveOf(const Case& c) {
   return curve;
 }
 
-inline void Check_tangent(const char* row, const std::vector<Case>& cases, const char* group) {
-  int n = 0;
-  for (const Case& c : cases) {
-    if (std::string(c.clause) != group) continue;
-    ++n;
-    const gk::NurbsCurve curve = CurveOf(c);
-    const gk::Point3d from(c.in[6], c.in[7], 0.0);
-    const std::vector<ON_Line> lines = gk::LinesTangentFromPoint(from, curve, gk::Vector3d(c.in[8], c.in[9], c.in[10]));
-    std::vector<std::vector<double>> got;
-    for (const ON_Line& l : lines) {
-      Ck(gk::Point3d(l.from).DistanceTo(from) == 0.0, row, c.label, "every line starts at the point");
-      got.push_back({l.to.x, l.to.y, l.Length()});
-    }
-    Ck(static_cast<int>(lines.size()) == c.count, row, c.label, "the number of lines is " + std::to_string(lines.size()));
-    if (c.count > 0) MatchSets(row, c, got, 3, 0);
-  }
-  Count(row, group, n);
-}
-
 inline void Check_foot(const char* row, const std::vector<Case>& cases, const char* group) {
   int n = 0;
   for (const Case& c : cases) {
@@ -327,9 +311,17 @@ inline void Check_contour(const char* row, const std::vector<Case>& cases, const
     }
     Ck(!threw, row, c.label, "the request is accepted");
     Ck(static_cast<int>(hits.size()) == c.count, row, c.label, "the number of points is " + std::to_string(hits.size()) + ", expected " + std::to_string(c.count));
-    std::vector<std::vector<double>> got;
-    for (const gk::ContourPoint& h : hits) got.push_back({h.offset, h.point.x, h.point.y, h.point.z});
-    if (c.count > 0) MatchSets(row, c, got, 4, 0);
+    if (c.want.empty()) continue;
+    // in order: offset, then curve parameter (the order of the oracle); each point carries its offset and, for a straight line, its parameter
+    const gk::Interval dom = curve.Domain();
+    for (size_t i = 0; i < hits.size() && 5 * i + 4 < c.want.size(); ++i) {
+      const std::string at = "point " + std::to_string(i) + " ";
+      Num(row, c, (at + "offset").c_str(), hits[i].offset, c.want[5 * i]);
+      Num(row, c, (at + "x").c_str(), hits[i].point.x, c.want[5 * i + 1]);
+      Num(row, c, (at + "y").c_str(), hits[i].point.y, c.want[5 * i + 2]);
+      Num(row, c, (at + "z").c_str(), hits[i].point.z, c.want[5 * i + 3]);
+      if (c.want[5 * i + 4] >= 0.0) Num(row, c, (at + "parameter").c_str(), hits[i].t, dom.min + c.want[5 * i + 4] * (dom.max - dom.min));
+    }
   }
   Count(row, group, n);
 }

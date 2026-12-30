@@ -145,6 +145,9 @@ def axis_cases():
         ("last end y infinite", [0.0, 0.0, 4.0, INF, 0.0, 3.0]),
         ("second end not a number", [0.0, 0.0, 4.0, 0.0, NAN, 3.0]),
         ("second end y not a number", [0.0, 0.0, 4.0, 0.0, 0.0, NAN]),
+        ("second end x infinite beside a vertical axis", [0.0, 0.0, 0.0, 4.0, INF, 1.0]),
+        ("second end y infinite beside a horizontal axis", [-1.0, 0.0, 1.0, 0.0, 0.0, INF]),
+        ("second end x negative infinite beside a vertical axis", [0.0, 0.0, 0.0, 4.0, -INF, 1.0]),
     ):
         out.append(case(label, "c3", inp, refuse=True))
     return out
@@ -182,10 +185,12 @@ def foci_cases():
     good("coinciding foci give a circle and the x axis direction", "c2", (2.0, 3.0), (2.0, 3.0), (5.0, 3.0))
     good("foci 4e-12 apart: direction from the foci", "c2", (0.0, 0.0), (0.0, 4e-12), (3.0, 0.0), tol=1e-9)
     good("foci 1e-12 apart: the x axis direction", "c2", (0.0, 0.0), (0.0, 1e-12), (3.0, 0.0), tol=1e-9)
+    good("foci exactly 2e-12 apart: the x axis direction", "c2", (0.0, 0.0), (0.0, 2e-12), (3.0, 0.0), tol=1e-9)
     good("point 1e-8 off the focal line beyond a focus is accepted", "c2", (-3.0, 0.0), (3.0, 0.0), (3.0, 1e-8), tol=1e-7)
     for label, inp in (
         ("point on the segment between the foci", [-3.0, 0.0, 3.0, 0.0, 0.0, 0.0]),
         ("point on a focus", [-3.0, 0.0, 3.0, 0.0, 3.0, 0.0]),
+        ("coinciding foci and a point exactly 1e-9 away", [0.0, 0.0, 0.0, 0.0, 1e-9, 0.0]),
         ("point 1e-10 from a focus", [-3.0, 0.0, 3.0, 0.0, 3.0, 1e-10]),
         ("coinciding foci and the point on them", [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]),
         ("first focus not a number", [NAN, 0.0, 3.0, 0.0, 0.0, 4.0]),
@@ -253,6 +258,7 @@ def circle_cases():
     good("a tilted up vector", "c1", (0.0, 0.0, 0.0), 2.0, (1.0, 0.0, 0.0), (0.0, 1.0, 1.0))
     good("a general direction and up", "c1", (0.5, -0.5, 1.0), 4.0, (1.0, 2.0, 3.0), (0.3, -0.2, 1.0))
     good("a direction 1e-8 square to up is accepted", "c2", (0.0, 0.0, 0.0), 1.0, (1e-8, 0.0, 1.0), (0.0, 0.0, 1.0), tol=1e-6)
+    good("a short direction with its part square to up 5e-10 of 0.1 is accepted", "c2", (0.0, 0.0, 0.0), 1.0, (5e-10, 0.0, 0.1), (0.0, 0.0, 1.0), tol=1e-6)
     for label, c, r, d, u in (
         ("radius 0", (0.0, 0.0, 0.0), 0.0, (1.0, 0.0, 0.0), (0.0, 0.0, 1.0)),
         ("radius negative", (0.0, 0.0, 0.0), -1.0, (1.0, 0.0, 0.0), (0.0, 0.0, 1.0)),
@@ -266,6 +272,11 @@ def circle_cases():
         ("direction along up", (0.0, 0.0, 0.0), 1.0, (0.0, 0.0, 5.0), (0.0, 0.0, 1.0)),
         ("direction against up", (0.0, 0.0, 0.0), 1.0, (0.0, 0.0, -2.0), (0.0, 0.0, 1.0)),
         ("direction 1e-10 square to up", (0.0, 0.0, 0.0), 1.0, (1e-10, 0.0, 1.0), (0.0, 0.0, 1.0)),
+        ("direction exactly 1e-9 square to up", (0.0, 0.0, 0.0), 1.0, (1e-9, 0.0, 1.0), (0.0, 0.0, 1.0)),
+        ("direction 5e-9 square to up with a length of 10", (0.0, 0.0, 0.0), 1.0, (5e-9, 0.0, 10.0), (0.0, 0.0, 1.0)),
+        ("centre coordinates that sum to not a number", (INF, -INF, 0.0), 1.0, (1.0, 0.0, 0.0), (0.0, 0.0, 1.0)),
+        ("direction y infinite", (0.0, 0.0, 0.0), 1.0, (1.0, INF, 0.0), (0.0, 0.0, 1.0)),
+        ("up not a number", (0.0, 0.0, 0.0), 1.0, (1.0, 0.0, 0.0), (NAN, 0.0, 1.0)),
         ("direction not a number", (0.0, 0.0, 0.0), 1.0, (NAN, 0.0, 0.0), (0.0, 0.0, 1.0)),
         ("up infinite", (0.0, 0.0, 0.0), 1.0, (1.0, 0.0, 0.0), (0.0, 0.0, INF)),
     ):
@@ -294,6 +305,9 @@ def rect_cases():
     good("a tilted up vector", "c2", (1.0, 2.0, 3.0), (4.0, 2.0, 3.0), 1.0, (1.0, 1.0, 1.0))
     good("an up vector 1e-8 square to the base is accepted", "c2", (0.0, 0.0, 0.0), (1.0, 0.0, 0.0), 1.0, (1.0, 1e-8, 0.0), tol=1e-6)
     good("a base of 2e-9 is accepted", "c2", (0.0, 0.0, 0.0), (2e-9, 0.0, 0.0), 1.0, (0.0, 0.0, 1.0))
+    good("a general base in space with a general up vector", "c1", (1.0, -1.0, 2.0), (2.0, 1.0, 4.0), 1.5, (0.3, -0.2, 1.0))
+    good("an up vector with a large y part", "c1", (0.0, 0.0, 0.0), (4.0, 0.0, 0.0), 2.0, (0.0, 3.0, 1.0))
+    good("an up vector of length 0.1 with a part square to the base of 5e-10 is accepted", "c2", (0.0, 0.0, 0.0), (1.0, 0.0, 0.0), 1.0, (0.1, 5e-10, 0.0), tol=1e-6)
     for label, a, b, h, u in (
         ("base of exactly 1e-9", (0.0, 0.0, 0.0), (1e-9, 0.0, 0.0), 1.0, (0.0, 0.0, 1.0)),
         ("base of 5e-10", (0.0, 0.0, 0.0), (5e-10, 0.0, 0.0), 1.0, (0.0, 0.0, 1.0)),
@@ -302,6 +316,9 @@ def rect_cases():
         ("up along the base", (0.0, 0.0, 0.0), (4.0, 0.0, 0.0), 1.0, (2.0, 0.0, 0.0)),
         ("up against the base", (0.0, 0.0, 0.0), (4.0, 0.0, 0.0), 1.0, (-2.0, 0.0, 0.0)),
         ("up 1e-10 square to the base", (0.0, 0.0, 0.0), (1.0, 0.0, 0.0), 1.0, (1.0, 1e-10, 0.0)),
+        ("up exactly 1e-9 square to the base", (0.0, 0.0, 0.0), (1.0, 0.0, 0.0), 1.0, (1.0, 1e-9, 0.0)),
+        ("up of length 10 with a part square to the base of 5e-9", (0.0, 0.0, 0.0), (1.0, 0.0, 0.0), 1.0, (10.0, 5e-9, 0.0)),
+        ("up y infinite beside a base along x", (0.0, 0.0, 0.0), (4.0, 0.0, 0.0), 1.0, (0.0, INF, 1.0)),
         ("height 0", (0.0, 0.0, 0.0), (4.0, 0.0, 0.0), 0.0, (0.0, 0.0, 1.0)),
         ("height not a number", (0.0, 0.0, 0.0), (4.0, 0.0, 0.0), NAN, (0.0, 0.0, 1.0)),
         ("height infinite", (0.0, 0.0, 0.0), (4.0, 0.0, 0.0), INF, (0.0, 0.0, 1.0)),
@@ -564,6 +581,8 @@ def foot_cases():
     add("ellipse 4 by 2 from (7,1)", "c3", 1, (0.0, 0.0), 4.0, 2.0, 0.0, (7.0, 1.0), ell((0.0, 0.0), 4.0, 2.0, 0.0, (7.0, 1.0)))
     add("ellipse 4 by 2 turned 30 degrees from (3,5)", "c3", 1, (1.0, 2.0), 4.0, 2.0, 30.0, (3.0, 5.0), ell((1.0, 2.0), 4.0, 2.0, 30.0, (3.0, 5.0)))
     add("ellipse 3 by 5 turned -70 degrees from a point inside", "c3", 1, (0.5, 0.5), 3.0, 5.0, -70.0, (1.0, 0.7), ell((0.5, 0.5), 3.0, 5.0, -70.0, (1.0, 0.7)))
+    add("a point 5e-10 off a short segment still gets a line", "c2", 2, (0.0, 0.0), 1.0, 0.0, 0.0, (0.5, 5e-10), (0.5, 0.0))
+    no("a point exactly 1e-12 from a short segment", "c4", 2, (0.0, 0.0), 1.0, 0.0, 0.0, (0.5, 1e-12))
     no("a point on the segment", "c4", 2, (-10.0, 0.0), 10.0, 0.0, 0.0, (3.0, 0.0))
     no("a point on the circle", "c4", 0, (0.0, 0.0), 2.0, 2.0, 0.0, (2.0, 0.0))
     no("beyond the end of the segment", "c4", 2, (-10.0, 0.0), 10.0, 0.0, 0.0, (12.0, 5.0))
@@ -617,44 +636,48 @@ def chamfer_cases():
 def contour_cases():
     out = []
 
-    def line(label, clause, a, b, o, n, sp, levels_hits, tol=1e-9, ptol=1e-8):
+    def line(label, clause, a, b, o, n, sp, hits, tol=1e-9, ptol=1e-8):
+        """hits: list of (offset, z); the points lie on the line a-b at those heights; ordered by offset"""
         want = []
-        for off, pt in levels_hits:
-            want += [off, pt[0], pt[1], pt[2]]
-        out.append(case(label, clause, [0] + list(a) + list(b) + list(o) + list(n) + [sp, tol], want, count=len(levels_hits), tol=ptol))
-
-    def on_line(a, b, z):
-        t = (z - a[2]) / (b[2] - a[2])
-        return (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]), z)
+        for off, z in sorted(hits):
+            frac = (z - a[2]) / (b[2] - a[2])
+            want += [off, a[0] + frac * (b[0] - a[0]), a[1] + frac * (b[1] - a[1]), z, frac]
+        out.append(case(label, clause, [0] + list(a) + list(b) + list(o) + list(n) + [sp, tol], want, count=len(hits), tol=ptol))
 
     a, b = (0.0, 0.0, 0.0), (10.0, 4.0, 7.0)
-    line("a rising line, spacing 2 from the origin plane", "c1", a, b, (0.0, 0.0, 0.0), (0.0, 0.0, 1.0), 2.0, [(2.0 * k, on_line(a, b, 2.0 * k)) for k in range(0, 4)])
+    up = (0.0, 0.0, 1.0)
+    line("a rising line, spacing 2 from the origin plane", "c1", a, b, (0.0, 0.0, 0.0), up, 2.0, [(2.0 * k, 2.0 * k) for k in range(0, 4)])
     a2, b2 = (0.0, 0.0, 0.0), (12.0, -6.0, 6.0)
-    line("a line that ends exactly on a plane includes both ends", "c1", a2, b2, (0.0, 0.0, 0.0), (0.0, 0.0, 1.0), 2.0, [(2.0 * k, on_line(a2, b2, 2.0 * k)) for k in range(0, 4)])
-    line("a base plane above the start moves the levels", "c1", a, b, (0.0, 0.0, 1.0), (0.0, 0.0, 1.0), 2.0, [(2.0 * k, on_line(a, b, 1.0 + 2.0 * k)) for k in range(0, 4)])
-    line("a plane normal of length 3 is only a direction", "c1", a, b, (0.0, 0.0, 0.0), (0.0, 0.0, 3.0), 2.0, [(2.0 * k, on_line(a, b, 2.0 * k)) for k in range(0, 4)])
-    line("a downward normal reverses the offsets", "c1", a, b, (0.0, 0.0, 0.0), (0.0, 0.0, -1.0), 2.0, [(-2.0 * k, on_line(a, b, 2.0 * k)) for k in range(0, 4)])
-    line("a spacing larger than the extent gives only the plane through the start", "c1", a, b, (0.0, 0.0, 0.0), (0.0, 0.0, 1.0), 10.0, [(0.0, on_line(a, b, 0.0))])
-    line("a line below the base plane gives negative offsets", "c1", (0.0, 0.0, -5.0), (5.0, 0.0, -1.0), (0.0, 0.0, 0.0), (0.0, 0.0, 1.0), 2.0, [(-4.0, on_line((0.0, 0.0, -5.0), (5.0, 0.0, -1.0), -4.0)), (-2.0, on_line((0.0, 0.0, -5.0), (5.0, 0.0, -1.0), -2.0))])
-    line("a line parallel to the planes and off them gives nothing", "c1", (0.0, 0.0, 1.0), (5.0, 0.0, 1.0), (0.0, 0.0, 0.0), (0.0, 0.0, 1.0), 2.0, [])
-    line("spacing 0.5 over a short line", "c2", (0.0, 0.0, 0.0), (1.0, 2.0, 1.0), (0.0, 0.0, 0.0), (0.0, 0.0, 1.0), 0.5, [(0.5 * k, on_line((0.0, 0.0, 0.0), (1.0, 2.0, 1.0), 0.5 * k)) for k in range(0, 3)])
-    # circle of radius 5 about (1, 2, 0.5) in the xz plane: two points on every level that cuts it
+    line("a line that ends exactly on a plane includes both ends", "c1", a2, b2, (0.0, 0.0, 0.0), up, 2.0, [(2.0 * k, 2.0 * k) for k in range(0, 4)])
+    line("a base plane above the start moves the levels", "c1", a, b, (0.0, 0.0, 1.0), up, 2.0, [(2.0 * k, 1.0 + 2.0 * k) for k in range(0, 4)])
+    line("a plane normal of length 3 is only a direction", "c1", a, b, (0.0, 0.0, 0.0), (0.0, 0.0, 3.0), 2.0, [(2.0 * k, 2.0 * k) for k in range(0, 4)])
+    line("a downward normal reverses the offsets and the order", "c1", a, b, (0.0, 0.0, 0.0), (0.0, 0.0, -1.0), 2.0, [(-2.0 * k, 2.0 * k) for k in range(0, 4)])
+    line("a spacing larger than the extent gives only the plane through the start", "c1", a, b, (0.0, 0.0, 0.0), up, 10.0, [(0.0, 0.0)])
+    line("a line below the base plane gives negative offsets", "c1", (0.0, 0.0, -5.0), (5.0, 0.0, -1.0), (0.0, 0.0, 0.0), up, 2.0, [(-4.0, -4.0), (-2.0, -2.0)])
+    line("a line parallel to the planes and off them gives nothing", "c1", (0.0, 0.0, 1.0), (5.0, 0.0, 1.0), (0.0, 0.0, 0.0), up, 2.0, [])
+    line("spacing 0.5 over a short line", "c2", (0.0, 0.0, 0.0), (1.0, 2.0, 1.0), (0.0, 0.0, 0.0), up, 0.5, [(0.5 * k, 0.5 * k) for k in range(0, 3)])
+    # circle of radius 5 about (1, 2, 0.5) in the xz plane (parameter runs from the x direction towards z): two points on every level that cuts it;
+    # above the centre the right-hand point comes first, below it the left-hand one
     cx, cy, cz, r = 1.0, 2.0, 0.5, 5.0
-    levels = [-4.0, -2.0, 0.0, 2.0, 4.0]
-    want = []
-    for z in levels:
-        dz = z - cz
-        dx = math.sqrt(r * r - dz * dz)
-        want += [z, cx - dx, cy, z, z, cx + dx, cy, z]
-    out.append(case("a circle in the xz plane, spacing 2: two points on each of five levels", "c3", [1, cx, cy, cz, r, 0, 0, 0, 0, 0, 0, 0, 1, 2.0, 1e-9], want, count=10, tol=1e-8))
-    # the same circle with the planes' origin at z = 0.5: levels shift
-    want = []
-    for k in range(-2, 3):
-        z = 0.5 + 2.0 * k
-        dz = z - cz
-        dx = math.sqrt(r * r - dz * dz) if abs(dz) < r else 0.0
-        want += [2.0 * k, cx - dx, cy, z, 2.0 * k, cx + dx, cy, z]
-    out.append(case("the circle with the base plane through its centre height", "c3", [1, cx, cy, cz, r, 0, 0, 0, 0, cz, 0, 0, 1, 2.0, 1e-9], want, count=10, tol=1e-8))
+
+    def circle_hits(levels):
+        want = []
+        for off, z in levels:
+            dz = z - cz
+            assert abs(dz) < r and dz != 0.0
+            dx = math.sqrt(r * r - dz * dz)
+            pair = [(cx + dx, z), (cx - dx, z)] if dz > 0 else [(cx - dx, z), (cx + dx, z)]
+            for x, zz in pair:
+                want += [off, x, cy, zz, -1.0]
+        return want
+
+    out.append(case("a circle in the xz plane, spacing 2: two points on each of five levels", "c3", [1, cx, cy, cz, r, 0, 0, 0, 0, 0, 0, 0, 1, 2.0, 1e-9],
+                    circle_hits([(2.0 * k, 2.0 * k) for k in range(-2, 3)]), count=10, tol=1e-8))
+    out.append(case("the circle with the base plane at height 0.75: shifted levels", "c3", [1, cx, cy, cz, r, 0, 0, 0, 0, 0.75, 0, 0, 1, 2.0, 1e-9],
+                    circle_hits([(2.0 * k, 0.75 + 2.0 * k) for k in range(-2, 3)]), count=10, tol=1e-8))
+    # a line of 100001 planes is the most that is accepted (last - first = 100000); 100002 planes are refused
+    out.append(case("a line crossing 100001 planes at spacing 1 is accepted", "c4", [0, 0, 0, 0, 1, 0, 100000, 0, 0, 0, 0, 0, 1, 1.0, 1e-9], [], count=100001))
+    out.append(case("a line needing 100002 planes at spacing 1 is refused", "c4", [0, 0, 0, 0, 1, 0, 100001, 0, 0, 0, 0, 0, 1, 1.0, 1e-9], refuse=True))
     for label, sp, tl in (("spacing 0", 0.0, 1e-9), ("spacing negative", -1.0, 1e-9), ("spacing not a number", NAN, 1e-9), ("spacing infinite", INF, 1e-9), ("tolerance 0", 2.0, 0.0), ("tolerance negative", 2.0, -1e-9), ("tolerance not a number", 2.0, NAN), ("tolerance infinite", 2.0, INF), ("spacing so small that it needs over 100000 planes", 1e-6, 1e-9)):
         out.append(case(label, "c4", [0] + list(a) + list(b) + [0, 0, 0, 0, 0, 1, sp, tl], refuse=True))
     out.append(case("a plane with a zero normal gives no points", "c4", [0] + list(a) + list(b) + [0, 0, 0, 0, 0, 0, 2.0, 1e-9], [], count=0))
@@ -679,10 +702,10 @@ ROWS_DEF = [
          rest="picking the axis ends and the second axis end on screen, the live preview, making the curve object (a NURBS ellipse with its parameter frame) and the construction plane",
          ),
     dict(id="D8-RHINO-CENSUS-0437", split="D8-RHINO-SPLITB-5903", test="extra::FamCensusNineEllipseFoci", op="foci", fn="EllipseFromFoci", cases=foci_cases,
-         statement="The kernel gives the ellipse with two foci that passes through a point (kernel EllipseFromFoci): the centre is the middle of the foci, the major half axis is half the sum of the distances from the point to the foci, the minor half axis is the square root of the difference of the squares of the major half axis and half the focal distance, and the major direction is the unit vector from the first to the second focus (the x axis when the foci are within 2e-12); a point on or within 1e-9 of making the minor half axis zero (the segment between the foci) and a coordinate that is not finite are refused.",
+         statement="The kernel gives the ellipse with two foci that passes through a point (kernel EllipseFromFoci): the centre is the middle of the foci, the major half axis is half the sum of the distances from the point to the foci, the minor half axis is the square root of the difference of the squares of the major half axis and half the focal distance, and the major direction is the unit vector from the first to the second focus (the x axis when the foci are 2e-12 apart or less); a point making the minor half axis zero (the segment between the foci) and a coordinate that is not finite are refused.",
          oracle="the focal sum and Decimal square roots",
          clauses=[("c1", "centre, major and minor half axes and direction equal the closed form for foci on the x axis (3-4-5), swapped foci, a point at a vertex, vertical and slanted foci and a point between the foci and the curve"),
-                  ("c2", "coinciding foci give a circle with the x axis direction; foci 4e-12 apart take the direction from the foci and foci 1e-12 apart take the x axis; a point 1e-8 beyond a focus is accepted"),
+                  ("c2", "coinciding foci give a circle with the x axis direction; foci 4e-12 apart take the direction from the foci and foci 2e-12 apart or less take the x axis; a point 1e-8 beyond a focus is accepted"),
                   ("c3", "a point on the segment between the foci, on a focus, 1e-10 from a focus, the point on coinciding foci and each coordinate not a number or infinite are refused")],
          rest="picking the foci and the point on screen, the live preview, making the curve object (a NURBS ellipse) and the construction plane",
          ),
@@ -718,25 +741,16 @@ ROWS_DEF = [
                   ("c3", "a chord of exactly 1e-9 and 5e-10, equal ends, a radius of 0, negative, NaN or infinity, a diameter shorter than the chord by 1e-7 and bulges 0, 2 and -2 are refused")],
          rest="picking the end points and the radius on screen, the choice of the longer arc, the live preview, making the arc curve object, the direction option and the construction plane",
          ),
-    dict(id="D8-RHINO-CENSUS-0425", split="D8-RHINO-SPLITB-5908", test="extra::FamCensusNineLineTangent", op="tangent", fn="LinesTangentFromPoint", cases=tangent_cases,
-         statement="The kernel gives the lines from a point to the planar curve that touch it (kernel LinesTangentFromPoint): for a circle or an ellipse in the plane with the given normal, a point at least 0.1 percent outside the curve gives two lines from the point to the two touching points, each of the length of the tangent segment, and a point inside, on the curve or a zero normal gives none; the normal's length and sign do not change the set of lines.",
-         oracle="the polar line of the point (circle and ellipse closed form), with tangency property assertions",
-         clauses=[("c1", "circles from outside points (axis point, off-axis, 1 percent outside, far away) give the two touching points and tangent lengths of the closed form"),
-                  ("c2", "ellipses (axis-aligned from the x and y axes, turned 30 and -70 degrees, off-centre) give the two touching points and lengths of the polar-line closed form"),
-                  ("c3", "a downward normal and a normal of length 7 give the same lines"),
-                  ("c4", "a point inside the circle, at its centre, on the circle, inside and on the ellipse and a zero normal give no lines")],
-         rest="curves other than circles and ellipses, a point within 1e-8 of the curve (the sampling cannot separate its two lines), non-planar curves, choosing among the lines on screen, the live preview and making the line object",
-         ),
-    dict(id="D8-RHINO-CENSUS-0426", split="D8-RHINO-SPLITB-5909", test="extra::FamCensusNineLinePerpendicular", op="foot", fn="LinePerpendicularToCurve", cases=foot_cases,
-         statement="The kernel gives the line from a point to the foot of the perpendicular on a curve (kernel LinePerpendicularToCurve): the foot is the nearest point of the curve and must be square to the curve there (the unit vector from the point to it makes a dot product of at most 1e-6 with the unit tangent); for a circle, a straight segment and an ellipse the foot equals the closed form; a point on the curve and a nearest point that is an end of the curve with a non-square tangent give no line.",
+    dict(id="D8-RHINO-CENSUS-0426", split="D8-RHINO-SPLITB-5908", test="extra::FamCensusNineLinePerpendicular", op="foot", fn="LinePerpendicularToCurve", cases=foot_cases,
+         statement="The kernel gives the line from a point to the foot of the perpendicular on a curve (kernel LinePerpendicularToCurve): the foot is the nearest point of the curve and must be square to the curve there (the unit vector from the point to it makes a dot product of at most 1e-6 with the unit tangent); for a circle, a straight segment and an ellipse the foot equals the closed form; a point within 1e-12 of the curve and a nearest point that is an end of the curve with a non-square tangent give no line.",
          oracle="circle projection, segment projection and a dense scan with Newton refinement for the ellipse",
          clauses=[("c1", "circles (from outside and inside) and straight segments give the foot of the closed form"),
-                  ("c2", "a point square to the segment end gives the end; one 2e-6 off square is still accepted (dot product 4e-7)"),
+                  ("c2", "a point square to the segment end gives the end; one 2e-6 off square is still accepted (dot product 4e-7), and a point 5e-10 off a short segment gets a line"),
                   ("c3", "ellipses (axis-aligned, turned 30 and -70 degrees, from outside and inside) give the dense-scan foot, perpendicular to 1e-6"),
-                  ("c4", "a point on a segment or a circle, beyond either end of a segment and a point 2e-5 off square to the end (dot product 4e-6) give no line")],
+                  ("c4", "a point on a segment or a circle, exactly 1e-12 from a short segment, beyond either end of a segment and a point 2e-5 off square to the end (dot product 4e-6) give no line")],
          rest="the nearest-point search of the curve itself, curves other than circles, ellipses and straight segments, points within 1e-11 of the curve, several perpendiculars from one point and the live preview",
          ),
-    dict(id="D8-RHINO-CENSUS-0443", split="D8-RHINO-SPLITB-5910", test="extra::FamCensusNineChamferCorner", op="chamfer", fn="NurbsCurve::ChamferCorner", cases=chamfer_cases,
+    dict(id="D8-RHINO-CENSUS-0443", split="D8-RHINO-SPLITB-5909", test="extra::FamCensusNineChamferCorner", op="chamfer", fn="NurbsCurve::ChamferCorner", cases=chamfer_cases,
          statement="The kernel gives the polyline that joins two legs through a chamfer (kernel NurbsCurve::ChamferCorner): from the first end, the corner point cut back along the first leg by the first distance, the corner cut back along the second leg by the second distance and the second end, as one degree-1 curve of four points; a distance of 0, negative or not a number and a leg end equal to the corner are refused with an exception, and a distance equal to or longer than its leg is reported as too large and leaves the result unchanged; a straight line through the corner is accepted.",
          oracle="exact unit-vector arithmetic",
          clauses=[("c1", "the two cut points equal the corner moved along the unit leg vectors by the distances, for right, oblique and spatial corners, equal and unequal distances"),
@@ -744,13 +758,13 @@ ROWS_DEF = [
                   ("c3", "a distance equal to or above its leg gives 'too large' and leaves a prefilled result unchanged; a distance of 0, negative or NaN and either end equal to the corner throw")],
          rest="trimming or extending real curves and joining the pieces into one curve object, chamfer between curves that are not straight, the live preview and picking the legs on screen",
          ),
-    dict(id="D8-RHINO-CENSUS-0480", split="D8-RHINO-SPLITB-5911", test="extra::FamCensusNineContourSpacing", op="contour", fn="ContourCurvePoints", cases=contour_cases,
-         statement="The kernel gives the points where evenly spaced parallel planes cut a curve (kernel ContourCurvePoints): the planes are the base plane moved along its unit normal by whole multiples of the spacing (offsets are signed multiples along that normal, so a downward normal gives negative offsets for planes above), every plane that meets the curve (including one through an end point) gives its points, and they come back with their offset; a spacing or tolerance that is zero, negative or not finite and a spacing so small that more than 100000 planes would be needed are refused with an exception, a zero normal gives no points.",
+    dict(id="D8-RHINO-CENSUS-0480", split="D8-RHINO-SPLITB-5910", test="extra::FamCensusNineContourSpacing", op="contour", fn="ContourCurvePoints", cases=contour_cases,
+         statement="The kernel gives the points where evenly spaced parallel planes cut a curve (kernel ContourCurvePoints): the planes are the base plane moved along its unit normal by whole multiples of the spacing (offsets are signed multiples along that normal, so a downward normal gives negative offsets for planes above); the points come back in order of offset, then curve parameter, and each carries its curve parameter (for a straight line the fraction of the way along it), every plane that meets the curve (including one through an end point) gives its points, and they come back with their offset; a spacing or tolerance that is zero, negative or not finite and a spacing so small that more than 100000 planes would be needed are refused with an exception, a zero normal gives no points.",
          oracle="plane and straight-line / circle closed forms",
          clauses=[("c1", "straight lines cut by spacing-2 planes (rising, ending on a plane, offset base plane, long and downward normals, large spacing, below the base, parallel to the planes) give the closed-form points and offsets"),
                   ("c2", "a spacing of 0.5 over a short line gives the closed-form points"),
-                  ("c3", "a circle cut by spacing-2 planes gives two points per level in the closed form, with the base plane at the origin and through the circle's centre height"),
-                  ("c4", "a spacing or tolerance of 0, negative, NaN or infinite and a spacing of 1e-6 over this extent throw; a zero plane normal gives no points")],
+                  ("c3", "a circle cut by spacing-2 planes gives two points per level in the closed form and in parameter order (right-hand point first above the centre, left-hand first below it), with the base plane at the origin and at height 0.75"),
+                  ("c4", "a line crossing exactly 100001 planes is accepted and one crossing 100002 is refused with an exception; a spacing or tolerance of 0, negative, NaN or infinite and a spacing of 1e-6 over this extent throw; a zero plane normal gives no points")],
          rest="the choice of the spacing from a count of contours, the direction of the cutting planes from a picked line, contours of surfaces, solids and meshes (the object-based command), the live preview and grouping the points into curves",
          ),
 ]

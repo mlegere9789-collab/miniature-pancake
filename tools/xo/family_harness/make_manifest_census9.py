@@ -60,7 +60,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 11 Rhino census rows (kernel-geometry factory) whose feature the kernel has as a small closed-form function or a short existing routine (star corners, ellipse by axis and by foci, upright circle and rectangle, circle fit, arc by ends and radius, tangent and perpendicular lines to a curve, corner chamfer, contour points at a spacing), each rewritten into a measurable clause set and pinned by closed-form tables from an independent Python oracle; none claims equality with the reference application's output data.",
+            "scope_note": "These credits cover 10 Rhino census rows (kernel-geometry factory) whose feature the kernel has as a small closed-form function or a short existing routine (star corners, ellipse by axis and by foci, upright circle and rectangle, circle fit, arc by ends and radius, the perpendicular line to a curve, corner chamfer, contour points at a spacing), each rewritten into a measurable clause set and pinned by closed-form tables from an independent Python oracle; none claims equality with the reference application's output data.",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:

@@ -55,11 +55,12 @@ inline bool EllipseFromAxisAndSide(Q2 a, Q2 b, Q2 q, EllipseFrame& out) {
   out = EllipseFrame{};
   const double dx = b.x - a.x, dy = b.y - a.y;
   const double len = std::hypot(dx, dy);
-  if (!std::isfinite(a.x) || !std::isfinite(a.y) || !std::isfinite(b.x) || !std::isfinite(b.y) || !std::isfinite(q.x) || !std::isfinite(q.y) || !(len > 1e-9)) return false;
+  if (!(len > 1e-9)) return false;
   const double ex = dx / len, ey = dy / len;
   const double side = (q.x - a.x) * -ey + (q.y - a.y) * ex;
-  if (!(std::fabs(side) > 1e-9)) return false;
-  const double sgn = side > 0.0 ? 1.0 : -1.0;
+  // A coordinate that is not a number makes len or side not a number, and an infinite one makes side infinite or not a number: both fail here.
+  if (!(std::fabs(side) > 1e-9) || !std::isfinite(side)) return false;
+  const double sgn = std::copysign(1.0, side);
   out.centre = Q2{(a.x + b.x) / 2.0, (a.y + b.y) / 2.0};
   out.semi_first = len / 2.0;
   out.semi_second = std::fabs(side);
@@ -80,10 +81,10 @@ struct FociEllipse {
 // focal half distance by more than 1e-9 (p on the segment between the foci or between them and the ellipse of no width), or a coordinate is not finite.
 inline bool EllipseFromFoci(Q2 f1, Q2 f2, Q2 p, FociEllipse& out) {
   out = FociEllipse{};
-  if (!std::isfinite(f1.x) || !std::isfinite(f1.y) || !std::isfinite(f2.x) || !std::isfinite(f2.y) || !std::isfinite(p.x) || !std::isfinite(p.y)) return false;
   const double c = std::hypot(f2.x - f1.x, f2.y - f1.y) / 2.0;
   const double a = (std::hypot(p.x - f1.x, p.y - f1.y) + std::hypot(p.x - f2.x, p.y - f2.y)) / 2.0;
-  if (!(a - c > 1e-9)) return false;
+  // A coordinate that is not a number makes a or c not a number (the comparison fails); an infinite point gives an infinite a.
+  if (!std::isfinite(a) || !(a - c > 1e-9)) return false;
   out.centre = Q2{(f1.x + f2.x) / 2.0, (f1.y + f2.y) / 2.0};
   out.semi_major = a;
   out.semi_minor = std::sqrt((a - c) * (a + c));
@@ -101,14 +102,14 @@ struct UprightFrame {
 // square to up (turned to a unit vector), `up` the unit up vector, `normal` their cross product (across x up). False for a zero or non-finite up vector or
 // direction, or a direction along up (its part square to up shorter than 1e-9 of its length).
 inline bool UprightFrameOf(Q3 direction, Q3 up, UprightFrame& out) {
-  out = UprightFrame{};
   const double ul = std::sqrt(up.x * up.x + up.y * up.y + up.z * up.z);
   const double dl = std::sqrt(direction.x * direction.x + direction.y * direction.y + direction.z * direction.z);
-  if (!std::isfinite(ul) || !std::isfinite(dl) || !(ul > 0.0) || !(dl > 0.0)) return false;
   const Q3 u{up.x / ul, up.y / ul, up.z / ul};
   const double along = direction.x * u.x + direction.y * u.y + direction.z * u.z;
   const Q3 s{direction.x - along * u.x, direction.y - along * u.y, direction.z - along * u.z};
   const double sl = std::sqrt(s.x * s.x + s.y * s.y + s.z * s.z);
+  // A zero up vector gives u = 0/0, a component that is not a number or infinite makes u or s not a number, and a zero direction gives sl = 0: every one of
+  // these fails the comparison below (a comparison with a NaN is false).
   if (!(sl > 1e-9 * dl)) return false;
   out.across = Q3{s.x / sl, s.y / sl, s.z / sl};
   out.up = u;
@@ -120,9 +121,10 @@ inline bool UprightFrameOf(Q3 direction, Q3 up, UprightFrame& out) {
 // circle's lowest and highest points are c -/+ radius * up and its two ends along the plane are c -/+ radius * across. False for a radius that is not finite
 // and greater than 0, a non-finite centre, or whatever UprightFrameOf refuses.
 inline bool UprightCircle(Q3 c, double radius, Q3 direction, Q3 up, UprightFrame& frame, Q3& highest, Q3& far_end) {
+  frame = UprightFrame{};
   highest = Q3{};
   far_end = Q3{};
-  if (!(radius > 0.0) || !std::isfinite(radius) || !std::isfinite(c.x) || !std::isfinite(c.y) || !std::isfinite(c.z)) return false;
+  if (!(radius > 0.0) || !std::isfinite(radius) || !std::isfinite(c.x + c.y + c.z)) return false;
   if (!UprightFrameOf(direction, up, frame)) return false;
   highest = Q3{c.x + radius * frame.up.x, c.y + radius * frame.up.y, c.z + radius * frame.up.z};
   far_end = Q3{c.x + radius * frame.across.x, c.y + radius * frame.across.y, c.z + radius * frame.across.z};
@@ -137,11 +139,12 @@ inline bool UprightRectangle(Q3 a, Q3 b, double height, Q3 up, std::vector<Q3>& 
   const double dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
   const double len = std::sqrt(dx * dx + dy * dy + dz * dz);
   const double ul = std::sqrt(up.x * up.x + up.y * up.y + up.z * up.z);
-  if (!(len > 1e-9) || !std::isfinite(len) || !(ul > 0.0) || !std::isfinite(ul) || !std::isfinite(height) || height == 0.0) return false;
+  if (!(len > 1e-9) || !std::isfinite(height) || height == 0.0) return false;
   const Q3 e{dx / len, dy / len, dz / len};
   const double along = (up.x * e.x + up.y * e.y + up.z * e.z);
   const Q3 s{up.x - along * e.x, up.y - along * e.y, up.z - along * e.z};
   const double sl = std::sqrt(s.x * s.x + s.y * s.y + s.z * s.z);
+  // A zero up vector gives sl = 0, and a component of a, b or up that is not a number or infinite makes len or sl not a number: all fail this comparison.
   if (!(sl > 1e-9 * ul)) return false;
   const Q3 w{height * s.x / sl, height * s.y / sl, height * s.z / sl};
   out.push_back(a);
@@ -153,7 +156,7 @@ inline bool UprightRectangle(Q3 a, Q3 b, double height, Q3 up, std::vector<Q3>& 
 
 // The circle that best fits the points in the algebraic least-squares sense (minimising the sum over the points of (|p - centre|^2 - r^2)^2): the
 // centre and radius solve the two normal equations of the points taken relative to their mean. False for fewer than three points, a coordinate that is not
-// finite, or points that lie (nearly) on one straight line, where the determinant of the normal equations is at most 1e-12 of the squared spread.
+// finite (it makes the sums, and so the determinant, not a number, and the comparison below fails), or points that lie (nearly) on one straight line, where the determinant of the normal equations is at most 1e-12 of the squared spread.
 inline bool FitCircle(const std::vector<Q2>& pts, Q2& centre, double& radius) {
   centre = Q2{};
   radius = 0.0;
@@ -161,7 +164,6 @@ inline bool FitCircle(const std::vector<Q2>& pts, Q2& centre, double& radius) {
   if (n < 3) return false;
   double mx = 0.0, my = 0.0;
   for (const Q2& p : pts) {
-    if (!std::isfinite(p.x) || !std::isfinite(p.y)) return false;
     mx += p.x;
     my += p.y;
   }
