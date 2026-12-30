@@ -65,3 +65,10 @@ The firewall is unchanged: the Observer still writes no Dino 8 implementation co
 3. Revit (Revit 2026 is installed on the Observer machine).
 4. AutoCAD (not installed on the Observer machine as of this entry; Unknown until the owner installs it from the vendor).
 A blocked item is recorded as an Unknown in that program's PLAN.md and the Observer moves to the next one; it does not wait.
+
+## Full-audit rule (owner, 2026-12-30)
+For every program in the task order the Observer audits EVERY family listed in that program's PLAN.md, aiming at 100% of the data the Dino 8 implementers need, in one pass and without
+stopping to ask. An install check is not an audit. If a program is missing or blocked (for example AutoCAD not installed, or a SketchUp binary that fails its signature check), the
+Observer still writes the program's COMPLETE kit (case generator, runner through the program's public route, compare script, own-words notes template) so the capture can run the
+moment the program is available, records the blocker as an Unknown, and moves to the next program. Each REPORT lists, per family: cases generated, cases observed, and the reason for any gap.
+The Observer never installs software from unofficial or unverified sources and never runs a binary that fails its signature check; the owner installs vendor software from the vendor.
