@@ -301,6 +301,7 @@ class Case:
     def __init__(self, label, inp, want):
         self.label, self.inp, self.want = label, [float(x) for x in inp], [float(x) for x in want]
         self.tol = 1e-10 * max([1.0] + [abs(x) for x in self.want])
+        self.tols = []  # optional tolerance per expected value (used where a value is a steep function of the input, so it cannot share the tolerance of the others)
 
 
 ORACLE = {"check": o_check, "options": o_options, "sector": o_sector, "posts": o_posts, "baluster": o_baluster, "plan": o_plan, "profile": o_profile,
@@ -310,6 +311,12 @@ ORACLE = {"check": o_check, "options": o_options, "sector": o_sector, "posts": o
 
 def mk(kind, label, inp):
     return Case(label, inp, ORACLE[kind](list(float(x) for x in inp)))
+
+
+def mk_tols(kind, label, inp, tols):
+    c = mk(kind, label, inp)
+    c.tols = [float(x) for x in tols]
+    return c
 
 
 DEF_RULES = [0.19, 0.10, 0.25, 1.0, 0.60, 0.66]  # max_riser, min_riser, min_tread, min_width, bmin, bmax (kernel defaults)
@@ -355,6 +362,25 @@ def opt(field, label, rise, mn=0.10, mx=0.19, mt=0.25, bmin=0.60, bmax=0.66, pre
     return mk("options", label, [field, rise, mn, mx, mt, bmin, bmax, pref, ref])
 
 
+def rise_over_max(n, d, mx=0.19):
+    """total rise whose riser for n risers is d above the maximum riser"""
+    return n * (mx + d)
+
+
+def rise_under_min(n, d, mn=0.10):
+    """total rise whose quotient by the minimum riser is n - d (the riser for n risers is d times mn under the minimum)"""
+    return (n - d) * mn
+
+
+def steep(label, under, rel):
+    """a pitch `under` radians below vertical: tan, the percent and the elevation are steep functions of the pitch (one rounding step of the angle moves them by about 2e-16 / under),
+    so those three values get a relative tolerance `rel` (well under 0.1 percent) and the degrees and the three normal components keep the absolute tolerance 1e-10"""
+    c = mk("plane", label, [0, 0, 5, 0, 3.0, 0, 90.0 - under * 180.0 / math.pi, 0, 1, 1.0, 1.0])
+    assert c.want, label
+    c.tols = [1e-10 * 90.0, rel * abs(c.want[1]), rel * abs(c.want[2]), 1e-10, 1e-10, 1e-10]
+    return c
+
+
 ROWS = []
 
 
@@ -368,11 +394,12 @@ def cl(cid, text, kind, cases):
 
 # ---- stairs
 row("D8-REVIT-CENSUS-0080", "MinimumTreadDepth", "Minimum Tread Depth", "CheckStair",
-    "Minimum tread depth of a stair type (kernel CheckStair): a tread passes the tread rule when its depth is at least the type's minimum tread, a depth short of it by 1e-9 or less still passing, and the verdict on the tread is reported on its own, whatever the riser, run width or step-formula verdicts are.",
+    "Minimum tread depth of a stair type (kernel CheckStair): a tread passes the tread rule when its depth is at least the type's minimum tread, a depth short of it by 1e-9 or less still passing and one short by 1.2e-9 or more failing, and the verdict on the tread is reported on its own, whatever the riser, run width or step-formula verdicts are.",
     "tread limits that depend on the stair kind, the message text for a short tread and the interface that edits the minimum",
     [cl("c1", "a tread at, above and just below the default minimum 0.25: exactly 0.25, 0.26, 0.25 less 5e-10 (inside the 1e-9 slack), 0.25 less 2e-9 (outside), 0.2, 0.249, 0.5 (every verdict from the independent rule)", "check",
         [chk("tread equal to the minimum", 0.19, 0.25, 1.0), chk("tread above the minimum", 0.17, 0.26, 1.0), chk("tread 5e-10 under the minimum", 0.19, 0.25 - 5e-10, 1.0),
-         chk("tread 2e-9 under the minimum", 0.19, 0.25 - 2e-9, 1.0), chk("tread 0.2", 0.19, 0.2, 1.0), chk("tread 0.249", 0.19, 0.249, 1.0), chk("tread 0.5", 0.12, 0.5, 1.0), chk("tread exactly on the slack edge", 0.19, 0.25 - 1e-9, 1.0)]),
+         chk("tread 2e-9 under the minimum", 0.19, 0.25 - 2e-9, 1.0), chk("tread 0.2", 0.19, 0.2, 1.0), chk("tread 0.249", 0.19, 0.249, 1.0), chk("tread 0.5", 0.12, 0.5, 1.0), chk("tread exactly on the slack edge", 0.19, 0.25 - 1e-9, 1.0),
+         chk("tread 1.2e-9 under the minimum", 0.19, 0.25 - 1.2e-9, 1.0), chk("tread 1.5e-9 under the minimum", 0.19, 0.25 - 1.5e-9, 1.0)]),
      cl("c2", "a different minimum tread (0.3 and 0.2) moves the pass line with it: 0.29 fails and 0.3 passes under 0.3, 0.2 passes under 0.2, 0.19 fails", "check",
         [chk("min 0.3 tread 0.29", 0.15, 0.29, 1.0, mt=0.30), chk("min 0.3 tread 0.3", 0.15, 0.30, 1.0, mt=0.30), chk("min 0.2 tread 0.2", 0.2, 0.2, 1.0, mt=0.20),
          chk("min 0.2 tread 0.19", 0.2, 0.19, 1.0, mt=0.20), chk("min 0.3 tread 0.31", 0.15, 0.31, 1.0, mt=0.30)]),
@@ -380,13 +407,17 @@ row("D8-REVIT-CENSUS-0080", "MinimumTreadDepth", "Minimum Tread Depth", "CheckSt
         [chk("good tread, riser too high", 0.25, 0.30, 1.0), chk("good tread, run too narrow", 0.17, 0.28, 0.8), chk("good tread, formula out of range", 0.12, 0.28, 1.0),
          chk("short tread, rest passing", 0.17, 0.20, 1.2), chk("short tread, rest failing", 0.25, 0.20, 0.5)]),
      cl("c4", "the step formula edges (the verdict is not claimed for this row but must not move the tread verdict): 2 * riser + tread exactly on the lower and upper slack edge of the band", "check",
-        [edge_lo("formula lower slack edge"), edge_hi("formula upper slack edge")])])
+        [edge_lo("formula lower slack edge"), edge_hi("formula upper slack edge"),
+         chk("formula 1.2e-9 under the band", 0.15, 0.30 - 1.2e-9, 1.0), chk("formula 1.5e-9 under the band", 0.15, 0.30 - 1.5e-9, 1.0),
+         chk("formula 1.2e-9 over the band", 0.15, 0.36 + 1.2e-9, 1.0), chk("formula 1.5e-9 over the band", 0.15, 0.36 + 1.5e-9, 1.0),
+         chk("formula 5e-10 under the band", 0.15, 0.30 - 5e-10, 1.0), chk("formula 5e-10 over the band", 0.15, 0.36 + 5e-10, 1.0)])])
 row("D8-ARCHICAD-CENSUS-0132", "StairWidth", "Stair Width", "CheckStair",
-    "Stair width of a flight (kernel CheckStair): a run passes the width rule when its width is at least the type's minimum width, a width short of it by 1e-9 or less still passing, and the verdict on the width is reported on its own, whatever the other rule verdicts are.",
+    "Stair width of a flight (kernel CheckStair): a run passes the width rule when its width is at least the type's minimum width, a width short of it by 1e-9 or less still passing and one short by 1.2e-9 or more failing, and the verdict on the width is reported on its own, whatever the other rule verdicts are.",
     "the width of landings, the clear width reduced by handrails, and the interface that edits the width",
     [cl("c1", "widths around the default minimum 1.0: 1.0, 1.2, 1.0 less 5e-10 (inside the slack), 1.0 less 2e-9 (outside), 0.9, 0.99", "check",
         [chk("width equal to the minimum", 0.17, 0.28, 1.0), chk("width above", 0.17, 0.28, 1.2), chk("width 5e-10 under", 0.17, 0.28, 1.0 - 5e-10), chk("width 2e-9 under", 0.17, 0.28, 1.0 - 2e-9),
-         chk("width 0.9", 0.17, 0.28, 0.9), chk("width 0.99", 0.17, 0.28, 0.99), chk("width exactly on the slack edge", 0.17, 0.28, 1.0 - 1e-9)]),
+         chk("width 0.9", 0.17, 0.28, 0.9), chk("width 0.99", 0.17, 0.28, 0.99), chk("width exactly on the slack edge", 0.17, 0.28, 1.0 - 1e-9),
+         chk("width 1.2e-9 under", 0.17, 0.28, 1.0 - 1.2e-9), chk("width 1.5e-9 under", 0.17, 0.28, 1.0 - 1.5e-9)]),
      cl("c2", "another minimum width (0.8 and 1.2) moves the pass line: 0.79 fails and 0.8 passes under 0.8, 1.19 fails and 1.2 passes under 1.2", "check",
         [chk("min 0.8 width 0.79", 0.17, 0.28, 0.79, mw=0.8), chk("min 0.8 width 0.8", 0.17, 0.28, 0.8, mw=0.8), chk("min 1.2 width 1.19", 0.17, 0.28, 1.19, mw=1.2), chk("min 1.2 width 1.2", 0.17, 0.28, 1.2, mw=1.2)]),
      cl("c3", "the width verdict is independent of the other rules: a good width beside a too high riser, a short tread and a step formula out of range; a narrow width beside passing values", "check",
@@ -399,13 +430,19 @@ row("D8-ARCHICAD-CENSUS-0130", "StairRiserHeight", "Stair Riser Height", "Propos
      cl("c2", "range edges: a rise that needs exactly the maximum riser (n * 0.19), one 5e-10 over the maximum for that count (inside the slack), 2e-9 over (outside, that count dropped), and the minimum edge n * 0.1 and 2e-9 under it", "options",
         [opt(1, "rise 1.9 maximum edge", 1.9), opt(1, "rise 1.9 plus 5e-10", 1.9 + 5e-10), opt(1, "rise 1.9 plus 2e-9", 1.9 + 2e-9), opt(1, "rise 0.19 one riser", 0.19), opt(1, "rise 0.19 plus 2e-9", 0.19 + 2e-9),
          opt(1, "rise 0.5", 0.5), opt(1, "rise 0.1 minimum edge", 0.1), opt(1, "rise 0.1 minus 2e-9", 0.1 - 2e-9), opt(1, "rise 0.05 under minimum", 0.05),
-         opt(1, "riser exactly on the lower slack edge", 2.0 - 1e-9, mn=2.0, mx=3.0, mt=0.0, bmin=0.0, bmax=10.0), opt(1, "riser exactly on the upper slack edge", 0.19 + 1e-9)]),
+         opt(1, "riser exactly on the lower slack edge", 2.0 - 1e-9, mn=2.0, mx=3.0, mt=0.0, bmin=0.0, bmax=10.0), opt(1, "riser exactly on the upper slack edge", 0.19 + 1e-9),
+         opt(1, "10 risers, riser 5e-10 over the maximum", rise_over_max(10, 5e-10)), opt(1, "10 risers, riser 1.2e-9 over the maximum", rise_over_max(10, 1.2e-9)),
+         opt(1, "10 risers, riser 1.5e-9 over the maximum", rise_over_max(10, 1.5e-9)), opt(1, "10 risers, riser 2e-9 over the maximum", rise_over_max(10, 2e-9)),
+         opt(1, "20 risers, rise 5e-10 minimum risers short of 20", rise_under_min(20, 5e-10)), opt(1, "20 risers, rise 1.2e-9 minimum risers short of 20", rise_under_min(20, 1.2e-9)),
+         opt(1, "20 risers, rise 1.5e-9 minimum risers short of 20", rise_under_min(20, 1.5e-9)), opt(1, "20 risers, rise 5e-9 minimum risers short of 20", rise_under_min(20, 5e-9))]),
      cl("c3", "a total rise that is not positive offers nothing", "options",
         [opt(1, "rise 0", 0.0), opt(1, "rise negative", -2.0)]),
      cl("c4", "the riser check: 0.19 and 0.10 pass, 0.19 plus 5e-10 and 0.10 less 5e-10 pass, 0.19 plus 2e-9 and 0.10 less 2e-9 fail, 0.25 and 0.05 fail, the verdict independent of the tread and width", "check",
         [chk("riser at maximum", 0.19, 0.28, 1.0, bmin=0.0, bmax=2.0), chk("riser at minimum", 0.10, 0.45, 1.0), chk("riser max plus 5e-10", 0.19 + 5e-10, 0.28, 1.0), chk("riser min minus 5e-10", 0.10 - 5e-10, 0.45, 1.0),
          chk("riser max plus 2e-9", 0.19 + 2e-9, 0.28, 1.0), chk("riser min minus 2e-9", 0.10 - 2e-9, 0.45, 1.0), chk("riser 0.25", 0.25, 0.28, 1.0), chk("riser 0.05", 0.05, 0.28, 1.0),
          chk("riser exactly on the upper slack edge", 0.19 + 1e-9, 0.28, 1.0), chk("riser exactly on the lower slack edge", 0.10 - 1e-9, 0.45, 1.0),
+         chk("riser max plus 1.2e-9", 0.19 + 1.2e-9, 0.28, 1.0), chk("riser max plus 1.5e-9", 0.19 + 1.5e-9, 0.28, 1.0),
+         chk("riser min minus 1.2e-9", 0.10 - 1.2e-9, 0.45, 1.0), chk("riser min minus 1.5e-9", 0.10 - 1.5e-9, 0.45, 1.0),
          chk("riser with other maximum 0.2", 0.2, 0.28, 1.0, mx=0.20), chk("riser with other minimum 0.12", 0.11, 0.38, 1.0, mn=0.12)])])
 row("D8-ARCHICAD-CENSUS-0129", "StairNumberOfRisers", "Stair Number of Risers", "ProposeStairOptions",
     "Number of risers of a stair (kernel ProposeStairOptions): for a positive total rise the offered riser counts are exactly those n whose equal riser rise / n lies in the type's range (inclusive within 1e-9) and whose tread then fits the minimum tread and the step formula; the list runs from the fewest risers up unless a reference count is given, when it runs by distance from that count, the smaller count first among equals.",
@@ -413,12 +450,18 @@ row("D8-ARCHICAD-CENSUS-0129", "StairNumberOfRisers", "Stair Number of Risers", 
     [cl("c1", "riser counts for rises 2.8, 3.0, 2.4, 1.0 and 5.0 under the default range", "options",
         [opt(0, "rise 2.8", 2.8), opt(0, "rise 3.0", 3.0), opt(0, "rise 2.4", 2.4), opt(0, "rise 1.0", 1.0), opt(0, "rise 5.0", 5.0)]),
      cl("c2", "the range limits inclusive: rise 1.9 (10 risers at exactly 0.19), 1.9 plus 5e-10 and 2e-9, rise 0.1 and 0.1 less 2e-9 (one riser at the minimum)", "options",
-        [opt(0, "rise 1.9", 1.9), opt(0, "rise 1.9 plus 5e-10", 1.9 + 5e-10), opt(0, "rise 1.9 plus 2e-9", 1.9 + 2e-9), opt(0, "rise 0.1", 0.1), opt(0, "rise 0.1 minus 2e-9", 0.1 - 2e-9), opt(0, "rise 0.19", 0.19)]),
+        [opt(0, "rise 1.9", 1.9), opt(0, "rise 1.9 plus 5e-10", 1.9 + 5e-10), opt(0, "rise 1.9 plus 2e-9", 1.9 + 2e-9), opt(0, "rise 0.1", 0.1), opt(0, "rise 0.1 minus 2e-9", 0.1 - 2e-9), opt(0, "rise 0.19", 0.19),
+         opt(0, "10 risers, riser 5e-10 over the maximum", rise_over_max(10, 5e-10)), opt(0, "10 risers, riser 1.2e-9 over the maximum", rise_over_max(10, 1.2e-9)),
+         opt(0, "10 risers, riser 1.5e-9 over the maximum", rise_over_max(10, 1.5e-9)), opt(0, "10 risers, riser 2e-9 over the maximum", rise_over_max(10, 2e-9)),
+         opt(0, "20 risers, rise 5e-10 minimum risers short of 20", rise_under_min(20, 5e-10)), opt(0, "20 risers, rise 1.2e-9 minimum risers short of 20", rise_under_min(20, 1.2e-9)),
+         opt(0, "20 risers, rise 1.5e-9 minimum risers short of 20", rise_under_min(20, 1.5e-9)), opt(0, "20 risers, rise 5e-9 minimum risers short of 20", rise_under_min(20, 5e-9))]),
      cl("c3", "a reference count orders the list by distance from it, ties to the smaller count: reference 15, 17, 1 and 40 for rise 2.8, and a negative or zero reference leaves the plain order", "options",
         [opt(0, "reference 15", 2.8, ref=15), opt(0, "reference 17", 2.8, ref=17), opt(0, "reference 1", 2.8, ref=1), opt(0, "reference 40", 2.8, ref=40), opt(0, "reference 0", 2.8, ref=0),
          opt(0, "reference -3", 2.8, ref=-3), opt(0, "reference 16 on a rise 3.0", 3.0, ref=16)]),
      cl("c4", "a count whose tread cannot fit is dropped: a large minimum tread 0.35 drops the high counts (0.35 tread needs a riser of at most 0.155 to keep the formula) and a minimum tread 0.45 leaves none", "options",
-        [opt(0, "minimum tread 0.35", 2.8, mt=0.35), opt(0, "minimum tread 0.45", 2.8, mt=0.45), opt(0, "minimum tread 0.30", 2.8, mt=0.30), opt(0, "narrow formula band", 2.8, bmin=0.62, bmax=0.63)]),
+        [opt(0, "minimum tread 0.35", 2.8, mt=0.35), opt(0, "minimum tread 0.45", 2.8, mt=0.45), opt(0, "minimum tread 0.30", 2.8, mt=0.30), opt(0, "narrow formula band", 2.8, bmin=0.62, bmax=0.63),
+         opt(0, "minimum tread 5e-10 over the band for 16 risers", 2.8, mt=0.31 + 5e-10), opt(0, "minimum tread 1.2e-9 over the band for 16 risers", 2.8, mt=0.31 + 1.2e-9),
+         opt(0, "minimum tread 1.5e-9 over the band for 16 risers", 2.8, mt=0.31 + 1.5e-9), opt(0, "minimum tread 2e-9 over the band for 16 risers", 2.8, mt=0.31 + 2e-9)]),
      cl("c5", "a rise that is not positive offers no count; other limits (range 0.15 to 0.2, minimum 0.12) change the list", "options",
         [opt(0, "rise 0", 0.0), opt(0, "rise negative", -1.0), opt(0, "range 0.15 to 0.2", 2.8, mn=0.15, mx=0.2), opt(0, "range 0.12 to 0.17", 2.8, mn=0.12, mx=0.17)])])
 row("D8-ARCHICAD-CENSUS-0131", "StairTreadDepth", "Stair Tread Depth", "ProposeStairOptions",
@@ -435,12 +478,20 @@ row("D8-ARCHICAD-CENSUS-0131", "StairTreadDepth", "Stair Tread Depth", "ProposeS
          opt(2, "preferred exactly on the lower slack edge of the band", 2.8, pref=_ulp_search(2.8 / 16, 0.60 - 1e-9)),
          opt(2, "preferred exactly on the upper slack edge of the band", 2.8, pref=_ulp_search(2.8 / 16, 0.66 + 1e-9)),
          opt(2, "preferred exactly on the lower slack edge of the minimum tread", 2.8, pref=0.25 - 1e-9),
-         opt(2, "preferred zero with a zero minimum tread", 0.31, mn=0.1, mx=0.4, mt=0.0, pref=0.0)])])
+         opt(2, "preferred zero with a zero minimum tread", 0.31, mn=0.1, mx=0.4, mt=0.0, pref=0.0),
+          opt(2, "preferred 1.2e-9 under the minimum tread", 2.8, pref=0.25 - 1.2e-9), opt(2, "preferred 1.5e-9 under the minimum tread", 2.8, pref=0.25 - 1.5e-9),
+          opt(2, "preferred 1.2e-9 over the band", 2.8, pref=0.66 - 2 * (2.8 / 16) + 1.2e-9), opt(2, "preferred 1.5e-9 over the band", 2.8, pref=0.66 - 2 * (2.8 / 16) + 1.5e-9),
+          opt(2, "preferred 1.2e-9 under the band", 2.8, pref=0.60 - 2 * (2.8 / 16) - 1.2e-9), opt(2, "preferred 1.5e-9 under the band", 2.8, pref=0.60 - 2 * (2.8 / 16) - 1.5e-9),
+          opt(2, "preferred 5e-10 over the band", 2.8, pref=0.66 - 2 * (2.8 / 16) + 5e-10), opt(2, "preferred 5e-10 under the band", 2.8, pref=0.60 - 2 * (2.8 / 16) - 5e-10),
+          opt(2, "minimum tread 5e-10 over the band for 16 risers", 2.8, mt=0.31 + 5e-10), opt(2, "minimum tread 1.2e-9 over the band for 16 risers", 2.8, mt=0.31 + 1.2e-9),
+          opt(2, "minimum tread 1.5e-9 over the band for 16 risers", 2.8, mt=0.31 + 1.5e-9)])])
 row("D8-REVIT-CENSUS-0083", "StraightRun", "Straight Run", "ProposeStairOptions and StraightRunTreads",
     "Straight stair run (kernel ProposeStairOptions, StraightRunTreads): a straight run of n risers has n - 1 treads (the upper floor acts as the last tread), so its horizontal length is (n - 1) times the tread depth and its rise n times the riser; a run of 0 or 1 risers has no tread.",
     "the plan outline of the run, its width and the sketch tool that places it",
     [cl("c1", "tread count of a run of n risers: 0, 1, 2, 10 and 17 risers (0 and negative give none)", "treads", [mk("treads", "%d risers" % n, [n]) for n in (-2, 0, 1, 2, 10, 17)]),
-     cl("c2", "horizontal run lengths (n - 1) * tread of the offered options for rises 2.8, 2.4 and 3.0", "options", [opt(3, "rise 2.8", 2.8), opt(3, "rise 2.4", 2.4), opt(3, "rise 3.0", 3.0)]),
+     cl("c2", "horizontal run lengths (n - 1) * tread of the offered options for rises 2.8, 2.4 and 3.0", "options", [opt(3, "rise 2.8", 2.8), opt(3, "rise 2.4", 2.4), opt(3, "rise 3.0", 3.0),
+         opt(3, "10 risers, riser 5e-10 over the maximum", rise_over_max(10, 5e-10)), opt(3, "10 risers, riser 1.2e-9 over the maximum", rise_over_max(10, 1.2e-9)),
+         opt(3, "20 risers, rise 5e-10 minimum risers short of 20", rise_under_min(20, 5e-10)), opt(3, "20 risers, rise 1.2e-9 minimum risers short of 20", rise_under_min(20, 1.2e-9))]),
      cl("c3", "the run follows a preferred tread: 0.27 on rise 2.8 and 0.30 on rise 2.4", "options", [opt(3, "rise 2.8 preferred 0.27", 2.8, pref=0.27), opt(3, "rise 2.4 preferred 0.30", 2.4, pref=0.30)])])
 # ---- spiral and winder
 SECT = [lambda a, n: mk("sector", "%g degrees, %d treads" % (a, n), [a, n, 0.1, 1.0, 0.55])]
@@ -452,14 +503,14 @@ row("D8-REVIT-CENSUS-0084", "FullStepSpiral", "Full-Step Spiral", "SectorTreadGe
         [mk("sector", "270 degrees", [270.0, 10, 0.1, 1.0, 0.55]), mk("sector", "540 degrees", [540.0, 24, 0.1, 1.0, 0.55]), mk("sector", "radii 0 to 0.9", [360.0, 13, 0.0, 0.9, 0.45]), mk("sector", "radii 0.2 to 1.5", [360.0, 15, 0.2, 1.5, 0.85])]),
      cl("c3", "no treads gives all zero values (0 and negative treads)", "sector", [mk("sector", "0 treads", [360.0, 0, 0.1, 1.0, 0.55]), mk("sector", "negative treads", [360.0, -3, 0.1, 1.0, 0.55])])])
 row("D8-REVIT-CENSUS-0111", "LShapeWinderRun", "L-Shape Winder Run", "SectorTreadGeometry",
-    "L-shape winder turn (kernel SectorTreadGeometry): the winder treads of a quarter turn share a sweep of 90 degrees, so n winders each have an angle of 90 degrees over n, an area of half that angle times the difference of the squared radii and a depth at a radius of the radius times the angle.",
-    "the straight flights each side of the turn, the radius that a winder takes at the corner post and the sketch tool that draws the run",
+    "L-shape winder turn (kernel SectorTreadGeometry, which divides the sweep angle it is given and does not itself know that an L-shape turn is a quarter turn): for the sweep of 90 degrees that a caller passes for a quarter turn, n winders each have an angle of 90 degrees over n, an area of half that angle times the difference of the squared radii and a depth at a radius of the radius times the angle.",
+    "the fact that an L-shape turn is a quarter turn (the caller supplies the angle; the kernel does not encode it), the straight flights each side of the turn, the radius that a winder takes at the corner post and the sketch tool that draws the run",
     [cl("c1", "three, four, five and six winders on a quarter turn between radii 0.0 and 1.0 (walking line 0.5), and between 0.05 and 1.2", "sector",
         [mk("sector", "%d winders" % n, [90.0, n, 0.0, 1.0, 0.5]) for n in (3, 4, 5, 6)] + [mk("sector", "%d winders large radius" % n, [90.0, n, 0.05, 1.2, 0.6]) for n in (3, 4)]),
      cl("c2", "one winder takes the whole quarter turn and no winder gives zero values", "sector", [mk("sector", "one winder", [90.0, 1, 0.0, 1.0, 0.5]), mk("sector", "no winder", [90.0, 0, 0.0, 1.0, 0.5])])])
 row("D8-REVIT-CENSUS-0112", "UShapeWinderRun", "U-Shape Winder Run", "SectorTreadGeometry",
-    "U-shape winder turn (kernel SectorTreadGeometry): the winder treads of a half turn share a sweep of 180 degrees, so n winders each have an angle of 180 degrees over n, an area of half that angle times the difference of the squared radii and a depth at a radius of the radius times the angle.",
-    "the straight flights each side of the turn, the landing that can replace winders and the sketch tool that draws the run",
+    "U-shape winder turn (kernel SectorTreadGeometry, which divides the sweep angle it is given and does not itself know that a U-shape turn is a half turn): for the sweep of 180 degrees that a caller passes for a half turn, n winders each have an angle of 180 degrees over n, an area of half that angle times the difference of the squared radii and a depth at a radius of the radius times the angle.",
+    "the fact that a U-shape turn is a half turn (the caller supplies the angle; the kernel does not encode it), the straight flights each side of the turn, the landing that can replace winders and the sketch tool that draws the run",
     [cl("c1", "six, seven, eight and nine winders on a half turn between radii 0.0 and 1.0 (walking line 0.5), and between 0.1 and 0.9", "sector",
         [mk("sector", "%d winders" % n, [180.0, n, 0.0, 1.0, 0.5]) for n in (6, 7, 8, 9)] + [mk("sector", "%d winders narrow" % n, [180.0, n, 0.1, 0.9, 0.5]) for n in (6, 8)]),
      cl("c2", "no winder gives zero values and a negative count gives zero values", "sector", [mk("sector", "no winder", [180.0, 0, 0.0, 1.0, 0.5]), mk("sector", "negative winders", [180.0, -2, 0.0, 1.0, 0.5])])])
@@ -469,7 +520,8 @@ row("D8-ARCHICAD-CENSUS-0136", "RailingInnerPost", "Railing Inner Post", "PostSt
     "post size, the corner and end posts, posts that are moved by hand and the interface that sets the spacing",
     [cl("c1", "stations for lengths 1.0, 2.5, 3.0, 4.2 and 10.0 with spacing 1.0 and 1.2", "posts", [mk("posts", "length %g spacing %g" % (L, s), [L, s]) for L in (1.0, 2.5, 3.0, 4.2, 10.0) for s in (1.0, 1.2)]),
      cl("c2", "bay count edges: a length exactly a multiple of the spacing, the spacing larger than the length (one bay), the length 5e-10 over a multiple (still that many bays) and 2e-9 over (one more bay)", "posts",
-        [mk("posts", "exact multiple", [3.0, 1.0]), mk("posts", "spacing above length", [0.5, 1.0]), mk("posts", "length plus 5e-10", [3.0 + 5e-10, 1.0]), mk("posts", "length plus 2e-9", [3.0 + 2e-9, 1.0]),
+        [mk("posts", "exact multiple", [3.0, 1.0]), mk("posts", "spacing above length", [0.5, 1.0]), mk("posts", "length plus 5e-10", [3.0 + 5e-10, 1.0]), mk("posts", "length plus 2e-9", [3.0 + 2e-9, 1.0]), mk("posts", "length plus 1.2e-9", [3.0 + 1.2e-9, 1.0]), mk("posts", "length plus 1.5e-9", [3.0 + 1.5e-9, 1.0]),
+         mk("posts", "length plus 9e-10", [3.0 + 9e-10, 1.0]),
          mk("posts", "length plus 1e-6", [3.0 + 1e-6, 1.0]), mk("posts", "length 1.2 spacing 0.4", [1.2, 0.4]), mk("posts", "length far below the spacing", [1e-12, 1.0])]),
      cl("c3", "no length or no spacing gives no post (zero and negative values)", "posts", [mk("posts", "length 0", [0.0, 1.0]), mk("posts", "length negative", [-1.0, 1.0]), mk("posts", "spacing 0", [3.0, 0.0]), mk("posts", "spacing negative", [3.0, -1.0])])])
 row("D8-REVIT-CENSUS-0092", "BalusterPlacement", "Baluster Placement", "BalustersPerBay, BalusterGap and PlanRailing",
@@ -526,8 +578,8 @@ row("D8-ARCHICAD-CENSUS-0096", "PitchedRoof", "Pitched Roof", "PitchFromDegrees,
      cl("c3", "pitch from two elevations: the eave height and a clicked height 1.2 higher at 2.4 m, one lower, and rising to the right of a slanted eave", "plane",
         [mk("plane", "clicked 1.2 higher", [0, 0, 5, 0, 3.0, 3, 1.2, 2.4, 1, 1.0, 1.0]), mk("plane", "clicked lower", [0, 0, 5, 0, 3.0, 3, -0.6, 2.4, 1, 1.0, 1.0]),
          mk("plane", "right of a slanted eave", [1, 1, 4, 5, 2.5, 0, 35, 0, 0, 3.0, 2.0]), mk("plane", "left of a slanted eave", [1, 1, 4, 5, 2.5, 0, 35, 0, 1, 3.0, 2.0]), mk("plane", "reversed eave rising left", [5, 0, 0, 0, 3.0, 0, 30, 0, 1, 2.0, -2.0]),
-         mk("plane", "rise 0.25 run 0.5", [0, 0, 5, 0, 3.0, 2, 0.25, 0.5, 1, 1.0, 1.0]), mk("plane", "pitch 5e-10 under vertical", [0, 0, 5, 0, 3.0, 0, 90.0 - 5e-10 * 180.0 / math.pi, 0, 1, 1.0, 1.0]),
-         mk("plane", "pitch 5e-12 under vertical", [0, 0, 5, 0, 3.0, 0, 90.0 - 5e-12 * 180.0 / math.pi, 0, 1, 1.0, 1.0]), mk("plane", "eave half a metre long", [0, 0, 0.5, 0, 3.0, 0, 30, 0, 1, 1.0, 1.0]), mk("plane", "eave one metre long", [0, 0, 1, 0, 3.0, 0, 30, 0, 1, 0.5, 0.5])]),
+         mk("plane", "rise 0.25 run 0.5", [0, 0, 5, 0, 3.0, 2, 0.25, 0.5, 1, 1.0, 1.0]), steep("pitch 5e-10 under vertical", 5e-10, 1e-5),
+         steep("pitch 5e-12 under vertical", 5e-12, 5e-4), mk("plane", "eave half a metre long", [0, 0, 0.5, 0, 3.0, 0, 30, 0, 1, 1.0, 1.0]), mk("plane", "eave one metre long", [0, 0, 1, 0, 3.0, 0, 30, 0, 1, 0.5, 0.5])]),
      cl("c4", "refusals: a pitch of 90 degrees, one of 89.9 degrees accepted, a run of 0 or less, and coincident eave points", "plane",
         [mk("plane", "90 degrees", [0, 0, 5, 0, 3.0, 0, 90, 0, 1, 1, 1]), mk("plane", "89.9 degrees", [0, 0, 5, 0, 3.0, 0, 89.9, 0, 1, 1, 1]), mk("plane", "zero run", [0, 0, 5, 0, 3.0, 2, 1, 0, 1, 1, 1]),
          mk("plane", "negative run", [0, 0, 5, 0, 3.0, 2, 1, -1, 1, 1, 1]), mk("plane", "coincident eave", [2, 2, 2, 2, 3.0, 0, 30, 0, 1, 1, 1]), mk("plane", "elevation distance zero", [0, 0, 5, 0, 3.0, 3, 1, 0, 1, 1, 1]), mk("plane", "rise 0 run 0", [0, 0, 5, 0, 3.0, 2, 0, 0, 1, 1, 1])])])
@@ -547,7 +599,7 @@ row("D8-ARCHICAD-CENSUS-0123", "ZoneReducedArea", "Zone Reduced Area", "ZoneArea
          mk("lowceil", "clockwise polygon", [1.0, 0.5, 0.0, 1.5, 0.5, 0, 0, 0, 0, 0, 0, 5, 4, 5, 4, 0])])])
 # ---- curtain
 row("D8-REVIT-CENSUS-0131", "GridLineAllSegments", "Place Grid Line: All Segments", "CurtainGridLines",
-    "Curtain grid at a fixed distance (kernel CurtainGridLines, rule fixed distance): grid lines are placed across the whole length at the pattern reference plus whole multiples of the distance, the reference being the start plus the offset (beginning justification), the end less the offset (end) or the middle plus the offset (centre); only lines strictly inside the length are kept, each leans from base to top by height times tan of the angle, and the panels are the widths between the ends and the lines; a length, distance or angle outside range is refused, as is a layout of more than a million segments (exactly a million is accepted).",
+    "Curtain grid at a fixed distance (kernel CurtainGridLines, rule fixed distance): grid lines are placed across the whole length at the pattern reference plus whole multiples of the distance, the reference being the start plus the offset (beginning justification), the end less the offset (end) or the middle plus the offset (centre); only lines strictly inside the length are kept, each leans from base to top by height times tan of the angle, and the panels are the widths between the ends and the lines; a length, distance or angle outside range is refused, as is a layout of more than a million segments (exactly a million is accepted; that limit is a limit of this kernel, not a fact of any specification).",
     "grid lines placed on picked segments only, the all-except-picked variants, the effect on mullions and the interface that places a line",
     [cl("c1", "beginning justification: distance 1.0 on length 4.5, distance 1.5 on 4.5 (a line exactly one distance from the far end is not kept), offset 0.3 and 1.2", "grid",
         [mk("grid", "distance 1 length 4.5", [4.5, 3.0, 1, 1.0, 0, 0.0, 0.0]), mk("grid", "distance 1.5 length 4.5", [4.5, 3.0, 1, 1.5, 0, 0.0, 0.0]), mk("grid", "offset 0.3", [4.5, 3.0, 1, 1.0, 0, 0.3, 0.0]),
@@ -560,7 +612,8 @@ row("D8-REVIT-CENSUS-0131", "GridLineAllSegments", "Place Grid Line: All Segment
         [mk("grid", "angle 10", [4.5, 3.0, 1, 1.5, 0, 0.0, 10.0]), mk("grid", "angle -10", [4.5, 3.0, 1, 1.5, 0, 0.0, -10.0]), mk("grid", "angle 45", [4.5, 3.0, 1, 1.5, 0, 0.0, 45.0]), mk("grid", "height 0", [4.5, 0.0, 1, 1.5, 0, 0.0, 30.0])]),
      cl("c4", "the lines at the ends are dropped (a line within 1e-9 of an end) and refusals: length 0, negative height, distance 0, angle 90 and -90", "grid",
         [mk("grid", "line at 2e-9 from the end", [3.0 + 2e-9, 3.0, 1, 1.0, 0, 0.0, 0.0]), mk("grid", "line at 5e-10 from the end", [3.0 + 5e-10, 3.0, 1, 1.0, 0, 0.0, 0.0]), mk("grid", "line at 5e-10 before the end", [3.0 - 5e-10, 3.0, 1, 1.0, 0, 0.0, 0.0]),
-         mk("grid", "offset exactly on the end tolerance", [3.0, 3.0, 1, 1.0, 0, 1e-9, 0.0]), mk("grid", "line exactly on the far end tolerance", [2.0 + 1e-9, 3.0, 1, 1.0, 0, 0.0, 0.0]),
+         mk("grid", "offset exactly on the end tolerance", [3.0, 3.0, 1, 1.0, 0, 1e-9, 0.0]), mk("grid", "offset 1.2e-9 (kept)", [3.0, 3.0, 1, 1.0, 0, 1.2e-9, 0.0]), mk("grid", "offset 1.5e-9 (kept)", [3.0, 3.0, 1, 1.0, 0, 1.5e-9, 0.0]), mk("grid", "offset 9e-10 (dropped)", [3.0, 3.0, 1, 1.0, 0, 9e-10, 0.0]),
+          mk("grid", "line at 1.2e-9 from the end (kept)", [3.0 + 1.2e-9, 3.0, 1, 1.0, 0, 0.0, 0.0]), mk("grid", "line at 1.5e-9 from the end (kept)", [3.0 + 1.5e-9, 3.0, 1, 1.0, 0, 0.0, 0.0]), mk("grid", "line at 9e-10 from the end (dropped)", [3.0 + 9e-10, 3.0, 1, 1.0, 0, 0.0, 0.0]), mk("grid", "line exactly on the far end tolerance", [2.0 + 1e-9, 3.0, 1, 1.0, 0, 0.0, 0.0]),
          mk("grid", "length 0", [0.0, 3.0, 1, 1.0, 0, 0.0, 0.0]), mk("grid", "negative height", [4.5, -1.0, 1, 1.0, 0, 0.0, 0.0]), mk("grid", "distance 0", [4.5, 3.0, 1, 0.0, 0, 0.0, 0.0]), mk("grid", "distance negative", [4.5, 3.0, 1, -1.0, 0, 0.0, 0.0]),
          mk("grid", "angle 90", [4.5, 3.0, 1, 1.0, 0, 0.0, 90.0]), mk("grid", "angle -90", [4.5, 3.0, 1, 1.0, 0, 0.0, -90.0])]),
      cl("c5", "a large length and distance: length 1e4 with distance 1e3", "grid",
@@ -569,7 +622,7 @@ row("D8-REVIT-CENSUS-0131", "GridLineAllSegments", "Place Grid Line: All Segment
         [mk("gridcount", "exactly a million segments", [1e6, 0.0, 1, 1.0, 0, 0.0, 0.0]), mk("gridcount", "a million segments and one more length", [1e6 + 1.0, 0.0, 1, 1.0, 0, 0.0, 0.0]),
          mk("gridcount", "one and a half million segments", [1.5e6, 0.0, 1, 1.0, 0, 0.0, 0.0])])])
 row("D8-ARCHICAD-CENSUS-0142", "DivisionFrame", "Division Frame", "CurtainGridLines",
-    "Division frames of a curtain wall (kernel CurtainGridLines, rule largest spacing and rule number of panels): the interior frames are at the grid lines, a largest panel width m dividing a length L into the fewest equal panels no wider than m (a quotient within 1e-9 of a whole number counting as that number) and a panel count n into n equal panels, so n - 1 interior frames, none for one panel; a leaning grid shifts each frame top by height times tan of the angle; a spacing or count out of range is refused, as is a layout of more than a million panels (exactly a million is accepted).",
+    "Division frames of a curtain wall (kernel CurtainGridLines, rule largest spacing and rule number of panels): the interior frames are at the grid lines, a largest panel width m dividing a length L into the fewest equal panels no wider than m (a quotient within 1e-9 of a whole number counting as that number) and a panel count n into n equal panels, so n - 1 interior frames, none for one panel; a leaning grid shifts each frame top by height times tan of the angle; a spacing or count out of range is refused, as is a layout of more than a million panels (exactly a million is accepted; that limit is a limit of this kernel, not a fact of any specification).",
     "frames at the outer edge, custom frames, frame profiles and the interface that defines the scheme",
     [cl("c1", "largest spacing 1.2 on lengths 1.0, 1.2, 3.0, 3.6 and 6.1", "grid", [mk("grid", "length %g spacing 1.2" % L, [L, 3.0, 3, 1.2, 0, 0.0, 0.0]) for L in (1.0, 1.2, 3.0, 3.6, 6.1)]),
      cl("c2", "the quotient snap: 0.6 over 0.2 style quotients (length 0.6 spacing 0.2, 1.8 over 0.6, 3.3 over 1.1) and one clearly above a whole number", "grid",
@@ -582,7 +635,7 @@ row("D8-ARCHICAD-CENSUS-0142", "DivisionFrame", "Division Frame", "CurtainGridLi
          mk("grid", "count 2.5", [5.0, 3.0, 2, 2.5, 0, 0.0, 0.0]), mk("grid", "count negative", [5.0, 3.0, 2, -2.0, 0, 0.0, 0.0])]),
      cl("c5", "large values: a length 1e4 with largest spacing 1e3, a length 1000.0000005 with spacing 1.0 (within the snap tolerance of 1000 panels)", "grid",
         [mk("grid", "length 1e4 spacing 1e3", [1e4, 3.0, 3, 1e3, 0, 0.0, 0.0]), mk("grid", "length 1000.0000005 spacing 1", [1000.0000005, 3.0, 3, 1.0, 0, 0.0, 0.0])]),
-     cl("c6", "the documented limit of a million panels (only the number of interior lines is compared): a million panels from a spacing or from a count is accepted, more are refused", "gridcount",
+     cl("c6", "the kernel's own limit of a million panels (only the number of interior lines is compared): a million panels from a spacing or from a count is accepted, more are refused", "gridcount",
         [mk("gridcount", "a million panels by spacing", [1e6, 0.0, 3, 1.0, 0, 0.0, 0.0]), mk("gridcount", "one and a half million panels by spacing", [1.5e6, 0.0, 3, 1.0, 0, 0.0, 0.0]),
          mk("gridcount", "a million panels by count", [5.0, 0.0, 2, 1e6, 0, 0.0, 0.0]), mk("gridcount", "a million and one panels by count", [5.0, 0.0, 2, 1000001.0, 0, 0.0, 0.0]),
          mk("gridcount", "one and a half million panels by count", [5.0, 0.0, 2, 1.5e6, 0, 0.0, 0.0])])])
@@ -601,6 +654,12 @@ row("D8-ARCHICAD-CENSUS-0140", "TransomSpacing", "Transom", "CurtainGridLines",
     "transom profiles, offsets from the top, joins with mullions and the interface that sets the transoms",
     [cl("c1", "a wall 3.6 high divided into 2, 3 and 4 bands", "grid", [mk("grid", "%d bands" % n, [3.6, 0.0, 2, n, 0, 0.0, 0.0]) for n in (2, 3, 4)]),
      cl("c2", "a largest band 1.0 on heights 2.0, 2.5, 3.0 and 3.7, and 0.9 over 0.3 style quotients", "grid", [mk("grid", "height %g band 1.0" % h, [h, 0.0, 3, 1.0, 0, 0.0, 0.0]) for h in (2.0, 2.5, 3.0, 3.7)] + [mk("grid", "0.9 high band 0.3", [0.9, 0.0, 3, 0.3, 0, 0.0, 0.0])]),
+     cl("c4", "the snap of the quotient to a whole number is pinned on both sides: 2.1 over 0.7 (a quotient of 3.0000000000000004) gives 3 bands, a quotient 2e-9 above a whole number (3.000000002 over 1.0, inside 1e-9 times the quotient) gives 3 bands, 4e-9 above (outside) and 3.000001 over 1.0 give 4, and the tolerance grows with the quotient (1000.0000005 over 1.0 gives 1000, 1000.000002 over 1.0 gives 1001; only the number of frames is compared there)", "grid",
+        [mk("grid", "2.1 high band 0.7", [2.1, 0.0, 3, 0.7, 0, 0.0, 0.0]), mk("grid", "3.000000002 high band 1.0", [3.000000002, 0.0, 3, 1.0, 0, 0.0, 0.0]),
+         mk("grid", "3.000000004 high band 1.0", [3.000000004, 0.0, 3, 1.0, 0, 0.0, 0.0]), mk("grid", "3.000001 high band 1.0", [3.000001, 0.0, 3, 1.0, 0, 0.0, 0.0]),
+         mk("grid", "0.6 high band 0.2", [0.6, 0.0, 3, 0.2, 0, 0.0, 0.0]), mk("grid", "1.0000000015 high band 1.0", [1.0000000015, 0.0, 3, 1.0, 0, 0.0, 0.0])]),
+     cl("c5", "the snap tolerance scales with the quotient", "gridcount",
+        [mk("gridcount", "1000.0000005 high band 1.0", [1000.0000005, 0.0, 3, 1.0, 0, 0.0, 0.0]), mk("gridcount", "1000.000002 high band 1.0", [1000.000002, 0.0, 3, 1.0, 0, 0.0, 0.0])]),
      cl("c3", "a band wider than the wall leaves one band and no frame; a band of 0 is refused", "grid", [mk("grid", "band above height", [2.0, 0.0, 3, 5.0, 0, 0.0, 0.0]), mk("grid", "band 0", [2.0, 0.0, 3, 0.0, 0, 0.0, 0.0])])])
 # ---- layers
 row("D8-REVIT-CENSUS-0073", "CompoundCeiling", "Compound Ceiling", "StackAtPoint",
@@ -647,7 +706,8 @@ def emit():
             var = "k_%s_%s" % (short, c["id"])
             data.append("inline const std::vector<Case> %s = {" % var)
             for cs in c["cases"]:
-                data.append('    {"%s", {%s}, {%s}, %s},' % (cs.label, ", ".join(lit(x) for x in cs.inp), ", ".join(lit(x) for x in cs.want), lit(cs.tol)))
+                data.append('    {"%s", {%s}, {%s}, %s%s},' % (cs.label, ", ".join(lit(x) for x in cs.inp), ", ".join(lit(x) for x in cs.want), lit(cs.tol),
+                                                  (", {%s}" % ", ".join(lit(x) for x in cs.tols)) if cs.tols else ""))
             data.append("};")
             data.append("")
             ncases += len(c["cases"])

@@ -1,13 +1,13 @@
 {
  "file": "four files, see the groups",
  "note": "Claimed code: the kernel functions named in each group, gated with every mutant the tool generates (max per line 12) for the listed lines; no claimed line is excluded; the survivors are labelled in tools/xo/family_harness/censussixteen_survivor_labels.json.",
- "tests_run": "all 21 tests of the family against every group",
+ "tests_run": "all 20 tests of the family against every group",
  "groups": [
   {
    "gate": "parity/qc/w0_p2_census16_gate/arch.json",
    "file": "dino8-kernel/src/arch_calc.cpp",
-   "lines": "21-80,133-192,220-250",
-   "what": "CheckStair, ProposeStairOptions, the pitch conversions, RoofPlaneFromPitch, RoofPlaneElevationAt, RoofPlaneNormal, PolygonArea (and the signed area it uses), ClipPolygonHalfPlane, ZoneAreaUnderLowCeilings",
+   "lines": "10,21-80,133-192,220-250",
+   "what": "kEps (line 10), CheckStair, ProposeStairOptions, the pitch conversions, RoofPlaneFromPitch, RoofPlaneElevationAt, RoofPlaneNormal, PolygonArea (and the signed area it uses), ClipPolygonHalfPlane, ZoneAreaUnderLowCeilings",
    "rows": [
     "D8-REVIT-CENSUS-0080",
     "D8-ARCHICAD-CENSUS-0132",
@@ -22,8 +22,8 @@
   {
    "gate": "parity/qc/w0_p2_census16_gate/bim3.json",
    "file": "dino8-kernel/include/dino8/kernel/bim3_calc.h",
-   "lines": "90-114,178-221,227-307,344-355",
-   "what": "StackAtPoint, AnalyseRoof, PostStations, BalustersPerBay, BalusterGap, PlanRailing, StairNosingProfile, TopRailElevation, SectorTreadGeometry, StraightRunTreads",
+   "lines": "24,90-114,178-221,227-307,344-355",
+   "what": "kPi (line 24), StackAtPoint, AnalyseRoof, PostStations, BalustersPerBay, BalusterGap, PlanRailing, StairNosingProfile, TopRailElevation, SectorTreadGeometry, StraightRunTreads",
    "rows": [
     "D8-REVIT-CENSUS-0083",
     "D8-REVIT-CENSUS-0084",
@@ -40,8 +40,8 @@
   {
    "gate": "parity/qc/w0_p2_census16_gate/grid.json",
    "file": "dino8-kernel/src/sq15_bim_layout.cpp",
-   "lines": "13-61",
-   "what": "Snap and CurtainGridLines (the three layout rules, the refusals, the lean of the lines and the limit of a million segments)",
+   "lines": "8-9,13-61",
+   "what": "kPi and kEps (lines 8-9), Snap and CurtainGridLines (the three layout rules, the refusals, the lean of the lines and the limit of a million segments)",
    "rows": [
     "D8-REVIT-CENSUS-0131",
     "D8-ARCHICAD-CENSUS-0142",

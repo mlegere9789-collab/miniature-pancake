@@ -197,6 +197,10 @@ D8_EXTRA_TEST(FamCensusSixteenTransomSpacing) {
   fam_censussixteen::RunGrid("D8-ARCHICAD-CENSUS-0140", "c1", fam_censussixteen::k_archicad0140_c1);
   // clause: D8-ARCHICAD-CENSUS-0140 c2
   fam_censussixteen::RunGrid("D8-ARCHICAD-CENSUS-0140", "c2", fam_censussixteen::k_archicad0140_c2);
+  // clause: D8-ARCHICAD-CENSUS-0140 c4
+  fam_censussixteen::RunGrid("D8-ARCHICAD-CENSUS-0140", "c4", fam_censussixteen::k_archicad0140_c4);
+  // clause: D8-ARCHICAD-CENSUS-0140 c5
+  fam_censussixteen::RunGridcount("D8-ARCHICAD-CENSUS-0140", "c5", fam_censussixteen::k_archicad0140_c5);
   // clause: D8-ARCHICAD-CENSUS-0140 c3
   fam_censussixteen::RunGrid("D8-ARCHICAD-CENSUS-0140", "c3", fam_censussixteen::k_archicad0140_c3);
 }

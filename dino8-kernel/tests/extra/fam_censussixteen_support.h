@@ -26,6 +26,7 @@ struct Case {
   std::vector<double> in;
   std::vector<double> want;  // empty: the call is refused / gives nothing
   double tol;
+  std::vector<double> tols;  // optional: one tolerance per expected value (when empty every value uses tol)
 };
 
 inline std::string Key(const char* clause, const std::string& what) { return std::string(clause) + " " + what; }
@@ -37,7 +38,7 @@ inline void Compare(const char* row, const char* clause, const Case& c, const st
   }
   d8test::Check(got.size() == c.want.size(), famh::Where(row, c.label, Key(clause, "has the expected number of values").c_str()).c_str());
   if (got.size() != c.want.size()) return;
-  for (std::size_t i = 0; i < got.size(); ++i) famh::CheckNumber(row, c.label, Key(clause, "value " + std::to_string(i)), got[i], c.want[i], c.tol);
+  for (std::size_t i = 0; i < got.size(); ++i) famh::CheckNumber(row, c.label, Key(clause, "value " + std::to_string(i)), got[i], c.want[i], c.tols.size() == c.want.size() ? c.tols[i] : c.tol);
 }
 
 inline k::StairRules RulesOf(double max_riser, double min_riser, double min_tread, double min_width, double bmin, double bmax) {

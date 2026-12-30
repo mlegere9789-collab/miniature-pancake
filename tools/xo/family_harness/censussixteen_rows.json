@@ -3,7 +3,7 @@
   "id": "D8-REVIT-CENSUS-0080",
   "test": "extra::FamCensusSixteenMinimumTreadDepth",
   "op": "CheckStair",
-  "statement": "Minimum tread depth of a stair type (kernel CheckStair): a tread passes the tread rule when its depth is at least the type's minimum tread, a depth short of it by 1e-9 or less still passing, and the verdict on the tread is reported on its own, whatever the riser, run width or step-formula verdicts are.",
+  "statement": "Minimum tread depth of a stair type (kernel CheckStair): a tread passes the tread rule when its depth is at least the type's minimum tread, a depth short of it by 1e-9 or less still passing and one short by 1.2e-9 or more failing, and the verdict on the tread is reported on its own, whatever the riser, run width or step-formula verdicts are.",
   "rest": "tread limits that depend on the stair kind, the message text for a short tread and the interface that edits the minimum",
   "clauses": [
    {
@@ -23,8 +23,8 @@
     "text": "the step formula edges (the verdict is not claimed for this row but must not move the tread verdict): 2 * riser + tread exactly on the lower and upper slack edge of the band"
    }
   ],
-  "cases": 20,
-  "corpus": "tables of 20 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 4 clauses",
+  "cases": 28,
+  "corpus": "tables of 28 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 4 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
@@ -36,7 +36,7 @@
   "id": "D8-ARCHICAD-CENSUS-0132",
   "test": "extra::FamCensusSixteenStairWidth",
   "op": "CheckStair",
-  "statement": "Stair width of a flight (kernel CheckStair): a run passes the width rule when its width is at least the type's minimum width, a width short of it by 1e-9 or less still passing, and the verdict on the width is reported on its own, whatever the other rule verdicts are.",
+  "statement": "Stair width of a flight (kernel CheckStair): a run passes the width rule when its width is at least the type's minimum width, a width short of it by 1e-9 or less still passing and one short by 1.2e-9 or more failing, and the verdict on the width is reported on its own, whatever the other rule verdicts are.",
   "rest": "the width of landings, the clear width reduced by handrails, and the interface that edits the width",
   "clauses": [
    {
@@ -52,8 +52,8 @@
     "text": "the width verdict is independent of the other rules: a good width beside a too high riser, a short tread and a step formula out of range; a narrow width beside passing values"
    }
   ],
-  "cases": 15,
-  "corpus": "tables of 15 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
+  "cases": 17,
+  "corpus": "tables of 17 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
@@ -85,8 +85,8 @@
     "text": "the riser check: 0.19 and 0.10 pass, 0.19 plus 5e-10 and 0.10 less 5e-10 pass, 0.19 plus 2e-9 and 0.10 less 2e-9 fail, 0.25 and 0.05 fail, the verdict independent of the tread and width"
    }
   ],
-  "cases": 30,
-  "corpus": "tables of 30 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 4 clauses",
+  "cases": 42,
+  "corpus": "tables of 42 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 4 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
@@ -122,8 +122,8 @@
     "text": "a rise that is not positive offers no count; other limits (range 0.15 to 0.2, minimum 0.12) change the list"
    }
   ],
-  "cases": 26,
-  "corpus": "tables of 26 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 5 clauses",
+  "cases": 38,
+  "corpus": "tables of 38 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 5 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
@@ -159,8 +159,8 @@
     "text": "a preferred tread that sits on a band edge: the lower edge with 2 * riser + tread = 0.60 and the upper edge 0.66 within the slack, and the band edge plus 2e-9 refused for that count"
    }
   ],
-  "cases": 22,
-  "corpus": "tables of 22 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 5 clauses",
+  "cases": 33,
+  "corpus": "tables of 33 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 5 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
@@ -188,8 +188,8 @@
     "text": "the run follows a preferred tread: 0.27 on rise 2.8 and 0.30 on rise 2.4"
    }
   ],
-  "cases": 11,
-  "corpus": "tables of 11 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
+  "cases": 15,
+  "corpus": "tables of 15 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
@@ -230,8 +230,8 @@
   "id": "D8-REVIT-CENSUS-0111",
   "test": "extra::FamCensusSixteenLShapeWinderRun",
   "op": "SectorTreadGeometry",
-  "statement": "L-shape winder turn (kernel SectorTreadGeometry): the winder treads of a quarter turn share a sweep of 90 degrees, so n winders each have an angle of 90 degrees over n, an area of half that angle times the difference of the squared radii and a depth at a radius of the radius times the angle.",
-  "rest": "the straight flights each side of the turn, the radius that a winder takes at the corner post and the sketch tool that draws the run",
+  "statement": "L-shape winder turn (kernel SectorTreadGeometry, which divides the sweep angle it is given and does not itself know that an L-shape turn is a quarter turn): for the sweep of 90 degrees that a caller passes for a quarter turn, n winders each have an angle of 90 degrees over n, an area of half that angle times the difference of the squared radii and a depth at a radius of the radius times the angle.",
+  "rest": "the fact that an L-shape turn is a quarter turn (the caller supplies the angle; the kernel does not encode it), the straight flights each side of the turn, the radius that a winder takes at the corner post and the sketch tool that draws the run",
   "clauses": [
    {
     "id": "c1",
@@ -255,8 +255,8 @@
   "id": "D8-REVIT-CENSUS-0112",
   "test": "extra::FamCensusSixteenUShapeWinderRun",
   "op": "SectorTreadGeometry",
-  "statement": "U-shape winder turn (kernel SectorTreadGeometry): the winder treads of a half turn share a sweep of 180 degrees, so n winders each have an angle of 180 degrees over n, an area of half that angle times the difference of the squared radii and a depth at a radius of the radius times the angle.",
-  "rest": "the straight flights each side of the turn, the landing that can replace winders and the sketch tool that draws the run",
+  "statement": "U-shape winder turn (kernel SectorTreadGeometry, which divides the sweep angle it is given and does not itself know that a U-shape turn is a half turn): for the sweep of 180 degrees that a caller passes for a half turn, n winders each have an angle of 180 degrees over n, an area of half that angle times the difference of the squared radii and a depth at a radius of the radius times the angle.",
+  "rest": "the fact that a U-shape turn is a half turn (the caller supplies the angle; the kernel does not encode it), the straight flights each side of the turn, the landing that can replace winders and the sketch tool that draws the run",
   "clauses": [
    {
     "id": "c1",
@@ -296,8 +296,8 @@
     "text": "no length or no spacing gives no post (zero and negative values)"
    }
   ],
-  "cases": 21,
-  "corpus": "tables of 21 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
+  "cases": 24,
+  "corpus": "tables of 24 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
@@ -495,7 +495,7 @@
   "id": "D8-REVIT-CENSUS-0131",
   "test": "extra::FamCensusSixteenGridLineAllSegments",
   "op": "CurtainGridLines",
-  "statement": "Curtain grid at a fixed distance (kernel CurtainGridLines, rule fixed distance): grid lines are placed across the whole length at the pattern reference plus whole multiples of the distance, the reference being the start plus the offset (beginning justification), the end less the offset (end) or the middle plus the offset (centre); only lines strictly inside the length are kept, each leans from base to top by height times tan of the angle, and the panels are the widths between the ends and the lines; a length, distance or angle outside range is refused, as is a layout of more than a million segments (exactly a million is accepted).",
+  "statement": "Curtain grid at a fixed distance (kernel CurtainGridLines, rule fixed distance): grid lines are placed across the whole length at the pattern reference plus whole multiples of the distance, the reference being the start plus the offset (beginning justification), the end less the offset (end) or the middle plus the offset (centre); only lines strictly inside the length are kept, each leans from base to top by height times tan of the angle, and the panels are the widths between the ends and the lines; a length, distance or angle outside range is refused, as is a layout of more than a million segments (exactly a million is accepted; that limit is a limit of this kernel, not a fact of any specification).",
   "rest": "grid lines placed on picked segments only, the all-except-picked variants, the effect on mullions and the interface that places a line",
   "clauses": [
    {
@@ -523,8 +523,8 @@
     "text": "the limit of a million segments (only the number of interior lines is compared)"
    }
   ],
-  "cases": 32,
-  "corpus": "tables of 32 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 6 clauses",
+  "cases": 38,
+  "corpus": "tables of 38 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 6 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
@@ -536,7 +536,7 @@
   "id": "D8-ARCHICAD-CENSUS-0142",
   "test": "extra::FamCensusSixteenDivisionFrame",
   "op": "CurtainGridLines",
-  "statement": "Division frames of a curtain wall (kernel CurtainGridLines, rule largest spacing and rule number of panels): the interior frames are at the grid lines, a largest panel width m dividing a length L into the fewest equal panels no wider than m (a quotient within 1e-9 of a whole number counting as that number) and a panel count n into n equal panels, so n - 1 interior frames, none for one panel; a leaning grid shifts each frame top by height times tan of the angle; a spacing or count out of range is refused, as is a layout of more than a million panels (exactly a million is accepted).",
+  "statement": "Division frames of a curtain wall (kernel CurtainGridLines, rule largest spacing and rule number of panels): the interior frames are at the grid lines, a largest panel width m dividing a length L into the fewest equal panels no wider than m (a quotient within 1e-9 of a whole number counting as that number) and a panel count n into n equal panels, so n - 1 interior frames, none for one panel; a leaning grid shifts each frame top by height times tan of the angle; a spacing or count out of range is refused, as is a layout of more than a million panels (exactly a million is accepted; that limit is a limit of this kernel, not a fact of any specification).",
   "rest": "frames at the outer edge, custom frames, frame profiles and the interface that defines the scheme",
   "clauses": [
    {
@@ -561,7 +561,7 @@
    },
    {
     "id": "c6",
-    "text": "the documented limit of a million panels (only the number of interior lines is compared): a million panels from a spacing or from a count is accepted, more are refused"
+    "text": "the kernel's own limit of a million panels (only the number of interior lines is compared): a million panels from a spacing or from a count is accepted, more are refused"
    }
   ],
   "cases": 29,
@@ -589,12 +589,20 @@
     "text": "a largest band 1.0 on heights 2.0, 2.5, 3.0 and 3.7, and 0.9 over 0.3 style quotients"
    },
    {
+    "id": "c4",
+    "text": "the snap of the quotient to a whole number is pinned on both sides: 2.1 over 0.7 (a quotient of 3.0000000000000004) gives 3 bands, a quotient 2e-9 above a whole number (3.000000002 over 1.0, inside 1e-9 times the quotient) gives 3 bands, 4e-9 above (outside) and 3.000001 over 1.0 give 4, and the tolerance grows with the quotient (1000.0000005 over 1.0 gives 1000, 1000.000002 over 1.0 gives 1001; only the number of frames is compared there)"
+   },
+   {
+    "id": "c5",
+    "text": "the snap tolerance scales with the quotient"
+   },
+   {
     "id": "c3",
     "text": "a band wider than the wall leaves one band and no frame; a band of 0 is refused"
    }
   ],
-  "cases": 10,
-  "corpus": "tables of 10 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 3 clauses",
+  "cases": 18,
+  "corpus": "tables of 18 cases in tools/xo/family_harness/gen_censussixteen.py (independent closed-form oracle), grouped into 5 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-10 times the larger of 1 and the largest expected value of the case; counts, flags and refusals exact"
