@@ -1,0 +1,556 @@
+{
+ "batch_id": "p2-bimarch3",
+ "branch": "w0-p2-bimarch3",
+ "scope_note": "exhaustive over every valid mutant of the claimed ranges, seed 103 (max-per-line 99, max 3000), run on the worktree at the branch content (commit 50c212ee): group dxf = dino8-kernel/src/dxf_doc.cpp lines 20-24, 38-51, 118-165, 167-206, 208-250, 387-433, 523-524, 539-559, 565-581, 661-756, 758-763, 776, 789-795 and 801-906 (1155 valid of 1193 candidates, 1085 killed, 70 survived, 93.9 percent; claim map: value-type table, trim and number parsing, group writer, release ids, header and section filtering of Write, thumbnail section, symbol tables, block sections); excluded from the claim and from the gate: Write lines 525-538 (duplicate and empty section names, OBJECTS ordering) and 560-564 (the pre-write file check), the NUL-in-string refusal at line 207, the table count comparison at line 757 and the block name rules at lines 796-800; group units = dino8-kernel/include/dino8/kernel/cad2d_sysvars.h lines 558-592 (UnitMetres and InsertionScale), seed 104: 29 valid, 29 killed. Survivor labels: tools/xo/family_harness/bimarch3_survivor_labels.json (63 equivalent with the reason per mutant, 2 undefined-behaviour mutants killed under address and undefined-behaviour sanitizers by tools/xo/family_harness/asan_mut_bimarch3.py, 5 outside the claim).",
+ "legacy": false,
+ "rows": [
+  {
+   "id": "D8-AUTOCAD-DWGFID-0110",
+   "tests": [
+    "extra::BimArch3DxfTableScaffold"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the table builder lays out TABLE, the name, the header groups, the 70 count, the entries in order and ENDTAB"
+    },
+    {
+     "id": "c2",
+     "text": "the 70 count equals the number of entries present, also for an empty table"
+    },
+    {
+     "id": "c3",
+     "text": "the written ASCII file equals the reference layout (code right-aligned in three columns, CR LF line ends)"
+    },
+    {
+     "id": "c4",
+     "text": "the written binary file equals the reference layout (wide codes; the narrow form with 255 escape for release 12)"
+    },
+    {
+     "id": "c5",
+     "text": "the table parser returns the same names, header groups and entry records in order"
+    },
+    {
+     "id": "c6",
+     "text": "a value outside the type of its group code is refused and a value on the type limit is accepted, in both encodings"
+    },
+    {
+     "id": "c7",
+     "text": "the builder refuses an unknown table name, an entry of another type and a 70 group in the header"
+    },
+    {
+     "id": "c8",
+     "text": "the table parser refuses a table without ENDTAB, an entry of another type, an unknown table name, a table without a name, a table with two counts and groups before the first table"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch3_gate/bimarch3_dxf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6301"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0111",
+   "tests": [
+    "extra::BimArch3DxfTableHeaderCodes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the table builder lays out TABLE, the name, the header groups, the 70 count, the entries in order and ENDTAB"
+    },
+    {
+     "id": "c2",
+     "text": "the written ASCII file equals the reference layout (code right-aligned in three columns, CR LF line ends)"
+    },
+    {
+     "id": "c3",
+     "text": "the written binary file equals the reference layout (wide codes; the narrow form with 255 escape for release 12)"
+    },
+    {
+     "id": "c4",
+     "text": "the table parser returns the same names, header groups and entry records in order"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch3_gate/bimarch3_dxf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6302"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0112",
+   "tests": [
+    "extra::BimArch3DxfTableEntryCodes"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the table builder lays out TABLE, the name, the header groups, the 70 count, the entries in order and ENDTAB"
+    },
+    {
+     "id": "c2",
+     "text": "the written ASCII file equals the reference layout (code right-aligned in three columns, CR LF line ends)"
+    },
+    {
+     "id": "c3",
+     "text": "the written binary file equals the reference layout (wide codes; the narrow form with 255 escape for release 12)"
+    },
+    {
+     "id": "c4",
+     "text": "the table parser returns the same names, header groups and entry records in order"
+    },
+    {
+     "id": "c5",
+     "text": "the builder refuses an unknown table name, an entry of another type and a 70 group in the header"
+    },
+    {
+     "id": "c6",
+     "text": "the value type of every group code from -2 to 1079 is the one of the reference table (strings 0-9, reals 10-59, 16-bit 60-79, 32-bit 90-99 and so on)"
+    },
+    {
+     "id": "c7",
+     "text": "a group outside 0 to 1071 is refused, a typed value on the limit of its type is accepted and one just beyond is refused at both ends of every range, in both encodings; a code without a type is written in ASCII only; a chunk of 255 bytes is written in binary and one of 256 is not"
+    },
+    {
+     "id": "c8",
+     "text": "a record holding one value of each type (real, 16-bit, 32-bit, 64-bit, boolean, binary chunk, string) is written in the reference layout in ASCII and binary, with the 255 escape of release 12"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch3_gate/bimarch3_dxf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6303"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0113",
+   "tests": [
+    "extra::BimArch3DxfAppIdTable"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the table builder lays out TABLE, the name, the header groups, the 70 count, the entries in order and ENDTAB"
+    },
+    {
+     "id": "c2",
+     "text": "the written ASCII file equals the reference layout (code right-aligned in three columns, CR LF line ends)"
+    },
+    {
+     "id": "c3",
+     "text": "the written binary file equals the reference layout (wide codes; the narrow form with 255 escape for release 12)"
+    },
+    {
+     "id": "c4",
+     "text": "the table parser returns the same names, header groups and entry records in order"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and a value on the type limit is accepted, in both encodings"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch3_gate/bimarch3_dxf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6304"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0114",
+   "tests": [
+    "extra::BimArch3DxfDimStyleTable"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the table builder lays out TABLE, the name, the header groups, the 70 count, the entries in order and ENDTAB"
+    },
+    {
+     "id": "c2",
+     "text": "the written ASCII file equals the reference layout (code right-aligned in three columns, CR LF line ends)"
+    },
+    {
+     "id": "c3",
+     "text": "the written binary file equals the reference layout (wide codes; the narrow form with 255 escape for release 12)"
+    },
+    {
+     "id": "c4",
+     "text": "the table parser returns the same names, header groups and entry records in order"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and a value on the type limit is accepted, in both encodings"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch3_gate/bimarch3_dxf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6305"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0115",
+   "tests": [
+    "extra::BimArch3DxfLayerTable"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the table builder lays out TABLE, the name, the header groups, the 70 count, the entries in order and ENDTAB"
+    },
+    {
+     "id": "c2",
+     "text": "the written ASCII file equals the reference layout (code right-aligned in three columns, CR LF line ends)"
+    },
+    {
+     "id": "c3",
+     "text": "the written binary file equals the reference layout (wide codes; the narrow form with 255 escape for release 12)"
+    },
+    {
+     "id": "c4",
+     "text": "the table parser returns the same names, header groups and entry records in order"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and a value on the type limit is accepted, in both encodings"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch3_gate/bimarch3_dxf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6306"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0116",
+   "tests": [
+    "extra::BimArch3DxfStyleTable"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the table builder lays out TABLE, the name, the header groups, the 70 count, the entries in order and ENDTAB"
+    },
+    {
+     "id": "c2",
+     "text": "the written ASCII file equals the reference layout (code right-aligned in three columns, CR LF line ends)"
+    },
+    {
+     "id": "c3",
+     "text": "the written binary file equals the reference layout (wide codes; the narrow form with 255 escape for release 12)"
+    },
+    {
+     "id": "c4",
+     "text": "the table parser returns the same names, header groups and entry records in order"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and a value on the type limit is accepted, in both encodings"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch3_gate/bimarch3_dxf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6307"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0117",
+   "tests": [
+    "extra::BimArch3DxfUcsTable"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the table builder lays out TABLE, the name, the header groups, the 70 count, the entries in order and ENDTAB"
+    },
+    {
+     "id": "c2",
+     "text": "the written ASCII file equals the reference layout (code right-aligned in three columns, CR LF line ends)"
+    },
+    {
+     "id": "c3",
+     "text": "the written binary file equals the reference layout (wide codes; the narrow form with 255 escape for release 12)"
+    },
+    {
+     "id": "c4",
+     "text": "the table parser returns the same names, header groups and entry records in order"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and a value on the type limit is accepted, in both encodings"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch3_gate/bimarch3_dxf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6308"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0118",
+   "tests": [
+    "extra::BimArch3DxfViewTable"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the table builder lays out TABLE, the name, the header groups, the 70 count, the entries in order and ENDTAB"
+    },
+    {
+     "id": "c2",
+     "text": "the written ASCII file equals the reference layout (code right-aligned in three columns, CR LF line ends)"
+    },
+    {
+     "id": "c3",
+     "text": "the written binary file equals the reference layout (wide codes; the narrow form with 255 escape for release 12)"
+    },
+    {
+     "id": "c4",
+     "text": "the table parser returns the same names, header groups and entry records in order"
+    },
+    {
+     "id": "c5",
+     "text": "a value outside the type of its group code is refused and a value on the type limit is accepted, in both encodings"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch3_gate/bimarch3_dxf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6309"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0121",
+   "tests": [
+    "extra::BimArch3DxfBlockDefinitions"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the builder lays out BLOCK, layer, name, flags, base point, second name, optional path, entities and ENDBLK in order, with the release 2000 handle, owner and marker groups"
+    },
+    {
+     "id": "c2",
+     "text": "the written ASCII file equals the reference layout"
+    },
+    {
+     "id": "c3",
+     "text": "the written binary file equals the reference layout"
+    },
+    {
+     "id": "c4",
+     "text": "the parser returns the same definitions (name, layer, flags, base point, path, handles and entity records)"
+    },
+    {
+     "id": "c5",
+     "text": "an entity record of type BLOCK, ENDBLK, SECTION, ENDSEC or EOF, a malformed entity, external-reference flags without a path, a path without the flags, flags outside 0 to 127 and missing handles are refused"
+    },
+    {
+     "id": "c6",
+     "text": "the parser refuses a BLOCK inside a block, an ENDBLK without BLOCK, a block without ENDBLK, an entity outside a block, a BLOCK with two names or two flag groups, a path without the flags and flags outside 0 to 127"
+    },
+    {
+     "id": "c7",
+     "text": "a value outside the type of its group code is refused and a value on the type limit accepted, in both encodings"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch3_gate/bimarch3_dxf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6310"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0122",
+   "tests": [
+    "extra::BimArch3DxfEndBlock"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the builder lays out ENDBLK, handle, owner, AcDbEntity marker, layer and AcDbBlockEnd marker (layer only before release 2000)"
+    },
+    {
+     "id": "c2",
+     "text": "the written ASCII file equals the reference layout"
+    },
+    {
+     "id": "c3",
+     "text": "the written binary file equals the reference layout"
+    },
+    {
+     "id": "c4",
+     "text": "the parser reads the ENDBLK handle"
+    },
+    {
+     "id": "c5",
+     "text": "a missing ENDBLK handle (release 2000 on) is refused by the builder and an ENDBLK owner that differs from the BLOCK's or an ENDBLK without a BLOCK is refused by the parser"
+    },
+    {
+     "id": "c6",
+     "text": "the parser refuses an ENDBLK whose owner differs and an ENDBLK without BLOCK"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch3_gate/bimarch3_dxf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6311"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0223",
+   "tests": [
+    "extra::BimArch3DxfThumbnailPresence"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the section is written for AC1015 and later and left out before, ASCII bytes equal the reference layout"
+    },
+    {
+     "id": "c2",
+     "text": "the same in the binary encoding"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch3_gate/bimarch3_dxf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6312"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0224",
+   "tests": [
+    "extra::BimArch3DxfThumbnailChunks"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the section builder gives the count and the chunks of at most 127 bytes"
+    },
+    {
+     "id": "c2",
+     "text": "the written ASCII file equals the reference layout"
+    },
+    {
+     "id": "c3",
+     "text": "the written binary file equals the reference layout"
+    },
+    {
+     "id": "c4",
+     "text": "the reader function returns the original bytes"
+    },
+    {
+     "id": "c5",
+     "text": "empty, wrongly started, miscounted, foreign-group and malformed-chunk sections are refused"
+    },
+    {
+     "id": "c6",
+     "text": "a value outside the type of its group code is refused and a value on the type limit accepted, in both encodings"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch3_gate/bimarch3_dxf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6313"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0001",
+   "tests": [
+    "extra::BimArch3DxfReleaseIds"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the nine ids are recognised and other texts (including a trailing blank, lower case and unlisted releases) are not"
+    },
+    {
+     "id": "c2",
+     "text": "a file for an unknown id is refused and no file is made"
+    },
+    {
+     "id": "c3",
+     "text": "the written ASCII file for each release equals the reference layout"
+    },
+    {
+     "id": "c4",
+     "text": "the written binary file equals the reference layout"
+    },
+    {
+     "id": "c5",
+     "text": "section availability by release matches the matrix"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch3_gate/bimarch3_dxf.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6314"
+   ]
+  },
+  {
+   "id": "D8-AUTOCAD-DWGFID-0030",
+   "tests": [
+    "extra::BimArch3InsertionUnitScale"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the factor for every pair of unit codes equals content metres over drawing metres, and 1 when either side is unspecified or out of range"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_bimarch3_gate/bimarch3_units.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-AUTOCAD-SPLITB-6315"
+   ]
+  }
+ ]
+}
