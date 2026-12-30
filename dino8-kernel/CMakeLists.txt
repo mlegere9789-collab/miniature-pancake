@@ -119,6 +119,7 @@ add_library(dino8_kernel STATIC
   src/renderanim2_sq30.cpp
   src/rigmath_sq31.cpp
   src/objops_sq29.cpp
+  src/meshobj_sq32.cpp
   src/select_sq17.cpp
   src/vertex_weights.cpp
   src/threemf.cpp

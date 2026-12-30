@@ -1,0 +1,718 @@
+[
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "for every table stack (empty and up to four items, every active index) the result is the old list followed by the new id with the new item active"
+   },
+   {
+    "id": "c2",
+    "text": "an id already present and each kind of invalid stack are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "14 table cases over 14 stacks plus 6 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-OBJECT-0116",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function StackAdd (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7001; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "StackAdd",
+  "rest": "the reference application's own definition of the operator (naming of new items, which item it activates, its undo step, non-geometry side effects) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7001",
+  "statement": "Add Modifier on an object's modifier stack, read as a stack of distinct item ids with an active index (kernel meshobj::StackAdd): the new item is appended at the end of the stack and becomes the active one, every earlier item keeps its place, an id that is already on the stack and an invalid stack (active index outside the list or below -1, a repeated id, an empty stack with an active index) are refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjModifierAdd",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists, ids and flags compare exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "for every table stack, every index and every active index the remaining ids and the active item equal the independently computed ones"
+   },
+   {
+    "id": "c2",
+    "text": "an index below 0 or at the size, removal from an empty stack and each kind of invalid stack are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "36 table cases over 14 stacks plus 7 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-OBJECT-0126",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function StackRemove (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7002; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "StackRemove",
+  "rest": "the reference application's own definition of the operator (naming of new items, which item it activates, its undo step, non-geometry side effects) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7002",
+  "statement": "Remove Modifier from an object's modifier stack, read as a stack of distinct item ids with an active index (kernel meshobj::StackRemove): the item at the given index is taken out and the others keep their order; an active item that is not removed stays active (its index follows it), and when the active item itself is removed the item that moved into its place becomes active, the last item when it was last, and no item when none is left; an index outside the list and an invalid stack are refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjModifierRemove",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists, ids and flags compare exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "for every table stack, every index and every active index the new order and the active item equal the independently computed ones, the end positions included"
+   },
+   {
+    "id": "c2",
+    "text": "an index outside the list, a step other than -1 or 1 and each kind of invalid stack are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "36 table cases over 14 stacks plus 9 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-OBJECT-0125",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function StackMove (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7003; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "StackMove",
+  "rest": "the reference application's own definition of the operator (naming of new items, which item it activates, its undo step, non-geometry side effects) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7003",
+  "statement": "Move Up on an object's modifier stack, read as a stack of distinct item ids with an active index (kernel meshobj::StackMove with step -1): the item at the given index swaps places with its neighbour above it and the rest keep their order, the active item stays the same item (its index follows), at the top end of the stack nothing changes, and an index outside the list, a step other than -1 or 1 and an invalid stack are refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjModifierMoveUp",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists, ids and flags compare exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "for every table stack, every index and every active index the new order and the active item equal the independently computed ones, the end positions included"
+   },
+   {
+    "id": "c2",
+    "text": "an index outside the list, a step other than -1 or 1 and each kind of invalid stack are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "36 table cases over 14 stacks plus 9 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-OBJECT-0123",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function StackMove (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7004; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "StackMove",
+  "rest": "the reference application's own definition of the operator (naming of new items, which item it activates, its undo step, non-geometry side effects) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7004",
+  "statement": "Move Down on an object's modifier stack, read as a stack of distinct item ids with an active index (kernel meshobj::StackMove with step 1): the item at the given index swaps places with its neighbour below it and the rest keep their order, the active item stays the same item (its index follows), at the bottom end of the stack nothing changes, and an index outside the list, a step other than -1 or 1 and an invalid stack are refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjModifierMoveDown",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists, ids and flags compare exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "for every table stack, every index, every target and every active index the new order and the active item equal the independently computed ones (including index equal to target)"
+   },
+   {
+    "id": "c2",
+    "text": "an index or target outside the list and each kind of invalid stack are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "114 table cases over 14 stacks plus 8 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-OBJECT-0124",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function StackMoveToIndex (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7005; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "StackMoveToIndex",
+  "rest": "the reference application's own definition of the operator (naming of new items, which item it activates, its undo step, non-geometry side effects) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7005",
+  "statement": "Move to Index on an object's modifier stack, read as a stack of distinct item ids with an active index (kernel meshobj::StackMoveToIndex): the item at the given index is taken out and put back so that it stands at the target index, the others keep their relative order, the active item stays the same item, and an index or a target outside the list and an invalid stack are refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjModifierMoveToIndex",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists, ids and flags compare exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "for every table stack the result is the empty stack with active index -1"
+   },
+   {
+    "id": "c2",
+    "text": "each kind of invalid stack is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "14 table cases over 14 stacks plus 4 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-OBJECT-0128",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function StackClear (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7006; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "StackClear",
+  "rest": "the reference application's own definition of the operator (naming of new items, which item it activates, its undo step, non-geometry side effects) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7006",
+  "statement": "Clear Object Modifiers, read on a stack of distinct item ids with an active index (kernel meshobj::StackClear): every item is removed and no item is active, whatever the stack held; an invalid stack is refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjModifiersClear",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists, ids and flags compare exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "for every table stack, every index and every previous active index the order is unchanged and the active index equals the given index"
+   },
+   {
+    "id": "c2",
+    "text": "an index outside the list, an empty stack and each kind of invalid stack are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "36 table cases over 14 stacks plus 7 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-OBJECT-0127",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function StackSetActive (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7007; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "StackSetActive",
+  "rest": "the reference application's own definition of the operator (naming of new items, which item it activates, its undo step, non-geometry side effects) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7007",
+  "statement": "Set Active Modifier, read on a stack of distinct item ids with an active index (kernel meshobj::StackSetActive): the item at the given index becomes the active one and the order is unchanged; an index outside the list and an invalid stack are refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjModifierSetActive",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists, ids and flags compare exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "for every table state the slot list gains the new id at the end with that slot active and the face indices are unchanged"
+   },
+   {
+    "id": "c2",
+    "text": "a repeated slot id, a face on a missing slot and each kind of invalid slot list are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "8 table cases over 8 slot states plus 8 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-OBJECT-0103",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function SlotAdd (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7008; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "SlotAdd",
+  "rest": "the reference application's own definition of the operator (the empty slot it creates, the object types it applies to, its undo step) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7008",
+  "statement": "Add Material Slot, read on a list of distinct slot ids with an active slot and a slot index per face (kernel meshobj::SlotAdd): the new slot is appended at the end and becomes active, the slots already there and every face's slot index are unchanged; a slot id already present, a face that uses a slot that does not exist (an index below 0 or past the last slot, any nonzero index when there is no slot) and an invalid slot list are refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjMaterialSlotAdd",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists, ids and flags compare exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "for every table state and every index the slot list, the active slot and the face indices equal the independently computed ones (faces tracked by the id of their slot)"
+   },
+   {
+    "id": "c2",
+    "text": "an index outside the list, nothing to remove, a face on a missing slot and each kind of invalid slot list are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "19 table cases over 8 slot states plus 10 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-OBJECT-0108",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function SlotRemove (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7009; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "SlotRemove",
+  "rest": "the reference application's own definition of the operator (which slot the faces of the removed slot take, per-object-type behaviour, its undo step) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7009",
+  "statement": "Remove Material Slot, read on a list of distinct slot ids with an active slot and a slot index per face (kernel meshobj::SlotRemove): the slot at the given index is taken out; a face on a later slot moves down by one index, a face on the removed slot goes to the slot just before it (to slot 0 when the removed slot was the first), faces on earlier slots are unchanged, the active slot follows the stack rule of a removed item, and an index outside the list, a face on a missing slot and an invalid slot list are refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjMaterialSlotRemove",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists, ids and flags compare exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "for every table state, every index and both steps the slot order, the active slot and the face indices equal the independently computed ones (faces tracked by the id of their slot), the end positions included"
+   },
+   {
+    "id": "c2",
+    "text": "an index outside the list, a step other than -1 or 1, a face on a missing slot and each kind of invalid slot list are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "38 table cases over 8 slot states plus 11 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-OBJECT-0107",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function SlotMove (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7010; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "SlotMove",
+  "rest": "the reference application's own definition of the operator (direction names, per-object-type behaviour, its undo step) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7010",
+  "statement": "Move Material Slot, read on a list of distinct slot ids with an active slot and a slot index per face (kernel meshobj::SlotMove): the slot at the given index swaps places with its neighbour (step -1 up, 1 down), the faces keep using the same slot (their indices are swapped for the two slots), the active slot stays the same slot, at an end of the list nothing changes, and an index outside the list, a step other than -1 or 1, a face on a missing slot and an invalid slot list are refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjMaterialSlotMove",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists, ids and flags compare exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "for every table state the result has no slot, active index -1 and all face indices 0"
+   },
+   {
+    "id": "c2",
+    "text": "a face on a missing slot and each kind of invalid slot list are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "8 table cases over 8 slot states plus 7 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-OBJECT-0109",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function SlotRemoveAll (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7011; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "SlotRemoveAll",
+  "rest": "the reference application's own definition of the operator and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7011",
+  "statement": "Remove All Material Slots, read on a list of distinct slot ids with an active slot and a slot index per face (kernel meshobj::SlotRemoveAll): no slot is left, no slot is active and every face has index 0, whatever the state was; a face on a missing slot and an invalid slot list are refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjMaterialSlotsRemoveAll",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists, ids and flags compare exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every table set returns the independently computed flags with positions, tilts, counts and selection unchanged, the 2-point and 3-point boundary and the unselected curves included"
+   },
+   {
+    "id": "c2",
+    "text": "an inconsistent curve set (flag counts, point counts, a curve without points, a cyclic curve with fewer than 3 points) is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "8 table cases over 8 curve sets plus 6 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-CURVES-0007",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function CurvesToggleCyclic (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7012; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "CurvesToggleCyclic",
+  "rest": "the reference application's own definition of the operator on hair curves (its selection domain, attributes, surface binding and undo step) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7012",
+  "statement": "Toggle Cyclic on a hair-curve set held as point counts, cyclic flags, selection flags, positions and tilts (kernel meshobj::CurvesToggleCyclic): the cyclic flag of every selected curve with at least 3 points is flipped, selected curves with fewer than 3 points, unselected curves, positions, tilts and the selection stay as they were, and an inconsistent curve set (flag counts, point counts, a curve without points, a cyclic curve with fewer than 3 points) is refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjCurvesCyclicToggle",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "integer lists, ids and flags compare exactly; numbers within 1e-12 absolute (a 0.1 percent error in a coordinate or tilt is caught by the table values, which are of order 1)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every table set returns the independently computed remaining curves (selection cleared), including the empty result and the unchanged result of nothing selected"
+   },
+   {
+    "id": "c2",
+    "text": "an inconsistent curve set (flag counts, point counts, a curve without points, a cyclic curve with fewer than 3 points) is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "8 table cases over 8 curve sets plus 6 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-CURVES-0008",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function CurvesDelete (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7013; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "CurvesDelete",
+  "rest": "the reference application's own definition of the operator on hair curves (its selection domain, attributes, surface binding and undo step) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7013",
+  "statement": "Delete on a hair-curve set held as point counts, cyclic flags, selection flags, positions and tilts (kernel meshobj::CurvesDelete): every selected curve is removed with all its points, the other curves keep their order, flags, positions and tilts, nothing is selected afterwards, and an inconsistent curve set (flag counts, point counts, a curve without points, a cyclic curve with fewer than 3 points) is refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjCurvesDelete",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "integer lists, ids and flags compare exactly; numbers within 1e-12 absolute (a 0.1 percent error in a coordinate or tilt is caught by the table values, which are of order 1)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every table set returns the originals (deselected) followed by the selected copies, including the unchanged result of nothing selected"
+   },
+   {
+    "id": "c2",
+    "text": "an inconsistent curve set (flag counts, point counts, a curve without points, a cyclic curve with fewer than 3 points) is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "8 table cases over 8 curve sets plus 6 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-CURVES-0010",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function CurvesDuplicate (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7014; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "CurvesDuplicate",
+  "rest": "the reference application's own definition of the operator on hair curves (its selection domain, attributes, surface binding and undo step) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7014",
+  "statement": "Duplicate on a hair-curve set held as point counts, cyclic flags, selection flags, positions and tilts (kernel meshobj::CurvesDuplicate): a copy of every selected curve (same points, tilts and cyclic flag) is appended after all existing curves in their original order, the copies are selected and the originals are not, unselected curves are unchanged, and an inconsistent curve set (flag counts, point counts, a curve without points, a cyclic curve with fewer than 3 points) is refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjCurvesDuplicate",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "integer lists, ids and flags compare exactly; numbers within 1e-12 absolute (a 0.1 percent error in a coordinate or tilt is caught by the table values, which are of order 1)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every table set returns the independently computed reversed point and tilt lists for the selected curves only"
+   },
+   {
+    "id": "c2",
+    "text": "an inconsistent curve set (flag counts, point counts, a curve without points, a cyclic curve with fewer than 3 points) is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "8 table cases over 8 curve sets plus 6 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-CURVES-0030",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function CurvesReverse (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7015; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "CurvesReverse",
+  "rest": "the reference application's own definition of the operator on hair curves (its selection domain, attributes, surface binding and undo step) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7015",
+  "statement": "Switch Direction on a hair-curve set held as point counts, cyclic flags, selection flags, positions and tilts (kernel meshobj::CurvesReverse): the points and tilts of every selected curve are listed in reverse order, unselected curves, counts, cyclic flags and the selection stay as they were, and an inconsistent curve set (flag counts, point counts, a curve without points, a cyclic curve with fewer than 3 points) is refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjCurvesSwitchDirection",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "integer lists, ids and flags compare exactly; numbers within 1e-12 absolute (a 0.1 percent error in a coordinate or tilt is caught by the table values, which are of order 1)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every table set returns tilt 0 on the points of selected curves and the original tilt elsewhere"
+   },
+   {
+    "id": "c2",
+    "text": "an inconsistent curve set (flag counts, point counts, a curve without points, a cyclic curve with fewer than 3 points) is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "8 table cases over 8 curve sets plus 6 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-CURVES-0031",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function CurvesClearTilt (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7016; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "CurvesClearTilt",
+  "rest": "the reference application's own definition of the operator on hair curves (its selection domain, attributes, surface binding and undo step) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7016",
+  "statement": "Clear Tilt on a hair-curve set held as point counts, cyclic flags, selection flags, positions and tilts (kernel meshobj::CurvesClearTilt): the tilt of every point of every selected curve becomes 0, unselected curves, positions, counts and flags stay as they were, and an inconsistent curve set (flag counts, point counts, a curve without points, a cyclic curve with fewer than 3 points) is refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjCurvesClearTilt",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "integer lists, ids and flags compare exactly; numbers within 1e-12 absolute (a 0.1 percent error in a coordinate or tilt is caught by the table values, which are of order 1)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every table set returns the independently computed pair of sets, including an empty first set (nothing selected) and an empty second set (all selected)"
+   },
+   {
+    "id": "c2",
+    "text": "an inconsistent curve set (flag counts, point counts, a curve without points, a cyclic curve with fewer than 3 points) is refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "8 table cases over 0 curve sets plus 6 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-CURVES-0024",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function CurvesSeparate (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7017; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "CurvesSeparate",
+  "rest": "the reference application's own definition of the operator on hair curves (its selection domain, attributes, surface binding and undo step) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7017",
+  "statement": "Separate on a hair-curve set held as point counts, cyclic flags, selection flags, positions and tilts (kernel meshobj::CurvesSeparate): the selected curves go to a first set (still selected) and the others to a second set (not selected), each in the original order with its points, tilts and flags unchanged, and an inconsistent curve set (flag counts, point counts, a curve without points, a cyclic curve with fewer than 3 points) is refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjCurvesSeparate",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "integer lists, ids and flags compare exactly; numbers within 1e-12 absolute (a 0.1 percent error in a coordinate or tilt is caught by the table values, which are of order 1)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "with one cut every table set returns the independently computed points and tilts (midpoints), selected and unselected curves, open, closed and single-point curves"
+   },
+   {
+    "id": "c2",
+    "text": "with 2, 3, 5 and 64 cuts the interpolation fractions, new counts and tilts equal the independently computed ones"
+   },
+   {
+    "id": "c3",
+    "text": "cuts of 0, -1 and 65, and an inconsistent curve set are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "23 table cases over curve sets and cut counts plus 9 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-CURVES-0028",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function CurvesSubdivide (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7018; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "CurvesSubdivide",
+  "rest": "the reference application's own definition of the operator on hair curves (its selection domain, attributes, surface binding and undo step) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7018",
+  "statement": "Subdivide on a hair-curve set held as point counts, cyclic flags, selection flags, positions and tilts (kernel meshobj::CurvesSubdivide): every selected curve gets `cuts` (1 to 64) new points on each of its segments, at the fractions k/(cuts+1) of the segment with positions and tilts interpolated linearly, the closing segment of a cyclic curve included, so a curve of m points becomes m + cuts*(m-1) points (open) or m*(1+cuts) (cyclic); unselected curves, flags and selection are unchanged; cuts outside 1 to 64 and an inconsistent curve set (flag counts, point counts, a curve without points, a cyclic curve with fewer than 3 points) is refused with an invalid-argument error are refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjCurvesSubdivide",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "integer lists, ids and flags compare exactly; numbers within 1e-12 absolute (a 0.1 percent error in a coordinate or tilt is caught by the table values, which are of order 1)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every table circle returns n points on the circle at the closed-form angles (within 1e-12), one cyclic selected curve, tilts 0"
+   },
+   {
+    "id": "c2",
+    "text": "2 or fewer points, radius 0, negative, NaN or infinite are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "6 table cases (6 circles) and 7 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-CURVES-0002",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function CurvesAddCircle (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7019; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "CurvesAddCircle",
+  "rest": "the reference application's own definition of the primitive (its default size, point count, orientation, curve type and the placement of the new object) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7019",
+  "statement": "Add Circle as a hair-curve primitive (kernel meshobj::CurvesAddCircle): one cyclic, selected curve of n >= 3 points at the angles 2 pi k / n on the circle of the given positive finite radius about the origin in the plane z = 0, with all tilts 0; fewer than 3 points and a radius that is not positive and finite are refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjCurvesAddCircle",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "integer lists, ids and flags compare exactly; numbers within 1e-12 absolute (a 0.1 percent error in a coordinate or tilt is caught by the table values, which are of order 1)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every table layout, selection pattern and (first, last) pair returns the independently computed flags, with caps at the curve length and cyclic curves unchanged"
+   },
+   {
+    "id": "c2",
+    "text": "a flag list of the wrong length, a cyclic curve of 2 points and a curve without points are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "336 table cases over 6 curve layouts and up to 8 selection patterns each, plus 5 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-CURVES-0018",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function PointsSelectEnds (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7020; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "PointsSelectEnds",
+  "rest": "the reference application's own definition of the operator on hair curves (its selection domain, attributes, surface binding and undo step) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7020",
+  "statement": "Select Ends on hair-curve points (kernel meshobj::PointsSelectEnds): the first `first` and the last `last` points of every curve that is not cyclic are added to the selection (counts above the curve's length are capped at it, 0 adds nothing), points already selected stay selected, cyclic curves have no ends and are unchanged; a negative count, a flag list that is not one per point and an inconsistent curve set are refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjCurvesSelectEnds",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists, ids and flags compare exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every table layout and selection pattern returns the independently computed flags, with wrap-round on closed curves and no spill across curves"
+   },
+   {
+    "id": "c2",
+    "text": "a flag list of the wrong length, a cyclic curve of 2 points and a curve without points are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "48 table cases over 6 curve layouts and up to 8 selection patterns each, plus 3 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-CURVES-0022",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function PointsSelectMore (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7021; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "PointsSelectMore",
+  "rest": "the reference application's own definition of the operator on hair curves (its selection domain, attributes, surface binding and undo step) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7021",
+  "statement": "Select More on hair-curve points (kernel meshobj::PointsSelectMore): a point is selected afterwards when it or a neighbour along its curve was selected, the neighbours of a point of a cyclic curve wrap round and an open curve's end points have one neighbour, curves do not affect each other; a flag list that is not one per point and an inconsistent curve set are refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjCurvesSelectMore",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists, ids and flags compare exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "every table layout and selection pattern returns the independently computed flags, with wrap-round on closed curves and single-point curves staying selected"
+   },
+   {
+    "id": "c2",
+    "text": "a flag list of the wrong length, a cyclic curve of 2 points and a curve without points are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "48 table cases over 6 curve layouts and up to 8 selection patterns each, plus 3 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-CURVES-0019",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function PointsSelectLess (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7022; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "PointsSelectLess",
+  "rest": "the reference application's own definition of the operator on hair curves (its selection domain, attributes, surface binding and undo step) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7022",
+  "statement": "Select Less on hair-curve points (kernel meshobj::PointsSelectLess): a point stays selected only when it was selected and every neighbour along its curve was selected too (wrap-round on closed curves, one neighbour at the ends of an open curve, a single point of a curve has no neighbour and stays), unselected points stay unselected; a flag list that is not one per point and an inconsistent curve set are refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjCurvesSelectLess",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists, ids and flags compare exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "deleting vertices returns the independently computed surviving faces with renumbered corners and surviving positions on every table soup"
+   },
+   {
+    "id": "c2",
+    "text": "deleting edges (either vertex order, repeats) returns the independently computed surviving faces with all vertices kept"
+   },
+   {
+    "id": "c3",
+    "text": "deleting faces returns the independently computed face list with all vertices kept"
+   },
+   {
+    "id": "c4",
+    "text": "ids out of range, an odd edge list, a missing edge and an invalid soup are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "68 table cases over 4 soups (a quad grid, a cube, a triangle with a pentagon and loose vertices, one quad) plus 11 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-MESH-0020",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function SoupDelete (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7023; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "SoupDelete",
+  "rest": "the reference application's own definition of the operator (its loose edges and vertices, selection after the call, per-element data, its undo step) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7023",
+  "statement": "Delete in mesh edit mode, read on a polygon soup (vertex positions and faces of at least three distinct corners; kernel meshobj::SoupDelete): deleting vertices removes them and every face that uses one and renumbers the remaining vertices in order; deleting edges (pairs of an existing edge in either order) removes every face that has such an edge and keeps all vertices; deleting faces removes just those faces and keeps all vertices; repeats count once, other faces and positions are unchanged; a vertex or face id out of range, an odd number of edge items, an edge that is not in the soup and an invalid soup are refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjMeshDelete",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "integer lists, ids and flags compare exactly; numbers within 1e-12 absolute (a 0.1 percent error in a coordinate or tilt is caught by the table values, which are of order 1)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "on every table soup and vertex list the new vertex ids, new edges and positions equal the independently computed ones, repeats and order of the list not mattering"
+   },
+   {
+    "id": "c2",
+    "text": "a vertex id out of range and each kind of invalid soup are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "24 table cases over 4 soups and 6 vertex lists plus 6 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-MESH-0050",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function SoupExtrudeVertices (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7024; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "SoupExtrudeVertices",
+  "rest": "the reference application's own definition of the operator (its selection after the call, the move that follows, which elements it accepts) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7024",
+  "statement": "Extrude Only Vertices, read on a polygon soup (kernel meshobj::SoupExtrudeVertices): every listed vertex (each once, in ascending order) gets a copy at the same position appended after the existing vertices and one new edge from the original to its copy, faces and existing positions are unchanged, the copies are reported by id; an empty list changes nothing; a vertex id out of range and an invalid soup are refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjMeshExtrudeVertices",
+  "tolerance": {
+   "class": "ABS",
+   "threshold": "integer lists, ids and flags compare exactly; numbers within 1e-12 absolute (a 0.1 percent error in a coordinate or tilt is caught by the table values, which are of order 1)"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the edge list of every table soup is the sorted list of distinct unordered corner pairs"
+   },
+   {
+    "id": "c2",
+    "text": "every conversion between the three kinds on every table soup and selection pattern equals the independently computed flags, with the all-corners rule firing on whole faces and edges"
+   },
+   {
+    "id": "c3",
+    "text": "the same-kind conversion returns the flags unchanged"
+   },
+   {
+    "id": "c4",
+    "text": "a flag list of the wrong length and each kind of invalid soup are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "295 table cases over 4 soups, 9 kind pairs and several selection patterns plus 9 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-MESH-0132",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function SelectionFlush (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7025; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "SelectionFlush",
+  "rest": "the reference application's own definition of the mode switch (its flush rules for mixed selections, hidden elements, its undo step) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7025",
+  "statement": "Select Mode in mesh edit mode, read as carrying a selection from one element kind to another on a polygon soup (kernel meshobj::SelectionFlush with the unordered corner pairs listed in ascending order by meshobj::EdgeList): to a larger element (vertex to edge, vertex to face, edge to face) it is selected only when all its corners or sides are selected, to a smaller element (edge to vertex, face to vertex, face to edge) it is selected when it belongs to a selected larger element, the same kind is unchanged; a flag list that does not match the element count and an invalid soup are refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjMeshSelectMode",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists, ids and flags compare exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "for every table of seam and sharp flags, every selection pattern of up to 4 edges and both settings the flags equal the independently computed ones, the other kind untouched"
+   },
+   {
+    "id": "c2",
+    "text": "lists of different lengths are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "53 table cases (all selection patterns of 1, 3 and 4 edges, set and clear, plus an empty list) plus 3 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-MESH-0075",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function MarkEdges (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7026; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "MarkEdges",
+  "rest": "the reference application's own definition of the operator (the edge flag's use in unwrapping or shading, undo, the mesh data it is stored in) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7026",
+  "statement": "Mark Seam in mesh edit mode (kernel meshobj::MarkEdges with kind seam): the seam flag of every selected edge is set (or cleared when the clear option is on), unselected edges and the sharp flags are left as they were, an empty edge list stays empty; lists of different lengths are refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjMeshMarkSeam",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists, ids and flags compare exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "for every table of seam and sharp flags, every selection pattern of up to 4 edges and both settings the flags equal the independently computed ones, the other kind untouched"
+   },
+   {
+    "id": "c2",
+    "text": "lists of different lengths are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "53 table cases (all selection patterns of 1, 3 and 4 edges, set and clear, plus an empty list) plus 3 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-MESH-0076",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function MarkEdges (new code in src/meshobj_sq32.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7027; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "MarkEdges",
+  "rest": "the reference application's own definition of the operator (the edge flag's use in unwrapping or shading, undo, the mesh data it is stored in) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7027",
+  "statement": "Mark Sharp in mesh edit mode (kernel meshobj::MarkEdges with kind sharp): the sharp flag of every selected edge is set (or cleared when the clear option is on), unselected edges and the seam flags are left as they were, an empty edge list stays empty; lists of different lengths are refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjMeshMarkSharp",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists, ids and flags compare exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "for every table state and both options the hidden and selected lists equal the independently computed ones"
+   },
+   {
+    "id": "c2",
+    "text": "an element that is hidden and selected and lists of different lengths are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "80 table cases (every hidden and selected pattern of up to 3 elements without a hidden-and-selected element, both option settings) plus 3 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-MESH-0063",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function HideElements (existing code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7028; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "HideElements",
+  "rest": "the reference application's own definition of the operator on mesh elements (vertex, edge and face hiding rules and how it flushes between element kinds, its undo step) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7028",
+  "statement": "Hide in mesh edit mode, read on one flag per element (kernel HideElements of src/objops_sq29.cpp): the selected elements (or, with the unselected option, the unselected ones) become hidden in addition to those already hidden, and afterwards no hidden element is selected; an element that is both hidden and selected and lists of different lengths are refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjMeshHide",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists, ids and flags compare exactly"
+  }
+ },
+ {
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "for every table state and both options the hidden and selected lists equal the independently computed ones"
+   },
+   {
+    "id": "c2",
+    "text": "an element that is hidden and selected and lists of different lengths are refused with an invalid-argument error"
+   }
+  ],
+  "corpus": "80 table cases (every hidden and selected pattern of up to 3 elements without a hidden-and-selected element, both option settings) plus 3 refusals, expected values from tools/xo/family_harness/gen_meshobj.py",
+  "id": "D8-BLENDER-MESH-0112",
+  "notes": "P2 meshobj 2026-12-30: table-driven family test (tests/extra/fam_meshobj_tests.cpp, data from tools/xo/family_harness/gen_meshobj.py) of the kernel function RevealElements (existing code in src/objops_sq29.cpp); statement narrowed to the model the table pins; the reference application's own definition and the part not pinned live in D8-BLENDER-SPLITB-7029; the operations take their arguments by const reference and return new values, so that the input is unchanged is an API guarantee that this test does not check; comparison with the reference application's own output data is not claimed.",
+  "op": "RevealElements",
+  "rest": "the reference application's own definition of the operator on mesh elements (vertex, edge and face hiding rules and how it flushes between element kinds, its undo step) and equality with its output",
+  "split_id": "D8-BLENDER-SPLITB-7029",
+  "statement": "Reveal Hidden in mesh edit mode, read on one flag per element (kernel RevealElements of src/objops_sq29.cpp): nothing is hidden afterwards, the elements that were hidden become selected when the select option is on, otherwise the selection is unchanged and the previously selected elements stay selected; an element that is both hidden and selected and lists of different lengths are refused with an invalid-argument error.",
+  "test": "extra::FamMeshObjMeshReveal",
+  "tolerance": {
+   "class": "EXACT",
+   "threshold": "integer lists, ids and flags compare exactly"
+  }
+ }
+]
