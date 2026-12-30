@@ -114,7 +114,7 @@
   "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8503; equality with the reference application is not claimed."
  },
  {
-  "id": "D8-BLENDER-GREASEPENCIL-0034",
+  "id": "D8-BLENDER-GREASEPE-0034",
   "test": "extra::FamCensusThirtyOneLayersHide",
   "op": "layers.hide",
   "kind": "flag",
@@ -152,7 +152,7 @@
   "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8504; equality with the reference application is not claimed."
  },
  {
-  "id": "D8-BLENDER-GREASEPENCIL-0043",
+  "id": "D8-BLENDER-GREASEPE-0043",
   "test": "extra::FamCensusThirtyOneLayersReveal",
   "op": "layers.reveal",
   "kind": "flag",
@@ -190,7 +190,7 @@
   "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8505; equality with the reference application is not claimed."
  },
  {
-  "id": "D8-BLENDER-GREASEPENCIL-0036",
+  "id": "D8-BLENDER-GREASEPE-0036",
   "test": "extra::FamCensusThirtyOneLayersLockAll",
   "op": "layers.lock_all",
   "kind": "flag",
@@ -228,7 +228,7 @@
   "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8506; equality with the reference application is not claimed."
  },
  {
-  "id": "D8-BLENDER-GREASEPENCIL-0035",
+  "id": "D8-BLENDER-GREASEPE-0035",
   "test": "extra::FamCensusThirtyOneLayersIsolate",
   "op": "layers.isolate",
   "kind": "flag",
@@ -266,7 +266,7 @@
   "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8507; equality with the reference application is not claimed."
  },
  {
-  "id": "D8-BLENDER-GREASEPENCIL-0045",
+  "id": "D8-BLENDER-GREASEPE-0045",
   "test": "extra::FamCensusThirtyOneMaterialsHide",
   "op": "materials.hide",
   "kind": "flag",
@@ -304,7 +304,7 @@
   "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8508; equality with the reference application is not claimed."
  },
  {
-  "id": "D8-BLENDER-GREASEPENCIL-0050",
+  "id": "D8-BLENDER-GREASEPE-0050",
   "test": "extra::FamCensusThirtyOneMaterialsReveal",
   "op": "materials.reveal",
   "kind": "flag",
@@ -342,7 +342,7 @@
   "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8509; equality with the reference application is not claimed."
  },
  {
-  "id": "D8-BLENDER-GREASEPENCIL-0048",
+  "id": "D8-BLENDER-GREASEPE-0048",
   "test": "extra::FamCensusThirtyOneMaterialsLockUnselected",
   "op": "materials.lock_unselected",
   "kind": "flag",
@@ -532,7 +532,7 @@
   "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8514; equality with the reference application is not claimed."
  },
  {
-  "id": "D8-BLENDER-GREASEPENCIL-0071",
+  "id": "D8-BLENDER-GREASEPE-0071",
   "test": "extra::FamCensusThirtyOneStrokesSelectAll",
   "op": "strokes.select_all",
   "kind": "selall",
@@ -714,7 +714,7 @@
   "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8519; equality with the reference application is not claimed."
  },
  {
-  "id": "D8-BLENDER-GREASEPENCIL-0078",
+  "id": "D8-BLENDER-GREASEPE-0078",
   "test": "extra::FamCensusThirtyOneStrokesSelectMore",
   "op": "strokes.select_more",
   "kind": "more",
@@ -748,7 +748,7 @@
   "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8520; equality with the reference application is not claimed."
  },
  {
-  "id": "D8-BLENDER-GREASEPENCIL-0076",
+  "id": "D8-BLENDER-GREASEPE-0076",
   "test": "extra::FamCensusThirtyOneStrokesSelectLess",
   "op": "strokes.select_less",
   "kind": "less",
@@ -1002,7 +1002,7 @@
   "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8527; equality with the reference application is not claimed."
  },
  {
-  "id": "D8-BLENDER-GREASEPENCIL-0073",
+  "id": "D8-BLENDER-GREASEPE-0073",
   "test": "extra::FamCensusThirtyOneStrokesSelectByType",
   "op": "strokes.select_by_type",
   "kind": "bykind",
@@ -1040,7 +1040,7 @@
   "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8528; equality with the reference application is not claimed."
  },
  {
-  "id": "D8-BLENDER-GREASEPENCIL-0080",
+  "id": "D8-BLENDER-GREASEPE-0080",
   "test": "extra::FamCensusThirtyOneStrokesSelectSimilar",
   "op": "strokes.select_similar",
   "kind": "share",
@@ -1078,7 +1078,7 @@
   "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8529; equality with the reference application is not claimed."
  },
  {
-  "id": "D8-BLENDER-GREASEPENCIL-0074",
+  "id": "D8-BLENDER-GREASEPE-0074",
   "test": "extra::FamCensusThirtyOneStrokesSelectEnds",
   "op": "strokes.select_ends",
   "kind": "ends",
@@ -1116,7 +1116,7 @@
   "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8530; equality with the reference application is not claimed."
  },
  {
-  "id": "D8-BLENDER-GREASEPENCIL-0072",
+  "id": "D8-BLENDER-GREASEPE-0072",
   "test": "extra::FamCensusThirtyOneStrokesSelectAlternate",
   "op": "strokes.select_alternate",
   "kind": "alt",
@@ -1458,7 +1458,7 @@
   "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8539; equality with the reference application is not claimed."
  },
  {
-  "id": "D8-BLENDER-GREASEPENCIL-0042",
+  "id": "D8-BLENDER-GREASEPE-0042",
   "test": "extra::FamCensusThirtyOneLayersRemoveActive",
   "op": "layers.remove_active",
   "kind": "remove",
@@ -1686,7 +1686,7 @@
   "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8545; equality with the reference application is not claimed."
  },
  {
-  "id": "D8-BLENDER-GREASEPENCIL-0028",
+  "id": "D8-BLENDER-GREASEPE-0028",
   "test": "extra::FamCensusThirtyOneLayersAdd",
   "op": "layers.add",
   "kind": "add",
@@ -1876,7 +1876,7 @@
   "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8550; equality with the reference application is not claimed."
  },
  {
-  "id": "D8-BLENDER-GREASEPENCIL-0029",
+  "id": "D8-BLENDER-GREASEPE-0029",
   "test": "extra::FamCensusThirtyOneLayersDuplicate",
   "op": "layers.duplicate",
   "kind": "dup",
@@ -1914,7 +1914,7 @@
   "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8551; equality with the reference application is not claimed."
  },
  {
-  "id": "D8-BLENDER-GREASEPENCIL-0041",
+  "id": "D8-BLENDER-GREASEPE-0041",
   "test": "extra::FamCensusThirtyOneLayersMove",
   "op": "layers.move",
   "kind": "move",
@@ -2066,7 +2066,7 @@
   "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8555; equality with the reference application is not claimed."
  },
  {
-  "id": "D8-BLENDER-GREASEPENCIL-0086",
+  "id": "D8-BLENDER-GREASEPE-0086",
   "test": "extra::FamCensusThirtyOneStrokesSetCurveType",
   "op": "strokes.set_curve_type",
   "kind": "field",
@@ -2104,7 +2104,7 @@
   "notes": "P2 census31 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_censusthirtyone_tests.cpp, data from tools/xo/family_harness/gen_censusthirtyone.py) of the kernel operator model dino8/kernel/editor_operators.h; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-8556; equality with the reference application is not claimed."
  },
  {
-  "id": "D8-BLENDER-GREASEPENCIL-0092",
+  "id": "D8-BLENDER-GREASEPE-0092",
   "test": "extra::FamCensusThirtyOneStrokesSetOpacity",
   "op": "strokes.set_opacity",
   "kind": "field",

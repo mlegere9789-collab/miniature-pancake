@@ -1,0 +1,2474 @@
+{
+ "batch_id": "p2-census31",
+ "branch": "w0-p2-census31",
+ "scope_note": "These credits cover 60 Blender editor operator census rows (sequencer, grease pencil, clip tracking and mask operators: flag, selection, region selection, create, remove, duplicate, move, reverse, field-setting, range, snap and swap operators), each rewritten into a measurable clause set for a Dino 8 operator model (kernel editor_operators.h) and pinned by tables from an independent Python oracle; none claims equality with Blender results.",
+ "claim_map": {
+  "file": "dino8-kernel/include/dino8/kernel/editor_operators.h",
+  "note": "Claimed code: everything in dino8-kernel/include/dino8/kernel/editor_operators.h from struct Item to the end of the file except the declarations of the operator kinds and the specification struct (lines 177-218, which hold no behaviour); gated with every mutant the tool generates (max per line 12); no claimed line is excluded; the survivors are labelled in tools/xo/family_harness/censusthirtyone_survivor_labels.json.",
+  "tests_run": "all 60 tests of the family against every group",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census31_gate/doc.json",
+    "file": "dino8-kernel/include/dino8/kernel/editor_operators.h",
+    "lines": "23-175",
+    "what": "the document structs and their defaults, Num, Save, Status, ParseDouble, ParseInt, ValidName, Split and Load (the text format and its refusals)",
+    "rows": [
+     "D8-BLENDER-SEQUENCE-0026",
+     "D8-BLENDER-SEQUENCE-0109",
+     "D8-BLENDER-SEQUENCE-0033",
+     "D8-BLENDER-GREASEPE-0034",
+     "D8-BLENDER-GREASEPE-0043",
+     "D8-BLENDER-GREASEPE-0036",
+     "D8-BLENDER-GREASEPE-0035",
+     "D8-BLENDER-GREASEPE-0045",
+     "D8-BLENDER-GREASEPE-0050",
+     "D8-BLENDER-GREASEPE-0048",
+     "D8-BLENDER-CLIP-0034",
+     "D8-BLENDER-MASK-0013",
+     "D8-BLENDER-MASK-0012",
+     "D8-BLENDER-SEQUENCE-0060",
+     "D8-BLENDER-GREASEPE-0071",
+     "D8-BLENDER-CLIP-0050",
+     "D8-BLENDER-MASK-0026",
+     "D8-BLENDER-SEQUENCE-0071",
+     "D8-BLENDER-SEQUENCE-0068",
+     "D8-BLENDER-GREASEPE-0078",
+     "D8-BLENDER-GREASEPE-0076",
+     "D8-BLENDER-MASK-0033",
+     "D8-BLENDER-MASK-0030",
+     "D8-BLENDER-SEQUENCE-0069",
+     "D8-BLENDER-SEQUENCE-0064",
+     "D8-BLENDER-CLIP-0053",
+     "D8-BLENDER-SEQUENCE-0062",
+     "D8-BLENDER-GREASEPE-0073",
+     "D8-BLENDER-GREASEPE-0080",
+     "D8-BLENDER-GREASEPE-0074",
+     "D8-BLENDER-GREASEPE-0072",
+     "D8-BLENDER-SEQUENCE-0061",
+     "D8-BLENDER-CLIP-0051",
+     "D8-BLENDER-MASK-0027",
+     "D8-BLENDER-CLIP-0052",
+     "D8-BLENDER-MASK-0028",
+     "D8-BLENDER-CLIP-0054",
+     "D8-BLENDER-MASK-0029",
+     "D8-BLENDER-SEQUENCE-0012",
+     "D8-BLENDER-GREASEPE-0042",
+     "D8-BLENDER-CLIP-0019",
+     "D8-BLENDER-CLIP-0017",
+     "D8-BLENDER-MASK-0007",
+     "D8-BLENDER-SEQUENCE-0057",
+     "D8-BLENDER-SEQUENCE-0031",
+     "D8-BLENDER-GREASEPE-0028",
+     "D8-BLENDER-MASK-0015",
+     "D8-BLENDER-GPENCIL-0003",
+     "D8-BLENDER-SEQUENCE-0014",
+     "D8-BLENDER-MASK-0008",
+     "D8-BLENDER-GREASEPE-0029",
+     "D8-BLENDER-GREASEPE-0041",
+     "D8-BLENDER-MASK-0014",
+     "D8-BLENDER-MASK-0040",
+     "D8-BLENDER-SEQUENCE-0080",
+     "D8-BLENDER-GREASEPE-0086",
+     "D8-BLENDER-GREASEPE-0092",
+     "D8-BLENDER-SEQUENCE-0074",
+     "D8-BLENDER-SEQUENCE-0076",
+     "D8-BLENDER-SEQUENCE-0093"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census31_gate/table.json",
+    "file": "dino8-kernel/include/dino8/kernel/editor_operators.h",
+    "lines": "221-353,609-644",
+    "what": "InScope, UniqueName, ArgOf, ApplyRegion, InBox, InCircle, InPolygon, the operator table Operators(), FindOperator and the Session class (undo and redo)",
+    "rows": [
+     "D8-BLENDER-SEQUENCE-0026",
+     "D8-BLENDER-SEQUENCE-0109",
+     "D8-BLENDER-SEQUENCE-0033",
+     "D8-BLENDER-GREASEPE-0034",
+     "D8-BLENDER-GREASEPE-0043",
+     "D8-BLENDER-GREASEPE-0036",
+     "D8-BLENDER-GREASEPE-0035",
+     "D8-BLENDER-GREASEPE-0045",
+     "D8-BLENDER-GREASEPE-0050",
+     "D8-BLENDER-GREASEPE-0048",
+     "D8-BLENDER-CLIP-0034",
+     "D8-BLENDER-MASK-0013",
+     "D8-BLENDER-MASK-0012",
+     "D8-BLENDER-SEQUENCE-0060",
+     "D8-BLENDER-GREASEPE-0071",
+     "D8-BLENDER-CLIP-0050",
+     "D8-BLENDER-MASK-0026",
+     "D8-BLENDER-SEQUENCE-0071",
+     "D8-BLENDER-SEQUENCE-0068",
+     "D8-BLENDER-GREASEPE-0078",
+     "D8-BLENDER-GREASEPE-0076",
+     "D8-BLENDER-MASK-0033",
+     "D8-BLENDER-MASK-0030",
+     "D8-BLENDER-SEQUENCE-0069",
+     "D8-BLENDER-SEQUENCE-0064",
+     "D8-BLENDER-CLIP-0053",
+     "D8-BLENDER-SEQUENCE-0062",
+     "D8-BLENDER-GREASEPE-0073",
+     "D8-BLENDER-GREASEPE-0080",
+     "D8-BLENDER-GREASEPE-0074",
+     "D8-BLENDER-GREASEPE-0072",
+     "D8-BLENDER-SEQUENCE-0061",
+     "D8-BLENDER-CLIP-0051",
+     "D8-BLENDER-MASK-0027",
+     "D8-BLENDER-CLIP-0052",
+     "D8-BLENDER-MASK-0028",
+     "D8-BLENDER-CLIP-0054",
+     "D8-BLENDER-MASK-0029",
+     "D8-BLENDER-SEQUENCE-0012",
+     "D8-BLENDER-GREASEPE-0042",
+     "D8-BLENDER-CLIP-0019",
+     "D8-BLENDER-CLIP-0017",
+     "D8-BLENDER-MASK-0007",
+     "D8-BLENDER-SEQUENCE-0057",
+     "D8-BLENDER-SEQUENCE-0031",
+     "D8-BLENDER-GREASEPE-0028",
+     "D8-BLENDER-MASK-0015",
+     "D8-BLENDER-GPENCIL-0003",
+     "D8-BLENDER-SEQUENCE-0014",
+     "D8-BLENDER-MASK-0008",
+     "D8-BLENDER-GREASEPE-0029",
+     "D8-BLENDER-GREASEPE-0041",
+     "D8-BLENDER-MASK-0014",
+     "D8-BLENDER-MASK-0040",
+     "D8-BLENDER-SEQUENCE-0080",
+     "D8-BLENDER-GREASEPE-0086",
+     "D8-BLENDER-GREASEPE-0092",
+     "D8-BLENDER-SEQUENCE-0074",
+     "D8-BLENDER-SEQUENCE-0076",
+     "D8-BLENDER-SEQUENCE-0093"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census31_gate/apply.json",
+    "file": "dino8-kernel/include/dino8/kernel/editor_operators.h",
+    "lines": "355-606",
+    "what": "ApplyToDocument: every operator kind",
+    "rows": [
+     "D8-BLENDER-SEQUENCE-0026",
+     "D8-BLENDER-SEQUENCE-0109",
+     "D8-BLENDER-SEQUENCE-0033",
+     "D8-BLENDER-GREASEPE-0034",
+     "D8-BLENDER-GREASEPE-0043",
+     "D8-BLENDER-GREASEPE-0036",
+     "D8-BLENDER-GREASEPE-0035",
+     "D8-BLENDER-GREASEPE-0045",
+     "D8-BLENDER-GREASEPE-0050",
+     "D8-BLENDER-GREASEPE-0048",
+     "D8-BLENDER-CLIP-0034",
+     "D8-BLENDER-MASK-0013",
+     "D8-BLENDER-MASK-0012",
+     "D8-BLENDER-SEQUENCE-0060",
+     "D8-BLENDER-GREASEPE-0071",
+     "D8-BLENDER-CLIP-0050",
+     "D8-BLENDER-MASK-0026",
+     "D8-BLENDER-SEQUENCE-0071",
+     "D8-BLENDER-SEQUENCE-0068",
+     "D8-BLENDER-GREASEPE-0078",
+     "D8-BLENDER-GREASEPE-0076",
+     "D8-BLENDER-MASK-0033",
+     "D8-BLENDER-MASK-0030",
+     "D8-BLENDER-SEQUENCE-0069",
+     "D8-BLENDER-SEQUENCE-0064",
+     "D8-BLENDER-CLIP-0053",
+     "D8-BLENDER-SEQUENCE-0062",
+     "D8-BLENDER-GREASEPE-0073",
+     "D8-BLENDER-GREASEPE-0080",
+     "D8-BLENDER-GREASEPE-0074",
+     "D8-BLENDER-GREASEPE-0072",
+     "D8-BLENDER-SEQUENCE-0061",
+     "D8-BLENDER-CLIP-0051",
+     "D8-BLENDER-MASK-0027",
+     "D8-BLENDER-CLIP-0052",
+     "D8-BLENDER-MASK-0028",
+     "D8-BLENDER-CLIP-0054",
+     "D8-BLENDER-MASK-0029",
+     "D8-BLENDER-SEQUENCE-0012",
+     "D8-BLENDER-GREASEPE-0042",
+     "D8-BLENDER-CLIP-0019",
+     "D8-BLENDER-CLIP-0017",
+     "D8-BLENDER-MASK-0007",
+     "D8-BLENDER-SEQUENCE-0057",
+     "D8-BLENDER-SEQUENCE-0031",
+     "D8-BLENDER-GREASEPE-0028",
+     "D8-BLENDER-MASK-0015",
+     "D8-BLENDER-GPENCIL-0003",
+     "D8-BLENDER-SEQUENCE-0014",
+     "D8-BLENDER-MASK-0008",
+     "D8-BLENDER-GREASEPE-0029",
+     "D8-BLENDER-GREASEPE-0041",
+     "D8-BLENDER-MASK-0014",
+     "D8-BLENDER-MASK-0040",
+     "D8-BLENDER-SEQUENCE-0080",
+     "D8-BLENDER-GREASEPE-0086",
+     "D8-BLENDER-GREASEPE-0092",
+     "D8-BLENDER-SEQUENCE-0074",
+     "D8-BLENDER-SEQUENCE-0076",
+     "D8-BLENDER-SEQUENCE-0093"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-BLENDER-SEQUENCE-0026",
+   "tests": [
+    "extra::FamCensusThirtyOneStripsLock"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id strips.lock is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "5 table cases: everything selected; everything selected and every flag already set; mixed selection and mixed flags; one selected item among unselected ones; only the last item selected"
+    },
+    {
+     "id": "c3",
+     "text": "3 refused calls (empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8501"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-SEQUENCE-0109",
+   "tests": [
+    "extra::FamCensusThirtyOneStripsUnlock"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id strips.unlock is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "5 table cases: everything selected; everything selected and every flag already set; mixed selection and mixed flags; one selected item among unselected ones; only the last item selected"
+    },
+    {
+     "id": "c3",
+     "text": "3 refused calls (empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8502"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-SEQUENCE-0033",
+   "tests": [
+    "extra::FamCensusThirtyOneStripsMute"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id strips.mute is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "5 table cases: everything selected; everything selected and every flag already set; mixed selection and mixed flags; one selected item among unselected ones; only the last item selected"
+    },
+    {
+     "id": "c3",
+     "text": "3 refused calls (empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8503"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GREASEPE-0034",
+   "tests": [
+    "extra::FamCensusThirtyOneLayersHide"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id layers.hide is in the operator table exactly once and acts on the collection 'layers' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "5 table cases: everything selected; everything selected and every flag already set; mixed selection and mixed flags; one selected item among unselected ones; only the last item selected"
+    },
+    {
+     "id": "c3",
+     "text": "3 refused calls (empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8504"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GREASEPE-0043",
+   "tests": [
+    "extra::FamCensusThirtyOneLayersReveal"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id layers.reveal is in the operator table exactly once and acts on the collection 'layers' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "7 table cases: everything selected; everything selected and every flag already set; everything unselected and every flag clear; mixed selection and mixed flags; nothing selected; one selected item among unselected ones; only the last item selected"
+    },
+    {
+     "id": "c3",
+     "text": "1 refused calls (empty collection): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8505"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GREASEPE-0036",
+   "tests": [
+    "extra::FamCensusThirtyOneLayersLockAll"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id layers.lock_all is in the operator table exactly once and acts on the collection 'layers' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "7 table cases: everything selected; everything selected and every flag already set; everything unselected and every flag clear; mixed selection and mixed flags; nothing selected; one selected item among unselected ones; only the last item selected"
+    },
+    {
+     "id": "c3",
+     "text": "1 refused calls (empty collection): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8506"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GREASEPE-0035",
+   "tests": [
+    "extra::FamCensusThirtyOneLayersIsolate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id layers.isolate is in the operator table exactly once and acts on the collection 'layers' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "5 table cases: everything unselected and every flag clear; mixed selection and mixed flags; nothing selected; one selected item among unselected ones; only the last item selected"
+    },
+    {
+     "id": "c3",
+     "text": "3 refused calls (empty collection; everything selected; everything selected and every flag already set): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8507"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GREASEPE-0045",
+   "tests": [
+    "extra::FamCensusThirtyOneMaterialsHide"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id materials.hide is in the operator table exactly once and acts on the collection 'materials' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "5 table cases: everything selected; everything selected and every flag already set; mixed selection and mixed flags; one selected item among unselected ones; only the last item selected"
+    },
+    {
+     "id": "c3",
+     "text": "3 refused calls (empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8508"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GREASEPE-0050",
+   "tests": [
+    "extra::FamCensusThirtyOneMaterialsReveal"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id materials.reveal is in the operator table exactly once and acts on the collection 'materials' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "7 table cases: everything selected; everything selected and every flag already set; everything unselected and every flag clear; mixed selection and mixed flags; nothing selected; one selected item among unselected ones; only the last item selected"
+    },
+    {
+     "id": "c3",
+     "text": "1 refused calls (empty collection): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8509"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GREASEPE-0048",
+   "tests": [
+    "extra::FamCensusThirtyOneMaterialsLockUnselected"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id materials.lock_unselected is in the operator table exactly once and acts on the collection 'materials' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "5 table cases: everything unselected and every flag clear; mixed selection and mixed flags; nothing selected; one selected item among unselected ones; only the last item selected"
+    },
+    {
+     "id": "c3",
+     "text": "3 refused calls (empty collection; everything selected; everything selected and every flag already set): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8510"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CLIP-0034",
+   "tests": [
+    "extra::FamCensusThirtyOneTracksHide"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id tracks.hide is in the operator table exactly once and acts on the collection 'tracks' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "5 table cases: everything selected; everything selected and every flag already set; mixed selection and mixed flags; one selected item among unselected ones; only the last item selected"
+    },
+    {
+     "id": "c3",
+     "text": "3 refused calls (empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8511"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MASK-0013",
+   "tests": [
+    "extra::FamCensusThirtyOneSplinesHide"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id splines.hide is in the operator table exactly once and acts on the collection 'splines' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "5 table cases: everything selected; everything selected and every flag already set; mixed selection and mixed flags; one selected item among unselected ones; only the last item selected"
+    },
+    {
+     "id": "c3",
+     "text": "3 refused calls (empty collection; everything unselected and every flag clear; nothing selected): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8512"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MASK-0012",
+   "tests": [
+    "extra::FamCensusThirtyOneSplinesReveal"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id splines.reveal is in the operator table exactly once and acts on the collection 'splines' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "7 table cases: everything selected; everything selected and every flag already set; everything unselected and every flag clear; mixed selection and mixed flags; nothing selected; one selected item among unselected ones; only the last item selected"
+    },
+    {
+     "id": "c3",
+     "text": "1 refused calls (empty collection): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8513"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-SEQUENCE-0060",
+   "tests": [
+    "extra::FamCensusThirtyOneStripsSelectAll"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id strips.select_all is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "12 table cases: empty collection, action SELECT; everything selected, action TOGGLE; mixed selection, action DESELECT; mixed selection, action INVERT; mixed selection, action SELECT; mixed selection, action TOGGLE; mixed selection, action default; nothing selected, action DESELECT; nothing selected, action INVERT; nothing selected, action SELECT; nothing selected, action TOGGLE; nothing selected, action default"
+    },
+    {
+     "id": "c3",
+     "text": "2 refused calls (empty action; lower case action): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8514"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GREASEPE-0071",
+   "tests": [
+    "extra::FamCensusThirtyOneStrokesSelectAll"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id strokes.select_all is in the operator table exactly once and acts on the collection 'strokes' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "12 table cases: empty collection, action SELECT; everything selected, action TOGGLE; mixed selection, action DESELECT; mixed selection, action INVERT; mixed selection, action SELECT; mixed selection, action TOGGLE; mixed selection, action default; nothing selected, action DESELECT; nothing selected, action INVERT; nothing selected, action SELECT; nothing selected, action TOGGLE; nothing selected, action default"
+    },
+    {
+     "id": "c3",
+     "text": "2 refused calls (empty action; lower case action): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8515"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CLIP-0050",
+   "tests": [
+    "extra::FamCensusThirtyOneTracksSelectAll"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id tracks.select_all is in the operator table exactly once and acts on the collection 'tracks' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "12 table cases: empty collection, action SELECT; everything selected, action TOGGLE; mixed selection, action DESELECT; mixed selection, action INVERT; mixed selection, action SELECT; mixed selection, action TOGGLE; mixed selection, action default; nothing selected, action DESELECT; nothing selected, action INVERT; nothing selected, action SELECT; nothing selected, action TOGGLE; nothing selected, action default"
+    },
+    {
+     "id": "c3",
+     "text": "2 refused calls (empty action; lower case action): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8516"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MASK-0026",
+   "tests": [
+    "extra::FamCensusThirtyOnePointsSelectAll"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id points.select_all is in the operator table exactly once and acts on the collection 'points' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "12 table cases: empty collection, action SELECT; everything selected, action TOGGLE; mixed selection, action DESELECT; mixed selection, action INVERT; mixed selection, action SELECT; mixed selection, action TOGGLE; mixed selection, action default; nothing selected, action DESELECT; nothing selected, action INVERT; nothing selected, action SELECT; nothing selected, action TOGGLE; nothing selected, action default"
+    },
+    {
+     "id": "c3",
+     "text": "2 refused calls (empty action; lower case action): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8517"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-SEQUENCE-0071",
+   "tests": [
+    "extra::FamCensusThirtyOneStripsSelectMore"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id strips.select_more is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "11 table cases: empty collection; pattern 0; pattern 00000; pattern 01000; pattern 0110111; pattern 01110; pattern 1; pattern 10001; pattern 11; pattern 1101001; pattern 11111"
+    },
+    {
+     "id": "c3",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c4",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8518"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-SEQUENCE-0068",
+   "tests": [
+    "extra::FamCensusThirtyOneStripsSelectLess"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id strips.select_less is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "11 table cases: empty collection; pattern 0; pattern 00000; pattern 01000; pattern 0110111; pattern 01110; pattern 1; pattern 10001; pattern 11; pattern 1101001; pattern 11111"
+    },
+    {
+     "id": "c3",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c4",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8519"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GREASEPE-0078",
+   "tests": [
+    "extra::FamCensusThirtyOneStrokesSelectMore"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id strokes.select_more is in the operator table exactly once and acts on the collection 'strokes' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "11 table cases: empty collection; pattern 0; pattern 00000; pattern 01000; pattern 0110111; pattern 01110; pattern 1; pattern 10001; pattern 11; pattern 1101001; pattern 11111"
+    },
+    {
+     "id": "c3",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c4",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8520"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GREASEPE-0076",
+   "tests": [
+    "extra::FamCensusThirtyOneStrokesSelectLess"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id strokes.select_less is in the operator table exactly once and acts on the collection 'strokes' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "11 table cases: empty collection; pattern 0; pattern 00000; pattern 01000; pattern 0110111; pattern 01110; pattern 1; pattern 10001; pattern 11; pattern 1101001; pattern 11111"
+    },
+    {
+     "id": "c3",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c4",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8521"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MASK-0033",
+   "tests": [
+    "extra::FamCensusThirtyOnePointsSelectMore"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id points.select_more is in the operator table exactly once and acts on the collection 'points' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "11 table cases: empty collection; pattern 0; pattern 00000; pattern 01000; pattern 0110111; pattern 01110; pattern 1; pattern 10001; pattern 11; pattern 1101001; pattern 11111"
+    },
+    {
+     "id": "c3",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c4",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8522"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MASK-0030",
+   "tests": [
+    "extra::FamCensusThirtyOnePointsSelectLess"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id points.select_less is in the operator table exactly once and acts on the collection 'points' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "11 table cases: empty collection; pattern 0; pattern 00000; pattern 01000; pattern 0110111; pattern 01110; pattern 1; pattern 10001; pattern 11; pattern 1101001; pattern 11111"
+    },
+    {
+     "id": "c3",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c4",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8523"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-SEQUENCE-0069",
+   "tests": [
+    "extra::FamCensusThirtyOneStripsSelectLinked"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id strips.select_linked is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "4 table cases: all selected; one selected; the only one with its value; two selected, one value 0"
+    },
+    {
+     "id": "c3",
+     "text": "2 refused calls (empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8524"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-SEQUENCE-0064",
+   "tests": [
+    "extra::FamCensusThirtyOneStripsSelectGrouped"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id strips.select_grouped is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "5 table cases: active item 1; active item 2; active item 4 alone; active item 6 with value 0; an earlier selection is kept"
+    },
+    {
+     "id": "c3",
+     "text": "1 refused calls (no active item): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8525"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CLIP-0053",
+   "tests": [
+    "extra::FamCensusThirtyOneTracksSelectGrouped"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id tracks.select_grouped is in the operator table exactly once and acts on the collection 'tracks' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "5 table cases: active item 1; active item 2; active item 4 alone; active item 6 with value 0; an earlier selection is kept"
+    },
+    {
+     "id": "c3",
+     "text": "1 refused calls (no active item): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8526"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-SEQUENCE-0062",
+   "tests": [
+    "extra::FamCensusThirtyOneStripsSelectByType"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id strips.select_by_type is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "6 table cases: empty collection; kind 0; kind 1; kind 2; kind 5; kind 9"
+    },
+    {
+     "id": "c3",
+     "text": "7 refused calls (bad kind ' 1'; bad kind ''; bad kind '-1'; bad kind '1e1'; bad kind '2.5'; bad kind 'x'; kind missing): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8527"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GREASEPE-0073",
+   "tests": [
+    "extra::FamCensusThirtyOneStrokesSelectByType"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id strokes.select_by_type is in the operator table exactly once and acts on the collection 'strokes' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "6 table cases: empty collection; kind 0; kind 1; kind 2; kind 5; kind 9"
+    },
+    {
+     "id": "c3",
+     "text": "7 refused calls (bad kind ' 1'; bad kind ''; bad kind '-1'; bad kind '1e1'; bad kind '2.5'; bad kind 'x'; kind missing): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8528"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GREASEPE-0080",
+   "tests": [
+    "extra::FamCensusThirtyOneStrokesSelectSimilar"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id strokes.select_similar is in the operator table exactly once and acts on the collection 'strokes' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "4 table cases: all selected; one selected; the only one with its value; two selected, one value 0"
+    },
+    {
+     "id": "c3",
+     "text": "2 refused calls (empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8529"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GREASEPE-0074",
+   "tests": [
+    "extra::FamCensusThirtyOneStrokesSelectEnds"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id strokes.select_ends is in the operator table exactly once and acts on the collection 'strokes' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "6 table cases: pattern 0000; pattern 0000010; pattern 01; pattern 01011; pattern 1; pattern 111"
+    },
+    {
+     "id": "c3",
+     "text": "1 refused calls (empty collection): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8530"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GREASEPE-0072",
+   "tests": [
+    "extra::FamCensusThirtyOneStrokesSelectAlternate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id strokes.select_alternate is in the operator table exactly once and acts on the collection 'strokes' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "5 table cases: pattern 0001; pattern 01101101; pattern 10000; pattern 11; pattern 11111"
+    },
+    {
+     "id": "c3",
+     "text": "2 refused calls (empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8531"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-SEQUENCE-0061",
+   "tests": [
+    "extra::FamCensusThirtyOneStripsSelectBox"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id strips.select_box is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "11 table cases: corners given in the opposite order; degenerate box on one point; edges inside and outside, mode default; empty collection; mixed corner order; mode EXTEND over a mixed selection; mode SET over a mixed selection; mode SUBTRACT over a mixed selection; negative coordinates; thin box; vertical corners reversed"
+    },
+    {
+     "id": "c3",
+     "text": "10 refused calls (a number with a leading space; a number with a trailing space; infinite corner; missing x0; missing x1; missing y0; missing y1; not a number; not-a-number corner; unknown mode): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8532"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CLIP-0051",
+   "tests": [
+    "extra::FamCensusThirtyOneTracksSelectBox"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id tracks.select_box is in the operator table exactly once and acts on the collection 'tracks' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "11 table cases: corners given in the opposite order; degenerate box on one point; edges inside and outside, mode default; empty collection; mixed corner order; mode EXTEND over a mixed selection; mode SET over a mixed selection; mode SUBTRACT over a mixed selection; negative coordinates; thin box; vertical corners reversed"
+    },
+    {
+     "id": "c3",
+     "text": "10 refused calls (a number with a leading space; a number with a trailing space; infinite corner; missing x0; missing x1; missing y0; missing y1; not a number; not-a-number corner; unknown mode): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8533"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MASK-0027",
+   "tests": [
+    "extra::FamCensusThirtyOnePointsSelectBox"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id points.select_box is in the operator table exactly once and acts on the collection 'points' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "11 table cases: corners given in the opposite order; degenerate box on one point; edges inside and outside, mode default; empty collection; mixed corner order; mode EXTEND over a mixed selection; mode SET over a mixed selection; mode SUBTRACT over a mixed selection; negative coordinates; thin box; vertical corners reversed"
+    },
+    {
+     "id": "c3",
+     "text": "10 refused calls (a number with a leading space; a number with a trailing space; infinite corner; missing x0; missing x1; missing y0; missing y1; not a number; not-a-number corner; unknown mode): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8534"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CLIP-0052",
+   "tests": [
+    "extra::FamCensusThirtyOneTracksSelectCircle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id tracks.select_circle is in the operator table exactly once and acts on the collection 'tracks' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "6 table cases: boundary points in and out, mode default; empty collection; mode EXTEND over a mixed selection; mode SET over a mixed selection; mode SUBTRACT over a mixed selection; small radius"
+    },
+    {
+     "id": "c3",
+     "text": "10 refused calls (missing cx; missing cy; missing r; radius -0.5; radius -1; radius 0; radius inf; radius nan; radius x; unknown mode): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8535"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MASK-0028",
+   "tests": [
+    "extra::FamCensusThirtyOnePointsSelectCircle"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id points.select_circle is in the operator table exactly once and acts on the collection 'points' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "6 table cases: boundary points in and out, mode default; empty collection; mode EXTEND over a mixed selection; mode SET over a mixed selection; mode SUBTRACT over a mixed selection; small radius"
+    },
+    {
+     "id": "c3",
+     "text": "10 refused calls (missing cx; missing cy; missing r; radius -0.5; radius -1; radius 0; radius inf; radius nan; radius x; unknown mode): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8536"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CLIP-0054",
+   "tests": [
+    "extra::FamCensusThirtyOneTracksSelectLasso"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id tracks.select_lasso is in the operator table exactly once and acts on the collection 'tracks' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "10 table cases: L shape; bow tie; empty collection; negative coordinates; square in reverse order; square, inside, outside and on the edges; square, mode EXTEND over a mixed selection; square, mode SET over a mixed selection; square, mode SUBTRACT over a mixed selection; triangle"
+    },
+    {
+     "id": "c3",
+     "text": "9 refused calls (points missing; refused: a bad number; refused: a point with one number; refused: a point with three numbers; refused: an empty point; refused: an infinite number; refused: empty text; refused: two points; unknown mode): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8537"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MASK-0029",
+   "tests": [
+    "extra::FamCensusThirtyOnePointsSelectLasso"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id points.select_lasso is in the operator table exactly once and acts on the collection 'points' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "10 table cases: L shape; bow tie; empty collection; negative coordinates; square in reverse order; square, inside, outside and on the edges; square, mode EXTEND over a mixed selection; square, mode SET over a mixed selection; square, mode SUBTRACT over a mixed selection; triangle"
+    },
+    {
+     "id": "c3",
+     "text": "9 refused calls (points missing; refused: a bad number; refused: a point with one number; refused: a point with three numbers; refused: an empty point; refused: an infinite number; refused: empty text; refused: two points; unknown mode): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8538"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-SEQUENCE-0012",
+   "tests": [
+    "extra::FamCensusThirtyOneStripsDelete"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id strips.delete is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "6 table cases: everything selected; first and last selected, next id kept; one of five selected, the active item kept; selected item with no active item; single item selected; the active item selected"
+    },
+    {
+     "id": "c3",
+     "text": "1 refused calls (nothing selected): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8539"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GREASEPE-0042",
+   "tests": [
+    "extra::FamCensusThirtyOneLayersRemoveActive"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id layers.remove_active is in the operator table exactly once and acts on the collection 'layers' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "4 table cases: the active item first; the active item in the middle; the active item last, next id kept; the only item"
+    },
+    {
+     "id": "c3",
+     "text": "2 refused calls (empty collection; no active item): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8540"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CLIP-0019",
+   "tests": [
+    "extra::FamCensusThirtyOneTracksDelete"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id tracks.delete is in the operator table exactly once and acts on the collection 'tracks' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "6 table cases: everything selected; first and last selected, next id kept; one of five selected, the active item kept; selected item with no active item; single item selected; the active item selected"
+    },
+    {
+     "id": "c3",
+     "text": "1 refused calls (nothing selected): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8541"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-CLIP-0017",
+   "tests": [
+    "extra::FamCensusThirtyOneMarkersDelete"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id markers.delete is in the operator table exactly once and acts on the collection 'markers' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "6 table cases: everything selected; first and last selected, next id kept; one of five selected, the active item kept; selected item with no active item; single item selected; the active item selected"
+    },
+    {
+     "id": "c3",
+     "text": "1 refused calls (nothing selected): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8542"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MASK-0007",
+   "tests": [
+    "extra::FamCensusThirtyOnePointsDelete"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id points.delete is in the operator table exactly once and acts on the collection 'points' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "6 table cases: everything selected; first and last selected, next id kept; one of five selected, the active item kept; selected item with no active item; single item selected; the active item selected"
+    },
+    {
+     "id": "c3",
+     "text": "1 refused calls (nothing selected): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8543"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-SEQUENCE-0057",
+   "tests": [
+    "extra::FamCensusThirtyOneStripsAddScene"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id strips.add_scene is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "12 table cases: a gap in the suffixes; after existing items, selection moves to the new item; ids are never reused; into an empty collection; kind argument 0; kind argument 15; kind argument 7; name and kind arguments; name argument; name argument already taken; the base name and the first suffix are taken; the base name is taken"
+    },
+    {
+     "id": "c3",
+     "text": "9 refused calls (bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name 'a b'; bad name 'a=b'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8544"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-SEQUENCE-0031",
+   "tests": [
+    "extra::FamCensusThirtyOneStripsAddMovie"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id strips.add_movie is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "12 table cases: a gap in the suffixes; after existing items, selection moves to the new item; ids are never reused; into an empty collection; kind argument 0; kind argument 15; kind argument 7; name and kind arguments; name argument; name argument already taken; the base name and the first suffix are taken; the base name is taken"
+    },
+    {
+     "id": "c3",
+     "text": "9 refused calls (bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name 'a b'; bad name 'a=b'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8545"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GREASEPE-0028",
+   "tests": [
+    "extra::FamCensusThirtyOneLayersAdd"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id layers.add is in the operator table exactly once and acts on the collection 'layers' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "12 table cases: a gap in the suffixes; after existing items, selection moves to the new item; ids are never reused; into an empty collection; kind argument 0; kind argument 15; kind argument 7; name and kind arguments; name argument; name argument already taken; the base name and the first suffix are taken; the base name is taken"
+    },
+    {
+     "id": "c3",
+     "text": "9 refused calls (bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name 'a b'; bad name 'a=b'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8546"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MASK-0015",
+   "tests": [
+    "extra::FamCensusThirtyOneMaskLayersAdd"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id mask_layers.add is in the operator table exactly once and acts on the collection 'mask_layers' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "12 table cases: a gap in the suffixes; after existing items, selection moves to the new item; ids are never reused; into an empty collection; kind argument 0; kind argument 15; kind argument 7; name and kind arguments; name argument; name argument already taken; the base name and the first suffix are taken; the base name is taken"
+    },
+    {
+     "id": "c3",
+     "text": "9 refused calls (bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name 'a b'; bad name 'a=b'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8547"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GPENCIL-0003",
+   "tests": [
+    "extra::FamCensusThirtyOneAnnotationsAdd"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id annotations.add is in the operator table exactly once and acts on the collection 'annotations' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "12 table cases: a gap in the suffixes; after existing items, selection moves to the new item; ids are never reused; into an empty collection; kind argument 0; kind argument 15; kind argument 7; name and kind arguments; name argument; name argument already taken; the base name and the first suffix are taken; the base name is taken"
+    },
+    {
+     "id": "c3",
+     "text": "9 refused calls (bad kind ''; bad kind '-1'; bad kind '1.5'; bad kind '16'; bad kind 'x'; bad name ''; bad name 'a b'; bad name 'a=b'; bad name 'tab\\tname'): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8548"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-SEQUENCE-0014",
+   "tests": [
+    "extra::FamCensusThirtyOneStripsDuplicate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id strips.duplicate is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "5 table cases: a copy of a copy; all selected; one selected; same name twice; two selected, copy names follow"
+    },
+    {
+     "id": "c3",
+     "text": "2 refused calls (empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8549"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MASK-0008",
+   "tests": [
+    "extra::FamCensusThirtyOneSplinesDuplicate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id splines.duplicate is in the operator table exactly once and acts on the collection 'splines' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "5 table cases: a copy of a copy; all selected; one selected; same name twice; two selected, copy names follow"
+    },
+    {
+     "id": "c3",
+     "text": "2 refused calls (empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8550"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GREASEPE-0029",
+   "tests": [
+    "extra::FamCensusThirtyOneLayersDuplicate"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id layers.duplicate is in the operator table exactly once and acts on the collection 'layers' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "5 table cases: a copy of a copy; all selected; one selected; same name twice; two selected, copy names follow"
+    },
+    {
+     "id": "c3",
+     "text": "2 refused calls (empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8551"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GREASEPE-0041",
+   "tests": [
+    "extra::FamCensusThirtyOneLayersMove"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id layers.move is in the operator table exactly once and acts on the collection 'layers' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "6 table cases: active first, DOWN; active in the middle, direction DOWN; active in the middle, direction UP; active in the middle, direction default; active last, UP; two items, DOWN"
+    },
+    {
+     "id": "c3",
+     "text": "8 refused calls (active first, UP; active last, DOWN; bad direction ''; bad direction 'LEFT'; bad direction 'up'; empty collection; no active item; one item): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8552"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MASK-0014",
+   "tests": [
+    "extra::FamCensusThirtyOneMaskLayersMove"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id mask_layers.move is in the operator table exactly once and acts on the collection 'mask_layers' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "6 table cases: active first, DOWN; active in the middle, direction DOWN; active in the middle, direction UP; active in the middle, direction default; active last, UP; two items, DOWN"
+    },
+    {
+     "id": "c3",
+     "text": "8 refused calls (active first, UP; active last, DOWN; bad direction ''; bad direction 'LEFT'; bad direction 'up'; empty collection; no active item; one item): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8553"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-MASK-0040",
+   "tests": [
+    "extra::FamCensusThirtyOneSplinesSwitchDirection"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id splines.switch_direction is in the operator table exactly once and acts on the collection 'splines' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "5 table cases: all selected; first and last selected; four selected; three selected with gaps; two adjacent selected"
+    },
+    {
+     "id": "c3",
+     "text": "3 refused calls (empty collection; nothing selected; one selected): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8554"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-SEQUENCE-0080",
+   "tests": [
+    "extra::FamCensusThirtyOneStripsSetColorTag"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id strips.set_color_tag is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "5 table cases: all selected; value '0'; value '05'; value '5'; value '9'"
+    },
+    {
+     "id": "c3",
+     "text": "9 refused calls (empty collection; nothing selected; value ''; value '-1'; value '10'; value '1e1'; value '2.5'; value 'x'; value missing): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8555"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GREASEPE-0086",
+   "tests": [
+    "extra::FamCensusThirtyOneStrokesSetCurveType"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id strokes.set_curve_type is in the operator table exactly once and acts on the collection 'strokes' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "5 table cases: all selected; value 'BEZIER'; value 'CATMULL'; value 'NURBS'; value 'POLY'"
+    },
+    {
+     "id": "c3",
+     "text": "8 refused calls (empty collection; nothing selected; value ' POLY'; value ''; value '2'; value 'CATMULL|POLY'; value 'poly'; value missing): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8556"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-GREASEPE-0092",
+   "tests": [
+    "extra::FamCensusThirtyOneStrokesSetOpacity"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id strokes.set_opacity is in the operator table exactly once and acts on the collection 'strokes' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "5 table cases: all selected; value '0'; value '0.25'; value '0.5'; value '1'"
+    },
+    {
+     "id": "c3",
+     "text": "12 refused calls (empty collection; nothing selected; value ''; value '-0.0000001'; value '-0.25'; value '1.0000001'; value '1.5'; value '2'; value 'inf'; value 'nan'; value 'x'; value missing): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8557"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-SEQUENCE-0074",
+   "tests": [
+    "extra::FamCensusThirtyOneStripsSetRangeToStrips"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id strips.set_range_to_strips is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "7 table cases: a later strip starts earlier and another ends later; equal starts; later strip ends earlier; longer first strip; negative start; one selected, old settings replaced; two selected"
+    },
+    {
+     "id": "c3",
+     "text": "2 refused calls (empty collection; nothing selected): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8558"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-SEQUENCE-0076",
+   "tests": [
+    "extra::FamCensusThirtyOneStripsSnap"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id strips.snap is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "5 table cases: to -3.5; to 0; to 0.125; to 12; to 1e3"
+    },
+    {
+     "id": "c3",
+     "text": "10 refused calls (bad value ' 5'; bad value ''; bad value '-inf'; bad value '5 '; bad value 'inf'; bad value 'nan'; bad value 'x'; empty collection; nothing selected; to missing): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8559"
+   ]
+  },
+  {
+   "id": "D8-BLENDER-SEQUENCE-0093",
+   "tests": [
+    "extra::FamCensusThirtyOneStripsSwap"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the operator id strips.swap is in the operator table exactly once and acts on the collection 'strips' (an unknown id is refused with the message 'unknown operator <id>' and changes nothing)"
+    },
+    {
+     "id": "c2",
+     "text": "3 table cases: equal values; two adjacent selected; two selected"
+    },
+    {
+     "id": "c3",
+     "text": "4 refused calls (empty collection; nothing selected; one selected; three selected): the exact message, the document unchanged and no undo step recorded"
+    },
+    {
+     "id": "c4",
+     "text": "one undo step restores the document byte for byte, a second undo is refused, one redo step re-applies the result, and a new operator after an undo clears the redo step"
+    },
+    {
+     "id": "c5",
+     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census31_gate/doc.json",
+    "parity/qc/w0_p2_census31_gate/table.json",
+    "parity/qc/w0_p2_census31_gate/apply.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-BLENDER-SPLITB-8560"
+   ]
+  }
+ ]
+}

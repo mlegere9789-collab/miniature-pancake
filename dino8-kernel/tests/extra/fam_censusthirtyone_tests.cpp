@@ -44,94 +44,94 @@ D8_EXTRA_TEST(FamCensusThirtyOneStripsMute) {
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOneLayersHide) {
-  // clause: D8-BLENDER-GREASEPENCIL-0034 c1
-  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPENCIL-0034", "c1", "layers.hide", "layers");
-  // clause: D8-BLENDER-GREASEPENCIL-0034 c2
-  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPENCIL-0034", "c2", fam_censusthirtyone::k_gre0034_c2);
-  // clause: D8-BLENDER-GREASEPENCIL-0034 c3
-  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPENCIL-0034", "c3", fam_censusthirtyone::k_gre0034_c3);
-  // clause: D8-BLENDER-GREASEPENCIL-0034 c4
-  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPENCIL-0034", "c4", fam_censusthirtyone::k_gre0034_c4);
-  // clause: D8-BLENDER-GREASEPENCIL-0034 c5
-  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPENCIL-0034", "c5", fam_censusthirtyone::k_gre0034_c5);
+  // clause: D8-BLENDER-GREASEPE-0034 c1
+  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPE-0034", "c1", "layers.hide", "layers");
+  // clause: D8-BLENDER-GREASEPE-0034 c2
+  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPE-0034", "c2", fam_censusthirtyone::k_gre0034_c2);
+  // clause: D8-BLENDER-GREASEPE-0034 c3
+  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPE-0034", "c3", fam_censusthirtyone::k_gre0034_c3);
+  // clause: D8-BLENDER-GREASEPE-0034 c4
+  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPE-0034", "c4", fam_censusthirtyone::k_gre0034_c4);
+  // clause: D8-BLENDER-GREASEPE-0034 c5
+  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPE-0034", "c5", fam_censusthirtyone::k_gre0034_c5);
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOneLayersReveal) {
-  // clause: D8-BLENDER-GREASEPENCIL-0043 c1
-  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPENCIL-0043", "c1", "layers.reveal", "layers");
-  // clause: D8-BLENDER-GREASEPENCIL-0043 c2
-  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPENCIL-0043", "c2", fam_censusthirtyone::k_gre0043_c2);
-  // clause: D8-BLENDER-GREASEPENCIL-0043 c3
-  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPENCIL-0043", "c3", fam_censusthirtyone::k_gre0043_c3);
-  // clause: D8-BLENDER-GREASEPENCIL-0043 c4
-  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPENCIL-0043", "c4", fam_censusthirtyone::k_gre0043_c4);
-  // clause: D8-BLENDER-GREASEPENCIL-0043 c5
-  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPENCIL-0043", "c5", fam_censusthirtyone::k_gre0043_c5);
+  // clause: D8-BLENDER-GREASEPE-0043 c1
+  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPE-0043", "c1", "layers.reveal", "layers");
+  // clause: D8-BLENDER-GREASEPE-0043 c2
+  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPE-0043", "c2", fam_censusthirtyone::k_gre0043_c2);
+  // clause: D8-BLENDER-GREASEPE-0043 c3
+  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPE-0043", "c3", fam_censusthirtyone::k_gre0043_c3);
+  // clause: D8-BLENDER-GREASEPE-0043 c4
+  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPE-0043", "c4", fam_censusthirtyone::k_gre0043_c4);
+  // clause: D8-BLENDER-GREASEPE-0043 c5
+  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPE-0043", "c5", fam_censusthirtyone::k_gre0043_c5);
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOneLayersLockAll) {
-  // clause: D8-BLENDER-GREASEPENCIL-0036 c1
-  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPENCIL-0036", "c1", "layers.lock_all", "layers");
-  // clause: D8-BLENDER-GREASEPENCIL-0036 c2
-  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPENCIL-0036", "c2", fam_censusthirtyone::k_gre0036_c2);
-  // clause: D8-BLENDER-GREASEPENCIL-0036 c3
-  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPENCIL-0036", "c3", fam_censusthirtyone::k_gre0036_c3);
-  // clause: D8-BLENDER-GREASEPENCIL-0036 c4
-  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPENCIL-0036", "c4", fam_censusthirtyone::k_gre0036_c4);
-  // clause: D8-BLENDER-GREASEPENCIL-0036 c5
-  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPENCIL-0036", "c5", fam_censusthirtyone::k_gre0036_c5);
+  // clause: D8-BLENDER-GREASEPE-0036 c1
+  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPE-0036", "c1", "layers.lock_all", "layers");
+  // clause: D8-BLENDER-GREASEPE-0036 c2
+  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPE-0036", "c2", fam_censusthirtyone::k_gre0036_c2);
+  // clause: D8-BLENDER-GREASEPE-0036 c3
+  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPE-0036", "c3", fam_censusthirtyone::k_gre0036_c3);
+  // clause: D8-BLENDER-GREASEPE-0036 c4
+  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPE-0036", "c4", fam_censusthirtyone::k_gre0036_c4);
+  // clause: D8-BLENDER-GREASEPE-0036 c5
+  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPE-0036", "c5", fam_censusthirtyone::k_gre0036_c5);
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOneLayersIsolate) {
-  // clause: D8-BLENDER-GREASEPENCIL-0035 c1
-  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPENCIL-0035", "c1", "layers.isolate", "layers");
-  // clause: D8-BLENDER-GREASEPENCIL-0035 c2
-  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPENCIL-0035", "c2", fam_censusthirtyone::k_gre0035_c2);
-  // clause: D8-BLENDER-GREASEPENCIL-0035 c3
-  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPENCIL-0035", "c3", fam_censusthirtyone::k_gre0035_c3);
-  // clause: D8-BLENDER-GREASEPENCIL-0035 c4
-  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPENCIL-0035", "c4", fam_censusthirtyone::k_gre0035_c4);
-  // clause: D8-BLENDER-GREASEPENCIL-0035 c5
-  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPENCIL-0035", "c5", fam_censusthirtyone::k_gre0035_c5);
+  // clause: D8-BLENDER-GREASEPE-0035 c1
+  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPE-0035", "c1", "layers.isolate", "layers");
+  // clause: D8-BLENDER-GREASEPE-0035 c2
+  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPE-0035", "c2", fam_censusthirtyone::k_gre0035_c2);
+  // clause: D8-BLENDER-GREASEPE-0035 c3
+  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPE-0035", "c3", fam_censusthirtyone::k_gre0035_c3);
+  // clause: D8-BLENDER-GREASEPE-0035 c4
+  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPE-0035", "c4", fam_censusthirtyone::k_gre0035_c4);
+  // clause: D8-BLENDER-GREASEPE-0035 c5
+  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPE-0035", "c5", fam_censusthirtyone::k_gre0035_c5);
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOneMaterialsHide) {
-  // clause: D8-BLENDER-GREASEPENCIL-0045 c1
-  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPENCIL-0045", "c1", "materials.hide", "materials");
-  // clause: D8-BLENDER-GREASEPENCIL-0045 c2
-  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPENCIL-0045", "c2", fam_censusthirtyone::k_gre0045_c2);
-  // clause: D8-BLENDER-GREASEPENCIL-0045 c3
-  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPENCIL-0045", "c3", fam_censusthirtyone::k_gre0045_c3);
-  // clause: D8-BLENDER-GREASEPENCIL-0045 c4
-  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPENCIL-0045", "c4", fam_censusthirtyone::k_gre0045_c4);
-  // clause: D8-BLENDER-GREASEPENCIL-0045 c5
-  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPENCIL-0045", "c5", fam_censusthirtyone::k_gre0045_c5);
+  // clause: D8-BLENDER-GREASEPE-0045 c1
+  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPE-0045", "c1", "materials.hide", "materials");
+  // clause: D8-BLENDER-GREASEPE-0045 c2
+  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPE-0045", "c2", fam_censusthirtyone::k_gre0045_c2);
+  // clause: D8-BLENDER-GREASEPE-0045 c3
+  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPE-0045", "c3", fam_censusthirtyone::k_gre0045_c3);
+  // clause: D8-BLENDER-GREASEPE-0045 c4
+  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPE-0045", "c4", fam_censusthirtyone::k_gre0045_c4);
+  // clause: D8-BLENDER-GREASEPE-0045 c5
+  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPE-0045", "c5", fam_censusthirtyone::k_gre0045_c5);
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOneMaterialsReveal) {
-  // clause: D8-BLENDER-GREASEPENCIL-0050 c1
-  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPENCIL-0050", "c1", "materials.reveal", "materials");
-  // clause: D8-BLENDER-GREASEPENCIL-0050 c2
-  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPENCIL-0050", "c2", fam_censusthirtyone::k_gre0050_c2);
-  // clause: D8-BLENDER-GREASEPENCIL-0050 c3
-  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPENCIL-0050", "c3", fam_censusthirtyone::k_gre0050_c3);
-  // clause: D8-BLENDER-GREASEPENCIL-0050 c4
-  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPENCIL-0050", "c4", fam_censusthirtyone::k_gre0050_c4);
-  // clause: D8-BLENDER-GREASEPENCIL-0050 c5
-  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPENCIL-0050", "c5", fam_censusthirtyone::k_gre0050_c5);
+  // clause: D8-BLENDER-GREASEPE-0050 c1
+  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPE-0050", "c1", "materials.reveal", "materials");
+  // clause: D8-BLENDER-GREASEPE-0050 c2
+  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPE-0050", "c2", fam_censusthirtyone::k_gre0050_c2);
+  // clause: D8-BLENDER-GREASEPE-0050 c3
+  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPE-0050", "c3", fam_censusthirtyone::k_gre0050_c3);
+  // clause: D8-BLENDER-GREASEPE-0050 c4
+  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPE-0050", "c4", fam_censusthirtyone::k_gre0050_c4);
+  // clause: D8-BLENDER-GREASEPE-0050 c5
+  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPE-0050", "c5", fam_censusthirtyone::k_gre0050_c5);
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOneMaterialsLockUnselected) {
-  // clause: D8-BLENDER-GREASEPENCIL-0048 c1
-  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPENCIL-0048", "c1", "materials.lock_unselected", "materials");
-  // clause: D8-BLENDER-GREASEPENCIL-0048 c2
-  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPENCIL-0048", "c2", fam_censusthirtyone::k_gre0048_c2);
-  // clause: D8-BLENDER-GREASEPENCIL-0048 c3
-  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPENCIL-0048", "c3", fam_censusthirtyone::k_gre0048_c3);
-  // clause: D8-BLENDER-GREASEPENCIL-0048 c4
-  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPENCIL-0048", "c4", fam_censusthirtyone::k_gre0048_c4);
-  // clause: D8-BLENDER-GREASEPENCIL-0048 c5
-  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPENCIL-0048", "c5", fam_censusthirtyone::k_gre0048_c5);
+  // clause: D8-BLENDER-GREASEPE-0048 c1
+  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPE-0048", "c1", "materials.lock_unselected", "materials");
+  // clause: D8-BLENDER-GREASEPE-0048 c2
+  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPE-0048", "c2", fam_censusthirtyone::k_gre0048_c2);
+  // clause: D8-BLENDER-GREASEPE-0048 c3
+  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPE-0048", "c3", fam_censusthirtyone::k_gre0048_c3);
+  // clause: D8-BLENDER-GREASEPE-0048 c4
+  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPE-0048", "c4", fam_censusthirtyone::k_gre0048_c4);
+  // clause: D8-BLENDER-GREASEPE-0048 c5
+  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPE-0048", "c5", fam_censusthirtyone::k_gre0048_c5);
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOneTracksHide) {
@@ -187,16 +187,16 @@ D8_EXTRA_TEST(FamCensusThirtyOneStripsSelectAll) {
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOneStrokesSelectAll) {
-  // clause: D8-BLENDER-GREASEPENCIL-0071 c1
-  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPENCIL-0071", "c1", "strokes.select_all", "strokes");
-  // clause: D8-BLENDER-GREASEPENCIL-0071 c2
-  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPENCIL-0071", "c2", fam_censusthirtyone::k_gre0071_c2);
-  // clause: D8-BLENDER-GREASEPENCIL-0071 c3
-  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPENCIL-0071", "c3", fam_censusthirtyone::k_gre0071_c3);
-  // clause: D8-BLENDER-GREASEPENCIL-0071 c4
-  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPENCIL-0071", "c4", fam_censusthirtyone::k_gre0071_c4);
-  // clause: D8-BLENDER-GREASEPENCIL-0071 c5
-  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPENCIL-0071", "c5", fam_censusthirtyone::k_gre0071_c5);
+  // clause: D8-BLENDER-GREASEPE-0071 c1
+  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPE-0071", "c1", "strokes.select_all", "strokes");
+  // clause: D8-BLENDER-GREASEPE-0071 c2
+  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPE-0071", "c2", fam_censusthirtyone::k_gre0071_c2);
+  // clause: D8-BLENDER-GREASEPE-0071 c3
+  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPE-0071", "c3", fam_censusthirtyone::k_gre0071_c3);
+  // clause: D8-BLENDER-GREASEPE-0071 c4
+  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPE-0071", "c4", fam_censusthirtyone::k_gre0071_c4);
+  // clause: D8-BLENDER-GREASEPE-0071 c5
+  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPE-0071", "c5", fam_censusthirtyone::k_gre0071_c5);
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOneTracksSelectAll) {
@@ -248,25 +248,25 @@ D8_EXTRA_TEST(FamCensusThirtyOneStripsSelectLess) {
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOneStrokesSelectMore) {
-  // clause: D8-BLENDER-GREASEPENCIL-0078 c1
-  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPENCIL-0078", "c1", "strokes.select_more", "strokes");
-  // clause: D8-BLENDER-GREASEPENCIL-0078 c2
-  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPENCIL-0078", "c2", fam_censusthirtyone::k_gre0078_c2);
-  // clause: D8-BLENDER-GREASEPENCIL-0078 c3
-  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPENCIL-0078", "c3", fam_censusthirtyone::k_gre0078_c4);
-  // clause: D8-BLENDER-GREASEPENCIL-0078 c4
-  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPENCIL-0078", "c4", fam_censusthirtyone::k_gre0078_c5);
+  // clause: D8-BLENDER-GREASEPE-0078 c1
+  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPE-0078", "c1", "strokes.select_more", "strokes");
+  // clause: D8-BLENDER-GREASEPE-0078 c2
+  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPE-0078", "c2", fam_censusthirtyone::k_gre0078_c2);
+  // clause: D8-BLENDER-GREASEPE-0078 c3
+  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPE-0078", "c3", fam_censusthirtyone::k_gre0078_c4);
+  // clause: D8-BLENDER-GREASEPE-0078 c4
+  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPE-0078", "c4", fam_censusthirtyone::k_gre0078_c5);
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOneStrokesSelectLess) {
-  // clause: D8-BLENDER-GREASEPENCIL-0076 c1
-  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPENCIL-0076", "c1", "strokes.select_less", "strokes");
-  // clause: D8-BLENDER-GREASEPENCIL-0076 c2
-  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPENCIL-0076", "c2", fam_censusthirtyone::k_gre0076_c2);
-  // clause: D8-BLENDER-GREASEPENCIL-0076 c3
-  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPENCIL-0076", "c3", fam_censusthirtyone::k_gre0076_c4);
-  // clause: D8-BLENDER-GREASEPENCIL-0076 c4
-  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPENCIL-0076", "c4", fam_censusthirtyone::k_gre0076_c5);
+  // clause: D8-BLENDER-GREASEPE-0076 c1
+  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPE-0076", "c1", "strokes.select_less", "strokes");
+  // clause: D8-BLENDER-GREASEPE-0076 c2
+  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPE-0076", "c2", fam_censusthirtyone::k_gre0076_c2);
+  // clause: D8-BLENDER-GREASEPE-0076 c3
+  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPE-0076", "c3", fam_censusthirtyone::k_gre0076_c4);
+  // clause: D8-BLENDER-GREASEPE-0076 c4
+  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPE-0076", "c4", fam_censusthirtyone::k_gre0076_c5);
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOnePointsSelectMore) {
@@ -344,55 +344,55 @@ D8_EXTRA_TEST(FamCensusThirtyOneStripsSelectByType) {
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOneStrokesSelectByType) {
-  // clause: D8-BLENDER-GREASEPENCIL-0073 c1
-  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPENCIL-0073", "c1", "strokes.select_by_type", "strokes");
-  // clause: D8-BLENDER-GREASEPENCIL-0073 c2
-  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPENCIL-0073", "c2", fam_censusthirtyone::k_gre0073_c2);
-  // clause: D8-BLENDER-GREASEPENCIL-0073 c3
-  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPENCIL-0073", "c3", fam_censusthirtyone::k_gre0073_c3);
-  // clause: D8-BLENDER-GREASEPENCIL-0073 c4
-  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPENCIL-0073", "c4", fam_censusthirtyone::k_gre0073_c4);
-  // clause: D8-BLENDER-GREASEPENCIL-0073 c5
-  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPENCIL-0073", "c5", fam_censusthirtyone::k_gre0073_c5);
+  // clause: D8-BLENDER-GREASEPE-0073 c1
+  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPE-0073", "c1", "strokes.select_by_type", "strokes");
+  // clause: D8-BLENDER-GREASEPE-0073 c2
+  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPE-0073", "c2", fam_censusthirtyone::k_gre0073_c2);
+  // clause: D8-BLENDER-GREASEPE-0073 c3
+  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPE-0073", "c3", fam_censusthirtyone::k_gre0073_c3);
+  // clause: D8-BLENDER-GREASEPE-0073 c4
+  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPE-0073", "c4", fam_censusthirtyone::k_gre0073_c4);
+  // clause: D8-BLENDER-GREASEPE-0073 c5
+  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPE-0073", "c5", fam_censusthirtyone::k_gre0073_c5);
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOneStrokesSelectSimilar) {
-  // clause: D8-BLENDER-GREASEPENCIL-0080 c1
-  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPENCIL-0080", "c1", "strokes.select_similar", "strokes");
-  // clause: D8-BLENDER-GREASEPENCIL-0080 c2
-  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPENCIL-0080", "c2", fam_censusthirtyone::k_gre0080_c2);
-  // clause: D8-BLENDER-GREASEPENCIL-0080 c3
-  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPENCIL-0080", "c3", fam_censusthirtyone::k_gre0080_c3);
-  // clause: D8-BLENDER-GREASEPENCIL-0080 c4
-  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPENCIL-0080", "c4", fam_censusthirtyone::k_gre0080_c4);
-  // clause: D8-BLENDER-GREASEPENCIL-0080 c5
-  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPENCIL-0080", "c5", fam_censusthirtyone::k_gre0080_c5);
+  // clause: D8-BLENDER-GREASEPE-0080 c1
+  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPE-0080", "c1", "strokes.select_similar", "strokes");
+  // clause: D8-BLENDER-GREASEPE-0080 c2
+  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPE-0080", "c2", fam_censusthirtyone::k_gre0080_c2);
+  // clause: D8-BLENDER-GREASEPE-0080 c3
+  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPE-0080", "c3", fam_censusthirtyone::k_gre0080_c3);
+  // clause: D8-BLENDER-GREASEPE-0080 c4
+  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPE-0080", "c4", fam_censusthirtyone::k_gre0080_c4);
+  // clause: D8-BLENDER-GREASEPE-0080 c5
+  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPE-0080", "c5", fam_censusthirtyone::k_gre0080_c5);
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOneStrokesSelectEnds) {
-  // clause: D8-BLENDER-GREASEPENCIL-0074 c1
-  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPENCIL-0074", "c1", "strokes.select_ends", "strokes");
-  // clause: D8-BLENDER-GREASEPENCIL-0074 c2
-  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPENCIL-0074", "c2", fam_censusthirtyone::k_gre0074_c2);
-  // clause: D8-BLENDER-GREASEPENCIL-0074 c3
-  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPENCIL-0074", "c3", fam_censusthirtyone::k_gre0074_c3);
-  // clause: D8-BLENDER-GREASEPENCIL-0074 c4
-  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPENCIL-0074", "c4", fam_censusthirtyone::k_gre0074_c4);
-  // clause: D8-BLENDER-GREASEPENCIL-0074 c5
-  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPENCIL-0074", "c5", fam_censusthirtyone::k_gre0074_c5);
+  // clause: D8-BLENDER-GREASEPE-0074 c1
+  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPE-0074", "c1", "strokes.select_ends", "strokes");
+  // clause: D8-BLENDER-GREASEPE-0074 c2
+  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPE-0074", "c2", fam_censusthirtyone::k_gre0074_c2);
+  // clause: D8-BLENDER-GREASEPE-0074 c3
+  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPE-0074", "c3", fam_censusthirtyone::k_gre0074_c3);
+  // clause: D8-BLENDER-GREASEPE-0074 c4
+  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPE-0074", "c4", fam_censusthirtyone::k_gre0074_c4);
+  // clause: D8-BLENDER-GREASEPE-0074 c5
+  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPE-0074", "c5", fam_censusthirtyone::k_gre0074_c5);
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOneStrokesSelectAlternate) {
-  // clause: D8-BLENDER-GREASEPENCIL-0072 c1
-  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPENCIL-0072", "c1", "strokes.select_alternate", "strokes");
-  // clause: D8-BLENDER-GREASEPENCIL-0072 c2
-  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPENCIL-0072", "c2", fam_censusthirtyone::k_gre0072_c2);
-  // clause: D8-BLENDER-GREASEPENCIL-0072 c3
-  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPENCIL-0072", "c3", fam_censusthirtyone::k_gre0072_c3);
-  // clause: D8-BLENDER-GREASEPENCIL-0072 c4
-  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPENCIL-0072", "c4", fam_censusthirtyone::k_gre0072_c4);
-  // clause: D8-BLENDER-GREASEPENCIL-0072 c5
-  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPENCIL-0072", "c5", fam_censusthirtyone::k_gre0072_c5);
+  // clause: D8-BLENDER-GREASEPE-0072 c1
+  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPE-0072", "c1", "strokes.select_alternate", "strokes");
+  // clause: D8-BLENDER-GREASEPE-0072 c2
+  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPE-0072", "c2", fam_censusthirtyone::k_gre0072_c2);
+  // clause: D8-BLENDER-GREASEPE-0072 c3
+  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPE-0072", "c3", fam_censusthirtyone::k_gre0072_c3);
+  // clause: D8-BLENDER-GREASEPE-0072 c4
+  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPE-0072", "c4", fam_censusthirtyone::k_gre0072_c4);
+  // clause: D8-BLENDER-GREASEPE-0072 c5
+  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPE-0072", "c5", fam_censusthirtyone::k_gre0072_c5);
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOneStripsSelectBox) {
@@ -500,16 +500,16 @@ D8_EXTRA_TEST(FamCensusThirtyOneStripsDelete) {
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOneLayersRemoveActive) {
-  // clause: D8-BLENDER-GREASEPENCIL-0042 c1
-  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPENCIL-0042", "c1", "layers.remove_active", "layers");
-  // clause: D8-BLENDER-GREASEPENCIL-0042 c2
-  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPENCIL-0042", "c2", fam_censusthirtyone::k_gre0042_c2);
-  // clause: D8-BLENDER-GREASEPENCIL-0042 c3
-  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPENCIL-0042", "c3", fam_censusthirtyone::k_gre0042_c3);
-  // clause: D8-BLENDER-GREASEPENCIL-0042 c4
-  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPENCIL-0042", "c4", fam_censusthirtyone::k_gre0042_c4);
-  // clause: D8-BLENDER-GREASEPENCIL-0042 c5
-  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPENCIL-0042", "c5", fam_censusthirtyone::k_gre0042_c5);
+  // clause: D8-BLENDER-GREASEPE-0042 c1
+  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPE-0042", "c1", "layers.remove_active", "layers");
+  // clause: D8-BLENDER-GREASEPE-0042 c2
+  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPE-0042", "c2", fam_censusthirtyone::k_gre0042_c2);
+  // clause: D8-BLENDER-GREASEPE-0042 c3
+  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPE-0042", "c3", fam_censusthirtyone::k_gre0042_c3);
+  // clause: D8-BLENDER-GREASEPE-0042 c4
+  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPE-0042", "c4", fam_censusthirtyone::k_gre0042_c4);
+  // clause: D8-BLENDER-GREASEPE-0042 c5
+  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPE-0042", "c5", fam_censusthirtyone::k_gre0042_c5);
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOneTracksDelete) {
@@ -578,16 +578,16 @@ D8_EXTRA_TEST(FamCensusThirtyOneStripsAddMovie) {
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOneLayersAdd) {
-  // clause: D8-BLENDER-GREASEPENCIL-0028 c1
-  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPENCIL-0028", "c1", "layers.add", "layers");
-  // clause: D8-BLENDER-GREASEPENCIL-0028 c2
-  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPENCIL-0028", "c2", fam_censusthirtyone::k_gre0028_c2);
-  // clause: D8-BLENDER-GREASEPENCIL-0028 c3
-  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPENCIL-0028", "c3", fam_censusthirtyone::k_gre0028_c3);
-  // clause: D8-BLENDER-GREASEPENCIL-0028 c4
-  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPENCIL-0028", "c4", fam_censusthirtyone::k_gre0028_c4);
-  // clause: D8-BLENDER-GREASEPENCIL-0028 c5
-  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPENCIL-0028", "c5", fam_censusthirtyone::k_gre0028_c5);
+  // clause: D8-BLENDER-GREASEPE-0028 c1
+  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPE-0028", "c1", "layers.add", "layers");
+  // clause: D8-BLENDER-GREASEPE-0028 c2
+  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPE-0028", "c2", fam_censusthirtyone::k_gre0028_c2);
+  // clause: D8-BLENDER-GREASEPE-0028 c3
+  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPE-0028", "c3", fam_censusthirtyone::k_gre0028_c3);
+  // clause: D8-BLENDER-GREASEPE-0028 c4
+  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPE-0028", "c4", fam_censusthirtyone::k_gre0028_c4);
+  // clause: D8-BLENDER-GREASEPE-0028 c5
+  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPE-0028", "c5", fam_censusthirtyone::k_gre0028_c5);
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOneMaskLayersAdd) {
@@ -643,29 +643,29 @@ D8_EXTRA_TEST(FamCensusThirtyOneSplinesDuplicate) {
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOneLayersDuplicate) {
-  // clause: D8-BLENDER-GREASEPENCIL-0029 c1
-  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPENCIL-0029", "c1", "layers.duplicate", "layers");
-  // clause: D8-BLENDER-GREASEPENCIL-0029 c2
-  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPENCIL-0029", "c2", fam_censusthirtyone::k_gre0029_c2);
-  // clause: D8-BLENDER-GREASEPENCIL-0029 c3
-  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPENCIL-0029", "c3", fam_censusthirtyone::k_gre0029_c3);
-  // clause: D8-BLENDER-GREASEPENCIL-0029 c4
-  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPENCIL-0029", "c4", fam_censusthirtyone::k_gre0029_c4);
-  // clause: D8-BLENDER-GREASEPENCIL-0029 c5
-  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPENCIL-0029", "c5", fam_censusthirtyone::k_gre0029_c5);
+  // clause: D8-BLENDER-GREASEPE-0029 c1
+  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPE-0029", "c1", "layers.duplicate", "layers");
+  // clause: D8-BLENDER-GREASEPE-0029 c2
+  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPE-0029", "c2", fam_censusthirtyone::k_gre0029_c2);
+  // clause: D8-BLENDER-GREASEPE-0029 c3
+  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPE-0029", "c3", fam_censusthirtyone::k_gre0029_c3);
+  // clause: D8-BLENDER-GREASEPE-0029 c4
+  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPE-0029", "c4", fam_censusthirtyone::k_gre0029_c4);
+  // clause: D8-BLENDER-GREASEPE-0029 c5
+  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPE-0029", "c5", fam_censusthirtyone::k_gre0029_c5);
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOneLayersMove) {
-  // clause: D8-BLENDER-GREASEPENCIL-0041 c1
-  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPENCIL-0041", "c1", "layers.move", "layers");
-  // clause: D8-BLENDER-GREASEPENCIL-0041 c2
-  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPENCIL-0041", "c2", fam_censusthirtyone::k_gre0041_c2);
-  // clause: D8-BLENDER-GREASEPENCIL-0041 c3
-  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPENCIL-0041", "c3", fam_censusthirtyone::k_gre0041_c3);
-  // clause: D8-BLENDER-GREASEPENCIL-0041 c4
-  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPENCIL-0041", "c4", fam_censusthirtyone::k_gre0041_c4);
-  // clause: D8-BLENDER-GREASEPENCIL-0041 c5
-  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPENCIL-0041", "c5", fam_censusthirtyone::k_gre0041_c5);
+  // clause: D8-BLENDER-GREASEPE-0041 c1
+  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPE-0041", "c1", "layers.move", "layers");
+  // clause: D8-BLENDER-GREASEPE-0041 c2
+  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPE-0041", "c2", fam_censusthirtyone::k_gre0041_c2);
+  // clause: D8-BLENDER-GREASEPE-0041 c3
+  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPE-0041", "c3", fam_censusthirtyone::k_gre0041_c3);
+  // clause: D8-BLENDER-GREASEPE-0041 c4
+  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPE-0041", "c4", fam_censusthirtyone::k_gre0041_c4);
+  // clause: D8-BLENDER-GREASEPE-0041 c5
+  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPE-0041", "c5", fam_censusthirtyone::k_gre0041_c5);
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOneMaskLayersMove) {
@@ -708,29 +708,29 @@ D8_EXTRA_TEST(FamCensusThirtyOneStripsSetColorTag) {
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOneStrokesSetCurveType) {
-  // clause: D8-BLENDER-GREASEPENCIL-0086 c1
-  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPENCIL-0086", "c1", "strokes.set_curve_type", "strokes");
-  // clause: D8-BLENDER-GREASEPENCIL-0086 c2
-  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPENCIL-0086", "c2", fam_censusthirtyone::k_gre0086_c2);
-  // clause: D8-BLENDER-GREASEPENCIL-0086 c3
-  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPENCIL-0086", "c3", fam_censusthirtyone::k_gre0086_c3);
-  // clause: D8-BLENDER-GREASEPENCIL-0086 c4
-  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPENCIL-0086", "c4", fam_censusthirtyone::k_gre0086_c4);
-  // clause: D8-BLENDER-GREASEPENCIL-0086 c5
-  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPENCIL-0086", "c5", fam_censusthirtyone::k_gre0086_c5);
+  // clause: D8-BLENDER-GREASEPE-0086 c1
+  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPE-0086", "c1", "strokes.set_curve_type", "strokes");
+  // clause: D8-BLENDER-GREASEPE-0086 c2
+  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPE-0086", "c2", fam_censusthirtyone::k_gre0086_c2);
+  // clause: D8-BLENDER-GREASEPE-0086 c3
+  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPE-0086", "c3", fam_censusthirtyone::k_gre0086_c3);
+  // clause: D8-BLENDER-GREASEPE-0086 c4
+  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPE-0086", "c4", fam_censusthirtyone::k_gre0086_c4);
+  // clause: D8-BLENDER-GREASEPE-0086 c5
+  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPE-0086", "c5", fam_censusthirtyone::k_gre0086_c5);
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOneStrokesSetOpacity) {
-  // clause: D8-BLENDER-GREASEPENCIL-0092 c1
-  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPENCIL-0092", "c1", "strokes.set_opacity", "strokes");
-  // clause: D8-BLENDER-GREASEPENCIL-0092 c2
-  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPENCIL-0092", "c2", fam_censusthirtyone::k_gre0092_c2);
-  // clause: D8-BLENDER-GREASEPENCIL-0092 c3
-  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPENCIL-0092", "c3", fam_censusthirtyone::k_gre0092_c3);
-  // clause: D8-BLENDER-GREASEPENCIL-0092 c4
-  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPENCIL-0092", "c4", fam_censusthirtyone::k_gre0092_c4);
-  // clause: D8-BLENDER-GREASEPENCIL-0092 c5
-  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPENCIL-0092", "c5", fam_censusthirtyone::k_gre0092_c5);
+  // clause: D8-BLENDER-GREASEPE-0092 c1
+  fam_censusthirtyone::RunRegistered("D8-BLENDER-GREASEPE-0092", "c1", "strokes.set_opacity", "strokes");
+  // clause: D8-BLENDER-GREASEPE-0092 c2
+  fam_censusthirtyone::RunEffect("D8-BLENDER-GREASEPE-0092", "c2", fam_censusthirtyone::k_gre0092_c2);
+  // clause: D8-BLENDER-GREASEPE-0092 c3
+  fam_censusthirtyone::RunRefused("D8-BLENDER-GREASEPE-0092", "c3", fam_censusthirtyone::k_gre0092_c3);
+  // clause: D8-BLENDER-GREASEPE-0092 c4
+  fam_censusthirtyone::RunUndoRedo("D8-BLENDER-GREASEPE-0092", "c4", fam_censusthirtyone::k_gre0092_c4);
+  // clause: D8-BLENDER-GREASEPE-0092 c5
+  fam_censusthirtyone::RunRoundTrip("D8-BLENDER-GREASEPE-0092", "c5", fam_censusthirtyone::k_gre0092_c5);
 }
 
 D8_EXTRA_TEST(FamCensusThirtyOneStripsSetRangeToStrips) {
