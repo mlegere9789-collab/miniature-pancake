@@ -446,29 +446,30 @@ def case_list(kind, coll, p, rng):
         add("kind missing", {}, copy.deepcopy(base))
         add("empty collection", {"kind": "1"}, [])
     elif kind == "box":
-        pos = [(1, 2), (0.5, 2), (4, 2), (4.5, 2), (2, 1), (2, 0.5), (2, 4), (2, 4.5), (2.5, 2.5)]
+        pos = [(1, 3), (0.5, 3), (4, 3), (4.5, 3), (2, 2), (2, 1.5), (2, 5), (2, 5.5), (2.5, 3.5)]
         mk = lambda sl: [item(i + 1, "B%d" % (i + 1), sel=sl[i], x=pos[i][0], y=pos[i][1]) for i in range(len(pos))]
         s0 = [0] * 9
         s1 = [1, 0, 1, 0, 0, 1, 0, 1, 0]
-        add("edges inside and outside, mode default", {"x0": "1", "y0": "1", "x1": "4", "y1": "4"}, mk(s0))
-        add("corners given in the opposite order", {"x0": "4", "y0": "4", "x1": "1", "y1": "1"}, mk(s0))
-        add("mixed corner order", {"x0": "4", "y0": "1", "x1": "1", "y1": "4"}, mk(s1))
+        add("edges inside and outside, mode default", {"x0": "1", "y0": "2", "x1": "4", "y1": "5"}, mk(s0))
+        add("corners given in the opposite order", {"x0": "4", "y0": "5", "x1": "1", "y1": "2"}, mk(s0))
+        add("mixed corner order", {"x0": "4", "y0": "2", "x1": "1", "y1": "5"}, mk(s1))
+        add("vertical corners reversed", {"x0": "1", "y0": "5", "x1": "4", "y1": "2"}, mk(s1))
         for m in ("SET", "EXTEND", "SUBTRACT"):
-            add("mode %s over a mixed selection" % m, {"x0": "1", "y0": "1", "x1": "4", "y1": "4", "mode": m}, mk(s1))
+            add("mode %s over a mixed selection" % m, {"x0": "1", "y0": "2", "x1": "4", "y1": "5", "mode": m}, mk(s1))
         add("degenerate box on one point", {"x0": "2", "y0": "2", "x1": "2", "y1": "2"}, [item(1, "B1", x=2, y=2, sel=0), item(2, "B2", x=2, y=2.5, sel=1)])
         add("negative coordinates", {"x0": "-3", "y0": "-3", "x1": "-1", "y1": "-0.5"}, [item(1, "B1", x=-3, y=-3), item(2, "B2", x=-1, y=-0.5), item(3, "B3", x=-0.5, y=-1), item(4, "B4", x=-2, y=-2)])
         add("thin box", {"x0": "1", "y0": "2", "x1": "4", "y1": "2"}, mk(s0))
         add("empty collection", {"x0": "0", "y0": "0", "x1": "1", "y1": "1"}, [])
         for key in ("x0", "y0", "x1", "y1"):
-            a = {"x0": "1", "y0": "1", "x1": "4", "y1": "4"}
+            a = {"x0": "1", "y0": "2", "x1": "4", "y1": "5"}
             del a[key]
             add("missing %s" % key, a, mk(s0))
-        add("not a number", {"x0": "a", "y0": "1", "x1": "4", "y1": "4"}, mk(s0))
-        add("a number with a leading space", {"x0": " 1", "y0": "1", "x1": "4", "y1": "4"}, mk(s0))
-        add("a number with a trailing space", {"x0": "1 ", "y0": "1", "x1": "4", "y1": "4"}, mk(s0))
-        add("infinite corner", {"x0": "1", "y0": "1", "x1": "inf", "y1": "4"}, mk(s0))
-        add("not-a-number corner", {"x0": "1", "y0": "1", "x1": "4", "y1": "nan"}, mk(s0))
-        add("unknown mode", {"x0": "1", "y0": "1", "x1": "4", "y1": "4", "mode": "ADD"}, mk(s0))
+        add("not a number", {"x0": "a", "y0": "2", "x1": "4", "y1": "5"}, mk(s0))
+        add("a number with a leading space", {"x0": " 1", "y0": "2", "x1": "4", "y1": "5"}, mk(s0))
+        add("a number with a trailing space", {"x0": "1 ", "y0": "2", "x1": "4", "y1": "5"}, mk(s0))
+        add("infinite corner", {"x0": "1", "y0": "2", "x1": "inf", "y1": "5"}, mk(s0))
+        add("not-a-number corner", {"x0": "1", "y0": "2", "x1": "4", "y1": "nan"}, mk(s0))
+        add("unknown mode", {"x0": "1", "y0": "2", "x1": "4", "y1": "5", "mode": "ADD"}, mk(s0))
     elif kind == "circle":
         pos = [(4, 6), (4, 6.5), (1, 7), (1, 7.5), (-4, 2), (-4.5, 2), (1, 2), (6, 3), (3, 4)]
         mk = lambda sl: [item(i + 1, "C%d" % (i + 1), sel=sl[i], x=pos[i][0], y=pos[i][1]) for i in range(len(pos))]

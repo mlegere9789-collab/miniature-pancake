@@ -11176,19 +11176,19 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
     }};
 
 inline const std::vector<Case> k_seq0061_c2 = {
-    {"edges inside and outside, mode default", "strips.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+    {"edges inside and outside, mode default", "strips.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -11196,67 +11196,33 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC",
-     ""},
-    {"corners given in the opposite order", "strips.select_box", {{"x0", "4"}, {"x1", "1"}, {"y0", "4"}, {"y1", "1"}},
-     R"DOC(dino8-editor-document 1
-setting keep=7
-collection strips active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC",
-     R"DOC(dino8-editor-document 1
-setting keep=7
-collection strips active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      ""},
-    {"mixed corner order", "strips.select_box", {{"x0", "4"}, {"x1", "1"}, {"y0", "1"}, {"y1", "4"}},
+    {"corners given in the opposite order", "strips.select_box", {{"x0", "4"}, {"x1", "1"}, {"y0", "5"}, {"y1", "2"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -11264,67 +11230,33 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC",
-     ""},
-    {"mode SET over a mixed selection", "strips.select_box", {{"mode", "SET"}, {"x0", "1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
-     R"DOC(dino8-editor-document 1
-setting keep=7
-collection strips active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC",
-     R"DOC(dino8-editor-document 1
-setting keep=7
-collection strips active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      ""},
-    {"mode EXTEND over a mixed selection", "strips.select_box", {{"mode", "EXTEND"}, {"x0", "1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+    {"mixed corner order", "strips.select_box", {{"x0", "4"}, {"x1", "1"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -11332,33 +11264,33 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      ""},
-    {"mode SUBTRACT over a mixed selection", "strips.select_box", {{"mode", "SUBTRACT"}, {"x0", "1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+    {"vertical corners reversed", "strips.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "5"}, {"y1", "2"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -11366,15 +11298,117 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     ""},
+    {"mode SET over a mixed selection", "strips.select_box", {{"mode", "SET"}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=10
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=10
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     ""},
+    {"mode EXTEND over a mixed selection", "strips.select_box", {{"mode", "EXTEND"}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=10
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=10
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     ""},
+    {"mode SUBTRACT over a mixed selection", "strips.select_box", {{"mode", "SUBTRACT"}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=10
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection strips active=0 next=10
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -11428,15 +11462,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -11444,15 +11478,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -11477,190 +11511,190 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
 };
 
 inline const std::vector<Case> k_seq0061_c3 = {
-    {"missing x0", "strips.select_box", {{"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+    {"missing x0", "strips.select_box", {{"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument x0 must be a finite number"},
-    {"missing y0", "strips.select_box", {{"x0", "1"}, {"x1", "4"}, {"y1", "4"}},
+    {"missing y0", "strips.select_box", {{"x0", "1"}, {"x1", "4"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument y0 must be a finite number"},
-    {"missing x1", "strips.select_box", {{"x0", "1"}, {"y0", "1"}, {"y1", "4"}},
+    {"missing x1", "strips.select_box", {{"x0", "1"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument x1 must be a finite number"},
-    {"missing y1", "strips.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "1"}},
+    {"missing y1", "strips.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "2"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument y1 must be a finite number"},
-    {"not a number", "strips.select_box", {{"x0", "a"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+    {"not a number", "strips.select_box", {{"x0", "a"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument x0 must be a finite number"},
-    {"a number with a leading space", "strips.select_box", {{"x0", " 1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+    {"a number with a leading space", "strips.select_box", {{"x0", " 1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument x0 must be a finite number"},
-    {"a number with a trailing space", "strips.select_box", {{"x0", "1 "}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+    {"a number with a trailing space", "strips.select_box", {{"x0", "1 "}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument x0 must be a finite number"},
-    {"infinite corner", "strips.select_box", {{"x0", "1"}, {"x1", "inf"}, {"y0", "1"}, {"y1", "4"}},
+    {"infinite corner", "strips.select_box", {{"x0", "1"}, {"x1", "inf"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument x1 must be a finite number"},
-    {"not-a-number corner", "strips.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "nan"}},
+    {"not-a-number corner", "strips.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "nan"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument y1 must be a finite number"},
-    {"unknown mode", "strips.select_box", {{"mode", "ADD"}, {"x0", "1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+    {"unknown mode", "strips.select_box", {{"mode", "ADD"}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -11670,19 +11704,19 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
 };
 
 inline const std::vector<Case> k_seq0061_c4 = {
-    {"edges inside and outside, mode default", "strips.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+    {"edges inside and outside, mode default", "strips.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -11690,33 +11724,33 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      ""},
-    {"corners given in the opposite order", "strips.select_box", {{"x0", "4"}, {"x1", "1"}, {"y0", "4"}, {"y1", "1"}},
+    {"corners given in the opposite order", "strips.select_box", {{"x0", "4"}, {"x1", "1"}, {"y0", "5"}, {"y1", "2"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -11724,15 +11758,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -11744,15 +11778,15 @@ inline const RoundTrip k_seq0061_c5 = {"saved document",
     R"DOC(dino8-editor-document 1
 setting keep=7
 collection strips active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -11760,9 +11794,9 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
     {
      {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
      {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
-     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strips active=0 next=10\nitem id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\nitem id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0\nitem id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0\nitem id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0\nitem id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0\nitem id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0\nitem id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0\nitem id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0\nitem id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection strips active=0 next=10\nitem id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0\nitem id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0\nitem id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0\nitem id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0\nitem id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0\nitem id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0\nitem id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0\nitem id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0\nitem id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
      {'r', "collection line removed", "collection strips active=0 next=10\n", "", "item before any collection"},
-     {'r', "item line repeated", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\n", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\nitem id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\n", "repeated item id"},
+     {'r', "item line repeated", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0\n", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0\nitem id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0\n", "repeated item id"},
      {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
      {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
      {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
@@ -11785,8 +11819,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      {'r', "unknown line appended", "", "bogus\n", "unknown line"},
      {'r', "a blank line appended", "", "\n", "unknown line"},
      {'r', "item with the last field missing", " b=0", "", "unknown line"},
-     {'r', "item with an extra word", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0 extra", "unknown line"},
-     {'r', "item word misspelt", "\nitem id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0", "\nitemx id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0", "\nitemx id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0", "unknown line"},
      {'r', "item field id renamed", " id=", " zid=", "bad item field"},
      {'r', "item field name renamed", " name=", " zname=", "bad item field"},
      {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
@@ -11816,8 +11850,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      {'r', "item x = 'nan'", " x=1", " x=nan", "bad item value"},
      {'r', "item x = '1e999'", " x=1", " x=1e999", "bad item value"},
      {'r', "item x = '5x'", " x=1", " x=5x", "bad item value"},
-     {'r', "item y = 'abc'", " y=2", " y=abc", "bad item value"},
-     {'r', "item y = 'inf'", " y=2", " y=inf", "bad item value"},
+     {'r', "item y = 'abc'", " y=3", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=3", " y=inf", "bad item value"},
      {'r', "item a = 'abc'", " a=0", " a=abc", "bad item value"},
      {'r', "item a = 'nan'", " a=0", " a=nan", "bad item value"},
      {'r', "item b = 'abc'", " b=0", " b=abc", "bad item value"},
@@ -11842,19 +11876,19 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
     }};
 
 inline const std::vector<Case> k_cli0051_c2 = {
-    {"edges inside and outside, mode default", "tracks.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+    {"edges inside and outside, mode default", "tracks.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -11862,67 +11896,33 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC",
-     ""},
-    {"corners given in the opposite order", "tracks.select_box", {{"x0", "4"}, {"x1", "1"}, {"y0", "4"}, {"y1", "1"}},
-     R"DOC(dino8-editor-document 1
-setting keep=7
-collection tracks active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC",
-     R"DOC(dino8-editor-document 1
-setting keep=7
-collection tracks active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      ""},
-    {"mixed corner order", "tracks.select_box", {{"x0", "4"}, {"x1", "1"}, {"y0", "1"}, {"y1", "4"}},
+    {"corners given in the opposite order", "tracks.select_box", {{"x0", "4"}, {"x1", "1"}, {"y0", "5"}, {"y1", "2"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -11930,67 +11930,33 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC",
-     ""},
-    {"mode SET over a mixed selection", "tracks.select_box", {{"mode", "SET"}, {"x0", "1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
-     R"DOC(dino8-editor-document 1
-setting keep=7
-collection tracks active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC",
-     R"DOC(dino8-editor-document 1
-setting keep=7
-collection tracks active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      ""},
-    {"mode EXTEND over a mixed selection", "tracks.select_box", {{"mode", "EXTEND"}, {"x0", "1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+    {"mixed corner order", "tracks.select_box", {{"x0", "4"}, {"x1", "1"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -11998,33 +11964,33 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      ""},
-    {"mode SUBTRACT over a mixed selection", "tracks.select_box", {{"mode", "SUBTRACT"}, {"x0", "1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+    {"vertical corners reversed", "tracks.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "5"}, {"y1", "2"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -12032,15 +11998,117 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     ""},
+    {"mode SET over a mixed selection", "tracks.select_box", {{"mode", "SET"}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=10
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=10
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     ""},
+    {"mode EXTEND over a mixed selection", "tracks.select_box", {{"mode", "EXTEND"}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=10
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=10
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     ""},
+    {"mode SUBTRACT over a mixed selection", "tracks.select_box", {{"mode", "SUBTRACT"}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=10
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection tracks active=0 next=10
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -12094,15 +12162,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -12110,15 +12178,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -12143,190 +12211,190 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
 };
 
 inline const std::vector<Case> k_cli0051_c3 = {
-    {"missing x0", "tracks.select_box", {{"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+    {"missing x0", "tracks.select_box", {{"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument x0 must be a finite number"},
-    {"missing y0", "tracks.select_box", {{"x0", "1"}, {"x1", "4"}, {"y1", "4"}},
+    {"missing y0", "tracks.select_box", {{"x0", "1"}, {"x1", "4"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument y0 must be a finite number"},
-    {"missing x1", "tracks.select_box", {{"x0", "1"}, {"y0", "1"}, {"y1", "4"}},
+    {"missing x1", "tracks.select_box", {{"x0", "1"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument x1 must be a finite number"},
-    {"missing y1", "tracks.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "1"}},
+    {"missing y1", "tracks.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "2"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument y1 must be a finite number"},
-    {"not a number", "tracks.select_box", {{"x0", "a"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+    {"not a number", "tracks.select_box", {{"x0", "a"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument x0 must be a finite number"},
-    {"a number with a leading space", "tracks.select_box", {{"x0", " 1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+    {"a number with a leading space", "tracks.select_box", {{"x0", " 1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument x0 must be a finite number"},
-    {"a number with a trailing space", "tracks.select_box", {{"x0", "1 "}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+    {"a number with a trailing space", "tracks.select_box", {{"x0", "1 "}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument x0 must be a finite number"},
-    {"infinite corner", "tracks.select_box", {{"x0", "1"}, {"x1", "inf"}, {"y0", "1"}, {"y1", "4"}},
+    {"infinite corner", "tracks.select_box", {{"x0", "1"}, {"x1", "inf"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument x1 must be a finite number"},
-    {"not-a-number corner", "tracks.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "nan"}},
+    {"not-a-number corner", "tracks.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "nan"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument y1 must be a finite number"},
-    {"unknown mode", "tracks.select_box", {{"mode", "ADD"}, {"x0", "1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+    {"unknown mode", "tracks.select_box", {{"mode", "ADD"}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -12336,19 +12404,19 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
 };
 
 inline const std::vector<Case> k_cli0051_c4 = {
-    {"edges inside and outside, mode default", "tracks.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+    {"edges inside and outside, mode default", "tracks.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -12356,33 +12424,33 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      ""},
-    {"corners given in the opposite order", "tracks.select_box", {{"x0", "4"}, {"x1", "1"}, {"y0", "4"}, {"y1", "1"}},
+    {"corners given in the opposite order", "tracks.select_box", {{"x0", "4"}, {"x1", "1"}, {"y0", "5"}, {"y1", "2"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -12390,15 +12458,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -12410,15 +12478,15 @@ inline const RoundTrip k_cli0051_c5 = {"saved document",
     R"DOC(dino8-editor-document 1
 setting keep=7
 collection tracks active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -12426,9 +12494,9 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
     {
      {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
      {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
-     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection tracks active=0 next=10\nitem id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\nitem id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0\nitem id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0\nitem id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0\nitem id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0\nitem id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0\nitem id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0\nitem id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0\nitem id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection tracks active=0 next=10\nitem id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0\nitem id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0\nitem id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0\nitem id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0\nitem id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0\nitem id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0\nitem id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0\nitem id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0\nitem id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
      {'r', "collection line removed", "collection tracks active=0 next=10\n", "", "item before any collection"},
-     {'r', "item line repeated", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\n", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\nitem id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\n", "repeated item id"},
+     {'r', "item line repeated", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0\n", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0\nitem id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0\n", "repeated item id"},
      {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
      {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
      {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
@@ -12451,8 +12519,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      {'r', "unknown line appended", "", "bogus\n", "unknown line"},
      {'r', "a blank line appended", "", "\n", "unknown line"},
      {'r', "item with the last field missing", " b=0", "", "unknown line"},
-     {'r', "item with an extra word", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0 extra", "unknown line"},
-     {'r', "item word misspelt", "\nitem id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0", "\nitemx id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0", "\nitemx id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0", "unknown line"},
      {'r', "item field id renamed", " id=", " zid=", "bad item field"},
      {'r', "item field name renamed", " name=", " zname=", "bad item field"},
      {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
@@ -12482,8 +12550,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      {'r', "item x = 'nan'", " x=1", " x=nan", "bad item value"},
      {'r', "item x = '1e999'", " x=1", " x=1e999", "bad item value"},
      {'r', "item x = '5x'", " x=1", " x=5x", "bad item value"},
-     {'r', "item y = 'abc'", " y=2", " y=abc", "bad item value"},
-     {'r', "item y = 'inf'", " y=2", " y=inf", "bad item value"},
+     {'r', "item y = 'abc'", " y=3", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=3", " y=inf", "bad item value"},
      {'r', "item a = 'abc'", " a=0", " a=abc", "bad item value"},
      {'r', "item a = 'nan'", " a=0", " a=nan", "bad item value"},
      {'r', "item b = 'abc'", " b=0", " b=abc", "bad item value"},
@@ -12508,19 +12576,19 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
     }};
 
 inline const std::vector<Case> k_mas0027_c2 = {
-    {"edges inside and outside, mode default", "points.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+    {"edges inside and outside, mode default", "points.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -12528,67 +12596,33 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC",
-     ""},
-    {"corners given in the opposite order", "points.select_box", {{"x0", "4"}, {"x1", "1"}, {"y0", "4"}, {"y1", "1"}},
-     R"DOC(dino8-editor-document 1
-setting keep=7
-collection points active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC",
-     R"DOC(dino8-editor-document 1
-setting keep=7
-collection points active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      ""},
-    {"mixed corner order", "points.select_box", {{"x0", "4"}, {"x1", "1"}, {"y0", "1"}, {"y1", "4"}},
+    {"corners given in the opposite order", "points.select_box", {{"x0", "4"}, {"x1", "1"}, {"y0", "5"}, {"y1", "2"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -12596,67 +12630,33 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC",
-     ""},
-    {"mode SET over a mixed selection", "points.select_box", {{"mode", "SET"}, {"x0", "1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
-     R"DOC(dino8-editor-document 1
-setting keep=7
-collection points active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
-collection zz_other active=2 next=3
-item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
-item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
-)DOC",
-     R"DOC(dino8-editor-document 1
-setting keep=7
-collection points active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      ""},
-    {"mode EXTEND over a mixed selection", "points.select_box", {{"mode", "EXTEND"}, {"x0", "1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+    {"mixed corner order", "points.select_box", {{"x0", "4"}, {"x1", "1"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -12664,33 +12664,33 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      ""},
-    {"mode SUBTRACT over a mixed selection", "points.select_box", {{"mode", "SUBTRACT"}, {"x0", "1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+    {"vertical corners reversed", "points.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "5"}, {"y1", "2"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -12698,15 +12698,117 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     ""},
+    {"mode SET over a mixed selection", "points.select_box", {{"mode", "SET"}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=10
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=10
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     ""},
+    {"mode EXTEND over a mixed selection", "points.select_box", {{"mode", "EXTEND"}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=10
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=10
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     ""},
+    {"mode SUBTRACT over a mixed selection", "points.select_box", {{"mode", "SUBTRACT"}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=10
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
+collection zz_other active=2 next=3
+item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
+item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
+)DOC",
+     R"DOC(dino8-editor-document 1
+setting keep=7
+collection points active=0 next=10
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -12760,15 +12862,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -12776,15 +12878,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -12809,190 +12911,190 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
 };
 
 inline const std::vector<Case> k_mas0027_c3 = {
-    {"missing x0", "points.select_box", {{"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+    {"missing x0", "points.select_box", {{"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument x0 must be a finite number"},
-    {"missing y0", "points.select_box", {{"x0", "1"}, {"x1", "4"}, {"y1", "4"}},
+    {"missing y0", "points.select_box", {{"x0", "1"}, {"x1", "4"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument y0 must be a finite number"},
-    {"missing x1", "points.select_box", {{"x0", "1"}, {"y0", "1"}, {"y1", "4"}},
+    {"missing x1", "points.select_box", {{"x0", "1"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument x1 must be a finite number"},
-    {"missing y1", "points.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "1"}},
+    {"missing y1", "points.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "2"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument y1 must be a finite number"},
-    {"not a number", "points.select_box", {{"x0", "a"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+    {"not a number", "points.select_box", {{"x0", "a"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument x0 must be a finite number"},
-    {"a number with a leading space", "points.select_box", {{"x0", " 1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+    {"a number with a leading space", "points.select_box", {{"x0", " 1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument x0 must be a finite number"},
-    {"a number with a trailing space", "points.select_box", {{"x0", "1 "}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+    {"a number with a trailing space", "points.select_box", {{"x0", "1 "}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument x0 must be a finite number"},
-    {"infinite corner", "points.select_box", {{"x0", "1"}, {"x1", "inf"}, {"y0", "1"}, {"y1", "4"}},
+    {"infinite corner", "points.select_box", {{"x0", "1"}, {"x1", "inf"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument x1 must be a finite number"},
-    {"not-a-number corner", "points.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "nan"}},
+    {"not-a-number corner", "points.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "nan"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      "",
      "argument y1 must be a finite number"},
-    {"unknown mode", "points.select_box", {{"mode", "ADD"}, {"x0", "1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+    {"unknown mode", "points.select_box", {{"mode", "ADD"}, {"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -13002,19 +13104,19 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
 };
 
 inline const std::vector<Case> k_mas0027_c4 = {
-    {"edges inside and outside, mode default", "points.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "1"}, {"y1", "4"}},
+    {"edges inside and outside, mode default", "points.select_box", {{"x0", "1"}, {"x1", "4"}, {"y0", "2"}, {"y1", "5"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -13022,33 +13124,33 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
 )DOC",
      ""},
-    {"corners given in the opposite order", "points.select_box", {{"x0", "4"}, {"x1", "1"}, {"y0", "4"}, {"y1", "1"}},
+    {"corners given in the opposite order", "points.select_box", {{"x0", "4"}, {"x1", "1"}, {"y0", "5"}, {"y1", "2"}},
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -13056,15 +13158,15 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -13076,15 +13178,15 @@ inline const RoundTrip k_mas0027_c5 = {"saved document",
     R"DOC(dino8-editor-document 1
 setting keep=7
 collection points active=0 next=10
-item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0
-item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0
-item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0
-item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0
-item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0
-item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0
-item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0
-item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0
-item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0
+item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0
+item id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0
+item id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0
+item id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0
+item id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0
+item id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0
+item id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0
+item id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0
+item id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0
 collection zz_other active=2 next=3
 item id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4
 item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0
@@ -13092,9 +13194,9 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
     {
      {'r', "wrong header version", "dino8-editor-document 1", "dino8-editor-document 2", "not an editor document"},
      {'r', "header with a trailing space", "dino8-editor-document 1\n", "dino8-editor-document 1 \n", "not an editor document"},
-     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection points active=0 next=10\nitem id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\nitem id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=2 a=0 b=0\nitem id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=2 a=0 b=0\nitem id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=2 a=0 b=0\nitem id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1 a=0 b=0\nitem id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=0.5 a=0 b=0\nitem id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4 a=0 b=0\nitem id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=4.5 a=0 b=0\nitem id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=2.5 a=0 b=0\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
+     {'r', "empty text", "dino8-editor-document 1\nsetting keep=7\ncollection points active=0 next=10\nitem id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0\nitem id=2 name=B2 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=0.5 y=3 a=0 b=0\nitem id=3 name=B3 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4 y=3 a=0 b=0\nitem id=4 name=B4 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=4.5 y=3 a=0 b=0\nitem id=5 name=B5 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=2 a=0 b=0\nitem id=6 name=B6 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=1.5 a=0 b=0\nitem id=7 name=B7 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5 a=0 b=0\nitem id=8 name=B8 sel=0 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2 y=5.5 a=0 b=0\nitem id=9 name=B9 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=2.5 y=3.5 a=0 b=0\ncollection zz_other active=2 next=3\nitem id=1 name=Other1 sel=1 hid=1 lock=0 mute=0 group=2 kind=3 tag=4 x=1.5 y=-2 a=3 b=4\nitem id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0 b=0\n", "", "not an editor document"},
      {'r', "collection line removed", "collection points active=0 next=10\n", "", "item before any collection"},
-     {'r', "item line repeated", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\n", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\nitem id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0\n", "repeated item id"},
+     {'r', "item line repeated", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0\n", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0\nitem id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0\n", "repeated item id"},
      {'r', "flag sel is 2", " sel=1 ", " sel=2 ", "bad item flag"},
      {'r', "flag sel is empty", " sel=1 ", " sel= ", "bad item flag"},
      {'r', "flag hid is 2", " hid=0 ", " hid=2 ", "bad item flag"},
@@ -13117,8 +13219,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      {'r', "unknown line appended", "", "bogus\n", "unknown line"},
      {'r', "a blank line appended", "", "\n", "unknown line"},
      {'r', "item with the last field missing", " b=0", "", "unknown line"},
-     {'r', "item with an extra word", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0 extra", "unknown line"},
-     {'r', "item word misspelt", "\nitem id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0", "\nitemx id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=2 a=0 b=0", "unknown line"},
+     {'r', "item with an extra word", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0", "item id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0 extra", "unknown line"},
+     {'r', "item word misspelt", "\nitem id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0", "\nitemx id=1 name=B1 sel=1 hid=0 lock=0 mute=0 group=0 kind=0 tag=0 x=1 y=3 a=0 b=0", "unknown line"},
      {'r', "item field id renamed", " id=", " zid=", "bad item field"},
      {'r', "item field name renamed", " name=", " zname=", "bad item field"},
      {'r', "item field sel renamed", " sel=", " zsel=", "bad item field"},
@@ -13148,8 +13250,8 @@ item id=2 name=Other2 sel=0 hid=0 lock=1 mute=1 group=0 kind=0 tag=0 x=7 y=8 a=0
      {'r', "item x = 'nan'", " x=1", " x=nan", "bad item value"},
      {'r', "item x = '1e999'", " x=1", " x=1e999", "bad item value"},
      {'r', "item x = '5x'", " x=1", " x=5x", "bad item value"},
-     {'r', "item y = 'abc'", " y=2", " y=abc", "bad item value"},
-     {'r', "item y = 'inf'", " y=2", " y=inf", "bad item value"},
+     {'r', "item y = 'abc'", " y=3", " y=abc", "bad item value"},
+     {'r', "item y = 'inf'", " y=3", " y=inf", "bad item value"},
      {'r', "item a = 'abc'", " a=0", " a=abc", "bad item value"},
      {'r', "item a = 'nan'", " a=0", " a=nan", "bad item value"},
      {'r', "item b = 'abc'", " b=0", " b=abc", "bad item value"},

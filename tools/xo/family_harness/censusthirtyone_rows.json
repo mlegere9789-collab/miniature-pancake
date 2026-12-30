@@ -1167,7 +1167,7 @@
    },
    {
     "id": "c2",
-    "text": "10 table cases: corners given in the opposite order; degenerate box on one point; edges inside and outside, mode default; empty collection; mixed corner order; mode EXTEND over a mixed selection; mode SET over a mixed selection; mode SUBTRACT over a mixed selection; negative coordinates; thin box"
+    "text": "11 table cases: corners given in the opposite order; degenerate box on one point; edges inside and outside, mode default; empty collection; mixed corner order; mode EXTEND over a mixed selection; mode SET over a mixed selection; mode SUBTRACT over a mixed selection; negative coordinates; thin box; vertical corners reversed"
    },
    {
     "id": "c3",
@@ -1182,8 +1182,8 @@
     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 104,
-  "corpus": "tables of 104 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 105,
+  "corpus": "tables of 105 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1205,7 +1205,7 @@
    },
    {
     "id": "c2",
-    "text": "10 table cases: corners given in the opposite order; degenerate box on one point; edges inside and outside, mode default; empty collection; mixed corner order; mode EXTEND over a mixed selection; mode SET over a mixed selection; mode SUBTRACT over a mixed selection; negative coordinates; thin box"
+    "text": "11 table cases: corners given in the opposite order; degenerate box on one point; edges inside and outside, mode default; empty collection; mixed corner order; mode EXTEND over a mixed selection; mode SET over a mixed selection; mode SUBTRACT over a mixed selection; negative coordinates; thin box; vertical corners reversed"
    },
    {
     "id": "c3",
@@ -1220,8 +1220,8 @@
     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 104,
-  "corpus": "tables of 104 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 105,
+  "corpus": "tables of 105 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
@@ -1243,7 +1243,7 @@
    },
    {
     "id": "c2",
-    "text": "10 table cases: corners given in the opposite order; degenerate box on one point; edges inside and outside, mode default; empty collection; mixed corner order; mode EXTEND over a mixed selection; mode SET over a mixed selection; mode SUBTRACT over a mixed selection; negative coordinates; thin box"
+    "text": "11 table cases: corners given in the opposite order; degenerate box on one point; edges inside and outside, mode default; empty collection; mixed corner order; mode EXTEND over a mixed selection; mode SET over a mixed selection; mode SUBTRACT over a mixed selection; negative coordinates; thin box; vertical corners reversed"
    },
    {
     "id": "c3",
@@ -1258,8 +1258,8 @@
     "text": "a saved document loads and saves back identically, and 81 textual edits of it (wrong header version; header with a trailing space; empty text; collection line removed; item line repeated; flag sel is 2; flag sel is empty; flag hid is 2; flag hid is empty; flag lock is 2; flag lock is empty; flag mute is 2; flag mute is empty; flag sel has two digits; active names no item; next equals the largest id; next is 0; next is empty; next is above the whole number limit; active is -1; active is not a number; active is empty; active is above the whole number limit; next at the whole number limit; unknown line appended; a blank line appended; item with the last field missing; item with an extra word; item word misspelt; item field id renamed; item field name renamed; item field s) are accepted or refused as the table says: a refusal gives the exact message and leaves the target document alone, an accepted edit saves back as the edited text"
    }
   ],
-  "cases": 104,
-  "corpus": "tables of 104 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
+  "cases": 105,
+  "corpus": "tables of 105 cases in tools/xo/family_harness/gen_censusthirtyone.py (independent Python oracle on plain dicts), grouped into 5 clauses",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "documents compared byte for byte (numbers print with 10 significant digits); messages compared exactly"
