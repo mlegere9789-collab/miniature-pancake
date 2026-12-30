@@ -1,0 +1,172 @@
+{
+ "tool": "mutgate2 2.0",
+ "tests": [
+  "Census29Row"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-kernel/include/dino8/kernel/blender_props29_spec.h:22-84"
+ ],
+ "files": [
+  "dino8-kernel/include/dino8/kernel/blender_props29_spec.h"
+ ],
+ "commit": "b5187f250b7c9e9a82ca2530866f2d6314ec1c91",
+ "seed": "23",
+ "executed_line_count": 2,
+ "candidate_mutants": 1,
+ "baseline": {
+  "Census29Row": {
+   "seconds": 0.11,
+   "checks_ok": 8597,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::Census29Row0664",
+    "extra::Census29Row0665",
+    "extra::Census29Row0666",
+    "extra::Census29Row0667",
+    "extra::Census29Row0668",
+    "extra::Census29Row0670",
+    "extra::Census29Row0672",
+    "extra::Census29Row0674",
+    "extra::Census29Row0676",
+    "extra::Census29Row0679",
+    "extra::Census29Row0681",
+    "extra::Census29Row0683",
+    "extra::Census29Row0684",
+    "extra::Census29Row0689",
+    "extra::Census29Row0690",
+    "extra::Census29Row0694",
+    "extra::Census29Row0698",
+    "extra::Census29Row0699",
+    "extra::Census29Row0702",
+    "extra::Census29Row0706",
+    "extra::Census29Row0707",
+    "extra::Census29Row0708",
+    "extra::Census29Row0710",
+    "extra::Census29Row0711",
+    "extra::Census29Row0727",
+    "extra::Census29Row0728",
+    "extra::Census29Row0729",
+    "extra::Census29Row0732",
+    "extra::Census29Row0733",
+    "extra::Census29Row0734",
+    "extra::Census29Row0735",
+    "extra::Census29Row0736",
+    "extra::Census29Row0744",
+    "extra::Census29Row0745",
+    "extra::Census29Row0750",
+    "extra::Census29Row0757",
+    "extra::Census29Row0765",
+    "extra::Census29Row0767",
+    "extra::Census29Row0774",
+    "extra::Census29Row0789",
+    "extra::Census29Row0796",
+    "extra::Census29Row0841",
+    "extra::Census29Row0843",
+    "extra::Census29Row0849",
+    "extra::Census29Row0850",
+    "extra::Census29Row0852",
+    "extra::Census29Row0859",
+    "extra::Census29Row0873",
+    "extra::Census29Row0877",
+    "extra::Census29Row0880",
+    "extra::Census29Row0926",
+    "extra::Census29Row0927",
+    "extra::Census29Row0929",
+    "extra::Census29Row0930",
+    "extra::Census29Row0931",
+    "extra::Census29Row0932",
+    "extra::Census29Row0933",
+    "extra::Census29Row0934",
+    "extra::Census29Row0961",
+    "extra::Census29Row0995"
+   ],
+   "ok_hash": "a38effb9b98492b0"
+  }
+ },
+ "mutants_tried": 1,
+ "killed": 1,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 1,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/blender_props29_spec.h",
+   "line": 84,
+   "function": "dino8::kernel::blenderprops29::Spec()",
+   "original": "  return t;",
+   "mutated": "  return {};",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "killed_by": "Census29Row"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "return-default": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-kernel/include/dino8/kernel/blender_props29_spec.h :: dino8::kernel::blenderprops29::Spec()": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 1.6,
+  "per_mutant_wall": 1.56,
+  "per_mutant_worker_mean": 0.02,
+  "build_mean": null,
+  "test_mean": 0.02,
+  "baseline_tests": 0.1,
+  "jobs": 2,
+  "schemata_build_total": 1.4,
+  "end_to_end": 8.2
+ },
+ "jobs": 2,
+ "max": 3000,
+ "paths": {
+  "schemata": 1,
+  "fallback_rebuild": 0,
+  "syntax_check_compile_failed": 0,
+  "fallback_compile_failed": 0,
+  "fallback_reasons": {}
+ },
+ "schemata": {
+  "enabled": true,
+  "generations": 1,
+  "builds": 1,
+  "planned_in_pool": 1,
+  "rejected_in_pool": 0
+ },
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-kernel/include/dino8/kernel/blender_props29_spec.h",
+   "line": 84,
+   "function": "dino8::kernel::blenderprops29::Spec()",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return t;",
+   "mutated": "  return {};",
+   "mutant_id": 1,
+   "path": "schemata",
+   "killed_by": "Census29Row",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.02,
+   "seconds": 0.02
+  }
+ ]
+}

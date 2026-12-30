@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dino8-kernel/include/dino8/kernel/blender_props29.h",
+  "line": 207,
+  "original": "    for (std::size_t k = 0; k < spec.size(); ++k)",
+  "mutated": "    for (std::size_t k = 0; k <= spec.size(); ++k)",
+  "status": "killed (test failed)",
+  "detail": ""
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/blender_props29.h",
+  "line": 175,
+  "original": "    while (pos < text.size()) {",
+  "mutated": "    while (pos <= text.size()) {",
+  "status": "survived (clean under address and undefined-behaviour sanitizers)",
+  "detail": ""
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/blender_props29.h",
+  "line": 29,
+  "original": "  if (i < s.size() && s[i] == '-') {",
+  "mutated": "  if (i <= s.size() && s[i] == '-') {",
+  "status": "survived (clean under address and undefined-behaviour sanitizers)",
+  "detail": ""
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/blender_props29.h",
+  "line": 34,
+  "original": "  while (i < s.size() && s[i] >= '0' && s[i] <= '9') ++i;",
+  "mutated": "  while (i <= s.size() && s[i] >= '0' && s[i] <= '9') ++i;",
+  "status": "survived (clean under address and undefined-behaviour sanitizers)",
+  "detail": ""
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/blender_props29.h",
+  "line": 38,
+  "original": "  if (i < s.size() && s[i] == '.') {",
+  "mutated": "  if (i <= s.size() && s[i] == '.') {",
+  "status": "survived (clean under address and undefined-behaviour sanitizers)",
+  "detail": ""
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/blender_props29.h",
+  "line": 41,
+  "original": "    while (i < s.size() && s[i] >= '0' && s[i] <= '9') ++i;",
+  "mutated": "    while (i <= s.size() && s[i] >= '0' && s[i] <= '9') ++i;",
+  "status": "survived (clean under address and undefined-behaviour sanitizers)",
+  "detail": ""
+ }
+]

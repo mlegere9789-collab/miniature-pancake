@@ -1,0 +1,2137 @@
+{
+ "batch_id": "p2-census29",
+ "branch": "w0-p2-census29",
+ "split_rows": [
+  "D8-BLENDER-SPLITB-8301",
+  "D8-BLENDER-SPLITB-8302",
+  "D8-BLENDER-SPLITB-8303",
+  "D8-BLENDER-SPLITB-8304",
+  "D8-BLENDER-SPLITB-8305",
+  "D8-BLENDER-SPLITB-8306",
+  "D8-BLENDER-SPLITB-8307",
+  "D8-BLENDER-SPLITB-8308",
+  "D8-BLENDER-SPLITB-8309",
+  "D8-BLENDER-SPLITB-8310",
+  "D8-BLENDER-SPLITB-8311",
+  "D8-BLENDER-SPLITB-8312",
+  "D8-BLENDER-SPLITB-8313",
+  "D8-BLENDER-SPLITB-8314",
+  "D8-BLENDER-SPLITB-8315",
+  "D8-BLENDER-SPLITB-8316",
+  "D8-BLENDER-SPLITB-8317",
+  "D8-BLENDER-SPLITB-8318",
+  "D8-BLENDER-SPLITB-8319",
+  "D8-BLENDER-SPLITB-8320",
+  "D8-BLENDER-SPLITB-8321",
+  "D8-BLENDER-SPLITB-8322",
+  "D8-BLENDER-SPLITB-8323",
+  "D8-BLENDER-SPLITB-8324",
+  "D8-BLENDER-SPLITB-8325",
+  "D8-BLENDER-SPLITB-8326",
+  "D8-BLENDER-SPLITB-8327",
+  "D8-BLENDER-SPLITB-8328",
+  "D8-BLENDER-SPLITB-8329",
+  "D8-BLENDER-SPLITB-8330",
+  "D8-BLENDER-SPLITB-8331",
+  "D8-BLENDER-SPLITB-8332",
+  "D8-BLENDER-SPLITB-8333",
+  "D8-BLENDER-SPLITB-8334",
+  "D8-BLENDER-SPLITB-8335",
+  "D8-BLENDER-SPLITB-8336",
+  "D8-BLENDER-SPLITB-8337",
+  "D8-BLENDER-SPLITB-8338",
+  "D8-BLENDER-SPLITB-8339",
+  "D8-BLENDER-SPLITB-8340",
+  "D8-BLENDER-SPLITB-8341",
+  "D8-BLENDER-SPLITB-8342",
+  "D8-BLENDER-SPLITB-8343",
+  "D8-BLENDER-SPLITB-8344",
+  "D8-BLENDER-SPLITB-8345",
+  "D8-BLENDER-SPLITB-8346",
+  "D8-BLENDER-SPLITB-8347",
+  "D8-BLENDER-SPLITB-8348",
+  "D8-BLENDER-SPLITB-8349",
+  "D8-BLENDER-SPLITB-8350",
+  "D8-BLENDER-SPLITB-8351",
+  "D8-BLENDER-SPLITB-8352",
+  "D8-BLENDER-SPLITB-8353",
+  "D8-BLENDER-SPLITB-8354",
+  "D8-BLENDER-SPLITB-8355",
+  "D8-BLENDER-SPLITB-8356",
+  "D8-BLENDER-SPLITB-8357",
+  "D8-BLENDER-SPLITB-8358",
+  "D8-BLENDER-SPLITB-8359",
+  "D8-BLENDER-SPLITB-8360"
+ ],
+ "legacy": false,
+ "claim_map": {
+  "gP": "blender_props29.h lines 26-248: NormaliseDecimal, Validate (every kind), Registry (Has, Get, Set, Undo, Redo, ToText, FromText, Find), the unit table Units, FindUnit, ConvertUnit and LengthInMetres",
+  "gS": "blender_props29_spec.h lines 22-84: the spec table Spec() (names, kinds, ranges, choices and defaults of the 60 properties)"
+ },
+ "rows": [
+  {
+   "id": "D8-BLENDER-CENSUS-0664",
+   "tests": [
+    "extra::Census29Row0664"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0665",
+   "tests": [
+    "extra::Census29Row0665"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0666",
+   "tests": [
+    "extra::Census29Row0666"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0667",
+   "tests": [
+    "extra::Census29Row0667"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0668",
+   "tests": [
+    "extra::Census29Row0668"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0670",
+   "tests": [
+    "extra::Census29Row0670"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0672",
+   "tests": [
+    "extra::Census29Row0672"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0674",
+   "tests": [
+    "extra::Census29Row0674"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0676",
+   "tests": [
+    "extra::Census29Row0676"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0679",
+   "tests": [
+    "extra::Census29Row0679"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0681",
+   "tests": [
+    "extra::Census29Row0681"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0683",
+   "tests": [
+    "extra::Census29Row0683"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0684",
+   "tests": [
+    "extra::Census29Row0684"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0689",
+   "tests": [
+    "extra::Census29Row0689"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0690",
+   "tests": [
+    "extra::Census29Row0690"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0995",
+   "tests": [
+    "extra::Census29Row0995"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0694",
+   "tests": [
+    "extra::Census29Row0694"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0698",
+   "tests": [
+    "extra::Census29Row0698"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0699",
+   "tests": [
+    "extra::Census29Row0699"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0702",
+   "tests": [
+    "extra::Census29Row0702"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0706",
+   "tests": [
+    "extra::Census29Row0706"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0707",
+   "tests": [
+    "extra::Census29Row0707"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0708",
+   "tests": [
+    "extra::Census29Row0708"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0710",
+   "tests": [
+    "extra::Census29Row0710"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0711",
+   "tests": [
+    "extra::Census29Row0711"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0727",
+   "tests": [
+    "extra::Census29Row0727"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0728",
+   "tests": [
+    "extra::Census29Row0728"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0729",
+   "tests": [
+    "extra::Census29Row0729"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0732",
+   "tests": [
+    "extra::Census29Row0732"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0733",
+   "tests": [
+    "extra::Census29Row0733"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0734",
+   "tests": [
+    "extra::Census29Row0734"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0735",
+   "tests": [
+    "extra::Census29Row0735"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0736",
+   "tests": [
+    "extra::Census29Row0736"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0744",
+   "tests": [
+    "extra::Census29Row0744"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0745",
+   "tests": [
+    "extra::Census29Row0745"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0750",
+   "tests": [
+    "extra::Census29Row0750"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0757",
+   "tests": [
+    "extra::Census29Row0757"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0765",
+   "tests": [
+    "extra::Census29Row0765"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0767",
+   "tests": [
+    "extra::Census29Row0767"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0774",
+   "tests": [
+    "extra::Census29Row0774"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0789",
+   "tests": [
+    "extra::Census29Row0789"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0796",
+   "tests": [
+    "extra::Census29Row0796"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0841",
+   "tests": [
+    "extra::Census29Row0841"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0843",
+   "tests": [
+    "extra::Census29Row0843"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0849",
+   "tests": [
+    "extra::Census29Row0849"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0850",
+   "tests": [
+    "extra::Census29Row0850"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0852",
+   "tests": [
+    "extra::Census29Row0852"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0859",
+   "tests": [
+    "extra::Census29Row0859"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0873",
+   "tests": [
+    "extra::Census29Row0873"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 3,
+   "own_killed": 3
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0877",
+   "tests": [
+    "extra::Census29Row0877"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0880",
+   "tests": [
+    "extra::Census29Row0880"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0926",
+   "tests": [
+    "extra::Census29Row0926"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0927",
+   "tests": [
+    "extra::Census29Row0927"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    },
+    {
+     "id": "6",
+     "text": "the length in metres of a value in a length unit is value x scale x the unit's factor, and an unknown unit is refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0929",
+   "tests": [
+    "extra::Census29Row0929"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    },
+    {
+     "id": "6",
+     "text": "converting a value between any two units of the quantity follows the closed form (factor to the base unit, and the shift for temperature) and the property's choices are exactly the units; unknown units and quantities are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0930",
+   "tests": [
+    "extra::Census29Row0930"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    },
+    {
+     "id": "6",
+     "text": "converting a value between any two units of the quantity follows the closed form (factor to the base unit, and the shift for temperature) and the property's choices are exactly the units; unknown units and quantities are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0931",
+   "tests": [
+    "extra::Census29Row0931"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    },
+    {
+     "id": "6",
+     "text": "converting a value between any two units of the quantity follows the closed form (factor to the base unit, and the shift for temperature) and the property's choices are exactly the units; unknown units and quantities are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0932",
+   "tests": [
+    "extra::Census29Row0932"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    },
+    {
+     "id": "6",
+     "text": "converting a value between any two units of the quantity follows the closed form (factor to the base unit, and the shift for temperature) and the property's choices are exactly the units; unknown units and quantities are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0933",
+   "tests": [
+    "extra::Census29Row0933"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    },
+    {
+     "id": "6",
+     "text": "converting a value between any two units of the quantity follows the closed form (factor to the base unit, and the shift for temperature) and the property's choices are exactly the units; unknown units and quantities are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 1,
+   "own_killed": 1
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0934",
+   "tests": [
+    "extra::Census29Row0934"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  },
+  {
+   "id": "D8-BLENDER-CENSUS-0961",
+   "tests": [
+    "extra::Census29Row0961"
+   ],
+   "clauses": [
+    {
+     "id": "1",
+     "text": "the property is declared with its own default value, setting the default is accepted and records no undo step, and an undeclared name is unknown"
+    },
+    {
+     "id": "2",
+     "text": "every accepted text is stored in its normalised form and is one undo step exactly when it changes the value"
+    },
+    {
+     "id": "3",
+     "text": "every refused text is refused with a message that names the property and the reason, and the value and the undo history stay as they were"
+    },
+    {
+     "id": "4",
+     "text": "each change is one undo step: undo restores the earlier value, redo applies it again, a set to the held value records nothing, and a new change ends the redo chain"
+    },
+    {
+     "id": "5",
+     "text": "the whole registry saves as one name=value line per property and reloads to the same values; a bad line, an unknown name, a repeated name or a line without = refuses the whole load and names the line; a property the text leaves out gets its default"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census29_gate/gP.json",
+    "parity/qc/w0_p2_census29_gate/gS.json"
+   ],
+   "own_mutants": 5,
+   "own_killed": 5
+  }
+ ]
+}

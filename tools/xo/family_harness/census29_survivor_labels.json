@@ -1,0 +1,80 @@
+[
+ {
+  "file": "blender_props29.h",
+  "line": 29,
+  "kind": "equivalent",
+  "reason": "i < s.size() to i <= s.size(): for i == size() the read s[i] is the terminating NUL of std::string (defined since C++11), which is neither '-', a digit nor '.', so the second operand is false and the result is the same as with the strict bound"
+ },
+ {
+  "file": "blender_props29.h",
+  "line": 34,
+  "kind": "equivalent",
+  "reason": "i < s.size() to i <= s.size(): for i == size() the read s[i] is the terminating NUL of std::string (defined since C++11), which is neither '-', a digit nor '.', so the second operand is false and the result is the same as with the strict bound"
+ },
+ {
+  "file": "blender_props29.h",
+  "line": 38,
+  "kind": "equivalent",
+  "reason": "i < s.size() to i <= s.size(): for i == size() the read s[i] is the terminating NUL of std::string (defined since C++11), which is neither '-', a digit nor '.', so the second operand is false and the result is the same as with the strict bound"
+ },
+ {
+  "file": "blender_props29.h",
+  "line": 41,
+  "kind": "equivalent",
+  "reason": "i < s.size() to i <= s.size(): for i == size() the read s[i] is the terminating NUL of std::string (defined since C++11), which is neither '-', a digit nor '.', so the second operand is false and the result is the same as with the strict bound"
+ },
+ {
+  "file": "blender_props29.h",
+  "line": 43,
+  "kind": "equivalent",
+  "reason": "s.substr(fb, i - fb) to s.substr(fb, i + fb): the count only matters when it is smaller than the rest of the string; the fraction digits run to the end of s whenever the text is accepted (i == s.size() is checked next), and substr clamps a larger count to the end, so the accepted result is identical; when the check fails the value of fp is never used"
+ },
+ {
+  "file": "blender_props29.h",
+  "line": 59,
+  "kind": "equivalent",
+  "reason": "double v = 0.0 to 1.0: v is written by NormaliseDecimal on every path that then reads it (the Bool, Enum and Text kinds never read it, and every other branch returns before a read when the call fails), so the initial value is dead"
+ },
+ {
+  "file": "blender_props29.h",
+  "line": 64,
+  "kind": "equivalent",
+  "reason": "return \"\" to return {}: a value-initialised std::string is the empty string, the same value as the literal \"\""
+ },
+ {
+  "file": "blender_props29.h",
+  "line": 72,
+  "kind": "equivalent",
+  "reason": "return \"\" to return {}: a value-initialised std::string is the empty string, the same value as the literal \"\""
+ },
+ {
+  "file": "blender_props29.h",
+  "line": 78,
+  "kind": "equivalent",
+  "reason": "return \"\" to return {}: a value-initialised std::string is the empty string, the same value as the literal \"\""
+ },
+ {
+  "file": "blender_props29.h",
+  "line": 83,
+  "kind": "equivalent",
+  "reason": "return \"\" to return {}: a value-initialised std::string is the empty string, the same value as the literal \"\""
+ },
+ {
+  "file": "blender_props29.h",
+  "line": 91,
+  "kind": "equivalent",
+  "reason": "return \"\" to return {}: a value-initialised std::string is the empty string, the same value as the literal \"\""
+ },
+ {
+  "file": "blender_props29.h",
+  "line": 112,
+  "kind": "equivalent",
+  "reason": "return \"\" to return {}: a value-initialised std::string is the empty string, the same value as the literal \"\""
+ },
+ {
+  "file": "blender_props29.h",
+  "line": 175,
+  "kind": "equivalent",
+  "reason": "pos < text.size() to pos <= text.size(): the extra iteration happens only for pos == size (text ended with a line feed): find gives npos, the line is empty, the iteration counts a line and skips it (continue) and pos becomes size + 1, so nothing observable changes (line numbers after it do not exist); also run under AddressSanitizer with no abort"
+ }
+]

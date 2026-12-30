@@ -28,17 +28,24 @@ def main():
         d = json.load(open(os.path.join(out_dir, "%s.json" % g)))
         assert d["commit"].startswith(commit) or commit.startswith(d["commit"][:8]), (g, d["commit"], commit)
         gate[g] = d
+    own = json.load(open(os.path.join(src, "own_table.json")))
+    shutil.copyfile(os.path.join(src, "own_table.json"), os.path.join(out_dir, "own_table.json"))
+    per = {}
+    for m in own["mutants"]:
+        c = per.setdefault("D8-BLENDER-CENSUS-" + m["row"], [0, 0])
+        c[0] += 1
+        c[1] += 1 if m["killed"] else 0
     rows, lines = [], []
     gf = ["parity/qc/w0_p2_census29_gate/%s.json" % g for g in GROUPS]
     scope = "every mutant of the claimed lines (" + "; ".join(GROUPS.values()) + ") with --max-per-line 100 and a --max above the mutant count, so no mutant is sampled out, seed " + seed + ", at the branch tip code"
     rate = min(gate[g]["kill_rate"] for g in GROUPS)
     total = sum(gate[g]["mutants_tried"] for g in GROUPS)
     for spec in ROWS:
-        rows.append({"id": spec["id"], "tests": spec["tests"], "clauses": [{"id": str(i + 1), "text": c} for i, c in enumerate(spec["clauses"])], "gate_files": gf, "own_mutants": 0, "own_killed": 0})
+        rows.append({"id": spec["id"], "tests": spec["tests"], "clauses": [{"id": str(i + 1), "text": c} for i, c in enumerate(spec["clauses"])], "gate_files": gf, "own_mutants": per.get(spec["id"], [0, 0])[0], "own_killed": per.get(spec["id"], [0, 0])[1]})
         lines.append({"row": spec["id"], "tests": spec["tests"], "files": sum((FILES[g] for g in GROUPS), []), "gate_files": gf, "gate_kill_rate": rate, "gate_mutants": total,
-                      "gate_group": "census29_family", "gate_scope": scope,
+                      "gate_group": "census29_family", "gate_scope": scope + "; the table of blender_props29_spec.h is also covered by 176 own mutants (own_table.json: every limit of a whole-number, decimal, three-number and text property moved by one step either way, every default changed), all killed",
                       "survivors_justified": ["every survivor is labelled in parity/qc/w0_p2_census29_gate/survivors.json (equivalent with proof, outside the claim with reason, or killed under AddressSanitizer)"],
-                      "own_mutants": 0, "own_killed": 0})
+                      "own_mutants": per.get(spec["id"], [0, 0])[0], "own_killed": per.get(spec["id"], [0, 0])[1]})
     man = {"batch_id": "p2-census29", "branch": "w0-p2-census29", "split_rows": sorted(s["remainder"] for s in ROWS), "legacy": False, "claim_map": GROUPS, "rows": rows}
     with open(os.path.join(ROOT, "tools", "xo", "batch_census29.json"), "w") as f:
         json.dump(man, f, indent=1)

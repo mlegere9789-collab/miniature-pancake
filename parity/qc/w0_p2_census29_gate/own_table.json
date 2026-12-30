@@ -1,0 +1,1238 @@
+{
+ "own_mutants": 176,
+ "own_killed": 176,
+ "mutants": [
+  {
+   "id": 1,
+   "row": "0664",
+   "property": "render.engine",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 2,
+   "row": "0665",
+   "property": "render.device",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 3,
+   "row": "0666",
+   "property": "render.feature_set",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 4,
+   "row": "0667",
+   "property": "sampling.viewport.noise_threshold",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 5,
+   "row": "0667",
+   "property": "sampling.viewport.noise_threshold",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 6,
+   "row": "0667",
+   "property": "sampling.viewport.noise_threshold",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 7,
+   "row": "0667",
+   "property": "sampling.viewport.noise_threshold",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 8,
+   "row": "0667",
+   "property": "sampling.viewport.noise_threshold",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 9,
+   "row": "0668",
+   "property": "sampling.viewport.max_samples",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 10,
+   "row": "0668",
+   "property": "sampling.viewport.max_samples",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 11,
+   "row": "0668",
+   "property": "sampling.viewport.max_samples",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 12,
+   "row": "0668",
+   "property": "sampling.viewport.max_samples",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 13,
+   "row": "0668",
+   "property": "sampling.viewport.max_samples",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 14,
+   "row": "0670",
+   "property": "sampling.viewport.denoise",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 15,
+   "row": "0672",
+   "property": "sampling.render.max_samples",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 16,
+   "row": "0672",
+   "property": "sampling.render.max_samples",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 17,
+   "row": "0672",
+   "property": "sampling.render.max_samples",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 18,
+   "row": "0672",
+   "property": "sampling.render.max_samples",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 19,
+   "row": "0672",
+   "property": "sampling.render.max_samples",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 20,
+   "row": "0674",
+   "property": "sampling.time_limit",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 21,
+   "row": "0674",
+   "property": "sampling.time_limit",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 22,
+   "row": "0674",
+   "property": "sampling.time_limit",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 23,
+   "row": "0674",
+   "property": "sampling.time_limit",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 24,
+   "row": "0674",
+   "property": "sampling.time_limit",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 25,
+   "row": "0676",
+   "property": "sampling.denoiser",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 26,
+   "row": "0679",
+   "property": "sampling.denoise_quality",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 27,
+   "row": "0681",
+   "property": "sampling.pattern",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 28,
+   "row": "0683",
+   "property": "sampling.seed",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 29,
+   "row": "0683",
+   "property": "sampling.seed",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 30,
+   "row": "0683",
+   "property": "sampling.seed",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 31,
+   "row": "0683",
+   "property": "sampling.seed",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 32,
+   "row": "0683",
+   "property": "sampling.seed",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 33,
+   "row": "0684",
+   "property": "sampling.animated_seed",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 34,
+   "row": "0689",
+   "property": "paths.min_bounces",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 35,
+   "row": "0689",
+   "property": "paths.min_bounces",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 36,
+   "row": "0689",
+   "property": "paths.min_bounces",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 37,
+   "row": "0689",
+   "property": "paths.min_bounces",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 38,
+   "row": "0689",
+   "property": "paths.min_bounces",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 39,
+   "row": "0690",
+   "property": "paths.max_total",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 40,
+   "row": "0690",
+   "property": "paths.max_total",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 41,
+   "row": "0690",
+   "property": "paths.max_total",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 42,
+   "row": "0690",
+   "property": "paths.max_total",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 43,
+   "row": "0690",
+   "property": "paths.max_total",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 44,
+   "row": "0995",
+   "property": "light.color",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 45,
+   "row": "0995",
+   "property": "light.color",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 46,
+   "row": "0995",
+   "property": "light.color",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 47,
+   "row": "0995",
+   "property": "light.color",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 48,
+   "row": "0995",
+   "property": "light.color",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 49,
+   "row": "0694",
+   "property": "paths.max_volume",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 50,
+   "row": "0694",
+   "property": "paths.max_volume",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 51,
+   "row": "0694",
+   "property": "paths.max_volume",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 52,
+   "row": "0694",
+   "property": "paths.max_volume",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 53,
+   "row": "0694",
+   "property": "paths.max_volume",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 54,
+   "row": "0698",
+   "property": "paths.caustics_filter_glossy",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 55,
+   "row": "0698",
+   "property": "paths.caustics_filter_glossy",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 56,
+   "row": "0698",
+   "property": "paths.caustics_filter_glossy",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 57,
+   "row": "0698",
+   "property": "paths.caustics_filter_glossy",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 58,
+   "row": "0698",
+   "property": "paths.caustics_filter_glossy",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 59,
+   "row": "0699",
+   "property": "paths.reflective_caustics",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 60,
+   "row": "0702",
+   "property": "paths.fast_gi_method",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 61,
+   "row": "0706",
+   "property": "volumes.max_steps",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 62,
+   "row": "0706",
+   "property": "volumes.max_steps",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 63,
+   "row": "0706",
+   "property": "volumes.max_steps",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 64,
+   "row": "0706",
+   "property": "volumes.max_steps",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 65,
+   "row": "0706",
+   "property": "volumes.max_steps",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 66,
+   "row": "0707",
+   "property": "curves.shape",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 67,
+   "row": "0708",
+   "property": "curves.subdivisions",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 68,
+   "row": "0708",
+   "property": "curves.subdivisions",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 69,
+   "row": "0708",
+   "property": "curves.subdivisions",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 70,
+   "row": "0708",
+   "property": "curves.subdivisions",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 71,
+   "row": "0708",
+   "property": "curves.subdivisions",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 72,
+   "row": "0710",
+   "property": "simplify.viewport.child_particles",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 73,
+   "row": "0710",
+   "property": "simplify.viewport.child_particles",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 74,
+   "row": "0710",
+   "property": "simplify.viewport.child_particles",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 75,
+   "row": "0710",
+   "property": "simplify.viewport.child_particles",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 76,
+   "row": "0710",
+   "property": "simplify.viewport.child_particles",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 77,
+   "row": "0711",
+   "property": "simplify.viewport.texture_limit",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 78,
+   "row": "0727",
+   "property": "film.pixel_filter",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 79,
+   "row": "0728",
+   "property": "film.filter_width",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 80,
+   "row": "0728",
+   "property": "film.filter_width",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 81,
+   "row": "0728",
+   "property": "film.filter_width",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 82,
+   "row": "0728",
+   "property": "film.filter_width",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 83,
+   "row": "0728",
+   "property": "film.filter_width",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 84,
+   "row": "0729",
+   "property": "film.transparent",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 85,
+   "row": "0732",
+   "property": "film.overscan",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 86,
+   "row": "0732",
+   "property": "film.overscan",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 87,
+   "row": "0732",
+   "property": "film.overscan",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 88,
+   "row": "0732",
+   "property": "film.overscan",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 89,
+   "row": "0732",
+   "property": "film.overscan",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 90,
+   "row": "0733",
+   "property": "performance.threads_mode",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 91,
+   "row": "0734",
+   "property": "performance.threads",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 92,
+   "row": "0734",
+   "property": "performance.threads",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 93,
+   "row": "0734",
+   "property": "performance.threads",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 94,
+   "row": "0734",
+   "property": "performance.threads",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 95,
+   "row": "0734",
+   "property": "performance.threads",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 96,
+   "row": "0735",
+   "property": "performance.tile_size",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 97,
+   "row": "0735",
+   "property": "performance.tile_size",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 98,
+   "row": "0735",
+   "property": "performance.tile_size",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 99,
+   "row": "0735",
+   "property": "performance.tile_size",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 100,
+   "row": "0735",
+   "property": "performance.tile_size",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 101,
+   "row": "0736",
+   "property": "performance.persistent_data",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 102,
+   "row": "0744",
+   "property": "bake.margin",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 103,
+   "row": "0744",
+   "property": "bake.margin",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 104,
+   "row": "0744",
+   "property": "bake.margin",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 105,
+   "row": "0744",
+   "property": "bake.margin",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 106,
+   "row": "0744",
+   "property": "bake.margin",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 107,
+   "row": "0745",
+   "property": "bake.margin_type",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 108,
+   "row": "0750",
+   "property": "bake.target",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 109,
+   "row": "0757",
+   "property": "color.view_transform",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 110,
+   "row": "0765",
+   "property": "eevee.raytracing_method",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 111,
+   "row": "0767",
+   "property": "eevee.raytracing_max_roughness",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 112,
+   "row": "0767",
+   "property": "eevee.raytracing_max_roughness",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 113,
+   "row": "0767",
+   "property": "eevee.raytracing_max_roughness",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 114,
+   "row": "0767",
+   "property": "eevee.raytracing_max_roughness",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 115,
+   "row": "0767",
+   "property": "eevee.raytracing_max_roughness",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 116,
+   "row": "0774",
+   "property": "eevee.horizon_slices",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 117,
+   "row": "0774",
+   "property": "eevee.horizon_slices",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 118,
+   "row": "0774",
+   "property": "eevee.horizon_slices",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 119,
+   "row": "0774",
+   "property": "eevee.horizon_slices",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 120,
+   "row": "0774",
+   "property": "eevee.horizon_slices",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 121,
+   "row": "0789",
+   "property": "eevee.motion_blur_position",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 122,
+   "row": "0796",
+   "property": "eevee.render_samples",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 123,
+   "row": "0796",
+   "property": "eevee.render_samples",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 124,
+   "row": "0796",
+   "property": "eevee.render_samples",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 125,
+   "row": "0796",
+   "property": "eevee.render_samples",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 126,
+   "row": "0796",
+   "property": "eevee.render_samples",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 127,
+   "row": "0841",
+   "property": "output.stereoscopy",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 128,
+   "row": "0843",
+   "property": "output.path",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 129,
+   "row": "0843",
+   "property": "output.path",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 130,
+   "row": "0843",
+   "property": "output.path",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 131,
+   "row": "0849",
+   "property": "output.file_format",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 132,
+   "row": "0850",
+   "property": "output.color_mode",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 133,
+   "row": "0852",
+   "property": "output.compression",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 134,
+   "row": "0852",
+   "property": "output.compression",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 135,
+   "row": "0852",
+   "property": "output.compression",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 136,
+   "row": "0852",
+   "property": "output.compression",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 137,
+   "row": "0852",
+   "property": "output.compression",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 138,
+   "row": "0859",
+   "property": "output.bitrate",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 139,
+   "row": "0859",
+   "property": "output.bitrate",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 140,
+   "row": "0859",
+   "property": "output.bitrate",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 141,
+   "row": "0859",
+   "property": "output.bitrate",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 142,
+   "row": "0859",
+   "property": "output.bitrate",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 143,
+   "row": "0873",
+   "property": "metadata.note",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 144,
+   "row": "0873",
+   "property": "metadata.note",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 145,
+   "row": "0873",
+   "property": "metadata.note",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 146,
+   "row": "0877",
+   "property": "post.dither",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 147,
+   "row": "0877",
+   "property": "post.dither",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 148,
+   "row": "0877",
+   "property": "post.dither",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 149,
+   "row": "0877",
+   "property": "post.dither",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 150,
+   "row": "0877",
+   "property": "post.dither",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 151,
+   "row": "0880",
+   "property": "viewlayer.samples",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 152,
+   "row": "0880",
+   "property": "viewlayer.samples",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 153,
+   "row": "0880",
+   "property": "viewlayer.samples",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 154,
+   "row": "0880",
+   "property": "viewlayer.samples",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 155,
+   "row": "0880",
+   "property": "viewlayer.samples",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 156,
+   "row": "0926",
+   "property": "scene.unit_system",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 157,
+   "row": "0927",
+   "property": "scene.unit_scale",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 158,
+   "row": "0927",
+   "property": "scene.unit_scale",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 159,
+   "row": "0927",
+   "property": "scene.unit_scale",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 160,
+   "row": "0927",
+   "property": "scene.unit_scale",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 161,
+   "row": "0927",
+   "property": "scene.unit_scale",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 162,
+   "row": "0929",
+   "property": "scene.length_unit",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 163,
+   "row": "0930",
+   "property": "scene.mass_unit",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 164,
+   "row": "0931",
+   "property": "scene.time_unit",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 165,
+   "row": "0932",
+   "property": "scene.temperature_unit",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 166,
+   "row": "0933",
+   "property": "scene.rotation_unit",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 167,
+   "row": "0934",
+   "property": "scene.gravity",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 168,
+   "row": "0934",
+   "property": "scene.gravity",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 169,
+   "row": "0934",
+   "property": "scene.gravity",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 170,
+   "row": "0934",
+   "property": "scene.gravity",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 171,
+   "row": "0934",
+   "property": "scene.gravity",
+   "mutant": "default with a letter appended",
+   "killed": true
+  },
+  {
+   "id": 172,
+   "row": "0961",
+   "property": "object.location",
+   "mutant": "lower limit up (one for whole numbers, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 173,
+   "row": "0961",
+   "property": "object.location",
+   "mutant": "lower limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 174,
+   "row": "0961",
+   "property": "object.location",
+   "mutant": "upper limit up (one for whole numbers and text, 0.1 percent else)",
+   "killed": true
+  },
+  {
+   "id": 175,
+   "row": "0961",
+   "property": "object.location",
+   "mutant": "upper limit down (same step)",
+   "killed": true
+  },
+  {
+   "id": 176,
+   "row": "0961",
+   "property": "object.location",
+   "mutant": "default with a letter appended",
+   "killed": true
+  }
+ ]
+}
