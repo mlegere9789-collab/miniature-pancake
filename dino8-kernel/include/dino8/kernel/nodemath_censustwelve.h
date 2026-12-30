@@ -267,10 +267,10 @@ inline bool SharpEdgesByAngle(const std::vector<V3>& verts, const std::vector<st
   std::map<std::pair<int, int>, std::vector<int>> edge_faces;
   for (std::size_t f = 0; f < faces.size(); ++f) {
     const std::vector<int>& fc = faces.at(f);
+    for (int v : fc) if (v < 0 || v >= count) return false;
     V3 n{0, 0, 0};
     for (std::size_t i = 0; i < fc.size(); ++i) {
       const int i0 = fc.at(i), i1 = fc.at((i + 1) % fc.size());
-      if (i0 < 0 || i1 < 0 || i0 >= count || i1 >= count) return false;
       const V3 p = verts.at(static_cast<std::size_t>(i0)), q = verts.at(static_cast<std::size_t>(i1));
       n.x += (p.y - q.y) * (p.z + q.z);
       n.y += (p.z - q.z) * (p.x + q.x);
