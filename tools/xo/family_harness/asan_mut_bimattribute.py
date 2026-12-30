@@ -21,12 +21,17 @@ for ln, sub in want:
     text[ln - 1] = m["mutated"]
     inc = os.path.join(work, "inc_%d" % ln, "dino8", "kernel")
     os.makedirs(inc)
-    open(os.path.join(inc, "sq32_bimattribute.h"), "w", encoding="utf-8").write("\n".join(text))
+    srcs = [W + "/dino8-kernel/src/arch_calc.cpp", W + "/dino8-kernel/src/sq17_bim_arch.cpp"]
+    if m["file"].endswith(".h"):
+        open(os.path.join(inc, "sq32_bimattribute.h"), "w", encoding="utf-8").write("\n".join(text))
+    else:  # a mutant in a source file replaces that file in the build
+        mut = os.path.join(work, "mut_%d.cpp" % ln)
+        open(mut, "w", encoding="utf-8").write("\n".join(text))
+        srcs = [mut if s.endswith(os.path.basename(m["file"])) else s for s in srcs]
     exe = os.path.join(work, "t_%d" % ln)
     cmd = ["g++", "-std=gnu++17", "-O1", "-g", "-fsanitize=address,undefined,float-cast-overflow", "-fno-omit-frame-pointer", "-fno-sanitize-recover=undefined", "-D_GLIBCXX_ASSERTIONS",
            "-I" + os.path.join(work, "inc_%d" % ln), "-I" + W + "/dino8-kernel/include", "-I" + W + "/dino8-kernel/tests", "-I" + W + "/dino8-kernel/tests/extra",
-           W + "/dino8-kernel/tests/test_registry.cpp", W + "/dino8-kernel/tests/extra/fam_bimattribute_tests.cpp", W + "/dino8-kernel/src/arch_calc.cpp",
-           W + "/dino8-kernel/src/sq17_bim_arch.cpp", main_cpp, "-o", exe]
+           W + "/dino8-kernel/tests/test_registry.cpp", W + "/dino8-kernel/tests/extra/fam_bimattribute_tests.cpp"] + srcs + [main_cpp, "-o", exe]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode != 0:
         print("compile failed", ln, r.stderr[-400:]); results.append({"line": ln, "mutated": m["mutated"], "status": "compile failed"}); continue
