@@ -2,18 +2,9 @@
 // Case tables of the census32 family (Dino 8 core nodes). Every expected value comes from the Python oracle of the generator.
 #pragma once
 
+#include "../fam_censusthirtytwo_types.h"
+
 namespace fam_censusthirtytwo {
-struct Case {
-  const char* key;
-  const char* clause;
-  const char* label;
-  const char* kind;
-  const char* node;
-  const char* args;
-  const char* expect;
-  double tol;
-  int mode;
-};
 inline const Case k_cases[] = {
     {"List.Create", "c1", "declared ports of List.Create", "describe", "List.Create", R"D8([])D8", R"D8(List.Create(item:any...)->list)D8", 0.0, -1},
     {"List.Create", "c2", "List.Create []", "ok", "List.Create", R"D8([])D8", R"D8([])D8", 1e-12, -1},

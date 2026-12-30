@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "dino8/kernel/corenode_library.h"
+#include "fam_censusthirtytwo_types.h"
 #include "fam_harness.h"
 #include "test_registry.h"
 
@@ -256,10 +257,10 @@ inline void RunCase(const char* row, const Case& c) {
 }
 
 // runs every case of one node (key) and clause group of the generated table; the group must not be empty
-inline void CheckClause(const char* row, const char* key, const char* clause) {
+inline void CheckClause(const char* row, const char* key, const char* clause, const Case* cases, int count) {
   int n = 0;
-  for (int i = 0; i < k_case_count; ++i) {
-    const Case& c = k_cases[i];
+  for (int i = 0; i < count; ++i) {
+    const Case& c = cases[i];
     if (std::string(c.key) != key || std::string(c.clause) != clause) continue;
     ++n;
     RunCase(row, c);
