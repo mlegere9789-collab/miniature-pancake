@@ -230,6 +230,8 @@ add_library(dino8_kernel STATIC
   src/link_paths.cpp
   src/point_text.cpp
   src/dxf_handles.cpp
+  src/dxf_objects.cpp
+  src/dxf_xref.cpp
   src/property_sheet.cpp
   src/dxf_layers.cpp
   src/ifc_export_filter.cpp
