@@ -290,11 +290,22 @@ for name, sp in (("box0", 0), ("box1", 1)):
     add(QK, name, "not a number in y low refused", "c3", sc, [sp, 0, 4, NAN, 1, 0])
     add(QK, name, "mode -1 refused", "c3", sc, [sp, 0, 4, 0, 1, -1])
     add(QK, name, "space 2 refused", "c3", sc, [2, 0, 4, 0, 1, 0])
+    add(QK, name, "space -1 refused", "c3", sc, [-1, 0, 4, 0, 1, 0])
+    add(QK, name, "mode 4 refused", "c3", sc, [sp, 0, 4, 0, 1, 4])
+    for pos, pn in ((1, "x low"), (2, "x high"), (3, "y low"), (4, "y high")):
+        for sgn, sn in ((1, "plus"), (-1, "minus")):
+            q = [sp, 0, 4, 0, 1, 0]
+            q[pos] = sgn * INF
+            add(QK, name, "%s infinity in %s refused" % (sn, pn), "c3", sc, q)
+            q = [sp, 0, 4, 0, 1, 0]
+            q[pos] = NAN
+            add(QK, name, "not a number in %s refused" % pn, "c3", sc, q)
 # the two spaces differ: dope rows use the curve index, graph rows the value
 add(QK, "box0", "space 0 uses values", "c1", K_BASE, [0, 0, 6, 4.5, 6.5, 0])
 add(QK, "box1", "space 1 uses the curve index (empty curve counts)", "c1", K_BASE, [1, 0, 6, 3.5, 4.5, 0])
 add(QK, "box1", "space 1 ignores values", "c1", K_BASE, [1, 0, 6, 0, 0, 0])
 
+K_R5 = [[(5.003, 0, 0), (4.997, 0, 1), (0, 0, 0)], [(-5.003, 1, 1), (-4.997, 1, 0), (0, 1, 0)]]
 for name, sp in (("circle0", 0), ("circle1", 1)):
     sc = K_CIRC if sp == 0 else K_BASE
     if sp == 0:
@@ -327,6 +338,18 @@ for name, sp in (("circle0", 0), ("circle1", 1)):
     add(QK, name, "mode 3 refused", "c3", sc, [sp, 0, 0, 1, 3])
     add(QK, name, "mode 3 refused on an empty list", "c3", K_EMPTY, [sp, 0, 0, 1, 3])
     add(QK, name, "space 2 refused", "c3", sc, [2, 0, 0, 1, 0])
+    add(QK, name, "space -1 refused", "c3", sc, [-1, 0, 0, 1, 0])
+    add(QK, name, "mode -1 refused", "c3", sc, [sp, 0, 0, 1, -1])
+    add(QK, name, "mode 4 refused", "c3", sc, [sp, 0, 0, 1, 4])
+    add(QK, name, "plus infinite radius refused", "c3", sc, [sp, 0, 0, INF, 0])
+    add(QK, name, "minus infinite radius refused", "c3", sc, [sp, 0, 0, -INF, 0])
+    add(QK, name, "minus infinite centre x refused", "c3", sc, [sp, -INF, 0, 1, 0])
+    add(QK, name, "infinite centre y refused", "c3", sc, [sp, 0, INF, 1, 0])
+    add(QK, name, "not a number centre x refused", "c3", sc, [sp, NAN, 0, 1, 0])
+    add(QK, name, "key 5.003 away is outside radius 5", "c2", K_R5, [sp, 0, 0, 5, 0])
+    add(QK, name, "key 4.997 away is inside radius 5", "c2", K_R5, [sp, 0, 0, 4.997, 0])
+    add(QK, name, "keys 5.003 and 4.997 away under radius 5.0", "c2", K_R5, [sp, 0, 0, 5.0, 1])
+    add(QK, name, "radius 5.004 reaches the key 5.003 away", "c2", K_R5, [sp, 0, 0, 5.004, 0])
 
 SQ = [0, 0, 4, 0, 4, 4, 0, 4]
 TRI = [0, 0, 6, 0, 3, 6]
@@ -354,6 +377,14 @@ for name, sp in (("lasso0", 0), ("lasso1", 1)):
     add(QK, name, "mode 3 refused", "c3", sc, [sp, 3] + SQ)
     add(QK, name, "mode 3 refused on an empty list", "c3", K_EMPTY, [sp, 3] + SQ)
     add(QK, name, "space 2 refused", "c3", sc, [2, 0] + SQ)
+    add(QK, name, "space -1 refused", "c3", sc, [-1, 0] + SQ)
+    add(QK, name, "mode -1 refused", "c3", sc, [sp, -1] + SQ)
+    add(QK, name, "mode 4 refused", "c3", sc, [sp, 4] + SQ)
+    for pos in (0, 3, 7):
+        for sgn, sn in ((1, "plus"), (-1, "minus")):
+            q = list(SQ)
+            q[pos] = sgn * INF
+            add(QK, name, "%s infinity at coordinate %d refused" % (sn, pos), "c3", sc, [sp, 0] + q)
 
 for name, base in (("leftright", K_LR),):
     add(QK, name, "left of frame 3", "c1", base, [3, 0, 0])
@@ -375,6 +406,10 @@ for name, base in (("leftright", K_LR),):
     add(QK, name, "mode 3 refused", "c3", base, [3, 0, 3])
     add(QK, name, "mode 3 refused on an empty list", "c3", K_EMPTY, [3, 0, 3])
     add(QK, name, "mode -1 refused", "c3", base, [3, 0, -1])
+    add(QK, name, "side -1 refused", "c3", base, [3, -1, 0])
+    add(QK, name, "mode 4 refused", "c3", base, [3, 1, 4])
+    add(QK, name, "plus infinite frame refused", "c3", base, [INF, 0, 0])
+    add(QK, name, "minus infinite frame refused", "c3", base, [-INF, 1, 0])
 
 for name in ("column",):
     add(QK, name, "frames of the selected keys", "c1", K_COL, [0, 0])
@@ -387,6 +422,12 @@ for name in ("column",):
     add(QK, name, "empty list", "c1", K_EMPTY, [0, 0])
     add(QK, name, "column mode 2 refused", "c3", K_COL, [2, 0])
     add(QK, name, "not a number frame refused", "c3", K_COL, [1, NAN])
+    add(QK, name, "column mode -1 refused", "c3", K_COL, [-1, 0])
+    add(QK, name, "plus infinite frame refused", "c3", K_COL, [1, INF])
+    add(QK, name, "minus infinite frame refused", "c3", K_COL, [1, -INF])
+    add(QK, name, "not a number frame refused in mode 0", "c3", K_COL, [0, NAN])
+    add(QK, name, "plus infinite frame refused in mode 0", "c3", K_COL, [0, INF])
+    add(QK, name, "minus infinite frame refused in mode 0", "c3", K_COL, [0, -INF])
 
 for tab in ("more", "less", "linked"):
     add(QK, tab, "mixed patterns", "c1", K_PAT, [])
@@ -438,6 +479,8 @@ add(QC, "cbox", "first above last refused", "c3", C_BASE, [3, 1, 0])
 add(QC, "cbox", "negative first refused", "c3", C_BASE, [-1, 2, 0])
 add(QC, "cbox", "last beyond the list refused", "c3", C_BASE, [0, 6, 0])
 add(QC, "cbox", "mode 3 refused", "c3", C_BASE, [0, 1, 3])
+add(QC, "cbox", "mode -1 refused", "c3", C_BASE, [0, 1, -1])
+add(QC, "cbox", "mode 4 refused", "c3", C_BASE, [0, 1, 4])
 add(QC, "cbox", "empty list refused", "c3", [], [0, 0, 0])
 for nm, ex in (("cexpand", 1), ("ccollapse", 0)):
     add(QC, nm, "selected groups only", "c1", C_SEL, [ex, 0])
@@ -457,9 +500,10 @@ for nm, mode in (("cdisable", 0), ("cenable", 1), ("ctoggle", 2)):
     add(QC, nm, "unselected channels keep every flag", "c2", C_BASE, [0, mode])
     add(QC, nm, "setting 3 refused", "c3", C_SEL, [3, mode])
     add(QC, nm, "setting -1 refused", "c3", C_SEL, [-1, mode])
-add(QC, "cdisable", "mode 3 refused", "c3", C_SEL, [0, 3])
-add(QC, "cenable", "mode -1 refused", "c3", C_SEL, [0, -1])
-add(QC, "ctoggle", "mode 3 refused", "c3", C_SEL, [0, 4])
+for nm in ("cdisable", "cenable", "ctoggle"):
+    for bad in (-1, 3, 4):
+        add(QC, nm, "mode %d refused" % bad, "c3", C_SEL, [0, bad])
+        add(QC, nm, "mode %d refused with nothing selected" % bad, "c3", C_NONE, [2, bad])
 add(QC, "chide", "hide the selected", "c1", C_HID, [0])
 add(QC, "chide", "hide the unselected", "c1", C_HID, [1])
 add(QC, "chide", "nothing selected under hide selected", "c2", C_NONE, [0])
@@ -527,10 +571,10 @@ DESC = {
                ["select all, deselect all, invert and toggle on mixed, empty-selection and full-selection lists, and an empty list", "toggle follows whether any key is selected, invert flips each key on its own", "an action of 4 or -1 is refused"],
                "the reference application's keyframe, handle and curve selection flags, its toggle default and the active key"),
     "column": (KEYP, 'the %s "%s" operation selects every key that lies on the frame of a selected key (column mode 0; selected keys stay selected) or exactly the keys on a given frame (mode 1; all others deselected); a column mode outside 0 to 1 and a non-finite frame are refused with an invalid-argument error',
-               ["mode 0 selects all keys on the frames of selected keys, nothing selected selects nothing, mode 1 selects the keys on the frame", "a frame with no key clears the selection in mode 1, frames compare exactly, an empty list is returned empty", "a column mode of 2 and a not-a-number frame are refused"],
+               ["mode 0 selects all keys on the frames of selected keys, nothing selected selects nothing, mode 1 selects the keys on the frame", "a frame with no key clears the selection in mode 1, frames compare exactly, an empty list is returned empty", "column modes 2 and -1 and a not-a-number or infinite frame (in both column modes) are refused"],
                "the marker-based and between-marker column modes, the current frame of the scene and the reference application's tolerance on frames"),
     "leftright": (KEYP, 'the %s "%s" operation hits the keys with a frame before (side 0) or after (side 1) the given frame, a key exactly on the frame is not hit, and combines the hit keys with the selection by mode (0 set, 1 extend, 2 subtract); a non-finite frame, a side outside 0 to 1 and a mode outside 0 to 2 are refused with an invalid-argument error',
-                  ["both sides, a frame before and after every key and an empty list", "a key on the frame is not hit, frames just either side of a key, and the three modes", "a not-a-number frame, side 2 and mode 3 are refused"],
+                  ["both sides, a frame before and after every key and an empty list", "a key on the frame is not hit, frames just either side of a key, and the three modes", "a not-a-number or infinite frame, sides 2 and -1 and modes 3, 4 and -1 are refused"],
                   "the reference application's choice of the frame from the pointer or the current frame, its handling of the key on the frame and its channel filtering"),
     "more": (KEYP, 'the %s "%s" operation selects a key when it or its previous or next key in the same curve is selected', ["mixed patterns, nothing selected, everything selected and an empty list", "lone keys, first, last and middle keys, runs and curves that do not influence one another", "selection never crosses from one curve into another"],
              "the reference application's growth rule across handles, curves and channels, which keys it counts as neighbours when keys are hidden or filtered"),
@@ -542,7 +586,7 @@ DESC = {
              ["select all, deselect all, invert and toggle on mixed, empty-selection and full-selection lists", "other flags and names are kept and an empty list is returned empty", "an action of 4 or -1 is refused"],
              "the reference application's channel selection side effects on the active channel, on groups and on the keys of the channels"),
     "cbox": (CHP, 'the %s "%s" operation hits the channels whose list index lies in the closed range [first, last] and combines them with the selection by mode (0 set, 1 extend, 2 subtract); a range with first above last, a negative first, a last beyond the list, a mode outside 0 to 2 and an empty list are refused with an invalid-argument error',
-             ["ranges in the middle, a single row and all rows", "first and last rows, the three modes and other flags kept", "inverted, negative and too long ranges, mode 3 and an empty list are refused"],
+             ["ranges in the middle, a single row and all rows", "first and last rows, the three modes and other flags kept", "inverted, negative and too long ranges, modes 3, 4 and -1 and an empty list are refused"],
              "the reference application's pointer-rectangle to row mapping, its group and sub-channel selection rules and the extend/subtract picking by pointer"),
     "cexpand": (CHP, 'the %s "%s" operation sets the expanded flag of the group channels (scope 0 the selected groups, scope 1 every group) and leaves curve channels and every other flag alone; a scope outside 0 to 1 is refused with an invalid-argument error',
                 ["selected groups only, every group, and no selected group", "a list with one group, a selected curve channel is not expanded and an empty list", "scope 2 and -1 are refused"],
@@ -551,13 +595,13 @@ DESC = {
                   ["selected groups only, every group, and no selected group", "a list with one group, a selected curve channel is untouched and an empty list", "scope 2 and -1 are refused"],
                   "the reference application's collapse of nested groups, of object and data-block channels and its all-or-selected default"),
     "cdisable": (CHP, 'the %s "%s" operation clears the chosen setting (0 locked, 1 muted, 2 visible) of every selected channel and leaves unselected channels and every other field alone; a setting or a mode outside the documented range is refused with an invalid-argument error',
-                 ["each of the three settings on a mixed list", "nothing selected, everything selected and unselected channels keep every flag", "setting 3, setting -1 and mode 3 are refused"],
+                 ["each of the three settings on a mixed list", "nothing selected, everything selected and unselected channels keep every flag", "setting 3, setting -1 and modes -1, 3 and 4 are refused"],
                  "the reference application's settings list (solo, mute, protect, modifiers, graph-editor visibility), its propagation to children of groups and its type argument"),
     "cenable": (CHP, 'the %s "%s" operation sets the chosen setting (0 locked, 1 muted, 2 visible) of every selected channel and leaves unselected channels and every other field alone; a setting or a mode outside the documented range is refused with an invalid-argument error',
-                ["each of the three settings on a mixed list", "nothing selected, everything selected and unselected channels keep every flag", "setting 3, setting -1 and mode -1 are refused"],
+                ["each of the three settings on a mixed list", "nothing selected, everything selected and unselected channels keep every flag", "setting 3, setting -1 and modes -1, 3 and 4 are refused"],
                 "the reference application's settings list (solo, mute, protect, modifiers, graph-editor visibility), its propagation to children of groups and its type argument"),
     "ctoggle": (CHP, 'the %s "%s" operation flips the chosen setting (0 locked, 1 muted, 2 visible) of every selected channel on that channel\'s own flag and leaves unselected channels and every other field alone; a setting or a mode outside the documented range is refused with an invalid-argument error',
-                ["each of the three settings on a mixed list", "nothing selected, everything selected and unselected channels keep every flag", "setting 3, setting -1 and mode 4 are refused"],
+                ["each of the three settings on a mixed list", "nothing selected, everything selected and unselected channels keep every flag", "setting 3, setting -1 and modes -1, 3 and 4 are refused"],
                 "the reference application's settings list (solo, mute, protect, modifiers, graph-editor visibility), its propagation to children of groups, its choice of one common new value for all channels and its type argument"),
     "chide": (CHP, 'the %s "%s" operation makes the selected channels (or, with the unselected option, the unselected ones) invisible and deselects them, leaving all other channels and fields as they were',
               ["hide the selected and hide the unselected", "nothing or everything selected, a hidden channel stays hidden and an empty list", "the other flags and names are kept"],
@@ -612,13 +656,13 @@ SPACEWORD = {"box0": "the graph space (a key's point is its frame and value)", "
              "lasso0": "the graph space (a key's point is its frame and value)", "lasso1": "the dope-sheet space (a key's point is its frame and the index of its curve in the list)"}
 GEOM = {
     "box": ('the %s "%s" operation hits the keys whose point lies in the closed rectangle [x0, x1] x [y0, y1] in %s, ' + MODES + '; a rectangle with x0 above x1 or y0 above y1, a non-finite bound, a mode outside 0 to 2 and a space outside 0 to 1 are refused with an invalid-argument error',
-            ["rectangles over the middle, over everything, over nothing, a degenerate rectangle on one key and an empty list", "edges exactly on and just beside a key frame or row, the three modes, and no hit under each mode", "inverted rectangles, not-a-number and infinite bounds, mode 3 and -1 and space 2 are refused"],
+            ["rectangles over the middle, over everything, over nothing, a degenerate rectangle on one key and an empty list", "edges exactly on and just beside a key frame or row, the three modes, and no hit under each mode", "inverted rectangles, not-a-number and plus or minus infinite bounds in each of the four positions, modes 3, 4 and -1 and spaces 2 and -1 are refused"],
             "the reference application's pointer-driven rectangle, its handle selection, its tweak and wait-for-input behaviour and its channel filtering"),
     "circle": ('the %s "%s" operation hits the keys whose point lies at a distance of at most the radius from the centre in %s, ' + MODES + '; a negative or non-finite radius, a non-finite centre, a mode outside 0 to 2 and a space outside 0 to 1 are refused with an invalid-argument error',
-               ["a radius that reaches keys exactly on its circle, a far centre and keys in several curves", "radius zero, radii 0.1 percent either side of a key distance, offsets along one axis and the extend and subtract modes", "a negative or not-a-number radius, an infinite centre, mode 3 and space 2 are refused"],
+               ["a radius that reaches keys exactly on its circle, a far centre and keys in several curves", "radius zero, radii 0.1 percent either side of a key distance (keys 5.003 and 4.997 away under radius 5), offsets along one axis and the extend and subtract modes", "a negative or not-a-number radius, an infinite centre or radius of either sign, modes 3, 4 and -1 and spaces 2 and -1 are refused"],
                "the reference application's brush radius from the pointer, its wheel resizing, its handle selection and its channel filtering"),
     "lasso": ('the %s "%s" operation hits the keys inside a polygon (an edge counts for a point when exactly one of its ends has a value or row strictly above the point and the edge meets that horizontal line strictly right of the point; an odd count is inside) in %s, ' + MODES + '; a polygon of fewer than 3 points, an odd coordinate count, a non-finite coordinate, a mode outside 0 to 2 and a space outside 0 to 1 are refused with an invalid-argument error',
-              ["a square, a triangle, an L shape, a reversed winding order, a polygon holding no key and an empty list", "keys on each edge and level with a vertex follow the stated edge rule, and the extend and subtract modes", "two points, an odd coordinate count, a not-a-number coordinate, mode 3 and space 2 are refused"],
+              ["a square, a triangle, an L shape, a reversed winding order, a polygon holding no key and an empty list", "keys on each edge and level with a vertex follow the stated edge rule, and the extend and subtract modes", "two points, an odd coordinate count, a not-a-number or infinite coordinate of either sign at several positions, modes 3, 4 and -1 and spaces 2 and -1 are refused"],
               "the reference application's pointer-driven freehand path, its handle selection, its simplification of the path and its channel filtering"),
 }
 

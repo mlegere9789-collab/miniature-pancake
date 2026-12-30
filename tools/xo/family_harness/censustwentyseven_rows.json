@@ -64,7 +64,7 @@
   "program": "blender",
   "op": "the Select Column function of census27_sq31.h",
   "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Dope Sheet \"Select Column\" operation selects every key that lies on the frame of a selected key (column mode 0; selected keys stay selected) or exactly the keys on a given frame (mode 1; all others deselected); a column mode outside 0 to 1 and a non-finite frame are refused with an invalid-argument error",
-  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 10 cases in 3 clause groups (c1 4, c2 4, c3 2 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 16 cases in 3 clause groups (c1 4, c2 4, c3 8 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
@@ -80,7 +80,7 @@
    },
    {
     "id": "c3",
-    "text": "a column mode of 2 and a not-a-number frame are refused"
+    "text": "column modes 2 and -1 and a not-a-number or infinite frame (in both column modes) are refused"
    }
   ],
   "rest": "the marker-based and between-marker column modes, the current frame of the scene and the reference application's tolerance on frames",
@@ -93,7 +93,7 @@
   "program": "blender",
   "op": "the Select Column function of census27_sq31.h",
   "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Graph Editor \"Select Column\" operation selects every key that lies on the frame of a selected key (column mode 0; selected keys stay selected) or exactly the keys on a given frame (mode 1; all others deselected); a column mode outside 0 to 1 and a non-finite frame are refused with an invalid-argument error",
-  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 10 cases in 3 clause groups (c1 4, c2 4, c3 2 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 16 cases in 3 clause groups (c1 4, c2 4, c3 8 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
@@ -109,7 +109,7 @@
    },
    {
     "id": "c3",
-    "text": "a column mode of 2 and a not-a-number frame are refused"
+    "text": "column modes 2 and -1 and a not-a-number or infinite frame (in both column modes) are refused"
    }
   ],
   "rest": "the marker-based and between-marker column modes, the current frame of the scene and the reference application's tolerance on frames",
@@ -122,7 +122,7 @@
   "program": "blender",
   "op": "the Box Select function of census27_sq31.h",
   "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Dope Sheet \"Box Select\" operation hits the keys whose point lies in the closed rectangle [x0, x1] x [y0, y1] in the dope-sheet space (a key's point is its frame and the index of its curve in the list), combined with the selection by mode (0 set: the hit keys selected and all others deselected, 1 extend, 2 subtract); a rectangle with x0 above x1 or y0 above y1, a non-finite bound, a mode outside 0 to 2 and a space outside 0 to 1 are refused with an invalid-argument error",
-  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 32 cases in 3 clause groups (c1 8, c2 14, c3 10 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 50 cases in 3 clause groups (c1 8, c2 14, c3 28 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
@@ -138,7 +138,7 @@
    },
    {
     "id": "c3",
-    "text": "inverted rectangles, not-a-number and infinite bounds, mode 3 and -1 and space 2 are refused"
+    "text": "inverted rectangles, not-a-number and plus or minus infinite bounds in each of the four positions, modes 3, 4 and -1 and spaces 2 and -1 are refused"
    }
   ],
   "rest": "the reference application's pointer-driven rectangle, its handle selection, its tweak and wait-for-input behaviour and its channel filtering",
@@ -151,7 +151,7 @@
   "program": "blender",
   "op": "the Box Select function of census27_sq31.h",
   "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Graph Editor \"Box Select\" operation hits the keys whose point lies in the closed rectangle [x0, x1] x [y0, y1] in the graph space (a key's point is its frame and value), combined with the selection by mode (0 set: the hit keys selected and all others deselected, 1 extend, 2 subtract); a rectangle with x0 above x1 or y0 above y1, a non-finite bound, a mode outside 0 to 2 and a space outside 0 to 1 are refused with an invalid-argument error",
-  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 31 cases in 3 clause groups (c1 7, c2 14, c3 10 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 49 cases in 3 clause groups (c1 7, c2 14, c3 28 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
@@ -167,7 +167,7 @@
    },
    {
     "id": "c3",
-    "text": "inverted rectangles, not-a-number and infinite bounds, mode 3 and -1 and space 2 are refused"
+    "text": "inverted rectangles, not-a-number and plus or minus infinite bounds in each of the four positions, modes 3, 4 and -1 and spaces 2 and -1 are refused"
    }
   ],
   "rest": "the reference application's pointer-driven rectangle, its handle selection, its tweak and wait-for-input behaviour and its channel filtering",
@@ -180,7 +180,7 @@
   "program": "blender",
   "op": "the Circle Select function of census27_sq31.h",
   "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Dope Sheet \"Circle Select\" operation hits the keys whose point lies at a distance of at most the radius from the centre in the dope-sheet space (a key's point is its frame and the index of its curve in the list), combined with the selection by mode (0 set: the hit keys selected and all others deselected, 1 extend, 2 subtract); a negative or non-finite radius, a non-finite centre, a mode outside 0 to 2 and a space outside 0 to 1 are refused with an invalid-argument error",
-  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 15 cases in 3 clause groups (c1 3, c2 5, c3 7 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 27 cases in 3 clause groups (c1 3, c2 9, c3 15 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
@@ -192,11 +192,11 @@
    },
    {
     "id": "c2",
-    "text": "radius zero, radii 0.1 percent either side of a key distance, offsets along one axis and the extend and subtract modes"
+    "text": "radius zero, radii 0.1 percent either side of a key distance (keys 5.003 and 4.997 away under radius 5), offsets along one axis and the extend and subtract modes"
    },
    {
     "id": "c3",
-    "text": "a negative or not-a-number radius, an infinite centre, mode 3 and space 2 are refused"
+    "text": "a negative or not-a-number radius, an infinite centre or radius of either sign, modes 3, 4 and -1 and spaces 2 and -1 are refused"
    }
   ],
   "rest": "the reference application's brush radius from the pointer, its wheel resizing, its handle selection and its channel filtering",
@@ -209,7 +209,7 @@
   "program": "blender",
   "op": "the Circle Select function of census27_sq31.h",
   "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Graph Editor \"Circle Select\" operation hits the keys whose point lies at a distance of at most the radius from the centre in the graph space (a key's point is its frame and value), combined with the selection by mode (0 set: the hit keys selected and all others deselected, 1 extend, 2 subtract); a negative or non-finite radius, a non-finite centre, a mode outside 0 to 2 and a space outside 0 to 1 are refused with an invalid-argument error",
-  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 20 cases in 3 clause groups (c1 3, c2 10, c3 7 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 32 cases in 3 clause groups (c1 3, c2 14, c3 15 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
@@ -221,11 +221,11 @@
    },
    {
     "id": "c2",
-    "text": "radius zero, radii 0.1 percent either side of a key distance, offsets along one axis and the extend and subtract modes"
+    "text": "radius zero, radii 0.1 percent either side of a key distance (keys 5.003 and 4.997 away under radius 5), offsets along one axis and the extend and subtract modes"
    },
    {
     "id": "c3",
-    "text": "a negative or not-a-number radius, an infinite centre, mode 3 and space 2 are refused"
+    "text": "a negative or not-a-number radius, an infinite centre or radius of either sign, modes 3, 4 and -1 and spaces 2 and -1 are refused"
    }
   ],
   "rest": "the reference application's brush radius from the pointer, its wheel resizing, its handle selection and its channel filtering",
@@ -238,7 +238,7 @@
   "program": "blender",
   "op": "the Lasso Select function of census27_sq31.h",
   "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Dope Sheet \"Lasso Select\" operation hits the keys inside a polygon (an edge counts for a point when exactly one of its ends has a value or row strictly above the point and the edge meets that horizontal line strictly right of the point; an odd count is inside) in the dope-sheet space (a key's point is its frame and the index of its curve in the list), combined with the selection by mode (0 set: the hit keys selected and all others deselected, 1 extend, 2 subtract); a polygon of fewer than 3 points, an odd coordinate count, a non-finite coordinate, a mode outside 0 to 2 and a space outside 0 to 1 are refused with an invalid-argument error",
-  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 18 cases in 3 clause groups (c1 6, c2 6, c3 6 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 27 cases in 3 clause groups (c1 6, c2 6, c3 15 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
@@ -254,7 +254,7 @@
    },
    {
     "id": "c3",
-    "text": "two points, an odd coordinate count, a not-a-number coordinate, mode 3 and space 2 are refused"
+    "text": "two points, an odd coordinate count, a not-a-number or infinite coordinate of either sign at several positions, modes 3, 4 and -1 and spaces 2 and -1 are refused"
    }
   ],
   "rest": "the reference application's pointer-driven freehand path, its handle selection, its simplification of the path and its channel filtering",
@@ -267,7 +267,7 @@
   "program": "blender",
   "op": "the Lasso Select function of census27_sq31.h",
   "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Graph Editor \"Lasso Select\" operation hits the keys inside a polygon (an edge counts for a point when exactly one of its ends has a value or row strictly above the point and the edge meets that horizontal line strictly right of the point; an odd count is inside) in the graph space (a key's point is its frame and value), combined with the selection by mode (0 set: the hit keys selected and all others deselected, 1 extend, 2 subtract); a polygon of fewer than 3 points, an odd coordinate count, a non-finite coordinate, a mode outside 0 to 2 and a space outside 0 to 1 are refused with an invalid-argument error",
-  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 18 cases in 3 clause groups (c1 6, c2 6, c3 6 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 27 cases in 3 clause groups (c1 6, c2 6, c3 15 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
@@ -283,7 +283,7 @@
    },
    {
     "id": "c3",
-    "text": "two points, an odd coordinate count, a not-a-number coordinate, mode 3 and space 2 are refused"
+    "text": "two points, an odd coordinate count, a not-a-number or infinite coordinate of either sign at several positions, modes 3, 4 and -1 and spaces 2 and -1 are refused"
    }
   ],
   "rest": "the reference application's pointer-driven freehand path, its handle selection, its simplification of the path and its channel filtering",
@@ -296,7 +296,7 @@
   "program": "blender",
   "op": "the Select Left/Right function of census27_sq31.h",
   "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Dope Sheet \"Select Left/Right\" operation hits the keys with a frame before (side 0) or after (side 1) the given frame, a key exactly on the frame is not hit, and combines the hit keys with the selection by mode (0 set, 1 extend, 2 subtract); a non-finite frame, a side outside 0 to 1 and a mode outside 0 to 2 are refused with an invalid-argument error",
-  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 19 cases in 3 clause groups (c1 7, c2 7, c3 5 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 23 cases in 3 clause groups (c1 7, c2 7, c3 9 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
@@ -312,7 +312,7 @@
    },
    {
     "id": "c3",
-    "text": "a not-a-number frame, side 2 and mode 3 are refused"
+    "text": "a not-a-number or infinite frame, sides 2 and -1 and modes 3, 4 and -1 are refused"
    }
   ],
   "rest": "the reference application's choice of the frame from the pointer or the current frame, its handling of the key on the frame and its channel filtering",
@@ -325,7 +325,7 @@
   "program": "blender",
   "op": "the Select Left/Right function of census27_sq31.h",
   "statement": "In the kernel's selection model (census27_sq31.h: a key has a frame, a value and a selected flag, a curve is a list of keys, every operation is a pure function that returns the changed list of curves and moves no key), the Graph Editor \"Select Left/Right\" operation hits the keys with a frame before (side 0) or after (side 1) the given frame, a key exactly on the frame is not hit, and combines the hit keys with the selection by mode (0 set, 1 extend, 2 subtract); a non-finite frame, a side outside 0 to 1 and a mode outside 0 to 2 are refused with an invalid-argument error",
-  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 19 cases in 3 clause groups (c1 7, c2 7, c3 5 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 23 cases in 3 clause groups (c1 7, c2 7, c3 9 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
@@ -341,7 +341,7 @@
    },
    {
     "id": "c3",
-    "text": "a not-a-number frame, side 2 and mode 3 are refused"
+    "text": "a not-a-number or infinite frame, sides 2 and -1 and modes 3, 4 and -1 are refused"
    }
   ],
   "rest": "the reference application's choice of the frame from the pointer or the current frame, its handling of the key on the frame and its channel filtering",
@@ -557,7 +557,7 @@
   "program": "blender",
   "op": "the Box Select Channels function of census27_sq31.h",
   "statement": "In the kernel's channel model (census27_sq31.h: a channel has an id, a kind (curve channel or group), the id of its group, a name and the flags selected, expanded, visible, locked and muted; every operation is a pure function of a flat channel list), the channel-list \"Box Select Channels\" operation hits the channels whose list index lies in the closed range [first, last] and combines them with the selection by mode (0 set, 1 extend, 2 subtract); a range with first above last, a negative first, a last beyond the list, a mode outside 0 to 2 and an empty list are refused with an invalid-argument error",
-  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 14 cases in 3 clause groups (c1 3, c2 6, c3 5 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 16 cases in 3 clause groups (c1 3, c2 6, c3 7 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
@@ -573,7 +573,7 @@
    },
    {
     "id": "c3",
-    "text": "inverted, negative and too long ranges, mode 3 and an empty list are refused"
+    "text": "inverted, negative and too long ranges, modes 3, 4 and -1 and an empty list are refused"
    }
   ],
   "rest": "the reference application's pointer-rectangle to row mapping, its group and sub-channel selection rules and the extend/subtract picking by pointer",
@@ -644,7 +644,7 @@
   "program": "blender",
   "op": "the Disable Channel Setting function of census27_sq31.h",
   "statement": "In the kernel's channel model (census27_sq31.h: a channel has an id, a kind (curve channel or group), the id of its group, a name and the flags selected, expanded, visible, locked and muted; every operation is a pure function of a flat channel list), the channel-list \"Disable Channel Setting\" operation clears the chosen setting (0 locked, 1 muted, 2 visible) of every selected channel and leaves unselected channels and every other field alone; a setting or a mode outside the documented range is refused with an invalid-argument error",
-  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 13 cases in 3 clause groups (c1 3, c2 7, c3 3 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 18 cases in 3 clause groups (c1 3, c2 7, c3 8 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
@@ -660,7 +660,7 @@
    },
    {
     "id": "c3",
-    "text": "setting 3, setting -1 and mode 3 are refused"
+    "text": "setting 3, setting -1 and modes -1, 3 and 4 are refused"
    }
   ],
   "rest": "the reference application's settings list (solo, mute, protect, modifiers, graph-editor visibility), its propagation to children of groups and its type argument",
@@ -673,7 +673,7 @@
   "program": "blender",
   "op": "the Enable Channel Setting function of census27_sq31.h",
   "statement": "In the kernel's channel model (census27_sq31.h: a channel has an id, a kind (curve channel or group), the id of its group, a name and the flags selected, expanded, visible, locked and muted; every operation is a pure function of a flat channel list), the channel-list \"Enable Channel Setting\" operation sets the chosen setting (0 locked, 1 muted, 2 visible) of every selected channel and leaves unselected channels and every other field alone; a setting or a mode outside the documented range is refused with an invalid-argument error",
-  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 13 cases in 3 clause groups (c1 3, c2 7, c3 3 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 18 cases in 3 clause groups (c1 3, c2 7, c3 8 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
@@ -689,7 +689,7 @@
    },
    {
     "id": "c3",
-    "text": "setting 3, setting -1 and mode -1 are refused"
+    "text": "setting 3, setting -1 and modes -1, 3 and 4 are refused"
    }
   ],
   "rest": "the reference application's settings list (solo, mute, protect, modifiers, graph-editor visibility), its propagation to children of groups and its type argument",
@@ -702,7 +702,7 @@
   "program": "blender",
   "op": "the Toggle Channel Setting function of census27_sq31.h",
   "statement": "In the kernel's channel model (census27_sq31.h: a channel has an id, a kind (curve channel or group), the id of its group, a name and the flags selected, expanded, visible, locked and muted; every operation is a pure function of a flat channel list), the channel-list \"Toggle Channel Setting\" operation flips the chosen setting (0 locked, 1 muted, 2 visible) of every selected channel on that channel's own flag and leaves unselected channels and every other field alone; a setting or a mode outside the documented range is refused with an invalid-argument error",
-  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 13 cases in 3 clause groups (c1 3, c2 7, c3 3 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
+  "corpus": "fam_censustwentyseven_tests.cpp with data/fam_censustwentyseven_data.h (gen_censustwentyseven.py): 18 cases in 3 clause groups (c1 3, c2 7, c3 8 refusals and edges), expected values from an exact-arithmetic Python oracle of the stated model",
   "tolerance": {
    "class": "EXACT",
    "threshold": "selection flags, flags, ids, groups and names equal exactly; keys' frames and values unchanged bit for bit; refusals equal exactly"
@@ -718,7 +718,7 @@
    },
    {
     "id": "c3",
-    "text": "setting 3, setting -1 and mode 4 are refused"
+    "text": "setting 3, setting -1 and modes -1, 3 and 4 are refused"
    }
   ],
   "rest": "the reference application's settings list (solo, mute, protect, modifiers, graph-editor visibility), its propagation to children of groups, its choice of one common new value for all channels and its type argument",
