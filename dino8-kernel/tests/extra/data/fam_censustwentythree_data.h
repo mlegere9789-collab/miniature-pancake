@@ -378,6 +378,8 @@ inline const std::vector<Case> k_revit_split_0014_c5 = {
     {"steep profile, station 1 + 2e-12 (just beyond the slack)", {1.0, 1.0, 1.000000000002, 3.0, 0.0, 0.0, 1.0, 0.0, 2.0, 1000.0}, {1.0000000019999558}, 1e-11},
     {"steep profile, station 1 + 1e-11 (ten times the slack)", {1.0, 1.0, 1.00000000001, 3.0, 0.0, 0.0, 1.0, 0.0, 2.0, 1000.0}, {1.0000000100000008}, 1e-11},
     {"steep profile, station 1 + 1e-10", {1.0, 1.0, 1.0000000001, 3.0, 0.0, 0.0, 1.0, 0.0, 2.0, 1000.0}, {1.0000001000000083}, 1e-11},
+    {"steep profile, station exactly 1 + 1e-12 (on the slack boundary)", {1.0, 1.0, 1.000000000001, 3.0, 0.0, 0.0, 1.0, 0.0, 2.0, 1000.0}, {1.0}, 1e-11},
+    {"segment exactly 1e-12 long at the start, station at its end", {1.0, 1.0, 1e-12, 3.0, 0.0, 0.0, 1e-12, 7.0, 2.0, 8.0}, {8.0}, 1e-11},
     {"segment 5e-13 long at the start, station 7e-13", {1.0, 1.0, 7e-13, 3.0, 0.0, 0.0, 5e-13, 7.0, 2.0, 8.0}, {1.0}, 1e-11},
 };
 

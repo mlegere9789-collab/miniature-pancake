@@ -555,8 +555,10 @@ tt = [("steep profile, station 1 + 5e-13 (inside the 1e-12 slack of the vertex)"
       ("steep profile, station 1 + 2e-12 (just beyond the slack)", flat(1.0, 1, 1 + 2e-12, 3, steepp), [o_toprail(steepp, 1 + 2e-12, 1.0, True)], 1e-11),
       ("steep profile, station 1 + 1e-11 (ten times the slack)", flat(1.0, 1, 1 + 1e-11, 3, steepp), [o_toprail(steepp, 1 + 1e-11, 1.0, True)], 1e-11),
       ("steep profile, station 1 + 1e-10", flat(1.0, 1, 1 + 1e-10, 3, steepp), [o_toprail(steepp, 1 + 1e-10, 1.0, True)], 1e-11),
+      ("steep profile, station exactly 1 + 1e-12 (on the slack boundary)", flat(1.0, 1, 1 + 1e-12, 3, steepp), [o_toprail(steepp, 1 + 1e-12, 1.0, True)], 1e-11),
+      ("segment exactly 1e-12 long at the start, station at its end", flat(1.0, 1, 1e-12, 3, [(0, 0), (1e-12, 7), (2, 8)]), [o_toprail([(0, 0), (1e-12, 7), (2, 8)], 1e-12, 1.0, True)], 1e-11),
       ("segment 5e-13 long at the start, station 7e-13", flat(1.0, 1, 7e-13, 3, tinyp), [o_toprail(tinyp, 7e-13, 1.0, True)], 1e-11)]
-r14.add("the vertex tolerance: a station within 1e-12 beyond a vertex still belongs to the segment before it (and 5e-10 beyond does not); a profile segment shorter than 1e-12 is a step taking its start elevation, one of 5e-10 is interpolated", "RunTopRail", tt)
+r14.add("the vertex tolerance: a station within 1e-12 beyond a vertex still belongs to the segment before it (and 5e-10 beyond does not); a profile segment shorter than 1e-12 is a step taking its start elevation, one of exactly 1e-12 or of 5e-10 is interpolated", "RunTopRail", tt)
 r14.add("a railing that does not follow its host stays at the starting elevation plus the height at every station", "RunTopRail", tl)
 hc = []
 for sl in (0.05, 0.0833333333, 0.125, -0.04):

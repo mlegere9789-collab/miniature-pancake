@@ -209,7 +209,7 @@
    },
    {
     "id": "c5",
-    "text": "the vertex tolerance: a station within 1e-12 beyond a vertex still belongs to the segment before it (and 5e-10 beyond does not); a profile segment shorter than 1e-12 is a step taking its start elevation, one of 5e-10 is interpolated"
+    "text": "the vertex tolerance: a station within 1e-12 beyond a vertex still belongs to the segment before it (and 5e-10 beyond does not); a profile segment shorter than 1e-12 is a step taking its start elevation, one of exactly 1e-12 or of 5e-10 is interpolated"
    },
    {
     "id": "c6",
@@ -224,8 +224,8 @@
     "text": "an empty host profile gives the rail height alone"
    }
   ],
-  "cases": 69,
-  "corpus": "tables of 69 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 8 clauses",
+  "cases": 71,
+  "corpus": "tables of 71 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 8 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-8 on coordinates and knots (1e-9 on closed forms, 1e-11 on the near-degenerate offsets); counts, flags and refusals exact"
