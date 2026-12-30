@@ -1,0 +1,600 @@
+[
+ {
+  "id": "D8-GH-CURVE-0099",
+  "key": "C0099",
+  "test": "extra::FamGhgeomC0099",
+  "name": "Segment Lengths",
+  "nodes": [
+   "Segment Lengths"
+  ],
+  "statement": "Segment Lengths (Curve > Analysis), modelled by the Dino Flow Segment Lengths component: for a polyline (a degree-1 curve), the lengths of its segments in order and the shortest and the longest of them (a repeated vertex gives a segment of length 0); a curve of another degree, a polyline with a vertex that is not finite, a value that is not a curve and an input wired to nothing are flagged and give no output.",
+  "corpus": "13 table cases (5 of them invalid inputs that must be refused) over the component(s) Segment Lengths, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the lengths in order, the shortest and the longest; c2 refusals of curves that are not polylines, non-finite vertices, wrong kinds and missing input",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
+  },
+  "rest": "equality with the reference application's Segment Lengths component, the segments of curves that are not polylines (arcs, splines, joined curves), data matching, and the component's appearance, nickname and palette position",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the value cases of the table give the lengths in order, the shortest and the longest"
+   },
+   {
+    "id": "c2",
+    "text": "refusals of curves that are not polylines, non-finite vertices, wrong kinds and missing input"
+   }
+  ],
+  "ncases": 13
+ },
+ {
+  "id": "D8-GH-CURVE-0100",
+  "key": "C0100",
+  "test": "extra::FamGhgeomC0100",
+  "name": "Polygon Center",
+  "nodes": [
+   "Polygon Center"
+  ],
+  "statement": "Polygon Center (Curve > Analysis), modelled by the Dino Flow Polygon Center component: for a closed planar polyline (degree 1, at least four vertices, the last within 1e-12 of the first) the three centres: the average of the corners (the closing vertex not counted twice), the average of the edge midpoints weighted by edge length, and the centre of the enclosed area (concave polygons and either winding included); an open polyline, one with area of at most 1e-12, a curve of another degree, a vertex that is not finite and an input wired to nothing are flagged and give no output; a polyline that is not planar is outside the statement.",
+  "corpus": "19 table cases (8 of them invalid inputs that must be refused) over the component(s) Polygon Center, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the corner, edge and area centres of convex and concave polygons in the plane and in space; c2 both sides of the 1e-12 closing limit and of the 1e-12 area limit, and refusals of open, degenerate, wrong-shaped and missing input",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
+  },
+  "rest": "equality with the reference application's Polygon Center component, polylines that are not planar or that cross themselves, data matching, and the component's appearance, nickname and palette position",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the value cases of the table give the corner, edge and area centres of convex and concave polygons in the plane and in space"
+   },
+   {
+    "id": "c2",
+    "text": "both sides of the 1e-12 closing limit and of the 1e-12 area limit, and refusals of open, degenerate, wrong-shaped and missing input"
+   }
+  ],
+  "ncases": 19
+ },
+ {
+  "id": "D8-GH-CURVE-0105",
+  "key": "C0105",
+  "test": "extra::FamGhgeomC0105",
+  "name": "Curve Middle",
+  "nodes": [
+   "Curve Middle"
+  ],
+  "statement": "Curve Middle (Curve > Analysis), modelled by the Dino Flow Curve Middle component: for a polyline (a degree-1 curve) the point half way along it measured along its length (at a vertex when the half length falls exactly there), and its total length; a total length of at most 1e-12, a curve of another degree, a vertex that is not finite and an input wired to nothing are flagged and give no output.",
+  "corpus": "15 table cases (5 of them invalid inputs that must be refused) over the component(s) Curve Middle, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the point at half the length and the total length; c2 both sides of the 1e-12 length limit and refusals of wrong-shaped, non-finite and missing input",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
+  },
+  "rest": "equality with the reference application's Curve Middle component (which works on any curve, by parameter or by length), curves that are not polylines, data matching, and the component's appearance, nickname and palette position",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the value cases of the table give the point at half the length and the total length"
+   },
+   {
+    "id": "c2",
+    "text": "both sides of the 1e-12 length limit and refusals of wrong-shaped, non-finite and missing input"
+   }
+  ],
+  "ncases": 15
+ },
+ {
+  "id": "D8-GH-CURVE-0125",
+  "key": "C0125",
+  "test": "extra::FamGhgeomC0125",
+  "name": "Knot Vector",
+  "nodes": [
+   "Knot Vector"
+  ],
+  "statement": "Knot Vector (Curve > Spline), modelled by the Dino Flow Knot Vector component: the clamped uniform knot vector of a curve of the given Degree (default 3) with Count control points (default 4), as Count + Degree + 1 numbers: Degree + 1 zeros, the whole numbers 1 to Count - Degree - 1, then Degree + 1 copies of Count - Degree; an input wired to nothing or not a finite number counts as its default; a Degree below 1 and a Count not above the Degree are flagged and give no output.",
+  "corpus": "20 table cases (5 of them invalid inputs that must be refused) over the component(s) Knot Vector, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the clamped uniform knots for several degrees and counts; c2 the unwired defaults, inputs wired to nothing, and refusals of a degree below 1 and a count not above the degree",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
+  },
+  "rest": "equality with the reference application's Knot Vector component (its periodic and normalised forms and its output layout), data matching, and the component's appearance, nickname and palette position",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the value cases of the table give the clamped uniform knots for several degrees and counts"
+   },
+   {
+    "id": "c2",
+    "text": "the unwired defaults, inputs wired to nothing, and refusals of a degree below 1 and a count not above the degree"
+   }
+  ],
+  "ncases": 20
+ },
+ {
+  "id": "D8-GH-MATHS-0146",
+  "key": "M0146",
+  "test": "extra::FamGhgeomM0146",
+  "name": "One Over X",
+  "nodes": [
+   "One Over X"
+  ],
+  "statement": "One Over X (Maths > Polynomials), modelled by the Dino Flow One Over X component: 1 divided by the number, item by item (a whole number is accepted); the unwired Value is 1; a value of exactly 0 (also negative zero), a value that is not finite, a result that overflows and an input wired to nothing are flagged and give no output.",
+  "corpus": "12 table cases (8 of them invalid inputs that must be refused) over the component(s) One Over X, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the exact reciprocal; c2 the unwired default, the edge of the range, and refusals of 0, non-finite values, overflowing results and a missing input",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
+  },
+  "rest": "equality with the reference application's One Over X component, tree handling, and the component's appearance, nickname and palette position",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the value cases of the table give the exact reciprocal"
+   },
+   {
+    "id": "c2",
+    "text": "the unwired default, the edge of the range, and refusals of 0, non-finite values, overflowing results and a missing input"
+   }
+  ],
+  "ncases": 12
+ },
+ {
+  "id": "D8-GH-MATHS-0151",
+  "key": "M0151",
+  "test": "extra::FamGhgeomM0151",
+  "name": "Circumcentre",
+  "nodes": [
+   "Circumcentre"
+  ],
+  "statement": "Circumcentre (Maths > Trig), modelled by the Dino Flow Circumcentre component: for three points A, B, C (default (0,0,0), (1,0,0), (0,1,0)) not on one line, the centre of the circle through them, in the triangle's own plane in space, and its radius; points whose angle at A has a sine of at most 1e-9, equal points, values that are not finite points and an input wired to nothing are flagged and give no output.",
+  "corpus": "18 table cases (8 of them invalid inputs that must be refused) over the component(s) Circumcentre, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the circle centre and radius of triangles in the plane and in space; c2 the unwired defaults and refusals of collinear, equal, non-finite and missing points",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
+  },
+  "rest": "equality with the reference application's component, tree handling, and the component's appearance, nickname and palette position, and the behaviour of triangles that are almost degenerate beyond the limit stated",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the value cases of the table give the circle centre and radius of triangles in the plane and in space"
+   },
+   {
+    "id": "c2",
+    "text": "the unwired defaults and refusals of collinear, equal, non-finite and missing points"
+   }
+  ],
+  "ncases": 18
+ },
+ {
+  "id": "D8-GH-MATHS-0152",
+  "key": "M0152",
+  "test": "extra::FamGhgeomM0152",
+  "name": "Incentre",
+  "nodes": [
+   "Incentre"
+  ],
+  "statement": "Incentre (Maths > Trig), modelled by the Dino Flow Incentre component: for three points A, B, C (default (0,0,0), (1,0,0), (0,1,0)) not on one line, the centre of the circle inside the triangle touching all three sides (the corners averaged with the lengths of the opposite sides as weights) and its radius (area divided by half the perimeter); points whose angle at A has a sine of at most 1e-9, equal points, values that are not finite points and an input wired to nothing are flagged and give no output.",
+  "corpus": "20 table cases (9 of them invalid inputs that must be refused) over the component(s) Incentre, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the incircle centre and radius; c2 the unwired defaults, both sides of the 1e-9 limit on the sine at A, and refusals of collinear, equal, non-finite and missing points",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
+  },
+  "rest": "equality with the reference application's component, tree handling, and the component's appearance, nickname and palette position",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the value cases of the table give the incircle centre and radius"
+   },
+   {
+    "id": "c2",
+    "text": "the unwired defaults, both sides of the 1e-9 limit on the sine at A, and refusals of collinear, equal, non-finite and missing points"
+   }
+  ],
+  "ncases": 20
+ },
+ {
+  "id": "D8-GH-MATHS-0153",
+  "key": "M0153",
+  "test": "extra::FamGhgeomM0153",
+  "name": "Orthocentre",
+  "nodes": [
+   "Orthocentre"
+  ],
+  "statement": "Orthocentre (Maths > Trig), modelled by the Dino Flow Orthocentre component: for three points A, B, C (default (0,0,0), (1,0,0), (0,1,0)) not on one line, the point where the three altitudes meet, in the triangle's own plane in space (for a right triangle the corner of the right angle, for an obtuse one outside the triangle); points whose angle at A has a sine of at most 1e-9, equal points, values that are not finite points and an input wired to nothing are flagged and give no output.",
+  "corpus": "18 table cases (8 of them invalid inputs that must be refused) over the component(s) Orthocentre, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the point where the altitudes meet; c2 the unwired defaults and refusals of collinear, equal, non-finite and missing points",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
+  },
+  "rest": "equality with the reference application's component, tree handling, and the component's appearance, nickname and palette position",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the value cases of the table give the point where the altitudes meet"
+   },
+   {
+    "id": "c2",
+    "text": "the unwired defaults and refusals of collinear, equal, non-finite and missing points"
+   }
+  ],
+  "ncases": 18
+ },
+ {
+  "id": "D8-GH-MATHS-0154",
+  "key": "M0154",
+  "test": "extra::FamGhgeomM0154",
+  "name": "Centroid",
+  "nodes": [
+   "Centroid"
+  ],
+  "statement": "Centroid (Maths > Trig), modelled by the Dino Flow Centroid component: the average of the three points A, B, C (default (0,0,0), (1,0,0), (0,1,0)), also when they lie on one line or coincide; values that are not finite points and an input wired to nothing are flagged and give no output.",
+  "corpus": "16 table cases (5 of them invalid inputs that must be refused) over the component(s) Centroid, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the average of the three corners; c2 the unwired defaults, collinear and equal corners, and refusals of non-finite and missing points",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
+  },
+  "rest": "equality with the reference application's component, tree handling, and the component's appearance, nickname and palette position",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the value cases of the table give the average of the three corners"
+   },
+   {
+    "id": "c2",
+    "text": "the unwired defaults, collinear and equal corners, and refusals of non-finite and missing points"
+   }
+  ],
+  "ncases": 16
+ },
+ {
+  "id": "D8-GH-VECTOR-0083",
+  "key": "U0083",
+  "test": "extra::FamGhgeomU0083",
+  "name": "Unit Y",
+  "nodes": [
+   "Unit Y"
+  ],
+  "statement": "Unit Y (Vector > Vector), modelled by the Dino Flow Unit Y component: the world Y axis unit vector multiplied by Factor, item by item (a whole number is accepted as factor); the unwired Factor is 1 and a Factor wired to nothing counts as 0.",
+  "corpus": "4 table cases (0 of them invalid inputs that must be refused) over the component(s) Unit Y, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the Y axis vector times the factor, for every factor; c2 with nothing wired the factor is 1 and with the factor wired to nothing it counts as 0",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
+  },
+  "rest": "equality with the reference application's Unit Y component, the handling of factors that are not numbers or not finite, and the component's appearance, nickname and palette position",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the value cases of the table give the Y axis vector times the factor, for every factor"
+   },
+   {
+    "id": "c2",
+    "text": "with nothing wired the factor is 1 and with the factor wired to nothing it counts as 0"
+   }
+  ],
+  "ncases": 4
+ },
+ {
+  "id": "D8-GH-VECTOR-0084",
+  "key": "U0084",
+  "test": "extra::FamGhgeomU0084",
+  "name": "Unit Z",
+  "nodes": [
+   "Unit Z"
+  ],
+  "statement": "Unit Z (Vector > Vector), modelled by the Dino Flow Unit Z component: the world Z axis unit vector multiplied by Factor, item by item (a whole number is accepted as factor); the unwired Factor is 1 and a Factor wired to nothing counts as 0.",
+  "corpus": "4 table cases (0 of them invalid inputs that must be refused) over the component(s) Unit Z, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the Z axis vector times the factor, for every factor; c2 with nothing wired the factor is 1 and with the factor wired to nothing it counts as 0",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
+  },
+  "rest": "equality with the reference application's Unit Z component, the handling of factors that are not numbers or not finite, and the component's appearance, nickname and palette position",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the value cases of the table give the Z axis vector times the factor, for every factor"
+   },
+   {
+    "id": "c2",
+    "text": "with nothing wired the factor is 1 and with the factor wired to nothing it counts as 0"
+   }
+  ],
+  "ncases": 4
+ },
+ {
+  "id": "D8-GH-VECTOR-0085",
+  "key": "V0085",
+  "test": "extra::FamGhgeomV0085",
+  "name": "Multiply",
+  "nodes": [
+   "Multiply"
+  ],
+  "statement": "Multiply (Vector > Vector), modelled by the Dino Flow Multiply component: each component of the Vector input multiplied by Factor, and the length of the result, item by item (a point is accepted as the vector, a whole number as the factor); the unwired Vector is (0,0,0) and the unwired Factor is 1; an input wired to nothing, a vector or factor that is not finite and a result that overflows are flagged and give no output.",
+  "corpus": "13 table cases (7 of them invalid inputs that must be refused) over the component(s) Multiply, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give each component times the factor and the length of the result; c2 defaults of the unwired inputs, refusals of inputs wired to nothing, of non-finite values and of an overflowing result",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
+  },
+  "rest": "equality with the reference application's component, the pairing of lists of different lengths and of trees, other kinds of operand, and the component's appearance, nickname and palette position",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the value cases of the table give each component times the factor and the length of the result"
+   },
+   {
+    "id": "c2",
+    "text": "defaults of the unwired inputs, refusals of inputs wired to nothing, of non-finite values and of an overflowing result"
+   }
+  ],
+  "ncases": 13
+ },
+ {
+  "id": "D8-GH-VECTOR-0089",
+  "key": "V0089",
+  "test": "extra::FamGhgeomV0089",
+  "name": "Line + Pt",
+  "nodes": [
+   "Line + Pt"
+  ],
+  "statement": "Line + Pt (Vector > Plane), modelled by the Dino Flow Line + Pt component: for a line (a degree-1 curve with exactly two control points, longer than 1e-12) and a point, the plane with origin at the line's start, X axis the unit direction of the line and Y axis the unit vector along the part of start-to-point that is square to the line; the unwired Point is (0,1,0); a point no further than 1e-9 from the line's infinite line, a line that is shorter, has more vertices or another degree, a non-finite vertex or point, and an input wired to nothing are flagged and give no output.",
+  "corpus": "20 table cases (10 of them invalid inputs that must be refused) over the component(s) Line + Pt, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give origin at the start, X along the line and Y towards the point; c2 the unwired point default, both sides of the 1e-9 distance limit and the 1e-12 length limit, and refusals of degenerate, wrong-shaped, non-finite and missing inputs",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
+  },
+  "rest": "equality with the reference application's Line + Pt component and its Line type, the Y axis sign convention of the reference application, data matching, and the component's appearance, nickname and palette position",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the value cases of the table give origin at the start, X along the line and Y towards the point"
+   },
+   {
+    "id": "c2",
+    "text": "the unwired point default, both sides of the 1e-9 distance limit and the 1e-12 length limit, and refusals of degenerate, wrong-shaped, non-finite and missing inputs"
+   }
+  ],
+  "ncases": 20
+ },
+ {
+  "id": "D8-GH-VECTOR-0090",
+  "key": "V0090",
+  "test": "extra::FamGhgeomV0090",
+  "name": "Line + Line",
+  "nodes": [
+   "Line + Line"
+  ],
+  "statement": "Line + Line (Vector > Plane), modelled by the Dino Flow Line + Line component: for two lines (degree-1 curves with exactly two control points, each longer than 1e-12) the plane with origin at the first line's start, X axis the unit direction of the first line and Y axis the unit vector along the part of the second line's unit direction that is square to the first (the second line's position does not matter); lines whose unit directions are within 1e-9 of parallel (that square part no longer than 1e-9), lines that are shorter, have more vertices or another degree, and an input wired to nothing are flagged and give no output.",
+  "corpus": "15 table cases (8 of them invalid inputs that must be refused) over the component(s) Line + Line, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give origin at the first start, X along the first line and Y from the square part of the second direction; c2 both sides of the 1e-9 parallel limit, and refusals of parallel, zero-length, wrong-shaped and missing lines",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
+  },
+  "rest": "equality with the reference application's Line + Line component and its Line type, the reference application's check that the two lines are coplanar, data matching, and the component's appearance, nickname and palette position",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the value cases of the table give origin at the first start, X along the first line and Y from the square part of the second direction"
+   },
+   {
+    "id": "c2",
+    "text": "both sides of the 1e-9 parallel limit, and refusals of parallel, zero-length, wrong-shaped and missing lines"
+   }
+  ],
+  "ncases": 15
+ },
+ {
+  "id": "D8-GH-VECTOR-0095",
+  "key": "V0095",
+  "test": "extra::FamGhgeomV0095",
+  "name": "To Polar",
+  "nodes": [
+   "To Polar"
+  ],
+  "statement": "To Polar (Vector > Point), modelled by the Dino Flow To Polar component: the spherical coordinates of a point in the frame of a plane (X axis unit, normal = unit of X cross Y, Y = normal cross X, origin at the plane's origin): Azimuth = atan2(local Y, local X) in (-pi, pi] (0 on the normal axis), Elevation = atan2(local Z, distance from the axis) in [-pi/2, pi/2], Radius = distance to the origin, all item by item; the unwired Plane is the world XY plane and the unwired Point (0,0,0); a plane whose X axis is no longer than 1e-12 or whose axes are parallel, a non-finite point or plane, and an input wired to nothing are flagged and give no output.",
+  "corpus": "17 table cases (7 of them invalid inputs that must be refused) over the component(s) To Polar, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give azimuth, elevation and radius in the plane's frame, including shifted, turned, tilted and sheared planes; c2 defaults of the unwired inputs, a point on the normal axis, the 1e-12 limit on the X axis, and refusals of degenerate planes, non-finite values and inputs wired to nothing",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
+  },
+  "rest": "equality with the reference application's To Polar component (its angle range and output set), data matching, and the component's appearance, nickname and palette position",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the value cases of the table give azimuth, elevation and radius in the plane's frame, including shifted, turned, tilted and sheared planes"
+   },
+   {
+    "id": "c2",
+    "text": "defaults of the unwired inputs, a point on the normal axis, the 1e-12 limit on the X axis, and refusals of degenerate planes, non-finite values and inputs wired to nothing"
+   }
+  ],
+  "ncases": 17
+ },
+ {
+  "id": "D8-GH-VECTOR-0096",
+  "key": "V0096",
+  "test": "extra::FamGhgeomV0096",
+  "name": "Points to Numbers",
+  "nodes": [
+   "Points to Numbers"
+  ],
+  "statement": "Points to Numbers (Vector > Point), modelled by the Dino Flow Points to Numbers component: a list of points gives the lists of their X, Y and Z coordinates in the order of the points (a vector, a number n (as n, n, n) or a text such as {7,8,9} in the list is read as a point; an empty list gives three empty lists); an item that cannot be read as a point or has a coordinate that is not finite is flagged and gives no output. Values written to the output ports of a component land on their own port, in the order written (checked through this component's evaluation context).",
+  "corpus": "9 table cases (3 of them invalid inputs that must be refused) over the component(s) Points to Numbers, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the coordinate lists of the points in order; c2 an empty list, a vector in the list, and refusals of items that are not points or not finite; c3 values written with Out and OutList land on their own output port in the order written, whichever port is written first",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
+  },
+  "rest": "equality with the reference application's Points to Numbers component, tree handling, and the component's appearance, nickname and palette position",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the value cases of the table give the coordinate lists of the points in order"
+   },
+   {
+    "id": "c2",
+    "text": "an empty list, a vector in the list, and refusals of items that are not points or not finite"
+   },
+   {
+    "id": "c3",
+    "text": "values written with Out and OutList land on their own output port in the order written, whichever port is written first"
+   }
+  ],
+  "ncases": 9
+ },
+ {
+  "id": "D8-GH-VECTOR-0097",
+  "key": "V0097",
+  "test": "extra::FamGhgeomV0097",
+  "name": "Numbers to Points",
+  "nodes": [
+   "Numbers to Points"
+  ],
+  "statement": "Numbers to Points (Vector > Point), modelled by the Dino Flow Numbers to Points component: a list of numbers taken in consecutive groups of Size (2 or 3, default 3) gives one point per whole group: a group of three is X, Y, Z and a group of two is X, Y with Z = 0; numbers left after the last whole group are dropped; a Size other than 2 or 3 and a number that is not finite are flagged and give no output.",
+  "corpus": "16 table cases (6 of them invalid inputs that must be refused) over the component(s) Numbers to Points, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give points from groups of 3, groups of 2 with Z = 0 and the default Size; c2 leftover numbers are dropped, short and empty lists give no point, and a Size other than 2 or 3 or a non-finite number is refused",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
+  },
+  "rest": "equality with the reference application's Numbers to Points component (its mask and grouping inputs), tree handling, and the component's appearance, nickname and palette position",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the value cases of the table give points from groups of 3, groups of 2 with Z = 0 and the default Size"
+   },
+   {
+    "id": "c2",
+    "text": "leftover numbers are dropped, short and empty lists give no point, and a Size other than 2 or 3 or a non-finite number is refused"
+   }
+  ],
+  "ncases": 16
+ },
+ {
+  "id": "D8-GH-VECTOR-0099",
+  "key": "V0099",
+  "test": "extra::FamGhgeomV0099",
+  "name": "Divide",
+  "nodes": [
+   "Divide"
+  ],
+  "statement": "Divide (Vector > Vector), modelled by the Dino Flow Divide component: each component of the Vector input divided by Factor, and the length of the result, item by item (a point is accepted as the vector, a whole number as the factor); the unwired Vector is (0,0,0) and the unwired Factor is 1; a Factor of exactly 0 (also negative zero), an input wired to nothing, a vector or factor that is not finite and a result that overflows are flagged and give no output.",
+  "corpus": "15 table cases (9 of them invalid inputs that must be refused) over the component(s) Divide, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give each component divided by the factor and the length of the result; c2 defaults of the unwired inputs, refusal of a factor of exactly 0, of inputs wired to nothing, of non-finite values and of an overflowing result, and a tiny non-zero factor accepted",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
+  },
+  "rest": "equality with the reference application's component, the pairing of lists of different lengths and of trees, other kinds of operand, and the component's appearance, nickname and palette position",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the value cases of the table give each component divided by the factor and the length of the result"
+   },
+   {
+    "id": "c2",
+    "text": "defaults of the unwired inputs, refusal of a factor of exactly 0, of inputs wired to nothing, of non-finite values and of an overflowing result, and a tiny non-zero factor accepted"
+   }
+  ],
+  "ncases": 15
+ },
+ {
+  "id": "D8-GH-XFORM-0025",
+  "key": "X0025",
+  "test": "extra::FamGhgeomX0025",
+  "name": "Project Along",
+  "nodes": [
+   "Project Along"
+  ],
+  "statement": "Project Along (Transform > Affine), modelled by the Dino Flow Project Along component: a point P goes to P + t d with d the unit Direction and t chosen so that the result lies on Plane (n = unit of X cross Y, origin O): t = n.(O - P) / (n.d); a vector is moved by the linear part of the same map (without the plane's offset); the unwired Direction is Z and the unwired Plane the world XY plane; a direction no longer than 1e-12 or non-finite, a direction with |n.d| of at most 1e-9, a plane with parallel axes and an input wired to nothing are flagged and give no output.",
+  "corpus": "23 table cases (8 of them invalid inputs that must be refused) over the component(s) Project Along, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the projected points and vectors; c2 the unwired defaults, both sides of the 1e-9 limit on |n.d| and the 1e-12 limit on the direction length, and refusals of degenerate, non-finite and missing inputs",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
+  },
+  "rest": "equality with the reference application's Project Along component (it returns a transform), curves, surfaces and other geometry types, data matching, and the component's appearance, nickname and palette position",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the value cases of the table give the projected points and vectors"
+   },
+   {
+    "id": "c2",
+    "text": "the unwired defaults, both sides of the 1e-9 limit on |n.d| and the 1e-12 limit on the direction length, and refusals of degenerate, non-finite and missing inputs"
+   }
+  ],
+  "ncases": 23
+ },
+ {
+  "id": "D8-GH-XFORM-0029",
+  "key": "X0029",
+  "test": "extra::FamGhgeomX0029",
+  "name": "Orient Direction",
+  "nodes": [
+   "Orient Direction"
+  ],
+  "statement": "Orient Direction (Transform > Affine), modelled by the Dino Flow Orient Direction component: geometry (points; vectors are turned without being moved) moved so that the From point goes to the To point and the From Direction turns onto the To Direction by the smallest rotation about the To point (axis = from x to, angle = atan2(|from x to|, from.to)); directions with sine below 1e-12 and pointing the same way give a pure move, directions with sine below 1e-12 pointing opposite ways give a half turn about the axis from x e where e is the world axis (X, Y, Z, first on ties) with the smallest absolute component of the unitized From Direction; lengths of directions do not matter; unwired From and To are (0,0,0), From Direction X and To Direction Y; a direction no longer than 1e-12, a value that is not finite and an input wired to nothing are flagged and give no output.",
+  "corpus": "28 table cases (8 of them invalid inputs that must be refused) over the component(s) Orient Direction, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the moved and turned points and vectors; c2 half turns about the stated axes, both sides of the 1e-12 limit on the sine, the unwired defaults, and refusals of zero, non-finite and missing inputs",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
+  },
+  "rest": "equality with the reference application's Orient Direction component (it returns a transform), curves, surfaces and other geometry types, the reference application's choice of half-turn axis, data matching, and the component's appearance, nickname and palette position",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the value cases of the table give the moved and turned points and vectors"
+   },
+   {
+    "id": "c2",
+    "text": "half turns about the stated axes, both sides of the 1e-12 limit on the sine, the unwired defaults, and refusals of zero, non-finite and missing inputs"
+   }
+  ],
+  "ncases": 28
+ },
+ {
+  "id": "D8-GH-XSECT-0030",
+  "key": "X0030",
+  "test": "extra::FamGhgeomX0030",
+  "name": "Line | Plane",
+  "nodes": [
+   "Line | Plane"
+  ],
+  "statement": "Line | Plane (Intersect > Mathematical), modelled by the Dino Flow Line | Plane component: where the infinite line through a line's start S and end E (a degree-1 curve of two control points, longer than 1e-12) meets a plane (unit normal n = X cross Y, origin O): the point S + t (E - S) with t = n.(O - S) / n.(E - S) and the parameter t itself (0 at the start, 1 at the end, outside 0 to 1 beyond the ends); the unwired plane is the world XY plane; a line whose unit direction has |n.d| of at most 1e-9, a line that is shorter, has more vertices or another degree, a plane with parallel axes and an input wired to nothing are flagged and give no output.",
+  "corpus": "19 table cases (9 of them invalid inputs that must be refused) over the component(s) Line | Plane, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the crossing point and the parameter, inside and beyond the ends of the line; c2 the unwired plane, both sides of the 1e-9 limit on |n.d|, and refusals of parallel, degenerate, wrong-shaped and missing input",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
+  },
+  "rest": "equality with the reference application's Line | Plane component and its Line type, whether the reference application limits the crossing to the segment, data matching, and the component's appearance, nickname and palette position",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the value cases of the table give the crossing point and the parameter, inside and beyond the ends of the line"
+   },
+   {
+    "id": "c2",
+    "text": "the unwired plane, both sides of the 1e-9 limit on |n.d|, and refusals of parallel, degenerate, wrong-shaped and missing input"
+   }
+  ],
+  "ncases": 19
+ },
+ {
+  "id": "D8-GH-XFORM-0033",
+  "key": "X0033",
+  "test": "extra::FamGhgeomX0033",
+  "name": "Rotate Direction",
+  "nodes": [
+   "Rotate Direction"
+  ],
+  "statement": "Rotate Direction (Transform > Euclidean), modelled by the Dino Flow Rotate Direction component: geometry (points; vectors are turned without moving) rotated about Center by the smallest rotation that takes the direction From onto the direction To (axis = from x to, angle = atan2(|from x to|, from.to), also returned); directions with sine below 1e-12 pointing the same way leave the geometry and give angle 0; directions with sine below 1e-12 pointing opposite ways give a half turn about the axis from x e, with e the world axis (X, Y, Z, first on ties) of the smallest absolute component of From; lengths of directions do not matter; unwired Center is (0,0,0), From X and To Y; a zero or non-finite vector, a non-finite centre and an input wired to nothing are flagged and give no output.",
+  "corpus": "23 table cases (6 of them invalid inputs that must be refused) over the component(s) Rotate Direction, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the rotated points and vectors and the angle; c2 equal and opposite directions with the stated half-turn axis, both sides of the 1e-12 limit on the sine, the unwired defaults, and refusals of zero, non-finite and missing inputs",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
+  },
+  "rest": "equality with the reference application's Rotate Direction component (it returns a transform), curves, surfaces and other geometry types, data matching, and the component's appearance, nickname and palette position",
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the value cases of the table give the rotated points and vectors and the angle"
+   },
+   {
+    "id": "c2",
+    "text": "equal and opposite directions with the stated half-turn axis, both sides of the 1e-12 limit on the sine, the unwired defaults, and refusals of zero, non-finite and missing inputs"
+   }
+  ],
+  "ncases": 23
+ }
+]
