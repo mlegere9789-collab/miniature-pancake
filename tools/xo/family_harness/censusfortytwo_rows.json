@@ -5,7 +5,7 @@
   "key": "mouse_sensitivity",
   "what": "how far the view turns for a given mouse movement",
   "kind": "real",
-  "statement": "Dino 8 holds the setting mouse_sensitivity (how far the view turns for a given mouse movement) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0.1 to 10 (at most 15 digits before and after the point) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats; the view turns by movement * sensitivity / 10 degrees, reversed in sign when the vertical look is inverted (third number: 1 inverted, 0 not). What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting mouse_sensitivity (how far the view turns for a given mouse movement) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0.1 to 10 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats; the view turns by movement * sensitivity / 10 degrees, reversed in sign when the vertical look is inverted (third number: 1 inverted, 0 not). What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the mouse_sensitivity setting does to the rest of the program (how far the view turns for a given mouse movement), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -267,7 +267,7 @@
   "key": "transparency_amount",
   "what": "fraction by which a standard material is see-through",
   "kind": "real",
-  "statement": "Dino 8 holds the setting transparency_amount (fraction by which a standard material is see-through) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats; the opacity of a surface is one minus the transparency amount. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting transparency_amount (fraction by which a standard material is see-through) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats; the opacity of a surface is one minus the transparency amount. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the transparency_amount setting does to the rest of the program (fraction by which a standard material is see-through), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -314,7 +314,7 @@
   "key": "texture_offset_u",
   "what": "slide of a texture along its first axis",
   "kind": "real",
-  "statement": "Dino 8 holds the setting texture_offset_u (slide of a texture along its first axis) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from -100 to 100 (at most 15 digits before and after the point) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats; a texture coordinate moved by the offset is wrapped back into the range from 0 up to below 1. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting texture_offset_u (slide of a texture along its first axis) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from -100 to 100 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats; a texture coordinate moved by the offset is wrapped back into the range from 0 up to below 1. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the texture_offset_u setting does to the rest of the program (slide of a texture along its first axis), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -323,7 +323,7 @@
    },
    {
     "id": "c2",
-    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    "text": "14 accepted spellings give the canonical value, change only this setting and show in the saved text"
    },
    {
     "id": "c3",
@@ -346,8 +346,8 @@
     "text": "a texture coordinate moved by the offset is wrapped back into the range from 0 up to below 1"
    }
   ],
-  "cases": 59,
-  "corpus": "tables of 59 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 7 clauses",
+  "cases": 64,
+  "corpus": "tables of 64 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 7 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
@@ -490,7 +490,7 @@
   "key": "snap_distance_pixels",
   "what": "how close the cursor must be for snapping to pull it",
   "kind": "real",
-  "statement": "Dino 8 holds the setting snap_distance_pixels (how close the cursor must be for snapping to pull it) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 1 to 50 (at most 15 digits before and after the point) with the default 10; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats; a cursor at a distance from a snap target is pulled onto it exactly when the distance does not exceed the limit (1 snaps, 0 does not). What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting snap_distance_pixels (how close the cursor must be for snapping to pull it) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 1 to 50 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 10; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats; a cursor at a distance from a snap target is pulled onto it exactly when the distance does not exceed the limit (1 snaps, 0 does not). What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the snap_distance_pixels setting does to the rest of the program (how close the cursor must be for snapping to pull it), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -499,7 +499,7 @@
    },
    {
     "id": "c2",
-    "text": "10 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    "text": "11 accepted spellings give the canonical value, change only this setting and show in the saved text"
    },
    {
     "id": "c3",
@@ -522,8 +522,8 @@
     "text": "a cursor at a distance from a snap target is pulled onto it exactly when the distance does not exceed the limit (1 snaps, 0 does not)"
    }
   ],
-  "cases": 56,
-  "corpus": "tables of 56 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 7 clauses",
+  "cases": 57,
+  "corpus": "tables of 57 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 7 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
@@ -537,7 +537,7 @@
   "key": "section_plane_offset",
   "what": "distance of a section plane from its origin",
   "kind": "real",
-  "statement": "Dino 8 holds the setting section_plane_offset (distance of a section plane from its origin) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from -10000 to 10000 (at most 15 digits before and after the point) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting section_plane_offset (distance of a section plane from its origin) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from -10000 to 10000 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the section_plane_offset setting does to the rest of the program (distance of a section plane from its origin), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -546,7 +546,7 @@
    },
    {
     "id": "c2",
-    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    "text": "14 accepted spellings give the canonical value, change only this setting and show in the saved text"
    },
    {
     "id": "c3",
@@ -565,8 +565,8 @@
     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
    }
   ],
-  "cases": 48,
-  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "cases": 50,
+  "corpus": "tables of 50 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
@@ -580,7 +580,7 @@
   "key": "explode_amount",
   "what": "how far model parts are spread apart",
   "kind": "real",
-  "statement": "Dino 8 holds the setting explode_amount (how far model parts are spread apart) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 10 (at most 15 digits before and after the point) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats; a coordinate of a part moves away from the centre of the model to centre + (part - centre) * (1 + amount). What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting explode_amount (how far model parts are spread apart) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 10 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats; a coordinate of a part moves away from the centre of the model to centre + (part - centre) * (1 + amount). What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the explode_amount setting does to the rest of the program (how far model parts are spread apart), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -713,7 +713,7 @@
   "key": "wind_force_strength",
   "what": "strength of a wind force field",
   "kind": "real",
-  "statement": "Dino 8 holds the setting wind_force_strength (strength of a wind force field) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from -1000 to 1000 (at most 15 digits before and after the point) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting wind_force_strength (strength of a wind force field) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from -1000 to 1000 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the wind_force_strength setting does to the rest of the program (strength of a wind force field), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -722,7 +722,7 @@
    },
    {
     "id": "c2",
-    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    "text": "14 accepted spellings give the canonical value, change only this setting and show in the saved text"
    },
    {
     "id": "c3",
@@ -741,8 +741,8 @@
     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
    }
   ],
-  "cases": 48,
-  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "cases": 50,
+  "corpus": "tables of 50 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
@@ -756,7 +756,7 @@
   "key": "vortex_force_strength",
   "what": "strength of a force field that spins around an axis",
   "kind": "real",
-  "statement": "Dino 8 holds the setting vortex_force_strength (strength of a force field that spins around an axis) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from -1000 to 1000 (at most 15 digits before and after the point) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting vortex_force_strength (strength of a force field that spins around an axis) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from -1000 to 1000 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the vortex_force_strength setting does to the rest of the program (strength of a force field that spins around an axis), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -765,7 +765,7 @@
    },
    {
     "id": "c2",
-    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    "text": "14 accepted spellings give the canonical value, change only this setting and show in the saved text"
    },
    {
     "id": "c3",
@@ -784,8 +784,8 @@
     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
    }
   ],
-  "cases": 48,
-  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "cases": 50,
+  "corpus": "tables of 50 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
@@ -799,7 +799,7 @@
   "key": "harmonic_force_stiffness",
   "what": "pull of a spring-like force field toward its origin",
   "kind": "real",
-  "statement": "Dino 8 holds the setting harmonic_force_stiffness (pull of a spring-like force field toward its origin) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1000 (at most 15 digits before and after the point) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting harmonic_force_stiffness (pull of a spring-like force field toward its origin) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1000 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the harmonic_force_stiffness setting does to the rest of the program (pull of a spring-like force field toward its origin), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -808,7 +808,7 @@
    },
    {
     "id": "c2",
-    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    "text": "13 accepted spellings give the canonical value, change only this setting and show in the saved text"
    },
    {
     "id": "c3",
@@ -827,8 +827,8 @@
     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
    }
   ],
-  "cases": 48,
-  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "cases": 49,
+  "corpus": "tables of 49 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
@@ -842,7 +842,7 @@
   "key": "charge_force_strength",
   "what": "strength of a force field acting on charged particles",
   "kind": "real",
-  "statement": "Dino 8 holds the setting charge_force_strength (strength of a force field acting on charged particles) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from -1000 to 1000 (at most 15 digits before and after the point) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting charge_force_strength (strength of a force field acting on charged particles) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from -1000 to 1000 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the charge_force_strength setting does to the rest of the program (strength of a force field acting on charged particles), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -851,7 +851,7 @@
    },
    {
     "id": "c2",
-    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    "text": "14 accepted spellings give the canonical value, change only this setting and show in the saved text"
    },
    {
     "id": "c3",
@@ -870,8 +870,8 @@
     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
    }
   ],
-  "cases": 48,
-  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "cases": 50,
+  "corpus": "tables of 50 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
@@ -885,7 +885,7 @@
   "key": "turbulence_noise_size",
   "what": "size of the noise of a turbulence force field",
   "kind": "real",
-  "statement": "Dino 8 holds the setting turbulence_noise_size (size of the noise of a turbulence force field) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0.01 to 100 (at most 15 digits before and after the point) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting turbulence_noise_size (size of the noise of a turbulence force field) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0.01 to 100 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the turbulence_noise_size setting does to the rest of the program (size of the noise of a turbulence force field), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -894,7 +894,7 @@
    },
    {
     "id": "c2",
-    "text": "10 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    "text": "11 accepted spellings give the canonical value, change only this setting and show in the saved text"
    },
    {
     "id": "c3",
@@ -913,8 +913,8 @@
     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
    }
   ],
-  "cases": 46,
-  "corpus": "tables of 46 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
@@ -928,7 +928,7 @@
   "key": "drag_linear_coefficient",
   "what": "share of the speed a drag force field removes",
   "kind": "real",
-  "statement": "Dino 8 holds the setting drag_linear_coefficient (share of the speed a drag force field removes) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point) with the default 0.1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting drag_linear_coefficient (share of the speed a drag force field removes) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 0.1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the drag_linear_coefficient setting does to the rest of the program (share of the speed a drag force field removes), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -971,7 +971,7 @@
   "key": "collision_damping",
   "what": "share of the speed lost in a collision",
   "kind": "real",
-  "statement": "Dino 8 holds the setting collision_damping (share of the speed lost in a collision) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point) with the default 0.1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting collision_damping (share of the speed lost in a collision) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 0.1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the collision_damping setting does to the rest of the program (share of the speed lost in a collision), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -1057,7 +1057,7 @@
   "key": "cloth_pin_stiffness",
   "what": "stiffness of the pinning of cloth vertices",
   "kind": "real",
-  "statement": "Dino 8 holds the setting cloth_pin_stiffness (stiffness of the pinning of cloth vertices) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 50 (at most 15 digits before and after the point) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting cloth_pin_stiffness (stiffness of the pinning of cloth vertices) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 50 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the cloth_pin_stiffness setting does to the rest of the program (stiffness of the pinning of cloth vertices), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -1066,7 +1066,7 @@
    },
    {
     "id": "c2",
-    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    "text": "13 accepted spellings give the canonical value, change only this setting and show in the saved text"
    },
    {
     "id": "c3",
@@ -1085,8 +1085,8 @@
     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
    }
   ],
-  "cases": 48,
-  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "cases": 49,
+  "corpus": "tables of 49 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
@@ -1100,7 +1100,7 @@
   "key": "cloth_pressure",
   "what": "inflation of a closed cloth",
   "kind": "real",
-  "statement": "Dino 8 holds the setting cloth_pressure (inflation of a closed cloth) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from -1000 to 1000 (at most 15 digits before and after the point) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting cloth_pressure (inflation of a closed cloth) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from -1000 to 1000 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the cloth_pressure setting does to the rest of the program (inflation of a closed cloth), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -1109,7 +1109,7 @@
    },
    {
     "id": "c2",
-    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    "text": "14 accepted spellings give the canonical value, change only this setting and show in the saved text"
    },
    {
     "id": "c3",
@@ -1128,8 +1128,8 @@
     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
    }
   ],
-  "cases": 48,
-  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "cases": 50,
+  "corpus": "tables of 50 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
@@ -1143,7 +1143,7 @@
   "key": "cloth_self_collision_distance",
   "what": "distance at which parts of a cloth collide with each other",
   "kind": "real",
-  "statement": "Dino 8 holds the setting cloth_self_collision_distance (distance at which parts of a cloth collide with each other) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0.001 to 0.1 (at most 15 digits before and after the point) with the default 0.015; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting cloth_self_collision_distance (distance at which parts of a cloth collide with each other) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0.001 to 0.1 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 0.015; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the cloth_self_collision_distance setting does to the rest of the program (distance at which parts of a cloth collide with each other), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -1186,7 +1186,7 @@
   "key": "soft_body_goal_strength",
   "what": "pull of a soft body toward its original shape",
   "kind": "real",
-  "statement": "Dino 8 holds the setting soft_body_goal_strength (pull of a soft body toward its original shape) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point) with the default 0.7; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting soft_body_goal_strength (pull of a soft body toward its original shape) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 0.7; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the soft_body_goal_strength setting does to the rest of the program (pull of a soft body toward its original shape), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -1229,7 +1229,7 @@
   "key": "soft_body_edge_stiffness",
   "what": "stiffness of the edge springs of a soft body",
   "kind": "real",
-  "statement": "Dino 8 holds the setting soft_body_edge_stiffness (stiffness of the edge springs of a soft body) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point) with the default 0.5; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting soft_body_edge_stiffness (stiffness of the edge springs of a soft body) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 0.5; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the soft_body_edge_stiffness setting does to the rest of the program (stiffness of the edge springs of a soft body), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -1358,7 +1358,7 @@
   "key": "fluid_viscosity",
   "what": "thickness of a fluid",
   "kind": "real",
-  "statement": "Dino 8 holds the setting fluid_viscosity (thickness of a fluid) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1000 (at most 15 digits before and after the point) with the default 0.05; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting fluid_viscosity (thickness of a fluid) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1000 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 0.05; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the fluid_viscosity setting does to the rest of the program (thickness of a fluid), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -1367,7 +1367,7 @@
    },
    {
     "id": "c2",
-    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    "text": "13 accepted spellings give the canonical value, change only this setting and show in the saved text"
    },
    {
     "id": "c3",
@@ -1386,8 +1386,8 @@
     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
    }
   ],
-  "cases": 48,
-  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "cases": 49,
+  "corpus": "tables of 49 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
@@ -1487,7 +1487,7 @@
   "key": "fluid_surface_tension",
   "what": "surface tension of a liquid",
   "kind": "real",
-  "statement": "Dino 8 holds the setting fluid_surface_tension (surface tension of a liquid) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 100 (at most 15 digits before and after the point) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting fluid_surface_tension (surface tension of a liquid) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 100 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the fluid_surface_tension setting does to the rest of the program (surface tension of a liquid), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -1496,7 +1496,7 @@
    },
    {
     "id": "c2",
-    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    "text": "13 accepted spellings give the canonical value, change only this setting and show in the saved text"
    },
    {
     "id": "c3",
@@ -1515,8 +1515,8 @@
     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
    }
   ],
-  "cases": 48,
-  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "cases": 49,
+  "corpus": "tables of 49 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
@@ -1659,7 +1659,7 @@
   "key": "rigid_body_mass",
   "what": "mass of a rigid body",
   "kind": "real",
-  "statement": "Dino 8 holds the setting rigid_body_mass (mass of a rigid body) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0.001 to 10000 (at most 15 digits before and after the point) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting rigid_body_mass (mass of a rigid body) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0.001 to 10000 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the rigid_body_mass setting does to the rest of the program (mass of a rigid body), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -1668,7 +1668,7 @@
    },
    {
     "id": "c2",
-    "text": "10 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    "text": "11 accepted spellings give the canonical value, change only this setting and show in the saved text"
    },
    {
     "id": "c3",
@@ -1687,8 +1687,8 @@
     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
    }
   ],
-  "cases": 46,
-  "corpus": "tables of 46 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "cases": 47,
+  "corpus": "tables of 47 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
@@ -1702,7 +1702,7 @@
   "key": "rigid_body_friction",
   "what": "friction of a rigid body",
   "kind": "real",
-  "statement": "Dino 8 holds the setting rigid_body_friction (friction of a rigid body) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point) with the default 0.5; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting rigid_body_friction (friction of a rigid body) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 0.5; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the rigid_body_friction setting does to the rest of the program (friction of a rigid body), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -1745,7 +1745,7 @@
   "key": "rigid_body_bounciness",
   "what": "share of the speed a rigid body keeps in a bounce",
   "kind": "real",
-  "statement": "Dino 8 holds the setting rigid_body_bounciness (share of the speed a rigid body keeps in a bounce) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting rigid_body_bounciness (share of the speed a rigid body keeps in a bounce) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 0; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the rigid_body_bounciness setting does to the rest of the program (share of the speed a rigid body keeps in a bounce), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -1831,7 +1831,7 @@
   "key": "rigid_body_margin",
   "what": "margin of the collision shape",
   "kind": "real",
-  "statement": "Dino 8 holds the setting rigid_body_margin (margin of the collision shape) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point) with the default 0.04; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting rigid_body_margin (margin of the collision shape) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 0.04; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the rigid_body_margin setting does to the rest of the program (margin of the collision shape), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -1874,7 +1874,7 @@
   "key": "rigid_body_linear_damping",
   "what": "share of the translation speed a rigid body loses each second",
   "kind": "real",
-  "statement": "Dino 8 holds the setting rigid_body_linear_damping (share of the translation speed a rigid body loses each second) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point) with the default 0.04; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats; the speed left after some seconds is the speed times (1 - damping) to the power of the seconds. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting rigid_body_linear_damping (share of the translation speed a rigid body loses each second) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 0.04; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats; the speed left after some seconds is the speed times (1 - damping) to the power of the seconds. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the rigid_body_linear_damping setting does to the rest of the program (share of the translation speed a rigid body loses each second), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -1964,7 +1964,7 @@
   "key": "hinge_limit_angle",
   "what": "limit of the turn of a hinge joint",
   "kind": "angle",
-  "statement": "Dino 8 holds the setting hinge_limit_angle (limit of the turn of a hinge joint) in its typed settings model (kernel census42_models.h): declared as an angle in degrees, a plain decimal number from -1e+06 to 1e+06 with the default 0, stored turned into the range from 0 up to below 360 and rounded to nine places; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting hinge_limit_angle (limit of the turn of a hinge joint) in its typed settings model (kernel census42_models.h): declared as an angle in degrees, a plain decimal number from -1e+06 to 1e+06 (the bounds checked on the value read as a double) with the default 0, stored turned into the range from 0 up to below 360 and rounded to nine places; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the hinge_limit_angle setting does to the rest of the program (limit of the turn of a hinge joint), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -1973,7 +1973,7 @@
    },
    {
     "id": "c2",
-    "text": "20 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    "text": "22 accepted spellings give the canonical value, change only this setting and show in the saved text"
    },
    {
     "id": "c3",
@@ -1992,8 +1992,8 @@
     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
    }
   ],
-  "cases": 49,
-  "corpus": "tables of 49 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "cases": 51,
+  "corpus": "tables of 51 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
@@ -2007,7 +2007,7 @@
   "key": "motor_target_velocity",
   "what": "speed a motor joint drives",
   "kind": "real",
-  "statement": "Dino 8 holds the setting motor_target_velocity (speed a motor joint drives) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from -1000 to 1000 (at most 15 digits before and after the point) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting motor_target_velocity (speed a motor joint drives) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from -1000 to 1000 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the motor_target_velocity setting does to the rest of the program (speed a motor joint drives), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -2016,7 +2016,7 @@
    },
    {
     "id": "c2",
-    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    "text": "14 accepted spellings give the canonical value, change only this setting and show in the saved text"
    },
    {
     "id": "c3",
@@ -2035,8 +2035,8 @@
     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
    }
   ],
-  "cases": 48,
-  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "cases": 50,
+  "corpus": "tables of 50 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
@@ -2093,7 +2093,7 @@
   "key": "particle_initial_speed",
   "what": "speed with which particles start",
   "kind": "real",
-  "statement": "Dino 8 holds the setting particle_initial_speed (speed with which particles start) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1000 (at most 15 digits before and after the point) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting particle_initial_speed (speed with which particles start) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from 0 to 1000 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the particle_initial_speed setting does to the rest of the program (speed with which particles start), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -2102,7 +2102,7 @@
    },
    {
     "id": "c2",
-    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    "text": "13 accepted spellings give the canonical value, change only this setting and show in the saved text"
    },
    {
     "id": "c3",
@@ -2121,8 +2121,8 @@
     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
    }
   ],
-  "cases": 48,
-  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "cases": 49,
+  "corpus": "tables of 49 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"
@@ -2136,7 +2136,7 @@
   "key": "particle_gravity_factor",
   "what": "weight of gravity on newtonian particles",
   "kind": "real",
-  "statement": "Dino 8 holds the setting particle_gravity_factor (weight of gravity on newtonian particles) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from -100 to 100 (at most 15 digits before and after the point) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
+  "statement": "Dino 8 holds the setting particle_gravity_factor (weight of gravity on newtonian particles) in its typed settings model (kernel census42_models.h): declared as a plain decimal number from -100 to 100 (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default 1; it accepts exactly the declared values (in the spellings the table lists) and refuses every other text with a message that names the setting and what is allowed, leaving the held value unchanged; the settings text (one key=value line per setting) saves and loads back to the same values, a load with a bad, unknown or repeated line fails as a whole with the line number, and every accepted change is one undo step that redo repeats. What the setting does to the rest of the program, and equality with the reference application, are not claimed here.",
   "rest": "what the particle_gravity_factor setting does to the rest of the program (weight of gravity on newtonian particles), its place in the dialogs, palettes and command line, and the reference application's own range, default and spelling",
   "clauses": [
    {
@@ -2145,7 +2145,7 @@
    },
    {
     "id": "c2",
-    "text": "12 accepted spellings give the canonical value, change only this setting and show in the saved text"
+    "text": "14 accepted spellings give the canonical value, change only this setting and show in the saved text"
    },
    {
     "id": "c3",
@@ -2164,8 +2164,8 @@
     "text": "each accepted change is one undo step (a value equal to the held one and a refused one are not), redo repeats it, a new change drops the redo steps, reset to the default is a step"
    }
   ],
-  "cases": 48,
-  "corpus": "tables of 48 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
+  "cases": 50,
+  "corpus": "tables of 50 cases in tools/xo/family_harness/gen_censusfortytwo.py (independent Python oracle: regular expressions, decimal text, list based undo model), grouped into 6 clauses",
   "tolerance": {
    "class": "EXACT",
    "threshold": "texts and messages compared byte for byte; the closed-form helpers within ABS 1e-12"

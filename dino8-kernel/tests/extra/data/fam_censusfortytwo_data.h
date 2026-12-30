@@ -393,6 +393,8 @@ inline const std::vector<AcceptCase> k_enscape0014_c2 = {
     {"minus zero", "texture_offset_u", "-0", "0"},
     {"minus zero point zero", "texture_offset_u", "-0.0", "0"},
     {"a value that needs fifteen places", "texture_offset_u", "0.000000000000001", "0.000000000000001"},
+    {"above highest at the last digit, read as a double", "texture_offset_u", "100.000000000000001", "100"},
+    {"below lowest at the last digit, read as a double", "texture_offset_u", "-100.000000000000001", "-100"},
 };
 inline const std::vector<RefuseCase> k_enscape0014_c3 = {
     {"below lowest", "texture_offset_u", "-100.000001", "texture_offset_u: expected a number from -100 to 100, got '-100.000001'", "-100", "-100"},
@@ -439,17 +441,20 @@ inline const std::vector<UndoCase> k_enscape0014_c6 = {
     {"first steps", "texture_offset_u", {{0, "-100.000001"}, {1, ""}, {2, ""}, {0, "0"}, {1, ""}, {0, "-100"}, {3, ""}, {1, ""}, {2, ""}, {1, ""}, {1, ""}}, {{false, "0"}, {false, "0"}, {false, "0"}, {true, "0"}, {false, "0"}, {true, "-100"}, {true, "0"}, {true, "-100"}, {true, "0"}, {true, "-100"}, {true, "0"}}},
 };
 inline const std::vector<FnCase> k_enscape0014_c7 = {
-    {"case 0", 0.25, 0.5, 0, 0.75, 1e-12},
-    {"case 1", 0.75, 0.5, 0, 0.25, 1e-12},
-    {"case 2", 0.5, -0.75, 0, 0.75, 1e-12},
-    {"case 3", 0.0, 0.0, 0, 0.0, 1e-12},
-    {"case 4", 0.3, 3.0, 0, 0.2999999999999998, 1e-12},
-    {"case 5", 0.3, -3.0, 0, 0.2999999999999998, 1e-12},
-    {"case 6", 0.9, 0.2, 0, 0.10000000000000009, 1e-12},
-    {"case 7", 0.1, -0.2, 0, 0.9, 1e-12},
-    {"case 8", 0.5, 0.5, 0, 0.0, 1e-12},
-    {"case 9", 0.125, 100.0, 0, 0.125, 1e-12},
-    {"case 10", 0.625, -99.5, 0, 0.125, 1e-12},
+    {"case 0", 0.0, -1e-17, 0, 0.0, 1e-12},
+    {"case 1", 0.0, -1e-300, 0, 0.0, 1e-12},
+    {"case 2", 0.5, -0.5, 0, 0.0, 1e-12},
+    {"case 3", 0.25, 0.5, 0, 0.75, 1e-12},
+    {"case 4", 0.75, 0.5, 0, 0.25, 1e-12},
+    {"case 5", 0.5, -0.75, 0, 0.75, 1e-12},
+    {"case 6", 0.0, 0.0, 0, 0.0, 1e-12},
+    {"case 7", 0.3, 3.0, 0, 0.2999999999999998, 1e-12},
+    {"case 8", 0.3, -3.0, 0, 0.2999999999999998, 1e-12},
+    {"case 9", 0.9, 0.2, 0, 0.10000000000000009, 1e-12},
+    {"case 10", 0.1, -0.2, 0, 0.9, 1e-12},
+    {"case 11", 0.5, 0.5, 0, 0.0, 1e-12},
+    {"case 12", 0.125, 100.0, 0, 0.125, 1e-12},
+    {"case 13", 0.625, -99.5, 0, 0.125, 1e-12},
 };
 
 inline const std::vector<DescCase> k_forma0005_c1 = {
@@ -600,6 +605,7 @@ inline const std::vector<AcceptCase> k_forma0022_c2 = {
     {"fifteen fraction digits", "snap_distance_pixels", "25.500000000000000", "25.5"},
     {"fifteen integer digits", "snap_distance_pixels", "000000000000025.5", "25.5"},
     {"a value that needs fifteen places", "snap_distance_pixels", "1.000000000000001", "1.000000000000001"},
+    {"above highest at the last digit, read as a double", "snap_distance_pixels", "50.000000000000001", "50"},
 };
 inline const std::vector<RefuseCase> k_forma0022_c3 = {
     {"below lowest", "snap_distance_pixels", "0.999999", "snap_distance_pixels: expected a number from 1 to 50, got '0.999999'", "1", "1"},
@@ -674,6 +680,8 @@ inline const std::vector<AcceptCase> k_forma0041_c2 = {
     {"minus zero", "section_plane_offset", "-0", "0"},
     {"minus zero point zero", "section_plane_offset", "-0.0", "0"},
     {"a value that needs fifteen places", "section_plane_offset", "0.000000000000001", "0.000000000000001"},
+    {"above highest at the last digit, read as a double", "section_plane_offset", "10000.000000000000001", "10000"},
+    {"below lowest at the last digit, read as a double", "section_plane_offset", "-10000.000000000000001", "-10000"},
 };
 inline const std::vector<RefuseCase> k_forma0041_c3 = {
     {"below lowest", "section_plane_offset", "-10000.000001", "section_plane_offset: expected a number from -10000 to 10000, got '-10000.000001'", "-10000", "-10000"},
@@ -900,6 +908,8 @@ inline const std::vector<AcceptCase> k_blender0296_c2 = {
     {"minus zero", "wind_force_strength", "-0", "0"},
     {"minus zero point zero", "wind_force_strength", "-0.0", "0"},
     {"a value that needs fifteen places", "wind_force_strength", "0.000000000000001", "0.000000000000001"},
+    {"above highest at the last digit, read as a double", "wind_force_strength", "1000.000000000000001", "1000"},
+    {"below lowest at the last digit, read as a double", "wind_force_strength", "-1000.000000000000001", "-1000"},
 };
 inline const std::vector<RefuseCase> k_blender0296_c3 = {
     {"below lowest", "wind_force_strength", "-1000.000001", "wind_force_strength: expected a number from -1000 to 1000, got '-1000.000001'", "-1000", "-1000"},
@@ -962,6 +972,8 @@ inline const std::vector<AcceptCase> k_blender0297_c2 = {
     {"minus zero", "vortex_force_strength", "-0", "0"},
     {"minus zero point zero", "vortex_force_strength", "-0.0", "0"},
     {"a value that needs fifteen places", "vortex_force_strength", "0.000000000000001", "0.000000000000001"},
+    {"above highest at the last digit, read as a double", "vortex_force_strength", "1000.000000000000001", "1000"},
+    {"below lowest at the last digit, read as a double", "vortex_force_strength", "-1000.000000000000001", "-1000"},
 };
 inline const std::vector<RefuseCase> k_blender0297_c3 = {
     {"below lowest", "vortex_force_strength", "-1000.000001", "vortex_force_strength: expected a number from -1000 to 1000, got '-1000.000001'", "-1000", "-1000"},
@@ -1024,6 +1036,7 @@ inline const std::vector<AcceptCase> k_blender0299_c2 = {
     {"minus zero", "harmonic_force_stiffness", "-0", "0"},
     {"minus zero point zero", "harmonic_force_stiffness", "-0.0", "0"},
     {"a value that needs fifteen places", "harmonic_force_stiffness", "0.000000000000001", "0.000000000000001"},
+    {"above highest at the last digit, read as a double", "harmonic_force_stiffness", "1000.000000000000001", "1000"},
 };
 inline const std::vector<RefuseCase> k_blender0299_c3 = {
     {"below lowest", "harmonic_force_stiffness", "-0.000001", "harmonic_force_stiffness: expected a number from 0 to 1000, got '-0.000001'", "0", "0"},
@@ -1086,6 +1099,8 @@ inline const std::vector<AcceptCase> k_blender0300_c2 = {
     {"minus zero", "charge_force_strength", "-0", "0"},
     {"minus zero point zero", "charge_force_strength", "-0.0", "0"},
     {"a value that needs fifteen places", "charge_force_strength", "0.000000000000001", "0.000000000000001"},
+    {"above highest at the last digit, read as a double", "charge_force_strength", "1000.000000000000001", "1000"},
+    {"below lowest at the last digit, read as a double", "charge_force_strength", "-1000.000000000000001", "-1000"},
 };
 inline const std::vector<RefuseCase> k_blender0300_c3 = {
     {"below lowest", "charge_force_strength", "-1000.000001", "charge_force_strength: expected a number from -1000 to 1000, got '-1000.000001'", "-1000", "-1000"},
@@ -1146,6 +1161,7 @@ inline const std::vector<AcceptCase> k_blender0305_c2 = {
     {"fifteen fraction digits", "turbulence_noise_size", "50.005000000000000", "50.005"},
     {"fifteen integer digits", "turbulence_noise_size", "000000000000050.005", "50.005"},
     {"a value that needs fifteen places", "turbulence_noise_size", "1.000000000000001", "1.000000000000001"},
+    {"above highest at the last digit, read as a double", "turbulence_noise_size", "100.000000000000001", "100"},
 };
 inline const std::vector<RefuseCase> k_blender0305_c3 = {
     {"below lowest", "turbulence_noise_size", "0.009999", "turbulence_noise_size: expected a number from 0.01 to 100, got '0.009999'", "0.01", "0.01"},
@@ -1386,6 +1402,7 @@ inline const std::vector<AcceptCase> k_blender0310_c2 = {
     {"minus zero", "cloth_pin_stiffness", "-0", "0"},
     {"minus zero point zero", "cloth_pin_stiffness", "-0.0", "0"},
     {"a value that needs fifteen places", "cloth_pin_stiffness", "0.000000000000001", "0.000000000000001"},
+    {"above highest at the last digit, read as a double", "cloth_pin_stiffness", "50.000000000000001", "50"},
 };
 inline const std::vector<RefuseCase> k_blender0310_c3 = {
     {"below lowest", "cloth_pin_stiffness", "-0.000001", "cloth_pin_stiffness: expected a number from 0 to 50, got '-0.000001'", "0", "0"},
@@ -1448,6 +1465,8 @@ inline const std::vector<AcceptCase> k_blender0313_c2 = {
     {"minus zero", "cloth_pressure", "-0", "0"},
     {"minus zero point zero", "cloth_pressure", "-0.0", "0"},
     {"a value that needs fifteen places", "cloth_pressure", "0.000000000000001", "0.000000000000001"},
+    {"above highest at the last digit, read as a double", "cloth_pressure", "1000.000000000000001", "1000"},
+    {"below lowest at the last digit, read as a double", "cloth_pressure", "-1000.000000000000001", "-1000"},
 };
 inline const std::vector<RefuseCase> k_blender0313_c3 = {
     {"below lowest", "cloth_pressure", "-1000.000001", "cloth_pressure: expected a number from -1000 to 1000, got '-1000.000001'", "-1000", "-1000"},
@@ -1790,6 +1809,7 @@ inline const std::vector<AcceptCase> k_blender0325_c2 = {
     {"minus zero", "fluid_viscosity", "-0", "0"},
     {"minus zero point zero", "fluid_viscosity", "-0.0", "0"},
     {"a value that needs fifteen places", "fluid_viscosity", "0.000000000000001", "0.000000000000001"},
+    {"above highest at the last digit, read as a double", "fluid_viscosity", "1000.000000000000001", "1000"},
 };
 inline const std::vector<RefuseCase> k_blender0325_c3 = {
     {"below lowest", "fluid_viscosity", "-0.000001", "fluid_viscosity: expected a number from 0 to 1000, got '-0.000001'", "0", "0"},
@@ -1952,6 +1972,7 @@ inline const std::vector<AcceptCase> k_blender0333_c2 = {
     {"minus zero", "fluid_surface_tension", "-0", "0"},
     {"minus zero point zero", "fluid_surface_tension", "-0.0", "0"},
     {"a value that needs fifteen places", "fluid_surface_tension", "0.000000000000001", "0.000000000000001"},
+    {"above highest at the last digit, read as a double", "fluid_surface_tension", "100.000000000000001", "100"},
 };
 inline const std::vector<RefuseCase> k_blender0333_c3 = {
     {"below lowest", "fluid_surface_tension", "-0.000001", "fluid_surface_tension: expected a number from 0 to 100, got '-0.000001'", "100", "100"},
@@ -2153,6 +2174,7 @@ inline const std::vector<AcceptCase> k_blender0338_c2 = {
     {"fifteen fraction digits", "rigid_body_mass", "5000.000500000000000", "5000.0005"},
     {"fifteen integer digits", "rigid_body_mass", "000000000005000.0005", "5000.0005"},
     {"a value that needs fifteen places", "rigid_body_mass", "1.000000000000001", "1.000000000000001"},
+    {"above highest at the last digit, read as a double", "rigid_body_mass", "10000.000000000000001", "10000"},
 };
 inline const std::vector<RefuseCase> k_blender0338_c3 = {
     {"below lowest", "rigid_body_mass", "0.000999", "rigid_body_mass: expected a number from 0.001 to 10000, got '0.000999'", "0.001", "0.001"},
@@ -2570,6 +2592,8 @@ inline const std::vector<AcceptCase> k_blender0348_c2 = {
     {"digits beyond nine places are rounded", "hinge_limit_angle", "1.2345678906", "1.234567891"},
     {"lowest", "hinge_limit_angle", "-1000000", "80"},
     {"highest", "hinge_limit_angle", "1000000", "280"},
+    {"above highest at the last digit, read as a double", "hinge_limit_angle", "1000000.000000000000001", "280"},
+    {"below lowest at the last digit, read as a double", "hinge_limit_angle", "-1000000.000000000000001", "80"},
     {"minus zero", "hinge_limit_angle", "-0", "0"},
     {"tiny negative", "hinge_limit_angle", "-0.000000000000001", "0"},
     {"tiny positive", "hinge_limit_angle", "0.000000000000001", "0"},
@@ -2630,6 +2654,8 @@ inline const std::vector<AcceptCase> k_blender0353_c2 = {
     {"minus zero", "motor_target_velocity", "-0", "0"},
     {"minus zero point zero", "motor_target_velocity", "-0.0", "0"},
     {"a value that needs fifteen places", "motor_target_velocity", "0.000000000000001", "0.000000000000001"},
+    {"above highest at the last digit, read as a double", "motor_target_velocity", "1000.000000000000001", "1000"},
+    {"below lowest at the last digit, read as a double", "motor_target_velocity", "-1000.000000000000001", "-1000"},
 };
 inline const std::vector<RefuseCase> k_blender0353_c3 = {
     {"below lowest", "motor_target_velocity", "-1000.000001", "motor_target_velocity: expected a number from -1000 to 1000, got '-1000.000001'", "-1000", "-1000"},
@@ -2746,6 +2772,7 @@ inline const std::vector<AcceptCase> k_blender0361_c2 = {
     {"minus zero", "particle_initial_speed", "-0", "0"},
     {"minus zero point zero", "particle_initial_speed", "-0.0", "0"},
     {"a value that needs fifteen places", "particle_initial_speed", "0.000000000000001", "0.000000000000001"},
+    {"above highest at the last digit, read as a double", "particle_initial_speed", "1000.000000000000001", "1000"},
 };
 inline const std::vector<RefuseCase> k_blender0361_c3 = {
     {"below lowest", "particle_initial_speed", "-0.000001", "particle_initial_speed: expected a number from 0 to 1000, got '-0.000001'", "0", "0"},
@@ -2808,6 +2835,8 @@ inline const std::vector<AcceptCase> k_blender0364_c2 = {
     {"minus zero", "particle_gravity_factor", "-0", "0"},
     {"minus zero point zero", "particle_gravity_factor", "-0.0", "0"},
     {"a value that needs fifteen places", "particle_gravity_factor", "0.000000000000001", "0.000000000000001"},
+    {"above highest at the last digit, read as a double", "particle_gravity_factor", "100.000000000000001", "100"},
+    {"below lowest at the last digit, read as a double", "particle_gravity_factor", "-100.000000000000001", "-100"},
 };
 inline const std::vector<RefuseCase> k_blender0364_c3 = {
     {"below lowest", "particle_gravity_factor", "-100.000001", "particle_gravity_factor: expected a number from -100 to 100, got '-100.000001'", "-100", "-100"},

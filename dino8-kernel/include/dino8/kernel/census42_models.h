@@ -360,7 +360,8 @@ inline double OpacityOf(double transparency) { return 1.0 - transparency; }
 // A texture coordinate moved by an offset and wrapped back into the range from 0 up to below 1.
 inline double WrappedCoordinate(double coordinate, double offset) {
   const double v = coordinate + offset;
-  return v - std::floor(v);
+  const double w = v - std::floor(v);
+  return w >= 1.0 ? 0.0 : w;  // a tiny negative sum rounds up to exactly 1
 }
 
 // The speed left after `seconds` of damping at a fraction lost per second: speed * (1 - damping) ^ seconds.

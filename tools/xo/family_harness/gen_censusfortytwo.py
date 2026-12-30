@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Generator of the censusfortytwo family: 60 census rows of drafting system variables, dimension style settings, building tool parameters and user
-interface preferences, each rewritten into the measurable clause set of one typed setting of the Dino 8 settings model (kernel census42_models.h).
+"""Generator of the censusfortytwo family: 60 census rows of render, project, physics and preference settings, each rewritten into the measurable clause set of one typed setting of the Dino 8 settings model (kernel census42_models.h).
 
 Writes dino8-kernel/tests/extra/data/fam_censusfortytwo_data.h, dino8-kernel/tests/extra/fam_censusfortytwo_tests.cpp and
 tools/xo/family_harness/censusfortytwo_rows.json.  The spec table below is written from the row texts in this script's own words (names, kinds, ranges,
@@ -220,6 +219,11 @@ def probes(s):
                 if ok_ and len(ct.partition(".")[2]) == 15:
                     acc.append(("a value that needs fifteen places", cand))
                     break
+            for lab, cand in (("above highest at the last digit, read as a double", step_text(hi, "0.000000000000001")),
+                              ("below lowest at the last digit, read as a double", step_text(lo, "-0.000000000000001"))):
+                ok_, ct = canon(s, cand)
+                if ok_:
+                    acc.append((lab, cand))
             rej = [("below lowest", step_text(lo, "-0.000001")), ("above highest", step_text(hi, "0.000001")), ("far below", step_text(lo, "-1")), ("far above", step_text(hi, "1")),
                    ("empty", ""), ("word", "abc"), ("exponent", "1e1"), ("plus sign", "+1"), ("no integer digits", ".5"), ("no fraction digits", "1."), ("leading blank", " 1"),
                    ("trailing blank", "1 "), ("double minus", "--1"), ("not a number word", "nan"), ("infinity word", "inf"), ("decimal comma", "1,5"),
@@ -227,7 +231,7 @@ def probes(s):
         else:
             acc = [("zero", "0"), ("one half", "0.5"), ("just below one", "0.999999"), ("ninety", "90"), ("a full turn", "360"), ("a full turn and a bit", "450.5"), ("two turns", "720"), ("minus ninety", "-90"), ("minus a full turn", "-360"),
                    ("minus a quarter and a bit", "-0.25"), ("just below a full turn", "359.9999999994"), ("rounds up to a full turn, so to zero", "359.9999999996"), ("digits beyond nine places are rounded", "1.2345678906"), ("lowest", "-1000000"), ("highest", "1000000"),
-                   ("minus zero", "-0"), ("tiny negative", "-0.000000000000001"), ("tiny positive", "0.000000000000001"), ("middle", midt), ("default", de)]
+                   ("above highest at the last digit, read as a double", "1000000.000000000000001"), ("below lowest at the last digit, read as a double", "-1000000.000000000000001"), ("minus zero", "-0"), ("tiny negative", "-0.000000000000001"), ("tiny positive", "0.000000000000001"), ("middle", midt), ("default", de)]
             rej = [("below lowest", "-1000000.5"), ("above highest", "1000001"), ("empty", ""), ("word", "abc"), ("exponent", "1e3"), ("plus sign", "+5"), ("no integer digits", ".5"),
                    ("no fraction digits", "5."), ("leading blank", " 5"), ("trailing blank", "5 "), ("sixteen integer digits", "0" * 16)]
     elif kind == E:
@@ -306,7 +310,8 @@ def distinct_values(s, acc):
 # closed-form helpers: key -> (name, C++ runner, clause text, oracle function of three numbers); the oracle formulas are written here from the clause text
 def _wrap(c, o, _):
     r = math.fmod(c + o, 1.0)
-    return r + 1.0 if r < 0 else r
+    r = r + 1.0 if r < 0 else r
+    return 0.0 if r >= 1.0 else r
 
 
 HELPERS = {
@@ -324,7 +329,7 @@ HELPERS = {
 HELPER_INPUTS = {
     "turn": [(100, 1, 0), (100, 1, 1), (-35, 2.5, 0), (-35, 2.5, 1), (0, 5, 1), (12, 0.1, 0), (250, 10, 0), (7, 0.3, 1), (1000, 0.1, 0), (-1, 1, 1)],
     "opacity": [(0, 0, 0), (1, 0, 0), (0.25, 0, 0), (0.75, 0, 0), (0.5, 0, 0), (0.001, 0, 0), (0.999, 0, 0), (0.6, 0, 0)],
-    "wrap": [(0.25, 0.5, 0), (0.75, 0.5, 0), (0.5, -0.75, 0), (0.0, 0.0, 0), (0.3, 3.0, 0), (0.3, -3.0, 0), (0.9, 0.2, 0), (0.1, -0.2, 0), (0.5, 0.5, 0), (0.125, 100.0, 0), (0.625, -99.5, 0)],
+    "wrap": [(0.0, -1e-17, 0), (0.0, -1e-300, 0), (0.5, -0.5 - 1e-17, 0), (0.25, 0.5, 0), (0.75, 0.5, 0), (0.5, -0.75, 0), (0.0, 0.0, 0), (0.3, 3.0, 0), (0.3, -3.0, 0), (0.9, 0.2, 0), (0.1, -0.2, 0), (0.5, 0.5, 0), (0.125, 100.0, 0), (0.625, -99.5, 0)],
     "damp": [(10, 0.5, 1), (10, 0.5, 2), (10, 0.5, 0), (8, 0.25, 3), (8, 0.04, 2.5), (100, 0.9, 1), (3, 0.1, 10), (2, 0.0, 5), (50, 0.2, 0.5)],
     "explode": [(5, 2, 0), (5, 2, 1), (5, 2, 0.5), (-4, 2, 1), (2, 2, 3), (0, 10, 0.25), (7, -3, 2), (1.5, 0.5, 10), (-6, -2, 0.1)],
     "snap": [(10, 10, 0), (10.000001, 10, 0), (9.999999, 10, 0), (0, 1, 0), (1, 1, 0), (1.5, 1, 0), (50, 50, 0), (50.5, 50, 0), (3, 25, 0), (26, 25, 0)],
@@ -350,8 +355,8 @@ def cstr(t):
 KIND_TEXT = {
     B: "a yes or no setting (true, false, 1 or 0) with the default %s",
     I: "a whole number from %s to %s (at most 15 digits) with the default %s",
-    R: "a plain decimal number from %s to %s (at most 15 digits before and after the point) with the default %s",
-    A: "an angle in degrees, a plain decimal number from %s to %s with the default %s, stored turned into the range from 0 up to below 360 and rounded to nine places",
+    R: "a plain decimal number from %s to %s (at most 15 digits before and after the point, the bounds checked on the value read as a double) with the default %s",
+    A: "an angle in degrees, a plain decimal number from %s to %s (the bounds checked on the value read as a double) with the default %s, stored turned into the range from 0 up to below 360 and rounded to nine places",
     E: "one of the names %s with the default %s",
     T: "a text of 1 to %s characters without control characters with the default %s",
 }
