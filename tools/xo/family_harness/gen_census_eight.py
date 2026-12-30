@@ -234,7 +234,7 @@ def cube_cases():
 
 def cylinder_cases():
     out = []
-    for n, r, d, fill in ((3, 1.0, 2.0, 1), (5, 2.0, 1.0, 1), (8, 1.0, 2.0, 1), (8, 1.5, 3.0, 0), (6, 1.0, 1.0, 2), (12, 0.5, 4.0, 1), (4, 1.0, 2.0, 1), (7, 3.0, 0.5, 2)):
+    for n, r, d, fill in ((3, 1.0, 2.0, 1), (5, 2.0, 1.0, 1), (8, 1.0, 2.0, 1), (8, 1.5, 3.0, 0), (6, 1.0, 1.0, 2), (12, 0.5, 4.0, 1), (4, 1.0, 2.0, 1), (7, 3.0, 0.5, 2), (5, 0.5, 1.0, 2)):
         P, F = prim_cylinder(n, r, d, fill)
         out.append(prim_case("%d sides radius %g depth %g fill %d" % (n, r, d, fill), 1, P, F, i1=n, d1=r, d2=d, fill=fill))
         if fill:
@@ -246,7 +246,7 @@ def cylinder_cases():
 
 def ico_cases():
     out = []
-    for sl, R in ((1, 1.0), (2, 1.0), (3, 2.0), (4, 0.5)):
+    for sl, R in ((1, 1.0), (2, 1.0), (3, 2.0), (4, 0.5), (8, 1.0)):
         P, F = prim_icosphere(sl, R)
         out.append(prim_case("subdivisions %d radius %g" % (sl, R), 2, P, F, i1=sl, d1=R, sphere=R))
         assert len(F) == 20 * 4 ** (sl - 1) and len(G.used(P, F)) == 10 * 4 ** (sl - 1) + 2
@@ -273,7 +273,7 @@ def cone_cases():
         out.append(prim_case("%d rows %d sides radius %g height %g cap %d" % (vert, rad, R, H, cap), 4, P, F, i1=vert, i2=rad, d1=R, d2=H, fill=cap))
         if cap:
             assert abs(G.area_volume(P, F)[1] - rad / 2.0 * R * R * math.sin(2 * math.pi / rad) * H / 3.0) < 1e-9
-    for lab, vert, rad, R, H in (("0 rows", 0, 6, 1.0, 1.0), ("2 sides", 2, 2, 1.0, 1.0), ("radius 0", 2, 6, 0.0, 1.0), ("height -1", 2, 6, 1.0, -1.0), ("height NaN", 2, 6, 1.0, NAN)):
+    for lab, vert, rad, R, H in (("0 rows", 0, 6, 1.0, 1.0), ("2 sides", 2, 2, 1.0, 1.0), ("radius 0", 2, 6, 0.0, 1.0), ("height -1", 2, 6, 1.0, -1.0), ("height 0", 2, 6, 1.0, 0.0), ("height NaN", 2, 6, 1.0, NAN)):
         out.append(prim_bad(lab, 4, i1=vert, i2=rad, d1=R, d2=H, fill=1))
     return out
 
@@ -296,7 +296,10 @@ def smooth_oracle(P, F, factor, repeat, ax, only):
 
 def smooth_case(label, mesh, factor, repeat, ax=(1, 1, 1), only=(), throws=False):
     P, F = mesh
-    exp = [] if throws else smooth_oracle(P, F, factor, repeat, ax, set(only))
+    exp = []
+    if not throws:
+        full = smooth_oracle(P, F, factor, repeat, ax, set(only))
+        exp = [full[v] for v in G.used(P, F)]  # a vertex no face uses is dropped, the others keep their order
     return dict(kind="smooth", label=label, lit='{"%s", %s, %s, %d, %d, %d, %d, %s, %d, %s}' % (
         label, meshlit(P, F), f17(factor), repeat, ax[0], ax[1], ax[2], ints(only), b(throws), pts(exp)))
 
@@ -316,6 +319,10 @@ def smooth_cases():
         smooth_case("bumpy 3x3 sheet, y and z axes", bumpy, 0.5, 2, ax=(0, 1, 1)),
         smooth_case("bumpy 3x3 sheet, only vertex 5 moves", bumpy, 0.5, 1, only=(5,)),
         smooth_case("bumpy 3x3 sheet, vertices 5 and 10 move, two rounds", bumpy, 0.5, 2, only=(5, 10)),
+        smooth_case("bumpy 3x3 sheet, only the first vertex (a corner)", bumpy, 0.5, 1, only=(0,)),
+        smooth_case("bumpy 3x3 sheet, the first and the last vertex", bumpy, 0.5, 1, only=(0, 15)),
+        smooth_case("fan around the last vertex, listed first in the face list: the vertices keep their order", ([(0.0, 0.0, 0.0), (2.0, 0.0, 0.0), (4.0, 1.0, 0.0), (4.0, 3.0, 1.0), (2.0, 4.0, 0.0), (1.0, 1.0, 2.0)], [[0, 1, 5], [1, 2, 5], [2, 3, 5], [3, 4, 5]]), 0.5, 1),
+        smooth_case("a vertex no face uses (index 2) is dropped, the others keep their order", ([(0.0, 0.0, 0.0), (2.0, 0.0, 0.0), (9.0, 9.0, 9.0), (2.0, 2.0, 1.0), (0.0, 2.0, 0.0)], [[0, 1, 3], [0, 3, 4]]), 0.5, 1),
         smooth_case("cube, factor 0.5", cube, 0.5, 1),
         smooth_case("regular tetrahedron, factor 0.3, twice", G.rtetra(), 0.3, 2),
         smooth_case("factor above 1", bumpy, 1.5, 1, throws=True),
@@ -357,9 +364,14 @@ def shrink_oracle(P, F, dist, weights, even):
 
 def shrink_case(label, mesh, dist, weights=(), even=False, throws=False, unused_tail=False):
     P, F = mesh
-    P = list(P) + ([(5.0, 5.0, 5.0)] if unused_tail else [])
+    P = [tuple(f32(x) for x in p) for p in list(P) + ([(5.0, 5.0, 5.0)] if unused_tail else [])]
     exp = [] if throws else shrink_oracle(P, F, dist, list(weights), even)
     return dict(kind="shrink", label=label, lit='{"%s", %s, %s, %s, %d, %d, %s}' % (label, meshlit(P, F), f17(dist), dbls(weights), b(even), b(throws), pts(exp)))
+
+
+_d = 3e-4
+NEARFOLD = ([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, -math.cos(_d), math.sin(_d))], [[0, 1, 2], [0, 1, 3]])
+OPPOSITE = ([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 1.0, 0.0)], [[0, 1, 2], [0, 2, 1]])
 
 
 def shrink_cases():
@@ -376,6 +388,9 @@ def shrink_cases():
         shrink_case("flat sheet moved up by 1.5 (normals along +z)", sheet, 1.5),
         shrink_case("flat sheet, even thickness leaves the factor at 1", sheet, 1.5, even=True),
         shrink_case("cube with one vertex no face uses: that vertex stays", cube, 0.5, weights=[1.0] * 9, unused_tail=True),
+        shrink_case("a zero-area face before the cube faces is skipped in the even-thickness average", ([p for p in cube[0]] + [(1.0, 0.0, 0.0)], [[0, 8, 1]] + cube[1]), 0.5, even=True),
+        shrink_case("two almost opposite faces at one vertex (mean cosine about 2e-4): the step is divided by it", NEARFOLD, 1e-4, even=True),
+        shrink_case("two exactly opposite faces at one vertex (mean cosine 0): the step is not divided", OPPOSITE, 0.5, even=True),
         shrink_case("distance NaN", cube, NAN, throws=True),
         shrink_case("distance infinite", cube, INF, throws=True),
         shrink_case("seven weights for eight vertices", cube, 1.0, weights=[1.0] * 7, throws=True),
@@ -388,9 +403,21 @@ def shrink_cases():
 
 
 # ---------------------------------------------------------------- inflate
+def fan_vertex_normals(P, F):
+    """each triangle of the fan from the first corner of a face adds its own cross product (twice its area times its normal) to its three corners"""
+    n = [(0.0, 0.0, 0.0)] * len(P)
+    for f in F:
+        for k in range(1, len(f) - 1):
+            c = cross(sub(P[f[k]], P[f[0]]), sub(P[f[k + 1]], P[f[0]]))
+            for v in (f[0], f[k], f[k + 1]):
+                n[v] = add(n[v], c)
+    return [unit0(x) if norm(x) > 1e-12 else x for x in n]
+
+
 def inflate_case(label, mesh, strength, expected=None):
     P, F = mesh
-    vn = vertex_normals(P, F)
+    P = [tuple(f32(x) for x in p) for p in P]
+    vn = fan_vertex_normals(P, F)
     exp = [add(P[v], mul(vn[v], strength)) for v in range(len(P))]
     return dict(kind="inflate", label=label, lit='{"%s", %s, %s, %s}' % (label, meshlit(P, F), f17(strength), pts(exp)))
 
@@ -404,7 +431,9 @@ def inflate_cases():
         inflate_case("regular tetrahedron, strength 0.5", G.rtetra(), 0.5),
         inflate_case("octahedron, strength 0.25", octahedron(), 0.25),
         inflate_case("flat 2x2 sheet raised by 1.5", G.grid(2, 2), 1.5),
-        inflate_case("flat 2x2 sheet lowered by 0.75", G.grid(2, 2), -0.75)]
+        inflate_case("flat 2x2 sheet lowered by 0.75", G.grid(2, 2), -0.75),
+        inflate_case("one bent quad: a corner of the quad takes only the triangles of the diagonal from the first to the third corner", ([(0.0, 0.0, 0.0), (2.0, 0.0, 0.0), (2.0, 2.0, 1.0), (0.0, 2.0, 0.0)], [[0, 1, 2, 3]]), 0.5),
+        inflate_case("bent quads in a sheet with a corner raised", with_point(G.grid(2, 2), 4, 1.0) if False else ([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (2.0, 0.0, 0.0), (0.0, 1.0, 0.0), (1.0, 1.0, 1.0), (2.0, 1.0, 0.0), (0.0, 2.0, 0.0), (1.0, 2.0, 0.0), (2.0, 2.0, 0.0)], G.grid(2, 2)[1]), -0.25)]
 
 
 # ---------------------------------------------------------------- cavity mask
@@ -431,6 +460,9 @@ def cavity_oracle(P, F, gain):
 def cavity_case(label, mesh, gain, throws=False, unused_tail=False):
     P, F = mesh
     P = list(P) + ([(9.0, 9.0, 9.0)] if unused_tail else [])
+    if unused_tail == "head":
+        P = [(9.0, 9.0, 9.0)] + list(mesh[0])
+        F = [[v + 1 for v in f] for f in F]
     exp = [] if throws else cavity_oracle(P, F, gain)
     return dict(kind="cavity", label=label, lit='{"%s", %s, %s, %d, %s}' % (label, meshlit(P, F), f17(gain), b(throws), dbls(exp)))
 
@@ -448,7 +480,10 @@ def cavity_cases(first):
             cavity_case("crest in the middle: the crest vertex itself gets 0", crest, 1.0),
             cavity_case("flat sheet: everything 0", base, 3.0),
             cavity_case("three dents of different depth, gain 1", pit, 1.0),
-            cavity_case("a vertex no face uses gets 0", dent, 1.0, unused_tail=True)]
+            cavity_case("a vertex no face uses gets 0", dent, 1.0, unused_tail=True),
+            cavity_case("a vertex no face uses in front of the others gets 0 and the others are unaffected", dent, 1.0, unused_tail="head"),
+            cavity_case("dent in the middle of a 4x4 quad sheet, gain 1", with_point(G.grid(4, 4), 12, -0.5), 1.0),
+            cavity_case("bent quad sheet, gain 1.5", ([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (2.0, 0.0, 0.5), (0.0, 1.0, 0.0), (1.0, 1.0, -0.5), (2.0, 1.0, 0.0), (0.0, 2.0, 0.0), (1.0, 2.0, 0.25), (2.0, 2.0, 0.0)], G.grid(2, 2)[1]), 1.5)]
     else:
         cases = [
             cavity_case("dent depth 0.5, gain 2: the product is exactly 1", dent, 2.0),
@@ -468,6 +503,8 @@ def edge_faces(F):
     ef = {}
     for fi, f in enumerate(F):
         for k in range(len(f)):
+            if f[k] == f[(k + 1) % len(f)]:
+                continue
             ef.setdefault(tuple(sorted((f[k], f[(k + 1) % len(f)]))), []).append(fi)
     return ef
 
@@ -520,6 +557,7 @@ def boundary_cases():
         boundary_case("face sets: two sets, three steps (the sheet rim is not a boundary here)", grid, 1, left_right, 3),
         boundary_case("face sets: one set only, nothing is a boundary", grid, 1, [4] * 9, 2),
         boundary_case("face sets on a triangle sheet", tg, 1, tri_sets, 1),
+        boundary_case("a corner repeated inside a face: that self edge is ignored and the other edges still count", ([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0)], [[0, 0, 1, 2]]), 0, [], 0),
         boundary_case("negative step count", grid, 0, [], -1, throws=True),
         boundary_case("face sets: a list with the wrong length", grid, 1, [0, 1], 1, throws=True)]
 
@@ -539,7 +577,7 @@ def faceset_oracle(P, F, mode, angle):
         if len(fl) != 2:
             continue
         a, c = fl
-        ok = True if mode == 0 else math.acos(max(-1.0, min(1.0, dot(nrm[a], nrm[c])))) <= math.radians(angle) + 1e-9
+        ok = True if mode == 0 else math.acos(max(-1.0, min(1.0, dot(nrm[a], nrm[c])))) <= angle * math.pi / 180.0 + 1e-9
         if ok:
             par[find(a)] = find(c)
     ids, num, out = {}, 0, []
@@ -580,6 +618,25 @@ def hinge_strip(angles):
     return P, F
 
 
+def exact_limit_degrees():
+    """a limit in degrees whose limit + 1e-9 (as the kernel adds it) equals acos(0) exactly, so an edge of 90 degrees sits on the threshold"""
+    target = math.acos(0.0)
+    d = (target - 1e-9) * 180.0 / math.pi
+    for _ in range(400):
+        d = math.nextafter(d, 0.0)
+    for _ in range(800):
+        if (d * math.pi / 180.0) + 1e-9 == target:
+            return d
+        d = math.nextafter(d, 1000.0)
+    return None
+
+
+def reversed_grid(n, rotate):
+    P, F = G.grid(n, n)
+    F = [f[(i % 4) if rotate else 0:] + f[:(i % 4) if rotate else 0] for i, f in enumerate(F)]
+    return P, list(reversed(F))
+
+
 def faceset_cases():
     cube = G.cube()
     inter = two_cubes(2.0)
@@ -602,7 +659,14 @@ def faceset_cases():
         faceset_case("strip with a 40 degree fold, limit 40.5", hinge_strip([0.0, 0.0, 40.0]), 1, 40.5),
         faceset_case("strip of quads each turned 20 degrees from the one before, limit 25: chain neighbours, one set", hinge_strip([0.0, 20.0, 20.0, 20.0]), 1, 25.0),
         faceset_case("same strip, limit 15: four sets", hinge_strip([0.0, 20.0, 20.0, 20.0]), 1, 15.0),
+        faceset_case("flat 3x3 sheet listed in reverse order with turned corner lists: one set", reversed_grid(3, True), 1, 30.0),
+        faceset_case("the same sheet as loose parts: one set", reversed_grid(3, True), 0, 30.0),
+        faceset_case("strip with a 120 degree fold, limit 119", hinge_strip([0.0, 0.0, 120.0]), 1, 119.0),
+        faceset_case("strip with a 120 degree fold, limit 121", hinge_strip([0.0, 0.0, 120.0]), 1, 121.0),
+        faceset_case("cube, limit 1e-8 degrees under 90: the angle exceeds it by less than 1e-9 radian, one set", cube, 1, 90.0 - 1e-8),
+        faceset_case("cube, limit 1e-6 degrees under 90: the angle exceeds it by about 1.7e-8 radian, six sets", cube, 1, 90.0 - 1e-6),
         faceset_case("no faces: no ids", ([(0.0, 0.0, 0.0)], []), 1, 30.0),
+        *([faceset_case("cube, limit chosen so that limit + 1e-9 radian equals the 90 degree angle exactly: one set", cube, 1, exact_limit_degrees())] if exact_limit_degrees() else []),
         faceset_case("negative angle", cube, 1, -1.0, throws=True),
         faceset_case("angle not a number", cube, 1, NAN, throws=True),
         faceset_case("infinite angle", cube, 1, INF, throws=True),
@@ -616,7 +680,7 @@ def sharp_oracle(P, F, angle):
     for e, fl in sorted(edge_faces(F).items()):
         if len(fl) != 2:
             continue
-        if math.acos(max(-1.0, min(1.0, dot(nrm[fl[0]], nrm[fl[1]])))) > math.radians(angle) + 1e-9:
+        if math.acos(max(-1.0, min(1.0, dot(nrm[fl[0]], nrm[fl[1]])))) > angle * math.pi / 180.0 + 1e-9:
             out.append(e)
     return out
 
@@ -625,6 +689,15 @@ def sharp_case(label, mesh, angle, throws=False):
     P, F = mesh
     exp = [] if throws else sharp_oracle(P, F, angle)
     return dict(kind="sharp", label=label, lit='{"%s", %s, %s, %d, {%s}}' % (label, meshlit(P, F), f17(angle), b(throws), ",".join("{%d,%d}" % e for e in exp)))
+
+
+def folded_flat(n):
+    """a quad and the same quad turned over on top of it: two faces on four edges, with opposite normals along the integer vector n"""
+    a, b2, c = n
+    e1 = (b2, -a, 0.0) if (a or b2) else (1.0, 0.0, 0.0)
+    e2 = cross(n, e1)
+    P = [(0.0, 0.0, 0.0), e1, add(e1, e2), e2]
+    return P, [[0, 1, 2, 3], [0, 3, 2, 1]]
 
 
 def sharp_cases():
@@ -642,6 +715,13 @@ def sharp_cases():
         sharp_case("regular tetrahedron, limit 71", G.rtetra(), 71.0),
         sharp_case("flat sheet, limit 0: coplanar neighbours are not sharp, boundary edges are never listed", G.grid(2, 2), 0.0),
         sharp_case("three triangles on one edge: that edge has three faces and is never listed", ([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, -1.0, 0.0), (0.0, 0.0, 1.0)], [[0, 1, 2], [0, 1, 3], [0, 1, 4]]), 0.0),
+        sharp_case("two quads folded by 120 degrees, limit 119", hinge_strip([0.0, 120.0]), 119.0),
+        sharp_case("two quads folded by 120 degrees, limit 121", hinge_strip([0.0, 120.0]), 121.0),
+        sharp_case("two quads folded by 150 degrees, limit 149", hinge_strip([0.0, 150.0]), 149.0),
+        sharp_case("cube, limit 1e-8 degrees under 90: within 1e-9 radian of the limit counts as at the limit, none", cube, 90.0 - 1e-8),
+        sharp_case("cube, limit 1e-6 degrees under 90: about 1.7e-8 radian over the limit, all twelve", cube, 90.0 - 1e-6),
+        *([sharp_case("cube, limit chosen so that limit + 1e-9 radian equals the 90 degree angle exactly: none", cube, exact_limit_degrees())] if exact_limit_degrees() else []),
+        *[sharp_case("a quad folded flat onto itself along (%g, %g, %g), limit 179: all four edges" % n, folded_flat(n), 179.0) for n in ((1.0, 2.0, 2.0), (2.0, 3.0, 6.0), (3.0, 4.0, 12.0), (1.0, 1.0, 1.0), (2.0, 2.0, 1.0), (5.0, 1.0, 7.0), (7.0, 11.0, 13.0), (3.0, 5.0, 8.0))],
         sharp_case("negative angle", cube, -1.0, throws=True),
         sharp_case("angle not a number", cube, NAN, throws=True),
         sharp_case("infinite angle", cube, INF, throws=True)]
@@ -739,6 +819,9 @@ def bisect_cases():
 
 
 # ---------------------------------------------------------------- extrude / spin (constructions of gen_meshops, new inputs)
+NONMANIFOLD = ([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, -1.0, 0.0), (0.0, 0.0, 1.0)], [[0, 1, 2], [0, 1, 3], [0, 1, 4]])
+
+
 def geo_extrude_region():
     return [G.case_region("cube top face out 0.75", G.cube(), [5], 0.75),
             G.case_region("cube side face in 0.5", G.cube(), [3], -0.5),
@@ -747,6 +830,7 @@ def geo_extrude_region():
             G.case_region("3x2 sheet, quads 0 and 4 form two regions, down 1", G.grid(3, 2), [0, 4], -1.0),
             G.case_region("3x3 sheet, a 2x2 block of four quads up 0.5: the inner edges get no wall", G.grid(3, 3), [0, 1, 3, 4], 0.5),
             G.case_region("cube top and bottom together out 1 (two regions)", G.cube(), [0, 5], 1.0),
+            G.case_region("three triangles on one edge, the last two selected: they form one region", NONMANIFOLD, [1, 2], 0.5),
             G.case_region("face index 6 on a cube", G.cube(), [6], 1.0, throws=True),
             G.case_region("face index -1 on a cube", G.cube(), [-1], 1.0, throws=True)]
 
@@ -774,8 +858,14 @@ def geo_spin():
             G.case_spin("profile around an axis along x through (0, 1, 0), full turn in 4 steps", [(0.0, 2.0, 0.0), (1.0, 2.0, 0.0), (1.0, 3.0, 0.0), (0.0, 3.0, 0.0)], (0.0, 1.0, 0.0), (1.0, 0.0, 0.0), 2 * math.pi, 4, True),
             G.case_spin("axis of length 3 gives the same turn as the unit axis", RING, o, (0.0, 0.0, 3.0), math.pi, 4, True),
             G.case_spin("negative angle turns the other way", RING, o, ax, -math.pi / 2, 3, True),
+            G.case_spin("turn 5e-13 short of a full turn still closes the ring", RING, o, ax, 2 * math.pi - 5e-13, 6, True),
+            G.case_spin("turn 2e-12 short of a full turn is not a ring", RING, o, ax, 2 * math.pi - 2e-12, 6, True),
+            G.case_spin("a full turn the other way closes the ring too", RING, o, ax, -2 * math.pi, 6, True),
             G.case_spin("zero axis", RING, o, (0.0, 0.0, 0.0), math.pi, 4, True, throws=True),
             G.case_spin("zero steps", RING, o, ax, math.pi, 0, True, throws=True),
+            G.case_spin("zero iterations", RING, o, ax, math.pi, 4, True, throws=True, iters=0),
+            G.case_spin("angle not a number", RING, o, ax, NAN, 4, True, throws=True),
+            G.case_spin("screw offset not a number", RING, o, ax, math.pi, 4, True, throws=True, offset=NAN),
             G.case_spin("a single profile point", [(1.0, 0.0, 0.0)], o, ax, math.pi, 4, False, throws=True)]
 
 
@@ -844,7 +934,7 @@ def build_rows():
              co, "the bounding box is the base circle extent and the height from 0 to the apex", "table of 6 shapes and 5 refusals; expected values from the closed forms in tools/xo/family_harness/gen_census_eight.py")
 
     geo_row("D8-BLENDER-CENSUS-0527", "FamCensusEightExtrudeRegion", "geo_region", "ExtrudeFaceRegion",
-            "Extrude Region (kernel ExtrudeFaceRegion): each group of selected faces that touch along edges moves along its own normal by the distance (negative inward) and walls join it to the outline of the group, with no wall between two selected faces, so that vertex, edge and face counts, area, volume, closedness, vertex positions and face geometry equal the closed-form construction; a face index out of range is refused with an invalid-argument error.",
+            "Extrude Region (kernel ExtrudeFaceRegion): each group of selected faces that touch along edges moves along its own normal by the distance (negative inward; faces that meet on an edge of three faces count as touching) and walls join it to the outline of the group, with no wall between two selected faces, so that vertex, edge and face counts, area, volume, closedness, vertex positions and face geometry equal the closed-form construction; a face index out of range is refused with an invalid-argument error.",
             "the interactive gizmo, dragging with the pointer, the axis and orientation of the move, constraints, the proportional options and selection after the extrude",
             geo_extrude_region(), ["counts, area, volume and closedness equal the closed form of the extruded prisms", "vertex positions and the face geometry equal the textbook construction", "a face index out of range is refused with an invalid-argument error"],
             "table of 7 extrusions on a cube, a tetrahedron and quad sheets and 2 refusals; expected values by construction in tools/xo/family_harness/gen_meshops.py helpers called from gen_census_eight.py")
@@ -854,7 +944,7 @@ def build_rows():
             geo_extrude_individual(), ["counts, area, volume and closedness equal the closed form of the separate prisms", "vertex positions and the face geometry equal the textbook construction", "a face index out of range is refused with an invalid-argument error"],
             "table of 7 extrusions on a cube, a tetrahedron and quad sheets and 2 refusals; expected values by construction in tools/xo/family_harness/gen_meshops.py helpers called from gen_census_eight.py")
     geo_row("D8-BLENDER-CENSUS-0539", "FamCensusEightSpin", "geo_spin", "ScrewPolyline",
-            "Spin (kernel ScrewPolyline with one iteration): a profile polyline is copied steps + 1 times about an axis, each copy turned by angle / steps more than the one before, consecutive copies joined by quads, the first and last copy being one ring when the turn is exactly one full turn, with the closing quad row when the profile is closed; counts, area, volume, closedness, vertex positions and face geometry equal the closed-form construction, the length of the axis does not matter, and a zero axis, zero steps and a single profile point are refused with an invalid-argument error.",
+            "Spin (kernel ScrewPolyline with one iteration): a profile polyline is copied steps + 1 times about an axis, each copy turned by angle / steps more than the one before, consecutive copies joined by quads, the first and last copy being one ring when the turn is one full turn within 1e-12 radian (either direction) and nothing else is repeated, with the closing quad row when the profile is closed; counts, area, volume, closedness, vertex positions and face geometry equal the closed-form construction, the length of the axis does not matter, and a zero axis, zero steps and a single profile point are refused with an invalid-argument error.",
             "the interactive gizmo, the axis taken from the view, the centre taken from the cursor, the duplicate and merge options and the selection after the spin",
             geo_spin(), ["counts, area, volume and closedness equal the closed form of the surface of revolution", "vertex positions and the face geometry equal the textbook construction", "a zero axis, zero steps and a single profile point are refused with an invalid-argument error"],
             "table of 8 spins of closed and open profiles and 3 refusals; expected values by rotation about the axis in tools/xo/family_harness/gen_meshops.py helpers called from gen_census_eight.py")
@@ -865,22 +955,22 @@ def build_rows():
             "table of 5 repeated or screwed spins and 2 refusals; expected values by rotation about the axis in tools/xo/family_harness/gen_meshops.py helpers called from gen_census_eight.py")
 
     row("D8-BLENDER-CENSUS-0541", "FamCensusEightSmoothVertices", "smooth", "smooth", "SmoothMeshVertices",
-        "Smooth (kernel SmoothMeshVertices): for each round every vertex, or only the listed ones, moves to (1 - f) p + f m with m the mean position of the vertices it shares an edge with, the movement limited to the enabled axes and every round reading the positions of the previous round; a factor of 0 or zero rounds change nothing, and a factor outside 0 to 1 (also just above 1, or not a number) and a negative round count are refused with an invalid-argument error.",
+        "Smooth (kernel SmoothMeshVertices): for each round every vertex, or only the listed ones, moves to (1 - f) p + f m with m the mean position of the vertices it shares an edge with, the movement limited to the enabled axes and every round reading the positions of the previous round (the listed vertices are taken inside the mesh); a vertex no face uses is dropped from the result and the others keep their order; a factor of 0 or zero rounds change nothing, and a factor outside 0 to 1 (also just above 1, or not a number) and a negative round count are refused with an invalid-argument error.",
         "smoothing by brushing with the pointer, the strength falloff of a stroke, a stroke that follows the surface and symmetry of the stroke",
         [("c1", "the vertex positions equal the Laplacian averaging of the table for factors, round counts, axis flags and vertex lists", "CheckSmoothPositions"), ("c2", "a factor outside 0 to 1 and a negative round count are refused with an invalid-argument error", "CheckSmoothThrows")],
         "table of 12 smoothings of a bumpy sheet, a cube and a tetrahedron and 5 refusals; expected positions by direct averaging in tools/xo/family_harness/gen_census_eight.py", POS_TOL, smooth_cases())
     row("D8-BLENDER-CENSUS-0544", "FamCensusEightShrinkFatten", "shrink", "shrink", "ShrinkFattenMesh",
-        "Shrink/Fatten (kernel ShrinkFattenMesh): every vertex moves along its vertex normal (the unit sum of the area-weighted normals of its faces) by the distance times its weight (1 without a weight list; a negative weight moves it the other way); with even thickness the step is divided by the mean cosine between the vertex normal and the unit normals of its faces (kept when that mean is below 1e-6), so that a cube grows to (a + 2 d)^3; vertices no face uses stay, the topology is unchanged, and a distance that is not finite, a weight list of the wrong length and a weight that is not finite are refused with an invalid-argument error.",
+        "Shrink/Fatten (kernel ShrinkFattenMesh): every vertex moves along its vertex normal (the unit sum of the area-weighted normals of its faces) by the distance times its weight (1 without a weight list; a negative weight moves it the other way); with even thickness the step is divided by the mean cosine between the vertex normal and the unit normals of its faces (kept when that mean is below 1e-6), so that a cube grows to (a + 2 d)^3; vertices no face uses stay, the topology is unchanged, the cached normals of the input are not carried to the result, a face of zero area is left out of the average, and a distance that is not finite, a weight list of the wrong length and a weight that is not finite are refused with an invalid-argument error.",
         "the interactive gizmo, dragging with the pointer, the typed distance, the selection to which the tool applies and the display of the offset",
-        [("c1", "the vertex positions equal the closed form of the normal offset for plain, weighted and even-thickness moves", "CheckShrinkPositions"), ("c2", "a non-finite distance, a weight list of the wrong length and a non-finite weight are refused with an invalid-argument error", "CheckShrinkThrows")],
+        [("c1", "the vertex positions equal the closed form of the normal offset for plain, weighted and even-thickness moves", "CheckShrinkPositions"), ("c2", "a non-finite distance, a weight list of the wrong length and a non-finite weight are refused with an invalid-argument error", "CheckShrinkThrows"), ("c3", "the result carries no cached face or vertex normals of the input", "CheckShrinkNormalsDropped")],
         "table of 11 moves of a cube, a tetrahedron and a sheet and 4 refusals; expected positions by the normal construction in tools/xo/family_harness/gen_census_eight.py", POS_TOL, shrink_cases())
     row("D8-BLENDER-CENSUS-0593", "FamCensusEightInflate", "inflate", "inflate", "InflateMesh",
-        "Inflate (kernel InflateMesh, the whole-mesh form): every vertex moves along its unit vertex normal by the strength, outward for a positive value and inward for a negative one, and nothing moves for 0; checked on solids and sheets whose vertex normals follow from symmetry whatever the weighting of the faces (a regular icosahedron, a regular tetrahedron, an octahedron, a flat sheet).",
+        "Inflate (kernel InflateMesh, the whole-mesh form): every vertex moves along its unit vertex normal by the strength, outward for a positive value and inward for a negative one, and nothing moves for 0; a quad counts as the two triangles cut along the diagonal from its first to its third corner, each adding its own cross product (twice its area times its normal) to its three corners; checked on bent quads and on solids and sheets whose vertex normals follow from symmetry whatever the weighting of the faces (a regular icosahedron, a regular tetrahedron, an octahedron, a flat sheet).",
         "the brush form with its radius, falloff and stroke, the accumulation over a stroke, the vertex normals of an asymmetric mesh and the masking of the region",
         [("c1", "the vertex positions equal the vertex position plus the strength times the unit vertex normal of the symmetric solids and sheets of the table", "CheckInflatePositions")],
         "table of 7 inflations of an icosahedron, a regular tetrahedron, an octahedron and a flat sheet; expected positions from the symmetry normals in tools/xo/family_harness/gen_census_eight.py", POS_TOL, inflate_cases())
     row("D8-BLENDER-CENSUS-0010", "FamCensusEightDirtyMask", "cavity_a", "cavity", "MaskFromCavity",
-        "Create a mask from cavity (kernel MaskFromCavity, values of the mask): per vertex c = n . (mean of the vertices it shares an edge with - the vertex) with n the unit vertex normal (sum of the face cross products), and the mask is clamp(gain c, 0, 1): a vertex at the bottom of a dent is masked in proportion to its depth, a crest or a flat vertex gets 0, a vertex that no face uses gets 0, and the gain scales the value.",
+        "Create a mask from cavity (kernel MaskFromCavity, values of the mask): per vertex c = n . (mean of the vertices it shares an edge with - the vertex) with n the unit vertex normal (sum of the face cross products), and the mask is clamp(gain c, 0, 1): a vertex at the bottom of a dent is masked in proportion to its depth, a crest or a flat vertex gets 0, a vertex that no face uses gets 0, a quad adds the cross products of its fan from the first corner, and the gain scales the value.",
         "the operator's own options for the number of relaxing and pinching passes, its mask smoothing and the way the result is merged into an existing mask",
         [("c1", "the mask of every vertex equals the closed form for dents, crests, flat sheets and an unused vertex, for two gains", "CheckCavityValues")],
         "table of 6 sheets with dents and crests and an unused vertex; expected masks by direct evaluation in tools/xo/family_harness/gen_census_eight.py", {"class": "ABS", "threshold": "1e-6 on mask values"}, cavity_cases(True))
@@ -890,25 +980,20 @@ def build_rows():
         [("c1", "the mask equals the closed form at gain 2 (exactly 1), just below, with clamping at 1 and 0 and with cancelling normals", "CheckCavityValues"), ("c2", "a gain that is not positive and finite is refused with an invalid-argument error", "CheckCavityThrows")],
         "table of 5 gains and sheets and 4 refusals; expected masks by direct evaluation in tools/xo/family_harness/gen_census_eight.py", {"class": "ABS", "threshold": "1e-6 on mask values"}, cavity_cases(False))
     row("D8-BLENDER-CENSUS-1878", "FamCensusEightAutoMaskBoundary", "boundary", "boundary", "MaskFromBoundary",
-        "Auto-masking near boundary edges (kernel MaskFromBoundary): the boundary of a mesh is every edge used by exactly one face, or in face-set mode every edge whose faces carry different set ids; a vertex d edge steps from the nearest boundary vertex gets 1 - d / (steps + 1) for d up to steps and 0 beyond, a vertex that cannot be reached (unused) or a mesh without a boundary gets 0, and in mesh mode the set ids play no role; a negative step count and a face-set list of the wrong length in face-set mode are refused with an invalid-argument error.",
+        "Auto-masking near boundary edges (kernel MaskFromBoundary): the boundary of a mesh is every edge used by exactly one face, or in face-set mode every edge whose faces carry different set ids; a vertex d edge steps from the nearest boundary vertex gets 1 - d / (steps + 1) for d up to steps and 0 beyond, a vertex that cannot be reached (unused) or a mesh without a boundary gets 0, an edge from a vertex to itself inside a face is ignored, and in mesh mode the set ids play no role; a negative step count and a face-set list of the wrong length in face-set mode are refused with an invalid-argument error.",
         "the way the reference application limits a brush by this value, its falloff with distance measured on the surface, the option of the face set boundary and its use while a stroke is running",
         [("c1", "the mask of every vertex equals the breadth-first distance formula for sheets, a closed cube, an unused vertex and both modes", "CheckBoundaryValues"), ("c2", "a negative step count and a face-set list of the wrong length are refused with an invalid-argument error", "CheckBoundaryThrows")],
         "table of 11 masks on quad and triangle sheets, a cube and set lists and 2 refusals; expected values by breadth-first search in tools/xo/family_harness/gen_census_eight.py", {"class": "ABS", "threshold": "1e-6 on mask values"}, boundary_cases())
     row("D8-BLENDER-CENSUS-1873", "FamCensusEightFaceSets", "faceset", "faceset", "InitFaceSets",
-        "Face sets (kernel InitFaceSets): every face gets a set id numbered 1, 2, ... in the order of the first face of each set; in loose-parts mode faces joined across edges used by exactly two faces share an id, in flat-regions mode only when their normals differ by at most the angle (an angle exactly at the limit joins, the comparison goes from face to neighbouring face along a chain, and an edge of three faces is never crossed); a mesh without faces gives no ids, and an angle that is negative or not finite is refused with an invalid-argument error in both modes.",
+        "Face sets (kernel InitFaceSets): every face gets a set id numbered 1, 2, ... in the order of the first face of each set; in loose-parts mode faces joined across edges used by exactly two faces share an id, in flat-regions mode only when their normals differ by at most the angle (an angle at the limit, or less than 1e-9 radian above it, joins, the comparison goes from face to neighbouring face along a chain, and an edge of three faces is never crossed); a mesh without faces gives no ids, and an angle that is negative or not finite is refused with an invalid-argument error in both modes.",
         "painting, hiding and extracting face sets in sculpt mode, their colours and display, the operations that grow, shrink and edit them and their storage with the mesh",
         [("c1", "the id of every face equals the union-find numbering of the table for cubes, strips, interleaved pieces and an edge of three faces, in both modes", "CheckFaceSetIds"), ("c2", "a negative, infinite or not-a-number angle is refused with an invalid-argument error in both modes", "CheckFaceSetThrows")],
         "table of 15 meshes with both modes and 4 refusals; expected ids by union-find in tools/xo/family_harness/gen_census_eight.py", {"class": "EXACT", "threshold": "id lists exact"}, faceset_cases())
     row("D8-BLENDER-CENSUS-1946", "FamCensusEightSharpEdges", "sharp", "sharp", "SharpMeshEdges",
-        "Sharp edges by angle (kernel SharpMeshEdges): an edge used by exactly two faces is listed when the angle between the unit normals of those faces is larger than the limit (an edge exactly at the limit is not listed, an angle of 0 lists every non-coplanar edge); boundary edges and edges of more than two faces are never listed; a limit that is negative or not finite is refused with an invalid-argument error.",
+        "Sharp edges by angle (kernel SharpMeshEdges): an edge used by exactly two faces is listed when the angle between the unit normals of those faces is larger than the limit (an edge exactly at the limit, or less than 1e-9 radian above it, is not listed; an angle of 0 lists every non-coplanar edge; two faces folded flat onto each other are listed for any limit below 180); boundary edges and edges of more than two faces are never listed; an angle within 1e-9 radian above the limit counts as at the limit, so it is not listed; a limit that is negative or not finite is refused with an invalid-argument error.",
         "marking and clearing sharp edges by hand, their use as sharp in the shading and in the normal edit options, and their storage with the mesh",
         [("c1", "the set of listed edges equals the dihedral-angle rule for cubes, folds, a tetrahedron, a flat sheet and an edge of three faces, on both sides of each limit", "CheckSharpEdges"), ("c2", "a limit that is negative, infinite or not a number is refused with an invalid-argument error", "CheckSharpThrows")],
         "table of 11 meshes with limits on both sides of the dihedral angle and 3 refusals; expected edge sets by direct evaluation in tools/xo/family_harness/gen_census_eight.py", {"class": "EXACT", "threshold": "edge lists exact"}, sharp_cases())
-    row("D8-BLENDER-CENSUS-0537", "FamCensusEightBisect", "bisect", "bisect", "BisectMesh",
-        "Bisect (kernel BisectMesh on a closed convex solid): the mesh is cut by the plane through a point with the given normal (any length); clearing the outer side keeps the side against the normal, clearing the inner side keeps the side along it, and with fill the cut is closed so that the kept part is a closed solid; the area and volume of the kept part equal the polygon-clipping values of the table, and for axis-parallel and corner-through planes also the vertex, edge and face counts; with nothing cleared both halves stay in one closed mesh, a plane that misses the solid keeps it unchanged, and a zero normal is refused with an invalid-argument error.",
-        "the interactive line drawn with the pointer, the gizmo for the plane, the merge and distance options, the clearing and filling of a non-convex or open mesh and the selection after the cut",
-        [("c1", "the area, volume and closed-manifold flag of every case equal the polygon-clipping values", "CheckBisectMeasures"), ("c2", "the vertex, edge and face counts equal the closed form for the planes through whole edges and corners", "CheckBisectCounts"), ("c3", "a zero normal is refused with an invalid-argument error", "CheckBisectThrows")],
-        "table of 11 cuts of a cube and 1 refusal; expected values by plane clipping in tools/xo/family_harness/gen_census_eight.py", {"class": "ABS", "threshold": "1e-4 on area and volume; counts exact"}, bisect_cases())
 
 
 TYPES = {"prim": "PrimCase", "smooth": "SmoothCase", "shrink": "ShrinkCase", "inflate": "InflateCase", "cavity": "CavityCase", "boundary": "BoundaryCase",

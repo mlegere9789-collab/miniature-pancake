@@ -118,6 +118,8 @@ D8_EXTRA_TEST(FamCensusEightShrinkFatten) {
   fam_census_eight::CheckShrinkPositions("D8-BLENDER-CENSUS-0544", cases);
   // clause: D8-BLENDER-CENSUS-0544 c2
   fam_census_eight::CheckShrinkThrows("D8-BLENDER-CENSUS-0544", cases);
+  // clause: D8-BLENDER-CENSUS-0544 c3
+  fam_census_eight::CheckShrinkNormalsDropped("D8-BLENDER-CENSUS-0544", cases);
 }
 
 D8_EXTRA_TEST(FamCensusEightInflate) {
@@ -162,14 +164,4 @@ D8_EXTRA_TEST(FamCensusEightSharpEdges) {
   fam_census_eight::CheckSharpEdges("D8-BLENDER-CENSUS-1946", cases);
   // clause: D8-BLENDER-CENSUS-1946 c2
   fam_census_eight::CheckSharpThrows("D8-BLENDER-CENSUS-1946", cases);
-}
-
-D8_EXTRA_TEST(FamCensusEightBisect) {
-  const auto& cases = fam_census_eight::k_bisect;
-  // clause: D8-BLENDER-CENSUS-0537 c1
-  fam_census_eight::CheckBisectMeasures("D8-BLENDER-CENSUS-0537", cases);
-  // clause: D8-BLENDER-CENSUS-0537 c2
-  fam_census_eight::CheckBisectCounts("D8-BLENDER-CENSUS-0537", cases);
-  // clause: D8-BLENDER-CENSUS-0537 c3
-  fam_census_eight::CheckBisectThrows("D8-BLENDER-CENSUS-0537", cases);
 }

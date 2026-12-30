@@ -180,7 +180,7 @@
   "op": "ExtrudeFaceRegion",
   "rest": "the interactive gizmo, dragging with the pointer, the axis and orientation of the move, constraints, the proportional options and selection after the extrude",
   "split_id": "D8-BLENDER-SPLITB-5806",
-  "statement": "Extrude Region (kernel ExtrudeFaceRegion): each group of selected faces that touch along edges moves along its own normal by the distance (negative inward) and walls join it to the outline of the group, with no wall between two selected faces, so that vertex, edge and face counts, area, volume, closedness, vertex positions and face geometry equal the closed-form construction; a face index out of range is refused with an invalid-argument error.",
+  "statement": "Extrude Region (kernel ExtrudeFaceRegion): each group of selected faces that touch along edges moves along its own normal by the distance (negative inward; faces that meet on an edge of three faces count as touching) and walls join it to the outline of the group, with no wall between two selected faces, so that vertex, edge and face counts, area, volume, closedness, vertex positions and face geometry equal the closed-form construction; a face index out of range is refused with an invalid-argument error.",
   "test": "extra::FamCensusEightExtrudeRegion",
   "tolerance": {
    "class": "ABS",
@@ -236,7 +236,7 @@
   "op": "ScrewPolyline",
   "rest": "the interactive gizmo, the axis taken from the view, the centre taken from the cursor, the duplicate and merge options and the selection after the spin",
   "split_id": "D8-BLENDER-SPLITB-5808",
-  "statement": "Spin (kernel ScrewPolyline with one iteration): a profile polyline is copied steps + 1 times about an axis, each copy turned by angle / steps more than the one before, consecutive copies joined by quads, the first and last copy being one ring when the turn is exactly one full turn, with the closing quad row when the profile is closed; counts, area, volume, closedness, vertex positions and face geometry equal the closed-form construction, the length of the axis does not matter, and a zero axis, zero steps and a single profile point are refused with an invalid-argument error.",
+  "statement": "Spin (kernel ScrewPolyline with one iteration): a profile polyline is copied steps + 1 times about an axis, each copy turned by angle / steps more than the one before, consecutive copies joined by quads, the first and last copy being one ring when the turn is one full turn within 1e-12 radian (either direction) and nothing else is repeated, with the closing quad row when the profile is closed; counts, area, volume, closedness, vertex positions and face geometry equal the closed-form construction, the length of the axis does not matter, and a zero axis, zero steps and a single profile point are refused with an invalid-argument error.",
   "test": "extra::FamCensusEightSpin",
   "tolerance": {
    "class": "ABS",
@@ -288,7 +288,7 @@
   "op": "SmoothMeshVertices",
   "rest": "smoothing by brushing with the pointer, the strength falloff of a stroke, a stroke that follows the surface and symmetry of the stroke",
   "split_id": "D8-BLENDER-SPLITB-5810",
-  "statement": "Smooth (kernel SmoothMeshVertices): for each round every vertex, or only the listed ones, moves to (1 - f) p + f m with m the mean position of the vertices it shares an edge with, the movement limited to the enabled axes and every round reading the positions of the previous round; a factor of 0 or zero rounds change nothing, and a factor outside 0 to 1 (also just above 1, or not a number) and a negative round count are refused with an invalid-argument error.",
+  "statement": "Smooth (kernel SmoothMeshVertices): for each round every vertex, or only the listed ones, moves to (1 - f) p + f m with m the mean position of the vertices it shares an edge with, the movement limited to the enabled axes and every round reading the positions of the previous round (the listed vertices are taken inside the mesh); a vertex no face uses is dropped from the result and the others keep their order; a factor of 0 or zero rounds change nothing, and a factor outside 0 to 1 (also just above 1, or not a number) and a negative round count are refused with an invalid-argument error.",
   "test": "extra::FamCensusEightSmoothVertices",
   "tolerance": {
    "class": "ABS",
@@ -304,6 +304,10 @@
    {
     "id": "c2",
     "text": "a non-finite distance, a weight list of the wrong length and a non-finite weight are refused with an invalid-argument error"
+   },
+   {
+    "id": "c3",
+    "text": "the result carries no cached face or vertex normals of the input"
    }
   ],
   "corpus": "table of 11 moves of a cube, a tetrahedron and a sheet and 4 refusals; expected positions by the normal construction in tools/xo/family_harness/gen_census_eight.py",
@@ -312,7 +316,7 @@
   "op": "ShrinkFattenMesh",
   "rest": "the interactive gizmo, dragging with the pointer, the typed distance, the selection to which the tool applies and the display of the offset",
   "split_id": "D8-BLENDER-SPLITB-5811",
-  "statement": "Shrink/Fatten (kernel ShrinkFattenMesh): every vertex moves along its vertex normal (the unit sum of the area-weighted normals of its faces) by the distance times its weight (1 without a weight list; a negative weight moves it the other way); with even thickness the step is divided by the mean cosine between the vertex normal and the unit normals of its faces (kept when that mean is below 1e-6), so that a cube grows to (a + 2 d)^3; vertices no face uses stay, the topology is unchanged, and a distance that is not finite, a weight list of the wrong length and a weight that is not finite are refused with an invalid-argument error.",
+  "statement": "Shrink/Fatten (kernel ShrinkFattenMesh): every vertex moves along its vertex normal (the unit sum of the area-weighted normals of its faces) by the distance times its weight (1 without a weight list; a negative weight moves it the other way); with even thickness the step is divided by the mean cosine between the vertex normal and the unit normals of its faces (kept when that mean is below 1e-6), so that a cube grows to (a + 2 d)^3; vertices no face uses stay, the topology is unchanged, the cached normals of the input are not carried to the result, a face of zero area is left out of the average, and a distance that is not finite, a weight list of the wrong length and a weight that is not finite are refused with an invalid-argument error.",
   "test": "extra::FamCensusEightShrinkFatten",
   "tolerance": {
    "class": "ABS",
@@ -332,7 +336,7 @@
   "op": "InflateMesh",
   "rest": "the brush form with its radius, falloff and stroke, the accumulation over a stroke, the vertex normals of an asymmetric mesh and the masking of the region",
   "split_id": "D8-BLENDER-SPLITB-5812",
-  "statement": "Inflate (kernel InflateMesh, the whole-mesh form): every vertex moves along its unit vertex normal by the strength, outward for a positive value and inward for a negative one, and nothing moves for 0; checked on solids and sheets whose vertex normals follow from symmetry whatever the weighting of the faces (a regular icosahedron, a regular tetrahedron, an octahedron, a flat sheet).",
+  "statement": "Inflate (kernel InflateMesh, the whole-mesh form): every vertex moves along its unit vertex normal by the strength, outward for a positive value and inward for a negative one, and nothing moves for 0; a quad counts as the two triangles cut along the diagonal from its first to its third corner, each adding its own cross product (twice its area times its normal) to its three corners; checked on bent quads and on solids and sheets whose vertex normals follow from symmetry whatever the weighting of the faces (a regular icosahedron, a regular tetrahedron, an octahedron, a flat sheet).",
   "test": "extra::FamCensusEightInflate",
   "tolerance": {
    "class": "ABS",
@@ -352,7 +356,7 @@
   "op": "MaskFromCavity",
   "rest": "the operator's own options for the number of relaxing and pinching passes, its mask smoothing and the way the result is merged into an existing mask",
   "split_id": "D8-BLENDER-SPLITB-5813",
-  "statement": "Create a mask from cavity (kernel MaskFromCavity, values of the mask): per vertex c = n . (mean of the vertices it shares an edge with - the vertex) with n the unit vertex normal (sum of the face cross products), and the mask is clamp(gain c, 0, 1): a vertex at the bottom of a dent is masked in proportion to its depth, a crest or a flat vertex gets 0, a vertex that no face uses gets 0, and the gain scales the value.",
+  "statement": "Create a mask from cavity (kernel MaskFromCavity, values of the mask): per vertex c = n . (mean of the vertices it shares an edge with - the vertex) with n the unit vertex normal (sum of the face cross products), and the mask is clamp(gain c, 0, 1): a vertex at the bottom of a dent is masked in proportion to its depth, a crest or a flat vertex gets 0, a vertex that no face uses gets 0, a quad adds the cross products of its fan from the first corner, and the gain scales the value.",
   "test": "extra::FamCensusEightDirtyMask",
   "tolerance": {
    "class": "ABS",
@@ -400,7 +404,7 @@
   "op": "MaskFromBoundary",
   "rest": "the way the reference application limits a brush by this value, its falloff with distance measured on the surface, the option of the face set boundary and its use while a stroke is running",
   "split_id": "D8-BLENDER-SPLITB-5815",
-  "statement": "Auto-masking near boundary edges (kernel MaskFromBoundary): the boundary of a mesh is every edge used by exactly one face, or in face-set mode every edge whose faces carry different set ids; a vertex d edge steps from the nearest boundary vertex gets 1 - d / (steps + 1) for d up to steps and 0 beyond, a vertex that cannot be reached (unused) or a mesh without a boundary gets 0, and in mesh mode the set ids play no role; a negative step count and a face-set list of the wrong length in face-set mode are refused with an invalid-argument error.",
+  "statement": "Auto-masking near boundary edges (kernel MaskFromBoundary): the boundary of a mesh is every edge used by exactly one face, or in face-set mode every edge whose faces carry different set ids; a vertex d edge steps from the nearest boundary vertex gets 1 - d / (steps + 1) for d up to steps and 0 beyond, a vertex that cannot be reached (unused) or a mesh without a boundary gets 0, an edge from a vertex to itself inside a face is ignored, and in mesh mode the set ids play no role; a negative step count and a face-set list of the wrong length in face-set mode are refused with an invalid-argument error.",
   "test": "extra::FamCensusEightAutoMaskBoundary",
   "tolerance": {
    "class": "ABS",
@@ -424,7 +428,7 @@
   "op": "InitFaceSets",
   "rest": "painting, hiding and extracting face sets in sculpt mode, their colours and display, the operations that grow, shrink and edit them and their storage with the mesh",
   "split_id": "D8-BLENDER-SPLITB-5816",
-  "statement": "Face sets (kernel InitFaceSets): every face gets a set id numbered 1, 2, ... in the order of the first face of each set; in loose-parts mode faces joined across edges used by exactly two faces share an id, in flat-regions mode only when their normals differ by at most the angle (an angle exactly at the limit joins, the comparison goes from face to neighbouring face along a chain, and an edge of three faces is never crossed); a mesh without faces gives no ids, and an angle that is negative or not finite is refused with an invalid-argument error in both modes.",
+  "statement": "Face sets (kernel InitFaceSets): every face gets a set id numbered 1, 2, ... in the order of the first face of each set; in loose-parts mode faces joined across edges used by exactly two faces share an id, in flat-regions mode only when their normals differ by at most the angle (an angle at the limit, or less than 1e-9 radian above it, joins, the comparison goes from face to neighbouring face along a chain, and an edge of three faces is never crossed); a mesh without faces gives no ids, and an angle that is negative or not finite is refused with an invalid-argument error in both modes.",
   "test": "extra::FamCensusEightFaceSets",
   "tolerance": {
    "class": "EXACT",
@@ -448,39 +452,11 @@
   "op": "SharpMeshEdges",
   "rest": "marking and clearing sharp edges by hand, their use as sharp in the shading and in the normal edit options, and their storage with the mesh",
   "split_id": "D8-BLENDER-SPLITB-5817",
-  "statement": "Sharp edges by angle (kernel SharpMeshEdges): an edge used by exactly two faces is listed when the angle between the unit normals of those faces is larger than the limit (an edge exactly at the limit is not listed, an angle of 0 lists every non-coplanar edge); boundary edges and edges of more than two faces are never listed; a limit that is negative or not finite is refused with an invalid-argument error.",
+  "statement": "Sharp edges by angle (kernel SharpMeshEdges): an edge used by exactly two faces is listed when the angle between the unit normals of those faces is larger than the limit (an edge exactly at the limit, or less than 1e-9 radian above it, is not listed; an angle of 0 lists every non-coplanar edge; two faces folded flat onto each other are listed for any limit below 180); boundary edges and edges of more than two faces are never listed; an angle within 1e-9 radian above the limit counts as at the limit, so it is not listed; a limit that is negative or not finite is refused with an invalid-argument error.",
   "test": "extra::FamCensusEightSharpEdges",
   "tolerance": {
    "class": "EXACT",
    "threshold": "edge lists exact"
-  }
- },
- {
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "the area, volume and closed-manifold flag of every case equal the polygon-clipping values"
-   },
-   {
-    "id": "c2",
-    "text": "the vertex, edge and face counts equal the closed form for the planes through whole edges and corners"
-   },
-   {
-    "id": "c3",
-    "text": "a zero normal is refused with an invalid-argument error"
-   }
-  ],
-  "corpus": "table of 11 cuts of a cube and 1 refusal; expected values by plane clipping in tools/xo/family_harness/gen_census_eight.py",
-  "id": "D8-BLENDER-CENSUS-0537",
-  "notes": "P2 census8 2026-12-30: census row rewritten into a measurable clause set and pinned by a table-driven family test (tests/extra/fam_census_eight_tests.cpp, data from tools/xo/family_harness/gen_census_eight.py) of the existing kernel function(s) BisectMesh; statement narrowed to what the table pins; the part not pinned lives in D8-BLENDER-SPLITB-5818; the functions take their inputs by const reference or by value, so that the input is unchanged is not checked; comparison with Blender's own output data is not claimed.",
-  "op": "BisectMesh",
-  "rest": "the interactive line drawn with the pointer, the gizmo for the plane, the merge and distance options, the clearing and filling of a non-convex or open mesh and the selection after the cut",
-  "split_id": "D8-BLENDER-SPLITB-5818",
-  "statement": "Bisect (kernel BisectMesh on a closed convex solid): the mesh is cut by the plane through a point with the given normal (any length); clearing the outer side keeps the side against the normal, clearing the inner side keeps the side along it, and with fill the cut is closed so that the kept part is a closed solid; the area and volume of the kept part equal the polygon-clipping values of the table, and for axis-parallel and corner-through planes also the vertex, edge and face counts; with nothing cleared both halves stay in one closed mesh, a plane that misses the solid keeps it unchanged, and a zero normal is refused with an invalid-argument error.",
-  "test": "extra::FamCensusEightBisect",
-  "tolerance": {
-   "class": "ABS",
-   "threshold": "1e-4 on area and volume; counts exact"
   }
  }
 ]

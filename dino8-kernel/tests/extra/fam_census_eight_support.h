@@ -187,6 +187,22 @@ inline void CheckShrinkThrows(const char* row, const std::vector<ShrinkCase>& ca
   Ck(refused > 0, row, "table", "the case table holds at least one invalid input");
 }
 
+inline void CheckShrinkNormalsDropped(const char* row, const std::vector<ShrinkCase>& cases) {
+  for (const ShrinkCase& c : cases) {
+    if (c.throws != 0) continue;
+    try {
+      Mesh in = BuildExact(c.in);
+      in.raw().ComputeFaceNormals();
+      in.raw().ComputeVertexNormals();
+      Ck(in.raw().HasFaceNormals() && in.raw().HasVertexNormals(), row, c.label, "the input carries cached face and vertex normals before the call");
+      const Mesh out = dino8::kernel::ShrinkFattenMesh(in, c.distance, c.weights, c.even != 0);
+      Ck(!out.raw().HasFaceNormals() && !out.raw().HasVertexNormals(), row, c.label, "the result carries no cached face or vertex normals");
+    } catch (const std::exception& e) {
+      Ck(false, row, c.label, std::string("the call threw: ") + e.what());
+    }
+  }
+}
+
 // ---------------------------------------------------------------- inflate
 inline void CheckInflatePositions(const char* row, const std::vector<InflateCase>& cases) {
   for (const InflateCase& c : cases) {
