@@ -23,18 +23,18 @@
    },
    {
     "id": "c4",
-    "text": "a cap whose outline touches itself, or a cap that has no outline at all, is refused",
+    "text": "a cap whose outline touches itself, a cap whose triangles disagree about their winding, or a cap that has no outline at all, is refused",
     "mask": 128
    }
   ],
   "rest": "the exact B-rep extrusion (closed profiles to solids, open ones to surfaces, taper angle, path, formula-driven height, solid or surface mode), profiles that are not triangulated flat caps, a direction lying in the profile plane, the command prompts",
   "id": "D8-AUTOCAD-SOLID3D-0009",
-  "corpus": "tools/xo/family_harness/gen_solid3d.py: 12 cases for the capped mesh solid made by pushing a flat closed polygon along a direction, expected values from closed forms in Python (no call into the kernel)",
+  "corpus": "tools/xo/family_harness/gen_solid3d.py: 13 cases for the capped mesh solid made by pushing a flat closed polygon along a direction, expected values from closed forms in Python (no call into the kernel)",
   "tolerance": {
    "class": "ABSOLUTE",
-   "threshold": "volume and area 1e-9 relative (1e-6 for mesh results; 1e-5 for the volume read back from the mass properties); centroid 1e-9 to 1e-4 relative to 1 + its size, moments 1e-9 (box) to 6e-4 (revolution, the kernel quadrature) of the largest diagonal moment, so an error of 0.1 percent in any term is caught"
+   "threshold": "volume, area, centroid and every moment 1e-6 relative to the value (centroid relative to 1 + its size, moments to the largest diagonal moment, origin and principal moments with twice that), so an error of 0.1 percent in any term is caught"
   },
-  "cases": 12
+  "cases": 13
  },
  {
   "test": "FamSolid3dUnionBoxesMassProperties",
@@ -59,7 +59,7 @@
   "corpus": "tools/xo/family_harness/gen_solid3d.py: 9 cases for the union of two or three closed box meshes, expected values from closed forms in Python (no call into the kernel)",
   "tolerance": {
    "class": "ABSOLUTE",
-   "threshold": "volume and area 1e-9 relative (1e-6 for mesh results; 1e-5 for the volume read back from the mass properties); centroid 1e-9 to 1e-4 relative to 1 + its size, moments 1e-9 (box) to 6e-4 (revolution, the kernel quadrature) of the largest diagonal moment, so an error of 0.1 percent in any term is caught"
+   "threshold": "volume, area, centroid and every moment 1e-6 relative to the value (centroid relative to 1 + its size, moments to the largest diagonal moment, origin and principal moments with twice that), so an error of 0.1 percent in any term is caught"
   },
   "cases": 9
  },
@@ -86,7 +86,7 @@
   "corpus": "tools/xo/family_harness/gen_solid3d.py: 10 cases for the difference of closed box meshes, expected values from closed forms in Python (no call into the kernel)",
   "tolerance": {
    "class": "ABSOLUTE",
-   "threshold": "volume and area 1e-9 relative (1e-6 for mesh results; 1e-5 for the volume read back from the mass properties); centroid 1e-9 to 1e-4 relative to 1 + its size, moments 1e-9 (box) to 6e-4 (revolution, the kernel quadrature) of the largest diagonal moment, so an error of 0.1 percent in any term is caught"
+   "threshold": "volume, area, centroid and every moment 1e-6 relative to the value (centroid relative to 1 + its size, moments to the largest diagonal moment, origin and principal moments with twice that), so an error of 0.1 percent in any term is caught"
   },
   "cases": 10
  },
@@ -113,7 +113,7 @@
   "corpus": "tools/xo/family_harness/gen_solid3d.py: 8 cases for the common part of closed box meshes, expected values from closed forms in Python (no call into the kernel)",
   "tolerance": {
    "class": "ABSOLUTE",
-   "threshold": "volume and area 1e-9 relative (1e-6 for mesh results; 1e-5 for the volume read back from the mass properties); centroid 1e-9 to 1e-4 relative to 1 + its size, moments 1e-9 (box) to 6e-4 (revolution, the kernel quadrature) of the largest diagonal moment, so an error of 0.1 percent in any term is caught"
+   "threshold": "volume, area, centroid and every moment 1e-6 relative to the value (centroid relative to 1 + its size, moments to the largest diagonal moment, origin and principal moments with twice that), so an error of 0.1 percent in any term is caught"
   },
   "cases": 8
  },
@@ -140,7 +140,7 @@
   "corpus": "tools/xo/family_harness/gen_solid3d.py: 9 cases for the two parts of a box cut by a plane given by a normal direction and a signed offset along the unit normal, expected values from closed forms in Python (no call into the kernel)",
   "tolerance": {
    "class": "ABSOLUTE",
-   "threshold": "volume and area 1e-9 relative (1e-6 for mesh results; 1e-5 for the volume read back from the mass properties); centroid 1e-9 to 1e-4 relative to 1 + its size, moments 1e-9 (box) to 6e-4 (revolution, the kernel quadrature) of the largest diagonal moment, so an error of 0.1 percent in any term is caught"
+   "threshold": "volume, area, centroid and every moment 1e-6 relative to the value (centroid relative to 1 + its size, moments to the largest diagonal moment, origin and principal moments with twice that), so an error of 0.1 percent in any term is caught"
   },
   "cases": 9
  },
@@ -167,7 +167,7 @@
   "corpus": "tools/xo/family_harness/gen_solid3d.py: 6 cases for the splitting of a mesh made of disjoint closed volumes into one mesh per volume, expected values from closed forms in Python (no call into the kernel)",
   "tolerance": {
    "class": "ABSOLUTE",
-   "threshold": "volume and area 1e-9 relative (1e-6 for mesh results; 1e-5 for the volume read back from the mass properties); centroid 1e-9 to 1e-4 relative to 1 + its size, moments 1e-9 (box) to 6e-4 (revolution, the kernel quadrature) of the largest diagonal moment, so an error of 0.1 percent in any term is caught"
+   "threshold": "volume, area, centroid and every moment 1e-6 relative to the value (centroid relative to 1 + its size, moments to the largest diagonal moment, origin and principal moments with twice that), so an error of 0.1 percent in any term is caught"
   },
   "cases": 6
  }

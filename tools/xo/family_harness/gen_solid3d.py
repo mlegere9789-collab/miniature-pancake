@@ -433,6 +433,7 @@ mextrude_case(R9, "thin rectangle 0.2 x 9 pushed 0.3", [(0, 0), (0.2, 0), (0.2, 
 mextrude_case(R9, "rectangle given as one quad face, pushed up 3", [(0, 0), (4, 0), (4, 2), (0, 2)], 0, (0, 0, 3), quad=True)
 mextrude_case(R9, "rectangle given as one quad face, pushed down 1.5", [(1, 1), (3, 1), (3, 5), (1, 5)], 2, (0, 0, -1.5), quad=True)
 mextrude_refusal(R9, "two triangles that touch only at a corner (the outline crosses itself) are refused", [(0, 0), (2, 0), (1, 1), (2, 2), (0, 2)], [(0, 1, 2), (2, 3, 4)])
+mextrude_refusal(R9, "two triangles that run the same way along their shared edge (inconsistent winding) are refused", [(0, 0), (2, 0), (1, 2), (3, 2)], [(0, 1, 2), (1, 2, 3)])
 mextrude_refusal(R9, "a closed cap (a tetrahedron skin, no outline) is refused", [(0, 0), (2, 0), (0, 2), (0.5, 0.5)], [(0, 2, 1), (0, 1, 3), (1, 2, 3), (2, 0, 3)])
 mextrude_case(R9, "profile with negative coordinates pushed 1.5 in a direction tilted along -x", [(-5, -4), (-1, -4), (-1, -1), (-5, -1)], -2, (-1.5, 0, 1.5))
 
@@ -772,7 +773,7 @@ ROWS = {
              clauses=[("c1", "volume equals the shoelace area of the polygon times the height along z, and the surface area is the two caps plus the parallelogram walls, whatever the slant of the direction, the winding of the polygon or its convexity"),
                       ("c2", "centroid is the polygon centroid shifted by half the direction vector"),
                       ("c3", "origin moments, centroidal moments and products of inertia, principal moments and radii of gyration from the exact polygon second moments"),
-                      ("c4", "a cap whose outline touches itself, or a cap that has no outline at all, is refused")],
+                      ("c4", "a cap whose outline touches itself, a cap whose triangles disagree about their winding, or a cap that has no outline at all, is refused")],
              rest="the exact B-rep extrusion (closed profiles to solids, open ones to surfaces, taper angle, path, formula-driven height, solid or surface mode), profiles that are not triangulated flat caps, a direction lying in the profile plane, the command prompts"),
     R10: dict(test="FamSolid3dRevolveMassProperties", op="Brep::Revolve with Volume, Area and VolumeMassProperties",
               src="dino8-kernel/src/sweep.cpp", short="revolve", what="the solid made by revolving a rectangular profile about an axis (two points) through a start angle and a sweep angle",
@@ -826,7 +827,7 @@ MASKS = {(R1, "c1"): G_V | G_A, (R1, "c2"): G_C, (R1, "c3"): G_I, (R1, "c4"): G_
 for rid, r in ROWS.items():
     r["id"] = rid
     r["corpus"] = "tools/xo/family_harness/gen_solid3d.py: %d cases for %s, expected values from closed forms in Python (no call into the kernel)" % (len(CASES[rid]), r["what"])
-    r["tolerance"] = {"class": "ABSOLUTE", "threshold": "volume and area 1e-9 relative (1e-6 for mesh results; 1e-5 for the volume read back from the mass properties); centroid 1e-9 to 1e-4 relative to 1 + its size, moments 1e-9 (box) to 6e-4 (revolution, the kernel quadrature) of the largest diagonal moment, so an error of 0.1 percent in any term is caught"}
+    r["tolerance"] = {"class": "ABSOLUTE", "threshold": "volume, area, centroid and every moment 1e-6 relative to the value (centroid relative to 1 + its size, moments to the largest diagonal moment, origin and principal moments with twice that), so an error of 0.1 percent in any term is caught"}
     r["clauses"] = [{"id": c, "text": t, "mask": MASKS[(rid, c)]} for c, t in r["clauses"]]
     r["cases"] = len(CASES[rid])
 
