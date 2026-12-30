@@ -316,6 +316,8 @@ def build_0006():
     for lab, ang in [("5e-10 degrees (below the smallest)", 5e-10), ("0 degrees", 0.0), ("360 degrees", 360.0), ("360 - 5e-10 degrees", 360.0 - 5e-10), ("-400 degrees", -400.0)]:
         case(R, 1, "start, centre, angle: " + lab + " is refused", 0, refuse=True, p=[0, ang], a=[1, 0, 0, 0])
     case(R, 1, "start, centre, angle: start at the centre is refused", 0, refuse=True, p=[0, 90.0], a=[2, 2, 2, 2])
+    for lab, ang in [("-1e-17 is 0", -1e-17), ("360 is 0", 360.0), ("-360 is 0", -360.0), ("720 is 0", 720.0), ("400 is 40", 400.0), ("-30 is 330", -30.0), ("-390 is 330", -390.0), ("359.5 stays", 359.5), ("0 stays 0", 0.0), ("1080.25 is 0.25", 1080.25)]:
+        case(R, 1, "angle reduced into [0, 360): " + lab, 1e-9, [norm_deg(ang)], p=[3, ang], a=[0, 0, 0, 0])
     for lab, ce, st, ch in [("chord equal to the radius: 60 degrees", (0, 0), (2, 0), 2.0), ("chord of a right angle at radius 3", (1, 1), (4, 1), 3 * math.sqrt(2)), ("the diameter: 180 degrees", (0, 0), (0, 5), 10.0),
                             ("chord 5e-10 above the diameter is accepted as the diameter", (0, 0), (0, 5), 10.0000000005), ("a short chord of 0.01 at radius 5", (-1, 2), (4, 2), 0.01), ("start at 225 degrees, chord 7 at radius 4", (0, 0), (-4 * math.sqrt(0.5), -4 * math.sqrt(0.5)), 7.0)]:
         case(R, 2, "centre, start, chord: " + lab, 1e-9, arc_chord_py(ce, st, ch), p=[1, ch], a=[ce[0], ce[1], st[0], st[1]])
@@ -904,6 +906,8 @@ def extras():
     cc(1, "centres exactly 1e-9 inside the internal touching distance", (0, 0), 1, (abs(4.0 - 5.0) - TOUCH, 0), 2, 3)
     lc(2, "a line through (0,0) and a circle off the axes, slanted", (1, 1), (3, 2), (2, 6), 1.5, 1)
     lc(2, "line of length exactly 1e-12 is a line with a direction", (0, 0), (1e-12, 0), (0, 3), 1, 1)
+    case(R, 3, "a first circle of radius 0 is refused", 0, refuse=True, p=[0, 1.0], a=[0, 0, 0, 5, 0, 1])
+    cc(1, "radius equal to the second circle's radius, first circle larger: the coincident circle is not a solution", (0, 0), 2, (3, 0), 1, 1)
     cy = 3.0 + TOUCH
     lc(2, "circle centre exactly 1e-9 beyond the contact distance: tangent", (0, 0), (1, 0), (0, cy), 1, 1)
 
@@ -939,6 +943,7 @@ def extras():
     case(R, 1, "start, centre, angle: exactly 1e-9 degrees is kept", 1e-9, arc_sca_py((1, 0), (0, 0), 1e-9), p=[0, 1e-9], a=[1, 0, 0, 0])
     case(R, 1, "start, centre, angle: exactly 360 - 1e-9 degrees is refused", 0, refuse=True, p=[0, 360.0 - 1e-9], a=[1, 0, 0, 0])
     case(R, 1, "start, centre, angle: a start exactly 1e-12 from the centre is refused", 0, refuse=True, p=[0, 90.0], a=[1e-12, 0, 0, 0])
+    case(R, 2, "centre, start, chord: a start exactly 1e-12 from the centre is refused", 0, refuse=True, p=[1, 1.0], a=[0, 0, 1e-12, 0])
     case(R, 2, "centre, start, chord: exactly the diameter plus 1e-9 is kept", 1e-9, arc_chord_py((0, 0), (0, 5), 2.0 * 5.0 + TOUCH), p=[1, 2.0 * 5.0 + TOUCH], a=[0, 0, 0, 5])
     case(R, 3, "start, end, radius: a radius exactly 1e-9 under half the chord is kept", 1e-9, arc_ser_py((0, 0), (6, 0), 6.0 / 2.0 - TOUCH), p=[2, 6.0 / 2.0 - TOUCH], a=[0, 0, 6, 0])
     case(R, 3, "start, end, radius: start and end exactly 1e-12 apart are refused", 0, refuse=True, p=[2, 1.0], a=[0, 0, 1e-12, 0])
@@ -961,6 +966,7 @@ def extras():
     case(R, 3, "turns of exactly 1e-9 radians count as straight", 1e-9, flat_pts(fillet_poly_py(st, False, 0.5)), p=[0, 0.5], a=flat_pts(st))
     case(R, 3, "a spike back along itself with a tiny radius is still refused", 0, refuse=True, p=[0, 1e-12], a=[0, 0, 100000, 0, 1, 0])
     R = "G6806"
+    case(R, 3, "a closed polyline of two vertices is refused", 0, refuse=True, p=[1, 1.0, 1.0], a=[0, 0, 5, 0])
     case(R, 3, "an open polyline of two vertices is returned as it is", 1e-9, flat_pts(chamfer_poly_py([(0, 0), (4, 0)], False, 1.0, 1.0)), p=[0, 1.0, 1.0], a=[0, 0, 4, 0])
     case(R, 3, "an open polyline that ends where it starts: only the inner corners are cut", 1e-9, flat_pts(chamfer_poly_py(cl, False, 0.5, 0.5)), p=[0, 0.5, 0.5], a=flat_pts(cl))
     case(R, 3, "a segment of exactly 1e-12 is refused", 0, refuse=True, p=[0, 1.0, 1.0], a=[0, 0, 1e-12, 0, 4, 0])
@@ -1013,7 +1019,7 @@ ROWS = [
          rest="tangent circles to a pair of arcs, ellipses, splines or polylines, picking which of the circles is drawn from the pick points, the diameter entry, the three-object tangent circle and the tangent snaps",
          clauses={1: "tangent circles to two circles match the oracle, the touching tolerance of 1e-9 acting on both sides", 2: "tangent circles to a line and a circle match the oracle, the touching tolerance of 1e-9 acting on both sides", 3: "non-positive radii, equal centres and a zero-length line are refused with std::invalid_argument"}),
     dict(key="G0006", id="D8-AUTOCAD-SPLIT-0006", op="draft2d::ArcFromStartCentreAngle, ArcFromCentreStartChord, ArcFromStartEndRadius", kind="new", src=["dino8-kernel/src/cad2d_draft2d.cpp"], build=build_0006,
-         statement="Three ways to build an arc, modelled by cad2d::draft2d::ArcFromStartCentreAngle, ArcFromCentreStartChord and ArcFromStartEndRadius: from a start point, a centre and an included angle (positive counter-clockwise, negative clockwise, nonzero and under 360 degrees in size with 1e-9 degrees of slack at both ends); from a centre, a start point and a chord length (the arc runs counter-clockwise through 2 asin(chord / 2r), a chord up to the diameter plus 1e-9 accepted); from a start point, an end point and a radius (counter-clockwise from start to end, the short way for a positive radius with the centre to the left of the chord, the long way for a negative radius, a radius up to 1e-9 below half the chord accepted as a half circle); each gives the centre, radius, counter-clockwise start and end angles in [0,360), the sweep and the points where the arc is drawn from and to; a start point on the centre, a chord that is not positive or too long, equal start and end points and a radius too short are refused.",
+         statement="Three ways to build an arc, modelled by cad2d::draft2d::ArcFromStartCentreAngle, ArcFromCentreStartChord and ArcFromStartEndRadius: from a start point, a centre and an included angle (positive counter-clockwise, negative clockwise, nonzero and under 360 degrees in size with 1e-9 degrees of slack at both ends); from a centre, a start point and a chord length (the arc runs counter-clockwise through 2 asin(chord / 2r), a chord up to the diameter plus 1e-9 accepted); from a start point, an end point and a radius (counter-clockwise from start to end, the short way for a positive radius with the centre to the left of the chord, the long way for a negative radius, a radius up to 1e-9 below half the chord accepted as a half circle); angles are reduced into [0,360) by NormalizeDegrees; each gives the centre, radius, counter-clockwise start and end angles in [0,360), the sweep and the points where the arc is drawn from and to; a start point on the centre, a chord that is not positive or too long, equal start and end points and a radius too short are refused.",
          rest="the continue-from-last-object mode, the centre-start-length and start-end-direction variants, the angle given by picking, the prompts, and drawing the arc object in the viewport",
          clauses={1: "the arc from start, centre and included angle matches the oracle, with the size limits of the angle on both sides", 2: "the arc from centre, start and chord matches the oracle, with the diameter limit on both sides", 3: "the arc from start, end and radius matches the oracle for both signs and the half-chord limit on both sides"}),
     dict(key="G0008", id="D8-AUTOCAD-SPLIT-0008", op="draft2d::RectangleOutline", kind="new", src=["dino8-kernel/src/cad2d_draft2d.cpp"], build=build_0008,

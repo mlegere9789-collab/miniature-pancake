@@ -165,15 +165,12 @@ std::vector<Pt> TangentCirclesToTwoCircles(Pt c1, double r1, Pt c2, double r2, d
   if (!(r > 0) || !(r1 > 0) || !(r2 > 0)) Refuse("radii must be positive");
   if (Len(c2.x - c1.x, c2.y - c1.y) < kShort) Refuse("the circles have the same centre");
   std::vector<Pt> found;
-  const double near1[2] = {r + r1, std::fabs(r - r1)};
-  const double near2[2] = {r + r2, std::fabs(r - r2)};
-  for (int i = 0; i < 2; ++i) {
-    if (i == 1 && std::fabs(r - r1) < kTouch) continue;
-    for (int j = 0; j < 2; ++j) {
-      if (j == 1 && std::fabs(r - r2) < kTouch) continue;
-      CircleCircle(c1, near1[i], c2, near2[j], &found);
-    }
-  }
+  // the contact distances of the new circle's centre from each circle's centre; the enclosing-or-enclosed contact is dropped when it would be the circle itself
+  std::vector<double> near1 = {r + r1}, near2 = {r + r2};
+  if (std::fabs(r - r1) >= kTouch) near1.push_back(std::fabs(r - r1));
+  if (std::fabs(r - r2) >= kTouch) near2.push_back(std::fabs(r - r2));
+  for (double d1 : near1)
+    for (double d2 : near2) CircleCircle(c1, d1, c2, d2, &found);
   return SortedUnique(found);
 }
 
@@ -185,13 +182,12 @@ std::vector<Pt> TangentCirclesToLineAndCircle(Pt l0, Pt l1, Pt c, double rc, dou
   const double ux = dx / len, uy = dy / len;
   const double nx = -uy, ny = ux;
   std::vector<Pt> found;
-  const double dist[2] = {r + rc, std::fabs(r - rc)};
+  std::vector<double> dist = {r + rc};
+  if (std::fabs(r - rc) >= kTouch) dist.push_back(std::fabs(r - rc));
   for (int side = -1; side <= 1; side += 2) {
     const double ox = l0.x + side * r * nx, oy = l0.y + side * r * ny;
     const double e = (c.x - ox) * nx + (c.y - oy) * ny;  // signed distance of the circle centre from the offset line
-    for (int i = 0; i < 2; ++i) {
-      if (i == 1 && std::fabs(r - rc) < kTouch) continue;
-      const double d = dist[i];
+    for (double d : dist) {
       if (std::fabs(e) > d + kTouch) continue;
       const double fx = c.x - e * nx, fy = c.y - e * ny;
       if (std::fabs(e) >= d - kTouch) {
@@ -381,11 +377,14 @@ std::vector<Pt> ChamferPolylineCorners(const std::vector<Pt>& pts, bool closed, 
   if (back == 0) return pts;
   const std::vector<Corner> cor = Corners(pts, closed, len);
   std::vector<double> bk(n, 0.0), fw(n, 0.0);
-  for (std::size_t i = 0; i < n; ++i)
-    if (cor[i].bends) {
-      bk[i] = back;
-      fw[i] = forward;
+  std::size_t at = 0;
+  for (const Corner& c : cor) {
+    if (c.bends) {
+      bk[at] = back;
+      fw[at] = forward;
     }
+    ++at;
+  }
   CheckRoom(len, closed, bk, fw);
   std::vector<Pt> out;
   for (std::size_t i = 0; i < n; ++i) {

@@ -88,6 +88,7 @@ inline Vec RunG0016(const Case& c) {
 }
 inline Vec RunG0006(const Case& c) {
   const int mode = I(c.p.at(0));
+  if (mode == 3) return {dd::NormalizeDegrees(c.p.at(1))};
   const dd::Pt p0{c.a.at(0), c.a.at(1)}, p1{c.a.at(2), c.a.at(3)};
   if (mode == 0) return FlatArc(dd::ArcFromStartCentreAngle(p0, p1, c.p.at(1)));
   if (mode == 1) return FlatArc(dd::ArcFromCentreStartChord(p0, p1, c.p.at(1)));
