@@ -163,13 +163,19 @@ inline void RunPlane(const char* row, const char* clause, const std::vector<Case
     const k::RoofPitch p = kind == 0   ? k::PitchFromDegrees(c.in[6])
                            : kind == 1 ? k::PitchFromPercent(c.in[6])
                            : kind == 2 ? k::PitchFromRiseRun(c.in[6], c.in[7])
-                                       : k::PitchFromElevation(0.0, c.in[6], c.in[7]);
+                                       : k::PitchFromElevation(c.in[4], c.in[4] + c.in[6], c.in[7]);
     const k::RoofPlane pl = k::RoofPlaneFromPitch(k::ArchPt2{c.in[0], c.in[1]}, k::ArchPt2{c.in[2], c.in[3]}, c.in[4], p, c.in[8] != 0.0);
     std::vector<double> got;
     if (pl.valid) {
       double nrm[3];
       k::RoofPlaneNormal(pl, nrm);
       got = {p.degrees, p.percent, k::RoofPlaneElevationAt(pl, c.in[9], c.in[10]), nrm[0], nrm[1], nrm[2]};
+    }
+    if (!pl.valid) {
+      d8test::Check(std::isnan(k::RoofPlaneElevationAt(pl, c.in[9], c.in[10])), famh::Where(row, c.label, Key(clause, "an invalid plane has no elevation").c_str()).c_str());
+      double nrm[3] = {7.0, 7.0, 7.0};
+      k::RoofPlaneNormal(pl, nrm);
+      d8test::Check(nrm[0] == 0.0 && nrm[1] == 0.0 && nrm[2] == 0.0, famh::Where(row, c.label, Key(clause, "an invalid plane has a zero normal").c_str()).c_str());
     }
     Compare(row, clause, c, got);
   }

@@ -362,7 +362,8 @@ row("D8-ARCHICAD-CENSUS-0130", "StairRiserHeight", "Stair Riser Height", "Propos
         [opt(1, "rise 2.8", 2.8), opt(1, "rise 3.0", 3.0), opt(1, "rise 2.4", 2.4), opt(1, "rise 1.0", 1.0), opt(1, "rise 1.75 wide range", 1.75, mn=0.15, mx=0.2)]),
      cl("c2", "range edges: a rise that needs exactly the maximum riser (n * 0.19), one 5e-10 over the maximum for that count (inside the slack), 2e-9 over (outside, that count dropped), and the minimum edge n * 0.1 and 2e-9 under it", "options",
         [opt(1, "rise 1.9 maximum edge", 1.9), opt(1, "rise 1.9 plus 5e-10", 1.9 + 5e-10), opt(1, "rise 1.9 plus 2e-9", 1.9 + 2e-9), opt(1, "rise 0.19 one riser", 0.19), opt(1, "rise 0.19 plus 2e-9", 0.19 + 2e-9),
-         opt(1, "rise 0.5", 0.5), opt(1, "rise 0.1 minimum edge", 0.1), opt(1, "rise 0.1 minus 2e-9", 0.1 - 2e-9), opt(1, "rise 0.05 under minimum", 0.05)]),
+         opt(1, "rise 0.5", 0.5), opt(1, "rise 0.1 minimum edge", 0.1), opt(1, "rise 0.1 minus 2e-9", 0.1 - 2e-9), opt(1, "rise 0.05 under minimum", 0.05),
+         opt(1, "riser exactly on the lower slack edge", 2.0 - 1e-9, mn=2.0, mx=3.0, mt=0.0, bmin=0.0, bmax=10.0), opt(1, "riser exactly on the upper slack edge", 0.19 + 1e-9)]),
      cl("c3", "a total rise that is not positive or a minimum riser that is not positive offers nothing", "options",
         [opt(1, "rise 0", 0.0), opt(1, "rise negative", -2.0), opt(1, "minimum riser 0", 2.8, mn=0.0)]),
      cl("c4", "the riser check: 0.19 and 0.10 pass, 0.19 plus 5e-10 and 0.10 less 5e-10 pass, 0.19 plus 2e-9 and 0.10 less 2e-9 fail, 0.25 and 0.05 fail, the verdict independent of the tread and width", "check",
@@ -480,10 +481,11 @@ row("D8-ARCHICAD-CENSUS-0096", "PitchedRoof", "Pitched Roof", "PitchFromDegrees,
         [mk("plane", "%g percent" % p, [0, 0, 5, 0, 3.0, 1, p, 0, 1, 2.0, 2.5]) for p in (0, 25, 100, -50)] + [mk("plane", "rise %g run %g" % r, [0, 0, 5, 0, 3.0, 2, r[0], r[1], 1, 2.0, 2.5]) for r in ((1, 2), (3, 4), (-1, 4))]),
      cl("c3", "pitch from two elevations: the eave height and a clicked height 1.2 higher at 2.4 m, one lower, and rising to the right of a slanted eave", "plane",
         [mk("plane", "clicked 1.2 higher", [0, 0, 5, 0, 3.0, 3, 1.2, 2.4, 1, 1.0, 1.0]), mk("plane", "clicked lower", [0, 0, 5, 0, 3.0, 3, -0.6, 2.4, 1, 1.0, 1.0]),
-         mk("plane", "right of a slanted eave", [1, 1, 4, 5, 2.5, 0, 35, 0, 0, 3.0, 2.0]), mk("plane", "left of a slanted eave", [1, 1, 4, 5, 2.5, 0, 35, 0, 1, 3.0, 2.0]), mk("plane", "reversed eave rising left", [5, 0, 0, 0, 3.0, 0, 30, 0, 1, 2.0, -2.0])]),
+         mk("plane", "right of a slanted eave", [1, 1, 4, 5, 2.5, 0, 35, 0, 0, 3.0, 2.0]), mk("plane", "left of a slanted eave", [1, 1, 4, 5, 2.5, 0, 35, 0, 1, 3.0, 2.0]), mk("plane", "reversed eave rising left", [5, 0, 0, 0, 3.0, 0, 30, 0, 1, 2.0, -2.0]),
+         mk("plane", "eave half a metre long", [0, 0, 0.5, 0, 3.0, 0, 30, 0, 1, 1.0, 1.0]), mk("plane", "eave one metre long", [0, 0, 1, 0, 3.0, 0, 30, 0, 1, 0.5, 0.5])]),
      cl("c4", "refusals: a pitch of 90 degrees, one of 89.9 degrees accepted, a run of 0 or less, and coincident eave points", "plane",
         [mk("plane", "90 degrees", [0, 0, 5, 0, 3.0, 0, 90, 0, 1, 1, 1]), mk("plane", "89.9 degrees", [0, 0, 5, 0, 3.0, 0, 89.9, 0, 1, 1, 1]), mk("plane", "zero run", [0, 0, 5, 0, 3.0, 2, 1, 0, 1, 1, 1]),
-         mk("plane", "negative run", [0, 0, 5, 0, 3.0, 2, 1, -1, 1, 1, 1]), mk("plane", "coincident eave", [2, 2, 2, 2, 3.0, 0, 30, 0, 1, 1, 1]), mk("plane", "elevation distance zero", [0, 0, 5, 0, 3.0, 3, 1, 0, 1, 1, 1])])])
+         mk("plane", "negative run", [0, 0, 5, 0, 3.0, 2, 1, -1, 1, 1, 1]), mk("plane", "coincident eave", [2, 2, 2, 2, 3.0, 0, 30, 0, 1, 1, 1]), mk("plane", "elevation distance zero", [0, 0, 5, 0, 3.0, 3, 1, 0, 1, 1, 1]), mk("plane", "rise 0 run 0", [0, 0, 5, 0, 3.0, 2, 0, 0, 1, 1, 1])])])
 # ---- zone
 row("D8-ARCHICAD-CENSUS-0123", "ZoneReducedArea", "Zone Reduced Area", "ZoneAreaUnderLowCeilings",
     "Zone reduced area (kernel ZoneAreaUnderLowCeilings): for a zone polygon under a sloping ceiling h = h0 + gx x + gy y, the area where the ceiling is lower than a first limit counts with the fraction 1 - p1 of its value and, with a second lower limit, the area under that lower limit with 1 - p2 (the two limits taken in descending order whatever the order given); the counted area is the full area less p1 times the area between the limits less p2 times the area under the lower limit.",
