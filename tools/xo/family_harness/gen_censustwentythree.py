@@ -501,8 +501,9 @@ def o_toprail(profile, s, h, follow):
     if not follow or s <= profile[0][0]:
         return profile[0][1] + h
     for i in range(len(profile) - 1):
-        if s <= profile[i + 1][0]:
-            t = (s - profile[i][0]) / (profile[i + 1][0] - profile[i][0])
+        if s <= profile[i + 1][0] + 1e-12:
+            ds = profile[i + 1][0] - profile[i][0]
+            t = 0.0 if ds < 1e-12 else (s - profile[i][0]) / ds
             return profile[i][1] + t * (profile[i + 1][1] - profile[i][1]) + h
     return profile[-1][1] + h
 
@@ -511,7 +512,7 @@ r14 = Row("D8-REVIT-SPLIT-0014", "extra::FamCensusTwentyThreeRampRailing", "Plan
           "Railing on a ramp host (kernel bim3::PlanRailing and TopRailElevation, with the host given as its profile of horizontal distance against elevation): along a ramp's sloped run the railing length is the true "
           "length of the run, posts stand at both ends and at every vertex with equal bays no longer than the maximum post spacing (the fewest bays that satisfy it), each bay holds the fewest "
           "balusters of the given width that leave every clear gap within the limit, evenly spaced between the posts; the top rail of a railing that follows its host is the profile elevation at the station "
-          "(linear between profile vertices, the first elevation before the start and the last one beyond the end) plus the rail height, and with the follow flag off it is the starting elevation plus the "
+          "(linear between profile vertices, a station within 1e-12 beyond a vertex counting as at that vertex, a segment shorter than 1e-12 taking its start elevation, the first elevation before the start and the last one beyond the end) plus the rail height, and with the follow flag off it is the starting elevation plus the "
           "height, so a host profile with another slope gives the new elevations at the same stations; an empty or single-vertex path has no posts",
           "railings created on an existing ramp element, their automatic update when the ramp is edited in a model, ramp landings as separate elements, profile-based rail geometry and the reference application's own results",
           "D8-REVIT-SPLITB-8405", None, "PlanRailing, TopRailElevation")
@@ -523,7 +524,10 @@ r14.add("one ramp run: the length is the true hypotenuse, equal bays no longer t
         "RunRailingPath", [rc("run 12 by 1, spacing 1.5", 1.5, 0.02, 0.1, [(0, 0), (12, 1)]), rc("run 12 by 1, spacing 1.2, width 0.04", 1.2, 0.04, 0.11, [(0, 0), (12, 1)]),
                            rc("run 3 by 1.5, spacing 2", 2.0, 0.02, 0.1, [(0.5, 0.5), (3.5, 2.0)]), rc("short run 0.9, spacing 5", 5.0, 0.02, 0.1, [(0, 0), (0.9, 0.1)]),
                            rc("run 10.5 by 0.7, spacing 1.5 (bays exactly 7)", 1.5, 0.03, 0.12, [(0, 0), (10.5, 0)]), rc("bay narrower than the clear limit", 5.0, 0.02, 0.5, [(0, 0), (0.45, 0)]),
-                           rc("bay exactly at the clear limit", 5.0, 0.02, 0.5, [(0, 0), (0.5, 0)])])
+                           rc("bay exactly at the clear limit", 5.0, 0.02, 0.5, [(0, 0), (0.5, 0)]),
+                           rc("spacing 0.8", 0.8, 0.02, 0.1, [(0, 0), (4, 0)]), rc("spacing exactly 1", 1.0, 0.02, 0.1, [(0, 0), (4, 0)]),
+                           rc("ratio 3.0000002 needs 4 bays", 1.0, 0.02, 0.1, [(0, 0), (3.0000002, 0)]), rc("ratio 3 + 5e-10 still 3 bays", 1.0, 0.02, 0.1, [(0, 0), (3.0000000005, 0)]),
+                           rc("balusters: ratio 2 + 5e-10 needs 3", 5.0, 0.02, 0.1, [(0, 0), (0.34 + 6e-11, 0)]), rc("balusters: ratio 2 - 5e-13 needs 2", 5.0, 0.02, 0.1, [(0, 0), (0.34 - 6e-14, 0)])])
 r14.add("a ramp with a level landing (three runs, a post at each vertex shared by the neighbouring runs)",
         "RunRailingPath", [rc("ramp, landing, ramp", 1.5, 0.02, 0.1, ramp2), rc("two inclined runs of different slope", 1.2, 0.03, 0.1, [(0, 0), (6, 0.5), (11, 1.5)]), rc("ramp then landing, spacing 2.5", 2.5, 0.025, 0.12, [(0, 0), (8, 0.7), (10, 0.7)])])
 r14.add("nothing to plan: an empty path or one vertex has length 0 and no posts; a spacing of 0 or below gives no posts (the length is still the path length); a zero-length segment adds none",
@@ -535,6 +539,15 @@ for prof, nm in ((ramp, "ramp 1:12"), (ramp2, "ramp, landing, ramp"), (steep, "s
         tp.append(("%s, station %g, height 1.0" % (nm, s), flat(1.0, 1, s, len(prof), prof), [o_toprail(prof, s, 1.0, True)], 1e-9))
 r14.add("top rail following the host: stations before the start, at the start, inside runs, at vertices, in the middle of the profile and beyond its end (three profiles, rail height 1.0)", "RunTopRail", tp)
 tl = [("level rail on " + nm + ", station %g" % s, flat(0.9, 0, s, len(prof), prof), [o_toprail(prof, s, 0.9, False)], 1e-9) for prof, nm in ((ramp, "ramp 1:12"), (steep, "steep ramp")) for s in (0.0, 1.5, 3.0)]
+steepp = [(0, 0), (1, 0), (2, 1000)]
+dupp = [(0, 0), (1, 0), (1 + 5e-10, 1), (3, 1)]
+tinyp = [(0, 0), (5e-13, 7), (2, 8)]
+tt = [("steep profile, station 1 + 5e-13 (inside the 1e-12 slack of the vertex)", flat(1.0, 1, 1 + 5e-13, 3, steepp), [o_toprail(steepp, 1 + 5e-13, 1.0, True)], 1e-11),
+      ("steep profile, station 1 + 5e-10 (beyond the slack)", flat(1.0, 1, 1 + 5e-10, 3, steepp), [o_toprail(steepp, 1 + 5e-10, 1.0, True)], 1e-11),
+      ("steep profile, station 1 - 5e-13", flat(1.0, 1, 1 - 5e-13, 3, steepp), [o_toprail(steepp, 1 - 5e-13, 1.0, True)], 1e-11),
+      ("segment 5e-10 long, station in its middle", flat(1.0, 1, 1 + 2.5e-10, 4, dupp), [o_toprail(dupp, 1 + 2.5e-10, 1.0, True)], 1e-9),
+      ("segment 5e-13 long at the start, station 7e-13", flat(1.0, 1, 7e-13, 3, tinyp), [o_toprail(tinyp, 7e-13, 1.0, True)], 1e-11)]
+r14.add("the vertex tolerance: a station within 1e-12 beyond a vertex still belongs to the segment before it (and 5e-10 beyond does not); a profile segment shorter than 1e-12 is a step taking its start elevation, one of 5e-10 is interpolated", "RunTopRail", tt)
 r14.add("a railing that does not follow its host stays at the starting elevation plus the height at every station", "RunTopRail", tl)
 hc = []
 for sl in (0.05, 0.0833333333, 0.125, -0.04):

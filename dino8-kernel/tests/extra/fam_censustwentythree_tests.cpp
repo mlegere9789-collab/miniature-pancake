@@ -84,5 +84,7 @@ D8_EXTRA_TEST(FamCensusTwentyThreeRampRailing) {
   fam_censustwentythree::RunTopRail("D8-REVIT-SPLIT-0014", "c6", fam_censustwentythree::k_revit_split_0014_c6);
   // clause: D8-REVIT-SPLIT-0014 c7
   fam_censustwentythree::RunTopRail("D8-REVIT-SPLIT-0014", "c7", fam_censustwentythree::k_revit_split_0014_c7);
+  // clause: D8-REVIT-SPLIT-0014 c8
+  fam_censustwentythree::RunTopRail("D8-REVIT-SPLIT-0014", "c8", fam_censustwentythree::k_revit_split_0014_c8);
 }
 
