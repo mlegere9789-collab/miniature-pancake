@@ -122,7 +122,7 @@ def save(doc):
 
 def mkdoc(coll, items, active=0, nxt=None, settings=None):
     """the document under test: the operator's collection plus an unrelated one that must never change"""
-    other = [item(1, "Other1", sel=1, hid=1, group=2, kind=3, tag=4, x=1.5, y=-2, a=3, b=4), item(2, "Other2", lock=1, mute=1, x=7, y=8)]
+    other = [item(1, "Other1", sel=1, hid=1, group=2, kind=3, tag=4, x=1.5, y=-2, a=0.123456789051, b=1.2345678956e-7), item(2, "Other2", lock=1, mute=1, x=7, y=1234567.8912345)]
     cols = {coll: collection(items, active, nxt), "zz_other": collection(other, 2)}
     st = {"keep": "7"}
     if settings:
@@ -446,10 +446,11 @@ def case_list(kind, coll, p, rng):
         add("kind missing", {}, copy.deepcopy(base))
         add("empty collection", {"kind": "1"}, [])
     elif kind == "box":
-        pos = [(1, 3), (0.5, 3), (4, 3), (4.5, 3), (2, 2), (2, 1.5), (2, 5), (2, 5.5), (2.5, 3.5)]
+        pos = [(1, 3), (0.5, 3), (4, 3), (4.5, 3), (2, 2), (2, 1.5), (2, 5), (2, 5.5), (2.5, 3.5),
+               (4.0001, 3), (0.9999, 3), (2, 5.0001), (2, 1.9999), (3.9999, 3), (1.0001, 3), (2, 4.9999), (2, 2.0001)]
         mk = lambda sl: [item(i + 1, "B%d" % (i + 1), sel=sl[i], x=pos[i][0], y=pos[i][1]) for i in range(len(pos))]
-        s0 = [0] * 9
-        s1 = [1, 0, 1, 0, 0, 1, 0, 1, 0]
+        s0 = [0] * len(pos)
+        s1 = [1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0]
         add("edges inside and outside, mode default", {"x0": "1", "y0": "2", "x1": "4", "y1": "5"}, mk(s0))
         add("corners given in the opposite order", {"x0": "4", "y0": "5", "x1": "1", "y1": "2"}, mk(s0))
         add("mixed corner order", {"x0": "4", "y0": "2", "x1": "1", "y1": "5"}, mk(s1))
@@ -471,10 +472,11 @@ def case_list(kind, coll, p, rng):
         add("not-a-number corner", {"x0": "1", "y0": "2", "x1": "4", "y1": "nan"}, mk(s0))
         add("unknown mode", {"x0": "1", "y0": "2", "x1": "4", "y1": "5", "mode": "ADD"}, mk(s0))
     elif kind == "circle":
-        pos = [(4, 6), (4, 6.5), (1, 7), (1, 7.5), (-4, 2), (-4.5, 2), (1, 2), (6, 3), (3, 4)]
+        pos = [(4, 6), (4, 6.5), (1, 7), (1, 7.5), (-4, 2), (-4.5, 2), (1, 2), (6, 3), (3, 4),
+               (4.003, 6.004), (6.005, 2), (-4.005, 2), (1, 7.005), (1, -3.005), (3.997, 5.996), (5.995, 2), (-3.995, 2), (1, 6.995), (1, -2.995)]
         mk = lambda sl: [item(i + 1, "C%d" % (i + 1), sel=sl[i], x=pos[i][0], y=pos[i][1]) for i in range(len(pos))]
-        s0 = [0] * 9
-        s1 = [1, 0, 0, 1, 0, 1, 0, 0, 1]
+        s0 = [0] * len(pos)
+        s1 = [1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0]
         base = {"cx": "1", "cy": "2", "r": "5"}
         add("boundary points in and out, mode default", base, mk(s0))
         for m in ("SET", "EXTEND", "SUBTRACT"):
@@ -482,6 +484,8 @@ def case_list(kind, coll, p, rng):
             b["mode"] = m
             add("mode %s over a mixed selection" % m, b, mk(s1))
         add("small radius", {"cx": "1", "cy": "2", "r": "0.5"}, mk(s0))
+        add("tiny positive radius", {"cx": "1", "cy": "2", "r": "1e-12"}, mk(s1))
+        add("tiny positive radius, only the centre item and a near neighbour", {"cx": "1", "cy": "2", "r": "1e-12"}, [item(1, "C1", x=1, y=2), item(2, "C2", x=1.000000001, y=2), item(3, "C3", x=1, y=2.000000001, sel=1)])
         add("empty collection", base, [])
         for r in ("0", "-1", "-0.5", "nan", "inf", "x"):
             add("radius %s" % r, {"cx": "1", "cy": "2", "r": r}, mk(s0))
