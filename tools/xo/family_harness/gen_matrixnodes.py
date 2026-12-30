@@ -240,6 +240,10 @@ def gen_m0410():
         add("pseudo-random real matrix %d" % k, M)
     add("a tiny but non-zero determinant (diagonal 1e-5 four times)", [1e-5, 0, 0, 0, 0, 1e-5, 0, 0, 0, 0, 1e-5, 0, 0, 0, 0, 1e-5], group=2)
     add("a large determinant (diagonal 1e50, 1e50, 1, 1)", [1e50, 0, 0, 0, 0, 1e50, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], group=2)
+    for e in (-10, -20, -40, -75):
+        D = 10.0 ** e
+        add("a determinant of about 1e%d is not reported as 0 (diagonal 1e%d four times)" % (4 * e, e), [D, 0, 0, 0, 0, D, 0, 0, 0, 0, D, 0, 0, 0, 0, D], group=2)
+    add("a tiny negative determinant (diagonal 1e-10, 1e-10, 1e-10, -1e-10)", [1e-10, 0, 0, 0, 0, 1e-10, 0, 0, 0, 0, 1e-10, 0, 0, 0, 0, -1e-10], group=2)
     for k, bad in enumerate((NAN, INF, -INF)):
         for pos in (0, 3, 6, 12, 15):
             M = seq16()
@@ -287,6 +291,11 @@ def gen_m0411():
     add("a scale of zero on one axis (no inverse)", [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], group=2)
     add("a tiny but non-zero determinant is still inverted (diagonal 1e-5)", [1e-5, 0, 0, 0, 0, 1e-5, 0, 0, 0, 0, 1e-5, 0, 0, 0, 0, 1e-5], group=2)
     add("a large determinant (diagonal 1e50, 1e50, 1, 1)", [1e50, 0, 0, 0, 0, 1e50, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], group=2)
+    for e in (-10, -20, -40, -75):
+        D = 10.0 ** e
+        add("a determinant of about 1e%d is still inverted (diagonal 1e%d four times)" % (4 * e, e), [D, 0, 0, 0, 0, D, 0, 0, 0, 0, D, 0, 0, 0, 0, D], group=2)
+    add("a tiny negative determinant is still inverted (diagonal 1e-10, 1e-10, 1e-10, -1e-10)", [1e-10, 0, 0, 0, 0, 1e-10, 0, 0, 0, 0, 1e-10, 0, 0, 0, 0, -1e-10], group=2)
+    add("a tiny determinant of a dense matrix is still inverted (a general integer matrix times 1e-10)", [x * 1e-10 for x in [2, -1, 0, 3, 4, 1, -2, 0, 0, 5, 1, -3, 1, 0, 2, 2]], group=2)
     for k, bad in enumerate((NAN, INF, -INF)):
         for pos in (0, 3, 9, 12, 15):
             M = seq16()
@@ -359,6 +368,9 @@ def gen_m0418():
         add("a last row (0, 0, 0, 2) halves the point", [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2], [2, 4, 8], 1)
         add("a last row (0, 0, 0, -4) divides by a negative number", [1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, -4], [2, 4, 8], 1)
         add("w close to zero but not zero is divided by", [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0], [1e-10, 1e-10, 1e-10], 2)
+        add("w of 1e-12 (not zero) is divided by", P, [2e-12, 3e-12, 1e-12], 2)
+        add("w of 1e-100 (not zero) is divided by", P, [2e-100, 3e-100, 1e-100], 2)
+        add("a negative w of -1e-12 is divided by", P, [2e-12, 3e-12, -1e-12], 2)
         add("w equal to 1 gives the same result as Transform Point", [2, 0, 0, 1, 0, 3, 0, 2, 0, 0, 4, 3, 0, 0, 0, 1], [1, 2, 3], 2)
         P2 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0]
         case("M0418", "w equal to 0 is refused", 2, 0.0, refuse=True, a=P2, b=[1, 1, 0])
@@ -563,6 +575,30 @@ def gen_m0406():
             case(r, "a rotation scaled by 1 + (%g) is still accepted" % e, 2, 1e-9, list(canon((s2, 0, 0, s2))), a=M)
         else:
             case(r, "a rotation scaled by 1 + (%g) is refused" % e, 2, 0.0, refuse=True, a=M)
+    # the slack of 1e-9 on each single entry of R R^T, the diagonal entries one row at a time and on both sides of 1
+    for row in range(3):
+        for e, ok in ((0.45e-9, True), (-0.45e-9, True), (0.55e-9, False), (-0.55e-9, False)):
+            M = list(R0)
+            M[3 * row:3 * row + 3] = [x * (1 + e) for x in M[3 * row:3 * row + 3]]
+            if ok:
+                case(r, "only row %d scaled by 1 + (%g): a deviation just under 1e-9 is accepted" % (row, e), 2, 1e-9, list(canon((s2, 0, 0, s2))), a=M)
+            else:
+                case(r, "only row %d scaled by 1 + (%g): a deviation just over 1e-9 is refused" % (row, e), 2, 0.0, refuse=True, a=M)
+    for pair, (i, j) in (("0 and 1", (0, 1)), ("0 and 2", (0, 2)), ("1 and 2", (1, 2))):
+        for dv, ok in ((-0.9e-9, True), (0.9e-9, True), (-1.1e-9, False), (1.1e-9, False)):
+            M = [1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0]
+            M[3 * i + j] = dv
+            if ok:
+                case(r, "rows %s with a dot product of %g are accepted" % (pair, dv), 2, 1e-9, [1.0, 0.0, 0.0, 0.0], a=M)
+            else:
+                case(r, "rows %s with a dot product of %g are refused" % (pair, dv), 2, 0.0, refuse=True, a=M)
+    # w is exactly 0 only for a half turn: a tiny positive w with x < 0 keeps w positive and x negative
+    for axis in ((-3, 1, 2), (-1, 3, 2), (-1, 2, 3), (-1, -2, -2)):
+        for wv in (1e-14, 1e-13, 1e-12, 1e-11, 1e-10):
+            q = (wv,) + axis
+            case(r, "a near half turn with w = %g and the axis %s keeps w positive and x negative" % (wv, axis), 2, 1e-12, canon_exact(q), a=exact_rot(q))
+            qn = (-wv,) + tuple(-c for c in axis)
+            case(r, "the same near half turn given as the negated quaternion (w = %g, axis %s) has the same result" % (-wv, axis), 2, 1e-12, canon_exact(qn), a=exact_rot(qn))
     case(r, "a reflection (determinant -1) is refused", 2, 0.0, refuse=True, a=[1, 0, 0, 0, 1, 0, 0, 0, -1])
     case(r, "a point reflection (determinant -1) is refused", 2, 0.0, refuse=True, a=[-1, 0, 0, 0, -1, 0, 0, 0, -1])
     case(r, "a mirrored rotation is refused", 2, 0.0, refuse=True, a=[0, -1, 0, 1, 0, 0, 0, 0, -1])
