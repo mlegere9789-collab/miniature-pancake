@@ -152,7 +152,7 @@
    "Circumcentre"
   ],
   "statement": "Circumcentre (Maths > Trig), modelled by the Dino Flow Circumcentre component: for three points A, B, C (default (0,0,0), (1,0,0), (0,1,0)) not on one line, the centre of the circle through them, in the triangle's own plane in space, and its radius; points whose angle at A has a sine of at most 1e-9, equal points, values that are not finite points and an input wired to nothing are flagged and give no output.",
-  "corpus": "18 table cases (8 of them invalid inputs that must be refused) over the component(s) Circumcentre, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the circle centre and radius of triangles in the plane and in space; c2 the unwired defaults and refusals of collinear, equal, non-finite and missing points",
+  "corpus": "23 table cases (11 of them invalid inputs that must be refused) over the component(s) Circumcentre, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the circle centre and radius of triangles in the plane and in space; c2 the unwired defaults, both sides of the 1e-9 limit on the sine at A, and refusals of collinear, equal, non-finite and missing points",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
@@ -165,10 +165,10 @@
    },
    {
     "id": "c2",
-    "text": "the unwired defaults and refusals of collinear, equal, non-finite and missing points"
+    "text": "the unwired defaults, both sides of the 1e-9 limit on the sine at A, and refusals of collinear, equal, non-finite and missing points"
    }
   ],
-  "ncases": 18,
+  "ncases": 23,
   "split_id": "D8-GH-SPLITB-6406"
  },
  {
@@ -208,7 +208,7 @@
    "Orthocentre"
   ],
   "statement": "Orthocentre (Maths > Trig), modelled by the Dino Flow Orthocentre component: for three points A, B, C (default (0,0,0), (1,0,0), (0,1,0)) not on one line, the point where the three altitudes meet, in the triangle's own plane in space (for a right triangle the corner of the right angle, for an obtuse one outside the triangle); points whose angle at A has a sine of at most 1e-9, equal points, values that are not finite points and an input wired to nothing are flagged and give no output.",
-  "corpus": "18 table cases (8 of them invalid inputs that must be refused) over the component(s) Orthocentre, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the point where the altitudes meet; c2 the unwired defaults and refusals of collinear, equal, non-finite and missing points",
+  "corpus": "23 table cases (11 of them invalid inputs that must be refused) over the component(s) Orthocentre, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the point where the altitudes meet; c2 the unwired defaults, both sides of the 1e-9 limit on the sine at A, and refusals of collinear, equal, non-finite and missing points",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
@@ -221,10 +221,10 @@
    },
    {
     "id": "c2",
-    "text": "the unwired defaults and refusals of collinear, equal, non-finite and missing points"
+    "text": "the unwired defaults, both sides of the 1e-9 limit on the sine at A, and refusals of collinear, equal, non-finite and missing points"
    }
   ],
-  "ncases": 18,
+  "ncases": 23,
   "split_id": "D8-GH-SPLITB-6408"
  },
  {

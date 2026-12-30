@@ -122,6 +122,11 @@ inline const std::vector<GhCase> kM0151c = {
   {"A wired to nothing is refused", 2, "Circumcentre", 1e-12, true, {{0, {}}, {1, {{'p', 1.0, 0.0, 0.0, {}, ""}}}, {2, {{'p', 0.0, 1.0, 0.0, {}, ""}}}}, {}, 3, 2},
   {"B wired to nothing is refused", 2, "Circumcentre", 1e-12, true, {{0, {{'p', 0.0, 0.0, 0.0, {}, ""}}}, {1, {}}, {2, {{'p', 0.0, 1.0, 0.0, {}, ""}}}}, {}, 3, 2},
   {"a right triangle: the circumcentre is the middle of the hypotenuse (exact values)", 1, "Circumcentre", 1e-12, false, {{0, {{'p', 0.0, 0.0, 0.0, {}, ""}}}, {1, {{'p', 4.0, 0.0, 0.0, {}, ""}}}, {2, {{'p', 0.0, 3.0, 0.0, {}, ""}}}}, {{0, {{'p', 2.0, 1.5, 0.0, {}, ""}}}, {1, {{'n', 2.5, 0.0, 0.0, {}, ""}}}}, 3, 2},
+  {"a thin triangle with the sine at A equal to about 2e-9 (above 1e-9) is accepted", 2, "Circumcentre", 1e-12, false, {{0, {{'p', 0.0, 0.0, 0.0, {}, ""}}}, {1, {{'p', 1.0, 0.0, 0.0, {}, ""}}}, {2, {{'p', 1.0, 2e-09, 0.0, {}, ""}}}}, {{0, {{'p', 0.5, 0.0, 0.0, {}, ""}}}, {1, {{'n', 0.5, 0.0, 0.0, {}, ""}}}}, 3, 2},
+  {"a short thin triangle with the sine at A about 2e-9 is accepted (the limit is on the sine)", 2, "Circumcentre", 1e-15, false, {{0, {{'p', 0.0, 0.0, 0.0, {}, ""}}}, {1, {{'p', 0.001, 0.0, 0.0, {}, ""}}}, {2, {{'p', 0.001, 2e-12, 0.0, {}, ""}}}}, {{0, {{'p', 0.0004999999999999999, 0.0, 0.0, {}, ""}}}, {1, {{'n', 0.0004999999999999999, 0.0, 0.0, {}, ""}}}}, 3, 2},
+  {"a long thin triangle with the sine at A about 5e-10 is refused (the limit is on the sine)", 2, "Circumcentre", 1e-12, true, {{0, {{'p', 0.0, 0.0, 0.0, {}, ""}}}, {1, {{'p', 1000.0, 0.0, 0.0, {}, ""}}}, {2, {{'p', 1000.0, 5e-07, 0.0, {}, ""}}}}, {}, 3, 2},
+  {"a thin triangle with the sine at A exactly 1e-9 is refused", 2, "Circumcentre", 1e-12, true, {{0, {{'p', 0.0, 0.0, 0.0, {}, ""}}}, {1, {{'p', 1.0, 0.0, 0.0, {}, ""}}}, {2, {{'p', 1.0, 1e-09, 0.0, {}, ""}}}}, {}, 3, 2},
+  {"a thin triangle with the sine at A about 5e-10 (at most 1e-9) is refused", 2, "Circumcentre", 1e-12, true, {{0, {{'p', 0.0, 0.0, 0.0, {}, ""}}}, {1, {{'p', 1.0, 0.0, 0.0, {}, ""}}}, {2, {{'p', 1.0, 5e-10, 0.0, {}, ""}}}}, {}, 3, 2},
 };
 
 inline const std::vector<GhCase> kM0152c = {
@@ -169,6 +174,11 @@ inline const std::vector<GhCase> kM0153c = {
   {"A wired to nothing is refused", 2, "Orthocentre", 1e-12, true, {{0, {}}, {1, {{'p', 1.0, 0.0, 0.0, {}, ""}}}, {2, {{'p', 0.0, 1.0, 0.0, {}, ""}}}}, {}, 3, 1},
   {"B wired to nothing is refused", 2, "Orthocentre", 1e-12, true, {{0, {{'p', 0.0, 0.0, 0.0, {}, ""}}}, {1, {}}, {2, {{'p', 0.0, 1.0, 0.0, {}, ""}}}}, {}, 3, 1},
   {"a right triangle: the orthocentre is the right-angle corner", 1, "Orthocentre", 1e-12, false, {{0, {{'p', 0.0, 0.0, 0.0, {}, ""}}}, {1, {{'p', 4.0, 0.0, 0.0, {}, ""}}}, {2, {{'p', 0.0, 3.0, 0.0, {}, ""}}}}, {{0, {{'p', 0.0, 0.0, 0.0, {}, ""}}}}, 3, 1},
+  {"a thin triangle with the sine at A equal to about 2e-9 (above 1e-9) is accepted", 2, "Orthocentre", 1e-12, false, {{0, {{'p', 0.0, 0.0, 0.0, {}, ""}}}, {1, {{'p', 1.0, 0.0, 0.0, {}, ""}}}, {2, {{'p', 1.0, 2e-09, 0.0, {}, ""}}}}, {{0, {{'p', 1.0, 0.0, 0.0, {}, ""}}}}, 3, 1},
+  {"a short thin triangle with the sine at A about 2e-9 is accepted (the limit is on the sine)", 2, "Orthocentre", 1e-15, false, {{0, {{'p', 0.0, 0.0, 0.0, {}, ""}}}, {1, {{'p', 0.001, 0.0, 0.0, {}, ""}}}, {2, {{'p', 0.001, 2e-12, 0.0, {}, ""}}}}, {{0, {{'p', 0.0009999999999999998, 0.0, 0.0, {}, ""}}}}, 3, 1},
+  {"a long thin triangle with the sine at A about 5e-10 is refused (the limit is on the sine)", 2, "Orthocentre", 1e-12, true, {{0, {{'p', 0.0, 0.0, 0.0, {}, ""}}}, {1, {{'p', 1000.0, 0.0, 0.0, {}, ""}}}, {2, {{'p', 1000.0, 5e-07, 0.0, {}, ""}}}}, {}, 3, 1},
+  {"a thin triangle with the sine at A exactly 1e-9 is refused", 2, "Orthocentre", 1e-12, true, {{0, {{'p', 0.0, 0.0, 0.0, {}, ""}}}, {1, {{'p', 1.0, 0.0, 0.0, {}, ""}}}, {2, {{'p', 1.0, 1e-09, 0.0, {}, ""}}}}, {}, 3, 1},
+  {"a thin triangle with the sine at A about 5e-10 (at most 1e-9) is refused", 2, "Orthocentre", 1e-12, true, {{0, {{'p', 0.0, 0.0, 0.0, {}, ""}}}, {1, {{'p', 1.0, 0.0, 0.0, {}, ""}}}, {2, {{'p', 1.0, 5e-10, 0.0, {}, ""}}}}, {}, 3, 1},
 };
 
 inline const std::vector<GhCase> kM0154c = {

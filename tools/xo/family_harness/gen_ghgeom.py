@@ -561,16 +561,28 @@ def centre_outs(kind):
     return f
 
 
+def thin_cases(key, node, kind):
+    """Both sides of the 1e-9 limit on the sine at A for a centre node (right angle at B, so the exact answers are simple)."""
+    outs_of = centre_outs(kind)
+    for lab, a, b, c, tol in (("a thin triangle with the sine at A equal to about 2e-9 (above 1e-9) is accepted", (0, 0, 0), (1, 0, 0), (1, 2e-9, 0), 1e-12),
+                              ("a short thin triangle with the sine at A about 2e-9 is accepted (the limit is on the sine)", (0, 0, 0), (1e-3, 0, 0), (1e-3, 2e-12, 0), 1e-15)):
+        case(key, lab, 2, node, {0: [PP(a)], 1: [PP(b)], 2: [PP(c)]}, outs_of(a, b, c), tol=tol)
+    refuse(key, "a long thin triangle with the sine at A about 5e-10 is refused (the limit is on the sine)", node, {0: [P(0, 0, 0)], 1: [P(1000, 0, 0)], 2: [P(1000, 5e-7, 0)]})
+    refuse(key, "a thin triangle with the sine at A exactly 1e-9 is refused", node, {0: [P(0, 0, 0)], 1: [P(1, 0, 0)], 2: [P(1, 1e-9, 0)]})
+    refuse(key, "a thin triangle with the sine at A about 5e-10 (at most 1e-9) is refused", node, {0: [P(0, 0, 0)], 1: [P(1, 0, 0)], 2: [P(1, 5e-10, 0)]})
+
+
 def gen_centres():
     common_rest = "equality with the reference application's component, tree handling, and the component's appearance, nickname and palette position"
     gen_center("M0151", "D8-GH-MATHS-0151", "Circumcentre", "Circumcentre", centre_outs("circum"), "", "", 0, 0)
     for lab, a, b, c in (("a right triangle: the circumcentre is the middle of the hypotenuse", (0, 0, 0), (4, 0, 0), (0, 3, 0)),):
         case("M0151", lab + " (exact values)", 1, "Circumcentre", {0: [PP(a)], 1: [PP(b)], 2: [PP(c)]}, {0: [P(2, 1.5, 0)], 1: [N(2.5)]}, tol=1e-12)
+    thin_cases("M0151", "Circumcentre", "circum")
     row("M0151", "D8-GH-MATHS-0151", "Circumcentre", ("Circumcentre",),
         "Circumcentre (Maths > Trig), modelled by the Dino Flow Circumcentre component: for three points A, B, C (default (0,0,0), (1,0,0), (0,1,0)) not on one line, the centre of the circle through them, in the triangle's own plane in space, and its radius; "
         "points whose angle at A has a sine of at most 1e-9, equal points, values that are not finite points and an input wired to nothing are flagged and give no output.",
         common_rest + ", and the behaviour of triangles that are almost degenerate beyond the limit stated",
-        {1: "the value cases of the table give the circle centre and radius of triangles in the plane and in space", 2: "the unwired defaults and refusals of collinear, equal, non-finite and missing points"})
+        {1: "the value cases of the table give the circle centre and radius of triangles in the plane and in space", 2: "the unwired defaults, both sides of the 1e-9 limit on the sine at A, and refusals of collinear, equal, non-finite and missing points"})
     gen_center("M0152", "D8-GH-MATHS-0152", "Incentre", "Incentre", centre_outs("in"), "", "", 0, 0)
     case("M0152", "a right triangle: exact incentre and inradius", 1, "Incentre", {0: [P(0, 0, 0)], 1: [P(4, 0, 0)], 2: [P(0, 3, 0)]}, {0: [P(1, 1, 0)], 1: [N(1.0)]}, tol=1e-12)
     s = 2e-9
@@ -591,10 +603,11 @@ def gen_centres():
         common_rest, {1: "the value cases of the table give the incircle centre and radius", 2: "the unwired defaults, both sides of the 1e-9 limit on the sine at A, and refusals of collinear, equal, non-finite and missing points"})
     gen_center("M0153", "D8-GH-MATHS-0153", "Orthocentre", "Orthocentre", centre_outs("ortho"), "", "", 0, 0)
     case("M0153", "a right triangle: the orthocentre is the right-angle corner", 1, "Orthocentre", {0: [P(0, 0, 0)], 1: [P(4, 0, 0)], 2: [P(0, 3, 0)]}, {0: [P(0, 0, 0)]}, tol=1e-12)
+    thin_cases("M0153", "Orthocentre", "ortho")
     row("M0153", "D8-GH-MATHS-0153", "Orthocentre", ("Orthocentre",),
         "Orthocentre (Maths > Trig), modelled by the Dino Flow Orthocentre component: for three points A, B, C (default (0,0,0), (1,0,0), (0,1,0)) not on one line, the point where the three altitudes meet, in the triangle's own plane in space "
         "(for a right triangle the corner of the right angle, for an obtuse one outside the triangle); points whose angle at A has a sine of at most 1e-9, equal points, values that are not finite points and an input wired to nothing are flagged and give no output.",
-        common_rest, {1: "the value cases of the table give the point where the altitudes meet", 2: "the unwired defaults and refusals of collinear, equal, non-finite and missing points"})
+        common_rest, {1: "the value cases of the table give the point where the altitudes meet", 2: "the unwired defaults, both sides of the 1e-9 limit on the sine at A, and refusals of collinear, equal, non-finite and missing points"})
     gen_center("M0154", "D8-GH-MATHS-0154", "Centroid", "Centroid", centre_outs("cen"), "", "", 0, 0, refuses=False)
     case("M0154", "three points on one line still have a centroid", 2, "Centroid", {0: [P(0, 0, 0)], 1: [P(1, 1, 1)], 2: [P(5, 5, 5)]}, {0: [P(2, 2, 2)]}, tol=1e-12)
     case("M0154", "equal points", 2, "Centroid", {0: [P(1, 2, 3)], 1: [P(1, 2, 3)], 2: [P(1, 2, 3)]}, {0: [P(1, 2, 3)]}, tol=1e-12)
