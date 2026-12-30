@@ -871,6 +871,9 @@ inline const Step k_app_basic_steps[] = {
     {'n', "(equal app 5)", "", 0.0, 1e-09, 0},
     {'n', "(equal 5 app)", "", 0.0, 1e-09, 0},
     {'n', "(equal app nil)", "", 0.0, 1e-09, 0},
+    {'n', "(equal app 0)", "", 0.0, 1e-09, 0},
+    {'n', "(equal 0 app)", "", 0.0, 1e-09, 0},
+    {'n', "(equal app 0.0)", "", 0.0, 1e-09, 0},
 };
 inline const Group k_app_basic = {"app_basic", k_app_basic_steps, sizeof k_app_basic_steps / sizeof k_app_basic_steps[0]};
 

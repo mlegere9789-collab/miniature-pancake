@@ -330,7 +330,7 @@
   "program": "autocad",
   "op": "the application automation object",
   "statement": "Dino 8's automation layer (the vla- functions) provides an application object: vlax-get-acad-object returns an object value whose Name is Dino 8 and whose ActiveDocument is the same document object every time; the name can be read with get-property in any letter case, an unknown property, a write to Name or ActiveDocument, a non-object argument and wrong argument counts are refused with a message.",
-  "corpus": "fam_censusthirtysix_tests.cpp: 13 steps for existence and 11 refused calls",
+  "corpus": "fam_censusthirtysix_tests.cpp: 16 steps for existence and 11 refused calls",
   "tolerance": {
    "class": "BEHAVIOURAL",
    "threshold": "texts, whole numbers, truth values and messages compared exactly; real values within 1e-9 relative (a 0.1 percent error in a formula term fails)"
