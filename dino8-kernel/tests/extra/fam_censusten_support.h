@@ -144,17 +144,19 @@ inline void CheckContext(const char* row, const char* group) {
     Ck(ctx.outputs[0].size() == 3 && ctx.outputs[0][0].second.AsNumber(a) && ctx.outputs[0][1].second.AsNumber(b) && ctx.outputs[0][2].second.AsNumber(c) && a == 1.0 && b == 2.0 && c == 3.0, row, group, "the items of a list keep their order");
     Ck(ctx.outputs[0].size() == 3 && ctx.outputs[0][0].first == std::vector<int>({4}), row, group, "each item carries the branch path of the call");
   } else if (g == "c9") {  // Int
-    ctx.items = {sq6n::N(2.5), sq6n::N(-2.5), sq6n::N(2.4), sq6n::N(1e300), sq6n::N(-1e300), sq6n::N(HUGE_VAL), fl::Value::Null(), sq6n::N(std::nan("")), sq6n::N(3e9), sq6n::I(7), sq6n::T("abc")};
+    ctx.items = {sq6n::N(2.5), sq6n::N(-2.5), sq6n::N(2.4), sq6n::N(1e300), sq6n::N(-1e300), sq6n::N(HUGE_VAL), fl::Value::Null(), sq6n::N(std::nan("")), sq6n::N(3e9), sq6n::I(7), sq6n::T("abc"), sq6n::N(99.0)};
+    ctx.items.pop_back();  // the input at index 11 (== the number of inputs) is now missing; its old storage still holds 99
     Ck(ctx.Int(0) == 3 && ctx.Int(1) == -3 && ctx.Int(2) == 2, row, group, "a number is rounded to the nearest whole number, halves away from zero");
     Ck(ctx.Int(3) == 2147483647 && ctx.Int(8) == 2147483647 && ctx.Int(4) == (-2147483647 - 1), row, group, "a number beyond the int range is limited to its end");
     Ck(ctx.Int(5, 7) == 7 && ctx.Int(5) == 0 && ctx.Int(7, 5) == 5, row, group, "an infinite or not-a-number input reads as the fallback (0 unless given)");
-    Ck(ctx.Int(6, 7) == 7 && ctx.Int(6) == 0 && ctx.Int(10, 4) == 4 && ctx.Int(20, 4) == 4 && ctx.Int(10) == 0, row, group, "an input holding no value, a text and a missing input read as the fallback");
+    Ck(ctx.Int(6, 7) == 7 && ctx.Int(6) == 0 && ctx.Int(10, 4) == 4 && ctx.Int(20, 4) == 4 && ctx.Int(10) == 0 && ctx.Int(11, 4) == 4 && ctx.Int(11) == 0, row, group, "an input holding no value, a text and a missing input (also the one right after the last input) read as the fallback");
     Ck(ctx.Int(9) == 7 && ctx.Int(9, 3) == 7, row, group, "a whole number reads as itself, whatever the fallback");
   } else if (g == "c7") {  // Bool
-    ctx.items = {sq6n::B(true), sq6n::B(false), fl::Value::Null()};
+    ctx.items = {sq6n::B(true), sq6n::B(false), fl::Value::Null(), sq6n::B(true)};
+    ctx.items.pop_back();  // the input at index 3 (== the number of inputs) is now missing; its old storage still holds true
     Ck(ctx.Bool(0) && ctx.Bool(0, false) && ctx.Bool(0, true), row, group, "true reads as true, whatever the fallback");
     Ck(!ctx.Bool(1) && !ctx.Bool(1, true) && !ctx.Bool(1, false), row, group, "false reads as false, whatever the fallback");
-    Ck(!ctx.Bool(2) && ctx.Bool(2, true) && !ctx.Bool(2, false) && !ctx.Bool(7) && ctx.Bool(7, true), row, group, "an input holding no value and a missing input read as the fallback (false unless given)");
+    Ck(!ctx.Bool(2) && ctx.Bool(2, true) && !ctx.Bool(2, false) && !ctx.Bool(7) && ctx.Bool(7, true) && !ctx.Bool(3) && ctx.Bool(3, true) && !ctx.Bool(3, false), row, group, "an input holding no value and a missing input (also the one right after the last input) read as the fallback (false unless given)");
   }
 }
 
