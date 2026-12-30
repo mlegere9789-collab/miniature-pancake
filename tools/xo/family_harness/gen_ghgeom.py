@@ -632,7 +632,8 @@ def gen_segment_lengths():
         "Segment Lengths (Curve > Analysis), modelled by the Dino Flow Segment Lengths component: for a polyline (a degree-1 curve), the lengths of its segments in order and the shortest and the longest of them (a repeated vertex gives a segment of length 0); "
         "a curve of another degree, a polyline with a vertex that is not finite, a value that is not a curve and an input wired to nothing are flagged and give no output.",
         "equality with the reference application's Segment Lengths component, the segments of curves that are not polylines (arcs, splines, joined curves), data matching, and the component's appearance, nickname and palette position",
-        {1: "the value cases of the table give the lengths in order, the shortest and the longest", 2: "refusals of curves that are not polylines, non-finite vertices, wrong kinds and missing input"})
+        {1: "the value cases of the table give the lengths in order, the shortest and the longest", 2: "refusals of curves that are not polylines, non-finite vertices, wrong kinds and missing input",
+         3: "the vertex accessors the components read curves through give the degree, the count and the control points of lines and polylines, and refuse an index outside the list"})
 
 
 def gen_polygon_center():
@@ -853,6 +854,8 @@ def main():
             t.append("  // clause: %s c%d" % (r["id"], cid))
             if key == "V0096" and cid == 3:
                 t.append('  fam_ghgeom::CheckOutputCollection("%s");' % r["id"])
+            elif key == "C0099" and cid == 3:
+                t.append('  fam_ghgeom::CheckCurveAccessors("%s");' % r["id"])
             else:
                 t.append('  fam_ghgeom::CheckGroup("%s", cases, %d, {%s});' % (r["id"], cid, nodes))
         t.append("}")

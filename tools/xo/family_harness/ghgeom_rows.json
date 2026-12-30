@@ -8,7 +8,7 @@
    "Segment Lengths"
   ],
   "statement": "Segment Lengths (Curve > Analysis), modelled by the Dino Flow Segment Lengths component: for a polyline (a degree-1 curve), the lengths of its segments in order and the shortest and the longest of them (a repeated vertex gives a segment of length 0); a curve of another degree, a polyline with a vertex that is not finite, a value that is not a curve and an input wired to nothing are flagged and give no output.",
-  "corpus": "13 table cases (5 of them invalid inputs that must be refused) over the component(s) Segment Lengths, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the lengths in order, the shortest and the longest; c2 refusals of curves that are not polylines, non-finite vertices, wrong kinds and missing input",
+  "corpus": "13 table cases (5 of them invalid inputs that must be refused) over the component(s) Segment Lengths, generated in pure Python by tools/xo/family_harness/gen_ghgeom.py; groups: c1 the value cases of the table give the lengths in order, the shortest and the longest; c2 refusals of curves that are not polylines, non-finite vertices, wrong kinds and missing input; c3 the vertex accessors the components read curves through give the degree, the count and the control points of lines and polylines, and refuse an index outside the list",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "absolute 1e-12 on every compared number unless the case states another (tighter for exact values, looser only where the expected value is itself 1e9 large); kinds, counts and refusals exact"
@@ -22,6 +22,10 @@
    {
     "id": "c2",
     "text": "refusals of curves that are not polylines, non-finite vertices, wrong kinds and missing input"
+   },
+   {
+    "id": "c3",
+    "text": "the vertex accessors the components read curves through give the degree, the count and the control points of lines and polylines, and refuse an index outside the list"
    }
   ],
   "ncases": 13,

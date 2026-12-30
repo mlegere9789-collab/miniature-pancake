@@ -9,6 +9,7 @@
 #include <cstddef>
 #include <cstdio>
 #include <initializer_list>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -176,6 +177,25 @@ inline void CheckOutputCollection(const char* row) {
     d8test::Check(e.outputs.size() == 2 && e.outputs[1].size() == 3 && e.outputs[0].size() == 1 && e.outputs[1][2].second.num == 4 && e.outputs[0][0].second.num == 3,
                   (what + "port 1 holds 1, 2, 4 and port 0 holds 3").c_str());
   }
+}
+
+// The vertex accessors of a curve value: degree, control point count and control points of polylines and of a degree-2 curve, and the refusal of an index
+// outside the list (the nodes of the family read their vertices through these).
+inline void CheckCurveAccessors(const char* row) {
+  const std::string what = std::string(row) + " curve accessors: ";
+  const std::vector<dino8::kernel::Point3d> pts = {dino8::kernel::Point3d(1, 2, 3), dino8::kernel::Point3d(4, 5, 6), dino8::kernel::Point3d(7, 8, 10)};
+  const dino8::kernel::NurbsCurve line = dino8::kernel::NurbsCurve::FromControlPoints(pts, 1);
+  const dino8::kernel::NurbsCurve quad = dino8::kernel::NurbsCurve::FromControlPoints(pts, 2);
+  d8test::Check(line.Degree() == 1 && quad.Degree() == 2, (what + "degrees 1 and 2").c_str());
+  d8test::Check(line.ControlPointCount() == 3 && quad.ControlPointCount() == 3, (what + "three control points").c_str());
+  for (int i = 0; i < 3; ++i) {
+    const dino8::kernel::Point3d p = line.ControlPointAt(i);
+    d8test::Check(p.x == pts[static_cast<std::size_t>(i)].x && p.y == pts[static_cast<std::size_t>(i)].y && p.z == pts[static_cast<std::size_t>(i)].z, (what + "control point " + std::to_string(i) + " is the vertex").c_str());
+  }
+  int thrown = 0;
+  try { line.ControlPointAt(-1); } catch (const std::out_of_range&) { ++thrown; }
+  try { line.ControlPointAt(3); } catch (const std::out_of_range&) { ++thrown; }
+  d8test::Check(thrown == 2, (what + "an index below 0 or equal to the count is refused").c_str());
 }
 
 // Runs the cases of one clause group whose component is one of `nodes`; at least one case must run.

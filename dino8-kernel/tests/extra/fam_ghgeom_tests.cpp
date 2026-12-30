@@ -11,6 +11,8 @@ D8_EXTRA_TEST(FamGhgeomC0099) {
   fam_ghgeom::CheckGroup("D8-GH-CURVE-0099", cases, 1, {"Segment Lengths"});
   // clause: D8-GH-CURVE-0099 c2
   fam_ghgeom::CheckGroup("D8-GH-CURVE-0099", cases, 2, {"Segment Lengths"});
+  // clause: D8-GH-CURVE-0099 c3
+  fam_ghgeom::CheckCurveAccessors("D8-GH-CURVE-0099");
 }
 
 D8_EXTRA_TEST(FamGhgeomC0100) {
