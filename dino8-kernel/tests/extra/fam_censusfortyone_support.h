@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 
+#include "data/fam_censusfortyone_defaults.h"
 #include "dino8/kernel/census41_settings.h"
 #include "fam_harness.h"
 #include "test_registry.h"
@@ -91,7 +92,6 @@ inline std::string WithValue(std::string text, const std::string& key, const std
   return text.replace(pos, end - pos, head + value);
 }
 
-inline const char* DefaultSaveText();  // defined by the generated data header
 inline std::string Base() { return DefaultSaveText(); }
 
 inline void Eq(const char* row, const char* label, const std::string& what, const std::string& got, const std::string& want) {
