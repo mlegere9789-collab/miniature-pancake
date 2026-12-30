@@ -12,10 +12,9 @@ namespace dino8::kernel::interop {
 namespace {
 
 std::string Trim(const std::string& s) {
-  std::size_t a = 0, b = s.size();
-  while (a < b && (s[a] == ' ' || s[a] == '\t')) ++a;
-  while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\t')) --b;
-  return s.substr(a, b - a);
+  const std::size_t a = s.find_first_not_of(" \t");
+  if (a == std::string::npos) return "";
+  return s.substr(a, s.find_last_not_of(" \t") - a + 1);
 }
 
 std::string Lower(const std::string& s) {
@@ -50,7 +49,7 @@ bool HasControl(const std::string& s) {
 std::vector<std::string> SplitLines(const std::string& text) {
   std::vector<std::string> lines;
   std::size_t start = 0;
-  while (start <= text.size()) {
+  for (;;) {
     const std::size_t nl = text.find('\n', start);
     if (nl == std::string::npos) {
       lines.push_back(text.substr(start));
@@ -81,23 +80,17 @@ bool NormaliseValue(const OptionSpec& spec, const std::string& text, std::string
     }
     case OptionType::Enum: {
       const std::string t = Lower(Trim(text));
-      bool found = false;
-      for (const std::string& v : spec.values) {
-        if (v == t) {
-          out = v;
-          found = true;
-          break;
-        }
-      }
-      if (!found) return Fail(message, head + "not one of " + Join(spec.values));
+      const auto it = std::find(spec.values.begin(), spec.values.end(), t);
+      if (it == spec.values.end()) return Fail(message, head + "not one of " + Join(spec.values));
+      out = *it;
       break;
     }
     case OptionType::Whole: {
       const std::string t = Trim(text);
       std::size_t i = 0;
       bool neg = false;
-      if (i < t.size() && (t[i] == '+' || t[i] == '-')) {
-        neg = t[i] == '-';
+      if (!t.empty() && (t[0] == '+' || t[0] == '-')) {
+        neg = t[0] == '-';
         ++i;
       }
       const std::size_t digits = t.size() - i;
@@ -320,12 +313,12 @@ void SetupList::Apply(const Snapshot& s) {
   }
 }
 
-int SetupList::Find(const std::string& name) const {
+std::size_t SetupList::Find(const std::string& name) const {
   const std::string want = Lower(name);
   for (std::size_t i = 0; i < setups_.size(); ++i) {
-    if (Lower(setups_[i].first) == want) return static_cast<int>(i);
+    if (Lower(setups_[i].first) == want) return i;
   }
-  return -1;
+  return setups_.size();
 }
 
 bool SetupList::NameOk(const std::string& name, std::string* message) const {
@@ -337,7 +330,7 @@ bool SetupList::NameOk(const std::string& name, std::string* message) const {
 
 bool SetupList::Add(const std::string& name, std::string* message) {
   if (!NameOk(name, message)) return false;
-  if (Find(name) >= 0) return Fail(message, "name: already exists");
+  if (Find(name) != setups_.size()) return Fail(message, "name: already exists");
   undo_.push_back(Capture());
   redo_.clear();
   setups_.emplace_back(name, OptionProfile(specs_));
@@ -345,33 +338,33 @@ bool SetupList::Add(const std::string& name, std::string* message) {
 }
 
 bool SetupList::Rename(const std::string& from, const std::string& to, std::string* message) {
-  const int at = Find(from);
-  if (at < 0) return Fail(message, "name: no such setup");
+  const std::size_t at = Find(from);
+  if (at == setups_.size()) return Fail(message, "name: no such setup");
   if (!NameOk(to, message)) return false;
-  const int other = Find(to);
-  if (other >= 0 && other != at) return Fail(message, "name: already exists");
-  if (setups_[static_cast<std::size_t>(at)].first == to) return true;
+  const std::size_t other = Find(to);
+  if (other != setups_.size() && other != at) return Fail(message, "name: already exists");
+  if (setups_[at].first == to) return true;
   undo_.push_back(Capture());
   redo_.clear();
-  setups_[static_cast<std::size_t>(at)].first = to;
+  setups_[at].first = to;
   return true;
 }
 
 bool SetupList::Delete(const std::string& name, std::string* message) {
-  const int at = Find(name);
-  if (at < 0) return Fail(message, "name: no such setup");
+  const std::size_t at = Find(name);
+  if (at == setups_.size()) return Fail(message, "name: no such setup");
   if (setups_.size() == 1) return Fail(message, "name: the last setup cannot be deleted");
   undo_.push_back(Capture());
   redo_.clear();
-  setups_.erase(setups_.begin() + at);
+  setups_.erase(setups_.begin() + static_cast<std::ptrdiff_t>(at));
   return true;
 }
 
 bool SetupList::Modify(const std::string& name, const std::string& key, const std::string& value, std::string* message) {
-  const int at = Find(name);
-  if (at < 0) return Fail(message, "name: no such setup");
+  const std::size_t at = Find(name);
+  if (at == setups_.size()) return Fail(message, "name: no such setup");
   const Snapshot before = Capture();
-  if (!setups_[static_cast<std::size_t>(at)].second.Set(key, value, message)) return false;
+  if (!setups_[at].second.Set(key, value, message)) return false;
   if (Capture() == before) return true;
   undo_.push_back(before);
   redo_.clear();
@@ -379,9 +372,9 @@ bool SetupList::Modify(const std::string& name, const std::string& key, const st
 }
 
 bool SetupList::Get(const std::string& name, const std::string& key, std::string* out) const {
-  const int at = Find(name);
-  if (at < 0) return false;
-  return setups_[static_cast<std::size_t>(at)].second.Get(key, out);
+  const std::size_t at = Find(name);
+  if (at == setups_.size()) return false;
+  return setups_[at].second.Get(key, out);
 }
 
 std::vector<std::string> SetupList::Names() const {

@@ -100,7 +100,7 @@ class SetupList {
   using Snapshot = std::vector<std::pair<std::string, std::map<std::string, std::string>>>;
   Snapshot Capture() const;
   void Apply(const Snapshot& s);
-  int Find(const std::string& name) const;                                                // case-insensitive, -1 when absent
+  std::size_t Find(const std::string& name) const;                                       // case-insensitive; the number of setups when absent
   bool NameOk(const std::string& name, std::string* message) const;                       // 1..40 bytes, no control byte
   std::vector<OptionSpec> specs_;
   std::vector<std::pair<std::string, OptionProfile>> setups_;
