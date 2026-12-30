@@ -606,7 +606,7 @@ def option_scripts(profile, key, extras=()):
     if rejected:
         seq.append(("S", rejected[0][0]))
     seq += [("U",), ("U",), ("Y",), ("Y",), ("U",), ("S", nd_other), ("Y",), ("U",), ("U",)]
-    seq += [("S", p), ("U",), ("L", saved), ("Y",), ("U",), ("S", p), ("L", saved), ("U",), ("Y",)]
+    seq += [("S", p), ("U",), ("L", saved), ("Y",), ("U",), ("S", nd_other), ("L", saved), ("U",), ("Y",)]
     for o in seq:
         emit(sc, "c5", lr, key, o)
     for ekey, clause, mode, prereqs in extras:
