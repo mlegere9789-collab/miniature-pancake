@@ -1,0 +1,348 @@
+{
+ "batch_id": "p2-census9",
+ "branch": "w0-p2-census9",
+ "scope_note": "These credits cover 10 Rhino census rows (kernel-geometry factory) whose feature the kernel has as a small closed-form function or a short existing routine (star corners, ellipse by axis and by foci, upright circle and rectangle, circle fit, arc by ends and radius, the perpendicular line to a curve, corner chamfer, contour points at a spacing), each rewritten into a measurable clause set and pinned by closed-form tables from an independent Python oracle; none claims equality with the reference application's output data.",
+ "claim_map": {
+  "file": "four files, see the groups",
+  "note": "Claimed code: the functions named in each group, each gated with every mutant the tool generates for the listed lines (--max-per-line 100, above the largest per-line count, --max 3000, above the candidate count; every group ends with 'candidate pool exhausted'), at the branch tip or a commit after which the group's code and tests are unchanged (all four groups were re-run at commit 0bf90670 with seed 71; later commits touch only Register, manifest and gate-record files). The new header rhino_construct9.h (lines 26-193, including the return true of FitCircle at 192 and the end of the function at 193) is gated whole. Lines left out are named under 'excluded'; the rows' statements do not claim them. The tangent-line row D8-RHINO-CENSUS-0425 was dropped from this batch: LinesTangentFromPoint (geom_ops.cpp 967-1002) is a sampling search whose constants (720 samples, 80 bisection steps, duplicate and touch thresholds) could not be pinned by any table (47 of 150 mutants survived). Counts: valid = candidates minus compile_failed; cons 417 valid (411 killed, 6 survived), geom 70 valid (65 killed, 5 survived; 77 candidates, 7 compile_failed), arc 85 (84, 1), chamfer 30 (29, 1; 32 candidates, 2 compile_failed).",
+  "tests_run": "extra::FamCensusNineStar, FamCensusNineEllipseAxis, FamCensusNineEllipseFoci, FamCensusNineCircleUpright, FamCensusNineRectangleUpright, FamCensusNineCircleFit, FamCensusNineArcRadius, FamCensusNineLinePerpendicular, FamCensusNineChamferCorner, FamCensusNineContourSpacing",
+  "groups": [
+   {
+    "gate": "parity/qc/w0_p2_census9_gate/cons.json",
+    "file": "dino8-kernel/include/dino8/kernel/rhino_construct9.h",
+    "lines": "26-193",
+    "what": "StarCorners, EllipseFromAxisAndSide, EllipseFromFoci, UprightFrameOf, UprightCircle, UprightRectangle and FitCircle (the whole code of the header)",
+    "excluded": "declarations of the result structs (lines 1-25) and the namespace end",
+    "rows": [
+     "D8-RHINO-CENSUS-0001",
+     "D8-RHINO-CENSUS-0436",
+     "D8-RHINO-CENSUS-0437",
+     "D8-RHINO-CENSUS-0432",
+     "D8-RHINO-CENSUS-0438",
+     "D8-RHINO-CENSUS-0433"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census9_gate/geom.json",
+    "file": "dino8-kernel/src/geom_ops.cpp",
+    "lines": "24,27,955-965,1126-1157",
+    "what": "the throwing helper Bad (its throw line), Finite, LinePerpendicularToCurve and ContourCurvePoints",
+    "excluded": "the other lines of Bad, LinesTangentFromPoint (967-1002, no row of this batch claims it) and the neighbouring line functions; the curve evaluation, closest-point and plane-intersection routines that these two functions call (they are the code under test of other rows)",
+    "rows": [
+     "D8-RHINO-CENSUS-0426",
+     "D8-RHINO-CENSUS-0480"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census9_gate/arc.json",
+    "file": "dino8-kernel/include/dino8/kernel/sq28_bim_modify.h",
+    "lines": "157-172",
+    "what": "ArcFromEndsAndRadius",
+    "excluded": "the other functions of the header",
+    "rows": [
+     "D8-RHINO-CENSUS-0435"
+    ]
+   },
+   {
+    "gate": "parity/qc/w0_p2_census9_gate/chamfer.json",
+    "file": "dino8-kernel/src/curve.cpp",
+    "lines": "1571-1591",
+    "what": "NurbsCurve::ChamferCorner",
+    "excluded": "the other functions of the file",
+    "rows": [
+     "D8-RHINO-CENSUS-0443"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "D8-RHINO-CENSUS-0001",
+   "tests": [
+    "extra::FamCensusNineStar"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the corners equal the complex-exponential closed form for 3, 4, 5, 6 and 10 points, turns of 0, 90, -30, 17.5, 45 and 720 degrees and off-origin centres"
+    },
+    {
+     "id": "c2",
+     "text": "2 n corners come back (6 for 3 points, 14 for 7, 20000 for 10000) in the order outer, inner, outer, inner"
+    },
+    {
+     "id": "c3",
+     "text": "a point count of 2, 10001 or negative, a zero, negative, NaN or infinite radius (each radius alone), a NaN or infinite turn and a NaN or infinite centre are refused with an empty list; a radius of 1e-9 and 1e-12 is accepted"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census9_gate/cons.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-5901"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0436",
+   "tests": [
+    "extra::FamCensusNineEllipseAxis"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "centre, both half axes and both unit directions equal the closed form for horizontal, vertical, diagonal, reversed and off-centre second ends and for a second half axis longer than the first"
+    },
+    {
+     "id": "c2",
+     "text": "a side distance of 5e-9 and an axis of 2e-9 are accepted with the closed-form values"
+    },
+    {
+     "id": "c3",
+     "text": "equal ends, an axis of exactly 1e-9 and of 5e-10, a second end on the axis, beyond it, at exactly 1e-9 and at 5e-10 from the line, and each coordinate not a number or infinite are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census9_gate/cons.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-5902"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0437",
+   "tests": [
+    "extra::FamCensusNineEllipseFoci"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "centre, major and minor half axes and direction equal the closed form for foci on the x axis (3-4-5), swapped foci, a point at a vertex, vertical and slanted foci and a point between the foci and the curve"
+    },
+    {
+     "id": "c2",
+     "text": "coinciding foci give a circle with the x axis direction; foci 4e-12 apart take the direction from the foci and foci 2e-12 apart or less take the x axis; a point 1e-8 beyond a focus is accepted"
+    },
+    {
+     "id": "c3",
+     "text": "a point on the segment between the foci, on a focus, 1e-10 from a focus, the point on coinciding foci and each coordinate not a number or infinite are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census9_gate/cons.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-5903"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0432",
+   "tests": [
+    "extra::FamCensusNineCircleUpright"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "across, up, normal, highest point and far end equal the closed form for directions x, y, diagonal, tilted out of the floor, a long up vector, a tilted up vector and a general direction"
+    },
+    {
+     "id": "c2",
+     "text": "a direction whose part square to up is 1e-8 of its length is accepted"
+    },
+    {
+     "id": "c3",
+     "text": "radius 0, negative, NaN or infinite, a non-finite centre, a zero direction or up vector, a direction along or against up, a part square to up of 1e-10 and a NaN direction or infinite up are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census9_gate/cons.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-5904"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0438",
+   "tests": [
+    "extra::FamCensusNineRectangleUpright"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "corners equal the closed form for a base along x, a slanted floor base, a negative height and a long up vector"
+    },
+    {
+     "id": "c2",
+     "text": "a rising base uses the part of up square to it, a tilted up vector works, an up vector 1e-8 off square and a base of 2e-9 are accepted"
+    },
+    {
+     "id": "c3",
+     "text": "a base of exactly 1e-9 and 5e-10, equal ends, a zero up, an up along or against the base, an up 1e-10 off the base direction, a height of 0, NaN or infinity and non-finite coordinates are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census9_gate/cons.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-5905"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0433",
+   "tests": [
+    "extra::FamCensusNineCircleFit"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "points on a circle (4 on the unit circle, 3 and 6 on a circle of radius 5, a half circle and a circle a million units from the origin) give its centre and radius"
+    },
+    {
+     "id": "c2",
+     "text": "scattered points (with a repeated point, in either order, and a rectangle's corners) give the exact least-squares solution of the normal equations"
+    },
+    {
+     "id": "c3",
+     "text": "an arc whose straightness measure is below 1e-12 (3e-13) is refused and one above it (3e-12) accepted; points on a line, on the axes, fewer than 3 points, equal points and a NaN or infinite coordinate are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census9_gate/cons.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-5906"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0435",
+   "tests": [
+    "extra::FamCensusNineArcRadius"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "centre and middle point equal the closed form on both sides of horizontal, vertical and diagonal chords"
+    },
+    {
+     "id": "c2",
+     "text": "sweep and length equal the closed form for a short chord of a large circle, a semicircle (diameter equal to the chord), a chord of 20 percent of the diameter and decimal coordinates; a chord of 2e-9 is accepted"
+    },
+    {
+     "id": "c3",
+     "text": "a chord of exactly 1e-9 and 5e-10, equal ends, a radius of 0, negative, NaN or infinity, a diameter shorter than the chord by 1e-7 and bulges 0, 2 and -2 are refused"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census9_gate/arc.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-5907"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0426",
+   "tests": [
+    "extra::FamCensusNineLinePerpendicular"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "circles (from outside and inside) and straight segments give the foot of the closed form"
+    },
+    {
+     "id": "c2",
+     "text": "a point square to the segment end gives the end; one 2e-6 off square is still accepted (dot product 4e-7), and points 5e-10, 5e-11 and 2e-12 off a short segment get a line; one 4.5e-6 off square (dot product 9e-7) is accepted"
+    },
+    {
+     "id": "c3",
+     "text": "ellipses (axis-aligned, turned 30 and -70 degrees, from outside and inside) give the dense-scan foot, perpendicular to 1e-6"
+    },
+    {
+     "id": "c4",
+     "text": "a point on a segment or a circle, exactly 1e-12 from a short segment, beyond either end of a segment and points 7.5e-6 and 2e-5 off square to the end (dot products 1.5e-6 and 4e-6) give no line"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census9_gate/geom.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-5908"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0443",
+   "tests": [
+    "extra::FamCensusNineChamferCorner"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the two cut points equal the corner moved along the unit leg vectors by the distances, for right, oblique and spatial corners, equal and unequal distances"
+    },
+    {
+     "id": "c2",
+     "text": "the curve has degree 1 and four points starting at the first end and finishing at the second; a straight line through the corner and a distance of 9.999999 on a leg of 10 are accepted"
+    },
+    {
+     "id": "c3",
+     "text": "a distance equal to or above its leg gives 'too large' and leaves a prefilled result unchanged; a distance of 0, negative or NaN and either end equal to the corner throw"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census9_gate/chamfer.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-5909"
+   ]
+  },
+  {
+   "id": "D8-RHINO-CENSUS-0480",
+   "tests": [
+    "extra::FamCensusNineContourSpacing"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "straight lines cut by spacing-2 planes (rising, ending on a plane, offset base plane, long and downward normals, large spacing, below the base, parallel to the planes) give the closed-form points and offsets"
+    },
+    {
+     "id": "c2",
+     "text": "a spacing of 0.5 over a short line gives the closed-form points; a plane through the join of two spans of one line gives one point, not two"
+    },
+    {
+     "id": "c3",
+     "text": "a circle cut by spacing-2 planes gives two points per level in the closed form and in parameter order (right-hand point first above the centre, left-hand first below it), with the base plane at the origin and at height 0.75"
+    },
+    {
+     "id": "c4",
+     "text": "a line crossing exactly 100001 planes (from 0 to 100000, or from -50000 to 50000; last plane number minus first = 100000) is accepted and ones crossing 100002 and 100003 planes (difference above 100000) are refused with an exception; a spacing or tolerance of 0, negative, NaN or infinite and a spacing of 1e-6 over this extent throw; a zero plane normal gives no points"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_census9_gate/geom.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-RHINO-SPLITB-5910"
+   ]
+  }
+ ]
+}
