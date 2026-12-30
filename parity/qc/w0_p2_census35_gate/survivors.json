@@ -1,5 +1,5 @@
 {
- "note": "Survivors of the mutgate2 runs at the branch tip (seed 3541 and 3542). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
+ "note": "Survivors of the mutgate2 runs at the branch tip (seed 3584). Every survivor is either provably equivalent (proof given), outside what the rows claim (reason given), or an out-of-range loop bound that is undefined behaviour and was killed in a sanitizer run (AddressSanitizer, abort = kill). Nothing is excluded from the gated ranges; counts per label are taken from the gate files.",
  "gate_groups": {
   "alias": {
    "tried": 74,
@@ -7,15 +7,15 @@
    "survived": 5,
    "compile_failed": 4,
    "kill_rate": 0.9286,
-   "seed": "3541"
+   "seed": "3584"
   },
   "vars": {
-   "tried": 328,
-   "killed": 319,
-   "survived": 8,
+   "tried": 355,
+   "killed": 345,
+   "survived": 9,
    "compile_failed": 1,
-   "kill_rate": 0.9755,
-   "seed": "3542"
+   "kill_rate": 0.9746,
+   "seed": "3583"
   }
  },
  "sanitizer_runs": [
@@ -78,6 +78,12 @@
    "line": 428,
    "mutants": 1,
    "reason": "sep only matters when it equals '@' or '#' (the following comparisons); the initial 0 and 1 are both neither, so a plain key behaves the same"
+  },
+  {
+   "file": "cad2d_sysvars.h",
+   "line": 433,
+   "mutants": 1,
+   "reason": "n is the output of ParseInt on the next line and is read only after ParseInt returned true, which assigns it first (a failed parse continues before the read), so its initial value is never observed"
   },
   {
    "file": "cad2d_sysvars.h",

@@ -46,5 +46,11 @@
   "line": 494,
   "kind": "equivalent",
   "reason": "'return {}' of the status enum is its value-initialised enumerator 0, which is Res::Ok (the first enumerator)"
+ },
+ {
+  "file": "cad2d_sysvars.h",
+  "line": 433,
+  "kind": "equivalent",
+  "reason": "n is the output of ParseInt on the next line and is read only after ParseInt returned true, which assigns it first (a failed parse continues before the read), so its initial value is never observed"
  }
 ]

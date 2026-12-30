@@ -49,9 +49,9 @@
    {
     "gate": "parity/qc/w0_p2_census35_gate/vars.json",
     "file": "dino8-kernel/include/dino8/kernel/cad2d_sysvars.h, dino8-kernel/include/dino8/kernel/cad2d_census35_vars.h",
-    "lines": "cad2d_sysvars.h 47-49,53-54,59,62-64,67-94,314-320,322-393,400-412,414-430,436-440,446-458,461-463,465-471,473-481,484-496; cad2d_census35_vars.h 1-70",
+    "lines": "cad2d_sysvars.h 47-49,53-54,59,62-64,67-94,314-320,322-396,400-458,461-463,465-471,473-481,484-496; cad2d_census35_vars.h 1-70",
     "what": "the Def builders Min, MinExcl, Max, Ro, Saved, TextRule and MkInt, MkReal, MkText; Up, Trim, ParseInt, ParseReal; Find; Store SetText, SetNumber, GetNumber, GetText, Num, Str, SaveDrawing, LoadDrawing, Format, Key, Current, NumberOk, Put; the new variable table and its text rule",
-    "excluded": "lines the rows do not claim because they serve variables of other kinds: Metric, MetricPt, MetricText, PerVp, PerSpace, Mirror and Rule builders (55-58 and 50-52), the per-viewport and per-space branches of SaveDrawing and LoadDrawing (394-399, 413, 431-435, 441-445), the per-viewport and per-space key (459-460), the mirror (464), the numeric rule check (472) and the point variable branch of Put (482-483); the rows claim plain integer, real and text variables only (open remainder rows keep the rest)",
+    "excluded": "lines the rows do not claim because they serve variables of other kinds: Metric, MetricPt, MetricText, PerVp, PerSpace, Mirror and Rule builders (55-58 and 50-52), the per-viewport and per-space write branch of SaveDrawing (397-399, the scan of the keyed values), the per-viewport and per-space key (459-460), the mirror (464), the numeric rule check (472) and the point variable branch of Put (482-483); lines 394-396 (plain write), 413 (reset), 431-435 (key recognition), 441-445 (keyed restore and the applied count) are in the gate and pinned by the c5 cases (a keyed line is applied to the variable it names, leaves the current viewport and space alone, a non-numeric key is skipped without stopping the reading); the rows claim plain integer, real and text variables only (open remainder rows keep the rest)",
     "rows": [
      "D8-AUTOCAD-CENSUS-0207",
      "D8-AUTOCAD-CENSUS-0208",
@@ -1190,7 +1190,7 @@
     },
     {
      "id": "c5",
-     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
     }
    ],
    "gate_files": [
@@ -1226,7 +1226,7 @@
     },
     {
      "id": "c5",
-     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
     }
    ],
    "gate_files": [
@@ -1262,7 +1262,7 @@
     },
     {
      "id": "c5",
-     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
     }
    ],
    "gate_files": [
@@ -1298,7 +1298,7 @@
     },
     {
      "id": "c5",
-     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
     }
    ],
    "gate_files": [
@@ -1334,7 +1334,7 @@
     },
     {
      "id": "c5",
-     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
     }
    ],
    "gate_files": [
@@ -1370,7 +1370,7 @@
     },
     {
      "id": "c5",
-     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
     }
    ],
    "gate_files": [
@@ -1406,7 +1406,7 @@
     },
     {
      "id": "c5",
-     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
     }
    ],
    "gate_files": [
@@ -1442,7 +1442,7 @@
     },
     {
      "id": "c5",
-     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
     }
    ],
    "gate_files": [
@@ -1478,7 +1478,7 @@
     },
     {
      "id": "c5",
-     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
     }
    ],
    "gate_files": [
@@ -1514,7 +1514,7 @@
     },
     {
      "id": "c5",
-     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
     }
    ],
    "gate_files": [
@@ -1550,7 +1550,7 @@
     },
     {
      "id": "c5",
-     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
     }
    ],
    "gate_files": [
@@ -1586,7 +1586,7 @@
     },
     {
      "id": "c5",
-     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
     }
    ],
    "gate_files": [
@@ -1622,7 +1622,7 @@
     },
     {
      "id": "c5",
-     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
     }
    ],
    "gate_files": [
@@ -1658,7 +1658,7 @@
     },
     {
      "id": "c5",
-     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
     }
    ],
    "gate_files": [
@@ -1694,7 +1694,7 @@
     },
     {
      "id": "c5",
-     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
     }
    ],
    "gate_files": [
@@ -1730,7 +1730,7 @@
     },
     {
      "id": "c5",
-     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
     }
    ],
    "gate_files": [
@@ -1766,7 +1766,7 @@
     },
     {
      "id": "c5",
-     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
     }
    ],
    "gate_files": [
@@ -1802,7 +1802,7 @@
     },
     {
      "id": "c5",
-     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
     }
    ],
    "gate_files": [
@@ -1838,7 +1838,7 @@
     },
     {
      "id": "c5",
-     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
     }
    ],
    "gate_files": [
@@ -1874,7 +1874,7 @@
     },
     {
      "id": "c5",
-     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
     }
    ],
    "gate_files": [
@@ -1910,7 +1910,7 @@
     },
     {
      "id": "c5",
-     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
     }
    ],
    "gate_files": [
@@ -1946,7 +1946,7 @@
     },
     {
      "id": "c5",
-     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
     }
    ],
    "gate_files": [
@@ -1982,7 +1982,7 @@
     },
     {
      "id": "c5",
-     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
     }
    ],
    "gate_files": [
@@ -2018,7 +2018,7 @@
     },
     {
      "id": "c5",
-     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
     }
    ],
    "gate_files": [
@@ -2054,7 +2054,7 @@
     },
     {
      "id": "c5",
-     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
     }
    ],
    "gate_files": [
@@ -2118,7 +2118,7 @@
     },
     {
      "id": "c5",
-     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
     }
    ],
    "gate_files": [
@@ -2154,7 +2154,7 @@
     },
     {
      "id": "c5",
-     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload"
+     "text": "drawing text: a drawing-saved variable writes NAME=value and is restored by reload (a drawing text without it resets it to the default) and the reload counts the lines it applied (refused, unknown, session-only and viewport-keyed lines are not applied and do not stop the reading); a session variable is not written and is left alone by a reload; a line keyed for a viewport or space variable restores that key only and leaves the current viewport and space as they were"
     }
    ],
    "gate_files": [
