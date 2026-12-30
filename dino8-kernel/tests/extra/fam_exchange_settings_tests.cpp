@@ -733,6 +733,8 @@ D8_EXTRA_TEST(FamExchangeSettingsArchicad0277) {
   fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0277", "c4");
   // clause: D8-ARCHICAD-CENSUS-0277 c5
   fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0277", "c5");
+  // clause: D8-ARCHICAD-CENSUS-0277 c7
+  fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0277", "c7");
   // clause: D8-ARCHICAD-CENSUS-0277 c6
   fam_exchange_settings::RunScript("D8-ARCHICAD-CENSUS-0277", "c6");
 }

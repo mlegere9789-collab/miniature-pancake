@@ -87,7 +87,7 @@ PROFILES = {
         E("guid_handling", ["keep", "regenerate", "keep_if_valid"], "keep_if_valid"),
         E("property_set_export", ["none", "all", "selected"], "selected"),
         E("site_handling", ["project_origin", "survey_point", "site_location"], "project_origin"),
-        W("site_offset_mm", -10000, 10000, 0),
+        W("site_offset_mm", -10000, 10000, 0, needs_key="site_handling", needs_values=["survey_point", "site_location"]),
     ],
     "dwg_translator": [
         E("file_version", ["r2000", "r2004", "r2007", "r2010", "r2013", "r2018"], "r2018"),
@@ -174,12 +174,13 @@ ROWS = [
 
 EXTRAS = {
     "ARCHICAD-CENSUS-0265": [("tessellation_level", "c6", "rule", []), ("tessellation_level", "c7", "values", [("geometry_mode", "tessellated")])],
-    "ARCHICAD-CENSUS-0277": [("site_offset_mm", "c6", "values", [])],
+    "ARCHICAD-CENSUS-0277": [("site_offset_mm", "c6", "values", [("site_handling", "survey_point")]), ("site_offset_mm", "c7", "rule", [])],
 }
 EXTRA_CLAUSES = {
     "ARCHICAD-CENSUS-0265": [("c6", "the mesh detail level tessellation_level may leave its default 3 only while geometry_mode is tessellated: setting it otherwise, or leaving tessellated while it is set, is refused with a message naming the rule, and a load that breaks the rule is refused and changes nothing"),
                              ("c7", "with geometry_mode tessellated the detail level accepts the whole numbers 1 to 5 (sign, blanks and leading zeros allowed, stored without them) and refuses any other text or number with a message")],
-    "ARCHICAD-CENSUS-0277": [("c6", "the placement offset site_offset_mm accepts whole millimetres from -10000 to 10000 (a leading plus or minus sign, blanks around and leading zeros allowed, stored without plus sign and zeros, minus zero stored as 0) and refuses any other text or number with a message")],
+    "ARCHICAD-CENSUS-0277": [("c7", "the placement offset site_offset_mm may leave its default 0 only while site_handling is survey_point or site_location: setting it otherwise, or going back to project_origin while it is set, is refused with a message naming the rule, and a load that breaks the rule is refused and changes nothing"),
+                             ("c6", "with site_handling survey_point the placement offset site_offset_mm accepts whole millimetres from -10000 to 10000 (a leading plus or minus sign, blanks around and leading zeros allowed, stored without plus sign and zeros, minus zero stored as 0) and refuses any other text or number with a message")],
 }
 
 
@@ -605,7 +606,7 @@ def option_scripts(profile, key, extras=()):
     if rejected:
         seq.append(("S", rejected[0][0]))
     seq += [("U",), ("U",), ("Y",), ("Y",), ("U",), ("S", nd_other), ("Y",), ("U",), ("U",)]
-    seq += [("S", p), ("U",), ("L", saved), ("Y",), ("U",)]
+    seq += [("S", p), ("U",), ("L", saved), ("Y",), ("U",), ("S", p), ("L", saved), ("U",), ("Y",)]
     for o in seq:
         emit(sc, "c5", lr, key, o)
     for ekey, clause, mode, prereqs in extras:
@@ -754,14 +755,15 @@ def setup_scripts(op):
                    ("M", "default", "split_by_level", "maybe"), ("G", "default", "split_by_level"), ("M", "default", "export_as_class", "Wall"), ("G", "default", "export_as_class")])
         run("c3", [("M", "default", "file_type", "ifcxml"), ("M", "default", "file_type", "ifcxml"), ("M", "default", "split_by_level", "yes"), ("U",), ("G", "default", "split_by_level"), ("G", "default", "file_type"),
                    ("U",), ("G", "default", "file_type"), ("U",), ("Y",), ("Y",), ("Y",), ("G", "default", "split_by_level"),
-                   ("U",), ("M", "default", "split_by_level", "no"), ("Y",), ("A", "extra"), ("U",), ("M", "extra", "file_type", "ifc"), ("U",)])
+                   ("U",), ("M", "default", "level_of_detail", "low"), ("Y",), ("A", "extra"), ("U",), ("M", "extra", "file_type", "ifc"), ("U",)])
     elif op == "rename":
         run("c1", [("A", "second"), ("N", "second", "Archive"), ("N", "ARCHIVE", "archive"), ("N", "archive", "archive"), ("N", "default", "Archive"), ("N", "default", "DEFAULT2")])
         run("c2", [("N", "nobody", "x"), ("N", "default", ""), ("N", "default", "a" * 41), ("N", "default", "a" * 40), ("N", "a" * 40, "tab\there"), ("N", "a" * 40, "new\nline"),
                    ("A", "other"), ("N", "other", "A" * 40), ("N", "other", "other"),
                    ("A", ""), ("A", "b" * 41), ("A", "c\nd"), ("A", "A" * 40), ("A", "b" * 40)])
         run("c3", [("A", "second"), ("N", "second", "renamed"), ("M", "renamed", "file_type", "ifczip"), ("N", "renamed", "again"), ("G", "again", "file_type"), ("U",), ("G", "renamed", "file_type"),
-                   ("U",), ("U",), ("G", "second", "file_type"), ("U",), ("U",), ("Y",), ("Y",), ("Y",), ("Y",), ("N", "again", "x"), ("U",), ("Y",)])
+                   ("U",), ("U",), ("G", "second", "file_type"), ("U",), ("U",), ("Y",), ("Y",), ("Y",), ("Y",), ("N", "again", "x"), ("U",), ("Y",),
+                   ("U",), ("N", "default", "other"), ("Y",), ("A", "zz"), ("U",), ("A", "yy"), ("Y",)])
     else:
         run("c1", [("A", "second"), ("A", "third"), ("D", "second"), ("D", "SECOND"), ("D", "THIRD"), ("D", "default"), ("A", "default")])
         run("c2", [("D", "default"), ("D", "nobody"), ("A", "x"), ("D", "default"), ("A", "default"), ("D", "x")])
