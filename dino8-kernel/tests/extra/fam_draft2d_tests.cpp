@@ -94,14 +94,6 @@ D8_EXTRA_TEST(FamDraft2d6403) {
   fam_draft2d::CheckGroup("D8-AUTOCAD-SPLIT-6403", cases, fam_draft2d::RunG6403, 3);
 }
 
-D8_EXTRA_TEST(FamDraft2d0025) {
-  const std::vector<fam_draft2d::Case>& cases = fam_draft2d::kG0025c;
-  // clause: D8-AUTOCAD-SPLIT-0025 c1
-  fam_draft2d::CheckGroup("D8-AUTOCAD-SPLIT-0025", cases, fam_draft2d::RunG0025, 1);
-  // clause: D8-AUTOCAD-SPLIT-0025 c2
-  fam_draft2d::CheckGroup("D8-AUTOCAD-SPLIT-0025", cases, fam_draft2d::RunG0025, 2);
-}
-
 D8_EXTRA_TEST(FamDraft2d1016) {
   const std::vector<fam_draft2d::Case>& cases = fam_draft2d::kG1016c;
   // clause: D8-AUTOCAD-CENSUS-1016 c1

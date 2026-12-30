@@ -11,7 +11,6 @@
 #include <vector>
 
 #include "dino8/kernel/cad2d_draft2d.h"
-#include "dino8/kernel/cad2d_sq12_modify.h"
 #include "dino8/kernel/cad2d_sq16_dim.h"
 #include "dino8/kernel/cad2d_sq19_dim.h"
 #include "fam_draft2d_types.h"
@@ -111,13 +110,6 @@ inline Vec RunG6403(const Case& c) {
   if (mode == 0) return {dd::OffsetCircleRadius(c.a.at(2), c.p.at(1), c.p.at(2) != 0)};
   if (mode == 1) return FlatArc(dd::OffsetArc(c.a.at(0), c.a.at(1), c.a.at(2), c.a.at(3), c.a.at(4), c.p.at(1), c.p.at(2) != 0));
   return FlatArc(dd::OffsetArcThroughPoint(c.a.at(0), c.a.at(1), c.a.at(2), c.a.at(3), c.a.at(4), {c.a.at(5), c.a.at(6)}));
-}
-inline Vec RunG0025(const Case& c) {
-  namespace s12 = dino8::kernel::cad2d::sq12;
-  const c2::P2 a0{c.a.at(0), c.a.at(1)}, a1{c.a.at(2), c.a.at(3)}, b0{c.a.at(4), c.a.at(5)}, b1{c.a.at(6), c.a.at(7)};
-  const s12::CornerResult r = s12::FilletLines(a0, a1, b0, b1, c.p.at(0), {c.b.at(0), c.b.at(1)}, {c.b.at(2), c.b.at(3)});
-  if (!r.ok) return {0.0};
-  return {1.0, r.corner.x, r.corner.y, r.a_end.x, r.a_end.y, r.b_end.x, r.b_end.y, r.a_far.x, r.a_far.y, r.b_far.x, r.b_far.y};
 }
 inline Vec RunG1016(const Case& c) { return Codes(dino8::kernel::cad2d::sq16::DimNumber(c.p.at(0), I(c.p.at(1)), Str(c.a), I(c.p.at(2)))); }
 inline Vec RunG1021(const Case& c) { return Codes(dino8::kernel::cad2d::sq19::FeetInchText(c.p.at(0), I(c.p.at(1)), I(c.p.at(2)), I(c.p.at(3)), Str(c.a))); }

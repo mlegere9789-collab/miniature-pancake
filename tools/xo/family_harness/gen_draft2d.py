@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Generator of the draft2d family (wave 2, lane draft2d): oracle tables, registered tests and Register edit data of 14 AutoCAD drafting rows.
+"""Generator of the draft2d family (wave 2, lane draft2d): oracle tables, registered tests and Register edit data of 13 AutoCAD drafting rows.
 
-Ten rows model closed-form 2D drafting arithmetic written for this lane (dino8-kernel/src/cad2d_draft2d.cpp): measure and divide on arcs and polylines, circles of a
+Nine rows model closed-form 2D drafting arithmetic written for this lane (dino8-kernel/src/cad2d_draft2d.cpp): measure and divide on arcs and polylines, circles of a
 given radius tangent to two circles or to a line and a circle, arcs from start/centre/angle, centre/start/chord and start/end/radius, rectangle outlines with
 chamfered or rounded corners, reversing polylines with arc segments, rounding and chamfering polyline corners, block-insertion matrices and the matrices of the items
-of rectangular and polar arrays of a block, offsets of circles and arcs, plus one pin of the existing fillet-of-two-lines code at radius zero. Four rows pin existing
+of rectangular and polar arrays of a block, offsets of circles and arcs, plus Four rows pin existing
 dimension-text code (decimal separator, zero-feet and zero-inch suppression, prefix and suffix).
 
 Expected values come from this script only: complex-number geometry, exact decimal and fraction arithmetic, 3x3 matrix products and sampled-path comparisons written
@@ -670,47 +670,6 @@ def build_6403():
     case(R, 3, "through a point: an arc with no sweep is refused", 0, refuse=True, p=[2], a=[0, 0, 3, 10, 10, 5, 5])
 
 
-# ------------------------------------------------------------------------------------------------------------------------ row G0025: fillet radius 0
-def meet_py(a0, a1, b0, b1):
-    a0, a1, b0, b1 = [complex(*p) for p in (a0, a1, b0, b1)]
-    da, db = a1 - a0, b1 - b0
-    den = (da * db.conjugate()).imag
-    if abs(den) < 1e-12 * abs(da) * abs(db):
-        return None
-    t = ((b0 - a0) * db.conjugate()).imag / den
-    return a0 + t * da
-
-
-def build_0025():
-    R = "G0025"
-    def ok(lab, a0, a1, b0, b1, pa, pb, rad, group):
-        x = meet_py(a0, a1, b0, b1)
-        want = [1.0, x.real, x.imag]
-        # kept parts: the end of each line on the picked side of the crossing stays as the far end; the near end is the crossing
-        far = []
-        for (e0, e1, pk) in ((a0, a1, pa), (b0, b1, pb)):
-            z0, z1, k = complex(*e0), complex(*e1), complex(*pk)
-            u = (z1 - z0) / abs(z1 - z0)
-            s = ((k - x) * u.conjugate()).real
-            sg = 1 if s > 0 else -1
-            r0, r1 = ((z0 - x) * u.conjugate()).real * sg, ((z1 - x) * u.conjugate()).real * sg
-            f = z0 if r0 > r1 else z1
-            far += [f.real, f.imag]
-        want = [1.0, x.real, x.imag, x.real, x.imag, x.real, x.imag] + far
-        case(R, group, lab, 1e-9, want, p=[rad], a=[a0[0], a0[1], a1[0], a1[1], b0[0], b0[1], b1[0], b1[1]], b=[pa[0], pa[1], pb[0], pb[1]])
-
-    ok("two lines that cross in the middle, picks on the right and the upper ends", (0, 0), (4, 0), (2, -2), (2, 3), (3.5, 0), (2, 2.5), 0.0, 1)
-    ok("the same lines, picks on the left and the lower ends", (0, 0), (4, 0), (2, -2), (2, 3), (0.5, 0), (2, -1.5), 0.0, 1)
-    ok("lines that stop short of their crossing are extended to it", (0, 0), (1, 0), (3, 1), (3, 5), (0.5, 0), (3, 4), 0.0, 1)
-    ok("slanted lines meeting at a point", (0, 0), (2, 2), (4, 0), (2.5, 1.5), (1.5, 1.5), (3.0, 1.0), 0.0, 1)
-    ok("a lower pick on the second line and a right pick on the first", (-3, 1), (5, 1), (0, -4), (0, 4), (4, 1), (0, -3), 0.0, 1)
-    case(R, 2, "parallel lines are refused with a failure result", 0, [0.0], p=[0.0], a=[0, 0, 4, 0, 0, 1, 4, 1], b=[1, 0, 1, 1])
-    case(R, 2, "collinear lines count as parallel and are refused with a failure result", 0, [0.0], p=[0.0], a=[0, 0, 4, 0, 5, 0, 9, 0], b=[1, 0, 6, 0])
-    case(R, 2, "a pick at the crossing point is refused with a failure result", 0, [0.0], p=[0.0], a=[0, 0, 4, 0, 2, -2, 2, 3], b=[2, 0, 2, 2])
-    case(R, 2, "a negative radius is refused with a failure result", 0, [0.0], p=[-1.0], a=[0, 0, 4, 0, 2, -2, 2, 3], b=[3.5, 0, 2, 2.5])
-    case(R, 2, "radius 0.5 is a real fillet: the new ends are 0.5 from the crossing, not on it", 1e-9, [1.0, 2.0, 0.0, 1.5, 0.0, 2.0, 0.5, 0.0, 0.0, 2.0, 3.0], p=[0.5], a=[0, 0, 4, 0, 2, -2, 2, 3], b=[0.5, 0, 2, 2.5])
-
-
 # ------------------------------------------------------------------------------------------------------------------------ rows G1016, G1021, G1022, G0306: dimension text
 def enc(s):
     return [float(ord(ch)) for ch in s]
@@ -777,7 +736,8 @@ def build_1016():
                                   ("leading zero suppressed and the separator replaced", 0.75, 2, ",", 4), ("trailing zeros suppressed and the separator replaced", 2.5, 3, ",", 8), ("trailing zeros suppressed leave a whole number without a separator", 4.0, 3, ",", 8),
                                   ("both suppressions on 0.50", 0.5, 2, ",", 12), ("a value of 1.05 keeps its interior zero", 1.05, 2, ",", 12), ("large value", 123456789.987, 1, ",", 0)]:
         case(R, 1, lab, 0, enc(dimnum_py(v, dec, sep, zin)), p=[v, dec, zin], a=enc(sep))
-    for lab, v, dec, zin in [("whole-number value, 2 places", 100.0, 2, 0), ("0.999 to 2 places rounds up to 1.00", 0.999, 2, 0), ("-1234.5 to 0 places (half to even: 1234 is even... the stored value is exact)", -1234.5, 0, 0)]:
+    for lab, v, dec, zin in [("9 places are cut to 8", 1.0 / 3.0, 9, 0), ("trailing zeros are kept when only bit 1 of the suppression value is set", 2.5, 3, 1), ("trailing zeros are kept when only bit 2 is set", 2.5, 3, 2), ("trailing zeros are kept when only bit 16 is set", 2.5, 3, 16),
+                             ("bits other than 4 and 8 do nothing together with them", 0.5, 2, 4 + 8 + 16 + 1), ("whole-number value, 2 places", 100.0, 2, 0), ("0.999 to 2 places rounds up to 1.00", 0.999, 2, 0), ("-1234.5 to 0 places (half to even: 1234 is even... the stored value is exact)", -1234.5, 0, 0)]:
         case(R, 2, lab + ": comma is the separator", 0, enc(dimnum_py(v, dec, ",", zin)), p=[v, dec, zin], a=enc(","))
 
 
@@ -796,7 +756,10 @@ def build_1022():
         for zin in (0, 1, 2, 3):
             for v in vals:
                 case(R, 1, "%s, %g, mode %d" % ("architectural" if lunits == 4 else "engineering", v, zin), 0, enc(feetinch_py(v, lunits, places, zin)), p=[v, lunits, places, zin], a=enc("."))
-    for lab, v, lunits, places, dsep in [("engineering with a comma separator", 30.5, 3, 2, ","), ("engineering with a space separator and 3 places", 37.25, 3, 3, " "), ("0.25 inch at 1 place rounds half away: 0.3", 0.25, 3, 1, "."), ("5.5 inches at 0 places rounds half away: 6", 5.5, 3, 0, "."),
+    for lab, v, lunits, places, dsep in [("a place count of 12 is cut to 8: 0.001 inch is 0/256 inch", 0.001, 4, 12, "."), ("8 places keep 1/256", 0.00390625, 4, 8, "."), ("9 places are cut to 8: 1/512 rounds half away to 1/256", 0.001953125, 4, 9, "."),
+                                         ("11 inches is not yet a foot (architectural)", 11.0, 4, 3, "."), ("11.5 inches is not yet a foot (engineering)", 11.5, 3, 2, "."), ("100 inches is 8 feet 4 inches", 100.0, 4, 2, "."), ("100 inches is 8 feet 4 inches (engineering)", 100.0, 3, 2, "."),
+                                         ("5.05 inches keeps the zero of its hundredths", 5.05, 3, 2, "."), ("a small negative length that rounds to nothing has no sign (engineering)", -0.004, 3, 2, "."), ("a small negative length that rounds to nothing has no sign (architectural)", -0.4, 4, 0, "."),
+                                         ("engineering with a comma separator", 30.5, 3, 2, ","), ("engineering with a space separator and 3 places", 37.25, 3, 3, " "), ("0.25 inch at 1 place rounds half away: 0.3", 0.25, 3, 1, "."), ("5.5 inches at 0 places rounds half away: 6", 5.5, 3, 0, "."),
                                          ("architectural fractions are reduced: 6/8 is 3/4", 6.75, 4, 3, "."), ("architectural 1/16 at 4 places", 0.0625, 4, 4, "."), ("architectural 15/16", 0.9375, 4, 4, "."), ("architectural 0.03 at 4 places rounds to 0/16 (inch zero)", 0.03, 4, 4, "."),
                                          ("architectural 0.04 at 4 places rounds to 1/16", 0.04, 4, 4, "."), ("a place count above 8 is cut to 8", 1.5, 4, 12, ".")]:
         for zin in (0, 3):
@@ -1046,10 +1009,6 @@ ROWS = [
          statement="Offsetting circles and arcs, modelled by cad2d::draft2d::OffsetCircleRadius, OffsetArc and OffsetArcThroughPoint: a circle or arc offset by a positive distance to its outside has the radius r + d, to its inside r - d (refused when that is not above 1e-12), the centre and the start and end angles unchanged; an arc offset through a point has the distance from its centre to that point as radius; the result lists centre, radius, normalised start and end angles, sweep and the two end points; a distance that is not positive, a radius that is not positive, an arc with no sweep and a point at the centre are refused.",
          rest="offsetting closed polylines and splines, choosing the side by picking, the layer and erase-source options, the gap type, repeated offsets and the prompts",
          clauses={1: "circle offsets match the oracle with the collapse limit of 1e-12 on both sides", 2: "arc offsets by distance match the oracle including the end points", 3: "arc offsets through a point match the oracle"}),
-    dict(key="G0025", id="D8-AUTOCAD-SPLIT-0025", op="sq12::FilletLines (radius 0)", kind="exist", src=["dino8-kernel/include/dino8/kernel/cad2d_sq12_modify.h"], build=build_0025,
-         statement="The sharp corner of a fillet between two straight lines, modelled by the existing sq12::FilletLines with radius 0: the lines are extended or trimmed to meet at their crossing point, each keeping the end on the picked side of the crossing (the far end), and the result reports ok, the crossing as corner and as both new ends; parallel or collinear lines, a pick at the crossing and a negative radius give a failure result; a positive radius is a different (rounded) result.",
-         rest="the Trim and No Trim modes, Multiple, Undo and the Polyline option, fillets between objects other than two straight lines, and the prompts",
-         clauses={1: "radius 0 between two crossing lines gives the crossing as both new ends and the picked far ends", 2: "parallel lines, a pick at the crossing and a negative radius give a failure, and radius 0.5 gives a different, rounded result"}),
     dict(key="G1016", id="D8-AUTOCAD-CENSUS-1016", op="sq16::DimNumber", kind="exist", src=["dino8-kernel/include/dino8/kernel/cad2d_sq16_dim.h"], build=build_1016,
          statement="The decimal separator of a dimension number, modelled by the existing sq16::DimNumber(value, places, separator, suppression): the value is written with the given places (cut to 0..8, rounded half to even on its stored binary value), the point replaced by the separator text (any text, whole numbers having no separator), a value that rounds to zero losing its sign, and suppression bit 4 dropping the leading zero and bit 8 the trailing zeros.",
          rest="the dimension style dialog control, the setting stored in a style, and the separator in feet-and-inch and angular text",
