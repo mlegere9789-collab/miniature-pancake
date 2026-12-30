@@ -77,8 +77,8 @@
 "line": 1139,
 "operator": "literal-tolerance",
 "mutation": "ceil(lo / spacing - 1e-9) -> ceil(lo / spacing - 1e-6)",
-"label": "outside the claim",
-"reason": "the 1e-9 slack itself is pinned (removing it is killed by the end-point cases of c1 and c2); this variant widens it to 1e-6, which only adds a candidate plane lying between 1e-9 and 1e-6 of a spacing beyond the lower end of the control polygon; such a plane does not meet the curve, so it yields no point unless the intersection tolerance exceeds that distance, and then whether a near-touch counts is the plane-intersection routine's own tolerance rule (not claimed code); the statement claims planes that meet the curve, not the width of this candidate slack"
+"label": "equivalent",
+"reason": "the variant widens the candidate-plane slack from 1e-9 to 1e-6 of a spacing on the lower side; a plane added by it lies beyond the extent of the control polygon, hence beyond the curve (convex hull of a positive-weight curve); IntersectCurvePlane (surface_intersect.cpp lines 3495-3501) samples the signed distance of the curve to the plane and skips every span without a sign change (and with no sample exactly on the plane), and all samples lie strictly on one side of such a plane, so it returns no hit for the added plane and the output is unchanged; the tolerance argument is only used by the Newton step after a sign change, so it cannot make a near-touch count (checked: a line ending 1e-7 below a plane with tolerance 1e-3 gives no hit under the 1e-6 variant); the proof assumes the rounding of the coordinates is below 1e-9 times the spacing, and curves with coordinates above about a million times the spacing are moved to the remainder row"
 },
 {
 "gate": "geom",
@@ -86,8 +86,8 @@
 "line": 1139,
 "operator": "literal-tolerance",
 "mutation": "floor(hi / spacing + 1e-9) -> floor(hi / spacing + 1e-6)",
-"label": "outside the claim",
-"reason": "the 1e-9 slack itself is pinned (removing it is killed by the end-point cases of c1 and c2); this variant widens it to 1e-6, which only adds a candidate plane lying between 1e-9 and 1e-6 of a spacing beyond the upper end of the control polygon; such a plane does not meet the curve, so it yields no point unless the intersection tolerance exceeds that distance, and then whether a near-touch counts is the plane-intersection routine's own tolerance rule (not claimed code); the statement claims planes that meet the curve, not the width of this candidate slack"
+"label": "equivalent",
+"reason": "the variant widens the candidate-plane slack from 1e-9 to 1e-6 of a spacing on the upper side; a plane added by it lies beyond the extent of the control polygon, hence beyond the curve (convex hull of a positive-weight curve); IntersectCurvePlane (surface_intersect.cpp lines 3495-3501) samples the signed distance of the curve to the plane and skips every span without a sign change (and with no sample exactly on the plane), and all samples lie strictly on one side of such a plane, so it returns no hit for the added plane and the output is unchanged; the tolerance argument is only used by the Newton step after a sign change, so it cannot make a near-touch count (checked: a line ending 1e-7 below a plane with tolerance 1e-3 gives no hit under the 1e-6 variant); the proof assumes the rounding of the coordinates is below 1e-9 times the spacing, and curves with coordinates above about a million times the spacing are moved to the remainder row"
 },
 {
 "gate": "geom",

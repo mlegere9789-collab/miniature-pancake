@@ -270,7 +270,7 @@
   "test": "extra::FamCensusNineContourSpacing",
   "program": "rhino",
   "op": "ContourCurvePoints",
-  "statement": "The kernel gives the points where evenly spaced parallel planes cut a curve (kernel ContourCurvePoints): the planes are the base plane moved along its unit normal by whole multiples of the spacing (offsets are signed multiples along that normal, so a downward normal gives negative offsets for planes above); the points come back in order of offset, then increasing curve parameter within a plane (that order within a plane is produced by the plane-intersection routine the function calls, which is not claimed code), and each carries its curve parameter (for a straight line the fraction of the way along it), every plane that meets the curve (including one through an end point) gives its points, and they come back with their offset; a point where a plane meets the curve at a join between two spans comes back once; a spacing or tolerance that is zero, negative or not finite and a spacing so small that the last plane number minus the first exceeds 100000 (so a line crossing 100001 planes is accepted and one crossing 100002 is refused) are refused with an exception, a zero normal and a curve without control points give no points.",
+  "statement": "The kernel gives the points where evenly spaced parallel planes cut a curve (kernel ContourCurvePoints): the planes are the base plane moved along its unit normal by whole multiples of the spacing (offsets are signed multiples along that normal, so a downward normal gives negative offsets for planes above); the points come back in order of offset (the order of the points within one plane is produced by the plane-intersection routine the function calls, which is not claimed code), and each carries its curve parameter (for a straight line the fraction of the way along it), every plane that meets the curve (including one through an end point, also when the end height divided by the spacing is a whole number only up to rounding, as for 3 times 0.7) gives its points, and they come back with their offset; a spacing or tolerance that is zero, negative or not finite and a spacing so small that the last plane number minus the first exceeds 100000 (so a line crossing 100001 planes is accepted and one crossing 100002 is refused) are refused with an exception, a zero normal and a curve without control points give no points.",
   "corpus": "fam_censusnine_tests.cpp with data/fam_censusnine_data.h (gen_census9.py): 33 cases in 4 clause groups (c1 11, c2 5, c3 2, c4 15) against plane and straight-line / circle closed forms",
   "tolerance": {
    "class": "TOLERANCE",
@@ -279,22 +279,22 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "straight lines cut by spacing-2 planes (rising, ending on a plane, offset base plane, long and downward normals, large spacing, below the base, parallel to the planes) give the closed-form points and offsets"
+    "text": "straight lines cut by spacing-2 planes (rising, ending on a plane, ending on a plane whose number is a whole number only up to rounding at the high end and at the low end, offset base plane, long and downward normals, large spacing, below the base, parallel to the planes) give the closed-form points and offsets"
    },
    {
     "id": "c2",
-    "text": "a spacing of 0.5 over a short line gives the closed-form points; a plane through the join of two spans of one line gives one point, not two"
+    "text": "a spacing of 0.5 over a short line gives the closed-form points (a plane through the join of two spans of one line also gives one point, not two; that is a check of the plane-intersection routine and is not claimed)"
    },
    {
     "id": "c3",
-    "text": "a circle cut by spacing-2 planes gives two points per level in the closed form and in parameter order (right-hand point first above the centre, left-hand first below it), with the base plane at the origin and at height 0.75"
+    "text": "a circle cut by spacing-2 planes gives two points per level in the closed form (their order within a level is the routine's and is not claimed; the table lists right-hand first above the centre, left-hand first below it), with the base plane at the origin and at height 0.75"
    },
    {
     "id": "c4",
     "text": "a line crossing exactly 100001 planes (from 0 to 100000, or from -50000 to 50000; last plane number minus first = 100000) is accepted and ones crossing 100002 and 100003 planes (difference above 100000) are refused with an exception; a spacing or tolerance of 0, negative, NaN or infinite and a spacing of 1e-6 over this extent throw; a zero plane normal gives no points"
    }
   ],
-  "rest": "the order of the points within one plane (it comes from the plane-intersection routine, not from this function), the choice of the spacing from a count of contours, the direction of the cutting planes from a picked line, contours of surfaces, solids and meshes (the object-based command), the live preview and grouping the points into curves",
+  "rest": "the order of the points within one plane and the single point at the join of two spans (both come from the plane-intersection routine, not from this function), curves whose coordinates are so large against the spacing (above about a million times it) that rounding could hide an end plane, the choice of the spacing from a count of contours, the direction of the cutting planes from a picked line, contours of surfaces, solids and meshes (the object-based command), the live preview and grouping the points into curves",
   "notes": "P2 census9 2026-12-30: test extra::FamCensusNineContourSpacing in dino8-kernel/tests/extra/fam_censusnine_tests.cpp, tables from tools/xo/family_harness/gen_census9.py (oracle: plane and straight-line / circle closed forms); clauses c1, c2, c3, c4 all asserted; narrowed to the kernel function ContourCurvePoints, remainder in open row D8-RHINO-SPLITB-5910"
  }
 ]
