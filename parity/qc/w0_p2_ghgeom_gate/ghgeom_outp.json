@@ -1,0 +1,334 @@
+{
+ "tool": "mutgate2 2.0",
+ "tests": [
+  "extra::FamGhgeomC0099",
+  "extra::FamGhgeomC0100",
+  "extra::FamGhgeomC0105",
+  "extra::FamGhgeomC0125",
+  "extra::FamGhgeomM0146",
+  "extra::FamGhgeomM0151",
+  "extra::FamGhgeomM0152",
+  "extra::FamGhgeomM0153",
+  "extra::FamGhgeomM0154",
+  "extra::FamGhgeomU0083",
+  "extra::FamGhgeomU0084",
+  "extra::FamGhgeomV0085",
+  "extra::FamGhgeomV0089",
+  "extra::FamGhgeomV0090",
+  "extra::FamGhgeomV0095",
+  "extra::FamGhgeomV0096",
+  "extra::FamGhgeomV0097",
+  "extra::FamGhgeomV0099",
+  "extra::FamGhgeomX0025",
+  "extra::FamGhgeomX0029",
+  "extra::FamGhgeomX0030"
+ ],
+ "control": null,
+ "lines": [
+  "dino8-app/src/flow/FlowNodesOutput.cpp:29,90"
+ ],
+ "files": [
+  "dino8-app/src/flow/FlowNodesOutput.cpp"
+ ],
+ "commit": "ec0aa236b68db2019c9ef6425b416ea3192c7024",
+ "seed": "4177",
+ "executed_line_count": 1,
+ "candidate_mutants": 1,
+ "baseline": {
+  "extra::FamGhgeomC0099": {
+   "seconds": 0.02,
+   "checks_ok": 102,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomC0099"
+   ],
+   "ok_hash": "0f8d1070c7a56795"
+  },
+  "extra::FamGhgeomC0100": {
+   "seconds": 0.02,
+   "checks_ok": 152,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomC0100"
+   ],
+   "ok_hash": "5ec5798fd4b888b6"
+  },
+  "extra::FamGhgeomC0105": {
+   "seconds": 0.02,
+   "checks_ok": 108,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomC0105"
+   ],
+   "ok_hash": "d5c187e7e19c4bf4"
+  },
+  "extra::FamGhgeomC0125": {
+   "seconds": 0.02,
+   "checks_ok": 122,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomC0125"
+   ],
+   "ok_hash": "f48f8e8b6e49d317"
+  },
+  "extra::FamGhgeomM0146": {
+   "seconds": 0.02,
+   "checks_ok": 74,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomM0146"
+   ],
+   "ok_hash": "f1bc848caadf521a"
+  },
+  "extra::FamGhgeomM0151": {
+   "seconds": 0.02,
+   "checks_ok": 159,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomM0151"
+   ],
+   "ok_hash": "b0081443c219d880"
+  },
+  "extra::FamGhgeomM0152": {
+   "seconds": 0.02,
+   "checks_ok": 152,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomM0152"
+   ],
+   "ok_hash": "757129701a7c3be9"
+  },
+  "extra::FamGhgeomM0153": {
+   "seconds": 0.02,
+   "checks_ok": 140,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomM0153"
+   ],
+   "ok_hash": "a2ec579b49620157"
+  },
+  "extra::FamGhgeomM0154": {
+   "seconds": 0.02,
+   "checks_ok": 98,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomM0154"
+   ],
+   "ok_hash": "00ebcef92caf18c5"
+  },
+  "extra::FamGhgeomU0083": {
+   "seconds": 0.02,
+   "checks_ok": 39,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomU0083"
+   ],
+   "ok_hash": "94c9068af62334f3"
+  },
+  "extra::FamGhgeomU0084": {
+   "seconds": 0.02,
+   "checks_ok": 26,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomU0084"
+   ],
+   "ok_hash": "c6a2560d1a41cc2a"
+  },
+  "extra::FamGhgeomV0085": {
+   "seconds": 0.02,
+   "checks_ok": 86,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomV0085"
+   ],
+   "ok_hash": "bfd1971e2e01ecea"
+  },
+  "extra::FamGhgeomV0089": {
+   "seconds": 0.02,
+   "checks_ok": 140,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomV0089"
+   ],
+   "ok_hash": "3006b0bac99f0f0d"
+  },
+  "extra::FamGhgeomV0090": {
+   "seconds": 0.02,
+   "checks_ok": 110,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomV0090"
+   ],
+   "ok_hash": "82aca2d7ef0123bf"
+  },
+  "extra::FamGhgeomV0095": {
+   "seconds": 0.02,
+   "checks_ok": 162,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomV0095"
+   ],
+   "ok_hash": "ef0bcace5ee44557"
+  },
+  "extra::FamGhgeomV0096": {
+   "seconds": 0.02,
+   "checks_ok": 60,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomV0096"
+   ],
+   "ok_hash": "57d27fc12b474988"
+  },
+  "extra::FamGhgeomV0097": {
+   "seconds": 0.02,
+   "checks_ok": 104,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomV0097"
+   ],
+   "ok_hash": "e281ebffd54cebe9"
+  },
+  "extra::FamGhgeomV0099": {
+   "seconds": 0.02,
+   "checks_ok": 98,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomV0099"
+   ],
+   "ok_hash": "2388e090e508ec55"
+  },
+  "extra::FamGhgeomX0025": {
+   "seconds": 0.02,
+   "checks_ok": 152,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomX0025"
+   ],
+   "ok_hash": "22429e59ed4fc285"
+  },
+  "extra::FamGhgeomX0029": {
+   "seconds": 0.02,
+   "checks_ok": 188,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomX0029"
+   ],
+   "ok_hash": "a86d5703b2719296"
+  },
+  "extra::FamGhgeomX0030": {
+   "seconds": 0.02,
+   "checks_ok": 145,
+   "status": "survived",
+   "first_fail": null,
+   "matched_tests": [
+    "extra::FamGhgeomX0030"
+   ],
+   "ok_hash": "7e1c8c3d489f2b5f"
+  }
+ },
+ "mutants_tried": 1,
+ "killed": 1,
+ "survived": 0,
+ "compile_failed": 0,
+ "timeout_killed": 0,
+ "crash_killed": 0,
+ "kill_rate": 1.0,
+ "survivors": [],
+ "kills": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesOutput.cpp",
+   "line": 90,
+   "function": "dino8::flow::RegisterBuiltinNodes()",
+   "original": "  RegisterGhGeomFlowNodes();",
+   "mutated": "  ;",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CURVE-0099 Segment Lengths: a 3-4-5 step then 12 up: the component exists in the palette",
+   "killed_by": "extra::FamGhgeomC0099"
+  }
+ ],
+ "compile_failures": [],
+ "by_operator": {
+  "delete-statement": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "by_function": {
+  "dino8-app/src/flow/FlowNodesOutput.cpp :: dino8::flow::RegisterBuiltinNodes()": {
+   "killed": 1,
+   "survived": 0,
+   "compile_failed": 0
+  }
+ },
+ "seconds": {
+  "wall_total": 3.9,
+  "per_mutant_wall": 3.87,
+  "per_mutant_worker_mean": 0.02,
+  "build_mean": null,
+  "test_mean": 0.02,
+  "baseline_tests": 0.4,
+  "jobs": 2,
+  "schemata_build_total": 3.0,
+  "end_to_end": 8.2
+ },
+ "jobs": 2,
+ "max": 100000,
+ "paths": {
+  "schemata": 1,
+  "fallback_rebuild": 0,
+  "syntax_check_compile_failed": 0,
+  "fallback_compile_failed": 0,
+  "fallback_reasons": {}
+ },
+ "schemata": {
+  "enabled": true,
+  "generations": 1,
+  "builds": 1,
+  "planned_in_pool": 1,
+  "rejected_in_pool": 0
+ },
+ "worktrees_clean": true,
+ "all_mutants": [
+  {
+   "file": "dino8-app/src/flow/FlowNodesOutput.cpp",
+   "line": 90,
+   "function": "dino8::flow::RegisterBuiltinNodes()",
+   "operator": "delete-statement",
+   "desc": "delete statement",
+   "original": "  RegisterGhGeomFlowNodes();",
+   "mutated": "  ;",
+   "mutant_id": 1,
+   "path": "schemata",
+   "killed_by": "extra::FamGhgeomC0099",
+   "status": "killed",
+   "tag": "check",
+   "first_failing_check": "FAILED: D8-GH-CURVE-0099 Segment Lengths: a 3-4-5 step then 12 up: the component exists in the palette",
+   "test_seconds": 0.02,
+   "seconds": 0.02,
+   "confirmed_alone": true
+  }
+ ]
+}

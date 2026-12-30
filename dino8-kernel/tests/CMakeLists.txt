@@ -114,6 +114,7 @@ if(EXISTS ${DINO8_APP_SRC}/flow/FlowGraph.cpp AND EXISTS ${DINO8_APP_BREP_MESHER
     ${DINO8_APP_SRC}/flow/FlowNodesBlender3.cpp
     ${DINO8_APP_SRC}/flow/FlowNodesIntersect.cpp
     ${DINO8_APP_SRC}/flow/FlowNodesOutput.cpp
+    ${DINO8_APP_SRC}/flow/FlowNodesGhGeom.cpp
     ${DINO8_APP_SRC}/flow/FlowNodesSq6.cpp
     ${DINO8_APP_SRC}/flow/FlowNodesSq11Flow.cpp
     ${DINO8_APP_SRC}/flow/FlowNodesSq13Flow.cpp
