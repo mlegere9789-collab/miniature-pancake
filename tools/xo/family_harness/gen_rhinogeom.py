@@ -212,6 +212,9 @@ def build_tables():
     f1, f2 = add3(c, mul(-2.5, T)), add3(c, mul(2.5, T))
     p = hyp_point(c, T, B, 1.5, 2.0, 1.0, 0.7)
     k0("a tilted plane in space", f1, f2, p, True, (c, T, B, 1.5, 2.0))
+    c05 = math.sqrt(25 - 0.25)
+    p = (0.5 * math.cosh(1.0), c05 * math.sinh(1.0), 0.0)
+    k0("a small a = 0.5 below 1 is accepted", (-5, 0, 0), (5, 0, 0), p, True, ((0, 0, 0), (1, 0, 0), (0, 1, 0), 0.5, c05))
     k0("a point equidistant from the foci is no point of any hyperbola", (-5, 0, 0), (5, 0, 0), (0, 7, 0), False)
     k0("a point on the focal axis beyond a focus has a = c and is refused", (-5, 0, 0), (5, 0, 0), (8, 0, 0), False)
     k0("coincident foci are refused", (2, 2, 2), (2, 2, 2), (3, 3, 3), False)
@@ -225,6 +228,8 @@ def build_tables():
     k1("the focus on the other side gives the same curve", (-3, 0, 0), (3, 0, 0), (-5, 0, 0), (0, 1, 0), True, ((0, 0, 0), (1, 0, 0), (0, 1, 0), 3.0, 4.0))
     k1("the side hint is made perpendicular to the axis", (-3, 0, 0), (3, 0, 0), (5, 0, 0), (7, 0, -2), True, ((0, 0, 0), (1, 0, 0), (0, 0, -1), 3.0, 4.0))
     k1("a tilted frame in space", sub(c, mul(1.5, T)), add3(c, mul(1.5, T)), add3(c, mul(2.5, T)), (0, 0, 5), True, (c, T, B, 1.5, 2.0))
+    k1("a focus 3e-10 off the line of the vertices is within the relative tolerance 1e-9 of c = 5", (-3, 0, 0), (3, 0, 0), (5, 3e-10, 0), (0, 1, 0), True, ((0, 0, 0), (1, 0, 0), (0, 1, 0), 3.0, 4.0))
+    k1("a focus 1e-7 off the line of the vertices is refused", (-3, 0, 0), (3, 0, 0), (5, 1e-7, 0), (0, 1, 0), False)
     k1("a focus at the vertex (c = a) is refused", (-3, 0, 0), (3, 0, 0), (3, 0, 0), (0, 1, 0), False)
     k1("a focus inside the vertices is refused", (-3, 0, 0), (3, 0, 0), (2, 0, 0), (0, 1, 0), False)
     k1("a focus off the line of the vertices is refused", (-3, 0, 0), (3, 0, 0), (5, 1, 0), (0, 1, 0), False)
@@ -236,6 +241,7 @@ def build_tables():
     k2("x^2/9 - y^2/16 = 1 about the origin", (0, 0, 0), (1, 0, 0), (0, 1, 0), 9.0, 16.0, True, ((0, 0, 0), (1, 0, 0), (0, 1, 0), 3.0, 4.0))
     k2("a shifted centre and a non-unit transverse direction", (2, -1, 0.5), (0, 5, 0), (1, 0, 0), 2.25, 6.25, True, ((2, -1, 0.5), (0, 1, 0), (1, 0, 0), 1.5, 2.5))
     k2("the in-plane hint is made perpendicular", (0, 0, 0), (0, 0, 2), (3, 4, 1), 1.0, 4.0, True, ((0, 0, 0), (0, 0, 1), (0.6, 0.8, 0), 1.0, 2.0))
+    k2("coefficients below 1: x^2/0.25 - y^2/0.36 = 1", (0, 0, 0), (1, 0, 0), (0, 1, 0), 0.25, 0.36, True, ((0, 0, 0), (1, 0, 0), (0, 1, 0), 0.5, 0.6))
     k2("coefficient A zero is refused", (0, 0, 0), (1, 0, 0), (0, 1, 0), 0.0, 16.0, False)
     k2("a negative coefficient B is refused", (0, 0, 0), (1, 0, 0), (0, 1, 0), 9.0, -16.0, False)
     k2("a zero transverse direction is refused", (0, 0, 0), (0, 0, 0), (0, 1, 0), 9.0, 16.0, False)
@@ -298,6 +304,8 @@ def meet_cases():
     add("skew lines a hair farther apart than the tolerance do not meet", (0, 0, 0), (4, 0, 0), (2, -2, 0.5), (2, 2, 0.5), 0.499999)
     add("parallel lines do not meet", (0, 0, 0), (4, 0, 0), (0, 1, 0), (4, 1, 0), 10.0)
     add("lines on one line (overlapping) do not meet", (0, 0, 0), (4, 0, 0), (2, 0, 0), (9, 0, 0), 10.0)
+    add("directions at a relative cross product of 2e-12 still meet (far away)", (0, 0, 0), (3, 0, 0), (0, 1, 0), (2, 1 - 4e-12, 0), 1.0)
+    add("directions at a relative cross product of 5e-13 are treated as parallel", (0, 0, 0), (3, 0, 0), (0, 1, 0), (2, 1 - 1e-12, 0), 1.0)
     add("a zero-length first line does not meet", (1, 1, 1), (1, 1, 1), (0, 0, 0), (4, 4, 4), 10.0)
     add("a zero-length second line does not meet", (0, 0, 0), (4, 4, 4), (1, 1, 1), (1, 1, 1), 10.0)
     add("steep long lines with a large coordinate offset", (100, 200, 300), (100, 200, 310), (95, 205, 307), (105, 195, 307), 1e-9)
@@ -339,6 +347,7 @@ def nurbs_defs():
     d.append(("degree 3 clamped with an interior knot at 1 of 3", 3, [(0, 0, 0), (1, 2, 1), (2, 3, 0), (4, 3, 1), (5, 1, 2), (6, 0, 0)], [1] * 6, [0, 0, 0, 1, 2, 3, 3, 3]))
     d.append(("degree 2 rational (a quarter circle of radius 2: weights 1, sqrt(2)/2, 1)", 2, [(2, 0, 0), (2, 2, 0), (0, 2, 0)], [1.0, math.sqrt(0.5), 1.0], [0, 0, 1, 1]))
     d.append(("degree 3 rational with unequal weights and a non-uniform knot", 3, [(0, 0, 0), (1, 2, 0), (3, 3, 1), (4, 1, 2), (6, 0, 1)], [1.0, 2.0, 0.5, 3.0, 1.0], [0, 0, 0, 0.25, 1, 1, 1]))
+    d.append(("degree 2 non-rational clamped at the start only (the last Greville point is outside the domain)", 2, [(0, 0, 0), (1, 1, 0), (2, 0, 0), (3, 1, 0), (4, 0, 0)], [1] * 5, [0, 0, 1, 2, 3, 4]))
     d.append(("degree 2 non-rational on a knot vector that is not clamped (Greville points outside the domain)", 2, [(0, 0, 0), (1, 1, 0), (2, 0, 0), (3, 1, 0), (4, 0, 0)], [1] * 5, [0, 1, 2, 3, 4, 5]))
     return d
 
@@ -430,6 +439,10 @@ def chain_cases():
     add("an end touching the interior of another curve is not end to end", [((0, 0, 0), (4, 0, 0)), ((2, 0, 0), (2, 3, 0))], 1e-9)
     add("ends exactly the tolerance apart touch", [((0, 0, 0), (1, 0, 0)), ((1.5, 0, 0), (2, 0, 0))], 0.5)
     add("ends a hair farther than the tolerance do not touch", [((0, 0, 0), (1, 0, 0)), ((1.5, 0, 0), (2, 0, 0))], 0.499999)
+    add("start to start exactly the tolerance apart touch", [((0, 0, 0), (-1, 0, 0)), ((0.5, 0, 0), (2, 0, 0))], 0.5)
+    add("start to end exactly the tolerance apart touch", [((0, 0, 0), (-1, 0, 0)), ((2, 0, 0), (0.5, 0, 0))], 0.5)
+    add("end to end exactly the tolerance apart touch", [((-1, 0, 0), (0, 0, 0)), ((2, 0, 0), (0.5, 0, 0))], 0.5)
+    add("a third curve touching the first two at their common point does not hide a fourth", [((0, 0, 0), (1, 0, 0)), ((1, 0, 0), (2, 0, 0)), ((1, 0, 0), (1, 1, 0)), ((2, 0, 0), (3, 0, 0))], 1e-9)
     add("three curves meeting at one point form one chain", [((0, 0, 0), (1, 1, 1)), ((1, 1, 1), (2, 0, 0)), ((1, 1, 1), (1, 5, 1))], 1e-9)
     add("a closed loop of three segments", [((0, 0, 0), (2, 0, 0)), ((2, 0, 0), (1, 2, 0)), ((1, 2, 0), (0, 0, 0))], 1e-9)
     add("a chain joined only through its middle member", [((0, 0, 0), (1, 0, 0)), ((5, 5, 5), (6, 5, 5)), ((1, 0, 0), (5, 5, 5)), ((20, 0, 0), (21, 0, 0))], 1e-9)
@@ -493,6 +506,29 @@ def poly_cases():
     u3, v3 = (Fr(2, 3), Fr(1, 3), Fr(2, 3)), (Fr(-1, 3), Fr(2, 3) * 0 - Fr(2, 3), Fr(2, 3))
     # (2,1,2)/3 and (-1,-2,2)/3 are orthonormal: 2*-1 + 1*-2 + 2*2 = 0, and both have length 1
     planar("an L shape in a plane through the 2-1-2 / -1-2-2 frame", [(0, 0), (4, 0), (4, 1), (1, 1), (1, 4), (0, 4)], (Fr(0), Fr(1), Fr(-2)), u3, v3)
+    planar("a small square of area 0.25", [(0, 0), (Fr(1, 2), 0), (Fr(1, 2), Fr(1, 2)), (0, Fr(1, 2))], O, ux, vy)
+    # a skew quadrilateral whose plane distances differ between the first and the second vertex as the reference
+    xy = [(0.0, 0.0), (4.0, 0.0), (5.0, 2.0), (2.0, 4.0), (-1.0, 2.0)]
+    for zs in ((0.0, 0.0, 0.0, 0.5, 0.0), (0.0, 0.3, 0.0, 0.8, 0.1), (0.2, 0.0, 0.6, 0.0, 0.4), (0.0, 0.9, 0.2, 0.1, 0.5)):
+        sk = [(x, y, z) for (x, y), z in zip(xy, zs)]
+        nrm = (0.0, 0.0, 0.0)
+        for i in range(1, len(sk) - 1):
+            nrm = add3(nrm, mul(0.5, cross(sub(sk[i], sk[0]), sub(sk[i + 1], sk[0]))))
+        area = norm(nrm)
+        unit = mul(1 / area, nrm)
+        d0 = max(abs(dot(sub(q, sk[0]), unit)) for q in sk)
+        d1 = max(abs(dot(sub(q, sk[1]), unit)) for q in sk)
+        if abs(d0 - d1) > 1e-3 * d0:
+            break
+    assert abs(d0 - d1) > 1e-3 * d0, (d0, d1)
+    wsum = (0.0, 0.0, 0.0)
+    for i in range(1, len(sk) - 1):
+        u, v = sub(sk[i], sk[0]), sub(sk[i + 1], sk[0])
+        sgn = dot(mul(0.5, cross(u, v)), unit)
+        wsum = add3(wsum, mul(sgn / 3.0, add3(u, v)))
+    cen = add3(sk[0], mul(1 / area, wsum))
+    out.append(("a skew quadrilateral accepted at a tolerance 0.01 percent above its largest plane distance", sk, d0 * 1.0001, True, area, cen))
+    out.append(("the same quadrilateral refused at a tolerance 0.01 percent below its largest plane distance", sk, d0 * 0.9999, False, None, None))
     # a skew quadrilateral over the 4 x 3 rectangle: corners alternately 0.25 above and below z = 0; its normal sum is exactly (0,0,12) and
     # every vertex lies at most 0.5 from the plane through the first vertex (z = 0.25); the fan triangles project to 6 each, their
     # centroids are (8/3, 1, 1/12) and (4/3, 2, 1/12), the area-weighted mean is (2, 1.5, 1/12)

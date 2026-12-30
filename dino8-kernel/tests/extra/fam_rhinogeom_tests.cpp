@@ -131,6 +131,8 @@ D8_EXTRA_TEST(FamRhinogeomCurve0060) {
     famh::CheckNumber(row, c.label, c.ok ? "arc built" : "arc refused", ok ? 1.0 : 0.0, c.ok ? 1.0 : 0.0, 0.0);
     if (!c.ok || !ok) continue;
     famh::CheckNumber(row, c.label, "degree", arc.Degree(), 2, 0.0);
+    famh::CheckNumber(row, c.label, "dimension of the space", arc.raw().Dimension(), 3, 0.0);
+    famh::CheckNumber(row, c.label, "rational", arc.raw().IsRational() ? 1.0 : 0.0, 1.0, 0.0);
     famh::CheckNumber(row, c.label, "control point count", arc.ControlPointCount(), 3, 0.0);
     famh::CheckNumber(row, c.label, "domain start", arc.Domain().min, 0.0, 0.0);
     famh::CheckNumber(row, c.label, "domain end", arc.Domain().max, 1.0, 0.0);
@@ -177,7 +179,7 @@ D8_EXTRA_TEST(FamRhinogeomCurve0133) {
     const std::vector<Point3d> cps = rg::ControlPointsAsPoints(curve);
     famh::CheckNumber(row, c.label, "number of control points as points", static_cast<double>(cps.size()), static_cast<double>(c.cps.size()), 0.0);
     for (std::size_t i = 0; i < cps.size() && i < c.cps.size(); ++i) CheckPoint(row, c.label, "control point " + std::to_string(i), cps[i], c.cps[i], 1e-12);
-    std::vector<Point3d> edit;
+    std::vector<Point3d> edit{Point3d(9, 9, 9)};  // a leftover from an earlier call must never survive
     const bool ok = rg::GrevilleEditPoints(curve, edit);
     // clause: D8-RHINO-CURVE-0133 c2
     // clause: D8-RHINO-CURVE-0133 c3
@@ -189,6 +191,13 @@ D8_EXTRA_TEST(FamRhinogeomCurve0133) {
     famh::CheckNumber(row, c.label, "number of edit points", static_cast<double>(edit.size()), static_cast<double>(c.pts.size()), 0.0);
     for (std::size_t i = 0; i < edit.size() && i < c.pts.size(); ++i) CheckPoint(row, c.label, "edit point " + std::to_string(i), edit[i], c.pts[i], 1e-12);
   }
+}
+
+D8_EXTRA_TEST(FamRhinogeomCurve0133Empty) {
+  std::vector<Point3d> edit{Point3d(9, 9, 9)};
+  d8test::Check(!rg::GrevilleEditPoints(NurbsCurve(), edit), "D8-RHINO-CURVE-0133 an empty curve has no edit points");
+  d8test::Check(edit.empty(), "D8-RHINO-CURVE-0133 an empty curve leaves the output list empty");
+  d8test::Check(rg::ControlPointsAsPoints(NurbsCurve()).empty(), "D8-RHINO-CURVE-0133 an empty curve has no control points");
 }
 
 D8_EXTRA_TEST(FamRhinogeomSurf0035) {

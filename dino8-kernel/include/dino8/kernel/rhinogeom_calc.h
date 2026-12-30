@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
+#include <numeric>
 #include <vector>
 
 #include <opennurbs.h>
@@ -109,10 +110,7 @@ inline bool HyperbolaArc(const Hyperbola& h, int branch, double r, NurbsCurve& o
   nurbs.SetCV(0, ON_4dPoint(p0.x, p0.y, p0.z, 1.0));
   nurbs.SetCV(1, ON_4dPoint(p1.x * ch, p1.y * ch, p1.z * ch, ch));
   nurbs.SetCV(2, ON_4dPoint(p2.x, p2.y, p2.z, 1.0));
-  nurbs.SetKnot(0, 0.0);
-  nurbs.SetKnot(1, 0.0);
-  nurbs.SetKnot(2, 1.0);
-  nurbs.SetKnot(3, 1.0);
+  for (int i = 0; i < 4; ++i) nurbs.SetKnot(i, i < 2 ? 0.0 : 1.0);
   out.raw() = nurbs;
   return true;
 }
@@ -126,21 +124,20 @@ struct MeetResult {
   int moved_b = -1;
 };
 
-// The end nearer to `point` moves (a tie moves end 0). Lines that are parallel (cross product of the directions <= 1e-12 of their
-// lengths) or farther apart than `tolerance` do not meet and are refused.
+// The end nearer to `point` moves (a tie moves end 0). Lines whose directions have a cross product of at most 1e-12 of the product of
+// their lengths (parallel, or a zero-length line), or that are farther apart than `tolerance`, do not meet and are refused.
 inline MeetResult MeetLines(Point3d a0, Point3d a1, Point3d b0, Point3d b1, double tolerance) {
-  MeetResult r;
   const Vector3d da = a1 - a0, db = b1 - b0;
-  const Vector3d w = a0 - b0;
-  const double aa = da * da, bb = db * db, ab = da * db, aw = da * w, bw = db * w;
-  const double denom = aa * bb - ab * ab;
-  if (!(aa > 0.0) || !(bb > 0.0)) return r;
-  if (!(denom > 1e-24 * aa * bb)) return r;
-  const double s = (ab * bw - bb * aw) / denom;
-  const double t = (aa * bw - ab * aw) / denom;
+  const Vector3d w = b0 - a0;
+  const Vector3d n = ON_CrossProduct(da, db);
+  const double nn = n * n;
+  if (!(nn > 1e-24 * (da * da) * (db * db))) return MeetResult();
+  const double s = (ON_CrossProduct(w, db) * n) / nn;
+  const double t = (ON_CrossProduct(w, da) * n) / nn;
   const Point3d pa = a0 + da * s;
   const Point3d pb = b0 + db * t;
-  if (pa.DistanceTo(pb) > tolerance) return r;
+  if (pa.DistanceTo(pb) > tolerance) return MeetResult();
+  MeetResult r;
   r.point = pa + (pb - pa) / 2.0;
   r.moved_a = a0.DistanceTo(r.point) <= a1.DistanceTo(r.point) ? 0 : 1;
   r.moved_b = b0.DistanceTo(r.point) <= b1.DistanceTo(r.point) ? 0 : 1;
@@ -159,7 +156,7 @@ inline bool GrevilleEditPoints(const NurbsCurve& curve, std::vector<Point3d>& ou
   out.clear();
   const int p = curve.Degree();
   const int n = curve.ControlPointCount();
-  if (p < 1 || n < p + 1) return false;
+  if (n < 1) return false;
   for (int i = 0; i < n; ++i) {
     double g = 0.0;
     for (int j = 0; j < p; ++j) g += curve.KnotAt(i + j);
@@ -210,31 +207,31 @@ struct EndPair {
 // Groups curves into chains: two curves are linked when an end of one is within `tolerance` (inclusive) of an end of the other;
 // a chain is a connected set. Chains list their members in increasing index and are ordered by their smallest member.
 inline std::vector<std::vector<int>> ChainCurves(const std::vector<EndPair>& ends, double tolerance) {
-  const int n = static_cast<int>(ends.size());
-  std::vector<int> group(static_cast<std::size_t>(n));
-  for (int i = 0; i < n; ++i) group[static_cast<std::size_t>(i)] = i;
-  for (int i = 0; i < n; ++i) {
-    for (int j = i + 1; j < n; ++j) {
-      const EndPair& x = ends[static_cast<std::size_t>(i)];
-      const EndPair& y = ends[static_cast<std::size_t>(j)];
+  const std::size_t n = ends.size();
+  std::vector<int> group(n);
+  std::iota(group.begin(), group.end(), 0);
+  for (std::size_t i = 0; i < n; ++i) {
+    for (std::size_t j = i + 1; j < n; ++j) {
+      const EndPair& x = ends.at(i);
+      const EndPair& y = ends.at(j);
       const bool touch = x.start.DistanceTo(y.start) <= tolerance || x.start.DistanceTo(y.end) <= tolerance ||
                          x.end.DistanceTo(y.start) <= tolerance || x.end.DistanceTo(y.end) <= tolerance;
       if (!touch) continue;
-      const int gi = group[static_cast<std::size_t>(i)], gj = group[static_cast<std::size_t>(j)];
+      const int gi = group.at(i), gj = group.at(j);
       if (gi == gj) continue;
-      for (int k = 0; k < n; ++k)
-        if (group[static_cast<std::size_t>(k)] == gj) group[static_cast<std::size_t>(k)] = gi;
+      for (std::size_t k = 0; k < n; ++k)
+        if (group.at(k) == gj) group.at(k) = gi;
     }
   }
   std::vector<std::vector<int>> chains;
   std::vector<int> seen;
-  for (int i = 0; i < n; ++i) {
-    const int g = group[static_cast<std::size_t>(i)];
+  for (std::size_t i = 0; i < n; ++i) {
+    const int g = group.at(i);
     if (std::find(seen.begin(), seen.end(), g) != seen.end()) continue;
     seen.push_back(g);
     std::vector<int> members;
-    for (int k = 0; k < n; ++k)
-      if (group[static_cast<std::size_t>(k)] == g) members.push_back(k);
+    for (std::size_t k = 0; k < n; ++k)
+      if (group.at(k) == g) members.push_back(static_cast<int>(k));
     chains.push_back(members);
   }
   return chains;
@@ -254,29 +251,28 @@ struct PolygonProperties {
   Point3d centroid;
 };
 
-// Area and centroid of a closed planar polygon (vertices in order, the closing edge implied; a repeated last vertex is dropped) in
-// space: the area is half the length of the sum of the cross products of consecutive vertices, taken about the first vertex; the
-// centroid is the area-weighted mean of the fan triangles. Refused when fewer than 3 vertices remain, when a vertex is farther than
-// `tolerance` from the plane through the vertices, or when the area is 0.
-inline bool PlanarPolygonProperties(std::vector<Point3d> pts, double tolerance, PolygonProperties& out) {
-  if (pts.size() >= 2 && pts.front().DistanceTo(pts.back()) == 0.0) pts.pop_back();
+// Area and centroid of a closed planar polygon (vertices in order, the closing edge implied; a repeated last vertex adds a zero-area
+// fan triangle and changes nothing) in space: the area is the length of the sum of the fan triangles' cross-product halves about the
+// first vertex; the centroid is the area-weighted mean of the fan triangle centroids. Refused when a vertex is farther than
+// `tolerance` from the plane through the first vertex with that normal, or when the area is 0 (fewer than 3 distinct vertices, or
+// collinear ones).
+inline bool PlanarPolygonProperties(const std::vector<Point3d>& pts, double tolerance, PolygonProperties& out) {
   const std::size_t n = pts.size();
-  if (n < 3) return false;
   Vector3d normal(0, 0, 0);
-  for (std::size_t i = 1; i + 1 < n; ++i) normal = normal + ON_CrossProduct(pts[i] - pts[0], pts[i + 1] - pts[0]) / 2.0;
+  for (std::size_t i = 1; i + 1 < n; ++i) normal = normal + ON_CrossProduct(pts.at(i) - pts.at(0), pts.at(i + 1) - pts.at(0)) / 2.0;
   const double area = normal.Length();
   if (!(area > 0.0)) return false;
   const Vector3d unit = normal / area;
   for (std::size_t i = 0; i < n; ++i)
-    if (std::fabs((pts[i] - pts[0]) * unit) > tolerance) return false;
+    if (std::fabs((pts.at(i) - pts.at(0)) * unit) > tolerance) return false;
   Vector3d weighted(0, 0, 0);
   for (std::size_t i = 1; i + 1 < n; ++i) {
-    const Vector3d u = pts[i] - pts[0], v = pts[i + 1] - pts[0];
+    const Vector3d u = pts.at(i) - pts.at(0), v = pts.at(i + 1) - pts.at(0);
     const double s = (ON_CrossProduct(u, v) / 2.0) * unit;
     weighted = weighted + (u + v) * (s / 3.0);
   }
   out.area = area;
-  out.centroid = pts[0] + weighted / area;
+  out.centroid = pts.at(0) + weighted / area;
   return true;
 }
 
