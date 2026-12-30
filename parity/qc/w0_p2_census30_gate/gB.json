@@ -67,13 +67,13 @@
  "files": [
   "dino8-kernel/include/dino8/kernel/datamodel_census30_table.h"
  ],
- "commit": "3748188008ecfe00cb1654f09ec5a0c6da83101d",
- "seed": "37",
+ "commit": "6e4d1af91b081e8ca31394800cf24bcbb9713907",
+ "seed": "41",
  "executed_line_count": 8,
  "candidate_mutants": 2,
  "baseline": {
   "extra::DatamodelCensus30Row1218": {
-   "seconds": 0.07,
+   "seconds": 0.04,
    "checks_ok": 8,
    "status": "survived",
    "first_fail": null,
@@ -83,7 +83,7 @@
    "ok_hash": "fabc6a54d65af37f"
   },
   "extra::DatamodelCensus30Row1219": {
-   "seconds": 0.05,
+   "seconds": 0.04,
    "checks_ok": 8,
    "status": "survived",
    "first_fail": null,
@@ -93,7 +93,7 @@
    "ok_hash": "7e99a4bc57883f0e"
   },
   "extra::DatamodelCensus30Row1220": {
-   "seconds": 0.06,
+   "seconds": 0.04,
    "checks_ok": 8,
    "status": "survived",
    "first_fail": null,
@@ -153,7 +153,7 @@
    "ok_hash": "91e5d1bce760e7a9"
   },
   "extra::DatamodelCensus30Row1226": {
-   "seconds": 0.03,
+   "seconds": 0.04,
    "checks_ok": 8,
    "status": "survived",
    "first_fail": null,
@@ -263,7 +263,7 @@
    "ok_hash": "0f049b435ea79a2f"
   },
   "extra::DatamodelCensus30Row1238": {
-   "seconds": 0.07,
+   "seconds": 0.04,
    "checks_ok": 8,
    "status": "survived",
    "first_fail": null,
@@ -293,7 +293,7 @@
    "ok_hash": "8f1f02a9c1cafa56"
   },
   "extra::DatamodelCensus30Row1244": {
-   "seconds": 0.04,
+   "seconds": 0.03,
    "checks_ok": 8,
    "status": "survived",
    "first_fail": null,
@@ -303,7 +303,7 @@
    "ok_hash": "11c28e9bf522448a"
   },
   "extra::DatamodelCensus30Row1245": {
-   "seconds": 0.06,
+   "seconds": 0.04,
    "checks_ok": 8,
    "status": "survived",
    "first_fail": null,
@@ -313,7 +313,7 @@
    "ok_hash": "f475b57999af66b2"
   },
   "extra::DatamodelCensus30Row1246": {
-   "seconds": 0.04,
+   "seconds": 0.06,
    "checks_ok": 8,
    "status": "survived",
    "first_fail": null,
@@ -343,7 +343,7 @@
    "ok_hash": "fc7407dfa168509d"
   },
   "extra::DatamodelCensus30Row1250": {
-   "seconds": 0.05,
+   "seconds": 0.06,
    "checks_ok": 8,
    "status": "survived",
    "first_fail": null,
@@ -353,7 +353,7 @@
    "ok_hash": "5cf0a1015974ac6f"
   },
   "extra::DatamodelCensus30Row1251": {
-   "seconds": 0.05,
+   "seconds": 0.04,
    "checks_ok": 8,
    "status": "survived",
    "first_fail": null,
@@ -363,7 +363,7 @@
    "ok_hash": "015b259486b8c0a0"
   },
   "extra::DatamodelCensus30Row1252": {
-   "seconds": 0.05,
+   "seconds": 0.04,
    "checks_ok": 8,
    "status": "survived",
    "first_fail": null,
@@ -393,7 +393,7 @@
    "ok_hash": "2d2a0aed0955dca5"
   },
   "extra::DatamodelCensus30Row1265": {
-   "seconds": 0.04,
+   "seconds": 0.03,
    "checks_ok": 7,
    "status": "survived",
    "first_fail": null,
@@ -433,7 +433,7 @@
    "ok_hash": "cd669c5e28bf5ef1"
   },
   "extra::DatamodelCensus30Row1274": {
-   "seconds": 0.05,
+   "seconds": 0.04,
    "checks_ok": 7,
    "status": "survived",
    "first_fail": null,
@@ -453,7 +453,7 @@
    "ok_hash": "375462e272decd93"
   },
   "extra::DatamodelCensus30Row1277": {
-   "seconds": 0.04,
+   "seconds": 0.03,
    "checks_ok": 7,
    "status": "survived",
    "first_fail": null,
@@ -463,7 +463,7 @@
    "ok_hash": "544b896c4a438715"
   },
   "extra::DatamodelCensus30Row1281": {
-   "seconds": 0.05,
+   "seconds": 0.04,
    "checks_ok": 7,
    "status": "survived",
    "first_fail": null,
@@ -473,7 +473,7 @@
    "ok_hash": "a505f8d105c5004d"
   },
   "extra::DatamodelCensus30Row1282": {
-   "seconds": 0.04,
+   "seconds": 0.03,
    "checks_ok": 7,
    "status": "survived",
    "first_fail": null,
@@ -503,7 +503,7 @@
    "ok_hash": "5f01bc398b9ba3f1"
   },
   "extra::DatamodelCensus30Row1285": {
-   "seconds": 0.04,
+   "seconds": 0.03,
    "checks_ok": 7,
    "status": "survived",
    "first_fail": null,
@@ -513,7 +513,7 @@
    "ok_hash": "54d1e65a89fc1c2e"
   },
   "extra::DatamodelCensus30Row1286": {
-   "seconds": 0.05,
+   "seconds": 0.03,
    "checks_ok": 7,
    "status": "survived",
    "first_fail": null,
@@ -523,7 +523,7 @@
    "ok_hash": "4d715e6d1a3e6636"
   },
   "extra::DatamodelCensus30Row1287": {
-   "seconds": 0.06,
+   "seconds": 0.04,
    "checks_ok": 7,
    "status": "survived",
    "first_fail": null,
@@ -593,7 +593,7 @@
    "ok_hash": "71d30d38640729de"
   },
   "extra::DatamodelCensus30Row1345": {
-   "seconds": 0.03,
+   "seconds": 0.04,
    "checks_ok": 6,
    "status": "survived",
    "first_fail": null,
@@ -623,7 +623,7 @@
    "ok_hash": "a7b5a3d168be22ab"
   },
   "extra::DatamodelCensus30Row1426": {
-   "seconds": 0.03,
+   "seconds": 0.04,
    "checks_ok": 6,
    "status": "survived",
    "first_fail": null,
@@ -684,7 +684,7 @@
  "kills": [
   {
    "file": "dino8-kernel/include/dino8/kernel/datamodel_census30_table.h",
-   "line": 240,
+   "line": 242,
    "function": "dino8::kernel::datamodel_census30::TypeTable()",
    "original": "  return table;",
    "mutated": "  return {};",
@@ -696,7 +696,7 @@
   },
   {
    "file": "dino8-kernel/include/dino8/kernel/datamodel_census30_table.h",
-   "line": 262,
+   "line": 264,
    "function": "dino8::kernel::datamodel_census30::ManagerTable()",
    "original": "  return table;",
    "mutated": "  return {};",
@@ -728,14 +728,14 @@
   }
  },
  "seconds": {
-  "wall_total": 12.1,
-  "per_mutant_wall": 6.04,
+  "wall_total": 11.8,
+  "per_mutant_wall": 5.89,
   "per_mutant_worker_mean": 0.03,
   "build_mean": null,
   "test_mean": 0.03,
-  "baseline_tests": 2.5,
+  "baseline_tests": 2.3,
   "jobs": 2,
-  "schemata_build_total": 7.7,
+  "schemata_build_total": 7.3,
   "end_to_end": 27.6
  },
  "jobs": 2,
@@ -758,25 +758,8 @@
  "all_mutants": [
   {
    "file": "dino8-kernel/include/dino8/kernel/datamodel_census30_table.h",
-   "line": 240,
+   "line": 242,
    "function": "dino8::kernel::datamodel_census30::TypeTable()",
-   "operator": "return-default",
-   "desc": "return <expr> -> return {}",
-   "original": "  return table;",
-   "mutated": "  return {};",
-   "mutant_id": 1,
-   "path": "schemata",
-   "killed_by": "extra::DatamodelCensus30Row1218",
-   "status": "killed",
-   "tag": "crash",
-   "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.02,
-   "seconds": 0.02
-  },
-  {
-   "file": "dino8-kernel/include/dino8/kernel/datamodel_census30_table.h",
-   "line": 262,
-   "function": "dino8::kernel::datamodel_census30::ManagerTable()",
    "operator": "return-default",
    "desc": "return <expr> -> return {}",
    "original": "  return table;",
@@ -787,8 +770,25 @@
    "status": "killed",
    "tag": "crash",
    "first_failing_check": "terminated by signal 11",
-   "test_seconds": 0.03,
-   "seconds": 0.03
+   "test_seconds": 0.02,
+   "seconds": 0.02
+  },
+  {
+   "file": "dino8-kernel/include/dino8/kernel/datamodel_census30_table.h",
+   "line": 264,
+   "function": "dino8::kernel::datamodel_census30::ManagerTable()",
+   "operator": "return-default",
+   "desc": "return <expr> -> return {}",
+   "original": "  return table;",
+   "mutated": "  return {};",
+   "mutant_id": 1,
+   "path": "schemata",
+   "killed_by": "extra::DatamodelCensus30Row1218",
+   "status": "killed",
+   "tag": "crash",
+   "first_failing_check": "terminated by signal 11",
+   "test_seconds": 0.04,
+   "seconds": 0.04
   }
  ]
 }
