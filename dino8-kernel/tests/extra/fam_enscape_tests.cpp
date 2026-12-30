@@ -10,6 +10,8 @@ D8_EXTRA_TEST(FamEnscapeDecalOpacityOnScreen) {
   fam_enscape::CheckGroup("D8-ENSCAPE-SPLITB-0601", cases, fam_enscape::Run0601, 1);
   // clause: D8-ENSCAPE-SPLITB-0601 c2
   fam_enscape::CheckGroup("D8-ENSCAPE-SPLITB-0601", cases, fam_enscape::Run0601, 2);
+  // clause: D8-ENSCAPE-SPLITB-0601 c3
+  fam_enscape::CheckGroup("D8-ENSCAPE-SPLITB-0601", cases, fam_enscape::Run0601, 3);
 }
 
 D8_EXTRA_TEST(FamEnscapeHostUnitNamesAndLengths) {

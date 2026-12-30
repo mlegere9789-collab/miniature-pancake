@@ -30,5 +30,13 @@
   "mutated": "    size_t v2 = std::min(v1 + 1, nv + 1);",
   "status": "killed (asan)",
   "asan": "==21465==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50200000ad98 at pc 0x55db54d4d065 bp 0x7ffe4fd684d0 sp 0x7ffe4fd684c0"
+ },
+ {
+  "file": "dino8-kernel/include/dino8/kernel/outscape_calc.h",
+  "line": 365,
+  "original": "    while (h1 + 1 < nh - 1 && hAngles[h1 + 1] < h) ++h1;",
+  "mutated": "    while (h1 + 1 < nh + 1 && hAngles[h1 + 1] < h) ++h1;",
+  "status": "killed (asan)",
+  "asan": "==9159==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x5020000036b8 at pc 0x55cbc03f8756 bp 0x7ffd0a6bbc00 sp 0x7ffd0a6bbbf0"
  }
 ]

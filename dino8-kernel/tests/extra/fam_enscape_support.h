@@ -187,7 +187,7 @@ inline Vec Run1804(const Case& c) {
     for (const os::Rgb3& px : m.exposed) t += os::ToneReinhard(os::Rec709Luminance(px));
     return t / static_cast<double>(m.exposed.size());
   };
-  return {mean(n), mean(d), n.scale, d.scale};
+  return {mean(n), mean(d), n.scale, d.scale, mean(d) - mean(n), n.scale > d.scale ? 1.0 : 0.0};
 }
 
 // ---- textures and shading --------------------------------------------------------------------------------------------------------
