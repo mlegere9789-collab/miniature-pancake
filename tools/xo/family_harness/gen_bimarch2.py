@@ -352,7 +352,8 @@ def sslant(L, h, ang, layers):
 for lab, L, h, ang, ly in [("10 degrees one layer", 5.0, 3.0, 10.0, [0.3]), ("zero angle", 4.0, 2.5, 0.0, [0.1, 0.2]), ("30 degrees three layers", 6.0, 3.0, 30.0, [0.05, 0.2, 0.02]),
                            ("60 degrees", 2.0, 1.0, 60.0, [0.3]), ("89 degrees", 2.0, 1.0, 89.0, [0.1]), ("90 refused", 2.0, 1.0, 90.0, [0.3]), ("negative angle refused", 2.0, 1.0, -1.0, [0.3]),
                            ("no layer refused", 2.0, 1.0, 10.0, []), ("zero layer refused", 2.0, 1.0, 10.0, [0.3, 0.0]), ("zero length refused", 0.0, 1.0, 10.0, [0.3]),
-                           ("zero height refused", 2.0, 0.0, 10.0, [0.3])]:
+                           ("zero height refused", 2.0, 0.0, 10.0, [0.3]), ("short wall of 0.5", 0.5, 1.0, 10.0, [0.3]), ("low wall of 0.5", 2.0, 0.5, 10.0, [0.3]),
+                           ("small angle of 0.5", 2.0, 1.0, 0.5, [0.3]), ("angle of 89.5", 2.0, 1.0, 89.5, [0.3])]:
     t.add(lab, [L, h, ang] + ly, sslant(L, h, ang, ly))
 
 # ------------------------------------------------------------------------------------------------------ pattern division (TOOLBOX-0046)
