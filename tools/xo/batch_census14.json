@@ -4,13 +4,13 @@
  "scope_note": "These credits cover 10 Grasshopper census rows (matrix row swap, list blur, repeated neighbours, member replacement, majority, subset, gate routing, tree split by path mask, time from fractional parts, fillet by distance), each rewritten into a measurable clause set and pinned by tables from independent Python oracles; none claims equality with the reference application output.",
  "claim_map": {
   "file": "dino8-kernel/src/gh_censusfourteen.cpp",
-  "note": "Claimed code: the ten functions of gh_censusfourteen.cpp (lines 9-127), gated with every mutant the tool generates for those lines (--max-per-line 100, --max 3000, both above the candidate count 271, so nothing is sampled out), at the branch tip, seed 6203; earlier tuning runs used seeds 4141 and 9157. Survivors are labelled in censusfourteen_survivor_labels.json. The header declares the functions and the small result types and holds no logic.",
+  "note": "Claimed code: the ten functions of gh_censusfourteen.cpp (lines 10-129), gated with every mutant the tool generates for those lines (--max-per-line 100, --max 3000, both above the candidate count 271, so nothing is sampled out), at the branch tip, seed 7719; earlier runs used seeds 6203, 4141 and 9157. Survivors are labelled in censusfourteen_survivor_labels.json. The header declares the functions and the small result types and holds no logic.",
   "tests_run": "all 10 tests of the family",
   "groups": [
    {
     "gate": "parity/qc/w0_p2_census14_gate/lists.json",
     "file": "dino8-kernel/src/gh_censusfourteen.cpp",
-    "lines": "9-127",
+    "lines": "10-129",
     "what": "SwapRows, BlurNumbers, DeleteConsecutive, ReplaceMembers, SetMajority, IsSubSet, StreamGate, SplitTree, SmoothTime, FilletByDistance",
     "excluded": "nothing inside the listed functions",
     "rows": [

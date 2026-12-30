@@ -2,7 +2,7 @@
  {
   "gate": "lists",
   "file": "dino8-kernel/src/gh_censusfourteen.cpp",
-  "line": 21,
+  "line": 23,
   "operator": "relational",
   "mutation": "< -> <=",
   "label": "equivalent",
@@ -11,7 +11,7 @@
  {
   "gate": "lists",
   "file": "dino8-kernel/src/gh_censusfourteen.cpp",
-  "line": 21,
+  "line": 23,
   "operator": "literal-int",
   "mutation": "0 -> 1",
   "label": "equivalent",
@@ -20,7 +20,7 @@
  {
   "gate": "lists",
   "file": "dino8-kernel/src/gh_censusfourteen.cpp",
-  "line": 22,
+  "line": 24,
   "operator": "relational",
   "mutation": "> -> >=",
   "label": "equivalent",
@@ -29,7 +29,7 @@
  {
   "gate": "lists",
   "file": "dino8-kernel/src/gh_censusfourteen.cpp",
-  "line": 22,
+  "line": 24,
   "operator": "literal-int",
   "mutation": "1 -> 2",
   "label": "equivalent",
@@ -38,7 +38,7 @@
  {
   "gate": "lists",
   "file": "dino8-kernel/src/gh_censusfourteen.cpp",
-  "line": 35,
+  "line": 37,
   "operator": "literal-int",
   "mutation": "1 -> 2",
   "label": "equivalent",
@@ -47,7 +47,7 @@
  {
   "gate": "lists",
   "file": "dino8-kernel/src/gh_censusfourteen.cpp",
-  "line": 74,
+  "line": 76,
   "operator": "literal-int",
   "mutation": "1 -> 0",
   "label": "equivalent",
@@ -56,34 +56,25 @@
  {
   "gate": "lists",
   "file": "dino8-kernel/src/gh_censusfourteen.cpp",
-  "line": 111,
+  "line": 113,
   "operator": "relational",
   "mutation": "> -> >=",
   "label": "outside the claim",
-  "reason": "exact equality of an edge length with the 1e-12 limit cannot be built from a coordinate list; the claim says an edge of length below the limit counts as none, pinned at 1e-13 (refused) and 1e-10 (accepted)"
+  "reason": "exact equality of an edge length with the 1e-12 limit cannot be built from a coordinate list; the statement claims only that 1e-13 is refused and 1e-10 accepted, and the position of the limit between them is in the remainder row"
  },
  {
   "gate": "lists",
   "file": "dino8-kernel/src/gh_censusfourteen.cpp",
-  "line": 115,
+  "line": 117,
   "operator": "relational",
   "mutation": "< -> <=",
   "label": "outside the claim",
-  "reason": "exact equality of the computed sine of the corner with 1e-9 cannot be built from a coordinate list; pinned at 5e-9 (refused) and 5e-7 (accepted) on both sides"
+  "reason": "exact equality of the computed sine of the corner with 1e-9 cannot be built from a coordinate list; the statement claims only that sine 5e-10 is refused and 5e-7 accepted, and the position of the limit between them is in the remainder row"
  },
  {
   "gate": "lists",
   "file": "dino8-kernel/src/gh_censusfourteen.cpp",
-  "line": 117,
-  "operator": "literal-int",
-  "mutation": "0 -> 1",
-  "label": "equivalent",
-  "reason": "(1 - cos)/sin and sin/(1 + cos) are the same tangent of the half angle (identity), so choosing the other one gives the same radius up to rounding, which the tolerance of the tests does not see for the blunt and right-angle corners"
- },
- {
-  "gate": "lists",
-  "file": "dino8-kernel/src/gh_censusfourteen.cpp",
-  "line": 117,
+  "line": 119,
   "operator": "relational",
   "mutation": "< -> <=",
   "label": "equivalent",
@@ -92,7 +83,7 @@
  {
   "gate": "lists",
   "file": "dino8-kernel/src/gh_censusfourteen.cpp",
-  "line": 119,
+  "line": 121,
   "operator": "relational",
   "mutation": "> -> >=",
   "label": "equivalent",
