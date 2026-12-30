@@ -1,0 +1,11 @@
+[
+{"file":"dino8-kernel/include/dino8/kernel/bim8_misc.h","line":304,"original":"thickness = 0.0","mutated":"thickness = 1.0","status":"killed"},
+{"file":"dino8-kernel/include/dino8/kernel/bim8_misc.h","line":305,"original":"SkinType::Other","mutated":"SkinType::Core","status":"killed"},
+{"file":"dino8-kernel/include/dino8/kernel/bim8_misc.h","line":305,"original":"SkinType::Other","mutated":"SkinType::Finish","status":"killed"},
+{"file":"dino8-kernel/include/dino8/kernel/bim8_misc.h","line":306,"original":"end_lines = false","mutated":"end_lines = true","status":"killed"},
+{"file":"dino8-kernel/include/dino8/kernel/bim8_misc.h","line":308,"original":"\"solid\"","mutated":"\"dashed\"","status":"killed"},
+{"file":"dino8-kernel/include/dino8/kernel/bim8_misc.h","line":308,"original":"\"solid\"","mutated":"\"\"","status":"killed"},
+{"file":"dino8-kernel/include/dino8/kernel/bim8_misc.h","line":308,"original":"pen = 1","mutated":"pen = 2","status":"killed"},
+{"file":"dino8-kernel/include/dino8/kernel/bim8_misc.h","line":308,"original":"pen = 1","mutated":"pen = 0","status":"killed"},
+{"file":"dino8-kernel/include/dino8/kernel/bim8_misc.h","line":341,"original":"return skins_;","mutated":"static const std::vector<Skin> e; return e;","status":"killed"},
+{"file":"dino8-kernel/include/dino8/kernel/bim8_misc.h","line":342,"original":"return lines_;","mutated":"static const std::vector<SepLine> e; return e;","status":"killed"}]
