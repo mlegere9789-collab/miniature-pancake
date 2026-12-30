@@ -108,6 +108,7 @@ add_library(dino8_kernel STATIC
   src/mesh_sq28.cpp
   src/modifiers_sq29.cpp
   src/colornodes_sq29.cpp
+  src/cmpnodes_censusnineteen.cpp
   src/geonodes_sq29.cpp
   src/geonodes_more_sq29.cpp
   src/cad2d_draft2d.cpp
