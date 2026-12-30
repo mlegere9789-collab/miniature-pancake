@@ -823,7 +823,7 @@ def geo_extrude_region():
             G.case_region("3x3 sheet, a 2x2 block of four quads up 0.5: the inner edges get no wall", G.grid(3, 3), [0, 1, 3, 4], 0.5),
             G.case_region("3x3 sheet, an L of three quads (0, 1, 3) with the corner quad first: one region", G.grid(3, 3), [0, 1, 3], 0.75),
             G.case_region("3x3 sheet, a plus of five quads around the centre: one region", G.grid(3, 3), [4, 1, 3, 5, 7], 0.5),
-            G.case_region("3x3 sheet, a hook of five quads (0, 1, 2, 3, 6): one region", G.grid(3, 3), [0, 1, 2, 3, 6], -0.5),
+            G.case_region("3x3 sheet, a bent chain of five quads (0, 1, 2, 3, 6): one region", G.grid(3, 3), [0, 1, 2, 3, 6], -0.5),
             G.case_region("cube top and bottom together out 1 (two regions)", G.cube(), [0, 5], 1.0),
             G.case_region("three triangles on one edge, the last two selected: they form one region", NONMANIFOLD, [1, 2], 0.5),
             G.case_region("face index 6 on a cube", G.cube(), [6], 1.0, throws=True),
