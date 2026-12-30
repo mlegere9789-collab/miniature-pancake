@@ -1,0 +1,63 @@
+{
+ "file": "dino8-kernel/include/dino8/kernel/nodemath_censustwelve.h",
+ "note": "Claimed code: the whole header nodemath_censustwelve.h except the three result-struct declarations at the top and the namespace end. Each group is gated with every mutant the tool generates for its lines (--max-per-line 100, above the largest per-line count, --max 3000, above the candidate count). logic (seed 71) and rot (seed 72) were run at commit 6a7e5c18; the later commits change only lines of the strokes group (one added line in SharpEdgesByAngle, which moved the strokes range by one line) and Register, manifest and gate-record files, and strokes (seed 83) was run at commit db982e96. Counts: valid = tried minus compile_failed: logic 111 (111 killed, 0 survived), rot 451 (444, 7), strokes 295 (287, 8).",
+ "tests_run": "extra::FamCensusTwelveBooleanMath, Compare, BitMath, AxisAngle, EulerToRotation, InvertRotation, RotateRotation, RotateVector, AlignRotation, MultiplyMatrices, SeparateTransform, SharpEdgesByAngle, StrokeSubdivide, StrokeArray, StrokeSmooth, StrokeSimplify",
+ "groups": [
+  {
+   "gate": "parity/qc/w0_p2_census12_gate/logic.json",
+   "file": "dino8-kernel/include/dino8/kernel/nodemath_censustwelve.h",
+   "lines": "42-103",
+   "what": "the vector helpers (IsFinite3, Sub3, Add3, Mul3, Dot3, Cross3, Len3) that every row relies on, BooleanMath, CompareNumbers and BitMath",
+   "excluded": "the declarations of the structs V3, Quat, Edge (lines 22-40)",
+   "rows": [
+    "D8-BLENDER-CENSUS-0392",
+    "D8-BLENDER-CENSUS-0391",
+    "D8-BLENDER-CENSUS-0420",
+    "D8-BLENDER-CENSUS-0401",
+    "D8-BLENDER-CENSUS-0402",
+    "D8-BLENDER-CENSUS-0403",
+    "D8-BLENDER-CENSUS-0404",
+    "D8-BLENDER-CENSUS-0405",
+    "D8-BLENDER-CENSUS-0407",
+    "D8-BLENDER-CENSUS-0412",
+    "D8-BLENDER-CENSUS-0414",
+    "D8-BLENDER-CENSUS-0243",
+    "D8-BLENDER-CENSUS-0254",
+    "D8-BLENDER-CENSUS-0244",
+    "D8-BLENDER-CENSUS-0253",
+    "D8-BLENDER-CENSUS-0252"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census12_gate/rot.json",
+   "file": "dino8-kernel/include/dino8/kernel/nodemath_censustwelve.h",
+   "lines": "105-260",
+   "what": "Hamilton, Canonical, AxisAngleToRotation, EulerToRotation, Normalised, InvertRotation, RotateRotation, RotateVector, AlignRotationToVector, MultiplyMatrices and SeparateTransform (with the struct Parts declaration inside the range)",
+   "excluded": "none",
+   "rows": [
+    "D8-BLENDER-CENSUS-0401",
+    "D8-BLENDER-CENSUS-0402",
+    "D8-BLENDER-CENSUS-0403",
+    "D8-BLENDER-CENSUS-0404",
+    "D8-BLENDER-CENSUS-0405",
+    "D8-BLENDER-CENSUS-0407",
+    "D8-BLENDER-CENSUS-0412",
+    "D8-BLENDER-CENSUS-0414"
+   ]
+  },
+  {
+   "gate": "parity/qc/w0_p2_census12_gate/strokes.json",
+   "file": "dino8-kernel/include/dino8/kernel/nodemath_censustwelve.h",
+   "lines": "262-411",
+   "what": "SharpEdgesByAngle, SubdivideStroke, ArrayStroke, SmoothStroke, DistanceSquaredToSegment and SimplifyStroke",
+   "excluded": "none",
+   "rows": [
+    "D8-BLENDER-CENSUS-0243",
+    "D8-BLENDER-CENSUS-0254",
+    "D8-BLENDER-CENSUS-0244",
+    "D8-BLENDER-CENSUS-0253",
+    "D8-BLENDER-CENSUS-0252"
+   ]
+  }
+ ]
+}

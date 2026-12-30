@@ -1,0 +1,137 @@
+[
+ {
+  "gate": "parity/qc/w0_p2_census12_gate/rot.json",
+  "file": "dino8-kernel/include/dino8/kernel/nodemath_censustwelve.h",
+  "line": 115,
+  "operator": "relational",
+  "mutation": "< -> <= in: flip = first < 0;",
+  "label": "equivalent",
+  "reason": "first is the first non-zero of x, y, z; it differs from 0 whenever the quaternion is not the zero quaternion, and every caller passes a unit quaternion (Normalised refuses a length of 1e-12 or less, the other two callers build unit quaternions), so `first < 0` and `first <= 0` agree"
+ },
+ {
+  "gate": "parity/qc/w0_p2_census12_gate/rot.json",
+  "file": "dino8-kernel/include/dino8/kernel/nodemath_censustwelve.h",
+  "line": 191,
+  "operator": "relational",
+  "mutation": "< -> <= in: if (1.0 + c < 1e-9) {",
+  "label": "equivalent",
+  "reason": "1.0 + c with c a double in [-1, 1] is a multiple of 2^-53 (Sterbenz), and the double nearest 1e-9 is not (1e-9 * 2^53 is not an integer), so 1.0 + c can never equal 1e-9 and `<` and `<=` agree"
+ },
+ {
+  "gate": "parity/qc/w0_p2_census12_gate/rot.json",
+  "file": "dino8-kernel/include/dino8/kernel/nodemath_censustwelve.h",
+  "line": 192,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 3 in: const int h = (axis + 1) % 3;",
+  "label": "equivalent",
+  "reason": "axis + 1 is 1, 2 or 3 and a C++ remainder takes the sign of its dividend, so x % -3 equals x % 3 for non-negative x"
+ },
+ {
+  "gate": "parity/qc/w0_p2_census12_gate/rot.json",
+  "file": "dino8-kernel/include/dino8/kernel/nodemath_censustwelve.h",
+  "line": 235,
+  "operator": "relational",
+  "mutation": "< -> <= in: if (Dot3(u0, Cross3(u1, u2)) < 0) return false;",
+  "label": "equivalent",
+  "reason": "the three columns were checked square to each other within 1e-9 of their lengths and are turned to unit length, so the triple product is +1 or -1 within 1e-8 and is never exactly 0; `< 0` and `<= 0` agree"
+ },
+ {
+  "gate": "parity/qc/w0_p2_census12_gate/rot.json",
+  "file": "dino8-kernel/include/dino8/kernel/nodemath_censustwelve.h",
+  "line": 241,
+  "operator": "literal-int",
+  "mutation": "1 -> 0 in: for (int k = 1; k < 4; ++k)",
+  "label": "equivalent",
+  "reason": "the loop starts the search for the largest pivot at k = 1 comparing against best = 0; starting at k = 0 only adds the comparison of pivot 0 with itself, which is false"
+ },
+ {
+  "gate": "parity/qc/w0_p2_census12_gate/rot.json",
+  "file": "dino8-kernel/include/dino8/kernel/nodemath_censustwelve.h",
+  "line": 242,
+  "operator": "relational",
+  "mutation": "> -> >= in: if (pivot.at(k) > pivot.at(best)) best = k;",
+  "label": "equivalent",
+  "reason": "`>` and `>=` differ only when two pivots are exactly equal; each of the four routes is an exact algebraic identity for the same quaternion, so either choice gives the same quaternion up to rounding of order 1e-16, far below the test tolerance"
+ },
+ {
+  "gate": "parity/qc/w0_p2_census12_gate/rot.json",
+  "file": "dino8-kernel/include/dino8/kernel/nodemath_censustwelve.h",
+  "line": 243,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 2 in: const double s = std::sqrt(pivot.at(best)) * 2;",
+  "label": "equivalent",
+  "reason": "a negative s negates all four parts of the quaternion exactly, and Canonical gives q and -q the same sign-fixed result (w not negative, or the first non-zero vector part positive when w is 0)"
+ },
+ {
+  "gate": "parity/qc/w0_p2_census12_gate/strokes.json",
+  "file": "dino8-kernel/include/dino8/kernel/nodemath_censustwelve.h",
+  "line": 275,
+  "operator": "arith",
+  "mutation": "+= -> -= in: n.x += (p.y - q.y) * (p.z + q.z);",
+  "label": "equivalent",
+  "reason": "the mutant negates the x component of the sum for every face, which reflects every face normal in the plane x = 0; a reflection keeps the angle between any two normals and the length of each, so no decision changes"
+ },
+ {
+  "gate": "parity/qc/w0_p2_census12_gate/strokes.json",
+  "file": "dino8-kernel/include/dino8/kernel/nodemath_censustwelve.h",
+  "line": 276,
+  "operator": "arith",
+  "mutation": "+= -> -= in: n.y += (p.z - q.z) * (p.x + q.x);",
+  "label": "equivalent",
+  "reason": "the mutant negates the y component of every face normal, a reflection in the plane y = 0, which keeps every angle between normals and every length"
+ },
+ {
+  "gate": "parity/qc/w0_p2_census12_gate/strokes.json",
+  "file": "dino8-kernel/include/dino8/kernel/nodemath_censustwelve.h",
+  "line": 277,
+  "operator": "arith",
+  "mutation": "+= -> -= in: n.z += (p.x - q.x) * (p.y + q.y);",
+  "label": "equivalent",
+  "reason": "the mutant negates the z component of every face normal, a reflection in the plane z = 0, which keeps every angle between normals and every length"
+ },
+ {
+  "gate": "parity/qc/w0_p2_census12_gate/strokes.json",
+  "file": "dino8-kernel/include/dino8/kernel/nodemath_censustwelve.h",
+  "line": 370,
+  "operator": "relational",
+  "mutation": "> -> >= in: if (!(l2 > 0)) return Dot3(Sub3(p, a), Sub3(p, a));",
+  "label": "equivalent",
+  "reason": "for l2 equal to 0 the mutant computes 0/0 = NaN, std::max(0.0, NaN) returns 0.0 and std::min(1.0, 0.0) is 0.0, so t is 0 and the point is measured to a, the same as the early return"
+ },
+ {
+  "gate": "parity/qc/w0_p2_census12_gate/strokes.json",
+  "file": "dino8-kernel/include/dino8/kernel/nodemath_censustwelve.h",
+  "line": 391,
+  "operator": "literal-int",
+  "mutation": "1 -> 2 in: double best = -1;",
+  "label": "equivalent",
+  "reason": "best only has to start below every squared distance, which are all at least 0; starting at 0 or -2 gives the same kept point, because a best of 0 never exceeds tolerance squared (>= 0) and so keeps nothing, as when no point beats -1"
+ },
+ {
+  "gate": "parity/qc/w0_p2_census12_gate/strokes.json",
+  "file": "dino8-kernel/include/dino8/kernel/nodemath_censustwelve.h",
+  "line": 391,
+  "operator": "literal-int",
+  "mutation": "1 -> 0 in: double best = -1;",
+  "label": "equivalent",
+  "reason": "best only has to start below every squared distance, which are all at least 0; starting at 0 or -2 gives the same kept point, because a best of 0 never exceeds tolerance squared (>= 0) and so keeps nothing, as when no point beats -1"
+ },
+ {
+  "gate": "parity/qc/w0_p2_census12_gate/strokes.json",
+  "file": "dino8-kernel/include/dino8/kernel/nodemath_censustwelve.h",
+  "line": 393,
+  "operator": "literal-int",
+  "mutation": "1 -> 0 in: for (std::size_t i = lo + 1; i < hi; ++i) {",
+  "label": "equivalent",
+  "reason": "the extra index (lo for the start, hi for the bound) is an end point of the chord, whose squared distance to the chord is 0 and never exceeds best, which is 0 or more after any real point and cannot be kept, as 0 does not exceed tolerance squared"
+ },
+ {
+  "gate": "parity/qc/w0_p2_census12_gate/strokes.json",
+  "file": "dino8-kernel/include/dino8/kernel/nodemath_censustwelve.h",
+  "line": 393,
+  "operator": "relational",
+  "mutation": "< -> <= in: for (std::size_t i = lo + 1; i < hi; ++i) {",
+  "label": "equivalent",
+  "reason": "the extra index (lo for the start, hi for the bound) is an end point of the chord, whose squared distance to the chord is 0 and never exceeds best, which is 0 or more after any real point and cannot be kept, as 0 does not exceed tolerance squared"
+ }
+]
