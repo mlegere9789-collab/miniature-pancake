@@ -45,7 +45,7 @@ def extents(src_path):
         elif ln.startswith("}  // namespace") and anon_start and "dino8" not in ln:
             anon.append([anon_start, n])
             anon_start = None
-        m = re.match(r"^[A-Za-z][\w:<>, ]*?[ &*](\w+)\(.*\)\s*(const\s*)?\{\s*$", ln)
+        m = re.match(r"^[A-Za-z][\w:<>, ]*?[ &*]\s*(?:\w+::)?(\w+)\(.*\)\s*(const\s*)?\{\s*$", ln)
         if m and not ln.startswith(("namespace", "template")) and anon_start is None:
             cur = [m.group(1), n]
         if cur and ln == "}" and anon_start is None:
@@ -71,7 +71,7 @@ def closure(funcs, body, name, seen=None):
 
 lines = []
 for r in rows:
-        funcs, anon, body = EXT[r["src"]]
+    funcs, anon, body = EXT[r["src"]]
     manifest["rows"].append({"id": r["id"], "tests": [r["test"]], "clauses": r["clauses"], "gate_files": rels, "own_mutants": 0, "own_killed": 0, "split_rows": [r["split_id"]],
                              "claim_map": {"file": r["src"], "functions": {f: [funcs[f]] for f in sorted(set().union(*[closure(funcs, body, fn) for fn in r["funcs"]] + [closure(funcs, body, "Commit"), closure(funcs, body, "Undo")]))}, "helpers_anonymous_namespace_lines": anon}})
     lines.append(json.dumps({"row": r["id"], "tests": [r["test"]], "files": [r["src"]], "gate_files": rels, "gate_kill_rate": round(rate, 4), "gate_mutants": valid,
