@@ -86,10 +86,11 @@ for lab, v, r, cl in [
     ("radius 2", [10.0, 0.0, 10.0, 0.0, 10.0, 0.0, 10.0], 2, "c1"),
     ("the ends use only the places that exist", [4.0, 8.0, 12.0], 1, "c2"), ("a single number stays", [5.5], 1, "c2"), ("two numbers", [2.0, 6.0], 1, "c2"),
     ("radius 0 changes nothing", [1.0, -2.0, 3.5], 0, "c3"), ("a radius beyond the list gives the overall mean everywhere", [1.0, 2.0, 6.0], 5, "c3"),
+    ("the largest int radius gives the overall mean everywhere", [1.0, 2.0, 6.0], 2147483647, "c3"), ("the largest int radius on a single number", [5.5], 2147483647, "c3"),
     ("an empty list gives an empty list", [], 2, "c3"), ("a constant list stays constant", [3.0, 3.0, 3.0, 3.0], 1, "c3"),
 ]:
     blur.append((lab, cl, v, r, False, blur_oracle(v, r), 1e-12))
-for lab, v, r in [("negative radius", [1.0, 2.0], -1), ("negative radius on an empty list", [], -3)]:
+for lab, v, r in [("negative radius", [1.0, 2.0], -1), ("negative radius on an empty list", [], -3), ("the most negative int radius", [1.0, 2.0], -2147483647 - 1)]:
     blur.append((lab, "c4", v, r, True, [], 1e-12))
 OUT["k_blur"] = ("BlurCase", [f'{{{q(l)}, {q(c)}, {dbls(v)}, {r}, {b(rf)}, {dbls(w)}, {d(t)}}}' for l, c, v, r, rf, w, t in blur])
 
@@ -291,6 +292,10 @@ for lab, a, bp, c, dist in [("tiny edges are still edges", (1e-10, 0.0), (0.0, 0
     t1, t2, cc, r = fillet_oracle_exact(a, bp, c, dist)
     for cl in ("c1", "c2"):
         fil.append((lab, cl, a, bp, c, dist, False, t1, t2, cc, r, 1e-15))
+for lab, a, bp, c, dist in [("an extremely sharp corner, compared by relative error 1e-12", (10.0, 0.0), (0.0, 0.0), (10.0, 1e-6), 1.0)]:
+    t1, t2, cc, r = fillet_oracle_exact(a, bp, c, dist)
+    for cl in ("c1", "c2"):
+        fil.append((lab, cl, a, bp, c, dist, False, t1, t2, cc, r, -1e-12))
 Z = (0.0, 0.0)
 for lab, a, bp, c, dist in [("a first edge shorter than the length limit", (1e-13, 0.0), (0.0, 0.0), (0.0, 5.0), 1e-13), ("a second edge shorter than the length limit", (5.0, 0.0), (0.0, 0.0), (0.0, 1e-13), 1e-13),
                             ("almost straight, closer than the limit", (10.0, 0.0), (0.0, 0.0), (-10.0, 5e-9), 1.0),("distance above the shorter edge", (6.0, 0.0), (0.0, 0.0), (0.0, 10.0), 6.001), ("distance zero", (6.0, 0.0), (0.0, 0.0), (0.0, 10.0), 0.0),
@@ -311,11 +316,11 @@ ROWS = [
          tol="exact equality of the matrix"),
     dict(id="D8-GH-CENSUS-0004", test="FamCensusFourteenSmoothTime", op="SmoothTime", table="k_time", fn="CheckTime", groups=["c1", "c2", "c3", "c4", "c5"], split="D8-GH-SPLITB-7402",
          statement="Dino 8 provides Construct Smooth Time (Maths > Time): from hours, minutes and seconds, each of which may be fractional or larger than its usual range, it forms the total number of seconds and returns whole days, an hour below 24, a minute below 60 and seconds below 60 with their fraction; it refuses a negative total (a negative part may be cancelled by a positive one), a value that is not a number, and a total above 1e12 seconds.",
-         rest="the component's own port names, its output as a time value of the reference application, and calendar dates", corpus="fourteen splits (whole, fractional, carrying and cancelled parts) and four refusals; expected values by exact rational arithmetic",
+         rest="the component's own port names, its output as a time value of the reference application, and calendar dates", corpus="sixteen splits (whole, fractional, carrying and cancelled parts) and six refusals; expected values by exact rational arithmetic",
          tol="seconds within 1e-9, whole fields exact"),
     dict(id="D8-GH-CENSUS-0005", test="FamCensusFourteenBlurNumbers", op="BlurNumbers", table="k_blur", fn="CheckBlur", groups=["c1", "c2", "c3", "c4"], split="D8-GH-SPLITB-7403",
-         statement="Dino 8 provides Blur Numbers (Maths > Util): each number of a list is replaced by the plain mean of the numbers from radius places before to radius places after it, using only the places that exist near the two ends; radius 0 changes nothing, a radius beyond the list gives the overall mean everywhere, an empty list gives an empty list, and a negative radius is refused leaving the result untouched.",
-         rest="the component's own parameters (strength, iterations, wrapping of a closed list) and the weighting it uses, which this window mean does not claim to equal", corpus="ten blur cases (interior, ends, radius 0, huge radius, empty, constant) and two refusals; means by explicit window slices",
+         statement="Dino 8 provides Blur Numbers (Maths > Util): each number of a list is replaced by the plain mean of the numbers from radius places before to radius places after it, using only the places that exist near the two ends; radius 0 changes nothing, a radius beyond the list (up to the largest int) gives the overall mean everywhere, an empty list gives an empty list, and a negative radius is refused leaving the result untouched.",
+         rest="the component's own parameters (strength, iterations, wrapping of a closed list) and the weighting it uses, which this window mean does not claim to equal", corpus="twelve blur cases (interior, ends, radius 0, huge radius up to the largest int, empty, single, constant) and three refusals; means by explicit window slices",
          tol="within 1e-12 of the mean"),
     dict(id="D8-GH-CENSUS-0007", test="FamCensusFourteenDeleteConsecutive", op="DeleteConsecutive", table="k_del", fn="CheckDelete", groups=["c1", "c2", "c3", "c4", "c5"], split="D8-GH-SPLITB-7404",
          statement="Dino 8 provides Delete Consecutive (Sets > Sets): every item equal to the item just before it is removed, so runs shrink to one item while equal items that are not neighbours stay; text compares by content with case counting; with the closed option the list is a ring and a last item equal to the first is removed too (the first stays); an empty list, one item and all-equal lists behave as the cases show.",
@@ -335,16 +340,16 @@ ROWS = [
          tol="exact truth value"),
     dict(id="D8-GH-CENSUS-0011", test="FamCensusFourteenSplitTree", op="SplitTree", table="k_split", fn="CheckSplit", groups=["c1", "c2", "c3", "c4", "c5"], split="D8-GH-SPLITB-7408",
          statement="Dino 8 provides Split Tree (Sets > Tree): a tree is a list of branches, each a path of whole numbers with its items; a mask is a list of whole numbers where -1 stands for any number; a branch matches when its path has the mask's length and agrees at every place that is not -1; matching and other branches come out as two trees in input order, every branch in exactly one of them, and the empty mask matches only the empty path.",
-         rest="the mask text syntax of the reference application (ranges, lists, negation), renumbering of paths, and the component's own port names", corpus="fourteen mask cases over two small trees and an empty tree",
+         rest="the mask text syntax of the reference application (ranges, lists, negation), renumbering of paths, and the component's own port names", corpus="fourteen mask cases over three non-empty trees (the third is the first plus a root path) and an empty tree",
          tol="exact branches in exact order"),
     dict(id="D8-GH-CENSUS-0013", test="FamCensusFourteenStreamGate", op="StreamGate", table="k_gate", fn="CheckGate", groups=["c1", "c2", "c3"], split="D8-GH-SPLITB-7409",
          statement="Dino 8 provides Stream Gate (Sets > Tree): the whole input list goes to the output list numbered by the gate (counted from 0) among the given number of outputs and every other output is empty; empty data gives all outputs empty; a gate that is negative or not below the output count, or fewer than one output, is refused leaving the result untouched.",
          rest="routing of trees by branch, wrapping of the gate, the component's own port names", corpus="seven routings and five refusals",
          tol="exact lists"),
     dict(id="D8-GH-CENSUS-0018", test="FamCensusFourteenFilletDistance", op="FilletByDistance", table="k_fil", fn="CheckFillet", groups=["c1", "c2", "c3"], split="D8-GH-SPLITB-7410",
-         statement="Dino 8 provides Fillet Distance (Curve > Util): for a corner at b between the straight edges b-a and b-c and a distance d, it returns the arc that touches both edges at distance d from b: tangent points b + d along each edge, radius d*tan(theta/2) with theta the angle between the edges, and the centre on the bisector at distance d/cos(theta/2) from b; it refuses d not above 0, d above the shorter edge, a zero length edge, and edges on one line.",
-         rest="fillets of whole polylines or curves, closed corners, trimming of the curve, and the component's own port names", corpus="nine corners (right angle both ways, 60 and 120 degrees, unequal, offset, sharp, open, distance equal to the shorter edge) pinned for tangent points and for radius and centre, and eight refusals; the oracle builds the circle from the normals at the tangent points",
-         tol="within 1e-10"),
+         statement="Dino 8 provides Fillet Distance (Curve > Util): for a corner at b between the straight edges b-a and b-c and a distance d, it returns the arc that touches both edges at distance d from b: tangent points b + d along each edge, radius d*tan(theta/2) with theta the angle between the edges, and the centre on the bisector at distance d/cos(theta/2) from b; it refuses d not above 0, d above the shorter edge, a zero length edge, and edges on one line. In this implementation an edge shorter than 1e-12 counts as zero length (pinned: 1e-13 refused, 1e-10 accepted) and edges whose angle has a sine below 1e-9 count as on one line (pinned: sine 5e-10 refused, 5e-7 accepted); the exact position of each limit between the pinned values is not claimed.",
+         rest="the exact position of the two limits (edge length 1e-12, sine of the corner 1e-9) between the pinned values, fillets of whole polylines or curves, closed corners, trimming of the curve, and the component's own port names", corpus="fifteen accepted corners (right angle both ways, 60 and 120 degrees, unequal, offset, sharp, very sharp with a relative tolerance, open, almost straight both ways, tiny edges, distance equal to the shorter edge either way) pinned for tangent points and for radius and centre, and eleven refusals; the oracle builds the circle from the normals at the tangent points",
+         tol="within 1e-10 (relative 1e-12 for the extremely sharp corner)"),
 ]
 CLAUSES = {
     "D8-GH-CENSUS-0001": {"c1": "the two rows are exchanged whole", "c2": "the same row twice changes nothing", "c3": "an index out of range is refused and the matrix is unchanged"},

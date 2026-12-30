@@ -1,6 +1,7 @@
 #include "dino8/kernel/gh_censusfourteen.h"
 
 #include <cmath>
+#include <cstddef>
 #include <map>
 #include <utility>
 
@@ -15,13 +16,14 @@ bool SwapRows(Matrix& m, int i, int j) {
 
 bool BlurNumbers(const std::vector<double>& v, int radius, std::vector<double>& out) {
   if (radius < 0) return false;
-  const long n = static_cast<long>(v.size());
+  const long long n = static_cast<long long>(v.size());
+  const long long rad = radius;
   std::vector<double> res;
-  for (long i = 0; i < n; ++i) {
-    const long lo = i - radius < 0 ? 0 : i - radius;
-    const long hi = i + radius > n - 1 ? n - 1 : i + radius;
+  for (long long i = 0; i < n; ++i) {
+    const long long lo = i - rad < 0 ? 0 : i - rad;
+    const long long hi = i + rad > n - 1 ? n - 1 : i + rad;
     double sum = 0;
-    for (long k = lo; k <= hi; ++k) sum += v[static_cast<size_t>(k)];
+    for (long long k = lo; k <= hi; ++k) sum += v[static_cast<size_t>(k)];
     res.push_back(sum / static_cast<double>(hi - lo + 1));
   }
   out = res;

@@ -34,10 +34,13 @@ inline const std::vector<BlurCase> k_blur = {
     {"two numbers", "c2", {2.0, 6.0}, 1, false, {4.0, 4.0}, 1e-12},
     {"radius 0 changes nothing", "c3", {1.0, -2.0, 3.5}, 0, false, {1.0, -2.0, 3.5}, 1e-12},
     {"a radius beyond the list gives the overall mean everywhere", "c3", {1.0, 2.0, 6.0}, 5, false, {3.0, 3.0, 3.0}, 1e-12},
+    {"the largest int radius gives the overall mean everywhere", "c3", {1.0, 2.0, 6.0}, 2147483647, false, {3.0, 3.0, 3.0}, 1e-12},
+    {"the largest int radius on a single number", "c3", {5.5}, 2147483647, false, {5.5}, 1e-12},
     {"an empty list gives an empty list", "c3", {}, 2, false, {}, 1e-12},
     {"a constant list stays constant", "c3", {3.0, 3.0, 3.0, 3.0}, 1, false, {3.0, 3.0, 3.0, 3.0}, 1e-12},
     {"negative radius", "c4", {1.0, 2.0}, -1, true, {}, 1e-12},
     {"negative radius on an empty list", "c4", {}, -3, true, {}, 1e-12},
+    {"the most negative int radius", "c4", {1.0, 2.0}, -2147483648, true, {}, 1e-12},
 };
 
 inline const std::vector<DelCase> k_del = {
@@ -192,6 +195,8 @@ inline const std::vector<FilletCase> k_fil = {
     {"tiny edges are still edges", "c2", {1e-10, 0.0}, {0.0, 0.0}, {0.0, 1e-10}, 5e-11, false, {5e-11, 0.0}, {0.0, 5e-11}, {5e-11, 5e-11}, 5e-11, 1e-15},
     {"a tiny second edge", "c1", {5.0, 0.0}, {0.0, 0.0}, {0.0, 1e-10}, 1e-10, false, {1e-10, 0.0}, {0.0, 1e-10}, {1e-10, 1e-10}, 1e-10, 1e-15},
     {"a tiny second edge", "c2", {5.0, 0.0}, {0.0, 0.0}, {0.0, 1e-10}, 1e-10, false, {1e-10, 0.0}, {0.0, 1e-10}, {1e-10, 1e-10}, 1e-10, 1e-15},
+    {"an extremely sharp corner, compared by relative error 1e-12", "c1", {10.0, 0.0}, {0.0, 0.0}, {10.0, 1e-06}, 1.0, false, {1.0, 0.0}, {0.999999999999995, 9.999999999999949e-08}, {1.0, 4.999999999999987e-08}, 4.999999999999987e-08, -1e-12},
+    {"an extremely sharp corner, compared by relative error 1e-12", "c2", {10.0, 0.0}, {0.0, 0.0}, {10.0, 1e-06}, 1.0, false, {1.0, 0.0}, {0.999999999999995, 9.999999999999949e-08}, {1.0, 4.999999999999987e-08}, 4.999999999999987e-08, -1e-12},
     {"a first edge shorter than the length limit", "c3", {1e-13, 0.0}, {0.0, 0.0}, {0.0, 5.0}, 1e-13, true, {0.0, 0.0}, {0.0, 0.0}, {0.0, 0.0}, 0.0, 1e-10},
     {"a second edge shorter than the length limit", "c3", {5.0, 0.0}, {0.0, 0.0}, {0.0, 1e-13}, 1e-13, true, {0.0, 0.0}, {0.0, 0.0}, {0.0, 0.0}, 0.0, 1e-10},
     {"almost straight, closer than the limit", "c3", {10.0, 0.0}, {0.0, 0.0}, {-10.0, 5e-09}, 1.0, true, {0.0, 0.0}, {0.0, 0.0}, {0.0, 0.0}, 0.0, 1e-10},

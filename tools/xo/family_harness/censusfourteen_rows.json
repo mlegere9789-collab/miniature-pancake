@@ -51,7 +51,7 @@
     "text": "refusals"
    }
   ],
-  "corpus": "fourteen splits (whole, fractional, carrying and cancelled parts) and four refusals; expected values by exact rational arithmetic",
+  "corpus": "sixteen splits (whole, fractional, carrying and cancelled parts) and six refusals; expected values by exact rational arithmetic",
   "id": "D8-GH-CENSUS-0004",
   "notes": "P2 census14 2026-12-30: narrowed to the clauses c1: whole parts in range; c2: fractional parts; c3: carries into minutes, hours and days; c4: a negative part cancelled by positive ones; c5: refusals; independent Python oracle in tools/xo/family_harness/gen_censusfourteen.py; remainder row D8-GH-SPLITB-7402.",
   "op": "SmoothTime",
@@ -84,14 +84,14 @@
     "text": "negative radius refused"
    }
   ],
-  "corpus": "ten blur cases (interior, ends, radius 0, huge radius, empty, constant) and two refusals; means by explicit window slices",
+  "corpus": "twelve blur cases (interior, ends, radius 0, huge radius up to the largest int, empty, single, constant) and three refusals; means by explicit window slices",
   "id": "D8-GH-CENSUS-0005",
   "notes": "P2 census14 2026-12-30: narrowed to the clauses c1: mean over the window in the interior; c2: ends use only existing places; c3: radius 0, huge radius, empty and constant lists; c4: negative radius refused; independent Python oracle in tools/xo/family_harness/gen_censusfourteen.py; remainder row D8-GH-SPLITB-7403.",
   "op": "BlurNumbers",
   "program": "grasshopper",
   "rest": "the component's own parameters (strength, iterations, wrapping of a closed list) and the weighting it uses, which this window mean does not claim to equal",
   "split_id": "D8-GH-SPLITB-7403",
-  "statement": "Dino 8 provides Blur Numbers (Maths > Util): each number of a list is replaced by the plain mean of the numbers from radius places before to radius places after it, using only the places that exist near the two ends; radius 0 changes nothing, a radius beyond the list gives the overall mean everywhere, an empty list gives an empty list, and a negative radius is refused leaving the result untouched.",
+  "statement": "Dino 8 provides Blur Numbers (Maths > Util): each number of a list is replaced by the plain mean of the numbers from radius places before to radius places after it, using only the places that exist near the two ends; radius 0 changes nothing, a radius beyond the list (up to the largest int) gives the overall mean everywhere, an empty list gives an empty list, and a negative radius is refused leaving the result untouched.",
   "test": "extra::FamCensusFourteenBlurNumbers",
   "tolerance": {
    "class": "ABSOLUTE",
@@ -253,7 +253,7 @@
     "text": "empty tree"
    }
   ],
-  "corpus": "fourteen mask cases over two small trees and an empty tree",
+  "corpus": "fourteen mask cases over three non-empty trees (the third is the first plus a root path) and an empty tree",
   "id": "D8-GH-CENSUS-0011",
   "notes": "P2 census14 2026-12-30: narrowed to the clauses c1: exact paths; c2: -1 matches any number; c3: length must agree, empty mask; c4: input order and partition; c5: empty tree; independent Python oracle in tools/xo/family_harness/gen_censusfourteen.py; remainder row D8-GH-SPLITB-7408.",
   "op": "SplitTree",
@@ -311,18 +311,18 @@
     "text": "refusals"
    }
   ],
-  "corpus": "nine corners (right angle both ways, 60 and 120 degrees, unequal, offset, sharp, open, distance equal to the shorter edge) pinned for tangent points and for radius and centre, and eight refusals; the oracle builds the circle from the normals at the tangent points",
+  "corpus": "fifteen accepted corners (right angle both ways, 60 and 120 degrees, unequal, offset, sharp, very sharp with a relative tolerance, open, almost straight both ways, tiny edges, distance equal to the shorter edge either way) pinned for tangent points and for radius and centre, and eleven refusals; the oracle builds the circle from the normals at the tangent points",
   "id": "D8-GH-CENSUS-0018",
   "notes": "P2 census14 2026-12-30: narrowed to the clauses c1: tangent points; c2: radius and centre; c3: refusals; independent Python oracle in tools/xo/family_harness/gen_censusfourteen.py; remainder row D8-GH-SPLITB-7410.",
   "op": "FilletByDistance",
   "program": "grasshopper",
-  "rest": "fillets of whole polylines or curves, closed corners, trimming of the curve, and the component's own port names",
+  "rest": "the exact position of the two limits (edge length 1e-12, sine of the corner 1e-9) between the pinned values, fillets of whole polylines or curves, closed corners, trimming of the curve, and the component's own port names",
   "split_id": "D8-GH-SPLITB-7410",
-  "statement": "Dino 8 provides Fillet Distance (Curve > Util): for a corner at b between the straight edges b-a and b-c and a distance d, it returns the arc that touches both edges at distance d from b: tangent points b + d along each edge, radius d*tan(theta/2) with theta the angle between the edges, and the centre on the bisector at distance d/cos(theta/2) from b; it refuses d not above 0, d above the shorter edge, a zero length edge, and edges on one line.",
+  "statement": "Dino 8 provides Fillet Distance (Curve > Util): for a corner at b between the straight edges b-a and b-c and a distance d, it returns the arc that touches both edges at distance d from b: tangent points b + d along each edge, radius d*tan(theta/2) with theta the angle between the edges, and the centre on the bisector at distance d/cos(theta/2) from b; it refuses d not above 0, d above the shorter edge, a zero length edge, and edges on one line. In this implementation an edge shorter than 1e-12 counts as zero length (pinned: 1e-13 refused, 1e-10 accepted) and edges whose angle has a sine below 1e-9 count as on one line (pinned: sine 5e-10 refused, 5e-7 accepted); the exact position of each limit between the pinned values is not claimed.",
   "test": "extra::FamCensusFourteenFilletDistance",
   "tolerance": {
    "class": "ABSOLUTE",
-   "threshold": "within 1e-10"
+   "threshold": "within 1e-10 (relative 1e-12 for the extremely sharp corner)"
   }
  }
 ]

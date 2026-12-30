@@ -27,7 +27,8 @@ inline std::string Num(double v) {
   std::snprintf(b, sizeof b, "%.17g", v);
   return b;
 }
-inline bool Close(double got, double want, double tol) { return std::fabs(got - want) <= tol; }
+// a negative tolerance means a relative one: |got - want| <= |tol| * |want|
+inline bool Close(double got, double want, double tol) { return tol < 0 ? std::fabs(got - want) <= -tol * std::fabs(want) : std::fabs(got - want) <= tol; }
 inline void CkNum(const char* row, const char* label, const char* name, double got, double want, double tol) {
   Ck(Close(got, want, tol), row, label, std::string(name) + ": got " + Num(got) + ", want " + Num(want) + ", tolerance " + Num(tol));
 }
