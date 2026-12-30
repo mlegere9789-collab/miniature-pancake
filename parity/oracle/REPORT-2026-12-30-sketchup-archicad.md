@@ -91,8 +91,11 @@ Nothing here reaches the "at least 600 / 500 cases" target in golden form. The g
 
 ## Revit (kit written and compiled; run result in its own section below if present)
 * `revit/gen_cases.py` (230 cases), `revit/D8Observer/` (add-in source, compiled against the installed Revit 2026 API with 0 errors, public API only, template-free project), `revit/run_revit.py`
-  (installs the add-in manifest, starts Revit with the case file, answers the one-time add-in prompt), `revit/compare.py`.
+  (installs the add-in manifest and starts Revit with the case file; the one-time unsigned add-in prompt must be answered by the owner, because the script does not click security prompts), `revit/compare.py`.
 
 ## AutoCAD (kit written, not compiled, not run)
 * AutoCAD is not installed on the Observer machine. `autocad/gen_cases.py` (193 cases), `autocad/D8Observer/` (core-console add-in source), `autocad/run_autocad.ps1`, `autocad/compare.py` are ready for the
   moment the owner installs AutoCAD from Autodesk. Nothing was installed from the download folders found on the machine (unverified source).
+
+* **Revit run status.** Not run. Auto mode blocked starting it because the first version of `run_revit.py` clicked through Revit's unsigned-add-in security prompt. That click is the owner's
+  (OBSERVER_DECISIONS: credentials and security prompts stay with the owner). The script no longer touches the prompt. To run: `python run_revit.py out.jsonl`, then click "Always Load" once when Revit asks.

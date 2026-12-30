@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the Revit corpus: install our add-in manifest, start Revit with D8_CASES / D8_OUT set, answer the one-time add-in security prompt, wait for the output.
+"""Run the Revit corpus: install our add-in manifest, start Revit with D8_CASES / D8_OUT set, wait for the output. The one-time unsigned add-in security prompt is a security control and is answered by the OWNER, never by this script.
 Usage: python run_revit.py OUT.jsonl [ONLY_PREFIX]      Needs the add-in built into C:\\Dino8Observer\\revit_addin (see D8Observer/).
 """
 import os, shutil, subprocess, sys, time
@@ -7,9 +7,6 @@ import os, shutil, subprocess, sys, time
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "archicad"))
 import ctypes, ctypes.wintypes
 ctypes.windll.shcore.SetProcessDpiAwareness(2)
-import pyautogui
-from pywinauto import Desktop
-from pywinauto.uia_defines import IUIA
 
 OUT = os.path.abspath(sys.argv[1])
 ONLY = sys.argv[2] if len(sys.argv) > 2 else ""
@@ -25,30 +22,30 @@ p = subprocess.Popen([REVIT], env=env)
 print("revit started", p.pid, flush=True)
 
 
-def click_named(names):
-    """native UIA lookup over top-level windows of the Revit process for a button with one of these names"""
-    u = IUIA()
-    for w in Desktop(backend="uia").windows(process=p.pid):
-        try:
-            root = w.element_info.element
-            for n in names:
-                arr = root.FindAll(4, u.iuia.CreatePropertyCondition(30005, n))
-                for i in range(arr.Length):
-                    r = arr.GetElement(i).CurrentBoundingRectangle
-                    if r.right > r.left:
-                        pyautogui.moveTo((r.left + r.right) // 2, (r.top + r.bottom) // 2, duration=0.15)
-                        time.sleep(0.2)
-                        pyautogui.mouseDown(); time.sleep(0.1); pyautogui.mouseUp()
-                        return n
-        except Exception:
-            pass
-    return None
+def snap_right():
+    """keep this chat visible: put the Revit window on the right-hand part of the screen"""
+    u = ctypes.windll.user32
+    found = []
+
+    def cb(h, _):
+        if u.IsWindowVisible(h):
+            pid = ctypes.wintypes.DWORD()
+            u.GetWindowThreadProcessId(h, ctypes.byref(pid))
+            if pid.value == p.pid:
+                buf = ctypes.create_unicode_buffer(300)
+                u.GetWindowTextW(h, buf, 300)
+                if "Revit" in buf.value:
+                    found.append(h)
+        return True
+    proc = ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.wintypes.HWND, ctypes.wintypes.LPARAM)
+    u.EnumWindows(proc(cb), 0)
+    for h in found:
+        u.ShowWindow(h, 9)
+        u.MoveWindow(h, 1400, 0, 3840 - 1400, 2400, True)
 
 
 t0 = time.time()
 while p.poll() is None and time.time() - t0 < 1800:
     time.sleep(3)
-    hit = click_named(["Always Load", "Load Once", "Always load", "Load once"])
-    if hit:
-        print("add-in prompt answered:", hit, flush=True)
+    snap_right()
 print("revit exited" if p.poll() is not None else "timeout", "output exists:", os.path.exists(OUT), flush=True)
