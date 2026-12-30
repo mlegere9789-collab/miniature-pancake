@@ -452,10 +452,12 @@ r02.add("interior parameters of a host: a cubic at 0.4 and 0.75, a quartic at 0.
         "RunBlend", [bcase("G%d cubic at 0.4 to cubic at 0" % g, g, 0, 0, C3, 0.4, C3b, 0.0) for g in (1, 2, 3)] + [bcase("G3 cubic at 0.75 to quintic at 0.3", 3, 0, 0, C3, 0.75, C5, 0.3),
                      bcase("G2 quartic at 0.5 to line at 0.5", 2, 0, 0, C4, 0.5, L2, 0.5), bcase("G4 quintic at 0.9 to cubic at 0.2", 4, 0, 0, C5, 0.9, C3b, 0.2), bcase("G2 cubic at 0 to cubic at 1", 2, 0, 0, C3, 0.0, C3b, 1.0),
                      bcase("G1 line at 0.25 to line at 0.75", 1, 0, 0, L1, 0.25, L2, 0.75)])
-r02.add("refusals: coincident end points fail without throwing (any continuity, a coincidence of 1e-10 on points of scale 10); continuity 0 and 5 throw; a parameter outside [0, 1] on either host throws",
+r02.add("refusals: coincident end points fail without throwing (any continuity, a coincidence of 1e-10 on points of scale 10, a gap of exactly 1e-9 at scale 1 refused and 1.001e-9 accepted); continuity 0 and 5 throw; a parameter outside [0, 1] on either host throws",
         "RunBlend", [("coincident end points", flat(2, 0, 0, 1, 1.0, [(0, 0, 0), (4, 0, 0)], 1, 0.0, [(4, 0, 0), (8, 3, 1)]), [], 0.0),
                      ("end points 1e-10 apart at scale 10", flat(1, 0, 0, 1, 1.0, [(0, 0, 0), (10, 0, 0)], 1, 0.0, [(10, 1e-10, 0), (14, 3, 1)]), [], 0.0),
                      ("end points 1e-6 apart is accepted", flat(1, 0, 0, 1, 1.0, [(0, 0, 0), (10, 0, 0)], 1, 0.0, [(10, 1e-6, 0), (14, 3, 1)]), o_blend(1, 0, 0, [(0, 0, 0), (10, 0, 0)], 1.0, [(10, 1e-6, 0), (14, 3, 1)], 0.0), 1e-8),
+                     ("scale 1, gap exactly 1e-9 refused", flat(1, 0, 0, 1, 1.0, [(-4, 0, 0), (0, 0, 0)], 1, 0.0, [(1e-9, 0, 0), (4, 3, 1)]), [], 0.0),
+                     ("scale 1, gap 1.001e-9 accepted", flat(1, 0, 0, 1, 1.0, [(-4, 0, 0), (0, 0, 0)], 1, 0.0, [(1.001e-9, 0, 0), (4, 3, 1)]), o_blend(1, 0, 0, [(-4, 0, 0), (0, 0, 0)], 1.0, [(1.001e-9, 0, 0), (4, 3, 1)], 0.0), 1e-8),
                      ("scale 100 on x, gap 0.99999e-7 refused", flat(1, 0, 0, 1, 1.0, [(0, 0, 0), (100, 0, 0)], 1, 0.0, [(100, 0.99999e-7, 0), (104, 3, 1)]), [], 0.0),
                      ("scale 100 on x, gap 1.000025e-7 accepted", flat(1, 0, 0, 1, 1.0, [(0, 0, 0), (100, 0, 0)], 1, 0.0, [(100, 1.000025e-7, 0), (104, 3, 1)]), o_blend(1, 0, 0, [(0, 0, 0), (100, 0, 0)], 1.0, [(100, 1.000025e-7, 0), (104, 3, 1)], 0.0), 1e-8),
                      ("scale 100 on y, gap 0.99999e-7 refused", flat(1, 0, 0, 1, 1.0, [(0, 0, 0), (0, 100, 0)], 1, 0.0, [(0.99999e-7, 100, 0), (3, 104, 1)]), [], 0.0),

@@ -172,11 +172,11 @@
    },
    {
     "id": "c6",
-    "text": "refusals: coincident end points fail without throwing (any continuity, a coincidence of 1e-10 on points of scale 10); continuity 0 and 5 throw; a parameter outside [0, 1] on either host throws"
+    "text": "refusals: coincident end points fail without throwing (any continuity, a coincidence of 1e-10 on points of scale 10, a gap of exactly 1e-9 at scale 1 refused and 1.001e-9 accepted); continuity 0 and 5 throw; a parameter outside [0, 1] on either host throws"
    }
   ],
-  "cases": 59,
-  "corpus": "tables of 59 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 6 clauses",
+  "cases": 61,
+  "corpus": "tables of 61 cases in tools/xo/family_harness/gen_censustwentythree.py (independent oracle), grouped into 6 clauses",
   "tolerance": {
    "class": "ABS",
    "threshold": "ABS 1e-8 on coordinates and knots (1e-9 on closed forms, 1e-11 on the near-degenerate offsets); counts, flags and refusals exact"

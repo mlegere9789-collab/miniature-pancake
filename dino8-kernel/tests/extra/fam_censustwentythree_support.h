@@ -182,7 +182,7 @@ inline void RunBlend(const char* row, const char* clause, const std::vector<Case
     const k::NurbsCurve a = HostCurve(c.in, at, t0);
     const k::NurbsCurve b = HostCurve(c.in, at, t1);
     d8test::Check(a.Domain().min == 0.0 && a.Domain().max == 1.0 && b.Domain().min == 0.0 && b.Domain().max == 1.0, famh::Where(row, c.label, "host curves are on [0, 1]").c_str());
-    d8test::Check(!a.IsRational() && !b.IsRational() && a.Degree() + 1 == a.ControlPointCount() && b.Degree() + 1 == b.ControlPointCount(),
+    d8test::Check(!a.IsRational() && !b.IsRational() && a.Degree() + 1 == a.ControlPointCount() && b.Degree() + 1 == b.ControlPointCount() && a.raw().Dimension() == 3 && b.raw().Dimension() == 3,
                   famh::Where(row, c.label, "host curves are non-rational Bezier curves (degree one below the control point count)").c_str());
     k::NurbsCurve out;
     std::vector<double> got;
@@ -190,7 +190,7 @@ inline void RunBlend(const char* row, const char* clause, const std::vector<Case
       const k::Result res = k::NurbsCurve::BlendCurves(a, t0, c.in[1] != 0.0, b, t1, c.in[2] != 0.0, static_cast<int>(c.in[0]), out);
       d8test::Check(res == (c.want.empty() ? k::Result::Failed : k::Result::Ok), famh::Where(row, c.label, Key(clause, "reports Failed exactly when it fails").c_str()).c_str());
       if (res == k::Result::Ok)
-        d8test::Check(!out.IsRational() && out.Degree() == 2 * static_cast<int>(c.in[0]) + 1 && out.ControlPointCount() == out.Degree() + 1,
+        d8test::Check(!out.IsRational() && out.raw().Dimension() == 3 && out.Degree() == 2 * static_cast<int>(c.in[0]) + 1 && out.ControlPointCount() == out.Degree() + 1,
                       famh::Where(row, c.label, Key(clause, "the blend is a non-rational Bezier curve of degree 2g + 1").c_str()).c_str());
       if (res == k::Result::Ok)
         for (int i = 0; i < out.ControlPointCount(); ++i) {
