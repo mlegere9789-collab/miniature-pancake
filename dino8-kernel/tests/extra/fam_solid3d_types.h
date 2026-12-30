@@ -7,13 +7,15 @@
 namespace fam_solid3d {
 
 // kinds: the order is the one of gen_solid3d.py
-enum Kind { kBox, kSphere, kSphereWelded, kCylinder, kCone, kExtrude, kTaper, kRevolve, kMeshBool, kMeshSplit, kMeshDecompose };
+// (the first eight numbers are reserved for the exact B-rep primitives of the generator, which this batch does not deliver)
+enum Kind { kMeshBool = 8, kMeshSplit = 9, kMeshDecompose = 10, kMeshExtrude = 11 };
 // groups of fields a case pins (and a clause checks)
 enum Group { gV = 1, gA = 2, gC = 4, gI = 8, gB = 16, gCount = 32, gPieces = 64 };
 
-// volume, area, centroid and centroidal moments (ixy etc. are the covariance-signed products)
+// volume, area, centroid, centroidal moments (ixy etc. are the products of inertia, positive for an integral of xy that is positive), the same moments about the
+// world origin (o..) and the principal moments of the centroidal inertia tensor in ascending order (p0, p1, p2)
 struct Mass {
-  double v, a, cx, cy, cz, ixx, iyy, izz, ixy, iyz, ixz;
+  double v, a, cx, cy, cz, ixx, iyy, izz, ixy, iyz, ixz, oxx, oyy, ozz, oxy, oyz, oxz, p0, p1, p2;
 };
 
 // absolute tolerances for volume, area, centroid, inertia and bounding box

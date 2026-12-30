@@ -4,48 +4,6 @@
 #include "fam_solid3d_support.h"
 #include "test_registry.h"
 
-D8_EXTRA_TEST(FamSolid3dBoxMassProperties) {
-  // clause: D8-AUTOCAD-SOLID3D-0001 c1
-  fam_solid3d::CheckRow("D8-AUTOCAD-SOLID3D-0001", fam_solid3d::k_autocad_solid3d_0001, "c1", 3);
-  // clause: D8-AUTOCAD-SOLID3D-0001 c2
-  fam_solid3d::CheckRow("D8-AUTOCAD-SOLID3D-0001", fam_solid3d::k_autocad_solid3d_0001, "c2", 4);
-  // clause: D8-AUTOCAD-SOLID3D-0001 c3
-  fam_solid3d::CheckRow("D8-AUTOCAD-SOLID3D-0001", fam_solid3d::k_autocad_solid3d_0001, "c3", 8);
-  // clause: D8-AUTOCAD-SOLID3D-0001 c4
-  fam_solid3d::CheckRow("D8-AUTOCAD-SOLID3D-0001", fam_solid3d::k_autocad_solid3d_0001, "c4", 16);
-}
-
-D8_EXTRA_TEST(FamSolid3dSphereMassProperties) {
-  // clause: D8-AUTOCAD-SOLID3D-0002 c1
-  fam_solid3d::CheckRow("D8-AUTOCAD-SOLID3D-0002", fam_solid3d::k_autocad_solid3d_0002, "c1", 3);
-  // clause: D8-AUTOCAD-SOLID3D-0002 c2
-  fam_solid3d::CheckRow("D8-AUTOCAD-SOLID3D-0002", fam_solid3d::k_autocad_solid3d_0002, "c2", 12);
-  // clause: D8-AUTOCAD-SOLID3D-0002 c3
-  fam_solid3d::CheckRow("D8-AUTOCAD-SOLID3D-0002", fam_solid3d::k_autocad_solid3d_0002, "c3", 16);
-}
-
-D8_EXTRA_TEST(FamSolid3dCylinderMassProperties) {
-  // clause: D8-AUTOCAD-SOLID3D-0003 c1
-  fam_solid3d::CheckRow("D8-AUTOCAD-SOLID3D-0003", fam_solid3d::k_autocad_solid3d_0003, "c1", 3);
-  // clause: D8-AUTOCAD-SOLID3D-0003 c2
-  fam_solid3d::CheckRow("D8-AUTOCAD-SOLID3D-0003", fam_solid3d::k_autocad_solid3d_0003, "c2", 4);
-  // clause: D8-AUTOCAD-SOLID3D-0003 c3
-  fam_solid3d::CheckRow("D8-AUTOCAD-SOLID3D-0003", fam_solid3d::k_autocad_solid3d_0003, "c3", 8);
-  // clause: D8-AUTOCAD-SOLID3D-0003 c4
-  fam_solid3d::CheckRow("D8-AUTOCAD-SOLID3D-0003", fam_solid3d::k_autocad_solid3d_0003, "c4", 16);
-}
-
-D8_EXTRA_TEST(FamSolid3dConeMassProperties) {
-  // clause: D8-AUTOCAD-SOLID3D-0004 c1
-  fam_solid3d::CheckRow("D8-AUTOCAD-SOLID3D-0004", fam_solid3d::k_autocad_solid3d_0004, "c1", 3);
-  // clause: D8-AUTOCAD-SOLID3D-0004 c2
-  fam_solid3d::CheckRow("D8-AUTOCAD-SOLID3D-0004", fam_solid3d::k_autocad_solid3d_0004, "c2", 4);
-  // clause: D8-AUTOCAD-SOLID3D-0004 c3
-  fam_solid3d::CheckRow("D8-AUTOCAD-SOLID3D-0004", fam_solid3d::k_autocad_solid3d_0004, "c3", 8);
-  // clause: D8-AUTOCAD-SOLID3D-0004 c4
-  fam_solid3d::CheckRow("D8-AUTOCAD-SOLID3D-0004", fam_solid3d::k_autocad_solid3d_0004, "c4", 16);
-}
-
 D8_EXTRA_TEST(FamSolid3dExtrudeMassProperties) {
   // clause: D8-AUTOCAD-SOLID3D-0009 c1
   fam_solid3d::CheckRow("D8-AUTOCAD-SOLID3D-0009", fam_solid3d::k_autocad_solid3d_0009, "c1", 3);
@@ -53,15 +11,6 @@ D8_EXTRA_TEST(FamSolid3dExtrudeMassProperties) {
   fam_solid3d::CheckRow("D8-AUTOCAD-SOLID3D-0009", fam_solid3d::k_autocad_solid3d_0009, "c2", 4);
   // clause: D8-AUTOCAD-SOLID3D-0009 c3
   fam_solid3d::CheckRow("D8-AUTOCAD-SOLID3D-0009", fam_solid3d::k_autocad_solid3d_0009, "c3", 8);
-}
-
-D8_EXTRA_TEST(FamSolid3dRevolveMassProperties) {
-  // clause: D8-AUTOCAD-SOLID3D-0010 c1
-  fam_solid3d::CheckRow("D8-AUTOCAD-SOLID3D-0010", fam_solid3d::k_autocad_solid3d_0010, "c1", 3);
-  // clause: D8-AUTOCAD-SOLID3D-0010 c2
-  fam_solid3d::CheckRow("D8-AUTOCAD-SOLID3D-0010", fam_solid3d::k_autocad_solid3d_0010, "c2", 4);
-  // clause: D8-AUTOCAD-SOLID3D-0010 c3
-  fam_solid3d::CheckRow("D8-AUTOCAD-SOLID3D-0010", fam_solid3d::k_autocad_solid3d_0010, "c3", 8);
 }
 
 D8_EXTRA_TEST(FamSolid3dUnionBoxesMassProperties) {

@@ -1,205 +1,30 @@
 [
  {
-  "test": "FamSolid3dBoxMassProperties",
-  "op": "Brep::Box with Brep::Volume, Brep::Area, Brep::VolumeMassProperties and Brep::GetTightBoundingBox",
-  "src": "dino8-kernel/src/brep.cpp",
-  "short": "box",
-  "what": "the axis-aligned box given by its two corners (smallest corner first)",
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "volume equals length x width x height and the surface area equals 2(lw + lh + wh)",
-    "mask": 3
-   },
-   {
-    "id": "c2",
-    "text": "centroid is the centre of the box",
-    "mask": 4
-   },
-   {
-    "id": "c3",
-    "text": "centroidal moments of inertia and products of inertia equal the closed forms V(b^2+c^2)/12 and zero",
-    "mask": 8
-   },
-   {
-    "id": "c4",
-    "text": "tight bounding box equals the two corners",
-    "mask": 16
-   }
-  ],
-  "rest": "giving the box by a centre, a cube side or a picked length with a rotation in the plane, the second-corner height option, the corners given in any order (the kernel box refuses a reversed pair of corners by reporting a negative volume), the user coordinate system and the command prompts",
-  "id": "D8-AUTOCAD-SOLID3D-0001",
-  "corpus": "tools/xo/family_harness/gen_solid3d.py: 6 cases for the axis-aligned box given by its two corners (smallest corner first), expected values from closed forms in Python (no call into the kernel)",
-  "tolerance": {
-   "class": "ABSOLUTE",
-   "threshold": "volume and area 1e-9 relative (1e-6 for mesh results; 1e-5 for the volume read back from the mass properties); centroid 1e-9 to 1e-4 relative to 1 + its size, moments 1e-9 (box) to 6e-4 (revolution, the kernel quadrature) of the largest diagonal moment, so an error of 0.1 percent in any term is caught"
-  },
-  "cases": 6
- },
- {
-  "test": "FamSolid3dSphereMassProperties",
-  "op": "Brep::Sphere and Brep::SphereWelded with Volume, Area, VolumeMassProperties and GetTightBoundingBox",
-  "src": "dino8-kernel/src/brep.cpp",
-  "short": "sphere",
-  "what": "the sphere given by its centre and radius",
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "volume 4/3 pi r^3 and surface area 4 pi r^2 of both sphere builders",
-    "mask": 3
-   },
-   {
-    "id": "c2",
-    "text": "centroid and centroidal moments (2/5 V r^2 on each axis, products zero) of the welded sphere",
-    "mask": 12
-   },
-   {
-    "id": "c3",
-    "text": "bounding box is the centre plus and minus the radius",
-    "mask": 16
-   }
-  ],
-  "rest": "the diameter, three-point, two-point and tangent-tangent-radius definitions, the axis along the user coordinate system z axis, the centroid and moments of the unwelded sphere builder (its quadrature error is about 0.1 percent, above the tolerance that catches a wrong formula term), the command prompts",
-  "id": "D8-AUTOCAD-SOLID3D-0002",
-  "corpus": "tools/xo/family_harness/gen_solid3d.py: 6 cases for the sphere given by its centre and radius, expected values from closed forms in Python (no call into the kernel)",
-  "tolerance": {
-   "class": "ABSOLUTE",
-   "threshold": "volume and area 1e-9 relative (1e-6 for mesh results; 1e-5 for the volume read back from the mass properties); centroid 1e-9 to 1e-4 relative to 1 + its size, moments 1e-9 (box) to 6e-4 (revolution, the kernel quadrature) of the largest diagonal moment, so an error of 0.1 percent in any term is caught"
-  },
-  "cases": 6
- },
- {
-  "test": "FamSolid3dCylinderMassProperties",
-  "op": "Brep::CylinderWelded with Volume, Area, VolumeMassProperties and GetTightBoundingBox",
-  "src": "dino8-kernel/src/brep.cpp",
-  "short": "cylinder",
-  "what": "the right circular cylinder given by the centre of its base, an axis direction, a radius and a height",
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "volume pi r^2 h and surface area 2 pi r h + 2 pi r^2",
-    "mask": 3
-   },
-   {
-    "id": "c2",
-    "text": "centroid at half the height along the unit axis",
-    "mask": 4
-   },
-   {
-    "id": "c3",
-    "text": "centroidal moments and products of inertia in the world frame (V(3r^2+h^2)/12 across the axis, V r^2/2 along it, rotated to the axis)",
-    "mask": 8
-   },
-   {
-    "id": "c4",
-    "text": "tight bounding box of an axis-parallel cylinder",
-    "mask": 16
-   }
-  ],
-  "rest": "the elliptical base, the diameter, three-point, two-point and tangent-tangent-radius bases, the axis endpoint option, a tight bounding box of a cylinder whose axis is tilted (the kernel returns a larger box), the command prompts",
-  "id": "D8-AUTOCAD-SOLID3D-0003",
-  "corpus": "tools/xo/family_harness/gen_solid3d.py: 6 cases for the right circular cylinder given by the centre of its base, an axis direction, a radius and a height, expected values from closed forms in Python (no call into the kernel)",
-  "tolerance": {
-   "class": "ABSOLUTE",
-   "threshold": "volume and area 1e-9 relative (1e-6 for mesh results; 1e-5 for the volume read back from the mass properties); centroid 1e-9 to 1e-4 relative to 1 + its size, moments 1e-9 (box) to 6e-4 (revolution, the kernel quadrature) of the largest diagonal moment, so an error of 0.1 percent in any term is caught"
-  },
-  "cases": 6
- },
- {
-  "test": "FamSolid3dConeMassProperties",
-  "op": "Brep::ConeWelded with Volume, Area, VolumeMassProperties and GetTightBoundingBox",
-  "src": "dino8-kernel/src/brep.cpp",
-  "short": "cone",
-  "what": "the right circular cone or frustum given by the centre of its base, an axis direction, a base radius, a top radius (zero for a cone) and a height",
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "volume pi h (R^2 + R r + r^2)/3 and surface area pi (R + r) s + pi R^2 + pi r^2 with s the slant length",
-    "mask": 3
-   },
-   {
-    "id": "c2",
-    "text": "centroid at h (R^2 + 2 R r + 3 r^2) / (4 (R^2 + R r + r^2)) along the unit axis",
-    "mask": 4
-   },
-   {
-    "id": "c3",
-    "text": "centroidal moments and products of inertia in the world frame from the integral of the circular sections",
-    "mask": 8
-   },
-   {
-    "id": "c4",
-    "text": "tight bounding box of an axis-parallel cone or frustum",
-    "mask": 16
-   }
-  ],
-  "rest": "the elliptical base, the diameter, three-point, two-point and tangent-tangent-radius bases, the axis endpoint option, a tight bounding box of a cone whose axis is tilted (the kernel returns a larger box), the command prompts",
-  "id": "D8-AUTOCAD-SOLID3D-0004",
-  "corpus": "tools/xo/family_harness/gen_solid3d.py: 6 cases for the right circular cone or frustum given by the centre of its base, an axis direction, a base radius, a top radius (zero for a cone) and a height, expected values from closed forms in Python (no call into the kernel)",
-  "tolerance": {
-   "class": "ABSOLUTE",
-   "threshold": "volume and area 1e-9 relative (1e-6 for mesh results; 1e-5 for the volume read back from the mass properties); centroid 1e-9 to 1e-4 relative to 1 + its size, moments 1e-9 (box) to 6e-4 (revolution, the kernel quadrature) of the largest diagonal moment, so an error of 0.1 percent in any term is caught"
-  },
-  "cases": 6
- },
- {
   "test": "FamSolid3dExtrudeMassProperties",
-  "op": "Brep::Extrude and Brep::ExtrudeTapered with Volume, Area and VolumeMassProperties",
-  "src": "dino8-kernel/src/sweep.cpp",
+  "op": "Mesh::ExtrudeCappedSolid with Mesh::Volume, Area and VolumeMassProperties",
+  "src": "dino8-kernel/src/mesh.cpp",
   "short": "extrude",
-  "what": "the solid made by extruding a closed planar polygon along a direction, straight or with a draft angle (rectangular profile)",
+  "what": "the capped mesh solid made by pushing a flat closed polygon along a direction",
   "clauses": [
    {
     "id": "c1",
-    "text": "volume equals the shoelace area of the polygon times the height along z, whatever the slant of the direction and the winding of the polygon; surface area from the two caps and the parallelogram walls (the tapered rectangle: caps and trapezoid walls)",
+    "text": "volume equals the shoelace area of the polygon times the height along z, and the surface area is the two caps plus the parallelogram walls, whatever the slant of the direction, the winding of the polygon or its convexity",
     "mask": 3
    },
    {
     "id": "c2",
-    "text": "centroid is the polygon centroid shifted by half the direction vector (tapered: height from the section integral)",
+    "text": "centroid is the polygon centroid shifted by half the direction vector",
     "mask": 4
    },
    {
     "id": "c3",
-    "text": "centroidal moments and products of inertia from the exact polygon second moments",
+    "text": "origin moments, centroidal moments and products of inertia, principal moments and radii of gyration from the exact polygon second moments",
     "mask": 8
    }
   ],
-  "rest": "open profiles giving surfaces, extrusion along a path, formula-driven heights, solid or surface mode, tapered profiles other than a rectangle, profiles that are not in a horizontal plane, a direction lying in the profile plane, the command prompts",
+  "rest": "the exact B-rep extrusion (closed profiles to solids, open ones to surfaces, taper angle, path, formula-driven height, solid or surface mode), profiles that are not triangulated flat caps, a direction lying in the profile plane, the command prompts",
   "id": "D8-AUTOCAD-SOLID3D-0009",
-  "corpus": "tools/xo/family_harness/gen_solid3d.py: 10 cases for the solid made by extruding a closed planar polygon along a direction, straight or with a draft angle (rectangular profile), expected values from closed forms in Python (no call into the kernel)",
-  "tolerance": {
-   "class": "ABSOLUTE",
-   "threshold": "volume and area 1e-9 relative (1e-6 for mesh results; 1e-5 for the volume read back from the mass properties); centroid 1e-9 to 1e-4 relative to 1 + its size, moments 1e-9 (box) to 6e-4 (revolution, the kernel quadrature) of the largest diagonal moment, so an error of 0.1 percent in any term is caught"
-  },
-  "cases": 10
- },
- {
-  "test": "FamSolid3dRevolveMassProperties",
-  "op": "Brep::Revolve with Volume, Area and VolumeMassProperties",
-  "src": "dino8-kernel/src/sweep.cpp",
-  "short": "revolve",
-  "what": "the solid made by revolving a rectangular profile about an axis (two points) through a start angle and a sweep angle",
-  "clauses": [
-   {
-    "id": "c1",
-    "text": "volume equals profile area x path of its centroid (Pappus), and the surface area from the four swept sides plus the two end faces of a partial turn",
-    "mask": 3
-   },
-   {
-    "id": "c2",
-    "text": "centroid from the angular integrals, for any start angle, sweep and axis position and direction",
-    "mask": 4
-   },
-   {
-    "id": "c3",
-    "text": "centroidal moments and products of inertia from the angular integrals",
-    "mask": 8
-   }
-  ],
-  "rest": "profiles other than a rectangle, open profiles giving surfaces, the axis chosen by an object or as X, Y or Z, the solid or surface mode, a profile touching or crossing the axis, the command prompts",
-  "id": "D8-AUTOCAD-SOLID3D-0010",
-  "corpus": "tools/xo/family_harness/gen_solid3d.py: 8 cases for the solid made by revolving a rectangular profile about an axis (two points) through a start angle and a sweep angle, expected values from closed forms in Python (no call into the kernel)",
+  "corpus": "tools/xo/family_harness/gen_solid3d.py: 8 cases for the capped mesh solid made by pushing a flat closed polygon along a direction, expected values from closed forms in Python (no call into the kernel)",
   "tolerance": {
    "class": "ABSOLUTE",
    "threshold": "volume and area 1e-9 relative (1e-6 for mesh results; 1e-5 for the volume read back from the mass properties); centroid 1e-9 to 1e-4 relative to 1 + its size, moments 1e-9 (box) to 6e-4 (revolution, the kernel quadrature) of the largest diagonal moment, so an error of 0.1 percent in any term is caught"

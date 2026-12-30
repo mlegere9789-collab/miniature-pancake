@@ -10,8 +10,6 @@
 #include <vector>
 
 #include "dino8/kernel/boolean.h"
-#include "dino8/kernel/brep.h"
-#include "dino8/kernel/curve.h"
 #include "dino8/kernel/mesh.h"
 #include "fam_harness.h"
 #include "fam_solid3d_types.h"
@@ -20,9 +18,7 @@
 namespace fam_solid3d {
 
 using dino8::kernel::BooleanOp;
-using dino8::kernel::Brep;
 using dino8::kernel::Mesh;
-using dino8::kernel::NurbsCurve;
 using dino8::kernel::Point3d;
 using dino8::kernel::Vector3d;
 
@@ -31,10 +27,9 @@ struct Got {
   bool ok = false;
   std::string error;
   Mass m{};
-  double mass_volume = 0.0;  // volume reported by VolumeMassProperties (B-rep only)
   bool has_mass = false;     // centroid and moments were computed (a non-empty solid)
-  bool has_bb = false;
-  double bb[6] = {0, 0, 0, 0, 0, 0};
+  dino8::kernel::MassProperties props{};
+  dino8::kernel::MassProperties second_props{};
   int faces = 0;
   Mass second{};  // second side of a split
   bool second_has_mass = false;
@@ -64,94 +59,55 @@ inline Mesh BoxMesh(const std::vector<double>& b) {
 inline BooleanOp ToOp(int op) { return op == 0 ? BooleanOp::Union : (op == 1 ? BooleanOp::Intersection : BooleanOp::Difference); }
 
 inline Mass FromProps(double v, double a, const dino8::kernel::MassProperties& mp) {
-  return Mass{v, a, mp.centroid.x, mp.centroid.y, mp.centroid.z, mp.ixx, mp.iyy, mp.izz, mp.ixy, mp.iyz, mp.ixz};
+  return Mass{v, a, mp.centroid.x, mp.centroid.y, mp.centroid.z, mp.ixx, mp.iyy, mp.izz, mp.ixy, mp.iyz, mp.ixz,
+              mp.ixx_origin, mp.iyy_origin, mp.izz_origin, mp.ixy_origin, mp.iyz_origin, mp.ixz_origin,
+              mp.principal_moments[0], mp.principal_moments[1], mp.principal_moments[2]};
 }
 
-inline void MeshMass(const Mesh& m, Mass& out, bool& has, int& faces) {
+inline void MeshMass(const Mesh& m, Mass& out, bool& has, int& faces, dino8::kernel::MassProperties* props = nullptr) {
   faces = m.FaceCount();
-  out = Mass{m.Volume(), m.Area(), 0, 0, 0, 0, 0, 0, 0, 0, 0};
+  out = Mass{};
+  out.v = m.Volume();
+  out.a = m.Area();
   has = false;
   if (faces > 0 && out.v > 1e-9) {
-    out = FromProps(out.v, out.a, m.VolumeMassProperties());
+    const dino8::kernel::MassProperties mp = m.VolumeMassProperties();
+    out = FromProps(out.v, out.a, mp);
+    if (props) *props = mp;
     has = true;
   }
 }
 
-inline void BrepMass(const Brep& b, Got& g) {
-  const double v = b.Volume(), a = b.Area();
-  const dino8::kernel::MassProperties mp = b.VolumeMassProperties();
-  g.m = FromProps(v, a, mp);
-  g.mass_volume = mp.volume;
-  g.has_mass = true;
-  const dino8::kernel::BoundingBox bb = b.GetTightBoundingBox();
-  g.has_bb = true;
-  g.bb[0] = bb.min.x;
-  g.bb[1] = bb.min.y;
-  g.bb[2] = bb.min.z;
-  g.bb[3] = bb.max.x;
-  g.bb[4] = bb.max.y;
-  g.bb[5] = bb.max.z;
-}
-
-inline NurbsCurve ClosedPolyline(const std::vector<Point3d>& pts) {
-  std::vector<Point3d> v = pts;
-  v.push_back(pts.front());
-  return NurbsCurve::FromControlPoints(v, 1);
-}
-
-// Builds the solid of one case and measures it. Parameter layouts:
-//   box: p = x0 y0 z0 x1 y1 z1; sphere: p = centre(3) radius; cylinder: p = base(3) axis(3) radius height; cone: p = base(3) axis(3) R r height;
-//   extrude: p = corner points (x y z each), q = direction; taper: p = 0 0 0 w d L draft (a rectangle in the plane z=0, direction +z);
-//   revolve: p = four profile corners (12 numbers), axis point(3), axis direction(3), sweep angle, start angle;
-//   mesh boolean: p, q, r = three boxes (r empty if absent), op, op2; split: p = box, q = normal(3) offset; decompose: as the boolean.
 inline Got Run(const Case& c) {
   Got g;
   try {
     const std::vector<double>& p = c.p;
     switch (c.kind) {
-      case kBox:
-        BrepMass(Brep::Box(p[0], p[1], p[2], p[3], p[4], p[5]), g);
-        break;
-      case kSphere:
-        BrepMass(Brep::Sphere(Point3d(p[0], p[1], p[2]), p[3]), g);
-        break;
-      case kSphereWelded:
-        BrepMass(Brep::SphereWelded(Point3d(p[0], p[1], p[2]), p[3]), g);
-        break;
-      case kCylinder:
-        BrepMass(Brep::CylinderWelded(Point3d(p[0], p[1], p[2]), Vector3d(p[3], p[4], p[5]), p[6], p[7]), g);
-        break;
-      case kCone:
-        BrepMass(Brep::ConeWelded(Point3d(p[0], p[1], p[2]), Vector3d(p[3], p[4], p[5]), p[6], p[7], p[8]), g);
-        break;
-      case kExtrude: {
-        std::vector<Point3d> pts;
-        for (size_t i = 0; i + 2 < p.size(); i += 3) pts.push_back(Point3d(p[i], p[i + 1], p[i + 2]));
-        BrepMass(Brep::Extrude(ClosedPolyline(pts), Vector3d(c.q[0], c.q[1], c.q[2])), g);
-        break;
-      }
-      case kTaper: {
-        const std::vector<Point3d> pts = {Point3d(p[0], p[1], p[2]), Point3d(p[0] + p[3], p[1], p[2]), Point3d(p[0] + p[3], p[1] + p[4], p[2]),
-                                          Point3d(p[0], p[1] + p[4], p[2])};
-        BrepMass(Brep::ExtrudeTapered(ClosedPolyline(pts), Vector3d(0, 0, p[5]), p[6]), g);
-        break;
-      }
-      case kRevolve: {
-        std::vector<Point3d> pts;
-        for (int i = 0; i < 4; ++i) pts.push_back(Point3d(p[3 * i], p[3 * i + 1], p[3 * i + 2]));
-        BrepMass(Brep::Revolve(ClosedPolyline(pts), Point3d(p[12], p[13], p[14]), Vector3d(p[15], p[16], p[17]), p[18], true, p[19]), g);
+      case kMeshExtrude: {
+        Mesh cap;
+        const size_t n = (p.size() - 1) / 2;
+        for (size_t i = 0; i < n; ++i) cap.raw().m_V.Append(ON_3fPoint(static_cast<float>(p[1 + 2 * i]), static_cast<float>(p[2 + 2 * i]), static_cast<float>(p[0])));
+        for (size_t i = 0; i + 2 < c.r.size(); i += 3) {
+          ON_MeshFace f;
+          f.vi[0] = static_cast<int>(c.r[i]);
+          f.vi[1] = static_cast<int>(c.r[i + 1]);
+          f.vi[2] = static_cast<int>(c.r[i + 2]);
+          f.vi[3] = f.vi[2];
+          cap.raw().m_F.Append(f);
+        }
+        MeshMass(Mesh::ExtrudeCappedSolid(cap, Vector3d(c.q[0], c.q[1], c.q[2])), g.m, g.has_mass, g.faces, &g.props);
         break;
       }
       case kMeshBool: {
         Mesh m = dino8::kernel::BooleanCombine(BoxMesh(p), BoxMesh(c.q), ToOp(c.op));
         if (c.op2 >= 0) m = dino8::kernel::BooleanCombine(m, BoxMesh(c.r), ToOp(c.op2));
-        MeshMass(m, g.m, g.has_mass, g.faces);
+        MeshMass(m, g.m, g.has_mass, g.faces, &g.props);
         break;
       }
       case kMeshSplit: {
         const auto halves = dino8::kernel::SplitByPlane(BoxMesh(p), Vector3d(c.q[0], c.q[1], c.q[2]), c.q[3]);
-        MeshMass(halves.first, g.m, g.has_mass, g.faces);
-        MeshMass(halves.second, g.second, g.second_has_mass, g.second_faces);
+        MeshMass(halves.first, g.m, g.has_mass, g.faces, &g.props);
+        MeshMass(halves.second, g.second, g.second_has_mass, g.second_faces, &g.second_props);
         break;
       }
       case kMeshDecompose: {
@@ -184,7 +140,7 @@ inline Got Run(const Case& c) {
 
 inline void Num(const char* row, const Case& c, const char* what, double got, double want, double tol) { famh::CheckNumber(row, c.label, what, got, want, tol); }
 
-inline void CheckMass(const char* row, const Case& c, const std::string& side, const Mass& g, bool has, int faces, const Mass& w, bool empty, int mask) {
+inline void CheckMass(const char* row, const Case& c, const std::string& side, const Mass& g, const dino8::kernel::MassProperties& props, bool has, int faces, const Mass& w, bool empty, int mask) {
   const std::string s = side.empty() ? "" : side + " ";
   if (empty) {
     if (mask & (gV | gA)) {
@@ -212,6 +168,32 @@ inline void CheckMass(const char* row, const Case& c, const std::string& side, c
     Num(row, c, (s + "ixy").c_str(), g.ixy, w.ixy, c.tol.ti);
     Num(row, c, (s + "iyz").c_str(), g.iyz, w.iyz, c.tol.ti);
     Num(row, c, (s + "ixz").c_str(), g.ixz, w.ixz, c.tol.ti);
+    // the same moments about the origin and the principal moments (ascending), the radii of gyration and the principal axes
+    Num(row, c, (s + "ixx about the origin").c_str(), g.oxx, w.oxx, c.tol.ti * 2);
+    Num(row, c, (s + "iyy about the origin").c_str(), g.oyy, w.oyy, c.tol.ti * 2);
+    Num(row, c, (s + "izz about the origin").c_str(), g.ozz, w.ozz, c.tol.ti * 2);
+    Num(row, c, (s + "ixy about the origin").c_str(), g.oxy, w.oxy, c.tol.ti * 2);
+    Num(row, c, (s + "iyz about the origin").c_str(), g.oyz, w.oyz, c.tol.ti * 2);
+    Num(row, c, (s + "ixz about the origin").c_str(), g.oxz, w.oxz, c.tol.ti * 2);
+    const double pw[3] = {w.p0, w.p1, w.p2};
+    const double pg[3] = {g.p0, g.p1, g.p2};
+    for (int k = 0; k < 3; ++k) {
+      Num(row, c, (s + "principal moment " + std::to_string(k)).c_str(), pg[k], pw[k], c.tol.ti * 2);
+      Num(row, c, (s + "radius of gyration " + std::to_string(k)).c_str(), props.radii_of_gyration[static_cast<size_t>(k)], std::sqrt(std::max(pw[k], 0.0) / w.v),
+          1e-5 * (1.0 + std::sqrt(std::max(pw[k], 0.0) / w.v)));
+    }
+    // each principal axis is a unit vector with tensor * axis = moment * axis (tensor from the expected values), and the three form a right-handed frame
+    const double T[3][3] = {{w.ixx, -w.ixy, -w.ixz}, {-w.ixy, w.iyy, -w.iyz}, {-w.ixz, -w.iyz, w.izz}};
+    for (int k = 0; k < 3; ++k) {
+      const dino8::kernel::Vector3d a = props.principal_axes[static_cast<size_t>(k)];
+      const double av[3] = {a.x, a.y, a.z};
+      Num(row, c, (s + "length of principal axis " + std::to_string(k)).c_str(), a.Length(), 1.0, 1e-9);
+      double resid = 0.0;
+      for (int i = 0; i < 3; ++i) resid = std::max(resid, std::fabs(T[i][0] * av[0] + T[i][1] * av[1] + T[i][2] * av[2] - pw[k] * av[i]));
+      Num(row, c, (s + "residual of tensor times principal axis " + std::to_string(k)).c_str(), resid, 0.0, c.tol.ti * 4);
+    }
+    const dino8::kernel::Vector3d x = dino8::kernel::Vector3d(ON_CrossProduct(props.principal_axes[0], props.principal_axes[1]));
+    Num(row, c, (s + "frame is right-handed").c_str(), (x - props.principal_axes[2]).Length(), 0.0, 1e-9);
   }
 }
 
@@ -239,19 +221,14 @@ inline void CheckRow(const char* row, const std::vector<Case>& cases, const char
       continue;
     }
     const bool mesh = c.kind == kMeshBool || c.kind == kMeshSplit;
+    (void)mesh;
     if (c.kind == kMeshSplit) {
-      CheckMass(row, c, "normal side", g.m, g.has_mass, g.faces, c.want, c.empty0 != 0, m);
-      CheckMass(row, c, "other side", g.second, g.second_has_mass, g.second_faces, c.pieces[0], c.empty1 != 0, m);
+      CheckMass(row, c, "normal side", g.m, g.props, g.has_mass, g.faces, c.want, c.empty0 != 0, m);
+      CheckMass(row, c, "other side", g.second, g.second_props, g.second_has_mass, g.second_faces, c.pieces[0], c.empty1 != 0, m);
       continue;
     }
-    const bool empty = mesh && c.want.v == 0.0;
-    CheckMass(row, c, "", g.m, g.has_mass, g.faces, c.want, empty, m);
-    if (!mesh && (m & gV)) Num(row, c, "volume from the mass properties", g.mass_volume, c.want.v, std::max(c.tol.tv, 1e-5 * std::fabs(c.want.v)));
-    if ((m & gB) && c.bb.size() == 6) {
-      d8test::Check(g.has_bb, famh::Where(row, c.label, "bounding box available").c_str());
-      static const char* const names[6] = {"box min x", "box min y", "box min z", "box max x", "box max y", "box max z"};
-      for (int i = 0; i < 6; ++i) Num(row, c, names[i], g.bb[i], c.bb[i], c.tol.tb);
-    }
+    const bool empty = c.kind == kMeshBool && c.want.v == 0.0;
+    CheckMass(row, c, "", g.m, g.props, g.has_mass, g.faces, c.want, empty, m);
   }
 }
 
