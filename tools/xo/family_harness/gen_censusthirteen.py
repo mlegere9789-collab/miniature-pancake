@@ -399,13 +399,17 @@ def sun_cases():
 
 
 # ------------------------------------------------------------------------------------------------------------------ wall inclination
+def rad(deg):
+    return deg * math.pi / 180.0  # same operation order as the code under test, so both tangents see the identical angle
+
+
 def slant(length, height, bottom, out, inn):
-    to, ti = math.tan(math.radians(out)), math.tan(math.radians(inn))
+    to, ti = math.tan(rad(out)), math.tan(rad(inn))
     top = bottom + height * (ti - to)
     area = height * (bottom + top) / 2
     conv = to > ti
     apex = bottom / (to - ti) if conv else 0.0
-    return top, area, length * area, conv, apex, bottom * math.cos(math.radians(out))
+    return top, area, length * area, conv, apex, bottom * math.cos(rad(out))
 
 
 SLANTS = [  # (label, clause, L, H, bottom, outside, inside)
@@ -442,13 +446,25 @@ SLANTS = [  # (label, clause, L, H, bottom, outside, inside)
     ("minus 89.9 degrees of outside lean is accepted", "c5", 10, 0.01, 0.3, -89.9, 0),
     ("a top below zero is refused", "c5", 10, 2, 1.0, 26.6, 0),
     ("a top just above zero is accepted", "c5", 10, 2, 1.0, 26.5, 0),
+    ("a top of minus 1e-9 is refused", "c5", 10, 2, 1.0, math.degrees(math.atan(0.5 + 5e-10)), 0),
+    ("a top of plus 1e-9 is accepted", "c5", 10, 2, 1.0, math.degrees(math.atan(0.5 - 5e-10)), 0),
+    ("a length of 1e-9 is accepted", "c5", 1e-9, 3, 0.3, 0, 0),
+    ("a height of 1e-9 is accepted", "c5", 10, 1e-9, 0.3, 0, 0),
+    ("a bottom thickness of 1e-9 is accepted", "c5", 10, 3, 1e-9, 0, 0),
+    ("both faces at 89.99999 degrees are accepted", "c5", 10, 1e-9, 0.3, 89.99999, 89.99999),
+    ("both faces at minus 89.99999 degrees are accepted", "c5", 10, 3, 0.3, -89.99999, -89.99999),
+    ("an inside lean of 89.99999 degrees is accepted", "c5", 10, 1e-3, 0.3, 0, 89.99999),
+    ("an inside lean of minus 89.99999 degrees is accepted", "c5", 10, 3, 0.3, 0, -89.99999),
+    ("an outside lean of minus 89.99999 degrees is accepted", "c5", 10, 3, 0.3, -89.99999, 0),
+    ("an outside lean of 89.99999 degrees with the inside leaning as far is accepted", "c5", 10, 3, 0.3, 89.99999, 89.99999),
+    ("an outside lean of 89.99999 degrees with a smaller inside lean is refused for the top", "c5", 10, 3, 0.3, 89.99999, 0),
 ]
 
 
 def slant_cases():
     out = []
     for lab, cl, L, H, b, o, i in SLANTS:
-        top = b + H * (math.tan(math.radians(i)) - math.tan(math.radians(o)))
+        top = b + H * (math.tan(rad(i)) - math.tan(rad(o)))
         refuse = not (L > 0 and H > 0 and b > 0 and -90 < o < 90 and -90 < i < 90) or top < 0
         out.append((lab, cl, L, H, b, o, i, refuse, slant(L, H, b, o, i)))
     return out
@@ -557,7 +573,7 @@ row(A + "0191", test="FamCensusThirteenCameraFieldOfView", split="D8-ARCHICAD-SP
 row(A + "0057", test="FamCensusThirteenSunToolPosition", split="D8-ARCHICAD-SPLITB-7309", op="the sun setting of outscape_sunpath.h and the solar position of outscape_calc.h",
     claims=["c1", "c2", "c3"],
     statement="The sun setting fixes the sun's position from the date, the clock time, the time zone offset (east positive), the daylight saving flag (one hour ahead of standard time) and the latitude and longitude (east positive): the elevation above the horizon and the azimuth from north clockwise, the declination, the equation of time in minutes and the hour angle equal, within 1e-7 (degrees or minutes), an independent Python implementation of the published low-accuracy solar series (Meeus, Astronomical Algorithms ch. 25) for places in both hemispheres, at sunrise, at night and in a polar summer, and, for dates from 1990 to 2060, agree within 0.015 degrees (on the sky) with a second, different model (the low-precision formulas of the Astronomical Almanac); the series is also evaluated exactly as published far from the year 2000 (1750 to 3000); daylight saving adds one hour to the zone offset and the same instant written in other zones gives the same position; the azimuth lies in 0 to under 360 and the hour angle within the half turn.",
-    corpus="fam_censusthirteen_tests.cpp with data/fam_censusthirteen_data.h (gen_censusthirteen.py): 11 positions, 7 zone and daylight saving cases, 8 declination, equation of time and hour angle cases, from sun_oracle_censusthirteen.py: the published series written independently, and the Astronomical Almanac low-precision formulas as a cross-check",
+    corpus="fam_censusthirteen_tests.cpp with data/fam_censusthirteen_data.h (gen_censusthirteen.py): positions of both hemispheres, the far dates 1750 to 3000 and the years around 2000, zone and daylight saving cases, and declination, equation of time and hour angle cases, from sun_oracle_censusthirteen.py: the published series written independently, and the Astronomical Almanac low-precision formulas as a cross-check",
     tol="angles and the equation of time within 1e-7 of the independent implementation of the published series; elevation and azimuth within 0.015 degrees of the almanac model (the two models differ by at most 0.006 degrees on the probe set)",
     clauses={"c1": "elevation and azimuth for dates and places of both hemispheres equal the independent implementation of the published series (1e-7) and, for 1990 to 2060, the almanac model (0.015 degrees); also for dates from 1750 to 3000",
              "c2": "daylight saving adds one hour to the zone offset and the same instant in other zones gives the same position; times that cross midnight in universal time work",
@@ -576,7 +592,7 @@ row(A + "0463", test="FamCensusThirteenGlobalNorthDirection", split="D8-ARCHICAD
 row(A + "0062", test="FamCensusThirteenWallInclination", split="D8-ARCHICAD-SPLITB-7311", op="the leaning wall of sq30_bimarch2_calc.h (DoubleSlantedWall)",
     claims=["c1", "c2", "c3", "c4", "c5"],
     statement="A wall whose faces lean from the vertical by angles (positive towards the inside) has the plan thickness at the top bottom + height x (tan inside - tan outside), the cross-section area height x (bottom + top) / 2 and the volume length x area; with equal angles the faces stay parallel (thickness unchanged, area height x bottom), an outside lean alone thins the wall towards the top and an inside lean alone thickens it, the faces meet at the height bottom / (tan outside - tan inside) when the outside leans more, and the thickness at right angles to the outside face at the bottom is bottom x cos(outside); a length, height or bottom thickness that is not above zero, an angle of 90 degrees or more in size (also for a very low wall) and a top thickness below zero are refused.",
-    corpus="fam_censusthirteen_tests.cpp with data/fam_censusthirteen_data.h (gen_censusthirteen.py): 29 walls (vertical, parallel faces at 10, 30, 45 and -5 degrees, single and double leans, meeting faces, 13 refusals and boundary cases at 89.9 degrees and either side of a zero top), from tangent geometry",
+    corpus="fam_censusthirteen_tests.cpp with data/fam_censusthirteen_data.h (gen_censusthirteen.py): walls from tangent geometry: vertical, parallel faces at 10, 30, 45 and -5 degrees, single and double leans, meeting faces, refusals, a length, height and bottom thickness of 1e-9, angles of 89.9 and 89.99999 degrees in both signs on both faces, and tops of about -1e-9 (refused) and +1e-9 (accepted)",
     tol="lengths, areas and volumes within 1e-12 relative to their size (absolute 1e-9)",
     clauses={"c1": "equal lean of both faces keeps the thickness, area = height x bottom and volume = length x area, with 0, 10, 30, 45 and -5 degrees",
              "c2": "an outside lean alone, or larger than the inside lean, thins the wall at the top by height x tan difference, with the meeting height bottom / (tan outside - tan inside)",
