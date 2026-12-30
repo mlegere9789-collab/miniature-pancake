@@ -60,7 +60,7 @@ def row_gates(rid):
 
 
 manifest = {"batch_id": a.batch_id, "branch": a.branch,
-            "scope_note": "These credits cover 20 Revit and Archicad bim-arch census rows (stair rule verdicts and riser lists, spiral and winder treads, railing posts and balusters, roof overhang and pitch planes, curtain grid lines, a layered ceiling build-up and a zone reduced under low ceilings) whose feature the kernel has as a small headless function, each rewritten into a measurable clause set and pinned by tables from independent Python oracles (closed forms); none claims equality with the reference application output.",
+            "scope_note": "These credits cover 6 residual SPLIT rows (a roof slope arrow given by a slope value, floor sloped planes over a boundary, a concave foundation boundary offset by mitre, static-regain duct sizing, a ramp railing, and curve blends between lines and Bezier curves) whose feature the kernel has as a small function, each rewritten into a measurable clause set and pinned by tables from independent Python oracles (closed forms and exact rational arithmetic); none claims equality with the reference application output.",
             "claim_map": claims, "rows": []}
 lines = []
 for r in rows:
