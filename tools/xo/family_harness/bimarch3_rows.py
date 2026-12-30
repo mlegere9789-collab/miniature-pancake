@@ -170,10 +170,10 @@ ROWS = [
     {"id": A + "0030", "test": "extra::BimArch3InsertionUnitScale", "kind": "unit", "key": "units",
      "statement": "Content drawn in one of the unit codes 1 to 20 of the insertion-units variable placed in a drawing whose unit code is also 1 to 20 is scaled by the length of the content's unit in metres "
                   "over the length of the drawing's unit in metres (inch 0.0254, foot 12 inches, mile 5280 feet, millimetre, centimetre, metre, kilometre, microinch, mil, yard, angstrom, nanometre, "
-                  "micron, decimetre, decameter, hectometre, gigametre, astronomical unit 149597870700, light year of 365.25 days, parsec 648000 over pi astronomical units); a code of 0 (unspecified) or outside 1 to 20 "
-                  "on either side gives the factor 1; metres into millimetres give 1000, millimetres into metres 0.001, and equal codes give 1.",
+                  "micron, decimetre, decameter, hectometre, gigametre, astronomical unit 149597870700, light year of 365.25 days, parsec 648000 over pi astronomical units); a content code outside 1 to 20 (0 unspecified, or beyond the range) "
+                  "or an unspecified drawing code (0) gives the factor 1; metres into millimetres give 1000, millimetres into metres 0.001, and equal codes give 1.",
      "corpus_what": "every pair of content codes -1 to 21 and drawing codes 0 to 20 (483 pairs)",
-     "notes": "applying the factor to blocks, images and external references, the prompts, and units kept with geographic data are outside the claim.",
-     "clauses": [("c1", "the factor for every pair of unit codes equals content metres over drawing metres, and 1 when either side is unspecified or out of range", "CheckUnitFactors")],
+     "notes": "the drawing code is held by the insertion-units store, which refuses a value above 20, so drawing codes are 0 to 20 only; applying the factor to blocks, images and external references, the prompts, and units kept with geographic data are outside the claim.",
+     "clauses": [("c1", "the factor for every pair of unit codes equals content metres over drawing metres, and 1 when the content code is outside 1 to 20 or the drawing code is unspecified (the drawing side cannot be set outside 0 to 20)", "CheckUnitFactors")],
      "rem": "applying the factor automatically to inserted blocks, images and external references, the default source unit and mismatch prompts, and preserving units and scale factors stored in geographic data"},
 ]

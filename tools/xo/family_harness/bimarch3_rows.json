@@ -408,7 +408,7 @@
   "clauses": [
    {
     "id": "c1",
-    "text": "the factor for every pair of unit codes equals content metres over drawing metres, and 1 when either side is unspecified or out of range"
+    "text": "the factor for every pair of unit codes equals content metres over drawing metres, and 1 when the content code is outside 1 to 20 or the drawing code is unspecified (the drawing side cannot be set outside 0 to 20)"
    }
   ]
  }
