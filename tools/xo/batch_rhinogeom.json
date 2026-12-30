@@ -107,7 +107,7 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "the volume of boxes (triangles, quads, mixed, away from the origin, straddling it, half-unit size) and tetrahedra is the stated closed-form value"
+     "text": "the volume of boxes (triangles, quads, mixed, away from the origin, straddling it, half-unit size, and one non-planar quad split along its vertices 0 and 2) and tetrahedra is the stated closed-form value"
     },
     {
      "id": "c2",
@@ -149,7 +149,7 @@
     },
     {
      "id": "c2",
-     "text": "parallel, collinear, zero-length, near-parallel below the 1e-12 relative cross product and skew lines beyond the tolerance (just beyond) are refused; just above the 1e-12 relative cross product the lines meet"
+     "text": "parallel, collinear, zero-length, near-parallel below the 1e-12 relative cross product and skew lines beyond the tolerance (just beyond) are refused; a relative cross product of 0.999e-12 is refused and 1.001e-12 meets"
     }
    ],
    "gate_files": [
@@ -183,11 +183,11 @@
    "clauses": [
     {
      "id": "c1",
-     "text": "from two foci and a point: centre, axes, a and b are as stated for the table cases; coincident foci, equal distances, a point on the focal axis are refused"
+     "text": "from two foci and a point: centre, axes, a and b are as stated for the table cases; coincident foci, equal distances, a point on the focal axis are refused; a = 0.9996 c is accepted"
     },
     {
      "id": "c2",
-     "text": "from two vertices and a focus: the frame is as stated (either vertex order, either side); a focus off the vertex line by more than 1e-9 of its distance from the centre, at or inside a vertex, coincident vertices or a hint parallel to the axis are refused"
+     "text": "from two vertices and a focus: the frame is as stated (either vertex order, either side); a focus off the vertex line by 0.99e-9 of its distance from the centre is accepted and by 1.01e-9 refused; c = 1.0004 a is accepted, and c = a, c = 0.9996 a and inside a vertex are refused; coincident vertices or a hint parallel to the axis are refused"
     },
     {
      "id": "c3",
@@ -386,7 +386,7 @@
     },
     {
      "id": "c3",
-     "text": "a curve clamped at the start only, one with uniform knots, and an empty curve give no edit points and leave the list empty"
+     "text": "a curve clamped at the start only, one with uniform knots, one whose first or last Greville abscissa is 2e-12 outside the domain, and an empty curve give no edit points and leave the list empty"
     }
    ],
    "gate_files": [

@@ -1,4 +1,4 @@
-# Gate of the rhinogeom batch (seed 74, commit 4a97bac03, final run at the tip of the code; earlier tuning runs used seeds 71 and 73)
+# Gate of the rhinogeom batch (seed 92, commit 4873a70e3, final run at the tip of the code; earlier runs used seeds 71, 73, 74 and 91)
 
 Every candidate mutant of every executed line inside the claimed ranges was run (nothing sampled; per-line cap 50 was never reached, tried count equals the candidate count).
 The filter was the nine registered tests extra::FamRhinogeom* (all run for every mutant). Five gate files:
@@ -6,13 +6,13 @@ The filter was the nine registered tests extra::FamRhinogeom* (all run for every
 | file (claimed ranges) | valid | killed | survived |
 |---|---|---|---|
 | dino8-kernel/include/dino8/kernel/rhinogeom_calc.h (1-125, hdr1) | 180 | 178 | 2 |
-| dino8-kernel/include/dino8/kernel/rhinogeom_calc.h (126-277, hdr2) | 252 | 245 | 7 |
+| dino8-kernel/include/dino8/kernel/rhinogeom_calc.h (126-277, hdr2) | 253 | 245 | 8 |
 | dino8-kernel/include/dino8/kernel/cad2d_sketch.h (47-73: DistToSegment, Simplify) | 70 | 56 | 14 |
 | dino8-kernel/src/mesh.cpp (108-129: Mesh::Volume) | 33 | 33 | 0 |
 | dino8-kernel/src/curve.cpp (1716-1722, 1756-1764, 1777-1784, 2927-2930, 3065-3069: the accessors the rows read curves through) | 20 | 20 | 0 |
-| total | 555 | 532 | 23 (raw rate 95.9%) |
+| total | 556 | 532 | 24 (raw rate 95.7%) |
 
-Survivors (23), each labelled. Tolerance arguments of the polyline reduction and the polygon plane test are claimed for values of 0 or more.
+Survivors (24), each labelled. Tolerance arguments of the polyline reduction and the polygon plane test are claimed for values of 0 or more.
 
 cad2d_sketch.h (14):
 - 58 `{0, p.size() + 1}` and `{0, p.size() - 0}`: undefined behaviour (reads and writes past the vertex vector). Replayed under -fsanitize=address,undefined -D_GLIBCXX_ASSERTIONS in
@@ -23,9 +23,10 @@ cad2d_sketch.h (14):
 - 64 `i <= b` and `i = a + 0` (equivalent for tolerance >= 0): the extra candidate is an end vertex of the segment, whose distance is exactly 0 and never exceeds the tolerance or beats a candidate already chosen.
 - 68 `keep[at] = -1`, `= 2` (equivalent, truthiness as for 57); `b >= a + 1` and `b > a + 0` (equivalent for tolerance >= 0): with b = a + 1 there is no interior vertex, worst stays -1, and -1 > tol is false.
 
-rhinogeom_calc.h (9):
-- 45 `a <= c` (outside the claim): a == c happens only for a point on the focal axis, whose perpendicular part the next lines reject (table case (8,0,0)); a tilted axis with a rounding residue in the perpendicular part is not tested.
-- 70 `>= 1e-9 * c` (outside the claim): differs only when a computed length equals the threshold to the last bit; both sides of the threshold (3e-10 accepted, 1e-7 refused) are pinned by table cases.
+rhinogeom_calc.h (10):
+- 45 `a <= c` (outside the claim): a == c happens only for a point on the focal axis, whose perpendicular part the next lines reject (table case (8,0,0)); a tilted axis with a rounding residue in the perpendicular part is not tested. The accepted side is pinned from below (a = 0.9996 c accepted; a hair-wide loosening such as `a < c*1.001` cannot be observed because a > c is impossible for a point, by the triangle inequality, and a == c is refused through the zero perpendicular part).
+- 70 `>= 1e-9 * c` (outside the claim): differs only when a computed length equals the threshold to the last bit; both sides of the threshold are pinned by table cases at 0.99e-9 c (accepted) and 1.01e-9 c (refused).
+- 186 `return true` on a failed read of a control point (equivalent): GetCV fails only for an index outside 0..CVCount-1, and the loop index is always inside; the branch is never taken.
 - 157 `n < 1` (equivalent): differs only for a curve with exactly one control point, which openNURBS cannot represent (a curve has at least its order, 2, control points); the empty curve (0 points) is refused by both.
 - 210 `iota(..., 1)` (equivalent): the group numbers are only compared for equality and used as labels.
 - 211 `i <= n` (equivalent): the inner loop starts at j = n + 1 and does not run.
