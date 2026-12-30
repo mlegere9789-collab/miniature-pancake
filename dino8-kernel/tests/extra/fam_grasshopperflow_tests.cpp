@@ -47,6 +47,8 @@ D8_EXTRA_TEST(FamGrasshopperFlowM0030) {
   const std::vector<fam_grasshopperflow::GhCase>& cases = fam_grasshopperflow::kM0030c;
   // clause: D8-GH-MATHS-0030 c1
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0030", cases, 1, {"Sine", "Cosine", "Tangent"});
+  // clause: D8-GH-MATHS-0030 c2
+  fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0030", cases, 2, {"Sine", "Cosine", "Tangent"});
   // clause: D8-GH-MATHS-0030 c3
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0030", cases, 3, {"Sine", "Cosine", "Tangent"});
 }
@@ -65,6 +67,8 @@ D8_EXTRA_TEST(FamGrasshopperFlowM0035) {
   const std::vector<fam_grasshopperflow::GhCase>& cases = fam_grasshopperflow::kM0035c;
   // clause: D8-GH-MATHS-0035 c1
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0035", cases, 1, {"Degrees", "Radians"});
+  // clause: D8-GH-MATHS-0035 c2
+  fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0035", cases, 2, {"Degrees", "Radians"});
   // clause: D8-GH-MATHS-0035 c3
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0035", cases, 3, {"Degrees", "Radians"});
 }
@@ -113,6 +117,8 @@ D8_EXTRA_TEST(FamGrasshopperFlowM0116) {
   const std::vector<fam_grasshopperflow::GhCase>& cases = fam_grasshopperflow::kM0116c;
   // clause: D8-GH-MATHS-0116 c1
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0116", cases, 1, {"Cube Root"});
+  // clause: D8-GH-MATHS-0116 c2
+  fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0116", cases, 2, {"Cube Root"});
   // clause: D8-GH-MATHS-0116 c3
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0116", cases, 3, {"Cube Root"});
 }
@@ -179,6 +185,8 @@ D8_EXTRA_TEST(FamGrasshopperFlowM0130) {
   const std::vector<fam_grasshopperflow::GhCase>& cases = fam_grasshopperflow::kM0130c;
   // clause: D8-GH-MATHS-0130 c1
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0130", cases, 1, {"Cosine"});
+  // clause: D8-GH-MATHS-0130 c2
+  fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0130", cases, 2, {"Cosine"});
   // clause: D8-GH-MATHS-0130 c3
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0130", cases, 3, {"Cosine"});
 }
@@ -187,6 +195,8 @@ D8_EXTRA_TEST(FamGrasshopperFlowM0131) {
   const std::vector<fam_grasshopperflow::GhCase>& cases = fam_grasshopperflow::kM0131c;
   // clause: D8-GH-MATHS-0131 c1
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0131", cases, 1, {"Tangent"});
+  // clause: D8-GH-MATHS-0131 c2
+  fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0131", cases, 2, {"Tangent"});
   // clause: D8-GH-MATHS-0131 c3
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0131", cases, 3, {"Tangent"});
 }
@@ -195,6 +205,8 @@ D8_EXTRA_TEST(FamGrasshopperFlowM0137) {
   const std::vector<fam_grasshopperflow::GhCase>& cases = fam_grasshopperflow::kM0137c;
   // clause: D8-GH-MATHS-0137 c1
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0137", cases, 1, {"Radians"});
+  // clause: D8-GH-MATHS-0137 c2
+  fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0137", cases, 2, {"Radians"});
   // clause: D8-GH-MATHS-0137 c3
   fam_grasshopperflow::CheckGroup("D8-GH-MATHS-0137", cases, 3, {"Radians"});
 }

@@ -89,6 +89,8 @@ inline void RunCase(const char* row, const GhCase& c) {
     d8test::Check(false, (what + ": the component exists in the palette").c_str());
     return;
   }
+  d8test::Check(r.node->inputs.size() == static_cast<std::size_t>(c.nin), (what + ": the component has the expected number of inputs").c_str());
+  d8test::Check(!c.help || (r.node->def && !r.node->def->description.empty()), (what + ": the component carries help text").c_str());
   for (const GhPort& p : c.in) {
     fl::Tree t;
     for (const GhBranch& b : p.data)

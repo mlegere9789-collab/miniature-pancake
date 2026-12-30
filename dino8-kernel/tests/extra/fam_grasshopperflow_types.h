@@ -36,6 +36,8 @@ struct GhCase {
   bool refuse;
   std::vector<GhPort> in;
   std::vector<GhPort> out;
+  int nin;     // the number of input ports the component must have
+  bool help;   // the component must carry help text
 };
 
 }  // namespace fam_grasshopperflow

@@ -86,12 +86,18 @@ def unary_rows(key, node, fn, vals, group=1, label=None, tol=1e-12, out_kind="n"
     xs = [N(v) if in_kind == "n" else I(v) for v in vals]
     ys = [(out_kind, fn(v), 0.0, 0.0, "") for v in vals]
     case(key, label or ("%s of %d values" % (node, len(vals))), group, node, {0: L(xs)}, {0: L(ys)}, tol)
+    if node not in ("Golden Ratio",) and in_kind == "n":
+        default_case(key, node, fn, 0.0, 2, tol)
 
 
 def unary_tree_case(key, node, fn, vals_a, vals_b, group=3, tol=1e-12):
     ins = {0: [((0, 0), [N(v) for v in vals_a]), ((0, 1), [N(v) for v in vals_b])]}
     outs = {0: [((0, 0), [N(fn(v)) for v in vals_a]), ((0, 1), [N(fn(v)) for v in vals_b])]}
     case(key, "%s keeps the branch structure of a two-branch tree" % node, group, node, ins, outs, tol)
+
+
+def default_case(key, node, fn, dflt=0.0, group=2, tol=1e-12, out_kind="n"):
+    case(key, "%s with nothing wired uses the default input %r" % (node, dflt), group, node, {}, {0: L([(out_kind, fn(dflt), 0.0, 0.0, "")])}, tol)
 
 
 def refuse(key, label, node, ins, group=2):
@@ -130,7 +136,7 @@ def gen_absolute():
     row(k, "D8-GH-MATHS-0014", "Absolute", ("Absolute",),
         "Absolute (Maths > Operators), modelled by the Dino Flow Absolute component: each number of its Value input gives its absolute value as a number, item by item (a whole number fed in comes out as a number, infinities stay infinite, a list gives a list and a tree keeps its branch paths).",
         "equality with the reference application's Absolute component for the same inputs, the behaviour on values that are not numbers, and the component's appearance, nickname and palette position",
-        {1: "the value cases of the table give the absolute value of every input, number by number", 2: "the edge cases of the table (infinities, the smallest representable steps around zero) give the stated results",
+        {1: "the value cases of the table give the absolute value of every input, number by number", 2: "the edge cases of the table (infinities, the smallest representable steps around zero) give the stated results, and with nothing wired the default input 0 gives 0",
          3: "a two-branch tree keeps its branch structure and each item is converted separately"})
 
 
@@ -146,17 +152,22 @@ def gen_intdiv():
             for A, Bv, lab in (([7, -7, 9], [2], "a shorter B repeats its last item"), ([10], [3, 4, -3], "a shorter A repeats its last item")):
                 res = match_eval(lambda a, b: (I(fn(int(a[1]), int(b[1]))),), [L([I(x) for x in A]), L([I(x) for x in Bv])], 1)
                 case(key, "%s: %s" % (node, lab), 3, node, {0: L([I(x) for x in A]), 1: L([I(x) for x in Bv])}, {0: res[0]})
+        for node in nodes:
+            fn = (lambda a, b: tdiv(a, b)) if node == "Integer Division" else (lambda a, b: a - tdiv(a, b) * b)
+            bb = -1 if node == "Integer Division" else 3
+            case(key, "%s with A unwired takes A = 0" % node, 2, node, {1: L([I(bb)])}, {0: L([I(fn(0, bb))])})
+            case(key, "%s with B unwired takes B = 1" % node, 2, node, {0: L([I(7)])}, {0: L([I(fn(7, 1))])})
         if key == "M0015":
             row(key, rid, nm, nodes,
-                "Integer Division, Modulus (Maths > Operators), modelled by the Dino Flow Integer Division and Modulus components: for whole numbers A and B the quotient is A divided by B truncated toward zero and the remainder is A minus quotient times B (so it takes the sign of A, -7 mod 2 = -1), both as whole numbers; a divisor of 0 is flagged and gives no output; lists are matched item by item with a shorter list repeating its last item.",
+                "Integer Division, Modulus (Maths > Operators), modelled by the Dino Flow Integer Division and Modulus components: for whole numbers A and B the quotient is A divided by B truncated toward zero and the remainder is A minus quotient times B (so it takes the sign of A, -7 mod 2 = -1), both as whole numbers; a divisor of 0 is flagged and gives no output; an unwired A is 0 and an unwired B is 1; lists are matched item by item with a shorter list repeating its last item.",
                 "equality with the reference application's Integer Division and Modulus components, the behaviour on inputs that are not whole numbers, and the palette position and nickname",
-                {1: "the value cases of the table give the truncated quotient and the remainder with the sign of A, for every sign combination", 2: "a divisor of 0 is refused with an error and no output (both components)",
+                {1: "the value cases of the table give the truncated quotient and the remainder with the sign of A, for every sign combination", 2: "a divisor of 0 is refused with an error and no output (both components), and an unwired A is 0 and an unwired B is 1",
                  3: "lists of different lengths are matched item by item and the shorter list repeats its last item"})
         else:
             row(key, rid, nm, nodes,
-                "Modulus (Maths > Operators), modelled by the Dino Flow Modulus component: for whole numbers A and B the result is A minus B times the quotient truncated toward zero, as a whole number, so it takes the sign of A (-7 mod 2 = -1, 7 mod -2 = 1); B = 0 is flagged and gives no output; lists are matched item by item with a shorter list repeating its last item.",
+                "Modulus (Maths > Operators), modelled by the Dino Flow Modulus component: for whole numbers A and B the result is A minus B times the quotient truncated toward zero, as a whole number, so it takes the sign of A (-7 mod 2 = -1, 7 mod -2 = 1); B = 0 is flagged and gives no output; an unwired A is 0 and an unwired B is 1; lists are matched item by item with a shorter list repeating its last item.",
                 "equality with the reference application's Modulus component, the behaviour on inputs that are not whole numbers, and the palette position and nickname",
-                {1: "the value cases of the table give the remainder with the sign of A, for every sign combination", 2: "a divisor of 0 is refused with an error and no output",
+                {1: "the value cases of the table give the remainder with the sign of A, for every sign combination", 2: "a divisor of 0 is refused with an error and no output, and an unwired A is 0 and an unwired B is 1",
                  3: "lists of different lengths are matched item by item and the shorter list repeats its last item"})
 
 
@@ -179,13 +190,13 @@ def gen_roots():
             row(key, rid, nm, nodes,
                 "Square Root, Cube Root (Maths > Operators), modelled by the Dino Flow Square Root and Cube Root components: the square root of a number x >= 0 is the non-negative y with y*y = x, a negative input is flagged and gives no output; the cube root is the real y with y*y*y = x for any sign of x; lists give lists and trees keep their branch paths.",
                 "equality with the reference application's root components, complex roots of negative numbers and the palette position and nickname",
-                {1: "the value cases of the table give the stated roots", 2: "a negative input to the square root is refused with an error and no output (a negative zero is not refused)",
+                {1: "the value cases of the table give the stated roots", 2: "a negative input to the square root is refused with an error and no output (a negative zero is not refused), and with nothing wired the default input 0 gives 0 from both roots",
                  3: "a two-branch tree keeps its branch structure through both roots"})
         else:
             row(key, rid, nm, nodes,
                 "Cube Root (Maths > Polynomials), modelled by the Dino Flow Cube Root component: the real number y with y*y*y = x for any sign of x (-27 gives -3), item by item; lists give lists and trees keep their branch paths.",
                 "equality with the reference application's Cube Root component and the palette position and nickname",
-                {1: "the value cases of the table give the real cube root of every input, negative inputs included", 3: "a two-branch tree keeps its branch structure"})
+                {1: "the value cases of the table give the real cube root of every input, negative inputs included", 2: "with nothing wired the default input 0 gives 0", 3: "a two-branch tree keeps its branch structure"})
     # the two cube-root rows have no group 2 cases of their own: Cube Root has no refusal
 
 
@@ -197,7 +208,7 @@ def gen_truncate():
     row(k, "D8-GH-MATHS-0117", "Truncate", ("Truncate",),
         "Truncate (Maths > Util), modelled by the Dino Flow Truncate component: each number gives its integer part, the fractional part dropped toward zero (2.5 gives 2, -2.5 gives -2, -0.4 gives 0), as a number; infinities stay; lists give lists and trees keep their branch paths.",
         "equality with the reference application's Truncate component, the neighbouring rounding components, and the palette position and nickname",
-        {1: "the value cases of the table give the integer part of every input, toward zero", 2: "infinities are returned unchanged", 3: "a two-branch tree keeps its branch structure"})
+        {1: "the value cases of the table give the integer part of every input, toward zero", 2: "infinities are returned unchanged, and with nothing wired the default input 0 gives 0", 3: "a two-branch tree keeps its branch structure"})
 
 
 GATES = {"Gate And": lambda a, b: a and b, "Gate Or": lambda a, b: a or b, "Gate Xor": lambda a, b: a != b, "Gate Nand": lambda a, b: not (a and b),
@@ -210,8 +221,12 @@ def gen_gates():
             vals = [False, True, True, False, False]
             case(key, "Not of five booleans", 1, node, {0: L([B(v) for v in vals])}, {0: L([B(not v) for v in vals])})
             case(key, "Not of a single value", 2, node, {0: L([B(True)])}, {0: L([B(False)])})
+            case(key, "Not with nothing wired: A defaults to false", 2, node, {}, {0: L([B(True)])})
             return
         f = GATES[node]
+        case(key, "%s with nothing wired: both inputs default to false" % node, 2, node, {}, {0: L([B(f(False, False))])})
+        case(key, "%s with only A wired true: B defaults to false" % node, 2, node, {0: L([B(True)])}, {0: L([B(f(True, False))])})
+        case(key, "%s with only B wired true: A defaults to false" % node, 2, node, {1: L([B(True)])}, {0: L([B(f(False, True))])})
         A = [False, False, True, True]
         Bv = [False, True, False, True]
         case(key, "%s truth table" % node, 1, node, {0: L([B(x) for x in A]), 1: L([B(x) for x in Bv])}, {0: L([B(f(a, b)) for a, b in zip(A, Bv)])})
@@ -225,18 +240,18 @@ def gen_gates():
     for node in ALL:
         gate_cases("M0028", node)
     row("M0028", "D8-GH-MATHS-0028", "Gate And, Gate Or, Gate Not, Gate Xor, Gate Nand, Gate Nor, Gate Xnor", tuple(ALL),
-        "Gate And, Gate Or, Gate Not, Gate Xor, Gate Nand, Gate Nor, Gate Xnor (Maths > Operators), modelled by the seven Dino Flow gate components: on booleans A and B they give A and B, A or B, not A, A xor B, not (A and B), not (A or B) and A equals B, as booleans, item by item, a shorter list repeating its last item.",
+        "Gate And, Gate Or, Gate Not, Gate Xor, Gate Nand, Gate Nor, Gate Xnor (Maths > Operators), modelled by the seven Dino Flow gate components: on booleans A and B they give A and B, A or B, not A, A xor B, not (A and B), not (A or B) and A equals B, as booleans, item by item, a shorter list repeating its last item and an unwired input counting as false.",
         "equality with the reference application's gate components, the behaviour on inputs that are not booleans, and the palette position and nickname",
-        {1: "the truth table of each of the seven gates over all combinations of A and B (Gate Not over both values of A)", 2: "lists of different lengths are matched item by item with the shorter list repeating its last item, and a single value works"})
+        {1: "the truth table of each of the seven gates over all combinations of A and B (Gate Not over both values of A)", 2: "lists of different lengths are matched item by item with the shorter list repeating its last item, and an unwired input is false"})
     for key, rid, node in (("M0123", "D8-GH-MATHS-0123", "Gate Or"), ("M0124", "D8-GH-MATHS-0124", "Gate Not"), ("M0125", "D8-GH-MATHS-0125", "Gate Xor"),
                            ("M0126", "D8-GH-MATHS-0126", "Gate Nand"), ("M0127", "D8-GH-MATHS-0127", "Gate Nor"), ("M0128", "D8-GH-MATHS-0128", "Gate Xnor")):
         gate_cases(key, node)
         word = {"Gate Or": "A or B", "Gate Not": "not A", "Gate Xor": "A xor B (exactly one of A and B)", "Gate Nand": "not (A and B)", "Gate Nor": "not (A or B)", "Gate Xnor": "A equals B"}[node]
         extra = "" if node == "Gate Not" else ", a shorter list repeating its last item"
         cl = {1: "the truth table over all combinations of its inputs gives the stated function"}
-        cl[2] = "a single value works" if node == "Gate Not" else "lists of different lengths are matched item by item with the shorter list repeating its last item"
+        cl[2] = "a single value works and an unwired A is false" if node == "Gate Not" else "lists of different lengths are matched item by item with the shorter list repeating its last item, and an unwired input is false"
         row(key, rid, node, (node,),
-            "%s (Maths > Operators), modelled by the Dino Flow %s component: on booleans it gives %s, as a boolean, item by item%s." % (node, node, word, extra),
+            "%s (Maths > Operators), modelled by the Dino Flow %s component: on booleans it gives %s, as a boolean, item by item%s, an unwired input counting as false." % (node, node, word, extra),
             "equality with the reference application's %s component, the behaviour on inputs that are not booleans, and the palette position and nickname" % node, cl)
 
 
@@ -246,8 +261,7 @@ def trig_rows(key, rid, nodes, nm, fns, vals_by_node, statement, rest, refusal=N
         unary_rows(key, node, fn, vals_by_node[node], label="%s of %d values" % (node, len(vals_by_node[node])))
         unary_tree_case(key, node, fn, vals_by_node[node][:2], vals_by_node[node][2:3], group=3)
     cl = {1: "the value cases of the table give the stated function of every input, for angles of both signs and beyond a full turn", 3: "a two-branch tree keeps its branch structure"}
-    if refusal:
-        cl[2] = refusal
+    cl[2] = refusal or "with nothing wired the default input 0 is used and gives the stated result"
     return cl
 
 
@@ -287,7 +301,7 @@ def gen_inverse():
     row(key, rid, "Arcsin, Arccos, Arctan", ("Arcsin", "Arccos", "Arctan"),
         "Arcsin, Arccos, Arctan (Maths > Trig), modelled by the Dino Flow Arcsin, Arccos and Arctan components: arcsine and arccosine of x in [-1, 1] give the angle in radians in [-pi/2, pi/2] and [0, pi], arctangent of any x gives an angle in (-pi/2, pi/2); an x outside [-1, 1] given to Arcsin or Arccos is flagged and gives no output; lists give lists and trees keep their branch paths.",
         "equality with the reference application's inverse trig components, complex results outside [-1, 1] and the palette position and nickname",
-        {1: "the value cases of the table give the stated angles, including the end points -1 and 1", 2: "a value just outside [-1, 1] and values far outside are refused by Arcsin and Arccos", 3: "a two-branch tree keeps its branch structure"})
+        {1: "the value cases of the table give the stated angles, including the end points -1 and 1", 2: "a value just outside [-1, 1] and values far outside are refused by Arcsin and Arccos, and with nothing wired the default input 0 gives the stated angle", 3: "a two-branch tree keeps its branch structure"})
 
 
 def gen_angles():
@@ -307,12 +321,12 @@ def gen_angles():
             row(key, rid, nm, nodes,
                 "Degrees, Radians (Maths > Trig), modelled by the Dino Flow Degrees and Radians components: Degrees turns an angle in radians into degrees (multiply by 180/pi) and Radians turns degrees into radians (multiply by pi/180), as numbers, item by item; lists give lists and trees keep their branch paths.",
                 "equality with the reference application's angle conversion components, document angle settings and the palette position and nickname",
-                {1: "the value cases of the table convert every input with the stated factor, known values pi radians = 180 degrees included", 3: "a two-branch tree keeps its branch structure"})
+                {1: "the value cases of the table convert every input with the stated factor, known values pi radians = 180 degrees included", 2: "with nothing wired the default input 0 gives 0", 3: "a two-branch tree keeps its branch structure"})
         else:
             row(key, rid, nm, nodes,
                 "Radians (Maths > Trig), modelled by the Dino Flow Radians component: an angle in degrees becomes radians by multiplying by pi/180 (180 gives pi, 90 gives pi/2), as a number, item by item; lists give lists and trees keep their branch paths.",
                 "equality with the reference application's Radians component, document angle settings and the palette position and nickname",
-                {1: "the value cases of the table convert every input with the stated factor, known values 180 degrees = pi radians included", 3: "a two-branch tree keeps its branch structure"})
+                {1: "the value cases of the table convert every input with the stated factor, known values 180 degrees = pi radians included", 2: "with nothing wired the default input 0 gives 0", 3: "a two-branch tree keeps its branch structure"})
 
 
 def gen_golden():
@@ -332,6 +346,9 @@ def gen_minmax():
     pairs = [(1, 2), (5, -3), (-4, -9), (0, 0), (2.5, 2.5), (-1e10, 1e-10), (7, 7.0000001), (3, -0.0)]
     for key, rid, node, fn, word in (("M0082", "D8-GH-MATHS-0082", "Maximum", max, "larger"), ("M0083", "D8-GH-MATHS-0083", "Minimum", min, "smaller")):
         case(key, "%s of %d pairs" % (node, len(pairs)), 1, node, {0: L([N(a) for a, _ in pairs]), 1: L([N(b) for _, b in pairs])}, {0: L([N(fn(a, b)) for a, b in pairs])})
+        p5 = -5 if node == "Maximum" else 5
+        case(key, "%s with A unwired: A defaults to 0" % node, 2, node, {1: L([N(p5)])}, {0: L([N(fn(0, p5))])})
+        case(key, "%s with B unwired: B defaults to 0" % node, 2, node, {0: L([N(p5)])}, {0: L([N(fn(p5, 0))])})
         case(key, "infinities", 2, node, {0: L([N(INF), N(-INF), N(5)]), 1: L([N(5), N(5), N(-INF)])}, {0: L([N(fn(INF, 5)), N(fn(-INF, 5)), N(fn(5, -INF))])})
         case(key, "a not-a-number never wins against a number, in either input", 2, node, {0: L([N(NAN), N(3), N(NAN)]), 1: L([N(3), N(NAN), N(NAN)])}, {0: L([N(3), N(3), N(NAN)])})
         for A, Bv, lab in (([1, 9, 3, 7, 5], [4, 6], "a shorter B repeats its last item"), ([6], [1, 9, 3], "a shorter A repeats its last item")):
@@ -354,9 +371,9 @@ def gen_minmax():
         res = match_eval(lambda a, b: (N(fn(a[1], b[1])),), [te, tf], 1)
         case(key, "%s: an input without the path contributes its flattened items" % node, 3, node, {0: te, 1: tf}, {0: res[0]})
         row(key, rid, node, (node,),
-            "%s (Maths > Util), modelled by the Dino Flow %s component: the %s of numbers A and B, as a number, item by item; a not-a-number never wins against a number (both not-a-number gives not-a-number); lists of different lengths are matched with the shorter repeating its last item, and trees are matched branch by branch by path with a single value applied to every branch." % (node, node, word),
+            "%s (Maths > Util), modelled by the Dino Flow %s component: the %s of numbers A and B, as a number, item by item; a not-a-number never wins against a number (both not-a-number gives not-a-number); an unwired input is 0; lists of different lengths are matched with the shorter repeating its last item, and trees are matched branch by branch by path with a single value applied to every branch." % (node, node, word),
             "equality with the reference application's %s component (which also takes a list of numbers), and the palette position and nickname" % node,
-            {1: "the value cases of the table give the stated %s of every pair" % word, 2: "infinities and not-a-number inputs give the stated results", 3: "list and tree matching: a shorter list repeats its last item, branches are matched by path, a single value applies to every branch, branch order follows first appearance"})
+            {1: "the value cases of the table give the stated %s of every pair" % word, 2: "infinities and not-a-number inputs give the stated results, and an unwired input is 0", 3: "list and tree matching: a shorter list repeats its last item, branches are matched by path, a single value applies to every branch, branch order follows first appearance"})
 
 
 # ================================================================================================ Sets (lists)
@@ -393,13 +410,18 @@ def gen_cull_index():
     add("index -1 and index 6 wrap to the last and first item", lst, [-1, 6], True, 2)
     add("a large index wraps modulo the length", lst, [100, -100], True, 2)
     add("index 5 (last) and index 6 (one past) with wrap off", lst, [6], False, 2)
+    case(k, "with Wrap unwired it is off: out-of-range indices are ignored", 2, "Cull Index", {0: L(lst), 1: L([I(-1), I(6), I(2)])}, {0: L([x for i, x in enumerate(lst) if i != 2])})
+    case(k, "an index that is not a finite number is skipped and the others still apply", 2, "Cull Index", {0: L(lst), 1: L([N(NAN), T("x"), I(1), N(INF), I(3), N(-INF), I(5)]), 2: L([B(False)])},
+         {0: L([x for i, x in enumerate(lst) if i not in (1, 3, 5)])})
+    case(k, "a bad index in the middle does not stop the later indices, with wrap on", 2, "Cull Index", {0: L(lst), 1: L([I(0), N(NAN), I(7)]), 2: L([B(True)])},
+         {0: L([x for i, x in enumerate(lst) if i not in (0, 1)])})
     add("an empty list stays empty with wrap on", [], [0, 1], True, 2)
     add("a single-item list with wrap on", [N(7)], [3], True, 2)
     add("a single-item list with wrap off and index 0", [N(7)], [0], False, 2)
     row(k, "D8-GH-SETS-0008", "Cull Index", ("Cull Index",),
-        "Cull Index (Sets > List), modelled by the Dino Flow Cull Index component: the items at the listed indices are removed and the others keep their order and kind; with Wrap off an index below 0 or at least the list length is ignored, with Wrap on it wraps modulo the length (-1 is the last item); a repeated index removes the item once.",
+        "Cull Index (Sets > List), modelled by the Dino Flow Cull Index component: the items at the listed indices are removed and the others keep their order and kind; with Wrap off an index below 0 or at least the list length is ignored, with Wrap on it wraps modulo the length (-1 is the last item); Wrap is off when unwired; an index that is not a finite number is skipped; a repeated index removes the item once. Indices larger in size than two thousand million are outside this statement.",
         "equality with the reference application's Cull Index component, tree-aware culling per branch, and the palette position and nickname",
-        {1: "indices inside the list remove exactly those items, whatever their order or repetition, and items of any kind are carried through", 2: "with Wrap off indices outside the list are ignored, with Wrap on they wrap modulo the length (including empty and one-item lists)"})
+        {1: "indices inside the list remove exactly those items, whatever their order or repetition, and items of any kind are carried through", 2: "with Wrap off (the unwired default) indices outside the list are ignored, with Wrap on they wrap modulo the length (including empty and one-item lists), and an index that is not a finite number is skipped"})
 
 
 def gen_dispatch():
@@ -468,13 +490,18 @@ def gen_replace():
     add("indices outside the list are ignored without wrap", base, [T("a"), T("b"), T("c"), T("d")], [-1, 5, 1, 99], False, 2)
     add("index -1 wraps to the last item and 5 to the first", base, [T("a"), T("b")], [-1, 5], True, 2)
     add("a large index wraps modulo the length", base, [T("a")], [12, -12], True, 2)
+    case(k, "with Wrap unwired it is off", 2, "Replace Items", {0: L(base), 1: L([T("a"), T("b")]), 2: L([I(-1), I(1)])}, {0: L([base[0], T("b"), base[2], base[3], base[4]])})
+    case(k, "an index that is not a finite number is skipped but still counts for the item order", 2, "Replace Items",
+         {0: L(base), 1: L([T("a"), T("b"), T("c"), T("d")]), 2: L([N(NAN), N(INF), I(1), N(-INF), I(3)]), 3: L([B(False)])}, {0: L([base[0], T("c"), base[2], T("d"), base[4]])})
+    case(k, "a bad index in the middle does not stop the later indices, with wrap on", 2, "Replace Items",
+         {0: L(base), 1: L([T("a"), T("b"), T("c")]), 2: L([I(0), N(NAN), I(6)]), 3: L([B(True)])}, {0: L([T("a"), T("c"), base[2], base[3], base[4]])})
     add("no items changes nothing", base, [], [0, 1], False, 2)
     add("no indices changes nothing", base, [T("a")], [], False, 2)
     add("an empty list stays empty", [], [T("a")], [0], True, 2)
     row(k, "D8-GH-SETS-0013", "Replace Items", ("Replace Items",),
-        "Replace Items (Sets > List), modelled by the Dino Flow Replace Items component: the k-th Indices entry names the position that takes the k-th Item (a shorter Item list repeats its last item, extra items are unused); a repeated index keeps the later item; with Wrap off an index outside the list is skipped (its item is still counted), with Wrap on it wraps modulo the length; no items or no indices leaves the list unchanged.",
+        "Replace Items (Sets > List), modelled by the Dino Flow Replace Items component: the k-th Indices entry names the position that takes the k-th Item (a shorter Item list repeats its last item, extra items are unused); a repeated index keeps the later item; with Wrap off (the unwired default) an index outside the list is skipped (its item is still counted), with Wrap on it wraps modulo the length; an index that is not a finite number is skipped and counted likewise; no items or no indices leaves the list unchanged. Indices larger in size than two thousand million are outside this statement.",
         "equality with the reference application's Replace Items component, tree-aware replacement per branch, and the palette position and nickname",
-        {1: "the value cases of the table replace exactly the named positions by the matching items (last item repeated for short Item lists)", 2: "out-of-range and wrapping indices, empty item or index lists and an empty list give the stated results"})
+        {1: "the value cases of the table replace exactly the named positions by the matching items (last item repeated for short Item lists)", 2: "out-of-range, wrapping and non-finite indices, the unwired Wrap, empty item or index lists and an empty list give the stated results"})
 
 
 def gen_insert():
@@ -513,12 +540,17 @@ def gen_insert():
     add("with wrap, a large index wraps modulo length + 1", base, [T("a"), T("b")], [13, -13], True, 2)
     add("an empty list gets the items at its only position", [], [T("a"), T("b")], [3, 0], False, 2)
     add("an empty list with wrap on", [], [T("a")], [7], True, 2)
+    case(k, "with Wrap unwired it is off: a negative index clamps to the front", 2, "Insert Items", {0: L(base), 1: L([T("a")]), 2: L([I(-1)])}, {0: L([T("a")] + base)})
+    case(k, "an index that is not a finite number is skipped but still counts for the item order", 2, "Insert Items",
+         {0: L(base), 1: L([T("a"), T("b"), T("c"), T("d")]), 2: L([N(NAN), N(INF), I(1), N(-INF), I(3)]), 3: L([B(False)])}, {0: L([base[0], T("c"), base[1], base[2], T("d"), base[3]])})
+    case(k, "a bad index in the middle does not stop the later indices, with wrap on", 2, "Insert Items",
+         {0: L(base), 1: L([T("a"), T("b"), T("c")]), 2: L([I(0), N(NAN), I(2)]), 3: L([B(True)])}, {0: L([T("a"), base[0], base[1], T("c"), base[2], base[3]])})
     add("no items inserts nothing", base, [], [0, 1], False, 2)
     add("no indices inserts nothing", base, [T("a")], [], False, 2)
     row(k, "D8-GH-SETS-0014", "Insert Items", ("Insert Items",),
-        "Insert Items (Sets > List), modelled by the Dino Flow Insert Items component: the k-th Item goes directly in front of the original item at the k-th index (an index equal to the length appends; a shorter Item list repeats its last item; items sharing an index keep their order); with Wrap off an index is limited to 0 .. length, with Wrap on it wraps modulo length + 1; no items or no indices leaves the list unchanged.",
+        "Insert Items (Sets > List), modelled by the Dino Flow Insert Items component: the k-th Item goes directly in front of the original item at the k-th index (an index equal to the length appends; a shorter Item list repeats its last item; items sharing an index keep their order); with Wrap off (the unwired default) an index is limited to 0 .. length, with Wrap on it wraps modulo length + 1; an index that is not a finite number is skipped and counted; no items or no indices leaves the list unchanged. Indices larger in size than two thousand million are outside this statement.",
         "equality with the reference application's Insert Items component, tree-aware insertion per branch, and the palette position and nickname",
-        {1: "the value cases of the table insert every item in front of the stated original item, in the stated order", 2: "limited and wrapping indices, the empty list and empty item or index lists give the stated results"})
+        {1: "the value cases of the table insert every item in front of the stated original item, in the stated order", 2: "limited, wrapping and non-finite indices, the unwired Wrap, the empty list and empty item or index lists give the stated results"})
 
 
 def gen_sort():
@@ -569,13 +601,17 @@ def gen_amplitude():
     ams = [5, 1, 2]
     res = match_eval(lambda v, a: (V(*[c * a[1] / math.sqrt(v[1] ** 2 + v[2] ** 2 + v[3] ** 2) for c in v[1:4]]),), [L([V(*v) for v in vs]), L([N(a) for a in ams])], 1)
     case(k, "lists are matched with a shorter list repeating its last item", 1, "Amplitude", {0: L([V(*v) for v in vs]), 1: L([N(a) for a in ams])}, {0: res[0]})
+    case(k, "with Amplitude unwired the length is 1", 2, "Amplitude", {0: L([V(3, 4, 0)])}, {0: L([V(0.6, 0.8, 0.0)])})
+    case(k, "with Vector unwired the vector is (0, 0, 1)", 2, "Amplitude", {1: L([N(2.5)])}, {0: L([V(0, 0, 2.5)])})
+    case(k, "with nothing wired the result is the unit vector (0, 0, 1)", 2, "Amplitude", {}, {0: L([V(0, 0, 1)])})
     add("a vector of length 2e-12 is accepted", (2e-12, 0, 0), 1, 2)
+    refuse(k, "a vector of length exactly 1e-12 is treated as zero and refused", "Amplitude", {0: L([V(1e-12, 0, 0)]), 1: L([N(1)])})
     refuse(k, "a vector of length 5e-13 is treated as zero and refused", "Amplitude", {0: L([V(5e-13, 0, 0)]), 1: L([N(1)])})
     refuse(k, "the zero vector is refused", "Amplitude", {0: L([V(0, 0, 0)]), 1: L([N(1)])})
     row(k, "D8-GH-VECTOR-0005", "Amplitude", ("Amplitude",),
-        "Amplitude (Vector > Vector), modelled by the Dino Flow Amplitude component: the result points the way the input vector points and has length Amplitude (a negative amplitude reverses it, 0 gives the zero vector), as a vector, item by item with a shorter list repeating its last item; a vector no longer than 1e-12 has no direction and is flagged with no output.",
+        "Amplitude (Vector > Vector), modelled by the Dino Flow Amplitude component: the result points the way the input vector points and has length Amplitude (a negative amplitude reverses it, 0 gives the zero vector), as a vector, item by item with a shorter list repeating its last item; a vector no longer than 1e-12 has no direction and is flagged with no output; an unwired Vector is (0, 0, 1) and an unwired Amplitude is 1.",
         "equality with the reference application's Amplitude component, the exact length below which a vector counts as zero there, and the palette position and nickname",
-        {1: "the value cases of the table give the vector in the input direction with the stated length, signs and lists included", 2: "a vector of length 2e-12 is scaled while one of 5e-13 and the zero vector are refused with an error and no output"})
+        {1: "the value cases of the table give the vector in the input direction with the stated length, signs and lists included", 2: "a vector of length 2e-12 is scaled while one of exactly 1e-12, one of 5e-13 and the zero vector are refused with an error and no output, and the unwired defaults are (0, 0, 1) and 1"})
 
 
 # ================================================================================================ output
@@ -609,6 +645,10 @@ def cports(d, ports):
 
 
 NOUT = {"Dispatch": 2, "Sort List": 2}
+NIN = {"Absolute": 1, "Square Root": 1, "Cube Root": 1, "Truncate": 1, "Integer Division": 2, "Modulus": 2, "Sine": 1, "Cosine": 1, "Tangent": 1, "Arcsin": 1, "Arccos": 1,
+       "Arctan": 1, "Degrees": 1, "Radians": 1, "Golden Ratio": 1, "Maximum": 2, "Minimum": 2, "Gate And": 2, "Gate Or": 2, "Gate Xor": 2, "Gate Nand": 2, "Gate Nor": 2,
+       "Gate Xnor": 2, "Gate Not": 1, "Cull Index": 3, "Dispatch": 2, "Replace Items": 4, "Insert Items": 4, "Sort List": 2, "Cull Pattern": 2, "Amplitude": 2}
+NOHELP = {"Cull Pattern"}   # this component has no help text of its own
 GENS = [gen_absolute, gen_intdiv, gen_roots, gen_truncate, gen_gates, gen_trig, gen_inverse, gen_angles, gen_golden, gen_minmax,
         gen_cull_index, gen_dispatch, gen_cull_pattern, gen_replace, gen_insert, gen_sort, gen_amplitude]
 
@@ -625,7 +665,8 @@ def main():
             ports_in = sorted(c["ins"])
             ports_out = list(range(NOUT.get(c["node"], 1)))
             outs = "{}" if c["refuse"] else cports(c["outs"], ports_out)
-            out.append("    {%s, %d, %s, %s, %s, %s, %s}," % (cstr(c["label"]), c["group"], cstr(c["node"]), fnum(c["tol"]), "true" if c["refuse"] else "false", cports(c["ins"], ports_in), outs))
+            out.append("    {%s, %d, %s, %s, %s, %s, %s, %d, %s}," % (cstr(c["label"]), c["group"], cstr(c["node"]), fnum(c["tol"]), "true" if c["refuse"] else "false", cports(c["ins"], ports_in), outs,
+                                                                     NIN[c["node"]], "false" if c["node"] in NOHELP else "true"))
         out.append("};")
         out.append("")
     out.append("}  // namespace fam_grasshopperflow")
@@ -639,6 +680,8 @@ def main():
         r = ROWS[key]
         rid = r["id"]
         test = "FamGrasshopperFlow" + key
+        if any("default input 0" in v for v in r["clauses"].values()) and "Golden" not in r["name"]:
+            r["statement"] = r["statement"].replace(" lists give lists", " an unwired input is 0; lists give lists").replace(" item by item; lists give lists", " item by item; an unwired input is 0; lists give lists", 0)
         t.append("D8_EXTRA_TEST(%s) {" % test)
         t.append("  const std::vector<fam_grasshopperflow::GhCase>& cases = fam_grasshopperflow::k%sc;" % key)
         nodes = ", ".join(cstr(n) for n in r["nodes"])
