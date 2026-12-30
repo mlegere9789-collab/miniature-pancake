@@ -1,0 +1,92 @@
+[
+ {
+  "gate": "tex",
+  "file": "dino8-kernel/include/dino8/kernel/census39_textures.h",
+  "line": 138,
+  "operator": "literal-float",
+  "mutation": "0.0 -> 1.0",
+  "label": "equivalent",
+  "reason": "GradientPosition: the starting value of t is overwritten by every case of the switch over the four enum values (each assigns t), so it is never read; the enum has no other value"
+ },
+ {
+  "gate": "tex",
+  "file": "dino8-kernel/include/dino8/kernel/census39_textures.h",
+  "line": 236,
+  "operator": "return-default",
+  "mutation": "return <expr> -> return {}",
+  "label": "equivalent",
+  "reason": "SampleBitmap: `return {0.0, 0.0, 0.0}` and `return {}` are the same value, an Rgb3 with all members default-initialised to 0.0"
+ },
+ {
+  "gate": "map",
+  "file": "dino8-kernel/include/dino8/kernel/census39_mappers.h",
+  "line": 76,
+  "operator": "loop-bound",
+  "mutation": "loop bound: last iteration dropped (i + 1 < n)",
+  "label": "outside the claim",
+  "reason": "SolveParameter: 60 halvings of [0, 1] leave an interval of 2^-60 (below one unit in the last place of a double near 1); 59 or 61 halvings or one more or fewer iteration move the parameter by less than 1e-17, far below the 1e-10 tolerance of the table; a count of 30 would be caught (error 1e-9), which is why the count is 60"
+ },
+ {
+  "gate": "map",
+  "file": "dino8-kernel/include/dino8/kernel/census39_mappers.h",
+  "line": 76,
+  "operator": "literal-int",
+  "mutation": "60 -> 61",
+  "label": "outside the claim",
+  "reason": "SolveParameter: 60 halvings of [0, 1] leave an interval of 2^-60 (below one unit in the last place of a double near 1); 59 or 61 halvings or one more or fewer iteration move the parameter by less than 1e-17, far below the 1e-10 tolerance of the table; a count of 30 would be caught (error 1e-9), which is why the count is 60"
+ },
+ {
+  "gate": "map",
+  "file": "dino8-kernel/include/dino8/kernel/census39_mappers.h",
+  "line": 76,
+  "operator": "literal-int",
+  "mutation": "60 -> 59",
+  "label": "outside the claim",
+  "reason": "SolveParameter: 60 halvings of [0, 1] leave an interval of 2^-60 (below one unit in the last place of a double near 1); 59 or 61 halvings or one more or fewer iteration move the parameter by less than 1e-17, far below the 1e-10 tolerance of the table; a count of 30 would be caught (error 1e-9), which is why the count is 60"
+ },
+ {
+  "gate": "map",
+  "file": "dino8-kernel/include/dino8/kernel/census39_mappers.h",
+  "line": 76,
+  "operator": "literal-int",
+  "mutation": "0 -> 1",
+  "label": "outside the claim",
+  "reason": "SolveParameter: 60 halvings of [0, 1] leave an interval of 2^-60 (below one unit in the last place of a double near 1); 59 or 61 halvings or one more or fewer iteration move the parameter by less than 1e-17, far below the 1e-10 tolerance of the table; a count of 30 would be caught (error 1e-9), which is why the count is 60"
+ },
+ {
+  "gate": "map",
+  "file": "dino8-kernel/include/dino8/kernel/census39_mappers.h",
+  "line": 76,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "outside the claim",
+  "reason": "SolveParameter: 60 halvings of [0, 1] leave an interval of 2^-60 (below one unit in the last place of a double near 1); 59 or 61 halvings or one more or fewer iteration move the parameter by less than 1e-17, far below the 1e-10 tolerance of the table; a count of 30 would be caught (error 1e-9), which is why the count is 60"
+ },
+ {
+  "gate": "map",
+  "file": "dino8-kernel/include/dino8/kernel/census39_mappers.h",
+  "line": 78,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "SolveParameter: x_of_t(mid) < x versus <=: they differ only when the curve value at the midpoint equals x exactly, in which case either bound moves to mid and the interval still contains the root, so the result is the same to within the interval width"
+ },
+ {
+  "gate": "map",
+  "file": "dino8-kernel/include/dino8/kernel/census39_mappers.h",
+  "line": 110,
+  "operator": "relational",
+  "mutation": "< -> <=",
+  "label": "equivalent",
+  "reason": "EvalMapper, Sine Summation: the number of numbers is a positive multiple of 3 (checked above), and i is a multiple of 3, so i + 2 == p.size() never occurs; < and <= give the same loop"
+ },
+ {
+  "gate": "map",
+  "file": "dino8-kernel/include/dino8/kernel/census39_mappers.h",
+  "line": 113,
+  "operator": "unary-minus",
+  "mutation": "insert unary minus before 3.141592653589793",
+  "label": "equivalent",
+  "reason": "EvalMapper, Sinc: sin(u) / u is an even function of u, so the sign of u does not change the value (and u == 0 is tested for equality with 0, unchanged by a sign)"
+ }
+]
