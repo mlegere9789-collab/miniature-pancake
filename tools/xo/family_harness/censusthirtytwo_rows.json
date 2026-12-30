@@ -1,0 +1,1882 @@
+[
+ {
+  "id": "D8-REVIT-CENSUS-1379",
+  "split_id": "D8-REVIT-SPLITB-8601",
+  "test": "extra::FamCensusThirtyTwoListCreate",
+  "program": "revit",
+  "op": "the core node List.Create of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.Create in its own value model (null, bool, number, string, list, dictionary): declared as List.Create(item:any...)->list; it gives a list of its inputs in order, any number of them (also none), each input kept as one item whatever its type; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 6 cases in 2 clause groups (c1 1, c2 5)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.Create(item:any...)->list"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives a list of its inputs in order, any number of them (also none), each input kept as one item whatever its type"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListCreate in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2 all asserted; narrowed to the core node List.Create of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8601"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1380",
+  "split_id": "D8-REVIT-SPLITB-8602",
+  "test": "extra::FamCensusThirtyTwoListAddItemToEnd",
+  "program": "revit",
+  "op": "the core node List.AddItemToEnd of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.AddItemToEnd in its own value model (null, bool, number, string, list, dictionary): declared as List.AddItemToEnd(list:list,item:any)->list; it gives the list with the item appended as one new last item (a list item stays one item); it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 9 cases in 3 clause groups (c1 1, c2 5, c3 3)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.AddItemToEnd(list:list,item:any)->list"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the list with the item appended as one new last item (a list item stays one item)"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"List.AddItemToEnd: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.AddItemToEnd: expects <n> inputs, got <m>\""
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListAddItemToEnd in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3 all asserted; narrowed to the core node List.AddItemToEnd of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8602"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1381",
+  "split_id": "D8-REVIT-SPLITB-8603",
+  "test": "extra::FamCensusThirtyTwoListAddItemToFront",
+  "program": "revit",
+  "op": "the core node List.AddItemToFront of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.AddItemToFront in its own value model (null, bool, number, string, list, dictionary): declared as List.AddItemToFront(item:any,list:list)->list; it gives the list with the item put in front as one new first item (a list item stays one item); it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 8 cases in 3 clause groups (c1 1, c2 4, c3 3)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.AddItemToFront(item:any,list:list)->list"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the list with the item put in front as one new first item (a list item stays one item)"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"List.AddItemToFront: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.AddItemToFront: expects <n> inputs, got <m>\""
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListAddItemToFront in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3 all asserted; narrowed to the core node List.AddItemToFront of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8603"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1382",
+  "split_id": "D8-REVIT-SPLITB-8604",
+  "test": "extra::FamCensusThirtyTwoListAllIndicesOf",
+  "program": "revit",
+  "op": "the core node List.AllIndicesOf of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.AllIndicesOf in its own value model (null, bool, number, string, list, dictionary): declared as List.AllIndicesOf(list:list,item:any)->list; it gives the ascending indices of every item equal to the given item, by structural equality of kind and content (1 is not true, \"1\" is not 1, [1] equals [1]); an empty list when none; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 12 cases in 3 clause groups (c1 1, c2 8, c3 3)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.AllIndicesOf(list:list,item:any)->list"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the ascending indices of every item equal to the given item, by structural equality of kind and content (1 is not true, \"1\" is not 1, [1] equals [1]); an empty list when none"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"List.AllIndicesOf: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.AllIndicesOf: expects <n> inputs, got <m>\""
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListAllIndicesOf in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3 all asserted; narrowed to the core node List.AllIndicesOf of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8604"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1383",
+  "split_id": "D8-REVIT-SPLITB-8605",
+  "test": "extra::FamCensusThirtyTwoListAllTrue",
+  "program": "revit",
+  "op": "the core node List.AllTrue of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.AllTrue in its own value model (null, bool, number, string, list, dictionary): declared as List.AllTrue(list:list)->bool; it is true when every item is the boolean true, and true for an empty list; an item that is not a boolean is refused naming its index; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 13 cases in 4 clause groups (c1 1, c2 6, c3 3, c4 3)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.AllTrue(list:list)->bool"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it is true when every item is the boolean true, and true for an empty list; an item that is not a boolean is refused naming its index"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"List.AllTrue: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.AllTrue: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"List.AllTrue: ...\" and no result: an item that is not a boolean; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListAllTrue in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node List.AllTrue of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8605"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1384",
+  "split_id": "D8-REVIT-SPLITB-8606",
+  "test": "extra::FamCensusThirtyTwoListAnyTrue",
+  "program": "revit",
+  "op": "the core node List.AnyTrue of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.AnyTrue in its own value model (null, bool, number, string, list, dictionary): declared as List.AnyTrue(list:list)->bool; it is true when at least one item is the boolean true, and false for an empty list; an item that is not a boolean is refused naming its index; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 13 cases in 4 clause groups (c1 1, c2 6, c3 3, c4 3)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.AnyTrue(list:list)->bool"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it is true when at least one item is the boolean true, and false for an empty list; an item that is not a boolean is refused naming its index"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"List.AnyTrue: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.AnyTrue: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"List.AnyTrue: ...\" and no result: an item that is not a boolean; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListAnyTrue in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node List.AnyTrue of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8606"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1385",
+  "split_id": "D8-REVIT-SPLITB-8607",
+  "test": "extra::FamCensusThirtyTwoListChop",
+  "program": "revit",
+  "op": "the core node List.Chop of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.Chop in its own value model (null, bool, number, string, list, dictionary): declared as List.Chop(list:list,lengths:list)->list; it cuts the list into consecutive sublists, taking the lengths in turn and starting again from the first length when they run out; the last sublist may be shorter; an empty list gives an empty list; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 19 cases in 4 clause groups (c1 1, c2 8, c3 4, c4 6)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.Chop(list:list,lengths:list)->list"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it cuts the list into consecutive sublists, taking the lengths in turn and starting again from the first length when they run out; the last sublist may be shorter; an empty list gives an empty list"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"List.Chop: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.Chop: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"List.Chop: ...\" and no result: a length list that is empty, or holds a length that is not a whole number of at least 1; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListChop in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node List.Chop of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8607"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1388",
+  "split_id": "D8-REVIT-SPLITB-8608",
+  "test": "extra::FamCensusThirtyTwoListContains",
+  "program": "revit",
+  "op": "the core node List.Contains of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.Contains in its own value model (null, bool, number, string, list, dictionary): declared as List.Contains(list:list,item:any)->bool; it is true when some item equals the given item by structural equality; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 13 cases in 3 clause groups (c1 1, c2 9, c3 3)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.Contains(list:list,item:any)->bool"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it is true when some item equals the given item by structural equality"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"List.Contains: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.Contains: expects <n> inputs, got <m>\""
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListContains in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3 all asserted; narrowed to the core node List.Contains of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8608"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1389",
+  "split_id": "D8-REVIT-SPLITB-8609",
+  "test": "extra::FamCensusThirtyTwoListCount",
+  "program": "revit",
+  "op": "the core node List.Count of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.Count in its own value model (null, bool, number, string, list, dictionary): declared as List.Count(list:list)->int; it gives the number of items of the list at its top level; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 8 cases in 3 clause groups (c1 1, c2 4, c3 3)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.Count(list:list)->int"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the number of items of the list at its top level"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"List.Count: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.Count: expects <n> inputs, got <m>\""
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListCount in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3 all asserted; narrowed to the core node List.Count of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8609"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1391",
+  "split_id": "D8-REVIT-SPLITB-8610",
+  "test": "extra::FamCensusThirtyTwoListDropItems",
+  "program": "revit",
+  "op": "the core node List.DropItems of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.DropItems in its own value model (null, bool, number, string, list, dictionary): declared as List.DropItems(list:list,amount:int)->list; it removes the first amount items, or the last |amount| items when amount is negative; an amount larger than the list leaves an empty list; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 20 cases in 3 clause groups (c1 1, c2 11, c3 8)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.DropItems(list:list,amount:int)->list"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it removes the first amount items, or the last |amount| items when amount is negative; an amount larger than the list leaves an empty list"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"List.DropItems: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.DropItems: expects <n> inputs, got <m>\""
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListDropItems in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3 all asserted; narrowed to the core node List.DropItems of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8610"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1393",
+  "split_id": "D8-REVIT-SPLITB-8611",
+  "test": "extra::FamCensusThirtyTwoListEquals",
+  "program": "revit",
+  "op": "the core node List.Equals of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.Equals in its own value model (null, bool, number, string, list, dictionary): declared as List.Equals(a:any,b:any)->bool; it is true when the two inputs, of any kind, are structurally equal: same kind, same content, lists and dictionaries item by item in order (dictionary key order counts), numbers exactly; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 24 cases in 3 clause groups (c1 1, c2 21, c3 2)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.Equals(a:any,b:any)->bool"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it is true when the two inputs, of any kind, are structurally equal: same kind, same content, lists and dictionaries item by item in order (dictionary key order counts), numbers exactly"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"List.Equals: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.Equals: expects <n> inputs, got <m>\""
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListEquals in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3 all asserted; narrowed to the core node List.Equals of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8611"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1395",
+  "split_id": "D8-REVIT-SPLITB-8612",
+  "test": "extra::FamCensusThirtyTwoListFirstItem",
+  "program": "revit",
+  "op": "the core node List.FirstItem of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.FirstItem in its own value model (null, bool, number, string, list, dictionary): declared as List.FirstItem(list:list)->any; it gives the first item of the list; an empty list is refused; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 9 cases in 4 clause groups (c1 1, c2 4, c3 3, c4 1)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.FirstItem(list:list)->any"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the first item of the list; an empty list is refused"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"List.FirstItem: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.FirstItem: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"List.FirstItem: ...\" and no result: an empty list; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListFirstItem in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node List.FirstItem of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8612"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1403",
+  "split_id": "D8-REVIT-SPLITB-8613",
+  "test": "extra::FamCensusThirtyTwoListLastItem",
+  "program": "revit",
+  "op": "the core node List.LastItem of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.LastItem in its own value model (null, bool, number, string, list, dictionary): declared as List.LastItem(list:list)->any; it gives the last item of the list; an empty list is refused; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 9 cases in 4 clause groups (c1 1, c2 4, c3 3, c4 1)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.LastItem(list:list)->any"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the last item of the list; an empty list is refused"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"List.LastItem: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.LastItem: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"List.LastItem: ...\" and no result: an empty list; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListLastItem in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node List.LastItem of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8613"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1396",
+  "split_id": "D8-REVIT-SPLITB-8614",
+  "test": "extra::FamCensusThirtyTwoListFlatten",
+  "program": "revit",
+  "op": "the core node List.Flatten of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.Flatten in its own value model (null, bool, number, string, list, dictionary): declared as List.Flatten(list:list,amount:int)->list; it removes nesting: amount levels of lists are replaced by their items, amount -1 removes all levels, 0 changes nothing; empty lists inside vanish; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 20 cases in 4 clause groups (c1 1, c2 10, c3 8, c4 1)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.Flatten(list:list,amount:int)->list"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it removes nesting: amount levels of lists are replaced by their items, amount -1 removes all levels, 0 changes nothing; empty lists inside vanish"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"List.Flatten: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.Flatten: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"List.Flatten: ...\" and no result: an amount below -1; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListFlatten in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node List.Flatten of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8614"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1397",
+  "split_id": "D8-REVIT-SPLITB-8615",
+  "test": "extra::FamCensusThirtyTwoListGetItemAtIndex",
+  "program": "revit",
+  "op": "the core node List.GetItemAtIndex of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.GetItemAtIndex in its own value model (null, bool, number, string, list, dictionary): declared as List.GetItemAtIndex(list:list,index:int)->any; it gives the item at the index, counting from 0, or from the end when the index is negative (-1 is the last item); an index outside the list is refused; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 18 cases in 4 clause groups (c1 1, c2 5, c3 8, c4 4)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.GetItemAtIndex(list:list,index:int)->any"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the item at the index, counting from 0, or from the end when the index is negative (-1 is the last item); an index outside the list is refused"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"List.GetItemAtIndex: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.GetItemAtIndex: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"List.GetItemAtIndex: ...\" and no result: an index at or past the length, or before minus the length; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListGetItemAtIndex in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node List.GetItemAtIndex of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8615"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1400",
+  "split_id": "D8-REVIT-SPLITB-8616",
+  "test": "extra::FamCensusThirtyTwoListInsert",
+  "program": "revit",
+  "op": "the core node List.Insert of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.Insert in its own value model (null, bool, number, string, list, dictionary): declared as List.Insert(list:list,item:any,index:int)->list; it gives the list with the item inserted so that it ends up at the index (0 puts it first, the length puts it last); a list item stays one item; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 17 cases in 4 clause groups (c1 1, c2 5, c3 8, c4 3)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.Insert(list:list,item:any,index:int)->list"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the list with the item inserted so that it ends up at the index (0 puts it first, the length puts it last); a list item stays one item"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"List.Insert: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.Insert: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"List.Insert: ...\" and no result: an index below 0 or above the length; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListInsert in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node List.Insert of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8616"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1402",
+  "split_id": "D8-REVIT-SPLITB-8617",
+  "test": "extra::FamCensusThirtyTwoListJoin",
+  "program": "revit",
+  "op": "the core node List.Join of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.Join in its own value model (null, bool, number, string, list, dictionary): declared as List.Join(lists:list)->list; it concatenates the lists held in the input list into one list, one level only; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 12 cases in 4 clause groups (c1 1, c2 5, c3 3, c4 3)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.Join(lists:list)->list"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it concatenates the lists held in the input list into one list, one level only"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"List.Join: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.Join: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"List.Join: ...\" and no result: an item that is not a list; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListJoin in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node List.Join of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8617"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1405",
+  "split_id": "D8-REVIT-SPLITB-8618",
+  "test": "extra::FamCensusThirtyTwoListMaximumItem",
+  "program": "revit",
+  "op": "the core node List.MaximumItem of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.MaximumItem in its own value model (null, bool, number, string, list, dictionary): declared as List.MaximumItem(list:list)->number; it gives the largest of a list of numbers; an empty list or an item that is not a number is refused; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 15 cases in 4 clause groups (c1 1, c2 7, c3 3, c4 4)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.MaximumItem(list:list)->number"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the largest of a list of numbers; an empty list or an item that is not a number is refused"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"List.MaximumItem: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.MaximumItem: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"List.MaximumItem: ...\" and no result: an empty list, an item that is not a number; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListMaximumItem in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node List.MaximumItem of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8618"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1406",
+  "split_id": "D8-REVIT-SPLITB-8619",
+  "test": "extra::FamCensusThirtyTwoListMinimumItem",
+  "program": "revit",
+  "op": "the core node List.MinimumItem of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.MinimumItem in its own value model (null, bool, number, string, list, dictionary): declared as List.MinimumItem(list:list)->number; it gives the smallest of a list of numbers; an empty list or an item that is not a number is refused; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 15 cases in 4 clause groups (c1 1, c2 7, c3 3, c4 4)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.MinimumItem(list:list)->number"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the smallest of a list of numbers; an empty list or an item that is not a number is refused"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"List.MinimumItem: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.MinimumItem: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"List.MinimumItem: ...\" and no result: an empty list, an item that is not a number; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListMinimumItem in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node List.MinimumItem of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8619"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1410",
+  "split_id": "D8-REVIT-SPLITB-8620",
+  "test": "extra::FamCensusThirtyTwoListRemoveItemAtIndex",
+  "program": "revit",
+  "op": "the core node List.RemoveItemAtIndex of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.RemoveItemAtIndex in its own value model (null, bool, number, string, list, dictionary): declared as List.RemoveItemAtIndex(list:list,indices:list)->list; it gives the list without the items at the listed indices (repeats are harmless, order is kept); it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 16 cases in 4 clause groups (c1 1, c2 6, c3 4, c4 5)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.RemoveItemAtIndex(list:list,indices:list)->list"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the list without the items at the listed indices (repeats are harmless, order is kept)"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"List.RemoveItemAtIndex: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.RemoveItemAtIndex: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"List.RemoveItemAtIndex: ...\" and no result: an index that is not a whole number from 0 to length - 1; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListRemoveItemAtIndex in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node List.RemoveItemAtIndex of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8620"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1414",
+  "split_id": "D8-REVIT-SPLITB-8621",
+  "test": "extra::FamCensusThirtyTwoListReverse",
+  "program": "revit",
+  "op": "the core node List.Reverse of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.Reverse in its own value model (null, bool, number, string, list, dictionary): declared as List.Reverse(list:list)->list; it gives the items in reverse order; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 9 cases in 3 clause groups (c1 1, c2 5, c3 3)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.Reverse(list:list)->list"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the items in reverse order"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"List.Reverse: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.Reverse: expects <n> inputs, got <m>\""
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListReverse in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3 all asserted; narrowed to the core node List.Reverse of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8621"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1416",
+  "split_id": "D8-REVIT-SPLITB-8622",
+  "test": "extra::FamCensusThirtyTwoListSetDifference",
+  "program": "revit",
+  "op": "the core node List.SetDifference of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.SetDifference in its own value model (null, bool, number, string, list, dictionary): declared as List.SetDifference(a:list,b:list)->list; it gives the distinct items of the first list, in order of first appearance, that do not occur in the second (structural equality); it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 12 cases in 3 clause groups (c1 1, c2 7, c3 4)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.SetDifference(a:list,b:list)->list"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the distinct items of the first list, in order of first appearance, that do not occur in the second (structural equality)"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"List.SetDifference: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.SetDifference: expects <n> inputs, got <m>\""
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListSetDifference in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3 all asserted; narrowed to the core node List.SetDifference of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8622"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1417",
+  "split_id": "D8-REVIT-SPLITB-8623",
+  "test": "extra::FamCensusThirtyTwoListSetIntersection",
+  "program": "revit",
+  "op": "the core node List.SetIntersection of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.SetIntersection in its own value model (null, bool, number, string, list, dictionary): declared as List.SetIntersection(a:list,b:list)->list; it gives the distinct items of the first list, in order of first appearance, that also occur in the second (structural equality); it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 12 cases in 3 clause groups (c1 1, c2 7, c3 4)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.SetIntersection(a:list,b:list)->list"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the distinct items of the first list, in order of first appearance, that also occur in the second (structural equality)"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"List.SetIntersection: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.SetIntersection: expects <n> inputs, got <m>\""
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListSetIntersection in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3 all asserted; narrowed to the core node List.SetIntersection of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8623"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1418",
+  "split_id": "D8-REVIT-SPLITB-8624",
+  "test": "extra::FamCensusThirtyTwoListSetUnion",
+  "program": "revit",
+  "op": "the core node List.SetUnion of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.SetUnion in its own value model (null, bool, number, string, list, dictionary): declared as List.SetUnion(a:list,b:list)->list; it gives the distinct items of the first list followed by the distinct items of the second that are not yet there, in order of first appearance; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 11 cases in 3 clause groups (c1 1, c2 6, c3 4)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.SetUnion(a:list,b:list)->list"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the distinct items of the first list followed by the distinct items of the second that are not yet there, in order of first appearance"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"List.SetUnion: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.SetUnion: expects <n> inputs, got <m>\""
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListSetUnion in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3 all asserted; narrowed to the core node List.SetUnion of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8624"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1419",
+  "split_id": "D8-REVIT-SPLITB-8625",
+  "test": "extra::FamCensusThirtyTwoListShiftIndices",
+  "program": "revit",
+  "op": "the core node List.ShiftIndices of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.ShiftIndices in its own value model (null, bool, number, string, list, dictionary): declared as List.ShiftIndices(list:list,amount:int)->list; it moves every item amount places toward the end, wrapping around (negative amounts move toward the start); an empty list stays empty; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 19 cases in 3 clause groups (c1 1, c2 10, c3 8)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.ShiftIndices(list:list,amount:int)->list"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it moves every item amount places toward the end, wrapping around (negative amounts move toward the start); an empty list stays empty"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"List.ShiftIndices: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.ShiftIndices: expects <n> inputs, got <m>\""
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListShiftIndices in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3 all asserted; narrowed to the core node List.ShiftIndices of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8625"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1420",
+  "split_id": "D8-REVIT-SPLITB-8626",
+  "test": "extra::FamCensusThirtyTwoListSort",
+  "program": "revit",
+  "op": "the core node List.Sort of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.Sort in its own value model (null, bool, number, string, list, dictionary): declared as List.Sort(list:list)->list; it gives the items in ascending order: numbers by value, strings by their UTF-8 bytes (capitals before lower case), equal items keeping their order; mixed kinds are refused; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 15 cases in 4 clause groups (c1 1, c2 7, c3 3, c4 4)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.Sort(list:list)->list"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the items in ascending order: numbers by value, strings by their UTF-8 bytes (capitals before lower case), equal items keeping their order; mixed kinds are refused"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"List.Sort: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.Sort: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"List.Sort: ...\" and no result: items that are not all numbers or all strings; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListSort in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node List.Sort of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8626"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1427",
+  "split_id": "D8-REVIT-SPLITB-8627",
+  "test": "extra::FamCensusThirtyTwoListUniqueItems",
+  "program": "revit",
+  "op": "the core node List.UniqueItems of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.UniqueItems in its own value model (null, bool, number, string, list, dictionary): declared as List.UniqueItems(list:list)->list; it gives the items without repeats (structural equality), each kept at its first appearance; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 11 cases in 3 clause groups (c1 1, c2 7, c3 3)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.UniqueItems(list:list)->list"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the items without repeats (structural equality), each kept at its first appearance"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"List.UniqueItems: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.UniqueItems: expects <n> inputs, got <m>\""
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListUniqueItems in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3 all asserted; narrowed to the core node List.UniqueItems of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8627"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1429",
+  "split_id": "D8-REVIT-SPLITB-8628",
+  "test": "extra::FamCensusThirtyTwoListSlice",
+  "program": "revit",
+  "op": "the core node List.Slice of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node List.Slice in its own value model (null, bool, number, string, list, dictionary): declared as List.Slice(list:list,start:int,end:int,step:int)->list; it gives the items from start up to but not including end, taking every step-th one; a negative start or end counts from the end and both are clamped to the list; start at or past end gives an empty list; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 32 cases in 4 clause groups (c1 1, c2 11, c3 18, c4 2)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: List.Slice(list:list,start:int,end:int,step:int)->list"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the items from start up to but not including end, taking every step-th one; a negative start or end counts from the end and both are clamped to the list; start at or past end gives an empty list"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"List.Slice: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"List.Slice: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"List.Slice: ...\" and no result: a step below 1; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoListSlice in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node List.Slice of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8628"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1438",
+  "split_id": "D8-REVIT-SPLITB-8629",
+  "test": "extra::FamCensusThirtyTwoMathAcos",
+  "program": "revit",
+  "op": "the core node Math.Acos of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node Math.Acos in its own value model (null, bool, number, string, list, dictionary): declared as Math.Acos(number:number)->number; it gives the angle in degrees, from 0 to 180, whose cosine is the input, which must be from -1 to 1; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 18 cases in 4 clause groups (c1 1, c2 8, c3 6, c4 3)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: Math.Acos(number:number)->number"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the angle in degrees, from 0 to 180, whose cosine is the input, which must be from -1 to 1"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"Math.Acos: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Acos: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"Math.Acos: ...\" and no result: an input outside -1 to 1; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoMathAcos in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node Math.Acos of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8629"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1439",
+  "split_id": "D8-REVIT-SPLITB-8630",
+  "test": "extra::FamCensusThirtyTwoMathAsin",
+  "program": "revit",
+  "op": "the core node Math.Asin of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node Math.Asin in its own value model (null, bool, number, string, list, dictionary): declared as Math.Asin(number:number)->number; it gives the angle in degrees, from -90 to 90, whose sine is the input, which must be from -1 to 1; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 18 cases in 4 clause groups (c1 1, c2 8, c3 6, c4 3)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: Math.Asin(number:number)->number"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the angle in degrees, from -90 to 90, whose sine is the input, which must be from -1 to 1"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"Math.Asin: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Asin: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"Math.Asin: ...\" and no result: an input outside -1 to 1; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoMathAsin in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node Math.Asin of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8630"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1440",
+  "split_id": "D8-REVIT-SPLITB-8631",
+  "test": "extra::FamCensusThirtyTwoMathAtan",
+  "program": "revit",
+  "op": "the core node Math.Atan of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node Math.Atan in its own value model (null, bool, number, string, list, dictionary): declared as Math.Atan(number:number)->number; it gives the angle in degrees, strictly between -90 and 90, whose tangent is the input; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 15 cases in 3 clause groups (c1 1, c2 8, c3 6)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: Math.Atan(number:number)->number"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the angle in degrees, strictly between -90 and 90, whose tangent is the input"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"Math.Atan: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Atan: expects <n> inputs, got <m>\""
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoMathAtan in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3 all asserted; narrowed to the core node Math.Atan of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8631"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1441",
+  "split_id": "D8-REVIT-SPLITB-8632",
+  "test": "extra::FamCensusThirtyTwoMathAtan2",
+  "program": "revit",
+  "op": "the core node Math.Atan2 of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node Math.Atan2 in its own value model (null, bool, number, string, list, dictionary): declared as Math.Atan2(y:number,x:number)->number; it gives the direction in degrees, from -180 to 180, of the point (x, y) seen from the origin, measured from the positive x axis (0 for a point on it, 180 for the negative axis, 0 for the origin); it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 23 cases in 3 clause groups (c1 1, c2 12, c3 10)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: Math.Atan2(y:number,x:number)->number"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the direction in degrees, from -180 to 180, of the point (x, y) seen from the origin, measured from the positive x axis (0 for a point on it, 180 for the negative axis, 0 for the origin)"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"Math.Atan2: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Atan2: expects <n> inputs, got <m>\""
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoMathAtan2 in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3 all asserted; narrowed to the core node Math.Atan2 of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8632"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1442",
+  "split_id": "D8-REVIT-SPLITB-8633",
+  "test": "extra::FamCensusThirtyTwoMathAverage",
+  "program": "revit",
+  "op": "the core node Math.Average of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node Math.Average in its own value model (null, bool, number, string, list, dictionary): declared as Math.Average(numbers:list)->number; it gives the sum of the numbers divided by their count; an empty list or an item that is not a number is refused; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 14 cases in 4 clause groups (c1 1, c2 6, c3 3, c4 4)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: Math.Average(numbers:list)->number"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the sum of the numbers divided by their count; an empty list or an item that is not a number is refused"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"Math.Average: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Average: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"Math.Average: ...\" and no result: an empty list, an item that is not a number; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoMathAverage in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node Math.Average of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8633"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1443",
+  "split_id": "D8-REVIT-SPLITB-8634",
+  "test": "extra::FamCensusThirtyTwoMathCeiling",
+  "program": "revit",
+  "op": "the core node Math.Ceiling of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node Math.Ceiling in its own value model (null, bool, number, string, list, dictionary): declared as Math.Ceiling(number:number)->number; it gives the smallest whole number not below the input; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 15 cases in 3 clause groups (c1 1, c2 8, c3 6)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: Math.Ceiling(number:number)->number"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the smallest whole number not below the input"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"Math.Ceiling: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Ceiling: expects <n> inputs, got <m>\""
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoMathCeiling in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3 all asserted; narrowed to the core node Math.Ceiling of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8634"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1448",
+  "split_id": "D8-REVIT-SPLITB-8635",
+  "test": "extra::FamCensusThirtyTwoMathFloor",
+  "program": "revit",
+  "op": "the core node Math.Floor of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node Math.Floor in its own value model (null, bool, number, string, list, dictionary): declared as Math.Floor(number:number)->number; it gives the largest whole number not above the input; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 15 cases in 3 clause groups (c1 1, c2 8, c3 6)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: Math.Floor(number:number)->number"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the largest whole number not above the input"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"Math.Floor: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Floor: expects <n> inputs, got <m>\""
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoMathFloor in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3 all asserted; narrowed to the core node Math.Floor of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8635"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1446",
+  "split_id": "D8-REVIT-SPLITB-8636",
+  "test": "extra::FamCensusThirtyTwoMathExp",
+  "program": "revit",
+  "op": "the core node Math.Exp of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node Math.Exp in its own value model (null, bool, number, string, list, dictionary): declared as Math.Exp(number:number)->number; it gives e raised to the input; a result too large to be a finite number is refused; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 17 cases in 4 clause groups (c1 1, c2 8, c3 6, c4 2)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: Math.Exp(number:number)->number"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives e raised to the input; a result too large to be a finite number is refused"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"Math.Exp: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Exp: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"Math.Exp: ...\" and no result: a result that is not finite; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoMathExp in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node Math.Exp of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8636"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1449",
+  "split_id": "D8-REVIT-SPLITB-8637",
+  "test": "extra::FamCensusThirtyTwoMathLog",
+  "program": "revit",
+  "op": "the core node Math.Log of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node Math.Log in its own value model (null, bool, number, string, list, dictionary): declared as Math.Log(number:number)->number; it gives the natural logarithm of the input, which must be greater than 0; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 17 cases in 4 clause groups (c1 1, c2 7, c3 6, c4 3)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: Math.Log(number:number)->number"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the natural logarithm of the input, which must be greater than 0"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"Math.Log: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Log: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"Math.Log: ...\" and no result: an input of 0 or less; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoMathLog in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node Math.Log of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8637"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1450",
+  "split_id": "D8-REVIT-SPLITB-8638",
+  "test": "extra::FamCensusThirtyTwoMathLog10",
+  "program": "revit",
+  "op": "the core node Math.Log10 of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node Math.Log10 in its own value model (null, bool, number, string, list, dictionary): declared as Math.Log10(number:number)->number; it gives the base ten logarithm of the input, which must be greater than 0; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 17 cases in 4 clause groups (c1 1, c2 7, c3 6, c4 3)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: Math.Log10(number:number)->number"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the base ten logarithm of the input, which must be greater than 0"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"Math.Log10: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Log10: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"Math.Log10: ...\" and no result: an input of 0 or less; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoMathLog10 in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node Math.Log10 of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8638"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1458",
+  "split_id": "D8-REVIT-SPLITB-8639",
+  "test": "extra::FamCensusThirtyTwoMathRound",
+  "program": "revit",
+  "op": "the core node Math.Round of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node Math.Round in its own value model (null, bool, number, string, list, dictionary): declared as Math.Round(number:number,digits:int)->number; it rounds to the given number of decimal digits (0 to 15), halves going away from zero, judged on the exact value of the input; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 32 cases in 4 clause groups (c1 1, c2 17, c3 11, c4 3)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: Math.Round(number:number,digits:int)->number"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it rounds to the given number of decimal digits (0 to 15), halves going away from zero, judged on the exact value of the input"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"Math.Round: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Round: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"Math.Round: ...\" and no result: a digits input below 0 or above 15; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoMathRound in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node Math.Round of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8639"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1459",
+  "split_id": "D8-REVIT-SPLITB-8640",
+  "test": "extra::FamCensusThirtyTwoMathSign",
+  "program": "revit",
+  "op": "the core node Math.Sign of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node Math.Sign in its own value model (null, bool, number, string, list, dictionary): declared as Math.Sign(number:number)->number; it gives 1 for a positive input, -1 for a negative one and 0 for zero; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 13 cases in 3 clause groups (c1 1, c2 6, c3 6)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: Math.Sign(number:number)->number"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives 1 for a positive input, -1 for a negative one and 0 for zero"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"Math.Sign: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Sign: expects <n> inputs, got <m>\""
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoMathSign in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3 all asserted; narrowed to the core node Math.Sign of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8640"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1464",
+  "split_id": "D8-REVIT-SPLITB-8641",
+  "test": "extra::FamCensusThirtyTwoMathClamp",
+  "program": "revit",
+  "op": "the core node Math.Clamp of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node Math.Clamp in its own value model (null, bool, number, string, list, dictionary): declared as Math.Clamp(number:number,low:number,high:number)->number; it gives the input limited to the range from low to high: low below it, high above it, the input itself in between; low must not exceed high; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 29 cases in 4 clause groups (c1 1, c2 11, c3 14, c4 3)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: Math.Clamp(number:number,low:number,high:number)->number"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the input limited to the range from low to high: low below it, high above it, the input itself in between; low must not exceed high"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"Math.Clamp: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Clamp: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"Math.Clamp: ...\" and no result: low above high; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoMathClamp in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node Math.Clamp of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8641"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1465",
+  "split_id": "D8-REVIT-SPLITB-8642",
+  "test": "extra::FamCensusThirtyTwoMathPi",
+  "program": "revit",
+  "op": "the core node Math.Pi of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node Math.Pi in its own value model (null, bool, number, string, list, dictionary): declared as Math.Pi()->number; it gives the constant pi, the ratio of the circumference of a circle to its diameter; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 3 cases in 3 clause groups (c1 1, c2 1, c3 1)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: Math.Pi()->number"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the constant pi, the ratio of the circumference of a circle to its diameter"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"Math.Pi: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Pi: expects <n> inputs, got <m>\""
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoMathPi in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3 all asserted; narrowed to the core node Math.Pi of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8642"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1466",
+  "split_id": "D8-REVIT-SPLITB-8643",
+  "test": "extra::FamCensusThirtyTwoMathE",
+  "program": "revit",
+  "op": "the core node Math.E of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node Math.E in its own value model (null, bool, number, string, list, dictionary): declared as Math.E()->number; it gives Euler's number, the base of the natural logarithm; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 3 cases in 3 clause groups (c1 1, c2 1, c3 1)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: Math.E()->number"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives Euler's number, the base of the natural logarithm"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"Math.E: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.E: expects <n> inputs, got <m>\""
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoMathE in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3 all asserted; narrowed to the core node Math.E of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8643"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1467",
+  "split_id": "D8-REVIT-SPLITB-8644",
+  "test": "extra::FamCensusThirtyTwoMathGoldenRatio",
+  "program": "revit",
+  "op": "the core node Math.GoldenRatio of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node Math.GoldenRatio in its own value model (null, bool, number, string, list, dictionary): declared as Math.GoldenRatio()->number; it gives the golden ratio (1 + sqrt 5) / 2; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 3 cases in 3 clause groups (c1 1, c2 1, c3 1)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: Math.GoldenRatio()->number"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the golden ratio (1 + sqrt 5) / 2"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"Math.GoldenRatio: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.GoldenRatio: expects <n> inputs, got <m>\""
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoMathGoldenRatio in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3 all asserted; narrowed to the core node Math.GoldenRatio of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8644"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1468",
+  "split_id": "D8-REVIT-SPLITB-8645",
+  "test": "extra::FamCensusThirtyTwoMathCosh",
+  "program": "revit",
+  "op": "the core node Math.Cosh of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node Math.Cosh in its own value model (null, bool, number, string, list, dictionary): declared as Math.Cosh(number:number)->number; it gives the hyperbolic cosine of the input; a result too large to be a finite number is refused; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 16 cases in 4 clause groups (c1 1, c2 6, c3 6, c4 3)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: Math.Cosh(number:number)->number"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the hyperbolic cosine of the input; a result too large to be a finite number is refused"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"Math.Cosh: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Cosh: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"Math.Cosh: ...\" and no result: a result that is not finite; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoMathCosh in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node Math.Cosh of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8645"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1469",
+  "split_id": "D8-REVIT-SPLITB-8646",
+  "test": "extra::FamCensusThirtyTwoMathSinh",
+  "program": "revit",
+  "op": "the core node Math.Sinh of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node Math.Sinh in its own value model (null, bool, number, string, list, dictionary): declared as Math.Sinh(number:number)->number; it gives the hyperbolic sine of the input; a result too large to be a finite number is refused; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 16 cases in 4 clause groups (c1 1, c2 6, c3 6, c4 3)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: Math.Sinh(number:number)->number"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the hyperbolic sine of the input; a result too large to be a finite number is refused"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"Math.Sinh: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Sinh: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"Math.Sinh: ...\" and no result: a result that is not finite; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoMathSinh in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node Math.Sinh of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8646"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1470",
+  "split_id": "D8-REVIT-SPLITB-8647",
+  "test": "extra::FamCensusThirtyTwoMathTanh",
+  "program": "revit",
+  "op": "the core node Math.Tanh of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node Math.Tanh in its own value model (null, bool, number, string, list, dictionary): declared as Math.Tanh(number:number)->number; it gives the hyperbolic tangent of the input, always between -1 and 1; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 15 cases in 3 clause groups (c1 1, c2 8, c3 6)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: Math.Tanh(number:number)->number"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the hyperbolic tangent of the input, always between -1 and 1"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"Math.Tanh: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Tanh: expects <n> inputs, got <m>\""
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoMathTanh in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3 all asserted; narrowed to the core node Math.Tanh of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8647"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1471",
+  "split_id": "D8-REVIT-SPLITB-8648",
+  "test": "extra::FamCensusThirtyTwoMathRange",
+  "program": "revit",
+  "op": "the core node Math.Range of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node Math.Range in its own value model (null, bool, number, string, list, dictionary): declared as Math.Range(start:number,end:number,step:number)->list; it gives the numbers start, start + step, start + 2 step, ... as long as they do not pass end (below end for a positive step, above for a negative one), each worked out as start + i x step; an empty list when the step points away from end; at most 100000 numbers; a zero step is refused; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 31 cases in 4 clause groups (c1 1, c2 12, c3 14, c4 4)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: Math.Range(start:number,end:number,step:number)->list"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the numbers start, start + step, start + 2 step, ... as long as they do not pass end (below end for a positive step, above for a negative one), each worked out as start + i x step; an empty list when the step points away from end; at most 100000 numbers; a zero step is refused"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"Math.Range: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"Math.Range: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"Math.Range: ...\" and no result: a zero step, or more than 100000 numbers; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoMathRange in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node Math.Range of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8648"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1506",
+  "split_id": "D8-REVIT-SPLITB-8649",
+  "test": "extra::FamCensusThirtyTwoStringConcat",
+  "program": "revit",
+  "op": "the core node String.Concat of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node String.Concat in its own value model (null, bool, number, string, list, dictionary): declared as String.Concat(text:string...)->string; it gives the inputs joined end to end in order, any number of strings (none gives the empty string); it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 9 cases in 3 clause groups (c1 1, c2 7, c3 1)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: String.Concat(text:string...)->string"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the inputs joined end to end in order, any number of strings (none gives the empty string)"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"String.Concat: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction)"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoStringConcat in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3 all asserted; narrowed to the core node String.Concat of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8649"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1507",
+  "split_id": "D8-REVIT-SPLITB-8650",
+  "test": "extra::FamCensusThirtyTwoStringContains",
+  "program": "revit",
+  "op": "the core node String.Contains of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node String.Contains in its own value model (null, bool, number, string, list, dictionary): declared as String.Contains(text:string,part:string)->bool; it is true when the part occurs anywhere in the text (the empty part always does); case matters; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 14 cases in 3 clause groups (c1 1, c2 9, c3 4)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: String.Contains(text:string,part:string)->bool"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it is true when the part occurs anywhere in the text (the empty part always does); case matters"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"String.Contains: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"String.Contains: expects <n> inputs, got <m>\""
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoStringContains in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3 all asserted; narrowed to the core node String.Contains of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8650"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1508",
+  "split_id": "D8-REVIT-SPLITB-8651",
+  "test": "extra::FamCensusThirtyTwoStringEndsWith",
+  "program": "revit",
+  "op": "the core node String.EndsWith of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node String.EndsWith in its own value model (null, bool, number, string, list, dictionary): declared as String.EndsWith(text:string,part:string)->bool; it is true when the text ends with the part (the empty part always matches); case matters; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 14 cases in 3 clause groups (c1 1, c2 9, c3 4)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: String.EndsWith(text:string,part:string)->bool"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it is true when the text ends with the part (the empty part always matches); case matters"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"String.EndsWith: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"String.EndsWith: expects <n> inputs, got <m>\""
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoStringEndsWith in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3 all asserted; narrowed to the core node String.EndsWith of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8651"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1513",
+  "split_id": "D8-REVIT-SPLITB-8652",
+  "test": "extra::FamCensusThirtyTwoStringStartsWith",
+  "program": "revit",
+  "op": "the core node String.StartsWith of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node String.StartsWith in its own value model (null, bool, number, string, list, dictionary): declared as String.StartsWith(text:string,part:string)->bool; it is true when the text starts with the part (the empty part always matches); case matters; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 14 cases in 3 clause groups (c1 1, c2 9, c3 4)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: String.StartsWith(text:string,part:string)->bool"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it is true when the text starts with the part (the empty part always matches); case matters"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"String.StartsWith: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"String.StartsWith: expects <n> inputs, got <m>\""
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoStringStartsWith in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3 all asserted; narrowed to the core node String.StartsWith of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8652"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1509",
+  "split_id": "D8-REVIT-SPLITB-8653",
+  "test": "extra::FamCensusThirtyTwoStringJoin",
+  "program": "revit",
+  "op": "the core node String.Join of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node String.Join in its own value model (null, bool, number, string, list, dictionary): declared as String.Join(separator:string,strings:list)->string; it gives the strings of the list joined with the separator between neighbours; an item that is not a string is refused naming its index; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 14 cases in 4 clause groups (c1 1, c2 6, c3 4, c4 3)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: String.Join(separator:string,strings:list)->string"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the strings of the list joined with the separator between neighbours; an item that is not a string is refused naming its index"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"String.Join: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"String.Join: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"String.Join: ...\" and no result: an item that is not a string; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoStringJoin in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node String.Join of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8653"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1510",
+  "split_id": "D8-REVIT-SPLITB-8654",
+  "test": "extra::FamCensusThirtyTwoStringLength",
+  "program": "revit",
+  "op": "the core node String.Length of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node String.Length in its own value model (null, bool, number, string, list, dictionary): declared as String.Length(text:string)->int; it gives the number of bytes of the text as UTF-8 (so \"é\" has 2); it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 10 cases in 3 clause groups (c1 1, c2 6, c3 3)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: String.Length(text:string)->int"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it gives the number of bytes of the text as UTF-8 (so \"é\" has 2)"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"String.Length: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"String.Length: expects <n> inputs, got <m>\""
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoStringLength in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3 all asserted; narrowed to the core node String.Length of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8654"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1511",
+  "split_id": "D8-REVIT-SPLITB-8655",
+  "test": "extra::FamCensusThirtyTwoStringReplace",
+  "program": "revit",
+  "op": "the core node String.Replace of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node String.Replace in its own value model (null, bool, number, string, list, dictionary): declared as String.Replace(text:string,from:string,to:string)->string; it replaces every non-overlapping occurrence of the from text, scanning left to right and not re-scanning the replacement; an empty from text is refused; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 17 cases in 4 clause groups (c1 1, c2 9, c3 5, c4 2)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: String.Replace(text:string,from:string,to:string)->string"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it replaces every non-overlapping occurrence of the from text, scanning left to right and not re-scanning the replacement; an empty from text is refused"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"String.Replace: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"String.Replace: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"String.Replace: ...\" and no result: an empty from text; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoStringReplace in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node String.Replace of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8655"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1512",
+  "split_id": "D8-REVIT-SPLITB-8656",
+  "test": "extra::FamCensusThirtyTwoStringSplit",
+  "program": "revit",
+  "op": "the core node String.Split of the Dino 8 value model",
+  "statement": "Dino 8 provides the core node String.Split in its own value model (null, bool, number, string, list, dictionary): declared as String.Split(text:string,separator:string)->list; it cuts the text at every non-overlapping occurrence of the separator, scanning left to right, keeping empty pieces; a text without the separator gives one piece; an empty separator is refused; it accepts only the declared input types and refuses the rest with a message naming the input.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 15 cases in 4 clause groups (c1 1, c2 8, c3 4, c4 2)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the node exists in the node table with the declared inputs and output: String.Split(text:string,separator:string)->list"
+   },
+   {
+    "id": "c2",
+    "text": "closed form: it cuts the text at every non-overlapping occurrence of the separator, scanning left to right, keeping empty pieces; a text without the separator gives one piece; an empty separator is refused"
+   },
+   {
+    "id": "c3",
+    "text": "an input of another type than declared is refused with the message \"String.Split: input '<name>' expects <type>\" (for a number input also NaN and the infinities, for a whole-number input also a fraction), and a wrong count of inputs with \"String.Split: expects <n> inputs, got <m>\""
+   },
+   {
+    "id": "c4",
+    "text": "refused with the message \"String.Split: ...\" and no result: an empty separator; the values on each side of the limit are pinned"
+   }
+  ],
+  "rest": "equality of the results with the vendor program's node of the same name, its own port names and defaults, behaviour on nested lists and replication of its inputs, its handling of the cases refused here, and the node in the graph editor with its undo",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoStringSplit in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: Python's own list, string and math library and the plain set and sequence definitions); clauses c1, c2, c3, c4 all asserted; narrowed to the core node String.Split of the Dino 8 value model, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8656"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1431",
+  "split_id": "D8-REVIT-SPLITB-8657",
+  "test": "extra::FamCensusThirtyTwoLacingAuto",
+  "program": "revit",
+  "op": "the Dino 8 lacing mode auto",
+  "statement": "Dino 8 provides the node lacing mode auto for its core nodes: list inputs of length 1 repeat their one item; the other lists pair up item by item up to the shortest of them; applied to a node, an input whose declared type is not list or any and that is given a list is laced and the others repeat.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 37 cases in 5 clause groups (c1 1, c2 16, c3 16, c4 2, c5 2)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the mode is applied to a node over lists, here Math.Atan2(y:number,x:number)->number"
+   },
+   {
+    "id": "c2",
+    "text": "index tuples for lists of different lengths (including 1, 0 and three or four lists): list inputs of length 1 repeat their one item; the other lists pair up item by item up to the shortest of them; an empty list gives no tuples"
+   },
+   {
+    "id": "c3",
+    "text": "applied to Math.Atan2 and String.Concat with list inputs, scalars repeating: the results equal the node applied tuple by tuple (nested once per laced list for the cross product)"
+   },
+   {
+    "id": "c4",
+    "text": "an input whose declared type is a list or any is not laced, and a call with nothing to lace is just the node call"
+   },
+   {
+    "id": "c5",
+    "text": "an item of the wrong type inside a laced list refuses the whole call with the node's own message"
+   }
+  ],
+  "rest": "the vendor program's own lacing result for ragged and nested lists and for nodes with list inputs, its Auto rule, the lacing setting stored on a node in a saved graph and its menu entry, and equality with the vendor program",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoLacingAuto in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: itertools.product and index arithmetic in Python); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 lacing mode auto, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8657"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1432",
+  "split_id": "D8-REVIT-SPLITB-8658",
+  "test": "extra::FamCensusThirtyTwoLacingShortest",
+  "program": "revit",
+  "op": "the Dino 8 lacing mode shortest",
+  "statement": "Dino 8 provides the node lacing mode shortest for its core nodes: the lists pair up item by item up to the shortest list; applied to a node, an input whose declared type is not list or any and that is given a list is laced and the others repeat.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 37 cases in 5 clause groups (c1 1, c2 16, c3 16, c4 2, c5 2)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the mode is applied to a node over lists, here Math.Atan2(y:number,x:number)->number"
+   },
+   {
+    "id": "c2",
+    "text": "index tuples for lists of different lengths (including 1, 0 and three or four lists): the lists pair up item by item up to the shortest list; an empty list gives no tuples"
+   },
+   {
+    "id": "c3",
+    "text": "applied to Math.Atan2 and String.Concat with list inputs, scalars repeating: the results equal the node applied tuple by tuple (nested once per laced list for the cross product)"
+   },
+   {
+    "id": "c4",
+    "text": "an input whose declared type is a list or any is not laced, and a call with nothing to lace is just the node call"
+   },
+   {
+    "id": "c5",
+    "text": "an item of the wrong type inside a laced list refuses the whole call with the node's own message"
+   }
+  ],
+  "rest": "the vendor program's own lacing result for ragged and nested lists and for nodes with list inputs, its Auto rule, the lacing setting stored on a node in a saved graph and its menu entry, and equality with the vendor program",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoLacingShortest in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: itertools.product and index arithmetic in Python); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 lacing mode shortest, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8658"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1433",
+  "split_id": "D8-REVIT-SPLITB-8659",
+  "test": "extra::FamCensusThirtyTwoLacingLongest",
+  "program": "revit",
+  "op": "the Dino 8 lacing mode longest",
+  "statement": "Dino 8 provides the node lacing mode longest for its core nodes: the lists pair up item by item up to the longest list, a shorter list repeating its last item; applied to a node, an input whose declared type is not list or any and that is given a list is laced and the others repeat.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 37 cases in 5 clause groups (c1 1, c2 16, c3 16, c4 2, c5 2)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the mode is applied to a node over lists, here Math.Atan2(y:number,x:number)->number"
+   },
+   {
+    "id": "c2",
+    "text": "index tuples for lists of different lengths (including 1, 0 and three or four lists): the lists pair up item by item up to the longest list, a shorter list repeating its last item; an empty list gives no tuples"
+   },
+   {
+    "id": "c3",
+    "text": "applied to Math.Atan2 and String.Concat with list inputs, scalars repeating: the results equal the node applied tuple by tuple (nested once per laced list for the cross product)"
+   },
+   {
+    "id": "c4",
+    "text": "an input whose declared type is a list or any is not laced, and a call with nothing to lace is just the node call"
+   },
+   {
+    "id": "c5",
+    "text": "an item of the wrong type inside a laced list refuses the whole call with the node's own message"
+   }
+  ],
+  "rest": "the vendor program's own lacing result for ragged and nested lists and for nodes with list inputs, its Auto rule, the lacing setting stored on a node in a saved graph and its menu entry, and equality with the vendor program",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoLacingLongest in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: itertools.product and index arithmetic in Python); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 lacing mode longest, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8659"
+ },
+ {
+  "id": "D8-REVIT-CENSUS-1434",
+  "split_id": "D8-REVIT-SPLITB-8660",
+  "test": "extra::FamCensusThirtyTwoLacingCrossProduct",
+  "program": "revit",
+  "op": "the Dino 8 lacing mode cross",
+  "statement": "Dino 8 provides the node lacing mode cross for its core nodes: every item of every list is combined with every item of the others, the first list changing slowest, and the results nest once per laced list; applied to a node, an input whose declared type is not list or any and that is given a list is laced and the others repeat.",
+  "corpus": "fam_censusthirtytwo_tests.cpp with data/fam_censusthirtytwo_data.h (gen_censusthirtytwo.py): 37 cases in 5 clause groups (c1 1, c2 16, c3 16, c4 2, c5 2)",
+  "tolerance": {
+   "class": "TOLERANCE",
+   "threshold": "numbers within 1e-12 relative of the closed form (1e-12 absolute inside lists), every other value, message and list exactly equal"
+  },
+  "clauses": [
+   {
+    "id": "c1",
+    "text": "the mode is applied to a node over lists, here Math.Atan2(y:number,x:number)->number"
+   },
+   {
+    "id": "c2",
+    "text": "index tuples for lists of different lengths (including 1, 0 and three or four lists): every item of every list is combined with every item of the others, the first list changing slowest, and the results nest once per laced list; an empty list gives no tuples"
+   },
+   {
+    "id": "c3",
+    "text": "applied to Math.Atan2 and String.Concat with list inputs, scalars repeating: the results equal the node applied tuple by tuple (nested once per laced list for the cross product)"
+   },
+   {
+    "id": "c4",
+    "text": "an input whose declared type is a list or any is not laced, and a call with nothing to lace is just the node call"
+   },
+   {
+    "id": "c5",
+    "text": "an item of the wrong type inside a laced list refuses the whole call with the node's own message"
+   }
+  ],
+  "rest": "the vendor program's own lacing result for ragged and nested lists and for nodes with list inputs, its Auto rule, the lacing setting stored on a node in a saved graph and its menu entry, and equality with the vendor program",
+  "notes": "P2 census32 2026-12-30: test extra::FamCensusThirtyTwoLacingCrossProduct in dino8-kernel/tests/extra/fam_censusthirtytwo_tests.cpp, tables from tools/xo/family_harness/gen_censusthirtytwo.py (oracle: itertools.product and index arithmetic in Python); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino 8 lacing mode cross, no claim of equality with the vendor program, remainder in open row D8-REVIT-SPLITB-8660"
+ }
+]
