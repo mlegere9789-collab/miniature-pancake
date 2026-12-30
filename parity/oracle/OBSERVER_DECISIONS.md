@@ -58,3 +58,10 @@ The Observer's evidence is only worth the time it saves the implementers. Before
 6. **Honest coverage.** The REPORT states records against cases generated, and which Register rows are touched; the Observer does not map rows itself where it cannot see the
    Register, and says so.
 The firewall is unchanged: the Observer still writes no Dino 8 implementation code.
+
+## Task order (owner, 2026-12-30), to run on a single control grant without further stops
+1. Archicad, redone from the start with decision D7 applied (own-words note per family, reproducible inputs, blocker-first order).
+2. SketchUp, every family in its corpus (blocked until a SketchUp executable that passes its signature check is on the machine; see REPORT-2026-12-30-sketchup-archicad.md).
+3. Revit (Revit 2026 is installed on the Observer machine).
+4. AutoCAD (not installed on the Observer machine as of this entry; Unknown until the owner installs it from the vendor).
+A blocked item is recorded as an Unknown in that program's PLAN.md and the Observer moves to the next one; it does not wait.
