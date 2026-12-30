@@ -1,0 +1,4542 @@
+{
+ "batch_id": "p2-ghflow",
+ "branch": "w0-p2-ghflow",
+ "scope_note": "These 29 credits cover the Dino Flow components for Maths operators (absolute value, roots, truncation, integer division and modulus, the boolean gates, maximum and minimum), trigonometric and angle-conversion components, the golden ratio multiple, the list components Cull Index, Cull Pattern, Dispatch, Replace Items, Insert Items and Sort List, and Vector Amplitude, evaluated on the table's items with the palette defaults of a node created in a graph, pinned by closed-form Python tables and list models written independently in Python; none claims equality with the reference application's components, the matching of lists and trees by the graph solver, or behaviour in larger graphs, which stay in the open remainder rows.",
+ "rows": [
+  {
+   "id": "D8-GH-MATHS-0014",
+   "tests": [
+    "extra::FamGrasshopperFlowM0014"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the absolute value of every input, number by number"
+    },
+    {
+     "id": "c2",
+     "text": "the edge cases of the table (infinities, the smallest representable steps around zero) give the stated results, and with nothing wired, or the input wired to nothing, the input counts as 0 and gives the result for 0"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6101"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "Absolute": [
+      [
+       62,
+       63
+      ]
+     ],
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-MATHS-0015",
+   "tests": [
+    "extra::FamGrasshopperFlowM0015"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the truncated quotient and the remainder with the sign of A, for every sign combination"
+    },
+    {
+     "id": "c2",
+     "text": "a divisor of 0 is refused with an error and no output (both components), and an unwired A is 0 and (Integer Division only) an unwired B is 1 while an input wired to nothing or not a finite number counts as 0"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6102"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "Integer Division": [
+      [
+       96,
+       107
+      ]
+     ],
+     "Modulus": [
+      [
+       108,
+       119
+      ]
+     ],
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-MATHS-0019",
+   "tests": [
+    "extra::FamGrasshopperFlowM0019"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the stated roots"
+    },
+    {
+     "id": "c2",
+     "text": "a negative input to the square root is refused with an error and no output (a negative zero is not refused), and with nothing wired, or the input wired to nothing, the input counts as 0 and gives the result for 0 from both roots"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6103"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "Square Root": [
+      [
+       64,
+       67
+      ]
+     ],
+     "Cube Root": [
+      [
+       68,
+       69
+      ]
+     ],
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-MATHS-0028",
+   "tests": [
+    "extra::FamGrasshopperFlowM0028"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the truth table of each of the seven gates over all combinations of A and B (Gate Not over both values of A)"
+    },
+    {
+     "id": "c2",
+     "text": "an unwired input is false, and the gates give the table result item by item over lists"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6104"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "Gate And": [
+      [
+       129,
+       147
+      ]
+     ],
+     "Gate Or": [
+      [
+       129,
+       147
+      ]
+     ],
+     "Gate Xor": [
+      [
+       129,
+       147
+      ]
+     ],
+     "Gate Nand": [
+      [
+       129,
+       147
+      ]
+     ],
+     "Gate Nor": [
+      [
+       129,
+       147
+      ]
+     ],
+     "Gate Xnor": [
+      [
+       129,
+       147
+      ]
+     ],
+     "Gate Not": [
+      [
+       129,
+       147
+      ]
+     ],
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-MATHS-0030",
+   "tests": [
+    "extra::FamGrasshopperFlowM0030"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the stated function of every input, for angles of both signs and beyond a full turn"
+    },
+    {
+     "id": "c2",
+     "text": "with nothing wired, or the input wired to nothing, the input counts as 0 and gives the stated result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6105"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "Sine": [
+      [
+       151,
+       152
+      ]
+     ],
+     "Cosine": [
+      [
+       153,
+       154
+      ]
+     ],
+     "Tangent": [
+      [
+       155,
+       156
+      ]
+     ],
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-MATHS-0031",
+   "tests": [
+    "extra::FamGrasshopperFlowM0031"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the stated angles, including the end points -1 and 1"
+    },
+    {
+     "id": "c2",
+     "text": "a value just outside [-1, 1] and values far outside are refused by Arcsin and Arccos, and with nothing wired the default input 0 gives the stated angle"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6106"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "Arcsin": [
+      [
+       157,
+       160
+      ]
+     ],
+     "Arccos": [
+      [
+       161,
+       164
+      ]
+     ],
+     "Arctan": [
+      [
+       165,
+       166
+      ]
+     ],
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-MATHS-0035",
+   "tests": [
+    "extra::FamGrasshopperFlowM0035"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table convert every input with the stated factor, known values pi radians = 180 degrees included"
+    },
+    {
+     "id": "c2",
+     "text": "with nothing wired, or the input wired to nothing, the input counts as 0 and gives the result for 0"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6107"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "Degrees": [
+      [
+       167,
+       168
+      ]
+     ],
+     "Radians": [
+      [
+       169,
+       170
+      ]
+     ],
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-MATHS-0039",
+   "tests": [
+    "extra::FamGrasshopperFlowM0039"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give factor times the golden ratio, whose first digits are the published 1.6180339887498948482"
+    },
+    {
+     "id": "c2",
+     "text": "with nothing wired the factor is 1, and a factor wired to nothing counts as 0"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6108"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "Golden Ratio": [
+      [
+       173,
+       174
+      ]
+     ],
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-MATHS-0082",
+   "tests": [
+    "extra::FamGrasshopperFlowM0082"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the stated larger of every pair"
+    },
+    {
+     "id": "c2",
+     "text": "infinities and not-a-number inputs give the stated results, and an unwired input, or one wired to nothing, is 0"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6109"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "Maximum": [
+      [
+       175,
+       182
+      ]
+     ],
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-MATHS-0083",
+   "tests": [
+    "extra::FamGrasshopperFlowM0083"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the stated smaller of every pair"
+    },
+    {
+     "id": "c2",
+     "text": "infinities and not-a-number inputs give the stated results, and an unwired input, or one wired to nothing, is 0"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6110"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "Minimum": [
+      [
+       183,
+       190
+      ]
+     ],
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-MATHS-0115",
+   "tests": [
+    "extra::FamGrasshopperFlowM0115"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the remainder with the sign of A, for every sign combination"
+    },
+    {
+     "id": "c2",
+     "text": "a divisor of 0 is refused with an error and no output, and an unwired A is 0 while an input wired to nothing or not a finite number counts as 0 (an unwired B gives remainder 0, which does not pin its default)"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6111"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "Modulus": [
+      [
+       108,
+       119
+      ]
+     ],
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-MATHS-0116",
+   "tests": [
+    "extra::FamGrasshopperFlowM0116"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the real cube root of every input, negative inputs included"
+    },
+    {
+     "id": "c2",
+     "text": "with nothing wired, or the input wired to nothing, the input counts as 0 and gives the result for 0"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6112"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "Cube Root": [
+      [
+       68,
+       69
+      ]
+     ],
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-MATHS-0117",
+   "tests": [
+    "extra::FamGrasshopperFlowM0117"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the integer part of every input, toward zero"
+    },
+    {
+     "id": "c2",
+     "text": "infinities are returned unchanged, and with nothing wired, or the input wired to nothing, the input counts as 0 and gives the result for 0"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6113"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "Truncate": [
+      [
+       126,
+       127
+      ]
+     ],
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-MATHS-0123",
+   "tests": [
+    "extra::FamGrasshopperFlowM0123"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the truth table over all combinations of its inputs gives the stated function"
+    },
+    {
+     "id": "c2",
+     "text": "an unwired input is false, and the gates give the table result item by item over lists"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6114"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "Gate Or": [
+      [
+       129,
+       147
+      ]
+     ],
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-MATHS-0124",
+   "tests": [
+    "extra::FamGrasshopperFlowM0124"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the truth table over all combinations of its inputs gives the stated function"
+    },
+    {
+     "id": "c2",
+     "text": "a single value works and an unwired A, or one wired to nothing, is false"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6115"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "Gate Not": [
+      [
+       129,
+       147
+      ]
+     ],
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-MATHS-0125",
+   "tests": [
+    "extra::FamGrasshopperFlowM0125"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the truth table over all combinations of its inputs gives the stated function"
+    },
+    {
+     "id": "c2",
+     "text": "an unwired input is false, and the gates give the table result item by item over lists"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6116"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "Gate Xor": [
+      [
+       129,
+       147
+      ]
+     ],
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-MATHS-0126",
+   "tests": [
+    "extra::FamGrasshopperFlowM0126"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the truth table over all combinations of its inputs gives the stated function"
+    },
+    {
+     "id": "c2",
+     "text": "an unwired input is false, and the gates give the table result item by item over lists"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6117"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "Gate Nand": [
+      [
+       129,
+       147
+      ]
+     ],
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-MATHS-0127",
+   "tests": [
+    "extra::FamGrasshopperFlowM0127"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the truth table over all combinations of its inputs gives the stated function"
+    },
+    {
+     "id": "c2",
+     "text": "an unwired input is false, and the gates give the table result item by item over lists"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6118"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "Gate Nor": [
+      [
+       129,
+       147
+      ]
+     ],
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-MATHS-0128",
+   "tests": [
+    "extra::FamGrasshopperFlowM0128"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the truth table over all combinations of its inputs gives the stated function"
+    },
+    {
+     "id": "c2",
+     "text": "an unwired input is false, and the gates give the table result item by item over lists"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6119"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "Gate Xnor": [
+      [
+       129,
+       147
+      ]
+     ],
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-MATHS-0130",
+   "tests": [
+    "extra::FamGrasshopperFlowM0130"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the stated function of every input, for angles of both signs and beyond a full turn"
+    },
+    {
+     "id": "c2",
+     "text": "with nothing wired, or the input wired to nothing, the input counts as 0 and gives the stated result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6120"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "Cosine": [
+      [
+       153,
+       154
+      ]
+     ],
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-MATHS-0131",
+   "tests": [
+    "extra::FamGrasshopperFlowM0131"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the stated function of every input, for angles of both signs and beyond a full turn"
+    },
+    {
+     "id": "c2",
+     "text": "with nothing wired, or the input wired to nothing, the input counts as 0 and gives the stated result"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6121"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "Tangent": [
+      [
+       155,
+       156
+      ]
+     ],
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-MATHS-0137",
+   "tests": [
+    "extra::FamGrasshopperFlowM0137"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table convert every input with the stated factor, known values 180 degrees = pi radians included"
+    },
+    {
+     "id": "c2",
+     "text": "with nothing wired, or the input wired to nothing, the input counts as 0 and gives the result for 0"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6122"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "Radians": [
+      [
+       169,
+       170
+      ]
+     ],
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-SETS-0006",
+   "tests": [
+    "extra::FamGrasshopperFlowS0006"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the keys in ascending order, ties stable (also with 60 and 88 items in tied blocks), with the values carried along"
+    },
+    {
+     "id": "c2",
+     "text": "missing, short and long Values lists, one key, nearly equal keys, infinities, a not-a-number key and a text key that is not a number (both refused) give the stated results"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6123"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesCore.cpp": {
+     "Sort List": [
+      [
+       247,
+       270
+      ]
+     ],
+     "helper In and Out": [
+      [
+       16,
+       22
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-SETS-0008",
+   "tests": [
+    "extra::FamGrasshopperFlowS0008"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "indices inside the list remove exactly those items, whatever their order or repetition, and items of any kind are carried through"
+    },
+    {
+     "id": "c2",
+     "text": "with Wrap off (the unwired default, also when given no value) indices outside the list are ignored, with Wrap on they wrap modulo the length (including empty and one-item lists), and an index that is not a finite number is skipped"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6124"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "Cull Index": [
+      [
+       198,
+       217
+      ]
+     ],
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-SETS-0009",
+   "tests": [
+    "extra::FamGrasshopperFlowS0009"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table keep exactly the items whose repeating pattern entry is true"
+    },
+    {
+     "id": "c2",
+     "text": "a pattern longer than the list, an empty pattern and an empty list give the stated results"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6125"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesCore.cpp": {
+     "Cull Pattern": [
+      [
+       271,
+       284
+      ]
+     ],
+     "helper In and Out": [
+      [
+       16,
+       22
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-SETS-0011",
+   "tests": [
+    "extra::FamGrasshopperFlowS0011"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table split the list by the repeating pattern into the stated A and B lists"
+    },
+    {
+     "id": "c2",
+     "text": "a pattern longer than the list, an empty pattern and an empty list give the stated results"
+    },
+    {
+     "id": "c3",
+     "text": "the values a component writes to its output ports are collected port by port in the order written, whatever the order in which the ports are written"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6126"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "Dispatch": [
+      [
+       218,
+       236
+      ]
+     ],
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-SETS-0013",
+   "tests": [
+    "extra::FamGrasshopperFlowS0013"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table replace exactly the named positions by the matching items (last item repeated for short Item lists)"
+    },
+    {
+     "id": "c2",
+     "text": "out-of-range, wrapping and non-finite indices, the unwired or empty Wrap, empty item or index lists and an empty list give the stated results"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6127"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "Replace Items": [
+      [
+       237,
+       257
+      ]
+     ],
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-SETS-0014",
+   "tests": [
+    "extra::FamGrasshopperFlowS0014"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table insert every item in front of the stated original item, in the stated order"
+    },
+    {
+     "id": "c2",
+     "text": "limited, wrapping and non-finite indices, the unwired or empty Wrap, the empty list and empty item or index lists give the stated results"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6128"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "Insert Items": [
+      [
+       258,
+       286
+      ]
+     ],
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D8-GH-VECTOR-0005",
+   "tests": [
+    "extra::FamGrasshopperFlowV0005"
+   ],
+   "clauses": [
+    {
+     "id": "c1",
+     "text": "the value cases of the table give the vector in the input direction with the stated length, signs and lists included"
+    },
+    {
+     "id": "c2",
+     "text": "vectors of length 2e-12, 1.5e-12 and 1.00000001e-12 are scaled while one of exactly 1e-12, one of 5e-13 and the zero vector are refused with an error and no output, and the unwired defaults are (0, 0, 1) and 1 while an Amplitude wired to nothing is 0"
+    }
+   ],
+   "gate_files": [
+    "parity/qc/w0_p2_ghflow_gate/ghflow_rows2.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_core.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_graph.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_data.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_datah.json",
+    "parity/qc/w0_p2_ghflow_gate/ghflow_header.json"
+   ],
+   "own_mutants": 0,
+   "own_killed": 0,
+   "split_rows": [
+    "D8-GH-SPLITB-6129"
+   ],
+   "claim_map": {
+    "dino8-app/src/flow/FlowNodesRows2.cpp": {
+     "Amplitude": [
+      [
+       320,
+       332
+      ]
+     ],
+     "helper In": [
+      [
+       19,
+       21
+      ]
+     ],
+     "helper Out": [
+      [
+       22,
+       22
+      ]
+     ],
+     "helper AddUnary": [
+      [
+       29,
+       40
+      ]
+     ],
+     "helper Resolve": [
+      [
+       54,
+       59
+      ]
+     ],
+     "helper Matched": [
+      [
+       194,
+       194
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.cpp": {
+     "EvalContext::Out and OutList (without the list flag lines 30-31)": [
+      [
+       24,
+       29
+      ],
+      [
+       32,
+       33
+      ]
+     ],
+     "Registry::Add and Registry::Find": [
+      [
+       42,
+       49
+      ]
+     ],
+     "Graph::Add (without the id, type name and position lines 68, 69, 71)": [
+      [
+       64,
+       67
+      ],
+      [
+       70,
+       70
+      ],
+      [
+       72,
+       77
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.cpp": {
+     "Value::AsNumber (numeric kinds) and Value::AsBool (numeric part)": [
+      [
+       127,
+       129
+      ],
+      [
+       137,
+       139
+      ],
+      [
+       141,
+       141
+      ],
+      [
+       148,
+       152
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowData.h": {
+     "Value factories Number, Integer, Boolean and Vector (the kind of every output)": [
+      [
+       67,
+       69
+      ],
+      [
+       72,
+       72
+      ]
+     ]
+    },
+    "dino8-app/src/flow/FlowGraph.h": {
+     "EvalContext::In, List, Num, Int, Bool and Vec": [
+      [
+       59,
+       60
+      ],
+      [
+       62,
+       62
+      ],
+      [
+       70,
+       76
+      ],
+      [
+       79,
+       79
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}
