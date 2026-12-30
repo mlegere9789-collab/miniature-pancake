@@ -1,6 +1,7 @@
 [
  {
   "id": "D8-BLENDER-CENSUS-2009",
+  "program": "blender",
   "split_id": "D8-BLENDER-SPLITB-7501",
   "rest": "the iterative solver for chains of more than two bones, joint limits, stretch, the reference application's own bend direction and pole conventions",
   "op": "SolveTwoBoneIk",
@@ -29,6 +30,7 @@
  },
  {
   "id": "D8-BLENDER-CENSUS-2011",
+  "program": "blender",
   "split_id": "D8-BLENDER-SPLITB-7502",
   "rest": "the pole target as a bone in a scene, the conventions of the reference application for the angle zero direction, and chains with more than two bones",
   "op": "SolveTwoBoneIk",
@@ -57,6 +59,7 @@
  },
  {
   "id": "D8-BLENDER-CENSUS-2010",
+  "program": "blender",
   "split_id": "D8-BLENDER-SPLITB-7503",
   "rest": "the effect of the chain on the pose, solving, and chains that cross several roots or non-connected bones",
   "op": "IkChain",
@@ -85,6 +88,7 @@
  },
  {
   "id": "D8-BLENDER-CENSUS-2012",
+  "program": "blender",
   "split_id": "D8-BLENDER-SPLITB-7504",
   "rest": "inheritance of location, the average and aligned scale inheritance modes, shear, and the reference application's evaluation order with constraints",
   "op": "EvaluateChain",
@@ -113,6 +117,7 @@
  },
  {
   "id": "D8-BLENDER-CENSUS-2013",
+  "program": "blender",
   "split_id": "D8-BLENDER-SPLITB-7505",
   "rest": "non-uniform scale, shear, the average and aligned inheritance modes and the reference application's scale conventions",
   "op": "EvaluateChain",
@@ -141,6 +146,7 @@
  },
  {
   "id": "D8-BLENDER-CENSUS-2005",
+  "program": "blender",
   "split_id": "D8-BLENDER-SPLITB-7506",
   "rest": "the mapping of the roll, handle types and the reference application's own handle length and inheritance conventions, and the shape of the bone's mesh",
   "op": "BendyBonePoints",
@@ -169,6 +175,7 @@
  },
  {
   "id": "D8-BLENDER-CENSUS-2006",
+  "program": "blender",
   "split_id": "D8-BLENDER-SPLITB-7507",
   "rest": "how the segments are used to deform meshes, per-segment rolls and scales, and the reference application's maximum segment count",
   "op": "BendyBonePoints",
@@ -197,6 +204,7 @@
  },
  {
   "id": "D8-BLENDER-CENSUS-2007",
+  "program": "blender",
   "split_id": "D8-BLENDER-SPLITB-7508",
   "rest": "automatic handle choice from the neighbouring bones, handle types and the reference application's handle reference frames",
   "op": "BendyBonePoints",
@@ -225,6 +233,7 @@
  },
  {
   "id": "D8-BLENDER-CENSUS-2008",
+  "program": "blender",
   "split_id": "D8-BLENDER-SPLITB-7509",
   "rest": "easing by curve-in and curve-out channels of the reference application, scale easing and roll easing, and animation of the values",
   "op": "BendyBonePoints",
@@ -253,6 +262,7 @@
  },
  {
   "id": "D8-BLENDER-CENSUS-2004",
+  "program": "blender",
   "split_id": "D8-BLENDER-SPLITB-7510",
   "rest": "creating weights from envelopes when parenting, blending with other bones, and the reference application's own falloff curve",
   "op": "EnvelopeWeight",
@@ -281,6 +291,7 @@
  },
  {
   "id": "D8-BLENDER-CENSUS-0555",
+  "program": "blender",
   "split_id": "D8-BLENDER-SPLITB-7511",
   "rest": "the interactive size tool, the pointer drag, snapping and the undo behaviour of the reference application",
   "op": "ScaleEnvelopeRadii",
@@ -309,6 +320,7 @@
  },
  {
   "id": "D8-BLENDER-CENSUS-0556",
+  "program": "blender",
   "split_id": "D8-BLENDER-SPLITB-7512",
   "rest": "the interactive tool, the pointer drag, and the undo behaviour of the reference application",
   "op": "ScaleEnvelopeFalloff",
@@ -337,6 +349,7 @@
  },
  {
   "id": "D8-BLENDER-CENSUS-2016",
+  "program": "blender",
   "split_id": "D8-BLENDER-SPLITB-7513",
   "rest": "dual quaternion and other blend methods, envelope and automatic weights, vertex groups by bone name and the reference application's modifier options",
   "op": "SkinPoint",
@@ -365,6 +378,7 @@
  },
  {
   "id": "D8-BLENDER-CENSUS-1649",
+  "program": "blender",
   "split_id": "D8-BLENDER-SPLITB-7514",
   "rest": "the selection of bones in the interface, the painting restriction itself and the reference application's mode handling",
   "op": "MaskedVertices",
@@ -393,6 +407,7 @@
  },
  {
   "id": "D8-BLENDER-CENSUS-1327",
+  "program": "blender",
   "split_id": "D8-BLENDER-SPLITB-7515",
   "rest": "the data-API object of the reference application, name lookup by group and the undo behaviour",
   "op": "AssignToGroup",
@@ -421,6 +436,7 @@
  },
  {
   "id": "D8-BLENDER-CENSUS-0008",
+  "program": "blender",
   "split_id": "D8-BLENDER-SPLITB-7516",
   "rest": "the interactive operator over selected bones, the pose library and the reference application's own definition of the rest pose",
   "op": "PushPose",
@@ -449,11 +465,12 @@
  },
  {
   "id": "D8-BLENDER-CENSUS-0007",
+  "program": "blender",
   "split_id": "D8-BLENDER-SPLITB-7517",
   "rest": "the reference application's axis-mode choices, the flip option and the treatment of several selected bones",
   "op": "CalculateRoll, BoneFrame",
   "test": "extra::FamRigCensusFifteenCalcRoll",
-  "statement": "In the kernel's own rig mathematics model (rigmath31): recalculating a bone's roll: the roll-0 frame of a bone is the shortest turn taking the y axis to the bone direction (a half turn about z when the direction points straight down, taken when its x and z parts have squared length under 1e-12 and y is negative), the roll turns that frame about the bone direction, and the roll that makes the frame's z axis point along the part of a target vector perpendicular to the bone is returned in radians in the range minus pi to pi; a bone shorter than 1e-9, a target with perpendicular part shorter than 1e-9 or a value that is not finite is refused.",
+  "statement": "For the census item \"Calc Roll (bone roll from a target)\": In the kernel's own rig mathematics model (rigmath31): recalculating a bone's roll: the roll-0 frame of a bone is the shortest turn taking the y axis to the bone direction (a half turn about z when the direction points straight down, taken when its x and z parts have squared length under 1e-12 and y is negative), the roll turns that frame about the bone direction, and the roll that makes the frame's z axis point along the part of a target vector perpendicular to the bone is returned in radians in the range minus pi to pi; a bone shorter than 1e-9, a target with perpendicular part shorter than 1e-9 or a value that is not finite is refused.",
   "clauses": [
    {
     "id": "c1",
@@ -477,11 +494,12 @@
  },
  {
   "id": "D8-BLENDER-CENSUS-0009",
+  "program": "blender",
   "split_id": "D8-BLENDER-SPLITB-7518",
   "rest": "the interactive operator over selected bones and the reference application's own definition of the rest pose",
   "op": "BlendWithRest",
   "test": "extra::FamRigCensusFifteenRelaxRest",
-  "statement": "In the kernel's own rig mathematics model (rigmath31): blending a pose toward the rest pose at a factor from 0 to 1: location moves linearly to (0,0,0), scale to (1,1,1) and the rotation (normalised first) along the shorter arc to the identity quaternion, factor 0 leaving the pose and 1 giving the rest pose; a factor outside 0 to 1 or an unusable channel value is refused.",
+  "statement": "For the census item \"Relax Rest (blend a pose toward the rest pose)\": In the kernel's own rig mathematics model (rigmath31): blending a pose toward the rest pose at a factor from 0 to 1: location moves linearly to (0,0,0), scale to (1,1,1) and the rotation (normalised first) along the shorter arc to the identity quaternion, factor 0 leaving the pose and 1 giving the rest pose; a factor outside 0 to 1 or an unusable channel value is refused.",
   "clauses": [
    {
     "id": "c1",
@@ -505,11 +523,12 @@
  },
  {
   "id": "D8-BLENDER-CENSUS-2021",
+  "program": "blender",
   "split_id": "D8-BLENDER-SPLITB-7519",
   "rest": "the per-bone mode setting in the interface, locking of channels and the reference application's own gimbal conventions",
   "op": "ConvertRotation",
   "test": "extra::FamRigCensusFifteenRotationModes",
-  "statement": "In the kernel's own rig mathematics model (rigmath31): converting a rotation between modes: a rotation given as a quaternion (w, x, y, z; normalised on input), as Euler angles in one of the six axis orders (the first named axis is rotated about first) or as axis-angle (angle, then axis; a zero axis means no rotation) is converted through the unit quaternion with w not negative (a w of exactly zero keeps its sign) into the requested mode; Euler output has the middle angle within plus or minus a quarter turn and, when its sine is within 1e-9 of plus or minus one, the third angle is set to zero and the first takes the whole rotation; axis-angle output has an angle from 0 to a half turn and, when the vector part is at most 1e-12 long, is the angle 0 about the y axis; a mode outside 0 to 7, a zero quaternion or a value that is not finite is refused.",
+  "statement": "For the census item \"Armature Bone Rotation Modes\": In the kernel's own rig mathematics model (rigmath31): converting a rotation between modes: a rotation given as a quaternion (w, x, y, z; normalised on input), as Euler angles in one of the six axis orders (the first named axis is rotated about first) or as axis-angle (angle, then axis; a zero axis means no rotation) is converted through the unit quaternion with w not negative (a w of exactly zero keeps its sign) into the requested mode; Euler output has the middle angle within plus or minus a quarter turn and, when its sine is within 1e-9 of plus or minus one, the third angle is set to zero and the first takes the whole rotation; axis-angle output has an angle from 0 to a half turn and, when the vector part is at most 1e-12 long, is the angle 0 about the y axis; a mode outside 0 to 7, a zero quaternion or a value that is not finite is refused.",
   "clauses": [
    {
     "id": "c1",
@@ -533,11 +552,12 @@
  },
  {
   "id": "D8-BLENDER-CENSUS-2018",
+  "program": "blender",
   "split_id": "D8-BLENDER-SPLITB-7520",
   "rest": "the live x-axis mirror editing option, the mirroring of the names and the reference application's treatment of the centre bones",
   "op": "SymmetrizeBone",
   "test": "extra::FamRigCensusFifteenMirrorEdit",
-  "statement": "In the kernel's own rig mathematics model (rigmath31): symmetrizing a bone across the plane x = 0: the head and tail keep y and z and change the sign of x, and the roll becomes the roll that makes the new frame's z axis the mirror image (x sign changed) of the old frame's z axis; the selection is kept; a bone shorter than 1e-9 or a value that is not finite is refused.",
+  "statement": "For the census item \"Armature X-Axis Mirror (mirrored bone placement)\": In the kernel's own rig mathematics model (rigmath31): symmetrizing a bone across the plane x = 0: the head and tail keep y and z and change the sign of x, and the roll becomes the roll that makes the new frame's z axis the mirror image (x sign changed) of the old frame's z axis; the selection is kept; a bone shorter than 1e-9 or a value that is not finite is refused.",
   "clauses": [
    {
     "id": "c1",
@@ -561,11 +581,12 @@
  },
  {
   "id": "D8-BLENDER-CENSUS-2014",
+  "program": "blender",
   "split_id": "D8-BLENDER-SPLITB-7521",
   "rest": "the connected flag as a persistent property that keeps the head at the parent's tail during later edits",
   "op": "ConnectChild",
   "test": "extra::FamRigCensusFifteenBoneConnected",
-  "statement": "In the kernel's own rig mathematics model (rigmath31): making a parent with the connected option: the child's head moves to the parent's tail while its tail, roll and selection stay, and without the option the child is unchanged; a connection that would leave the child shorter than 1e-9 or a value that is not finite is refused.",
+  "statement": "For the census item \"Armature Bone Connected (head at the parent's tail)\": In the kernel's own rig mathematics model (rigmath31): making a parent with the connected option: the child's head moves to the parent's tail while its tail, roll and selection stay, and without the option the child is unchanged; a connection that would leave the child shorter than 1e-9 or a value that is not finite is refused.",
   "clauses": [
    {
     "id": "c1",

@@ -39,15 +39,15 @@ IkResult SolveTwoBoneIk(const V3& root, double l1, double l2, const V3& target, 
   const double lo = std::fabs(l1 - l2), hi = l1 + l2;
   r.reached = dist >= lo && dist <= hi;
   const double d = std::min(std::max(dist, lo), hi);
-  double a;
-  double h = 0.0;  // fully extended or fully folded: the middle joint is on the line
-  if (d >= hi) {
-    a = l1;
-  } else if (d <= lo) {
-    a = std::copysign(l1, l1 - l2);
-  } else {
-    a = (d * d + l1 * l1 - l2 * l2) / (2.0 * d);
-    h = std::sqrt(std::max(0.0, l1 * l1 - a * a));
+  double a = l1;  // fully extended: the middle joint is on the line at the first bone's length
+  double h = 0.0;
+  if (d < hi) {
+    if (d <= lo) {
+      a = std::copysign(l1, l1 - l2);  // fully folded: on the line, behind the root when the second bone is longer
+    } else {
+      a = (d * d + l1 * l1 - l2 * l2) / (2.0 * d);
+      h = std::sqrt(std::max(0.0, l1 * l1 - a * a));
+    }
   }
   r.mid = Add(Add(root, Mul(dir, a)), Mul(u, h));
   r.end = Add(root, Mul(dir, d));

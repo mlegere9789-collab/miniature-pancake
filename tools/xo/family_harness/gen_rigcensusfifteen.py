@@ -787,6 +787,11 @@ ALIASES = [
 ]
 
 
+TITLES = {"D8-BLENDER-CENSUS-0007": "Calc Roll (bone roll from a target)", "D8-BLENDER-CENSUS-0009": "Relax Rest (blend a pose toward the rest pose)",
+          "D8-BLENDER-CENSUS-2021": "Armature Bone Rotation Modes", "D8-BLENDER-CENSUS-2018": "Armature X-Axis Mirror (mirrored bone placement)",
+          "D8-BLENDER-CENSUS-2014": "Armature Bone Connected (head at the parent's tail)"}
+
+
 def load_rigmath():
     return {r["id"]: r for r in json.load(open(os.path.join(ROOT, "tools", "xo", "family_harness", "rigmath_rows.json"), encoding="utf-8"))}
 
@@ -841,14 +846,14 @@ def emit():
         nmain = sum(1 for c in cases if c[1] == "c1")
         nedge = sum(1 for c in cases if c[1] == "c2")
         nref = sum(1 for c in cases if c[1] == "c3")
-        out.append({"id": r["id"], "split_id": "D8-BLENDER-SPLITB-%d" % split, "rest": r["rest"], "op": r["op"], "test": r["test"], "statement": r["statement"],
+        out.append({"id": r["id"], "program": "blender", "split_id": "D8-BLENDER-SPLITB-%d" % split, "rest": r["rest"], "op": r["op"], "test": r["test"], "statement": r["statement"],
                     "clauses": r["clauses"], "corpus": "%d table cases (%d main, %d edge, %d refusals) on hand-built inputs, expected values from tools/xo/family_harness/gen_rigcensusfifteen.py" % (len(cases), nmain, nedge, nref),
                     "tolerance": T_ABS, "notes": "P2 census15 2026-12-30: table-driven family test (tests/extra/fam_rigcensusfifteen_tests.cpp, data from tools/xo/family_harness/gen_rigcensusfifteen.py) of the kernel function %s in the rig model; statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-%d." % (r["op"], split)})
         split += 1
     for rid, test, table, parent, op, rest in ALIASES:
         p = rm[parent]
-        stmt = p["statement"]
-        out.append({"id": rid, "split_id": "D8-BLENDER-SPLITB-%d" % split, "rest": rest, "op": op, "test": test, "statement": stmt,
+        stmt = "For the census item \"%s\": %s" % (TITLES[rid], p["statement"])
+        out.append({"id": rid, "program": "blender", "split_id": "D8-BLENDER-SPLITB-%d" % split, "rest": rest, "op": op, "test": test, "statement": stmt,
                     "clauses": p["clauses"], "corpus": p["corpus"].replace("expected values from tools/xo/family_harness/gen_rigmath.py", "the same tables and expected values as the rig mathematics family (tools/xo/family_harness/gen_rigmath.py), run under this row's own test"),
                     "tolerance": p["tolerance"], "notes": "P2 census15 2026-12-30: this row's own registered test (tests/extra/fam_rigcensusfifteen_tests.cpp) runs the table of the kernel function %s of the rig mathematics model (tables and Python oracle of tools/xo/family_harness/gen_rigmath.py); statement narrowed to that model; equality with the reference application's result is not claimed and lives in D8-BLENDER-SPLITB-%d." % (op, split)})
         split += 1
