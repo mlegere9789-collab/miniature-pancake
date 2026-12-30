@@ -14,6 +14,8 @@ D8_EXTRA_TEST(FamCensusTenAbs) {
   fam_censusten::CheckScalar("D8-REVIT-CENSUS-1437", "Absolute", fam_censusten::k_abs, "c3");
   // clause: D8-REVIT-CENSUS-1437 c4
   fam_censusten::CheckScalar("D8-REVIT-CENSUS-1437", "Absolute", fam_censusten::k_abs, "c4");
+  // clause: D8-REVIT-CENSUS-1437 c5
+  fam_censusten::CheckContext("D8-REVIT-CENSUS-1437", "c5");
 }
 
 D8_EXTRA_TEST(FamCensusTenSine) {
@@ -133,6 +135,10 @@ D8_EXTRA_TEST(FamCensusTenSeries) {
   fam_censusten::CheckSeries("D8-REVIT-CENSUS-1472", "Series", fam_censusten::k_series, "c6");
   // clause: D8-REVIT-CENSUS-1472 c7
   fam_censusten::CheckCount("D8-REVIT-CENSUS-1472", "Series", fam_censusten::k_count, "c7");
+  // clause: D8-REVIT-CENSUS-1472 c8
+  fam_censusten::CheckContext("D8-REVIT-CENSUS-1472", "c8");
+  // clause: D8-REVIT-CENSUS-1472 c9
+  fam_censusten::CheckContext("D8-REVIT-CENSUS-1472", "c9");
 }
 
 D8_EXTRA_TEST(FamCensusTenMassAddition) {
@@ -159,6 +165,8 @@ D8_EXTRA_TEST(FamCensusTenCross) {
   fam_censusten::CheckVec("D8-REVIT-CENSUS-1675", "Cross Product", fam_censusten::k_cross, "c5");
   // clause: D8-REVIT-CENSUS-1675 c6
   fam_censusten::CheckVec("D8-REVIT-CENSUS-1675", "Cross Product", fam_censusten::k_cross, "c6");
+  // clause: D8-REVIT-CENSUS-1675 c7
+  fam_censusten::CheckContext("D8-REVIT-CENSUS-1675", "c7");
 }
 
 D8_EXTRA_TEST(FamCensusTenDot) {

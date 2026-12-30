@@ -110,6 +110,54 @@ inline void CheckCount(const char* row, const char* node, const std::vector<Coun
   Count(row, group, n);
 }
 
+// The engine calls the components hand their results and read their inputs through, tested directly on an evaluation context
+// (the expected values are plain constants: positions, counts, decimal roundings).
+inline void CheckContext(const char* row, const char* group) {
+  sq6n::Rig r("Absolute");
+  Ck(r.node != nullptr, row, group, "the component can be added to a graph");
+  if (!r.node) return;
+  const std::string g = group;
+  fl::EvalContext ctx(r.g, *r.node, nullptr);
+  if (g == "c5") {  // Out
+    ctx.path = {2, 1};
+    ctx.Out(0, sq6n::N(5.0));
+    ctx.Out(1, sq6n::N(6.0));
+    ctx.Out(3, sq6n::N(7.0));
+    ctx.Out(1, sq6n::N(8.0));
+    Ck(ctx.outputs.size() == 4, row, group, "four output ports exist after results to ports 0, 1, 3 and 1");
+    if (ctx.outputs.size() != 4) return;
+    Ck(ctx.outputs[0].size() == 1 && ctx.outputs[1].size() == 2 && ctx.outputs[2].empty() && ctx.outputs[3].size() == 1, row, group, "the results sit on the ports they were given for and the port in between is empty");
+    double v = 0;
+    Ck(ctx.outputs[1].size() == 2 && ctx.outputs[1][0].second.AsNumber(v) && v == 6.0 && ctx.outputs[1][1].second.AsNumber(v) && v == 8.0, row, group, "the results of one port keep the order of the calls");
+    Ck(ctx.outputs[3].size() == 1 && ctx.outputs[3][0].second.AsNumber(v) && v == 7.0 && ctx.outputs[3][0].first == std::vector<int>({2, 1}), row, group, "each result carries the branch path of the call");
+    Ck(ctx.output_is_list.empty(), row, group, "a single result does not mark its port as a list output");
+  } else if (g == "c8") {  // OutList
+    ctx.path = {4};
+    ctx.OutList(0, {sq6n::N(1.0), sq6n::N(2.0), sq6n::N(3.0)});
+    ctx.OutList(1, {});
+    ctx.OutList(3, {sq6n::N(9.0)});
+    Ck(ctx.outputs.size() == 4 && ctx.output_is_list.size() == 4, row, group, "four output ports and four list marks exist after lists to ports 0, 1 and 3");
+    if (ctx.outputs.size() != 4 || ctx.output_is_list.size() != 4) return;
+    Ck(ctx.output_is_list[0] && ctx.output_is_list[1] && !ctx.output_is_list[2] && ctx.output_is_list[3], row, group, "the ports given a list are marked, the one in between is not");
+    Ck(ctx.outputs[0].size() == 3 && ctx.outputs[1].empty() && ctx.outputs[2].empty() && ctx.outputs[3].size() == 1, row, group, "every item of a list lands on its port and the port in between is empty");
+    double a = 0, b = 0, c = 0;
+    Ck(ctx.outputs[0].size() == 3 && ctx.outputs[0][0].second.AsNumber(a) && ctx.outputs[0][1].second.AsNumber(b) && ctx.outputs[0][2].second.AsNumber(c) && a == 1.0 && b == 2.0 && c == 3.0, row, group, "the items of a list keep their order");
+    Ck(ctx.outputs[0].size() == 3 && ctx.outputs[0][0].first == std::vector<int>({4}), row, group, "each item carries the branch path of the call");
+  } else if (g == "c9") {  // Int
+    ctx.items = {sq6n::N(2.5), sq6n::N(-2.5), sq6n::N(2.4), sq6n::N(1e300), sq6n::N(-1e300), sq6n::N(HUGE_VAL), fl::Value::Null(), sq6n::N(std::nan("")), sq6n::N(3e9), sq6n::I(7), sq6n::T("abc")};
+    Ck(ctx.Int(0) == 3 && ctx.Int(1) == -3 && ctx.Int(2) == 2, row, group, "a number is rounded to the nearest whole number, halves away from zero");
+    Ck(ctx.Int(3) == 2147483647 && ctx.Int(8) == 2147483647 && ctx.Int(4) == (-2147483647 - 1), row, group, "a number beyond the int range is limited to its end");
+    Ck(ctx.Int(5, 7) == 7 && ctx.Int(5) == 0 && ctx.Int(7, 5) == 5, row, group, "an infinite or not-a-number input reads as the fallback (0 unless given)");
+    Ck(ctx.Int(6, 7) == 7 && ctx.Int(6) == 0 && ctx.Int(10, 4) == 4 && ctx.Int(20, 4) == 4 && ctx.Int(10) == 0, row, group, "an input holding no value, a text and a missing input read as the fallback");
+    Ck(ctx.Int(9) == 7 && ctx.Int(9, 3) == 7, row, group, "a whole number reads as itself, whatever the fallback");
+  } else if (g == "c7") {  // Bool
+    ctx.items = {sq6n::B(true), sq6n::B(false), fl::Value::Null()};
+    Ck(ctx.Bool(0) && ctx.Bool(0, false) && ctx.Bool(0, true), row, group, "true reads as true, whatever the fallback");
+    Ck(!ctx.Bool(1) && !ctx.Bool(1, true) && !ctx.Bool(1, false), row, group, "false reads as false, whatever the fallback");
+    Ck(!ctx.Bool(2) && ctx.Bool(2, true) && !ctx.Bool(2, false) && !ctx.Bool(7) && ctx.Bool(7, true), row, group, "an input holding no value and a missing input read as the fallback (false unless given)");
+  }
+}
+
 inline void CheckSum(const char* row, const char* node, const std::vector<SumCase>& cases, const char* group) {
   int n = 0;
   for (const SumCase& c : cases) {

@@ -135,6 +135,7 @@ def build_factorial(t):
 
 SERIES = []
 SUMS = []
+CONTEXT_CLAUSES = {("D8-REVIT-CENSUS-1437", "c5"): 1, ("D8-REVIT-CENSUS-1472", "c8"): 1, ("D8-REVIT-CENSUS-1472", "c9"): 1, ("D8-REVIT-CENSUS-1675", "c7"): 1}
 COUNTSPEC = []
 VECS = []
 PTS = []
@@ -291,8 +292,8 @@ def define():
     tol_abs = "numbers within the tolerance column of each case (0 to 1e-12 absolute, or 1e-13 relative, stated per case); refusals equal exactly"
 
     S("D8-REVIT-CENSUS-1437", "FamCensusTenAbs", "Absolute", "Absolute", "k_abs", ["Absolute", 1, 0],
-      "Dino 8's Absolute component (the Flow engine) gives the absolute value of a number: a negative number gives its positive counterpart exactly (-3, -0.5, -1e-300, -1e300), a positive number and zero give themselves, and an input holding no value is read as 0.",
-      {"c1": "negative inputs give the same magnitude with the sign dropped (integers, fractions, 1e-300 and 1e300)", "c2": "positive inputs are returned unchanged", "c3": "zero gives zero", "c4": "an input holding no value is read as 0 and gives 0"},
+      "Dino 8's Absolute component (the Flow engine) gives the absolute value of a number: a negative number gives its positive counterpart exactly (-3, -0.5, -1e-300, -1e300), a positive number and zero give themselves, and an input holding no value is read as 0; the engine call that hands a result on puts it on the output port it names, after the results already there, with the ports in between empty.",
+      {"c1": "negative inputs give the same magnitude with the sign dropped (integers, fractions, 1e-300 and 1e300)", "c2": "positive inputs are returned unchanged", "c3": "zero gives zero", "c4": "an input holding no value is read as 0 and gives 0", "c5": "the engine's single-result output call puts each result on the port it names in call order with its branch path, creates the ports before it empty and does not mark the port as a list"},
       "behaviour for the text, list and missing inputs, the matching of lists of values item by item, the node description and palette entry", "the closed form |x|", tol_abs)
     for rid, test, nodename, fnname, tab in [("D8-REVIT-CENSUS-1460", "FamCensusTenSine", "Sine", "sine", "k_sin"), ("D8-REVIT-CENSUS-1444", "FamCensusTenCosine", "Cosine", "cosine", "k_cos"), ("D8-REVIT-CENSUS-1463", "FamCensusTenTangent", "Tangent", "tangent", "k_tan")]:
         if tab == "k_tan":
@@ -335,16 +336,16 @@ def define():
       {"c1": "0 to 10 factorial exactly", "c2": "12, 15 and 20 factorial exactly", "c3": "21, 25, 50, 100 and 170 factorial to 1e-13 relative", "c4": "-1, -5, 171 and 1000 are refused with an error and no result"},
       "the warning text above 20 factorial, the default input value, non-integer inputs, lists item by item, the node description", "exact integer factorial (Python math.factorial)", "exact up to 20 factorial, 1e-13 relative above; refusals have an error message and no output")
     S("D8-REVIT-CENSUS-1472", "FamCensusTenSeries", "Series", "Series", "k_series", ["Series"],
-      "Dino 8's Series component (the Flow engine) gives Count numbers Start + Step x i for i from 0: any sign and fraction of Start and Step, a zero step (repeats Start), a count of 1, and no numbers for a count of 0 or below; each item is worked out from its index so that tenth steps do not drift; at most 100000 numbers come out, whatever count is asked (also a count as large as 1e300 or 3e9); a count with a fraction is rounded to the nearest whole number (2.6 gives 3 numbers), a very negative count, an infinite count and a count holding no value give none.",
-      {"c1": "five items from 0 step 1 and a negative step", "c2": "a zero step and a single item", "c3": "fractional start and step", "c4": "count 0 and count -3 give an empty list", "c5": "ten tenths (0 + 0.1 x i, i = 0 to 9) equal the Python values exactly, so no error builds up from adding the step repeatedly; a large start with a tiny step agrees with Start + Step x i to 1e-9", "c6": "counts of 100000, 100001 and a million give 100000 numbers, the first being Start and the last Start + Step x 99999", "c7": "a count given as 1e300, 3e9 or 100000.4 gives 100000 numbers, 2.6 and 2.4 round to 3 and 2, -1e300, an infinite count and a count holding no value give none"},
+      "Dino 8's Series component (the Flow engine) gives Count numbers Start + Step x i for i from 0: any sign and fraction of Start and Step, a zero step (repeats Start), a count of 1, and no numbers for a count of 0 or below; each item is worked out from its index so that tenth steps do not drift; at most 100000 numbers come out, whatever count is asked (also a count as large as 1e300 or 3e9); a count with a fraction is rounded to the nearest whole number (2.6 gives 3 numbers), a very negative count, an infinite count and a count holding no value give none; the engine call that hands on a list puts its items in order on the port it names, marks the port as a list output and leaves the ports in between empty and unmarked, and the whole-number input read rounds half away from zero, limits to the int range and reads an infinite, not-a-number or missing value as 0.",
+      {"c1": "five items from 0 step 1 and a negative step", "c2": "a zero step and a single item", "c3": "fractional start and step", "c4": "count 0 and count -3 give an empty list", "c5": "ten tenths (0 + 0.1 x i, i = 0 to 9) equal the Python values exactly, so no error builds up from adding the step repeatedly; a large start with a tiny step agrees with Start + Step x i to 1e-9", "c6": "counts of 100000, 100001 and a million give 100000 numbers, the first being Start and the last Start + Step x 99999", "c7": "a count given as 1e300, 3e9 or 100000.4 gives 100000 numbers, 2.6 and 2.4 round to 3 and 2, -1e300, an infinite count and a count holding no value give none", "c8": "the engine's list output call puts the items in order with their branch path on the port it names, marks that port as a list output and leaves the ports in between empty and unmarked", "c9": "the whole-number input read: 2.5, -2.5 and 2.4 give 3, -3 and 2, 1e300 and 3e9 are limited to the int range, an infinite, not-a-number, text or missing input gives the fallback, a whole number is itself"},
       "the default values, lists of starts or steps matched item by item, the node description", "the closed form Start + Step x i in Python floats", "numbers within 1e-9 of the closed form, except the ten-tenths case which is exactly equal (counts and emptiness exact)", checker="CheckSeries")
     S("D8-REVIT-CENSUS-1462", "FamCensusTenMassAddition", "Mass Addition", "Mass Addition", "k_sum", ["Mass Addition"],
       "Dino 8's Mass Addition component (the Flow engine) gives the sum of a list of numbers and, as a second output, the running sums after each item in order: [1, 2, 3] gives 6 and 1, 3, 6; negative items subtract and a single item gives itself.",
       {"c1": "the sum and running sums of short integer lists and a single item", "c2": "negative items and fractions", "c3": "the running sums follow the order of the list", "c4": "ten tenths agrees with sequential addition to 1e-9"},
       "an empty list, nested lists and trees, non-number items, the node description", "sequential addition of the items in Python floats", "numbers within 1e-9 (the count of running sums exact)", checker="CheckSum")
     S("D8-REVIT-CENSUS-1675", "FamCensusTenCross", "Cross Product", "Cross Product", "k_cross", ["Cross Product"],
-      "Dino 8's Cross Product component (the Flow engine) gives the vector cross product A x B by the right-hand rule and, as a second output, its length: x cross y is z, y cross x is -z, parallel vectors and a zero vector give the zero vector with length 0, and with the Unitize input on the result has length 1 while the length output still reports the length before unitizing; unitizing leaves a result no longer than 1e-12 (a zero result included) as it is.",
-      {"c1": "the unit axes in both orders", "c2": "general integer and fractional vectors (and the length output)", "c3": "parallel, antiparallel and zero vectors", "c4": "with Unitize off the result is the plain cross product", "c5": "with Unitize on the result has length 1 (also for results as short as 1e-10, 5e-12, 1.5e-12 and 1.01e-12, all above 1e-12) and the length output is the length before unitizing", "c6": "Unitize on with parallel vectors stays zero, and a result no longer than 1e-12 (exactly 1e-12, 9e-13) stays as it is"},
+      "Dino 8's Cross Product component (the Flow engine) gives the vector cross product A x B by the right-hand rule and, as a second output, its length: x cross y is z, y cross x is -z, parallel vectors and a zero vector give the zero vector with length 0, and with the Unitize input on the result has length 1 while the length output still reports the length before unitizing; unitizing leaves a result no longer than 1e-12 (a zero result included) as it is; the engine call that reads a boolean input gives true and false as set and the fallback (false unless given) for an input holding no value.",
+      {"c1": "the unit axes in both orders", "c2": "general integer and fractional vectors (and the length output)", "c3": "parallel, antiparallel and zero vectors", "c4": "with Unitize off the result is the plain cross product", "c5": "with Unitize on the result has length 1 (also for results as short as 1e-10, 5e-12, 1.5e-12 and 1.01e-12, all above 1e-12) and the length output is the length before unitizing", "c6": "Unitize on with parallel vectors stays zero, and a result no longer than 1e-12 (exactly 1e-12, 9e-13) stays as it is", "c7": "the boolean input read: true and false read as given whatever the fallback, an input holding no value or a missing input reads as the fallback (false unless given)"},
       "the warning text for parallel vectors, a Unitize input that is not a boolean, whether the Unitize port is marked optional, planes and other kinds as inputs, lists item by item, the node description", "exact arithmetic cross product (a2 b3 - a3 b2, ...)", "numbers within 1e-12 of the closed form", checker="CheckVec")
     S("D8-REVIT-CENSUS-1676", "FamCensusTenDot", "Dot Product", "Dot Product", "k_dot", ["Dot Product"],
       "Dino 8's Dot Product component (the Flow engine) gives the dot product of two vectors, the sum of the products of matching components: (1, 2, 3) . (4, 5, 6) is 32, perpendicular vectors give 0, opposite vectors give a negative number, and every component of both vectors counts.",
@@ -396,6 +397,9 @@ def emit():
         for cid in r["clauses"]:
             t.append("  // clause: %s %s" % (r["id"], cid))
             args = r["args"] if r["checker"] == "CheckSplit" else r["args"][:1]
+            if (r["id"], cid) in CONTEXT_CLAUSES:
+                t.append('  fam_censusten::CheckContext("%s", "%s");' % (r["id"], cid))
+                continue
             if cid == "c7" and r["checker"] == "CheckSeries":
                 a = ", ".join(['"%s"' % x if isinstance(x, str) else str(x) for x in args])
                 t.append('  fam_censusten::CheckCount("%s", %s, fam_censusten::k_count, "c7");' % (r["id"], a))
@@ -409,6 +413,10 @@ def emit():
 
 
 def check_clauses():
+    for (rid, cid), n in CONTEXT_CLAUSES.items():
+        for r in ROWDEFS:
+            if r["id"] == rid:
+                COUNTS.setdefault(r["table"], {})[cid] = n
     for r in ROWDEFS:
         for cid in r["clauses"]:
             if COUNTS.get(r["table"], {}).get(cid, 0) == 0:

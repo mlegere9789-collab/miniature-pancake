@@ -5,8 +5,8 @@
   "test": "extra::FamCensusTenAbs",
   "program": "revit",
   "op": "the Flow component Absolute",
-  "statement": "Dino 8's Absolute component (the Flow engine) gives the absolute value of a number: a negative number gives its positive counterpart exactly (-3, -0.5, -1e-300, -1e300), a positive number and zero give themselves, and an input holding no value is read as 0.",
-  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 8 cases in 4 clause groups (c1 4, c2 2, c3 1, c4 1) from the closed form |x|",
+  "statement": "Dino 8's Absolute component (the Flow engine) gives the absolute value of a number: a negative number gives its positive counterpart exactly (-3, -0.5, -1e-300, -1e300), a positive number and zero give themselves, and an input holding no value is read as 0; the engine call that hands a result on puts it on the output port it names, after the results already there, with the ports in between empty.",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 9 cases in 5 clause groups (c1 4, c2 2, c3 1, c4 1, c5 1) from the closed form |x|",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within the tolerance column of each case (0 to 1e-12 absolute, or 1e-13 relative, stated per case); refusals equal exactly"
@@ -27,10 +27,14 @@
    {
     "id": "c4",
     "text": "an input holding no value is read as 0 and gives 0"
+   },
+   {
+    "id": "c5",
+    "text": "the engine's single-result output call puts each result on the port it names in call order with its branch path, creates the ports before it empty and does not mark the port as a list"
    }
   ],
   "rest": "behaviour for the text, list and missing inputs, the matching of lists of values item by item, the node description and palette entry; the value read from an input of the wrong kind (a text, a curve or a list) or from a boolean input, the fallback values of the shared input accessors of the Flow engine",
-  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenAbs in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: the closed form |x|); clauses c1, c2, c3, c4 all asserted; narrowed to the Dino Flow component Absolute, remainder in open row D8-REVIT-SPLITB-6001"
+  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenAbs in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: the closed form |x|); clauses c1, c2, c3, c4, c5 all asserted; narrowed to the Dino Flow component Absolute, remainder in open row D8-REVIT-SPLITB-6001"
  },
  {
   "id": "D8-REVIT-CENSUS-1460",
@@ -352,8 +356,8 @@
   "test": "extra::FamCensusTenSeries",
   "program": "revit",
   "op": "the Flow component Series",
-  "statement": "Dino 8's Series component (the Flow engine) gives Count numbers Start + Step x i for i from 0: any sign and fraction of Start and Step, a zero step (repeats Start), a count of 1, and no numbers for a count of 0 or below; each item is worked out from its index so that tenth steps do not drift; at most 100000 numbers come out, whatever count is asked (also a count as large as 1e300 or 3e9); a count with a fraction is rounded to the nearest whole number (2.6 gives 3 numbers), a very negative count, an infinite count and a count holding no value give none.",
-  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 20 cases in 7 clause groups (c1 2, c2 2, c3 1, c4 2, c5 2, c6 3, c7 8) from the closed form Start + Step x i in Python floats",
+  "statement": "Dino 8's Series component (the Flow engine) gives Count numbers Start + Step x i for i from 0: any sign and fraction of Start and Step, a zero step (repeats Start), a count of 1, and no numbers for a count of 0 or below; each item is worked out from its index so that tenth steps do not drift; at most 100000 numbers come out, whatever count is asked (also a count as large as 1e300 or 3e9); a count with a fraction is rounded to the nearest whole number (2.6 gives 3 numbers), a very negative count, an infinite count and a count holding no value give none; the engine call that hands on a list puts its items in order on the port it names, marks the port as a list output and leaves the ports in between empty and unmarked, and the whole-number input read rounds half away from zero, limits to the int range and reads an infinite, not-a-number or missing value as 0.",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 22 cases in 9 clause groups (c1 2, c2 2, c3 1, c4 2, c5 2, c6 3, c7 8, c8 1, c9 1) from the closed form Start + Step x i in Python floats",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within 1e-9 of the closed form, except the ten-tenths case which is exactly equal (counts and emptiness exact)"
@@ -386,10 +390,18 @@
    {
     "id": "c7",
     "text": "a count given as 1e300, 3e9 or 100000.4 gives 100000 numbers, 2.6 and 2.4 round to 3 and 2, -1e300, an infinite count and a count holding no value give none"
+   },
+   {
+    "id": "c8",
+    "text": "the engine's list output call puts the items in order with their branch path on the port it names, marks that port as a list output and leaves the ports in between empty and unmarked"
+   },
+   {
+    "id": "c9",
+    "text": "the whole-number input read: 2.5, -2.5 and 2.4 give 3, -3 and 2, 1e300 and 3e9 are limited to the int range, an infinite, not-a-number, text or missing input gives the fallback, a whole number is itself"
    }
   ],
   "rest": "the default values, lists of starts or steps matched item by item, the node description; the value read from an input of the wrong kind (a text, a curve or a list) or from a boolean input, the fallback values of the shared input accessors of the Flow engine",
-  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenSeries in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: the closed form Start + Step x i in Python floats); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino Flow component Series, remainder in open row D8-REVIT-SPLITB-6012"
+  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenSeries in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: the closed form Start + Step x i in Python floats); clauses c1, c2, c3, c4, c5, c6, c7, c8, c9 all asserted; narrowed to the Dino Flow component Series, remainder in open row D8-REVIT-SPLITB-6012"
  },
  {
   "id": "D8-REVIT-CENSUS-1462",
@@ -430,8 +442,8 @@
   "test": "extra::FamCensusTenCross",
   "program": "revit",
   "op": "the Flow component Cross Product",
-  "statement": "Dino 8's Cross Product component (the Flow engine) gives the vector cross product A x B by the right-hand rule and, as a second output, its length: x cross y is z, y cross x is -z, parallel vectors and a zero vector give the zero vector with length 0, and with the Unitize input on the result has length 1 while the length output still reports the length before unitizing; unitizing leaves a result no longer than 1e-12 (a zero result included) as it is.",
-  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 21 cases in 6 clause groups (c1 4, c2 2, c3 3, c4 2, c5 7, c6 3) from exact arithmetic cross product (a2 b3 - a3 b2, ...)",
+  "statement": "Dino 8's Cross Product component (the Flow engine) gives the vector cross product A x B by the right-hand rule and, as a second output, its length: x cross y is z, y cross x is -z, parallel vectors and a zero vector give the zero vector with length 0, and with the Unitize input on the result has length 1 while the length output still reports the length before unitizing; unitizing leaves a result no longer than 1e-12 (a zero result included) as it is; the engine call that reads a boolean input gives true and false as set and the fallback (false unless given) for an input holding no value.",
+  "corpus": "fam_censusten_tests.cpp with data/fam_censusten_data.h (gen_censusten.py): 22 cases in 7 clause groups (c1 4, c2 2, c3 3, c4 2, c5 7, c6 3, c7 1) from exact arithmetic cross product (a2 b3 - a3 b2, ...)",
   "tolerance": {
    "class": "TOLERANCE",
    "threshold": "numbers within 1e-12 of the closed form"
@@ -460,10 +472,14 @@
    {
     "id": "c6",
     "text": "Unitize on with parallel vectors stays zero, and a result no longer than 1e-12 (exactly 1e-12, 9e-13) stays as it is"
+   },
+   {
+    "id": "c7",
+    "text": "the boolean input read: true and false read as given whatever the fallback, an input holding no value or a missing input reads as the fallback (false unless given)"
    }
   ],
   "rest": "the warning text for parallel vectors, a Unitize input that is not a boolean, whether the Unitize port is marked optional, planes and other kinds as inputs, lists item by item, the node description; the value read from an input of the wrong kind (a text, a curve or a list) or from a boolean input, the fallback values of the shared input accessors of the Flow engine",
-  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenCross in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: exact arithmetic cross product (a2 b3 - a3 b2, ...)); clauses c1, c2, c3, c4, c5, c6 all asserted; narrowed to the Dino Flow component Cross Product, remainder in open row D8-REVIT-SPLITB-6014"
+  "notes": "P2 census10 2026-12-30: test extra::FamCensusTenCross in dino8-kernel/tests/extra/fam_censusten_tests.cpp, tables from tools/xo/family_harness/gen_censusten.py (oracle: exact arithmetic cross product (a2 b3 - a3 b2, ...)); clauses c1, c2, c3, c4, c5, c6, c7 all asserted; narrowed to the Dino Flow component Cross Product, remainder in open row D8-REVIT-SPLITB-6014"
  },
  {
   "id": "D8-REVIT-CENSUS-1676",
