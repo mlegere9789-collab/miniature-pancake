@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
+#include <initializer_list>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -21,9 +22,15 @@ double AxisLimit() { return 1e-12; }
 double SideLimit() { return 1e-6; }
 double ShearLimit() { return 1e-6; }
 
-bool Finite(double v) { return std::isfinite(v); }
-bool Finite3(const V3& v) { return Finite(v[0]) && Finite(v[1]) && Finite(v[2]); }
-bool FiniteQ(const Quat& q) { return Finite(q[0]) && Finite(q[1]) && Finite(q[2]) && Finite(q[3]); }
+bool AllFinite(std::initializer_list<double> values) {
+  for (double v : values) {
+    if (!std::isfinite(v)) return false;
+  }
+  return true;
+}
+bool Finite(double v) { return AllFinite({v}); }
+bool Finite3(const V3& v) { return AllFinite({v[0], v[1], v[2]}); }
+bool FiniteQ(const Quat& q) { return AllFinite({q[0], q[1], q[2], q[3]}); }
 
 double Dot(const V3& a, const V3& b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
 V3 Sub(const V3& a, const V3& b) { return V3{{a[0] - b[0], a[1] - b[1], a[2] - b[2]}}; }
@@ -63,8 +70,9 @@ std::array<int, 3> OrderAxes(int mode) {
 }
 
 Quat AxisQuat(int axis, double angle) {
-  Quat q{{std::cos(angle / 2), 0, 0, 0}};
-  q[static_cast<std::size_t>(axis) + 1] = std::sin(angle / 2);
+  const double half = angle / 2;
+  Quat q{{std::cos(half), 0, 0, 0}};
+  q[static_cast<std::size_t>(axis) + 1] = std::sin(half);
   return q;
 }
 
@@ -84,11 +92,10 @@ V3 QuatToEuler(const Quat& q, int mode) {
   const M3 r = QuatToMatrix(q);
   auto R = [&r](std::size_t i, std::size_t j) { return r[3 * i + j]; };
   const double sb = -s * R(c, a);
-  V3 e{{0, 0, 0}};
+  V3 e{};  // the third angle of the gimbal case stays zero
   if (std::fabs(sb) > GimbalLimit()) {
     e[b] = std::copysign(Pi() / 2, sb);
     e[a] = std::atan2(-s * R(b, c), R(b, b));
-    e[c] = 0.0;
     return e;
   }
   e[b] = std::asin(sb);
@@ -103,11 +110,12 @@ Quat RotationToQuat(const Rotation& in) {
   if (in.mode == 0) return CanonicalQuat(Quat{{v[0], v[1], v[2], v[3]}});
   if (in.mode <= 6) return CanonicalQuat(EulerToQuat(V3{{v[0], v[1], v[2]}}, in.mode));
   const V3 axis{{v[1], v[2], v[3]}};
-  if (!Finite(v[0]) || !Finite3(axis)) Refuse("axis-angle not finite");
+  if (!AllFinite({v[0], v[1], v[2], v[3]})) Refuse("axis-angle not finite");
   const double n = Norm(axis);
   if (n == 0.0) return Quat{{1, 0, 0, 0}};
-  const double h = std::sin(v[0] / 2) / n;
-  return CanonicalQuat(Quat{{std::cos(v[0] / 2), axis[0] * h, axis[1] * h, axis[2] * h}});
+  const double half = v[0] / 2;
+  const double h = std::sin(half) / n;
+  return CanonicalQuat(Quat{{std::cos(half), axis[0] * h, axis[1] * h, axis[2] * h}});
 }
 
 }  // namespace
@@ -136,7 +144,7 @@ Rotation ConvertRotation(const Rotation& in, int to_mode) {
 // ---------------------------------------------------------------- bones
 
 M3 BoneFrame(const V3& head, const V3& tail, double roll) {
-  if (!Finite3(head) || !Finite3(tail) || !Finite(roll)) Refuse("bone not finite");
+  if (!AllFinite({head[0], head[1], head[2], tail[0], tail[1], tail[2], roll})) Refuse("bone not finite");
   const V3 d = Sub(tail, head);
   const double len = Norm(d);
   if (!(len >= MinLength())) Refuse("bone too short");
@@ -148,10 +156,9 @@ M3 BoneFrame(const V3& head, const V3& tail, double roll) {
     r0 = M3{{-1, 0, 0, 0, -1, 0, 0, 0, 1}};
   } else {
     const double k = c >= 0.0 ? 1.0 / (1.0 + c) : (1.0 - c) / n2;
-    const V3 a{{y[2], 0.0, -y[0]}};
+    const double a0 = y[2], a2 = -y[0];  // the turn axis (a0, 0, a2) has no y part
     const double d0 = 1.0 - k * n2;
-    r0 = M3{{d0 + k * a[0] * a[0], -a[2] + k * a[0] * a[1], a[1] + k * a[0] * a[2], a[2] + k * a[1] * a[0], d0 + k * a[1] * a[1],
-             -a[0] + k * a[1] * a[2], -a[1] + k * a[2] * a[0], a[0] + k * a[2] * a[1], d0 + k * a[2] * a[2]}};
+    r0 = M3{{d0 + k * a0 * a0, -a2, k * a0 * a2, a2, d0, -a0, k * a0 * a2, a0, d0 + k * a2 * a2}};
   }
   const double cs = std::cos(roll), sn = std::sin(roll), oc = 1.0 - cs;
   const M3 rot{{cs + oc * y[0] * y[0], oc * y[0] * y[1] - sn * y[2], oc * y[0] * y[2] + sn * y[1], oc * y[1] * y[0] + sn * y[2],
@@ -176,9 +183,7 @@ double CalculateRoll(const V3& head, const V3& tail, const V3& target) {
 
 std::vector<Bone> ClearRoll(const std::vector<Bone>& bones, double roll) {
   if (!Finite(roll)) Refuse("roll not finite");
-  double r = std::fmod(roll + Pi(), 2 * Pi());
-  if (r <= 0.0) r += 2 * Pi();
-  const double wrapped = r - Pi();
+  const double wrapped = roll - 2 * Pi() * std::ceil((roll - Pi()) / (2 * Pi()));
   std::vector<Bone> out = bones;
   for (Bone& b : out) {
     if (b.selected) b.roll = wrapped;
@@ -188,7 +193,7 @@ std::vector<Bone> ClearRoll(const std::vector<Bone>& bones, double roll) {
 
 std::vector<Bone> SubdivideBone(const Bone& bone, int cuts) {
   if (cuts < 1) Refuse("cuts below one");
-  if (!Finite3(bone.head) || !Finite3(bone.tail) || !Finite(bone.roll)) Refuse("bone not finite");
+  if (!AllFinite({bone.head[0], bone.head[1], bone.head[2], bone.tail[0], bone.tail[1], bone.tail[2], bone.roll})) Refuse("bone not finite");
   const double n = static_cast<double>(cuts) + 1.0;
   std::vector<Bone> out;
   for (int i = 0; i <= cuts; ++i) {
@@ -222,7 +227,8 @@ Bone SymmetrizeBone(const Bone& bone) {
 }
 
 Bone ConnectChild(const Bone& child, const Bone& parent, bool connect) {
-  if (!Finite3(child.head) || !Finite3(child.tail) || !Finite3(parent.tail)) Refuse("bone not finite");
+  if (!AllFinite({child.head[0], child.head[1], child.head[2], child.tail[0], child.tail[1], child.tail[2], parent.tail[0], parent.tail[1], parent.tail[2]}))
+    Refuse("bone not finite");
   Bone out = child;
   if (!connect) return out;
   out.head = parent.tail;
@@ -231,12 +237,11 @@ Bone ConnectChild(const Bone& child, const Bone& parent, bool connect) {
 }
 
 Bone FillBetween(const V3& a, const V3& b) {
-  if (!Finite3(a) || !Finite3(b)) Refuse("joint not finite");
+  if (!AllFinite({a[0], a[1], a[2], b[0], b[1], b[2]})) Refuse("joint not finite");
   if (!(Norm(Sub(b, a)) >= MinLength())) Refuse("joints coincide");
   Bone out;
   out.head = a;
   out.tail = b;
-  out.roll = 0.0;
   out.selected = true;
   return out;
 }
@@ -245,8 +250,11 @@ std::string AutoSideName(const std::string& name, double head_x) {
   if (name.empty() || !Finite(head_x)) Refuse("name empty or position not finite");
   if (std::fabs(head_x) <= SideLimit()) return name;
   std::string base = name;
-  if (base.size() > 2 && (base.compare(base.size() - 2, 2, ".L") == 0 || base.compare(base.size() - 2, 2, ".R") == 0)) base.resize(base.size() - 2);
-  return base + (head_x > 0.0 ? ".L" : ".R");
+  if (base.size() > 2) {
+    const std::string end = base.substr(base.size() - 2);
+    if (end == ".L" || end == ".R") base.resize(base.size() - 2);
+  }
+  return base + (std::signbit(head_x) ? ".R" : ".L");
 }
 
 // ---------------------------------------------------------------- pose
@@ -303,8 +311,8 @@ M4 Mul4(const M4& a, const M4& b) {
   for (std::size_t i = 0; i < 4; ++i) {
     for (std::size_t j = 0; j < 4; ++j) {
       double s = 0.0;
-      for (std::size_t k = 0; k < 4; ++k) s += a[4 * i + k] * b[4 * k + j];
-      r[4 * i + j] = s;
+      for (std::size_t k = 0; k < 4; ++k) s += a.at(4 * i + k) * b.at(4 * k + j);
+      r.at(4 * i + j) = s;
     }
   }
   return r;
@@ -366,9 +374,8 @@ Channels BlendWithRest(const Channels& cur, double factor) { return Mix(CleanCha
 Channels BlendToNeighbor(const Channels& cur, const Channels& prev, const Channels& next, double factor) {
   if (!(factor >= -1.0 && factor <= 1.0)) Refuse("factor outside -1 to 1");
   const Channels c = CleanChannels(cur);
-  if (factor < 0.0) return Mix(c, CleanChannels(prev), -factor);
-  if (factor > 0.0) return Mix(c, CleanChannels(next), factor);
-  return c;
+  if (factor == 0.0) return c;
+  return Mix(c, CleanChannels(factor < 0.0 ? prev : next), std::fabs(factor));
 }
 
 Channels PushPose(const Channels& cur, const Channels& prev, const Channels& next, double fprev, double fcur, double fnext, double factor) {
@@ -453,30 +460,26 @@ std::vector<KeyPoint> BlendKeysToNeighbor(const std::vector<KeyPoint>& keys, dou
   if (!(factor >= -1.0 && factor <= 1.0)) Refuse("factor outside -1 to 1");
   CheckKeys(keys);
   std::vector<KeyPoint> out = keys;
-  if (factor == 0.0) return out;
   const std::size_t n = keys.size();
   for (std::size_t i = 0; i < n; ++i) {
     if (!keys[i].selected) continue;
-    bool found = false;
-    std::size_t j = i;
-    if (factor < 0.0) {
+    std::size_t j = i;  // a key with no unselected neighbour on the wanted side blends toward itself
+    if (std::signbit(factor)) {
       for (std::size_t k = i; k-- > 0;) {
-        if (!keys[k].selected) {
+        if (!keys.at(k).selected) {
           j = k;
-          found = true;
           break;
         }
       }
     } else {
-      for (std::size_t k = i + 1; k < n; ++k) {
-        if (!keys[k].selected) {
+      for (std::size_t k = i; k < n; ++k) {
+        if (!keys.at(k).selected) {
           j = k;
-          found = true;
           break;
         }
       }
     }
-    if (found) out[i].y = keys[i].y + (keys[j].y - keys[i].y) * std::fabs(factor);
+    out[i].y = keys[i].y + (keys[j].y - keys[i].y) * std::fabs(factor);
   }
   return out;
 }
@@ -533,7 +536,7 @@ StripPlacement PlaceActionStrip(const std::vector<std::vector<Span>>& tracks, do
 }
 
 Span TransitionBetween(const Span& first, const Span& second) {
-  if (!Finite(first.start) || !Finite(first.end) || !Finite(second.start) || !Finite(second.end)) Refuse("strip not finite");
+  if (!AllFinite({first.start, first.end, second.start, second.end})) Refuse("strip not finite");
   if (!(first.end > first.start) || !(second.end > second.start)) Refuse("strip has no length");
   if (!(first.end < second.start)) Refuse("strips touch or overlap");
   return Span{first.end, second.start};

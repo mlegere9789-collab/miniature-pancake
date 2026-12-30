@@ -121,17 +121,17 @@ def o_convert(inp, aux, prm):
         raise Refused
     q = rot_to_quat(frm, inp)
     if to == 0:
-        return q
+        return q + [0.0]
     if to <= 6:
         m = quat_matrix(q)
         e, gim = euler_from_matrix(m, to)
         if not gim:  # independent proof: the angles rebuild the same rotation
             assert mat_close(euler_matrix(e, to), m), (q, to)
-        return e + [0.0]
+        return e + [0.0, float(to)]
     s = math.sqrt(q[1] ** 2 + q[2] ** 2 + q[3] ** 2)
     if s <= 1e-12:
-        return [0.0, 0.0, 1.0, 0.0]
-    return [2 * math.atan2(s, q[0]), q[1] / s, q[2] / s, q[3] / s]
+        return [0.0, 0.0, 1.0, 0.0, 7.0]
+    return [2 * math.atan2(s, q[0]), q[1] / s, q[2] / s, q[3] / s, 7.0]
 
 
 def vsub(a, b):
@@ -188,7 +188,9 @@ def roll_of(h, t, target):
     r = math.atan2(vdot(tt, X), vdot(tt, Z))
     z2 = col(frame_m(h, t, r), 2)  # independent proof: the rolled frame's Z is parallel to the target
     cr = [z2[1] * tt[2] - z2[2] * tt[1], z2[2] * tt[0] - z2[0] * tt[2], z2[0] * tt[1] - z2[1] * tt[0]]
-    assert vnorm(cr) < 1e-9 * vnorm(tt) and vdot(z2, tt) > 0
+    dd = vsub(t, h)
+    pole = dd[1] < 0 and (dd[0] ** 2 + dd[2] ** 2) / vdot(dd, dd) < 1e-12  # the straight-down frame is only a rule, so the frame is off the bone axis by up to 1e-6
+    assert vnorm(cr) < (1e-5 if pole else 1e-9) * vnorm(tt) and vdot(z2, tt) > 0
     return r
 
 
@@ -260,7 +262,7 @@ def o_connect(inp, aux, prm):
 
 def o_fill(inp, aux, prm):
     a, b = inp[0:3], inp[3:6]
-    if not vnorm(vsub(b, a)) >= 1e-9:
+    if not all(math.isfinite(x) for x in inp[0:6]) or not vnorm(vsub(b, a)) >= 1e-9:
         raise Refused
     return a + b + [0.0, 1.0]
 
@@ -627,10 +629,10 @@ E1 = [0.4, -0.7, 1.1]
 for o in range(1, 7):
     r.case(1, "euler order %d to quaternion" % o, inp=E1 + [0.0], prm=[o, 0])
 for o in range(1, 7):
-    q = o_convert(E1 + [0.0], [], [o, 0])
-    r.case(1, "quaternion to euler order %d" % o, inp=q, prm=[0, o], expect=E1 + [0.0])
+    q = o_convert(E1 + [0.0], [], [o, 0])[:4]
+    r.case(1, "quaternion to euler order %d" % o, inp=q, prm=[0, o], expect=E1 + [0.0, float(o)])
 r.case(1, "axis angle to quaternion", inp=[1.2, 0.0, 3.0, 4.0], prm=[7, 0])
-r.case(1, "quaternion to axis angle", inp=qa([1, 2, -2], 2.0), prm=[0, 7], expect=[2.0, 1 / 3, 2 / 3, -2 / 3])
+r.case(1, "quaternion to axis angle", inp=qa([1, 2, -2], 2.0), prm=[0, 7], expect=[2.0, 1 / 3, 2 / 3, -2 / 3, 7.0])
 r.case(1, "axis angle to euler zyx", inp=[0.9, 1.0, 1.0, 0.0], prm=[7, 6])
 r.case(1, "euler yxz to axis angle", inp=[0.3, 0.5, -0.2, 0.0], prm=[3, 7])
 r.case(1, "euler xyz to euler zyx", inp=[0.3, 0.5, -0.2, 0.0], prm=[1, 6])
@@ -638,6 +640,10 @@ r.case(1, "euler zxy to euler yzx", inp=[-1.0, 0.2, 0.9, 0.0], prm=[5, 4])
 r.case(1, "quaternion is normalised", inp=[2.0, 0.0, 0.0, 0.0], prm=[0, 0])
 r.case(1, "quaternion with negative w is flipped", inp=[-0.5, 0.5, 0.5, 0.5], prm=[0, 0])
 r.case(1, "unnormalised quaternion to euler", inp=[0.0, 3.0, 0.0, 0.0], prm=[0, 2])
+r.case(1, "quaternion with four nonzero parts to quaternion", inp=[1.0, 2.0, -3.0, 4.0], prm=[0, 0])
+r.case(1, "quaternion with four nonzero parts to euler zxy", inp=[1.0, 2.0, -3.0, 4.0], prm=[0, 5])
+r.case(1, "quaternion with four nonzero parts to axis angle", inp=[1.0, 2.0, -3.0, 4.0], prm=[0, 7])
+r.case(2, "vector part exactly at the limit is identity", inp=[1.0, 1e-12, 0.0, 0.0], prm=[0, 7])
 r.case(2, "w exactly zero keeps its sign", inp=[0.0, -1.0, 0.0, 0.0], prm=[0, 0])
 r.case(2, "negative zero w keeps its sign", inp=[-0.0, 0.0, 0.0, -1.0], prm=[0, 0])
 r.case(2, "axis angle over a half turn", inp=[4.0, 0.0, 0.0, 1.0], prm=[7, 7])
@@ -653,11 +659,11 @@ for o, ang in [(1, PI / 2), (1, -PI / 2), (3, PI / 2), (6, PI / 2), (5, -PI / 2)
     e = [0.5, 0.0, 0.2]
     e[ORDERS[o][1]] = ang
     r.case(2, "gimbal order %d middle %+.1f quarter turns" % (o, ang / (PI / 2)), inp=e + [0.0], prm=[o, o])
-r.case(2, "quaternion at gimbal to euler xzy", inp=o_convert([0.5, 0.0, 0.2, 0.0], [], [2, 0]), prm=[0, 2], tol=1e-9)
+r.case(2, "quaternion at gimbal to euler xzy", inp=o_convert([0.5, 0.0, 0.2, 0.0], [], [2, 0])[:4], prm=[0, 2], tol=1e-9)
 e = [0.5, PI / 2 - 1e-5, 0.2]
 r.case(2, "middle angle 1e-5 below a quarter turn collapses", inp=e + [0.0], prm=[1, 1], tol=1e-9)
 e = [0.5, PI / 2 - 1e-3, 0.2]
-r.case(2, "middle angle 1e-3 below a quarter turn is kept", inp=e + [0.0], prm=[1, 1], expect=e + [0.0], tol=1e-9)
+r.case(2, "middle angle 1e-3 below a quarter turn is kept", inp=e + [0.0], prm=[1, 1], expect=e + [0.0, 1.0], tol=1e-9)
 r.case(4, "source mode minus one", inp=[1, 0, 0, 0], prm=[-1, 0], refuse=True)
 r.case(4, "source mode eight", inp=[1, 0, 0, 0], prm=[8, 0], refuse=True)
 r.case(4, "target mode minus one", inp=[1, 0, 0, 0], prm=[0, -1], refuse=True)
@@ -667,6 +673,18 @@ r.case(4, "quaternion not finite", inp=[1, NAN, 0, 0], prm=[0, 7], refuse=True)
 r.case(4, "euler not finite", inp=[0, INF, 0, 0], prm=[1, 0], refuse=True)
 r.case(4, "axis angle angle not finite", inp=[NAN, 0, 0, 1], prm=[7, 0], refuse=True)
 r.case(4, "axis angle axis not finite", inp=[1, 0, INF, 1], prm=[7, 0], refuse=True)
+for _i, _n in enumerate("wxyz"):
+    _q = [1.0, 0.5, 0.25, 0.125]
+    _q[_i] = INF
+    r.case(4, "quaternion %s part infinite" % _n, inp=_q, prm=[0, 0], refuse=True)
+for _i, _n in enumerate("xyz"):
+    _e = [0.1, 0.2, 0.3, 0.0]
+    _e[_i] = INF
+    r.case(4, "euler %s angle infinite" % _n, inp=_e, prm=[1, 0], refuse=True)
+for _i, _n in enumerate(["angle", "axis x", "axis y", "axis z"]):
+    _a = [1.0, 0.5, 0.25, 0.125]
+    _a[_i] = INF
+    r.case(4, "axis angle %s infinite" % _n, inp=_a, prm=[7, 0], refuse=True)
 
 # 2 calculate roll -------------------------------------------------------------------------------------------------------------------------
 SQ = lambda n2: math.sqrt(1 - n2)
@@ -691,6 +709,13 @@ r.case(2, "just inside the straight-down limit", inp=[0, 0, 0, 5e-7, -SQ(2.5e-13
 r.case(2, "just outside the straight-down limit", inp=[0, 0, 0, 2e-6, -SQ(4e-12), 0], prm=[0, 0, 1])
 r.case(2, "just outside the limit, target x", inp=[0, 0, 0, 2e-6, -SQ(4e-12), 0], prm=[1, 0, 0])
 r.case(2, "slightly off straight down", inp=[0, 0, 0, 0.001, -1, 0.002], prm=[0, 0, 1])
+r.case(2, "bone slightly tilted from straight up", inp=[0, 0, 0, 1e-7, 2, 0], prm=[1, 0, 0])
+r.case(2, "just inside the straight-down limit, tilted toward z, target x", inp=[0, 0, 0, 0, -SQ(2.5e-13), 5e-7], prm=[1, 0, 0])
+r.case(2, "just outside the straight-down limit, tilted toward z, target x", inp=[0, 0, 0, 0, -SQ(4e-12), 2e-6], prm=[1, 0, 0])
+r.case(2, "just inside, tilted toward z, target z", inp=[0, 0, 0, 0, -SQ(2.5e-13), 5e-7], prm=[0, 0, 1])
+r.case(2, "just outside, tilted toward z, target z", inp=[0, 0, 0, 0, -SQ(4e-12), 2e-6], prm=[0, 0, 1])
+r.case(2, "bone of length exactly 1e-9", inp=[0, 0, 0, 0, 1e-9, 0], prm=[0, 0, 1])
+r.case(2, "target perpendicular part exactly 1e-9", inp=[0, 0, 0, 0, 2, 0], prm=[1e-9, 0, 0])
 r.case(2, "bone of length 2e-9", inp=[0, 0, 0, 0, 2e-9, 0], prm=[0, 0, 1])
 r.case(2, "target perpendicular part 2e-9", inp=[0, 0, 0, 0, 2, 0], prm=[2e-9, 0, 0])
 r.case(2, "target perpendicular part minus 2e-9", inp=[0, 0, 0, 0, 2, 0], prm=[0, 0, -2e-9])
@@ -701,6 +726,14 @@ r.case(4, "target perpendicular part 5e-10", inp=[0, 0, 0, 0, 2, 0], prm=[5e-10,
 r.case(4, "zero target", inp=[0, 0, 0, 0, 2, 0], prm=[0, 0, 0], refuse=True)
 r.case(4, "head not finite", inp=[NAN, 0, 0, 0, 2, 0], prm=[0, 0, 1], refuse=True)
 r.case(4, "target not finite", inp=[0, 0, 0, 0, 2, 0], prm=[0, INF, 1], refuse=True)
+for _i in range(6):
+    _b = [0.0, 0.0, 0.0, 0.5, 2.0, 0.25]
+    _b[_i] = INF
+    r.case(4, "%s %s infinite" % (["head", "tail"][_i // 3], "xyz"[_i % 3]), inp=_b, prm=[0, 0, 1], refuse=True)
+for _i in range(3):
+    _t = [0.5, 0.25, 1.0]
+    _t[_i] = INF
+    r.case(4, "target %s infinite" % "xyz"[_i], inp=[0, 0, 0, 0, 2, 0], prm=_t, refuse=True)
 
 # 3 roll clear -----------------------------------------------------------------------------------------------------------------------------
 BR = [B([0, 0, 0], [0, 1, 0], 0.5, 1), B([1, 0, 0], [1, 2, 0], -1.0, 0), B([0, 1, 1], [2, 1, 1], 2.0, 1)]
@@ -736,6 +769,10 @@ r.case(4, "zero cuts", inp=B([0, 0, 0], [0, 4, 0]), prm=[0], refuse=True)
 r.case(4, "negative cuts", inp=B([0, 0, 0], [0, 4, 0]), prm=[-2], refuse=True)
 r.case(4, "head not finite", inp=B([NAN, 0, 0], [0, 4, 0]), prm=[2], refuse=True)
 r.case(4, "roll not finite", inp=B([0, 0, 0], [0, 4, 0], INF), prm=[2], refuse=True)
+for _i in range(6):
+    _b = [0.0, 0.0, 0.0, 0.5, 2.0, 0.25]
+    _b[_i] = INF
+    r.case(4, "%s %s infinite" % (["head", "tail"][_i // 3], "xyz"[_i % 3]), inp=_b + [0.0, 0.0], prm=[2], refuse=True)
 
 # 5 switch direction -----------------------------------------------------------------------------------------------------------------------
 r = row("D8-BLENDER-ARMATURE-0048", "SwitchDirection", 4,
@@ -809,6 +846,15 @@ r.case(2, "not connected, would be degenerate", inp=B([5, 5, 5], [1, 2, 3], 0.7,
 r.case(2, "connected, tail 2e-9 from the parent tail", inp=B([5, 5, 5], [1, 2, 3 + 2e-9], 0.7, 1), aux=P0, prm=[1])
 r.case(4, "connected, tail on the parent tail", inp=B([5, 5, 5], [1, 2, 3], 0.7, 1), aux=P0, prm=[1], refuse=True)
 r.case(4, "connected, tail 5e-10 from the parent tail", inp=B([5, 5, 5], [1, 2, 3 + 5e-10], 0.7, 1), aux=P0, prm=[1], refuse=True)
+r.case(2, "connected, tail exactly 1e-9 from the parent tail", inp=B([5, 5, 5], [1e-9, 0, 0], 0.2, 0), aux=B([0, 0, 0], [0, 0, 0], 0.0, 0), prm=[1])
+for _i in range(6):
+    _b = [1.0, 1.0, 1.0, 3.0, 3.0, 0.0]
+    _b[_i] = INF
+    r.case(4, "child %s %s infinite" % (["head", "tail"][_i // 3], "xyz"[_i % 3]), inp=_b + [0.0, 0.0], aux=P0, prm=[0], refuse=True)
+for _i in range(3):
+    _p = [1.0, 2.0, 3.0]
+    _p[_i] = INF
+    r.case(4, "parent tail %s infinite" % "xyz"[_i], inp=B([5, 5, 5], [3, 3, 0]), aux=[0, 0, 0] + _p + [0.0, 0.0], prm=[0], refuse=True)
 r.case(4, "child not finite", inp=B([NAN, 5, 5], [3, 3, 0]), aux=P0, prm=[0], refuse=True)
 r.case(4, "parent tail not finite", inp=B([5, 5, 5], [3, 3, 0]), aux=B([0, 0, 0], [INF, 2, 3]), prm=[1], refuse=True)
 
@@ -823,6 +869,11 @@ r.case(2, "joints 2e-9 apart", inp=[1, 1, 1, 1, 1, 1 + 2e-9])
 r.case(4, "same joint", inp=[1, 1, 1, 1, 1, 1], refuse=True)
 r.case(4, "joints 5e-10 apart", inp=[1, 1, 1, 1 + 5e-10, 1, 1], refuse=True)
 r.case(4, "joint not finite", inp=[1, 1, NAN, 2, 2, 2], refuse=True)
+r.case(2, "joints exactly 1e-9 apart", inp=[0, 0, 0, 1e-9, 0, 0])
+for _i in range(6):
+    _j = [0.0, 0.0, 0.0, 1.0, 2.0, 3.0]
+    _j[_i] = INF
+    r.case(4, "joint %s %s infinite" % (["first", "second"][_i // 3], "xyz"[_i % 3]), inp=_j, refuse=True)
 
 # 11 pose clear ----------------------------------------------------------------------------------------------------------------------------
 PQ = qa([1, 1, 0], 1.0)
@@ -850,6 +901,9 @@ r.case(1, "quarter", inp=CA, aux=CB, prm=[0.25])
 r.case(1, "different rotation axes", inp=CX, aux=CY, prm=[0.3])
 r.case(1, "three quarters with scale change", inp=CY, aux=CA, prm=[0.75])
 r.case(1, "unnormalised quaternions", inp=CH((0, 0, 0), [2, 0, 0, 0]), aux=CH((0, 0, 0), [0, 0, 3, 0]), prm=[0.5])
+CW = CH((1, 1, 1), qa([0.3, 1, 0.8], 0.8), (1, 1, 1))
+CV = CH((0, 2, 0), qa([-0.2, 1, 0.5], 1.9), (1, 2, 1))
+r.case(1, "rotation axes with y parts on both sides", inp=CW, aux=CV, prm=[0.35])
 r.case(2, "factor zero is the first", inp=CA, aux=CB, prm=[0.0])
 r.case(2, "factor one is the second", inp=CA, aux=CB, prm=[1.0])
 r.case(2, "opposite sign quaternion takes the short way", inp=CA, aux=CNEG, prm=[0.5])
@@ -887,7 +941,8 @@ r.case(1, "small negative", inp=CY, aux=PN, prm=[-0.2])
 r.case(2, "factor one is the next", inp=CX, aux=PN, prm=[1.0])
 r.case(2, "factor minus one is the previous", inp=CX, aux=PN, prm=[-1.0])
 r.case(2, "factor zero leaves the pose", inp=CX, aux=PN, prm=[0.0])
-r.case(2, "zero ignores unusable neighbours", inp=CX, aux=CH((0, 0, 0), [0, 0, 0, 0]) + CB, prm=[0.0])
+r.case(2, "zero ignores unusable neighbours", inp=CX, aux=CH((0, 0, 0), [0, 0, 0, 0]) + CH((0, 0, 0), [0, 0, 0, 0]), prm=[0.0])
+r.case(2, "zero with usable neighbours", inp=CX, aux=PN, prm=[-0.0])
 r.case(4, "factor above one", inp=CX, aux=PN, prm=[1.01], refuse=True)
 r.case(4, "factor below minus one", inp=CX, aux=PN, prm=[-1.01], refuse=True)
 r.case(4, "factor not a number", inp=CX, aux=PN, prm=[NAN], refuse=True)
@@ -946,17 +1001,25 @@ r = row("D8-BLENDER-POSE-0051", "ApplyVisualTransform", 15,
 for idx in (0, 1, 2):
     r.case(1, "pose matrix of bone %d" % idx, inp=RB, aux=CHN, prm=[idx], kind_=21)
 r.case(1, "pose matrix, parent pointing down", inp=RBD, aux=CHD, prm=[1], kind_=21)
+RGEN = [0.3, 0.1, 0.2, 1.1, 2.4, -0.7, 0.4, -1,   1.1, 2.4, -0.7, 2.0, 3.0, 1.0, -0.9, 0]
+CGEN = CH((0.4, -0.5, 0.6), qa([1, 2, 3], 0.9), (2, 3, 0.5)) + CH((-0.3, 0.2, 0.7), qa([-2, 1, 0.5], 1.7), (0.5, 4, 3))
+r.case(1, "pose matrix with general rotations and scales, bone 0", inp=RGEN, aux=CGEN, prm=[0], kind_=21)
+r.case(1, "pose matrix with general rotations and scales, bone 1", inp=RGEN, aux=CGEN, prm=[1], kind_=21)
 r.case(2, "pose matrix of the rest pose", inp=RB, aux=REST * 3, prm=[2], kind_=21)
 r.case(2, "pose matrix with a single bone", inp=RB[0:8], aux=CHN[0:10], prm=[0], kind_=21)
 r.case(4, "bone index past the end", inp=RB, aux=CHN, prm=[3], refuse=True, kind_=21)
 r.case(4, "channel count differs", inp=RB, aux=CHN[0:20], prm=[0], refuse=True, kind_=21)
 r.case(4, "parent after child", inp=[0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -1], aux=REST * 2, prm=[0], refuse=True, kind_=21)
+for _i in range(7):
+    _r = [0.0, 0.0, 0.0, 0.0, 2.0, 0.5, 0.25, -1]
+    _r[_i] = INF
+    r.case(4, "rest %s infinite" % ["head x", "head y", "head z", "tail x", "tail y", "tail z", "roll"][_i], inp=_r, aux=REST, prm=[0], refuse=True, kind_=21)
 r.case(4, "parent is itself", inp=[0, 0, 0, 0, 1, 0, 0, 0], aux=REST, prm=[0], refuse=True, kind_=21)
 r.case(4, "parent below minus one", inp=[0, 0, 0, 0, 1, 0, 0, -2], aux=REST, prm=[0], refuse=True, kind_=21)
 r.case(4, "zero quaternion channel", inp=RB[0:8], aux=CH((0, 0, 0), [0, 0, 0, 0]), prm=[0], refuse=True, kind_=21)
 
 
-def visual(idx, rest, pose, want, label, group=1, **kw):
+def visual(idx, rest, pose, want, label, group=1, refuse=False, **kw):
     """the desired matrix is built from the wanted channels (oracle), so the expected channels are known without inverting anything"""
     rs, ps = split_rest(rest), split_pose(pose)
     ps2 = [list(p) for p in ps]
@@ -964,7 +1027,10 @@ def visual(idx, rest, pose, want, label, group=1, **kw):
     w = fk_world(rs, ps2, idx)[idx]
     wv = [x for rw in w for x in rw]
     exp = want[0:3] + canon(want[3:7]) + want[7:10]
-    r.case(group, label, inp=rest, aux=pose, prm=[float(idx)] + wv, expect=exp, **kw)
+    if refuse:
+        r.case(4, label, inp=rest, aux=pose, prm=[float(idx)] + wv, refuse=True, **kw)
+    else:
+        r.case(group, label, inp=rest, aux=pose, prm=[float(idx)] + wv, expect=exp, **kw)
 
 
 visual(0, RB, CHN, CH((1, -2, 0.5), qa([0, 0, 1], 0.5), (1, 1, 1)), "root bone from its matrix")
@@ -977,6 +1043,16 @@ visual(0, RB, CHN, CH((0, 0, 0), qa([0, 0, 1], 3.0), (1, 1, 1)), "half turn abou
 visual(0, RB, CHN, CH((0, 0, 0), qa([1, 1, 0], -2.9), (1, 1, 1)), "negative-angle rotation gives w not negative", group=2)
 visual(0, RB, CHN, REST, "rest pose matrix", group=2)
 visual(0, RB, CHN, CH((0, 0, 0), qa([0, 0, 1], 0.3), (1e-11, 1, 1)), "scale 1e-11 is not zero", group=2)
+for _ax, _an in [([1, 0.2, 0.1], 3.0), ([0.2, 1, 0.1], 2.8), ([0.1, 0.2, 1], 3.1), ([1, 1, 0.3], 2.9), ([0.3, 1, 1], 2.7), ([1, 0.3, 1], 2.6), ([-1, 0.4, 0.2], 2.95),
+                 ([0.2, -1, 0.3], 2.85), ([0.3, 0.4, -1], 3.05)]:
+    visual(0, RB, CHN, CH((0.1, 0.2, 0.3), qa(_ax, _an), (1.5, 0.7, 2.5)), "rotation of %.2f about %s" % (_an, _ax), group=2)
+for _sc in [(-1, 1, 1), (1, -1, 1), (1, 1, -1)]:
+    visual(0, RB, CHN, CH((0, 0, 0), qa([1, 2, 3], 0.9), _sc), "mirrored along %s" % (_sc,), refuse=True)
+_pz = CH((0.5, 0, 0), qa([0, 1, 0], 0.4), (0, 1, 1)) + CHN[10:]
+visual(1, RB, _pz, CH((0, 0, 0), qa([1, 2, 3], 0.9), (1, 1, 1)), "zero scale on the parent", refuse=True)
+_zq = CHN[0:10] + CH((0, 0, 0), [0, 0, 0, 0]) + CHN[20:30]
+visual(1, RB, _zq, CH((0.3, 0.1, -0.4), qa([1, 2, 3], 0.8), (1.5, 0.5, 2)), "current channels of the bone itself are not used", group=2)
+visual(0, RB[0:8], REST, CH((0, 0, 0), (1.0, 0.0, 0.0, 0.0), (1e-12, 1, 1)), "scale exactly 1e-12 is not zero", group=2)
 w0 = [x for rw in fk_world(split_rest(RB), split_pose(CHN), 0)[0] for x in rw]
 
 
@@ -1007,6 +1083,7 @@ r.case(1, "factor half", inp=K5, prm=[0.5])
 r.case(1, "factor quarter", inp=[0, 3, 1, 1, -1, 1, 2, 5, 1, 3, 2, 1, 4, 0, 1], prm=[0.25])
 r.case(1, "selected keys use original neighbour values", inp=[0, 0, 0, 1, 8, 1, 2, 0, 1, 3, 8, 0], prm=[1.0])
 r.case(2, "factor zero changes nothing", inp=K5, prm=[0.0])
+r.case(1, "unselected interior key does not stop later keys", inp=[0, 3, 1, 1, -1, 0, 2, 5, 1, 3, 2, 1, 4, 0, 1], prm=[1.0])
 r.case(2, "only ends selected", inp=[0, 5, 1, 1, 1, 0, 2, 9, 1], prm=[1.0])
 r.case(2, "two keys", inp=[0, 1, 1, 1, 5, 1], prm=[1.0])
 r.case(2, "no keys", inp=[], prm=[0.5])
@@ -1028,6 +1105,9 @@ r.case(1, "factor one", inp=KN, prm=[1.0])
 r.case(1, "factor minus one", inp=KN, prm=[-1.0])
 r.case(1, "small factor", inp=KN, prm=[0.1])
 r.case(2, "factor zero changes nothing", inp=KN, prm=[0.0])
+r.case(1, "first key selected moves toward the next unselected", inp=[0, 2, 1, 1, 6, 0, 2, 9, 1], prm=[0.5])
+r.case(1, "last key selected moves toward the previous unselected", inp=[0, 2, 0, 1, 6, 1, 2, 9, 1], prm=[-0.5])
+r.case(2, "negative zero factor", inp=KN, prm=[-0.0])
 r.case(2, "no unselected neighbour after", inp=[0, 1, 1, 1, 2, 1], prm=[0.5])
 r.case(2, "no unselected neighbour before", inp=[0, 1, 1, 1, 2, 1], prm=[-0.5])
 r.case(2, "selected run skips to the first unselected", inp=[0, 8, 0, 1, 0, 1, 2, 2, 1, 3, 4, 0], prm=[1.0])

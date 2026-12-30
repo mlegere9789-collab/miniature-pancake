@@ -110,6 +110,7 @@ inline void Execute(const Case& c, Nums& out, std::string& text) {
       in.v = {{c.in.at(0), c.in.at(1), c.in.at(2), c.in.at(3)}};
       const rm::Rotation r = rm::ConvertRotation(in, static_cast<int>(p.at(1)));
       out.assign(r.v.begin(), r.v.end());
+      out.push_back(static_cast<double>(r.mode));
       return;
     }
     case 1: out = {rm::CalculateRoll(V3(c.in, 0), V3(c.in, 3), V3(p, 0))}; return;
