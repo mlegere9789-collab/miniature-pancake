@@ -999,7 +999,7 @@ CHN = CH((0.5, 0, 0), qa([0, 1, 0], 0.4), (1, 1, 1)) + CH((0, 0.3, 0), qa([1, 0,
 RBD = [0, 0, 0, 0, -2, 0, 0.3, -1,   0, -2, 0, 1, -3, 1, 0.5, 0]
 CHD = CH((0.1, 0.2, 0.3), qa([0, 0, 1], 0.7), (1, 1, 1)) + CH((0, 0, 0.5), qa([1, 0, 0], 0.2), (1.5, 1, 1))
 r = row("D8-BLENDER-POSE-0051", "ApplyVisualTransform", 15,
-        "Chain evaluation and applying a visual transform: a bone's rest matrix has the bone frame (see D8-BLENDER-ARMATURE-0005) as rotation and the head as translation, its local pose matrix is translation * rotation * scale from its channels, and the pose matrix is parent pose matrix * inverse(parent rest) * rest * local (no parent: rest * local); applying a desired pose matrix returns the location, normalised w-not-negative quaternion (for a half turn about the x, y or z axis, the unit vector of that axis) and scale channels whose pose matrix is the desired one given the parent's channels; parents must come before children and the index must exist; a desired matrix whose axes are of length under 1e-12, not perpendicular within 1e-6 (as cosines), that mirrors, or that is not finite is refused",
+        "Chain evaluation and applying a visual transform: a bone's rest matrix has the bone frame (see D8-BLENDER-ARMATURE-0005) as rotation and the head as translation, its local pose matrix is translation * rotation * scale from its channels, and the pose matrix is parent pose matrix * inverse(parent rest) * rest * local (no parent: rest * local); applying a desired pose matrix returns the location, normalised w-not-negative quaternion (for a half turn about the x, y or z axis, the unit vector of that axis) and scale channels whose pose matrix is the desired one given the parent's channels; parents must come before children and the index must exist; a desired matrix whose axes are of length under 1e-12, not perpendicular within 1e-6 (as cosines), that mirrors, or that is not finite (in any of its sixteen numbers) is refused; the last row of the desired matrix is not examined",
         "constraints and driven channels that make the visual transform differ from the channels, euler and axis-angle rotation modes, locked channels and the undo behaviour of the reference application",
         "ApplyVisualTransform, PoseMatrix, ChainBase, CheckChain, RestMatrix, LocalMatrix, InvertAffine, Mul4, BoneFrame, CanonicalQuat")
 for idx in (0, 1, 2):
@@ -1116,6 +1116,32 @@ for _c, _ok in [(5e-7, True), (9e-7, True), (1.1e-6, False), (2e-6, False)]:
             r.case(4, "%s axes at a cosine of %.1e" % (_nm, _c), inp=RB[0:8], aux=REST, prm=[0.0] + _mm, refuse=True)
 r.case(4, "first and third axes at a cosine of 1e-5", inp=RB[0:8], aux=REST, prm=[0.0] + [1.0, 0, 1e-5, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], refuse=True)
 r.case(4, "second and third axes at a cosine of 1e-5", inp=RB[0:8], aux=REST, prm=[0.0] + [1.0, 0, 0, 0, 0, 1, 1e-5, 0, 0, 0, 1, 0, 0, 0, 0, 1], refuse=True)
+
+# extra refusals and the unexamined bottom row (fix after review): every element, every axis, both limits
+_I = [1.0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+for _pos in range(16):
+    for _bad, _nm in [(NAN, "not a number"), (INF, "infinite")]:
+        _m = list(_I)
+        _m[_pos] = _bad
+        r.case(4, "desired matrix element %d %s" % (_pos, _nm), inp=RB[0:8], aux=REST, prm=[0.0] + _m, refuse=True)
+for _ax in range(3):
+    _m = list(_I)
+    _m[5 * _ax] = 1e-13
+    r.case(4, "axis %d of length 1e-13" % _ax, inp=RB[0:8], aux=REST, prm=[0.0] + _m, refuse=True)
+    _m = list(_I)
+    _m[5 * _ax] = 1e-12
+    r.case(2, "axis %d of length exactly 1e-12 is accepted" % _ax, inp=RB[0:8], aux=REST, prm=[0.0] + _m,
+           expect=[0, 0, 0, 1, 0, 0, 0] + [1e-12 if _k == _ax else 1.0 for _k in range(3)])
+    _m = list(_I)
+    _m[5 * _ax] = 0.0
+    r.case(4, "axis %d of length zero" % _ax, inp=RB[0:8], aux=REST, prm=[0.0] + _m, refuse=True)
+_g = list(w0)
+_g[12:16] = [5.0, -6.0, 7.0, 9.0]
+r.case(2, "bottom row of the desired matrix is not examined", inp=RB, aux=CHN, prm=[0.0] + _g, expect=CHN[0:3] + canon(CHN[3:7]) + CHN[7:10])
+r.case(2, "bottom row of a half turn matrix is not examined", inp=RB[0:8], aux=REST,
+       prm=[0.0] + [-1.0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 3, 4, 5, 6], expect=[0, 0, 0, 0, 0, 0, 1, 1, 1, 1])
+r.case(4, "a later bone with a parent after it is refused", inp=RB[0:8] + [0, 0, 0, 0, 1, 0, 0, 2], aux=REST * 2, prm=[0.0] + w0, refuse=True)
+r.case(4, "channel count above the bone count", inp=RB, aux=CHN + REST, prm=[0.0] + w0, refuse=True)
 
 # 16 smooth / 17 neighbour / 18 bake -------------------------------------------------------------------------------------------------------
 K5 = [0, 0, 0, 1, 4, 1, 2, -2, 1, 3, 6, 0, 4, 1, 1]
