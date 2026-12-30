@@ -41,6 +41,13 @@ for spec in a.gate:
     survived += g["survived"]
     files.update(g.get("files", []))
 rate = killed / float(killed + survived)
+# the commit and seed of the gate runs come from the gate records themselves (all of them must agree), never from typed text
+_runs = {(json.load(open(spec.split("=", 1)[1], encoding="utf-8"))["commit"], str(json.load(open(spec.split("=", 1)[1], encoding="utf-8"))["seed"])) for spec in a.gate}
+if len(_runs) != 1:
+    raise SystemExit("the gate records are not from one commit and one seed: %s" % sorted(_runs))
+GATE_COMMIT, GATE_SEED = sorted(_runs)[0]
+if isinstance(claims.get("note"), str):
+    claims["note"] = claims["note"].replace("{commit}", GATE_COMMIT[:9]).replace("{seed}", GATE_SEED)
 own = {}
 for spec in a.own_mutants:
     rid, path = spec.split("=", 1)
