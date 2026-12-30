@@ -1,6 +1,7 @@
 #include "dino8/kernel/matrixnodes_sq30.h"
 
 #include <cmath>
+#include <array>
 #include <cstddef>
 #include <stdexcept>
 
@@ -45,41 +46,38 @@ double DetOf(const Minors& k) {
   return k.s[0] * k.c[5] - k.s[1] * k.c[4] + k.s[2] * k.c[3] + k.s[3] * k.c[2] - k.s[4] * k.c[1] + k.s[5] * k.c[0];
 }
 
+Mat4 Transposed(const Mat4& m) {
+  return {m[0], m[4], m[8], m[12], m[1], m[5], m[9], m[13], m[2], m[6], m[10], m[14], m[3], m[7], m[11], m[15]};
+}
+
+double RowDot(const std::array<double, 9>& r, std::size_t a, std::size_t b) {
+  return r[a * 3] * r[b * 3] + r[a * 3 + 1] * r[b * 3 + 1] + r[a * 3 + 2] * r[b * 3 + 2];
+}
+
 }  // namespace
 
 Mat4 CombineMatrix(const Mat4& listed_by_column) {
   CheckMat(listed_by_column);
-  Mat4 r{};
-  for (std::size_t col = 0; col < 4; ++col)
-    for (std::size_t row = 0; row < 4; ++row) r[row * 4 + col] = listed_by_column[col * 4 + row];
-  return r;
+  return Transposed(listed_by_column);
 }
 
 Mat4 SeparateMatrix(const Mat4& m) {
   CheckMat(m);
-  Mat4 r{};
-  for (std::size_t col = 0; col < 4; ++col)
-    for (std::size_t row = 0; row < 4; ++row) r[col * 4 + row] = m[row * 4 + col];
-  return r;
+  return Transposed(m);
 }
 
 Mat4 TransposeMatrix(const Mat4& m) {
   CheckMat(m);
-  Mat4 r{};
-  for (std::size_t row = 0; row < 4; ++row)
-    for (std::size_t col = 0; col < 4; ++col) r[col * 4 + row] = m[row * 4 + col];
-  return r;
+  return Transposed(m);
 }
 
 double MatrixDeterminant(const Mat4& m) {
-  CheckMat(m);
   const double d = DetOf(MinorsOf(m));
   CheckFinite(d);
   return d;
 }
 
 Inverse InvertMatrix(const Mat4& m) {
-  CheckMat(m);
   const Minors k = MinorsOf(m);
   const double det = DetOf(k);
   CheckFinite(det);
@@ -145,24 +143,17 @@ Mat4 CombineTransform(V3 translation, Quat rotation, V3 scale) {
   const double r[9] = {1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w),
                        2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w),
                        2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)};
-  const double sc[3] = {scale.x, scale.y, scale.z};
-  const double tr[3] = {translation.x, translation.y, translation.z};
-  Mat4 m{};
-  for (std::size_t row = 0; row < 3; ++row) {
-    for (std::size_t col = 0; col < 3; ++col) m[row * 4 + col] = r[row * 3 + col] * sc[col];
-    m[row * 4 + 3] = tr[row];
-  }
-  m[15] = 1.0;
-  return m;
+  return {r[0] * scale.x, r[1] * scale.y, r[2] * scale.z, translation.x,
+          r[3] * scale.x, r[4] * scale.y, r[5] * scale.z, translation.y,
+          r[6] * scale.x, r[7] * scale.y, r[8] * scale.z, translation.z,
+          0.0, 0.0, 0.0, 1.0};
 }
 
 Quat RotationToQuaternion(const std::array<double, 9>& r) {
   for (double v : r) CheckFinite(v);
-  for (std::size_t i = 0; i < 3; ++i)
-    for (std::size_t j = 0; j < 3; ++j) {
-      const double dot = r[i * 3] * r[j * 3] + r[i * 3 + 1] * r[j * 3 + 1] + r[i * 3 + 2] * r[j * 3 + 2];
-      if (std::fabs(dot - (i == j ? 1.0 : 0.0)) > kRotationSlack) throw std::invalid_argument("matrix is not a rotation");
-    }
+  const double deviation[6] = {RowDot(r, 0, 0) - 1.0, RowDot(r, 1, 1) - 1.0, RowDot(r, 2, 2) - 1.0, RowDot(r, 0, 1), RowDot(r, 0, 2), RowDot(r, 1, 2)};
+  for (double d : deviation)
+    if (std::fabs(d) > kRotationSlack) throw std::invalid_argument("matrix is not a rotation");
   const double det = r[0] * (r[4] * r[8] - r[5] * r[7]) - r[1] * (r[3] * r[8] - r[5] * r[6]) + r[2] * (r[3] * r[7] - r[4] * r[6]);
   if (det < 0.0) throw std::invalid_argument("matrix is a reflection");
   Quat q;
@@ -180,7 +171,9 @@ Quat RotationToQuaternion(const std::array<double, 9>& r) {
     const double s = 2.0 * std::sqrt(1.0 + r[8] - r[0] - r[4]);
     q = {(r[3] - r[1]) / s, (r[2] + r[6]) / s, (r[5] + r[7]) / s, 0.25 * s};
   }
-  if (q.w < 0.0) q = {-q.w, -q.x, -q.y, -q.z};
+  // w is never negative; when it is exactly 0 the first non-zero axis component is made positive
+  const bool flip = q.w < 0.0 || (q.w == 0.0 && (q.x < 0.0 || (q.x == 0.0 && (q.y < 0.0 || (q.y == 0.0 && q.z < 0.0)))));
+  if (flip) q = {-q.w, -q.x, -q.y, -q.z};
   return q;
 }
 

@@ -240,9 +240,11 @@ def gen_m0410():
     add("a tiny but non-zero determinant (diagonal 1e-5 four times)", [1e-5, 0, 0, 0, 0, 1e-5, 0, 0, 0, 0, 1e-5, 0, 0, 0, 0, 1e-5], group=2)
     add("a large determinant (diagonal 1e50, 1e50, 1, 1)", [1e50, 0, 0, 0, 0, 1e50, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], group=2)
     for k, bad in enumerate((NAN, INF, -INF)):
-        M = seq16()
-        M[6] = bad
-        case(r, "a number that is not finite (%d) is refused" % k, 2, 0.0, refuse=True, a=M)
+        for pos in (0, 3, 6, 12, 15):
+            M = seq16()
+            M[pos] = bad
+            case(r, "a number that is not finite (%d) at place %d is refused" % (k, pos), 2, 0.0, refuse=True, a=M)
+    case(r, "an infinite number next to zeros is refused", 2, 0.0, refuse=True, a=[INF, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1])
     case(r, "a determinant that overflows is refused", 2, 0.0, refuse=True, a=[1e100, 0, 0, 0, 0, 1e100, 0, 0, 0, 0, 1e100, 0, 0, 0, 0, 1e100])
     ROWS[r] = dict(id="D8-BLENDER-CENSUS-0410", op="matrixnodes::MatrixDeterminant", name="Matrix Determinant", test="FamMatrixNodes0410", tol="1e-12 relative", kind="map",
                    statement="The Matrix Determinant node, modelled by matrixnodes::MatrixDeterminant: the determinant of the 4x4 matrix (exactly 0 for integer matrices with dependent rows or columns, changing sign when two rows are swapped, unchanged by adding a translation, with no smallest magnitude below which a tiny determinant is reported as 0); a number that is not finite, or a determinant that overflows, is refused with an exception and no result.",
@@ -285,9 +287,11 @@ def gen_m0411():
     add("a tiny but non-zero determinant is still inverted (diagonal 1e-5)", [1e-5, 0, 0, 0, 0, 1e-5, 0, 0, 0, 0, 1e-5, 0, 0, 0, 0, 1e-5], group=2)
     add("a large determinant (diagonal 1e50, 1e50, 1, 1)", [1e50, 0, 0, 0, 0, 1e50, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], group=2)
     for k, bad in enumerate((NAN, INF, -INF)):
-        M = seq16()
-        M[9] = bad
-        case(r, "a number that is not finite (%d) is refused" % k, 2, 0.0, refuse=True, a=M)
+        for pos in (0, 3, 9, 12, 15):
+            M = seq16()
+            M[pos] = bad
+            case(r, "a number that is not finite (%d) at place %d is refused" % (k, pos), 2, 0.0, refuse=True, a=M)
+    case(r, "an infinite number next to zeros is refused", 2, 0.0, refuse=True, a=[INF, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1])
     case(r, "a determinant that overflows is refused", 2, 0.0, refuse=True, a=[1e100, 0, 0, 0, 0, 1e100, 0, 0, 0, 0, 1e100, 0, 0, 0, 0, 1e100])
     ROWS[r] = dict(id="D8-BLENDER-CENSUS-0411", op="matrixnodes::InvertMatrix", name="Invert Matrix", test="FamMatrixNodes0411", tol="1e-12 relative", kind="map",
                    statement="The Invert Matrix node, modelled by matrixnodes::InvertMatrix: the result is the flag 1 and the inverse of the 4x4 matrix when its determinant is not exactly 0 (a tiny determinant such as 1e-20 still gives an inverse), and otherwise the flag 0 and the identity matrix; a number that is not finite, and a determinant that overflows are refused with an exception and no result.",
@@ -394,9 +398,16 @@ def gen_m0409():
         add("pseudo-random translation, quaternion and scale %d" % k, [rng.r(-10, 10) for _ in range(3)], q, [rng.r(-3, 3) for _ in range(3)])
     case(r, "a quaternion of length 0 is refused", 2, 0.0, refuse=True, a=[0, 0, 0], b=[0, 0, 0, 0], c=[1, 1, 1])
     for k, bad in enumerate((NAN, INF, -INF)):
-        case(r, "a number that is not finite in the translation (%d) is refused" % k, 2, 0.0, refuse=True, a=[bad, 0, 0], b=[1, 0, 0, 0], c=[1, 1, 1])
-        case(r, "a number that is not finite in the quaternion (%d) is refused" % k, 2, 0.0, refuse=True, a=[0, 0, 0], b=[1, 0, bad, 0], c=[1, 1, 1])
-        case(r, "a number that is not finite in the scale (%d) is refused" % k, 2, 0.0, refuse=True, a=[0, 0, 0], b=[1, 0, 0, 0], c=[1, 1, bad])
+        for pos in range(4):
+            qb = [1.0, 0.5, 0.25, 0.125]
+            qb[pos] = bad
+            case(r, "a number that is not finite (%d) at place %d of the quaternion is refused" % (k, pos), 2, 0.0, refuse=True, a=[0, 0, 0], b=qb, c=[1, 1, 1])
+        for pos in range(3):
+            tv, sv = [1.0, 2.0, 3.0], [1.0, 2.0, 3.0]
+            tv[pos] = bad
+            sv[pos] = bad
+            case(r, "a number that is not finite (%d) at place %d of the translation is refused" % (k, pos), 2, 0.0, refuse=True, a=tv, b=[1, 0, 0, 0], c=[1, 1, 1])
+            case(r, "a number that is not finite (%d) at place %d of the scale is refused" % (k, pos), 2, 0.0, refuse=True, a=[0, 0, 0], b=[1, 0, 0, 0], c=sv)
     ROWS[r] = dict(id="D8-BLENDER-CENSUS-0409", op="matrixnodes::CombineTransform", name="Combine Transform", test="FamMatrixNodes0409", tol="1e-12 relative", kind="map",
                    statement="The Combine Transform node, modelled by matrixnodes::CombineTransform: the 4x4 row-major matrix Translation * Rotation * Scale (the scale acts on the point first), where the rotation is the unit quaternion (w, x, y, z) given, divided by its own length first (so a quaternion and its negative, and a quaternion scaled by any positive factor, give the same matrix), a negative scale mirrors, and the last row is (0, 0, 0, 1); a quaternion of length 0 and a number that is not finite are refused with an exception and no result.",
                    rest="rotations given as Euler angles or as the reference application's rotation type, the composition order and handedness conventions of that application, the field forms and the node wired into a graph")
@@ -439,7 +450,48 @@ def gen_m0406():
     for k in range(10):
         q = (rng.r(-1, 1), rng.r(-1, 1), rng.r(-1, 1), rng.r(-1, 1))
         add("pseudo-random rotation %d" % k, q)
+    # half turns about axes whose matrices are exact: w is 0 and the first non-zero axis component is positive
+    def half_turn(n):
+        d = sum(Fraction(c) * Fraction(c) for c in n)
+        nn = [Fraction(c) for c in n]
+        # 2 n n^T / |n|^2 - I with exact fractions
+        return [float(2 * nn[i] * nn[j] / d - (1 if i == j else 0)) for i in range(3) for j in range(3)]
+    for axis in ((1, 1, 0), (1, 0, 1), (0, 1, 1), (1, -1, 0), (1, 0, -1), (0, 1, -1), (1, 1, 1), (1, 2, 2), (2, -1, 2), (1, -2, 2), (1, 2, -2), (1, -2, -2), (0, 0, 1), (0, 1, 0), (1, 0, 0)):
+        nn = qnorm((0.0,) + tuple(float(c) for c in axis))
+        if nn[1] < 0 or (nn[1] == 0 and (nn[2] < 0 or (nn[2] == 0 and nn[3] < 0))):
+            nn = tuple(-x for x in nn)
+        case(r, "a half turn about the axis %s" % (axis,), 2, 1e-12, [0.0, nn[1], nn[2], nn[3]], a=half_turn(axis))
+    # rotations that are not axis-aligned, for every branch of the extraction, with every entry non-zero
+    for k, q in enumerate(((0.6, 0.48, 0.64, 0.0), (0.1, 0.8, -0.3, 0.5), (0.1, -0.3, 0.8, 0.5), (0.1, 0.5, -0.3, 0.8), (0.05, 0.2, 0.3, -0.9), (0.2, 0.9, 0.1, 0.1))):
+        add("dense rotation %d" % k, q)
     R0 = mat9(rot_columns((s2, 0, 0, s2)))
+    # one defect at a time, in every row and every pair of rows
+    for row in range(3):
+        M = list(R0)
+        M[3 * row:3 * row + 3] = [x * 1.1 for x in M[3 * row:3 * row + 3]]
+        case(r, "row %d of a rotation scaled by 1.1 is refused" % row, 2, 0.0, refuse=True, a=M)
+    case(r, "rows 0 and 1 not orthogonal (unit rows) are refused", 2, 0.0, refuse=True, a=[1, 0, 0, 0.6, 0.8, 0, 0, 0, 1])
+    case(r, "rows 0 and 2 not orthogonal (unit rows) are refused", 2, 0.0, refuse=True, a=[1, 0, 0, 0, 1, 0, 0.6, 0, 0.8])
+    case(r, "rows 1 and 2 not orthogonal (unit rows) are refused", 2, 0.0, refuse=True, a=[1, 0, 0, 0, 1, 0, 0, 0.6, 0.8])
+    # a deviation of exactly the slack 1e-9 is accepted, a larger one is refused
+    case(r, "rows 0 and 1 with a dot product of exactly 1e-9 are accepted", 2, 1e-9, [1.0, 0.0, 0.0, 0.0], a=[1, 1e-9, 0, 0, 1, 0, 0, 0, 1])
+    case(r, "rows 0 and 2 with a dot product of exactly 1e-9 are accepted", 2, 1e-9, [1.0, 0.0, 0.0, 0.0], a=[1, 0, 0, 0, 1, 0, 1e-9, 0, 1])
+    case(r, "rows 1 and 2 with a dot product of exactly 1e-9 are accepted", 2, 1e-9, [1.0, 0.0, 0.0, 0.0], a=[1, 0, 0, 0, 1, 1e-9, 0, 0, 1])
+    case(r, "rows 0 and 1 with a dot product of 1.5e-9 are refused", 2, 0.0, refuse=True, a=[1, 1.5e-9, 0, 0, 1, 0, 0, 0, 1])
+    case(r, "rows 0 and 2 with a dot product of 1.5e-9 are refused", 2, 0.0, refuse=True, a=[1, 0, 0, 0, 1, 0, 1.5e-9, 0, 1])
+    case(r, "rows 1 and 2 with a dot product of 1.5e-9 are refused", 2, 0.0, refuse=True, a=[1, 0, 0, 0, 1, 1.5e-9, 0, 0, 1])
+    case(r, "rows 0 and 1 with a dot product of -1.5e-9 are refused", 2, 0.0, refuse=True, a=[1, -1.5e-9, 0, 0, 1, 0, 0, 0, 1])
+    # reflections with every entry non-zero: a dense rotation with one row negated
+    Rd = mat9(rot_columns((0.1, 0.8, -0.3, 0.5)))
+    for row in range(3):
+        M = list(Rd)
+        M[3 * row:3 * row + 3] = [-x for x in M[3 * row:3 * row + 3]]
+        case(r, "a dense rotation with row %d negated (determinant -1) is refused" % row, 2, 0.0, refuse=True, a=M)
+    for col in range(3):
+        M = list(Rd)
+        for rr in range(3):
+            M[3 * rr + col] = -M[3 * rr + col]
+        case(r, "a dense rotation with column %d negated (determinant -1) is refused" % col, 2, 0.0, refuse=True, a=M)
     # almost-rotations: the allowed deviation of R R^T from I is 1e-9
     for e, ok in ((2e-10, True), (-2e-10, True), (6e-10, False), (-6e-10, False)):
         M = [x * (1 + e) for x in R0]
